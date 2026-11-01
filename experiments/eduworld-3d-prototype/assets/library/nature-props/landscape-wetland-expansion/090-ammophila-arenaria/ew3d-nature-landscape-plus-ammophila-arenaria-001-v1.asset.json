@@ -1,0 +1,73 @@
+{
+  "number": 90,
+  "koreanName": "유럽사구풀",
+  "scientificName": "Ammophila arenaria",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "upright-panicle",
+  "height": 0.65,
+  "seed": 445646042,
+  "variantCount": 2,
+  "slug": "ammophila-arenaria",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "곧게 선 원추꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-ammophila-arenaria-001-v1",
+  "glb": "090-ammophila-arenaria/ew3d-nature-landscape-plus-ammophila-arenaria-001-v1.glb",
+  "preview": "090-ammophila-arenaria/ew3d-nature-landscape-plus-ammophila-arenaria-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.73,
+    "depth": 0.5802,
+    "height": 0.6834
+  },
+  "triangles": 3240,
+  "bytes": 415308,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.12215603600900829,
+        0.0005800579350242837,
+        -0.0515127886131444
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.12628740157964027,
+        0.0005800579350242837,
+        0.04508266402044897
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.020843963990991726,
+        0.0005800579350242837,
+        -0.0515127886131444
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "9445af35148e626f985fe25b6034dc954c2f209635f93bf6d60a0c13fc14e140",
+  "fileSHA256": "4ea0db3bf7d0e5321a67bcaa7879c58468340032d7eb26fc399fb08529ceccfd",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

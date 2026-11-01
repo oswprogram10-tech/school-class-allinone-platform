@@ -15,6 +15,8 @@ def retention_deletion_preview_hash(
     ai_authoring_job_ids: Iterable[str] = (),
     game_content_ids: Iterable[str] = (),
     classroom_diagnostic_ids: Iterable[str] = (),
+    guardian_report_ids: Iterable[str] = (),
+    guardian_engagement_ids: Iterable[str] = (),
 ) -> str:
     """Return the stable preview fingerprint used to fence deletion execution.
 
@@ -41,4 +43,10 @@ def retention_deletion_preview_hash(
     diagnostic_ids = tuple(classroom_diagnostic_ids)
     if diagnostic_ids:
         hash_elements.append(",".join(sorted(diagnostic_ids)))
+    guardian_ids = tuple(guardian_report_ids)
+    if guardian_ids:
+        hash_elements.append(",".join(sorted(guardian_ids)))
+    engagement_ids = tuple(guardian_engagement_ids)
+    if engagement_ids:
+        hash_elements.append(",".join(sorted(engagement_ids)))
     return hashlib.sha256(":".join(hash_elements).encode("utf-8")).hexdigest()

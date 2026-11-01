@@ -1,0 +1,62 @@
+{
+  "number": 71,
+  "koreanName": "서양톱풀",
+  "scientificName": "Achillea millefolium",
+  "modeledTaxon": "Achillea millefolium",
+  "slug": "achillea-millefolium",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "서양톱풀"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-achillea-millefolium-001-v1",
+  "glb": "071-achillea-millefolium/ew3d-nature-flower-groundcover-achillea-millefolium-001-v1.glb",
+  "preview": "071-achillea-millefolium/ew3d-nature-flower-groundcover-achillea-millefolium-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3288,
+    "depth": 0.3799,
+    "height": 0.4408
+  },
+  "triangles": 10700,
+  "bytes": 1354936,
+  "habit": "clump",
+  "floralArchitecture": "umbel",
+  "leafType": "thread",
+  "signature": "clump / umbel / thread 잎 / 5갈래 기본 화피",
+  "petalColor": "EBDBBB",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.012278564747176687,
+        0.0010919237711831712,
+        0.014931636824499522
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.012278564747176687,
+        0.0010919237711831712,
+        0.014931636824499522
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "adc1ed6ab3a1684cfa5241d7039399f46c324d6db3a0242271bced3b936b31ba",
+  "fileSHA256": "82d3644d83d9f461a3fe22b1e95cfd13fec281789b5503a5529d84dad2a2c210",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

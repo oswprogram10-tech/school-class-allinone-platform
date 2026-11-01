@@ -1,0 +1,86 @@
+{
+  "number": 238,
+  "koreanName": "흰세덤",
+  "scientificName": "Sedum album",
+  "modeledTaxon": "Sedum album",
+  "slug": "sedum-album",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "흰세덤"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-sedum-album-002-v1",
+  "glb": "238-sedum-album/ew3d-nature-flower-groundcover-sedum-album-002-v1.glb",
+  "preview": "238-sedum-album/ew3d-nature-flower-groundcover-sedum-album-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3002,
+    "depth": 0.5395,
+    "height": 0.1319
+  },
+  "triangles": 5280,
+  "bytes": 672820,
+  "habit": "succulent",
+  "floralArchitecture": "sedum-flower",
+  "leafType": "succulent",
+  "signature": "succulent / sedum-flower / succulent 잎 / 5갈래 기본 화피",
+  "petalColor": "EEE9DF",
+  "foliageColor": "A5BAA0",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.005308596642948318,
+        0.0,
+        -0.024449776283613
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.025271696444663476,
+        0.0,
+        -0.014990183107928082
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07619383063290869,
+        0.0,
+        0.009063101426765446
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.03481157080282808,
+        0.0,
+        -0.12274215989614726
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.03908896076634833,
+        0.0,
+        0.09564630421057901
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "01eb325c69675960fc156a2781eed76154a0862a01df19459d85d0fd78df47d6",
+  "fileSHA256": "ab7acfb0db3831df7706d186c48d18d72956463c52d2181dd47195aef8cac567",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

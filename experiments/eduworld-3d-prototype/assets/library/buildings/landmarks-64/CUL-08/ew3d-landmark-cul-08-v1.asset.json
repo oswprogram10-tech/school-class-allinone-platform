@@ -1,0 +1,177 @@
+{
+  "candidateId": "CUL-08",
+  "assetId": "ew3d-landmark-cul-08-v1",
+  "phase": 2,
+  "koreanName": "워터 큐브",
+  "englishName": "Beijing National Aquatics Center Water Cube",
+  "group": "현대 문화건축",
+  "glb": "CUL-08/ew3d-landmark-cul-08-v1.glb",
+  "preview": "CUL-08/ew3d-landmark-cul-08-v1-preview.png",
+  "sidePreview": "CUL-08/ew3d-landmark-cul-08-v1-side.png",
+  "rearPreview": "CUL-08/ew3d-landmark-cul-08-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 14.4,
+    "depth": 12.692,
+    "height": 4.805
+  },
+  "triangles": 10892,
+  "bytes": 1381392,
+  "fileSHA256": "0b7b20b0a268011009edceeb5e293779cccc8f35bdc4caf0bf12bac21c709ee3",
+  "geometrySHA256": "5b6093c4fd99189793a4dea3954ad8a1cc823604e08888f3a12fb6d3170d0e0c",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 6.27699,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "culture",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "상자·성긴 다각 패널",
+    "단순 상자와 큰 다각 패널 몇 종류로 표현",
+    "수영장 본체"
+  ],
+  "landmarkStructure": {
+    "polygonCushionFacades": 4,
+    "opaqueFoamPattern": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.arup.com/projects/national-aquatics-center-water-cube/"
+  ],
+  "sourceScope": "수영장 본체",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "cul-08-bubble",
+    "description": "다각형 거품 패널로 둘러싼 유리 양개문",
+    "kind": "bubble",
+    "canopy": "bubble",
+    "surround": "white",
+    "leafMaterial": "blueframe",
+    "leafWidth": 1.65,
+    "leafHeight": 1.85,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.105,
+      6.15699304296124
+    ],
+    "portalBounds": {
+      "min": [
+        -1.005,
+        0.18,
+        5.714020871116283
+      ],
+      "max": [
+        1.005,
+        2.2500000000000004,
+        6.081993042961239
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.627,
+        0.34,
+        5.854020871116283
+      ],
+      [
+        -0.627,
+        0.65,
+        5.899369542052526
+      ],
+      [
+        -0.627,
+        1.05,
+        5.9116205175276075
+      ],
+      [
+        -0.627,
+        1.5,
+        5.854020871116283
+      ],
+      [
+        -0.627,
+        1.85,
+        5.854020871116283
+      ],
+      [
+        0.0,
+        0.34,
+        5.890003546176327
+      ],
+      [
+        0.0,
+        0.65,
+        5.929447155012296
+      ],
+      [
+        0.0,
+        1.05,
+        5.9619930429612396
+      ],
+      [
+        0.0,
+        1.5,
+        5.8983163056698285
+      ],
+      [
+        0.0,
+        1.85,
+        5.894071189850402
+      ],
+      [
+        0.627,
+        0.34,
+        5.854020871116283
+      ],
+      [
+        0.627,
+        0.65,
+        5.897962925312058
+      ],
+      [
+        0.627,
+        1.05,
+        5.9124472080777295
+      ],
+      [
+        0.627,
+        1.5,
+        5.854020871116283
+      ],
+      [
+        0.627,
+        1.85,
+        5.854020871116283
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 10524,
+      "matchedOriginalBodyTriangles": 10524,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.10600000000000032
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.1459791288837171
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      6.218999999999999
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+A05 input record — 2026-10-25
+Repository: C:\Users\oswtv\Documents\Codex\thinkgrow-platform-integration
+Branch: codex/integrate-remote-main-20261019
+Worktree: existing uncommitted integration worktree; nothing was reverted or cleaned.
+
+Instructions and scope read
+- AGENTS.md
+- .mece/WAVE.md
+- .mece/SYNTHESIS.md
+- docs/research/thinkgrow-feature-gap-triage-2026-10-25.md (A05 검수된 공식 교육과정 데이터)
+- .mece/cells/A06-STANDARD-EVIDENCE-20261025/REPORT.md
+- .mece/cells/A07-CHOICE-DISTRIBUTIONS-20261025/REPORT.md
+
+Existing implementation inspected
+- 서버/essay_curriculum.py (curriculum_releases, standards,
+  problem_learning_specs, preview/import/search/archive, source and license fields)
+- 서버/essay_stage2.py (extended validator: review_status, license_status,
+  errata_status; learning-spec saves)
+- cloud/curriculum_data.py (the same governance fields on the cloud path)
+- 서버/essay_ai_authoring.py, 서버/essay_stage4.py (standard lookup and evidence)
+- 학생용_프로그램/essay-curriculum.js (teacher catalog import/search UI)
+- tests/test_essay_stage2.py (W07 curriculum status hardening)
+- tests/test_essay_curriculum.py, tests/test_firebase_curriculum.py
+
+What already exists
+- A versioned import format `think-grow-curriculum/v1` with a release record that
+  requires title, edition, source title, HTTPS source URL, source file SHA-256,
+  license name, HTTPS license URL, and a review note.
+- Per-owner releases, duplicate-content detection, archive/restore, bounded import
+  size and count, source-location per standard, and teacher-only access.
+- Learner-facing status metadata fields:
+  `review_status` (`official_approved` / `reviewed` / `unverified`),
+  `license_status` (`verified` / `unverified` / `custom`), and
+  `errata_status` (`errata_checked` / `pending_check` / `not_applicable`).
+- The preview explicitly states that the app does not automatically certify that
+  material is official.
+
+Why content loading is blocked
+- No official source edition has been selected for a school or the product.
+- No written reuse/licensing permission for storing and displaying the official
+  text has been obtained.
+- No authorized reviewer role or approval record exists that could justify the
+  `official_approved` status; a teacher self-declaration is not sufficient.
+- No edition/errata process exists to decide when a release is current or when a
+  correction supersedes it.
+
+Decision needed before implementation can complete
+1. Which official curriculum source and edition (with URL and file hash) is
+   approved for use?
+2. What license or written permission covers storage, display, excerpting, and
+   derived alignment metadata?
+3. Who may mark a release `official_approved`, and what evidence is stored?
+4. Who owns errata monitoring, and how is a superseded edition retired without
+   breaking existing problem alignments?
+
+Constraints
+- Do not import, bundle, scrape, or transcribe official curriculum text in this
+  cell.
+- Do not mark any release `official_approved` or claim official verification.
+- Do not change authentication, class permissions, student privacy, or existing
+  problem/standard links.
+- No production data, real account, package install, commit, push, merge, deploy,
+  or schema change.
+
+Synthetic fixtures only
+- Existing synthetic curriculum packages in the local and cloud test suites.
+- No real curriculum file or school data.

@@ -1,0 +1,78 @@
+{
+  "number": 312,
+  "koreanName": "루부스 칼리키노이데스",
+  "scientificName": "Rubus low species",
+  "modeledTaxon": "Rubus calycinoides",
+  "slug": "rubus-low-species",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "representative-group",
+  "scopeNote": "원 목록의 포괄 항목을 대표 형태로 제작",
+  "sourceLabels": [
+    "낮게 퍼지는 찔레류"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-rubus-low-species-001-v1",
+  "glb": "312-rubus-low-species/ew3d-nature-flower-groundcover-rubus-low-species-001-v1.glb",
+  "preview": "312-rubus-low-species/ew3d-nature-flower-groundcover-rubus-low-species-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5704,
+    "depth": 0.6155,
+    "height": 0.1649
+  },
+  "triangles": 7380,
+  "bytes": 937528,
+  "habit": "woody-mat",
+  "floralArchitecture": "berry",
+  "leafType": "lobed",
+  "signature": "woody-mat / berry / lobed 잎 / 5갈래 기본 화피",
+  "petalColor": "EDE7D9",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.009371138924624711,
+        0.002434606785143238,
+        0.010193530733625555
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.024656032092187828,
+        0.002434606785143238,
+        0.010193530733625555
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.0708300678838053,
+        0.002434606785143238,
+        0.06649530917476218
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.0004945964255721799,
+        0.002434606785143238,
+        -0.10222977337847283
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "91143c8803c4d61f976e9443b851ddcddfac4f60710bb872bb91a9ff7ec79c7a",
+  "fileSHA256": "857dd68fc9087bc79a653147501eb4e11ebce96c037f9b8b2f00a1d6abb5ed1f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

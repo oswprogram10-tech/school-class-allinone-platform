@@ -1,0 +1,180 @@
+{
+  "candidateId": "HER-05",
+  "assetId": "ew3d-landmark-her-05-v1",
+  "phase": 3,
+  "koreanName": "아야 소피아",
+  "englishName": "Hagia Sophia",
+  "group": "역사·문화유산",
+  "glb": "HER-05/ew3d-landmark-her-05-v1.glb",
+  "preview": "HER-05/ew3d-landmark-her-05-v1-preview.png",
+  "sidePreview": "HER-05/ew3d-landmark-her-05-v1-side.png",
+  "rearPreview": "HER-05/ew3d-landmark-her-05-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 14.4,
+    "depth": 13.8,
+    "height": 11.4
+  },
+  "triangles": 2470,
+  "bytes": 319624,
+  "fileSHA256": "8cdff98af86144dfe26e3e982a6913d5c54992f2d52be5e4b805e9b771360c02",
+  "geometrySHA256": "2c595879f3207b758f804da5165746021fd3348a34b508f704b5e01633038d5f",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 5.815,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "culture",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "큰 돔·반돔·외곽 지지체",
+    "큰 돔군과 외곽 지지체를 적은 덩어리로 구성",
+    "본체와 첨탑 범위 계획"
+  ],
+  "landmarkStructure": {
+    "mainDome": true,
+    "halfDomes": 2,
+    "minarets": 4,
+    "buttresses": true,
+    "scope": "connected main sanctuary only"
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://whc.unesco.org/en/list/356/"
+  ],
+  "sourceScope": "본체와 첨탑 범위 계획",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "her-05-byzantine",
+    "description": "벽돌과 밝은 석재 띠의 깊은 둥근 아치",
+    "kind": "byzantine",
+    "canopy": "arch",
+    "surround": "brick",
+    "leafMaterial": "walnut",
+    "leafWidth": 1.65,
+    "leafHeight": 2.1,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.23,
+      5.695
+    ],
+    "portalBounds": {
+      "min": [
+        -1.005,
+        0.18,
+        5.36
+      ],
+      "max": [
+        1.005,
+        2.5000000000000004,
+        5.62
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.627,
+        0.34,
+        5.5
+      ],
+      [
+        -0.627,
+        0.65,
+        5.5
+      ],
+      [
+        -0.627,
+        1.05,
+        5.5
+      ],
+      [
+        -0.627,
+        1.5,
+        5.5
+      ],
+      [
+        -0.627,
+        1.85,
+        5.5
+      ],
+      [
+        0.0,
+        0.34,
+        5.5
+      ],
+      [
+        0.0,
+        0.65,
+        5.5
+      ],
+      [
+        0.0,
+        1.05,
+        5.5
+      ],
+      [
+        0.0,
+        1.5,
+        5.5
+      ],
+      [
+        0.0,
+        1.85,
+        5.5
+      ],
+      [
+        0.627,
+        0.34,
+        5.5
+      ],
+      [
+        0.627,
+        0.65,
+        5.5
+      ],
+      [
+        0.627,
+        1.05,
+        5.5
+      ],
+      [
+        0.627,
+        1.5,
+        5.5
+      ],
+      [
+        0.627,
+        1.85,
+        5.5
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 2234,
+      "matchedOriginalBodyTriangles": 2234,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.10600000000000032
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      6.9190000000000005
+    ]
+  }
+}

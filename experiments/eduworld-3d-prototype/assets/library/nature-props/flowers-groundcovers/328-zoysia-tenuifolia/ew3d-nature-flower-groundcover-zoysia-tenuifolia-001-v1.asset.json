@@ -1,0 +1,78 @@
+{
+  "number": 328,
+  "koreanName": "비단잔디",
+  "scientificName": "Zoysia tenuifolia",
+  "modeledTaxon": "Zoysia tenuifolia",
+  "slug": "zoysia-tenuifolia",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "비단잔디"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-zoysia-tenuifolia-001-v1",
+  "glb": "328-zoysia-tenuifolia/ew3d-nature-flower-groundcover-zoysia-tenuifolia-001-v1.glb",
+  "preview": "328-zoysia-tenuifolia/ew3d-nature-flower-groundcover-zoysia-tenuifolia-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1544,
+    "depth": 0.2318,
+    "height": 0.0548
+  },
+  "triangles": 1500,
+  "bytes": 195428,
+  "habit": "grass",
+  "floralArchitecture": "grass",
+  "leafType": "blade",
+  "signature": "grass / grass / blade 잎",
+  "petalColor": "C1CB9B",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.012866832980725343,
+        0.0,
+        0.028038132631375577
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04481545230783995,
+        0.0,
+        0.028038132631375577
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.044837873784314815,
+        0.0,
+        0.08090071371302554
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.022129919322218798,
+        0.0,
+        -0.07751778751253549
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "52f374816bb8ae9a3f23d6dec10c9d9b3e48f093f0c7de39525164d32203b768",
+  "fileSHA256": "74b45da5d0f99cc08b58557ec63f7fca5d9848c75d6582d557e4df6137063406",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

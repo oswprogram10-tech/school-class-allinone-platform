@@ -1,0 +1,143 @@
+{
+  "number": 140,
+  "localIndex": 9,
+  "groupNumber": 14,
+  "group": "카페·식당 가구",
+  "koreanName": "이동식 접객 바",
+  "scientificName": "mobile hospitality bar",
+  "slug": "mobile-hospitality-bar",
+  "form": "mobile-hospitality-bar",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "3열·2단 수납 · 캐스터 네 바퀴 · 보강·분할형",
+  "designFeatures": [
+    "3열·2단 수납",
+    "캐스터 네 바퀴",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-mobile-hospitality-bar-002-v1",
+  "glb": "140-mobile-hospitality-bar/ew3d-interior-200-mobile-hospitality-bar-002-v1.glb",
+  "preview": "140-mobile-hospitality-bar/ew3d-interior-200-mobile-hospitality-bar-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.296,
+    "depth": 0.7434,
+    "height": 0.9978
+  },
+  "triangles": 680,
+  "bytes": 95428,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.39999999999999997,
+        0.1767975432332819,
+        -0.014700000000000019
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.1767975432332819,
+        -0.014700000000000019
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.4000000000000001,
+        0.1767975432332819,
+        -0.014700000000000019
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        -0.39999999999999997,
+        0.559297543233282,
+        -0.014700000000000019
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.0,
+        0.559297543233282,
+        -0.014700000000000019
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        0.4000000000000001,
+        0.559297543233282,
+        -0.014700000000000019
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-06": {
+      "position": [
+        -0.588,
+        0.5327975432332819,
+        0.31289999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-07": {
+      "position": [
+        -0.188,
+        0.5327975432332819,
+        0.31289999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-08": {
+      "position": [
+        0.21200000000000008,
+        0.5327975432332819,
+        0.31289999999999996
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "display-surface-09": {
+      "position": [
+        0.0,
+        1.001797543233282,
+        -0.014700000000000019
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "198aafce46f2f8aff273b7bc8fedf4249e3709962c5860a6ddf254bfd5375605",
+  "fileSHA256": "83a03e0380649fea804d749b998a60fcad89c870a681882ab55d7d3e2880d4d6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

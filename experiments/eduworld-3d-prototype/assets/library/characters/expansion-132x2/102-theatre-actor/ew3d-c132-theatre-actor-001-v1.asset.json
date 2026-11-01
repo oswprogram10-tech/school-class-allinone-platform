@@ -1,0 +1,170 @@
+{
+  "number": 102,
+  "groupNumber": 17,
+  "group": "음악·공연",
+  "name": "연극 배우",
+  "slug": "theatre-actor",
+  "kind": "character",
+  "identifyingFeatures": "역할 의상·대본·표현 손짓",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "연극 배우",
+  "scientificName": "theatre actor",
+  "form": "theatre-actor",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-theatre-actor-001-v1",
+  "glb": "102-theatre-actor/ew3d-c132-theatre-actor-001-v1.glb",
+  "preview": "102-theatre-actor/ew3d-c132-theatre-actor-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6264,
+    "depth": 0.5443,
+    "height": 1.7514
+  },
+  "nominalBodyHeightGameUnits": 1.714,
+  "triangles": 2988,
+  "bytes": 386812,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.17457312324006952,
+        1.0628422503145407,
+        0.19819183991372596
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.17457312324006952,
+        1.0628422503145407,
+        0.19819183991372596
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.04103495296866575,
+        1.575984542567851,
+        0.011316445988856255
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04103495296866575,
+        1.575984542567851,
+        0.011316445988856255
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.5608891019112097,
+        -0.1201473848181655
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.08420585944521002
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11809358336828232,
+        0.0,
+        -0.08420585944521002
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11809358336828232,
+        0.0,
+        -0.08420585944521002
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.047438739440417,
+        0.47545503564795394
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.2721286921095201
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "suit 역할 의상",
+    "both 정적 자세",
+    "beret 머리 장비",
+    "utility 착용 소품",
+    "script 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "suit",
+    "headgear": "beret",
+    "primary": "script",
+    "secondary": "utility",
+    "pose": "both"
+  },
+  "visualSignature": "턱선 길이 머리 · suit 역할 의상 · both 정적 자세 · beret 머리 장비 · utility 착용 소품 · script 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "1628d541030eeda5ec221ea9b1f02060e079713499a46afcc6f656227d07889d",
+  "fileSHA256": "6170a74e18b05ad984d48e557703d478770126645206a3b980343d2a67fbcb04",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "102-theatre-actor/ew3d-c132-theatre-actor-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

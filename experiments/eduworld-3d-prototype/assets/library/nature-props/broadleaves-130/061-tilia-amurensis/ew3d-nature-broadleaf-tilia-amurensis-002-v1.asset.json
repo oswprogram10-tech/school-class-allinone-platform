@@ -1,0 +1,79 @@
+{
+  "number": 61,
+  "koreanName": "피나무",
+  "scientificName": "Tilia amurensis",
+  "slug": "tilia-amurensis",
+  "groupNumber": 13,
+  "group": "피나무",
+  "architecture": "linden",
+  "leafType": "heart",
+  "signature": "심장형 잎·부드러운 둥근 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-tilia-amurensis-002-v1",
+  "glb": "061-tilia-amurensis/ew3d-nature-broadleaf-tilia-amurensis-002-v1.glb",
+  "preview": "061-tilia-amurensis/ew3d-nature-broadleaf-tilia-amurensis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.0705,
+    "depth": 7.0786,
+    "height": 6.5278
+  },
+  "triangles": 3700,
+  "bytes": 473188,
+  "geometrySHA256": "4a6757996b732538cda0e2b24c8b258ea8890fb58ddd48eb8de567d975551ae5",
+  "fileSHA256": "c8ba1a46dd5e328f6b0288e957a31ad4a741799bd8b68e99aed13cbd647e8ff7",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.06505820196357082,
+        0.00944084099431626,
+        -0.07391558336303561
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.10131756980993348,
+        2.1598408409943164,
+        -0.014933917617753562
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.12679308991800595,
+        5.2510408409943174,
+        -0.046830544815704825
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.338688,
+      "height": 2.1504000000000003,
+      "center": [
+        0.06505820196357082,
+        1.0846408409943165,
+        -0.07391558336303561
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

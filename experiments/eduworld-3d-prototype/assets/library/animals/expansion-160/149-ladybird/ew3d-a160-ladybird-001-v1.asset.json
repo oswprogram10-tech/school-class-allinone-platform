@@ -1,0 +1,187 @@
+{
+  "number": 149,
+  "groupNumber": 19,
+  "group": "날개·꽃 주변 관찰 곤충",
+  "koreanName": "무당벌레",
+  "slug": "ladybird",
+  "silhouetteCue": "둥근 딱지날개·작은 머리·점 무늬",
+  "habitat": "풀밭·정원·숲",
+  "placement": "ground",
+  "scaleClass": "미소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/149-ladybird/ew3d-a160-ladybird-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "ladybird",
+  "form": "ladybird",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-ladybird-001-v1",
+  "glb": "149-ladybird/ew3d-a160-ladybird-001-v1.glb",
+  "preview": "149-ladybird/ew3d-a160-ladybird-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.008,
+    "depth": 0.0113,
+    "height": 0.0048
+  },
+  "triangles": 2324,
+  "bytes": 305072,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.0018061205106696184,
+        0.003176605140811823,
+        0.0035933689575164554
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.8575365629190411,
+        0.10088665446106367,
+        0.5044332723053183
+      ]
+    },
+    "leg.-1.0": {
+      "position": [
+        -0.003911111111111111,
+        2.727015260163875e-05,
+        0.002918684505254519
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.1": {
+      "position": [
+        -0.003911111111111111,
+        2.727015260163875e-05,
+        0.00035201783858785263
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.2": {
+      "position": [
+        -0.003911111111111111,
+        2.727015260163875e-05,
+        -0.0022146488280788135
+      ],
+      "kind": "limb-tip"
+    },
+    "eye.right": {
+      "position": [
+        0.001658881865915609,
+        0.003176605140811823,
+        0.003843674653598272
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.8575365629190411,
+        0.10088665446106367,
+        0.5044332723053183
+      ]
+    },
+    "leg.1.0": {
+      "position": [
+        0.003911111111111111,
+        2.727015260163875e-05,
+        0.002918684505254519
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.1": {
+      "position": [
+        0.003911111111111111,
+        2.727015260163875e-05,
+        0.00035201783858785263
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.2": {
+      "position": [
+        0.003911111111111111,
+        2.727015260163875e-05,
+        -0.0022146488280788135
+      ],
+      "kind": "limb-tip"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "ground-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "ground-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.0024162644696508083,
+        0.0056259514171476226
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "둥근 딱지날개·좌우 검은 반점·여섯 다리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 149,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.1,
+    "eyeStyle": "faceted compound eye with small reflection",
+    "bodyPlan": "adult-insect",
+    "legCount": 6,
+    "antennaCount": 2,
+    "visibleBodyRegions": 3,
+    "wingCountRepresented": 0
+  },
+  "recommendedDisplayScale": 26.662157007400985,
+  "appliedScale": 1.0,
+  "geometrySHA256": "2afbdefc35b20375f150c477d38d28d4924645c6c9957980a498a38cecd4cc38",
+  "fileSHA256": "78abfc951d091575a19d180cc303755a34f81b4a4d3f1f75d7780140767e2eb5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "149-ladybird/ew3d-a160-ladybird-001-v1-side.png",
+  "visualSignature": "둥근 딱지날개·좌우 검은 반점·여섯 다리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 149,
+    "face": "작은 겹눈을 머리에서 드러내고 머리를 둥글게",
+    "identity": "딱지날개의 검은 점과 둥근 몸 유지",
+    "caution": "날개 점을 눈으로 사용하거나 다리 수를 바꾸지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

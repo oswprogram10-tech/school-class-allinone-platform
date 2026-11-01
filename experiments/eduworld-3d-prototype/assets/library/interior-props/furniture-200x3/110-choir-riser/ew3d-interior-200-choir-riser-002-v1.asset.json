@@ -1,0 +1,71 @@
+{
+  "number": 110,
+  "localIndex": 9,
+  "groupNumber": 11,
+  "group": "미술·음악 가구",
+  "koreanName": "합주용 계단 단상",
+  "scientificName": "choir riser",
+  "slug": "choir-riser",
+  "form": "choir-riser",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "3단 높이 구성 · 보강·분할형",
+  "designFeatures": [
+    "3단 높이 구성",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-choir-riser-002-v1",
+  "glb": "110-choir-riser/ew3d-interior-200-choir-riser-002-v1.glb",
+  "preview": "110-choir-riser/ew3d-interior-200-choir-riser-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.112,
+    "depth": 1.386,
+    "height": 0.568
+  },
+  "triangles": 120,
+  "bytes": 21156,
+  "anchors": {
+    "stand-surface-00": {
+      "position": [
+        0.0,
+        0.212,
+        0.46200000000000013
+      ],
+      "kind": "stand-surface"
+    },
+    "stand-surface-01": {
+      "position": [
+        0.0,
+        0.392,
+        1.1102230246251565e-16
+      ],
+      "kind": "stand-surface"
+    },
+    "stand-surface-02": {
+      "position": [
+        0.0,
+        0.5720000000000001,
+        -0.4619999999999999
+      ],
+      "kind": "stand-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d5f867a72cea02d2c553235b6a4e92fdbadd7276921e71112c167d3bfd635275",
+  "fileSHA256": "f451c69d982ae66726a57931e5008c69b17cb67f66fe13ca511a9d3eb4d44666",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

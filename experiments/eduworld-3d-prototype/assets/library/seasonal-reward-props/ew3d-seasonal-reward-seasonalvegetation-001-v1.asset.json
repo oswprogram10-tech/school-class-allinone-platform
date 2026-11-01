@@ -1,0 +1,41 @@
+{
+  "number": 63,
+  "slug": "seasonalvegetation",
+  "koreanName": "계절 식생 교체형",
+  "variant": 1,
+  "variantName": "새싹",
+  "group": "성취·행사·계절",
+  "folder": "seasonal-reward-props",
+  "assetId": "ew3d-seasonal-reward-seasonalvegetation-001",
+  "glb": "seasonal-reward-props/ew3d-seasonal-reward-seasonalvegetation-001-v1.glb",
+  "preview": "seasonal-reward-props/ew3d-seasonal-reward-seasonalvegetation-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.0378,
+    "depth": 2.4604,
+    "height": 3.791
+  },
+  "triangles": 1420,
+  "bytes": 184024,
+  "geometrySHA256": "6958b7e040380aaa236423472c6ae09191d081bcb5b91fd293b684bcc3e5b54f",
+  "fileSHA256": "38a5b211ae57044c6071b62df0cf0dd7e7724c4a880cf6d69d8434df95576be3",
+  "anchors": {
+    "trunk": {
+      "position": [
+        0.032299999999999995,
+        0.0,
+        -0.16601999705900905
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "원래 식생과 같은 피벗·줄기 위치를 유지합니다. 꽃·잎 수·빈 가지 등 구조를 바꾸고 단순 색 변경으로 끝내지 않습니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

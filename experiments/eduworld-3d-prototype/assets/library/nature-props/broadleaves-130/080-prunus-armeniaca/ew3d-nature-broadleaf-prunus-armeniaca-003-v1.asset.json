@@ -1,0 +1,80 @@
+{
+  "number": 80,
+  "koreanName": "살구나무",
+  "scientificName": "Prunus armeniaca",
+  "slug": "prunus-armeniaca",
+  "groupNumber": 16,
+  "group": "과수 A",
+  "architecture": "orchard",
+  "leafType": "heart",
+  "signature": "둥근 잎·주황색 살구",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-prunus-armeniaca-003-v1",
+  "glb": "080-prunus-armeniaca/ew3d-nature-broadleaf-prunus-armeniaca-003-v1.glb",
+  "preview": "080-prunus-armeniaca/ew3d-nature-broadleaf-prunus-armeniaca-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.4359,
+    "depth": 4.9708,
+    "height": 3.4293
+  },
+  "triangles": 3380,
+  "bytes": 433768,
+  "geometrySHA256": "b8787d93f5871307caae60ae9413475b6b076c29b01b5711e7a023d7dddaf843",
+  "fileSHA256": "2a4bd5ec86a725f0eaf9174ea9e0c2940130789df61d063d107e0d08ea2fad8a",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.12306185458139796,
+        0.007142010062265784,
+        -0.08821553231950308
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.007546311331865174,
+        1.1361020100622659,
+        -0.02703645068379465
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.4990707931417071,
+        2.7589820100622657,
+        0.005635514786025142
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.17781119999999997,
+      "height": 1.12896,
+      "center": [
+        0.12306185458139796,
+        0.5716220100622658,
+        -0.08821553231950308
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

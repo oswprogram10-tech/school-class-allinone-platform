@@ -1,0 +1,80 @@
+{
+  "number": 90,
+  "koreanName": "중국굴피나무",
+  "scientificName": "Pterocarya stenoptera",
+  "slug": "pterocarya-stenoptera",
+  "groupNumber": 18,
+  "group": "견과·열매 나무",
+  "architecture": "nut",
+  "leafType": "compound",
+  "signature": "넓은 수관·늘어진 날개 열매차례",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-pterocarya-stenoptera-003-v1",
+  "glb": "090-pterocarya-stenoptera/ew3d-nature-broadleaf-pterocarya-stenoptera-003-v1.glb",
+  "preview": "090-pterocarya-stenoptera/ew3d-nature-broadleaf-pterocarya-stenoptera-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.208,
+    "depth": 6.8041,
+    "height": 5.8151
+  },
+  "triangles": 3868,
+  "bytes": 495332,
+  "geometrySHA256": "8c06c2b8d9219cb781729e9f82015c2c4aabc5818e0c00f5253ae71447491adb",
+  "fileSHA256": "233e112b936e6c54d37371544ad1377352878a971ab34f48afe1bc17f1b5ba29",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.03146782038237017,
+        0.016470937041624698,
+        -0.001526962222928585
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.07337315517041568,
+        1.9294309370416247,
+        0.1865888643290599
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.14920401782291218,
+        4.679310937041625,
+        0.6735895271167954
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3012912,
+      "height": 1.91296,
+      "center": [
+        -0.03146782038237017,
+        0.9729509370416247,
+        -0.001526962222928585
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

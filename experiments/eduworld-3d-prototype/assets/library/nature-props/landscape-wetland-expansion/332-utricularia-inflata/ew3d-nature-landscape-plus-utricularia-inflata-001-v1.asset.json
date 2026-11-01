@@ -1,0 +1,65 @@
+{
+  "number": 332,
+  "koreanName": "풍선통발",
+  "scientificName": "Utricularia inflata",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "float-bladderwort",
+  "height": 0.25,
+  "seed": 2694116410,
+  "variantCount": 2,
+  "slug": "utricularia-inflata",
+  "source": {
+    "title": "NC State Extension Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "방사형 부력기관·가는 가지",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-utricularia-inflata-001-v1",
+  "glb": "332-utricularia-inflata/ew3d-nature-landscape-plus-utricularia-inflata-001-v1.glb",
+  "preview": "332-utricularia-inflata/ew3d-nature-landscape-plus-utricularia-inflata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2466,
+    "depth": 0.2704,
+    "height": 0.2137
+  },
+  "triangles": 2656,
+  "bytes": 340756,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.009192165625155957,
+        0.0002668483175245804,
+        0.006728442039940469
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.009192165625155957,
+        0.3127668483175246,
+        0.006728442039940469
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "4928e3be32f2e8fda94430d9c0e91d4ea7e505a50fc2505d74a4952d2a8cf39b",
+  "fileSHA256": "34ee8de281f96f3607cc61bc458bd3edc8b85ac8d64fce3c86483295053ac2cb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

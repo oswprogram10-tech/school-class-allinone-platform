@@ -1,0 +1,62 @@
+{
+  "number": 72,
+  "koreanName": "잉글리시라벤더",
+  "scientificName": "Lavandula angustifolia",
+  "modeledTaxon": "Lavandula angustifolia",
+  "slug": "lavandula-angustifolia",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "잉글리시라벤더"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-lavandula-angustifolia-002-v1",
+  "glb": "072-lavandula-angustifolia/ew3d-nature-flower-groundcover-lavandula-angustifolia-002-v1.glb",
+  "preview": "072-lavandula-angustifolia/ew3d-nature-flower-groundcover-lavandula-angustifolia-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3477,
+    "depth": 0.3732,
+    "height": 0.759
+  },
+  "triangles": 9252,
+  "bytes": 1172568,
+  "habit": "clump",
+  "floralArchitecture": "lavender",
+  "leafType": "needle",
+  "signature": "clump / lavender / needle 잎 / 5갈래 기본 화피",
+  "petalColor": "B6ABD1",
+  "foliageColor": "A9BAA9",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.01259305023655774,
+        0.001646457602977962,
+        0.010252101480171597
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.01259305023655774,
+        0.001646457602977962,
+        0.010252101480171597
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "ae518e22f4355916b5e8cf4aab0699aef21b2ce150c96775ad4d625933ae6614",
+  "fileSHA256": "7c33a254e6d79048b0525280aafc829a3e093af978ebca9dd0dc67e62021ee95",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

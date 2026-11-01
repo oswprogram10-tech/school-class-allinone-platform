@@ -1,0 +1,72 @@
+{
+  "number": 71,
+  "localIndex": 0,
+  "groupNumber": 8,
+  "group": "교실·학습 가구",
+  "koreanName": "벽걸이 칠판",
+  "scientificName": "wall blackboard",
+  "slug": "wall-blackboard",
+  "form": "wall-blackboard",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "보강·분할형",
+  "designFeatures": [
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-wall-blackboard-002-v1",
+  "glb": "071-wall-blackboard/ew3d-interior-200-wall-blackboard-002-v1.glb",
+  "preview": "071-wall-blackboard/ew3d-interior-200-wall-blackboard-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.7568,
+    "depth": 0.1706,
+    "height": 1.0825
+  },
+  "triangles": 76,
+  "bytes": 15332,
+  "anchors": {
+    "blank-display-00": {
+      "position": [
+        0.0,
+        0.5425,
+        -0.011287500000000013
+      ],
+      "kind": "blank-display",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "wall-mount-01": {
+      "position": [
+        0.0,
+        0.5425,
+        -0.0879375
+      ],
+      "kind": "wall-mount",
+      "normal": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "feb3f64bf5010f6b4ea0312e5e5797d34c378a9310630d7a88be19ca9d67b431",
+  "fileSHA256": "d0bb3820bcfed28d9994d70f86e9bc32ce1b9f30fc2c3d7550229102040c01eb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

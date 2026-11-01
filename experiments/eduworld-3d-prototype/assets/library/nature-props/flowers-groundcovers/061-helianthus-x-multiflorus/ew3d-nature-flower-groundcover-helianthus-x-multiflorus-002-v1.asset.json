@@ -1,0 +1,62 @@
+{
+  "number": 61,
+  "koreanName": "다년생해바라기",
+  "scientificName": "Helianthus x multiflorus",
+  "modeledTaxon": "Helianthus x multiflorus",
+  "slug": "helianthus-x-multiflorus",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "다년생해바라기"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-helianthus-x-multiflorus-002-v1",
+  "glb": "061-helianthus-x-multiflorus/ew3d-nature-flower-groundcover-helianthus-x-multiflorus-002-v1.glb",
+  "preview": "061-helianthus-x-multiflorus/ew3d-nature-flower-groundcover-helianthus-x-multiflorus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9119,
+    "depth": 0.8826,
+    "height": 1.2281
+  },
+  "triangles": 1394,
+  "bytes": 182428,
+  "habit": "clump",
+  "floralArchitecture": "daisy",
+  "leafType": "heart",
+  "signature": "clump / daisy / heart 잎 / 16갈래 기본 화피",
+  "petalColor": "EBCB6D",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.03226765202237408,
+        0.004308660264447002,
+        0.010611386744118212
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.03226765202237408,
+        0.004308660264447002,
+        0.010611386744118212
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "5ff488e3ca6ccbef9a964f36b3a00ed1d7fd095cf4e0f870d11dcb5a57884248",
+  "fileSHA256": "f9d9ab92d5aa8238985c477b14f88d28ebf66db38238d16709bb7590791a2e7b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "number": 160,
+  "koreanName": "노루귀",
+  "scientificName": "Hepatica asiatica",
+  "modeledTaxon": "Hepatica asiatica",
+  "slug": "hepatica-asiatica",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "노루귀"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-hepatica-asiatica-002-v1",
+  "glb": "160-hepatica-asiatica/ew3d-nature-flower-groundcover-hepatica-asiatica-002-v1.glb",
+  "preview": "160-hepatica-asiatica/ew3d-nature-flower-groundcover-hepatica-asiatica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1581,
+    "depth": 0.1676,
+    "height": 0.135
+  },
+  "triangles": 1130,
+  "bytes": 149076,
+  "habit": "clump",
+  "floralArchitecture": "flat",
+  "leafType": "trilobed",
+  "signature": "clump / flat / trilobed 잎 / 7갈래 기본 화피",
+  "petalColor": "CAB9DF",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.010521569247351086,
+        0.0006758202102384438,
+        -0.002205335355260532
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.010521569247351086,
+        0.0006758202102384438,
+        -0.002205335355260532
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "97b7e58ca7a19c1b29765027cc8d8fa928ae01db93608abafd476d24666efeb3",
+  "fileSHA256": "92dbdea88b6d9a1c3e1cd4389abf4365fb4a0ce7bc7ce013c204f7504e46e03a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

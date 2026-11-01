@@ -1,0 +1,169 @@
+{
+  "number": 13,
+  "groupNumber": 3,
+  "group": "학교 운영·지원",
+  "name": "학교 관리자",
+  "slug": "school-administrator",
+  "kind": "character",
+  "identifyingFeatures": "이름표·행사 자료철·안내 자세",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "학교 관리자",
+  "scientificName": "school administrator",
+  "form": "school-administrator",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-school-administrator-002-v1",
+  "glb": "013-school-administrator/ew3d-c132-school-administrator-002-v1.glb",
+  "preview": "013-school-administrator/ew3d-c132-school-administrator-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7565,
+    "depth": 0.5842,
+    "height": 1.766
+  },
+  "nominalBodyHeightGameUnits": 1.766,
+  "triangles": 3020,
+  "bytes": 391016,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2354278713078905,
+        1.1109580013180758,
+        0.20112345908737994
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.1983747768258343,
+        1.1850218680726141,
+        0.22228456387439088
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.0978383679827452,
+        1.6237973758312862,
+        -0.012582538156643813
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        -0.013278593253849384,
+        1.6237973758312862,
+        -0.012582538156643813
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.055558480618297296,
+        1.6082439638128334,
+        -0.148034769898301
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.055558480618297296,
+        0.0,
+        -0.11100283652103181
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1962798274519202,
+        0.0,
+        -0.16919587468531197
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.08516286621532562,
+        0.0,
+        -0.05280979835675166
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.055558480618297296,
+        1.0792163441375593,
+        0.4656372689250169
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.055558480618297296,
+        0.05,
+        0.2921162096715271
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "suit 역할 의상",
+    "work 정적 자세",
+    "badge 착용 소품",
+    "map 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "suit",
+    "headgear": "none",
+    "primary": "map",
+    "secondary": "badge",
+    "pose": "work"
+  },
+  "visualSignature": "둥근 곱슬 머리 · suit 역할 의상 · work 정적 자세 · badge 착용 소품 · map 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "af6316fc962721250586cd8c116bea9710d7fc39669a7f3124cb0b1c8b180978",
+  "fileSHA256": "84e4f35d630d3812185f0e86f5a91980826c11f745f1be3d08257cc978579f4e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "013-school-administrator/ew3d-c132-school-administrator-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

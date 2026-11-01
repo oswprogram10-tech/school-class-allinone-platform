@@ -1,0 +1,52 @@
+{
+  "number": 650,
+  "assetId": "ew3d-bld-cct-l06-01-b-v1",
+  "candidateId": "L06-01",
+  "groupId": "L06",
+  "domain": "문화·여가",
+  "family": "공연·음악·무대",
+  "name": "문예회관",
+  "koreanName": "문예회관",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "theatre",
+  "interiorType": "culture",
+  "assetUnit": "독립 건물",
+  "visualFocus": "객석 덩어리·무대탑·하역문·로비",
+  "sourceRefs": [
+    "bca",
+    "industry"
+  ],
+  "glb": "L06/ew3d-bld-cct-l06-01-b-v1.glb",
+  "preview": "L06/ew3d-bld-cct-l06-01-b-v1-preview.png",
+  "rearPreview": "L06/ew3d-bld-cct-l06-01-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 9.6466,
+    "depth": 8.9421,
+    "height": 6.93
+  },
+  "dimensions": {
+    "width": 9.6466,
+    "depth": 8.9421,
+    "height": 6.93
+  },
+  "entrance": {
+    "x": -1.51076,
+    "y": 0.18,
+    "z": 4.02105,
+    "side": "+Z"
+  },
+  "triangles": 1048,
+  "bytes": 138368,
+  "geometrySHA256": "f2d1724e1eef9ac9aecff3dfd482586a91afef75cd4930b465036b28ab9d4774",
+  "fileSHA256": "61357a7c46eace758ea1c0b0bdd328f6450bf4b4b01fec1b3772459eb294abc4",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

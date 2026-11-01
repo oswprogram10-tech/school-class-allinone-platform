@@ -1,0 +1,78 @@
+{
+  "number": 316,
+  "koreanName": "모로우사초",
+  "scientificName": "Carex morrowii",
+  "modeledTaxon": "Carex morrowii",
+  "slug": "carex-morrowii",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "모로우사초"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-carex-morrowii-001-v1",
+  "glb": "316-carex-morrowii/ew3d-nature-flower-groundcover-carex-morrowii-001-v1.glb",
+  "preview": "316-carex-morrowii/ew3d-nature-flower-groundcover-carex-morrowii-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5742,
+    "depth": 0.7151,
+    "height": 0.3048
+  },
+  "triangles": 1644,
+  "bytes": 214536,
+  "habit": "grass",
+  "floralArchitecture": "grass",
+  "leafType": "blade",
+  "signature": "grass / grass / blade 잎",
+  "petalColor": "D1C6A5",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.03255640310869004,
+        0.00015052472015085662,
+        0.04279306539983069
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.09688425675833759,
+        0.00015052472015085662,
+        0.04279306539983069
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.08363077523760425,
+        0.00015052472015085662,
+        0.14923072846582083
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.051207427004859626,
+        0.00015052472015085662,
+        -0.16974149558849358
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "df6af8a71f357d24c93f3069326ffaacea80928c4e6690408f94a687f16f61ab",
+  "fileSHA256": "b9666bf0937cf9f741c8bcb06fe3077b722607e3b6e6bbabe3c6f0f067c3f071",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

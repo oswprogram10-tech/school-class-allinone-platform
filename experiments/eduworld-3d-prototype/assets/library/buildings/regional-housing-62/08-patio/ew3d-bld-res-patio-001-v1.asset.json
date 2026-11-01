@@ -1,0 +1,168 @@
+{
+  "number": 27,
+  "family": "patio",
+  "group": "이베리아 파티오 주택",
+  "region": "스페인",
+  "variant": 1,
+  "slug": "white",
+  "name": "흰벽 파티오집",
+  "features": "붉은 기와·낮은 흰벽·마당",
+  "assetId": "glb:regional-patio-001",
+  "glb": "08-patio/ew3d-bld-res-patio-001-v1.glb",
+  "preview": "08-patio/ew3d-bld-res-patio-001-v1-preview.png",
+  "rearPreview": "08-patio/ew3d-bld-res-patio-001-v1-rear.png",
+  "dimensions": {
+    "width": 6.2,
+    "depth": 5.49,
+    "height": 2.8683
+  },
+  "bounds": {
+    "min": [
+      -3.1,
+      0.0,
+      -2.745
+    ],
+    "max": [
+      3.1,
+      2.8683,
+      2.745
+    ]
+  },
+  "triangles": 3576,
+  "bytes": 456260,
+  "geometrySHA256": "05b0569c7fa5a0e2b872884c97c7ad47ca8094aa05c3aca7ef546d6f59ec2940",
+  "fileSHA256": "bf3ce532e91c07942ce960ba5ddd7e2283d4215159fb899e35ea0a30fe56dde9",
+  "entrance": {
+    "x": 0.0,
+    "y": 0.15,
+    "z": 2.64
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": true,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.15,
+        -1.8
+      ],
+      "size": [
+        5.8,
+        2,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -2.2,
+        1.15,
+        0.7
+      ],
+      "size": [
+        1.4,
+        2,
+        3.6
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        2.2,
+        1.15,
+        0.7
+      ],
+      "size": [
+        1.4,
+        2,
+        3.6
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -1.72,
+        1.15,
+        1.8
+      ],
+      "size": [
+        2.36,
+        2,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        1.72,
+        1.15,
+        1.8
+      ],
+      "size": [
+        2.36,
+        2,
+        1.4
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-patio-001",
+    "name": "흰벽 파티오집",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 6.2,
+      "depth": 5.49,
+      "height": 2.8683
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 6.2,
+      "depth": 5.49,
+      "height": 2.8683
+    },
+    "entrance": {
+      "x": 0.0,
+      "z": 2.64
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/08-patio/ew3d-bld-res-patio-001-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/08-patio/ew3d-bld-res-patio-001-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

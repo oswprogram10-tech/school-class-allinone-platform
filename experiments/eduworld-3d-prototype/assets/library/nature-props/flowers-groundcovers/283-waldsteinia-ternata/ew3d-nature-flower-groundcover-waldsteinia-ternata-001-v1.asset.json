@@ -1,0 +1,78 @@
+{
+  "number": 283,
+  "koreanName": "발트슈타이니아 테르나타",
+  "scientificName": "Waldsteinia ternata",
+  "modeledTaxon": "Waldsteinia ternata",
+  "slug": "waldsteinia-ternata",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "숲개별꽃류"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-waldsteinia-ternata-001-v1",
+  "glb": "283-waldsteinia-ternata/ew3d-nature-flower-groundcover-waldsteinia-ternata-001-v1.glb",
+  "preview": "283-waldsteinia-ternata/ew3d-nature-flower-groundcover-waldsteinia-ternata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.322,
+    "depth": 0.3495,
+    "height": 0.1208
+  },
+  "triangles": 5496,
+  "bytes": 699980,
+  "habit": "mat",
+  "floralArchitecture": "flat",
+  "leafType": "trifoliate",
+  "signature": "mat / flat / trifoliate 잎 / 5갈래 기본 화피",
+  "petalColor": "E6D181",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.014378921582468826,
+        0.0027408009669601394,
+        0.030775698968630222
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04761063750992697,
+        0.0027408009669601394,
+        0.030775698968630222
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.04564327854013892,
+        0.0027408009669601394,
+        0.08576130757071154
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.024014025082881314,
+        0.0027408009669601394,
+        -0.07901947924449702
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "a880abf37b8e9ac95a5f3f0c84ea72f02e9602dfb03b9fe4429e927f5bcdbb4c",
+  "fileSHA256": "343a10093c04b2d3f0950f5fe960aabfcba666020e010284964f1dd4b9a1e35f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

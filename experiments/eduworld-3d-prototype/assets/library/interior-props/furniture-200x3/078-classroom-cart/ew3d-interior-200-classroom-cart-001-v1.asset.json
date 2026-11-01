@@ -1,0 +1,80 @@
+{
+  "number": 78,
+  "localIndex": 7,
+  "groupNumber": 8,
+  "group": "교실·학습 가구",
+  "koreanName": "교실 수납 카트",
+  "scientificName": "classroom cart",
+  "slug": "classroom-cart",
+  "form": "classroom-cart",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "2열·2단 수납 · 캐스터 네 바퀴 · 기본 균형형",
+  "designFeatures": [
+    "2열·2단 수납",
+    "캐스터 네 바퀴",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-classroom-cart-001-v1",
+  "glb": "078-classroom-cart/ew3d-interior-200-classroom-cart-001-v1.glb",
+  "preview": "078-classroom-cart/ew3d-interior-200-classroom-cart-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.05,
+    "depth": 0.55,
+    "height": 0.9478
+  },
+  "triangles": 388,
+  "bytes": 55948,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.2625,
+        0.1767975432332819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.26250000000000007,
+        0.1767975432332819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        -0.2625,
+        0.564297543233282,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.26250000000000007,
+        0.564297543233282,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "6646a44e322e1e55065d4ca43770ea04c1723000d8a11e70bf3fd6e4e5c89707",
+  "fileSHA256": "87c7478effd922ea697aaf849eb3615fe7a8845fde1919e4237b12d737928ae6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

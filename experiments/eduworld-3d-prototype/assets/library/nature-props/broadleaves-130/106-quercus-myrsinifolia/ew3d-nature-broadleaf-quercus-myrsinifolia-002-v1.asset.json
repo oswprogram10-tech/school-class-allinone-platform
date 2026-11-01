@@ -1,0 +1,79 @@
+{
+  "number": 106,
+  "koreanName": "가시나무",
+  "scientificName": "Quercus myrsinifolia",
+  "slug": "quercus-myrsinifolia",
+  "groupNumber": 22,
+  "group": "상록 참나무·밤나무 계열",
+  "architecture": "evergreen",
+  "leafType": "lance",
+  "signature": "좁고 두꺼운 상록 잎·치밀한 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-quercus-myrsinifolia-002-v1",
+  "glb": "106-quercus-myrsinifolia/ew3d-nature-broadleaf-quercus-myrsinifolia-002-v1.glb",
+  "preview": "106-quercus-myrsinifolia/ew3d-nature-broadleaf-quercus-myrsinifolia-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.4284,
+    "depth": 7.5123,
+    "height": 6.4202
+  },
+  "triangles": 4788,
+  "bytes": 611056,
+  "geometrySHA256": "4931dc0bee0d88bf5906da2a9fdf300275cb371cdf58e2d4e6d7d883163bcac7",
+  "fileSHA256": "59bf237197a60e0fcd2143ce850d9e6a425b046b5b3095811d702b1c2e84e33b",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.015753833073567813,
+        0.01044703958318799,
+        -0.06933225883368
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.06985194763386171,
+        2.1250070395831884,
+        -0.011333620850819306
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.06524847826900232,
+        5.16468703958319,
+        -0.04269863759547138
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.33304320000000004,
+      "height": 2.1145600000000004,
+      "center": [
+        -0.015753833073567813,
+        1.0677270395831882,
+        -0.06933225883368
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

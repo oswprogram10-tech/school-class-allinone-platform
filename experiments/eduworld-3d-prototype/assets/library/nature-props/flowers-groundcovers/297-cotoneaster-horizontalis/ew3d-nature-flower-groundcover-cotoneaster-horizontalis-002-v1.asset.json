@@ -1,0 +1,86 @@
+{
+  "number": 297,
+  "koreanName": "수평코토네아스터",
+  "scientificName": "Cotoneaster horizontalis",
+  "modeledTaxon": "Cotoneaster horizontalis",
+  "slug": "cotoneaster-horizontalis",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "수평코토네아스터"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-cotoneaster-horizontalis-002-v1",
+  "glb": "297-cotoneaster-horizontalis/ew3d-nature-flower-groundcover-cotoneaster-horizontalis-002-v1.glb",
+  "preview": "297-cotoneaster-horizontalis/ew3d-nature-flower-groundcover-cotoneaster-horizontalis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2149,
+    "depth": 1.4773,
+    "height": 0.351
+  },
+  "triangles": 15136,
+  "bytes": 1915108,
+  "habit": "woody-mat",
+  "floralArchitecture": "berry",
+  "leafType": "tiny",
+  "signature": "woody-mat / berry / tiny 잎 / 5갈래 기본 화피",
+  "petalColor": "EDDACD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0304972465325532,
+        0.00563451844203589,
+        -0.060534669773166516
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.10579367874080525,
+        0.00563451844203589,
+        -0.037242753824880584
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.14404016553212518,
+        0.00563451844203589,
+        0.02198252904482624
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.12928326730775647,
+        0.00563451844203589,
+        -0.30255543059664247
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.13981528550960073,
+        0.00563451844203589,
+        0.23517231895648005
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "53a046119b403a73c44f03b6e8a841c6a955f0dbbcffbb34f3b77663e011cfbc",
+  "fileSHA256": "d9e7700e5e47fda438b2b6cb4eb36212dad490c19b5045491e200ec349501d37",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

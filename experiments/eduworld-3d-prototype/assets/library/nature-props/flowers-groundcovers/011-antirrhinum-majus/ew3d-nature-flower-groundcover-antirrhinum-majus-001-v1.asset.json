@@ -1,0 +1,62 @@
+{
+  "number": 11,
+  "koreanName": "금어초",
+  "scientificName": "Antirrhinum majus",
+  "modeledTaxon": "Antirrhinum majus",
+  "slug": "antirrhinum-majus",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "금어초"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-antirrhinum-majus-001-v1",
+  "glb": "011-antirrhinum-majus/ew3d-nature-flower-groundcover-antirrhinum-majus-001-v1.glb",
+  "preview": "011-antirrhinum-majus/ew3d-nature-flower-groundcover-antirrhinum-majus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3991,
+    "depth": 0.4333,
+    "height": 0.9009
+  },
+  "triangles": 5378,
+  "bytes": 684408,
+  "habit": "clump",
+  "floralArchitecture": "snap-spike",
+  "leafType": "oval",
+  "signature": "clump / snap-spike / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "E8B1BE",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.00452693530097481,
+        0.0014682352586188217,
+        0.027815428010670704
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.00452693530097481,
+        0.0014682352586188217,
+        0.027815428010670704
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "21192a37b78dfd43aed30ffc32c00df3fe2e37f1b11601e2e1e6c9be21f124cf",
+  "fileSHA256": "2e6292f1e7709dd3492f56e9dbba680da9e496727c36e9e7774813037394fd10",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

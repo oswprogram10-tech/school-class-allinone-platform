@@ -1,0 +1,128 @@
+{
+  "number": 22,
+  "groupNumber": 4,
+  "group": "버스",
+  "name": "마을 미니버스",
+  "slug": "community-minibus",
+  "identifyingStructure": "짧은 차체·작은 회전 반경 표현",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "마을 미니버스",
+  "scientificName": "community minibus",
+  "form": "community-minibus",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "2축 바퀴 · 짧은 마을 버스 · 창문·지붕 모듈 1",
+  "designFeatures": [
+    "2축 바퀴",
+    "짧은 마을 버스",
+    "창문·지붕 모듈 1"
+  ],
+  "assetId": "ew3d-v96-community-minibus-001-v1",
+  "glb": "022-community-minibus/ew3d-v96-community-minibus-001-v1.glb",
+  "preview": "022-community-minibus/ew3d-v96-community-minibus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.42,
+    "depth": 3.135,
+    "height": 2.003
+  },
+  "triangles": 1276,
+  "bytes": 169492,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.61,
+        0.27297981541091065,
+        1.02
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.61,
+        0.27297981541091065,
+        1.02
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.61,
+        0.27297981541091065,
+        -1.02
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.61,
+        0.27297981541091065,
+        -1.02
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "passenger-door": {
+      "position": [
+        -0.671,
+        0.09297981541091063,
+        -0.8400000000000001
+      ],
+      "kind": "entry-reference"
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.5675
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "3d03e65e5ec8d10aaa785f1a8641e11e9925ab710832d6e7397c406b85a3bdf6",
+  "fileSHA256": "98c08f192bcb7905b90cf5db90e9ac2f3140c1bc058af98138cd6a0c482158e0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

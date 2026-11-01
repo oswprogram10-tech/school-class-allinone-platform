@@ -1,0 +1,108 @@
+{
+  "number": 159,
+  "groupNumber": 20,
+  "group": "지상·습지의 소형 관찰 생물",
+  "koreanName": "지렁이",
+  "slug": "earthworm",
+  "silhouetteCue": "다리 없는 긴 마디 몸·굵기 변화",
+  "habitat": "흙·낙엽·풀밭·습지",
+  "placement": "ground",
+  "scaleClass": "미소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/159-earthworm/ew3d-a160-earthworm-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "earthworm",
+  "form": "earthworm",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-earthworm-001-v1",
+  "glb": "159-earthworm/ew3d-a160-earthworm-001-v1.glb",
+  "preview": "159-earthworm/ew3d-a160-earthworm-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0314,
+    "depth": 0.1579,
+    "height": 0.0144
+  },
+  "triangles": 3480,
+  "bytes": 446424,
+  "frontAxis": "+Z",
+  "anchors": {
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "ground-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "ground-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.0072000000000000015,
+        0.07893
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "다리 없는 고리 분절·도톰한 환대",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 159,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 0,
+    "bodyPlan": "earthworm",
+    "legCount": 0
+  },
+  "recommendedDisplayScale": 1.9004180919802356,
+  "appliedScale": 1.0,
+  "geometrySHA256": "c5c989fd8afe048fe0f6a011def5417c60cfed73594f4ca990fe093e2c64d76f",
+  "fileSHA256": "c6325b0628a9ffa101f9c6a3d78e3a4c994810ab1059582ac79dc8a92c50e9c4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "159-earthworm/ew3d-a160-earthworm-001-v1-side.png",
+  "visualSignature": "다리 없는 고리 분절·도톰한 환대 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 159,
+    "face": "앞쪽 끝의 완만한 윤곽과 분절로 친근함 표현",
+    "identity": "다리 없는 고리 분절과 환대 유지",
+    "caution": "큰 눈·귀·사람 입을 임의로 추가하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

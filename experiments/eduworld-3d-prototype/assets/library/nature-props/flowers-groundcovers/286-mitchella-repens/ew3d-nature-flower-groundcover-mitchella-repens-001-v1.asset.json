@@ -1,0 +1,78 @@
+{
+  "number": 286,
+  "koreanName": "미첼라",
+  "scientificName": "Mitchella repens",
+  "modeledTaxon": "Mitchella repens",
+  "slug": "mitchella-repens",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "미첼라"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-mitchella-repens-001-v1",
+  "glb": "286-mitchella-repens/ew3d-nature-flower-groundcover-mitchella-repens-001-v1.glb",
+  "preview": "286-mitchella-repens/ew3d-nature-flower-groundcover-mitchella-repens-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2416,
+    "depth": 0.2978,
+    "height": 0.0836
+  },
+  "triangles": 5226,
+  "bytes": 665856,
+  "habit": "mat",
+  "floralArchitecture": "berry",
+  "leafType": "oval",
+  "signature": "mat / berry / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "F2EADD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.007070463679756056,
+        0.0019128471815563096,
+        0.019641289724573935
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.039500244231999486,
+        0.0019128471815563096,
+        0.019641289724573935
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.05150330309437194,
+        0.0019128471815563096,
+        0.07330000612638565
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.016473056455844147,
+        0.0019128471815563096,
+        -0.08750435219529319
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "bdc826d152525215615aee18cd9a27f3052a5df20f87ace5c9fe6dd97eac6cc6",
+  "fileSHA256": "a0475ed5369eae64cbe9f00934000dd6cfc7d8d01af93a45a3d7027d2cc1b9e0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

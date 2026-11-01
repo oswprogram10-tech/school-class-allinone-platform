@@ -1,0 +1,67 @@
+{
+  "method": "catalogue names/metadata; relevant generic forms listed; not an all-view visual audit of every library mesh",
+  "candidates": [
+    {
+      "candidateId": "SKY-01",
+      "name": "부르즈 할리파",
+      "nameMatches": [],
+      "decision": "new independently authored silhouette"
+    },
+    {
+      "candidateId": "SKY-04",
+      "name": "롯데월드타워",
+      "nameMatches": [],
+      "decision": "new independently authored silhouette"
+    },
+    {
+      "candidateId": "SKY-13",
+      "name": "상하이 세계금융센터",
+      "nameMatches": [],
+      "decision": "new independently authored silhouette"
+    },
+    {
+      "candidateId": "SKY-15",
+      "name": "터닝 토르소",
+      "nameMatches": [],
+      "decision": "new independently authored silhouette"
+    },
+    {
+      "candidateId": "TWR-01",
+      "name": "에펠탑",
+      "nameMatches": [],
+      "decision": "new independently authored silhouette"
+    },
+    {
+      "candidateId": "CUL-03",
+      "name": "루브르 피라미드",
+      "nameMatches": [],
+      "decision": "new independently authored silhouette"
+    },
+    {
+      "candidateId": "HER-09",
+      "name": "경복궁 경회루",
+      "nameMatches": [],
+      "decision": "new independently authored silhouette"
+    },
+    {
+      "candidateId": "HER-10",
+      "name": "숭례문",
+      "nameMatches": [],
+      "decision": "new independently authored silhouette"
+    }
+  ],
+  "nearbyGenericAssets": [
+    {
+      "name": "고층 오피스타워 · A · 기본형",
+      "path": "assets/library/buildings/commercial-culture-transport-650x2/C20/ew3d-bld-cct-c20-03-a-v1.glb"
+    },
+    {
+      "name": "고층 오피스타워 · B · 확장·구조변형",
+      "path": "assets/library/buildings/commercial-culture-transport-650x2/C20/ew3d-bld-cct-c20-03-b-v1.glb"
+    },
+    {
+      "name": "전통 한옥 서당",
+      "path": "assets/library/ew3d-bld-cul-hanok-001-v1.glb"
+    }
+  ]
+}

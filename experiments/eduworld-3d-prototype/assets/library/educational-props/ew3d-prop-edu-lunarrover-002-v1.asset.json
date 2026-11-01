@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 52,
+  "slug": "lunarrover",
+  "variant": 2,
+  "koreanName": "달 탐사 로버 모형",
+  "variationName": "4륜 시료 채취 로버",
+  "assetId": "ew3d-prop-edu-lunarrover-002",
+  "glb": "ew3d-prop-edu-lunarrover-002-v1.glb",
+  "preview": "ew3d-prop-edu-lunarrover-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7334,
+    "depth": 0.879,
+    "height": 0.8
+  },
+  "triangles": 772,
+  "bytes": 103524,
+  "meshSHA256": "e5882aa63d9ba7b946a8e3bba6721c6c23876252ec24e10d570f5d36455e5cf3",
+  "features": [
+    "four-wheel sample rover and drill arm"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "number": 949,
+  "assetId": "ew3d-bld-cct-l20-03-a-v1",
+  "candidateId": "L20-03",
+  "groupId": "L20",
+  "domain": "문화·여가",
+  "family": "행사·관광·기억 공간",
+  "name": "국제회의장",
+  "koreanName": "국제회의장",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "convention",
+  "interiorType": "culture",
+  "assetUnit": "독립 건물/복합시설 후보",
+  "visualFocus": "집회 홀·전시·안내·서비스 동선",
+  "sourceRefs": [
+    "commercial",
+    "culture"
+  ],
+  "glb": "L20/ew3d-bld-cct-l20-03-a-v1.glb",
+  "preview": "L20/ew3d-bld-cct-l20-03-a-v1-preview.png",
+  "rearPreview": "L20/ew3d-bld-cct-l20-03-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 8.23,
+    "depth": 8.43,
+    "height": 4.7
+  },
+  "dimensions": {
+    "width": 8.23,
+    "depth": 8.43,
+    "height": 4.7
+  },
+  "entrance": {
+    "x": -0.06,
+    "y": 0.18,
+    "z": 3.765,
+    "side": "+Z"
+  },
+  "triangles": 993,
+  "bytes": 131404,
+  "geometrySHA256": "c6fce81d8427f7c89d79ac3beff562d7fa1a73961e0badfdb4836b1be58bf1a5",
+  "fileSHA256": "02ea570173a655d8ac453429572c94e4a96f1cd0a10d7aa069aa88ca5231a4b4",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

@@ -1,0 +1,73 @@
+{
+  "number": 63,
+  "localIndex": 2,
+  "groupNumber": 7,
+  "group": "옷장·사물함",
+  "koreanName": "여닫이 옷장",
+  "scientificName": "hinged wardrobe",
+  "slug": "hinged-wardrobe",
+  "form": "hinged-wardrobe",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "2열·1단 수납 · 보강·분할형",
+  "designFeatures": [
+    "2열·1단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-hinged-wardrobe-002-v1",
+  "glb": "063-hinged-wardrobe/ew3d-interior-200-hinged-wardrobe-002-v1.glb",
+  "preview": "063-hinged-wardrobe/ew3d-interior-200-hinged-wardrobe-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1232,
+    "depth": 0.6174,
+    "height": 1.8
+  },
+  "triangles": 456,
+  "bytes": 64088,
+  "anchors": {
+    "static-hinge-reference-00": {
+      "position": [
+        -0.5496,
+        0.9,
+        0.24989999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-01": {
+      "position": [
+        0.01200000000000001,
+        0.9,
+        0.24989999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "89bffef45102240d76d4d9c53eb94415a70d8295b40b892ee1429fc1ba6f0847",
+  "fileSHA256": "dc3c98d7b9f67013b2ea17d530564a599da037ccb37a55903b4b0356b951f943",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "number": 886,
+  "assetId": "ew3d-bld-cct-l17-05-b-v1",
+  "candidateId": "L17-05",
+  "groupId": "L17",
+  "domain": "문화·여가",
+  "family": "자연·공원 방문객 시설",
+  "name": "자연휴양림 안내동",
+  "koreanName": "자연휴양림 안내동",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "visitor",
+  "interiorType": "learning",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "지형 순응·관찰창·그늘·탐방 입구",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L17/ew3d-bld-cct-l17-05-b-v1.glb",
+  "preview": "L17/ew3d-bld-cct-l17-05-b-v1-preview.png",
+  "rearPreview": "L17/ew3d-bld-cct-l17-05-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.6016,
+    "depth": 6.402,
+    "height": 4.43
+  },
+  "dimensions": {
+    "width": 7.6016,
+    "depth": 6.402,
+    "height": 4.43
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.976,
+    "side": "+Z"
+  },
+  "triangles": 1718,
+  "bytes": 222816,
+  "geometrySHA256": "9076d8d4fb2c5517f869e809023f0c759d77425748d03fce0402d5ce184336e1",
+  "fileSHA256": "68ca345ed9701aa5862e76c421f36662406e67f28a4aff07ae26576d416da5c0",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

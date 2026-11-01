@@ -1,0 +1,134 @@
+{
+  "number": 53,
+  "groupNumber": 9,
+  "group": "공공·생활 서비스 차량",
+  "name": "도로 보수 차량",
+  "slug": "road-maintenance-truck",
+  "identifyingStructure": "장비 적재함·뒤 화살표판",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "도로 보수 차량",
+  "scientificName": "road maintenance truck",
+  "form": "road-maintenance-truck",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "2축 바퀴 · 분리 운전석 · 장비 적재함·화살표판 · 서비스 장비 구성 2",
+  "designFeatures": [
+    "2축 바퀴",
+    "분리 운전석",
+    "장비 적재함·화살표판",
+    "서비스 장비 구성 2"
+  ],
+  "assetId": "ew3d-v96-road-maintenance-truck-002-v1",
+  "glb": "053-road-maintenance-truck/ew3d-v96-road-maintenance-truck-002-v1.glb",
+  "preview": "053-road-maintenance-truck/ew3d-v96-road-maintenance-truck-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4147,
+    "depth": 3.705,
+    "height": 1.8732
+  },
+  "triangles": 1660,
+  "bytes": 218088,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.585,
+        0.2632305362890924,
+        1.1424
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.585,
+        0.2632305362890924,
+        1.1424
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.585,
+        0.2632305362890924,
+        -1.1424
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.585,
+        0.2632305362890924,
+        -1.1424
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-4": {
+      "position": [
+        -0.0,
+        0.8787305362890923,
+        -1.2494999999999998
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.8524999999999998
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "60db2b9d5af0eec912a4cbb2ca69fa0f7be1689448b6669768059346b8dc5ccf",
+  "fileSHA256": "0a8f9205b19d66848d6bdfe6be789155c2a3b64885c4e8ac115713e5dc77ee69",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

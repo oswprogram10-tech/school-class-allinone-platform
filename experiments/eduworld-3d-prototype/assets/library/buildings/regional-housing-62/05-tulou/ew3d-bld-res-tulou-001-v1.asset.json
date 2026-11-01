@@ -1,0 +1,102 @@
+{
+  "number": 17,
+  "family": "tulou",
+  "group": "푸젠 토루",
+  "region": "중국 푸젠",
+  "variant": 1,
+  "slug": "round",
+  "name": "원형 토루",
+  "features": "두꺼운 원형 벽·개방 중정·내부 회랑",
+  "assetId": "glb:regional-tulou-001",
+  "glb": "05-tulou/ew3d-bld-res-tulou-001-v1.glb",
+  "preview": "05-tulou/ew3d-bld-res-tulou-001-v1-preview.png",
+  "rearPreview": "05-tulou/ew3d-bld-res-tulou-001-v1-rear.png",
+  "dimensions": {
+    "width": 7.4,
+    "depth": 7.4,
+    "height": 5.1
+  },
+  "bounds": {
+    "min": [
+      -3.7,
+      0.0,
+      -3.7
+    ],
+    "max": [
+      3.7,
+      5.1,
+      3.7
+    ]
+  },
+  "triangles": 4336,
+  "bytes": 551344,
+  "geometrySHA256": "0109aaeb0ecfb5a558802550639864c2e54cef42e015ec8d40943540e1d6335e",
+  "fileSHA256": "0cefe4c65ae11c74f170f7287e1e34809ed5f825dd937c675075c0acb3654467",
+  "entrance": {
+    "x": 0.0,
+    "y": 0.12,
+    "z": 3.7
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": true,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [],
+  "registrySpec": {
+    "id": "glb:regional-tulou-001",
+    "name": "원형 토루",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 7.4,
+      "depth": 7.4,
+      "height": 5.1
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 7.4,
+      "depth": 7.4,
+      "height": 5.1
+    },
+    "entrance": {
+      "x": 0.0,
+      "z": 3.7
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/05-tulou/ew3d-bld-res-tulou-001-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/05-tulou/ew3d-bld-res-tulou-001-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

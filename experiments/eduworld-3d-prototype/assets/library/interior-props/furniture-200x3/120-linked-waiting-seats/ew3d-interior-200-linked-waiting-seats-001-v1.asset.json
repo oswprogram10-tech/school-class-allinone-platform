@@ -1,0 +1,87 @@
+{
+  "number": 120,
+  "localIndex": 9,
+  "groupNumber": 12,
+  "group": "사무·공공시설 가구",
+  "koreanName": "대기용 연결 의자",
+  "scientificName": "linked waiting seats",
+  "slug": "linked-waiting-seats",
+  "form": "linked-waiting-seats",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · four 좌석 프레임 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "four 좌석 프레임",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-linked-waiting-seats-001-v1",
+  "glb": "120-linked-waiting-seats/ew3d-interior-200-linked-waiting-seats-001-v1.glb",
+  "preview": "120-linked-waiting-seats/ew3d-interior-200-linked-waiting-seats-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.39,
+    "depth": 0.45,
+    "height": 0.7515
+  },
+  "triangles": 360,
+  "bytes": 51952,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        -0.48,
+        0.425,
+        0.0
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-01": {
+      "position": [
+        0.0,
+        0.425,
+        0.0
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-02": {
+      "position": [
+        0.48,
+        0.425,
+        0.0
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "dacba31edd54266adb2641126baf61b0741d076ea9e46c11cf3186e7dd57a0d6",
+  "fileSHA256": "10e4d644290062250098413cbc7c5f1f37071e36acc388cfc10d68f559eac95f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

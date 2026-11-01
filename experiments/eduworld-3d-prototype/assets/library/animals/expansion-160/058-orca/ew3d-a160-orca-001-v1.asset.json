@@ -1,0 +1,146 @@
+{
+  "number": 58,
+  "groupNumber": 8,
+  "group": "해양 포유동물",
+  "koreanName": "범고래",
+  "slug": "orca",
+  "silhouetteCue": "높은 등지느러미·뚜렷한 흑백 큰 색면",
+  "habitat": "바다·해안",
+  "placement": "underwater",
+  "scaleClass": "대형–초대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/058-orca/ew3d-a160-orca-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "orca",
+  "form": "orca",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-orca-001-v1",
+  "glb": "058-orca/ew3d-a160-orca-001-v1.glb",
+  "preview": "058-orca/ew3d-a160-orca-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.494,
+    "depth": 5.542,
+    "height": 2.3531
+  },
+  "triangles": 1736,
+  "bytes": 229320,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.4835299035947275,
+        0.9310492390293106,
+        2.067627798280465
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.9488147219339523,
+        0.09987523388778446,
+        0.2996257016633534
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.4764395701460661,
+        0.9310492390293106,
+        2.0900805208678923
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.9488147219339523,
+        0.09987523388778446,
+        0.2996257016633534
+      ]
+    },
+    "swim-centre": {
+      "position": [
+        -1.1102230246251565e-16,
+        0.818727718930615,
+        0.3435114503816792
+      ],
+      "kind": "swim-centre"
+    },
+    "blowhole": {
+      "position": [
+        -1.1102230246251565e-16,
+        1.3225445128237447,
+        1.6030534351145036
+      ],
+      "kind": "anatomical-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        1.1765394319843914,
+        2.770992366412213
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "수평 꼬리지느러미·한 쌍 가슴지느러미·종별 머리와 등지느러미",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 58,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.19,
+    "eyeStyle": "small rounded eye; species position retained",
+    "pectoralFinCount": 2,
+    "tailFlukePlane": "horizontal-XZ",
+    "dorsalFinCount": 1,
+    "blowholeCountRepresented": 1
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "513825db5f9d04bb8e541686141ed4911b7faab5498562b126af22755a390c3f",
+  "fileSHA256": "c19602754dc39d8509b16a5132b829fde8790d241a34e90529ca5d9ec4637061",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "058-orca/ew3d-a160-orca-001-v1-side.png",
+  "visualSignature": "수평 꼬리지느러미·한 쌍 가슴지느러미·종별 머리와 등지느러미 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 58,
+    "face": "작은 옆눈을 기존 흰 눈 뒤 무늬와 분리",
+    "identity": "둥근 주둥이·흰 배·눈 뒤 무늬 유지",
+    "caution": "흰 무늬 자체를 눈으로 표현하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

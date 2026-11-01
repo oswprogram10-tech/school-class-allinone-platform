@@ -1,0 +1,116 @@
+{
+  "number": 50,
+  "family": "bale",
+  "group": "이푸가오 바레",
+  "region": "필리핀 이푸가오",
+  "variant": 1,
+  "slug": "basic",
+  "name": "기본 바레",
+  "features": "네 기둥·급한 초가지붕·사다리",
+  "assetId": "glb:regional-bale-001",
+  "glb": "14-bale/ew3d-bld-res-bale-001-v1.glb",
+  "preview": "14-bale/ew3d-bld-res-bale-001-v1-preview.png",
+  "rearPreview": "14-bale/ew3d-bld-res-bale-001-v1-rear.png",
+  "dimensions": {
+    "width": 2.9,
+    "depth": 3.324,
+    "height": 4.3872
+  },
+  "bounds": {
+    "min": [
+      -1.45,
+      0.0,
+      -1.662
+    ],
+    "max": [
+      1.45,
+      4.3872,
+      1.662
+    ]
+  },
+  "triangles": 1148,
+  "bytes": 149688,
+  "geometrySHA256": "530ec324522671dd4e1da2a73f73afcf250e89ff3a0c381d7445c32ef20395cf",
+  "fileSHA256": "637fcbf9776dfce050df8e8081b5b55f66cc2a57b1315b8e9e381e595dcc0088",
+  "entrance": {
+    "x": 0.0,
+    "y": 1.1689,
+    "z": 0.983
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "raised-ground",
+  "requiresPlacementSupport": true,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.6939,
+        -0.292
+      ],
+      "size": [
+        2.5,
+        1.05,
+        2.25
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-bale-001",
+    "name": "기본 바레",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 2.9,
+      "depth": 3.324,
+      "height": 4.3872
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 2.9,
+      "depth": 3.324,
+      "height": 4.3872
+    },
+    "entrance": {
+      "x": 0.0,
+      "z": 0.983
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/14-bale/ew3d-bld-res-bale-001-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/14-bale/ew3d-bld-res-bale-001-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "number": 66,
+  "localIndex": 5,
+  "groupNumber": 7,
+  "group": "옷장·사물함",
+  "koreanName": "오픈 옷장",
+  "scientificName": "open wardrobe",
+  "slug": "open-wardrobe",
+  "form": "open-wardrobe",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "1열·1단 수납 · 기본 균형형",
+  "designFeatures": [
+    "1열·1단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-open-wardrobe-001-v1",
+  "glb": "066-open-wardrobe/ew3d-interior-200-open-wardrobe-001-v1.glb",
+  "preview": "066-open-wardrobe/ew3d-interior-200-open-wardrobe-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.05,
+    "depth": 0.52,
+    "height": 1.8
+  },
+  "triangles": 236,
+  "bytes": 35496,
+  "anchors": {},
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "f709467bcfaaf87c9e8fc1033adfebe2352007845f59474226ccefe515cf8107",
+  "fileSHA256": "19b3a1c77f84906d649a29fccc180624cf71f3931bc54779b0330563f5bcc71a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

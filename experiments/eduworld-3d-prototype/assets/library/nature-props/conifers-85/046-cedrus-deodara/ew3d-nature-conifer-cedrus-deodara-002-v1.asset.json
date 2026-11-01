@@ -1,0 +1,77 @@
+{
+  "number": 46,
+  "koreanName": "히말라야시다",
+  "scientificName": "Cedrus deodara",
+  "slug": "cedrus-deodara",
+  "groupNumber": 10,
+  "group": "시다·미송류",
+  "architecture": "cedar",
+  "signature": "아래로 처지는 수관 끝·넓은 가지층",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-cedrus-deodara-002-v1",
+  "glb": "046-cedrus-deodara/ew3d-nature-conifer-cedrus-deodara-002-v1.glb",
+  "preview": "046-cedrus-deodara/ew3d-nature-conifer-cedrus-deodara-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.446,
+    "depth": 7.6523,
+    "height": 7.1774
+  },
+  "triangles": 13554,
+  "bytes": 1715316,
+  "geometrySHA256": "4a23fa74373b4617a3a0b8e621f4ff532f42135bedf61b44ad00d7ffe8723d47",
+  "fileSHA256": "ce4e2820c615b36991a4a4efae59e28a937888efd3883e759924b6f6ab38dce2",
+  "anchors": {
+    "root": {
+      "position": [
+        0.048654120901927556,
+        0.00877041958966035,
+        -0.16924614303186325
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.04185956759440634,
+        1.1578904195896602,
+        -0.14061010949262806
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.3118888483718334,
+        7.154860419589659,
+        -0.42913174391970443
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3228309,
+      "height": 1.14912,
+      "center": [
+        0.048654120901927556,
+        0.5833304195896603,
+        -0.16924614303186325
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

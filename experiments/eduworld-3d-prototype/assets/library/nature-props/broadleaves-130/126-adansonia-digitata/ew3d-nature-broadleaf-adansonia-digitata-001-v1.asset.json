@@ -1,0 +1,79 @@
+{
+  "number": 126,
+  "koreanName": "바오바브나무",
+  "scientificName": "Adansonia digitata",
+  "slug": "adansonia-digitata",
+  "groupNumber": 26,
+  "group": "열대·아열대 나무",
+  "architecture": "baobab",
+  "leafType": "palmate-compound",
+  "signature": "물병처럼 부푼 굵은 줄기·위쪽의 넓은 가지",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-adansonia-digitata-001-v1",
+  "glb": "126-adansonia-digitata/ew3d-nature-broadleaf-adansonia-digitata-001-v1.glb",
+  "preview": "126-adansonia-digitata/ew3d-nature-broadleaf-adansonia-digitata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.6765,
+    "depth": 7.635,
+    "height": 6.9919
+  },
+  "triangles": 2360,
+  "bytes": 304352,
+  "geometrySHA256": "cb04de5bf10e2721527eb6f832e491547551cf88a5628c4d79910c688a13beee",
+  "fileSHA256": "479049a3e9339c80f46681c5982faf111ef930a4a5c29b474ba6bd40c54b53f7",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.45424675077061716,
+        0.03117385725684052,
+        0.14731956656165512
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.3810612826241967,
+        3.4151738572568404,
+        0.20104110787583096
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.43377904243629484,
+        5.647173857256841,
+        0.1634416133160187
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 1.26,
+      "height": 3.384,
+      "center": [
+        -0.45424675077061716,
+        1.7231738572568405,
+        0.14731956656165512
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

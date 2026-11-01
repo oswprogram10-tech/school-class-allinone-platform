@@ -1,0 +1,62 @@
+{
+  "number": 126,
+  "koreanName": "알리움",
+  "scientificName": "Allium giganteum",
+  "modeledTaxon": "Allium giganteum",
+  "slug": "allium-giganteum",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "알리움"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-allium-giganteum-001-v1",
+  "glb": "126-allium-giganteum/ew3d-nature-flower-groundcover-allium-giganteum-001-v1.glb",
+  "preview": "126-allium-giganteum/ew3d-nature-flower-groundcover-allium-giganteum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.067,
+    "depth": 0.9699,
+    "height": 0.7091
+  },
+  "triangles": 10286,
+  "bytes": 1302780,
+  "habit": "clump",
+  "floralArchitecture": "globe",
+  "leafType": "blade",
+  "signature": "clump / globe / blade 잎 / 5갈래 기본 화피",
+  "petalColor": "BFB1D3",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.01638920560366036,
+        0.0022401294418063597,
+        0.0948422207672801
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.01638920560366036,
+        0.0022401294418063597,
+        0.0948422207672801
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "ded29309aa945f31c08092e9ece0067f65e666486a292aed3f286b370e29bd3f",
+  "fileSHA256": "d3c016a1106c8f0959c92e62d936998944bfb261e267ce4a69b50ade72fa0a4e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

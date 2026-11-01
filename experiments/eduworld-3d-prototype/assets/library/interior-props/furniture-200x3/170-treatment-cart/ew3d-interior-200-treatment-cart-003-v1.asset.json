@@ -1,0 +1,87 @@
+{
+  "number": 170,
+  "localIndex": 9,
+  "groupNumber": 17,
+  "group": "돌봄·의료 가구",
+  "koreanName": "이동식 처치 카트",
+  "scientificName": "treatment cart",
+  "slug": "treatment-cart",
+  "form": "treatment-cart",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "5단 이동 트레이 · 다단·모듈형",
+  "designFeatures": [
+    "5단 이동 트레이",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-treatment-cart-003-v1",
+  "glb": "170-treatment-cart/ew3d-interior-200-treatment-cart-003-v1.glb",
+  "preview": "170-treatment-cart/ew3d-interior-200-treatment-cart-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9434,
+    "depth": 0.4656,
+    "height": 0.9134
+  },
+  "triangles": 636,
+  "bytes": 87608,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.07420000000000002,
+        0.19879754323328191,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.07420000000000002,
+        0.3662975432332819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.07420000000000002,
+        0.5337975432332819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.07420000000000002,
+        0.7012975432332819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.07420000000000002,
+        0.868797543233282,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d747105d411d62f138c0465cfce2ce3fd1d56e6993d3699cb302b09914ab8f35",
+  "fileSHA256": "fca7abd0ce60789839869f44ec81c5cba89f252ce8a9700cf92f552a7d15e4ce",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

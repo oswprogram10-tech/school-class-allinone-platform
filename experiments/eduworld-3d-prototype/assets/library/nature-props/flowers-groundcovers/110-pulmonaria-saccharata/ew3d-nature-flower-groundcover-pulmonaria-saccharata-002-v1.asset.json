@@ -1,0 +1,64 @@
+{
+  "number": 110,
+  "koreanName": "풀모나리아 사카라타",
+  "scientificName": "Pulmonaria saccharata",
+  "modeledTaxon": "Pulmonaria saccharata",
+  "slug": "pulmonaria-saccharata",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화",
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "폐나물·풀모나리아",
+    "풀모나리아"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-pulmonaria-saccharata-002-v1",
+  "glb": "110-pulmonaria-saccharata/ew3d-nature-flower-groundcover-pulmonaria-saccharata-002-v1.glb",
+  "preview": "110-pulmonaria-saccharata/ew3d-nature-flower-groundcover-pulmonaria-saccharata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2862,
+    "depth": 0.3012,
+    "height": 0.2416
+  },
+  "triangles": 6550,
+  "bytes": 832296,
+  "habit": "clump",
+  "floralArchitecture": "corymb",
+  "leafType": "large-oval",
+  "signature": "clump / corymb / large-oval 잎 / 5갈래 기본 화피 / 특징적 반점",
+  "petalColor": "B9B5D9",
+  "foliageColor": "A4BC9C",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        8.81086900930278e-05,
+        0.0008474515773491208,
+        -0.004061495334474932
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        8.81086900930278e-05,
+        0.0008474515773491208,
+        -0.004061495334474932
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "eb8cd0b56c85a4eeec60e1e1723858944e1ac149d550c15b22a2f90d8ac7b942",
+  "fileSHA256": "a2065997105a230b677aeee508b6002e82935ca01fcbb861750e45cd8db052ce",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

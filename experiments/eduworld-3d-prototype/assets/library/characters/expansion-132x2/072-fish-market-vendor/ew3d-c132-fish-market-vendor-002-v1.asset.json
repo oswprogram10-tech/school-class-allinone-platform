@@ -1,0 +1,170 @@
+{
+  "number": 72,
+  "groupNumber": 12,
+  "group": "어업·해양",
+  "name": "수산물 판매원",
+  "slug": "fish-market-vendor",
+  "kind": "character",
+  "identifyingFeatures": "방수 앞치마·상품 쟁반·집게",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "수산물 판매원",
+  "scientificName": "fish market vendor",
+  "form": "fish-market-vendor",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-fish-market-vendor-002-v1",
+  "glb": "072-fish-market-vendor/ew3d-c132-fish-market-vendor-002-v1.glb",
+  "preview": "072-fish-market-vendor/ew3d-c132-fish-market-vendor-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7173,
+    "depth": 0.6732,
+    "height": 1.7825
+  },
+  "nominalBodyHeightGameUnits": 1.748,
+  "triangles": 3304,
+  "bytes": 426648,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2565813911688934,
+        1.1362890180336709,
+        0.1638036546641903
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2565813911688934,
+        1.1362890180336709,
+        0.1638036546641903
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.0418489485351387,
+        1.6072467797016357,
+        -0.05296049367922834
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.0418489485351387,
+        1.6072467797016357,
+        -0.05296049367922834
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.591851896231502,
+        -0.18703212509735787
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.1503776406446588
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.13928704092025643,
+        0.0,
+        -0.20797754478461447
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.13928704092025643,
+        0.0,
+        -0.09277773650470314
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.068216404050087,
+        0.42038504583308367
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.33660336708405725
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "apron 역할 의상",
+    "tray 정적 자세",
+    "hairnet 머리 장비",
+    "mask 착용 소품",
+    "fishtray 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "apron",
+    "headgear": "hairnet",
+    "primary": "fishtray",
+    "secondary": "mask",
+    "pose": "tray"
+  },
+  "visualSignature": "턱선 길이 머리 · apron 역할 의상 · tray 정적 자세 · hairnet 머리 장비 · mask 착용 소품 · fishtray 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "3dabc827a3c09b1b61b07b600429ade739ae3e415e4297a78fe4a35f7807b7a6",
+  "fileSHA256": "215c30996d1f4122abf8ebb293d31f777acf594b28860fd280cc3532a34b89fb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "072-fish-market-vendor/ew3d-c132-fish-market-vendor-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

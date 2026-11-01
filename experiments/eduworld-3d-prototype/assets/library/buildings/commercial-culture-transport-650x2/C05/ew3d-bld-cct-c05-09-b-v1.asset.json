@@ -1,0 +1,52 @@
+{
+  "number": 114,
+  "assetId": "ew3d-bld-cct-c05-09-b-v1",
+  "candidateId": "C05-09",
+  "groupId": "C05",
+  "domain": "상업·생활",
+  "family": "카페·베이커리·디저트",
+  "name": "초콜릿가게",
+  "koreanName": "초콜릿가게",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "restaurant",
+  "interiorType": "cafe",
+  "assetUnit": "점포 유형",
+  "visualFocus": "큰 쇼윈도·진열대·정원 좌석",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C05/ew3d-bld-cct-c05-09-b-v1.glb",
+  "preview": "C05/ew3d-bld-cct-c05-09-b-v1-preview.png",
+  "rearPreview": "C05/ew3d-bld-cct-c05-09-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.7558,
+    "depth": 4.9416,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 6.7558,
+    "depth": 4.9416,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 2.0458,
+    "side": "+Z"
+  },
+  "triangles": 1014,
+  "bytes": 134120,
+  "geometrySHA256": "cc01e1cd566e9e2d7709bd17cfa94987a2721d896a5c313f3406774b409eab9e",
+  "fileSHA256": "6ae40320622bae9224702ce219ed5c83120d0aa802b06189e23240524ed74132",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

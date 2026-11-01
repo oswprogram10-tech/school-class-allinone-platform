@@ -1,0 +1,77 @@
+{
+  "number": 18,
+  "koreanName": "카나리아소나무",
+  "scientificName": "Pinus canariensis",
+  "slug": "pinus-canariensis",
+  "groupNumber": 4,
+  "group": "개성 있는 소나무류",
+  "architecture": "longpine",
+  "signature": "아래로 늘어지는 긴 3엽 다발",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-pinus-canariensis-001-v1",
+  "glb": "018-pinus-canariensis/ew3d-nature-conifer-pinus-canariensis-001-v1.glb",
+  "preview": "018-pinus-canariensis/ew3d-nature-conifer-pinus-canariensis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.8104,
+    "depth": 4.7062,
+    "height": 7.4749
+  },
+  "triangles": 6962,
+  "bytes": 884724,
+  "geometrySHA256": "f0dbacd8d5743fe0ba4e47ad92b3a5ecc530fe8e073790ab2de4c8109303afdc",
+  "fileSHA256": "87711b46879a61a4d981e7121e80a56aa43fe5c40371c6f2ea7ee1b1b712919c",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.03465014918984699,
+        0.006742803853062042,
+        -0.04230796547155191
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.018041530648904028,
+        2.182742803853062,
+        -0.01278357015288421
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.16066017029322696,
+        6.772742803853062,
+        -0.1301874899791165
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.30566,
+      "height": 2.176,
+      "center": [
+        -0.03465014918984699,
+        1.0947428038530622,
+        -0.04230796547155191
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

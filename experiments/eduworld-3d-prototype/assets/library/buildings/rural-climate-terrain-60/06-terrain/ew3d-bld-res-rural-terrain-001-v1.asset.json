@@ -1,0 +1,79 @@
+{
+  "number": 51,
+  "family": "terrain",
+  "group": "경사·특수 지형",
+  "name": "경사지 단차 주택",
+  "slug": "split-level",
+  "features": "높이가 다른 두 연결 생활동·단차 기초",
+  "assetId": "ew3d-bld-res-rural-terrain-001-v1",
+  "glb": "06-terrain/ew3d-bld-res-rural-terrain-001-v1.glb",
+  "dimensions": {
+    "width": 3.75,
+    "depth": 3.752,
+    "height": 3.6183
+  },
+  "entrance": {
+    "x": -0.825,
+    "y": 0.2,
+    "z": 1.869,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "slope",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 1052,
+  "bytes": 138732,
+  "geometrySHA256": "f52506a73bd5873473f509bc64b01077e6cf62e86dbe03a9cf9f905fefd4f701",
+  "fileSHA256": "f9996c3c5cd3f7362188a4f89c17c7d1a2db57f251d1640497123d99e1e40473",
+  "preview": "06-terrain/ew3d-bld-res-rural-terrain-001-v1-preview.png",
+  "rearPreview": "06-terrain/ew3d-bld-res-rural-terrain-001-v1-rear.png",
+  "koreanName": "경사지 단차 주택",
+  "englishName": "rural terrain split-level",
+  "dimensionsGameUnits": {
+    "width": 3.75,
+    "depth": 3.752,
+    "height": 3.6183
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        -0.825,
+        1.15,
+        0.069
+      ],
+      "size": [
+        1.7,
+        1.9,
+        3.1
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        0.825,
+        1.7,
+        -0.081
+      ],
+      "size": [
+        1.7,
+        1.9,
+        3.1
+      ],
+      "rotation": 0
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "number": 96,
+  "groupNumber": 16,
+  "group": "미술·공예",
+  "name": "보석·금속 공예가",
+  "slug": "metal-jewellery-craftsperson",
+  "kind": "character",
+  "identifyingFeatures": "확대경 소품·집게·작은 공구함",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "보석·금속 공예가",
+  "scientificName": "metal jewellery craftsperson",
+  "form": "metal-jewellery-craftsperson",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-metal-jewellery-craftsperson-001-v1",
+  "glb": "096-metal-jewellery-craftsperson/ew3d-c132-metal-jewellery-craftsperson-001-v1.glb",
+  "preview": "096-metal-jewellery-craftsperson/ew3d-c132-metal-jewellery-craftsperson-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7773,
+    "depth": 0.3005,
+    "height": 1.696
+  },
+  "nominalBodyHeightGameUnits": 1.696,
+  "triangles": 3352,
+  "bytes": 433712,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2819723204121982,
+        0.9449883170570967,
+        0.050663196592258056
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2972140674615062,
+        0.9449883170570967,
+        0.10654960243972075
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.048224887664010556,
+        1.5594339464382003,
+        0.11469885652875077
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.032983140614702526,
+        1.5594339464382003,
+        0.11469885652875077
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.007620873524654015,
+        1.5444970343298785,
+        -0.015384373954743333
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.007620873524654015,
+        0.0,
+        0.02017970249364203
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.12447426756934878,
+        0.0,
+        0.02017970249364203
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.10923252052004075,
+        0.0,
+        0.02017970249364203
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.007620873524654015,
+        1.0364387993529447,
+        0.5739631786184997
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.007620873524654015,
+        0.05,
+        0.15024261064773708
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "craft 역할 의상",
+    "single 정적 자세",
+    "glasses 착용 소품",
+    "pliers 손 도구",
+    "magnifier 손 도구",
+    "jeweler 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "craft",
+    "headgear": "none",
+    "primary": "jeweler",
+    "secondary": "glasses",
+    "pose": "single"
+  },
+  "visualSignature": "짧은 머리 · craft 역할 의상 · single 정적 자세 · glasses 착용 소품 · pliers 손 도구 · magnifier 손 도구 · jeweler 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "b3b7ef43d250a7d50f24d05fb329eacbfd7d0756de8364a870d80238397c89bc",
+  "fileSHA256": "e453c31cbffbaa50eef15fd10e61febea88a0a80880dabaa3001c99fa1bc320d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "096-metal-jewellery-craftsperson/ew3d-c132-metal-jewellery-craftsperson-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

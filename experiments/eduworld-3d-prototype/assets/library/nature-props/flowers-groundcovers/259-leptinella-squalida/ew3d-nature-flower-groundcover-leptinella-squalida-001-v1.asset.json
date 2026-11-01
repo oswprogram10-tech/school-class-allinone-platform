@@ -1,0 +1,78 @@
+{
+  "number": 259,
+  "koreanName": "레프티넬라",
+  "scientificName": "Leptinella squalida",
+  "modeledTaxon": "Leptinella squalida",
+  "slug": "leptinella-squalida",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "레프티넬라"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-leptinella-squalida-001-v1",
+  "glb": "259-leptinella-squalida/ew3d-nature-flower-groundcover-leptinella-squalida-001-v1.glb",
+  "preview": "259-leptinella-squalida/ew3d-nature-flower-groundcover-leptinella-squalida-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1871,
+    "depth": 0.2373,
+    "height": 0.0366
+  },
+  "triangles": 11670,
+  "bytes": 1476928,
+  "habit": "mat",
+  "floralArchitecture": "foliage",
+  "leafType": "pinnate",
+  "signature": "mat / foliage / pinnate 잎",
+  "petalColor": "C9C997",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0055643026445260715,
+        0.001,
+        0.021128818227819916
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.033770556887305354,
+        0.001,
+        0.021128818227819916
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.04538104849427526,
+        0.001,
+        0.06779923570821172
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.013742338939172344,
+        0.001,
+        -0.07206259921421065
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "e3fcf8fea3ce403d3eadf3b1fe86afc857c9eabffcbf5c29a0091549dbbd8b18",
+  "fileSHA256": "39ef0ad0fb949ce2ea191f7a6109064bc59fc455aa8bad0c3c83140315ddd0be",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

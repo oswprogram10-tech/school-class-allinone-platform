@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 36,
+  "slug": "soilprofile",
+  "variant": 3,
+  "koreanName": "투명 토양층 관찰 기둥",
+  "variationName": "침투수 관찰 단면",
+  "assetId": "ew3d-prop-edu-soilprofile-003",
+  "glb": "ew3d-prop-edu-soilprofile-003-v1.glb",
+  "preview": "ew3d-prop-edu-soilprofile-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9208,
+    "depth": 0.65,
+    "height": 0.9431
+  },
+  "triangles": 1184,
+  "bytes": 156296,
+  "meshSHA256": "209905d77202d50606dcf634d99a4e81b3ca7ac086f85e41d2ab228584a424f1",
+  "features": [
+    "soil profile with infiltration observation channel"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

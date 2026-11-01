@@ -1,0 +1,73 @@
+{
+  "number": 14,
+  "koreanName": "자이언트페더그라스",
+  "scientificName": "Stipa gigantea",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "airy",
+  "height": 1.2,
+  "seed": 2547632220,
+  "variantCount": 2,
+  "slug": "stipa-gigantea",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가지 친 성긴 꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-stipa-gigantea-001-v1",
+  "glb": "014-stipa-gigantea/ew3d-nature-landscape-plus-stipa-gigantea-001-v1.glb",
+  "preview": "014-stipa-gigantea/ew3d-nature-landscape-plus-stipa-gigantea-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3428,
+    "depth": 1.0703,
+    "height": 1.2845
+  },
+  "triangles": 3240,
+  "bytes": 415260,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.26628744218480943,
+        0.0010862150555914624,
+        -0.0628965966872567
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.19237736567115712,
+        0.0010862150555914624,
+        0.11543346971322335
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        0.0022874421848094184,
+        0.0010862150555914624,
+        -0.0628965966872567
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "2d152865df2cda77c4a421fd6b8443d3ac4f1905de40c2287a83d40918d8e144",
+  "fileSHA256": "b163f5f30192b078e05e487af4a4c4d525e7632c6161a9f5e02e106a96c24e2b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,171 @@
+{
+  "number": 69,
+  "groupNumber": 12,
+  "group": "어업·해양",
+  "name": "잠수 작업자",
+  "slug": "commercial-diver",
+  "kind": "character",
+  "identifyingFeatures": "잠수복·마스크·공기 공급 장비 실루엣",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "잠수 작업자",
+  "scientificName": "commercial diver",
+  "form": "commercial-diver",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-commercial-diver-001-v1",
+  "glb": "069-commercial-diver/ew3d-c132-commercial-diver-001-v1.glb",
+  "preview": "069-commercial-diver/ew3d-c132-commercial-diver-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.802,
+    "depth": 0.4613,
+    "height": 1.7698
+  },
+  "nominalBodyHeightGameUnits": 1.75,
+  "triangles": 3260,
+  "bytes": 422024,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2909502126894733,
+        0.9750763884728296,
+        0.12057396201545743
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.30667725121322864,
+        0.9750763884728296,
+        0.17823976993589358
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.04976034988916181,
+        1.6090857348271521,
+        0.1866484931999281
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.03403331136540652,
+        1.6090857348271521,
+        0.1866484931999281
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.007863519261877644,
+        1.593673237073872,
+        0.052423461745851066
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.007863519261877644,
+        0.0,
+        0.08911988496794682
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.12843748127733506,
+        0.0,
+        0.08911988496794682
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11271044275357978,
+        0.0,
+        0.08911988496794682
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.007863519261877644,
+        1.0694386196153616,
+        0.6605356179977233
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.007863519261877644,
+        0.05,
+        0.23066323168174463
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "coverall 역할 의상",
+    "single 정적 자세",
+    "diver 머리 장비",
+    "oxygen 착용 소품",
+    "torch 손 도구",
+    "torch 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "coverall",
+    "headgear": "diver",
+    "primary": "torch",
+    "secondary": "oxygen",
+    "pose": "single"
+  },
+  "visualSignature": "뒤로 묶은 머리 · coverall 역할 의상 · single 정적 자세 · diver 머리 장비 · oxygen 착용 소품 · torch 손 도구 · torch 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "124ad17bc8978927448a108e9aeb10659a1d8c7e63f2090915df1dc75e9d8d98",
+  "fileSHA256": "10ff84987d7206cb96e5ca285317dd5047114d8a552bdb5feefe8321a6b34cbf",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "069-commercial-diver/ew3d-c132-commercial-diver-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

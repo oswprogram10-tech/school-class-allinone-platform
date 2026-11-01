@@ -1,0 +1,62 @@
+{
+  "number": 62,
+  "koreanName": "뉴잉글랜드아스터",
+  "scientificName": "Symphyotrichum novae-angliae",
+  "modeledTaxon": "Symphyotrichum novae-angliae",
+  "slug": "symphyotrichum-novae-angliae",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "뉴잉글랜드아스터"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-symphyotrichum-novae-angliae-002-v1",
+  "glb": "062-symphyotrichum-novae-angliae/ew3d-nature-flower-groundcover-symphyotrichum-novae-angliae-002-v1.glb",
+  "preview": "062-symphyotrichum-novae-angliae/ew3d-nature-flower-groundcover-symphyotrichum-novae-angliae-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5391,
+    "depth": 0.5123,
+    "height": 0.6266
+  },
+  "triangles": 2672,
+  "bytes": 343608,
+  "habit": "clump",
+  "floralArchitecture": "daisy",
+  "leafType": "oval",
+  "signature": "clump / daisy / oval 잎 / 14갈래 기본 화피",
+  "petalColor": "C8B9D9",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.021476861204263994,
+        0.0021944262879986477,
+        -0.01751815163839282
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.021476861204263994,
+        0.0021944262879986477,
+        -0.01751815163839282
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "3dee6eb897f752cb2518f84e58d9ad2a84e4bf84cc0c045e300f41c19e98cb16",
+  "fileSHA256": "b858aca910fb794ff525a34d10860a1c556eabf9f36d42e914563806b3a385da",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "number": 118,
+  "localIndex": 7,
+  "groupNumber": 12,
+  "group": "사무·공공시설 가구",
+  "koreanName": "이동식 파일 캐비닛",
+  "scientificName": "rolling file cabinet",
+  "slug": "rolling-file-cabinet",
+  "form": "rolling-file-cabinet",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "1열·4단 수납 · 캐스터 네 바퀴 · 다단·모듈형",
+  "designFeatures": [
+    "1열·4단 수납",
+    "캐스터 네 바퀴",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-rolling-file-cabinet-003-v1",
+  "glb": "118-rolling-file-cabinet/ew3d-interior-200-rolling-file-cabinet-003-v1.glb",
+  "preview": "118-rolling-file-cabinet/ew3d-interior-200-rolling-file-cabinet-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5512,
+    "depth": 0.551,
+    "height": 0.6478
+  },
+  "triangles": 516,
+  "bytes": 72684,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.1767975432332819,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.2955475432332819,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        0.41429754323328194,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.0,
+        0.533047543233282,
+        -0.03298000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-04": {
+      "position": [
+        -0.26235,
+        0.3877975432332819,
+        0.22115999999999994
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "a4e8b0527e38babf152ef11395f314dce030327958352d75b83e5b908baaae12",
+  "fileSHA256": "5140b658480599abbd95eaa8a7b2c0c792aa02e3e127e32404a68aa4daf7127d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

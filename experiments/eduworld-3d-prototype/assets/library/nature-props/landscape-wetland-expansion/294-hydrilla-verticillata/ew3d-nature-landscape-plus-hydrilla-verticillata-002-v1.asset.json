@@ -1,0 +1,65 @@
+{
+  "number": 294,
+  "koreanName": "검정말",
+  "scientificName": "Hydrilla verticillata",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "whorled",
+  "height": 0.65,
+  "seed": 2327407579,
+  "variantCount": 2,
+  "slug": "hydrilla-verticillata",
+  "source": {
+    "title": "UF/IFAS indexed submerged-plant research",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/342922/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "수중 줄기의 돌려나는 짧은 잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-hydrilla-verticillata-002-v1",
+  "glb": "294-hydrilla-verticillata/ew3d-nature-landscape-plus-hydrilla-verticillata-002-v1.glb",
+  "preview": "294-hydrilla-verticillata/ew3d-nature-landscape-plus-hydrilla-verticillata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6833,
+    "depth": 0.6684,
+    "height": 0.6616
+  },
+  "triangles": 5856,
+  "bytes": 744008,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0015009769550057839,
+        0.0007552753299291808,
+        0.012709721055694068
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        0.0015009769550057839,
+        0.8132552753299291,
+        0.012709721055694068
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "985e611f719f8a1ed1e160b122c07bd30ac28bc34890a1e48369a6b6152ebe6e",
+  "fileSHA256": "ca8cf69b96f1872973ba92f9e4a643c041d8d69001ef34a2b85dc549ef4339cc",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

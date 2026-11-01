@@ -1,0 +1,52 @@
+{
+  "number": 1149,
+  "assetId": "ew3d-bld-cct-t09-07-a-v1",
+  "candidateId": "T09-07",
+  "groupId": "T09",
+  "domain": "교통",
+  "family": "자전거·소형 이동",
+  "name": "전동킥보드 관리센터",
+  "koreanName": "전동킥보드 관리센터",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "mobility",
+  "interiorType": "workshop",
+  "assetUnit": "독립 건물/점포/부속동",
+  "visualFocus": "수리대·보관랙·짧은 승하차 구간",
+  "sourceRefs": [
+    "industry",
+    "transport"
+  ],
+  "glb": "T09/ew3d-bld-cct-t09-07-a-v1.glb",
+  "preview": "T09/ew3d-bld-cct-t09-07-a-v1-preview.png",
+  "rearPreview": "T09/ew3d-bld-cct-t09-07-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.04,
+    "depth": 4.68,
+    "height": 3.33
+  },
+  "dimensions": {
+    "width": 5.04,
+    "depth": 4.68,
+    "height": 3.33
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.11,
+    "side": "+Z"
+  },
+  "triangles": 588,
+  "bytes": 80332,
+  "geometrySHA256": "8ecc84be67d9a5d357d9d83b791c93c354274d8802736eb5105a67b93ad87402",
+  "fileSHA256": "dd1ffc4ff4fad59d362a0bbe3c892c3dfa3bfa539ce0603bffb33f81ddf5bf14",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

@@ -1,0 +1,57 @@
+{
+  "number": 238,
+  "koreanName": "조름나물",
+  "scientificName": "Menyanthes trifoliata",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "bogbean",
+  "height": 0.25,
+  "seed": 107557382,
+  "variantCount": 2,
+  "slug": "menyanthes-trifoliata",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "세 갈래 잎과 흰 꽃",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-menyanthes-trifoliata-001-v1",
+  "glb": "238-menyanthes-trifoliata/ew3d-nature-landscape-plus-menyanthes-trifoliata-001-v1.glb",
+  "preview": "238-menyanthes-trifoliata/ew3d-nature-landscape-plus-menyanthes-trifoliata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2531,
+    "depth": 0.2463,
+    "height": 0.2107
+  },
+  "triangles": 972,
+  "bytes": 128792,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.010478851378815685,
+        0.00027802607599824005,
+        0.013375867366863026
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "cc3f6d210a7c3812d5acbab8c9d86761e5c45b26eb35b0718c98ed4e1bb2daf2",
+  "fileSHA256": "abb4466f57cad87fcf090708dfaa2285c8803dc60f6bd429f2fc88897f910711",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

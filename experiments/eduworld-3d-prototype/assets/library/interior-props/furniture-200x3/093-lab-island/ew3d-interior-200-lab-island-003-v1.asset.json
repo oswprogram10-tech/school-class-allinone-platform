@@ -1,0 +1,56 @@
+{
+  "number": 93,
+  "localIndex": 2,
+  "groupNumber": 10,
+  "group": "과학·공작 가구",
+  "koreanName": "중앙 실험 섬",
+  "scientificName": "lab island",
+  "slug": "lab-island",
+  "form": "lab-island",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "측판 지지대 · 직선 상판 · 다단·모듈형",
+  "designFeatures": [
+    "측판 지지대",
+    "직선 상판",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-lab-island-003-v1",
+  "glb": "093-lab-island/ew3d-interior-200-lab-island-003-v1.glb",
+  "preview": "093-lab-island/ew3d-interior-200-lab-island-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.226,
+    "depth": 1.0185,
+    "height": 0.79
+  },
+  "triangles": 92,
+  "bytes": 16968,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.794,
+        0.0
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "726aa31167f7bb066aa2f06333a4b9c8eafd69d3039ef2ee96a7b68474c789c8",
+  "fileSHA256": "d6ade3b317465c0f6bdd203436367a9cfaea10937d0e5b9db3c965b307610ef4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

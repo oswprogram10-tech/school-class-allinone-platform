@@ -1,0 +1,110 @@
+{
+  "number": 131,
+  "typeNumber": 39,
+  "family": "exposed-module",
+  "typeName": "외형에 모듈이 드러나는 주거",
+  "groupNumber": 6,
+  "group": "소형·모듈·이동식 주거",
+  "variant": 3,
+  "variantName": "모듈 날개와 공용부",
+  "name": "외형에 모듈이 드러나는 주거 · 모듈 날개와 공용부",
+  "features": "모듈 날개와 공용부",
+  "assetId": "ew3d-bld-res-urban-exposed-module-003-v1",
+  "glb": "39-exposed-module/ew3d-bld-res-urban-exposed-module-003-v1.glb",
+  "dimensions": {
+    "width": 7.1,
+    "depth": 5.22,
+    "height": 5.39
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 2.53,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 4184,
+  "bytes": 533944,
+  "geometrySHA256": "b16e29812897022759bbcf2627a87110bb9072743211b41dcc6e1b8147cf1dcb",
+  "fileSHA256": "cbd2ce6577b71a04c3fba53410547dd6684a58456c5bebe25230d0952bd01e56",
+  "preview": "39-exposed-module/ew3d-bld-res-urban-exposed-module-003-v1-oblique.png",
+  "frontPreview": "39-exposed-module/ew3d-bld-res-urban-exposed-module-003-v1-front.png",
+  "sidePreview": "39-exposed-module/ew3d-bld-res-urban-exposed-module-003-v1-side.png",
+  "koreanName": "외형에 모듈이 드러나는 주거",
+  "englishName": "urban exposed-module structure 3",
+  "dimensionsGameUnits": {
+    "width": 7.1,
+    "depth": 5.22,
+    "height": 5.39
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        -2.0,
+        2.635,
+        -0.31
+      ],
+      "size": [
+        2.7,
+        4.949999999999999,
+        4.2
+      ],
+      "rotation": 0,
+      "floors": 3
+    },
+    {
+      "center": [
+        2.0,
+        2.635,
+        -0.31
+      ],
+      "size": [
+        2.7,
+        4.949999999999999,
+        4.2
+      ],
+      "rotation": 0,
+      "floors": 3
+    },
+    {
+      "center": [
+        0.0,
+        1.81,
+        -0.11
+      ],
+      "size": [
+        1.4,
+        3.3,
+        4
+      ],
+      "rotation": 0,
+      "floors": 2
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 39,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

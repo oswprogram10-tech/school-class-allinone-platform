@@ -1,0 +1,65 @@
+{
+  "number": 286,
+  "koreanName": "분개구리밥",
+  "scientificName": "Wolffia globosa",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "watermeal",
+  "height": 0.012,
+  "seed": 555186864,
+  "variantCount": 2,
+  "slug": "wolffia-globosa",
+  "source": {
+    "title": "NC State Extension Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "아주 작은 타원 엽상체 군락",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-wolffia-globosa-001-v1",
+  "glb": "286-wolffia-globosa/ew3d-nature-landscape-plus-wolffia-globosa-001-v1.glb",
+  "preview": "286-wolffia-globosa/ew3d-nature-landscape-plus-wolffia-globosa-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.467,
+    "depth": 0.456,
+    "height": 0.0013
+  },
+  "triangles": 3744,
+  "bytes": 477716,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        0.004662926539198295,
+        0.0008050000000000002,
+        0.007010724290920672
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        0.004662926539198295,
+        -0.139195,
+        0.007010724290920672
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "959652633fe5c2072fafe4638bd8ce980bfa4568ad9806de2458cdd19780dca5",
+  "fileSHA256": "9b701c4d6fd4ba7d782659b2ae56201b18d13c9cd868dd4349de70f947b0eda5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,80 @@
+{
+  "number": 58,
+  "koreanName": "황철나무",
+  "scientificName": "Populus maximowiczii",
+  "slug": "populus-maximowiczii",
+  "groupNumber": 12,
+  "group": "포플러·사시나무",
+  "architecture": "poplar",
+  "leafType": "round",
+  "signature": "곧은 큰 줄기·넓은 난형 잎",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-populus-maximowiczii-003-v1",
+  "glb": "058-populus-maximowiczii/ew3d-nature-broadleaf-populus-maximowiczii-003-v1.glb",
+  "preview": "058-populus-maximowiczii/ew3d-nature-broadleaf-populus-maximowiczii-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.8696,
+    "depth": 5.3117,
+    "height": 6.6752
+  },
+  "triangles": 2640,
+  "bytes": 339920,
+  "geometrySHA256": "53605f76c08c5125568c4263535193a6e436d7389a762bbf3337a5719a6a581e",
+  "fileSHA256": "9d4f691710094f566c724e5126c6d27f75a3d05cbcb0eb91e6f77a1c84dd8276",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.03973895521870663,
+        0.020974041196203524,
+        -0.09827201848837963
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.2319103201264591,
+        2.2161740411962034,
+        -0.07132711094614971
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.262793628879858,
+        5.371774041196203,
+        -0.4780942027086866
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.34574399999999994,
+      "height": 2.1952,
+      "center": [
+        -0.03973895521870663,
+        1.1185740411962035,
+        -0.09827201848837963
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

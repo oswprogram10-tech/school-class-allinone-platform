@@ -1,0 +1,52 @@
+{
+  "number": 809,
+  "assetId": "ew3d-bld-cct-l13-07-a-v1",
+  "candidateId": "L13-07",
+  "groupId": "L13",
+  "domain": "문화·여가",
+  "family": "빙상·설상·등반",
+  "name": "볼더링센터",
+  "koreanName": "볼더링센터",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "sports",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물",
+  "visualFocus": "단열 외피·특수층고·설비실",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L13/ew3d-bld-cct-l13-07-a-v1.glb",
+  "preview": "L13/ew3d-bld-cct-l13-07-a-v1-preview.png",
+  "rearPreview": "L13/ew3d-bld-cct-l13-07-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 10.385,
+    "depth": 10.055,
+    "height": 5.8
+  },
+  "dimensions": {
+    "width": 10.385,
+    "depth": 10.055,
+    "height": 5.8
+  },
+  "entrance": {
+    "x": -0.0225,
+    "y": 0.18,
+    "z": 4.5775,
+    "side": "+Z"
+  },
+  "triangles": 900,
+  "bytes": 119676,
+  "geometrySHA256": "6156b296ba014c598db71725e5f85d4a26c2342d334fc23e54bca4353126e7f4",
+  "fileSHA256": "1a554cf509991de6dd9517fd468ae82a4278c3cd136fe014c9761c59673065ec",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

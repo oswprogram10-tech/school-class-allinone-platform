@@ -1,0 +1,62 @@
+{
+  "number": 85,
+  "koreanName": "아스틸베",
+  "scientificName": "Astilbe chinensis",
+  "modeledTaxon": "Astilbe chinensis",
+  "slug": "astilbe-chinensis",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "아스틸베"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-astilbe-chinensis-001-v1",
+  "glb": "085-astilbe-chinensis/ew3d-nature-flower-groundcover-astilbe-chinensis-001-v1.glb",
+  "preview": "085-astilbe-chinensis/ew3d-nature-flower-groundcover-astilbe-chinensis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4072,
+    "depth": 0.4755,
+    "height": 0.8845
+  },
+  "triangles": 4428,
+  "bytes": 564700,
+  "habit": "clump",
+  "floralArchitecture": "plume",
+  "leafType": "pinnate",
+  "signature": "clump / plume / pinnate 잎 / 5갈래 기본 화피",
+  "petalColor": "E1BCCE",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.017810150617247236,
+        0.001474720468530871,
+        0.01343949870991265
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.017810150617247236,
+        0.001474720468530871,
+        0.01343949870991265
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "9953b18367c6a050de3963c1f727452f98bf7552a0c793b97c1e6ecab9c6440e",
+  "fileSHA256": "eca54622682d1b964ed65466a9708ab3b26b1fe9516ae150bffb64ebe0f716bc",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

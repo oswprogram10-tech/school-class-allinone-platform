@@ -1,0 +1,66 @@
+{
+  "number": 40,
+  "family": "tropical",
+  "group": "열대·다우",
+  "name": "이중 통기지붕 주택",
+  "slug": "double-roof",
+  "features": "띄운 상부 지붕·사이 환기층",
+  "assetId": "ew3d-bld-res-rural-tropical-010-v1",
+  "glb": "04-tropical/ew3d-bld-res-rural-tropical-010-v1.glb",
+  "dimensions": {
+    "width": 4.6,
+    "depth": 4.19,
+    "height": 4.2483
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.69,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 812,
+  "bytes": 108452,
+  "geometrySHA256": "1762439fcd0aea9deed943d5896aed5168139c74a3af475f1d42916b189e6efb",
+  "fileSHA256": "fccd746597acf26e60decc47c31de0d4970eba6b79f4685f05c8978b3f394adb",
+  "preview": "04-tropical/ew3d-bld-res-rural-tropical-010-v1-preview.png",
+  "rearPreview": "04-tropical/ew3d-bld-res-rural-tropical-010-v1-rear.png",
+  "koreanName": "이중 통기지붕 주택",
+  "englishName": "rural tropical double-roof",
+  "dimensionsGameUnits": {
+    "width": 4.6,
+    "depth": 4.19,
+    "height": 4.2483
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.205,
+        0.0
+      ],
+      "size": [
+        3.6,
+        2.05,
+        3.0999999999999996
+      ],
+      "rotation": 0
+    }
+  ]
+}

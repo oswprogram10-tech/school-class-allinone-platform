@@ -1,0 +1,108 @@
+{
+  "number": 132,
+  "localIndex": 1,
+  "groupNumber": 14,
+  "group": "카페·식당 가구",
+  "koreanName": "카페 부스 좌석",
+  "scientificName": "cafe booth",
+  "slug": "cafe-booth",
+  "form": "cafe-booth",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · 직선 상판 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "직선 상판",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-cafe-booth-001-v1",
+  "glb": "132-cafe-booth/ew3d-interior-200-cafe-booth-001-v1.glb",
+  "preview": "132-cafe-booth/ew3d-interior-200-cafe-booth-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.18,
+    "depth": 1.3,
+    "height": 1.04
+  },
+  "triangles": 268,
+  "bytes": 40832,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.744,
+        0.0
+      ],
+      "kind": "work-surface"
+    },
+    "seat-01": {
+      "position": [
+        -0.76,
+        0.53,
+        -0.325
+      ],
+      "kind": "seat",
+      "forward": [
+        1,
+        0,
+        0
+      ]
+    },
+    "seat-02": {
+      "position": [
+        -0.76,
+        0.53,
+        0.32500000000000007
+      ],
+      "kind": "seat",
+      "forward": [
+        1,
+        0,
+        0
+      ]
+    },
+    "seat-03": {
+      "position": [
+        0.76,
+        0.53,
+        -0.325
+      ],
+      "kind": "seat",
+      "forward": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "seat-04": {
+      "position": [
+        0.76,
+        0.53,
+        0.32500000000000007
+      ],
+      "kind": "seat",
+      "forward": [
+        -1,
+        0,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "57a0379631d6997e8768765096dd7463ba5664d2f5636b78c054034c4188e25a",
+  "fileSHA256": "607d28a99b8de490b5315dd5623c4c948442cce8617b018f83a89bcc035e727e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

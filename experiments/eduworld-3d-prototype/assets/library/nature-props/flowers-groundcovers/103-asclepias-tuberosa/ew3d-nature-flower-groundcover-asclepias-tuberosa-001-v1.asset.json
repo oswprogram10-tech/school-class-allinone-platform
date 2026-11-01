@@ -1,0 +1,62 @@
+{
+  "number": 103,
+  "koreanName": "나비꽃·버터플라이위드",
+  "scientificName": "Asclepias tuberosa",
+  "modeledTaxon": "Asclepias tuberosa",
+  "slug": "asclepias-tuberosa",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "나비꽃·버터플라이위드"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-asclepias-tuberosa-001-v1",
+  "glb": "103-asclepias-tuberosa/ew3d-nature-flower-groundcover-asclepias-tuberosa-001-v1.glb",
+  "preview": "103-asclepias-tuberosa/ew3d-nature-flower-groundcover-asclepias-tuberosa-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3213,
+    "depth": 0.3631,
+    "height": 0.4172
+  },
+  "triangles": 1292,
+  "bytes": 169580,
+  "habit": "clump",
+  "floralArchitecture": "milkweed",
+  "leafType": "lance",
+  "signature": "clump / milkweed / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "E5B37B",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.013191723486342274,
+        0.0011982859238863167,
+        0.017960839009158985
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.013191723486342274,
+        0.0011982859238863167,
+        0.017960839009158985
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "534576c87fb30d15aeca86106c1bfc7b2c226f27a46c578ca77ba8e170ebd9e4",
+  "fileSHA256": "0456c48309e6fb56f36307df50f2fd70d73c1ba33300456b96afc2a19d5576d4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

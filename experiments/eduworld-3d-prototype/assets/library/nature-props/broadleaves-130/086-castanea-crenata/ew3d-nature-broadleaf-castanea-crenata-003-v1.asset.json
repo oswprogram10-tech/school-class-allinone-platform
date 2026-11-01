@@ -1,0 +1,80 @@
+{
+  "number": 86,
+  "koreanName": "밤나무",
+  "scientificName": "Castanea crenata",
+  "slug": "castanea-crenata",
+  "groupNumber": 18,
+  "group": "견과·열매 나무",
+  "architecture": "nut",
+  "leafType": "toothed",
+  "signature": "긴 톱니 잎·가시 있는 밤송이",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-castanea-crenata-003-v1",
+  "glb": "086-castanea-crenata/ew3d-nature-broadleaf-castanea-crenata-003-v1.glb",
+  "preview": "086-castanea-crenata/ew3d-nature-broadleaf-castanea-crenata-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.7096,
+    "depth": 6.4392,
+    "height": 5.6225
+  },
+  "triangles": 5436,
+  "bytes": 692888,
+  "geometrySHA256": "f28977b4619c72f4776b9360d7e49867ef8882a6fc711d4705b051518a1c3157",
+  "fileSHA256": "466b1c030a21979df6e8454535ba86b572c166cc65d36fe5f17d74a0a6481f97",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.2476043225740614,
+        0.013941294566006231,
+        -0.1438947769427701
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.034360011696049186,
+        1.8641812945660063,
+        -0.05480773311832844
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.6010617208593225,
+        4.523901294566007,
+        -0.05839745324660922
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.29141279999999997,
+      "height": 1.85024,
+      "center": [
+        -0.2476043225740614,
+        0.9390612945660063,
+        -0.1438947769427701
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

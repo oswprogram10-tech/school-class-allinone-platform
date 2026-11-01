@@ -1,0 +1,82 @@
+{
+  "number": 1,
+  "typeNumber": 1,
+  "family": "detached",
+  "typeName": "일반 단독주택",
+  "groupNumber": 1,
+  "group": "독립·소규모 주거",
+  "variant": 1,
+  "variantName": "정방형 박공",
+  "name": "일반 단독주택 · 정방형 박공",
+  "features": "정방형 박공",
+  "assetId": "ew3d-bld-res-urban-detached-001-v1",
+  "glb": "01-detached/ew3d-bld-res-urban-detached-001-v1.glb",
+  "dimensions": {
+    "width": 4.36,
+    "depth": 4.315,
+    "height": 2.8783
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 2.0775,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 788,
+  "bytes": 105940,
+  "geometrySHA256": "0e3b774fe8c601b0e94bf663530d7b2ec0ac65f9d35871828ce24fbf0d8f9005",
+  "fileSHA256": "75c2f06bf9ae347f0aedc690d329127898b2976d6395be7477870f231e8e268c",
+  "preview": "01-detached/ew3d-bld-res-urban-detached-001-v1-oblique.png",
+  "frontPreview": "01-detached/ew3d-bld-res-urban-detached-001-v1-front.png",
+  "sidePreview": "01-detached/ew3d-bld-res-urban-detached-001-v1-side.png",
+  "koreanName": "일반 단독주택",
+  "englishName": "urban detached structure 1",
+  "dimensionsGameUnits": {
+    "width": 4.36,
+    "depth": 4.315,
+    "height": 2.8783
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        0.985,
+        -0.2625
+      ],
+      "size": [
+        4,
+        1.65,
+        3.4
+      ],
+      "rotation": 0,
+      "floors": 1
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 1,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

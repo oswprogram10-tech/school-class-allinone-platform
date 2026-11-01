@@ -1,0 +1,78 @@
+{
+  "number": 301,
+  "koreanName": "미크로비오타",
+  "scientificName": "Microbiota decussata",
+  "modeledTaxon": "Microbiota decussata",
+  "slug": "microbiota-decussata",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "미크로비오타"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-microbiota-decussata-001-v1",
+  "glb": "301-microbiota-decussata/ew3d-nature-flower-groundcover-microbiota-decussata-001-v1.glb",
+  "preview": "301-microbiota-decussata/ew3d-nature-flower-groundcover-microbiota-decussata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7643,
+    "depth": 0.8093,
+    "height": 0.2275
+  },
+  "triangles": 6180,
+  "bytes": 785496,
+  "habit": "conifer-mat",
+  "floralArchitecture": "foliage",
+  "leafType": "scale",
+  "signature": "conifer-mat / foliage / scale 잎",
+  "petalColor": "97B7A6",
+  "foliageColor": "9AB8A3",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.00967153646009819,
+        0.0056902630941192975,
+        0.06037433788643398
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.060057865116997844,
+        0.0056902630941192975,
+        0.06037433788643398
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.08133484758247393,
+        0.0056902630941192975,
+        0.14374418109500983
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.024280396642785772,
+        0.0056902630941192975,
+        -0.1060984360884562
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "8fe51fdf56420fb57e7ae6f54347eeee757965c02bc21bc3292b0383b78180f4",
+  "fileSHA256": "5b1f1439c321d318965788953ef59d9fae562ec63662416a9165d3a10f48b115",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

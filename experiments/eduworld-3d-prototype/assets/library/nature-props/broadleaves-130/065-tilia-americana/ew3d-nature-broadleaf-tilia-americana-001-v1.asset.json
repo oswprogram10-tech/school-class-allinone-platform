@@ -1,0 +1,79 @@
+{
+  "number": 65,
+  "koreanName": "미국피나무",
+  "scientificName": "Tilia americana",
+  "slug": "tilia-americana",
+  "groupNumber": 13,
+  "group": "피나무",
+  "architecture": "linden",
+  "leafType": "heart",
+  "signature": "아주 큰 심장형 잎·넓은 그늘",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-tilia-americana-001-v1",
+  "glb": "065-tilia-americana/ew3d-nature-broadleaf-tilia-americana-001-v1.glb",
+  "preview": "065-tilia-americana/ew3d-nature-broadleaf-tilia-americana-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.4254,
+    "depth": 6.9162,
+    "height": 6.6005
+  },
+  "triangles": 2208,
+  "bytes": 285192,
+  "geometrySHA256": "be8cd91cc06cbd539b542721520917ab2b490412593f348d983f84cc01881380",
+  "fileSHA256": "9a4501a0610b20b1cf7548776aa348810b161bed1cc95deb357a61d347e447ab",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.09239012414444825,
+        0.004546893536135367,
+        0.07533652861031537
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.10163123170933702,
+        2.1805468935361354,
+        0.10849421107294085
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.029351991013563547,
+        5.3085468935361355,
+        0.09056290610054762
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3427199999999999,
+      "height": 2.176,
+      "center": [
+        0.09239012414444825,
+        1.0925468935361355,
+        0.07533652861031537
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

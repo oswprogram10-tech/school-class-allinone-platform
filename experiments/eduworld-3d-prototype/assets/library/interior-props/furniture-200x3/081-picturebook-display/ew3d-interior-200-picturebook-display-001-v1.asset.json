@@ -1,0 +1,46 @@
+{
+  "number": 81,
+  "localIndex": 0,
+  "groupNumber": 9,
+  "group": "도서관 가구",
+  "koreanName": "경사형 그림책 전시대",
+  "scientificName": "picturebook display",
+  "slug": "picturebook-display",
+  "form": "picturebook-display",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "1열·2단 수납 · 기본 균형형",
+  "designFeatures": [
+    "1열·2단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-picturebook-display-001-v1",
+  "glb": "081-picturebook-display/ew3d-interior-200-picturebook-display-001-v1.glb",
+  "preview": "081-picturebook-display/ew3d-interior-200-picturebook-display-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.05,
+    "depth": 0.35,
+    "height": 1.05
+  },
+  "triangles": 168,
+  "bytes": 26340,
+  "anchors": {},
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "4368eb7361fde5d967d1300fb8569a0cc3792925436384b578e4f2e25361106a",
+  "fileSHA256": "95bac485db76c38dcd339a61851ace65a42d3fa8b2831e07b53c3b9998033e79",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

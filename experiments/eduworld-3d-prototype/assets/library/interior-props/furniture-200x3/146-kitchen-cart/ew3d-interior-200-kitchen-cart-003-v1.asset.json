@@ -1,0 +1,79 @@
+{
+  "number": 146,
+  "localIndex": 5,
+  "groupNumber": 15,
+  "group": "주방 가구",
+  "koreanName": "조리 보조 카트",
+  "scientificName": "kitchen cart",
+  "slug": "kitchen-cart",
+  "form": "kitchen-cart",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "4단 이동 트레이 · 다단·모듈형",
+  "designFeatures": [
+    "4단 이동 트레이",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-kitchen-cart-003-v1",
+  "glb": "146-kitchen-cart/ew3d-interior-200-kitchen-cart-003-v1.glb",
+  "preview": "146-kitchen-cart/ew3d-interior-200-kitchen-cart-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1554,
+    "depth": 0.582,
+    "height": 0.8634
+  },
+  "triangles": 584,
+  "bytes": 80712,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.07420000000000004,
+        0.19879754323328191,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.07420000000000004,
+        0.4054642098999485,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.07420000000000004,
+        0.6121308765666152,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.07420000000000004,
+        0.8187975432332819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "dffa33dd7bc9b767d16d585de16d049a9b952a768289b665e19054928d986853",
+  "fileSHA256": "cd88e9885232e47cf4198be97bfeb30f5373049373758322b73313c0c7d2d725",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

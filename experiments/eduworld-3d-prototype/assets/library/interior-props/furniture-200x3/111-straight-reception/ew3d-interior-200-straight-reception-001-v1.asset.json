@@ -1,0 +1,69 @@
+{
+  "number": 111,
+  "localIndex": 0,
+  "groupNumber": 12,
+  "group": "사무·공공시설 가구",
+  "koreanName": "일자 안내 데스크",
+  "scientificName": "straight reception",
+  "slug": "straight-reception",
+  "form": "straight-reception",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "1열·2단 수납 · 1분할 전면 · 기본 균형형",
+  "designFeatures": [
+    "1열·2단 수납",
+    "1분할 전면",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-straight-reception-001-v1",
+  "glb": "111-straight-reception/ew3d-interior-200-straight-reception-001-v1.glb",
+  "preview": "111-straight-reception/ew3d-interior-200-straight-reception-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.86,
+    "depth": 0.748,
+    "height": 0.98
+  },
+  "triangles": 232,
+  "bytes": 35852,
+  "anchors": {
+    "static-hinge-reference-00": {
+      "position": [
+        -0.8875000000000001,
+        0.46499999999999997,
+        0.31799999999999995
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "display-surface-01": {
+      "position": [
+        0.0,
+        0.984,
+        -0.019000000000000045
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "1d3f11a747425e4e9edda67a77545f19b6ac81507058bd41a71fe2b91c046ce2",
+  "fileSHA256": "870a3eb48b44f8fe7c1f7a77f5d577a3e3df65dc0b402fbc8a21c9ec611ef9ec",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

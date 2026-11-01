@@ -1,0 +1,80 @@
+{
+  "number": 102,
+  "koreanName": "아까시나무",
+  "scientificName": "Robinia pseudoacacia",
+  "slug": "robinia-pseudoacacia",
+  "groupNumber": 21,
+  "group": "콩과 나무",
+  "architecture": "legume",
+  "leafType": "compound",
+  "signature": "작은 타원형 겹잎·늘어진 흰 꽃",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-robinia-pseudoacacia-003-v1",
+  "glb": "102-robinia-pseudoacacia/ew3d-nature-broadleaf-robinia-pseudoacacia-003-v1.glb",
+  "preview": "102-robinia-pseudoacacia/ew3d-nature-broadleaf-robinia-pseudoacacia-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.311,
+    "depth": 5.6164,
+    "height": 5.6194
+  },
+  "triangles": 7200,
+  "bytes": 915168,
+  "geometrySHA256": "63be75b6b8aa86fe4c764e92099c51798abebe77c5d15353cd388025b900ce6e",
+  "fileSHA256": "92accb0bc148586b4fdacfe1c5a69868d93b9bc5f49658ceae8f2c372a76bdf6",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        0.45694699695588503,
+        0.010896920689436809,
+        -0.10119386206563119
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.2842529503264352,
+        1.8611369206894368,
+        0.0007207326395067548
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.36815087652537826,
+        4.520856920689437,
+        0.06269405034589595
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.29141279999999997,
+      "height": 1.85024,
+      "center": [
+        0.45694699695588503,
+        0.9360169206894369,
+        -0.10119386206563119
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

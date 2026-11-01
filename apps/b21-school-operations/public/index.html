@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="B21 학교 운영 앱 — 학교 일정과 급식 정보를 관리합니다.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <title>B21 학교 운영 · 일정과 급식</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">B21</span>
+      <span>학교 운영</span>
+    </div>
+    <div id="identity" class="identity" hidden>
+      <span id="identity-name" class="identity-name"></span>
+      <span id="identity-school" class="identity-school"></span>
+      <label class="sr-only" for="school-select">학교 선택</label>
+      <select id="school-select" hidden></select>
+      <button id="logout-button" class="button ghost" type="button">로그아웃</button>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <div id="status" class="status" role="status" aria-live="polite">로그인 상태를 확인하는 중입니다.</div>
+
+    <section id="login-panel" class="panel login-panel" aria-labelledby="login-title" hidden>
+      <h1 id="login-title">B21 학교 운영</h1>
+      <p id="login-message">학교 일정과 급식 정보를 관리하려면 로그인해 주세요.</p>
+      <div id="dev-accounts" class="dev-accounts" hidden>
+        <h2>개발용 합성 계정</h2>
+        <p class="muted">개발 환경에서만 표시되는 합성 계정입니다. 실제 학교·교직원 정보가 아닙니다.</p>
+        <ul id="dev-account-list" class="account-list"></ul>
+      </div>
+      <a id="sso-login" class="button primary" href="/api/auth/oidc/start" hidden>ThinkGrow로 로그인</a>
+      <p id="login-help" class="muted">ThinkGrow 자동 로그인(SSO)은 아직 연결되지 않았습니다.</p>
+    </section>
+
+    <section id="app-panel" hidden>
+      <div class="tabs" role="tablist" aria-label="B21 기능">
+        <button id="tab-schedules" class="tab" type="button" role="tab" aria-selected="true" aria-controls="schedules-view">학교 일정</button>
+        <button id="tab-meals" class="tab" type="button" role="tab" aria-selected="false" aria-controls="meals-view">급식 정보</button>
+      </div>
+
+      <section id="no-access" class="panel" hidden aria-labelledby="no-access-title">
+        <h2 id="no-access-title">이 학교 자료를 볼 권한이 없습니다</h2>
+        <p id="no-access-message">학교 관리자에게 열람 권한을 요청해 주세요. 교직원 열람은 학교 관리자가 명시적으로 위임한 경우에만 허용됩니다.</p>
+        <button id="no-access-retry" class="button" type="button">다시 확인</button>
+      </section>
+
+      <section id="schedules-view" role="tabpanel" aria-labelledby="tab-schedules">
+        <div class="toolbar">
+          <div class="month-nav">
+            <button id="schedule-prev" class="button ghost" type="button" aria-label="이전 달">‹</button>
+            <strong id="schedule-month" class="month-label"></strong>
+            <button id="schedule-next" class="button ghost" type="button" aria-label="다음 달">›</button>
+            <button id="schedule-today" class="button ghost" type="button">이번 달</button>
+          </div>
+          <button id="schedule-new" class="button primary" type="button" hidden>일정 등록</button>
+        </div>
+
+        <div class="schedule-layout">
+          <div class="panel calendar-panel">
+            <div id="schedule-calendar" class="calendar" aria-label="월간 일정 달력"></div>
+          </div>
+
+          <div class="panel list-panel">
+            <div class="panel-head">
+              <h2 id="schedule-date-title">날짜를 선택해 주세요</h2>
+              <p class="muted">선택한 날짜의 일정입니다.</p>
+            </div>
+            <p id="schedule-loading" class="loading" hidden>일정을 불러오는 중입니다.</p>
+            <p id="schedule-empty" class="empty" hidden>이 날짜에 등록된 일정이 없습니다.</p>
+            <ul id="schedule-list" class="record-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="meals-view" role="tabpanel" aria-labelledby="tab-meals" hidden>
+        <div class="toolbar">
+          <div class="month-nav">
+            <button id="meal-prev" class="button ghost" type="button" aria-label="이전 달">‹</button>
+            <strong id="meal-month" class="month-label"></strong>
+            <button id="meal-next" class="button ghost" type="button" aria-label="다음 달">›</button>
+            <button id="meal-today" class="button ghost" type="button">이번 달</button>
+          </div>
+          <div class="meal-filters">
+            <label for="meal-date-filter">날짜 보기</label>
+            <input id="meal-date-filter" type="date">
+            <button id="meal-date-clear" class="button ghost" type="button">이 달 전체</button>
+            <button id="meal-new" class="button primary" type="button" hidden>급식 등록</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 id="meal-list-title">이번 달 급식</h2>
+            <p class="muted">학교가 직접 입력한 식단입니다. 영양·알레르기 정보는 제공하지 않습니다.</p>
+          </div>
+          <p id="meal-loading" class="loading" hidden>급식 정보를 불러오는 중입니다.</p>
+          <p id="meal-empty" class="empty" hidden>이 기간에 등록된 급식 정보가 없습니다.</p>
+          <ul id="meal-list" class="record-list"></ul>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="schedule-dialog" aria-labelledby="schedule-dialog-title">
+    <form id="schedule-form" class="dialog-form" novalidate>
+      <h2 id="schedule-dialog-title">일정 등록</h2>
+      <input type="hidden" name="id">
+      <p id="schedule-form-error" class="form-error" role="alert" hidden></p>
+
+      <label class="field">
+        <span>제목</span>
+        <input name="title" type="text" maxlength="80" autocomplete="off" required>
+        <small class="field-error" data-field="title"></small>
+      </label>
+
+      <div class="field-row">
+        <label class="field">
+          <span>날짜</span>
+          <input name="date" type="date" required>
+          <small class="field-error" data-field="date"></small>
+        </label>
+        <label class="field">
+          <span>분류</span>
+          <select name="category">
+            <option value="academic">수업·학사</option>
+            <option value="event">행사</option>
+            <option value="exam">시험</option>
+            <option value="holiday">휴업·휴일</option>
+            <option value="other">기타</option>
+          </select>
+          <small class="field-error" data-field="category"></small>
+        </label>
+      </div>
+
+      <div class="field-row">
+        <label class="field">
+          <span>시작 시각 <em>선택</em></span>
+          <input name="startTime" type="time">
+          <small class="field-error" data-field="startTime"></small>
+        </label>
+        <label class="field">
+          <span>종료 시각 <em>선택</em></span>
+          <input name="endTime" type="time">
+          <small class="field-error" data-field="endTime"></small>
+        </label>
+      </div>
+
+      <label class="field">
+        <span>안내 내용 <em>선택</em></span>
+        <textarea name="note" rows="4" maxlength="2000" placeholder="교직원에게 안내할 내용을 입력해 주세요."></textarea>
+        <small class="field-error" data-field="note"></small>
+      </label>
+
+      <p class="muted">시간은 한국 시간 기준입니다. 출석·학생별 기록·건강 정보는 입력하지 않습니다.</p>
+
+      <div class="dialog-actions">
+        <button type="button" class="button ghost" data-close>취소</button>
+        <button type="submit" class="button primary" id="schedule-save">저장</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="meal-dialog" aria-labelledby="meal-dialog-title">
+    <form id="meal-form" class="dialog-form" novalidate>
+      <h2 id="meal-dialog-title">급식 등록</h2>
+      <input type="hidden" name="id">
+      <p id="meal-form-error" class="form-error" role="alert" hidden></p>
+
+      <div class="field-row">
+        <label class="field">
+          <span>날짜</span>
+          <input name="date" type="date" required>
+          <small class="field-error" data-field="date"></small>
+        </label>
+        <label class="field">
+          <span>급식 구분</span>
+          <select name="mealType">
+            <option value="breakfast">조식</option>
+            <option value="lunch">중식</option>
+            <option value="dinner">석식</option>
+            <option value="snack">간식</option>
+          </select>
+          <small class="field-error" data-field="mealType"></small>
+        </label>
+      </div>
+
+      <label class="field">
+        <span>식단</span>
+        <textarea name="menu" rows="5" maxlength="2000" placeholder="예: 현미밥, 된장국, 배추김치" required></textarea>
+        <small class="field-error" data-field="menu"></small>
+      </label>
+
+      <label class="field">
+        <span>안내 <em>선택</em></span>
+        <textarea name="note" rows="2" maxlength="1000" placeholder="급식 시간이나 장소 등 필요한 안내"></textarea>
+        <small class="field-error" data-field="note"></small>
+      </label>
+
+      <p class="muted">알레르기·건강 정보와 확인되지 않은 영양 정보는 입력하지 않습니다.</p>
+
+      <div class="dialog-actions">
+        <button type="button" class="button ghost" data-close>취소</button>
+        <button type="submit" class="button primary" id="meal-save">저장</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

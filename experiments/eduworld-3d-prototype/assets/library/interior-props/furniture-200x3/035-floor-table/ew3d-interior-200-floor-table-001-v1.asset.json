@@ -1,0 +1,56 @@
+{
+  "number": 35,
+  "localIndex": 4,
+  "groupNumber": 4,
+  "group": "테이블",
+  "koreanName": "낮은 좌식 테이블",
+  "scientificName": "floor table",
+  "slug": "floor-table",
+  "form": "floor-table",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · 직선 상판 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "직선 상판",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-floor-table-001-v1",
+  "glb": "035-floor-table/ew3d-interior-200-floor-table-001-v1.glb",
+  "preview": "035-floor-table/ew3d-interior-200-floor-table-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2,
+    "depth": 0.7,
+    "height": 0.32
+  },
+  "triangles": 76,
+  "bytes": 14916,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.324,
+        0.0
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "77a06c58bbb3299e90e0aee55441ecb779edce225854ee1fa6daa7d5600255dd",
+  "fileSHA256": "efbad08db222a92793e35fa609864a1cc2de41691232c440470e97c8e52a7d22",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

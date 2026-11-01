@@ -1,0 +1,64 @@
+{
+  "number": 154,
+  "localIndex": 3,
+  "groupNumber": 16,
+  "group": "침실 가구",
+  "koreanName": "로프트 침대",
+  "scientificName": "loft bed",
+  "slug": "loft-bed",
+  "form": "loft-bed",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "측판 지지대 · 직선 상판 · 다단·모듈형",
+  "designFeatures": [
+    "측판 지지대",
+    "직선 상판",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-loft-bed-003-v1",
+  "glb": "154-loft-bed/ew3d-interior-200-loft-bed-003-v1.glb",
+  "preview": "154-loft-bed/ew3d-interior-200-loft-bed-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.325,
+    "depth": 1.9546,
+    "height": 2.0021
+  },
+  "triangles": 792,
+  "bytes": 106920,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        -0.15104999999999996,
+        0.7261184515679432,
+        0.4365
+      ],
+      "kind": "work-surface"
+    },
+    "lie-down-01": {
+      "position": [
+        -0.15104999999999996,
+        1.677118451567943,
+        0.0
+      ],
+      "kind": "lie-down"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "9d410185cd07657fd4ffbe8b14df6feda9142633b63bc7e7a0b3b9f949cc2123",
+  "fileSHA256": "858fcb7bb7809eeab48a342599a91dc38a01bc7c32990f702aaf5ae051976293",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

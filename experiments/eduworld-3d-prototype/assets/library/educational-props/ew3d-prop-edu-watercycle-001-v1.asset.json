@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 38,
+  "slug": "watercycle",
+  "variant": 1,
+  "koreanName": "물의 순환 전시 모형",
+  "variationName": "산·구름·바다 순환형",
+  "assetId": "ew3d-prop-edu-watercycle-001",
+  "glb": "ew3d-prop-edu-watercycle-001-v1.glb",
+  "preview": "ew3d-prop-edu-watercycle-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1979,
+    "depth": 0.75,
+    "height": 1.0781
+  },
+  "triangles": 1230,
+  "bytes": 161248,
+  "meshSHA256": "3cd617fc6c2c96d733699cdc021d4cbabe168012ecd18385baadcc264cda9588",
+  "features": [
+    "mountain-cloud-ocean water cycle"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "number": 125,
+  "groupNumber": 16,
+  "group": "바다 어류",
+  "koreanName": "만타가오리",
+  "slug": "manta-ray",
+  "silhouetteCue": "넓은 삼각 가슴지느러미·납작한 몸",
+  "habitat": "바다·해양 관찰 수조",
+  "placement": "underwater",
+  "scaleClass": "소형–초대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/125-manta-ray/ew3d-a160-manta-ray-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "manta ray",
+  "form": "manta-ray",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-manta-ray-001-v1",
+  "glb": "125-manta-ray/ew3d-a160-manta-ray-001-v1.glb",
+  "preview": "125-manta-ray/ew3d-a160-manta-ray-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.4008,
+    "depth": 2.9797,
+    "height": 0.2519
+  },
+  "triangles": 948,
+  "bytes": 129580,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.2585779581123385,
+        0.23805060345692552,
+        1.0880480729893947
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.25062735355854276,
+        0.902258472810754,
+        0.3508782949819598
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.24591756727391562,
+        0.23805060345692552,
+        1.0970912093025538
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.25062735355854276,
+        0.902258472810754,
+        0.3508782949819598
+      ]
+    },
+    "swim-centre": {
+      "position": [
+        0.0,
+        0.12592592592592589,
+        0.5253486993015222
+      ],
+      "kind": "swim-centre"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.12592592592592589,
+        1.4898736772241032
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "넓은 마름모 가슴지느러미·머리 지느러미 두 개·가는 꼬리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 125,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.17,
+    "eyeStyle": "small rounded eye; species position retained",
+    "bodyPlan": "ray",
+    "pectoralFinCount": 2,
+    "tailFinPlane": "no-caudal-fin"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "8f53a7df3501bd5034a8cdfaa728b9d4470a5219070ba48754265da3234c5131",
+  "fileSHA256": "dba0f6f43c01e13dd7118272a8c244180e1401ba10cca5da659d21b8b4be27c4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "125-manta-ray/ew3d-a160-manta-ray-001-v1-side.png",
+  "visualSignature": "넓은 마름모 가슴지느러미·머리 지느러미 두 개·가는 꼬리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 125,
+    "face": "윗면의 작은 눈을 몸의 가장자리에서 드러냄",
+    "identity": "넓은 머리 지느러미와 납작한 몸 유지",
+    "caution": "복부의 입·아가미를 전면의 사람 얼굴처럼 꾸미지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

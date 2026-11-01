@@ -1,0 +1,80 @@
+{
+  "number": 111,
+  "koreanName": "녹나무",
+  "scientificName": "Cinnamomum camphora",
+  "slug": "cinnamomum-camphora",
+  "groupNumber": 23,
+  "group": "녹나무 계열",
+  "architecture": "laurel",
+  "leafType": "oval",
+  "signature": "굵게 갈라진 줄기·둥근 상록 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-cinnamomum-camphora-003-v1",
+  "glb": "111-cinnamomum-camphora/ew3d-nature-broadleaf-cinnamomum-camphora-003-v1.glb",
+  "preview": "111-cinnamomum-camphora/ew3d-nature-broadleaf-cinnamomum-camphora-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.5539,
+    "depth": 7.901,
+    "height": 6.1018
+  },
+  "triangles": 2488,
+  "bytes": 320792,
+  "geometrySHA256": "69c0028274c5d4f59d3a816715f4773d7fa9bc954d7270e4e319da55bfa381d5",
+  "fileSHA256": "9be13da919d6433040be4d4d0559ab9e7515344722a6456b5b472e10a7ad2b01",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.04492350505338516,
+        0.01794988181325066,
+        -0.017126776577095937
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.17792378347638663,
+        2.0249898818132506,
+        -0.03872797859203199
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.02858238985560027,
+        4.910109881813251,
+        -0.6469494439057468
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.31610879999999997,
+      "height": 2.00704,
+      "center": [
+        -0.04492350505338516,
+        1.0214698818132506,
+        -0.017126776577095937
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

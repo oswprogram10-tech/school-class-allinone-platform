@@ -1,0 +1,66 @@
+{
+  "number": 14,
+  "family": "cold",
+  "group": "한랭·적설",
+  "name": "다락형 꺾임지붕 주택",
+  "slug": "gambrel",
+  "features": "두 단계 경사·넓은 다락·측면 창",
+  "assetId": "ew3d-bld-res-rural-cold-004-v1",
+  "glb": "02-cold/ew3d-bld-res-rural-cold-004-v1.glb",
+  "dimensions": {
+    "width": 4.4,
+    "depth": 4.04,
+    "height": 3.83
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.72,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 658,
+  "bytes": 89004,
+  "geometrySHA256": "69d4e29b4ccaf70a6874d9810c6c6b97ad03ce5f708f4c04c1771af371c1935f",
+  "fileSHA256": "150d7fd6df17387810064998eb8717d5dbd43b031f71f39150d6185b0542964e",
+  "preview": "02-cold/ew3d-bld-res-rural-cold-004-v1-preview.png",
+  "rearPreview": "02-cold/ew3d-bld-res-rural-cold-004-v1-rear.png",
+  "koreanName": "다락형 꺾임지붕 주택",
+  "englishName": "rural cold gambrel",
+  "dimensionsGameUnits": {
+    "width": 4.4,
+    "depth": 4.04,
+    "height": 3.83
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.28,
+        -0.12
+      ],
+      "size": [
+        4,
+        2.2,
+        3.4
+      ],
+      "rotation": 0
+    }
+  ]
+}

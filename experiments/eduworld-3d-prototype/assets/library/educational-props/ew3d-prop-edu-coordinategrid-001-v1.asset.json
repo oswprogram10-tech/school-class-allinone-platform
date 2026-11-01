@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 60,
+  "slug": "coordinategrid",
+  "variant": 1,
+  "koreanName": "좌표 평면 바닥 보드",
+  "variationName": "사분면 좌표 경로",
+  "assetId": "ew3d-prop-edu-coordinategrid-001",
+  "glb": "ew3d-prop-edu-coordinategrid-001-v1.glb",
+  "preview": "ew3d-prop-edu-coordinategrid-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.5,
+    "depth": 1.1667,
+    "height": 0.1333
+  },
+  "triangles": 488,
+  "bytes": 67736,
+  "meshSHA256": "d1206afe75a89c559f881b87b4fdb46a44f0764157898b880c7b80b69f25f03c",
+  "features": [
+    "four-quadrant Cartesian floor path"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

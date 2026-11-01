@@ -1,0 +1,52 @@
+{
+  "number": 45,
+  "assetId": "ew3d-bld-cct-c02-11-a-v1",
+  "candidateId": "C02-11",
+  "groupId": "C02",
+  "domain": "상업·생활",
+  "family": "식료품·생활 식품",
+  "name": "벌꿀 전문점",
+  "koreanName": "벌꿀 전문점",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "shop",
+  "interiorType": "shop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "선반형 매장·차양·입고 출입구",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C02/ew3d-bld-cct-c02-11-a-v1.glb",
+  "preview": "C02/ew3d-bld-cct-c02-11-a-v1-preview.png",
+  "rearPreview": "C02/ew3d-bld-cct-c02-11-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.2,
+    "depth": 5.17,
+    "height": 3.33
+  },
+  "dimensions": {
+    "width": 5.2,
+    "depth": 5.17,
+    "height": 3.33
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.355,
+    "side": "+Z"
+  },
+  "triangles": 752,
+  "bytes": 100972,
+  "geometrySHA256": "6472deeafef5c75db79bf5bd6f7cd9d318fe9c9fdeacd6505da203cdfd132287",
+  "fileSHA256": "5cd278596113652cb4400e58590145102c3aa52fec1ff6772101ead560d26587",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

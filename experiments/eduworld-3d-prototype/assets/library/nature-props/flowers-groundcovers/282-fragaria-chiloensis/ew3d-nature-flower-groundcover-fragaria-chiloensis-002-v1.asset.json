@@ -1,0 +1,86 @@
+{
+  "number": 282,
+  "koreanName": "칠레딸기",
+  "scientificName": "Fragaria chiloensis",
+  "modeledTaxon": "Fragaria chiloensis",
+  "slug": "fragaria-chiloensis",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "칠레딸기"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-fragaria-chiloensis-002-v1",
+  "glb": "282-fragaria-chiloensis/ew3d-nature-flower-groundcover-fragaria-chiloensis-002-v1.glb",
+  "preview": "282-fragaria-chiloensis/ew3d-nature-flower-groundcover-fragaria-chiloensis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3452,
+    "depth": 0.41,
+    "height": 0.1127
+  },
+  "triangles": 9656,
+  "bytes": 1224540,
+  "habit": "mat",
+  "floralArchitecture": "strawberry",
+  "leafType": "trifoliate",
+  "signature": "mat / strawberry / trifoliate 잎 / 5갈래 기본 화피",
+  "petalColor": "F1EBDD",
+  "foliageColor": "9DB498",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.010431706192741044,
+        0.0026434603495186027,
+        -0.020550833318881467
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.024709996490039667,
+        0.0026434603495186027,
+        -0.009680230806093648
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.09189030472015852,
+        0.0026434603495186027,
+        0.017960883399085477
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.035672855065829914,
+        0.0026434603495186027,
+        -0.13350467947717096
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.040588267940575434,
+        0.0026434603495186027,
+        0.11745898699261481
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "02d8279d85f87bf6e14ecc0c47b715908f877c5c1a0c0e2ece87cb344f98fc74",
+  "fileSHA256": "cc32d7e9b3d57176d3d3944b1d09e89b40dfe414ef45c452a3f16d5139b1186f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

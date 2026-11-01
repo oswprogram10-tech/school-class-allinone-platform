@@ -1,0 +1,56 @@
+{
+  "number": 36,
+  "localIndex": 5,
+  "groupNumber": 4,
+  "group": "테이블",
+  "koreanName": "소파 테이블",
+  "scientificName": "coffee table",
+  "slug": "coffee-table",
+  "form": "coffee-table",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "측면·뒤 보강대 · 타원 상판 · 보강·분할형",
+  "designFeatures": [
+    "측면·뒤 보강대",
+    "타원 상판",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-coffee-table-002-v1",
+  "glb": "036-coffee-table/ew3d-interior-200-coffee-table-002-v1.glb",
+  "preview": "036-coffee-table/ew3d-interior-200-coffee-table-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1136,
+    "depth": 0.63,
+    "height": 0.42
+  },
+  "triangles": 204,
+  "bytes": 31100,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.424,
+        0.0
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "24ccf44e468fbaf5f9541cdbed10ddf7886ce486b5ee2993db0291aace0c81c7",
+  "fileSHA256": "54cfe9ba3a6dc6a2d2c0813a61f442148e7999144eb509229657f5d0f01ae09d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

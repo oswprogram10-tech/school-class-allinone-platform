@@ -1,0 +1,78 @@
+{
+  "number": 300,
+  "koreanName": "포복향나무",
+  "scientificName": "Juniperus sabina low cultivars",
+  "modeledTaxon": "Juniperus sabina low cultivars",
+  "slug": "juniperus-sabina-low-cultivars",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "horticultural-form",
+  "scopeNote": "저성 포복 원예형",
+  "sourceLabels": [
+    "포복향나무"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-juniperus-sabina-low-cultivars-001-v1",
+  "glb": "300-juniperus-sabina-low-cultivars/ew3d-nature-flower-groundcover-juniperus-sabina-low-cultivars-001-v1.glb",
+  "preview": "300-juniperus-sabina-low-cultivars/ew3d-nature-flower-groundcover-juniperus-sabina-low-cultivars-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.831,
+    "depth": 0.9071,
+    "height": 0.2665
+  },
+  "triangles": 6180,
+  "bytes": 785620,
+  "habit": "conifer-mat",
+  "floralArchitecture": "foliage",
+  "leafType": "scale",
+  "signature": "conifer-mat / foliage / scale 잎",
+  "petalColor": "97B7A6",
+  "foliageColor": "9AB8A3",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.04084938170135505,
+        0.0058033362094047185,
+        0.0522755067889335
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.10312039261893674,
+        0.0058033362094047185,
+        0.0522755067889335
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07162278456568694,
+        0.0058033362094047185,
+        0.15530989240550486
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.05890405081853019,
+        0.0058033362094047185,
+        -0.15346339505207152
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "f7cbb808350fe08eed7bdc3c2747abab0caa375f7cdc17bb22f27c4b0a990c3d",
+  "fileSHA256": "f9e08c5479ad6338251cfa8add206152d32722c4ba065dde60cf01f76dc42823",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

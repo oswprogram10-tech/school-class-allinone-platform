@@ -1,0 +1,52 @@
+{
+  "number": 517,
+  "assetId": "ew3d-bld-cct-c24-03-a-v1",
+  "candidateId": "C24-03",
+  "groupId": "C24",
+  "domain": "상업·생활",
+  "family": "생활 공공·위생·지역 지원",
+  "name": "마을회관",
+  "koreanName": "마을회관",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "civic",
+  "interiorType": "office",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "안내 입구·대기·위생 구역 분리",
+  "sourceRefs": [
+    "bca",
+    "industry"
+  ],
+  "glb": "C24/ew3d-bld-cct-c24-03-a-v1.glb",
+  "preview": "C24/ew3d-bld-cct-c24-03-a-v1-preview.png",
+  "rearPreview": "C24/ew3d-bld-cct-c24-03-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.92,
+    "depth": 6.15,
+    "height": 4.28
+  },
+  "dimensions": {
+    "width": 7.92,
+    "depth": 6.15,
+    "height": 4.28
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.275,
+    "side": "+Z"
+  },
+  "triangles": 479,
+  "bytes": 66600,
+  "geometrySHA256": "cddc8a9180cbe8e3cadb6684085f0c4ccfe55d402bc36ddbd69241da166f734b",
+  "fileSHA256": "3a29a4dd62d563aa063b963f4400e1029c8e9a62509d24d9943507cb157a14a0",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

@@ -1,0 +1,46 @@
+{
+  "number": 77,
+  "localIndex": 6,
+  "groupNumber": 8,
+  "group": "교실·학습 가구",
+  "koreanName": "포켓형 학습자료장",
+  "scientificName": "learning pocket rack",
+  "slug": "learning-pocket-rack",
+  "form": "learning-pocket-rack",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "2열·3단 수납 · 기본 균형형",
+  "designFeatures": [
+    "2열·3단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-learning-pocket-rack-001-v1",
+  "glb": "077-learning-pocket-rack/ew3d-interior-200-learning-pocket-rack-001-v1.glb",
+  "preview": "077-learning-pocket-rack/ew3d-interior-200-learning-pocket-rack-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.2575,
+    "height": 1.35
+  },
+  "triangles": 196,
+  "bytes": 29872,
+  "anchors": {},
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "17d93df6cbcbad23760edba95e2ac2921e9521f655e7037f39f0b833208900b6",
+  "fileSHA256": "360ea53809f9ee52a80ea409db03497092951c4a2135428355ea19cdda67e7a2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

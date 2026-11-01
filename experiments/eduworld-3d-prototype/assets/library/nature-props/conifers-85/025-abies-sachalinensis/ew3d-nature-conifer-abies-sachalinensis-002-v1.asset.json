@@ -1,0 +1,77 @@
+{
+  "number": 25,
+  "koreanName": "사할린전나무",
+  "scientificName": "Abies sachalinensis",
+  "slug": "abies-sachalinensis",
+  "groupNumber": 5,
+  "group": "동아시아 전나무류",
+  "architecture": "fir",
+  "signature": "가늘고 높은 수관·부드러운 납작한 잎",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-abies-sachalinensis-002-v1",
+  "glb": "025-abies-sachalinensis/ew3d-nature-conifer-abies-sachalinensis-002-v1.glb",
+  "preview": "025-abies-sachalinensis/ew3d-nature-conifer-abies-sachalinensis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.3593,
+    "depth": 3.7898,
+    "height": 7.3931
+  },
+  "triangles": 13562,
+  "bytes": 1716412,
+  "geometrySHA256": "54d9137090fa4ac79434f690b311d7adcc17e2363b2311b4cd47da1e8f9bdaeb",
+  "fileSHA256": "a6a21fd60f6b1e49b8552236cea7f11b5474420125c8c728b953b77f20a7f74f",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.15499456974035408,
+        0.016514227651260246,
+        0.12369783388524125
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.11750141672833635,
+        1.0219942276512601,
+        0.14606407063024465
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.5668810012773211,
+        7.16260422765126,
+        -0.13618776700259994
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3228309,
+      "height": 1.00548,
+      "center": [
+        -0.15499456974035408,
+        0.5192542276512602,
+        0.12369783388524125
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -30,6 +30,18 @@ class RuntimeConfigTests(unittest.TestCase):
         env = {r["name"]: r for r in merge_environment(None, {}, "demo-think-grow")}
         for name, value in DEFAULTS.items():
             self.assertEqual(env[name]["value"], value)
+        self.assertEqual(env["THINKGROW_TEACHER_SIGNUP_MODE"]["value"], "school_approval")
+        self.assertEqual(env["THINKGROW_ADMIN_API_URL"]["value"],
+                         "https://thinkgrow-admin-api-hsadavgjkq-uc.a.run.app")
+
+    def test_shared_signup_secret_is_removed_from_generated_runtime_environment(self):
+        existing = self.existing()
+        existing["template"]["containers"][0]["env"].append({
+            "name": "THINKGROW_TEACHER_SIGNUP_INVITE", "valueSource": {
+                "secretKeyRef": {"secret": "thinkgrow-signup-invite", "version": "latest"}}})
+        env = {row["name"]: row for row in merge_environment(existing, {}, "demo-think-grow")}
+        self.assertNotIn("THINKGROW_TEACHER_SIGNUP_INVITE", env)
+        self.assertEqual(env["THINKGROW_TEACHER_SIGNUP_MODE"]["value"], "school_approval")
 
     def test_activation_keeps_policy_and_explicit_changes_require_reverification(self):
         env = {r["name"]: r for r in merge_environment(self.existing(), {}, "demo-think-grow", True)}

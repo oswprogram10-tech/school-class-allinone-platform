@@ -1,0 +1,84 @@
+{
+  "number": 74,
+  "groupNumber": 13,
+  "group": "수상 이동 수단",
+  "name": "돛단배",
+  "slug": "sailboat",
+  "identifyingStructure": "돛대·돛·낮은 갑판",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "돛단배",
+  "scientificName": "sailboat",
+  "form": "sailboat",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "water-surface",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "내부를 비운 이중 선체 · 돛대·두 삼각 돛 · 좌석·갑판 구성 1",
+  "designFeatures": [
+    "내부를 비운 이중 선체",
+    "돛대·두 삼각 돛",
+    "좌석·갑판 구성 1"
+  ],
+  "assetId": "ew3d-v96-sailboat-001-v1",
+  "glb": "074-sailboat/ew3d-v96-sailboat-001-v1.glb",
+  "preview": "074-sailboat/ew3d-v96-sailboat-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.12,
+    "depth": 3.25,
+    "height": 3.1
+  },
+  "triangles": 252,
+  "bytes": 38556,
+  "frontAxis": "-Z",
+  "anchors": {
+    "waterline": {
+      "position": [
+        -0.0,
+        0.24,
+        -0.0
+      ],
+      "kind": "water-surface"
+    },
+    "boarding": {
+      "position": [
+        -0.5936000000000001,
+        0.24,
+        0.2
+      ],
+      "kind": "boarding-reference"
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.625
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "94f91b1478b8f20de56fd66f2b6eb989f70a981a82c31f092cf45fb5b41f01ba",
+  "fileSHA256": "7679dc804a4718fe289ba50be832905ff923562c9054cb7021e02a0e40c2557d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "number": 201,
+  "koreanName": "꼬마부들",
+  "scientificName": "Typha minima",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "cattail",
+  "height": 0.45,
+  "seed": 3336368430,
+  "variantCount": 2,
+  "slug": "typha-minima",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "갈색 부들 이삭과 긴 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-typha-minima-001-v1",
+  "glb": "201-typha-minima/ew3d-nature-landscape-plus-typha-minima-001-v1.glb",
+  "preview": "201-typha-minima/ew3d-nature-landscape-plus-typha-minima-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.357,
+    "depth": 0.3288,
+    "height": 0.5048
+  },
+  "triangles": 1760,
+  "bytes": 229844,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.06676552747126022,
+        0.00018145153009942308,
+        0.019321676207200267
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.058324874671276124,
+        0.00018145153009942308,
+        0.06795714886187665
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.0010597163505998352,
+        0.00018145153009942308,
+        -0.052402679393608015
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.038573679092540405,
+        0.00018145153009942308,
+        0.07646050583755694
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        -0.07613400548293972,
+        0.00018145153009942308,
+        0.006781491723855592
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.005234472528739792,
+        0.00018145153009942308,
+        0.019321676207200267
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "cb434ebeed90c4c876b0e5068170ab8b35995745282e9483775b3f0a75d08b68",
+  "fileSHA256": "9b23fb4a65224b09747bedcef68f0c1b9761919ca6b304796e58bba34a695bd7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

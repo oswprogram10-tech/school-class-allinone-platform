@@ -1,0 +1,52 @@
+{
+  "number": 914,
+  "assetId": "ew3d-bld-cct-l18-07-b-v1",
+  "candidateId": "L18-07",
+  "groupId": "L18",
+  "domain": "문화·여가",
+  "family": "동식물·환경 관람",
+  "name": "곤충생태관",
+  "koreanName": "곤충생태관",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "nature-museum",
+  "interiorType": "learning",
+  "assetUnit": "독립 건물/복합시설 후보",
+  "visualFocus": "온실·큰 수조·서식환경 전시",
+  "sourceRefs": [
+    "industry",
+    "museums"
+  ],
+  "glb": "L18/ew3d-bld-cct-l18-07-b-v1.glb",
+  "preview": "L18/ew3d-bld-cct-l18-07-b-v1-preview.png",
+  "rearPreview": "L18/ew3d-bld-cct-l18-07-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 9.0328,
+    "depth": 7.6385,
+    "height": 5.35
+  },
+  "dimensions": {
+    "width": 9.0328,
+    "depth": 7.6385,
+    "height": 5.35
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.72927,
+    "side": "+Z"
+  },
+  "triangles": 1226,
+  "bytes": 160832,
+  "geometrySHA256": "cf0a8766c364cc185da7b980483ad56ea2d848aeb92bbd622d806545e2ad0aa1",
+  "fileSHA256": "6123711671cc4c7b96fbfd16d93800e8e0924e02b132cb782224a98401b8a5ec",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

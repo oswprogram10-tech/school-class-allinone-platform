@@ -1,0 +1,79 @@
+{
+  "number": 67,
+  "koreanName": "낙우송",
+  "scientificName": "Taxodium distichum",
+  "slug": "taxodium-distichum",
+  "groupNumber": 14,
+  "group": "거대목·습지 침엽수",
+  "architecture": "swamp",
+  "signature": "깃털형 잎·넓은 밑동·습지형 기근",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-taxodium-distichum-002-v1",
+  "glb": "067-taxodium-distichum/ew3d-nature-conifer-taxodium-distichum-002-v1.glb",
+  "preview": "067-taxodium-distichum/ew3d-nature-conifer-taxodium-distichum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.3313,
+    "depth": 5.7934,
+    "height": 8.6561
+  },
+  "triangles": 16034,
+  "bytes": 2028076,
+  "geometrySHA256": "1c666c2be16a2775a59cf0ec609c20531a6f58b1c40a8b2f0fd769a5d807d891",
+  "fileSHA256": "a83a9587cd8fc2d3934733b2921e494c498efae64387e521a131c22351fce1b3",
+  "anchors": {
+    "root": {
+      "position": [
+        0.04209207803255044,
+        0.05142312927247036,
+        -0.2488996526257432
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.12018543937049977,
+        1.56990312927247,
+        -0.20728913643112182
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.532322505534725,
+        8.44524312927247,
+        -0.5541621044622551
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.7706286,
+      "height": 1.5184799999999998,
+      "center": [
+        0.04209207803255044,
+        0.8106631292724703,
+        -0.2488996526257432
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation.",
+    "Deciduous conifer: both variants depict leaf-on growing season.",
+    "Knees depict a wetland-grown specimen, not all habitats of this species."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

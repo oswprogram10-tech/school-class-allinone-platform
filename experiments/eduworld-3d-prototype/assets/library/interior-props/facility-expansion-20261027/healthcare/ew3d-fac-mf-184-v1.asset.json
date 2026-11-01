@@ -1,0 +1,68 @@
+{
+  "number": 104,
+  "researchId": "MF-184",
+  "assetId": "ew3d-fac-mf-184-v1",
+  "name": "소아 중환자실",
+  "field": "의료·돌봄",
+  "family": "healthcare",
+  "group": "interior.facility.healthcare",
+  "features": "보호자 전실·소아 관찰실",
+  "drawnFunctionalFeatures": [
+    "table",
+    "room"
+  ],
+  "assetUnit": "부속동/실내 모듈",
+  "catalogueCategory": "interior-module",
+  "glb": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-184-v1.glb",
+  "gamePath": "assets/library/interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-184-v1.glb",
+  "dimensions": {
+    "width": 3.6,
+    "depth": 3.0,
+    "height": 1.65
+  },
+  "entrance": null,
+  "interiorType": null,
+  "triangles": 336,
+  "bytes": 46976,
+  "geometrySHA256": "ef36ba014cb208cf80c6d459ebbd028f5af48fa81bbc94b331a8791e2d1c59e5",
+  "fileSHA256": "4dffbc8092f1cd81f2068ca0c2fe32562cd1206a47bafed913d1a21861fe3e31",
+  "preview": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-184-v1-oblique.png",
+  "frontPreview": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-184-v1-front.png",
+  "sidePreview": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-184-v1-side.png",
+  "sourceRefs": [
+    "hbn"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": false,
+  "koreanName": "소아 중환자실",
+  "dimensionsGameUnits": {
+    "width": 3.6,
+    "depth": 3.0,
+    "height": 1.65
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": false,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "실내 입실 기능과 연동할 부속 구역. 독립 외관을 억지로 만들지 않음.",
+  "comparison": {
+    "name": "내과 의원 · A · 기본형",
+    "id": "model:ew3d-bld-cct-c15-02-a-v1",
+    "assetId": "ew3d-bld-cct-c15-02-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/C15/ew3d-bld-cct-c15-02-a-v1.glb"
+  },
+  "differences": "보유 명세의 ‘내과 의원’와 비교해 보호자 전실·소아 관찰실의 전용 구성은 명시되지 않았다. 별도 공정·장치와 배치 단위를 가진 후보로 분류했다. 메시를 직접 대조하면 일부가 이미 표현되어 있을 수 있다.",
+  "collisionRecommendation": "nonblocking interior display module"
+}

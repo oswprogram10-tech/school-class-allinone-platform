@@ -1,0 +1,66 @@
+{
+  "number": 35,
+  "family": "tropical",
+  "group": "열대·다우",
+  "name": "루버 외피 주택",
+  "slug": "louver",
+  "features": "외부 수평 루버·엇갈린 차양판",
+  "assetId": "ew3d-bld-res-rural-tropical-005-v1",
+  "glb": "04-tropical/ew3d-bld-res-rural-tropical-005-v1.glb",
+  "dimensions": {
+    "width": 4.35,
+    "depth": 3.49,
+    "height": 3.28
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.445,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 842,
+  "bytes": 112220,
+  "geometrySHA256": "bdd237b142159e1395c22fc7b844b761be64a28360fb212c6f7d491d24f8eb6a",
+  "fileSHA256": "20b421c4823849e9848fe6ce38214361c56b95886d5f8037ffcb92061306b4ec",
+  "preview": "04-tropical/ew3d-bld-res-rural-tropical-005-v1-preview.png",
+  "rearPreview": "04-tropical/ew3d-bld-res-rural-tropical-005-v1-rear.png",
+  "koreanName": "루버 외피 주택",
+  "englishName": "rural tropical louver",
+  "dimensionsGameUnits": {
+    "width": 4.35,
+    "depth": 3.49,
+    "height": 3.28
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.205,
+        -0.095
+      ],
+      "size": [
+        3.85,
+        2.05,
+        2.8
+      ],
+      "rotation": 0
+    }
+  ]
+}

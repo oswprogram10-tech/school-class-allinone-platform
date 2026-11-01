@@ -1,0 +1,86 @@
+{
+  "number": 337,
+  "koreanName": "골고사리",
+  "scientificName": "Asplenium scolopendrium",
+  "modeledTaxon": "Asplenium scolopendrium",
+  "slug": "asplenium-scolopendrium",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "꼬리고사리"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-asplenium-scolopendrium-002-v1",
+  "glb": "337-asplenium-scolopendrium/ew3d-nature-flower-groundcover-asplenium-scolopendrium-002-v1.glb",
+  "preview": "337-asplenium-scolopendrium/ew3d-nature-flower-groundcover-asplenium-scolopendrium-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7056,
+    "depth": 0.9749,
+    "height": 0.3431
+  },
+  "triangles": 1104,
+  "bytes": 146000,
+  "habit": "fern",
+  "floralArchitecture": "hartfern",
+  "leafType": "blade",
+  "signature": "fern / hartfern / blade 잎",
+  "petalColor": "C1D3A6",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.026172945900669264,
+        0.0,
+        0.0062895787951238735
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.1033191909617177,
+        0.0,
+        0.030153708913773513
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.15265233928976493,
+        0.0,
+        0.09083398355732535
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.12738584993643892,
+        0.0,
+        -0.24167692342519026
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.1381766089851506,
+        0.0,
+        0.30926122233472125
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "f451ddbd107e4c5fdb9611a2e30a238e196a8fdb780b84988744a2c9ebffe042",
+  "fileSHA256": "ebabba7f284c9a6f5dd688928fdae65dcd3a28c08399b8114166a24f71c90874",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "number": 139,
+  "koreanName": "칸나",
+  "scientificName": "Canna indica",
+  "modeledTaxon": "Canna indica",
+  "slug": "canna-indica",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "칸나"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-canna-indica-002-v1",
+  "glb": "139-canna-indica/ew3d-nature-flower-groundcover-canna-indica-002-v1.glb",
+  "preview": "139-canna-indica/ew3d-nature-flower-groundcover-canna-indica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9191,
+    "depth": 0.8928,
+    "height": 1.0247
+  },
+  "triangles": 626,
+  "bytes": 85588,
+  "habit": "clump",
+  "floralArchitecture": "canna",
+  "leafType": "large-oval",
+  "signature": "clump / canna / large-oval 잎 / 5갈래 기본 화피",
+  "petalColor": "D9AE92",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.029521642772057127,
+        0.003067213739329879,
+        0.004537105146154741
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.029521642772057127,
+        0.003067213739329879,
+        0.004537105146154741
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "ce09e6b0b015f7ded46566bc8cb0eb0145b2db1bc368e8d5100ed4d3cf08fcbb",
+  "fileSHA256": "de659aeeec4d7258cc2d6c9c3d69b084f1326d56df42ad960ba45b584f856365",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

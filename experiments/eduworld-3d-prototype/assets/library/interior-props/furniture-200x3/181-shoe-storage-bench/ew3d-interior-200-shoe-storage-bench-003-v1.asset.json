@@ -1,0 +1,95 @@
+{
+  "number": 181,
+  "localIndex": 0,
+  "groupNumber": 19,
+  "group": "현관·욕실·생활 가구",
+  "koreanName": "신발 수납형 현관 벤치",
+  "scientificName": "shoe storage bench",
+  "slug": "shoe-storage-bench",
+  "form": "shoe-storage-bench",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "5열·1단 수납 · 다단·모듈형",
+  "designFeatures": [
+    "5열·1단 수납",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-shoe-storage-bench-003-v1",
+  "glb": "181-shoe-storage-bench/ew3d-interior-200-shoe-storage-bench-003-v1.glb",
+  "preview": "181-shoe-storage-bench/ew3d-interior-200-shoe-storage-bench-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2508,
+    "depth": 0.4462,
+    "height": 0.46
+  },
+  "triangles": 168,
+  "bytes": 27768,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.4876,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        -0.2438,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.2438,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.4876,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "seat-05": {
+      "position": [
+        0.0,
+        0.464,
+        0.0
+      ],
+      "kind": "seat"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "a975e94144ae987953e85af9d83c61854328c13bfd4043f1f8d9be4c74df0bbe",
+  "fileSHA256": "611637bbdfbe58fbbd794ce42d6c3b8757d1b2c6a78b16a94815ea46cf276331",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

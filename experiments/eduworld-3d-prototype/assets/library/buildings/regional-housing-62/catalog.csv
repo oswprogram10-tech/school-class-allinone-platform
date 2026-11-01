@@ -1,0 +1,63 @@
+﻿번호,양식군,지역,변형,이름,형태 차이,가로,깊이,높이,삼각형,GLB,미리보기,배치
+1,한옥,한국,1,기와 마당집,곡선 기와지붕·낮은 기단·툇마루,4.34,3.77,3.1183,4520,01-hanok/ew3d-bld-res-hanok-001-v1.glb,01-hanok/ew3d-bld-res-hanok-001-v1-preview.png,ground
+2,한옥,한국,2,초가 농촌집,두꺼운 초가지붕·흙벽·굴뚝,4.34,3.77,2.9983,2072,01-hanok/ew3d-bld-res-hanok-002-v1.glb,01-hanok/ew3d-bld-res-hanok-002-v1-preview.png,ground
+3,한옥,한국,3,너와 산촌집,나무판 지붕·목재 벽체·돌기단,4.14,3.77,3.1483,2036,01-hanok/ew3d-bld-res-hanok-003-v1.glb,01-hanok/ew3d-bld-res-hanok-003-v1-preview.png,ground
+4,한옥,한국,4,도시형 한옥,좁은 대지·ㄷ자 배치·작은 마당,5.3,5.49,2.7883,9600,01-hanok/ew3d-bld-res-hanok-004-v1.glb,01-hanok/ew3d-bld-res-hanok-004-v1-preview.png,ground
+5,한옥,한국,5,ㄱ자 기와집,직각 날개채·열린 마당,5.7,5.24,2.8683,8104,01-hanok/ew3d-bld-res-hanok-005-v1.glb,01-hanok/ew3d-bld-res-hanok-005-v1-preview.png,ground
+6,한옥,한국,6,여러 채가 연결된 고택,대청·좌우 날개·솟을대문,7.4,6.715,3.6083,20804,01-hanok/ew3d-bld-res-hanok-006-v1.glb,01-hanok/ew3d-bld-res-hanok-006-v1-preview.png,ground
+7,일본 농가 민가,일본,1,급경사 초가 민가,지붕이 크게 내려오는 산촌형,4.5,4.12,4.9483,1916,02-minka/ew3d-bld-res-minka-001-v1.glb,02-minka/ew3d-bld-res-minka-001-v1-preview.png,ground
+8,일본 농가 민가,일본,2,긴 초가 농가,넓은 몸체·완만한 합각지붕,5.9,3.6,4.03,1850,02-minka/ew3d-bld-res-minka-002-v1.glb,02-minka/ew3d-bld-res-minka-002-v1-preview.png,ground
+9,일본 농가 민가,일본,3,목재 복합 민가,층수와 날개채가 다른 목조 주택,5.55,4.235,4.9483,4000,02-minka/ew3d-bld-res-minka-003-v1.glb,02-minka/ew3d-bld-res-minka-003-v1-preview.png,ground
+10,교토 마치야,일본,1,좁은 상가형 마치야,격자 상점·깊은 몸체,3.2,4.915,4.4483,2864,03-machiya/ew3d-bld-res-machiya-001-v1.glb,03-machiya/ew3d-bld-res-machiya-001-v1-preview.png,ground
+11,교토 마치야,일본,2,모퉁이 마치야,두 방향 입면·돌출 처마,4.15,4.915,4.4483,4804,03-machiya/ew3d-bld-res-machiya-002-v1.glb,03-machiya/ew3d-bld-res-machiya-002-v1-preview.png,ground
+12,교토 마치야,일본,3,작은 중정 마치야,앞뒤 건물 사이 열린 안뜰,3.3,5.11,4.4483,4840,03-machiya/ew3d-bld-res-machiya-003-v1.glb,03-machiya/ew3d-bld-res-machiya-003-v1-preview.png,ground
+13,중국 사합원,중국,1,소형 사합원,작은 중정·좌우 날개,5.4,5.625,2.9383,12592,04-siheyuan/ew3d-bld-res-siheyuan-001-v1.glb,04-siheyuan/ew3d-bld-res-siheyuan-001-v1-preview.png,ground
+14,중국 사합원,중국,2,사각 중정 사합원,네 면의 건물·남쪽 대문,7.2,6.925,2.9383,14844,04-siheyuan/ew3d-bld-res-siheyuan-002-v1.glb,04-siheyuan/ew3d-bld-res-siheyuan-002-v1-preview.png,ground
+15,중국 사합원,중국,3,두 마당 사합원,중앙 연결채·연속된 두 안뜰,7.2,8.725,2.9383,19300,04-siheyuan/ew3d-bld-res-siheyuan-003-v1.glb,04-siheyuan/ew3d-bld-res-siheyuan-003-v1-preview.png,ground
+16,중국 사합원,중국,4,도시형 좁은 사합원,좁고 깊은 마당·축소 배치,4.6,6.625,2.9383,11204,04-siheyuan/ew3d-bld-res-siheyuan-004-v1.glb,04-siheyuan/ew3d-bld-res-siheyuan-004-v1-preview.png,ground
+17,푸젠 토루,중국 푸젠,1,원형 토루,두꺼운 원형 벽·개방 중정·내부 회랑,7.4,7.4,5.1,4336,05-tulou/ew3d-bld-res-tulou-001-v1.glb,05-tulou/ew3d-bld-res-tulou-001-v1-preview.png,ground
+18,푸젠 토루,중국 푸젠,2,사각 토루,사각 둘레동·층별 회랑,7.4,7.49,5.2683,3688,05-tulou/ew3d-bld-res-tulou-002-v1.glb,05-tulou/ew3d-bld-res-tulou-002-v1-preview.png,ground
+19,푸젠 토루,중국 푸젠,3,장방형 토루,길쭉한 중정·두 출입 날개,9.0,6.79,5.2683,3544,05-tulou/ew3d-bld-res-tulou-003-v1.glb,05-tulou/ew3d-bld-res-tulou-003-v1-preview.png,ground
+20,페르시아·이란 사막 주택,이란,1,바람탑 중정집,높은 환기탑·물마당,6.7,6.3,5.22,1696,06-persian/ew3d-bld-res-persian-001-v1.glb,06-persian/ew3d-bld-res-persian-001-v1-preview.png,ground
+21,페르시아·이란 사막 주택,이란,2,깊은 중정집,높은 외벽·내향형 회랑,7.3,6.5,5.02,2344,06-persian/ew3d-bld-res-persian-002-v1.glb,06-persian/ew3d-bld-res-persian-002-v1-preview.png,ground
+22,페르시아·이란 사막 주택,이란,3,돔과 볼트 주택,연속 둥근 지붕·아치 현관,7.1,6.0,3.8,2100,06-persian/ew3d-bld-res-persian-003-v1.glb,06-persian/ew3d-bld-res-persian-003-v1-preview.png,ground
+23,페르시아·이란 사막 주택,이란,4,작은 도시 중정집,좁은 벽돌 몸체·작은 안뜰,5.1,6.2,3.23,1624,06-persian/ew3d-bld-res-persian-004-v1.glb,06-persian/ew3d-bld-res-persian-004-v1-preview.png,ground
+24,북아프리카 리아드,북아프리카,1,소형 리아드,밝은 회벽·작은 분수 중정,5.6,5.6,4.03,2328,07-riad/ew3d-bld-res-riad-001-v1.glb,07-riad/ew3d-bld-res-riad-001-v1-preview.png,ground
+25,북아프리카 리아드,북아프리카,2,다층 리아드,세 층의 내부 회랑·높은 난간,6.3,6.3,5.53,3208,07-riad/ew3d-bld-res-riad-002-v1.glb,07-riad/ew3d-bld-res-riad-002-v1-preview.png,ground
+26,북아프리카 리아드,북아프리카,3,정원 리아드,긴 물길·나무와 화단·큰 중정,7.5,7.8,3.93,2864,07-riad/ew3d-bld-res-riad-003-v1.glb,07-riad/ew3d-bld-res-riad-003-v1-preview.png,ground
+27,이베리아 파티오 주택,스페인,1,흰벽 파티오집,붉은 기와·낮은 흰벽·마당,6.2,5.49,2.8683,3576,08-patio/ew3d-bld-res-patio-001-v1.glb,08-patio/ew3d-bld-res-patio-001-v1-preview.png,ground
+28,이베리아 파티오 주택,스페인,2,공동 파티오 주택,여러 현관·공유 마당,6.7,6.49,4.6683,5632,08-patio/ew3d-bld-res-patio-002-v1.glb,08-patio/ew3d-bld-res-patio-002-v1-preview.png,ground
+29,이베리아 파티오 주택,스페인,3,회랑형 코랄라,긴 중정·개방 목재 회랑,7.9,5.89,4.6683,3604,08-patio/ew3d-bld-res-patio-003-v1.glb,08-patio/ew3d-bld-res-patio-003-v1-preview.png,ground
+30,이베리아 파티오 주택,스페인,4,도심 좁은 파티오집,좁은 전면·깊은 안뜰,4.5,6.99,4.6683,5384,08-patio/ew3d-bld-res-patio-004-v1.glb,08-patio/ew3d-bld-res-patio-004-v1-preview.png,ground
+31,조지안·빅토리아 연립주택,영국,1,조지안 연립주택,대칭 창·벽돌벽·단정한 처마,3.6,4.19,5.2,1484,09-terrace/ew3d-bld-res-terrace-001-v1.glb,09-terrace/ew3d-bld-res-terrace-001-v1-preview.png,ground
+32,조지안·빅토리아 연립주택,영국,2,장식형 연립주택,석재 띠·중앙 포치·높은 층수,4.5,4.575,6.4,1640,09-terrace/ew3d-bld-res-terrace-002-v1.glb,09-terrace/ew3d-bld-res-terrace-002-v1-preview.png,ground
+33,조지안·빅토리아 연립주택,영국,3,베이윈도 연립주택,전면 돌출창·작은 박공,3.5,4.56,5.5983,1724,09-terrace/ew3d-bld-res-terrace-003-v1.glb,09-terrace/ew3d-bld-res-terrace-003-v1-preview.png,ground
+34,조지안·빅토리아 연립주택,영국,4,모퉁이 연립주택,꺾인 몸체·두 방향 출입면,5.05,4.24,5.2,2284,09-terrace/ew3d-bld-res-terrace-004-v1.glb,09-terrace/ew3d-bld-res-terrace-004-v1-preview.png,ground
+35,조지안·빅토리아 연립주택,영국,5,점포 결합 연립주택,1층 상점·주거층·캐노피,3.6,4.455,5.2,1532,09-terrace/ew3d-bld-res-terrace-005-v1.glb,09-terrace/ew3d-bld-res-terrace-005-v1-preview.png,ground
+36,네덜란드 운하 주택,네덜란드,1,계단 박공 운하집,단계적으로 좁아지는 박공,3.2,4.75,6.252,1700,10-canal/ew3d-bld-res-canal-001-v1.glb,10-canal/ew3d-bld-res-canal-001-v1-preview.png,ground
+37,네덜란드 운하 주택,네덜란드,2,종형 박공 운하집,곡선처럼 좁아지는 상단,3.2,4.75,6.252,1724,10-canal/ew3d-bld-res-canal-002-v1.glb,10-canal/ew3d-bld-res-canal-002-v1-preview.png,ground
+38,네덜란드 운하 주택,네덜란드,3,목형 박공 운하집,좁은 중앙 상단·어깨 장식,3.2,4.75,6.252,1676,10-canal/ew3d-bld-res-canal-003-v1.glb,10-canal/ew3d-bld-res-canal-003-v1-preview.png,ground
+39,네덜란드 운하 주택,네덜란드,4,넓은 쌍박공 운하집,두 박공·큰 전면·두 현관,5.3,4.75,6.252,1964,10-canal/ew3d-bld-res-canal-004-v1.glb,10-canal/ew3d-bld-res-canal-004-v1-preview.png,ground
+40,북유럽 목조주택,북유럽,1,목조 전원주택,붉은 판자벽·흰 창틀·작은 현관,4.0,4.445,3.3983,1076,11-nordic/ew3d-bld-res-nordic-001-v1.glb,11-nordic/ew3d-bld-res-nordic-001-v1-preview.png,ground
+41,북유럽 목조주택,북유럽,2,설원 목조주택,급경사 지붕·지붕창·덮인 현관,4.0,4.445,5.2483,1996,11-nordic/ew3d-bld-res-nordic-002-v1.glb,11-nordic/ew3d-bld-res-nordic-002-v1-preview.png,ground
+42,북유럽 목조주택,북유럽,3,호숫가 목조주택,긴 베란다·난간·큰 창,4.3,4.57,3.3983,1160,11-nordic/ew3d-bld-res-nordic-003-v1.glb,11-nordic/ew3d-bld-res-nordic-003-v1-preview.png,ground
+43,북유럽 목조주택,북유럽,4,해안 목조주택,밝은 판자벽·ㄱ자 날개·돌기단,4.8,4.685,3.3983,1540,11-nordic/ew3d-bld-res-nordic-004-v1.glb,11-nordic/ew3d-bld-res-nordic-004-v1-preview.png,ground
+44,러시아 이즈바,러시아,1,작은 이즈바,가로 통나무벽·돌출 모서리,3.7,3.685,3.6483,2196,12-izba/ew3d-bld-res-izba-001-v1.glb,12-izba/ew3d-bld-res-izba-001-v1-preview.png,ground
+45,러시아 이즈바,러시아,2,장식 창틀 이즈바,목재 차양·장식 창틀·포치,4.4,4.57,3.8983,3112,12-izba/ew3d-bld-res-izba-002-v1.glb,12-izba/ew3d-bld-res-izba-002-v1-preview.png,ground
+46,러시아 이즈바,러시아,3,가족형 이즈바,두 층·날개채·큰 현관,5.45,4.97,5.4483,4780,12-izba/ew3d-bld-res-izba-003-v1.glb,12-izba/ew3d-bld-res-izba-003-v1-preview.png,ground
+47,필리핀 바하이 쿠보,필리핀,1,기본 바하이 쿠보,대나무 고상구조·초가지붕,3.7,3.905,3.6,806,13-bahay/ew3d-bld-res-bahay-001-v1.glb,13-bahay/ew3d-bld-res-bahay-001-v1-preview.png,raised-ground
+48,필리핀 바하이 쿠보,필리핀,2,베란다 바하이 쿠보,기둥 위 넓은 마루·난간,4.2,4.755,3.75,1034,13-bahay/ew3d-bld-res-bahay-002-v1.glb,13-bahay/ew3d-bld-res-bahay-002-v1-preview.png,raised-ground
+49,필리핀 바하이 쿠보,필리핀,3,높은 기둥 바하이 쿠보,긴 기둥·가새·긴 계단,3.7,4.625,4.45,854,13-bahay/ew3d-bld-res-bahay-003-v1.glb,13-bahay/ew3d-bld-res-bahay-003-v1-preview.png,raised-ground
+50,이푸가오 바레,필리핀 이푸가오,1,기본 바레,네 기둥·급한 초가지붕·사다리,2.9,3.324,4.3872,1148,14-bale/ew3d-bld-res-bale-001-v1.glb,14-bale/ew3d-bld-res-bale-001-v1-preview.png,raised-ground
+51,이푸가오 바레,필리핀 이푸가오,2,높은 바레,긴 기둥·방서판·넓은 하부 공간,2.9,3.3268,4.9819,1220,14-bale/ew3d-bld-res-bale-002-v1.glb,14-bale/ew3d-bld-res-bale-002-v1-preview.png,raised-ground
+52,이푸가오 바레,필리핀 이푸가오,3,생활·저장 결합 바레,긴 몸체·지붕 아래 저장공간,3.55,3.325,4.5356,1244,14-bale/ew3d-bld-res-bale-003-v1.glb,14-bale/ew3d-bld-res-bale-003-v1-preview.png,raised-ground
+53,아이슬란드 터프 하우스,아이슬란드,1,작은 터프 하우스,두꺼운 흙벽·잔디지붕·목재 정면,2.06,3.785,2.9783,333,15-turf/ew3d-bld-res-turf-001-v1.glb,15-turf/ew3d-bld-res-turf-001-v1-preview.png,ground
+54,아이슬란드 터프 하우스,아이슬란드,2,터프 농가,서로 이어진 세 박공·돌벽,3.91,3.785,3.2183,678,15-turf/ew3d-bld-res-turf-002-v1.glb,15-turf/ew3d-bld-res-turf-002-v1-preview.png,ground
+55,아이슬란드 터프 하우스,아이슬란드,3,연결형 터프 주택,높낮이 다른 박공·연결 복도,5.76,3.785,3.2183,1011,15-turf/ew3d-bld-res-turf-003-v1.glb,15-turf/ew3d-bld-res-turf-003-v1-preview.png,ground
+56,이탈리아 트룰로,이탈리아 풀리아,1,한 지붕 트룰로,원뿔 석재지붕·흰 원통벽,3.249,3.276,3.66,1088,16-trullo/ew3d-bld-res-trullo-001-v1.glb,16-trullo/ew3d-bld-res-trullo-001-v1-preview.png,ground
+57,이탈리아 트룰로,이탈리아 풀리아,2,두 지붕 트룰로,연결된 두 원뿔·낮은 부속채,4.319,2.772,3.66,2188,16-trullo/ew3d-bld-res-trullo-002-v1.glb,16-trullo/ew3d-bld-res-trullo-002-v1-preview.png,ground
+58,이탈리아 트룰로,이탈리아 풀리아,3,여러 지붕 트룰로,높이가 다른 원뿔·연결된 거주동,5.407,3.82,3.66,3276,16-trullo/ew3d-bld-res-trullo-003-v1.glb,16-trullo/ew3d-bld-res-trullo-003-v1-preview.png,ground
+59,푸에블로 어도비 주택,북미 남서부,1,단층 어도비 주택,두꺼운 흙벽·평지붕·목재 보,3.9,3.69,2.36,584,17-pueblo/ew3d-bld-res-pueblo-001-v1.glb,17-pueblo/ew3d-bld-res-pueblo-001-v1-preview.png,ground
+60,푸에블로 어도비 주택,북미 남서부,2,계단식 어도비 주택,층층이 물러나는 몸체·옥상 사다리,3.9,3.74,4.13,1240,17-pueblo/ew3d-bld-res-pueblo-002-v1.glb,17-pueblo/ew3d-bld-res-pueblo-002-v1-preview.png,ground
+61,푸에블로 어도비 주택,북미 남서부,3,중정 어도비 주택,ㄷ자 흙벽 몸체·안뜰,6.5,5.5,2.43,860,17-pueblo/ew3d-bld-res-pueblo-003-v1.glb,17-pueblo/ew3d-bld-res-pueblo-003-v1-preview.png,ground
+62,푸에블로 어도비 주택,북미 남서부,4,연결 어도비 주택,높이 다른 연결동·여러 출입구,6.5,4.14,3.36,1848,17-pueblo/ew3d-bld-res-pueblo-004-v1.glb,17-pueblo/ew3d-bld-res-pueblo-004-v1-preview.png,ground

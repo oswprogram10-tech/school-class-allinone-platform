@@ -1,0 +1,78 @@
+{
+  "number": 251,
+  "koreanName": "양털톱풀",
+  "scientificName": "Achillea tomentosa",
+  "modeledTaxon": "Achillea tomentosa",
+  "slug": "achillea-tomentosa",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "양털톱풀"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-achillea-tomentosa-001-v1",
+  "glb": "251-achillea-tomentosa/ew3d-nature-flower-groundcover-achillea-tomentosa-001-v1.glb",
+  "preview": "251-achillea-tomentosa/ew3d-nature-flower-groundcover-achillea-tomentosa-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.37,
+    "depth": 0.3799,
+    "height": 0.1361
+  },
+  "triangles": 8976,
+  "bytes": 1138396,
+  "habit": "mat",
+  "floralArchitecture": "umbel",
+  "leafType": "pinnate",
+  "signature": "mat / umbel / pinnate 잎 / 5갈래 기본 화피",
+  "petalColor": "E6D17A",
+  "foliageColor": "B8C6AE",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.010344226477744814,
+        0.0030678123854299823,
+        -0.0015271004495100576
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04245323287990237,
+        0.0030678123854299823,
+        -0.0015271004495100576
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.04765016695699129,
+        0.0030678123854299823,
+        0.05160085907219382
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.01965381496410315,
+        0.0030678123854299823,
+        -0.10761292785207316
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "072837ea9f609164d60a03db83373ed61523d8a6177b84412eb15542c91a9eb3",
+  "fileSHA256": "faeaaf6318b1297a8173603a4d1834538eb9e2c56fe40948e05faf41e5d02c9b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

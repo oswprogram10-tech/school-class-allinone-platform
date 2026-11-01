@@ -1,0 +1,65 @@
+{
+  "number": 339,
+  "koreanName": "멜론소드",
+  "scientificName": "Echinodorus cordifolius",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "sword-rosette",
+  "height": 0.5,
+  "seed": 3674405879,
+  "variantCount": 2,
+  "slug": "echinodorus-cordifolius",
+  "source": {
+    "title": "Tropica aquatic plant profiles",
+    "url": "https://tropica.com/en/plants/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "뿌리 로제트와 큰 칼날형 잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-echinodorus-cordifolius-002-v1",
+  "glb": "339-echinodorus-cordifolius/ew3d-nature-landscape-plus-echinodorus-cordifolius-002-v1.glb",
+  "preview": "339-echinodorus-cordifolius/ew3d-nature-landscape-plus-echinodorus-cordifolius-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7565,
+    "depth": 0.4693,
+    "height": 0.4862
+  },
+  "triangles": 1512,
+  "bytes": 196632,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.14084883683069974,
+        0.011405651061942456,
+        0.04885340641501705
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.14084883683069974,
+        0.6364056510619425,
+        0.04885340641501705
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "58d391ec7e6b10c8d6034a88ea6c775fb6779c5da022115f9b7de8b3fe59395e",
+  "fileSHA256": "189f004014fe2a56bc600798cc82d18dcec1fd40af4d7cafa69302a66bed5c99",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

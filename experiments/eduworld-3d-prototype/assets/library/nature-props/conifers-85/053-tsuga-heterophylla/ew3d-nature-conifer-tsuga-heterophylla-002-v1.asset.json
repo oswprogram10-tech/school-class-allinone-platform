@@ -1,0 +1,77 @@
+{
+  "number": 53,
+  "koreanName": "서부솔송나무",
+  "scientificName": "Tsuga heterophylla",
+  "slug": "tsuga-heterophylla",
+  "groupNumber": 11,
+  "group": "솔송·금송류",
+  "architecture": "hemlock",
+  "signature": "길게 처진 꼭대기·가벼운 잔가지",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-tsuga-heterophylla-002-v1",
+  "glb": "053-tsuga-heterophylla/ew3d-nature-conifer-tsuga-heterophylla-002-v1.glb",
+  "preview": "053-tsuga-heterophylla/ew3d-nature-conifer-tsuga-heterophylla-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.2573,
+    "depth": 5.2492,
+    "height": 8.1048
+  },
+  "triangles": 14100,
+  "bytes": 1784188,
+  "geometrySHA256": "fd962df3a20f81eeef9a88897ca88b6bf0f3941f419394a8f349efbbfc332685",
+  "fileSHA256": "362ad91bda1633715cee9278a09749f99bebb8d5de66594f4cfbc208148623ed",
+  "anchors": {
+    "root": {
+      "position": [
+        0.08649586731942338,
+        0.025887299464244295,
+        -0.11272136994679505
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.00772041795195931,
+        1.6446872994642443,
+        -0.06468599420607145
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.6502225832937015,
+        8.079417299464243,
+        -0.40560831697912403
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.36382529999999996,
+      "height": 1.6188,
+      "center": [
+        0.08649586731942338,
+        0.8352872994642443,
+        -0.11272136994679505
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "number": 801,
+  "assetId": "ew3d-bld-cct-l13-03-a-v1",
+  "candidateId": "L13-03",
+  "groupId": "L13",
+  "domain": "문화·여가",
+  "family": "빙상·설상·등반",
+  "name": "컬링장",
+  "koreanName": "컬링장",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "sports",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물",
+  "visualFocus": "단열 외피·특수층고·설비실",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L13/ew3d-bld-cct-l13-03-a-v1.glb",
+  "preview": "L13/ew3d-bld-cct-l13-03-a-v1-preview.png",
+  "rearPreview": "L13/ew3d-bld-cct-l13-03-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 11.345,
+    "depth": 10.475,
+    "height": 4.68
+  },
+  "dimensions": {
+    "width": 11.345,
+    "depth": 10.475,
+    "height": 4.68
+  },
+  "entrance": {
+    "x": -0.0225,
+    "y": 0.18,
+    "z": 4.7875,
+    "side": "+Z"
+  },
+  "triangles": 816,
+  "bytes": 109080,
+  "geometrySHA256": "4196ae7bc70e60ff85d8b513509885ffc9eb85fa0e9b6d509f38526231f25a0a",
+  "fileSHA256": "b69aebeeb309e6fa599bf007c9f73521e970356c9ce4db126e76cf5640b0ff6b",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

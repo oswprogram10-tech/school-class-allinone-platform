@@ -1,0 +1,73 @@
+{
+  "number": 140,
+  "koreanName": "보틀세지",
+  "scientificName": "Carex rostrata",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "sedge",
+  "height": 0.6,
+  "seed": 3521248845,
+  "variantCount": 2,
+  "slug": "carex-rostrata",
+  "source": {
+    "title": "Wisconsin DNR wetland ecology",
+    "url": "https://dnr.wisconsin.gov/topic/wetlands/ecology"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "사초형 잎과 작은 갈색 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-rostrata-001-v1",
+  "glb": "140-carex-rostrata/ew3d-nature-landscape-plus-carex-rostrata-001-v1.glb",
+  "preview": "140-carex-rostrata/ew3d-nature-landscape-plus-carex-rostrata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6414,
+    "depth": 0.5284,
+    "height": 0.6171
+  },
+  "triangles": 2472,
+  "bytes": 318452,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.12235349860221698,
+        0.0005356774949544505,
+        -0.07024044213166054
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1069789053257663,
+        0.0005356774949544505,
+        0.01892459106857948
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.00964650139778303,
+        0.0005356774949544505,
+        -0.07024044213166054
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "f3bf56d464b576752e59bf0b71b10917a8c2150070d5993873666a9027b5a91c",
+  "fileSHA256": "f38e053ebaa65384d484f742b36187042fe49b55e985e12560be97d51de12d0e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

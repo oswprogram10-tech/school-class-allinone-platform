@@ -1,0 +1,113 @@
+{
+  "number": 174,
+  "localIndex": 3,
+  "groupNumber": 18,
+  "group": "유아·놀이 가구",
+  "koreanName": "기저귀 교환대",
+  "scientificName": "changing table",
+  "slug": "changing-table",
+  "form": "changing-table",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "2열·2단 수납 · 기본 균형형",
+  "designFeatures": [
+    "2열·2단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-changing-table-001-v1",
+  "glb": "174-changing-table/ew3d-interior-200-changing-table-001-v1.glb",
+  "preview": "174-changing-table/ew3d-interior-200-changing-table-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.91,
+    "depth": 0.683,
+    "height": 0.97
+  },
+  "triangles": 364,
+  "bytes": 54048,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.2125,
+        0.049,
+        -0.016500000000000015
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.21249999999999997,
+        0.049,
+        -0.016500000000000015
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        -0.2125,
+        0.4265000000000001,
+        -0.016500000000000015
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.21249999999999997,
+        0.4265000000000001,
+        -0.016500000000000015
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-04": {
+      "position": [
+        -0.4125,
+        0.4,
+        0.2855
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-05": {
+      "position": [
+        0.012499999999999983,
+        0.4,
+        0.2855
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "care-surface-06": {
+      "position": [
+        0.0,
+        0.885,
+        -0.016500000000000015
+      ],
+      "kind": "care-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "bc0d6548f3fe2819daca52a8a4a64b2bbf4e7ba0b5968dbf53bcdb48e64b3577",
+  "fileSHA256": "8d9d2df91ff6ea24a84985132b7c25d50367bcfab298dc117b7c83a777d0315f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

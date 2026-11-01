@@ -1,0 +1,79 @@
+{
+  "number": 27,
+  "koreanName": "개서어나무",
+  "scientificName": "Carpinus tschonoskii",
+  "slug": "carpinus-tschonoskii",
+  "groupNumber": 6,
+  "group": "서어나무",
+  "architecture": "hornbeam",
+  "leafType": "toothed",
+  "signature": "회색 굴곡 줄기·정돈된 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-carpinus-tschonoskii-001-v1",
+  "glb": "027-carpinus-tschonoskii/ew3d-nature-broadleaf-carpinus-tschonoskii-001-v1.glb",
+  "preview": "027-carpinus-tschonoskii/ew3d-nature-broadleaf-carpinus-tschonoskii-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.1244,
+    "depth": 5.4722,
+    "height": 5.8222
+  },
+  "triangles": 2792,
+  "bytes": 358772,
+  "geometrySHA256": "f109f9eee22e75d54a82bf215f43e4cf02615bebc58af35448399afdcdd91fe4",
+  "fileSHA256": "fd03e5c2878aa15b7ab007cffbb7cd924f174a567e9c360abfed80080c803697",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.08004014350612887,
+        0.002225683027133081,
+        -0.1090693675770622
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.03863133467624235,
+        1.922225683027133,
+        -0.07981258893356913
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.001158753223649181,
+        4.6822256830271325,
+        -0.09563432861509256
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.30239999999999995,
+      "height": 1.92,
+      "center": [
+        0.08004014350612887,
+        0.9622256830271331,
+        -0.1090693675770622
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

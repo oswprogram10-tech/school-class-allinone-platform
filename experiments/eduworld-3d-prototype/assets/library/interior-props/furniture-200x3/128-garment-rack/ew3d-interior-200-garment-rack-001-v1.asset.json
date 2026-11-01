@@ -1,0 +1,45 @@
+{
+  "number": 128,
+  "localIndex": 7,
+  "groupNumber": 13,
+  "group": "상점·판매 가구",
+  "koreanName": "의류 행거",
+  "scientificName": "garment rack",
+  "slug": "garment-rack",
+  "form": "garment-rack",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "기본 균형형",
+  "designFeatures": [
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-garment-rack-001-v1",
+  "glb": "128-garment-rack/ew3d-interior-200-garment-rack-001-v1.glb",
+  "preview": "128-garment-rack/ew3d-interior-200-garment-rack-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.256,
+    "depth": 0.54,
+    "height": 1.5009
+  },
+  "triangles": 240,
+  "bytes": 35980,
+  "anchors": {},
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "4194399dbcfdd3a05dd6e579738f91e364cdfd57ebcfa706013c23690e80af1f",
+  "fileSHA256": "f7fee5e803d6b096c26c20204d1f0c19c5374c4de9cda54ef97da3154cd131b7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

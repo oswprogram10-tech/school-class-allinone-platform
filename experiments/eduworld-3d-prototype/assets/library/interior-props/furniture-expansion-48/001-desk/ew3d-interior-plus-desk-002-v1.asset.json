@@ -1,0 +1,85 @@
+{
+  "number": 1,
+  "slug": "desk",
+  "koreanName": "책상·작업 책상",
+  "scientificName": "original furniture design",
+  "group": "책상·작업 책상",
+  "form": "desk",
+  "placement": "floor-or-wall-anchor",
+  "kind": "furniture",
+  "variantCount": 6,
+  "designNames": [
+    "서랍형 학생 책상",
+    "2인용 공유 책상",
+    "ㄱ자 교사용 책상",
+    "기울어진 제도 책상",
+    "원형 모둠 책상",
+    "넓은 접근형 책상"
+  ],
+  "existingRule": "상판 높이0.65~0.8. 의자·학생과 같은 기준 높이를 쓰고 다리와 상판 사이에 틈이 없게 합니다.",
+  "variant": 2,
+  "variantName": "2인용 공유 책상",
+  "assetId": "ew3d-interior-plus-desk-002-v1",
+  "glb": "001-desk/ew3d-interior-plus-desk-002-v1.glb",
+  "preview": "001-desk/ew3d-interior-plus-desk-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.7,
+    "depth": 0.72,
+    "height": 0.74
+  },
+  "triangles": 72,
+  "bytes": 14860,
+  "anchors": {
+    "work-0": {
+      "position": [
+        0.0,
+        0.74,
+        0.0
+      ],
+      "kind": "work-surface",
+      "normal": [
+        0,
+        1,
+        0
+      ]
+    },
+    "student--0.42": {
+      "position": [
+        -0.42,
+        0.0,
+        0.8
+      ],
+      "kind": "approach"
+    },
+    "student-0.42": {
+      "position": [
+        0.42,
+        0.0,
+        0.8
+      ],
+      "kind": "approach"
+    },
+    "approach": {
+      "position": [
+        0.0,
+        0.0,
+        0.8
+      ],
+      "kind": "work-approach"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Static furniture; host supplies sitting, storage, interactive displays, wheel movement and door animations.",
+    "Open shelves, knee space and sink openings are actual geometric spaces. Surface, seating, shelf and approach anchors are embedded GLB nodes."
+  ],
+  "geometrySHA256": "06ba2b427c9dfbd838c9a25586b248a3783c72f3cc11e758239d6a532d2e27cf",
+  "fileSHA256": "33816687e732c0df11eb4c174047cf72721c06ce26a28ac7e10a2c8feffd56c6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

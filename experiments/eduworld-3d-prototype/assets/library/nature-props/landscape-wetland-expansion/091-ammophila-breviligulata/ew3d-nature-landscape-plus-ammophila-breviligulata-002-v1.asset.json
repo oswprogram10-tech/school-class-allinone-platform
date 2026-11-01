@@ -1,0 +1,81 @@
+{
+  "number": 91,
+  "koreanName": "미국사구풀",
+  "scientificName": "Ammophila breviligulata",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "upright-panicle",
+  "height": 0.65,
+  "seed": 2053286116,
+  "variantCount": 2,
+  "slug": "ammophila-breviligulata",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "곧게 선 원추꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-ammophila-breviligulata-002-v1",
+  "glb": "091-ammophila-breviligulata/ew3d-nature-landscape-plus-ammophila-breviligulata-002-v1.glb",
+  "preview": "091-ammophila-breviligulata/ew3d-nature-landscape-plus-ammophila-breviligulata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8553,
+    "depth": 0.8621,
+    "height": 0.7606
+  },
+  "triangles": 6192,
+  "bytes": 787692,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.15109698913856992,
+        0.0006398858496004391,
+        0.025687248788794276
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.17386702722738245,
+        0.0006398858496004391,
+        0.1520341008335344
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.019595757184385658,
+        0.0006398858496004391,
+        -0.16064067300283888
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.03594701086143012,
+        0.0006398858496004391,
+        0.025687248788794276
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "a2897762ea3a85c82c046ae6f201018ff94cf21d7ee11473f452bb2e99a8b0d0",
+  "fileSHA256": "2f68479ed3304421f197370b509eba6cf8df12cf83ed21ac789e90ae852709cf",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

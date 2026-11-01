@@ -1,0 +1,84 @@
+{
+  "number": 76,
+  "groupNumber": 13,
+  "group": "수상 이동 수단",
+  "name": "여객 페리",
+  "slug": "passenger-ferry",
+  "identifyingStructure": "층별 객실·난간·승선 구역",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "여객 페리",
+  "scientificName": "passenger ferry",
+  "form": "passenger-ferry",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "water-surface",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "접힌 선체·뾰족한 선수 · 다층 여객실·갑판 난간 · 좌석·갑판 구성 1",
+  "designFeatures": [
+    "접힌 선체·뾰족한 선수",
+    "다층 여객실·갑판 난간",
+    "좌석·갑판 구성 1"
+  ],
+  "assetId": "ew3d-v96-passenger-ferry-001-v1",
+  "glb": "076-passenger-ferry/ew3d-v96-passenger-ferry-001-v1.glb",
+  "preview": "076-passenger-ferry/ew3d-v96-passenger-ferry-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.85,
+    "depth": 5.6,
+    "height": 1.78
+  },
+  "triangles": 558,
+  "bytes": 77836,
+  "frontAxis": "-Z",
+  "anchors": {
+    "waterline": {
+      "position": [
+        -0.0,
+        0.24,
+        -0.0
+      ],
+      "kind": "water-surface"
+    },
+    "boarding": {
+      "position": [
+        -0.9805000000000001,
+        0.24,
+        0.2
+      ],
+      "kind": "boarding-reference"
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -2.8
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "f45e7f05d4367af3f159ca6f50cd547a1c01c373d0f0645fb3fc6f3383c2d3c7",
+  "fileSHA256": "8258a8130acb9b1215d7ad3a8fd9d6acb24fe850dafe561ecb1d77a6a8633af5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

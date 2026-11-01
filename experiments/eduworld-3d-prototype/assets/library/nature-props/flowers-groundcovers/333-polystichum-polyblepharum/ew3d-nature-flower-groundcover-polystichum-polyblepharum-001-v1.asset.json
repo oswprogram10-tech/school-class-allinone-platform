@@ -1,0 +1,78 @@
+{
+  "number": 333,
+  "koreanName": "나도히초미",
+  "scientificName": "Polystichum polyblepharum",
+  "modeledTaxon": "Polystichum polyblepharum",
+  "slug": "polystichum-polyblepharum",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "나도히초미"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-polystichum-polyblepharum-001-v1",
+  "glb": "333-polystichum-polyblepharum/ew3d-nature-flower-groundcover-polystichum-polyblepharum-001-v1.glb",
+  "preview": "333-polystichum-polyblepharum/ew3d-nature-flower-groundcover-polystichum-polyblepharum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7588,
+    "depth": 0.9588,
+    "height": 0.3919
+  },
+  "triangles": 7548,
+  "bytes": 957836,
+  "habit": "fern",
+  "floralArchitecture": "fern",
+  "leafType": "fern",
+  "signature": "fern / fern / fern 잎",
+  "petalColor": "C5D7AD",
+  "foliageColor": "93B090",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.04781777810106619,
+        0.001553260745991323,
+        0.07482975222510402
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.1508810544593424,
+        0.001553260745991323,
+        0.07482975222510402
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.13833224233037203,
+        0.001553260745991323,
+        0.24535952527248034
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.07769963364446614,
+        0.001553260745991323,
+        -0.26568383484597025
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "32d56ce69caddc00df7940deaf706bb041539e81a4310b96e1a89c72ea7f7281",
+  "fileSHA256": "344ba2932a93d77ff9a2d66090d94783ce50d03298b4484572e63995b8751756",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

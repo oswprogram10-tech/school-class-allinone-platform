@@ -1,0 +1,73 @@
+{
+  "number": 164,
+  "koreanName": "브로드리프코튼그라스",
+  "scientificName": "Eriophorum latifolium",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "cotton",
+  "height": 0.45,
+  "seed": 3243920193,
+  "variantCount": 2,
+  "slug": "eriophorum-latifolium",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "흰 솜털 머리",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-eriophorum-latifolium-001-v1",
+  "glb": "164-eriophorum-latifolium/ew3d-nature-landscape-plus-eriophorum-latifolium-001-v1.glb",
+  "preview": "164-eriophorum-latifolium/ew3d-nature-landscape-plus-eriophorum-latifolium-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5532,
+    "depth": 0.4102,
+    "height": 0.415
+  },
+  "triangles": 1944,
+  "bytes": 252028,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.09131827675405581,
+        0.00039927934411969476,
+        -0.04635884859641773
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.11716572681683807,
+        0.00039927934411969476,
+        0.034700272494709555
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.028681723245944188,
+        0.00039927934411969476,
+        -0.04635884859641773
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "e1ba6bb3eca552888e9cca7a879fc83e024ecf7963365373340d40c3164408bc",
+  "fileSHA256": "84a2eab95e3e86c6fc0ef381282d076cf2cf50069c38cf331d3c8e4c04e28e47",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,70 @@
+{
+  "number": 167,
+  "localIndex": 6,
+  "groupNumber": 17,
+  "group": "돌봄·의료 가구",
+  "koreanName": "발 받침 결합 수유 의자",
+  "scientificName": "nursing chair footrest",
+  "slug": "nursing-chair-footrest",
+  "form": "nursing-chair-footrest",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "rock 좌석 프레임 · 네 다리 · 직선 상판 · 기본 균형형",
+  "designFeatures": [
+    "rock 좌석 프레임",
+    "네 다리",
+    "직선 상판",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-nursing-chair-footrest-001-v1",
+  "glb": "167-nursing-chair-footrest/ew3d-interior-200-nursing-chair-footrest-001-v1.glb",
+  "preview": "167-nursing-chair-footrest/ew3d-interior-200-nursing-chair-footrest-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.82,
+    "depth": 1.4981,
+    "height": 0.9183
+  },
+  "triangles": 624,
+  "bytes": 85208,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        0.0,
+        0.45534812571672745,
+        -0.20092549735662607
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "work-surface-01": {
+      "position": [
+        0.0,
+        0.2943481257167274,
+        0.5490745026433739
+      ],
+      "kind": "footrest"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "a99c271af186bc4fae923df1c7d9f87cd6a228edc0612cc60a2563c83c826a61",
+  "fileSHA256": "52933fa1491845eb9412c4845acd3e315511ca4c5dcdae0eefd4b593749c1c9b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

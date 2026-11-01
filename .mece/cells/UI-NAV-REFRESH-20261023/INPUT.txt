@@ -1,0 +1,29 @@
+Repository: C:\Users\oswtv\Documents\Codex\thinkgrow-platform-integration
+Branch: codex/integrate-remote-main-20261019
+Starting worktree: clean
+Existing .mece: none
+
+Reference style: https://styles.refero.design/style/bb2e29c9-d20a-4b8d-8959-5b506f517ec4
+Reference video: C:\Users\oswtv\Desktop\56a7fee9-5711-4844-b21f-7d99e488b465.mp4
+Video duration observed: 28.133333 seconds; 1600x1000.
+
+Key files:
+- 교사용_프로그램/essay.html
+- 학생용_프로그램/essay.html
+- 학생용_프로그램/essay.js
+- 학생용_프로그램/essay.css
+- scripts/firebase_prepare.py
+- cloud/site/cloud-ui-scope.js
+- docs/architecture.md
+
+Observed current navigation (teacher):
+- Header: 기존 학급 화면, 함께 탐구실, 통합 게임 관제실, 익명 투표·룰렛
+- Sidebar: 대시보드, 과제·제출·채점, 실시간 생각 진단, 수업·공동 운영, 문제은행·출제, 교육과정 자료, 수업 템플릿·약속, 학습 분석, 학습 확장·관측 (4단계), 학급·학생 관리, 일반 과제·알림장, 자료·운영 설정, 내 운영 설정, 화면 맞춤 설정
+
+Observed current student features:
+- Header: 함께 탐구실, 학급 게임 참여, 기존 학급·게임 화면
+- Home actions: 개인정보 안내·내 요청, 내 할 일·알림장, 내 성장 포트폴리오, 화면 맞춤·접근성 설정
+- Assignment answer flow and offline preservation are in essay.js.
+
+Online conversion:
+- scripts/firebase_prepare.py builds essay-app.js from classic scripts and must keep the online signup/login and game/vote visibility behavior.

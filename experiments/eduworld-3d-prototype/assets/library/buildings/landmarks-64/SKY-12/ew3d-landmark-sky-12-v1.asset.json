@@ -1,0 +1,178 @@
+{
+  "candidateId": "SKY-12",
+  "assetId": "ew3d-landmark-sky-12-v1",
+  "phase": 2,
+  "koreanName": "홍콩 중국은행 타워",
+  "englishName": "Bank of China Tower Hong Kong",
+  "group": "마천루·고층",
+  "glb": "SKY-12/ew3d-landmark-sky-12-v1.glb",
+  "preview": "SKY-12/ew3d-landmark-sky-12-v1-preview.png",
+  "sidePreview": "SKY-12/ew3d-landmark-sky-12-v1-side.png",
+  "rearPreview": "SKY-12/ew3d-landmark-sky-12-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.1,
+    "depth": 6.17,
+    "height": 32.3
+  },
+  "triangles": 2671,
+  "bytes": 345012,
+  "fileSHA256": "a5690cde779fa50c1c7fe01b7ce596d4b1aca6acf6057e50d39640b567c7cc29",
+  "geometrySHA256": "f539b98b65fb3ada71bf400d2980a516b31674d8408366b776163437f432edf5",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 2.98,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "office",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "삼각 절삭·대각 프레임",
+    "절삭된 매스와 흰 대각 프레임으로 차별화",
+    "본체 한 동"
+  ],
+  "landmarkStructure": {
+    "triangularUpperPrisms": 4,
+    "diagonalFacade": true,
+    "masts": 2
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://bocgroup.com/en/aboutus/corpprofile/boctower.html"
+  ],
+  "sourceScope": "본체 한 동",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "sky-12-diagonal",
+    "description": "중국은행 대각 프레임을 잇는 X형 문살",
+    "kind": "diagonal",
+    "canopy": "faceted",
+    "surround": "white",
+    "leafMaterial": "glassdeep",
+    "leafWidth": 1.35,
+    "leafHeight": 1.95,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.155,
+      2.8600000000000003
+    ],
+    "portalBounds": {
+      "min": [
+        -0.855,
+        0.18,
+        2.525
+      ],
+      "max": [
+        0.855,
+        2.35,
+        2.785
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.513,
+        0.34,
+        2.665
+      ],
+      [
+        -0.513,
+        0.65,
+        2.665
+      ],
+      [
+        -0.513,
+        1.05,
+        2.665
+      ],
+      [
+        -0.513,
+        1.5,
+        2.665
+      ],
+      [
+        -0.513,
+        1.85,
+        2.665
+      ],
+      [
+        0.0,
+        0.34,
+        2.665
+      ],
+      [
+        0.0,
+        0.65,
+        2.665
+      ],
+      [
+        0.0,
+        1.05,
+        2.665
+      ],
+      [
+        0.0,
+        1.5,
+        2.665
+      ],
+      [
+        0.0,
+        1.85,
+        2.665
+      ],
+      [
+        0.513,
+        0.34,
+        2.665
+      ],
+      [
+        0.513,
+        0.65,
+        2.665
+      ],
+      [
+        0.513,
+        1.05,
+        2.665
+      ],
+      [
+        0.513,
+        1.5,
+        2.665
+      ],
+      [
+        0.513,
+        1.85,
+        2.665
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 2508,
+      "matchedOriginalBodyTriangles": 2508,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.1060000000000001
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.03500000000000014
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      3.069
+    ]
+  }
+}

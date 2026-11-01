@@ -1,0 +1,74 @@
+{
+  "number": 367,
+  "researchId": "MF-488",
+  "assetId": "ew3d-fac-mf-488-v1",
+  "name": "지하공동 압축공기 실증동",
+  "field": "과학·환경",
+  "family": "science",
+  "group": "building.facility.science",
+  "features": "대형 압축기·압력 저장관",
+  "drawnFunctionalFeatures": [
+    "chamber"
+  ],
+  "assetUnit": "독립 건물+부속 설비",
+  "catalogueCategory": "building",
+  "glb": "science/ew3d-fac-mf-488-v1.glb",
+  "gamePath": "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-488-v1.glb",
+  "dimensions": {
+    "width": 6.6085,
+    "depth": 5.34,
+    "height": 4.84
+  },
+  "entrance": {
+    "x": -1.82575,
+    "y": 0.0,
+    "z": 2.745,
+    "side": "+Z"
+  },
+  "interiorType": "learning",
+  "triangles": 612,
+  "bytes": 82584,
+  "geometrySHA256": "9f57bad82c27c1114bf9860383d365536b0374faf7fb0735f8e3d0271d072374",
+  "fileSHA256": "6871b5faa83e967894ba20f1eaef412452407d6d934addb48ac4d848ec6672a2",
+  "preview": "science/ew3d-fac-mf-488-v1-oblique.png",
+  "frontPreview": "science/ew3d-fac-mf-488-v1-front.png",
+  "sidePreview": "science/ew3d-fac-mf-488-v1-side.png",
+  "sourceRefs": [
+    "nasaenv",
+    "jaxaenv",
+    "nist",
+    "energy"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": true,
+  "koreanName": "지하공동 압축공기 실증동",
+  "dimensionsGameUnits": {
+    "width": 6.6085,
+    "depth": 5.34,
+    "height": 4.84
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": true,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "하나의 시설/설비/실내 모듈. 캠퍼스 배치 세트는 포함하지 않는다.",
+  "comparison": {
+    "name": "시민천문대 · A · 기본형",
+    "id": "model:ew3d-bld-cct-l03-11-a-v1",
+    "assetId": "ew3d-bld-cct-l03-11-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/L03/ew3d-bld-cct-l03-11-a-v1.glb"
+  },
+  "differences": "기존 보유 시설의 일반 기능과 구분되는 전용 장치/공간을 제작한다. 이름의 차이만으로 신규를 확정하지 않고 실제 형상을 비교한다."
+}

@@ -1,0 +1,177 @@
+{
+  "candidateId": "TWR-02",
+  "assetId": "ew3d-landmark-twr-02-v1",
+  "phase": 2,
+  "koreanName": "N서울타워",
+  "englishName": "N Seoul Tower",
+  "group": "전망·기념탑",
+  "glb": "TWR-02/ew3d-landmark-twr-02-v1.glb",
+  "preview": "TWR-02/ew3d-landmark-twr-02-v1-preview.png",
+  "sidePreview": "TWR-02/ew3d-landmark-twr-02-v1-side.png",
+  "rearPreview": "TWR-02/ew3d-landmark-twr-02-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.8,
+    "depth": 5.8,
+    "height": 23.95
+  },
+  "triangles": 1244,
+  "bytes": 165464,
+  "fileSHA256": "664b9f4094e6812927d7f50af9682eb0788bc601db58d82439dab466cf0db92b",
+  "geometrySHA256": "aa5b9bc2dce79af34e0ae09be568c64253ddbb41ff891ba14acf403ea5b052df",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 1.415,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "office",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "기둥·원반 전망층·안테나",
+    "몸체·전망층·안테나를 분리해 비례 조정",
+    "타워 본체; 산지·플라자는 별도"
+  ],
+  "landmarkStructure": {
+    "mainObservationHead": 1,
+    "antennaSections": 5
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.nseoultower.co.kr/visit/floor.asp"
+  ],
+  "sourceScope": "타워 본체; 산지·플라자는 별도",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "twr-02-round",
+    "description": "기존 원형 탑 기단에 붙는 흰 로비",
+    "kind": "round",
+    "canopy": "round",
+    "surround": "white",
+    "leafMaterial": "blueframe",
+    "leafWidth": 1.3,
+    "leafHeight": 1.85,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.105,
+      1.2950000000000002
+    ],
+    "portalBounds": {
+      "min": [
+        -0.8300000000000001,
+        0.18,
+        0.9600000000000001
+      ],
+      "max": [
+        0.8300000000000001,
+        2.2500000000000004,
+        1.2200000000000002
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.49400000000000005,
+        0.34,
+        1.1
+      ],
+      [
+        -0.49400000000000005,
+        0.65,
+        1.1
+      ],
+      [
+        -0.49400000000000005,
+        1.05,
+        1.1
+      ],
+      [
+        -0.49400000000000005,
+        1.5,
+        1.1
+      ],
+      [
+        -0.49400000000000005,
+        1.85,
+        1.1
+      ],
+      [
+        0.0,
+        0.34,
+        1.1
+      ],
+      [
+        0.0,
+        0.65,
+        1.1
+      ],
+      [
+        0.0,
+        1.05,
+        1.1
+      ],
+      [
+        0.0,
+        1.5,
+        1.1
+      ],
+      [
+        0.0,
+        1.85,
+        1.1
+      ],
+      [
+        0.49400000000000005,
+        0.34,
+        1.1
+      ],
+      [
+        0.49400000000000005,
+        0.65,
+        1.1
+      ],
+      [
+        0.49400000000000005,
+        1.05,
+        1.1
+      ],
+      [
+        0.49400000000000005,
+        1.5,
+        1.1
+      ],
+      [
+        0.49400000000000005,
+        1.85,
+        1.1
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 672,
+      "matchedOriginalBodyTriangles": 672,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.1060000000000001
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      2.9189999999999996
+    ]
+  }
+}

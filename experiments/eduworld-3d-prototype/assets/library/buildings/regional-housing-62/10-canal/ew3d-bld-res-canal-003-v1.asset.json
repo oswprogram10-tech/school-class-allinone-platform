@@ -1,0 +1,116 @@
+{
+  "number": 38,
+  "family": "canal",
+  "group": "네덜란드 운하 주택",
+  "region": "네덜란드",
+  "variant": 3,
+  "slug": "neck",
+  "name": "목형 박공 운하집",
+  "features": "좁은 중앙 상단·어깨 장식",
+  "assetId": "glb:regional-canal-003",
+  "glb": "10-canal/ew3d-bld-res-canal-003-v1.glb",
+  "preview": "10-canal/ew3d-bld-res-canal-003-v1-preview.png",
+  "rearPreview": "10-canal/ew3d-bld-res-canal-003-v1-rear.png",
+  "dimensions": {
+    "width": 3.2,
+    "depth": 4.75,
+    "height": 6.252
+  },
+  "bounds": {
+    "min": [
+      -1.6,
+      0.0,
+      -2.375
+    ],
+    "max": [
+      1.6,
+      6.252,
+      2.375
+    ]
+  },
+  "triangles": 1676,
+  "bytes": 216848,
+  "geometrySHA256": "3c127fa77e0bedac468ff8185e92a4ff6033e366574632eb79b22c836bc5c58d",
+  "fileSHA256": "5f7f0a3fc669151db1dafa392a78427ea6f28091ad29ecf2ce107462ecfaeaf8",
+  "entrance": {
+    "x": 0.0,
+    "y": 0.15,
+    "z": 2.475
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": false,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        2.38,
+        -0.175
+      ],
+      "size": [
+        2.7,
+        4.4,
+        3.9
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-canal-003",
+    "name": "목형 박공 운하집",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 3.2,
+      "depth": 4.75,
+      "height": 6.252
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 3.2,
+      "depth": 4.75,
+      "height": 6.252
+    },
+    "entrance": {
+      "x": 0.0,
+      "z": 2.475
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/10-canal/ew3d-bld-res-canal-003-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/10-canal/ew3d-bld-res-canal-003-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

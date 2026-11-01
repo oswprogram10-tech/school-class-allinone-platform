@@ -1,0 +1,78 @@
+{
+  "number": 339,
+  "koreanName": "물망초류",
+  "scientificName": "Myosotis scorpioides",
+  "modeledTaxon": "Myosotis scorpioides",
+  "slug": "myosotis-scorpioides",
+  "groupNumber": 10,
+  "group": "습지·물가",
+  "groups": [
+    "습지·물가"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "물망초류"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-myosotis-scorpioides-001-v1",
+  "glb": "339-myosotis-scorpioides/ew3d-nature-flower-groundcover-myosotis-scorpioides-001-v1.glb",
+  "preview": "339-myosotis-scorpioides/ew3d-nature-flower-groundcover-myosotis-scorpioides-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.377,
+    "depth": 0.4128,
+    "height": 0.1526
+  },
+  "triangles": 3768,
+  "bytes": 482148,
+  "habit": "mat",
+  "floralArchitecture": "star",
+  "leafType": "oval",
+  "signature": "mat / star / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "AFCBDF",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.01661994915572254,
+        0.0039537250545056,
+        0.040948936031773825
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.05685085983376679,
+        0.0039537250545056,
+        0.040948936031773825
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.056044001664737844,
+        0.0039537250545056,
+        0.10751549892239004
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.028284378074920263,
+        0.0039537250545056,
+        -0.09197107379301334
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "af6965e03b2108569d72f547104ed72bede90dc999a66df028da45df025ffb8d",
+  "fileSHA256": "b720f9dcc256cc6648c291d4a5407858b7a7dc8cdd3247c144efb95795d61d75",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

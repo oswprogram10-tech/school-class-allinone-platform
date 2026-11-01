@@ -1,0 +1,78 @@
+{
+  "number": 322,
+  "koreanName": "줄사초",
+  "scientificName": "Carex laxiculmis",
+  "modeledTaxon": "Carex laxiculmis",
+  "slug": "carex-laxiculmis",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "줄사초"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-carex-laxiculmis-001-v1",
+  "glb": "322-carex-laxiculmis/ew3d-nature-flower-groundcover-carex-laxiculmis-001-v1.glb",
+  "preview": "322-carex-laxiculmis/ew3d-nature-flower-groundcover-carex-laxiculmis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4277,
+    "depth": 0.5704,
+    "height": 0.2416
+  },
+  "triangles": 1644,
+  "bytes": 214444,
+  "habit": "grass",
+  "floralArchitecture": "grass",
+  "leafType": "blade",
+  "signature": "grass / grass / blade 잎",
+  "petalColor": "D1C6A5",
+  "foliageColor": "ACC4BD",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.03919511474088533,
+        0.00011975202904628014,
+        0.0570751834960037
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.09275078920492144,
+        0.00011975202904628014,
+        0.0570751834960037
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.05753565346255736,
+        0.00011975202904628014,
+        0.14568906551546323
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.054722885489221024,
+        0.00011975202904628014,
+        -0.11986887906576481
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "ad28e095c7c263a5329241d8260b297b8c1c0ecb3c385e275da98b013213918f",
+  "fileSHA256": "34100078d3eeda31b092f64bd28e60a90dc2de7cc61811d26d480c8d5d8f048f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

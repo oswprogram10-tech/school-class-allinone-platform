@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 42,
+  "slug": "weatherinstruments",
+  "variant": 3,
+  "koreanName": "기상 관측 장비 세트",
+  "variationName": "이중 마스트·기압계",
+  "assetId": "ew3d-prop-edu-weatherinstruments-003",
+  "glb": "ew3d-prop-edu-weatherinstruments-003-v1.glb",
+  "preview": "ew3d-prop-edu-weatherinstruments-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.8412,
+    "height": 1.1096
+  },
+  "triangles": 1492,
+  "bytes": 195168,
+  "meshSHA256": "ba73e5efe2be10ad43b401a20ea9f84e2a8278e57a6f75d986d2d28f638add96",
+  "features": [
+    "two-mast observation kit and barometer"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

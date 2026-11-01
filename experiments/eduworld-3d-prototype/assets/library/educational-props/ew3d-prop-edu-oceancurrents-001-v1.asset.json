@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 40,
+  "slug": "oceancurrents",
+  "variant": 1,
+  "koreanName": "해류 순환 수조 모형",
+  "variationName": "두 소용돌이 표층 해류",
+  "assetId": "ew3d-prop-edu-oceancurrents-001",
+  "glb": "ew3d-prop-edu-oceancurrents-001-v1.glb",
+  "preview": "ew3d-prop-edu-oceancurrents-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2267,
+    "depth": 0.8,
+    "height": 0.704
+  },
+  "triangles": 1820,
+  "bytes": 236432,
+  "meshSHA256": "002f6f2d739b7378f3cc27a9fc75064b02548b07e56724eb06bee5dab98d9aa5",
+  "features": [
+    "paired ocean gyre surface loops"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "number": 66,
+  "researchId": "MF-096",
+  "assetId": "ew3d-fac-mf-096-v1",
+  "name": "산업용 세척 공장",
+  "field": "산업·제작",
+  "family": "industry",
+  "group": "building.facility.industry",
+  "features": "세정동·폐액 분리구",
+  "drawnFunctionalFeatures": [
+    "machine",
+    "room",
+    "wash"
+  ],
+  "assetUnit": "독립 건물+부속 설비",
+  "catalogueCategory": "building",
+  "glb": "industry/ew3d-fac-mf-096-v1.glb",
+  "gamePath": "assets/library/buildings/facility-expansion-20261027/industry/ew3d-fac-mf-096-v1.glb",
+  "dimensions": {
+    "width": 7.98,
+    "depth": 7.1606,
+    "height": 3.38
+  },
+  "entrance": {
+    "x": -2.652,
+    "y": 0.0,
+    "z": 2.6347,
+    "side": "+Z"
+  },
+  "interiorType": "workshop",
+  "triangles": 1056,
+  "bytes": 138512,
+  "geometrySHA256": "1440ec36239f2c305d3537d9b5682b42ca3869b60025f85982819f666d7de0b4",
+  "fileSHA256": "eafacc8bf727b115c718d3b4c166386b28c256dc6ee9aa7795362bca7da07c38",
+  "preview": "industry/ew3d-fac-mf-096-v1-oblique.png",
+  "frontPreview": "industry/ew3d-fac-mf-096-v1-front.png",
+  "sidePreview": "industry/ew3d-fac-mf-096-v1-side.png",
+  "sourceRefs": [
+    "epa"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": false,
+  "koreanName": "산업용 세척 공장",
+  "dimensionsGameUnits": {
+    "width": 7.98,
+    "depth": 7.1606,
+    "height": 3.38
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": true,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "단일 주동과 최소 부속설비. 캠퍼스·대규모 단지 확장은 별도 계획.",
+  "comparison": {
+    "name": "금속공예 공방 · A · 기본형",
+    "id": "model:ew3d-bld-cct-l10-04-a-v1",
+    "assetId": "ew3d-bld-cct-l10-04-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/L10/ew3d-bld-cct-l10-04-a-v1.glb"
+  },
+  "differences": "보유 명세의 ‘금속공예 공방’와 비교해 세정동·폐액 분리구의 전용 구성은 명시되지 않았다. 별도 공정·장치와 배치 단위를 가진 후보로 분류했다. 메시를 직접 대조하면 일부가 이미 표현되어 있을 수 있다."
+}

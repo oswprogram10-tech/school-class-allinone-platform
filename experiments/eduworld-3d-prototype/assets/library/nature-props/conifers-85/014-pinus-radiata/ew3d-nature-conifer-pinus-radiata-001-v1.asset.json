@@ -1,0 +1,77 @@
+{
+  "number": 14,
+  "koreanName": "라디아타소나무",
+  "scientificName": "Pinus radiata",
+  "slug": "pinus-radiata",
+  "groupNumber": 3,
+  "group": "북미 소나무류",
+  "architecture": "pine",
+  "signature": "조밀하고 넓은 수관·3엽 다발",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-pinus-radiata-001-v1",
+  "glb": "014-pinus-radiata/ew3d-nature-conifer-pinus-radiata-001-v1.glb",
+  "preview": "014-pinus-radiata/ew3d-nature-conifer-pinus-radiata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.6365,
+    "depth": 4.8543,
+    "height": 6.7814
+  },
+  "triangles": 6962,
+  "bytes": 884644,
+  "geometrySHA256": "2a938cf6451a320c02824502b3af5a7f84ec8c59d546d3589154e0f34dce9e2a",
+  "fileSHA256": "023a3bc680bd77a77d6463bf32f8855589e94074bc47b1f0cc8d5efc4552a272",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.079986582254989,
+        0.006163227714870238,
+        -0.018734886048264787
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.005287731256998496,
+        1.9281632277148701,
+        0.0226481997139579
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.1720719147612585,
+        6.1751632277148705,
+        -0.14693560415341783
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.27869,
+      "height": 1.922,
+      "center": [
+        -0.079986582254989,
+        0.9671632277148702,
+        -0.018734886048264787
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

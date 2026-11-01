@@ -1,0 +1,169 @@
+{
+  "number": 37,
+  "groupNumber": 7,
+  "group": "식음료·조리",
+  "name": "요리사",
+  "slug": "chef",
+  "kind": "character",
+  "identifyingFeatures": "조리 모자·조리복·팬 소품",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "요리사",
+  "scientificName": "chef",
+  "form": "chef",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-chef-002-v1",
+  "glb": "037-chef/ew3d-c132-chef-002-v1.glb",
+  "preview": "037-chef/ew3d-c132-chef-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.19,
+    "depth": 0.3973,
+    "height": 1.8997
+  },
+  "nominalBodyHeightGameUnits": 1.748,
+  "triangles": 3496,
+  "bytes": 451556,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.5413006220594252,
+        1.2776706009226528,
+        0.07821971796052087
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.22320719652544097,
+        0.9739620154574322,
+        0.07821971796052087
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.13282304731854683,
+        1.6072467797016357,
+        0.08661883125511076
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        -0.04912515024826942,
+        1.6072467797016357,
+        0.08661883125511076
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.09097409878340812,
+        1.591851896231502,
+        -0.04745280016301877
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.09097409878340812,
+        0.0,
+        -0.010798315710319702
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.23026113970366455,
+        0.0,
+        -0.06839821985027537
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.04831294213684831,
+        0.0,
+        0.04680158842963596
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.09097409878340812,
+        1.068216404050087,
+        0.5599643707674228
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.09097409878340812,
+        0.05,
+        0.1986558811622463
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "chef 역할 의상",
+    "single 정적 자세",
+    "chef 머리 장비",
+    "pan 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "chef",
+    "headgear": "chef",
+    "primary": "pan",
+    "secondary": "none",
+    "pose": "single"
+  },
+  "visualSignature": "둥근 곱슬 머리 · chef 역할 의상 · single 정적 자세 · chef 머리 장비 · pan 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "f15261fe686281d724a5f3acab9d727e5813e313002675132f2be45d5c0f02a6",
+  "fileSHA256": "292f656680add22e019e6b20835e6cd9b31e72b69f9b977aa94573495d02f7b5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "037-chef/ew3d-c132-chef-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

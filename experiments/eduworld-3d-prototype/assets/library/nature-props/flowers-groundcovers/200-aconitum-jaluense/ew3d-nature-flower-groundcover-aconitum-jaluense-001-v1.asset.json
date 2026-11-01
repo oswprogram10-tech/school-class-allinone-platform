@@ -1,0 +1,62 @@
+{
+  "number": 200,
+  "koreanName": "투구꽃",
+  "scientificName": "Aconitum jaluense",
+  "modeledTaxon": "Aconitum jaluense",
+  "slug": "aconitum-jaluense",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "투구꽃"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-aconitum-jaluense-001-v1",
+  "glb": "200-aconitum-jaluense/ew3d-nature-flower-groundcover-aconitum-jaluense-001-v1.glb",
+  "preview": "200-aconitum-jaluense/ew3d-nature-flower-groundcover-aconitum-jaluense-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4027,
+    "depth": 0.4717,
+    "height": 0.9408
+  },
+  "triangles": 6434,
+  "bytes": 817452,
+  "habit": "clump",
+  "floralArchitecture": "hood-spike",
+  "leafType": "palmate",
+  "signature": "clump / hood-spike / palmate 잎 / 5갈래 기본 화피",
+  "petalColor": "ACB4D2",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0010837555446682606,
+        0.0020105765569762364,
+        0.03017951043294856
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0010837555446682606,
+        0.0020105765569762364,
+        0.03017951043294856
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "d6b9c283b09dac97aa8af49d62b1aa741c34461e2df96d6e02b28cc558b020be",
+  "fileSHA256": "935ba6c73965a0595543bdf2dae459c29f6eee4103fd9b2994789dcf29f26141",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

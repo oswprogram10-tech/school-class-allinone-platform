@@ -1,0 +1,169 @@
+{
+  "number": 43,
+  "groupNumber": 8,
+  "group": "의료·돌봄",
+  "name": "의사",
+  "slug": "doctor",
+  "kind": "character",
+  "identifyingFeatures": "진료 가운·청진기·진료 기록판",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "의사",
+  "scientificName": "doctor",
+  "form": "doctor",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-doctor-002-v1",
+  "glb": "043-doctor/ew3d-c132-doctor-002-v1.glb",
+  "preview": "043-doctor/ew3d-c132-doctor-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6454,
+    "depth": 0.676,
+    "height": 1.766
+  },
+  "nominalBodyHeightGameUnits": 1.766,
+  "triangles": 3090,
+  "bytes": 400232,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.1798693906895932,
+        1.1638607632856028,
+        0.27185223247248347
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.1798693906895932,
+        1.1638607632856028,
+        0.27185223247248347
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.04227988736444791,
+        1.6237973758312862,
+        0.05285595903170695
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04227988736444791,
+        1.6237973758312862,
+        0.05285595903170695
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.6082439638128334,
+        -0.08259627270995024
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.045564339332681045
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.14072134683362292,
+        0.0,
+        -0.10375737749696119
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.14072134683362292,
+        0.0,
+        0.012628698831599103
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0792163441375593,
+        0.5310757661133676
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.33798068493189276
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "coat 역할 의상",
+    "both 정적 자세",
+    "stethoscope 착용 소품",
+    "board 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "coat",
+    "headgear": "none",
+    "primary": "board",
+    "secondary": "stethoscope",
+    "pose": "both"
+  },
+  "visualSignature": "뒤로 묶은 머리 · coat 역할 의상 · both 정적 자세 · stethoscope 착용 소품 · board 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "0d176bc146ddf9bb494d58d212383e1ce55f1f677dcbfb837adcdfea3074611c",
+  "fileSHA256": "01d5315fc1baacef67083f99b3064ee01472ad489ea0d5d4b7c1974c87729f3f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "043-doctor/ew3d-c132-doctor-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

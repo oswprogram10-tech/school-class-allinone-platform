@@ -1,0 +1,84 @@
+{
+  "number": 54,
+  "localIndex": 3,
+  "groupNumber": 6,
+  "group": "수납장·장식장",
+  "koreanName": "유리문 장식장",
+  "scientificName": "glass display cabinet",
+  "slug": "glass-display-cabinet",
+  "form": "glass-display-cabinet",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "1열·3단 수납 · 기본 균형형",
+  "designFeatures": [
+    "1열·3단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-glass-display-cabinet-001-v1",
+  "glb": "054-glass-display-cabinet/ew3d-interior-200-glass-display-cabinet-001-v1.glb",
+  "preview": "054-glass-display-cabinet/ew3d-interior-200-glass-display-cabinet-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.05,
+    "depth": 0.468,
+    "height": 1.7
+  },
+  "triangles": 280,
+  "bytes": 43164,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.049,
+        -0.034
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.6006666666666666,
+        -0.034
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        1.1523333333333332,
+        -0.034
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-03": {
+      "position": [
+        -0.5125000000000001,
+        0.85,
+        0.17800000000000002
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "f5e209c475a31716dc6b59eed3ad1d712e1695839575cfeda3a5788d4de48557",
+  "fileSHA256": "ee8fce3c104f7352eee53313ba0fb287660fde7a1237612407e17f60cd2f4499",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "number": 239,
+  "koreanName": "돌나물",
+  "scientificName": "Sedum sarmentosum",
+  "modeledTaxon": "Sedum sarmentosum",
+  "slug": "sedum-sarmentosum",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "돌나물"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-sedum-sarmentosum-002-v1",
+  "glb": "239-sedum-sarmentosum/ew3d-nature-flower-groundcover-sedum-sarmentosum-002-v1.glb",
+  "preview": "239-sedum-sarmentosum/ew3d-nature-flower-groundcover-sedum-sarmentosum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3543,
+    "depth": 0.6812,
+    "height": 0.1482
+  },
+  "triangles": 5280,
+  "bytes": 672888,
+  "habit": "succulent",
+  "floralArchitecture": "sedum-flower",
+  "leafType": "succulent",
+  "signature": "succulent / sedum-flower / succulent 잎 / 5갈래 기본 화피",
+  "petalColor": "E7D479",
+  "foliageColor": "BAD19E",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0064126879897899725,
+        0.0,
+        -0.0029827978700294744
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.029309557732375875,
+        0.0,
+        0.008067387649298714
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.08921698745833835,
+        0.0,
+        0.036165134721630555
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.04045352339040938,
+        0.0,
+        -0.11780264835232415
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.045450139181129036,
+        0.0,
+        0.13730695296366918
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "9725a9809e6156658ed1a8335ec5739a7ece0a39f3ac4515241163374f608912",
+  "fileSHA256": "61747c4678538425df21fbf38e2aba7f675afe1a6bc62e67bce9b4d70188bcf8",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

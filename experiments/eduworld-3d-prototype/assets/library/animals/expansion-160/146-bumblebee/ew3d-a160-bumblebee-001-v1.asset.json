@@ -1,0 +1,187 @@
+{
+  "number": 146,
+  "groupNumber": 19,
+  "group": "날개·꽃 주변 관찰 곤충",
+  "koreanName": "호박벌",
+  "slug": "bumblebee",
+  "silhouetteCue": "둥글고 털 많은 몸·굵은 띠 무늬",
+  "habitat": "풀밭·정원·숲",
+  "placement": "ground",
+  "scaleClass": "미소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/146-bumblebee/ew3d-a160-bumblebee-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "bumblebee",
+  "form": "bumblebee",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-bumblebee-001-v1",
+  "glb": "146-bumblebee/ew3d-a160-bumblebee-001-v1.glb",
+  "preview": "146-bumblebee/ew3d-a160-bumblebee-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0295,
+    "depth": 0.0355,
+    "height": 0.0157
+  },
+  "triangles": 2632,
+  "bytes": 343908,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.005582554305706093,
+        0.009818597707963818,
+        0.011465848675048594
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.8575365629190411,
+        0.10088665446106367,
+        0.5044332723053183
+      ]
+    },
+    "leg.-1.0": {
+      "position": [
+        -0.012088888888888889,
+        8.428956258688342e-05,
+        0.009380460368057154
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.1": {
+      "position": [
+        -0.012088888888888889,
+        8.428956258688342e-05,
+        0.0014471270347238198
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.2": {
+      "position": [
+        -0.012088888888888889,
+        8.428956258688342e-05,
+        -0.0064862062986095126
+      ],
+      "kind": "limb-tip"
+    },
+    "eye.right": {
+      "position": [
+        0.005127453040102792,
+        0.009818597707963818,
+        0.012239520826574209
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.8575365629190411,
+        0.10088665446106367,
+        0.5044332723053183
+      ]
+    },
+    "leg.1.0": {
+      "position": [
+        0.012088888888888889,
+        8.428956258688342e-05,
+        0.009380460368057154
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.1": {
+      "position": [
+        0.012088888888888889,
+        8.428956258688342e-05,
+        0.0014471270347238198
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.2": {
+      "position": [
+        0.012088888888888889,
+        8.428956258688342e-05,
+        -0.0064862062986095126
+      ],
+      "kind": "limb-tip"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "ground-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "ground-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.007850298761181143,
+        0.017748376277544928
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "세 몸 구역·여섯 다리·두 쌍의 밝은 불투명 날개·배의 줄",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 146,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.1,
+    "eyeStyle": "faceted compound eye with small reflection",
+    "bodyPlan": "adult-insect",
+    "legCount": 6,
+    "antennaCount": 2,
+    "visibleBodyRegions": 3,
+    "wingCountRepresented": 4
+  },
+  "recommendedDisplayScale": 8.451477343861507,
+  "appliedScale": 1.0,
+  "geometrySHA256": "de53546205b90dd446d7b78e618e480a2c1e8f7eef8ccf8147cca3d0b45f821b",
+  "fileSHA256": "35350c51a5fe0e5b6e16f3b8baa04d361642efbd1983fa23962bacf8b8ec4bab",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "146-bumblebee/ew3d-a160-bumblebee-001-v1-side.png",
+  "visualSignature": "세 몸 구역·여섯 다리·두 쌍의 밝은 불투명 날개·배의 줄 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 146,
+    "face": "큰 겹눈을 둥글게 정리하고 얼굴과 분리",
+    "identity": "꿀벌보다 둥근 몸과 검노랑 줄, 더듬이 유지",
+    "caution": "꿀벌과 같은 가느다란 몸으로 통일하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

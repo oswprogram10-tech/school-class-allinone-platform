@@ -1,0 +1,86 @@
+{
+  "number": 258,
+  "koreanName": "별꽃잔디",
+  "scientificName": "Isotoma fluviatilis",
+  "modeledTaxon": "Isotoma fluviatilis",
+  "slug": "isotoma-fluviatilis",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "별꽃잔디"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-isotoma-fluviatilis-002-v1",
+  "glb": "258-isotoma-fluviatilis/ew3d-nature-flower-groundcover-isotoma-fluviatilis-002-v1.glb",
+  "preview": "258-isotoma-fluviatilis/ew3d-nature-flower-groundcover-isotoma-fluviatilis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2199,
+    "depth": 0.3233,
+    "height": 0.0627
+  },
+  "triangles": 6672,
+  "bytes": 848472,
+  "habit": "mat",
+  "floralArchitecture": "star",
+  "leafType": "tiny",
+  "signature": "mat / star / tiny 잎 / 5갈래 기본 화피",
+  "petalColor": "BDD1E0",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.006872522252021396,
+        0.0012780629231462417,
+        -0.0021523390011278787
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.03593234547457688,
+        0.0012780629231462417,
+        0.006836917728856071
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.06048825689211995,
+        0.0012780629231462417,
+        0.029694259040054405
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.04499789176019961,
+        0.0012780629231462417,
+        -0.09555756843174372
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.049062607419978095,
+        0.0012780629231462417,
+        0.11197249488729603
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "a5b1d95f6029b96f2dfc29377e2f7d08b48d74b64004f38f7f1e9bcf7a818a5f",
+  "fileSHA256": "2e47d58a864bbfab75d7e7b36d504f504221f9a106c67acc84c31f76e983138a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

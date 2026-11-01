@@ -1,0 +1,68 @@
+{
+  "number": 93,
+  "researchId": "MF-163",
+  "assetId": "ew3d-fac-mf-163-v1",
+  "name": "선박 통항 운하 리프트",
+  "field": "해양·항만",
+  "family": "marine",
+  "group": "equipment.facility.marine",
+  "features": "선박 수조·수직 인양 구조",
+  "drawnFunctionalFeatures": [
+    "pool",
+    "frame"
+  ],
+  "assetUnit": "옥외 고정 설비",
+  "catalogueCategory": "outdoor-equipment",
+  "glb": "../../street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-163-v1.glb",
+  "gamePath": "assets/library/street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-163-v1.glb",
+  "dimensions": {
+    "width": 5.0,
+    "depth": 3.0,
+    "height": 2.22
+  },
+  "entrance": null,
+  "interiorType": null,
+  "triangles": 232,
+  "bytes": 33896,
+  "geometrySHA256": "78a79112b3d379d2ddfce4d5d6bf3935779795bfffedd9697bbca9786c97e8d8",
+  "fileSHA256": "7e0311c15b9bf0ab337a1aa9b83702b008e179b1cab757a3c860acbb7e671a46",
+  "preview": "../../street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-163-v1-oblique.png",
+  "frontPreview": "../../street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-163-v1-front.png",
+  "sidePreview": "../../street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-163-v1-side.png",
+  "sourceRefs": [
+    "port"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": false,
+  "koreanName": "선박 통항 운하 리프트",
+  "dimensionsGameUnits": {
+    "width": 5.0,
+    "depth": 3.0,
+    "height": 2.22
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": false,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "정해진 부지 경계와 고정 설비만. 차량·선박·크레인 애니메이션·실제 운영 기능은 별도 작업.",
+  "comparison": {
+    "name": "등대 관리동 · A · 기본형",
+    "id": "model:ew3d-bld-cct-t13-12-a-v1",
+    "assetId": "ew3d-bld-cct-t13-12-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/T13/ew3d-bld-cct-t13-12-a-v1.glb"
+  },
+  "differences": "보유 명세의 ‘등대 관리동’와 비교해 선박 수조·수직 인양 구조의 전용 구성은 명시되지 않았다. 별도 공정·장치와 배치 단위를 가진 후보로 분류했다. 메시를 직접 대조하면 일부가 이미 표현되어 있을 수 있다.",
+  "collisionRecommendation": "blocking conservative equipment footprint; no runtime operation"
+}

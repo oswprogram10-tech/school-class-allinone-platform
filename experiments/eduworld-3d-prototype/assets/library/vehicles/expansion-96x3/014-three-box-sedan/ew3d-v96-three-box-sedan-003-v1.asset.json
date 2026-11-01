@@ -1,0 +1,133 @@
+{
+  "number": 14,
+  "groupNumber": 3,
+  "group": "승용차",
+  "name": "3박스 세단",
+  "slug": "three-box-sedan",
+  "identifyingStructure": "보닛·객실·트렁크 분리",
+  "status": "generated",
+  "existingGLB": "ew3d-vehicle-car-002-v1.glb",
+  "existingVariationName": "3박스 세단",
+  "newGLBCreated": true,
+  "koreanName": "3박스 세단",
+  "scientificName": "three box sedan",
+  "form": "three-box-sedan",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 3,
+  "variantName": "다단 장비·운반형",
+  "visualSignature": "2축 바퀴 · 독립 트렁크 세단 · 차체 길이·프레임 설계 3",
+  "designFeatures": [
+    "2축 바퀴",
+    "독립 트렁크 세단",
+    "차체 길이·프레임 설계 3"
+  ],
+  "assetId": "ew3d-v96-three-box-sedan-003-v1",
+  "glb": "014-three-box-sedan/ew3d-v96-three-box-sedan-003-v1.glb",
+  "preview": "014-three-box-sedan/ew3d-v96-three-box-sedan-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3419,
+    "depth": 3.005,
+    "height": 1.2137
+  },
+  "triangles": 1540,
+  "bytes": 202996,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.545,
+        0.2437319780454559,
+        0.9184000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.545,
+        0.2437319780454559,
+        0.9184000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.545,
+        0.2437319780454559,
+        -0.9184000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.545,
+        0.2437319780454559,
+        -0.9184000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "driver-seat": {
+      "position": [
+        0.25070000000000003,
+        0.7937319780454559,
+        -0.12
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.5025
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "2ea5b1cc934cfab8afc25afbb10dabee2f743a3efba4f6bbf7f647c080e0239a",
+  "fileSHA256": "87b24d9f77097ddf8d227b0eee5d40b8f5a27904bf30ebff68edbfcec6e9dccb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

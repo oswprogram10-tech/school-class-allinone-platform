@@ -1,0 +1,116 @@
+{
+  "number": 44,
+  "family": "izba",
+  "group": "러시아 이즈바",
+  "region": "러시아",
+  "variant": 1,
+  "slug": "compact",
+  "name": "작은 이즈바",
+  "features": "가로 통나무벽·돌출 모서리",
+  "assetId": "glb:regional-izba-001",
+  "glb": "12-izba/ew3d-bld-res-izba-001-v1.glb",
+  "preview": "12-izba/ew3d-bld-res-izba-001-v1-preview.png",
+  "rearPreview": "12-izba/ew3d-bld-res-izba-001-v1-rear.png",
+  "dimensions": {
+    "width": 3.7,
+    "depth": 3.685,
+    "height": 3.6483
+  },
+  "bounds": {
+    "min": [
+      -1.85,
+      0.0,
+      -1.8425
+    ],
+    "max": [
+      1.85,
+      3.6483,
+      1.8425
+    ]
+  },
+  "triangles": 2196,
+  "bytes": 282388,
+  "geometrySHA256": "3d8de855d31a9b490099a1fe8516eb22d495351259474cf412c2f71788b2c398",
+  "fileSHA256": "0805c34cf62844728b7efa371fa7c578c81b9e6e3a779747e2971e810dd97712",
+  "entrance": {
+    "x": 0.0,
+    "y": 0.15,
+    "z": 1.9425
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": false,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.18,
+        -0.0975
+      ],
+      "size": [
+        3.3,
+        2.0,
+        3
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-izba-001",
+    "name": "작은 이즈바",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 3.7,
+      "depth": 3.685,
+      "height": 3.6483
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 3.7,
+      "depth": 3.685,
+      "height": 3.6483
+    },
+    "entrance": {
+      "x": 0.0,
+      "z": 1.9425
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/12-izba/ew3d-bld-res-izba-001-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/12-izba/ew3d-bld-res-izba-001-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

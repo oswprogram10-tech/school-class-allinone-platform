@@ -1,0 +1,79 @@
+{
+  "number": 80,
+  "koreanName": "살구나무",
+  "scientificName": "Prunus armeniaca",
+  "slug": "prunus-armeniaca",
+  "groupNumber": 16,
+  "group": "과수 A",
+  "architecture": "orchard",
+  "leafType": "heart",
+  "signature": "둥근 잎·주황색 살구",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-prunus-armeniaca-002-v1",
+  "glb": "080-prunus-armeniaca/ew3d-nature-broadleaf-prunus-armeniaca-002-v1.glb",
+  "preview": "080-prunus-armeniaca/ew3d-nature-broadleaf-prunus-armeniaca-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.7759,
+    "depth": 5.4007,
+    "height": 3.9143
+  },
+  "triangles": 4810,
+  "bytes": 613756,
+  "geometrySHA256": "58abf4974f3339e1301086c02033a152716ae0e41ff21d10b6fcaf54601e2fed",
+  "fileSHA256": "6b91f13a6e6eba347282e63764e816f20244137c294c9b3f5ab624316b724acb",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.17352614195284488,
+        0.003262073359089928,
+        -0.05856289073810972
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.16446642245054355,
+        1.2935020733590903,
+        -0.02317389129094049
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.032456905641843864,
+        3.1482220733590904,
+        -0.04231186760971124
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.20321280000000003,
+      "height": 1.2902400000000003,
+      "center": [
+        -0.17352614195284488,
+        0.64838207335909,
+        -0.05856289073810972
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

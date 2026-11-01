@@ -1,0 +1,62 @@
+{
+  "number": 208,
+  "koreanName": "철쭉",
+  "scientificName": "Rhododendron schlippenbachii",
+  "modeledTaxon": "Rhododendron schlippenbachii",
+  "slug": "rhododendron-schlippenbachii",
+  "groupNumber": 5,
+  "group": "꽃 관목",
+  "groups": [
+    "꽃 관목"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "철쭉"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-rhododendron-schlippenbachii-001-v1",
+  "glb": "208-rhododendron-schlippenbachii/ew3d-nature-flower-groundcover-rhododendron-schlippenbachii-001-v1.glb",
+  "preview": "208-rhododendron-schlippenbachii/ew3d-nature-flower-groundcover-rhododendron-schlippenbachii-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3486,
+    "depth": 1.3935,
+    "height": 1.0387
+  },
+  "triangles": 2684,
+  "bytes": 344892,
+  "habit": "shrub",
+  "floralArchitecture": "funnel",
+  "leafType": "oval",
+  "signature": "shrub / funnel / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "E2B5D0",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.001631150403817172,
+        0.0,
+        -0.05956025245302321
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.001631150403817172,
+        0.0,
+        -0.05956025245302321
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "5cd98392c6081c9389ac40b4aa3d50f0cfa0f9fd5a96772f16293146ff123c8e",
+  "fileSHA256": "3070d728f73ab5019899a3009327b790138de415efcaeccee9aff7ea22089926",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

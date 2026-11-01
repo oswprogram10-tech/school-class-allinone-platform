@@ -1,0 +1,86 @@
+{
+  "number": 262,
+  "koreanName": "사기나",
+  "scientificName": "Sagina subulata",
+  "modeledTaxon": "Sagina subulata",
+  "slug": "sagina-subulata",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "사기나"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-sagina-subulata-002-v1",
+  "glb": "262-sagina-subulata/ew3d-nature-flower-groundcover-sagina-subulata-002-v1.glb",
+  "preview": "262-sagina-subulata/ew3d-nature-flower-groundcover-sagina-subulata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3398,
+    "depth": 0.4563,
+    "height": 0.0551
+  },
+  "triangles": 5168,
+  "bytes": 658916,
+  "habit": "moss",
+  "floralArchitecture": "star",
+  "leafType": "tiny",
+  "signature": "moss / star / tiny 잎 / 5갈래 기본 화피",
+  "petalColor": "F2ECDE",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.015266283893774144,
+        0.0018498806902729169,
+        -0.010225441225756707
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0476711408194535,
+        0.0018498806902729169,
+        -0.00020144431523063007
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.05984829591116908,
+        0.0018498806902729169,
+        0.025286972087657143
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.057780208864668364,
+        0.0018498806902729169,
+        -0.11438240985659305
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.06231280799267872,
+        0.0018498806902729169,
+        0.11703613519535701
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "0a01a5c4e202a46cb4531b29e96370c62313c77a72825972794fcb13acc2ac26",
+  "fileSHA256": "32eae044c8c9af0c91e941616fabf5bbe0f85bb0c358c7cad9a3b8eb182ce63a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

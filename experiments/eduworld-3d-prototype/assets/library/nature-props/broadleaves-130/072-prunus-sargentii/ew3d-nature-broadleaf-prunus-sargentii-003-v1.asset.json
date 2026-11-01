@@ -1,0 +1,80 @@
+{
+  "number": 72,
+  "koreanName": "산벚나무",
+  "scientificName": "Prunus sargentii",
+  "slug": "prunus-sargentii",
+  "groupNumber": 15,
+  "group": "벚나무",
+  "architecture": "cherry",
+  "leafType": "toothed",
+  "signature": "옅은 분홍 꽃·열린 넓은 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-prunus-sargentii-003-v1",
+  "glb": "072-prunus-sargentii/ew3d-nature-broadleaf-prunus-sargentii-003-v1.glb",
+  "preview": "072-prunus-sargentii/ew3d-nature-broadleaf-prunus-sargentii-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.2931,
+    "depth": 6.1341,
+    "height": 5.4353
+  },
+  "triangles": 6136,
+  "bytes": 781124,
+  "geometrySHA256": "dee88504397f802946e8ae0fdc5bdc65fcc73d705281487579fa63dc49993d7a",
+  "fileSHA256": "fbd42df8785238bf3f81473a4d545aa55768971570f2cd5f8bd9987159a721a9",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.26004931827916633,
+        0.016872438112228584,
+        -0.2351548341239469
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.10484216621953629,
+        1.8043924381122287,
+        -0.07256173221047985
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.08494998038230381,
+        4.373952438112229,
+        0.3151029066965927
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.28153439999999996,
+      "height": 1.7875200000000002,
+      "center": [
+        -0.26004931827916633,
+        0.9106324381122287,
+        -0.2351548341239469
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

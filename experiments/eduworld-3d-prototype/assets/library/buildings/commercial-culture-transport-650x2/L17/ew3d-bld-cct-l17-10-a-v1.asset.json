@@ -1,0 +1,52 @@
+{
+  "number": 895,
+  "assetId": "ew3d-bld-cct-l17-10-a-v1",
+  "candidateId": "L17-10",
+  "groupId": "L17",
+  "domain": "문화·여가",
+  "family": "자연·공원 방문객 시설",
+  "name": "숲속 체험교실",
+  "koreanName": "숲속 체험교실",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "visitor",
+  "interiorType": "learning",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "지형 순응·관찰창·그늘·탐방 입구",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L17/ew3d-bld-cct-l17-10-a-v1.glb",
+  "preview": "L17/ew3d-bld-cct-l17-10-a-v1-preview.png",
+  "rearPreview": "L17/ew3d-bld-cct-l17-10-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.05,
+    "depth": 6.13,
+    "height": 3.8983
+  },
+  "dimensions": {
+    "width": 6.05,
+    "depth": 6.13,
+    "height": 3.8983
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.24,
+    "side": "+Z"
+  },
+  "triangles": 1244,
+  "bytes": 163040,
+  "geometrySHA256": "9726542b3f903cad46c5b6c0a05db83f5fdee2cba2a4be572b3a5046f7a126b5",
+  "fileSHA256": "f148b56405e0c57e601b8e6e0f14e41b5ff38352f7fa92001dbdcd9582e3dc03",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

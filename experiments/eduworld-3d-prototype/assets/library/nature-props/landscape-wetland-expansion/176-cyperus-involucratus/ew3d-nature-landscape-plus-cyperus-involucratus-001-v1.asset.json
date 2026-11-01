@@ -1,0 +1,73 @@
+{
+  "number": 176,
+  "koreanName": "우산방동사니",
+  "scientificName": "Cyperus involucratus",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "umbrella",
+  "height": 0.85,
+  "seed": 1773101507,
+  "variantCount": 2,
+  "slug": "cyperus-involucratus",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "우산형 방사 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-cyperus-involucratus-001-v1",
+  "glb": "176-cyperus-involucratus/ew3d-nature-landscape-plus-cyperus-involucratus-001-v1.glb",
+  "preview": "176-cyperus-involucratus/ew3d-nature-landscape-plus-cyperus-involucratus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9258,
+    "depth": 0.7497,
+    "height": 0.7304
+  },
+  "triangles": 760,
+  "bytes": 102132,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.1653888854835111,
+        0.0007533113243393142,
+        -0.05064353479605874
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.15949868674779852,
+        0.0007533113243393142,
+        0.07567359557094797
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.021611114516488894,
+        0.0007533113243393142,
+        -0.05064353479605874
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "23bbc227db150a3665ff2950c669c5e0ba2f850b4ce5887df081d19ccbe3ffb8",
+  "fileSHA256": "93694de02f15cc291b34eb22e1035eb057b69d40a1635ebf3b32f72041f8c63b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,170 @@
+{
+  "number": 64,
+  "groupNumber": 11,
+  "group": "농림·원예",
+  "name": "시설 재배 관리인",
+  "slug": "greenhouse-grower",
+  "kind": "character",
+  "identifyingFeatures": "원예 앞치마·모종 트레이·관수 도구",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "시설 재배 관리인",
+  "scientificName": "greenhouse grower",
+  "form": "greenhouse-grower",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-greenhouse-grower-001-v1",
+  "glb": "064-greenhouse-grower/ew3d-c132-greenhouse-grower-001-v1.glb",
+  "preview": "064-greenhouse-grower/ew3d-c132-greenhouse-grower-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7182,
+    "depth": 0.6532,
+    "height": 1.7882
+  },
+  "nominalBodyHeightGameUnits": 1.75,
+  "triangles": 3140,
+  "bytes": 405984,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2568749625546701,
+        1.0694386196153616,
+        0.1536007429153436
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2568749625546701,
+        1.0694386196153616,
+        0.1536007429153436
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.041896830627284165,
+        1.6090857348271521,
+        -0.03719968845485591
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.041896830627284165,
+        1.6090857348271521,
+        -0.03719968845485591
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.593673237073872,
+        -0.17142471990893293
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.1347282966868372
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.12057396201545742,
+        0.0,
+        -0.1347282966868372
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.12057396201545742,
+        0.0,
+        -0.1347282966868372
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0694386196153616,
+        0.4366874363429393
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.32659816667665204
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "apron 역할 의상",
+    "tray 정적 자세",
+    "cap 머리 장비",
+    "utility 착용 소품",
+    "seedtray 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "apron",
+    "headgear": "cap",
+    "primary": "seedtray",
+    "secondary": "utility",
+    "pose": "tray"
+  },
+  "visualSignature": "짧은 머리 · apron 역할 의상 · tray 정적 자세 · cap 머리 장비 · utility 착용 소품 · seedtray 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "336aae54be191e6cc7133aa7155ad427d54a4b9b12cc9cdbab13b0888ffafdfa",
+  "fileSHA256": "591622d5e1b962217a5a7aa1b05932ca30bd250dfd806139ad4439a639129608",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "064-greenhouse-grower/ew3d-c132-greenhouse-grower-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

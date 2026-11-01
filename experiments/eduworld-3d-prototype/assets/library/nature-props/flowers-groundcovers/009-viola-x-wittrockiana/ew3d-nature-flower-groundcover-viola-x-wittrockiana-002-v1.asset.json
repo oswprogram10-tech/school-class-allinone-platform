@@ -1,0 +1,62 @@
+{
+  "number": 9,
+  "koreanName": "팬지",
+  "scientificName": "Viola x wittrockiana",
+  "modeledTaxon": "Viola x wittrockiana",
+  "slug": "viola-x-wittrockiana",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "팬지"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-viola-x-wittrockiana-002-v1",
+  "glb": "009-viola-x-wittrockiana/ew3d-nature-flower-groundcover-viola-x-wittrockiana-002-v1.glb",
+  "preview": "009-viola-x-wittrockiana/ew3d-nature-flower-groundcover-viola-x-wittrockiana-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.248,
+    "depth": 0.2194,
+    "height": 0.1801
+  },
+  "triangles": 1460,
+  "bytes": 190748,
+  "habit": "clump",
+  "floralArchitecture": "pansy",
+  "leafType": "heart",
+  "signature": "clump / pansy / heart 잎 / 5갈래 기본 화피",
+  "petalColor": "BBA6DC",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.006865396900369303,
+        0.0008155637118615365,
+        -0.001456328755702986
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.006865396900369303,
+        0.0008155637118615365,
+        -0.001456328755702986
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "f1f0183da1920ec95357211dae39affdb76678d7797de5ee12f7bd418b4657fe",
+  "fileSHA256": "d08e0a003f9d540820ffde78d2fcf0523fa12d1a0470e415b273c3c4405ae0bf",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

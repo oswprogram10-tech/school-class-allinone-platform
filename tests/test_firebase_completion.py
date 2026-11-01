@@ -112,6 +112,93 @@ class CompletionIntegrationTests(unittest.TestCase):
             ref=db.collection(collection).document("alley8");snap=ref.get()
             if snap.exists and snap.to_dict().get("class_id")==class_id:ref.delete()
 
+    def test_picture_password_is_optional_hashed_and_numeric_recovery_stays(self):
+        status, catalog, _ = self.call("/api/essay/picture-catalog")
+        self.assertEqual(status, 200, catalog)
+        self.assertEqual(catalog["length"], 5)
+        self.assertEqual(len(catalog["icons"]), 16)
+        teacher = self.register_teacher("picture")
+        room = self.create_class(teacher); student = self.create_student(teacher, room["id"])
+        self.addCleanup(self.clean_extensions, teacher["id"], student["id"], room["id"])
+        sequence = ["apple", "sun", "cat", "moon", "star"]
+        wrong_sequence = ["apple", "sun", "cat", "moon", "fish"]
+        wrong_code = "000000" if student["code"] != "000000" else "000001"
+
+        status, error, _ = self.call("/api/essay/picture-login", "POST",
+                                     {"login": student["login"], "sequence": sequence})
+        self.assertEqual(status, 401, error)
+        self.assertEqual(error.get("code"), "INVALID_CREDENTIALS")
+        status, picture, _ = self.call("/api/essay/picture-password", "POST",
+                                       {"action": "status"}, student["cookie"])
+        self.assertEqual(status, 200, picture); self.assertFalse(picture["enabled"])
+
+        status, error, _ = self.call("/api/essay/picture-password", "POST",
+                                     {"action": "set", "password": wrong_code, "sequence": sequence},
+                                     student["cookie"])
+        self.assertEqual(status, 401, error)
+        status, error, _ = self.call("/api/essay/picture-password", "POST",
+                                     {"action": "set", "password": student["code"],
+                                      "sequence": ["apple", "sun"]}, student["cookie"])
+        self.assertEqual(status, 400, error)
+        status, saved, _ = self.call("/api/essay/picture-password", "POST",
+                                     {"action": "set", "password": student["code"], "sequence": sequence},
+                                     student["cookie"])
+        self.assertEqual(status, 200, saved); self.assertTrue(saved["enabled"])
+        record = IdentityService(self.settings).db.collection("students").document(student["id"]).get().to_dict()
+        self.assertNotEqual(record.get("picture_hash"), None)
+        self.assertNotEqual(record.get("picture_hash"), sequence)
+        self.assertNotIn(sequence[0], str(record.get("picture_hash")))
+        self.assertEqual(record.get("picture_length"), 5)
+        self.assertEqual(record.get("picture_catalog_version"), 1)
+
+        status, error, _ = self.call("/api/essay/picture-login", "POST",
+                                     {"login": student["login"], "sequence": wrong_sequence})
+        self.assertEqual(status, 401, error)
+        status, logged_in, headers = self.call("/api/essay/picture-login", "POST",
+                                               {"login": student["login"], "sequence": sequence})
+        self.assertEqual(status, 200, logged_in)
+        self.assertTrue(self._cookie(headers))
+        status, numeric, _ = self.call("/api/essay/login", "POST",
+                                       {"login": student["login"], "password": student["code"]})
+        self.assertEqual(status, 200, numeric)
+        status, _, _ = self.call("/api/essay/picture-login", "POST",
+                                 {"login": teacher["email"], "sequence": sequence})
+        self.assertEqual(status, 401)
+
+        status, error, _ = self.call("/api/essay/picture-password", "POST",
+                                     {"action": "disable", "password": wrong_code}, student["cookie"])
+        self.assertEqual(status, 401, error)
+        status, disabled, _ = self.call("/api/essay/picture-password", "POST",
+                                        {"action": "disable", "password": student["code"]},
+                                        student["cookie"])
+        self.assertEqual(status, 200, disabled); self.assertFalse(disabled["enabled"])
+        self.assertEqual(self.call("/api/essay/picture-login", "POST",
+                                   {"login": student["login"], "sequence": sequence})[0], 401)
+        self.assertEqual(self.call("/api/essay/login", "POST",
+                                   {"login": student["login"], "password": student["code"]})[0], 200)
+
+        self.assertEqual(self.call("/api/essay/picture-password", "POST",
+                                   {"action": "set", "password": student["code"], "sequence": sequence},
+                                   student["cookie"])[0], 200)
+        status, reissued, _ = self.call("/api/essay/account", "POST",
+                                        {"action": "reissue", "class_id": room["id"],
+                                         "student_id": student["id"]}, teacher["cookie"])
+        self.assertEqual(status, 200, reissued)
+        self.assertTrue(reissued.get("code"))
+        self.assertEqual(self.call("/api/essay/picture-login", "POST",
+                                   {"login": student["login"], "sequence": sequence})[0], 401)
+        self.assertEqual(self.call("/api/essay/login", "POST",
+                                   {"login": student["login"], "password": reissued["code"]})[0], 200)
+
+        limited = self.create_student(teacher, room["id"], name="합성 잠금 학생", number="02")
+        for _ in range(5):
+            self.assertEqual(self.call("/api/essay/picture-login", "POST",
+                                       {"login": limited["login"], "sequence": sequence})[0], 401)
+        status, error, _ = self.call("/api/essay/picture-login", "POST",
+                                     {"login": limited["login"], "sequence": sequence})
+        self.assertEqual(status, 429, error)
+        self.assertEqual(error.get("code"), "RATE_LIMITED")
+
     def clean_extensions(self, owner, student, class_id):
         db = IdentityService(self.settings).db
         for collection in ("lessons", "lessonEntryTokens", "privacyRequests", "supportProfiles", "scaffoldUsageLogs"):

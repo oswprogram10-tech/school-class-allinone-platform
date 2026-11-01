@@ -1,0 +1,81 @@
+{
+  "number": 55,
+  "groupNumber": 10,
+  "group": "건설 장비",
+  "name": "궤도형 굴착기",
+  "slug": "tracked-excavator",
+  "identifyingStructure": "무한궤도·회전 상부·버킷 붐",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "궤도형 굴착기",
+  "scientificName": "tracked excavator",
+  "form": "tracked-excavator",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "4롤러 궤도 · 궤도·관절 굴착 붐 · 붐 길이·보강부 설계 1",
+  "designFeatures": [
+    "4롤러 궤도",
+    "궤도·관절 굴착 붐",
+    "붐 길이·보강부 설계 1"
+  ],
+  "assetId": "ew3d-v96-tracked-excavator-001-v1",
+  "glb": "055-tracked-excavator/ew3d-v96-tracked-excavator-001-v1.glb",
+  "preview": "055-tracked-excavator/ew3d-v96-tracked-excavator-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2912,
+    "depth": 2.855,
+    "height": 2.0551
+  },
+  "triangles": 1096,
+  "bytes": 145540,
+  "frontAxis": "-Z",
+  "anchors": {
+    "cab-0": {
+      "position": [
+        -0.0,
+        0.9199999999999999,
+        0.7975000000000001
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.4275
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "21cbfb141111483c05978158c643ff04dfa384e15a9b14622f7e2baeeda952d6",
+  "fileSHA256": "e96edfe1f67e860614af2aebba88562efb3c9be0be1b9a8172053e8eaa456b69",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

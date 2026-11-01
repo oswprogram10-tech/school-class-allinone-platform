@@ -1,0 +1,171 @@
+{
+  "number": 125,
+  "groupNumber": 21,
+  "group": "환경·공공 관리",
+  "name": "야생동물 보호 관리원",
+  "slug": "wildlife-care-worker",
+  "kind": "character",
+  "identifyingFeatures": "야외 작업복·보호 장갑·운반 상자",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "야생동물 보호 관리원",
+  "scientificName": "wildlife care worker",
+  "form": "wildlife-care-worker",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-wildlife-care-worker-001-v1",
+  "glb": "125-wildlife-care-worker/ew3d-c132-wildlife-care-worker-001-v1.glb",
+  "preview": "125-wildlife-care-worker/ew3d-c132-wildlife-care-worker-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6132,
+    "depth": 0.7399,
+    "height": 1.7146
+  },
+  "nominalBodyHeightGameUnits": 1.678,
+  "triangles": 3100,
+  "bytes": 401748,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.17090647654424543,
+        1.0405188424899645,
+        0.23926906716194352
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.17090647654424543,
+        1.0405188424899645,
+        0.23926906716194352
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.04017307531004734,
+        1.5428833503085495,
+        0.056318710682403655
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04017307531004734,
+        1.5428833503085495,
+        0.056318710682403655
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.5281049667485471,
+        -0.07238391947756279
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.037197291953747554
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11561320472110719,
+        0.0,
+        -0.037197291953747554
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11561320472110719,
+        0.0,
+        -0.037197291953747554
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0254388592654724,
+        0.510708765202804
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.369962255107543
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "vest 역할 의상",
+    "both 정적 자세",
+    "cap 머리 장비",
+    "등에 붙은 fieldpack",
+    "fieldpack 착용 소품",
+    "animalcarrier 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "cap",
+    "primary": "animalcarrier",
+    "secondary": "fieldpack",
+    "pose": "both"
+  },
+  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · both 정적 자세 · cap 머리 장비 · 등에 붙은 fieldpack · fieldpack 착용 소품 · animalcarrier 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "9f70f505038f2255a0df5d7fe52a477b0fdd9198d997ea97bcc9a3349eac6462",
+  "fileSHA256": "4b55baca8edc5f12b57b05caf9c7dac759a7dda8cba322d4ffcba69c90342d4f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "125-wildlife-care-worker/ew3d-c132-wildlife-care-worker-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

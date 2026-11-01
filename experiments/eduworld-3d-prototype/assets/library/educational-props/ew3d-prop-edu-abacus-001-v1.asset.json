@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 58,
+  "slug": "abacus",
+  "variant": 1,
+  "koreanName": "주판·수 세기 프레임",
+  "variationName": "5줄 10구 주판",
+  "assetId": "ew3d-prop-edu-abacus-001",
+  "glb": "ew3d-prop-edu-abacus-001-v1.glb",
+  "preview": "ew3d-prop-edu-abacus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.95,
+    "depth": 0.4694,
+    "height": 1.0087
+  },
+  "triangles": 4288,
+  "bytes": 546496,
+  "meshSHA256": "e7bf8f592fc95ea09d99344bdc356acef30f63dfbeee9d0763f0e58d1114aee8",
+  "features": [
+    "five rows of ten counting beads"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

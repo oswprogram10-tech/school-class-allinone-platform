@@ -1,0 +1,84 @@
+{
+  "number": 75,
+  "groupNumber": 13,
+  "group": "수상 이동 수단",
+  "name": "소형 모터보트",
+  "slug": "motorboat",
+  "identifyingStructure": "조종석·선외기",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "소형 모터보트",
+  "scientificName": "motorboat",
+  "form": "motorboat",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "water-surface",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "내부를 비운 이중 선체 · 조종대·선외기 · 좌석·갑판 구성 1",
+  "designFeatures": [
+    "내부를 비운 이중 선체",
+    "조종대·선외기",
+    "좌석·갑판 구성 1"
+  ],
+  "assetId": "ew3d-v96-motorboat-001-v1",
+  "glb": "075-motorboat/ew3d-v96-motorboat-001-v1.glb",
+  "preview": "075-motorboat/ew3d-v96-motorboat-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.15,
+    "depth": 3.04,
+    "height": 1.1
+  },
+  "triangles": 244,
+  "bytes": 38268,
+  "frontAxis": "-Z",
+  "anchors": {
+    "waterline": {
+      "position": [
+        -0.0,
+        0.24,
+        -0.12
+      ],
+      "kind": "water-surface"
+    },
+    "boarding": {
+      "position": [
+        -0.6094999999999999,
+        0.24,
+        0.08000000000000002
+      ],
+      "kind": "boarding-reference"
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.52
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "802276f1cf7018b3a88b5285b0c060bf9fdde64760b2724991f28bf97b7258f1",
+  "fileSHA256": "9169b8a9b97836333b7d5f601d217b52b199204a43a774188a53f6bfeb408734",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

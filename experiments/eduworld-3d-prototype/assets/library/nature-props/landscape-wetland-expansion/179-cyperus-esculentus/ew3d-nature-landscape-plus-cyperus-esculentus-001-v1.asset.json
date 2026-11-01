@@ -1,0 +1,73 @@
+{
+  "number": 179,
+  "koreanName": "기름골",
+  "scientificName": "Cyperus esculentus",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "umbrella",
+  "height": 0.4,
+  "seed": 3205843679,
+  "variantCount": 2,
+  "slug": "cyperus-esculentus",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "우산형 방사 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-cyperus-esculentus-001-v1",
+  "glb": "179-cyperus-esculentus/ew3d-nature-landscape-plus-cyperus-esculentus-001-v1.glb",
+  "preview": "179-cyperus-esculentus/ew3d-nature-landscape-plus-cyperus-esculentus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5041,
+    "depth": 0.3425,
+    "height": 0.3431
+  },
+  "triangles": 760,
+  "bytes": 102112,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.11204209449173996,
+        0.000359553134561042,
+        -0.032832726266731074
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.09644190907915391,
+        0.000359553134561042,
+        0.04822639482439621
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.007957905508260033,
+        0.000359553134561042,
+        -0.032832726266731074
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "41592c10196ead580951ca03ed037f16f7889b349160ac89497783f56cf59cc4",
+  "fileSHA256": "72eb0b8786c576126c79254b5849bb912460727179624ab494ca5121ff5105d5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

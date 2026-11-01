@@ -1,0 +1,317 @@
+{
+  "number": 14,
+  "groupNumber": 2,
+  "group": "반려·소형 포유동물",
+  "koreanName": "친칠라",
+  "slug": "chinchilla",
+  "silhouetteCue": "큰 둥근 귀·폭신한 꼬리·작은 앞발",
+  "habitat": "주거·보호 시설",
+  "placement": "ground",
+  "scaleClass": "소형–중형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/014-chinchilla/ew3d-a160-chinchilla-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "chinchilla",
+  "form": "chinchilla",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-chinchilla-001-v1",
+  "glb": "014-chinchilla/ew3d-a160-chinchilla-001-v1.glb",
+  "preview": "014-chinchilla/ew3d-a160-chinchilla-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.228,
+    "depth": 0.5367,
+    "height": 0.2813
+  },
+  "triangles": 3556,
+  "bytes": 465752,
+  "frontAxis": "+Z",
+  "anchors": {
+    "hind.left.knee": {
+      "position": [
+        -0.0475,
+        0.08694000000000002,
+        0.04384752352468977
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.left.hock": {
+      "position": [
+        -0.0475,
+        0.028566000000000008,
+        -0.02073647647531024
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
+    "hind.left.root": {
+      "position": [
+        -0.0475,
+        0.12420000000000002,
+        -0.0033484764753102386
+      ],
+      "kind": "limb-root"
+    },
+    "hind.left.tip": {
+      "position": [
+        -0.0627,
+        0.018,
+        0.06496152352468977
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.left.contact": {
+      "position": [
+        -0.0627,
+        0.0,
+        0.06496152352468977
+      ],
+      "kind": "ground-contact"
+    },
+    "front.left.knee": {
+      "position": [
+        -0.052972000000000005,
+        0.08596800000000002,
+        0.13383032352468976
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.left.hock": {
+      "position": [
+        -0.059356000000000006,
+        0.041364,
+        0.13432712352468976
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
+    "front.left.root": {
+      "position": [
+        -0.0475,
+        0.12420000000000002,
+        0.13457552352468977
+      ],
+      "kind": "limb-root"
+    },
+    "front.left.tip": {
+      "position": [
+        -0.0627,
+        0.018,
+        0.13457552352468977
+      ],
+      "kind": "limb-tip"
+    },
+    "front.left.contact": {
+      "position": [
+        -0.0627,
+        0.0,
+        0.13457552352468977
+      ],
+      "kind": "ground-contact"
+    },
+    "hind.right.knee": {
+      "position": [
+        0.0475,
+        0.08694000000000002,
+        0.04384752352468977
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.right.hock": {
+      "position": [
+        0.0475,
+        0.028566000000000008,
+        -0.02073647647531024
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
+    "hind.right.root": {
+      "position": [
+        0.0475,
+        0.12420000000000002,
+        -0.0033484764753102386
+      ],
+      "kind": "limb-root"
+    },
+    "hind.right.tip": {
+      "position": [
+        0.0627,
+        0.018,
+        0.06496152352468977
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.right.contact": {
+      "position": [
+        0.0627,
+        0.0,
+        0.06496152352468977
+      ],
+      "kind": "ground-contact"
+    },
+    "front.right.knee": {
+      "position": [
+        0.052972000000000005,
+        0.08596800000000002,
+        0.13383032352468976
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.right.hock": {
+      "position": [
+        0.059356000000000006,
+        0.041364,
+        0.13432712352468976
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
+    "front.right.root": {
+      "position": [
+        0.0475,
+        0.12420000000000002,
+        0.13457552352468977
+      ],
+      "kind": "limb-root"
+    },
+    "front.right.tip": {
+      "position": [
+        0.0627,
+        0.018,
+        0.13457552352468977
+      ],
+      "kind": "limb-tip"
+    },
+    "front.right.contact": {
+      "position": [
+        0.0627,
+        0.0,
+        0.13457552352468977
+      ],
+      "kind": "ground-contact"
+    },
+    "eye.left": {
+      "position": [
+        -0.049283755538715286,
+        0.23557191191892113,
+        0.23587628506987746
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04755049320271528,
+        0.23557191191892113,
+        0.23818730151787748
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.1357,
+        0.06561352352468976
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.22770000000000004,
+        0.20701752352468972
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.14065650000000005,
+        0.26835743461146383
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "종별 몸 비율·귀·주둥이·꼬리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+    "몸 아래에 접힌 뒷다리·앞으로 놓인 뒷발"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 14,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "legPosture": "folded-hind-rest",
+    "legPostureRevision": "2026-10-27-species-stance-r3",
+    "legCount": 4,
+    "bodyPlan": "quadruped",
+    "tailStyle": "bush",
+    "faceEyeScaleFactor": 1.28,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "2a3db5a1900bbca4ce421b9e1ada70712a00f07bd0e11d004a389a574e86d192",
+  "fileSHA256": "7c119538c65f0f7edea66795cabd9377d9b1abac24570997cc97f86f8da2c8c8",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "014-chinchilla/ew3d-a160-chinchilla-001-v1-side.png",
+  "visualSignature": "종별 몸 비율·귀·주둥이·꼬리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴 · 몸 아래에 접힌 뒷다리·앞으로 놓인 뒷발",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 14,
+    "face": "둥근 눈을 조금 키우고 눈가를 밝힘",
+    "identity": "큰 둥근 귀와 짧은 주둥이, 볼의 털을 부드럽게",
+    "caution": "귀가 눈을 가리지 않도록 두께 조절"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

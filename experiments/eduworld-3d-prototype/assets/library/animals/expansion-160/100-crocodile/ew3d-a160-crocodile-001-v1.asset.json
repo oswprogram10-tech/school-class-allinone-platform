@@ -1,0 +1,225 @@
+{
+  "number": 100,
+  "groupNumber": 13,
+  "group": "파충류",
+  "koreanName": "악어",
+  "slug": "crocodile",
+  "silhouetteCue": "긴 주둥이·등 비늘·굵은 꼬리",
+  "habitat": "육지·하천·바다·전시 구역",
+  "placement": "ground",
+  "scaleClass": "소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/100-crocodile/ew3d-a160-crocodile-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "crocodile",
+  "form": "crocodile",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-crocodile-001-v1",
+  "glb": "100-crocodile/ew3d-a160-crocodile-001-v1.glb",
+  "preview": "100-crocodile/ew3d-a160-crocodile-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8708,
+    "depth": 3.2852,
+    "height": 0.4496
+  },
+  "triangles": 2804,
+  "bytes": 366428,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.14157010781208756,
+        0.3280748041583652,
+        1.4896429435342637
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.13647954077208757,
+        0.3280748041583652,
+        1.4964303662542637
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "leg.-1.-1.root": {
+      "position": [
+        -0.1376,
+        0.279,
+        -0.07358907960287381
+      ],
+      "kind": "limb-root"
+    },
+    "leg.-1.-1.tip": {
+      "position": [
+        -0.3913,
+        0.030745,
+        -0.20558907960287387
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.-1.contact": {
+      "position": [
+        -0.3913,
+        0.0,
+        -0.20558907960287387
+      ],
+      "kind": "ground-contact"
+    },
+    "leg.-1.1.root": {
+      "position": [
+        -0.1376,
+        0.279,
+        0.8504109203971262
+      ],
+      "kind": "limb-root"
+    },
+    "leg.-1.1.tip": {
+      "position": [
+        -0.3913,
+        0.030745,
+        0.9824109203971263
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.1.contact": {
+      "position": [
+        -0.3913,
+        0.0,
+        0.9824109203971263
+      ],
+      "kind": "ground-contact"
+    },
+    "leg.1.-1.root": {
+      "position": [
+        0.1376,
+        0.279,
+        -0.07358907960287381
+      ],
+      "kind": "limb-root"
+    },
+    "leg.1.-1.tip": {
+      "position": [
+        0.3913,
+        0.030745,
+        -0.20558907960287387
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.-1.contact": {
+      "position": [
+        0.3913,
+        0.0,
+        -0.20558907960287387
+      ],
+      "kind": "ground-contact"
+    },
+    "leg.1.1.root": {
+      "position": [
+        0.1376,
+        0.279,
+        0.8504109203971262
+      ],
+      "kind": "limb-root"
+    },
+    "leg.1.1.tip": {
+      "position": [
+        0.3913,
+        0.030745,
+        0.9824109203971263
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.1.contact": {
+      "position": [
+        0.3913,
+        0.0,
+        0.9824109203971263
+      ],
+      "kind": "ground-contact"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.22478137013451444,
+        1.6426240713356586
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "긴 납작 주둥이·등의 갑판·굵은 꼬리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 100,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "legCount": 4,
+    "bodyPlan": "sprawling-reptile"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "0602960c6b0ced3cab0173d478f9804a478c0913cbc6e0e5e4f9f80a8c977d47",
+  "fileSHA256": "d8af7535901d775b29b39ca7b10fb067babe7b3127aaa30d9e1ae13406277d78",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "100-crocodile/ew3d-a160-crocodile-001-v1-side.png",
+  "visualSignature": "긴 납작 주둥이·등의 갑판·굵은 꼬리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 100,
+    "face": "머리 위쪽 눈을 작게 강조하고 눈꺼풀선을 완화",
+    "identity": "길고 납작한 주둥이와 콧구멍·턱 유지",
+    "caution": "과장된 웃는 입이나 커다란 송곳니를 추가하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

@@ -1,0 +1,65 @@
+{
+  "number": 350,
+  "koreanName": "리므노필라 세실리플로라",
+  "scientificName": "Limnophila sessiliflora",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "feather-whorl",
+  "height": 0.45,
+  "seed": 1309739821,
+  "variantCount": 2,
+  "slug": "limnophila-sessiliflora",
+  "source": {
+    "title": "Tropica aquatic plant profiles",
+    "url": "https://tropica.com/en/plants/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "깃털형 잎의 돌려나기",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-limnophila-sessiliflora-002-v1",
+  "glb": "350-limnophila-sessiliflora/ew3d-nature-landscape-plus-limnophila-sessiliflora-002-v1.glb",
+  "preview": "350-limnophila-sessiliflora/ew3d-nature-landscape-plus-limnophila-sessiliflora-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4772,
+    "depth": 0.4631,
+    "height": 0.4694
+  },
+  "triangles": 17376,
+  "bytes": 2195576,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -2.652088986862533e-05,
+        0.0005316118632173539,
+        0.008841761379790966
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -2.652088986862533e-05,
+        0.5630316118632174,
+        0.008841761379790966
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "570fbb6ed8fde0c6bb99ee3000bdf573dbe6efbc4f662b134bbad33b43306b4f",
+  "fileSHA256": "b3ab7ab6f47090bb5d00f32cbfbaedb93f7ed259301dd1ed5e1c651d84e043ed",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

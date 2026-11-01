@@ -1277,6 +1277,8 @@ class ServerGamePipelineTests(unittest.TestCase):
         self.assertEqual(h_conn.sent_status, 410)
         self.assertEqual(h_conn.wfile.getvalue(), b"")
         session = self.service.exchange_gateway_ticket({"ticket": ticket})
+        self.assertEqual(session["role"], "student")
+        self.assertEqual(session["class_id"], self.class_id)
         authorized = self.service.authorize_gateway({"session_id": session["session_id"], "session": session["session"]})
         self.assertEqual(authorized["origin"], self.runtime_snapshot["cloud_run_url"])
         self.assertEqual(authorized["context"]["actor_id"], self.student["id"])
@@ -1419,6 +1421,11 @@ class ServerGamePipelineTests(unittest.TestCase):
 
     def test_realistic_v2_contract_teacher_version_isolation_and_live_pin(self):
         first = self.publish("2.0.0")
+        # Cross-teacher installs now require an explicitly public marketplace
+        # scope; submissions without a scope default to private.
+        self.db.collection(SUBMISSION_COLLECTION).document(first["id"]).update({
+            "visibility": "public", "rights_confirmed": True,
+        })
         self.service.build_submission(self.teacher_reviewer, first["id"])
         self.service.approve_submission(self.teacher_reviewer, first["id"])
         self.service.deploy_submission(self.teacher_reviewer, first["id"])

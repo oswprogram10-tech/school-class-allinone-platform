@@ -1,0 +1,168 @@
+{
+  "candidateId": "CUL-01",
+  "assetId": "ew3d-landmark-cul-01-v1",
+  "phase": 3,
+  "koreanName": "시드니 오페라하우스",
+  "englishName": "Sydney Opera House",
+  "group": "현대 문화건축",
+  "glb": "CUL-01/ew3d-landmark-cul-01-v1.glb",
+  "preview": "CUL-01/ew3d-landmark-cul-01-v1-preview.png",
+  "sidePreview": "CUL-01/ew3d-landmark-cul-01-v1-side.png",
+  "rearPreview": "CUL-01/ew3d-landmark-cul-01-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 18.0,
+    "depth": 12.0527,
+    "height": 7.0239
+  },
+  "triangles": 14268,
+  "bytes": 1806828,
+  "fileSHA256": "f5c9bee5d8d3bc176ddb47da9c0add1be96da91ada27ad0938411ce83e1b2bc0",
+  "geometrySHA256": "4a0abdb68df31226ca14a5a4612cd9f97c3db9cc92c3c576dafdfd828ffaf29f",
+  "entrance": {
+    "x": -3.2,
+    "y": 0,
+    "z": 5.54134,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "culture",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 0.78,
+  "designFeatures": [
+    "방향과 높이가 다른 곡면 셸",
+    "대표 셸의 방향과 높이를 보존하고 타일은 생략",
+    "연결 공연장 본체; 수변 부지 별도"
+  ],
+  "landmarkStructure": {
+    "shellGroups": 2,
+    "orientedShells": 6,
+    "scope": "performance shells and podium only"
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.sydneyoperahouse.com/our-story/the-spherical-solution"
+  ],
+  "sourceScope": "연결 공연장 본체; 수변 부지 별도",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "cul-01-shell",
+    "description": "공연장 기단에 붙는 작은 돛형 캐노피",
+    "kind": "shell",
+    "canopy": "shell",
+    "surround": "white",
+    "leafMaterial": "blueframe",
+    "leafWidth": 1.75,
+    "leafHeight": 1.85,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      -3.2,
+      1.105,
+      5.4213355846348215
+    ],
+    "portalBounds": {
+      "min": [
+        -4.255,
+        0.18,
+        4.479555005344011
+      ],
+      "max": [
+        -2.1450000000000005,
+        2.2500000000000004,
+        5.346335584634821
+      ]
+    },
+    "bodyContacts": [
+      [
+        -3.865,
+        0.34,
+        5.226335584634821
+      ],
+      [
+        -3.865,
+        0.65,
+        5.226335584634821
+      ],
+      [
+        -3.865,
+        1.05,
+        4.844350666092341
+      ],
+      [
+        -3.865,
+        1.5,
+        4.645747452228144
+      ],
+      [
+        -3.2,
+        0.34,
+        5.226335584634821
+      ],
+      [
+        -3.2,
+        0.65,
+        5.226335584634821
+      ],
+      [
+        -3.2,
+        1.05,
+        5.219141633395734
+      ],
+      [
+        -3.2,
+        1.5,
+        4.884459103382689
+      ],
+      [
+        -3.2,
+        1.85,
+        4.619555005344011
+      ],
+      [
+        -2.535,
+        0.34,
+        5.226335584634821
+      ],
+      [
+        -2.535,
+        0.65,
+        5.226335584634821
+      ],
+      [
+        -2.535,
+        1.05,
+        4.842255481657572
+      ],
+      [
+        -2.535,
+        1.5,
+        4.644854200972127
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 12144,
+      "matchedOriginalBodyTriangles": 12144,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.07966441536517932
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        -0.026335584634820997
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      6.04533558463482
+    ]
+  }
+}

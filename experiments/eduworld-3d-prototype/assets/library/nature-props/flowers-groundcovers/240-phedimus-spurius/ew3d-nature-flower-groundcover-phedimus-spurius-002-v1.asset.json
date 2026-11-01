@@ -1,0 +1,86 @@
+{
+  "number": 240,
+  "koreanName": "바위기린초류",
+  "scientificName": "Phedimus spurius",
+  "modeledTaxon": "Phedimus spurius",
+  "slug": "phedimus-spurius",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "바위기린초류"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-phedimus-spurius-002-v1",
+  "glb": "240-phedimus-spurius/ew3d-nature-flower-groundcover-phedimus-spurius-002-v1.glb",
+  "preview": "240-phedimus-spurius/ew3d-nature-flower-groundcover-phedimus-spurius-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3519,
+    "depth": 0.6203,
+    "height": 0.1686
+  },
+  "triangles": 5280,
+  "bytes": 672896,
+  "habit": "succulent",
+  "floralArchitecture": "sedum-flower",
+  "leafType": "succulent",
+  "signature": "succulent / sedum-flower / succulent 잎 / 5갈래 기본 화피",
+  "petalColor": "DBB7C8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.00688911292715691,
+        0.0,
+        -0.0011583774573055983
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.037939369427604286,
+        0.0,
+        0.008446592437959618
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.06508549801514753,
+        0.0,
+        0.03286953215082439
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.0476258542809182,
+        0.0,
+        -0.10096133599879645
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.05196897993832226,
+        0.0,
+        0.12078336107866926
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "c6c40febe2f37f38b36a15e7b98e42d9bea80b309b0d48ae97d5a8e4ad284472",
+  "fileSHA256": "722c22fa3d35b0c7909d3f723ad20581acca2f68fe69d66bd8574300c2960d17",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "number": 280,
+  "koreanName": "미니생이가래",
+  "scientificName": "Salvinia minima",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "salvinia",
+  "height": 0.03,
+  "seed": 899702338,
+  "variantCount": 2,
+  "slug": "salvinia-minima",
+  "source": {
+    "title": "UF/IFAS Lake Okeechobee aquatic plant guide bibliography",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/357394/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "쌍으로 놓인 주름진 뜬잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-salvinia-minima-002-v1",
+  "glb": "280-salvinia-minima/ew3d-nature-landscape-plus-salvinia-minima-002-v1.glb",
+  "preview": "280-salvinia-minima/ew3d-nature-landscape-plus-salvinia-minima-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5182,
+    "depth": 0.4873,
+    "height": 0.1336
+  },
+  "triangles": 12160,
+  "bytes": 1538156,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        -0.009888053165570732,
+        0.133,
+        0.007640177307587981
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        -0.009888053165570732,
+        -0.007000000000000006,
+        0.007640177307587981
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "f4bd226c9526e6bbeff4f0c4588ff32ef936b2a5bf87453a5cfdc5ebbf5d8a41",
+  "fileSHA256": "66b67a553a96ceed39429b30aa64ced0198ea2bf874d93a2dba04a432054b95c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

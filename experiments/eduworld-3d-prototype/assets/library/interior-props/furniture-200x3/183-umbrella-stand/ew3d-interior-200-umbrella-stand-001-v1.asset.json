@@ -1,0 +1,64 @@
+{
+  "number": 183,
+  "localIndex": 2,
+  "groupNumber": 19,
+  "group": "현관·욕실·생활 가구",
+  "koreanName": "우산꽂이",
+  "scientificName": "umbrella stand",
+  "slug": "umbrella-stand",
+  "form": "umbrella-stand",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "2열·1단 수납 · 열린 우산 수납 칸 · 기본 균형형",
+  "designFeatures": [
+    "2열·1단 수납",
+    "열린 우산 수납 칸",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-umbrella-stand-001-v1",
+  "glb": "183-umbrella-stand/ew3d-interior-200-umbrella-stand-001-v1.glb",
+  "preview": "183-umbrella-stand/ew3d-interior-200-umbrella-stand-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.45,
+    "depth": 0.4,
+    "height": 0.65
+  },
+  "triangles": 92,
+  "bytes": 17276,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.1125,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.11250000000000002,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "f01f18e3b7334ebce1afec8fb095f5e221e5c06c3bfa41f2d0ce9335c9be58d7",
+  "fileSHA256": "d0021a774672482368a9431eecd69bc768c032344e17052aab4a5cfd9e6561d6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

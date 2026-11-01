@@ -1,0 +1,69 @@
+{
+  "number": 333,
+  "researchId": "MF-454",
+  "assetId": "ew3d-fac-mf-454-v1",
+  "name": "검체 기송관 터미널",
+  "field": "의료·돌봄",
+  "family": "healthcare",
+  "group": "interior.facility.healthcare",
+  "features": "수직 공압 관로·캡슐 송수신부",
+  "drawnFunctionalFeatures": [
+    "공압 송수신관",
+    "캡슐 인계부"
+  ],
+  "assetUnit": "부속동/실내 모듈",
+  "catalogueCategory": "interior-module",
+  "glb": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-454-v1.glb",
+  "gamePath": "assets/library/interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-454-v1.glb",
+  "dimensions": {
+    "width": 2.6,
+    "depth": 2.3,
+    "height": 1.73
+  },
+  "entrance": null,
+  "interiorType": null,
+  "triangles": 432,
+  "bytes": 59088,
+  "geometrySHA256": "20715be97fb4df0ce49c46a11bc114d7325c06f00576c25b692091e570c68898",
+  "fileSHA256": "8d97c61838989d9c11b86c808e1d8369758a7683fc05d3ad2232e54543d34f43",
+  "preview": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-454-v1-oblique.png",
+  "frontPreview": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-454-v1-front.png",
+  "sidePreview": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-454-v1-side.png",
+  "sourceRefs": [
+    "hbn",
+    "cancer"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": true,
+  "koreanName": "검체 기송관 터미널",
+  "dimensionsGameUnits": {
+    "width": 2.6,
+    "depth": 2.3,
+    "height": 1.73
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": false,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "하나의 시설/설비/실내 모듈. 캠퍼스 배치 세트는 포함하지 않는다.",
+  "comparison": {
+    "name": "내과 의원 · A · 기본형",
+    "id": "model:ew3d-bld-cct-c15-02-a-v1",
+    "assetId": "ew3d-bld-cct-c15-02-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/C15/ew3d-bld-cct-c15-02-a-v1.glb"
+  },
+  "differences": "기존 보유 시설의 일반 기능과 구분되는 전용 장치/공간을 제작한다. 이름의 차이만으로 신규를 확정하지 않고 실제 형상을 비교한다.",
+  "collisionRecommendation": "nonblocking interior display module"
+}

@@ -1,0 +1,177 @@
+{
+  "candidateId": "SKY-14",
+  "assetId": "ew3d-landmark-sky-14-v1",
+  "phase": 3,
+  "koreanName": "진마오 타워",
+  "englishName": "Jin Mao Tower",
+  "group": "마천루·고층",
+  "glb": "SKY-14/ew3d-landmark-sky-14-v1.glb",
+  "preview": "SKY-14/ew3d-landmark-sky-14-v1-preview.png",
+  "sidePreview": "SKY-14/ew3d-landmark-sky-14-v1-side.png",
+  "rearPreview": "SKY-14/ew3d-landmark-sky-14-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.5,
+    "depth": 7.5,
+    "height": 33.27
+  },
+  "triangles": 5336,
+  "bytes": 681032,
+  "fileSHA256": "83f27dfaa9461251efbbcc59413fcc4b60b0e9059456585a8d31ed32dbb8d2cb",
+  "geometrySHA256": "5f21dc8e0d0d20834c09f2b57dcb21268ed38d228f855a63541c5dbbde321ce5",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 3.465,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "office",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "후퇴 층군·탑관",
+    "큰 층군부터 만들고 세부 처마는 축약",
+    "본체 한 동"
+  ],
+  "landmarkStructure": {
+    "steppedPagodaGroups": 12,
+    "metalCrown": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.manntech.com/wp-content/uploads/2017/11/Case-study-Jin-Mao-Tower-Shanghai.pdf"
+  ],
+  "sourceScope": "본체 한 동",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "sky-14-tiered",
+    "description": "후퇴층을 축약한 삼단 금속 처마",
+    "kind": "tiered",
+    "canopy": "stepped",
+    "surround": "silver",
+    "leafMaterial": "glassdeep",
+    "leafWidth": 1.4,
+    "leafHeight": 1.9,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.13,
+      3.345
+    ],
+    "portalBounds": {
+      "min": [
+        -0.8799999999999999,
+        0.18,
+        3.01
+      ],
+      "max": [
+        0.8799999999999999,
+        2.3000000000000003,
+        3.27
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.5319999999999999,
+        0.34,
+        3.15
+      ],
+      [
+        -0.5319999999999999,
+        0.65,
+        3.15
+      ],
+      [
+        -0.5319999999999999,
+        1.05,
+        3.15
+      ],
+      [
+        -0.5319999999999999,
+        1.5,
+        3.15
+      ],
+      [
+        -0.5319999999999999,
+        1.85,
+        3.15
+      ],
+      [
+        0.0,
+        0.34,
+        3.15
+      ],
+      [
+        0.0,
+        0.65,
+        3.15
+      ],
+      [
+        0.0,
+        1.05,
+        3.15
+      ],
+      [
+        0.0,
+        1.5,
+        3.15
+      ],
+      [
+        0.0,
+        1.85,
+        3.15
+      ],
+      [
+        0.5319999999999999,
+        0.34,
+        3.15
+      ],
+      [
+        0.5319999999999999,
+        0.65,
+        3.15
+      ],
+      [
+        0.5319999999999999,
+        1.05,
+        3.15
+      ],
+      [
+        0.5319999999999999,
+        1.5,
+        3.15
+      ],
+      [
+        0.5319999999999999,
+        1.85,
+        3.15
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 5144,
+      "matchedOriginalBodyTriangles": 5144,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.1060000000000001
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      3.769
+    ]
+  }
+}

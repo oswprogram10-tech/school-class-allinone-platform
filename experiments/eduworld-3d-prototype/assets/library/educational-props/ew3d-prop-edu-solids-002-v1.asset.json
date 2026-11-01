@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 57,
+  "slug": "solids",
+  "variant": 2,
+  "koreanName": "기하 입체도형 진열대",
+  "variationName": "정육면체 전개도",
+  "assetId": "ew3d-prop-edu-solids-002",
+  "glb": "ew3d-prop-edu-solids-002-v1.glb",
+  "preview": "ew3d-prop-edu-solids-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0,
+    "depth": 0.75,
+    "height": 0.5836
+  },
+  "triangles": 576,
+  "bytes": 78752,
+  "meshSHA256": "0fc3eddc824b3a7398060048de04036000a4ecf085e95638cf29f6df3bed9d9a",
+  "features": [
+    "unfolded cube net and wireframe cube"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

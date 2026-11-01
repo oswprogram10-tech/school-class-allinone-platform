@@ -1,0 +1,86 @@
+{
+  "number": 306,
+  "koreanName": "포복마호니아",
+  "scientificName": "Mahonia repens",
+  "modeledTaxon": "Mahonia repens",
+  "slug": "mahonia-repens",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "포복마호니아"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-mahonia-repens-002-v1",
+  "glb": "306-mahonia-repens/ew3d-nature-flower-groundcover-mahonia-repens-002-v1.glb",
+  "preview": "306-mahonia-repens/ew3d-nature-flower-groundcover-mahonia-repens-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8255,
+    "depth": 1.0105,
+    "height": 0.2214
+  },
+  "triangles": 12304,
+  "bytes": 1558208,
+  "habit": "woody-mat",
+  "floralArchitecture": "berry",
+  "leafType": "pinnate",
+  "signature": "woody-mat / berry / pinnate 잎 / 5갈래 기본 화피",
+  "petalColor": "E6D17B",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.024664381706740374,
+        0.0034778751121068885,
+        -0.05106545569497256
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.08319067635124291,
+        0.0034778751121068885,
+        -0.03296115120609437
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.11099978863182194,
+        0.0034778751121068885,
+        0.013073385278312796
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.10144862750814858,
+        0.0034778751121068885,
+        -0.23918297923002627
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.10963493836518341,
+        0.0034778751121068885,
+        0.17878121622918774
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "dfcd23e6a12da4c15afa7688c1e9e334afb1bf98376f3b6765f3809e058037bc",
+  "fileSHA256": "332aa6a37fbc14ddad3de29505d7d31d32b0cf68b27d95effda5537029695b9b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

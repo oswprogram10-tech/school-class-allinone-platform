@@ -1,0 +1,48 @@
+{
+  "number": 20,
+  "slug": "crosswalk",
+  "koreanName": "횡단보도 표면",
+  "variant": 2,
+  "variantName": "넓은 횡단보도",
+  "group": "길·높이 연결",
+  "folder": "path-modules",
+  "assetId": "ew3d-path-crosswalk-002",
+  "glb": "path-modules/ew3d-path-crosswalk-002-v1.glb",
+  "preview": "path-modules/ew3d-path-crosswalk-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.4,
+    "depth": 3.2,
+    "height": 0.036
+  },
+  "triangles": 132,
+  "bytes": 22208,
+  "geometrySHA256": "7058a30df8912a12f2bf8ef4816bf4bdcc9115da1c1dafa3c7dae15ba621cb62",
+  "fileSHA256": "73ededb787520f328388edbaa6931460cf7fb9df34daa5b99afbec9ea670d15a",
+  "anchors": {
+    "entry": {
+      "position": [
+        0.0,
+        0.036,
+        -1.0
+      ]
+    },
+    "exit": {
+      "position": [
+        0.0,
+        0.036,
+        1.0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "도로 폭에 맞춤. 흰 띠는 표면에서 분리하고 차량·학생 이동 그래프를 막는 덩어리로 만들지 않습니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "non-blocking decoration",
+  "animation": "static; none"
+}

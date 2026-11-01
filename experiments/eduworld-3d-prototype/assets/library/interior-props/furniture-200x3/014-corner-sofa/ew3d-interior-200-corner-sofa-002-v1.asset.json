@@ -1,0 +1,101 @@
+{
+  "number": 14,
+  "localIndex": 3,
+  "groupNumber": 2,
+  "group": "소파·라운지 좌석",
+  "koreanName": "코너 소파",
+  "scientificName": "corner sofa",
+  "slug": "corner-sofa",
+  "form": "corner-sofa",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "측면·뒤 보강대 · 3개 분할 쿠션 · 1개 분할 쿠션 · 보강·분할형",
+  "designFeatures": [
+    "측면·뒤 보강대",
+    "3개 분할 쿠션",
+    "1개 분할 쿠션",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-corner-sofa-002-v1",
+  "glb": "014-corner-sofa/ew3d-interior-200-corner-sofa-002-v1.glb",
+  "preview": "014-corner-sofa/ew3d-interior-200-corner-sofa-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.2464,
+    "depth": 1.386,
+    "height": 0.935
+  },
+  "triangles": 384,
+  "bytes": 55552,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        -0.8448000000000001,
+        0.464,
+        -0.2572499999999999
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-01": {
+      "position": [
+        -0.3168000000000002,
+        0.464,
+        -0.2572499999999999
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-02": {
+      "position": [
+        0.21119999999999994,
+        0.464,
+        -0.2572499999999999
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-03": {
+      "position": [
+        0.7392,
+        0.464,
+        0.11025000000000007
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "530e01edb980bc54c2e2e3b917643440e92d29e375582e64b4f057d9ef4c950e",
+  "fileSHA256": "5c180c94ce79e50d669b87a10c2ebcbae263b37914fb91f70b89f4e6bb0ce0ce",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

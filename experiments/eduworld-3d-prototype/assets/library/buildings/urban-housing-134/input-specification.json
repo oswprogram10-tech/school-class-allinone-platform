@@ -1,0 +1,560 @@
+{
+  "title": "도시 주거 원안 40유형 / 134종",
+  "date": "2026-10-27",
+  "authority": "Original urban_housing_discussion detailed plan and explicit production request relayed by parent",
+  "types": [
+    {
+      "typeNumber": 1,
+      "slug": "detached",
+      "typeName": "일반 단독주택",
+      "variantCount": 4,
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variants": [
+        "정방형 박공",
+        "ㄱ자 연결 날개",
+        "다락과 지붕창",
+        "2층 분절 몸체"
+      ]
+    },
+    {
+      "typeNumber": 2,
+      "slug": "bungalow",
+      "typeName": "단층 방갈로",
+      "variantCount": 3,
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variants": [
+        "낮고 긴 몸체",
+        "교차 생활 날개",
+        "넓은 전면 포치"
+      ]
+    },
+    {
+      "typeNumber": 3,
+      "slug": "narrow",
+      "typeName": "도시 협소주택",
+      "variantCount": 3,
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variants": [
+        "좁고 깊은 형",
+        "층별 어긋남",
+        "옆 채광마당"
+      ]
+    },
+    {
+      "typeNumber": 4,
+      "slug": "courtyard-home",
+      "typeName": "중정형 단독주택",
+      "variantCount": 3,
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variants": [
+        "ㄷ자 마당",
+        "폐쇄형 중정",
+        "열린 앞마당"
+      ]
+    },
+    {
+      "typeNumber": 5,
+      "slug": "multigeneration",
+      "typeName": "다세대 가족 단독주택",
+      "variantCount": 3,
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variants": [
+        "두 현관 연결 날개",
+        "상하 분리 생활부",
+        "공용 중심 홀"
+      ]
+    },
+    {
+      "typeNumber": 6,
+      "slug": "villa",
+      "typeName": "대형 단독·빌라",
+      "variantCount": 3,
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variants": [
+        "긴 단층 빌라",
+        "중앙 홀형",
+        "분절된 2층 날개"
+      ]
+    },
+    {
+      "typeNumber": 7,
+      "slug": "adu",
+      "typeName": "부속 주거동 ADU",
+      "variantCount": 3,
+      "groupNumber": 1,
+      "group": "독립·소규모 주거",
+      "variants": [
+        "뒤뜰 별채",
+        "골목집",
+        "차고 위 주거"
+      ]
+    },
+    {
+      "typeNumber": 8,
+      "slug": "semi",
+      "typeName": "반분리 주택",
+      "variantCount": 3,
+      "groupNumber": 2,
+      "group": "연결·다세대 주거",
+      "variants": [
+        "좌우 대칭",
+        "엇갈린 두 세대",
+        "중앙 연결형"
+      ]
+    },
+    {
+      "typeNumber": 9,
+      "slug": "duplex",
+      "typeName": "상하 2세대 주택",
+      "variantCount": 3,
+      "groupNumber": 2,
+      "group": "연결·다세대 주거",
+      "variants": [
+        "측면 외부 계단",
+        "독립 앞 현관",
+        "공용 계단실"
+      ]
+    },
+    {
+      "typeNumber": 10,
+      "slug": "houseplex",
+      "typeName": "저층 소규모 다세대",
+      "variantCount": 4,
+      "groupNumber": 2,
+      "group": "연결·다세대 주거",
+      "variants": [
+        "3세대형",
+        "4세대형",
+        "모퉁이형",
+        "작은 공용 홀"
+      ]
+    },
+    {
+      "typeNumber": 11,
+      "slug": "row-townhouse",
+      "typeName": "연립·타운하우스",
+      "variantCount": 5,
+      "groupNumber": 2,
+      "group": "연결·다세대 주거",
+      "variants": [
+        "일자 3세대",
+        "끝집 강조 4세대",
+        "모퉁이 연결",
+        "계단식 높이",
+        "전면 후퇴"
+      ]
+    },
+    {
+      "typeNumber": 12,
+      "slug": "mews",
+      "typeName": "미우스·골목 주택",
+      "variantCount": 3,
+      "groupNumber": 2,
+      "group": "연결·다세대 주거",
+      "variants": [
+        "좁은 골목 전면",
+        "차고 결합",
+        "작은 안뜰"
+      ]
+    },
+    {
+      "typeNumber": 13,
+      "slug": "walkup",
+      "typeName": "계단식 저층 아파트",
+      "variantCount": 4,
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variants": [
+        "중앙 계단실",
+        "외부 계단실",
+        "쌍 계단실",
+        "경사지 단차 외관"
+      ]
+    },
+    {
+      "typeNumber": 14,
+      "slug": "gallery",
+      "typeName": "외부 갤러리형 아파트",
+      "variantCount": 3,
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variants": [
+        "일자 개방복도",
+        "꺾인 개방복도",
+        "중정 회랑"
+      ]
+    },
+    {
+      "typeNumber": 15,
+      "slug": "corridor",
+      "typeName": "내부 복도형 아파트",
+      "variantCount": 3,
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variants": [
+        "중앙 현관 홀",
+        "끝 계단실",
+        "층별 공용 홀"
+      ]
+    },
+    {
+      "typeNumber": 16,
+      "slug": "slab",
+      "typeName": "판상형 아파트",
+      "variantCount": 5,
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variants": [
+        "긴 일자형",
+        "짧은 고층동",
+        "분절 입면",
+        "발코니 강조",
+        "층별 후퇴"
+      ]
+    },
+    {
+      "typeNumber": 17,
+      "slug": "wing-apartment",
+      "typeName": "꺾인 동·날개형 아파트",
+      "variantCount": 4,
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variants": [
+        "ㄱ자 연결동",
+        "V자 연결동",
+        "Y자 연결동",
+        "다중 날개형"
+      ]
+    },
+    {
+      "typeNumber": 18,
+      "slug": "court-block",
+      "typeName": "중정·도시 블록형 아파트",
+      "variantCount": 5,
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variants": [
+        "ㄷ자 블록",
+        "ㅁ자 중정",
+        "열린 모퉁이",
+        "가로변 폐쇄블록",
+        "내부 회랑"
+      ]
+    },
+    {
+      "typeNumber": 19,
+      "slug": "terraced-apartment",
+      "typeName": "계단식 테라스 아파트",
+      "variantCount": 4,
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variants": [
+        "한 방향 후퇴",
+        "양쪽 후퇴",
+        "경사 대응 외관",
+        "옥상 정원층"
+      ]
+    },
+    {
+      "typeNumber": 20,
+      "slug": "tower",
+      "typeName": "타워형 아파트",
+      "variantCount": 5,
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variants": [
+        "사각 타워",
+        "십자 타워",
+        "Y형 타워",
+        "다각 타워",
+        "높이 분절 타워"
+      ]
+    },
+    {
+      "typeNumber": 21,
+      "slug": "podium",
+      "typeName": "단일 타워·포디움 주거",
+      "variantCount": 3,
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variants": [
+        "넓은 저층부",
+        "공용 정원층",
+        "편심 타워"
+      ]
+    },
+    {
+      "typeNumber": 22,
+      "slug": "linked-towers",
+      "typeName": "연결된 복수 타워 주거",
+      "variantCount": 3,
+      "groupNumber": 3,
+      "group": "저층~고층 공동주택",
+      "variants": [
+        "공통 포디움",
+        "공유 저층 연결부",
+        "스카이브리지"
+      ]
+    },
+    {
+      "typeNumber": 23,
+      "slug": "shophouse",
+      "typeName": "소형 상가주택",
+      "variantCount": 4,
+      "groupNumber": 4,
+      "group": "상업·작업·전환 주거",
+      "variants": [
+        "좁은 점포형",
+        "모퉁이 점포형",
+        "긴 상가 전면",
+        "주거 별도 현관"
+      ]
+    },
+    {
+      "typeNumber": 24,
+      "slug": "shop-top",
+      "typeName": "중층 상업시설 위 주거",
+      "variantCount": 3,
+      "groupNumber": 4,
+      "group": "상업·작업·전환 주거",
+      "variants": [
+        "연속 상가",
+        "공용 중앙현관",
+        "주거층 후퇴"
+      ]
+    },
+    {
+      "typeNumber": 25,
+      "slug": "mixed-highrise",
+      "typeName": "고층 주상복합",
+      "variantCount": 3,
+      "groupNumber": 4,
+      "group": "상업·작업·전환 주거",
+      "variants": [
+        "상업 포디움",
+        "주거 타워",
+        "입체 공용층"
+      ]
+    },
+    {
+      "typeNumber": 26,
+      "slug": "live-work",
+      "typeName": "작업실·공방 결합 주거",
+      "variantCount": 3,
+      "groupNumber": 4,
+      "group": "상업·작업·전환 주거",
+      "variants": [
+        "상부 거주 작업실",
+        "측면 공방",
+        "작은 공개 작업공간"
+      ]
+    },
+    {
+      "typeNumber": 27,
+      "slug": "loft",
+      "typeName": "창고 전환 로프트 주거",
+      "variantCount": 3,
+      "groupNumber": 4,
+      "group": "상업·작업·전환 주거",
+      "variants": [
+        "큰 공장창",
+        "톱니지붕 활용",
+        "보존벽과 새 주거층"
+      ]
+    },
+    {
+      "typeNumber": 28,
+      "slug": "student-corridor",
+      "typeName": "복도식 학생 기숙사",
+      "variantCount": 3,
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variants": [
+        "식당 일체형",
+        "중앙 현관형",
+        "긴 학생실 날개"
+      ]
+    },
+    {
+      "typeNumber": 29,
+      "slug": "student-cluster",
+      "typeName": "아파트형 학생 기숙사",
+      "variantCount": 3,
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variants": [
+        "작은 생활단위",
+        "공동 허브",
+        "계단실 중심형"
+      ]
+    },
+    {
+      "typeNumber": 30,
+      "slug": "worker-dorm",
+      "typeName": "근로자 기숙사",
+      "variantCount": 3,
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variants": [
+        "생활관 날개",
+        "공동 식당부",
+        "휴게 중정형"
+      ]
+    },
+    {
+      "typeNumber": 31,
+      "slug": "staff-home",
+      "typeName": "직원·가족 사택",
+      "variantCount": 3,
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variants": [
+        "가족 세대형",
+        "소형 직원 세대형",
+        "공용 주거시설형"
+      ]
+    },
+    {
+      "typeNumber": 32,
+      "slug": "coliving",
+      "typeName": "코리빙 주거",
+      "variantCount": 3,
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variants": [
+        "작은 개인실",
+        "큰 공용층",
+        "복층 라운지"
+      ]
+    },
+    {
+      "typeNumber": 33,
+      "slug": "cohousing",
+      "typeName": "코하우징 독립동",
+      "variantCount": 3,
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variants": [
+        "공용 식당 중심",
+        "중정 중심",
+        "공동 작업공간 중심"
+      ]
+    },
+    {
+      "typeNumber": 34,
+      "slug": "senior-independent",
+      "typeName": "고령자 독립생활 주거",
+      "variantCount": 3,
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variants": [
+        "낮은 연결동",
+        "평탄한 공용출입",
+        "정원과 큰 공용홀"
+      ]
+    },
+    {
+      "typeNumber": 35,
+      "slug": "senior-care",
+      "typeName": "돌봄 결합 고령자 주거",
+      "variantCount": 3,
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variants": [
+        "돌봄 공용부",
+        "안전한 중정",
+        "짧은 생활동선"
+      ]
+    },
+    {
+      "typeNumber": 36,
+      "slug": "supported-home",
+      "typeName": "접근성·지원생활 주거",
+      "variantCount": 3,
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variants": [
+        "넓은 순환동선",
+        "독립 세대부",
+        "공용 지원공간"
+      ]
+    },
+    {
+      "typeNumber": 37,
+      "slug": "residence",
+      "typeName": "장기체류형 레지던스",
+      "variantCount": 3,
+      "groupNumber": 5,
+      "group": "생활 목적별 독립 주거",
+      "variants": [
+        "독립 주방 세대",
+        "공용 생활시설",
+        "도심형 현관"
+      ]
+    },
+    {
+      "typeNumber": 38,
+      "slug": "tiny",
+      "typeName": "소형 주택",
+      "variantCount": 3,
+      "groupNumber": 6,
+      "group": "소형·모듈·이동식 주거",
+      "variants": [
+        "작은 단층",
+        "다락형",
+        "접힌 몸체와 외부공간"
+      ]
+    },
+    {
+      "typeNumber": 39,
+      "slug": "exposed-module",
+      "typeName": "외형에 모듈이 드러나는 주거",
+      "variantCount": 3,
+      "groupNumber": 6,
+      "group": "소형·모듈·이동식 주거",
+      "variants": [
+        "수평 반복",
+        "엇갈린 적층",
+        "모듈 날개와 공용부"
+      ]
+    },
+    {
+      "typeNumber": 40,
+      "slug": "mobile-home",
+      "typeName": "이동식 제조 주택",
+      "variantCount": 3,
+      "groupNumber": 6,
+      "group": "소형·모듈·이동식 주거",
+      "variants": [
+        "단일 운반체",
+        "확장 생활부",
+        "현관 연결형"
+      ]
+    }
+  ],
+  "totalTypes": 40,
+  "totalModels": 134,
+  "groupCounts": {
+    "독립·소규모 주거": 22,
+    "연결·다세대 주거": 18,
+    "저층~고층 공동주택": 39,
+    "상업·작업·전환 주거": 16,
+    "생활 목적별 독립 주거": 30,
+    "소형·모듈·이동식 주거": 9
+  },
+  "constraints": [
+    "independent complete connected building; no detached-building sets without separate user approval",
+    "programme-specific independent geometry",
+    "no count padding by colour-only copies",
+    "raw EduWorld units; bottom centre; Y up; Z front",
+    "shared single-storey interior only; no multi-floor reconstruction",
+    "facade stairs/decks/balconies are visual only, no walkSurface",
+    "preserve all other collections and catalogue ids"
+  ]
+}

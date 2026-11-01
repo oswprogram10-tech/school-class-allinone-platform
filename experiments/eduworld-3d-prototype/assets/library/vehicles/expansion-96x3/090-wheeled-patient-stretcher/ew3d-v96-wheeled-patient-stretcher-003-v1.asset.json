@@ -1,0 +1,127 @@
+{
+  "number": 90,
+  "groupNumber": 15,
+  "group": "접근성·돌봄 이동 수단",
+  "name": "이동식 환자 들것",
+  "slug": "wheeled-patient-stretcher",
+  "identifyingStructure": "환자 받침·접이 다리·캐스터",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "이동식 환자 들것",
+  "scientificName": "wheeled patient stretcher",
+  "form": "wheeled-patient-stretcher",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 3,
+  "variantName": "다단 장비·운반형",
+  "visualSignature": "접이 다리·환자 난간 · 좌석·보조 구조 3",
+  "designFeatures": [
+    "접이 다리·환자 난간",
+    "좌석·보조 구조 3"
+  ],
+  "assetId": "ew3d-v96-wheeled-patient-stretcher-003-v1",
+  "glb": "090-wheeled-patient-stretcher/ew3d-v96-wheeled-patient-stretcher-003-v1.glb",
+  "preview": "090-wheeled-patient-stretcher/ew3d-v96-wheeled-patient-stretcher-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.78,
+    "depth": 1.8,
+    "height": 0.9327
+  },
+  "triangles": 1748,
+  "bytes": 228900,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.29,
+        0.08774351209636412,
+        0.66
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        0.29,
+        0.08774351209636412,
+        -0.66
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        -0.29,
+        0.08774351209636412,
+        0.66
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.29,
+        0.08774351209636412,
+        -0.66
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "patient-surface": {
+      "position": [
+        -0.0,
+        0.7527435120963641,
+        -0.0
+      ],
+      "kind": "lie-down"
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -0.9
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "974b6d5c2755544c897472a12acea79811dafc28ab7e4c607ddb24d850aca7b7",
+  "fileSHA256": "73e1275fe538558ab515c07a10cd8a4f1b9fac222671a485ce880d257fdbc182",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

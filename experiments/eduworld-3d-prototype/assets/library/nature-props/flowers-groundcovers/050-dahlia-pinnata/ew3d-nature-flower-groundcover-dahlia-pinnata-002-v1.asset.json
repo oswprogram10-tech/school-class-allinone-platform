@@ -1,0 +1,62 @@
+{
+  "number": 50,
+  "koreanName": "달리아",
+  "scientificName": "Dahlia pinnata",
+  "modeledTaxon": "Dahlia pinnata",
+  "slug": "dahlia-pinnata",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "달리아"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-dahlia-pinnata-002-v1",
+  "glb": "050-dahlia-pinnata/ew3d-nature-flower-groundcover-dahlia-pinnata-002-v1.glb",
+  "preview": "050-dahlia-pinnata/ew3d-nature-flower-groundcover-dahlia-pinnata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5832,
+    "depth": 0.6354,
+    "height": 0.7925
+  },
+  "triangles": 3212,
+  "bytes": 411460,
+  "habit": "clump",
+  "floralArchitecture": "double",
+  "leafType": "oval",
+  "signature": "clump / double / oval 잎 / 12갈래 기본 화피",
+  "petalColor": "DAACC2",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.013008902409225837,
+        0.0023528723525513824,
+        -0.022989405589826095
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.013008902409225837,
+        0.0023528723525513824,
+        -0.022989405589826095
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "ab17e33b1b2fc23388c51ca97a547ee87694c85eb9e9daa71f7249c4cae83d1d",
+  "fileSHA256": "31b87821d45655d8682043da8ed60d2496f78ffaf526634257c601bf2839262d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

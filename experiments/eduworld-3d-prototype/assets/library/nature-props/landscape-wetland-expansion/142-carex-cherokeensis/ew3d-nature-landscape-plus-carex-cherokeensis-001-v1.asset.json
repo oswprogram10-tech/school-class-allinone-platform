@@ -1,0 +1,73 @@
+{
+  "number": 142,
+  "koreanName": "체로키세지",
+  "scientificName": "Carex cherokeensis",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "sedge",
+  "height": 0.4,
+  "seed": 1964869952,
+  "variantCount": 2,
+  "slug": "carex-cherokeensis",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "사초형 잎과 작은 갈색 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-cherokeensis-001-v1",
+  "glb": "142-carex-cherokeensis/ew3d-nature-landscape-plus-carex-cherokeensis-001-v1.glb",
+  "preview": "142-carex-cherokeensis/ew3d-nature-landscape-plus-carex-cherokeensis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4862,
+    "depth": 0.3742,
+    "height": 0.4271
+  },
+  "triangles": 2472,
+  "bytes": 318516,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.09806611441059022,
+        0.0003482238768986489,
+        -0.04676556426536188
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.11041788916030365,
+        0.0003482238768986489,
+        0.0342935568257654
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.02193388558940977,
+        0.0003482238768986489,
+        -0.04676556426536188
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "0cc97a458de8d46ee957803abeb0ae50a1224cf1e2eaa298018e3939fa392ec6",
+  "fileSHA256": "7a78788d718203445362704eb5c7d80c88f8c0864bd433baa23dfa6872d57a42",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,26 @@
+{
+  "pass": true,
+  "actualGlbsRendered": 430,
+  "actualEntryUiFlows": 15,
+  "offlineExhibits": 5,
+  "checks": [
+    "430 cards, field filter, Korean name search",
+    "430 actual GLBs GPU render + opaque depth + disposal; near pale / far dark draw-order check"
+  ],
+  "errors": [],
+  "syntheticOnly": true,
+  "gpuDepthSamples": [
+    [
+      243,
+      232,
+      202,
+      255
+    ],
+    [
+      243,
+      232,
+      202,
+      255
+    ]
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "number": 116,
+  "koreanName": "오시멘시스사초",
+  "scientificName": "Carex oshimensis",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "sedge",
+  "height": 0.24,
+  "seed": 445073672,
+  "variantCount": 2,
+  "slug": "carex-oshimensis",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "사초형 잎과 작은 갈색 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-oshimensis-002-v1",
+  "glb": "116-carex-oshimensis/ew3d-nature-landscape-plus-carex-oshimensis-002-v1.glb",
+  "preview": "116-carex-oshimensis/ew3d-nature-landscape-plus-carex-oshimensis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4444,
+    "depth": 0.4433,
+    "height": 0.2806
+  },
+  "triangles": 4656,
+  "bytes": 594060,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.12317017057456482,
+        0.00022932076168010696,
+        0.02459778221306315
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1270106337105078,
+        0.00022932076168010696,
+        0.12186872752241588
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.008241451666755915,
+        0.00022932076168010696,
+        -0.11885092898855339
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.020829829425435167,
+        0.00022932076168010696,
+        0.02459778221306315
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "3705b3ecbda80ba55d02beaa6d9cdda586d0066a9400f6955cf3db98c9d7c90e",
+  "fileSHA256": "883ca8881395da4cb4e8cbb0f7219644ba4638f51ed1495adc392aa4796865c0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

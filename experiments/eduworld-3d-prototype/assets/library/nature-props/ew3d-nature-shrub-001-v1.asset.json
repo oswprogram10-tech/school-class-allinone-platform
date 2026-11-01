@@ -1,0 +1,33 @@
+{
+  "number": 4,
+  "slug": "shrub",
+  "koreanName": "관목·생울타리",
+  "variant": 1,
+  "variantName": "둥근 덤불",
+  "group": "자연물",
+  "folder": "nature-props",
+  "assetId": "ew3d-nature-shrub-001",
+  "glb": "nature-props/ew3d-nature-shrub-001-v1.glb",
+  "preview": "nature-props/ew3d-nature-shrub-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2208,
+    "depth": 0.8751,
+    "height": 0.64
+  },
+  "triangles": 240,
+  "bytes": 34984,
+  "geometrySHA256": "17648c94901180a939c3319c38d9c076899ac79538567439096c04c7a8be7baa",
+  "fileSHA256": "fc7497e7258043f2cda08a88e9a8229861fd59e8dff3e0d4a4670dca5cee2086",
+  "anchors": {},
+  "regions": [],
+  "notes": [],
+  "rule": "높이0.4~1.2. 독립 덤불과 이어 붙이는 모듈을 구별하고 연결형 끝면의 폭·높이를 맞춥니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

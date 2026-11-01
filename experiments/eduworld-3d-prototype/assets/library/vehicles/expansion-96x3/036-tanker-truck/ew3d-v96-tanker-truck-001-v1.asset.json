@@ -1,0 +1,134 @@
+{
+  "number": 36,
+  "groupNumber": 6,
+  "group": "화물차",
+  "name": "탱크로리",
+  "slug": "tanker-truck",
+  "identifyingStructure": "원통형 탱크·상부 점검구",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "탱크로리",
+  "scientificName": "tanker truck",
+  "form": "tanker-truck",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "2축 바퀴 · 분리 운전석 · 수평 원통 탱크 · 적재부·축 구성 1",
+  "designFeatures": [
+    "2축 바퀴",
+    "분리 운전석",
+    "수평 원통 탱크",
+    "적재부·축 구성 1"
+  ],
+  "assetId": "ew3d-v96-tanker-truck-001-v1",
+  "glb": "036-tanker-truck/ew3d-v96-tanker-truck-001-v1.glb",
+  "preview": "036-tanker-truck/ew3d-v96-tanker-truck-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3965,
+    "depth": 3.935,
+    "height": 1.6287
+  },
+  "triangles": 1440,
+  "bytes": 190208,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.575,
+        0.2632305362890924,
+        1.216
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.575,
+        0.2632305362890924,
+        1.216
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.575,
+        0.2632305362890924,
+        -1.216
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.575,
+        0.2632305362890924,
+        -1.216
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-4": {
+      "position": [
+        -0.0,
+        0.8787305362890923,
+        -1.33
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.9674999999999998
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "04626bee94ae4c553635d051482ffecd7edf4532830850b65aefc6470d9e7c56",
+  "fileSHA256": "accef36ec2fdae4f6fe7ff56bf1cdcc439d6a8c220cf85ad3e0fdd9541781aa6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

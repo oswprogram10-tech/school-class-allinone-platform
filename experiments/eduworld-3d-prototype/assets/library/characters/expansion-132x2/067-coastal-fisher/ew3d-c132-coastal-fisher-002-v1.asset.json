@@ -1,0 +1,171 @@
+{
+  "number": 67,
+  "groupNumber": 12,
+  "group": "어업·해양",
+  "name": "연안 어업 종사자",
+  "slug": "coastal-fisher",
+  "kind": "character",
+  "identifyingFeatures": "방수 작업복·그물·어구 가방",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "연안 어업 종사자",
+  "scientificName": "coastal fisher",
+  "form": "coastal-fisher",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-coastal-fisher-002-v1",
+  "glb": "067-coastal-fisher/ew3d-c132-coastal-fisher-002-v1.glb",
+  "preview": "067-coastal-fisher/ew3d-c132-coastal-fisher-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.944,
+    "depth": 0.4624,
+    "height": 1.7861
+  },
+  "nominalBodyHeightGameUnits": 1.748,
+  "triangles": 3196,
+  "bytes": 413904,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.41831526936001706,
+        1.2776706009226528,
+        0.14724410365687252
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.346192549224849,
+        0.9739620154574322,
+        0.14724410365687252
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.009837694619138769,
+        1.6072467797016357,
+        0.15564321695146244
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.07386020245113864,
+        1.6072467797016357,
+        0.15564321695146244
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.03201125391599993,
+        1.591851896231502,
+        0.021571585533332896
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.03201125391599993,
+        0.0,
+        0.05822606998603196
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1072757870042565,
+        0.0,
+        0.0006261658460762938
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.17129829483625636,
+        0.0,
+        0.11582597412598762
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.03201125391599993,
+        1.068216404050087,
+        0.6289887564637745
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.03201125391599993,
+        0.05,
+        0.23120981455950718
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "rain 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "lifevest 착용 소품",
+    "net 손 도구",
+    "net 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "rain",
+    "headgear": "cap",
+    "primary": "net",
+    "secondary": "lifevest",
+    "pose": "single"
+  },
+  "visualSignature": "뒤로 묶은 머리 · rain 역할 의상 · single 정적 자세 · cap 머리 장비 · lifevest 착용 소품 · net 손 도구 · net 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "803421198321a7feaba3868054d2bc9e14e2eba1e3e81f18960dcd0f77043127",
+  "fileSHA256": "05b9cd1e176b4f03fca9af48be7d9042050cf2aea7370bf9ad7df5f320e13aaf",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "067-coastal-fisher/ew3d-c132-coastal-fisher-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

@@ -1,0 +1,95 @@
+{
+  "number": 43,
+  "localIndex": 2,
+  "groupNumber": 5,
+  "group": "책장·선반",
+  "koreanName": "코너 책장",
+  "scientificName": "corner bookshelf",
+  "slug": "corner-bookshelf",
+  "form": "corner-bookshelf",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "1열·3단 수납 · 보강·분할형",
+  "designFeatures": [
+    "1열·3단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-corner-bookshelf-002-v1",
+  "glb": "043-corner-bookshelf/ew3d-interior-200-corner-bookshelf-002-v1.glb",
+  "preview": "043-corner-bookshelf/ew3d-interior-200-corner-bookshelf-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1376,
+    "depth": 1.0343,
+    "height": 1.57
+  },
+  "triangles": 296,
+  "bytes": 44392,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.1608,
+        0.049,
+        0.328125
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        -0.1608,
+        0.5573333333333332,
+        0.328125
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        -0.1608,
+        1.0656666666666665,
+        0.328125
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.3959999999999999,
+        0.049,
+        -0.07087500000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.3959999999999999,
+        0.5573333333333332,
+        -0.07087500000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        0.3959999999999999,
+        1.0656666666666665,
+        -0.07087500000000002
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "8a4ea244e0e2bc70814ef0ad66fabf8e43c152bebbd88f8669d0af16af7f2eb0",
+  "fileSHA256": "5b210f59f775c935d636d2f1e9d7aee33045eb1ce53c189cd65aa25edc1a63af",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

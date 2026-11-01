@@ -1,0 +1,77 @@
+{
+  "number": 15,
+  "koreanName": "슈가파인",
+  "scientificName": "Pinus lambertiana",
+  "slug": "pinus-lambertiana",
+  "groupNumber": 3,
+  "group": "북미 소나무류",
+  "architecture": "softpine",
+  "signature": "긴 수평 가지·5엽 다발·매달린 긴 구과",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-pinus-lambertiana-002-v1",
+  "glb": "015-pinus-lambertiana/ew3d-nature-conifer-pinus-lambertiana-002-v1.glb",
+  "preview": "015-pinus-lambertiana/ew3d-nature-conifer-pinus-lambertiana-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.0408,
+    "depth": 7.3145,
+    "height": 10.1466
+  },
+  "triangles": 12926,
+  "bytes": 1636212,
+  "geometrySHA256": "89e636cf41a8fe9271ef82e6692825c9c25b986901f93947f57733bca73d8182",
+  "fileSHA256": "d48ebc5080c2eb3d0213730f17fb092b3bdce473cd80042b2b5466f9f31257e7",
+  "anchors": {
+    "root": {
+      "position": [
+        0.14193366394802154,
+        0.027648770654502164,
+        0.125402524926141
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.06534844185434653,
+        3.037248770654502,
+        0.24045547725878647
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.766284959535841,
+        9.102048770654502,
+        -0.20461093651873669
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.4099439999999999,
+      "height": 3.0096,
+      "center": [
+        0.14193366394802154,
+        1.532448770654502,
+        0.125402524926141
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

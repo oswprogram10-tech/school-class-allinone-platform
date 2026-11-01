@@ -1,0 +1,73 @@
+{
+  "number": 44,
+  "koreanName": "핑크팜파스",
+  "scientificName": "Cortaderia jubata",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "pampas",
+  "height": 1.6,
+  "seed": 1050311903,
+  "variantCount": 2,
+  "slug": "cortaderia-jubata",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "큰 흰색·분홍색 깃털 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-cortaderia-jubata-001-v1",
+  "glb": "044-cortaderia-jubata/ew3d-nature-landscape-plus-cortaderia-jubata-001-v1.glb",
+  "preview": "044-cortaderia-jubata/ew3d-nature-landscape-plus-cortaderia-jubata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.8028,
+    "depth": 1.3194,
+    "height": 1.9311
+  },
+  "triangles": 3540,
+  "bytes": 453088,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.3157392207789018,
+        0.001400648942524645,
+        -0.049162466660687465
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.29581385636238694,
+        0.001400648942524645,
+        0.18861095520661927
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.036260779221098216,
+        0.001400648942524645,
+        -0.049162466660687465
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "11a77898b2fa632417e3a404da967d62bcbe6eec03368d7c4aa0c26631e0bf88",
+  "fileSHA256": "cc9913968934421db07aa4802cda2645a3163cc6b080caca7a2d7621487c845b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

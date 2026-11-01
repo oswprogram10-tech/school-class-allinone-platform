@@ -1,0 +1,62 @@
+{
+  "number": 65,
+  "koreanName": "플록스",
+  "scientificName": "Phlox paniculata",
+  "modeledTaxon": "Phlox paniculata",
+  "slug": "phlox-paniculata",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "플록스"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-phlox-paniculata-002-v1",
+  "glb": "065-phlox-paniculata/ew3d-nature-flower-groundcover-phlox-paniculata-002-v1.glb",
+  "preview": "065-phlox-paniculata/ew3d-nature-flower-groundcover-phlox-paniculata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4312,
+    "depth": 0.4665,
+    "height": 0.5286
+  },
+  "triangles": 6410,
+  "bytes": 814440,
+  "habit": "clump",
+  "floralArchitecture": "corymb",
+  "leafType": "lance",
+  "signature": "clump / corymb / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "DAB5D8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.010501745065181423,
+        0.0016527683205392672,
+        -0.01157870691712412
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.010501745065181423,
+        0.0016527683205392672,
+        -0.01157870691712412
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "45d18d6e544b0469864bd02e144a7792ec1fa4a9b20de1f92a325a3ada77d784",
+  "fileSHA256": "6c3ec33e66c710980eb8f7388c130d0b5a425203313d58293bab98aecc53e533",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

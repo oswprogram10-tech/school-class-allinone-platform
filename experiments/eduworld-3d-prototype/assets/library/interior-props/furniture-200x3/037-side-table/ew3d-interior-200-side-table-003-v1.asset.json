@@ -1,0 +1,56 @@
+{
+  "number": 37,
+  "localIndex": 6,
+  "groupNumber": 4,
+  "group": "테이블",
+  "koreanName": "사이드 테이블",
+  "scientificName": "side table",
+  "slug": "side-table",
+  "form": "side-table",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "측판 지지대 · 직선 상판 · 다단·모듈형",
+  "designFeatures": [
+    "측판 지지대",
+    "직선 상판",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-side-table-003-v1",
+  "glb": "037-side-table/ew3d-interior-200-side-table-003-v1.glb",
+  "preview": "037-side-table/ew3d-interior-200-side-table-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.636,
+    "depth": 0.4365,
+    "height": 0.52
+  },
+  "triangles": 92,
+  "bytes": 16972,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.524,
+        0.0
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "397046afa67d662c237ce3d52ee1ef9a3a5e7491e98dde9ab9488e6dc6097b7a",
+  "fileSHA256": "515755d58ebebed2ca6da471202630d9a1b9a82bca16eeea891bb0907e2bb083",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

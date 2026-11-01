@@ -1,0 +1,52 @@
+{
+  "number": 533,
+  "assetId": "ew3d-bld-cct-c24-11-a-v1",
+  "candidateId": "C24-11",
+  "groupId": "C24",
+  "domain": "상업·생활",
+  "family": "생활 공공·위생·지역 지원",
+  "name": "자원봉사센터",
+  "koreanName": "자원봉사센터",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "civic",
+  "interiorType": "office",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "안내 입구·대기·위생 구역 분리",
+  "sourceRefs": [
+    "bca",
+    "industry"
+  ],
+  "glb": "C24/ew3d-bld-cct-c24-11-a-v1.glb",
+  "preview": "C24/ew3d-bld-cct-c24-11-a-v1-preview.png",
+  "rearPreview": "C24/ew3d-bld-cct-c24-11-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.04,
+    "depth": 6.29,
+    "height": 4.28
+  },
+  "dimensions": {
+    "width": 7.04,
+    "depth": 6.29,
+    "height": 4.28
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.345,
+    "side": "+Z"
+  },
+  "triangles": 503,
+  "bytes": 69636,
+  "geometrySHA256": "22f3bfb1efec641370612ab6085a5c200cb6b06ce18fcfb13cc8596d1bace238",
+  "fileSHA256": "812884072a9167688b13e3c6cf8faa96e961e9dbdd9d21d6f221573f31756127",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

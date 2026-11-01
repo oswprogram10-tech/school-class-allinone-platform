@@ -1,0 +1,86 @@
+{
+  "number": 275,
+  "koreanName": "스위트우드러프",
+  "scientificName": "Galium odoratum",
+  "modeledTaxon": "Galium odoratum",
+  "slug": "galium-odoratum",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "족제비고사리류"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-galium-odoratum-002-v1",
+  "glb": "275-galium-odoratum/ew3d-nature-flower-groundcover-galium-odoratum-002-v1.glb",
+  "preview": "275-galium-odoratum/ew3d-nature-flower-groundcover-galium-odoratum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.448,
+    "depth": 0.5451,
+    "height": 0.1801
+  },
+  "triangles": 10664,
+  "bytes": 1351476,
+  "habit": "mat",
+  "floralArchitecture": "star",
+  "leafType": "whorled",
+  "signature": "mat / star / whorled 잎 / 4갈래 기본 화피",
+  "petalColor": "F2EDDF",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.006510502321191783,
+        0.004473092489389704,
+        -0.02952713046850647
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.05107298602439476,
+        0.004473092489389704,
+        -0.015742338886467706
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.09678550192001645,
+        0.004473092489389704,
+        0.019308799996174505
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.06497476565738763,
+        0.004473092489389704,
+        -0.1727616223791465
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.0712079014875616,
+        0.004473092489389704,
+        0.14548033641574692
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "e98b728bc3105d1a59d36f22573eecb540188b1cf0bfd5c0b54d2abbea84266c",
+  "fileSHA256": "459ae79b12bfd04292ebc807c1f70bc258158fda59bdf484f92fa474e118aba6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

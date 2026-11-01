@@ -1,0 +1,65 @@
+{
+  "number": 320,
+  "koreanName": "큰톱말",
+  "scientificName": "Najas marina",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "naiad",
+  "height": 0.45,
+  "seed": 310403892,
+  "variantCount": 2,
+  "slug": "najas-marina",
+  "source": {
+    "title": "UF/IFAS indexed submerged-plant research",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/342922/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "가는 마주난 수중 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-najas-marina-001-v1",
+  "glb": "320-najas-marina/ew3d-nature-landscape-plus-najas-marina-001-v1.glb",
+  "preview": "320-najas-marina/ew3d-nature-landscape-plus-najas-marina-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3674,
+    "depth": 0.4124,
+    "height": 0.4272
+  },
+  "triangles": 448,
+  "bytes": 62468,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.014013362697941845,
+        0.00045686218185653086,
+        0.012111195671892866
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.014013362697941845,
+        0.5629568621818565,
+        0.012111195671892866
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "f0b6958aec5647e9dc164122a4b68afa8a584c9f822e1388efc83fed8aed09f1",
+  "fileSHA256": "9c067a2200995fffe16f7bc379dc68b912e9fd59a5391bf2849aa81c5f3f31ab",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,78 @@
+{
+  "number": 241,
+  "koreanName": "송엽국",
+  "scientificName": "Delosperma cooperi",
+  "modeledTaxon": "Delosperma cooperi",
+  "slug": "delosperma-cooperi",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "송엽국"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-delosperma-cooperi-001-v1",
+  "glb": "241-delosperma-cooperi/ew3d-nature-flower-groundcover-delosperma-cooperi-001-v1.glb",
+  "preview": "241-delosperma-cooperi/ew3d-nature-flower-groundcover-delosperma-cooperi-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3647,
+    "depth": 0.6007,
+    "height": 0.1305
+  },
+  "triangles": 1356,
+  "bytes": 178124,
+  "habit": "succulent",
+  "floralArchitecture": "iceplant",
+  "leafType": "succulent",
+  "signature": "succulent / iceplant / succulent 잎 / 14갈래 기본 화피",
+  "petalColor": "D4ABD0",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0015285777071394474,
+        0.0,
+        0.0014380377101602393
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0314892887869281,
+        0.0,
+        0.0014380377101602393
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.061164528936819264,
+        0.0,
+        0.056069808392169664
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.008044522933453202,
+        0.0,
+        -0.10765059749143097
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "f3827c35c68c7b6dfa7767b255b27c996b257c6004350435726a85ed7437127b",
+  "fileSHA256": "faec279c3c39befb899e02e675102ee2c231fa2f639b6079b55f7862c78e6a19",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

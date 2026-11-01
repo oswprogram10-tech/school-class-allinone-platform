@@ -1,0 +1,75 @@
+{
+  "number": 84,
+  "groupNumber": 14,
+  "group": "항공 이동 수단",
+  "name": "쿼드콥터 드론",
+  "slug": "quadcopter-drone",
+  "identifyingStructure": "네 모터 암·네 회전익",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "쿼드콥터 드론",
+  "scientificName": "quadcopter drone",
+  "form": "quadcopter-drone",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "flight-or-landing",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "네 모터 암·회전익 · 익면·운반부 설계 1",
+  "designFeatures": [
+    "네 모터 암·회전익",
+    "익면·운반부 설계 1"
+  ],
+  "assetId": "ew3d-v96-quadcopter-drone-001-v1",
+  "glb": "084-quadcopter-drone/ew3d-v96-quadcopter-drone-001-v1.glb",
+  "preview": "084-quadcopter-drone/ew3d-v96-quadcopter-drone-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.9,
+    "depth": 1.41,
+    "height": 0.593
+  },
+  "triangles": 760,
+  "bytes": 102368,
+  "frontAxis": "-Z",
+  "anchors": {
+    "flight-origin": {
+      "position": [
+        -0.0,
+        0.983,
+        -0.0
+      ],
+      "kind": "flight-reference"
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -0.7050000000000001
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "0ca79813862fdd3a0b1e40c44466fd244a16d2c7a04504ff549183d786fb5fbf",
+  "fileSHA256": "203c482ac819f0674e6350cdad1f7eb60872179ab6887bde57522e7cbaddf37d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

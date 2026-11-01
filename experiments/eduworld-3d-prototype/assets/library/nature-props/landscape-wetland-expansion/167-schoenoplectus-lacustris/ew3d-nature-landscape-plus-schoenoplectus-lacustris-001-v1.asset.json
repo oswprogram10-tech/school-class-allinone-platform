@@ -1,0 +1,73 @@
+{
+  "number": 167,
+  "koreanName": "큰고랭이형",
+  "scientificName": "Schoenoplectus lacustris",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "bulrush",
+  "height": 0.95,
+  "seed": 2059647369,
+  "variantCount": 2,
+  "slug": "schoenoplectus-lacustris",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "곧은 줄기 끝의 갈색 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-schoenoplectus-lacustris-001-v1",
+  "glb": "167-schoenoplectus-lacustris/ew3d-nature-landscape-plus-schoenoplectus-lacustris-001-v1.glb",
+  "preview": "167-schoenoplectus-lacustris/ew3d-nature-landscape-plus-schoenoplectus-lacustris-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0974,
+    "depth": 0.807,
+    "height": 0.8535
+  },
+  "triangles": 2004,
+  "bytes": 259600,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.18316456388633387,
+        0.0008311574095316981,
+        -0.06414989221563802
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1799450756663063,
+        0.0008311574095316981,
+        0.07702807701807535
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.02583543611366612,
+        0.0008311574095316981,
+        -0.06414989221563802
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "48be1a94a4e18d0d32a35b08a1cbe983111347a1844021c04e5fc7b3977c7a27",
+  "fileSHA256": "6895af9bb622c278b570177a163bb87e83ff0ffdb7c568b85a1aaf4845898caf",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

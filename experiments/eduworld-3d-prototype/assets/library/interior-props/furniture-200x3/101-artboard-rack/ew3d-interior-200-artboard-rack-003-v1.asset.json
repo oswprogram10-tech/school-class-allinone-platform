@@ -1,0 +1,103 @@
+{
+  "number": 101,
+  "localIndex": 0,
+  "groupNumber": 11,
+  "group": "미술·음악 가구",
+  "koreanName": "화판 보관장",
+  "scientificName": "artboard rack",
+  "slug": "artboard-rack",
+  "form": "artboard-rack",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "7열·1단 수납 · 다단·모듈형",
+  "designFeatures": [
+    "7열·1단 수납",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-artboard-rack-003-v1",
+  "glb": "101-artboard-rack/ew3d-interior-200-artboard-rack-003-v1.glb",
+  "preview": "101-artboard-rack/ew3d-interior-200-artboard-rack-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.166,
+    "depth": 0.5335,
+    "height": 1.25
+  },
+  "triangles": 164,
+  "bytes": 27740,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.4997142857142858,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        -0.33314285714285713,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        -0.16657142857142865,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.0,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.16657142857142856,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        0.3331428571428573,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-06": {
+      "position": [
+        0.49971428571428583,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "43fcb6c4cf631deb42d7af1844978bef036b23f4ea111f404a1611d4312b6a18",
+  "fileSHA256": "2fb4fc34ddbf80d038b0ebfea9dc232e87310327a18b0af91970d160dca6db92",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

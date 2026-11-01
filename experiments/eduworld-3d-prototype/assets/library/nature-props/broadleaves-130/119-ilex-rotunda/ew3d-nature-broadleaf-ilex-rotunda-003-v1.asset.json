@@ -1,0 +1,80 @@
+{
+  "number": 119,
+  "koreanName": "먼나무",
+  "scientificName": "Ilex rotunda",
+  "slug": "ilex-rotunda",
+  "groupNumber": 24,
+  "group": "상록 관상수",
+  "architecture": "ornamental",
+  "leafType": "oval",
+  "signature": "둥근 상록 수관·붉은 열매송이",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-ilex-rotunda-003-v1",
+  "glb": "119-ilex-rotunda/ew3d-nature-broadleaf-ilex-rotunda-003-v1.glb",
+  "preview": "119-ilex-rotunda/ew3d-nature-broadleaf-ilex-rotunda-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.411,
+    "depth": 5.229,
+    "height": 4.3865
+  },
+  "triangles": 3768,
+  "bytes": 482700,
+  "geometrySHA256": "2e30bf9975ed4a0a12ad3f7c5f39350ee3b0968c067bd900a083ca98abeca48e",
+  "fileSHA256": "3aea9ec5bc2f62789e6fb368e4fd70db2ed9e25608d969ddbfde10ea73f4ad9c",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.04997203428678465,
+        0.013786228396623518,
+        -0.14914542532475727
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.19182107589966418,
+        1.4563462283966235,
+        -0.1550666137980014
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.2917759564953875,
+        3.5300262283966237,
+        -0.5431352284533901
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.22720319999999997,
+      "height": 1.44256,
+      "center": [
+        -0.04997203428678465,
+        0.7350662283966235,
+        -0.14914542532475727
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "number": 21,
+  "family": "persian",
+  "group": "페르시아·이란 사막 주택",
+  "region": "이란",
+  "variant": 2,
+  "slug": "sunken",
+  "name": "깊은 중정집",
+  "features": "높은 외벽·내향형 회랑",
+  "assetId": "glb:regional-persian-002",
+  "glb": "06-persian/ew3d-bld-res-persian-002-v1.glb",
+  "preview": "06-persian/ew3d-bld-res-persian-002-v1-preview.png",
+  "rearPreview": "06-persian/ew3d-bld-res-persian-002-v1-rear.png",
+  "dimensions": {
+    "width": 7.3,
+    "depth": 6.5,
+    "height": 5.02
+  },
+  "bounds": {
+    "min": [
+      -3.65,
+      0.0,
+      -3.25
+    ],
+    "max": [
+      3.65,
+      5.02,
+      3.25
+    ]
+  },
+  "triangles": 2344,
+  "bytes": 300988,
+  "geometrySHA256": "2a1258d531d578be2a00e089a00bae277958023fa093dcc4a14808d807c0e20f",
+  "fileSHA256": "924e28207d93e1912350035964038bd100db2b83d921d248fd75308b113c8d07",
+  "entrance": {
+    "x": 0.0,
+    "y": 0.15,
+    "z": 3.14
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": true,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.95,
+        -2.3
+      ],
+      "size": [
+        6.8,
+        3.6,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -2.7,
+        1.95,
+        0.7
+      ],
+      "size": [
+        1.4,
+        3.6,
+        4.6
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        2.7,
+        1.95,
+        0.7
+      ],
+      "size": [
+        1.4,
+        3.6,
+        4.6
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -1.97,
+        1.95,
+        2.3
+      ],
+      "size": [
+        2.86,
+        3.6,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        1.97,
+        1.95,
+        2.3
+      ],
+      "size": [
+        2.86,
+        3.6,
+        1.4
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-persian-002",
+    "name": "깊은 중정집",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 7.3,
+      "depth": 6.5,
+      "height": 5.02
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 7.3,
+      "depth": 6.5,
+      "height": 5.02
+    },
+    "entrance": {
+      "x": 0.0,
+      "z": 3.14
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/06-persian/ew3d-bld-res-persian-002-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/06-persian/ew3d-bld-res-persian-002-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

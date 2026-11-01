@@ -1,0 +1,80 @@
+{
+  "number": 48,
+  "koreanName": "쇠물푸레나무",
+  "scientificName": "Fraxinus sieboldiana",
+  "slug": "fraxinus-sieboldiana",
+  "groupNumber": 10,
+  "group": "물푸레나무",
+  "architecture": "ash",
+  "leafType": "compound",
+  "signature": "작은 겹잎·가벼운 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-fraxinus-sieboldiana-003-v1",
+  "glb": "048-fraxinus-sieboldiana/ew3d-nature-broadleaf-fraxinus-sieboldiana-003-v1.glb",
+  "preview": "048-fraxinus-sieboldiana/ew3d-nature-broadleaf-fraxinus-sieboldiana-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.4327,
+    "depth": 4.5417,
+    "height": 3.8108
+  },
+  "triangles": 3248,
+  "bytes": 416472,
+  "geometrySHA256": "bdd1b8298964466423b1a7d54663529b2b6f02d5144fee6d86caf9f9ce0bb044",
+  "fileSHA256": "23ee07f5052169ee7c7a5c2b333d7788339cfad8f27996808e9401d69d2d50b5",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.002819953455605706,
+        0.008439092574786634,
+        -0.0978982170217566
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.1393290232409859,
+        1.2628390925747865,
+        -0.036677772854242896
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.6334921377638468,
+        3.0660390925747865,
+        -0.034907856493643086
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.197568,
+      "height": 1.2544,
+      "center": [
+        0.002819953455605706,
+        0.6356390925747866,
+        -0.0978982170217566
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

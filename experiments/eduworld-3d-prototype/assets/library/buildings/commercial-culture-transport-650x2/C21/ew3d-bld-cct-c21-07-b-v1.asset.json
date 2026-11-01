@@ -1,0 +1,52 @@
+{
+  "number": 466,
+  "assetId": "ew3d-bld-cct-c21-07-b-v1",
+  "candidateId": "C21-07",
+  "groupId": "C21",
+  "domain": "상업·생활",
+  "family": "제작·인쇄·업무 서비스",
+  "name": "영상편집 스튜디오",
+  "koreanName": "영상편집 스튜디오",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "shop",
+  "interiorType": "workshop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "작업장 전면·반입문·접수창구",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C21/ew3d-bld-cct-c21-07-b-v1.glb",
+  "preview": "C21/ew3d-bld-cct-c21-07-b-v1-preview.png",
+  "rearPreview": "C21/ew3d-bld-cct-c21-07-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.1286,
+    "depth": 5.1369,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 6.1286,
+    "depth": 5.1369,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 2.14345,
+    "side": "+Z"
+  },
+  "triangles": 1063,
+  "bytes": 140308,
+  "geometrySHA256": "fc136149835f4ef4ff46fa9c295a6741e3e3899d349a7a709a4fac0b0d54fc38",
+  "fileSHA256": "c6eaf31f0cbe8bb2128ddc3142ba08acfe74f8f5c04470bea8f801ea7e6fd223",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

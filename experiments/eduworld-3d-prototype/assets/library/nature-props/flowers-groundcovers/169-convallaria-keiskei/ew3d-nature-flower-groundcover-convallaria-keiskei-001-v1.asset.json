@@ -1,0 +1,63 @@
+{
+  "number": 169,
+  "koreanName": "은방울꽃",
+  "scientificName": "Convallaria keiskei",
+  "modeledTaxon": "Convallaria keiskei",
+  "slug": "convallaria-keiskei",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화",
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "은방울꽃"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-convallaria-keiskei-001-v1",
+  "glb": "169-convallaria-keiskei/ew3d-nature-flower-groundcover-convallaria-keiskei-001-v1.glb",
+  "preview": "169-convallaria-keiskei/ew3d-nature-flower-groundcover-convallaria-keiskei-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3435,
+    "depth": 0.1741,
+    "height": 0.2468
+  },
+  "triangles": 2942,
+  "bytes": 377504,
+  "habit": "clump",
+  "floralArchitecture": "lily-of-valley",
+  "leafType": "large-oval",
+  "signature": "clump / lily-of-valley / large-oval 잎 / 5갈래 기본 화피",
+  "petalColor": "F2ECE2",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.08914331511333118,
+        0.0005320499980823554,
+        0.012278950615594086
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.08914331511333118,
+        0.0005320499980823554,
+        0.012278950615594086
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "68d7ed3d37f6f16652257731b6dcd348b27fcb10486336716263342b6097db1f",
+  "fileSHA256": "a4f3b10f76a0deb80b7420755d9c2e3e4887b110f91935eeaa381402f7959dd0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

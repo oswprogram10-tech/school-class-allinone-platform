@@ -1,0 +1,70 @@
+{
+  "number": 381,
+  "koreanName": "완만한 곡선 생울타리",
+  "scientificName": "designed landscape asset",
+  "group": "생울타리",
+  "groupNumber": 12,
+  "kind": "extra",
+  "form": "hedge",
+  "designIndex": 4,
+  "variantCount": 1,
+  "seed": 10547,
+  "height": 1.0,
+  "slug": "hedge-05",
+  "placement": "ground-root",
+  "sourceScope": "게임용 독자 조형",
+  "visualSignature": "완만한 곡선 생울타리",
+  "variant": 1,
+  "variantName": "완만한 곡선 생울타리",
+  "assetId": "ew3d-nature-landscape-plus-hedge-05-001-v1",
+  "glb": "381-hedge-05/ew3d-nature-landscape-plus-hedge-05-001-v1.glb",
+  "preview": "381-hedge-05/ew3d-nature-landscape-plus-hedge-05-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.4033,
+    "depth": 1.3391,
+    "height": 0.918
+  },
+  "triangles": 680,
+  "bytes": 91856,
+  "anchors": {
+    "snap-0-start": {
+      "position": [
+        -1.284050796450113,
+        0.0,
+        0.3455273386115799
+      ],
+      "kind": "hedge-join"
+    },
+    "snap-1-end": {
+      "position": [
+        1.3792606962833305,
+        0.0,
+        0.3455273386115799
+      ],
+      "kind": "hedge-join"
+    },
+    "placement": {
+      "position": [
+        0.047604949916608685,
+        0.0,
+        -0.2977357153282906
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "3f057fbf19ddc5ebea3939e622975d4e6fa30c5a20b881ab50df038f917239a5",
+  "fileSHA256": "ba3f72562ff2ec5b5f88a245039d4b6a7cc1d380387b7e60abcfccd9a1e1d683",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,73 @@
+{
+  "number": 132,
+  "koreanName": "프린지세지",
+  "scientificName": "Carex crinita",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "droop-sedge",
+  "height": 0.6,
+  "seed": 2852419871,
+  "variantCount": 2,
+  "slug": "carex-crinita",
+  "source": {
+    "title": "Wisconsin DNR wetland ecology",
+    "url": "https://dnr.wisconsin.gov/topic/wetlands/ecology"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "길게 늘어진 사초 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-crinita-001-v1",
+  "glb": "132-carex-crinita/ew3d-nature-landscape-plus-carex-crinita-001-v1.glb",
+  "preview": "132-carex-crinita/ew3d-nature-landscape-plus-carex-crinita-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6361,
+    "depth": 0.548,
+    "height": 0.5997
+  },
+  "triangles": 2472,
+  "bytes": 318464,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.08277661227013777,
+        0.0005331016771388136,
+        -0.05963174113883858
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1465557916578455,
+        0.0005331016771388136,
+        0.029533292061401442
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.049223387729862234,
+        0.0005331016771388136,
+        -0.05963174113883858
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "9ba987ac9ea672482317ef0527e93b4a02c6793549402828b7b0027e52d64709",
+  "fileSHA256": "348aafe56563ce332c0675bcf5134bda0a5f376a717477ac85c701f2e14001e3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

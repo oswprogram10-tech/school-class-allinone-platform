@@ -1,0 +1,86 @@
+{
+  "number": 278,
+  "koreanName": "북미족도리풀",
+  "scientificName": "Asarum canadense",
+  "modeledTaxon": "Asarum canadense",
+  "slug": "asarum-canadense",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "북미족도리풀"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-asarum-canadense-002-v1",
+  "glb": "278-asarum-canadense/ew3d-nature-flower-groundcover-asarum-canadense-002-v1.glb",
+  "preview": "278-asarum-canadense/ew3d-nature-flower-groundcover-asarum-canadense-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4084,
+    "depth": 0.4697,
+    "height": 0.1122
+  },
+  "triangles": 3496,
+  "bytes": 447536,
+  "habit": "mat",
+  "floralArchitecture": "foliage",
+  "leafType": "heart",
+  "signature": "mat / foliage / heart 잎",
+  "petalColor": "9DAF98",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.013191337289961594,
+        0.0031119917968533946,
+        -0.02203780166179921
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0450432960828932,
+        0.0031119917968533946,
+        -0.012184836186073482
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.060641622571047424,
+        0.0031119917968533946,
+        0.012868691771906943
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.05497988119263829,
+        0.0031119917968533946,
+        -0.12441762331739249
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.0594351442101971,
+        0.0031119917968533946,
+        0.103052412357217
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "dc9b0598893234928acc570db688014f011cb3e009aab8ad3653fe1358a5b461",
+  "fileSHA256": "e9805812b1d88c5f272cc82c84e2e6f02224eb7c3e5c199dd021d6f80d32a9f9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

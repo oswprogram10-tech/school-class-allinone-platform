@@ -1,0 +1,77 @@
+{
+  "number": 26,
+  "koreanName": "노르드만전나무",
+  "scientificName": "Abies nordmanniana",
+  "slug": "abies-nordmanniana",
+  "groupNumber": 6,
+  "group": "해외 전나무류",
+  "architecture": "fir",
+  "signature": "치밀하고 균형 잡힌 원뿔 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-abies-nordmanniana-002-v1",
+  "glb": "026-abies-nordmanniana/ew3d-nature-conifer-abies-nordmanniana-002-v1.glb",
+  "preview": "026-abies-nordmanniana/ew3d-nature-conifer-abies-nordmanniana-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.669,
+    "depth": 4.9448,
+    "height": 7.2669
+  },
+  "triangles": 13562,
+  "bytes": 1716388,
+  "geometrySHA256": "422c2f0f20b616fd91457919565d2be823388d62ecfc5613de734ceb48ad0a22",
+  "fileSHA256": "d5343ed67827c36dc9b7d1a1c373a81d66baedd74f8a4ebcb4ad03d64b3b86a2",
+  "anchors": {
+    "root": {
+      "position": [
+        0.001163659145249074,
+        0.007172201185781063,
+        0.03196350600605746
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.00778180026782789,
+        0.7139722011857811,
+        0.04355408554154044
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.21944694702958076,
+        7.039832201185781,
+        -0.2237969266137228
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3177066,
+      "height": 0.7068,
+      "center": [
+        0.001163659145249074,
+        0.36057220118578104,
+        0.03196350600605746
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

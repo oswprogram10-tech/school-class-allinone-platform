@@ -1,0 +1,86 @@
+{
+  "number": 237,
+  "koreanName": "땅채송화 비슷한 세덤",
+  "scientificName": "Sedum acre",
+  "modeledTaxon": "Sedum acre",
+  "slug": "sedum-acre",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "땅채송화 비슷한 세덤"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-sedum-acre-002-v1",
+  "glb": "237-sedum-acre/ew3d-nature-flower-groundcover-sedum-acre-002-v1.glb",
+  "preview": "237-sedum-acre/ew3d-nature-flower-groundcover-sedum-acre-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2769,
+    "depth": 0.5123,
+    "height": 0.1128
+  },
+  "triangles": 5280,
+  "bytes": 672864,
+  "habit": "succulent",
+  "floralArchitecture": "sedum-flower",
+  "leafType": "succulent",
+  "signature": "succulent / sedum-flower / succulent 잎 / 5갈래 기본 화피",
+  "petalColor": "E9D67E",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.006073304145293057,
+        0.0,
+        -0.009987293711704204
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04157439061435981,
+        0.0,
+        0.0009944792337038457
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07621834734568166,
+        0.0,
+        0.028918270928072753
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.05264936309820541,
+        0.0,
+        -0.12409628540390169
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.05761504444474444,
+        0.0,
+        0.12943391216115546
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "d2277931d3a06edc5568e268d0f2b7331532c35f20a3b5f84785e523470654c5",
+  "fileSHA256": "70350d2343b3748da86ca97b52899c436afc1998267e67f02194900b59025474",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

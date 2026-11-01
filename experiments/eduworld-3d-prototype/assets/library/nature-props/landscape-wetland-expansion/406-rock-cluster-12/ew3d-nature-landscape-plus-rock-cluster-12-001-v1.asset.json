@@ -1,0 +1,54 @@
+{
+  "number": 406,
+  "koreanName": "낮은 너럭바위 군집",
+  "scientificName": "designed landscape asset",
+  "group": "암석 군집",
+  "groupNumber": 14,
+  "kind": "extra",
+  "form": "rock-cluster",
+  "designIndex": 11,
+  "variantCount": 1,
+  "seed": 11680,
+  "height": 1.0,
+  "slug": "rock-cluster-12",
+  "placement": "ground-root",
+  "sourceScope": "게임용 독자 조형",
+  "visualSignature": "낮은 너럭바위 군집",
+  "variant": 1,
+  "variantName": "낮은 너럭바위 군집",
+  "assetId": "ew3d-nature-landscape-plus-rock-cluster-12-001-v1",
+  "glb": "406-rock-cluster-12/ew3d-nature-landscape-plus-rock-cluster-12-001-v1.glb",
+  "preview": "406-rock-cluster-12/ew3d-nature-landscape-plus-rock-cluster-12-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.8114,
+    "depth": 1.9658,
+    "height": 0.2
+  },
+  "triangles": 340,
+  "bytes": 48436,
+  "anchors": {
+    "placement": {
+      "position": [
+        0.005901698035578606,
+        0.0,
+        0.06484208404768776
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "adce21cf8ed83075b44cfbe43f08e46e349391ea3bb892e2c0044f94e2e519a4",
+  "fileSHA256": "d9870b2aedb4ebd16dee444d62b7feb02ec4eff461aeec25ced6eea4cf1b46e8",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

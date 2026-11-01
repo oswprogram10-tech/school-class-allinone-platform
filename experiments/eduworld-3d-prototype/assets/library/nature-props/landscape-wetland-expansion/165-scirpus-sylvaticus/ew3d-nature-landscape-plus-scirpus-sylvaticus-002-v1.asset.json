@@ -1,0 +1,81 @@
+{
+  "number": 165,
+  "koreanName": "우드클럽러시",
+  "scientificName": "Scirpus sylvaticus",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "bulrush",
+  "height": 0.65,
+  "seed": 688461191,
+  "variantCount": 2,
+  "slug": "scirpus-sylvaticus",
+  "source": {
+    "title": "Wisconsin DNR wetland ecology",
+    "url": "https://dnr.wisconsin.gov/topic/wetlands/ecology"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "곧은 줄기 끝의 갈색 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-scirpus-sylvaticus-002-v1",
+  "glb": "165-scirpus-sylvaticus/ew3d-nature-landscape-plus-scirpus-sylvaticus-002-v1.glb",
+  "preview": "165-scirpus-sylvaticus/ew3d-nature-landscape-plus-scirpus-sylvaticus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8631,
+    "depth": 0.8459,
+    "height": 0.6413
+  },
+  "triangles": 3720,
+  "bytes": 476152,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.18218210560469267,
+        0.0006380855417152886,
+        0.0365926986470429
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1427819107612597,
+        0.0006380855417152886,
+        0.16293955069178304
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.01148935928173709,
+        0.0006380855417152886,
+        -0.14973522314459026
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.004861894395307376,
+        0.0006380855417152886,
+        0.0365926986470429
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "47d473c85dae3c7587230f76aba843683ba14b439c845fa298eeda76dd7970dc",
+  "fileSHA256": "53b5abfb343d42b98a5a5eb4ee6bea5c5dd8dde86466c7fa7d52405c8982d2a3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

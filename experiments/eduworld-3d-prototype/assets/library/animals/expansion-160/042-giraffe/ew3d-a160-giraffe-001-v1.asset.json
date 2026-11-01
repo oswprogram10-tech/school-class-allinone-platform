@@ -1,0 +1,317 @@
+{
+  "number": 42,
+  "groupNumber": 6,
+  "group": "초원·사막·고산의 대형 포유동물",
+  "koreanName": "기린",
+  "slug": "giraffe",
+  "silhouetteCue": "아주 긴 목·긴 앞다리·짧은 뿔 모양 돌기",
+  "habitat": "초원·사막·고산",
+  "placement": "ground",
+  "scaleClass": "대형–초대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/042-giraffe/ew3d-a160-giraffe-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "giraffe",
+  "form": "giraffe",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-giraffe-001-v1",
+  "glb": "042-giraffe/ew3d-a160-giraffe-001-v1.glb",
+  "preview": "042-giraffe/ew3d-a160-giraffe-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7189,
+    "depth": 2.431,
+    "height": 4.8884
+  },
+  "triangles": 4482,
+  "bytes": 582124,
+  "frontAxis": "+Z",
+  "anchors": {
+    "hind.left.knee": {
+      "position": [
+        -0.20352399999999998,
+        1.0497312,
+        -0.44719697702284217
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.left.hock": {
+      "position": [
+        -0.228052,
+        0.4106675999999999,
+        -0.5190844770228422
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
+    "hind.left.root": {
+      "position": [
+        -0.1825,
+        1.5975,
+        -0.48713447702284224
+      ],
+      "kind": "limb-root"
+    },
+    "hind.left.tip": {
+      "position": [
+        -0.2409,
+        0.07592,
+        -0.48713447702284224
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.left.contact": {
+      "position": [
+        -0.2409,
+        0.0,
+        -0.48713447702284224
+      ],
+      "kind": "ground-contact"
+    },
+    "front.left.knee": {
+      "position": [
+        -0.20352399999999998,
+        1.0497312,
+        0.3664762729771575
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.left.hock": {
+      "position": [
+        -0.228052,
+        0.4106675999999999,
+        0.37206752297715756
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
+    "front.left.root": {
+      "position": [
+        -0.1825,
+        1.5975,
+        0.37845752297715757
+      ],
+      "kind": "limb-root"
+    },
+    "front.left.tip": {
+      "position": [
+        -0.2409,
+        0.07592,
+        0.37845752297715757
+      ],
+      "kind": "limb-tip"
+    },
+    "front.left.contact": {
+      "position": [
+        -0.2409,
+        0.0,
+        0.37845752297715757
+      ],
+      "kind": "ground-contact"
+    },
+    "hind.right.knee": {
+      "position": [
+        0.20352399999999998,
+        1.0497312,
+        -0.44719697702284217
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.right.hock": {
+      "position": [
+        0.228052,
+        0.4106675999999999,
+        -0.5190844770228422
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
+    "hind.right.root": {
+      "position": [
+        0.1825,
+        1.5975,
+        -0.48713447702284224
+      ],
+      "kind": "limb-root"
+    },
+    "hind.right.tip": {
+      "position": [
+        0.2409,
+        0.07592,
+        -0.48713447702284224
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.right.contact": {
+      "position": [
+        0.2409,
+        0.0,
+        -0.48713447702284224
+      ],
+      "kind": "ground-contact"
+    },
+    "front.right.knee": {
+      "position": [
+        0.20352399999999998,
+        1.0497312,
+        0.3664762729771575
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.right.hock": {
+      "position": [
+        0.228052,
+        0.4106675999999999,
+        0.37206752297715756
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
+    "front.right.root": {
+      "position": [
+        0.1825,
+        1.5975,
+        0.37845752297715757
+      ],
+      "kind": "limb-root"
+    },
+    "front.right.tip": {
+      "position": [
+        0.2409,
+        0.07592,
+        0.37845752297715757
+      ],
+      "kind": "limb-tip"
+    },
+    "front.right.contact": {
+      "position": [
+        0.2409,
+        0.0,
+        0.37845752297715757
+      ],
+      "kind": "ground-contact"
+    },
+    "eye.left": {
+      "position": [
+        -0.1932420183392477,
+        4.3027723291981435,
+        1.0122874196975253
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.18494836569924772,
+        4.3027723291981435,
+        1.0233456232175255
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        1.5549,
+        -0.054338477022842335
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        4.2387,
+        0.8330935229771577
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        2.444175,
+        1.2155152992471177
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "높이 솟은 목·짧은 골각·다각형 얼룩",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+    "발굽동물의 곧은 서 있는 지지축"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 42,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "legPosture": "ungulate-standing",
+    "legPostureRevision": "2026-10-27-species-stance-r3",
+    "legCount": 4,
+    "bodyPlan": "quadruped",
+    "tailStyle": "tuft",
+    "faceEyeScaleFactor": 1.19,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "00dd4fe02fb44ae5279e2fccdca12d6ac6f87fe5124f2d84d95bd3a9cafe15ad",
+  "fileSHA256": "3a5dd99daca8b95a4d1ef41913e5026bf77e71480a038a3c5d2b6b6c9e0b7d5c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "042-giraffe/ew3d-a160-giraffe-001-v1-side.png",
+  "visualSignature": "높이 솟은 목·짧은 골각·다각형 얼룩 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴 · 발굽동물의 곧은 서 있는 지지축",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 42,
+    "face": "큰 옆눈과 속눈썹 대신 짧은 눈가선을 부드럽게",
+    "identity": "길쭉한 얼굴·작은 골각·귀와 무늬 유지",
+    "caution": "목과 머리의 고유 비율을 크게 바꾸지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

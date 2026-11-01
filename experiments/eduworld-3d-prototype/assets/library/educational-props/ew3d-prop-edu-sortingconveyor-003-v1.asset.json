@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 64,
+  "slug": "sortingconveyor",
+  "variant": 3,
+  "koreanName": "분류 알고리즘 컨베이어",
+  "variationName": "정렬 전후 비교 벨트",
+  "assetId": "ew3d-prop-edu-sortingconveyor-003",
+  "glb": "ew3d-prop-edu-sortingconveyor-003-v1.glb",
+  "preview": "ew3d-prop-edu-sortingconveyor-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3476,
+    "depth": 0.85,
+    "height": 0.5778
+  },
+  "triangles": 1268,
+  "bytes": 166092,
+  "meshSHA256": "653c0d6054a77e1af693e2ddcde7d0250ec9ba4ffdc32123f16b4e217d99c513",
+  "features": [
+    "before-and-after parallel sorting belts"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

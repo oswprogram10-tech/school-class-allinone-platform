@@ -1,0 +1,60 @@
+{
+  "number": 6,
+  "localIndex": 5,
+  "groupNumber": 1,
+  "group": "의자·스툴",
+  "koreanName": "접이식 의자",
+  "scientificName": "folding chair",
+  "slug": "folding-chair",
+  "form": "folding-chair",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "fold 좌석 프레임 · 기본 균형형",
+  "designFeatures": [
+    "fold 좌석 프레임",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-folding-chair-001-v1",
+  "glb": "006-folding-chair/ew3d-interior-200-folding-chair-001-v1.glb",
+  "preview": "006-folding-chair/ew3d-interior-200-folding-chair-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.46,
+    "depth": 0.4838,
+    "height": 0.7444
+  },
+  "triangles": 112,
+  "bytes": 20184,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        0.0,
+        0.4178537025183451,
+        0.0
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "612984b1a76b897ec5220be89b81759d049d27a6a1d87c83bbe96453f863a9f7",
+  "fileSHA256": "6cf699a7a18dfaea4496d7b40c93f3369668363a2cedacb79b27328835d876af",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "number": 53,
+  "koreanName": "에키네시아 팔리다",
+  "scientificName": "Echinacea pallida",
+  "modeledTaxon": "Echinacea pallida",
+  "slug": "echinacea-pallida",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "창포천인국"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-echinacea-pallida-002-v1",
+  "glb": "053-echinacea-pallida/ew3d-nature-flower-groundcover-echinacea-pallida-002-v1.glb",
+  "preview": "053-echinacea-pallida/ew3d-nature-flower-groundcover-echinacea-pallida-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5305,
+    "depth": 0.578,
+    "height": 0.6922
+  },
+  "triangles": 2060,
+  "bytes": 266420,
+  "habit": "clump",
+  "floralArchitecture": "cone",
+  "leafType": "lance",
+  "signature": "clump / cone / lance 잎 / 11갈래 기본 화피 / 아래로 향한 꽃",
+  "petalColor": "D9BCCF",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.011832962611509595,
+        0.0019022956157068326,
+        -0.020911278157665192
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.011832962611509595,
+        0.0019022956157068326,
+        -0.020911278157665192
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "71aebd391925e133062f09e4db7dc85a79365a86ff936565fa4e88a8a308b0eb",
+  "fileSHA256": "66dfd06e1871af27753fae23c73501726418f96a4a32efcbb2cd663cfaad30e8",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

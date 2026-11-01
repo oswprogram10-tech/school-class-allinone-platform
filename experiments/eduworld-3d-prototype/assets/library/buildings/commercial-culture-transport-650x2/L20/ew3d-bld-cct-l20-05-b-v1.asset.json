@@ -1,0 +1,52 @@
+{
+  "number": 954,
+  "assetId": "ew3d-bld-cct-l20-05-b-v1",
+  "candidateId": "L20-05",
+  "groupId": "L20",
+  "domain": "문화·여가",
+  "family": "행사·관광·기억 공간",
+  "name": "지역축제 운영동",
+  "koreanName": "지역축제 운영동",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "museum",
+  "interiorType": "culture",
+  "assetUnit": "독립 건물/복합시설 후보",
+  "visualFocus": "집회 홀·전시·안내·서비스 동선",
+  "sourceRefs": [
+    "commercial",
+    "culture"
+  ],
+  "glb": "L20/ew3d-bld-cct-l20-05-b-v1.glb",
+  "preview": "L20/ew3d-bld-cct-l20-05-b-v1-preview.png",
+  "rearPreview": "L20/ew3d-bld-cct-l20-05-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 9.3016,
+    "depth": 7.7555,
+    "height": 5.35
+  },
+  "dimensions": {
+    "width": 9.3016,
+    "depth": 7.7555,
+    "height": 5.35
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.79773,
+    "side": "+Z"
+  },
+  "triangles": 907,
+  "bytes": 120624,
+  "geometrySHA256": "21337864deefc1677598f0ca14d9d6d84ba2154a40e4a9555fe23357af7fcc8d",
+  "fileSHA256": "224a666a24f4cfe72851c511b8b74ee8a51da21eef47d4e92fcf8553cf6e1f35",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

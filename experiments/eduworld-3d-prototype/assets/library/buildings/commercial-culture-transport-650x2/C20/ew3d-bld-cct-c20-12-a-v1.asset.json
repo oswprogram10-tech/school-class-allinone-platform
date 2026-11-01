@@ -1,0 +1,52 @@
+{
+  "number": 451,
+  "assetId": "ew3d-bld-cct-c20-12-a-v1",
+  "candidateId": "C20-12",
+  "groupId": "C20",
+  "domain": "상업·생활",
+  "family": "업무·창업 건물",
+  "name": "상점주택형 상가건물",
+  "koreanName": "상점주택형 상가건물",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "office-tower",
+  "interiorType": "office",
+  "assetUnit": "독립 건물",
+  "visualFocus": "코어·반복 업무층·로비·회의 구역",
+  "sourceRefs": [
+    "commercial",
+    "industry"
+  ],
+  "glb": "C20/ew3d-bld-cct-c20-12-a-v1.glb",
+  "preview": "C20/ew3d-bld-cct-c20-12-a-v1-preview.png",
+  "rearPreview": "C20/ew3d-bld-cct-c20-12-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.42,
+    "depth": 5.435,
+    "height": 7.25
+  },
+  "dimensions": {
+    "width": 7.42,
+    "depth": 5.435,
+    "height": 7.25
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.1625,
+    "side": "+Z"
+  },
+  "triangles": 545,
+  "bytes": 74960,
+  "geometrySHA256": "17cacef7b43fa22aa2f667b169ed324368f6a99fd427831d6b7d79f0ff795516",
+  "fileSHA256": "facc51704e3d9590b50cbcf98fbcb10c2a91bea7cf75d84c205c608a2b31f71f",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

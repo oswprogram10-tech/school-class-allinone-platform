@@ -1,0 +1,63 @@
+{
+  "number": 137,
+  "localIndex": 6,
+  "groupNumber": 14,
+  "group": "카페·식당 가구",
+  "koreanName": "서빙 카트",
+  "scientificName": "serving cart",
+  "slug": "serving-cart",
+  "form": "serving-cart",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "2단 이동 트레이 · 기본 균형형",
+  "designFeatures": [
+    "2단 이동 트레이",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-serving-cart-001-v1",
+  "glb": "137-serving-cart/ew3d-interior-200-serving-cart-001-v1.glb",
+  "preview": "137-serving-cart/ew3d-interior-200-serving-cart-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.99,
+    "depth": 0.5,
+    "height": 0.8634
+  },
+  "triangles": 480,
+  "bytes": 66916,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.06999999999999998,
+        0.19879754323328191,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.06999999999999998,
+        0.8187975432332819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "cd9ae16b0ca4b96ddd96da8db73bf18febae6f398e3938144f96f573ef66b68b",
+  "fileSHA256": "7b67b5b1eccf619adce736a10104a12bda5242150c8e68120895104e2be0cb79",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

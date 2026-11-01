@@ -1,0 +1,105 @@
+{
+  "number": 51,
+  "localIndex": 0,
+  "groupNumber": 6,
+  "group": "수납장·장식장",
+  "koreanName": "양문 수납장",
+  "scientificName": "double door cabinet",
+  "slug": "double-door-cabinet",
+  "form": "double-door-cabinet",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "2열·2단 수납 · 기본 균형형",
+  "designFeatures": [
+    "2열·2단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-double-door-cabinet-001-v1",
+  "glb": "051-double-door-cabinet/ew3d-interior-200-double-door-cabinet-001-v1.glb",
+  "preview": "051-double-door-cabinet/ew3d-interior-200-double-door-cabinet-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2,
+    "depth": 0.488,
+    "height": 1.1
+  },
+  "triangles": 300,
+  "bytes": 45632,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.3,
+        0.049,
+        -0.034000000000000016
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.29999999999999993,
+        0.049,
+        -0.034000000000000016
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        -0.3,
+        0.5765,
+        -0.034000000000000016
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.29999999999999993,
+        0.5765,
+        -0.034000000000000016
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-04": {
+      "position": [
+        -0.5874999999999999,
+        0.55,
+        0.188
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-05": {
+      "position": [
+        0.012499999999999956,
+        0.55,
+        0.188
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "10f8b72215728be0d3900269f8286b8c24888b19b8c51575626b68eed664c5cd",
+  "fileSHA256": "8efd25cb135a1038060869ae0298e93a2b8377d6fbe7f908c36bae26c1ec1a9f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

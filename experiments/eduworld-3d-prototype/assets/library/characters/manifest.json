@@ -1,0 +1,1840 @@
+{
+  "assetCount": 12,
+  "assets": [
+    {
+      "number": 25,
+      "slug": "student",
+      "koreanName": "학생 캐릭터",
+      "variant": 1,
+      "variantName": "서 있기",
+      "group": "인물",
+      "folder": "characters",
+      "assetId": "ew3d-characters-student-001",
+      "glb": "characters/ew3d-characters-student-001-v1.glb",
+      "preview": "characters/ew3d-characters-student-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.6787,
+        "depth": 0.4072,
+        "height": 1.3782
+      },
+      "triangles": 2996,
+      "bytes": 389080,
+      "geometrySHA256": "cb9ea16c5f76bdf3d63c7e1bc6587855c18d5cb3cbc6dc9bcf33123ccacf76dd",
+      "fileSHA256": "6536e63584ae3abe6bde21cf5c7c923e25912de118cdb23951bbe85f2afdcaca",
+      "anchors": {
+        "grip.left": {
+          "position": [
+            -0.24620220981801502,
+            0.7461176632512617,
+            0.11666879492277106
+          ],
+          "kind": "hand-grip-reference"
+        },
+        "grip.right": {
+          "position": [
+            0.2595104373757455,
+            0.7461176632512617,
+            0.16546562930111636
+          ],
+          "kind": "hand-grip-reference"
+        },
+        "eye.left": {
+          "position": [
+            -0.044981809145129226,
+            1.2568078039455572,
+            0.18179038843859915
+          ],
+          "kind": "face-reference",
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "eye.right": {
+          "position": [
+            0.031673581587398685,
+            1.2568078039455572,
+            0.18179038843859915
+          ],
+          "kind": "face-reference",
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "head": {
+          "position": [
+            -0.006654113778865271,
+            1.243529438752103,
+            0.058999808839272035
+          ],
+          "kind": "head-reference"
+        },
+        "feet": {
+          "position": [
+            -0.006654113778865271,
+            0.0,
+            0.09005233980730998
+          ],
+          "kind": "ground-contact"
+        },
+        "foot.left": {
+          "position": [
+            -0.10868385838813276,
+            0.0,
+            0.09005233980730998
+          ],
+          "kind": "ground-contact"
+        },
+        "foot.right": {
+          "position": [
+            0.09537563083040221,
+            0.0,
+            0.09005233980730998
+          ],
+          "kind": "ground-contact"
+        },
+        "interaction": {
+          "position": [
+            -0.006654113778865271,
+            0.8219940357852883,
+            0.5735846077381862
+          ],
+          "kind": "interaction-reference",
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        },
+        "front-direction": {
+          "position": [
+            -0.006654113778865271,
+            0.0487,
+            0.20361588163327723
+          ],
+          "kind": "orientation-reference",
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+        "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+        "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+        "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+      ],
+      "rule": "높이1.2~1.45 제안. 공통 신체 비율과 발바닥 피벗을 쓰고 배낭·머리·자세로 구별합니다. 기본형은 정적으로 제작합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none",
+      "sidePreview": "characters/ew3d-characters-student-001-v1-side.png",
+      "designFeatures": [
+        "둥근 곱슬 머리",
+        "shirt 역할 의상",
+        "single 정적 자세",
+        "등에 붙은 schoolbag",
+        "schoolbag 착용 소품",
+        "어린이의 짧은 다리·큰 상대 머리 비율",
+        "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+      ],
+      "visualSignature": "둥근 곱슬 머리 · shirt 역할 의상 · single 정적 자세 · 등에 붙은 schoolbag · schoolbag 착용 소품 · 어린이의 짧은 다리·큰 상대 머리 비율 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+      "refinementRevision": "2026-10-27-anatomy-r2",
+      "frontAxis": "+Z",
+      "nominalBodyHeightGameUnits": 1.415,
+      "roleConfiguration": {
+        "wear": "shirt",
+        "headgear": "none",
+        "primary": "none",
+        "secondary": "schoolbag",
+        "pose": "single"
+      }
+    },
+    {
+      "number": 25,
+      "slug": "student",
+      "koreanName": "학생 캐릭터",
+      "variant": 2,
+      "variantName": "가리키기",
+      "group": "인물",
+      "folder": "characters",
+      "assetId": "ew3d-characters-student-002",
+      "glb": "characters/ew3d-characters-student-002-v1.glb",
+      "preview": "characters/ew3d-characters-student-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.7948,
+        "depth": 0.4527,
+        "height": 1.4303
+      },
+      "triangles": 2908,
+      "bytes": 378012,
+      "geometrySHA256": "f6353c0ed695152c4145551c2be81c4a072580ff5752ea65107d8e08947e1340",
+      "fileSHA256": "519ab937124fe4bad2bf651cdbd221590e31d9e89340870e9b507b15f45b575d",
+      "anchors": {
+        "grip.left": {
+          "position": [
+            -0.35064785112425945,
+            1.0280234745373906,
+            0.15318548018755998
+          ],
+          "kind": "hand-grip-reference"
+        },
+        "grip.right": {
+          "position": [
+            0.3153278332311465,
+            0.7742985318856093,
+            0.15318548018755998
+          ],
+          "kind": "hand-grip-reference"
+        },
+        "eye.left": {
+          "position": [
+            0.002228032038303582,
+            1.3042774422694599,
+            0.1699717166151483
+          ],
+          "kind": "face-reference",
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "eye.right": {
+          "position": [
+            0.08105035961132698,
+            1.3042774422694599,
+            0.1699717166151483
+          ],
+          "kind": "face-reference",
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "head": {
+          "position": [
+            0.041639195824815275,
+            1.290497553142682,
+            0.043710025225027524
+          ],
+          "kind": "head-reference"
+        },
+        "feet": {
+          "position": [
+            0.041639195824815275,
+            0.0,
+            0.07564036625576617
+          ],
+          "kind": "ground-contact"
+        },
+        "foot.left": {
+          "position": [
+            -0.07969610009199155,
+            0.0,
+            0.025464116064605448
+          ],
+          "kind": "ground-contact"
+        },
+        "foot.right": {
+          "position": [
+            0.16297449174162212,
+            0.0,
+            0.12581661644692688
+          ],
+          "kind": "ground-contact"
+        },
+        "interaction": {
+          "position": [
+            0.041639195824815275,
+            0.8530407554671967,
+            0.5728413908772678
+          ],
+          "kind": "interaction-reference",
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        },
+        "front-direction": {
+          "position": [
+            0.041639195824815275,
+            0.04915,
+            0.22632943034921923
+          ],
+          "kind": "orientation-reference",
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+        "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+        "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+        "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+      ],
+      "rule": "높이1.2~1.45 제안. 공통 신체 비율과 발바닥 피벗을 쓰고 배낭·머리·자세로 구별합니다. 기본형은 정적으로 제작합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none",
+      "sidePreview": "characters/ew3d-characters-student-002-v1-side.png",
+      "designFeatures": [
+        "뒤로 묶은 머리",
+        "shirt 역할 의상",
+        "single 정적 자세",
+        "등에 붙은 schoolbag",
+        "schoolbag 착용 소품",
+        "어린이의 짧은 다리·큰 상대 머리 비율",
+        "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+      ],
+      "visualSignature": "뒤로 묶은 머리 · shirt 역할 의상 · single 정적 자세 · 등에 붙은 schoolbag · schoolbag 착용 소품 · 어린이의 짧은 다리·큰 상대 머리 비율 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+      "refinementRevision": "2026-10-27-anatomy-r2",
+      "frontAxis": "+Z",
+      "nominalBodyHeightGameUnits": 1.4549999999999998,
+      "roleConfiguration": {
+        "wear": "shirt",
+        "headgear": "none",
+        "primary": "none",
+        "secondary": "schoolbag",
+        "pose": "single"
+      }
+    },
+    {
+      "number": 25,
+      "slug": "student",
+      "koreanName": "학생 캐릭터",
+      "variant": 3,
+      "variantName": "물건 들기",
+      "group": "인물",
+      "folder": "characters",
+      "assetId": "ew3d-characters-student-003",
+      "glb": "characters/ew3d-characters-student-003-v1.glb",
+      "preview": "characters/ew3d-characters-student-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.5412,
+        "depth": 0.6015,
+        "height": 1.4037
+      },
+      "triangles": 3044,
+      "bytes": 395028,
+      "geometrySHA256": "0dd43f7f678256e35f4df0ae79e25ffc3e1a56c64cb920af4c101d4fc5d37824",
+      "fileSHA256": "d4183eea6c264a405e0de335975c38d7af2811830633a3223e7119f0f977849a",
+      "anchors": {
+        "grip.left": {
+          "position": [
+            -0.15082657898761279,
+            0.8500646582046184,
+            0.2368864505276036
+          ],
+          "kind": "hand-grip-reference"
+        },
+        "grip.right": {
+          "position": [
+            0.15082657898761279,
+            0.8500646582046184,
+            0.2368864505276036
+          ],
+          "kind": "hand-grip-reference"
+        },
+        "eye.left": {
+          "position": [
+            -0.03832769536626396,
+            1.2800342315338735,
+            0.08464032726716621
+          ],
+          "kind": "face-reference",
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "eye.right": {
+          "position": [
+            0.03832769536626396,
+            1.2800342315338735,
+            0.08464032726716621
+          ],
+          "kind": "face-reference",
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "head": {
+          "position": [
+            0.0,
+            1.2665104756078913,
+            -0.03815025233216091
+          ],
+          "kind": "head-reference"
+        },
+        "feet": {
+          "position": [
+            0.0,
+            0.0,
+            -0.0070977213641229804
+          ],
+          "kind": "ground-contact"
+        },
+        "foot.left": {
+          "position": [
+            -0.10202974460926748,
+            0.0,
+            -0.0070977213641229804
+          ],
+          "kind": "ground-contact"
+        },
+        "foot.right": {
+          "position": [
+            0.10202974460926748,
+            0.0,
+            -0.0070977213641229804
+          ],
+          "kind": "ground-contact"
+        },
+        "interaction": {
+          "position": [
+            0.0,
+            0.8371848906560637,
+            0.47643454656675327
+          ],
+          "kind": "interaction-reference",
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        },
+        "front-direction": {
+          "position": [
+            0.0,
+            0.049600000000000005,
+            0.3007659428047102
+          ],
+          "kind": "orientation-reference",
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+        "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+        "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+        "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+      ],
+      "rule": "높이1.2~1.45 제안. 공통 신체 비율과 발바닥 피벗을 쓰고 배낭·머리·자세로 구별합니다. 기본형은 정적으로 제작합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none",
+      "sidePreview": "characters/ew3d-characters-student-003-v1-side.png",
+      "designFeatures": [
+        "둥근 곱슬 머리",
+        "shirt 역할 의상",
+        "both 정적 자세",
+        "등에 붙은 schoolbag",
+        "schoolbag 착용 소품",
+        "book 역할 소품",
+        "어린이의 짧은 다리·큰 상대 머리 비율",
+        "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+      ],
+      "visualSignature": "둥근 곱슬 머리 · shirt 역할 의상 · both 정적 자세 · 등에 붙은 schoolbag · schoolbag 착용 소품 · book 역할 소품 · 어린이의 짧은 다리·큰 상대 머리 비율 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+      "refinementRevision": "2026-10-27-anatomy-r2",
+      "frontAxis": "+Z",
+      "nominalBodyHeightGameUnits": 1.415,
+      "roleConfiguration": {
+        "wear": "shirt",
+        "headgear": "none",
+        "primary": "book",
+        "secondary": "schoolbag",
+        "pose": "both"
+      }
+    },
+    {
+      "number": 26,
+      "slug": "teacher",
+      "koreanName": "교사·안내 성인",
+      "variant": 1,
+      "variantName": "설명",
+      "group": "인물",
+      "folder": "characters",
+      "assetId": "ew3d-characters-teacher-001",
+      "glb": "characters/ew3d-characters-teacher-001-v1.glb",
+      "preview": "characters/ew3d-characters-teacher-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.8052,
+        "depth": 0.3113,
+        "height": 1.6694
+      },
+      "triangles": 2920,
+      "bytes": 378648,
+      "geometrySHA256": "98c4ecb034cbe1639c0f477099e28fefe9d0d49ffe1c42aa8cad30a833a49210",
+      "fileSHA256": "321d4b38fb24474e5e60014321437d544d875dcb45c3a4256113fba6f5456892",
+      "anchors": {
+        "grip.left": {
+          "position": [
+            -0.2920890749505722,
+            0.9301872146665868,
+            0.05248091800301212
+          ],
+          "kind": "hand-grip-reference"
+        },
+        "grip.right": {
+          "position": [
+            0.307877673596549,
+            0.9301872146665868,
+            0.11037244637159398
+          ],
+          "kind": "hand-grip-reference"
+        },
+        "eye.left": {
+          "position": [
+            -0.04995512611587083,
+            1.5350089444610868,
+            0.11881408378097628
+          ],
+          "kind": "face-reference",
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "eye.right": {
+          "position": [
+            0.03416652746989395,
+            1.5350089444610868,
+            0.11881408378097628
+          ],
+          "kind": "face-reference",
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "head": {
+          "position": [
+            -0.007894299322988439,
+            1.5203059852615182,
+            -0.01593634279622101
+          ],
+          "kind": "head-reference"
+        },
+        "feet": {
+          "position": [
+            -0.007894299322988439,
+            0.0,
+            0.020903720711058366
+          ],
+          "kind": "ground-contact"
+        },
+        "foot.left": {
+          "position": [
+            -0.1289402222754778,
+            0.0,
+            0.020903720711058366
+          ],
+          "kind": "ground-contact"
+        },
+        "foot.right": {
+          "position": [
+            0.11315162362950093,
+            0.0,
+            0.020903720711058366
+          ],
+          "kind": "ground-contact"
+        },
+        "interaction": {
+          "position": [
+            -0.007894299322988439,
+            1.0202053322149662,
+            0.5945561381815513
+          ],
+          "kind": "interaction-reference",
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        },
+        "front-direction": {
+          "position": [
+            -0.007894299322988439,
+            0.0487,
+            0.15563309582339435
+          ],
+          "kind": "orientation-reference",
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+        "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+        "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+        "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+      ],
+      "rule": "높이1.6~1.8 제안. 학생과 같은 스타일로 만들고 얼굴보다 자세·휴대 소품이 먼 거리에서 읽히게 합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none",
+      "sidePreview": "characters/ew3d-characters-teacher-001-v1-side.png",
+      "designFeatures": [
+        "둥근 곱슬 머리",
+        "suit 역할 의상",
+        "single 정적 자세",
+        "badge 착용 소품",
+        "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+      ],
+      "visualSignature": "둥근 곱슬 머리 · suit 역할 의상 · single 정적 자세 · badge 착용 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+      "refinementRevision": "2026-10-27-anatomy-r2",
+      "frontAxis": "+Z",
+      "nominalBodyHeightGameUnits": 1.714,
+      "roleConfiguration": {
+        "wear": "suit",
+        "headgear": "none",
+        "primary": "none",
+        "secondary": "badge",
+        "pose": "single"
+      }
+    },
+    {
+      "number": 26,
+      "slug": "teacher",
+      "koreanName": "교사·안내 성인",
+      "variant": 2,
+      "variantName": "지도 들기",
+      "group": "인물",
+      "folder": "characters",
+      "assetId": "ew3d-characters-teacher-002",
+      "glb": "characters/ew3d-characters-teacher-002-v1.glb",
+      "preview": "characters/ew3d-characters-teacher-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.6548,
+        "depth": 0.6896,
+        "height": 1.7183
+      },
+      "triangles": 2932,
+      "bytes": 380016,
+      "geometrySHA256": "c278875de02c92b7aaf979839d789c6829885485be2621e2f620ad254bc165d9",
+      "fileSHA256": "5018d3675847d8859384aa2d3ed01a48267b8afa149b9edc574a022abd199870",
+      "anchors": {
+        "grip.left": {
+          "position": [
+            -0.18248696902522316,
+            1.1324141153915284,
+            0.2739298636293012
+          ],
+          "kind": "hand-grip-reference"
+        },
+        "grip.right": {
+          "position": [
+            0.18248696902522316,
+            1.1324141153915284,
+            0.2739298636293012
+          ],
+          "kind": "hand-grip-reference"
+        },
+        "eye.left": {
+          "position": [
+            -0.04289517224851717,
+            1.5799235844467079,
+            0.05174661157729712
+          ],
+          "kind": "face-reference",
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "eye.right": {
+          "position": [
+            0.04289517224851717,
+            1.5799235844467079,
+            0.05174661157729712
+          ],
+          "kind": "face-reference",
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "head": {
+          "position": [
+            0.0,
+            1.5647904139955664,
+            -0.08567681062628564
+          ],
+          "kind": "head-reference"
+        },
+        "feet": {
+          "position": [
+            0.0,
+            0.0,
+            -0.048105964062269094
+          ],
+          "kind": "ground-contact"
+        },
+        "foot.left": {
+          "position": [
+            -0.14276921694326283,
+            0.0,
+            -0.10714586580572365
+          ],
+          "kind": "ground-contact"
+        },
+        "foot.right": {
+          "position": [
+            0.14276921694326283,
+            0.0,
+            0.01093393768118545
+          ],
+          "kind": "ground-contact"
+        },
+        "interaction": {
+          "position": [
+            0.0,
+            1.0500567251812356,
+            0.5369257895774169
+          ],
+          "kind": "interaction-reference",
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        },
+        "front-direction": {
+          "position": [
+            0.0,
+            0.04915,
+            0.34477774572144665
+          ],
+          "kind": "orientation-reference",
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+        "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+        "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+        "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+      ],
+      "rule": "높이1.6~1.8 제안. 학생과 같은 스타일로 만들고 얼굴보다 자세·휴대 소품이 먼 거리에서 읽히게 합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none",
+      "sidePreview": "characters/ew3d-characters-teacher-002-v1-side.png",
+      "designFeatures": [
+        "뒤로 묶은 머리",
+        "suit 역할 의상",
+        "both 정적 자세",
+        "badge 착용 소품",
+        "map 역할 소품",
+        "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+      ],
+      "visualSignature": "뒤로 묶은 머리 · suit 역할 의상 · both 정적 자세 · badge 착용 소품 · map 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+      "refinementRevision": "2026-10-27-anatomy-r2",
+      "frontAxis": "+Z",
+      "nominalBodyHeightGameUnits": 1.748,
+      "roleConfiguration": {
+        "wear": "suit",
+        "headgear": "none",
+        "primary": "map",
+        "secondary": "badge",
+        "pose": "both"
+      }
+    },
+    {
+      "number": 26,
+      "slug": "teacher",
+      "koreanName": "교사·안내 성인",
+      "variant": 3,
+      "variantName": "손인사",
+      "group": "인물",
+      "folder": "characters",
+      "assetId": "ew3d-characters-teacher-003",
+      "glb": "characters/ew3d-characters-teacher-003-v1.glb",
+      "preview": "characters/ew3d-characters-teacher-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.642,
+        "depth": 0.5028,
+        "height": 1.7003
+      },
+      "triangles": 2920,
+      "bytes": 378480,
+      "geometrySHA256": "7ecadb68c1d119d25b986d33741cf233dac77119be2c18b5221edc34abd6f445",
+      "fileSHA256": "09fc99b94833b86886e688ac22db57c5dd66adf894cf6a3ed2c6f14e9bf07a0f",
+      "anchors": {
+        "grip.left": {
+          "position": [
+            -0.17893745132107125,
+            1.0543395123120243,
+            0.21457778698149285
+          ],
+          "kind": "hand-grip-reference"
+        },
+        "grip.right": {
+          "position": [
+            0.17893745132107125,
+            1.0543395123120243,
+            0.21457778698149285
+          ],
+          "kind": "hand-grip-reference"
+        },
+        "eye.left": {
+          "position": [
+            -0.042060826792882394,
+            1.563376666227308,
+            0.02303050820850143
+          ],
+          "kind": "face-reference",
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "eye.right": {
+          "position": [
+            0.042060826792882394,
+            1.563376666227308,
+            0.02303050820850143
+          ],
+          "kind": "face-reference",
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "head": {
+          "position": [
+            0.0,
+            1.54840198909592,
+            -0.11171991836869587
+          ],
+          "kind": "head-reference"
+        },
+        "feet": {
+          "position": [
+            0.0,
+            0.0,
+            -0.07487985486141649
+          ],
+          "kind": "ground-contact"
+        },
+        "foot.left": {
+          "position": [
+            -0.12104592295248937,
+            0.0,
+            -0.07487985486141649
+          ],
+          "kind": "ground-contact"
+        },
+        "foot.right": {
+          "position": [
+            0.12104592295248937,
+            0.0,
+            -0.07487985486141649
+          ],
+          "kind": "ground-contact"
+        },
+        "interaction": {
+          "position": [
+            0.0,
+            1.0390592295248937,
+            0.4987725626090765
+          ],
+          "kind": "interaction-reference",
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        },
+        "front-direction": {
+          "position": [
+            0.0,
+            0.049600000000000005,
+            0.2514166713958692
+          ],
+          "kind": "orientation-reference",
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+        "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+        "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+        "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+      ],
+      "rule": "높이1.6~1.8 제안. 학생과 같은 스타일로 만들고 얼굴보다 자세·휴대 소품이 먼 거리에서 읽히게 합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none",
+      "sidePreview": "characters/ew3d-characters-teacher-003-v1-side.png",
+      "designFeatures": [
+        "둥근 곱슬 머리",
+        "suit 역할 의상",
+        "both 정적 자세",
+        "badge 착용 소품",
+        "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+      ],
+      "visualSignature": "둥근 곱슬 머리 · suit 역할 의상 · both 정적 자세 · badge 착용 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+      "refinementRevision": "2026-10-27-anatomy-r2",
+      "frontAxis": "+Z",
+      "nominalBodyHeightGameUnits": 1.714,
+      "roleConfiguration": {
+        "wear": "suit",
+        "headgear": "none",
+        "primary": "none",
+        "secondary": "badge",
+        "pose": "both"
+      }
+    },
+    {
+      "number": 27,
+      "slug": "occupationnpc",
+      "koreanName": "직업 NPC",
+      "variant": 1,
+      "variantName": "사서",
+      "group": "인물",
+      "folder": "characters",
+      "assetId": "ew3d-characters-occupationnpc-001",
+      "glb": "characters/ew3d-characters-occupationnpc-001-v1.glb",
+      "preview": "characters/ew3d-characters-occupationnpc-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.6285,
+        "depth": 0.5304,
+        "height": 1.6344
+      },
+      "triangles": 3336,
+      "bytes": 431616,
+      "geometrySHA256": "c565a4b7a0a00e64bc006951ddbdee7a45c3c99cfea47374600adc6266c94fb8",
+      "fileSHA256": "6874fba64019b22a648f38980e5de675bf4f12a46f88acf2671651d2b08fd2c7",
+      "anchors": {
+        "grip.left": {
+          "position": [
+            -0.17517913845785155,
+            1.0134653525852255,
+            0.19100671301722794
+          ],
+          "kind": "hand-grip-reference"
+        },
+        "grip.right": {
+          "position": [
+            0.17517913845785155,
+            1.0134653525852255,
+            0.19100671301722794
+          ],
+          "kind": "hand-grip-reference"
+        },
+        "eye.left": {
+          "position": [
+            -0.041177402192798515,
+            1.5027683832005272,
+            0.0034825976256995903
+          ],
+          "kind": "face-reference",
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "eye.right": {
+          "position": [
+            0.041177402192798515,
+            1.5027683832005272,
+            0.0034825976256995903
+          ],
+          "kind": "face-reference",
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "head": {
+          "position": [
+            0.0,
+            1.4883742376130848,
+            -0.128437598288266
+          ],
+          "kind": "head-reference"
+        },
+        "feet": {
+          "position": [
+            0.0,
+            0.0,
+            -0.09237130507635538
+          ],
+          "kind": "ground-contact"
+        },
+        "foot.left": {
+          "position": [
+            -0.11850353483913485,
+            0.0,
+            -0.09237130507635538
+          ],
+          "kind": "ground-contact"
+        },
+        "foot.right": {
+          "position": [
+            0.11850353483913485,
+            0.0,
+            -0.09237130507635538
+          ],
+          "kind": "ground-contact"
+        },
+        "interaction": {
+          "position": [
+            0.0,
+            0.9987774489245701,
+            0.46923240350910983
+          ],
+          "kind": "interaction-reference",
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        },
+        "front-direction": {
+          "position": [
+            0.0,
+            0.0487,
+            0.2652002304817298
+          ],
+          "kind": "orientation-reference",
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+        "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+        "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+        "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+      ],
+      "rule": "높이1.6~1.8. 공통 신체를 재사용하고 직업 도구·모자·가방으로 역할을 표현합니다. 공공 시설의 입구를 가리지 않게 둡니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none",
+      "sidePreview": "characters/ew3d-characters-occupationnpc-001-v1-side.png",
+      "designFeatures": [
+        "둥근 곱슬 머리",
+        "apron 역할 의상",
+        "both 정적 자세",
+        "glasses 착용 소품",
+        "book 역할 소품",
+        "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+      ],
+      "visualSignature": "둥근 곱슬 머리 · apron 역할 의상 · both 정적 자세 · glasses 착용 소품 · book 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+      "refinementRevision": "2026-10-27-anatomy-r2",
+      "frontAxis": "+Z",
+      "nominalBodyHeightGameUnits": 1.678,
+      "roleConfiguration": {
+        "wear": "apron",
+        "headgear": "none",
+        "primary": "book",
+        "secondary": "glasses",
+        "pose": "both"
+      }
+    },
+    {
+      "number": 27,
+      "slug": "occupationnpc",
+      "koreanName": "직업 NPC",
+      "variant": 2,
+      "variantName": "정원사",
+      "group": "인물",
+      "folder": "characters",
+      "assetId": "ew3d-characters-occupationnpc-002",
+      "glb": "characters/ew3d-characters-occupationnpc-002-v1.glb",
+      "preview": "characters/ew3d-characters-occupationnpc-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.9363,
+        "depth": 0.456,
+        "height": 1.7377
+      },
+      "triangles": 3032,
+      "bytes": 393556,
+      "geometrySHA256": "18dddfdf3993ec2e357ea987ba7a6abaecf0454e5576f030055084471aa1fc24",
+      "fileSHA256": "2f06e141a5d3e188cb6d39332d41e024a3afaff7d9c6b9ca0a9258fb4f132c90",
+      "anchors": {
+        "grip.left": {
+          "position": [
+            -0.41366389345346016,
+            1.243017075070397,
+            0.13534961955544902
+          ],
+          "kind": "hand-grip-reference"
+        },
+        "grip.right": {
+          "position": [
+            0.36188730180146755,
+            0.947545803127434,
+            0.13534961955544902
+          ],
+          "kind": "hand-grip-reference"
+        },
+        "eye.left": {
+          "position": [
+            0.0007141725701453305,
+            1.563654348451261,
+            0.14387005871427713
+          ],
+          "kind": "face-reference",
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "eye.right": {
+          "position": [
+            0.08562109246709577,
+            1.563654348451261,
+            0.14387005871427713
+          ],
+          "kind": "face-reference",
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "head": {
+          "position": [
+            0.043167632518620554,
+            1.5486770115631177,
+            0.007861751842310251
+          ],
+          "kind": "head-reference"
+        },
+        "feet": {
+          "position": [
+            0.043167632518620554,
+            0.0,
+            0.04504571325864241
+          ],
+          "kind": "ground-contact"
+        },
+        "foot.left": {
+          "position": [
+            -0.09813142086344162,
+            0.0,
+            -0.013386226109879548
+          ],
+          "kind": "ground-contact"
+        },
+        "foot.right": {
+          "position": [
+            0.18446668590068271,
+            0.0,
+            0.10347765262716435
+          ],
+          "kind": "ground-contact"
+        },
+        "interaction": {
+          "position": [
+            0.043167632518620554,
+            1.03924378407525,
+            0.6240531124558145
+          ],
+          "kind": "interaction-reference",
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        },
+        "front-direction": {
+          "position": [
+            0.043167632518620554,
+            0.04915,
+            0.22799080342699657
+          ],
+          "kind": "orientation-reference",
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+        "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+        "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+        "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+      ],
+      "rule": "높이1.6~1.8. 공통 신체를 재사용하고 직업 도구·모자·가방으로 역할을 표현합니다. 공공 시설의 입구를 가리지 않게 둡니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none",
+      "sidePreview": "characters/ew3d-characters-occupationnpc-002-v1-side.png",
+      "designFeatures": [
+        "짧은 머리",
+        "apron 역할 의상",
+        "single 정적 자세",
+        "straw 머리 장비",
+        "pouch 착용 소품",
+        "rake 손 도구",
+        "rake 역할 소품",
+        "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+      ],
+      "visualSignature": "짧은 머리 · apron 역할 의상 · single 정적 자세 · straw 머리 장비 · pouch 착용 소품 · rake 손 도구 · rake 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+      "refinementRevision": "2026-10-27-anatomy-r2",
+      "frontAxis": "+Z",
+      "nominalBodyHeightGameUnits": 1.73,
+      "roleConfiguration": {
+        "wear": "apron",
+        "headgear": "straw",
+        "primary": "rake",
+        "secondary": "pouch",
+        "pose": "single"
+      }
+    },
+    {
+      "number": 27,
+      "slug": "occupationnpc",
+      "koreanName": "직업 NPC",
+      "variant": 3,
+      "variantName": "정비사",
+      "group": "인물",
+      "folder": "characters",
+      "assetId": "ew3d-characters-occupationnpc-003",
+      "glb": "characters/ew3d-characters-occupationnpc-003-v1.glb",
+      "preview": "characters/ew3d-characters-occupationnpc-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.8398,
+        "depth": 0.3751,
+        "height": 1.7009
+      },
+      "triangles": 2900,
+      "bytes": 376960,
+      "geometrySHA256": "0c077b4f2860d250c551130ad1b0e5732573da863e9f0202d84fff6014db9306",
+      "fileSHA256": "a452912194256d3aae32e89d16703bcbab4b58a90b325d467e987a4302076399",
+      "anchors": {
+        "grip.left": {
+          "position": [
+            -0.3117261245581452,
+            0.9274792882391709,
+            0.031944431130549386
+          ],
+          "kind": "hand-grip-reference"
+        },
+        "grip.right": {
+          "position": [
+            0.2756392220358276,
+            0.9274792882391709,
+            0.08862003474926605
+          ],
+          "kind": "hand-grip-reference"
+        },
+        "eye.left": {
+          "position": [
+            -0.0746778362590618,
+            1.530540283506081,
+            0.09688436822239528
+          ],
+          "kind": "face-reference",
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "eye.right": {
+          "position": [
+            0.007676968126535235,
+            1.530540283506081,
+            0.09688436822239528
+          ],
+          "kind": "face-reference",
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "head": {
+          "position": [
+            -0.03350043406626328,
+            1.5158801270145588,
+            -0.035035827691570307
+          ],
+          "kind": "head-reference"
+        },
+        "feet": {
+          "position": [
+            -0.03350043406626328,
+            0.0,
+            0.0010304655203403003
+          ],
+          "kind": "ground-contact"
+        },
+        "foot.left": {
+          "position": [
+            -0.15200396890539813,
+            0.0,
+            0.0010304655203403003
+          ],
+          "kind": "ground-contact"
+        },
+        "foot.right": {
+          "position": [
+            0.08500310077287157,
+            0.0,
+            0.0010304655203403003
+          ],
+          "kind": "ground-contact"
+        },
+        "interaction": {
+          "position": [
+            -0.03350043406626328,
+            1.0172353483913485,
+            0.5626341741058055
+          ],
+          "kind": "interaction-reference",
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        },
+        "front-direction": {
+          "position": [
+            -0.03350043406626328,
+            0.049600000000000005,
+            0.18754472470193514
+          ],
+          "kind": "orientation-reference",
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+        "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+        "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+        "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+      ],
+      "rule": "높이1.6~1.8. 공통 신체를 재사용하고 직업 도구·모자·가방으로 역할을 표현합니다. 공공 시설의 입구를 가리지 않게 둡니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none",
+      "sidePreview": "characters/ew3d-characters-occupationnpc-003-v1-side.png",
+      "designFeatures": [
+        "짧은 머리",
+        "coverall 역할 의상",
+        "single 정적 자세",
+        "cap 머리 장비",
+        "pouch 착용 소품",
+        "toolcase 역할 소품",
+        "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+      ],
+      "visualSignature": "짧은 머리 · coverall 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · toolcase 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+      "refinementRevision": "2026-10-27-anatomy-r2",
+      "frontAxis": "+Z",
+      "nominalBodyHeightGameUnits": 1.678,
+      "roleConfiguration": {
+        "wear": "coverall",
+        "headgear": "cap",
+        "primary": "toolcase",
+        "secondary": "pouch",
+        "pose": "single"
+      }
+    },
+    {
+      "number": 28,
+      "slug": "mascot",
+      "koreanName": "안내 마스코트",
+      "variant": 1,
+      "variantName": "작은 로봇",
+      "group": "인물",
+      "folder": "characters",
+      "assetId": "ew3d-characters-mascot-001",
+      "glb": "characters/ew3d-characters-mascot-001-v1.glb",
+      "preview": "characters/ew3d-characters-mascot-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.8199,
+        "depth": 0.3767,
+        "height": 1.2321
+      },
+      "triangles": 1334,
+      "bytes": 178196,
+      "geometrySHA256": "f3e8ae354760ad5c2a2816e2522d2737f7ceb865d4c2f1290fc81aa69772121a",
+      "fileSHA256": "f0c356dfca6ea197248a6ab075b23869466743e6a29d072285196ce244e70f6e",
+      "anchors": {
+        "feet": {
+          "position": [
+            -0.020499999999999987,
+            0.0,
+            0.04228125
+          ],
+          "kind": "ground-contact"
+        },
+        "eye.left": {
+          "position": [
+            -0.08712499999999998,
+            0.8766,
+            0.19090624999999994
+          ],
+          "kind": "face-reference",
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "eye.right": {
+          "position": [
+            0.046125000000000006,
+            0.8766,
+            0.19090624999999994
+          ],
+          "kind": "face-reference",
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "grip.left": {
+          "position": [
+            -0.36899999999999994,
+            0.52596,
+            0.057656250000000006
+          ],
+          "kind": "hand-grip-reference"
+        },
+        "grip.right": {
+          "position": [
+            0.36899999999999994,
+            0.5357000000000001,
+            0.04740625
+          ],
+          "kind": "hand-grip-reference"
+        },
+        "interaction": {
+          "position": [
+            -0.020499999999999987,
+            0.66232,
+            0.6009062499999999
+          ],
+          "kind": "interaction-reference",
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        },
+        "front-direction": {
+          "position": [
+            -0.020499999999999987,
+            0.0487,
+            0.18834375
+          ],
+          "kind": "orientation-reference",
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+        "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+        "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+        "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+      ],
+      "rule": "높이0.8~1.3. 학습 안내 역할이 분명한 눈·손·표식 하나를 두고 표지판보다 복잡한 장식은 줄입니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none",
+      "sidePreview": "characters/ew3d-characters-mascot-001-v1-side.png",
+      "designFeatures": [
+        "다리형 로봇",
+        "독자 창작 정적 마스코트",
+        "마스코트 고유 형태 유지·둥근 손발·분절 팔 연결 보강"
+      ],
+      "visualSignature": "다리형 로봇 · 독자 창작 정적 마스코트 · 마스코트 고유 형태 유지·둥근 손발·분절 팔 연결 보강",
+      "refinementRevision": "2026-10-27-anatomy-r2",
+      "frontAxis": "+Z",
+      "nominalBodyHeightGameUnits": null,
+      "roleConfiguration": {
+        "wear": "fictional-mascot",
+        "headgear": "integrated",
+        "primary": "integrated",
+        "secondary": "integrated",
+        "pose": "role-pose"
+      }
+    },
+    {
+      "number": 28,
+      "slug": "mascot",
+      "koreanName": "안내 마스코트",
+      "variant": 2,
+      "variantName": "동물형 안내자",
+      "group": "인물",
+      "folder": "characters",
+      "assetId": "ew3d-characters-mascot-002",
+      "glb": "characters/ew3d-characters-mascot-002-v1.glb",
+      "preview": "characters/ew3d-characters-mascot-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.5022,
+        "depth": 0.5955,
+        "height": 1.2976
+      },
+      "triangles": 1874,
+      "bytes": 246164,
+      "geometrySHA256": "14941d449f4bca80a6615023163a08e51e76d657304cd37d67f8ad78dd12eac3",
+      "fileSHA256": "f8c5275c081a0690c3731dfb3e8c6d58a710c5399e673668a605721a62ef6cf4",
+      "anchors": {
+        "feet": {
+          "position": [
+            0.0,
+            0.0,
+            0.055862499999999995
+          ],
+          "kind": "ground-contact"
+        },
+        "eye.left": {
+          "position": [
+            -0.07482499999999999,
+            0.84538,
+            0.23933749999999995
+          ],
+          "kind": "face-reference",
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "eye.right": {
+          "position": [
+            0.07482499999999999,
+            0.84538,
+            0.23933749999999995
+          ],
+          "kind": "face-reference",
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "grip.left": {
+          "position": [
+            -0.17425,
+            0.5406500000000001,
+            0.24036249999999995
+          ],
+          "kind": "hand-grip-reference"
+        },
+        "grip.right": {
+          "position": [
+            0.17425,
+            0.5406500000000001,
+            0.24036249999999995
+          ],
+          "kind": "hand-grip-reference"
+        },
+        "interaction": {
+          "position": [
+            0.0,
+            0.66844,
+            0.6144874999999999
+          ],
+          "kind": "interaction-reference",
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        },
+        "front-direction": {
+          "position": [
+            0.0,
+            0.04915,
+            0.2977625
+          ],
+          "kind": "orientation-reference",
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+        "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+        "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+        "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+      ],
+      "rule": "높이0.8~1.3. 학습 안내 역할이 분명한 눈·손·표식 하나를 두고 표지판보다 복잡한 장식은 줄입니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none",
+      "sidePreview": "characters/ew3d-characters-mascot-002-v1-side.png",
+      "designFeatures": [
+        "지도를 든 짧아진 귀 안내자",
+        "독자 창작 정적 마스코트",
+        "마스코트 고유 형태 유지·둥근 손발·분절 팔 연결 보강"
+      ],
+      "visualSignature": "지도를 든 짧아진 귀 안내자 · 독자 창작 정적 마스코트 · 마스코트 고유 형태 유지·둥근 손발·분절 팔 연결 보강",
+      "refinementRevision": "2026-10-27-anatomy-r2",
+      "frontAxis": "+Z",
+      "nominalBodyHeightGameUnits": null,
+      "roleConfiguration": {
+        "wear": "fictional-mascot",
+        "headgear": "integrated",
+        "primary": "integrated",
+        "secondary": "integrated",
+        "pose": "role-pose"
+      }
+    },
+    {
+      "number": 28,
+      "slug": "mascot",
+      "koreanName": "안내 마스코트",
+      "variant": 3,
+      "variantName": "탐험 도우미",
+      "group": "인물",
+      "folder": "characters",
+      "assetId": "ew3d-characters-mascot-003",
+      "glb": "characters/ew3d-characters-mascot-003-v1.glb",
+      "preview": "characters/ew3d-characters-mascot-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.8301,
+        "depth": 0.6457,
+        "height": 1.1606
+      },
+      "triangles": 1646,
+      "bytes": 217472,
+      "geometrySHA256": "0db416f74c102f0930bf0ad1af70cd6fd0d87296ccfe04623f022e95917d70f6",
+      "fileSHA256": "632b7c7c700d914f79e139d870c8f95132b1191bca8f6da638c05fc5d6af4cd3",
+      "anchors": {
+        "feet": {
+          "position": [
+            -0.015375000000000012,
+            0.0,
+            0.05124999999999999
+          ],
+          "kind": "ground-contact"
+        },
+        "eye.left": {
+          "position": [
+            -0.09635,
+            0.86304,
+            0.269575
+          ],
+          "kind": "face-reference",
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "eye.right": {
+          "position": [
+            0.06559999999999998,
+            0.86304,
+            0.269575
+          ],
+          "kind": "face-reference",
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "grip.left": {
+          "position": [
+            -0.374125,
+            0.5654399999999999,
+            0.10762499999999998
+          ],
+          "kind": "hand-grip-reference"
+        },
+        "grip.right": {
+          "position": [
+            0.374125,
+            0.55552,
+            0.10762499999999998
+          ],
+          "kind": "hand-grip-reference"
+        },
+        "interaction": {
+          "position": [
+            -0.015375000000000012,
+            0.67456,
+            0.609875
+          ],
+          "kind": "interaction-reference",
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        },
+        "front-direction": {
+          "position": [
+            -0.015375000000000012,
+            0.049600000000000005,
+            0.32287499999999997
+          ],
+          "kind": "orientation-reference",
+          "forward": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+        "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+        "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+        "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+      ],
+      "rule": "높이0.8~1.3. 학습 안내 역할이 분명한 눈·손·표식 하나를 두고 표지판보다 복잡한 장식은 줄입니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none",
+      "sidePreview": "characters/ew3d-characters-mascot-003-v1-side.png",
+      "designFeatures": [
+        "배낭·별 표식 도우미",
+        "독자 창작 정적 마스코트",
+        "마스코트 고유 형태 유지·둥근 손발·분절 팔 연결 보강"
+      ],
+      "visualSignature": "배낭·별 표식 도우미 · 독자 창작 정적 마스코트 · 마스코트 고유 형태 유지·둥근 손발·분절 팔 연결 보강",
+      "refinementRevision": "2026-10-27-anatomy-r2",
+      "frontAxis": "+Z",
+      "nominalBodyHeightGameUnits": null,
+      "roleConfiguration": {
+        "wear": "fictional-mascot",
+        "headgear": "integrated",
+        "primary": "integrated",
+        "secondary": "integrated",
+        "pose": "role-pose"
+      }
+    }
+  ],
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "totalTriangles": 31842,
+  "totalGLBBytes": 4143228
+}

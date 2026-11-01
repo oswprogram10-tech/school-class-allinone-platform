@@ -262,7 +262,7 @@ class GameRuntime:
         return proxy_ticket(self.secret, key, state["instance"], state["scope"], role, method, path)
 
     def upstream_protocol(self, key):
-        return 'http' if key == 'edu-runner-3d' else self.protocol()
+        return 'http' if key in {'edu-runner-3d', 'eduworld-3d'} else self.protocol()
 
     def health(self, key):
         self._ensure_game(key)

@@ -1,0 +1,169 @@
+{
+  "number": 98,
+  "groupNumber": 17,
+  "group": "음악·공연",
+  "name": "플루트 연주자",
+  "slug": "flute-player",
+  "kind": "character",
+  "identifyingFeatures": "플루트·악보 소품·연주 손 위치",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "플루트 연주자",
+  "scientificName": "flute player",
+  "form": "flute-player",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-flute-player-001-v1",
+  "glb": "098-flute-player/ew3d-c132-flute-player-001-v1.glb",
+  "preview": "098-flute-player/ew3d-c132-flute-player-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8146,
+    "depth": 0.5008,
+    "height": 1.732
+  },
+  "nominalBodyHeightGameUnits": 1.732,
+  "triangles": 3040,
+  "bytes": 394200,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2672142591815948,
+        1.058438679527889,
+        0.21409574626654665
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.1686134323887125,
+        1.058438679527889,
+        0.21409574626654665
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.13227370439158825,
+        1.5925351386975013,
+        0.025257833619012057
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        -0.04934192079563833,
+        1.5925351386975013,
+        0.025257833619012057
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.09080781259361329,
+        1.5772811694925406,
+        -0.10758659751153733
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.09080781259361329,
+        0.0,
+        -0.07126762321401173
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.21014158528548316,
+        0.0,
+        -0.07126762321401173
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.028525960098256573,
+        0.0,
+        -0.07126762321401173
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.09080781259361329,
+        1.058438679527889,
+        0.49427069084745845
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.09080781259361329,
+        0.05,
+        0.2504135581490066
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "suit 역할 의상",
+    "flute 정적 자세",
+    "bowtie 착용 소품",
+    "flute 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "suit",
+    "headgear": "none",
+    "primary": "flute",
+    "secondary": "bowtie",
+    "pose": "flute"
+  },
+  "visualSignature": "턱선 길이 머리 · suit 역할 의상 · flute 정적 자세 · bowtie 착용 소품 · flute 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "3da9f5e2ce411e977549f20df4b9aa92b26113fc2d1d141310261183b20c2377",
+  "fileSHA256": "5594ce339b25828ca706932d84311482c8346e024fee6a7e7881425a682c4e15",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "098-flute-player/ew3d-c132-flute-player-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

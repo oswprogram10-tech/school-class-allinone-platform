@@ -1,0 +1,173 @@
+{
+  "number": 119,
+  "localIndex": 8,
+  "groupNumber": 12,
+  "group": "사무·공공시설 가구",
+  "koreanName": "도면 보관함",
+  "scientificName": "drawing cabinet",
+  "slug": "drawing-cabinet",
+  "form": "drawing-cabinet",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "1열·6단 수납 · 보강·분할형",
+  "designFeatures": [
+    "1열·6단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-drawing-cabinet-002-v1",
+  "glb": "119-drawing-cabinet/ew3d-interior-200-drawing-cabinet-002-v1.glb",
+  "preview": "119-drawing-cabinet/ew3d-interior-200-drawing-cabinet-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.392,
+    "depth": 0.9639,
+    "height": 0.95
+  },
+  "triangles": 736,
+  "bytes": 103096,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.049,
+        -0.03570000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.19983333333333334,
+        -0.03570000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        0.35066666666666674,
+        -0.03570000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.0,
+        0.5015000000000001,
+        -0.03570000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.0,
+        0.6523333333333333,
+        -0.03570000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        0.0,
+        0.8031666666666667,
+        -0.03570000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-06": {
+      "position": [
+        -0.6839999999999999,
+        0.07916666666666666,
+        0.42315
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-07": {
+      "position": [
+        -0.6839999999999999,
+        0.23749999999999996,
+        0.42315
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-08": {
+      "position": [
+        -0.6839999999999999,
+        0.3958333333333333,
+        0.42315
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-09": {
+      "position": [
+        -0.6839999999999999,
+        0.5541666666666666,
+        0.42315
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-10": {
+      "position": [
+        -0.6839999999999999,
+        0.7124999999999999,
+        0.42315
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-11": {
+      "position": [
+        -0.6839999999999999,
+        0.8708333333333332,
+        0.42315
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "11cc4b07c88f9c5e2c7e32a8c9e593b45e3c6e593a382f437210955b026e0f8c",
+  "fileSHA256": "7b5e80228284480ef868fbbcce5e54493849a9071e41a920b37fc38d1e000a4b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

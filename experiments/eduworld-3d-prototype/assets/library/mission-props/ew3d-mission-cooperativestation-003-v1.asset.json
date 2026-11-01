@@ -1,0 +1,64 @@
+{
+  "number": 47,
+  "slug": "cooperativestation",
+  "koreanName": "협동 작업 장치",
+  "variant": 3,
+  "variantName": "2인 운반틀",
+  "group": "미션 소품",
+  "folder": "mission-props",
+  "assetId": "ew3d-mission-cooperativestation-003",
+  "glb": "mission-props/ew3d-mission-cooperativestation-003-v1.glb",
+  "preview": "mission-props/ew3d-mission-cooperativestation-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4087,
+    "depth": 0.49,
+    "height": 0.4235
+  },
+  "triangles": 196,
+  "bytes": 31044,
+  "geometrySHA256": "48819c34052f46345cdb1055eff0909695b19c096e81539fb68651f30dfdee42",
+  "fileSHA256": "2b88631d564caf0440fb14eca59f63821a74f593dc379506c7f1310f78ec42d2",
+  "anchors": {
+    "grip.-0.68": {
+      "position": [
+        -0.68,
+        0.4,
+        0.0
+      ]
+    },
+    "stand.-0.68": {
+      "position": [
+        -1.1560000000000001,
+        0.0,
+        0.0
+      ]
+    },
+    "grip.0.68": {
+      "position": [
+        0.68,
+        0.4,
+        0.0
+      ]
+    },
+    "stand.0.68": {
+      "position": [
+        1.1560000000000001,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Two-player work locations are metadata; coordination and task completion need game logic."
+  ],
+  "rule": "폭1~2. 두 학생의 서는 자리와 조작 위치가 겹치지 않게 하고 각 접속점 ID를 구별합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

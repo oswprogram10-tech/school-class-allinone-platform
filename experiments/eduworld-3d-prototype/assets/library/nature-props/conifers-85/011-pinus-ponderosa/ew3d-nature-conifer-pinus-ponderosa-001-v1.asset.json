@@ -1,0 +1,77 @@
+{
+  "number": 11,
+  "koreanName": "폰데로사소나무",
+  "scientificName": "Pinus ponderosa",
+  "slug": "pinus-ponderosa",
+  "groupNumber": 3,
+  "group": "북미 소나무류",
+  "architecture": "longpine",
+  "signature": "긴 2~3엽 다발·큰 수피 조각",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-pinus-ponderosa-001-v1",
+  "glb": "011-pinus-ponderosa/ew3d-nature-conifer-pinus-ponderosa-001-v1.glb",
+  "preview": "011-pinus-ponderosa/ew3d-nature-conifer-pinus-ponderosa-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.379,
+    "depth": 5.138,
+    "height": 7.899
+  },
+  "triangles": 6962,
+  "bytes": 884736,
+  "geometrySHA256": "c02b85685610e6eec1309aef253bc6d36ab6fa39ae8b3127a2bf959e70d9c4b3",
+  "fileSHA256": "b92f85a05e6960d83ca1cab8d4a21c64c74e778ea179387e539eacb7d4de3e75",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.013311164600166236,
+        0.00810928334229306,
+        0.056598430723872495
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.0300668907634073,
+        3.061109283342293,
+        0.09643022352998629
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.17814522707789546,
+        7.072609283342293,
+        -0.03515813162961404
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.31914499999999996,
+      "height": 3.053,
+      "center": [
+        -0.013311164600166236,
+        1.534609283342293,
+        0.056598430723872495
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

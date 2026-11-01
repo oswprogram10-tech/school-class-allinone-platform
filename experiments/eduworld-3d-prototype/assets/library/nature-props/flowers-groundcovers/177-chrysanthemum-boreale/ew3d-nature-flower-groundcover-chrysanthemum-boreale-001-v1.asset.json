@@ -1,0 +1,62 @@
+{
+  "number": 177,
+  "koreanName": "산국",
+  "scientificName": "Chrysanthemum boreale",
+  "modeledTaxon": "Chrysanthemum boreale",
+  "slug": "chrysanthemum-boreale",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "산국"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-chrysanthemum-boreale-001-v1",
+  "glb": "177-chrysanthemum-boreale/ew3d-nature-flower-groundcover-chrysanthemum-boreale-001-v1.glb",
+  "preview": "177-chrysanthemum-boreale/ew3d-nature-flower-groundcover-chrysanthemum-boreale-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2861,
+    "depth": 0.3327,
+    "height": 0.3949
+  },
+  "triangles": 3260,
+  "bytes": 417460,
+  "habit": "clump",
+  "floralArchitecture": "double",
+  "leafType": "lobed",
+  "signature": "clump / double / lobed 잎 / 12갈래 기본 화피",
+  "petalColor": "E7D39A",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.010695311374529712,
+        0.0010839372869348904,
+        0.011431170839100072
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.010695311374529712,
+        0.0010839372869348904,
+        0.011431170839100072
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "f73b1d668241dca9f0c40bcbd75c67a78c806d72ee7ea49d591d1f3008b3c009",
+  "fileSHA256": "7d7c808ac8a31d5c7c6968b2e20d4244409b530b41c45b8b4ee7828b1f01eacc",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

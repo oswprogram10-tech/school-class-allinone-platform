@@ -120,9 +120,10 @@ def student_problem(problem, student_id="", assignment_id="", matching_id_secret
 class AssessmentDataService:
     """Persist authored problems, assignments, answers, grading, and publication."""
 
-    def __init__(self, identity_service):
+    def __init__(self, identity_service, notification_provider=None):
         self.identity = identity_service
         self.db = identity_service.db
+        self._notification_provider = notification_provider
         self._matching_id_secret = None
 
     def matching_id_secret(self):
@@ -176,6 +177,8 @@ class AssessmentDataService:
             r_data = r_snap.to_dict() if r_snap.exists else None
             if not r_data or r_data.get("owner_id") != teacher_id or r_data.get("archived") is True:
                 raise IdentityError("보관된 교육과정 자료가 연결되어 있습니다. 문제의 기준을 다시 확인해 주세요.", 409, "CURRICULUM_RELEASE_ARCHIVED")
+            if (r_data.get("document") or {}).get("review_status") == "unverified":
+                raise IdentityError("검수 상태가 확인되지 않은 교육과정 자료가 연결되어 있습니다. 문제의 기준을 다시 확인해 주세요.", 409, "CURRICULUM_RELEASE_UNVERIFIED")
 
     def _authorize_teacher_assignment(self, actor, assignment_id, action="read", tx=None):
         uid = self._teacher_uid(actor)
@@ -199,6 +202,11 @@ class AssessmentDataService:
         assignment = snap.to_dict() if snap.exists else None
         if not assignment or assignment.get("status") == "draft":
             raise IdentityError("배정된 과제만 열람할 수 있습니다.", 403, "CLASS_ACCESS_DENIED")
+        if assignment.get("migration_job_id"):
+            from .direct_migration import row
+            job = row(self.db.collection("migrationV3Jobs").document(assignment["migration_job_id"]))
+            if not assignment.get("migration_reviewed") or not job or job.get("status") != "completed":
+                raise IdentityError("선생님의 이관 자료 확인이 필요합니다.", 403, "MIGRATION_REVIEW_REQUIRED")
         if assignment.get("student_id") and assignment["student_id"] != student_id:
             raise IdentityError("배정된 과제만 열람할 수 있습니다.", 403, "CLASS_ACCESS_DENIED")
         self.identity.authorize_student_class(student_id, assignment["class_id"])
@@ -223,7 +231,7 @@ class AssessmentDataService:
         rows.sort(key=lambda item: (item.get("updated_at") or "", item["id"]), reverse=True)
         return rows
 
-    def save_problem(self, actor, payload):
+    def save_problem(self, actor, payload, *, validate_only=False):
         teacher_id = self._teacher(actor)
         profile = self.db.collection("teachers").document(teacher_id).get()
         if not profile.exists or (profile.to_dict() or {}).get("active") is not True:
@@ -365,7 +373,7 @@ class AssessmentDataService:
                     "student_description": "문항 배점",
                 }]
 
-        new_id = uuid.uuid4().hex
+        new_id = migration_key[:32] if migration_key else uuid.uuid4().hex
         new_ref = self.db.collection("problems").document(new_id)
         audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
         now = datetime.now(timezone.utc)
@@ -380,6 +388,10 @@ class AssessmentDataService:
         }
         if migration_key is not None:
             document["_migration_key"] = migration_key
+        if validate_only:
+            if previous_id or spec is not None:
+                raise IdentityError("검사 전용 경로에서는 새 이관 문항만 확인할 수 있습니다.", 400, "INVALID_REQUEST")
+            return {**document, "id": new_id}
         transaction = self.db.transaction()
 
         @self.identity._transactional
@@ -408,6 +420,8 @@ class AssessmentDataService:
                     r_data = r_snap.to_dict() if r_snap.exists else None
                     if not r_data or r_data.get("owner_id") != teacher_id or r_data.get("archived") is True:
                         raise IdentityError("본인이 검수한 교육과정 기준을 선택해 주세요.", 403, "CURRICULUM_ACCESS_DENIED")
+                    if (r_data.get("document") or {}).get("review_status") == "unverified":
+                        raise IdentityError("검수 상태가 확인되지 않은 교육과정 기준은 문제와 성취기준 분석에 연결할 수 없습니다. 원문과 검수 기록을 먼저 확인해 주세요.", 409, "CURRICULUM_STANDARD_UNVERIFIED")
                     standards_list.append({
                         "id": sid,
                         "release_id": s_data["release_id"],
@@ -532,6 +546,14 @@ class AssessmentDataService:
             })
 
         persist(transaction)
+        if status == "published" and self._notification_provider:
+            try:
+                self._notification_provider().notify_class_event(
+                    "assignment", class_id, assignment_id,
+                    student_ids=[student_id] if student_id else None,
+                    due_at=due_at, entity_type="assignment", entity_id=assignment_id)
+            except Exception:
+                pass
         return {
             "id": assignment_id,
             "problem_id": problem_id,
@@ -581,6 +603,31 @@ class AssessmentDataService:
                 self._require_learning_review(p, teacher_id)
             problems.append((pid, p))
 
+        # A16: a marketplace copy stores its progress after the bundle is
+        # created. If the process dies in that window a retry would otherwise
+        # create a second bundle, so the bundle accepts the same deterministic
+        # idempotency key as a single assignment.
+        migration_key = payload.get("_migration_key")
+        if migration_key is not None:
+            if not isinstance(migration_key, str) or not re.fullmatch(r"[0-9a-f]{64}", migration_key):
+                raise IdentityError("이관 중복 방지 키를 확인해 주세요.", 400, "INVALID_REQUEST")
+            existing = self.db.collection("assignmentBundles").where(
+                "_migration_key", "==", migration_key).limit(1).stream()
+            for snapshot in existing:
+                document = snapshot.to_dict() or {}
+                if (document.get("author_id") != teacher_id
+                        or document.get("class_id") != class_id
+                        or document.get("student_id") != student_id
+                        or sorted(document.get("problem_ids") or []) != sorted(problem_ids)
+                        or document.get("allow_late") is not (payload.get("allow_late") is True)):
+                    raise IdentityError("기존 이관 묶음과 현재 요청이 달라졌습니다.", 409,
+                                        "MIGRATION_CONFLICT")
+                return {"id": snapshot.id,
+                        "assignment_ids": list(document.get("assignment_ids") or []),
+                        "class_id": class_id, "student_id": student_id,
+                        "starts_at": document.get("starts_at"), "due_at": document.get("due_at"),
+                        "status": document.get("status", "draft")}
+
         bundle_id = uuid.uuid4().hex
         now = datetime.now(timezone.utc)
         status = "draft" if is_draft else "published"
@@ -591,6 +638,7 @@ class AssessmentDataService:
             "class_id": class_id,
             "author_id": teacher_id,
             "student_id": student_id,
+            "problem_ids": list(problem_ids),
             "starts_at": starts_at,
             "due_at": due_at,
             "allow_late": bool(payload.get("allow_late", False)),
@@ -598,6 +646,8 @@ class AssessmentDataService:
             "created_at": now,
             "updated_at": now,
         }
+        if migration_key is not None:
+            bundle_doc["_migration_key"] = migration_key
 
         assignment_docs = []
         assignment_ids = []
@@ -625,6 +675,9 @@ class AssessmentDataService:
                 "updated_at": now,
             })
 
+        # Stored on the bundle so an idempotent retry can return the same ids.
+        bundle_doc["assignment_ids"] = list(assignment_ids)
+
         tx = self.db.transaction()
         @self.identity._transactional
         def persist(t):
@@ -642,6 +695,15 @@ class AssessmentDataService:
             })
 
         persist(tx)
+        if status == "published" and self._notification_provider:
+            try:
+                self._notification_provider().notify_class_event(
+                    "assignment", class_id, bundle_id,
+                    student_ids=[student_id] if student_id else None,
+                    due_at=due_at, entity_type="assignment",
+                    entity_id=assignment_ids[0] if assignment_ids else None)
+            except Exception:
+                pass
         return {"id": bundle_id, "assignment_ids": assignment_ids}
 
     def list_assignments(self, actor):
@@ -715,10 +777,15 @@ class AssessmentDataService:
             for cid, c_data in class_map.items():
                 for a_snap in self.db.collection("assignments").where("class_id", "==", cid).stream():
                     a = a_snap.to_dict() or {}
+                    if a.get("migration_job_id") and not a.get("migration_reviewed"):
+                        continue
                     if a.get("status") in {"draft", "archived"}:
                         continue
                     if a.get("student_id") and a["student_id"] != student_id:
                         continue
+                    ans_snap = self.db.collection("answers").document(
+                        f"{a_snap.id}__{student_id}").get()
+                    answer = ans_snap.to_dict() if ans_snap.exists else None
                     item = {
                         "id": a_snap.id,
                         "problem_id": a.get("problem_id", ""),
@@ -729,6 +796,8 @@ class AssessmentDataService:
                         "allow_late": a.get("allow_late", False),
                         "status": a.get("status", "published"),
                         "state": _compute_state(a, now),
+                        "submission_status": (answer or {}).get("submission_status"),
+                        "grading_status": (answer or {}).get("grading_status"),
                         "problem_title": a.get("snapshot", {}).get("title", ""),
                         "class_name": c_data.get("name", ""),
                         "grade": c_data.get("grade", ""),
@@ -765,7 +834,7 @@ class AssessmentDataService:
                 g_list = [g.to_dict() for g in self.db.collection("gradingResults")
                           .where("answer_version_id", "==", version["id"]).stream()]
                 if g_list:
-                    g_list.sort(key=lambda x: str(x.get("created_at") or ""), reverse=True)
+                    g_list.sort(key=lambda x: (str(x.get("created_at") or ""), x.get("migration_order", 0)), reverse=True)
                     latest_g = g_list[0]
                     if latest_g.get("confirmed") is True and latest_g.get("public") is True:
                         result = {
@@ -780,6 +849,8 @@ class AssessmentDataService:
         a_clean = {
             "id": assignment["id"],
             "problem_id": assignment.get("problem_id", ""),
+            "migration_origin": assignment.get("migration_origin"),
+            "migration_imported_at": assignment.get("migration_imported_at"),
             "class_id": assignment.get("class_id", ""),
             "student_id": assignment.get("student_id"),
             "starts_at": assignment.get("starts_at"),
@@ -885,7 +956,7 @@ class AssessmentDataService:
                     g_list = [g.to_dict() for g in self.db.collection("gradingResults")
                               .where("answer_version_id", "==", ver["id"]).stream()]
                     if g_list:
-                        g_list.sort(key=lambda x: str(x.get("created_at") or ""), reverse=True)
+                        g_list.sort(key=lambda x: (str(x.get("created_at") or ""), x.get("migration_order", 0)), reverse=True)
                         g = g_list[0]
                         item["grade"] = {
                             "id": g["id"],
@@ -907,6 +978,8 @@ class AssessmentDataService:
         a_clean = {
             "id": assignment["id"],
             "problem_id": assignment.get("problem_id", ""),
+            "migration_origin": assignment.get("migration_origin"),
+            "migration_imported_at": assignment.get("migration_imported_at"),
             "class_id": assignment.get("class_id", ""),
             "student_id": assignment.get("student_id"),
             "starts_at": assignment.get("starts_at"),
@@ -926,6 +999,9 @@ class AssessmentDataService:
         student_id = self._student(actor)
         assignment_id = _text(payload.get("assignment_id"), "과제 ID", 128)
         assignment, problem = self._authorize_student_assignment(actor, assignment_id)
+
+        if assignment.get("migration_job_id"):
+            raise IdentityError("과거 이관 기록은 읽기 전용입니다. 새 과제로 재배정해 주세요.", 409, "MIGRATION_HISTORY_READ_ONLY")
 
         body = _text(payload.get("body", ""), "답안", 50000, required=False)
         structured_answer = payload.get("structured_answer")
@@ -1309,6 +1385,11 @@ class AssessmentDataService:
             raise IdentityError("답안을 찾을 수 없습니다.", 404, "NOT_FOUND")
 
         self._authorize_teacher_assignment(actor, answer["assignment_id"], action="publish")
+        if grading.get("migration_job_id"):
+            assignment, _ = self._authorize_teacher_assignment(actor, answer["assignment_id"], action="publish")
+            if not assignment.get("migration_reviewed"):
+                raise IdentityError("먼저 이관 자료를 검토해 주세요.", 409, "MIGRATION_REVIEW_REQUIRED")
+
 
         now = datetime.now(timezone.utc)
         transaction = self.db.transaction()
@@ -1450,6 +1531,16 @@ class AssessmentDataService:
             })
 
         persist(tx)
+        if (state in {"published", "active"} and assignment.get("status") not in {"published", "active"}
+                and self._notification_provider):
+            try:
+                self._notification_provider().notify_class_event(
+                    "assignment", assignment.get("class_id"),
+                    f"assignment:{assignment_id}:published:{now.isoformat()}",
+                    student_ids=[assignment.get("student_id")] if assignment.get("student_id") else None,
+                    due_at=assignment.get("due_at"), entity_type="assignment", entity_id=assignment_id)
+            except Exception:
+                pass
         return {"status": state}
 
     def exception(self, actor, payload):

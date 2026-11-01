@@ -1,0 +1,52 @@
+{
+  "number": 181,
+  "assetId": "ew3d-bld-cct-c08-07-a-v1",
+  "candidateId": "C08-07",
+  "groupId": "C08",
+  "domain": "상업·생활",
+  "family": "미용·개인 서비스",
+  "name": "체형관리실",
+  "koreanName": "체형관리실",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "shop",
+  "interiorType": "shop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "예약 입구·반투명 창·작업 좌석",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C08/ew3d-bld-cct-c08-07-a-v1.glb",
+  "preview": "C08/ew3d-bld-cct-c08-07-a-v1-preview.png",
+  "rearPreview": "C08/ew3d-bld-cct-c08-07-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.2,
+    "depth": 4.33,
+    "height": 3.33
+  },
+  "dimensions": {
+    "width": 5.2,
+    "depth": 4.33,
+    "height": 3.33
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.935,
+    "side": "+Z"
+  },
+  "triangles": 958,
+  "bytes": 126928,
+  "geometrySHA256": "68afc01653238af126aecd8dc7518d4ac81919ebc6dd87fbe2f4918203a54769",
+  "fileSHA256": "019f9c587f6e7060481a7474712667d86b0957bfd5a07919633d3aeaeeee3490",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

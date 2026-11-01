@@ -1,0 +1,81 @@
+{
+  "number": 87,
+  "koreanName": "캐나다야생호밀",
+  "scientificName": "Elymus canadensis",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "awned",
+  "height": 0.75,
+  "seed": 2781766415,
+  "variantCount": 2,
+  "slug": "elymus-canadensis",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "길게 뻗은 까끄라기",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-elymus-canadensis-002-v1",
+  "glb": "087-elymus-canadensis/ew3d-nature-landscape-plus-elymus-canadensis-002-v1.glb",
+  "preview": "087-elymus-canadensis/ew3d-nature-landscape-plus-elymus-canadensis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9976,
+    "depth": 0.9807,
+    "height": 0.9463
+  },
+  "triangles": 7056,
+  "bytes": 896508,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.17381498315323296,
+        0.0007448659837966465,
+        0.031623216456339476
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.20114349726901976,
+        0.0007448659837966465,
+        0.17740804573873192
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.023138185680946544,
+        0.0007448659837966465,
+        -0.18337053945708337
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.04200501684676708,
+        0.0007448659837966465,
+        0.031623216456339476
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "677218c52366fc40153a7b42bf53ed04afbed7b612015b5576c1138341676f3b",
+  "fileSHA256": "530e7757572600a389ab0e7eaaa4cd868b9c67ad67d9b771742993fce0615a61",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

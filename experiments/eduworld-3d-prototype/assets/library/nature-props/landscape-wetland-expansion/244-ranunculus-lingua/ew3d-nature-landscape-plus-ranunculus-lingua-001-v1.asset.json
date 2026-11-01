@@ -1,0 +1,57 @@
+{
+  "number": 244,
+  "koreanName": "대형노랑미나리아재비",
+  "scientificName": "Ranunculus lingua",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "yellow-cup",
+  "height": 0.7,
+  "seed": 3746023402,
+  "variantCount": 2,
+  "slug": "ranunculus-lingua",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "노란 잔 모양 꽃",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-ranunculus-lingua-001-v1",
+  "glb": "244-ranunculus-lingua/ew3d-nature-landscape-plus-ranunculus-lingua-001-v1.glb",
+  "preview": "244-ranunculus-lingua/ew3d-nature-landscape-plus-ranunculus-lingua-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7147,
+    "depth": 0.6998,
+    "height": 0.6343
+  },
+  "triangles": 1266,
+  "bytes": 165880,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.054016131756157604,
+        0.0007784730127950722,
+        0.05987706599602832
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "fe3e76f09451092703105acbb3018887ee1caf631e71ccfc980c3e2bd5f28ee0",
+  "fileSHA256": "461a33f5e8060468c207baa6e1d0f21ffe539cf0b1e0e30eb645d0215899772b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,318 @@
+{
+  "number": 47,
+  "groupNumber": 6,
+  "group": "초원·사막·고산의 대형 포유동물",
+  "koreanName": "쌍봉낙타",
+  "slug": "bactrian-camel",
+  "silhouetteCue": "등의 혹 두 개·두꺼운 목 털",
+  "habitat": "초원·사막·고산",
+  "placement": "ground",
+  "scaleClass": "대형–초대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/047-bactrian-camel/ew3d-a160-bactrian-camel-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "bactrian camel",
+  "form": "bactrian-camel",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-bactrian-camel-001-v1",
+  "glb": "047-bactrian-camel/ew3d-a160-bactrian-camel-001-v1.glb",
+  "preview": "047-bactrian-camel/ew3d-a160-bactrian-camel-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8666,
+    "depth": 2.9382,
+    "height": 2.9452
+  },
+  "triangles": 3728,
+  "bytes": 486912,
+  "frontAxis": "+Z",
+  "anchors": {
+    "hind.left.knee": {
+      "position": [
+        -0.245344,
+        0.8393472,
+        -0.5575438025456771
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.left.hock": {
+      "position": [
+        -0.274912,
+        0.34858559999999994,
+        -0.6142438025456771
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
+    "hind.left.root": {
+      "position": [
+        -0.22,
+        1.26,
+        -0.5890438025456771
+      ],
+      "kind": "limb-root"
+    },
+    "hind.left.tip": {
+      "position": [
+        -0.2904,
+        0.09152,
+        -0.5890438025456771
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.left.contact": {
+      "position": [
+        -0.2904,
+        0.0,
+        -0.5890438025456771
+      ],
+      "kind": "ground-contact"
+    },
+    "front.left.knee": {
+      "position": [
+        -0.245344,
+        0.8393472,
+        0.44782619745432284
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.left.hock": {
+      "position": [
+        -0.274912,
+        0.34858559999999994,
+        0.45223619745432275
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
+    "front.left.root": {
+      "position": [
+        -0.22,
+        1.26,
+        0.4572761974543228
+      ],
+      "kind": "limb-root"
+    },
+    "front.left.tip": {
+      "position": [
+        -0.2904,
+        0.09152,
+        0.4572761974543228
+      ],
+      "kind": "limb-tip"
+    },
+    "front.left.contact": {
+      "position": [
+        -0.2904,
+        0.0,
+        0.4572761974543228
+      ],
+      "kind": "ground-contact"
+    },
+    "hind.right.knee": {
+      "position": [
+        0.245344,
+        0.8393472,
+        -0.5575438025456771
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.right.hock": {
+      "position": [
+        0.274912,
+        0.34858559999999994,
+        -0.6142438025456771
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
+    "hind.right.root": {
+      "position": [
+        0.22,
+        1.26,
+        -0.5890438025456771
+      ],
+      "kind": "limb-root"
+    },
+    "hind.right.tip": {
+      "position": [
+        0.2904,
+        0.09152,
+        -0.5890438025456771
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.right.contact": {
+      "position": [
+        0.2904,
+        0.0,
+        -0.5890438025456771
+      ],
+      "kind": "ground-contact"
+    },
+    "front.right.knee": {
+      "position": [
+        0.245344,
+        0.8393472,
+        0.44782619745432284
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.right.hock": {
+      "position": [
+        0.274912,
+        0.34858559999999994,
+        0.45223619745432275
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
+    "front.right.root": {
+      "position": [
+        0.22,
+        1.26,
+        0.4572761974543228
+      ],
+      "kind": "limb-root"
+    },
+    "front.right.tip": {
+      "position": [
+        0.2904,
+        0.09152,
+        0.4572761974543228
+      ],
+      "kind": "limb-tip"
+    },
+    "front.right.contact": {
+      "position": [
+        0.2904,
+        0.0,
+        0.4572761974543228
+      ],
+      "kind": "ground-contact"
+    },
+    "eye.left": {
+      "position": [
+        -0.2329492823815589,
+        2.608069241221346,
+        1.2234237994648969
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.22295145454155893,
+        2.608069241221346,
+        1.236754236584897
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        1.2264,
+        -0.06588380254567716
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        2.5536,
+        1.006836197454323
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        1.472604,
+        1.469104278659769
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "분리된 두 등혹",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+    "발굽동물의 곧은 서 있는 지지축"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 47,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "legPosture": "ungulate-standing",
+    "legPostureRevision": "2026-10-27-species-stance-r3",
+    "legCount": 4,
+    "bodyPlan": "quadruped",
+    "tailStyle": "tuft",
+    "humpCount": 2,
+    "faceEyeScaleFactor": 1.19,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "bcf92af29e4e7764e77c8a6de40cdaa9243b811cf133c550716dde9cf3063977",
+  "fileSHA256": "0bfd60a400d7977e0fb2b3a26548aa7437449ad2a856cb57229ec619684755da",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "047-bactrian-camel/ew3d-a160-bactrian-camel-001-v1-side.png",
+  "visualSignature": "분리된 두 등혹 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴 · 발굽동물의 곧은 서 있는 지지축",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 47,
+    "face": "옆눈을 밝은 눈가와 분리하고 털 경계를 정리",
+    "identity": "긴 얼굴과 두 혹을 유지",
+    "caution": "단봉낙타와 같은 혹 형태로 바꾸지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

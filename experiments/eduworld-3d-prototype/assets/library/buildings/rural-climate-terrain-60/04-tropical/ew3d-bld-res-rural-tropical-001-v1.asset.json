@@ -1,0 +1,79 @@
+{
+  "number": 31,
+  "family": "tropical",
+  "group": "열대·다우",
+  "name": "바람길 연결 주택",
+  "slug": "breezeway",
+  "features": "두 연결 거주동·가운데 덮인 통풍 통로",
+  "assetId": "ew3d-bld-res-rural-tropical-001-v1",
+  "glb": "04-tropical/ew3d-bld-res-rural-tropical-001-v1.glb",
+  "dimensions": {
+    "width": 5.5,
+    "depth": 3.885,
+    "height": 3.1983
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 1.6225,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 1388,
+  "bytes": 181084,
+  "geometrySHA256": "a36f351769ff05181bc35b459aa9750568a58cd191df93dc3ad9d530f843c1d2",
+  "fileSHA256": "949a8860f815db476ff8e301e1a8edb5eb715d843dafcab2274bf43173bce601",
+  "preview": "04-tropical/ew3d-bld-res-rural-tropical-001-v1-preview.png",
+  "rearPreview": "04-tropical/ew3d-bld-res-rural-tropical-001-v1-rear.png",
+  "koreanName": "바람길 연결 주택",
+  "englishName": "rural tropical breezeway",
+  "dimensionsGameUnits": {
+    "width": 5.5,
+    "depth": 3.885,
+    "height": 3.1983
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        -1.45,
+        1.155,
+        -0.0975
+      ],
+      "size": [
+        2.2,
+        1.95,
+        3.2
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        1.45,
+        1.155,
+        -0.0975
+      ],
+      "size": [
+        2.2,
+        1.95,
+        3.2
+      ],
+      "rotation": 0
+    }
+  ]
+}

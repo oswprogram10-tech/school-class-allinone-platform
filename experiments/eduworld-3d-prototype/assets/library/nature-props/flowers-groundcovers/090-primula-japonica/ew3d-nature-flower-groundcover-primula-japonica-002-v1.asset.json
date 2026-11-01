@@ -1,0 +1,64 @@
+{
+  "number": 90,
+  "koreanName": "일본앵초",
+  "scientificName": "Primula japonica",
+  "modeledTaxon": "Primula japonica",
+  "slug": "primula-japonica",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화",
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "일본앵초",
+    "큰앵초"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-primula-japonica-002-v1",
+  "glb": "090-primula-japonica/ew3d-nature-flower-groundcover-primula-japonica-002-v1.glb",
+  "preview": "090-primula-japonica/ew3d-nature-flower-groundcover-primula-japonica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3465,
+    "depth": 0.3734,
+    "height": 0.5456
+  },
+  "triangles": 10410,
+  "bytes": 1318492,
+  "habit": "clump",
+  "floralArchitecture": "tier-umbel",
+  "leafType": "oval",
+  "signature": "clump / tier-umbel / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "E3B4C8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.012972567337922847,
+        0.001474415080427629,
+        -0.015576053383994912
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.012972567337922847,
+        0.001474415080427629,
+        -0.015576053383994912
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "2ccf44b0f1f235b1ccc3c2ff7dc05f483d694f30f1ab50d35355bbcb0002ee1d",
+  "fileSHA256": "99604ea12fdb59319337b20e27455fd601f145811efc5870d1bd716c962dc5ef",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

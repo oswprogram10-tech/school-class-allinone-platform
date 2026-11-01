@@ -1,0 +1,55 @@
+{
+  "number": 79,
+  "localIndex": 8,
+  "groupNumber": 8,
+  "group": "교실·학습 가구",
+  "koreanName": "교사용 교탁",
+  "scientificName": "lectern",
+  "slug": "lectern",
+  "form": "lectern",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "1열·2단 수납 · 보강·분할형",
+  "designFeatures": [
+    "1열·2단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-lectern-002-v1",
+  "glb": "079-lectern/ew3d-interior-200-lectern-002-v1.glb",
+  "preview": "079-lectern/ew3d-interior-200-lectern-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.72,
+    "depth": 0.5728,
+    "height": 1.1377
+  },
+  "triangles": 132,
+  "bytes": 21976,
+  "anchors": {
+    "tilted-display-00": {
+      "position": [
+        0.0,
+        1.08,
+        0.0
+      ],
+      "kind": "tilted-display"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "2e5ede970b239724f1cdd0c194719be616e7f864b34f820bad52e2bdbd560c00",
+  "fileSHA256": "0a8cff131775a8cce179dab0f88d3d881d3a76affbfe66c298c598ff2d288091",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

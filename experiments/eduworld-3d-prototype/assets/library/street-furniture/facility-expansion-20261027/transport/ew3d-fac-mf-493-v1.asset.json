@@ -1,0 +1,72 @@
+{
+  "number": 372,
+  "researchId": "MF-493",
+  "assetId": "ew3d-fac-mf-493-v1",
+  "name": "철도 축열 감지 설비",
+  "field": "교통",
+  "family": "transport",
+  "group": "equipment.facility.transport",
+  "features": "차륜 높이 적외선 센서·장비함",
+  "drawnFunctionalFeatures": [
+    "해당 전용 교통 고정시설 형상",
+    "차륜 높이 적외선 센서·장비함"
+  ],
+  "assetUnit": "옥외 고정 설비",
+  "catalogueCategory": "outdoor-equipment",
+  "glb": "../../street-furniture/facility-expansion-20261027/transport/ew3d-fac-mf-493-v1.glb",
+  "gamePath": "assets/library/street-furniture/facility-expansion-20261027/transport/ew3d-fac-mf-493-v1.glb",
+  "dimensions": {
+    "width": 5.0,
+    "depth": 3.0,
+    "height": 0.45
+  },
+  "entrance": null,
+  "interiorType": null,
+  "triangles": 156,
+  "bytes": 23648,
+  "geometrySHA256": "8c3be65aba5499abc77833ff3453b3fba78b923de6cc7b1153c31c55d259783b",
+  "fileSHA256": "acd68d2ba5339c82b18397eb398a7ff7a53a3bcc50f9f939681375d3f52c8a30",
+  "preview": "../../street-furniture/facility-expansion-20261027/transport/ew3d-fac-mf-493-v1-oblique.png",
+  "frontPreview": "../../street-furniture/facility-expansion-20261027/transport/ew3d-fac-mf-493-v1-front.png",
+  "sidePreview": "../../street-furniture/facility-expansion-20261027/transport/ew3d-fac-mf-493-v1-side.png",
+  "sourceRefs": [
+    "rail",
+    "depots",
+    "faa",
+    "tunneldesign",
+    "emas"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": true,
+  "koreanName": "철도 축열 감지 설비",
+  "dimensionsGameUnits": {
+    "width": 5.0,
+    "depth": 3.0,
+    "height": 0.45
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": false,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "하나의 시설/설비/실내 모듈. 캠퍼스 배치 세트는 포함하지 않는다.",
+  "comparison": {
+    "name": "철도 차량정비고 · A · 기본형",
+    "id": "model:ew3d-bld-cct-t05-01-a-v1",
+    "assetId": "ew3d-bld-cct-t05-01-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/T05/ew3d-bld-cct-t05-01-a-v1.glb"
+  },
+  "differences": "기존 보유 시설의 일반 기능과 구분되는 전용 장치/공간을 제작한다. 이름의 차이만으로 신규를 확정하지 않고 실제 형상을 비교한다.",
+  "collisionRecommendation": "blocking conservative equipment footprint; no runtime operation"
+}

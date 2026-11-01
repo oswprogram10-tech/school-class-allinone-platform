@@ -1,0 +1,65 @@
+{
+  "number": 277,
+  "koreanName": "남미개구리밥",
+  "scientificName": "Limnobium laevigatum",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "frogbit",
+  "height": 0.06,
+  "seed": 1038376898,
+  "variantCount": 2,
+  "slug": "limnobium-laevigatum",
+  "source": {
+    "title": "NC State Extension Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "심장형 뜬잎·매달린 뿌리",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-limnobium-laevigatum-001-v1",
+  "glb": "277-limnobium-laevigatum/ew3d-nature-landscape-plus-limnobium-laevigatum-001-v1.glb",
+  "preview": "277-limnobium-laevigatum/ew3d-nature-landscape-plus-limnobium-laevigatum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8035,
+    "depth": 1.0268,
+    "height": 0.1737
+  },
+  "triangles": 960,
+  "bytes": 127632,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        -0.022885218131066254,
+        0.133,
+        0.0047479145179227245
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        -0.022885218131066254,
+        -0.007000000000000006,
+        0.0047479145179227245
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "2f26511ab569ff32e2c5abe25a530f1f4e5c8b7432167d5891ddfea8924d0828",
+  "fileSHA256": "97304faeb26a4fed0e0deb4de820abf5a2e19784e8866e6ef9c6f172f0295512",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

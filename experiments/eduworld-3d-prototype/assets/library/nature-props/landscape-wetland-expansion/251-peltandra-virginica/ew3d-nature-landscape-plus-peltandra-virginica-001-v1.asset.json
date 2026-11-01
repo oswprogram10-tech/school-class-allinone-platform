@@ -1,0 +1,57 @@
+{
+  "number": 251,
+  "koreanName": "그린애로아룸",
+  "scientificName": "Peltandra virginica",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "bog-arum",
+  "height": 0.55,
+  "seed": 2718281215,
+  "variantCount": 2,
+  "slug": "peltandra-virginica",
+  "source": {
+    "title": "NC State Extension Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "큰 잎·불염포·육수꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-peltandra-virginica-001-v1",
+  "glb": "251-peltandra-virginica/ew3d-nature-landscape-plus-peltandra-virginica-001-v1.glb",
+  "preview": "251-peltandra-virginica/ew3d-nature-landscape-plus-peltandra-virginica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6871,
+    "depth": 0.6876,
+    "height": 0.5359
+  },
+  "triangles": 636,
+  "bytes": 86436,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.051933839877924715,
+        0.0006116573671961281,
+        0.05018623831021607
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "65014947f36753ccce9d82de16728c127fba79279967ccb5aa28cffd6a76e44d",
+  "fileSHA256": "4bddd682e47f1b09d6043a48733ca258f90bebcd7ca851ab3769a2cbffa1de80",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

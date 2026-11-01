@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 30,
+  "slug": "germination",
+  "variant": 2,
+  "koreanName": "씨앗 발아 관찰대",
+  "variationName": "흙 속 뿌리 관찰창",
+  "assetId": "ew3d-prop-edu-germination-002",
+  "glb": "ew3d-prop-edu-germination-002-v1.glb",
+  "preview": "ew3d-prop-edu-germination-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.65,
+    "height": 0.7954
+  },
+  "triangles": 1052,
+  "bytes": 139584,
+  "meshSHA256": "58681b56b24fbc60db1d1b84fbaadc101e072d54fac8422426cedfc24fba6751",
+  "features": [
+    "soil root observation windows"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

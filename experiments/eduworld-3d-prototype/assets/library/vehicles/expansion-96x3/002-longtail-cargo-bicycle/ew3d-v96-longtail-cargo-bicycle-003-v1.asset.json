@@ -1,0 +1,81 @@
+{
+  "number": 2,
+  "groupNumber": 1,
+  "group": "자전거",
+  "name": "롱테일 화물 자전거",
+  "slug": "longtail-cargo-bicycle",
+  "identifyingStructure": "길어진 뒤 프레임·적재대",
+  "status": "generated",
+  "existingGLB": "ew3d-vehicle-bicycle-002-v1.glb",
+  "existingVariationName": "롱테일 화물 자전거",
+  "newGLBCreated": true,
+  "koreanName": "롱테일 화물 자전거",
+  "scientificName": "longtail cargo bicycle",
+  "form": "longtail-cargo-bicycle",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 3,
+  "variantName": "다단 장비·운반형",
+  "visualSignature": "5줄 적재대 · 긴 후방 적재부 · 프레임·운반부 구성 3",
+  "designFeatures": [
+    "5줄 적재대",
+    "긴 후방 적재부",
+    "프레임·운반부 구성 3"
+  ],
+  "assetId": "ew3d-v96-longtail-cargo-bicycle-003-v1",
+  "glb": "002-longtail-cargo-bicycle/ew3d-v96-longtail-cargo-bicycle-003-v1.glb",
+  "preview": "002-longtail-cargo-bicycle/ew3d-v96-longtail-cargo-bicycle-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.44,
+    "depth": 2.0688,
+    "height": 1.0619
+  },
+  "triangles": 2240,
+  "bytes": 289048,
+  "frontAxis": "-Z",
+  "anchors": {
+    "rider-seat": {
+      "position": [
+        -0.0,
+        1.0673982698923639,
+        0.12499999999999994
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.034398269892364
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "bc6e9e615025e841f6acf14c05076bd813efbd49232e08ec09dc689ef16f3b51",
+  "fileSHA256": "b79c00258b5ab68f6d1ae75d311e5543d8e74a9ff82e4a5f48dc72a446da73da",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

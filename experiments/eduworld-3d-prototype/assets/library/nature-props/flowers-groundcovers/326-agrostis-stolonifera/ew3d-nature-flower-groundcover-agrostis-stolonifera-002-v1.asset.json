@@ -1,0 +1,86 @@
+{
+  "number": 326,
+  "koreanName": "잔디형 벤트그래스",
+  "scientificName": "Agrostis stolonifera",
+  "modeledTaxon": "Agrostis stolonifera",
+  "slug": "agrostis-stolonifera",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "잔디형 벤트그래스"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-agrostis-stolonifera-002-v1",
+  "glb": "326-agrostis-stolonifera/ew3d-nature-flower-groundcover-agrostis-stolonifera-002-v1.glb",
+  "preview": "326-agrostis-stolonifera/ew3d-nature-flower-groundcover-agrostis-stolonifera-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2293,
+    "depth": 0.3377,
+    "height": 0.0848
+  },
+  "triangles": 2640,
+  "bytes": 339500,
+  "habit": "grass",
+  "floralArchitecture": "grass",
+  "leafType": "blade",
+  "signature": "grass / grass / blade 잎",
+  "petalColor": "C1CB9B",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.013725770673455831,
+        0.0,
+        -0.0036587947630946915
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04604769287922302,
+        0.0,
+        0.006339547432211332
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.06119656613989724,
+        0.0,
+        0.03176273056836299
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.05613088848411742,
+        0.0,
+        -0.10754919134764455
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.06065188719556004,
+        0.0,
+        0.12327707729770437
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "7b6e868414809bb07ed974ccf7450c20ce456bfc2761fd291b8b180dcce0f10b",
+  "fileSHA256": "12b4c9d71344de76ddf4ebeff27836f35a10561789a2fad2213a0de2bf149dee",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

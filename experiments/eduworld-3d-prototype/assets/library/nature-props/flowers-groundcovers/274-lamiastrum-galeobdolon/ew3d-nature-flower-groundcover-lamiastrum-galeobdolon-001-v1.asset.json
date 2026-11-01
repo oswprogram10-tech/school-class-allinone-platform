@@ -1,0 +1,78 @@
+{
+  "number": 274,
+  "koreanName": "노랑꽃무늬광대나물",
+  "scientificName": "Lamiastrum galeobdolon",
+  "modeledTaxon": "Lamiastrum galeobdolon",
+  "slug": "lamiastrum-galeobdolon",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "노랑꽃무늬광대나물"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-lamiastrum-galeobdolon-001-v1",
+  "glb": "274-lamiastrum-galeobdolon/ew3d-nature-flower-groundcover-lamiastrum-galeobdolon-001-v1.glb",
+  "preview": "274-lamiastrum-galeobdolon/ew3d-nature-flower-groundcover-lamiastrum-galeobdolon-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.394,
+    "depth": 0.4753,
+    "height": 0.191
+  },
+  "triangles": 6738,
+  "bytes": 856544,
+  "habit": "mat",
+  "floralArchitecture": "snap",
+  "leafType": "heart",
+  "signature": "mat / snap / heart 잎 / 5갈래 기본 화피 / 특징적 반점",
+  "petalColor": "E6D596",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.024787746841695643,
+        0.003685550243019169,
+        -0.002686802183509751
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.06381364836401322,
+        0.003685550243019169,
+        -0.002686802183509751
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.04569974998967538,
+        0.003685550243019169,
+        0.061885937639307415
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.03610279904018127,
+        0.003685550243019169,
+        -0.1316255491902628
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "5d69adc872800e35d566625f823ac5eca33e2bde8161c3ed2c25e915986e0610",
+  "fileSHA256": "fe47c2937b53bba3b44577c0cbb5d9e50f2b74f01d921583295eb6d6723e1d91",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

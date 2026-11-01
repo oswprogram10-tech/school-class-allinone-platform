@@ -1,0 +1,52 @@
+{
+  "number": 975,
+  "assetId": "ew3d-bld-cct-t01-04-a-v1",
+  "candidateId": "T01-04",
+  "groupId": "T01",
+  "domain": "교통",
+  "family": "버스·도로 여객",
+  "name": "마을버스 대기소",
+  "koreanName": "마을버스 대기소",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "shelter",
+  "interiorType": "none",
+  "assetUnit": "독립 건물/승하차 구조물",
+  "visualFocus": "버스 회차·승강장 캐노피·매표 홀",
+  "sourceRefs": [
+    "transport",
+    "industry"
+  ],
+  "glb": "T01/ew3d-bld-cct-t01-04-a-v1.glb",
+  "preview": "T01/ew3d-bld-cct-t01-04-a-v1-preview.png",
+  "rearPreview": "T01/ew3d-bld-cct-t01-04-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 4.224,
+    "depth": 2.614,
+    "height": 2.55
+  },
+  "dimensions": {
+    "width": 4.224,
+    "depth": 2.614,
+    "height": 2.55
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 1.247,
+    "side": "+Z"
+  },
+  "triangles": 272,
+  "bytes": 40392,
+  "geometrySHA256": "9c7becd928f1ddb65cd8640e1396afc2787fc0ab4cf71511e985f085822e350d",
+  "fileSHA256": "93cd71f49d281c5acce9cba691095488dd14c62e73867eb3a544237e26a5b80f",
+  "collisionRecommendation": "non-blocking decorative open structure; no indoor portal",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

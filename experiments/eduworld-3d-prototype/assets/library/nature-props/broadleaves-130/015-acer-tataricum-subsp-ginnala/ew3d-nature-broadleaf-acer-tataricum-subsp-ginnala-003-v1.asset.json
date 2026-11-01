@@ -1,0 +1,80 @@
+{
+  "number": 15,
+  "koreanName": "신나무",
+  "scientificName": "Acer tataricum subsp. ginnala",
+  "slug": "acer-tataricum-subsp-ginnala",
+  "groupNumber": 3,
+  "group": "단풍나무 A",
+  "architecture": "maple",
+  "leafType": "trident",
+  "signature": "세 갈래 잎·낮게 갈라지는 수형",
+  "deciduous": true,
+  "taxonRank": "subspecies",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-acer-tataricum-subsp-ginnala-003-v1",
+  "glb": "015-acer-tataricum-subsp-ginnala/ew3d-nature-broadleaf-acer-tataricum-subsp-ginnala-003-v1.glb",
+  "preview": "015-acer-tataricum-subsp-ginnala/ew3d-nature-broadleaf-acer-tataricum-subsp-ginnala-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.2473,
+    "depth": 5.5069,
+    "height": 3.9097
+  },
+  "triangles": 2488,
+  "bytes": 320868,
+  "geometrySHA256": "992b734147005467ede793a6c0ca47b82d13c38973324b0240c027c41b2e9578",
+  "fileSHA256": "1ab07012d20167337ae3737e58f68a8e54a696defbe6c760f0abcefa2823ac71",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.07541787158629698,
+        0.012213954378242561,
+        0.04501008367944159
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.04848552330112589,
+        1.2979739543782425,
+        0.029284205821452088
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.12415757021163726,
+        3.146253954378243,
+        -0.37000544368290966
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.20250719999999994,
+      "height": 1.28576,
+      "center": [
+        0.07541787158629698,
+        0.6550939543782426,
+        0.04501008367944159
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

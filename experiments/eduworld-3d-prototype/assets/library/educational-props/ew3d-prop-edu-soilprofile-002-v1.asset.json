@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 36,
+  "slug": "soilprofile",
+  "variant": 2,
+  "koreanName": "투명 토양층 관찰 기둥",
+  "variationName": "세 가지 토양 코어",
+  "assetId": "ew3d-prop-edu-soilprofile-002",
+  "glb": "ew3d-prop-edu-soilprofile-002-v1.glb",
+  "preview": "ew3d-prop-edu-soilprofile-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9208,
+    "depth": 0.65,
+    "height": 0.9431
+  },
+  "triangles": 1392,
+  "bytes": 182496,
+  "meshSHA256": "4dc6bebe28291c0de89312563b6fec5e8eeeda0c77e9f9e531d3a8a6b621b4d0",
+  "features": [
+    "three cylindrical comparative soil cores"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

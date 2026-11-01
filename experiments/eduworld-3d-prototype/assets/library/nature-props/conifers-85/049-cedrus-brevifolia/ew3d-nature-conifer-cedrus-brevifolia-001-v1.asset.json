@@ -1,0 +1,77 @@
+{
+  "number": 49,
+  "koreanName": "키프로스시다",
+  "scientificName": "Cedrus brevifolia",
+  "slug": "cedrus-brevifolia",
+  "groupNumber": 10,
+  "group": "시다·미송류",
+  "architecture": "flatcedar",
+  "signature": "짧은 잎 다발·넓게 퍼지는 가지",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-cedrus-brevifolia-001-v1",
+  "glb": "049-cedrus-brevifolia/ew3d-nature-conifer-cedrus-brevifolia-001-v1.glb",
+  "preview": "049-cedrus-brevifolia/ew3d-nature-conifer-cedrus-brevifolia-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.7671,
+    "depth": 4.8067,
+    "height": 4.0654
+  },
+  "triangles": 5866,
+  "bytes": 746596,
+  "geometrySHA256": "84f5ae7c2c20b5c4389f1816f275d229fec65495bcf35139a574ca89200c3c5a",
+  "fileSHA256": "b48a525f1acbb05db202cd6713610bf3567561073bc3f754bf2406973d321803",
+  "anchors": {
+    "root": {
+      "position": [
+        0.09195414509860145,
+        0.0033582972851064177,
+        0.14909289669471715
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.0583435832331219,
+        1.4033582972851066,
+        0.16724863799001108
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.06750075661479685,
+        3.9033582972851066,
+        0.13373777806375875
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.22475,
+      "height": 1.4000000000000001,
+      "center": [
+        0.09195414509860145,
+        0.7033582972851065,
+        0.14909289669471715
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

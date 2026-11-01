@@ -1,0 +1,117 @@
+{
+  "number": 23,
+  "localIndex": 2,
+  "groupNumber": 3,
+  "group": "책상",
+  "koreanName": "양쪽 서랍 책상",
+  "scientificName": "double pedestal desk",
+  "slug": "double-pedestal-desk",
+  "form": "double-pedestal-desk",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "측면·뒤 보강대 · 직선 상판 · 1열·2단 수납 · 보강·분할형",
+  "designFeatures": [
+    "측면·뒤 보강대",
+    "직선 상판",
+    "1열·2단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-double-pedestal-desk-002-v1",
+  "glb": "023-double-pedestal-desk/ew3d-interior-200-double-pedestal-desk-002-v1.glb",
+  "preview": "023-double-pedestal-desk/ew3d-interior-200-double-pedestal-desk-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.5264,
+    "depth": 0.7875,
+    "height": 0.74
+  },
+  "triangles": 688,
+  "bytes": 94708,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.744,
+        0.0
+      ],
+      "kind": "work-surface"
+    },
+    "static-hinge-reference-01": {
+      "position": [
+        -0.684,
+        0.29,
+        0.21735000000000002
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-02": {
+      "position": [
+        -0.684,
+        0.51,
+        0.21735000000000002
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-03": {
+      "position": [
+        0.43920000000000003,
+        0.29,
+        0.21735000000000002
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-04": {
+      "position": [
+        0.43920000000000003,
+        0.51,
+        0.21735000000000002
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "approach-05": {
+      "position": [
+        0.0,
+        0.0,
+        0.8925
+      ],
+      "kind": "approach"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "f3362e784c06322fbfbc1f5f94622dce97122fc5bf47a2792416898ad5685050",
+  "fileSHA256": "11879fc160c1d2d8f5ac4a6562714abf989ee780736e574e814318d57106c4f4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

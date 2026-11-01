@@ -1,0 +1,110 @@
+{
+  "number": 60,
+  "localIndex": 9,
+  "groupNumber": 6,
+  "group": "수납장·장식장",
+  "koreanName": "전통 문갑",
+  "scientificName": "traditional mungap",
+  "slug": "traditional-mungap",
+  "form": "traditional-mungap",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "3열·1단 수납 · 기본 균형형",
+  "designFeatures": [
+    "3열·1단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-traditional-mungap-001-v1",
+  "glb": "060-traditional-mungap/ew3d-interior-200-traditional-mungap-001-v1.glb",
+  "preview": "060-traditional-mungap/ew3d-interior-200-traditional-mungap-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.48,
+    "depth": 0.438,
+    "height": 0.67
+  },
+  "triangles": 420,
+  "bytes": 60864,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.4666666666666667,
+        0.179,
+        -0.023999999999999994
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        -1.1102230246251565e-16,
+        0.179,
+        -0.023999999999999994
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.4666666666666668,
+        0.179,
+        -0.023999999999999994
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-03": {
+      "position": [
+        -0.6875,
+        0.37,
+        0.163
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-04": {
+      "position": [
+        -0.2208333333333334,
+        0.37,
+        0.163
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-05": {
+      "position": [
+        0.2458333333333335,
+        0.37,
+        0.163
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "7ad4c982bf7bceb5c3689300653962de77019c3b11a4458d8633afcbc1940b3b",
+  "fileSHA256": "7f1cb9e7091ab2e9ef3678e13fe416610bd46193085af5748b061da2828f655e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

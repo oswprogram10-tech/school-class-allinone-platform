@@ -1,0 +1,97 @@
+{
+  "number": 59,
+  "slug": "collectiondisplay",
+  "koreanName": "수집 전시대",
+  "variant": 2,
+  "variantName": "탐험 기념",
+  "group": "성취·행사·계절",
+  "folder": "seasonal-reward-props",
+  "assetId": "ew3d-seasonal-reward-collectiondisplay-002",
+  "glb": "seasonal-reward-props/ew3d-seasonal-reward-collectiondisplay-002-v1.glb",
+  "preview": "seasonal-reward-props/ew3d-seasonal-reward-collectiondisplay-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.8,
+    "depth": 0.82,
+    "height": 0.51
+  },
+  "triangles": 36,
+  "bytes": 10788,
+  "geometrySHA256": "0f8afcedf699fac801136acb7adedf1667f950f37e1889df07bf391760c1625c",
+  "fileSHA256": "a627038f0c8c294027dfb3efa36e605737ac426feef89ed9c5de2f0043a2a4d2",
+  "anchors": {
+    "slot.0.0": {
+      "position": [
+        -0.6,
+        0.15,
+        0.25
+      ]
+    },
+    "slot.0.1": {
+      "position": [
+        0.0,
+        0.15,
+        0.25
+      ]
+    },
+    "slot.0.2": {
+      "position": [
+        0.6,
+        0.15,
+        0.25
+      ]
+    },
+    "slot.1.0": {
+      "position": [
+        -0.6,
+        0.32999999999999996,
+        0.0
+      ]
+    },
+    "slot.1.1": {
+      "position": [
+        0.0,
+        0.32999999999999996,
+        0.0
+      ]
+    },
+    "slot.1.2": {
+      "position": [
+        0.6,
+        0.32999999999999996,
+        0.0
+      ]
+    },
+    "slot.2.0": {
+      "position": [
+        -0.6,
+        0.51,
+        -0.25
+      ]
+    },
+    "slot.2.1": {
+      "position": [
+        0.0,
+        0.51,
+        -0.25
+      ]
+    },
+    "slot.2.2": {
+      "position": [
+        0.6,
+        0.51,
+        -0.25
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "폭1~2.5. 전시물과 빈 받침을 분리하고 각 슬롯의 위치·방향을 기록해 교체 가능하게 만듭니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

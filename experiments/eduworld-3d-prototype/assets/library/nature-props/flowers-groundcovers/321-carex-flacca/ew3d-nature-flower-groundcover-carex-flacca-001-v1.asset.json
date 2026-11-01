@@ -1,0 +1,78 @@
+{
+  "number": 321,
+  "koreanName": "플라카사초",
+  "scientificName": "Carex flacca",
+  "modeledTaxon": "Carex flacca",
+  "slug": "carex-flacca",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "플라카사초"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-carex-flacca-001-v1",
+  "glb": "321-carex-flacca/ew3d-nature-flower-groundcover-carex-flacca-001-v1.glb",
+  "preview": "321-carex-flacca/ew3d-nature-flower-groundcover-carex-flacca-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.373,
+    "depth": 0.4572,
+    "height": 0.2092
+  },
+  "triangles": 1644,
+  "bytes": 214456,
+  "habit": "grass",
+  "floralArchitecture": "grass",
+  "leafType": "blade",
+  "signature": "grass / grass / blade 잎",
+  "petalColor": "D1C6A5",
+  "foliageColor": "A6C2BD",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.014832222443163415,
+        0.00010430909262853022,
+        0.03243217760758088
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.05832142085177702,
+        0.00010430909262853022,
+        0.03243217760758088
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.06371675696408986,
+        0.00010430909262853022,
+        0.10438994371674706
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.027441349481070687,
+        0.00010430909262853022,
+        -0.1112529784657007
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "f3c7a030722d0fa673d4a264dd73f8c1811e038d28c5cf519fd47bf66f00495e",
+  "fileSHA256": "2aa7989195ce53fac6e5df3ce9d683161a01d7e20f2f78a8f0553b9b79fc5364",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

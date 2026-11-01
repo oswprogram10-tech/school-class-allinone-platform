@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 51,
+  "slug": "satellite",
+  "variant": 1,
+  "koreanName": "투명 위성 단면 모형",
+  "variationName": "큐브위성·전자 장비",
+  "assetId": "ew3d-prop-edu-satellite-001",
+  "glb": "ew3d-prop-edu-satellite-001-v1.glb",
+  "preview": "ew3d-prop-edu-satellite-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.6173,
+    "height": 0.9361
+  },
+  "triangles": 462,
+  "bytes": 64488,
+  "meshSHA256": "bc87b933aee5cd65abae011e84b43e97e3a038478d692d1f1deba9ede590cf37",
+  "features": [
+    "CubeSat with open electronics bay and dipole antenna"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

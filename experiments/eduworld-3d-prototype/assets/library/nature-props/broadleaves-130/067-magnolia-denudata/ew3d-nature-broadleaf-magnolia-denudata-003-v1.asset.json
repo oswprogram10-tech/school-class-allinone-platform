@@ -1,0 +1,80 @@
+{
+  "number": 67,
+  "koreanName": "백목련",
+  "scientificName": "Magnolia denudata",
+  "slug": "magnolia-denudata",
+  "groupNumber": 14,
+  "group": "목련",
+  "architecture": "magnolia",
+  "leafType": "large-oval",
+  "signature": "큰 흰 잔 모양 꽃·굵은 가지",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-magnolia-denudata-003-v1",
+  "glb": "067-magnolia-denudata/ew3d-nature-broadleaf-magnolia-denudata-003-v1.glb",
+  "preview": "067-magnolia-denudata/ew3d-nature-broadleaf-magnolia-denudata-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.1394,
+    "depth": 5.3449,
+    "height": 4.1789
+  },
+  "triangles": 7656,
+  "bytes": 972652,
+  "geometrySHA256": "79e718f41e8e4051f2a9d79f9308422c4ec80daa27171876da046a30aae341ad",
+  "fileSHA256": "9d70ff27353015d5640749a477ed9bd5a0db7ed0391d7dcb159ef47c36e0db84",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        0.020177184308630913,
+        0.007989113545827925,
+        -0.17674231046307387
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.05833117639632542,
+        1.5132691135458278,
+        -0.18322786872469654
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.5544044140318878,
+        3.677109113545828,
+        -0.5897377688787993
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.23708159999999995,
+      "height": 1.50528,
+      "center": [
+        0.020177184308630913,
+        0.7606291135458279,
+        -0.17674231046307387
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

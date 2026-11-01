@@ -1,0 +1,317 @@
+{
+  "number": 31,
+  "groupNumber": 4,
+  "group": "숲·초원의 발굽동물",
+  "koreanName": "들소",
+  "slug": "bison",
+  "silhouetteCue": "큰 어깨 혹·앞쪽 긴 털·짧은 뿔",
+  "habitat": "숲·초원·산지",
+  "placement": "ground",
+  "scaleClass": "중형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/031-bison/ew3d-a160-bison-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "bison",
+  "form": "bison",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-bison-001-v1",
+  "glb": "031-bison/ew3d-a160-bison-001-v1.glb",
+  "preview": "031-bison/ew3d-a160-bison-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9728,
+    "depth": 3.0039,
+    "height": 2.1175
+  },
+  "triangles": 3888,
+  "bytes": 507520,
+  "frontAxis": "+Z",
+  "anchors": {
+    "hind.left.knee": {
+      "position": [
+        -0.242556,
+        0.7621728000000001,
+        -0.574498281218159
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.left.hock": {
+      "position": [
+        -0.27178800000000003,
+        0.3213744,
+        -0.6257982812181591
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
+    "hind.left.root": {
+      "position": [
+        -0.2175,
+        1.1400000000000001,
+        -0.602998281218159
+      ],
+      "kind": "limb-root"
+    },
+    "hind.left.tip": {
+      "position": [
+        -0.2871,
+        0.09047999999999999,
+        -0.602998281218159
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.left.contact": {
+      "position": [
+        -0.2871,
+        0.0,
+        -0.602998281218159
+      ],
+      "kind": "ground-contact"
+    },
+    "front.left.knee": {
+      "position": [
+        -0.242556,
+        0.7621728000000001,
+        0.45855171878184087
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.left.hock": {
+      "position": [
+        -0.27178800000000003,
+        0.3213744,
+        0.4625417187818408
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
+    "front.left.root": {
+      "position": [
+        -0.2175,
+        1.1400000000000001,
+        0.4671017187818408
+      ],
+      "kind": "limb-root"
+    },
+    "front.left.tip": {
+      "position": [
+        -0.2871,
+        0.09047999999999999,
+        0.4671017187818408
+      ],
+      "kind": "limb-tip"
+    },
+    "front.left.contact": {
+      "position": [
+        -0.2871,
+        0.0,
+        0.4671017187818408
+      ],
+      "kind": "ground-contact"
+    },
+    "hind.right.knee": {
+      "position": [
+        0.242556,
+        0.7621728000000001,
+        -0.574498281218159
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.right.hock": {
+      "position": [
+        0.27178800000000003,
+        0.3213744,
+        -0.6257982812181591
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
+    "hind.right.root": {
+      "position": [
+        0.2175,
+        1.1400000000000001,
+        -0.602998281218159
+      ],
+      "kind": "limb-root"
+    },
+    "hind.right.tip": {
+      "position": [
+        0.2871,
+        0.09047999999999999,
+        -0.602998281218159
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.right.contact": {
+      "position": [
+        0.2871,
+        0.0,
+        -0.602998281218159
+      ],
+      "kind": "ground-contact"
+    },
+    "front.right.knee": {
+      "position": [
+        0.242556,
+        0.7621728000000001,
+        0.45855171878184087
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.right.hock": {
+      "position": [
+        0.27178800000000003,
+        0.3213744,
+        0.4625417187818408
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
+    "front.right.root": {
+      "position": [
+        0.2175,
+        1.1400000000000001,
+        0.4671017187818408
+      ],
+      "kind": "limb-root"
+    },
+    "front.right.tip": {
+      "position": [
+        0.2871,
+        0.09047999999999999,
+        0.4671017187818408
+      ],
+      "kind": "limb-tip"
+    },
+    "front.right.contact": {
+      "position": [
+        0.2871,
+        0.0,
+        0.4671017187818408
+      ],
+      "kind": "ground-contact"
+    },
+    "eye.left": {
+      "position": [
+        -0.23030213144540482,
+        1.813435975351082,
+        1.2504085586183498
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.2204179152854048,
+        1.813435975351082,
+        1.2635875134983496
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        1.1096,
+        -0.0679482812181591
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.7632000000000003,
+        1.0291517187818409
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        1.058756,
+        1.501925892741956
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "넓은 이마·좌우 뿔·종별 등선과 긴 털",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+    "발굽동물의 곧은 서 있는 지지축"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 31,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "legPosture": "ungulate-standing",
+    "legPostureRevision": "2026-10-27-species-stance-r3",
+    "legCount": 4,
+    "bodyPlan": "quadruped",
+    "tailStyle": "tuft",
+    "faceEyeScaleFactor": 1.19,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "b88ea286377f57e5b61c7658d34411e2864b8445148047f3563aa9cc0d0ee00a",
+  "fileSHA256": "8b23934463b5074c54f4fb89d0d8409a66904b2d331bf27eb7f18286b38bb67a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "031-bison/ew3d-a160-bison-001-v1-side.png",
+  "visualSignature": "넓은 이마·좌우 뿔·종별 등선과 긴 털 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴 · 발굽동물의 곧은 서 있는 지지축",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 31,
+    "face": "눈을 이마 털 아래에서 보이도록 정리",
+    "identity": "넓은 이마·짧은 뿔·묵직한 주둥이 유지",
+    "caution": "이마 털이 눈을 덮지 않게 함"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

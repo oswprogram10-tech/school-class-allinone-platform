@@ -1,0 +1,73 @@
+{
+  "number": 130,
+  "koreanName": "사이퍼러스세지",
+  "scientificName": "Carex pseudocyperus",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "droop-sedge",
+  "height": 0.55,
+  "seed": 1402400044,
+  "variantCount": 2,
+  "slug": "carex-pseudocyperus",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "길게 늘어진 사초 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-pseudocyperus-001-v1",
+  "glb": "130-carex-pseudocyperus/ew3d-nature-landscape-plus-carex-pseudocyperus-001-v1.glb",
+  "preview": "130-carex-pseudocyperus/ew3d-nature-landscape-plus-carex-pseudocyperus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6342,
+    "depth": 0.4819,
+    "height": 0.5554
+  },
+  "triangles": 2472,
+  "bytes": 318516,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.11219545160742432,
+        0.0004942378059971192,
+        -0.04154684214605209
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.0980259186598937,
+        0.0004942378059971192,
+        0.0401877716208346
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.00880454839257569,
+        0.0004942378059971192,
+        -0.04154684214605209
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "f020d39b32dc62bc83be25d03e7e3ea340e0378e0b0c3754281d2fc47f074428",
+  "fileSHA256": "d8b7822d916d9bcbc02e74284787aada8b63057f76d07a513db11e13819cdeac",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

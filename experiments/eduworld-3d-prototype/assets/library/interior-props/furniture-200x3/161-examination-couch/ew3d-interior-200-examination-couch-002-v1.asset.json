@@ -1,0 +1,61 @@
+{
+  "number": 161,
+  "localIndex": 0,
+  "groupNumber": 17,
+  "group": "돌봄·의료 가구",
+  "koreanName": "진료용 침상",
+  "scientificName": "examination couch",
+  "slug": "examination-couch",
+  "form": "examination-couch",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "측면·뒤 보강대 · legs 침상 하부 · 보강·분할형",
+  "designFeatures": [
+    "측면·뒤 보강대",
+    "legs 침상 하부",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-examination-couch-002-v1",
+  "glb": "161-examination-couch/ew3d-interior-200-examination-couch-002-v1.glb",
+  "preview": "161-examination-couch/ew3d-interior-200-examination-couch-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7488,
+    "depth": 1.995,
+    "height": 0.6845
+  },
+  "triangles": 168,
+  "bytes": 27304,
+  "anchors": {
+    "lie-down-00": {
+      "position": [
+        0.0,
+        0.615,
+        0.0
+      ],
+      "kind": "lie-down",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "a2a5b01ee5416aa2c6e462a0674150427a34c0139b6b6dcb0711f5431fe01a5f",
+  "fileSHA256": "307540d72398490d98fee3c58c216aceef1dd99e6a0ffe33d56305bc29d23570",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

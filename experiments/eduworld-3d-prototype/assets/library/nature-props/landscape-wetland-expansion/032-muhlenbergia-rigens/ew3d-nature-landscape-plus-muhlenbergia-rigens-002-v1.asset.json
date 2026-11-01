@@ -1,0 +1,81 @@
+{
+  "number": 32,
+  "koreanName": "디어그라스",
+  "scientificName": "Muhlenbergia rigens",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "airy",
+  "height": 0.85,
+  "seed": 1335769779,
+  "variantCount": 2,
+  "slug": "muhlenbergia-rigens",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가지 친 성긴 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-muhlenbergia-rigens-002-v1",
+  "glb": "032-muhlenbergia-rigens/ew3d-nature-landscape-plus-muhlenbergia-rigens-002-v1.glb",
+  "preview": "032-muhlenbergia-rigens/ew3d-nature-landscape-plus-muhlenbergia-rigens-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0793,
+    "depth": 1.1378,
+    "height": 0.9951
+  },
+  "triangles": 6192,
+  "bytes": 787608,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.18506970213375565,
+        0.0008342468998936647,
+        0.025208617984269543
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.23988324234479735,
+        0.0008342468998936647,
+        0.1904314245043143
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.038143889211647755,
+        0.0008342468998936647,
+        -0.218450972050943
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.05952629786624436,
+        0.0008342468998936647,
+        0.025208617984269543
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "7a6c6007390bee4729ce2e6daaf104c242559a7b0f502a213f9ce65b0f7dfda6",
+  "fileSHA256": "23d7286e8a0f250b5a52dfd79c7ae2305b7a206e65e3a93386a01e40e203a1dc",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

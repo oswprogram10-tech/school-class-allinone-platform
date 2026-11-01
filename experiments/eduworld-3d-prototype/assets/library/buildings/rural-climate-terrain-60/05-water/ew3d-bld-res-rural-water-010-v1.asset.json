@@ -1,0 +1,79 @@
+{
+  "number": 50,
+  "family": "water",
+  "group": "수변·홍수",
+  "name": "계절 침수 대응 주택",
+  "slug": "wet-season",
+  "features": "긴 기둥·큰 지붕·높은 저장 다락",
+  "assetId": "ew3d-bld-res-rural-water-010-v1",
+  "glb": "05-water/ew3d-bld-res-rural-water-010-v1.glb",
+  "dimensions": {
+    "width": 4.0,
+    "depth": 6.5655,
+    "height": 5.9183
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 3.34223,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground-raised",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 1712,
+  "bytes": 221900,
+  "geometrySHA256": "4b5b6fdb10b52ba148f871b3e8efb403f16f0cec88b119e93b51ec5164bbe6dd",
+  "fileSHA256": "d6a70160e930cfa72e74c2b3a9d5beb11b57ecffcf30f6726a5122e9ef3fd601",
+  "preview": "05-water/ew3d-bld-res-rural-water-010-v1-preview.png",
+  "rearPreview": "05-water/ew3d-bld-res-rural-water-010-v1-rear.png",
+  "koreanName": "계절 침수 대응 주택",
+  "englishName": "rural water wet-season",
+  "dimensionsGameUnits": {
+    "width": 4.0,
+    "depth": 6.5655,
+    "height": 5.9183
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        3.0,
+        -1.4878
+      ],
+      "size": [
+        3.6,
+        1.8,
+        3.0999999999999996
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        0.0,
+        4.55,
+        -1.7878
+      ],
+      "size": [
+        2.5,
+        0.8,
+        1.7
+      ],
+      "rotation": 0
+    }
+  ]
+}

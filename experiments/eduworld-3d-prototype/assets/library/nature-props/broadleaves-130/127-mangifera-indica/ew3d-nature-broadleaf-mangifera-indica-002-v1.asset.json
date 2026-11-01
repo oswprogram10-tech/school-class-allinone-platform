@@ -1,0 +1,79 @@
+{
+  "number": 127,
+  "koreanName": "망고나무",
+  "scientificName": "Mangifera indica",
+  "slug": "mangifera-indica",
+  "groupNumber": 26,
+  "group": "열대·아열대 나무",
+  "architecture": "mango",
+  "leafType": "lance",
+  "signature": "길고 늘어진 잎·노란 망고",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-mangifera-indica-002-v1",
+  "glb": "127-mangifera-indica/ew3d-nature-broadleaf-mangifera-indica-002-v1.glb",
+  "preview": "127-mangifera-indica/ew3d-nature-broadleaf-mangifera-indica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.9801,
+    "depth": 7.7714,
+    "height": 5.544
+  },
+  "triangles": 4938,
+  "bytes": 629908,
+  "geometrySHA256": "c44ad495cf61ab42c924baf4fda1b36473f0048752929a5c2e53abcabfc451bd",
+  "fileSHA256": "aa6a658ed759320241765b030910b48516e5981304522a9775f04461b04eec58",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.18150492646284722,
+        0.0033218004929697364,
+        -0.1621089713366788
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.11407881699857364,
+        1.8311618004929697,
+        -0.11197455545318905
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.03132639080376712,
+        4.458681800492969,
+        -0.13908668857144763
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.28788479999999994,
+      "height": 1.82784,
+      "center": [
+        0.18150492646284722,
+        0.9172418004929697,
+        -0.1621089713366788
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

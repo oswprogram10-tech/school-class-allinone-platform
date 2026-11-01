@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 56,
+  "slug": "fractions",
+  "variant": 3,
+  "koreanName": "분수 원판·막대 교구대",
+  "variationName": "원판·막대 대응 세트",
+  "assetId": "ew3d-prop-edu-fractions-003",
+  "glb": "ew3d-prop-edu-fractions-003-v1.glb",
+  "preview": "ew3d-prop-edu-fractions-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.75,
+    "height": 0.345
+  },
+  "triangles": 568,
+  "bytes": 77820,
+  "meshSHA256": "ca12aef602a886c7d82eddc0df4098bf971dad147d5e55c01f829071f0fb2dda",
+  "features": [
+    "matching circular and rectangular fraction pieces"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

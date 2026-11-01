@@ -1,0 +1,62 @@
+{
+  "number": 21,
+  "koreanName": "스위트앨리섬",
+  "scientificName": "Lobularia maritima",
+  "modeledTaxon": "Lobularia maritima",
+  "slug": "lobularia-maritima",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "스위트앨리섬"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-lobularia-maritima-001-v1",
+  "glb": "021-lobularia-maritima/ew3d-nature-flower-groundcover-lobularia-maritima-001-v1.glb",
+  "preview": "021-lobularia-maritima/ew3d-nature-flower-groundcover-lobularia-maritima-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2207,
+    "depth": 0.2134,
+    "height": 0.1252
+  },
+  "triangles": 6320,
+  "bytes": 803060,
+  "habit": "clump",
+  "floralArchitecture": "corymb",
+  "leafType": "lance",
+  "signature": "clump / corymb / lance 잎 / 4갈래 기본 화피",
+  "petalColor": "F1EADB",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.009306170170345365,
+        0.00042298049792912143,
+        0.002763682147845954
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.009306170170345365,
+        0.00042298049792912143,
+        0.002763682147845954
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "0feedf5121a17d4f6bf2a9100ebc84f2f092c6c38403c098c610480f7807512b",
+  "fileSHA256": "c4d3a0a43f1239b2d636670111685fdb883bdfc6bcf05d346a3df8b598c57f0c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

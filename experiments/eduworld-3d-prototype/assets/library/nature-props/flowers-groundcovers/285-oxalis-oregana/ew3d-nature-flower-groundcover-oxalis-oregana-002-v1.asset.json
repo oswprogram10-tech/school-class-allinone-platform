@@ -1,0 +1,86 @@
+{
+  "number": 285,
+  "koreanName": "오리건괭이밥",
+  "scientificName": "Oxalis oregana",
+  "modeledTaxon": "Oxalis oregana",
+  "slug": "oxalis-oregana",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "오리건괭이밥"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-oxalis-oregana-002-v1",
+  "glb": "285-oxalis-oregana/ew3d-nature-flower-groundcover-oxalis-oregana-002-v1.glb",
+  "preview": "285-oxalis-oregana/ew3d-nature-flower-groundcover-oxalis-oregana-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3188,
+    "depth": 0.4043,
+    "height": 0.1039
+  },
+  "triangles": 9544,
+  "bytes": 1210356,
+  "habit": "mat",
+  "floralArchitecture": "flat",
+  "leafType": "clover",
+  "signature": "mat / flat / clover 잎 / 5갈래 기본 화피",
+  "petalColor": "E7D7E0",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.009100849859401045,
+        0.0024120680421284933,
+        -0.019042501957757543
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04490603030147905,
+        0.0024120680421284933,
+        -0.007966661723209301
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07389569260073747,
+        0.0024120680421284933,
+        0.02019631861585864
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.05607586839983303,
+        0.0024120680421284933,
+        -0.1341289244863387
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.061084084607120406,
+        0.0024120680421284933,
+        0.1215729532362557
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "156ea64e3c61b903b991713ceded8317c7be5f11bddcb72af20958644ae43d32",
+  "fileSHA256": "d0bc051aa7c752d5599175e44e64b28960852bd6f280ba21f1eedee2e911c9ba",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

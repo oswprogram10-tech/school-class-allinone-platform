@@ -1,0 +1,52 @@
+{
+  "number": 270,
+  "assetId": "ew3d-bld-cct-c12-07-b-v1",
+  "candidateId": "C12-07",
+  "groupId": "C12",
+  "domain": "상업·생활",
+  "family": "원예·동물용품",
+  "name": "반려동물용품점",
+  "koreanName": "반려동물용품점",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "shop",
+  "interiorType": "shop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "식물 진열·온실형 부속부·세척 공간",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C12/ew3d-bld-cct-c12-07-b-v1.glb",
+  "preview": "C12/ew3d-bld-cct-c12-07-b-v1-preview.png",
+  "rearPreview": "C12/ew3d-bld-cct-c12-07-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.0246,
+    "depth": 4.8114,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 7.0246,
+    "depth": 4.8114,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 1.9807,
+    "side": "+Z"
+  },
+  "triangles": 1428,
+  "bytes": 186260,
+  "geometrySHA256": "2f78fd285a03fedbbce946551c2ef8faf645239c8b972dd1357afa5367c8f992",
+  "fileSHA256": "1241ef3c5b3f07cb037c5fe07030f0e54f19bd1cd7179408dde726ffb141dfa5",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

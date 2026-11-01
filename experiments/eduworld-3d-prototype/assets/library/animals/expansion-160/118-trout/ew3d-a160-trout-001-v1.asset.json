@@ -1,0 +1,138 @@
+{
+  "number": 118,
+  "groupNumber": 15,
+  "group": "민물 어류",
+  "koreanName": "송어",
+  "slug": "trout",
+  "silhouetteCue": "유선형 몸·작은 기름지느러미·반점 면",
+  "habitat": "하천·연못·호수·수조",
+  "placement": "underwater",
+  "scaleClass": "미소형–중형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/118-trout/ew3d-a160-trout-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "trout",
+  "form": "trout",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-trout-001-v1",
+  "glb": "118-trout/ew3d-a160-trout-001-v1.glb",
+  "preview": "118-trout/ew3d-a160-trout-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2368,
+    "depth": 0.451,
+    "height": 0.1655
+  },
+  "triangles": 2014,
+  "bytes": 263932,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.025090252020108172,
+        0.08291828715949977,
+        0.20279423281448816
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.02402969448867957,
+        0.08291828715949977,
+        0.20420830952305957
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "swim-centre": {
+      "position": [
+        -1.3877787807814457e-17,
+        0.07582417582417582,
+        0.040876337342267796
+      ],
+      "kind": "swim-centre"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.08274725274725274,
+        0.22549728903135857
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "방추형 몸·잔 점무늬·가슴지느러미",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 118,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.17,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "bodyPlan": "fish",
+    "pectoralFinCount": 2,
+    "tailFinPlane": "vertical-YZ"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "c5627e787526386be9621d0ccd132b39379585cc02c3e025551dad45f1022ee0",
+  "fileSHA256": "0473272c8c3e02f9bebc34e68811b0006c88425c0b24a982876c6792e5cc0a20",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "118-trout/ew3d-a160-trout-001-v1-side.png",
+  "visualSignature": "방추형 몸·잔 점무늬·가슴지느러미 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 118,
+    "face": "작은 옆눈을 또렷하게, 입선을 간결하게",
+    "identity": "뾰족한 머리와 몸의 잔 점무늬를 유지",
+    "caution": "반점을 얼굴의 눈과 혼동하지 않게 함"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

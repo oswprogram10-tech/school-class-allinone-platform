@@ -1,0 +1,107 @@
+{
+  "number": 144,
+  "groupNumber": 18,
+  "group": "그 밖의 수중 무척추동물",
+  "koreanName": "갯지렁이",
+  "slug": "bristle-worm",
+  "silhouetteCue": "많은 마디·옆의 반복 돌기",
+  "habitat": "바다·갯벌·해양 관찰 수조",
+  "placement": "substrate",
+  "scaleClass": "미소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/144-bristle-worm/ew3d-a160-bristle-worm-001-v1.glb",
+  "actualPlacement": "substrate",
+  "scientificName": "bristle worm",
+  "form": "bristle-worm",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-bristle-worm-001-v1",
+  "glb": "144-bristle-worm/ew3d-a160-bristle-worm-001-v1.glb",
+  "preview": "144-bristle-worm/ew3d-a160-bristle-worm-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0578,
+    "depth": 0.1659,
+    "height": 0.0125
+  },
+  "triangles": 4032,
+  "bytes": 516020,
+  "frontAxis": "+Z",
+  "anchors": {
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "substrate-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "substrate-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.00625,
+        0.08296857496869714
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "연결된 분절 몸·좌우 강모 다발·다리와 구별",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 144,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 0,
+    "bodyPlan": "bristle-worm"
+  },
+  "recommendedDisplayScale": 1.8079134185032448,
+  "appliedScale": 1.0,
+  "geometrySHA256": "1f869c6a920984d3d202d5440a4065f00ecbcd3f24f11baac59d8c6ccd9ff821",
+  "fileSHA256": "cdf4d59befaff30dae2bfdde8a8c5f35fac9869a4b977bc7ea8b46dbcea2468a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "144-bristle-worm/ew3d-a160-bristle-worm-001-v1-side.png",
+  "visualSignature": "연결된 분절 몸·좌우 강모 다발·다리와 구별 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 144,
+    "face": "머리 방향을 가볍게 구분하고 분절 가장자리를 둥글게",
+    "identity": "분절 몸과 좌우 강모를 유지",
+    "caution": "사람 얼굴과 큰 귀를 임의로 추가하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

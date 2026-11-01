@@ -1,0 +1,86 @@
+{
+  "number": 229,
+  "koreanName": "이베리스",
+  "scientificName": "Iberis sempervirens",
+  "modeledTaxon": "Iberis sempervirens",
+  "slug": "iberis-sempervirens",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "이베리스"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-iberis-sempervirens-002-v1",
+  "glb": "229-iberis-sempervirens/ew3d-nature-flower-groundcover-iberis-sempervirens-002-v1.glb",
+  "preview": "229-iberis-sempervirens/ew3d-nature-flower-groundcover-iberis-sempervirens-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5131,
+    "depth": 0.6238,
+    "height": 0.243
+  },
+  "triangles": 12872,
+  "bytes": 1629672,
+  "habit": "mat",
+  "floralArchitecture": "candytuft",
+  "leafType": "oval",
+  "signature": "mat / candytuft / oval 잎 / 4갈래 기본 화피",
+  "petalColor": "F2EDDF",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.02209012984308395,
+        0.004716871180367481,
+        0.03266081957538716
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.06555787524344639,
+        0.004716871180367481,
+        0.046106968916521225
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07866826690913459,
+        0.004716871180367481,
+        0.0802970286782469
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.0791181386642091,
+        0.004716871180367481,
+        -0.1070549213242716
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.085198148995689,
+        0.004716871180367481,
+        0.2033689889034875
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "837891f605ea99a0d8958831edfc3afdd83fc652bf8fe31450f691f436782e66",
+  "fileSHA256": "8a33216fdba9a23269f3e30716a6ca38c1684e2f248e4ab88609811e7a2c0e5d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

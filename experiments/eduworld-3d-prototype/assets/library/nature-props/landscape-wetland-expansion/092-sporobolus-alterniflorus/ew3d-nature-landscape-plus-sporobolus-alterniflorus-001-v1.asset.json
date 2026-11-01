@@ -1,0 +1,73 @@
+{
+  "number": 92,
+  "koreanName": "스무스코드그라스",
+  "scientificName": "Sporobolus alterniflorus",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "side-oats",
+  "height": 0.9,
+  "seed": 3675765497,
+  "variantCount": 2,
+  "slug": "sporobolus-alterniflorus",
+  "source": {
+    "title": "Wisconsin DNR wetland ecology",
+    "url": "https://dnr.wisconsin.gov/topic/wetlands/ecology"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "한쪽으로 늘어선 낟알",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-sporobolus-alterniflorus-001-v1",
+  "glb": "092-sporobolus-alterniflorus/ew3d-nature-landscape-plus-sporobolus-alterniflorus-001-v1.glb",
+  "preview": "092-sporobolus-alterniflorus/ew3d-nature-landscape-plus-sporobolus-alterniflorus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0366,
+    "depth": 0.8062,
+    "height": 0.8534
+  },
+  "triangles": 3192,
+  "bytes": 409280,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.1850422628179224,
+        0.0007922908997579046,
+        -0.08710790603427013
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.15895634307405251,
+        0.0007922908997579046,
+        0.04663964376608992
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.0129577371820776,
+        0.0007922908997579046,
+        -0.08710790603427013
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "4a856da8ccc335c543a5e7190c1829828df1e92ef7d5b073779ab6b94e66042f",
+  "fileSHA256": "317f98a0625235c1d3e53628b64e294fbecc81570e91e8302191e9958dc8fc87",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

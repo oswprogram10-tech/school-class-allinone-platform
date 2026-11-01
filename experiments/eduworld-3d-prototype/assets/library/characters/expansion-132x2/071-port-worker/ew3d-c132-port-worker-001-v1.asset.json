@@ -1,0 +1,170 @@
+{
+  "number": 71,
+  "groupNumber": 12,
+  "group": "어업·해양",
+  "name": "항만 작업자",
+  "slug": "port-worker",
+  "kind": "character",
+  "identifyingFeatures": "안전모·조끼·화물 작업 소품",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "항만 작업자",
+  "scientificName": "port worker",
+  "form": "port-worker",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-port-worker-001-v1",
+  "glb": "071-port-worker/ew3d-c132-port-worker-001-v1.glb",
+  "preview": "071-port-worker/ew3d-c132-port-worker-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7905,
+    "depth": 0.3423,
+    "height": 1.733
+  },
+  "nominalBodyHeightGameUnits": 1.696,
+  "triangles": 3124,
+  "bytes": 404820,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.28855774258288625,
+        0.9449883170570967,
+        0.07158540530824996
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.29062864529081817,
+        0.9449883170570967,
+        0.12747181115571266
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.05481030983469858,
+        1.5594339464382003,
+        0.13562106524474266
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.0263977184440145,
+        1.5594339464382003,
+        0.13562106524474266
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.014206295695342042,
+        1.5444970343298785,
+        0.0055378347612485695
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.014206295695342042,
+        0.0,
+        0.04110191120963393
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1310596897400368,
+        0.0,
+        0.04110191120963393
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.10264709834935272,
+        0.0,
+        0.04110191120963393
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.014206295695342042,
+        1.0364387993529447,
+        0.5948853873344916
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.014206295695342042,
+        0.05,
+        0.17116481936372896
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "vest 역할 의상",
+    "single 정적 자세",
+    "helmet 머리 장비",
+    "radio 착용 소품",
+    "hook 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "helmet",
+    "primary": "hook",
+    "secondary": "radio",
+    "pose": "single"
+  },
+  "visualSignature": "둥근 곱슬 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · radio 착용 소품 · hook 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "e9f356aa6c621b5ddac747fbc73a70f8173115cc588c22b70b5867660cb674c1",
+  "fileSHA256": "9b16d105d05130f76f656a39a06ffb7cf679fdc03a05a85bd78200c443558644",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "071-port-worker/ew3d-c132-port-worker-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

@@ -1,0 +1,81 @@
+{
+  "number": 170,
+  "koreanName": "세모고랭이형",
+  "scientificName": "Schoenoplectus pungens",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "bulrush",
+  "height": 0.65,
+  "seed": 311399923,
+  "variantCount": 2,
+  "slug": "schoenoplectus-pungens",
+  "source": {
+    "title": "Wisconsin DNR wetland ecology",
+    "url": "https://dnr.wisconsin.gov/topic/wetlands/ecology"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "곧은 줄기 끝의 갈색 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-schoenoplectus-pungens-002-v1",
+  "glb": "170-schoenoplectus-pungens/ew3d-nature-landscape-plus-schoenoplectus-pungens-002-v1.glb",
+  "preview": "170-schoenoplectus-pungens/ew3d-nature-landscape-plus-schoenoplectus-pungens-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.844,
+    "depth": 0.7687,
+    "height": 0.6383
+  },
+  "triangles": 3720,
+  "bytes": 476192,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.15729887274414098,
+        0.0006393817953938866,
+        0.03047969059721234
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1676651436218114,
+        0.0006393817953938866,
+        0.15682654264195248
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.013393873578814601,
+        0.0006393817953938866,
+        -0.15584823119442082
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.029745127255859066,
+        0.0006393817953938866,
+        0.03047969059721234
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "55a470236730804aea4a24dff6cd1116348c13f418e957f47f82d22328f4d2ed",
+  "fileSHA256": "f063d2e159a0e8fe2bb8c10033cd13361b2b891676ec90a61c48fadfd6bdf0d6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

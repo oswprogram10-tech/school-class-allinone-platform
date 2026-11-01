@@ -1,0 +1,317 @@
+{
+  "number": 16,
+  "groupNumber": 2,
+  "group": "반려·소형 포유동물",
+  "koreanName": "집쥐",
+  "slug": "house-mouse",
+  "silhouetteCue": "뾰족한 주둥이·큰 귀·긴 가는 꼬리",
+  "habitat": "주거·보호 시설",
+  "placement": "ground",
+  "scaleClass": "소형–중형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/016-house-mouse/ew3d-a160-house-mouse-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "house mouse",
+  "form": "house-mouse",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-house-mouse-001-v1",
+  "glb": "016-house-mouse/ew3d-a160-house-mouse-001-v1.glb",
+  "preview": "016-house-mouse/ew3d-a160-house-mouse-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0739,
+    "depth": 0.3105,
+    "height": 0.0844
+  },
+  "triangles": 3316,
+  "bytes": 435468,
+  "frontAxis": "+Z",
+  "anchors": {
+    "hind.left.knee": {
+      "position": [
+        -0.020909999999999998,
+        0.029872,
+        0.012627995899334124
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.left.hock": {
+      "position": [
+        -0.023430000000000003,
+        0.022080999999999996,
+        0.008615995899334122
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
+    "hind.left.root": {
+      "position": [
+        -0.01875,
+        0.03655,
+        0.010740995899334124
+      ],
+      "kind": "limb-root"
+    },
+    "hind.left.tip": {
+      "position": [
+        -0.02475,
+        0.018,
+        0.00989099589933412
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.left.contact": {
+      "position": [
+        -0.02475,
+        0.0,
+        0.00989099589933412
+      ],
+      "kind": "ground-contact"
+    },
+    "front.left.knee": {
+      "position": [
+        -0.020909999999999998,
+        0.029872,
+        0.08172909589933411
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.left.hock": {
+      "position": [
+        -0.023430000000000003,
+        0.022080999999999996,
+        0.08245159589933412
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
+    "front.left.root": {
+      "position": [
+        -0.01875,
+        0.03655,
+        0.08208099589933411
+      ],
+      "kind": "limb-root"
+    },
+    "front.left.tip": {
+      "position": [
+        -0.02475,
+        0.018,
+        0.08293099589933411
+      ],
+      "kind": "limb-tip"
+    },
+    "front.left.contact": {
+      "position": [
+        -0.02475,
+        0.0,
+        0.08293099589933411
+      ],
+      "kind": "ground-contact"
+    },
+    "hind.right.knee": {
+      "position": [
+        0.020909999999999998,
+        0.029872,
+        0.012627995899334124
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.right.hock": {
+      "position": [
+        0.023430000000000003,
+        0.022080999999999996,
+        0.008615995899334122
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
+    "hind.right.root": {
+      "position": [
+        0.01875,
+        0.03655,
+        0.010740995899334124
+      ],
+      "kind": "limb-root"
+    },
+    "hind.right.tip": {
+      "position": [
+        0.02475,
+        0.018,
+        0.00989099589933412
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.right.contact": {
+      "position": [
+        0.02475,
+        0.0,
+        0.00989099589933412
+      ],
+      "kind": "ground-contact"
+    },
+    "front.right.knee": {
+      "position": [
+        0.020909999999999998,
+        0.029872,
+        0.08172909589933411
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.right.hock": {
+      "position": [
+        0.023430000000000003,
+        0.022080999999999996,
+        0.08245159589933412
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
+    "front.right.root": {
+      "position": [
+        0.01875,
+        0.03655,
+        0.08208099589933411
+      ],
+      "kind": "limb-root"
+    },
+    "front.right.tip": {
+      "position": [
+        0.02475,
+        0.018,
+        0.08293099589933411
+      ],
+      "kind": "limb-tip"
+    },
+    "front.right.contact": {
+      "position": [
+        0.02475,
+        0.0,
+        0.08293099589933411
+      ],
+      "kind": "ground-contact"
+    },
+    "eye.left": {
+      "position": [
+        -0.02234759553563278,
+        0.05872551676481753,
+        0.13626412582306557
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.02144627620763278,
+        0.05872551676481753,
+        0.13746588492706557
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.04165,
+        0.04641099589933412
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.054400000000000004,
+        0.11955099589933411
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.04219400000000001,
+        0.15524447864379318
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "종별 몸 비율·귀·주둥이·꼬리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+    "낮은 몸의 짧은 휴식 자세"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 16,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "legPosture": "compact-rest",
+    "legPostureRevision": "2026-10-27-species-stance-r3",
+    "legCount": 4,
+    "bodyPlan": "quadruped",
+    "tailStyle": "thin",
+    "faceEyeScaleFactor": 1.19,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "fc61b54b60c06400bdf4d0a736b5ee318f9b6a599cf7e37bdb01b26702d4643f",
+  "fileSHA256": "12fdf82a391346763790bd63beefa230173b0d917b535593a9efed25de6d6a93",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "016-house-mouse/ew3d-a160-house-mouse-001-v1-side.png",
+  "visualSignature": "종별 몸 비율·귀·주둥이·꼬리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴 · 낮은 몸의 짧은 휴식 자세",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 16,
+    "face": "작고 반짝이는 옆눈을 살짝 강조",
+    "identity": "큰 둥근 귀와 뾰족한 코, 짧은 수염 유지",
+    "caution": "귀가 눈보다 앞에 겹쳐 가리지 않게 함"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

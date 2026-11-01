@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 42,
+  "slug": "weatherinstruments",
+  "variant": 1,
+  "koreanName": "기상 관측 장비 세트",
+  "variationName": "통합 기상 관측 마스트",
+  "assetId": "ew3d-prop-edu-weatherinstruments-001",
+  "glb": "ew3d-prop-edu-weatherinstruments-001-v1.glb",
+  "preview": "ew3d-prop-edu-weatherinstruments-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.8412,
+    "height": 1.1096
+  },
+  "triangles": 1244,
+  "bytes": 163944,
+  "meshSHA256": "42b8409abbcf183c8e7a874973195027616eaf63e36dc75383ad485a159a6288",
+  "features": [
+    "mast, anemometer, weather vane and rain gauge"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

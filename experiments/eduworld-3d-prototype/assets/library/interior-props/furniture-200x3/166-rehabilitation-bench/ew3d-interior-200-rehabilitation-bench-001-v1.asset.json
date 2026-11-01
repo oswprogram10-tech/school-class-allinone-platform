@@ -1,0 +1,56 @@
+{
+  "number": 166,
+  "localIndex": 5,
+  "groupNumber": 17,
+  "group": "돌봄·의료 가구",
+  "koreanName": "재활 운동 벤치",
+  "scientificName": "rehabilitation bench",
+  "slug": "rehabilitation-bench",
+  "form": "rehabilitation-bench",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · 직선 상판 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "직선 상판",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-rehabilitation-bench-001-v1",
+  "glb": "166-rehabilitation-bench/ew3d-interior-200-rehabilitation-bench-001-v1.glb",
+  "preview": "166-rehabilitation-bench/ew3d-interior-200-rehabilitation-bench-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.65,
+    "depth": 0.6,
+    "height": 0.52
+  },
+  "triangles": 124,
+  "bytes": 21664,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.524,
+        0.0
+      ],
+      "kind": "lie-down"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d4697cbfa49ddcd9755d9091aa414a167c39a881b83a3018532cfb0d927c08fc",
+  "fileSHA256": "b7c8c5ad00c9d1228b2d15ee17aecea244003e0e576dff5b6f12e32e1f336485",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

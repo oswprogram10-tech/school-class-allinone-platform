@@ -27,6 +27,8 @@ class CloudServices:
         self._game = None
         self._inquiry = inquiry_service
         self._tasks_announcements = None
+        self._notifications = None
+        self._direct_migration = None
         self._classroom_toolkit = None
         self._classroom_diagnostics = None
         self._growth_timeline = None
@@ -34,6 +36,12 @@ class CloudServices:
         self._game_content = None
         self._network_diagnostics = None
         self._server_game = None
+        self._guardian_portal = None
+        self._guardian_engagement = None
+        self._attendance = None
+        self._school_admin = None
+        self._school_admin_provisioning = None
+        self._external_links = None
 
     def _get(self, attribute, factory):
         value = getattr(self, attribute)
@@ -77,6 +85,7 @@ class CloudServices:
                 self.curriculum_data(), self.classroom_data(), self.backups(),
                 game_service_provider=lambda: self.game(),
                 server_game_service_provider=lambda: self.server_game(),
+                inquiry_service_provider=lambda: self.inquiry(),
             )
         return self._get("_learning", create)
 
@@ -105,7 +114,7 @@ class CloudServices:
     def assessment_data(self):
         def create():
             from .assessment_data import AssessmentDataService
-            return AssessmentDataService(self.identity())
+            return AssessmentDataService(self.identity(), notification_provider=self.notifications)
         return self._get("_assessment_data", create)
 
     def curriculum_data(self):
@@ -152,8 +161,15 @@ class CloudServices:
     def tasks_announcements(self):
         def create():
             from .tasks_announcements import TasksAnnouncementsService
-            return TasksAnnouncementsService(self.identity(), self.classroom_data())
+            return TasksAnnouncementsService(self.identity(), self.classroom_data(),
+                                             notification_provider=self.notifications)
         return self._get("_tasks_announcements", create)
+
+    def notifications(self):
+        def create():
+            from .notifications import NotificationService
+            return NotificationService(self.identity())
+        return self._get("_notifications", create)
 
     def classroom_toolkit(self):
         def create():
@@ -196,3 +212,49 @@ class CloudServices:
                                      build_bucket=build_bucket,
                                      cloud_client=ServerGameCloudClient.from_environment(self.settings.project_id))
         return self._get("_server_game", create)
+
+    def guardian_portal(self):
+        def create():
+            from .guardian_portal import GuardianPortalService
+            return GuardianPortalService(self.identity(), self.evaluation_materials())
+        return self._get("_guardian_portal", create)
+
+    def guardian_engagement(self):
+        def create():
+            from .guardian_engagement import GuardianEngagementService
+            return GuardianEngagementService(
+                self.identity(), self.guardian_portal(),
+                evaluation_materials_provider=self.evaluation_materials,
+                notification_provider=self.notifications)
+        return self._get("_guardian_engagement", create)
+
+    def attendance(self):
+        def create():
+            from .attendance import AttendanceService
+            return AttendanceService(self.identity())
+        return self._get("_attendance", create)
+
+    def school_admin(self):
+        def create():
+            from .school_admin import SchoolAdminDashboardService
+            return SchoolAdminDashboardService(self.identity())
+        return self._get("_school_admin", create)
+
+    def school_admin_provisioning(self):
+        def create():
+            from .school_admin import SchoolAdminProvisioningService
+            return SchoolAdminProvisioningService(self.identity())
+        return self._get("_school_admin_provisioning", create)
+
+    def external_links(self):
+        def create():
+            from .external_links import ExternalLinkService
+            return ExternalLinkService(self.identity())
+        return self._get("_external_links", create)
+
+    def direct_migration(self):
+        def create():
+            from .direct_migration import DirectMigrationService
+            return DirectMigrationService(self.identity(), self.classroom_data(),
+                                          self.assessment_data(), self.evaluation_materials())
+        return self._get("_direct_migration", create)

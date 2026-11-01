@@ -1,0 +1,107 @@
+{
+  "number": 143,
+  "groupNumber": 18,
+  "group": "그 밖의 수중 무척추동물",
+  "koreanName": "해면동물",
+  "slug": "sponge",
+  "silhouetteCue": "관·구멍이 있는 붙박이 몸 구조",
+  "habitat": "바다·갯벌·해양 관찰 수조",
+  "placement": "substrate",
+  "scaleClass": "미소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/143-sponge/ew3d-a160-sponge-001-v1.glb",
+  "actualPlacement": "substrate",
+  "scientificName": "sponge",
+  "form": "sponge",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-sponge-001-v1",
+  "glb": "143-sponge/ew3d-a160-sponge-001-v1.glb",
+  "preview": "143-sponge/ew3d-a160-sponge-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2089,
+    "depth": 0.1758,
+    "height": 0.2199
+  },
+  "triangles": 840,
+  "bytes": 113804,
+  "frontAxis": "+Z",
+  "anchors": {
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "substrate-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "substrate-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.10993125000000001,
+        0.08788000000000001
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "열린 출수구가 있는 연결된 관상 해면",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 143,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 0,
+    "bodyPlan": "tube-sponge"
+  },
+  "recommendedDisplayScale": 1.364489169367218,
+  "appliedScale": 1.0,
+  "geometrySHA256": "39b653e55dbc7d670bf71a237d5142e9db512712b96bd3647a8dd8a95bf7ab38",
+  "fileSHA256": "0ac87400bf1916c78d0444039995b62023737abc95915edb9a39137746161185",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "143-sponge/ew3d-a160-sponge-001-v1-side.png",
+  "visualSignature": "열린 출수구가 있는 연결된 관상 해면 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 143,
+    "face": "관의 열린 끝을 둥글게 정리하고 명도 차이 추가",
+    "identity": "관 모양과 윗부분 개구부 유지",
+    "caution": "개구부를 입으로, 점을 눈으로 의인화하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

@@ -1,0 +1,81 @@
+{
+  "number": 96,
+  "koreanName": "가을강아지풀",
+  "scientificName": "Setaria faberi",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "droop-bottlebrush",
+  "height": 0.55,
+  "seed": 1188600251,
+  "variantCount": 2,
+  "slug": "setaria-faberi",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "휘어진 병솔형 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-setaria-faberi-002-v1",
+  "glb": "096-setaria-faberi/ew3d-nature-landscape-plus-setaria-faberi-002-v1.glb",
+  "preview": "096-setaria-faberi/ew3d-nature-landscape-plus-setaria-faberi-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7469,
+    "depth": 0.7422,
+    "height": 0.6111
+  },
+  "triangles": 7056,
+  "bytes": 896468,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.14762421730520497,
+        0.0005332347237113331,
+        0.019202435443869043
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.12734533500444706,
+        0.0005332347237113331,
+        0.12611131025095684
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.0031918934934733207,
+        0.0005332347237113331,
+        -0.1384596522259744
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.010643782694795073,
+        0.0005332347237113331,
+        0.019202435443869043
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "e8483ac38acc52467ba8d3dddd82bcac566ac168d0853cb04d9abfcadd5adc69",
+  "fileSHA256": "6fe75db8583c905554c4b04fa4da96c07795db7b192039b688b5d20b1e934452",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

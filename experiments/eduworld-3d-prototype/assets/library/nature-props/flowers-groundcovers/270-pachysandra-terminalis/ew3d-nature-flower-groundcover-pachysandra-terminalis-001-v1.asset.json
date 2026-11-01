@@ -1,0 +1,78 @@
+{
+  "number": 270,
+  "koreanName": "일본수호초",
+  "scientificName": "Pachysandra terminalis",
+  "modeledTaxon": "Pachysandra terminalis",
+  "slug": "pachysandra-terminalis",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "일본수호초"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-pachysandra-terminalis-001-v1",
+  "glb": "270-pachysandra-terminalis/ew3d-nature-flower-groundcover-pachysandra-terminalis-001-v1.glb",
+  "preview": "270-pachysandra-terminalis/ew3d-nature-flower-groundcover-pachysandra-terminalis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3409,
+    "depth": 0.3613,
+    "height": 0.3769
+  },
+  "triangles": 9576,
+  "bytes": 1214084,
+  "habit": "mat",
+  "floralArchitecture": "spike",
+  "leafType": "whorled",
+  "signature": "mat / spike / whorled 잎 / 5갈래 기본 화피",
+  "petalColor": "EBE7D8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.02317218102524278,
+        0.0044231951688264454,
+        0.0008389534389974251
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.06060231215445634,
+        0.0044231951688264454,
+        0.0008389534389974251
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.044433079749052404,
+        0.0044231951688264454,
+        0.06277131181279327
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.03402456036825462,
+        0.0044231951688264454,
+        -0.12282748397409667
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "18914bad71b148088844e5b06d8c13ea01e50eaaee0495c75c65eb7a18ed3cdc",
+  "fileSHA256": "bda812c919d76a193d8059f29cfa345317ec3b0538929cb7b24ef2112b24f481",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

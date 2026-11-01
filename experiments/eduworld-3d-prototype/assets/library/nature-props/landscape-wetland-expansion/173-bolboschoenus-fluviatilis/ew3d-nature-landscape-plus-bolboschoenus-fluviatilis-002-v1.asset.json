@@ -1,0 +1,81 @@
+{
+  "number": 173,
+  "koreanName": "리버불러시",
+  "scientificName": "Bolboschoenus fluviatilis",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "bulrush",
+  "height": 0.85,
+  "seed": 1281593267,
+  "variantCount": 2,
+  "slug": "bolboschoenus-fluviatilis",
+  "source": {
+    "title": "Wisconsin DNR wetland ecology",
+    "url": "https://dnr.wisconsin.gov/topic/wetlands/ecology"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "곧은 줄기 끝의 갈색 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-bolboschoenus-fluviatilis-002-v1",
+  "glb": "173-bolboschoenus-fluviatilis/ew3d-nature-landscape-plus-bolboschoenus-fluviatilis-002-v1.glb",
+  "preview": "173-bolboschoenus-fluviatilis/ew3d-nature-landscape-plus-bolboschoenus-fluviatilis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1566,
+    "depth": 1.092,
+    "height": 0.837
+  },
+  "triangles": 3720,
+  "bytes": 476164,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.19768327993028686,
+        0.0008236598165501074,
+        0.04658780934940779
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.22726966454826614,
+        0.0008236598165501074,
+        0.21181061586945255
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.02553031141511654,
+        0.0008236598165501074,
+        -0.19707178068580475
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.04691272006971314,
+        0.0008236598165501074,
+        0.04658780934940779
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "70dc472768043f113013cea160c18292d89674c30e5b4807c1dce2ad6239e69c",
+  "fileSHA256": "dab25f1fce44db920622ef75c332232eecbb137295baae2466606d69ef2ecab0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,31 @@
+{
+  "allPassed": true,
+  "phase3Count": 23,
+  "completedLandmarks": 54,
+  "remainingLandmarks": 10,
+  "newTriangles": 159092,
+  "newBytes": 20187696,
+  "newTriangleRange": [
+    780,
+    17864
+  ],
+  "totalTriangles": 321190,
+  "totalBytes": 40809256,
+  "generatedCatalogue": 5591,
+  "selectableAssets": 5609,
+  "sourceGlbCount": 5630,
+  "preservedPriorGlbs": 5473,
+  "stableOldIDs": 5568,
+  "parserModels": 54,
+  "placementCases": 432,
+  "browserModels": 54,
+  "newUIEntries": 18,
+  "regressionsPassed": 50,
+  "priorPavilionStairs": {
+    "ascended": true,
+    "descended": true,
+    "deckY": 4.26,
+    "roofRestored": true
+  },
+  "productionDeployment": false
+}

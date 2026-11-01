@@ -1,0 +1,79 @@
+{
+  "number": 92,
+  "koreanName": "산딸나무",
+  "scientificName": "Cornus kousa",
+  "slug": "cornus-kousa",
+  "groupNumber": 19,
+  "group": "꽃이 돋보이는 나무",
+  "architecture": "tiered",
+  "leafType": "oval",
+  "signature": "수평 가지층·네 장의 흰 포엽",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-cornus-kousa-001-v1",
+  "glb": "092-cornus-kousa/ew3d-nature-broadleaf-cornus-kousa-001-v1.glb",
+  "preview": "092-cornus-kousa/ew3d-nature-broadleaf-cornus-kousa-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.6531,
+    "depth": 5.2817,
+    "height": 3.4261
+  },
+  "triangles": 3080,
+  "bytes": 395680,
+  "geometrySHA256": "5ee1a6f49570ce908b72d5e3665f0af03dd313d7bf7619d6fd420c0ae66c1dba",
+  "fileSHA256": "498908fdb0980c92b3c602f1f3421e2bbee9974b924f9887f3ac676f02fd50e8",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.06394214819621213,
+        0.003294985928581151,
+        0.10447049892964588
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.09903125776780297,
+        1.4112949859285813,
+        0.12592546993487413
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.07739130608369407,
+        3.4352949859285817,
+        0.11432286083509029
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.22176,
+      "height": 1.4080000000000001,
+      "center": [
+        -0.06394214819621213,
+        0.7072949859285812,
+        0.10447049892964588
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

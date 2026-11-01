@@ -1,0 +1,52 @@
+{
+  "number": 1096,
+  "assetId": "ew3d-bld-cct-t07-02-b-v1",
+  "candidateId": "T07-02",
+  "groupId": "T07",
+  "domain": "교통",
+  "family": "도로 운영·유지",
+  "name": "졸음쉼터 편의동",
+  "koreanName": "졸음쉼터 편의동",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "rest-stop",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "관제창·차고·설비실·도로 접속",
+  "sourceRefs": [
+    "transport",
+    "industry"
+  ],
+  "glb": "T07/ew3d-bld-cct-t07-02-b-v1.glb",
+  "preview": "T07/ew3d-bld-cct-t07-02-b-v1-preview.png",
+  "rearPreview": "T07/ew3d-bld-cct-t07-02-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 9.712,
+    "depth": 6.5116,
+    "height": 3.5483
+  },
+  "dimensions": {
+    "width": 9.712,
+    "depth": 6.5116,
+    "height": 3.5483
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.4558,
+    "side": "+Z"
+  },
+  "triangles": 1174,
+  "bytes": 154240,
+  "geometrySHA256": "e08e7918fa2e6b151c354d6286d74697da790e9d010472f42a1251bf35a3b618",
+  "fileSHA256": "8963576bc24472f4c24422c70b48c28df14f53f364a92fb4fc79d4551fd27a4e",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

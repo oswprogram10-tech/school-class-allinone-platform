@@ -1,0 +1,62 @@
+{
+  "number": 70,
+  "koreanName": "비단패랭이꽃",
+  "scientificName": "Dianthus plumarius",
+  "modeledTaxon": "Dianthus plumarius",
+  "slug": "dianthus-plumarius",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "비단패랭이꽃"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-dianthus-plumarius-001-v1",
+  "glb": "070-dianthus-plumarius/ew3d-nature-flower-groundcover-dianthus-plumarius-001-v1.glb",
+  "preview": "070-dianthus-plumarius/ew3d-nature-flower-groundcover-dianthus-plumarius-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.249,
+    "depth": 0.2398,
+    "height": 0.2763
+  },
+  "triangles": 1810,
+  "bytes": 234776,
+  "habit": "clump",
+  "floralArchitecture": "fringed",
+  "leafType": "lance",
+  "signature": "clump / fringed / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "DDB0CA",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.015242378461772885,
+        0.001173313469737284,
+        0.006886747750295713
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.015242378461772885,
+        0.001173313469737284,
+        0.006886747750295713
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "97e68f8cf6e7b735094a9ffb0118b05ee64108bea344356c0cf46ca670142338",
+  "fileSHA256": "56db54341100701060c22e72d7b41abebbe5457ef6fa0e88420a38c888527e74",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "number": 195,
+  "koreanName": "동의나물",
+  "scientificName": "Caltha palustris",
+  "modeledTaxon": "Caltha palustris",
+  "slug": "caltha-palustris",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화",
+    "습지·물가"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "동의나물",
+    "물양지꽃"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-caltha-palustris-002-v1",
+  "glb": "195-caltha-palustris/ew3d-nature-flower-groundcover-caltha-palustris-002-v1.glb",
+  "preview": "195-caltha-palustris/ew3d-nature-flower-groundcover-caltha-palustris-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2526,
+    "depth": 0.2685,
+    "height": 0.2727
+  },
+  "triangles": 1820,
+  "bytes": 236112,
+  "habit": "clump",
+  "floralArchitecture": "cup",
+  "leafType": "heart",
+  "signature": "clump / cup / heart 잎 / 5갈래 기본 화피",
+  "petalColor": "E7D278",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.01712565103484643,
+        0.001065037633157052,
+        -0.013702383626578218
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.01712565103484643,
+        0.001065037633157052,
+        -0.013702383626578218
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "15e91a8d48dbbe0f6ddfe31c5b7857149c41c0007fdbce70f87548ac2d67d4a0",
+  "fileSHA256": "93e947532aa3ce78380459f4531c055a488a4affcff40c05808748f25c4b3b1e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

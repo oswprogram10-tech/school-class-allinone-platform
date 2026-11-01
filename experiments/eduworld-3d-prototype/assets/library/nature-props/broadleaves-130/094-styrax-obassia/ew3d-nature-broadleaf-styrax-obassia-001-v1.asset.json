@@ -1,0 +1,79 @@
+{
+  "number": 94,
+  "koreanName": "쪽동백나무",
+  "scientificName": "Styrax obassia",
+  "slug": "styrax-obassia",
+  "groupNumber": 19,
+  "group": "꽃이 돋보이는 나무",
+  "architecture": "flowering",
+  "leafType": "oval",
+  "signature": "큰 둥근 잎·늘어진 흰 꽃차례",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-styrax-obassia-001-v1",
+  "glb": "094-styrax-obassia/ew3d-nature-broadleaf-styrax-obassia-001-v1.glb",
+  "preview": "094-styrax-obassia/ew3d-nature-broadleaf-styrax-obassia-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.2415,
+    "depth": 5.1839,
+    "height": 4.7569
+  },
+  "triangles": 5408,
+  "bytes": 689092,
+  "geometrySHA256": "5674cf7741fa25387b1b12cc159b899f7bc2748e6a558e453d7663097ee3669c",
+  "fileSHA256": "e2b6ef83ae0f52d1a43de56ae65817382053c71c260e94cb24d08141a043d3bc",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.03511641418474154,
+        0.0038881891934873466,
+        0.05876747609936506
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.07371006059176258,
+        1.5718881891934875,
+        0.08266051199155107
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.04091095721306193,
+        3.825888189193488,
+        0.06973942458497359
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.24695999999999999,
+      "height": 1.568,
+      "center": [
+        -0.03511641418474154,
+        0.7878881891934874,
+        0.05876747609936506
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

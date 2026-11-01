@@ -1,0 +1,86 @@
+{
+  "number": 271,
+  "koreanName": "에피메디움",
+  "scientificName": "Epimedium grandiflorum",
+  "modeledTaxon": "Epimedium grandiflorum",
+  "slug": "epimedium-grandiflorum",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "에피메디움"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-epimedium-grandiflorum-002-v1",
+  "glb": "271-epimedium-grandiflorum/ew3d-nature-flower-groundcover-epimedium-grandiflorum-002-v1.glb",
+  "preview": "271-epimedium-grandiflorum/ew3d-nature-flower-groundcover-epimedium-grandiflorum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5854,
+    "depth": 0.6761,
+    "height": 0.2335
+  },
+  "triangles": 12128,
+  "bytes": 1536088,
+  "habit": "mat",
+  "floralArchitecture": "epimedium",
+  "leafType": "trifoliate",
+  "signature": "mat / epimedium / trifoliate 잎 / 5갈래 기본 화피",
+  "petalColor": "E9D7B7",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.004728139776214918,
+        0.005685467522429196,
+        -0.043416880279610964
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.047456781884426105,
+        0.005685467522429196,
+        -0.02727419232693628
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.12569298377114796,
+        0.005685467522429196,
+        0.013772463620013574
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.06373646876011711,
+        0.005685467522429196,
+        -0.21115171277327693
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.07103578598767964,
+        0.005685467522429196,
+        0.16152571246742584
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "d9848ea00f237f6128f381fb4b99f46e31375bee10628438480e1fb91e001744",
+  "fileSHA256": "c1e91fe4fd27da90ab103f84e07c9ca9d1b6f7afca1c1b02287723d54d41c8e5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

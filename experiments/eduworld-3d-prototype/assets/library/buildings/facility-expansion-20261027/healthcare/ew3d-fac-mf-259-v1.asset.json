@@ -1,0 +1,73 @@
+{
+  "number": 178,
+  "researchId": "MF-259",
+  "assetId": "ew3d-fac-mf-259-v1",
+  "name": "임종가족 돌봄 쉼터",
+  "field": "의료·돌봄",
+  "family": "healthcare",
+  "group": "building.facility.healthcare",
+  "features": "가족 휴식실·조용한 출입",
+  "drawnFunctionalFeatures": [
+    "고유 기능 조형 임종가족 돌봄 쉼터",
+    "가족 휴식실·조용한 출입"
+  ],
+  "assetUnit": "독립 건물+부속 설비",
+  "catalogueCategory": "building",
+  "glb": "healthcare/ew3d-fac-mf-259-v1.glb",
+  "gamePath": "assets/library/buildings/facility-expansion-20261027/healthcare/ew3d-fac-mf-259-v1.glb",
+  "dimensions": {
+    "width": 5.88,
+    "depth": 4.94,
+    "height": 3.07
+  },
+  "entrance": {
+    "x": -1.904,
+    "y": 0.0,
+    "z": 2.545,
+    "side": "+Z"
+  },
+  "interiorType": "clinic",
+  "triangles": 566,
+  "bytes": 76728,
+  "geometrySHA256": "5dea162acdaa30d7f9032d8caddb9ebd61cff80922560227eec1e6ba949ffbba",
+  "fileSHA256": "3151d6171d2921d4cb9aa8c427edcd3e849eb1fe409d8b9f056fa00c66c6c58f",
+  "preview": "healthcare/ew3d-fac-mf-259-v1-oblique.png",
+  "frontPreview": "healthcare/ew3d-fac-mf-259-v1-front.png",
+  "sidePreview": "healthcare/ew3d-fac-mf-259-v1-side.png",
+  "sourceRefs": [
+    "hbn",
+    "tissue"
+  ],
+  "status": "기존 모델의 세분화·보강 후보",
+  "supplement": false,
+  "koreanName": "임종가족 돌봄 쉼터",
+  "dimensionsGameUnits": {
+    "width": 5.88,
+    "depth": 4.94,
+    "height": 3.07
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": true,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "단일 주동과 최소 부속설비. 캠퍼스·대규모 단지 확장은 별도 계획.",
+  "comparison": {
+    "name": "약국 · A · 기본형",
+    "id": "model:ew3d-bld-cct-c15-10-a-v1",
+    "assetId": "ew3d-bld-cct-c15-10-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/C15/ew3d-bld-cct-c15-10-a-v1.glb"
+  },
+  "differences": "보유 명세의 ‘약국’와 비교해 가족 휴식실·조용한 출입의 전용 구성은 명시되지 않았다. 동일 기능군의 전용 구역·설비를 분리하는 보강안이며 완전히 새로운 건물 유형으로 합산하면 안 된다."
+}

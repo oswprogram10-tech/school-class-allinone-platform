@@ -1,0 +1,81 @@
+{
+  "number": 158,
+  "koreanName": "오크러시",
+  "scientificName": "Luzula sylvatica",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "woodrush",
+  "height": 0.35,
+  "seed": 1939624084,
+  "variantCount": 2,
+  "slug": "luzula-sylvatica",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "낮은 잎과 갈색 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-luzula-sylvatica-002-v1",
+  "glb": "158-luzula-sylvatica/ew3d-nature-landscape-plus-luzula-sylvatica-002-v1.glb",
+  "preview": "158-luzula-sylvatica/ew3d-nature-landscape-plus-luzula-sylvatica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.545,
+    "depth": 0.5378,
+    "height": 0.3456
+  },
+  "triangles": 3720,
+  "bytes": 476096,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.13231151629834864,
+        0.00033041518205939,
+        0.01875237219558476
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.117869287986724,
+        0.00033041518205939,
+        0.1160233175049375
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.000899894057027905,
+        0.00033041518205939,
+        -0.12469633900603178
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.011688483701651348,
+        0.00033041518205939,
+        0.01875237219558476
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "8ae59d49736f9e3a16ac5c7a49e0a100d178dbc5e9463340915c302a5e30371e",
+  "fileSHA256": "f7676e999306e579c8b65846bab3071b650c39141d693297d0aca351f962a16e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

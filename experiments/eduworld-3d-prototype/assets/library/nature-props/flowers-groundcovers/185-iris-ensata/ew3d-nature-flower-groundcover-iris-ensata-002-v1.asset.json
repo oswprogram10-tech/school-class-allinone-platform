@@ -1,0 +1,63 @@
+{
+  "number": 185,
+  "koreanName": "꽃창포",
+  "scientificName": "Iris ensata",
+  "modeledTaxon": "Iris ensata",
+  "slug": "iris-ensata",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화",
+    "습지·물가"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "꽃창포"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-iris-ensata-002-v1",
+  "glb": "185-iris-ensata/ew3d-nature-flower-groundcover-iris-ensata-002-v1.glb",
+  "preview": "185-iris-ensata/ew3d-nature-flower-groundcover-iris-ensata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0292,
+    "depth": 1.0279,
+    "height": 0.6844
+  },
+  "triangles": 972,
+  "bytes": 129184,
+  "habit": "clump",
+  "floralArchitecture": "iris",
+  "leafType": "sword",
+  "signature": "clump / iris / sword 잎 / 6갈래 기본 화피",
+  "petalColor": "B4ADCE",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.011150413982762786,
+        0.0019248917265568583,
+        -0.041559587535623305
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.011150413982762786,
+        0.0019248917265568583,
+        -0.041559587535623305
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "1c6d40d846c059bd59f2fee236b0d82258bf5611c02e03d56d575eede73700da",
+  "fileSHA256": "95b2a7e3013c8ee28d8feeb3bffd5dda7aefb26d7df3f4ad67fef29923675d65",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

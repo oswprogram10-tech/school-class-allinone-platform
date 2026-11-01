@@ -1,0 +1,81 @@
+{
+  "number": 86,
+  "koreanName": "레드페스큐",
+  "scientificName": "Festuca rubra",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "tuft",
+  "height": 0.2,
+  "seed": 1763203212,
+  "variantCount": 2,
+  "slug": "festuca-rubra",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "낮은 잎 다발",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-festuca-rubra-002-v1",
+  "glb": "086-festuca-rubra/ew3d-nature-landscape-plus-festuca-rubra-002-v1.glb",
+  "preview": "086-festuca-rubra/ew3d-nature-landscape-plus-festuca-rubra-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4098,
+    "depth": 0.3853,
+    "height": 0.1871
+  },
+  "triangles": 2256,
+  "bytes": 290936,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.12744674221724392,
+        0.00019716283524425619,
+        0.02400442265550523
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.12273406206782872,
+        0.00019716283524425619,
+        0.12127536796485797
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.003964880024076817,
+        0.00019716283524425619,
+        -0.1194442885461113
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.01655325778275607,
+        0.00019716283524425619,
+        0.02400442265550523
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "3c9901466601adf28b6866d09ebe4943bfcacc574007f5d2c1130d27099eef05",
+  "fileSHA256": "6c6a90a8fb907483371063bc4c0397ccc9ba23fbb25b6ab8fdb407bdec61999c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

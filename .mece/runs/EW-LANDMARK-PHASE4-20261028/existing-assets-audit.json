@@ -1,0 +1,72 @@
+[
+  {
+    "id": "SKY-17",
+    "name": "아쿠아 타워",
+    "nameMatches": [],
+    "originalReference": "https://studiogang.com/wp-content/uploads/reveal-aqua-tower-lr.pdf",
+    "scope": "본체 한 동"
+  },
+  {
+    "id": "SKY-19",
+    "name": "알 함라 타워",
+    "nameMatches": [],
+    "originalReference": "https://www.alhamratower.com/",
+    "scope": "타워 본체; 쇼핑센터는 별도"
+  },
+  {
+    "id": "TWR-07",
+    "name": "광저우타워",
+    "nameMatches": [],
+    "originalReference": "https://www.arup.com/globalassets/downloads/countries/arup-in-japan-english.pdf",
+    "scope": "탑 구조물"
+  },
+  {
+    "id": "CUL-02",
+    "name": "빌바오 구겐하임 미술관",
+    "nameMatches": [],
+    "originalReference": "https://www.guggenheim-bilbao.eus/en/the-building/the-construction",
+    "scope": "미술관 본체; 외부 작품은 별도"
+  },
+  {
+    "id": "CUL-04",
+    "name": "헤이다르 알리예프 센터",
+    "nameMatches": [],
+    "originalReference": "https://azerbaijan.travel/heydar-aliyev-centre-baku",
+    "scope": "센터 본체; 광장 범위 분리"
+  },
+  {
+    "id": "CUL-11",
+    "name": "동대문디자인플라자",
+    "nameMatches": [],
+    "originalReference": "https://english.seoul.go.kr/seoul-policy-archive/dongdaemun-design-plaza/",
+    "scope": "연결 본체 범위 지정; 공원 별도"
+  },
+  {
+    "id": "CUL-12",
+    "name": "카타르 국립박물관",
+    "nameMatches": [],
+    "originalReference": "https://nmoq.org.qa/en/about-us/architecture/",
+    "scope": "연결 전시동 본체; 옛 궁전 범위 별도"
+  },
+  {
+    "id": "HER-08",
+    "name": "몽생미셸 수도원",
+    "nameMatches": [],
+    "originalReference": "https://www.montsaintmichel.net/abbaye-mont-saint-michel.fr2023/en/Explore/The-Merveille/",
+    "scope": "수도원 본체; 섬 전체 세트 아님"
+  },
+  {
+    "id": "HER-13",
+    "name": "사그라다 파밀리아",
+    "nameMatches": [],
+    "originalReference": "https://sagradafamilia.org/documents/20142/1693659/SF_Booklet_04_20260227_digital_AF.pdf/6887364b-2f83-e9ae-006f-b3d08fba4428",
+    "scope": "성당 본체; 시점별 공사 외형 구분"
+  },
+  {
+    "id": "HER-14",
+    "name": "앙코르와트",
+    "nameMatches": [],
+    "originalReference": "https://whc.unesco.org/en/list/668",
+    "scope": "중앙 탑군 범위 계획; 유적공원 전체 제외"
+  }
+]

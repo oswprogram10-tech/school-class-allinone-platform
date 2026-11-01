@@ -1,0 +1,28 @@
+{
+  "ideaNumber": 21,
+  "slug": "animalcell",
+  "variant": 1,
+  "koreanName": "동물 세포 단면 모형",
+  "variationName": "둥근 세포 절개형",
+  "assetId": "ew3d-prop-edu-animalcell-001",
+  "glb": "ew3d-prop-edu-animalcell-001-v1.glb",
+  "preview": "ew3d-prop-edu-animalcell-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.95,
+    "depth": 0.75,
+    "height": 0.586
+  },
+  "triangles": 1422,
+  "bytes": 185428,
+  "meshSHA256": "de6ae761961e90165e339b274dd45d5cc76d042c79013a0f3ff6ecb0a0271a52",
+  "features": [
+    "rounded membrane, nucleus and mitochondria",
+    "complete cutaway"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

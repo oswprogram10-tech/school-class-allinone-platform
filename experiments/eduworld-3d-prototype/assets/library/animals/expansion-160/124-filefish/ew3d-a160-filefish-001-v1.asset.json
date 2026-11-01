@@ -1,0 +1,138 @@
+{
+  "number": 124,
+  "groupNumber": 16,
+  "group": "바다 어류",
+  "koreanName": "쥐치",
+  "slug": "filefish",
+  "silhouetteCue": "마름모 몸통·작은 입·등의 가시",
+  "habitat": "바다·해양 관찰 수조",
+  "placement": "underwater",
+  "scaleClass": "소형–초대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/124-filefish/ew3d-a160-filefish-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "filefish",
+  "form": "filefish",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-filefish-001-v1",
+  "glb": "124-filefish/ew3d-a160-filefish-001-v1.glb",
+  "preview": "124-filefish/ew3d-a160-filefish-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1036,
+    "depth": 0.2161,
+    "height": 0.1287
+  },
+  "triangles": 988,
+  "bytes": 134676,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.008816435779288001,
+        0.06000530706748445,
+        0.0970715614288151
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.00844376764671658,
+        0.06000530706748445,
+        0.09756845227224367
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "swim-centre": {
+      "position": [
+        3.469446951953614e-18,
+        0.05528846153846153,
+        0.019586578309836657
+      ],
+      "kind": "swim-centre"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.0643545574576477,
+        0.10805078432752599
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "옆으로 납작한 몸·한 개 등 가시",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 124,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.17,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "bodyPlan": "fish",
+    "pectoralFinCount": 2,
+    "tailFinPlane": "vertical-YZ"
+  },
+  "recommendedDisplayScale": 1.3882361052124952,
+  "appliedScale": 1.0,
+  "geometrySHA256": "723d974431a87ff28db10c6093b33b6fc428eb2144f2b748c2f4c082c09934f0",
+  "fileSHA256": "f130d64dd9b642e30e8c4cfe60be190552eb52d6e1a5278a5b55715f5a892a86",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "124-filefish/ew3d-a160-filefish-001-v1-side.png",
+  "visualSignature": "옆으로 납작한 몸·한 개 등 가시 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 124,
+    "face": "작은 옆눈을 머리의 가시와 분리",
+    "identity": "작은 입과 높은 납작한 머리·등 가시 유지",
+    "caution": "등 가시가 얼굴 위의 귀처럼 보이지 않게"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

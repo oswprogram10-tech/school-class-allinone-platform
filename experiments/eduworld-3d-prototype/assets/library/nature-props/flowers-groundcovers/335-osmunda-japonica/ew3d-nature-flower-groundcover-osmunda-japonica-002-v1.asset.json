@@ -1,0 +1,86 @@
+{
+  "number": 335,
+  "koreanName": "고비",
+  "scientificName": "Osmunda japonica",
+  "modeledTaxon": "Osmunda japonica",
+  "slug": "osmunda-japonica",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "고비"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-osmunda-japonica-002-v1",
+  "glb": "335-osmunda-japonica/ew3d-nature-flower-groundcover-osmunda-japonica-002-v1.glb",
+  "preview": "335-osmunda-japonica/ew3d-nature-flower-groundcover-osmunda-japonica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0497,
+    "depth": 1.422,
+    "height": 0.5014
+  },
+  "triangles": 13392,
+  "bytes": 1694432,
+  "habit": "fern",
+  "floralArchitecture": "fern",
+  "leafType": "fern",
+  "signature": "fern / fern / fern 잎",
+  "petalColor": "C5D7AD",
+  "foliageColor": "A9BE9D",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.06842526524564366,
+        0.001987153090373666,
+        -0.047083274282802956
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.19131977620526142,
+        0.001987153090373666,
+        -0.009067547164946066
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.21644467175908969,
+        0.001987153090373666,
+        0.0875965571127593
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.2296581332152464,
+        0.001987153090373666,
+        -0.4420956562933285
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.24684788827234713,
+        0.001987153090373666,
+        0.43555268470607966
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "c662baee2a37737e0c5bba8826776865d9f7a54d92d946757cf0e40faa8ddf33",
+  "fileSHA256": "39def54429cc3653d9d43a98015c100951fe79b331b8f692283e53603b7abe15",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

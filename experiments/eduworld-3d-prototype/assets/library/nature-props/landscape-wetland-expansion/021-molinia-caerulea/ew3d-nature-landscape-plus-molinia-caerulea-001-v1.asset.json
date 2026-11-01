@@ -1,0 +1,73 @@
+{
+  "number": 21,
+  "koreanName": "몰리니아 카이룰레아",
+  "scientificName": "Molinia caerulea",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "airy",
+  "height": 0.8,
+  "seed": 3702478484,
+  "variantCount": 2,
+  "slug": "molinia-caerulea",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가지 친 성긴 꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-molinia-caerulea-001-v1",
+  "glb": "021-molinia-caerulea/ew3d-nature-landscape-plus-molinia-caerulea-001-v1.glb",
+  "preview": "021-molinia-caerulea/ew3d-nature-landscape-plus-molinia-caerulea-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8747,
+    "depth": 0.687,
+    "height": 0.8522
+  },
+  "triangles": 3240,
+  "bytes": 415304,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.15853584300663295,
+        0.0007270805282872713,
+        -0.04537444672032595
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.14724069556401143,
+        0.0007270805282872713,
+        0.07351226421332742
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.017464156993367064,
+        0.0007270805282872713,
+        -0.04537444672032595
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "d7c831220e13e36635a51d4f3ee2ceb94100a62b52a195d737ce3e2caa1ab103",
+  "fileSHA256": "523ac85447194eeb27c7ce0adbb81c3020b3e023da7b535916f34500a2f5bc22",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

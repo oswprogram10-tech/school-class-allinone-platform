@@ -1,0 +1,178 @@
+{
+  "candidateId": "HER-01",
+  "assetId": "ew3d-landmark-her-01-v1",
+  "phase": 2,
+  "koreanName": "타지마할",
+  "englishName": "Taj Mahal",
+  "group": "역사·문화유산",
+  "glb": "HER-01/ew3d-landmark-her-01-v1.glb",
+  "preview": "HER-01/ew3d-landmark-her-01-v1-preview.png",
+  "sidePreview": "HER-01/ew3d-landmark-her-01-v1-side.png",
+  "rearPreview": "HER-01/ew3d-landmark-her-01-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 14.4,
+    "depth": 14.4,
+    "height": 10.2
+  },
+  "triangles": 3913,
+  "bytes": 501404,
+  "fileSHA256": "656629434f357e686069bd7f3eeb0c3ef168406792bc1011382dd412b332b8c5",
+  "geometrySHA256": "43f74a27729d4ae8696f1f089ecdb764f0b5a6d9494e6cf5c4fde77eebd56a4e",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 3.865,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "culture",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "중앙 묘당·돔·네 첨탑",
+    "중앙 묘당과 네 첨탑을 우선; 정원은 별도",
+    "중앙 건축군 범위 계획"
+  ],
+  "landmarkStructure": {
+    "centralMausoleum": 1,
+    "cornerMinarets": 4,
+    "surroundingGardenIncluded": false
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://whc.unesco.org/en/list/252"
+  ],
+  "sourceScope": "중앙 건축군 범위 계획",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "her-01-persian",
+    "description": "대칭 대리석 첨두 아치와 짙은 목재 양개문",
+    "kind": "persian",
+    "canopy": "pointed",
+    "surround": "marble",
+    "leafMaterial": "bronze",
+    "leafWidth": 1.65,
+    "leafHeight": 2.15,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.255,
+      3.745
+    ],
+    "portalBounds": {
+      "min": [
+        -1.005,
+        0.18,
+        3.4099999999999997
+      ],
+      "max": [
+        1.005,
+        2.5500000000000003,
+        3.67
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.627,
+        0.34,
+        3.55
+      ],
+      [
+        -0.627,
+        0.65,
+        3.55
+      ],
+      [
+        -0.627,
+        1.05,
+        3.55
+      ],
+      [
+        -0.627,
+        1.5,
+        3.55
+      ],
+      [
+        -0.627,
+        1.85,
+        3.55
+      ],
+      [
+        0.0,
+        0.34,
+        3.55
+      ],
+      [
+        0.0,
+        0.65,
+        3.55
+      ],
+      [
+        0.0,
+        1.05,
+        3.55
+      ],
+      [
+        0.0,
+        1.5,
+        3.55
+      ],
+      [
+        0.0,
+        1.85,
+        3.55
+      ],
+      [
+        0.627,
+        0.34,
+        3.55
+      ],
+      [
+        0.627,
+        0.65,
+        3.55
+      ],
+      [
+        0.627,
+        1.05,
+        3.55
+      ],
+      [
+        0.627,
+        1.5,
+        3.55
+      ],
+      [
+        0.627,
+        1.85,
+        3.55
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 3168,
+      "matchedOriginalBodyTriangles": 3168,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      3.71
+    ]
+  }
+}

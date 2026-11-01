@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 53,
+  "slug": "rocketsection",
+  "variant": 3,
+  "koreanName": "로켓 단면 전시물",
+  "variationName": "분리 단계 비교형",
+  "assetId": "ew3d-prop-edu-rocketsection-003",
+  "glb": "ew3d-prop-edu-rocketsection-003-v1.glb",
+  "preview": "ew3d-prop-edu-rocketsection-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8167,
+    "depth": 0.7,
+    "height": 1.3767
+  },
+  "triangles": 776,
+  "bytes": 104016,
+  "meshSHA256": "8342b5a1c617f2f5b070293a41df97fa730fe7d86c29a321c895a711d78e8efd",
+  "features": [
+    "separated stages on support mounts"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

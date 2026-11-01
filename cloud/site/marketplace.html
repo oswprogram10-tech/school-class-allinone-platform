@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>생각쑥쑥 · 교사 자료 마켓플레이스</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/public-home.css">
+<link rel="stylesheet" href="/marketplace.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="생각쑥쑥 홈">생각쑥쑥</a>
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <a href="/">서비스 홈</a>
+      <a href="/교사용_프로그램/essay.html">교사 화면</a>
+    </nav>
+    <div class="header-actions">
+      <span class="pill pill-ghost" id="session-state" role="status">세션 확인 중</span>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="market-main">
+  <section class="market-head">
+    <h1>교사 자료 마켓플레이스</h1>
+    <p class="market-sub">교사가 게시한 문항과 자작 게임을 한 화면에서 검색하고, 내 계정에 담거나 파일로 내려받으세요. 조회·공유·다운로드는 교사 로그인이 필요합니다.</p>
+    <div class="market-head-actions">
+      <a class="pill pill-ghost" href="/교사용_프로그램/essay.html">교사 화면으로</a>
+      <a class="pill pill-ghost" href="/cloud-games.html">게임 관제실</a>
+    </div>
+  </section>
+
+  <section class="market-toolbar" aria-label="자료 검색">
+    <form id="search-form" class="search-row" role="search">
+      <label class="visually-hidden" for="search-input">통합 검색</label>
+      <input id="search-input" type="search" placeholder="제목·설명·교과·단원·태그 검색" autocomplete="off">
+      <button class="pill pill-solid" type="submit">검색</button>
+      <button class="pill pill-ghost" type="button" id="reset-filters">조건 지우기</button>
+    </form>
+    <div class="tab-row" role="tablist" aria-label="자료 유형">
+      <button class="tab" type="button" role="tab" data-tab="all" aria-selected="true">전체</button>
+      <button class="tab" type="button" role="tab" data-tab="problem" aria-selected="false">문항</button>
+      <button class="tab" type="button" role="tab" data-tab="game" aria-selected="false">게임</button>
+    </div>
+    <div class="filter-row" id="filter-row">
+      <label>교과 <input id="filter-subject" type="text" maxlength="100" placeholder="예: 과학"></label>
+      <label>학년 <input id="filter-grade" type="text" maxlength="40" placeholder="예: 5학년"></label>
+      <label data-filter="problem">문항 유형 <select id="filter-qtype">
+        <option value="">전체</option><option value="essay">서술형</option><option value="true_false">참·거짓</option>
+        <option value="multiple_choice">객관식</option><option value="matching">연결형</option>
+        <option value="ordering">순서형</option><option value="short_answer">단답형</option><option value="fill_in_blank">빈칸</option>
+      </select></label>
+      <label data-filter="problem">묶음 <select id="filter-bundle">
+        <option value="">전체</option><option value="single">단일 문항</option><option value="bundle">묶음</option>
+      </select></label>
+      <label data-filter="game">게임 분류 <input id="filter-category" type="text" placeholder="예: 수학 게임"></label>
+      <label data-filter="game">실행 방식 <select id="filter-runtime">
+        <option value="">전체</option><option value="static">정적 게임</option><option value="server">서버형 게임</option>
+      </select></label>
+      <label data-filter="game">준비 상태 <select id="filter-ready">
+        <option value="">전체</option><option value="ready">온라인 실행 준비됨</option><option value="source">소스 패키지만</option>
+      </select></label>
+      <span class="sort-note" aria-label="정렬 기준">최신순</span>
+    </div>
+    <div class="filter-row fit-row" id="fit-row" aria-label="수업 적합 조건">
+      <label>성취기준 <input id="filter-standard" type="text" maxlength="100" placeholder="ID 또는 코드(정확히 일치)"></label>
+      <label>소요 시간 <select id="filter-duration">
+        <option value="">전체</option><option value="under20">20분 이하</option>
+        <option value="20to40">21~40분</option><option value="over40">40분 초과</option>
+        <option value="unknown">미기록</option>
+      </select></label>
+      <label>기기 <input id="filter-device" type="text" maxlength="100" placeholder="예: 태블릿 (미기록=unknown)"></label>
+      <label>준비물 <input id="filter-material" type="text" maxlength="100" placeholder="예: 모눈종이 (미기록=unknown)"></label>
+      <label>검토 상태 <select id="filter-review">
+        <option value="">전체</option><option value="reviewed">검토 완료</option>
+        <option value="not_reviewed">검토 미완료</option><option value="unknown">확인 불가</option>
+      </select></label>
+    </div>
+    <div class="head-actions">
+      <button class="pill pill-solid" type="button" id="open-share">자료 공유하기</button>
+      <button class="pill pill-ghost" type="button" id="open-collections">내 컬렉션</button>
+      <button class="pill pill-ghost" type="button" id="open-payment-orders">테스트 결제 내역</button>
+      <button class="pill pill-ghost" type="button" id="open-mine">내 자료</button>
+      <button class="pill pill-ghost" type="button" id="open-reports" hidden>자료 신고 검토</button>
+    </div>
+  </section>
+
+  <p id="market-status" class="market-status" role="status" aria-live="polite"></p>
+  <section id="result-grid" class="market-grid" aria-live="polite"></section>
+  <div class="page-row">
+    <button class="pill pill-ghost" type="button" id="more-button" hidden>다음 페이지</button>
+  </div>
+
+  <dialog id="detail-dialog" class="market-dialog" aria-labelledby="detail-title">
+    <div class="dialog-head">
+      <h2 id="detail-title">자료 상세</h2>
+      <button class="pill pill-ghost" type="button" id="detail-close">닫기</button>
+    </div>
+    <div id="detail-body" class="dialog-body"></div>
+  </dialog>
+
+  <dialog id="share-dialog" class="market-dialog" aria-labelledby="share-title">
+    <div class="dialog-head">
+      <h2 id="share-title">자료 공유하기</h2>
+      <button class="pill pill-ghost" type="button" id="share-close">닫기</button>
+    </div>
+    <div class="dialog-body" id="share-body">
+      <p>공유는 교사 화면의 기존 게시 절차를 그대로 사용합니다. 아래에서 자료 유형을 고르세요.</p>
+      <div class="share-cards">
+        <section class="card share-card">
+          <h3>문항·문항 묶음 공유</h3>
+          <p>내 문제은행에서 1~30개를 선택해 게시합니다. 권리·개인정보 확인, 본문·정답·평가 기준·첨부 미리보기는 기존 화면에서 진행됩니다.</p>
+          <a class="pill pill-solid" href="/교사용_프로그램/essay.html?marketplace-share=problem">문항 공유 화면 열기</a>
+        </section>
+        <section class="card share-card">
+          <h3>자작 게임 공유</h3>
+          <p>검증을 통과해 설치된 정적 게임을 게시하거나, 새 ZIP은 기존 제출·검토 절차로 올립니다. 승인 전 자료는 게시·다운로드·설치가 제한됩니다.</p>
+          <a class="pill pill-solid" href="/cloud-games.html#share">게임 공유 화면 열기</a>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="mine-dialog" class="market-dialog" aria-labelledby="mine-title">
+    <div class="dialog-head">
+      <h2 id="mine-title">내 자료</h2>
+      <button class="pill pill-ghost" type="button" id="mine-close">닫기</button>
+    </div>
+    <div class="dialog-body" id="mine-body"></div>
+  </dialog>
+
+  <dialog id="collections-dialog" class="market-dialog" aria-labelledby="collections-title">
+    <div class="dialog-head">
+      <h2 id="collections-title">내 컬렉션</h2>
+      <button class="pill pill-ghost" type="button" id="collections-close">닫기</button>
+    </div>
+    <div class="dialog-body">
+      <p class="collection-note">컬렉션은 나만 보는 참조 목록입니다. 원본이 철회·승인 취소·삭제되면 표시만 남고, 상세·복사·배정은 원본 권한 검사를 다시 통과해야 합니다.</p>
+      <form id="collection-form" class="collection-form">
+        <label>이름 <input id="collection-name" type="text" maxlength="80" required placeholder="예: 5학년 과학 상태 변화"></label>
+        <label>종류 <select id="collection-kind">
+          <option value="lesson">수업 묶음</option><option value="folder">폴더</option><option value="favorites">즐겨찾기</option>
+        </select></label>
+        <label>설명 <input id="collection-description" type="text" maxlength="300" placeholder="선택"></label>
+        <button class="pill pill-solid" type="submit">컬렉션 만들기</button>
+      </form>
+      <div id="collection-list" class="collection-list"></div>
+      <section id="collection-detail" class="collection-detail" hidden>
+        <div class="collection-detail-head">
+          <h3 id="collection-detail-title"></h3>
+          <button class="pill pill-ghost" type="button" id="collection-delete">컬렉션 삭제</button>
+        </div>
+        <p id="collection-detail-meta" class="collection-note"></p>
+        <ol id="collection-items" class="collection-items"></ol>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog id="copy-dialog" class="market-dialog" aria-labelledby="copy-title">
+    <div class="dialog-head">
+      <h2 id="copy-title">복사 후 바로 배정</h2>
+      <button class="pill pill-ghost" type="button" id="copy-close">닫기</button>
+    </div>
+    <div class="dialog-body">
+      <p id="copy-source" class="collection-note"></p>
+      <form id="copy-form" class="copy-form">
+        <label>학급 <select id="copy-class" required></select></label>
+        <label>시작 <input id="copy-start" type="datetime-local"></label>
+        <label>마감 <input id="copy-due" type="datetime-local"></label>
+        <label class="inline-check"><input id="copy-draft" type="checkbox"> 초안으로 배정 (학생에게 바로 공개하지 않음)</label>
+        <label class="inline-check"><input id="copy-reviewed" type="checkbox" required> 내용·출처·검토 상태를 확인했습니다.</label>
+        <button class="pill pill-solid" type="submit">복사 후 배정</button>
+      </form>
+      <div id="copy-result" class="copy-result" role="status" aria-live="polite"></div>
+    </div>
+  </dialog>
+  <dialog id="report-dialog" class="market-dialog" aria-labelledby="report-title">
+    <div class="dialog-head">
+      <h2 id="report-title">자료 신고 검토</h2>
+      <button class="pill pill-ghost" type="button" id="report-close">닫기</button>
+    </div>
+    <div class="dialog-body" id="report-body"></div>
+  </dialog>
+  <dialog id="payment-orders-dialog" class="market-dialog" aria-labelledby="payment-orders-title">
+    <div class="dialog-head">
+      <h2 id="payment-orders-title">테스트 결제 내역</h2>
+      <button class="pill pill-ghost" type="button" id="payment-orders-close">닫기</button>
+    </div>
+    <div class="dialog-body" id="payment-orders-body"></div>
+  </dialog>
+</main>
+
+<script src="/marketplace.js"></script>
+</body>
+</html>

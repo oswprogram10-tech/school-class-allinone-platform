@@ -1,0 +1,86 @@
+{
+  "number": 234,
+  "koreanName": "사포나리아",
+  "scientificName": "Saponaria ocymoides",
+  "modeledTaxon": "Saponaria ocymoides",
+  "slug": "saponaria-ocymoides",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "사포나리아"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-saponaria-ocymoides-002-v1",
+  "glb": "234-saponaria-ocymoides/ew3d-nature-flower-groundcover-saponaria-ocymoides-002-v1.glb",
+  "preview": "234-saponaria-ocymoides/ew3d-nature-flower-groundcover-saponaria-ocymoides-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3496,
+    "depth": 0.422,
+    "height": 0.1437
+  },
+  "triangles": 5848,
+  "bytes": 744660,
+  "habit": "mat",
+  "floralArchitecture": "star",
+  "leafType": "oval",
+  "signature": "mat / star / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "DEB8D0",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.00709956617370007,
+        0.003275339099740745,
+        -0.019542926886145923
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.023066053314350916,
+        0.003275339099740745,
+        -0.010211607286561267
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.0770235852057098,
+        0.003275339099740745,
+        0.013515510914451752
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.032476565470913196,
+        0.003275339099740745,
+        -0.1165024502672479
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.03669595335159478,
+        0.003275339099740745,
+        0.09892463180647298
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "2bdb07c65bb439cecfddd1eed30ec3a6e89a11cdc348632e2d536eccc8c9fff2",
+  "fileSHA256": "61ada28ae6420cf256fef33b3f3ce05eb57960de5e73601089d0ae9b09f2c430",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

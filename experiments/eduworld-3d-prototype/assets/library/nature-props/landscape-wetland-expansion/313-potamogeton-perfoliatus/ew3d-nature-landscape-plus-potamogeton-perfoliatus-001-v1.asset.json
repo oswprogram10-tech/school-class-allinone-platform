@@ -1,0 +1,65 @@
+{
+  "number": 313,
+  "koreanName": "대가래",
+  "scientificName": "Potamogeton perfoliatus",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "clasp-pondweed",
+  "height": 0.6,
+  "seed": 3424738754,
+  "variantCount": 2,
+  "slug": "potamogeton-perfoliatus",
+  "source": {
+    "title": "UF/IFAS indexed submerged-plant research",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/342922/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "줄기를 감싸는 넓은 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-potamogeton-perfoliatus-001-v1",
+  "glb": "313-potamogeton-perfoliatus/ew3d-nature-landscape-plus-potamogeton-perfoliatus-001-v1.glb",
+  "preview": "313-potamogeton-perfoliatus/ew3d-nature-landscape-plus-potamogeton-perfoliatus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5954,
+    "depth": 0.6649,
+    "height": 0.5675
+  },
+  "triangles": 1600,
+  "bytes": 207716,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.018684483597255802,
+        0.0006246997819565151,
+        0.016148260895857136
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.018684483597255802,
+        0.7506246997819566,
+        0.016148260895857136
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "300397205628485e01a93b0af51f0433b1253e8a446de41ca83a0cfeeb4f643b",
+  "fileSHA256": "9203b816baf0219d84f924e68c688ac7a0d58943b3a7dfc37b5bbdd2ffc3db77",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

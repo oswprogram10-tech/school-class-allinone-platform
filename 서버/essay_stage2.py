@@ -4,12 +4,13 @@ learning analysis, remedial tasks, game logs, reflection tasks, lesson templates
 and AI promises.
 """
 import copy
+import base64
 import hashlib
 import json
 import re
 import sqlite3
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit
 
 try:
@@ -18,6 +19,12 @@ except ImportError:
     from essay_questions import QUESTION_TYPES, validate_question_config, QuestionValidationError
 
 STAGE2_SCHEMA_VERSION = 7
+LESSON_FLOW_MAX_STEPS = 12
+
+
+def stamp():
+    return datetime.now(timezone.utc).isoformat(timespec='seconds')
+
 LEVEL_TEMPLATES = {
     '3_level': [
         {'score': 0, 'label': '미도달', 'description': '현상을 관찰하지 못하거나 오개념을 보임'},
@@ -140,6 +147,30 @@ class EssayStage2Mixin:
                     UNIQUE(assignment_id, student_id, version_id)
                 )''',
                 'CREATE INDEX IF NOT EXISTS self_reflections_assignment ON self_reflections(assignment_id)',
+                '''CREATE TABLE IF NOT EXISTS help_requests (
+                    id TEXT PRIMARY KEY,
+                    class_id TEXT NOT NULL REFERENCES classes(id),
+                    context_type TEXT NOT NULL,
+                    context_id TEXT NOT NULL,
+                    context_title TEXT NOT NULL DEFAULT '',
+                    student_id TEXT NOT NULL REFERENCES users(id),
+                    student_name TEXT NOT NULL DEFAULT '',
+                    status TEXT NOT NULL,
+                    source TEXT NOT NULL DEFAULT 'request',
+                    requested_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL,
+                    request_count INTEGER NOT NULL DEFAULT 1,
+                    acknowledged_at TEXT,
+                    acknowledged_by TEXT,
+                    acknowledged_by_id TEXT,
+                    resolved_at TEXT,
+                    resolved_by TEXT,
+                    resolved_by_id TEXT,
+                    history TEXT NOT NULL DEFAULT '[]',
+                    UNIQUE(context_type, context_id, student_id)
+                )''',
+                'CREATE INDEX IF NOT EXISTS help_requests_class ON help_requests(class_id, status)',
+                'CREATE INDEX IF NOT EXISTS help_requests_student ON help_requests(student_id, status)',
                 '''CREATE TABLE IF NOT EXISTS answer_revisions (
                     id TEXT PRIMARY KEY,
                     assignment_id TEXT NOT NULL REFERENCES assignments(id),
@@ -171,9 +202,50 @@ class EssayStage2Mixin:
                     overview TEXT NOT NULL,
                     sessions_json TEXT NOT NULL,
                     ai_promise_json TEXT NOT NULL,
+                    flow_json TEXT NOT NULL DEFAULT '{}',
                     created_by TEXT NOT NULL,
                     is_builtin INTEGER NOT NULL DEFAULT 0,
-                    created_at TEXT NOT NULL
+                    created_at TEXT NOT NULL,
+                    revision INTEGER NOT NULL DEFAULT 1,
+                    updated_at TEXT,
+                    updated_by TEXT
+                )''',
+                '''CREATE TABLE IF NOT EXISTS lesson_template_editors (
+                    template_id TEXT NOT NULL REFERENCES lesson_templates(id),
+                    teacher_id TEXT NOT NULL REFERENCES users(id),
+                    granted_by TEXT NOT NULL REFERENCES users(id),
+                    created_at TEXT NOT NULL,
+                    PRIMARY KEY(template_id, teacher_id)
+                )''',
+                '''CREATE TABLE IF NOT EXISTS lesson_template_revisions (
+                    id TEXT PRIMARY KEY,
+                    template_id TEXT NOT NULL REFERENCES lesson_templates(id),
+                    revision INTEGER NOT NULL,
+                    title TEXT NOT NULL,
+                    grade_band TEXT NOT NULL,
+                    subject TEXT NOT NULL,
+                    overview TEXT NOT NULL,
+                    sessions_json TEXT NOT NULL,
+                    ai_promise_json TEXT NOT NULL,
+                    flow_json TEXT NOT NULL,
+                    edited_by TEXT NOT NULL REFERENCES users(id),
+                    created_at TEXT NOT NULL,
+                    UNIQUE(template_id, revision)
+                )''',
+                'CREATE INDEX IF NOT EXISTS lesson_template_revisions_lookup ON lesson_template_revisions(template_id, revision)',
+                '''CREATE TABLE IF NOT EXISTS lesson_flow_runs (
+                    id TEXT PRIMARY KEY,
+                    teacher_id TEXT NOT NULL REFERENCES users(id),
+                    run_key TEXT NOT NULL,
+                    template_id TEXT NOT NULL,
+                    class_id TEXT NOT NULL REFERENCES classes(id),
+                    status TEXT NOT NULL,
+                    draft INTEGER NOT NULL DEFAULT 0,
+                    result_json TEXT NOT NULL,
+                    context_json TEXT NOT NULL DEFAULT '{}',
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL,
+                    UNIQUE(teacher_id, run_key)
                 )''',
                 '''CREATE TABLE IF NOT EXISTS classroom_ai_promises (
                     class_id TEXT PRIMARY KEY REFERENCES classes(id),
@@ -199,7 +271,7 @@ class EssayStage2Mixin:
             # Additive column upgrades for existing tables
             existing_cols = {
                 t: {r['name'] for r in db.execute(f'PRAGMA table_info({t})')}
-                for t in ['answer_versions', 'curriculum_releases']
+                for t in ['answer_versions', 'curriculum_releases', 'lesson_templates', 'lesson_flow_runs']
                 if db.execute(f"SELECT 1 FROM sqlite_master WHERE name='{t}'").fetchone()
             }
             for table, col_name, col_def in [
@@ -208,7 +280,12 @@ class EssayStage2Mixin:
                 ('answer_versions', 'transcribed_at', 'transcribed_at TEXT'),
                 ('curriculum_releases', 'review_status', 'review_status TEXT DEFAULT \'reviewed\''),
                 ('curriculum_releases', 'license_status', 'license_status TEXT DEFAULT \'unverified\''),
-                ('curriculum_releases', 'errata_status', 'errata_status TEXT DEFAULT \'pending_check\'')
+                ('curriculum_releases', 'errata_status', 'errata_status TEXT DEFAULT \'pending_check\''),
+                ('lesson_templates', 'flow_json', 'flow_json TEXT NOT NULL DEFAULT \'{}\''),
+                ('lesson_templates', 'revision', 'revision INTEGER NOT NULL DEFAULT 1'),
+                ('lesson_templates', 'updated_at', 'updated_at TEXT'),
+                ('lesson_templates', 'updated_by', 'updated_by TEXT'),
+                ('lesson_flow_runs', 'context_json', "context_json TEXT NOT NULL DEFAULT '{}'")
             ]:
                 if table in existing_cols and col_name not in existing_cols[table]:
                     db.execute(f'ALTER TABLE {table} ADD COLUMN {col_def}')
@@ -270,10 +347,15 @@ class EssayStage2Mixin:
             raise self.Error('검수한 원본 파일의 SHA-256을 입력해 주세요.')
         clean['source_file_sha256'] = clean['source_file_sha256'].lower()
 
-        # Extra metadata status fields with defaults
-        clean['review_status'] = release.get('review_status', 'reviewed')
-        if clean['review_status'] not in {'official_approved', 'reviewed', 'unverified'}:
-            clean['review_status'] = 'reviewed'
+        # Extra metadata status fields with defaults. The app cannot authenticate
+        # an official designation from a client-supplied file, so any official
+        # claim is stored as ordinary teacher-reviewed material instead.
+        review_status = release.get('review_status', 'reviewed')
+        if review_status == 'official_approved':
+            review_status = 'reviewed'
+        if review_status not in {'reviewed', 'unverified'}:
+            review_status = 'reviewed'
+        clean['review_status'] = review_status
         clean['license_status'] = release.get('license_status', 'unverified')
         if clean['license_status'] not in {'verified', 'unverified', 'custom'}:
             clean['license_status'] = 'unverified'
@@ -869,6 +951,566 @@ class EssayStage2Mixin:
             }
 
     # --------------------------------------------------------------------------
+    # A09 Help-request queue (class-time support)
+    # --------------------------------------------------------------------------
+    HELP_STATUS_LABELS = {'requested': '도움 요청', 'acknowledged': '확인함', 'resolved': '지원 완료'}
+    HELP_ACTIVE_STATUSES = {'requested', 'acknowledged'}
+
+    @staticmethod
+    def _help_request_id(context_type, context_id, student_id):
+        """Opaque, collision-free id; no component may be recovered by splitting."""
+        raw = json.dumps(
+            [context_type, context_id, student_id],
+            ensure_ascii=False,
+            separators=(',', ':'),
+        ).encode('utf-8')
+        return 'hr1_' + base64.urlsafe_b64encode(raw).decode('ascii').rstrip('=')
+
+    @staticmethod
+    def _help_request_key(request_id):
+        """Decode a new-format id back to exact components, or return None.
+
+        Stored legacy-format ids are always read by exact row id, never by
+        splitting on a delimiter.
+        """
+        if not isinstance(request_id, str) or not request_id.startswith('hr1_'):
+            return None
+        body = request_id[4:]
+        try:
+            raw = base64.urlsafe_b64decode(body + '=' * (-len(body) % 4))
+            values = json.loads(raw.decode('utf-8'))
+        except (ValueError, UnicodeDecodeError):
+            return None
+        if not isinstance(values, list) or len(values) != 3:
+            return None
+        if not all(isinstance(value, str) and value for value in values):
+            return None
+        context_type, context_id, student_id = values
+        if context_type not in {'assignment', 'inquiry', 'game'}:
+            return None
+        return context_type, context_id, student_id
+
+    @staticmethod
+    def _help_request_identity(doc):
+        """Logical request key read from stored fields, never parsed from the id."""
+        context_type = doc.get('context_type')
+        context_id = doc.get('context_id')
+        student_id = doc.get('student_id')
+        if context_type not in {'assignment', 'inquiry', 'game'}:
+            return None
+        if not isinstance(context_id, str) or not context_id:
+            return None
+        if not isinstance(student_id, str) or not student_id:
+            return None
+        return context_type, context_id, student_id
+
+    @staticmethod
+    def _help_stored_request_id(db, student_id, context_type, context_id, class_id):
+        """Exact stored row id for a logical request, whatever its id format."""
+        rows = db.execute(
+            '''SELECT id FROM help_requests
+               WHERE student_id=? AND class_id=? AND context_type=? AND context_id=?
+               ORDER BY id''',
+            (student_id, class_id, context_type, context_id)
+        ).fetchall()
+        return rows[0]['id'] if rows else None
+
+    @classmethod
+    def _help_status_label(cls, status):
+        return cls.HELP_STATUS_LABELS.get(status, '도움 요청')
+
+    def _help_public(self, row, student_name=None, class_name=None):
+        doc = dict(row)
+        history = []
+        try:
+            raw_history = json.loads(doc.get('history') or '[]')
+        except (TypeError, ValueError):
+            raw_history = []
+        for entry in raw_history if isinstance(raw_history, list) else []:
+            if not isinstance(entry, dict):
+                continue
+            history.append({
+                'status': entry.get('status'),
+                'status_label': self._help_status_label(entry.get('status')),
+                'at': entry.get('at'),
+                'by': entry.get('by'),
+                'by_id': entry.get('by_id'),
+                'source': entry.get('source'),
+            })
+        status = doc.get('status')
+        return {
+            'id': doc.get('id'),
+            'class_id': doc.get('class_id'),
+            'class_name': class_name,
+            'student_id': doc.get('student_id'),
+            'student_name': student_name or doc.get('student_name') or '학생',
+            'context_type': doc.get('context_type'),
+            'context_id': doc.get('context_id'),
+            'context_title': doc.get('context_title') or '활동',
+            'status': status,
+            'status_label': self._help_status_label(status),
+            'active': status in self.HELP_ACTIVE_STATUSES,
+            'source': doc.get('source') or 'request',
+            'requested_at': doc.get('requested_at'),
+            'updated_at': doc.get('updated_at'),
+            'request_count': int(doc.get('request_count') or 1),
+            'acknowledged_at': doc.get('acknowledged_at'),
+            'acknowledged_by': doc.get('acknowledged_by'),
+            'resolved_at': doc.get('resolved_at'),
+            'resolved_by': doc.get('resolved_by'),
+            'history': history,
+        }
+
+    def _help_student_name(self, db, student_id):
+        row = db.execute('SELECT display_name FROM users WHERE id=?', (student_id,)).fetchone()
+        return row['display_name'] if row else '학생'
+
+    def _help_latest_reflections(self, db, assignment_id):
+        """Latest explicit need_help reflection per student; note text is not read."""
+        rows = db.execute(
+            '''SELECT r.student_id, r.created_at
+               FROM self_reflections r
+               WHERE r.assignment_id=? AND r.understanding='need_help'
+                 AND r.id = (
+                     SELECT r2.id FROM self_reflections r2
+                     WHERE r2.assignment_id = r.assignment_id AND r2.student_id = r.student_id
+                     ORDER BY r2.created_at DESC, r2.rowid DESC LIMIT 1
+                 )''',
+            (assignment_id,)
+        ).fetchall()
+        return {row['student_id']: dict(row) for row in rows}
+
+    def _help_legacy_row(self, db, assignment_id, student_id, class_id):
+        """Synthesize a read-only row from an explicit legacy need_help reflection.
+
+        The caller already knows the exact components, so no id parsing is needed.
+        """
+        assignment = db.execute(
+            "SELECT * FROM assignments WHERE id=? AND class_id=? AND status!='draft'",
+            (assignment_id, class_id)
+        ).fetchone()
+        if not assignment:
+            return None
+        reflection = self._help_latest_reflections(db, assignment_id).get(student_id)
+        if not reflection:
+            return None
+        request_id = self._help_request_id('assignment', assignment_id, student_id)
+        title = self.snapshot(db, dict(assignment)).get('title') or '과제'
+        requested_at = reflection.get('created_at') or datetime.now(timezone.utc).isoformat()
+        history = [{
+            'status': 'requested', 'at': requested_at,
+            'by': self._help_student_name(db, student_id), 'by_id': student_id,
+            'source': 'reflection',
+        }]
+        return {
+            'id': request_id,
+            'class_id': class_id,
+            'context_type': 'assignment',
+            'context_id': assignment_id,
+            'context_title': title,
+            'student_id': student_id,
+            'student_name': self._help_student_name(db, student_id),
+            'status': 'requested',
+            'source': 'reflection',
+            'requested_at': requested_at,
+            'updated_at': requested_at,
+            'request_count': 1,
+            'acknowledged_at': None,
+            'acknowledged_by': None,
+            'acknowledged_by_id': None,
+            'resolved_at': None,
+            'resolved_by': None,
+            'resolved_by_id': None,
+            'history': json.dumps(history, ensure_ascii=False),
+        }
+
+    def _help_insert(self, db, doc):
+        db.execute(
+            '''INSERT INTO help_requests(id, class_id, context_type, context_id, context_title,
+                   student_id, student_name, status, source, requested_at, updated_at, request_count,
+                   acknowledged_at, acknowledged_by, acknowledged_by_id, resolved_at, resolved_by,
+                   resolved_by_id, history)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',
+            (doc['id'], doc['class_id'], doc['context_type'], doc['context_id'], doc['context_title'],
+             doc['student_id'], doc['student_name'], doc['status'], doc['source'], doc['requested_at'],
+             doc['updated_at'], doc['request_count'], doc.get('acknowledged_at'),
+             doc.get('acknowledged_by'), doc.get('acknowledged_by_id'), doc.get('resolved_at'),
+             doc.get('resolved_by'), doc.get('resolved_by_id'), doc['history'])
+        )
+
+    def _help_context(self, db, actor, payload):
+        context_type = str(payload.get('context_type') or '').strip()
+        if context_type not in {'assignment', 'inquiry', 'game'}:
+            raise self.Error('도움 요청 활동 종류를 확인해 주세요.')
+        context_id = self.feature_text(payload.get('context_id'), '활동 ID', 128)
+        requested_class = payload.get('class_id')
+        requested_class = self.feature_text(requested_class, '학급 ID', 64) if requested_class else None
+
+        if context_type == 'assignment':
+            assignment = self.assigned(db, actor, context_id)
+            class_id = assignment['class_id']
+            title = self.snapshot(db, assignment).get('title') or '과제'
+        elif context_type == 'inquiry':
+            try:
+                activity = db.execute('SELECT * FROM inquiry_activities WHERE id=?', (context_id,)).fetchone()
+            except sqlite3.OperationalError:
+                activity = None
+            if not activity or activity['status'] in {'deleted', 'archived'}:
+                raise self.Error('탐구 활동을 찾을 수 없습니다.', 404)
+            class_id = activity['class_id']
+            room = db.execute("SELECT 1 FROM classes WHERE id=? AND status='active'", (class_id,)).fetchone()
+            member = db.execute(
+                "SELECT 1 FROM class_members WHERE class_id=? AND student_id=? AND status='active'",
+                (class_id, actor)
+            ).fetchone()
+            if not room or not member:
+                raise self.Error('현재 학급의 학생 계정이 아닙니다.', 403)
+            title = activity['title'] or '탐구 활동'
+        else:
+            if not requested_class:
+                raise self.Error('게임 도움 요청에는 학급 정보가 필요합니다.')
+            class_id = requested_class
+            room = db.execute("SELECT 1 FROM classes WHERE id=? AND status='active'", (class_id,)).fetchone()
+            member = db.execute(
+                "SELECT 1 FROM class_members WHERE class_id=? AND student_id=? AND status='active'",
+                (class_id, actor)
+            ).fetchone()
+            if not room or not member:
+                raise self.Error('현재 학급의 학생 계정이 아닙니다.', 403)
+            try:
+                from .game_runtime import GAMES
+            except ImportError:
+                from game_runtime import GAMES
+            try:
+                from .game_content_local import GAME_MODES
+            except ImportError:
+                from game_content_local import GAME_MODES
+            known = set(GAMES) | set(GAME_MODES) | {'edu-runner-3d', 'eduworld-3d'}
+            try:
+                content_session = db.execute(
+                    'SELECT 1 FROM game_content_sessions WHERE class_id=? AND game_id=?',
+                    (class_id, context_id)
+                ).fetchone()
+            except sqlite3.OperationalError:
+                content_session = None
+            if context_id not in known and not content_session:
+                raise self.Error('이 학급에서 사용하는 게임이 아닙니다.', 404)
+            spec = GAMES.get(context_id)
+            title = spec.title if spec else context_id
+
+        if requested_class and requested_class != class_id:
+            raise self.Error('활동의 학급 정보가 일치하지 않습니다.', 403)
+        return {
+            'student_id': actor,
+            'class_id': class_id,
+            'context_type': context_type,
+            'context_id': context_id,
+            'context_title': title,
+        }
+
+    def get_help_requests(self, actor, class_id):
+        class_id = self.feature_text(class_id, '학급', 64)
+        with self.read_connection() as db:
+            self.role(db, actor, 'teacher')
+            room = self.class_access(db, actor, class_id, 'read', roster=True)
+            class_name = room.get('name') or '학급'
+
+            student_names = {
+                row['student_id']: row['display_name']
+                for row in db.execute(
+                    '''SELECT m.student_id, u.display_name FROM class_members m
+                       JOIN users u ON u.id=m.student_id
+                       WHERE m.class_id=? AND m.status='active' ''',
+                    (class_id,)
+                ).fetchall()
+            }
+            docs = {}
+            identities = set()
+            for row in db.execute('SELECT * FROM help_requests WHERE class_id=?', (class_id,)).fetchall():
+                doc = dict(row)
+                identity = self._help_request_identity(doc)
+                if identity:
+                    if identity in identities:
+                        continue
+                    identities.add(identity)
+                docs[doc['id']] = doc
+
+            for assignment in db.execute('SELECT id FROM assignments WHERE class_id=?', (class_id,)).fetchall():
+                for student_id in self._help_latest_reflections(db, assignment['id']):
+                    identity = ('assignment', assignment['id'], student_id)
+                    if identity in identities:
+                        continue
+                    legacy = self._help_legacy_row(db, assignment['id'], student_id, class_id)
+                    if legacy:
+                        docs[legacy['id']] = legacy
+                        identities.add(identity)
+
+            items = [
+                self._help_public(doc, class_name=class_name,
+                                  student_name=student_names.get(doc.get('student_id')))
+                for doc in docs.values()
+            ]
+            items.sort(key=lambda item: (
+                0 if item.get('active') else 1,
+                str(item.get('requested_at') or ''),
+                str(item.get('id') or ''),
+            ))
+            counts = {status: 0 for status in self.HELP_STATUS_LABELS}
+            for item in items:
+                if item.get('status') in counts:
+                    counts[item['status']] += 1
+            return {
+                'class_id': class_id,
+                'class_name': class_name,
+                'items': items,
+                'counts': counts,
+                'active_count': counts['requested'] + counts['acknowledged'],
+            }
+
+    def my_help_requests(self, actor, class_id=None, context_type=None, context_id=None):
+        with self.read_connection() as db:
+            self.role(db, actor, 'student')
+            allowed = [
+                row['class_id'] for row in db.execute(
+                    '''SELECT m.class_id FROM class_members m
+                       JOIN classes c ON c.id=m.class_id
+                       WHERE m.student_id=? AND m.status='active' AND c.status='active' ''',
+                    (actor,)
+                ).fetchall()
+            ]
+            if class_id:
+                class_id = self.feature_text(class_id, '학급', 64)
+                if class_id not in allowed:
+                    raise self.Error('현재 학급의 학생 계정이 아닙니다.', 403)
+                allowed = [class_id]
+            if context_type and context_type not in {'assignment', 'inquiry', 'game'}:
+                raise self.Error('도움 요청 활동 종류를 확인해 주세요.')
+            if context_id:
+                context_id = self.feature_text(context_id, '활동 ID', 128)
+
+            docs = {}
+            identities = set()
+            if allowed:
+                placeholders = ','.join('?' for _ in allowed)
+                for row in db.execute(
+                    f'SELECT * FROM help_requests WHERE student_id=? AND class_id IN ({placeholders})',
+                    (actor, *allowed)
+                ).fetchall():
+                    doc = dict(row)
+                    if context_type and doc.get('context_type') != context_type:
+                        continue
+                    if context_id and doc.get('context_id') != context_id:
+                        continue
+                    identity = self._help_request_identity(doc)
+                    if identity:
+                        if identity in identities:
+                            continue
+                        identities.add(identity)
+                    docs[doc['id']] = doc
+
+            for cid in allowed:
+                for assignment in db.execute(
+                    "SELECT id FROM assignments WHERE class_id=? AND status!='draft'", (cid,)
+                ).fetchall():
+                    if context_type and context_type != 'assignment':
+                        continue
+                    if context_id and context_id != assignment['id']:
+                        continue
+                    if actor not in self._help_latest_reflections(db, assignment['id']):
+                        continue
+                    identity = ('assignment', assignment['id'], actor)
+                    if identity in identities:
+                        continue
+                    legacy = self._help_legacy_row(db, assignment['id'], actor, cid)
+                    if legacy:
+                        docs[legacy['id']] = legacy
+                        identities.add(identity)
+
+            items = [self._help_public(doc) for doc in docs.values()]
+            # Only the requesting student's own name is exposed on this view.
+            for item in items:
+                item['student_name'] = self._help_student_name(db, actor)
+            items.sort(key=lambda item: (
+                0 if item.get('active') else 1,
+                str(item.get('requested_at') or ''),
+                str(item.get('id') or ''),
+            ))
+            counts = {status: 0 for status in self.HELP_STATUS_LABELS}
+            for item in items:
+                if item.get('status') in counts:
+                    counts[item['status']] += 1
+            return {
+                'items': items,
+                'counts': counts,
+                'active_count': counts['requested'] + counts['acknowledged'],
+            }
+
+    def create_help_request(self, actor, payload):
+        with self.connection() as db:
+            self.role(db, actor, 'student')
+            context = self._help_context(db, actor, payload)
+            request_id = (
+                self._help_stored_request_id(
+                    db, actor, context['context_type'], context['context_id'], context['class_id']
+                )
+                or self._help_request_id(
+                    context['context_type'], context['context_id'], context['student_id']
+                )
+            )
+            now_ts = datetime.now(timezone.utc).isoformat()
+            student_name = self._help_student_name(db, actor)
+            row = db.execute('SELECT * FROM help_requests WHERE id=?', (request_id,)).fetchone()
+            if row:
+                doc = dict(row)
+                if doc['class_id'] != context['class_id']:
+                    raise self.Error('도움 요청의 학급 정보가 일치하지 않습니다.', 403)
+                if doc['status'] in self.HELP_ACTIVE_STATUSES:
+                    return {
+                        'created': False,
+                        'reopened': False,
+                        'message': '이미 접수된 도움 요청이 있습니다. 선생님이 확인하면 알려드릴게요.',
+                        'request': self._help_public(doc),
+                    }
+                if doc['status'] != 'resolved':
+                    raise self.Error('도움 요청 상태를 확인할 수 없습니다.', 409)
+                try:
+                    history = json.loads(doc.get('history') or '[]')
+                except (TypeError, ValueError):
+                    history = []
+                history.append({'status': 'requested', 'at': now_ts, 'by': student_name,
+                                'by_id': actor, 'source': 'request'})
+                db.execute(
+                    '''UPDATE help_requests SET status='requested', source='request', requested_at=?,
+                       updated_at=?, request_count=request_count+1, acknowledged_at=NULL,
+                       acknowledged_by=NULL, acknowledged_by_id=NULL, resolved_at=NULL,
+                       resolved_by=NULL, resolved_by_id=NULL, history=? WHERE id=?''',
+                    (now_ts, now_ts, json.dumps(history, ensure_ascii=False), request_id)
+                )
+                self._audit(db, actor, 'help_request_reopen', 'help_request', request_id, {
+                    'class_id': context['class_id'],
+                    'context_type': context['context_type'],
+                    'context_id': context['context_id'],
+                })
+                doc = dict(db.execute('SELECT * FROM help_requests WHERE id=?', (request_id,)).fetchone())
+                return {
+                    'created': False,
+                    'reopened': True,
+                    'message': '도움 요청을 다시 보냈습니다. 선생님이 확인하면 알려드릴게요.',
+                    'request': self._help_public(doc),
+                }
+
+            doc = {
+                'id': request_id,
+                **context,
+                'student_name': student_name,
+                'status': 'requested',
+                'source': 'request',
+                'requested_at': now_ts,
+                'updated_at': now_ts,
+                'request_count': 1,
+                'acknowledged_at': None,
+                'acknowledged_by': None,
+                'acknowledged_by_id': None,
+                'resolved_at': None,
+                'resolved_by': None,
+                'resolved_by_id': None,
+                'history': json.dumps([{
+                    'status': 'requested', 'at': now_ts, 'by': student_name,
+                    'by_id': actor, 'source': 'request',
+                }], ensure_ascii=False),
+            }
+            self._help_insert(db, doc)
+            self._audit(db, actor, 'help_request_create', 'help_request', request_id, {
+                'class_id': context['class_id'],
+                'context_type': context['context_type'],
+                'context_id': context['context_id'],
+            })
+            return {
+                'created': True,
+                'reopened': False,
+                'message': '도움 요청을 보냈습니다. 선생님이 확인하면 알려드릴게요.',
+                'request': self._help_public(doc),
+            }
+
+    def update_help_request_status(self, actor, payload):
+        class_id = self.feature_text(payload.get('class_id'), '학급 ID', 64)
+        request_id = self.feature_text(payload.get('request_id'), '도움 요청 ID', 512)
+        target = str(payload.get('status') or '').strip()
+        if target not in {'acknowledged', 'resolved'}:
+            raise self.Error('도움 요청 상태는 확인 또는 지원 완료만 선택할 수 있습니다.')
+        with self.connection() as db:
+            self.role(db, actor, 'teacher')
+            room = self.class_access(db, actor, class_id, 'read', roster=True)
+            teacher_name = self._help_student_name(db, actor)
+            row = db.execute(
+                'SELECT * FROM help_requests WHERE id=? AND class_id=?', (request_id, class_id)
+            ).fetchone()
+            if not row:
+                identity = self._help_request_key(request_id)
+                legacy = None
+                if identity:
+                    context_type, context_id, student_id = identity
+                    stored_id = self._help_stored_request_id(
+                        db, student_id, context_type, context_id, class_id
+                    )
+                    if stored_id:
+                        request_id = stored_id
+                        row = db.execute(
+                            'SELECT * FROM help_requests WHERE id=? AND class_id=?',
+                            (request_id, class_id)
+                        ).fetchone()
+                    elif context_type == 'assignment':
+                        legacy = self._help_legacy_row(db, context_id, student_id, class_id)
+                if not row and not legacy:
+                    raise self.Error('도움 요청을 찾을 수 없습니다.', 404)
+                if legacy:
+                    request_id = legacy['id']
+                    self._help_insert(db, legacy)
+                    row = db.execute('SELECT * FROM help_requests WHERE id=?', (request_id,)).fetchone()
+            doc = dict(row)
+            current = doc['status']
+            if current == target:
+                return self._help_public(doc, class_name=room.get('name') or '학급')
+            expected = 'requested' if target == 'acknowledged' else 'acknowledged'
+            if current != expected:
+                raise self.Error("도움 요청은 '확인' 후 '지원 완료' 순서로 처리해 주세요.", 409)
+            now_ts = datetime.now(timezone.utc).isoformat()
+            try:
+                history = json.loads(doc.get('history') or '[]')
+            except (TypeError, ValueError):
+                history = []
+            history.append({'status': target, 'at': now_ts, 'by': teacher_name,
+                            'by_id': actor, 'source': 'teacher'})
+            if target == 'acknowledged':
+                db.execute(
+                    '''UPDATE help_requests SET status=?, updated_at=?, acknowledged_at=?,
+                       acknowledged_by=?, acknowledged_by_id=?, history=? WHERE id=?''',
+                    (target, now_ts, now_ts, teacher_name, actor,
+                     json.dumps(history, ensure_ascii=False), request_id)
+                )
+            else:
+                db.execute(
+                    '''UPDATE help_requests SET status=?, updated_at=?, resolved_at=?,
+                       resolved_by=?, resolved_by_id=?, history=? WHERE id=?''',
+                    (target, now_ts, now_ts, teacher_name, actor,
+                     json.dumps(history, ensure_ascii=False), request_id)
+                )
+            self._audit(
+                db, actor,
+                'help_request_acknowledged' if target == 'acknowledged' else 'help_request_resolved',
+                'help_request', request_id,
+                {
+                    'class_id': class_id,
+                    'student_id': doc['student_id'],
+                    'context_type': doc['context_type'],
+                    'context_id': doc['context_id'],
+                    'status': target,
+                }
+            )
+            updated = dict(db.execute('SELECT * FROM help_requests WHERE id=?', (request_id,)).fetchone())
+            return self._help_public(updated, class_name=room.get('name') or '학급')
+
+    # --------------------------------------------------------------------------
     # W20 Observation Notes (관찰 메모)
     # --------------------------------------------------------------------------
     def create_observation(self, actor, payload):
@@ -970,32 +1612,219 @@ class EssayStage2Mixin:
                     'note': ''
                 })
 
-            # 2. Standards progress - ONLY standards owned by this actor
-            standards_rows = db.execute(
-                '''SELECT s.id, s.code, s.body, s.subject, count(DISTINCT a.id) as assignment_count
+            # 2. Standards evidence - only this teacher's own reviewed standards,
+            #    linked through each assignment's saved learning spec snapshot.
+            #    Draft/archived assignments are not evidence, and class aggregates
+            #    never include answer bodies, student names, or reflection notes.
+            own_rows = db.execute(
+                '''SELECT s.id, s.code, s.body, s.subject, s.grade_band, s.content_area, r.document AS release_document
                    FROM standards s
                    JOIN curriculum_releases r ON r.id = s.release_id
-                   LEFT JOIN problem_learning_specs pls ON pls.document LIKE '%' || s.id || '%'
-                   LEFT JOIN assignments a ON a.problem_id=pls.problem_id AND a.class_id=?
-                   WHERE r.owner_id=? AND r.archived=0
-                   GROUP BY s.id ORDER BY s.code ASC LIMIT 50''',
-                (class_id, actor)
+                   WHERE r.owner_id=? AND r.archived=0''',
+                (actor,)
             ).fetchall()
-            standards_progress = [
-                {
-                    'id': r['id'],
-                    'code': r['code'],
-                    'body': r['body'],
-                    'subject': r['subject'],
-                    'assessed': r['assignment_count'] > 0,
-                    'assignment_count': r['assignment_count']
+            own = {}
+            for row in own_rows:
+                try:
+                    release_document = json.loads(row['release_document'])
+                except (TypeError, ValueError):
+                    release_document = {}
+                # Unverified material is never counted as achievement evidence.
+                if release_document.get('review_status') == 'unverified':
+                    continue
+                own[row['id']] = {k: row[k] for k in
+                                  ('id', 'code', 'body', 'subject', 'grade_band', 'content_area')}
+            referenced = set()
+            snapshot_meta = {}
+            evidence = {}
+            student_evidence = []
+            student_evidence_seen = set()
+            # Roster names are only added when the same analyze request also
+            # passes the roster gate; the class aggregate never contains names.
+            roster = {}
+            for row in db.execute(
+                    '''SELECT m.student_id, m.number, u.display_name AS name
+                       FROM class_members m JOIN users u ON u.id=m.student_id
+                       WHERE m.class_id=? AND m.status='active' ''',
+                    (class_id,)).fetchall():
+                roster[row['student_id']] = {
+                    'name': row['name'] or '학생',
+                    'number': str(row['number'] or ''),
                 }
-                for r in standards_rows
-            ]
 
+            def bucket(standard_id):
+                return evidence.setdefault(standard_id, {
+                    'assignment_count': 0,
+                    'submitted_students': set(),
+                    'evaluated_students': set(),
+                    'published_students': set(),
+                    'latest_submitted_at': None,
+                    'latest_evaluated_at': None,
+                })
+
+            if own:
+                assignment_rows = db.execute(
+                    "SELECT a.id, a.problem_id, a.student_id, a.status, p.title "
+                    "FROM assignments a LEFT JOIN problems p ON p.id=a.problem_id "
+                    "WHERE a.class_id=? AND a.status!='archived'",
+                    (class_id,)
+                ).fetchall()
+                for a_row in assignment_rows:
+                    assignment = dict(a_row)
+                    spec = db.execute('SELECT document FROM problem_learning_specs WHERE problem_id=?',
+                                      (assignment['problem_id'],)).fetchone()
+                    if not spec:
+                        continue
+                    try:
+                        document = json.loads(spec['document'])
+                    except (ValueError, TypeError):
+                        continue
+                    raw_standards = document.get('standards') if isinstance(document, dict) else None
+                    if not isinstance(raw_standards, list):
+                        continue
+                    linked_ids = []
+                    for standard in raw_standards:
+                        if not isinstance(standard, dict):
+                            continue
+                        standard_id = standard.get('id')
+                        if standard_id not in own:
+                            continue
+                        linked_ids.append(standard_id)
+                        referenced.add(standard_id)
+                        snapshot_meta.setdefault(standard_id, standard)
+                    if not linked_ids or assignment['status'] == 'draft':
+                        continue
+                    for standard_id in linked_ids:
+                        bucket(standard_id)['assignment_count'] += 1
+
+                    params = [class_id, assignment['id']]
+                    scope = ''
+                    if assignment['student_id']:
+                        scope = ' AND an.student_id=?'
+                        params.append(assignment['student_id'])
+                    answers = db.execute(
+                        '''SELECT an.student_id, an.current_version, an.submission_status
+                           FROM answers an
+                           JOIN class_members m ON m.class_id=? AND m.student_id=an.student_id AND m.status='active'
+                           WHERE an.assignment_id=?''' + scope,
+                        params
+                    ).fetchall()
+                    for answer in answers:
+                        if answer['submission_status'] not in ('submitted', 'resubmission_complete'):
+                            continue
+                        current_version = answer['current_version']
+                        if not isinstance(current_version, int) or current_version < 1:
+                            continue
+                        version = db.execute(
+                            "SELECT v.id, v.submitted_at FROM answer_versions v JOIN answers a ON a.id=v.answer_id "
+                            "WHERE a.assignment_id=? AND a.student_id=? AND v.version=?",
+                            (assignment['id'], answer['student_id'], current_version)
+                        ).fetchone()
+                        if not version or not version['submitted_at']:
+                            continue
+                        confirmed = db.execute(
+                            'SELECT id, created_at FROM grading_results WHERE answer_version_id=? AND confirmed=1 '
+                            'ORDER BY rowid DESC',
+                            (version['id'],)
+                        ).fetchall()
+                        latest_confirmed = confirmed[0] if confirmed else None
+                        published = False
+                        if latest_confirmed:
+                            feedback = db.execute('SELECT public FROM feedback WHERE grading_id=?',
+                                                  (latest_confirmed['id'],)).fetchone()
+                            published = bool(feedback and feedback['public'])
+                        for standard_id in linked_ids:
+                            item = bucket(standard_id)
+                            item['submitted_students'].add(answer['student_id'])
+                            submitted_at = version['submitted_at']
+                            if submitted_at and (item['latest_submitted_at'] is None
+                                                 or submitted_at > item['latest_submitted_at']):
+                                item['latest_submitted_at'] = submitted_at
+                            if latest_confirmed:
+                                item['evaluated_students'].add(answer['student_id'])
+                                evaluated_at = latest_confirmed['created_at']
+                                if evaluated_at and (item['latest_evaluated_at'] is None
+                                                     or evaluated_at > item['latest_evaluated_at']):
+                                    item['latest_evaluated_at'] = evaluated_at
+                                if published:
+                                    item['published_students'].add(answer['student_id'])
+                            row_key = (standard_id, answer['student_id'], assignment['id'])
+                            if row_key in student_evidence_seen:
+                                continue
+                            student_evidence_seen.add(row_key)
+                            confirmed_at = latest_confirmed['created_at'] if latest_confirmed else None
+                            if published:
+                                row_status, row_label = 'published', '공개된 평가'
+                            elif latest_confirmed:
+                                row_status, row_label = 'teacher_confirmed', '교사 확인'
+                            else:
+                                row_status, row_label = 'submitted', '제출'
+                            person = roster.get(answer['student_id']) or {'name': '학생', 'number': ''}
+                            student_evidence.append({
+                                'standard_id': standard_id,
+                                'student_id': answer['student_id'],
+                                'student_name': person['name'],
+                                'student_number': person['number'],
+                                'assignment_id': assignment['id'],
+                                'assignment_title': assignment.get('title') or '과제',
+                                'answer_version': current_version,
+                                'submitted_at': version['submitted_at'],
+                                'teacher_confirmed_at': confirmed_at,
+                                'published_at': confirmed_at if published else None,
+                                'status': row_status,
+                                'status_label': row_label,
+                            })
+
+            standards_progress = []
+            for standard_id in sorted(referenced, key=lambda sid: (own[sid]['code'], sid)):
+                meta = snapshot_meta.get(standard_id) or {}
+                live = own[standard_id]
+                item = evidence.get(standard_id) or {
+                    'assignment_count': 0, 'submitted_students': set(),
+                    'evaluated_students': set(), 'published_students': set(),
+                    'latest_submitted_at': None, 'latest_evaluated_at': None,
+                }
+                assignment_count = item['assignment_count']
+                submitted_count = len(item['submitted_students'])
+                evaluated_count = len(item['evaluated_students'])
+                published_count = len(item['published_students'])
+                if assignment_count <= 0:
+                    progress_status, status_label = 'unlinked', '미연결·미평가'
+                elif submitted_count <= 0:
+                    progress_status, status_label = 'awaiting_response', '과제 배정·응답 대기'
+                elif evaluated_count <= 0:
+                    progress_status, status_label = 'pending_review', '응답 제출·교사 확인 전'
+                else:
+                    progress_status, status_label = 'evaluated', '교사 평가 기록 있음'
+                standards_progress.append({
+                    'id': standard_id,
+                    'code': meta.get('code') or live['code'],
+                    'body': meta.get('body') or live['body'],
+                    'subject': meta.get('subject') or live['subject'],
+                    'grade_band': meta.get('grade_band') or live['grade_band'],
+                    'content_area': meta.get('content_area') or live['content_area'],
+                    'assignment_count': assignment_count,
+                    'submitted_count': submitted_count,
+                    'evaluated_count': evaluated_count,
+                    'published_count': published_count,
+                    'latest_submitted_at': item['latest_submitted_at'],
+                    'latest_evaluated_at': item['latest_evaluated_at'],
+                    'status': progress_status,
+                    'status_label': status_label,
+                })
+
+            student_evidence.sort(key=lambda row: (
+                str(row.get('student_number') or ''), str(row.get('student_name') or ''),
+                str(row.get('standard_id') or ''), str(row.get('submitted_at') or ''),
+                str(row.get('assignment_id') or '')))
+            evidence_cap = 600
             return {
                 'today_candidates': candidates,
-                'standards_progress': standards_progress
+                'standards_progress': standards_progress[:200],
+                'student_evidence': student_evidence[:evidence_cap],
+                'student_evidence_truncated': len(student_evidence) > evidence_cap,
+                'student_evidence_scope_note': '학생별 근거는 이 학급의 분석·명부 권한을 통과한 교사에게만 표시하며, 제출·교사 확인·공개된 평가를 구분합니다. 이름·번호는 학급 집계 수치에 포함하지 않습니다.',
+                'standards_scope_note': '성취기준 집계는 이 학급의 배포된 평가 과제·현재 제출 답안·확정 채점 기록만 세며, 기간·학생 필터와 무관한 학급 전체 누적입니다.',
             }
 
     def assign_remedial_task(self, actor, payload):
@@ -1110,6 +1939,14 @@ class EssayStage2Mixin:
         game_id = self.feature_text(payload.get('game_id'), '게임 ID', 50)
         title = self.feature_text(payload.get('title', '생각 한 스푼 — 게임에서 배운 점'), '과제 제목', 200)
         prompt = self.feature_text(payload.get('prompt', '게임을 하면서 새롭게 알게 된 사실이나 친구와 협동한 경험을 적어 보세요.'), '성찰 질문', 2000)
+        starts_at = payload.get('starts_at') or None
+        due_at = payload.get('due_at') or None
+        for label, value in (('시작 시간', starts_at), ('마감 시간', due_at)):
+            if value is not None and not isinstance(value, str):
+                raise self.Error(f'{label}을 확인해 주세요.', 400)
+        if starts_at and due_at and starts_at >= due_at:
+            raise self.Error('마감은 시작 시간 이후여야 합니다.', 400)
+        status = 'draft' if payload.get('draft') is True else 'published'
 
         with self.connection() as db:
             self.role(db, actor, 'teacher')
@@ -1133,42 +1970,138 @@ class EssayStage2Mixin:
             # Assign to class
             assignment_id = uuid.uuid4().hex
             db.execute(
-                "INSERT INTO assignments(id, class_id, problem_id, status, created_at) VALUES (?,?,?,'published',?)",
-                (assignment_id, class_id, prob_id, now_ts)
+                '''INSERT INTO assignments(id, class_id, problem_id, status, starts_at, due_at, created_at)
+                   VALUES (?,?,?,?,?,?,?)''',
+                (assignment_id, class_id, prob_id, status, starts_at, due_at, now_ts)
             )
-            self._audit(db, actor, 'game_reflection_assign', 'assignment', assignment_id, {'game_id': game_id})
+            self._audit(db, actor, 'game_reflection_assign', 'assignment', assignment_id,
+                        {'game_id': game_id, 'status': status, 'starts_at': starts_at, 'due_at': due_at})
 
-        return {'status': 'assigned', 'assignment_id': assignment_id, 'problem_id': prob_id}
+        return {'status': 'assigned', 'assignment_id': assignment_id, 'problem_id': prob_id,
+                'assignment_status': status}
 
     # --------------------------------------------------------------------------
     # W32 In-App Lesson Templates & AI Promise
     # --------------------------------------------------------------------------
+    # --------------------------------------------------------------------------
+    # A17 Co-teacher lesson-material workspace (grants, conflict, history)
+    # --------------------------------------------------------------------------
+    LESSON_TEMPLATE_MAX_EDITORS = 20
+
+    def _lesson_template_access(self, db, actor, template_id, edit=False):
+        self.role(db, actor, 'teacher')
+        row = db.execute('SELECT * FROM lesson_templates WHERE id=?', (template_id,)).fetchone()
+        if not row:
+            raise self.Error('수업 템플릿을 찾을 수 없습니다.', 404)
+        row = dict(row)
+        if row['is_builtin']:
+            if edit:
+                raise self.Error('기본 템플릿은 복제한 뒤 편집해 주세요.', 403)
+            return row, 'builtin'
+        if row['created_by'] == actor:
+            return row, 'owner'
+        grant = db.execute('SELECT 1 FROM lesson_template_editors WHERE template_id=? AND teacher_id=?',
+                           (template_id, actor)).fetchone()
+        if not grant:
+            raise self.Error('이 수업자료에 접근할 권한이 없습니다.', 403)
+        if edit:
+            return row, 'editor'
+        return row, 'editor'
+
+    def _lesson_template_revision_snapshot(self, db, row, edited_by, revision, created_at):
+        db.execute(
+            '''INSERT OR IGNORE INTO lesson_template_revisions
+               (id, template_id, revision, title, grade_band, subject, overview,
+                sessions_json, ai_promise_json, flow_json, edited_by, created_at)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,?)''',
+            (uuid.uuid4().hex, row['id'], revision, row['title'], row['grade_band'],
+             row['subject'], row['overview'], row['sessions_json'], row['ai_promise_json'],
+             row['flow_json'], edited_by, created_at))
+
+    def _lesson_template_editors(self, db, template_id):
+        rows = db.execute(
+            '''SELECT u.id,u.display_name AS name,e.created_at
+               FROM lesson_template_editors e JOIN users u ON u.id=e.teacher_id
+               WHERE e.template_id=? AND u.status='active'
+               ORDER BY u.display_name''', (template_id,)).fetchall()
+        return [dict(row) for row in rows]
+
     def list_lesson_templates(self, actor):
-        """Lists builtin and teacher-created 3-session lesson templates."""
+        """Lists builtin, owned, and co-editable lesson templates."""
         with self.read_connection() as db:
             self.role(db, actor, 'teacher')
             rows = db.execute(
-                '''SELECT id, title, grade_band, subject, overview, is_builtin, created_at, created_by
-                   FROM lesson_templates
-                   WHERE is_builtin=1 OR created_by=?
-                   ORDER BY is_builtin DESC, created_at DESC''',
-                (actor,)
+                '''SELECT DISTINCT t.* FROM lesson_templates t
+                   LEFT JOIN lesson_template_editors e
+                     ON e.template_id=t.id AND e.teacher_id=?
+                   WHERE t.is_builtin=1 OR t.created_by=? OR e.teacher_id IS NOT NULL
+                   ORDER BY t.is_builtin DESC, t.created_at DESC''',
+                (actor, actor)
             ).fetchall()
-            return [dict(r) for r in rows]
+            result = []
+            for row in rows:
+                item = dict(row)
+                flow = self._parse_lesson_flow(item.pop('flow_json', '{}'))
+                item['has_flow'] = bool(flow.get('steps'))
+                item['role'] = ('builtin' if item['is_builtin']
+                                else 'owner' if item['created_by'] == actor else 'editor')
+                if item['role'] == 'editor':
+                    owner = db.execute('SELECT display_name FROM users WHERE id=?',
+                                       (item['created_by'],)).fetchone()
+                    item['owner_name'] = owner['display_name'] if owner else ''
+                result.append(item)
+            return result
 
     def get_lesson_template(self, actor, template_id):
         """Retrieves full lesson template details with sessions and AI promise."""
         with self.read_connection() as db:
-            self.role(db, actor, 'teacher')
-            row = db.execute('SELECT * FROM lesson_templates WHERE id=?', (template_id,)).fetchone()
-            if not row:
-                raise self.Error('수업 템플릿을 찾을 수 없습니다.', 404)
-            if not row['is_builtin'] and row['created_by'] != actor:
-                raise self.Error('접근 권한이 없습니다.', 403)
+            row, role = self._lesson_template_access(db, actor, template_id)
             result = dict(row)
             result['sessions'] = json.loads(result.pop('sessions_json'))
             result['ai_promise'] = json.loads(result.pop('ai_promise_json'))
+            result['flow'] = self._parse_lesson_flow(result.pop('flow_json', '{}'))
+            result['role'] = role
+            result['editors'] = self._lesson_template_editors(db, template_id) if role in {'owner', 'editor'} else []
             return result
+
+    def lesson_template_materials(self, actor, template_id):
+        """A17: list only the actor's materials plus the owner's granted materials.
+
+        The lesson owner's grant covers materials authored by that owner for this
+        template. A third teacher's material is never returned or accepted by the
+        flow validator.
+        """
+        with self.read_connection() as db:
+            row, role = self._lesson_template_access(db, actor, template_id)
+            owner_id = row['created_by']
+            authors = [actor] if owner_id == actor else [actor, owner_id]
+            placeholders = ','.join('?' for _ in authors)
+            problems = [
+                self.problem_data(db, item['id'])
+                for item in db.execute(
+                    'SELECT id FROM problems WHERE author_id IN (' + placeholders + ") "
+                    "AND status!='archived' ORDER BY created_at DESC", authors)
+            ]
+            for problem in problems:
+                problem['owner_material'] = problem.get('author_id') == owner_id
+            activities = []
+            if db.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='inquiry_activities'"
+            ).fetchone():
+                activities = [dict(item) for item in db.execute(
+                    'SELECT id,teacher_id,title,class_id,created_at FROM inquiry_activities '
+                    'WHERE teacher_id IN (' + placeholders + ') ORDER BY created_at DESC', authors)]
+                for activity in activities:
+                    activity['owner_material'] = activity.get('teacher_id') == owner_id
+            return {
+                'template_id': template_id,
+                'role': role,
+                'owner_id': owner_id if role == 'editor' else None,
+                'problems': problems,
+                'activities': activities,
+                'notice': ('공동 편집자는 자신의 자료와 이 수업자료 소유자가 만든 자료만 사용할 수 있습니다. '
+                           '다른 교사의 자료는 목록에 나오지 않습니다.'),
+            }
 
     def clone_lesson_template(self, actor, template_id):
         """Clones an existing lesson template so teacher can customize it."""
@@ -1178,8 +2111,10 @@ class EssayStage2Mixin:
         with self.connection() as db:
             db.execute(
                 '''INSERT INTO lesson_templates(id, title, grade_band, subject, overview,
-                                                sessions_json, ai_promise_json, created_by, is_builtin, created_at)
-                   VALUES (?,?,?,?,?,?,?,?,0,?)''',
+                                                sessions_json, ai_promise_json, flow_json,
+                                                created_by, is_builtin, created_at, revision,
+                                                updated_at, updated_by)
+                   VALUES (?,?,?,?,?,?,?,?,?,0,?,1,?,?)''',
                 (
                     new_id,
                     tpl['title'] + ' (복사본)',
@@ -1188,13 +2123,612 @@ class EssayStage2Mixin:
                     tpl['overview'],
                     canonical_json(tpl['sessions']),
                     canonical_json(tpl['ai_promise']),
+                    canonical_json(tpl.get('flow') or {'version': 1, 'steps': []}),
                     actor,
-                    now_ts
+                    now_ts,
+                    now_ts,
+                    actor
                 )
             )
+            row = db.execute('SELECT * FROM lesson_templates WHERE id=?', (new_id,)).fetchone()
+            self._lesson_template_revision_snapshot(db, dict(row), actor, 1, now_ts)
             self._audit(db, actor, 'lesson_template_clone', 'lesson_template', new_id, {'original_id': template_id})
 
         return {'status': 'cloned', 'id': new_id}
+
+    def share_lesson_template(self, actor, payload):
+        """Owner-only editor grants. The owner is always an editor and is never duplicated."""
+        template_id = str(payload.get('id') or '').strip()
+        with self.connection() as db:
+            self.role(db, actor, 'teacher')
+            row = db.execute('SELECT * FROM lesson_templates WHERE id=?', (template_id,)).fetchone()
+            if not row:
+                raise self.Error('수업 템플릿을 찾을 수 없습니다.', 404)
+            if row['created_by'] != actor or row['is_builtin']:
+                raise self.Error('내가 만든 수업자료만 공동 편집자를 관리할 수 있습니다.', 403)
+            raw = payload.get('teacher_ids')
+            if payload.get('teacher_logins') is not None:
+                logins = payload.get('teacher_logins')
+                if not isinstance(logins, list) or len(logins) > self.LESSON_TEMPLATE_MAX_EDITORS:
+                    raise self.Error('공동 편집자는 20명까지 지정할 수 있습니다.', 400)
+                resolved = []
+                for value in logins:
+                    if not isinstance(value, str) or not value.strip():
+                        raise self.Error('공동 편집자 로그인 ID를 확인해 주세요.', 400)
+                    teacher = db.execute(
+                        "SELECT u.id FROM users u JOIN essay_credentials c ON c.user_id=u.id "
+                        "WHERE c.login=? AND u.role='teacher' AND u.status='active'",
+                        (value.strip(),)).fetchone()
+                    if not teacher:
+                        raise self.Error('로그인 ID와 일치하는 활성 교사 계정을 찾을 수 없습니다.', 400)
+                    if teacher['id'] != actor and teacher['id'] not in resolved:
+                        resolved.append(teacher['id'])
+                raw = resolved
+            if raw is None:
+                raw = []
+            if not isinstance(raw, list) or len(raw) > self.LESSON_TEMPLATE_MAX_EDITORS:
+                raise self.Error('공동 편집자는 20명까지 지정할 수 있습니다.', 400)
+            teacher_ids = []
+            for value in raw:
+                if not isinstance(value, str) or not value.strip():
+                    raise self.Error('공동 편집자 선택을 확인해 주세요.', 400)
+                value = value.strip()
+                if value == actor:
+                    continue
+                if value in teacher_ids:
+                    raise self.Error('같은 교사를 두 번 선택했습니다.', 400)
+                teacher = db.execute("SELECT 1 FROM users WHERE id=? AND role='teacher' AND status='active'",
+                                     (value,)).fetchone()
+                if not teacher:
+                    raise self.Error('활성 교사 계정만 공동 편집자로 지정할 수 있습니다.', 400)
+                teacher_ids.append(value)
+            db.execute('DELETE FROM lesson_template_editors WHERE template_id=?', (template_id,))
+            now = stamp()
+            for teacher_id in teacher_ids:
+                db.execute('INSERT INTO lesson_template_editors(template_id,teacher_id,granted_by,created_at) '
+                           'VALUES (?,?,?,?)', (template_id, teacher_id, actor, now))
+            self._audit(db, actor, 'lesson_template_share', 'lesson_template', template_id,
+                        {'editors': teacher_ids})
+            editors = self._lesson_template_editors(db, template_id)
+        return {'id': template_id, 'editors': editors,
+                'notice': ('공동 편집자는 같은 수업자료를 편집할 수 있지만 공유 권한은 소유 교사만 바꿀 수 있습니다. '
+                           '편집 내용은 버전 기록에 남습니다.')}
+
+    def save_lesson_template(self, actor, payload):
+        """Owner/editor save with optimistic revision conflict detection."""
+        template_id = str(payload.get('id') or '').strip()
+        try:
+            expected = int(payload.get('expected_revision'))
+        except (TypeError, ValueError):
+            raise self.Error('수업자료 버전을 확인해 주세요.', 400)
+        with self.connection() as db:
+            row, role = self._lesson_template_access(db, actor, template_id, edit=True)
+            if int(row.get('revision') or 1) != expected:
+                raise self.Error('다른 교사가 먼저 저장했습니다. 최신 내용을 다시 불러온 뒤 편집해 주세요.', 409)
+            title = str(payload.get('title') or row['title']).strip()
+            overview = str(payload.get('overview') if payload.get('overview') is not None else row['overview']).strip()
+            if not title or len(title) > 200:
+                raise self.Error('수업자료 제목을 200자 이내로 입력해 주세요.', 400)
+            if len(overview) > 5000:
+                raise self.Error('수업 개요를 5000자 이내로 입력해 주세요.', 400)
+            sessions = payload.get('sessions')
+            if sessions is None:
+                sessions = json.loads(row['sessions_json'])
+            if not isinstance(sessions, list) or len(sessions) > 20:
+                raise self.Error('차시 계획을 확인해 주세요.', 400)
+            ai_promise = payload.get('ai_promise')
+            if ai_promise is None:
+                ai_promise = json.loads(row['ai_promise_json'])
+            if not isinstance(ai_promise, dict):
+                raise self.Error('AI 약속 형식을 확인해 주세요.', 400)
+            flow = payload.get('flow')
+            if flow is None:
+                flow = self._parse_lesson_flow(row['flow_json'])
+            else:
+                flow = self._normalize_lesson_flow(db, actor, flow, owner_id=row['created_by'])
+            revision = int(row.get('revision') or 1) + 1
+            now = stamp()
+            db.execute(
+                '''UPDATE lesson_templates SET title=?,overview=?,sessions_json=?,ai_promise_json=?,
+                       flow_json=?,revision=?,updated_at=?,updated_by=? WHERE id=?''',
+                (title, overview, canonical_json(sessions), canonical_json(ai_promise),
+                 canonical_json(flow), revision, now, actor, template_id))
+            updated = db.execute('SELECT * FROM lesson_templates WHERE id=?', (template_id,)).fetchone()
+            self._lesson_template_revision_snapshot(db, dict(updated), actor, revision, now)
+            self._audit(db, actor, 'lesson_template_save', 'lesson_template', template_id,
+                        {'revision': revision, 'role': role})
+            result = dict(updated)
+            result['sessions'] = json.loads(result.pop('sessions_json'))
+            result['ai_promise'] = json.loads(result.pop('ai_promise_json'))
+            result['flow'] = self._parse_lesson_flow(result.pop('flow_json', '{}'))
+            result['role'] = role
+            result['editors'] = self._lesson_template_editors(db, template_id)
+        return {'status': 'saved', 'template': result}
+
+    def lesson_template_revisions(self, actor, template_id):
+        with self.read_connection() as db:
+            row, role = self._lesson_template_access(db, actor, template_id)
+            rows = db.execute(
+                '''SELECT id,template_id,revision,title,overview,edited_by,created_at
+                   FROM lesson_template_revisions WHERE template_id=?
+                   ORDER BY revision DESC LIMIT 50''', (template_id,)).fetchall()
+            names = {}
+            result = []
+            for item in rows:
+                item = dict(item)
+                if item['edited_by'] not in names:
+                    user = db.execute('SELECT display_name FROM users WHERE id=?', (item['edited_by'],)).fetchone()
+                    names[item['edited_by']] = user['display_name'] if user else ''
+                item['editor_name'] = names[item['edited_by']]
+                item['current'] = item['revision'] == int(row.get('revision') or 1)
+                result.append(item)
+        return {'template_id': template_id, 'role': role,
+                'current_revision': int(row.get('revision') or 1), 'items': result}
+
+    def restore_lesson_template(self, actor, payload):
+        template_id = str(payload.get('id') or '').strip()
+        revision_id = str(payload.get('revision_id') or '').strip()
+        try:
+            expected = int(payload.get('expected_revision'))
+        except (TypeError, ValueError):
+            raise self.Error('수업자료 버전을 확인해 주세요.', 400)
+        with self.connection() as db:
+            row, role = self._lesson_template_access(db, actor, template_id, edit=True)
+            if int(row.get('revision') or 1) != expected:
+                raise self.Error('다른 교사가 먼저 저장했습니다. 최신 내용을 다시 불러온 뒤 복원해 주세요.', 409)
+            snapshot = db.execute('SELECT * FROM lesson_template_revisions WHERE id=? AND template_id=?',
+                                  (revision_id, template_id)).fetchone()
+            if not snapshot:
+                raise self.Error('복원할 버전을 찾을 수 없습니다.', 404)
+            revision = int(row.get('revision') or 1) + 1
+            now = stamp()
+            db.execute(
+                '''UPDATE lesson_templates SET title=?,grade_band=?,subject=?,overview=?,
+                       sessions_json=?,ai_promise_json=?,flow_json=?,revision=?,updated_at=?,updated_by=?
+                   WHERE id=?''',
+                (snapshot['title'], snapshot['grade_band'], snapshot['subject'], snapshot['overview'],
+                 snapshot['sessions_json'], snapshot['ai_promise_json'], snapshot['flow_json'],
+                 revision, now, actor, template_id))
+            updated = db.execute('SELECT * FROM lesson_templates WHERE id=?', (template_id,)).fetchone()
+            self._lesson_template_revision_snapshot(db, dict(updated), actor, revision, now)
+            self._audit(db, actor, 'lesson_template_restore', 'lesson_template', template_id,
+                        {'restored_from': snapshot['revision'], 'revision': revision})
+        return {'status': 'restored', 'id': template_id, 'revision': revision,
+                'restored_from': snapshot['revision']}
+
+    # --------------------------------------------------------------------------
+    # A04 Multi-Activity Lesson Flow (save + re-run in another class)
+    # --------------------------------------------------------------------------
+    @staticmethod
+    def _parse_lesson_flow(raw):
+        """Reads a stored flow defensively; malformed legacy JSON is treated as empty."""
+        if isinstance(raw, dict):
+            value = copy.deepcopy(raw)
+        else:
+            try:
+                value = json.loads(raw or '{}')
+            except (TypeError, ValueError):
+                value = {}
+        if not isinstance(value, dict):
+            value = {}
+        steps = value.get('steps')
+        return {
+            'version': 1,
+            'steps': steps if isinstance(steps, list) else [],
+        }
+
+    def _normalize_lesson_flow(self, db, actor, raw, owner_id=None):
+        """Validates only teacher-owned source references; it never mutates them."""
+        allowed_authors = {actor, owner_id or actor}
+        if raw is None:
+            raw = {}
+        if not isinstance(raw, dict):
+            raise self.Error('수업 흐름 형식을 확인해 주세요.', 400)
+        raw_steps = raw.get('steps')
+        if raw_steps is None:
+            raw_steps = []
+        if not isinstance(raw_steps, list):
+            raise self.Error('수업 흐름 단계 목록을 확인해 주세요.', 400)
+        if len(raw_steps) > LESSON_FLOW_MAX_STEPS:
+            raise self.Error(f'수업 흐름은 {LESSON_FLOW_MAX_STEPS}단계까지 저장할 수 있습니다.', 400)
+
+        steps = []
+        seen = set()
+        for index, raw_step in enumerate(raw_steps):
+            if not isinstance(raw_step, dict):
+                raise self.Error(f'{index + 1}번째 단계 형식을 확인해 주세요.', 400)
+            kind = str(raw_step.get('kind') or '').strip()
+            if kind not in ('assignment', 'inquiry', 'game'):
+                raise self.Error(f'{index + 1}번째 단계 종류를 확인해 주세요.', 400)
+            label = str(raw_step.get('label') or '').strip()
+            if len(label) > 100:
+                raise self.Error('단계 이름은 100자 이내로 입력해 주세요.', 400)
+
+            if kind == 'assignment':
+                problem_id = str(raw_step.get('problem_id') or '').strip()
+                if not problem_id or len(problem_id) > 128:
+                    raise self.Error(f'{index + 1}번째 단계의 문제를 선택해 주세요.', 400)
+                problem = db.execute(
+                    'SELECT id, author_id, status FROM problems WHERE id=?', (problem_id,)
+                ).fetchone()
+                if not problem or problem['author_id'] not in allowed_authors or problem['status'] == 'archived':
+                    raise self.Error(f'{index + 1}번째 단계의 문제는 이 수업자료의 교사가 만든 문제만 사용할 수 있습니다.', 403)
+                step = {'kind': kind, 'problem_id': problem_id}
+                signature = (kind, problem_id)
+            elif kind == 'inquiry':
+                activity_id = str(raw_step.get('activity_id') or '').strip()
+                if not activity_id or len(activity_id) > 128:
+                    raise self.Error(f'{index + 1}번째 단계의 탐구 활동을 선택해 주세요.', 400)
+                if not db.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='inquiry_activities'"
+                ).fetchone():
+                    raise self.Error(f'{index + 1}번째 단계의 탐구 활동을 확인할 수 없습니다.', 400)
+                activity = db.execute(
+                    'SELECT id, teacher_id FROM inquiry_activities WHERE id=?', (activity_id,)
+                ).fetchone()
+                if not activity or activity['teacher_id'] not in allowed_authors:
+                    raise self.Error(f'{index + 1}번째 단계의 탐구 활동은 이 수업자료의 교사가 만든 활동만 사용할 수 있습니다.', 403)
+                step = {'kind': kind, 'activity_id': activity_id}
+                signature = (kind, activity_id)
+            else:
+                game_id = str(raw_step.get('game_id') or '').strip()
+                if not game_id or len(game_id) > 128:
+                    raise self.Error(f'{index + 1}번째 단계의 게임 ID를 확인해 주세요.', 400)
+                reflection_problem_id = str(raw_step.get('reflection_problem_id') or '').strip() or None
+                if reflection_problem_id:
+                    if len(reflection_problem_id) > 128:
+                        raise self.Error(f'{index + 1}번째 단계의 성찰 문제를 확인해 주세요.', 400)
+                    problem = db.execute(
+                        'SELECT id, author_id, status FROM problems WHERE id=?', (reflection_problem_id,)
+                    ).fetchone()
+                    if not problem or problem['author_id'] not in allowed_authors or problem['status'] == 'archived':
+                        raise self.Error(f'{index + 1}번째 단계의 성찰 문제는 이 수업자료의 교사가 만든 문제만 사용할 수 있습니다.', 403)
+                step = {'kind': kind, 'game_id': game_id}
+                if reflection_problem_id:
+                    step['reflection_problem_id'] = reflection_problem_id
+                if raw_step.get('launch_room') is True:
+                    step['launch_room'] = True
+                signature = (kind, game_id, reflection_problem_id)
+
+            if signature in seen:
+                raise self.Error('같은 자료를 두 번 넣은 단계가 있습니다. 한 번만 넣어 주세요.', 400)
+            seen.add(signature)
+            if label:
+                step['label'] = label
+            steps.append(step)
+        return {'version': 1, 'steps': steps}
+
+    def save_lesson_flow(self, actor, payload):
+        """Stores an ordered flow for an owner or granted co-editor without changing sources."""
+        template_id = self.feature_text(payload.get('id'), '수업 템플릿 ID', 64)
+        with self.connection() as db:
+            row, role = self._lesson_template_access(db, actor, template_id, edit=True)
+            flow = self._normalize_lesson_flow(db, actor, payload.get('flow'),
+                                               owner_id=row['created_by'])
+            revision = int(row.get('revision') or 1) + 1
+            now = stamp()
+            db.execute('UPDATE lesson_templates SET flow_json=?,revision=?,updated_at=?,updated_by=? '
+                       'WHERE id=?', (canonical_json(flow), revision, now, actor, template_id))
+            updated = db.execute('SELECT * FROM lesson_templates WHERE id=?', (template_id,)).fetchone()
+            self._lesson_template_revision_snapshot(db, dict(updated), actor, revision, now)
+            self._audit(db, actor, 'lesson_flow_save', 'lesson_template', template_id,
+                        {'steps': len(flow['steps']), 'revision': revision, 'role': role})
+        return {'status': 'saved', 'id': template_id, 'flow': flow, 'revision': revision}
+
+    def list_lesson_flow_runs(self, actor, template_id=None):
+        with self.read_connection() as db:
+            self.role(db, actor, 'teacher')
+            sql = 'SELECT * FROM lesson_flow_runs WHERE teacher_id=?'
+            params = [actor]
+            if template_id:
+                sql += ' AND template_id=?'
+                params.append(template_id)
+            sql += ' ORDER BY created_at DESC LIMIT 20'
+            result = []
+            for row in db.execute(sql, params).fetchall():
+                item = dict(row)
+                item['draft'] = bool(item['draft'])
+                item['result'] = json.loads(item.pop('result_json') or '{}')
+                item['context'] = json.loads(item.pop('context_json', '{}') or '{}')
+                interrupted = item['status'] == 'running' and self._lesson_flow_stale(
+                    item.get('updated_at'))
+                item['interrupted'] = interrupted
+                item['can_resume'] = interrupted or item['status'] in {'failed', 'partial'}
+                if interrupted:
+                    item['status'] = 'interrupted'
+                result.append(item)
+            return {'runs': result}
+
+    def _lesson_flow_run_response(self, row, replayed):
+        result = json.loads(row['result_json'] or '{}')
+        updated = row['updated_at'] or ''
+        interrupted = row['status'] == 'running' and self._lesson_flow_stale(updated)
+        in_progress = row['status'] == 'running' and not interrupted
+        return {
+            'status': 'interrupted' if interrupted else row['status'],
+            'run_id': row['id'],
+            'template_id': row['template_id'],
+            'class_id': row['class_id'],
+            'draft': bool(row['draft']),
+            'steps': result.get('steps', []),
+            'error': result.get('error'),
+            'replayed': replayed,
+            'interrupted': interrupted,
+            'in_progress': in_progress,
+            'can_resume': interrupted or row['status'] in {'failed', 'partial'},
+        }
+
+    def _lesson_flow_stale(self, updated_at):
+        try:
+            updated = datetime.fromisoformat(str(updated_at).replace('Z', '+00:00'))
+            if updated.tzinfo is None:
+                updated = updated.replace(tzinfo=timezone.utc)
+        except (TypeError, ValueError):
+            return False
+        return (datetime.now(timezone.utc) - updated) > timedelta(minutes=10)
+
+    def _lesson_flow_step_key(self, run_id, position):
+        return hashlib.sha256(f'{run_id}:{position}'.encode('utf-8')).hexdigest()[:24]
+
+    def _lesson_flow_context(self, steps, draft, starts_at, due_at):
+        return {
+            'flow': {'version': 1, 'steps': copy.deepcopy(steps)},
+            'draft': bool(draft),
+            'starts_at': starts_at,
+            'due_at': due_at,
+        }
+
+    def _lesson_flow_execute(self, actor, run_id, class_id, steps, context, prior=()):
+        """Runs only missing/failed steps and persists each step before the next.
+
+        Positions whose stored status is ``created`` are never executed again, so
+        a resumed run cannot duplicate a completed assignment, inquiry, or
+        reflection task. A launch request that this PC build cannot satisfy is
+        reported as blocked and nothing is created for it.
+        """
+        by_position = {}
+        for item in prior if isinstance(prior, (list, tuple)) else []:
+            if isinstance(item, dict) and type(item.get('position')) is int:
+                by_position[item['position']] = item
+        results = []
+        draft = bool(context.get('draft'))
+        starts_at = context.get('starts_at')
+        due_at = context.get('due_at')
+        for position, step in enumerate(steps):
+            previous = by_position.get(position)
+            if previous and previous.get('status') == 'created':
+                previous['step_key'] = previous.get('step_key') or self._lesson_flow_step_key(run_id, position)
+                results.append(previous)
+                continue
+            if step.get('launch_room'):
+                step_result = {
+                    'kind': step.get('kind', ''),
+                    'status': 'blocked',
+                    'error': ('이 PC 버전에는 승인된 게임 방을 자동으로 여는 실행 계약이 없습니다. '
+                              '게임 방은 온라인 교사 화면에서 직접 열어 주세요.'),
+                }
+            else:
+                try:
+                    step_result = self._run_lesson_flow_step(
+                        actor, class_id, step, draft, starts_at, due_at)
+                    step_result['status'] = 'created'
+                except Exception as error:  # Report the failure instead of hiding it.
+                    step_result = {
+                        'kind': step.get('kind', ''),
+                        'status': 'failed',
+                        'error': str(error) or '단계를 실행하지 못했습니다.',
+                    }
+            step_result['position'] = position
+            step_result['step_key'] = self._lesson_flow_step_key(run_id, position)
+            if step.get('label'):
+                step_result['label'] = step['label']
+            results.append(step_result)
+            with self.connection() as db:
+                db.execute(
+                    'UPDATE lesson_flow_runs SET result_json=?,updated_at=? WHERE id=?',
+                    (canonical_json({'steps': results}),
+                     datetime.now(timezone.utc).isoformat(), run_id))
+        if all(item['status'] == 'created' for item in results):
+            status = 'completed'
+        elif any(item['status'] == 'created' for item in results):
+            status = 'partial'
+        else:
+            status = 'failed'
+        with self.connection() as db:
+            db.execute(
+                'UPDATE lesson_flow_runs SET status=?, result_json=?, updated_at=? WHERE id=?',
+                (status, canonical_json({'steps': results}),
+                 datetime.now(timezone.utc).isoformat(), run_id))
+        return status, results
+
+    def _local_inquiry_service(self):
+        try:
+            from .inquiry_service import InquiryService
+        except ImportError:
+            from inquiry_service import InquiryService
+        return InquiryService(self.path)
+
+    def _run_lesson_flow_step(self, actor, class_id, step, draft, starts_at, due_at):
+        kind = step['kind']
+        if kind == 'assignment':
+            created = self.assignment(actor, {
+                'problem_id': step['problem_id'],
+                'class_id': class_id,
+                'starts_at': starts_at,
+                'due_at': due_at,
+                'draft': draft,
+            })
+            return {'kind': kind, 'assignment_id': created['id'], 'problem_id': step['problem_id']}
+        if kind == 'inquiry':
+            cloned = self._local_inquiry_service().clone_activity(
+                actor, step['activity_id'], target_class_id=class_id)
+            return {
+                'kind': kind,
+                'activity_id': cloned['id'],
+                'source_activity_id': step['activity_id'],
+                'entry_code': cloned.get('entry_code'),
+                'class_id': cloned.get('class_id', class_id),
+            }
+        if step.get('reflection_problem_id'):
+            created = self.assignment(actor, {
+                'problem_id': step['reflection_problem_id'],
+                'class_id': class_id,
+                'starts_at': starts_at,
+                'due_at': due_at,
+                'draft': draft,
+            })
+            return {
+                'kind': kind,
+                'game_id': step['game_id'],
+                'assignment_id': created['id'],
+                'problem_id': step['reflection_problem_id'],
+            }
+        created = self.assign_game_reflection(actor, {
+            'class_id': class_id,
+            'game_id': step['game_id'],
+            'starts_at': starts_at,
+            'due_at': due_at,
+            'draft': draft,
+        })
+        return {
+            'kind': kind,
+            'game_id': step['game_id'],
+            'assignment_id': created['assignment_id'],
+            'problem_id': created['problem_id'],
+        }
+
+    def _lesson_flow_fail(self, run_id, message):
+        now = datetime.now(timezone.utc).isoformat()
+        with self.connection() as db:
+            row = db.execute('SELECT result_json FROM lesson_flow_runs WHERE id=?', (run_id,)).fetchone()
+            result = json.loads(row['result_json'] or '{}') if row else {}
+            result['error'] = message
+            db.execute(
+                "UPDATE lesson_flow_runs SET status='failed', result_json=?, updated_at=? WHERE id=?",
+                (canonical_json(result), now, run_id))
+
+    def run_lesson_flow(self, actor, payload):
+        """Runs a saved flow in a target class. A repeated run key is never replayed."""
+        template_id = self.feature_text(payload.get('id'), '수업 템플릿 ID', 64)
+        class_id = self.feature_text(payload.get('class_id'), '학급 ID', 64)
+        run_key = str(payload.get('run_key') or '').strip()
+        if not re.fullmatch(r'[A-Za-z0-9_-]{1,128}', run_key):
+            raise self.Error('재실행 키를 확인해 주세요.', 400)
+        starts_at = payload.get('starts_at') or None
+        due_at = payload.get('due_at') or None
+        for label, value in (('시작 시간', starts_at), ('마감 시간', due_at)):
+            if value is not None and not isinstance(value, str):
+                raise self.Error(f'{label}을 확인해 주세요.', 400)
+        if starts_at and due_at and starts_at >= due_at:
+            raise self.Error('마감은 시작 시간 이후여야 합니다.', 400)
+        draft = payload.get('draft') is True
+
+        template = self.get_lesson_template(actor, template_id)
+        steps = (template.get('flow') or {}).get('steps') or []
+        if not steps:
+            raise self.Error('저장된 수업 흐름이 없습니다. 먼저 흐름을 저장해 주세요.', 400)
+        # Snapshot the flow so a later edit cannot change an in-flight/interrupted run.
+        context = self._lesson_flow_context(steps, draft, starts_at, due_at)
+
+        with self.connection() as db:
+            self.role(db, actor, 'teacher')
+            self.class_access(db, actor, class_id, 'assign')
+            existing = db.execute(
+                'SELECT * FROM lesson_flow_runs WHERE teacher_id=? AND run_key=?',
+                (actor, run_key)
+            ).fetchone()
+            if existing:
+                return self._lesson_flow_run_response(existing, True)
+            run_id = uuid.uuid4().hex
+            now = datetime.now(timezone.utc).isoformat()
+            try:
+                db.execute(
+                    '''INSERT INTO lesson_flow_runs
+                       (id, teacher_id, run_key, template_id, class_id, status, draft,
+                        result_json, context_json, created_at, updated_at)
+                       VALUES (?,?,?,?,?,'running',?,'{}',?,?,?)''',
+                    (run_id, actor, run_key, template_id, class_id, int(draft),
+                     canonical_json(context), now, now)
+                )
+            except sqlite3.IntegrityError:
+                existing = db.execute(
+                    'SELECT * FROM lesson_flow_runs WHERE teacher_id=? AND run_key=?',
+                    (actor, run_key)
+                ).fetchone()
+                if existing:
+                    return self._lesson_flow_run_response(existing, True)
+                raise
+
+        try:
+            status, results = self._lesson_flow_execute(
+                actor, run_id, class_id, context['flow']['steps'], context)
+        except Exception as error:
+            self._lesson_flow_fail(run_id, str(error) or '수업 흐름을 실행하지 못했습니다.')
+            raise
+        with self.connection() as db:
+            self._audit(db, actor, 'lesson_flow_run', 'lesson_template', template_id,
+                        {'run_id': run_id, 'class_id': class_id, 'status': status,
+                         'steps': len(results)})
+            row = db.execute('SELECT * FROM lesson_flow_runs WHERE id=?', (run_id,)).fetchone()
+        return self._lesson_flow_run_response(row, False)
+
+    def resume_lesson_flow(self, actor, payload):
+        """Retries only failed/interrupted steps of one run; never duplicates ones already created.
+
+        The atomic status claim means two concurrent resume requests cannot both
+        execute. A non-stale ``running`` run is reported as in progress instead of
+        being taken over.
+        """
+        run_id = self.feature_text(payload.get('run_id'), '실행 ID', 64)
+        with self.connection() as db:
+            self.role(db, actor, 'teacher')
+            row = db.execute(
+                'SELECT * FROM lesson_flow_runs WHERE id=? AND teacher_id=?',
+                (run_id, actor)).fetchone()
+            if not row:
+                raise self.Error('실행 기록을 찾을 수 없습니다.', 404)
+            self.class_access(db, actor, row['class_id'], 'assign')
+            status = row['status']
+            stale = self._lesson_flow_stale(row['updated_at'])
+            if status == 'completed':
+                return self._lesson_flow_run_response(row, False)
+            if status == 'running' and not stale:
+                return self._lesson_flow_run_response(row, False)
+            now = datetime.now(timezone.utc).isoformat()
+            claimed = db.execute(
+                '''UPDATE lesson_flow_runs SET status='running', updated_at=?
+                   WHERE id=? AND teacher_id=? AND status=? AND updated_at=?''',
+                (now, run_id, actor, status, row['updated_at']))
+            if claimed.rowcount != 1:
+                current = db.execute('SELECT * FROM lesson_flow_runs WHERE id=?', (run_id,)).fetchone()
+                raise self.Error('다른 실행 요청이 이미 이 기록을 처리하고 있습니다. 잠시 후 새로고침해 주세요.', 409)
+            context = json.loads(row['context_json'] or '{}')
+            prior = (json.loads(row['result_json'] or '{}') or {}).get('steps') or []
+
+        steps = (context.get('flow') or {}).get('steps') or []
+        if not steps:
+            message = ('이 실행은 이전 버전에서 시작되어 단계 원본이 저장되지 않았습니다. '
+                       '중복 배정을 피하기 위해 자동으로 이어서 실행하지 않습니다. '
+                       '새 재실행 키로 처음부터 다시 실행해 주세요.')
+            self._lesson_flow_fail(run_id, message)
+            with self.connection() as db:
+                row = db.execute('SELECT * FROM lesson_flow_runs WHERE id=?', (run_id,)).fetchone()
+            response = self._lesson_flow_run_response(row, False)
+            response['error'] = message
+            return response
+
+        try:
+            status, results = self._lesson_flow_execute(
+                actor, run_id, row['class_id'], steps, context, prior)
+        except Exception as error:
+            self._lesson_flow_fail(run_id, str(error) or '수업 흐름을 이어서 실행하지 못했습니다.')
+            raise
+        with self.connection() as db:
+            self._audit(db, actor, 'lesson_flow_resume', 'lesson_template', row['template_id'],
+                        {'run_id': run_id, 'class_id': row['class_id'], 'status': status,
+                         'steps': len(results)})
+            current = db.execute('SELECT * FROM lesson_flow_runs WHERE id=?', (run_id,)).fetchone()
+        return self._lesson_flow_run_response(current, False)
 
     def get_ai_promise(self, actor, class_id):
         """Gets AI promise rules for a classroom."""

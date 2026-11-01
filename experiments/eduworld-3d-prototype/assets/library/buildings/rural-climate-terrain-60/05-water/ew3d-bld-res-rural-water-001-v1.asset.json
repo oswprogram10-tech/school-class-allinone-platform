@@ -1,0 +1,66 @@
+{
+  "number": 41,
+  "family": "water",
+  "group": "수변·홍수",
+  "name": "홍수 대응 말뚝 주택",
+  "slug": "flood-piles",
+  "features": "긴 기둥·개방 하부·외부 계단",
+  "assetId": "ew3d-bld-res-rural-water-001-v1",
+  "glb": "05-water/ew3d-bld-res-rural-water-001-v1.glb",
+  "dimensions": {
+    "width": 4.0,
+    "depth": 5.8852,
+    "height": 4.4183
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 3.00239,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground-raised",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 1100,
+  "bytes": 144780,
+  "geometrySHA256": "dd47ffc24303abd1e6e9e60aecd6d490581a162fc101b4a51f0af839665d5fb0",
+  "fileSHA256": "3ff177991f779246c74e8ebd38dfd995a5719c6c1d2374f257eada6af3c19c98",
+  "preview": "05-water/ew3d-bld-res-rural-water-001-v1-preview.png",
+  "rearPreview": "05-water/ew3d-bld-res-rural-water-001-v1-rear.png",
+  "koreanName": "홍수 대응 말뚝 주택",
+  "englishName": "rural water flood-piles",
+  "dimensionsGameUnits": {
+    "width": 4.0,
+    "depth": 5.8852,
+    "height": 4.4183
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        2.6,
+        -1.2976
+      ],
+      "size": [
+        3.6,
+        1.8,
+        2.8
+      ],
+      "rotation": 0
+    }
+  ]
+}

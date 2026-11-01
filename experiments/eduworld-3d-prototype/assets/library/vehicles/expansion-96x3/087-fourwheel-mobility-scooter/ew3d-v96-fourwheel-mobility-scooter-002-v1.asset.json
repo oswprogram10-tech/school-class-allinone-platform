@@ -1,0 +1,128 @@
+{
+  "number": 87,
+  "groupNumber": 15,
+  "group": "접근성·돌봄 이동 수단",
+  "name": "사륜 보행 보조 스쿠터",
+  "slug": "fourwheel-mobility-scooter",
+  "identifyingStructure": "안장·조향 핸들·네 바퀴",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "사륜 보행 보조 스쿠터",
+  "scientificName": "fourwheel mobility scooter",
+  "form": "fourwheel-mobility-scooter",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "2축 바퀴 · 사륜 보조 차체 · 좌석·보조 구조 2",
+  "designFeatures": [
+    "2축 바퀴",
+    "사륜 보조 차체",
+    "좌석·보조 구조 2"
+  ],
+  "assetId": "ew3d-v96-fourwheel-mobility-scooter-002-v1",
+  "glb": "087-fourwheel-mobility-scooter/ew3d-v96-fourwheel-mobility-scooter-002-v1.glb",
+  "preview": "087-fourwheel-mobility-scooter/ew3d-v96-fourwheel-mobility-scooter-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.89,
+    "depth": 1.1534,
+    "height": 1.046
+  },
+  "triangles": 1416,
+  "bytes": 187216,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.345,
+        0.15598846594909177,
+        0.4167
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.345,
+        0.15598846594909177,
+        0.4167
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.345,
+        0.15598846594909177,
+        -0.3001000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.345,
+        0.15598846594909177,
+        -0.3001000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "seat": {
+      "position": [
+        -0.0,
+        0.7079884659490917,
+        0.2883
+      ],
+      "kind": "seat"
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -0.5767
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "5814d7fc6671d71e998fca577e4eb3c169be11bcdae5c8fd60a561f00db1c1b7",
+  "fileSHA256": "bd892be60f38710d7f754ed5874f21b2f4d90deee96dbda38d1f95fe35dc3f3a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>중학교 전환 지원 길잡이 | B22</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header & Top Navigation -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="badge-app">B22 독립 앱</span>
+        <span id="envBadge" class="badge-env dev" style="display: none;">개발 모드</span>
+        <h1>중학교 전환 지원 길잡이</h1>
+        <p class="subtitle">초등학교 6학년 2학기부터 중학교 1학년 1학기까지의 안전한 학교생활 적응</p>
+      </div>
+
+      <!-- Mock User Switcher (Restricted to Development Mode ONLY; Hidden by default in production) -->
+      <div class="auth-bar" id="authBar" style="display: none;">
+        <label for="mockUserSelect" class="sr-only">사용자 변경</label>
+        <span class="auth-label">[개발용 모의 계정]:</span>
+        <select id="mockUserSelect" class="select-user">
+          <option value="">계정 불러오는 중...</option>
+        </select>
+        <div id="currentUserBadge" class="user-badge" style="display: none;">
+          <span class="user-name" id="userNameText"></span>
+          <span class="user-role-chip" id="userRoleChip"></span>
+        </div>
+      </div>
+
+      <div class="sso-controls" id="ssoControls" hidden>
+        <a class="btn btn-primary" id="ssoLoginLink" href="/api/auth/oidc/start">ThinkGrow로 로그인</a>
+        <span class="user-badge" id="ssoUserBadge" hidden></span>
+        <button class="btn btn-secondary" id="ssoLogoutButton" type="button" hidden>로그아웃</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Production / Unconfigured SSO Waiting Notice Banner -->
+  <div id="unconfiguredBanner" class="unconfigured-banner" style="display: none;">
+    <div class="unconfigured-content">
+      <span class="unconfigured-icon">🔒</span>
+      <span class="unconfigured-text">
+        <strong>운영 모드 (인증 연동 대기 중):</strong> 본 앱은 독립 서비스로 배포되며, 운영 싱글 사인온(SSO) 승인 및 연동 준비 전까지 모의 계정 로그인이 비활성화됩니다.
+        자세한 연동 계약 조건은 <code>docs/app-integration-contract.md</code>를 참고하세요.
+      </span>
+    </div>
+  </div>
+
+  <!-- Development Synthetic Data Notice Banner -->
+  <div id="devMockNoticeBanner" class="dev-notice-banner" style="display: none;">
+    <div class="dev-notice-content">
+      <span class="dev-notice-icon">🧪</span>
+      <span class="dev-notice-text">
+        <strong>[개발용 합성 모드]:</strong> 현재 표시되는 학교명(푸른중학교, 하늘중학교 등), 사용자 이름, 일정 및 안내 내용은 로컬 개발과 검증을 위한 <strong>가상/합성 데이터</strong>이며 실제 학교의 공식 지침이 아닙니다.
+      </span>
+    </div>
+  </div>
+
+  <!-- Notice Banner for Safe Design Principles -->
+  <div class="safety-banner">
+    <div class="safety-content">
+      <span class="safety-icon">🛡️</span>
+      <span class="safety-text">
+        <strong>학생 안전 원칙:</strong> 본 앱은 순위 매기기, 학생 경쟁, 성적화, 심리 상태 자동 판정을 하지 않으며, 배정된 전환 그룹 내에서만 안전하게 지원합니다.
+      </span>
+    </div>
+  </div>
+
+  <!-- Main Application Body -->
+  <main class="main-container" id="mainContainer">
+    <!-- Loading State -->
+    <div id="loadingState" class="state-card loading">
+      <div class="spinner"></div>
+      <p>전환 지원 데이터를 불러오고 있습니다...</p>
+    </div>
+
+    <!-- Error State -->
+    <div id="errorState" class="state-card error" style="display: none;">
+      <h3 id="errorTitle">오류가 발생했습니다</h3>
+      <p id="errorMessage"></p>
+      <button type="button" class="btn btn-secondary" onclick="app.refreshCurrentView()">다시 시도</button>
+    </div>
+
+    <!-- Student Dashboard View -->
+    <section id="studentView" class="view-panel" style="display: none;">
+      <!-- Student Context & Assignment Status Header -->
+      <div class="card status-card">
+        <div class="status-header">
+          <div>
+            <span class="stage-tag" id="studentPeriodBadge">초등학교 6학년 2학기</span>
+            <h2 id="studentGroupTitle">전환 준비 그룹</h2>
+          </div>
+          <div id="assignmentStatusPill" class="status-pill pre">학교 배정 전</div>
+        </div>
+        <p class="status-desc" id="studentStatusDesc"></p>
+      </div>
+
+      <!-- Two-column Layout for Student -->
+      <div class="dashboard-grid">
+        <!-- Left: Transition Guides & School Information -->
+        <div class="grid-col">
+          <div class="card guide-card">
+            <div class="card-head">
+              <h3 id="guideHeadline">전환 길잡이 안내</h3>
+              <span class="verify-badge" id="guideVerifyBadge" style="display: none;">공식 검증 완료</span>
+            </div>
+
+            <!-- Verification Metadata (for school-specific guide) -->
+            <div id="guideMetaBox" class="meta-box" style="display: none;">
+              <span id="guideVerifiedByText">담당자 확인: </span>
+              <span id="guideVerifiedAtText">일시: </span>
+            </div>
+
+            <div id="guidePreparingBox" class="preparing-box" style="display: none;">
+              <p class="prep-title">📢 학교별 전환 안내 준비 중</p>
+              <p class="prep-desc">배정된 중학교의 지정 담당자가 공식 전환 정보를 확인·준비하고 있습니다. 아래 공통 길잡이를 먼저 확인하세요.</p>
+            </div>
+
+            <div id="guideBody" class="guide-body">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Safe Help Request & Question Card -->
+          <div class="card help-card">
+            <div class="card-head">
+              <h3>선생님께 묻고 싶은 점 (질문 및 도움 요청)</h3>
+            </div>
+            <p class="card-guide-text">
+              중학교 생활에 대해 궁금하거나 걱정되는 점을 남겨주시면 배정된 담당 선생님이 확인하고 안전하게 개별 안내를 드립니다.
+              <span class="warn-pii">※ 전화번호, 주민등록번호, 주소 등 민감한 개인정보는 적지 마세요.</span>
+            </p>
+            <form id="helpRequestForm" class="help-form">
+              <div class="form-group">
+                <label for="helpCategory">질문 분야</label>
+                <select id="helpCategory" class="form-control">
+                  <option value="GENERAL_QUESTION">중학교 생활 일반 궁금증</option>
+                  <option value="TIMETABLE">시간표 및 수업 방식</option>
+                  <option value="SUPPLIES">준비물 및 교복/실내화</option>
+                  <option value="CLASSROOM_MOVE">교실 이동 및 학교 공간</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="helpTitle">제목</label>
+                <input type="text" id="helpTitle" class="form-control" placeholder="궁금한 내용을 간단히 적어주세요" maxlength="60" required>
+              </div>
+              <div class="form-group">
+                <label for="helpContent">내용</label>
+                <textarea id="helpContent" class="form-control" rows="3" placeholder="자세한 질문을 남겨주세요" maxlength="400" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" id="btnSubmitHelp">선생님께 질문 보내기</button>
+            </form>
+
+            <!-- My Question History List -->
+            <div class="my-help-list">
+              <h4>내가 남긴 질문과 선생님 답변</h4>
+              <div id="myHelpListContainer" class="help-items-box">
+                <p class="empty-hint">아직 남긴 질문이 없습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Activities & Checklists & Reflections -->
+        <div class="grid-col">
+          <div class="card activities-card">
+            <div class="card-head">
+              <h3>스스로 실천하는 전환 체크리스트</h3>
+              <span class="progress-indicator" id="overallCheckProgress">0개 완료</span>
+            </div>
+            <p class="card-guide-text">자신이 준비한 항목을 스스로 체크하며 좋은 생활 습관을 만들어 보세요.</p>
+            <div id="activitiesListContainer" class="activities-box">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- One-line Reflection Card -->
+          <div class="card reflection-card">
+            <div class="card-head">
+              <h3>나의 한 줄 성찰 기록</h3>
+            </div>
+            <p class="card-guide-text">
+              이번 주 학교생활에서 잘한 점이나 다짐을 가볍게 기록합니다.
+              <span class="warn-pii">※ 비공개로 안전하게 보관됩니다. 민감한 정보는 적지 마세요.</span>
+            </p>
+            <form id="reflectionForm" class="reflection-form">
+              <div class="form-group">
+                <label for="reflectionInput">한 줄 성찰 (최대 300자)</label>
+                <input type="text" id="reflectionInput" class="form-control" placeholder="예: 전날 밤 시간표를 보고 가방을 스스로 챙겼다." maxlength="300" required>
+              </div>
+              <button type="submit" class="btn btn-secondary" id="btnSubmitReflection">성찰 기록 저장</button>
+            </form>
+
+            <div class="my-reflections-list">
+              <h4>최근 기록한 성찰</h4>
+              <div id="myReflectionsContainer" class="reflections-box">
+                <p class="empty-hint">아직 작성한 성찰이 없습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Staff Management View -->
+    <section id="staffView" class="view-panel" style="display: none;">
+      <div class="staff-header-row">
+        <div>
+          <h2>전환 지원 그룹 관리</h2>
+          <p class="subtitle">담당 전환 그룹의 학생 진행 현황 확인 및 안전한 개별 안내</p>
+        </div>
+        <div class="staff-actions">
+          <button type="button" class="btn btn-primary" id="btnOpenCreateGroupModal">+ 새 전환 그룹 생성</button>
+        </div>
+      </div>
+
+      <!-- Group Selection Tabs / Selector -->
+      <div class="group-select-bar">
+        <label for="staffGroupSelect"><strong>관리 대상 그룹:</strong></label>
+        <select id="staffGroupSelect" class="select-group">
+          <!-- Dynamically populated -->
+        </select>
+        <span class="group-period-badge" id="staffSelectedPeriodBadge"></span>
+      </div>
+
+      <!-- Group Details & Assignment Status Controls -->
+      <div class="card group-admin-card" id="groupAdminCard">
+        <div class="card-head">
+          <h3 id="staffGroupTitle">그룹 상세 및 배정 관리</h3>
+        </div>
+        <div class="group-admin-grid">
+          <div class="admin-field">
+            <label>배정 상태 설정:</label>
+            <select id="staffAssignmentStatusSelect" class="form-control">
+              <option value="PRE_ASSIGNMENT">학교 배정 전 (공통 안내만 열람)</option>
+              <option value="POST_ASSIGNMENT">학교 배정 후 (배정 중학교 공식 안내 연계)</option>
+            </select>
+          </div>
+          <div class="admin-field" id="targetMiddleSchoolField">
+            <label>배정 중학교 선택:</label>
+            <select id="staffTargetSchoolSelect" class="form-control">
+              <option value="mid_school_01">[가상] 푸른중학교 (모의 안내 게시됨)</option>
+              <option value="mid_school_02">[가상] 하늘중학교 (모의 안내 준비 중)</option>
+            </select>
+          </div>
+          <div class="admin-action-btn">
+            <button type="button" class="btn btn-secondary" id="btnUpdateGroupAssignment">배정 상태 변경 저장</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Student Progress Overview (No Rankings) -->
+      <div class="card staff-progress-card">
+        <div class="card-head">
+          <h3>소속 학생 활동 진행 현황</h3>
+          <span class="safeguard-badge">등수·순위 경쟁 없음 (진행 확인 전용)</span>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table" id="staffProgressTable">
+            <thead>
+              <tr>
+                <th>학생 이름</th>
+                <th>식별 ID</th>
+                <th>체크리스트 실천 완료</th>
+                <th>진행 상태</th>
+              </tr>
+            </thead>
+            <tbody id="staffProgressTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Help Request Queue for Staff -->
+      <div class="card staff-help-card">
+        <div class="card-head">
+          <h3>학생 질문 및 도움 요청 처리</h3>
+        </div>
+        <p class="card-guide-text">담당 그룹 학생이 남긴 질문을 확인하고 안전한 개별 피드백과 도움말을 전달합니다.</p>
+        <div id="staffHelpQueueContainer" class="help-queue-box">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </section>
+
+    <!-- School Liaison Management View (Only for designated School Liaisons) -->
+    <section id="liaisonView" class="view-panel" style="display: none;">
+      <div class="card liaison-card">
+        <div class="card-head">
+          <div>
+            <span class="badge-liaison">학교 전환 담당자 전용</span>
+            <h2 id="liaisonSchoolTitle">중학교 공식 전환 길잡이 게시·검증</h2>
+          </div>
+          <span class="verify-status" id="liaisonPublishStatus">게시 상태: 미게시</span>
+        </div>
+        <p class="card-guide-text">
+          본 화면은 학교에서 명시적으로 지정한 전환 담당자만 수정할 수 있습니다. 게시 시 담당자명과 최종 확인 일시가 학생 화면에 표시됩니다.
+        </p>
+
+        <form id="liaisonGuideForm" class="liaison-form">
+          <div class="form-group">
+            <label for="liaisonDailySchedule">1. 하루 일과 및 등교 시간</label>
+            <textarea id="liaisonDailySchedule" class="form-control" rows="2" placeholder="등교 시간, 교시별 수업 및 쉬는 시간 안내" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="liaisonSuppliesInfo">2. 필수 준비물 및 복장 안내</label>
+            <textarea id="liaisonSuppliesInfo" class="form-control" rows="2" placeholder="교복/생활복 착용, 실내화, 화일철 등" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="liaisonFacilityInfo">3. 교실 및 주요 시설 배치도 안내</label>
+            <textarea id="liaisonFacilityInfo" class="form-control" rows="2" placeholder="1학년 교실, 보건실, 도서관, 교무실 위치 안내" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="liaisonLunchInfo">4. 급식실 이용 및 이동 동선</label>
+            <textarea id="liaisonLunchInfo" class="form-control" rows="2" placeholder="급식실 위치 및 순차 배식 안내" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="liaisonNotice">5. 안내 유의사항</label>
+            <input type="text" id="liaisonNotice" class="form-control" placeholder="학기 초 가정통신문 확인 안내 등">
+          </div>
+
+          <div class="form-buttons">
+            <button type="button" class="btn btn-secondary" id="btnSaveGuideDraft">임시 저장 (초안)</button>
+            <button type="submit" class="btn btn-primary" id="btnPublishGuide">검증 완료 및 공식 게시</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <p>ThinkGrow 플랫폼 연동 앱 | B22 중학교 전환 지원 (독립 배포 아키텍처)</p>
+      <p class="footer-note">ThinkGrow 세션과 분리된 독립 인증 및 데이터 격리 계약을 준수합니다.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

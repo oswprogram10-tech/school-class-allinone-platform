@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 47,
+  "slug": "orrery",
+  "variant": 1,
+  "koreanName": "행성 궤도 태양계 모형",
+  "variationName": "수평 황동 궤도형",
+  "assetId": "ew3d-prop-edu-orrery-001",
+  "glb": "ew3d-prop-edu-orrery-001-v1.glb",
+  "preview": "ew3d-prop-edu-orrery-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1765,
+    "depth": 1.0,
+    "height": 0.7059
+  },
+  "triangles": 6834,
+  "bytes": 867320,
+  "meshSHA256": "4b3afd93b05a269579b131104a8482438949205d1fe970465f676c8806d431e0",
+  "features": [
+    "eight planets on horizontal brass orbits"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

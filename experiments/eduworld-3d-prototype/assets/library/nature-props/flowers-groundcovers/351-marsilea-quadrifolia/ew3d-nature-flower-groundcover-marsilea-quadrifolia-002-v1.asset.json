@@ -1,0 +1,86 @@
+{
+  "number": 351,
+  "koreanName": "네가래",
+  "scientificName": "Marsilea quadrifolia",
+  "modeledTaxon": "Marsilea quadrifolia",
+  "slug": "marsilea-quadrifolia",
+  "groupNumber": 10,
+  "group": "습지·물가",
+  "groups": [
+    "습지·물가"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "네잎개구리밥고사리"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-marsilea-quadrifolia-002-v1",
+  "glb": "351-marsilea-quadrifolia/ew3d-nature-flower-groundcover-marsilea-quadrifolia-002-v1.glb",
+  "preview": "351-marsilea-quadrifolia/ew3d-nature-flower-groundcover-marsilea-quadrifolia-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6611,
+    "depth": 0.746,
+    "height": 0.1156
+  },
+  "triangles": 2768,
+  "bytes": 355872,
+  "habit": "water",
+  "floralArchitecture": "foliage",
+  "leafType": "fourleaf",
+  "signature": "water / foliage / fourleaf 잎",
+  "petalColor": "B8CBA0",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.011561524373235016,
+        0.003983495784264918,
+        0.024146502311397894
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.017968262262156056,
+        0.003983495784264918,
+        0.033281135760962144
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.08001168046972042,
+        0.003983495784264918,
+        0.056508132250331716
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.027180419042928096,
+        0.003983495784264918,
+        -0.07076930204817455
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.03131087039659039,
+        0.003983495784264918,
+        0.14011699424160468
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "1117e06f041b21ad368a6bc18aa5db0d04bc0cf779835084636e0ef8486a21c9",
+  "fileSHA256": "ce28a43d55869d86729e657d965be2665b8c98cf3eb5884bce1e70b3864a5304",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "number": 45,
+  "typeNumber": 14,
+  "family": "gallery",
+  "typeName": "외부 갤러리형 아파트",
+  "groupNumber": 3,
+  "group": "저층~고층 공동주택",
+  "variant": 1,
+  "variantName": "일자 개방복도",
+  "name": "외부 갤러리형 아파트 · 일자 개방복도",
+  "features": "일자 개방복도",
+  "assetId": "ew3d-bld-res-urban-gallery-001-v1",
+  "glb": "14-gallery/ew3d-bld-res-urban-gallery-001-v1.glb",
+  "dimensions": {
+    "width": 7.75,
+    "depth": 4.62,
+    "height": 7.04
+  },
+  "entrance": {
+    "x": -3.125,
+    "y": 0.0,
+    "z": 2.23,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 4904,
+  "bytes": 624604,
+  "geometrySHA256": "0451645e562975f0cb52eaa9527c2e770dec80e11fa1db1c802ff35c2da45c91",
+  "fileSHA256": "811c230ff6870a1a26fd45c78b851ac5c36d3b1aae18e231afe83740d49058ef",
+  "preview": "14-gallery/ew3d-bld-res-urban-gallery-001-v1-oblique.png",
+  "frontPreview": "14-gallery/ew3d-bld-res-urban-gallery-001-v1-front.png",
+  "sidePreview": "14-gallery/ew3d-bld-res-urban-gallery-001-v1-side.png",
+  "koreanName": "외부 갤러리형 아파트",
+  "englishName": "urban gallery structure 1",
+  "dimensionsGameUnits": {
+    "width": 7.75,
+    "depth": 4.62,
+    "height": 7.04
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.475,
+        3.46,
+        -0.56
+      ],
+      "size": [
+        6.4,
+        6.6,
+        3.1
+      ],
+      "rotation": 0,
+      "floors": 4
+    },
+    {
+      "center": [
+        -3.125,
+        3.46,
+        0.44
+      ],
+      "size": [
+        1.1,
+        6.6,
+        2.3
+      ],
+      "rotation": 0,
+      "floors": 4
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 14,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

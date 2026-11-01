@@ -1,0 +1,121 @@
+{
+  "number": 58,
+  "localIndex": 7,
+  "groupNumber": 6,
+  "group": "수납장·장식장",
+  "koreanName": "코너 수납장",
+  "scientificName": "corner cabinet",
+  "slug": "corner-cabinet",
+  "form": "corner-cabinet",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "1열·3단 수납 · 보강·분할형",
+  "designFeatures": [
+    "1열·3단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-corner-cabinet-002-v1",
+  "glb": "058-corner-cabinet/ew3d-interior-200-corner-cabinet-002-v1.glb",
+  "preview": "058-corner-cabinet/ew3d-interior-200-corner-cabinet-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0464,
+    "depth": 0.9429,
+    "height": 1.25
+  },
+  "triangles": 464,
+  "bytes": 67120,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.1776,
+        0.049,
+        0.19005000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        -0.1776,
+        0.4506666666666667,
+        0.19005000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        -0.1776,
+        0.8523333333333333,
+        0.19005000000000002
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-03": {
+      "position": [
+        -0.5112,
+        0.625,
+        0.4126500000000001
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.33119999999999994,
+        0.049,
+        -0.10395000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        0.33119999999999994,
+        0.4506666666666667,
+        -0.10395000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-06": {
+      "position": [
+        0.33119999999999994,
+        0.8523333333333333,
+        -0.10395000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-07": {
+      "position": [
+        0.15119999999999995,
+        0.625,
+        0.27615
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "b713d004dd7549f72c7f6a62f919005db932dbbd34723692f4e067e4234784e4",
+  "fileSHA256": "3a7eaf48d657bf351e42437b63280ddf8e1826dc5d900ff5822c7f045d096c9c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

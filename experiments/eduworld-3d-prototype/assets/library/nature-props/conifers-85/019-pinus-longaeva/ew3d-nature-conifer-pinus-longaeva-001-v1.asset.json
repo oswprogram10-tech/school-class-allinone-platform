@@ -1,0 +1,77 @@
+{
+  "number": 19,
+  "koreanName": "브리슬콘파인",
+  "scientificName": "Pinus longaeva",
+  "slug": "pinus-longaeva",
+  "groupNumber": 4,
+  "group": "개성 있는 소나무류",
+  "architecture": "ancient",
+  "signature": "비틀린 고목 줄기·부분적으로 마른 가지·짧은 5엽 다발",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-pinus-longaeva-001-v1",
+  "glb": "019-pinus-longaeva/ew3d-nature-conifer-pinus-longaeva-001-v1.glb",
+  "preview": "019-pinus-longaeva/ew3d-nature-conifer-pinus-longaeva-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.525,
+    "depth": 4.4937,
+    "height": 3.7867
+  },
+  "triangles": 8526,
+  "bytes": 1081836,
+  "geometrySHA256": "17f143ae004ce50a7a9735724c954cfd5e293d73bdd3e8846150ee8e4e888132",
+  "fileSHA256": "b89b926311bb7c7273e4dbac2a293f1e81204d90d530224e058b6c5186e6a1ed",
+  "anchors": {
+    "root": {
+      "position": [
+        0.07553991363951096,
+        0.005014070538725704,
+        -0.13191085609061037
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.10803888444930665,
+        0.8630140705387257,
+        -0.11636168568038177
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.08841576014593644,
+        3.0470140705387254,
+        -0.15107404414204645
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.175305,
+      "height": 0.858,
+      "center": [
+        0.07553991363951096,
+        0.4340140705387257,
+        -0.13191085609061037
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

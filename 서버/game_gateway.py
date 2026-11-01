@@ -330,6 +330,21 @@ def relay(handler, runtime, authorize):
                     pass
             headers["Host"] = handler.headers.get("Host", "")
             headers["X-Classroom-Proxy"] = runtime.ticket(key, role, handler.command, path)
+            if key == "eduworld-3d":
+                # The existing authorization above has checked current class membership.
+                # Bind the individual actor into a short-lived, instance-specific claim.
+                from .game_access import actor
+                import base64, hashlib, hmac
+                user = actor(handler)
+                token = state.get("instance_token")
+                if not user or user.get("role") != role or not token or not state.get("scope"):
+                    raise RuntimeErrorResponse("EduWorld는 담당 학급 계정 입장이 필요합니다.", 403)
+                claim = {"game": key, "instance": state["instance"], "scope": state["scope"],
+                         "role": role, "actor_id": str(user["id"]),
+                         "display_name": str(user.get("display_name") or user.get("name") or role),
+                         "method": handler.command, "path": path, "expires": int(time.time()) + 30}
+                encoded = base64.urlsafe_b64encode(json.dumps(claim, separators=(",", ":")).encode()).decode().rstrip("=")
+                headers["X-Classroom-Proxy"] = encoded + "." + hmac.new(token.encode(), encoded.encode(), hashlib.sha256).hexdigest()
             headers["X-Classroom-Role"] = role
             if state.get("scope") and isinstance(state["scope"], dict) and state["scope"].get("class_id"):
                 headers["X-Classroom-Scope-Class"] = state["scope"]["class_id"]
@@ -426,7 +441,8 @@ def relay(handler, runtime, authorize):
             public_origin = runtime.public_origin() if hasattr(runtime,'public_origin') else None
             config = json.dumps(public_origin).replace('<','\\u003c')
             script = (f'<script>window.ClassroomGamePublicOrigin={config};window.ClassroomGameModulePort={port};</script><script src="/game-gateway.js"></script>').encode()
-            data = data.replace(b"<head>", b"<head>" + script, 1)
+            if key != "eduworld-3d":
+                data = data.replace(b"<head>", b"<head>" + script, 1)
             handler.send_header("Content-Length", str(len(data)))
             handler.end_headers(); handler.wfile.write(data)
         elif is_sse:

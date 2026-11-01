@@ -1,4 +1,5 @@
 """Firebase-backed identity for the cloud transition; never opens the legacy SQLite DB."""
+import base64
 import hashlib
 import hmac
 import json
@@ -11,6 +12,14 @@ import urllib.parse
 import urllib.request
 import uuid
 from datetime import datetime, timedelta, timezone
+
+from .picture_password import (
+    CATALOG_VERSION,
+    SEQUENCE_LENGTH,
+    PicturePasswordError,
+    normalize_sequence as _picture_sequence,
+    secret as _picture_secret,
+)
 
 
 class IdentityError(Exception):
@@ -170,8 +179,80 @@ class IdentityService:
         profile = user.to_dict() if user.exists else None
         if not profile or profile.get("active") is not True or profile.get("uid") != uid:
             raise IdentityError("활성 교사 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
-        return {"id": app_user_id, "role": "teacher", "name": profile["name"],
-                "login": profile["email"]}
+        result = {"id": app_user_id, "role": "teacher", "name": profile["name"],
+                  "login": profile["email"]}
+
+        # Stage 4: Authoritative school membership lookup from schoolMemberships/{teacher_id}
+        membership_ref = self.db.collection("schoolMemberships").document(app_user_id)
+        membership_snap = membership_ref.get()
+        membership = membership_snap.to_dict() if membership_snap.exists else None
+
+        if membership and membership.get("state") == "active":
+            school_id = membership.get("school_id")
+            if not isinstance(school_id, str) or not school_id.strip():
+                raise IdentityError("교사의 학교 소속 정보를 확인할 수 없습니다.", 503,
+                                    "SCHOOL_MEMBERSHIP_UNAVAILABLE")
+            school_snap = self.db.collection("schools").document(school_id).get()
+            school_data = school_snap.to_dict() if school_snap.exists else None
+            school_name = school_data.get("name") if school_data else None
+            if not isinstance(school_name, str) or not school_name.strip():
+                raise IdentityError("교사의 학교 소속 정보를 확인할 수 없습니다.", 503,
+                                    "SCHOOL_MEMBERSHIP_UNAVAILABLE")
+            result["school_id"] = school_id
+            result["school_name"] = school_name
+            result["membership_status"] = "active"
+        elif membership and membership.get("state"):
+            result["school_id"] = None
+            result["school_name"] = None
+            result["membership_status"] = membership.get("state")
+        else:
+            result["school_id"] = None
+            result["school_name"] = None
+            result["membership_status"] = "legacy_unassigned"
+
+        return result
+
+    def _school_admin_profile(self, uid):
+        """Resolve a distinct school-unit administrator role.
+
+        This role is deliberately separate from teacher, student, guardian, and
+        platform-operator roles. The authoritative link is
+        ``schoolAdminMemberships/{admin_id}``; a teacher membership is never
+        reused for school-wide access.
+        """
+        mapping_ref = self.db.collection("uidMappings").document(uid)
+        mapping = mapping_ref.get()
+        data = mapping.to_dict() if mapping.exists else None
+        if not data or data.get("role") != "school_admin" or data.get("active") is not True:
+            raise IdentityError("활성 학교 관리자 계정을 찾을 수 없습니다.", 403, "ACCOUNT_INACTIVE")
+        admin_id = data.get("app_user_id")
+        if not isinstance(admin_id, str) or not admin_id:
+            raise IdentityError("학교 관리자 계정 연결을 확인할 수 없습니다.", 403,
+                                "ACCOUNT_INACTIVE")
+        membership_snap = self.db.collection("schoolAdminMemberships").document(admin_id).get()
+        membership = membership_snap.to_dict() if membership_snap.exists else None
+        if (not membership or membership.get("uid") != uid
+                or membership.get("state") != "active"):
+            raise IdentityError("활성 학교 관리자 소속을 확인할 수 없습니다.", 403,
+                                "ACCOUNT_INACTIVE")
+        school_id = membership.get("school_id")
+        if not isinstance(school_id, str) or not school_id.strip():
+            raise IdentityError("학교 관리자 소속 학교를 확인할 수 없습니다.", 503,
+                                "SCHOOL_MEMBERSHIP_UNAVAILABLE")
+        school_snap = self.db.collection("schools").document(school_id).get()
+        school = school_snap.to_dict() if school_snap.exists else None
+        if not school or school.get("status") != "active":
+            raise IdentityError("활성 학교 정보를 확인할 수 없습니다.", 503,
+                                "SCHOOL_MEMBERSHIP_UNAVAILABLE")
+        return {
+            "id": admin_id,
+            "role": "school_admin",
+            "name": membership.get("display_name") or "학교 관리자",
+            "login": membership.get("email") or "",
+            "school_id": school_id,
+            "school_name": school.get("name") or "",
+            "membership_status": "active",
+        }
 
     def _student_profile(self, student_id):
         student_ref = self.db.collection("students").document(student_id)
@@ -278,6 +359,9 @@ class IdentityService:
             raise IdentityError("학생 입장을 완료하지 못했습니다.", 503, "IDENTITY_UNAVAILABLE") from None
 
     def _teacher_register(self, payload):
+        if self.settings.teacher_signup_mode == "school_approval":
+            from .school_enrollment import SchoolEnrollmentService
+            return SchoolEnrollmentService(self).complete_registration(payload)
         name = _field(payload.get("name"), "이름", 80)
         email = _field(payload.get("login"), "이메일", 254).casefold()
         password = _field(payload.get("password"), "비밀번호", MAX_SECRET_LENGTH)
@@ -338,8 +422,31 @@ class IdentityService:
                 self._failed(email, remote_addr)
             raise
 
+    def _school_admin_login(self, email, password, remote_addr):
+        self._throttle(email, remote_addr)
+        try:
+            account = self._auth_request(
+                "signInWithPassword",
+                {"email": email, "password": password, "returnSecureToken": True})
+            profile = self._school_admin_profile(account["localId"])
+            cookie = self._new_session_cookie(account["idToken"])
+            self._success(email, remote_addr)
+            return profile, cookie
+        except IdentityError as error:
+            if error.status in {401, 403}:
+                self._failed(email, remote_addr)
+            raise
+
+    def school_admin_login(self, payload, remote_addr=""):
+        login = _field(payload.get("login"), "이메일", 254).casefold()
+        secret = _field(payload.get("password"), "비밀번호", MAX_SECRET_LENGTH)
+        return self._school_admin_login(login, secret, remote_addr)
+
     def _student_login(self, login, code, remote_addr):
         self._throttle(login, remote_addr)
+        if not re.fullmatch(r"[0-9]{6}", code):
+            self._failed(login, remote_addr)
+            raise IdentityError("로그인 정보가 일치하지 않습니다.", 401, "INVALID_CREDENTIALS")
         login_key = hashlib.sha256(login.casefold().encode("utf-8")).hexdigest()
         index = self.db.collection("studentLogins").document(login_key).get()
         if not index.exists:
@@ -367,6 +474,113 @@ class IdentityService:
                 self._failed(login, remote_addr)
             raise
 
+    def _student_record(self, login):
+        """Return (student_id, data) only for an active student with this login."""
+        login_key = hashlib.sha256(login.casefold().encode("utf-8")).hexdigest()
+        index = self.db.collection("studentLogins").document(login_key).get()
+        if not index.exists:
+            return None
+        student_id = (index.to_dict() or {}).get("student_id")
+        if not isinstance(student_id, str) or not student_id:
+            return None
+        student = self.db.collection("students").document(student_id).get()
+        data = student.to_dict() if student.exists else None
+        if not data or data.get("active") is not True or data.get("login") != login:
+            return None
+        return student_id, data
+
+    def _picture_valid(self, data, sequence):
+        salt, expected = data.get("picture_salt"), data.get("picture_hash")
+        if not isinstance(salt, str) or not isinstance(expected, str):
+            return False
+        if (data.get("picture_length") != SEQUENCE_LENGTH
+                or data.get("picture_catalog_version") != CATALOG_VERSION):
+            return False
+        return hmac.compare_digest(_password_hash(_picture_secret(sequence), salt), expected)
+
+    def picture_login(self, payload, remote_addr=""):
+        """Optional alternative student login. The numeric code is never removed."""
+        login = _field(payload.get("login"), "학생 ID", 254)
+        self._throttle(login, remote_addr)
+        try:
+            sequence = _picture_sequence(payload.get("sequence"))
+        except PicturePasswordError:
+            self._failed(login, remote_addr)
+            raise IdentityError("그림 비밀번호가 일치하지 않습니다.", 401, "INVALID_CREDENTIALS") from None
+        record = self._student_record(login)
+        if not record or not self._picture_valid(record[1], sequence):
+            self._failed(login, remote_addr)
+            raise IdentityError("그림 비밀번호가 일치하지 않습니다.", 401, "INVALID_CREDENTIALS")
+        try:
+            profile, uid = self._student_profile(record[0])
+            profile, cookie = self._student_token_session(profile, uid)
+            self._success(login, remote_addr)
+            return profile, cookie
+        except IdentityError as error:
+            if error.status in {401, 403}:
+                self._failed(login, remote_addr)
+            raise
+
+    def update_student_picture(self, actor, payload):
+        """Student-owned picture password. Setting or clearing requires the code."""
+        if actor.get("role") != "student":
+            raise IdentityError("학생 권한이 필요합니다.", 403, "STUDENT_REQUIRED")
+        student_ref = self.db.collection("students").document(actor["id"])
+        student = student_ref.get().to_dict()
+        if not student or student.get("active") is not True:
+            raise IdentityError("학생 계정을 확인해 주세요.", 403, "ACCOUNT_INACTIVE")
+        action = payload.get("action")
+        if action == "status":
+            enabled = bool(student.get("picture_hash"))
+            return {"enabled": enabled,
+                    "length": SEQUENCE_LENGTH if enabled else 0,
+                    "catalog_version": CATALOG_VERSION}
+        if action not in {"set", "disable"}:
+            raise IdentityError("그림 비밀번호 작업을 확인해 주세요.")
+        login = student.get("login", "")
+        self._throttle(login, "")
+        code = _field(payload.get("password"), "현재 접속 코드", MAX_SECRET_LENGTH)
+        salt, expected = student.get("code_salt"), student.get("code_hash")
+        if (not re.fullmatch(r"[0-9]{6}", code) or not isinstance(salt, str)
+                or not isinstance(expected, str)
+                or not hmac.compare_digest(_password_hash(code, salt), expected)):
+            self._failed(login, "")
+            raise IdentityError("현재 접속 코드를 확인해 주세요.", 401, "INVALID_CREDENTIALS")
+        now = datetime.now(timezone.utc)
+        if action == "set":
+            try:
+                sequence = _picture_sequence(payload.get("sequence"))
+            except PicturePasswordError as error:
+                raise IdentityError(str(error)) from None
+            picture_salt = secrets.token_hex(16)
+            update = {
+                "picture_salt": picture_salt,
+                "picture_hash": _password_hash(_picture_secret(sequence), picture_salt),
+                "picture_length": SEQUENCE_LENGTH,
+                "picture_catalog_version": CATALOG_VERSION,
+                "picture_updated_at": now,
+                "updated_at": now,
+            }
+            audit_action = "set_student_picture_password"
+        else:
+            update = {
+                "picture_salt": self.firestore.DELETE_FIELD,
+                "picture_hash": self.firestore.DELETE_FIELD,
+                "picture_length": self.firestore.DELETE_FIELD,
+                "picture_catalog_version": self.firestore.DELETE_FIELD,
+                "picture_updated_at": now,
+                "updated_at": now,
+            }
+            audit_action = "disable_student_picture_password"
+        student_ref.update(update)
+        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+            "actor_id": actor["id"], "action": audit_action,
+            "target_type": "user", "target_id": actor["id"],
+            "details": {"catalog_version": CATALOG_VERSION}, "created_at": now,
+        })
+        self._success(login, "")
+        return {"enabled": action == "set", "length": SEQUENCE_LENGTH if action == "set" else 0}
+
     def login(self, payload, remote_addr=""):
         login = _field(payload.get("login"), "로그인 ID", 254)
         secret = _field(payload.get("password"), "비밀번호 또는 접속 코드", MAX_SECRET_LENGTH)
@@ -374,8 +588,78 @@ class IdentityService:
             return self._teacher_login(login.casefold(), secret, remote_addr)
         return self._student_login(login, secret, remote_addr)
 
-    def register_teacher(self, payload):
+    def new_student_access_code(self, student_id):
+        """Generate a child-friendly PIN and persist a hash plus an encrypted copy."""
+        code = f"{secrets.randbelow(1_000_000):06d}"
+        salt = secrets.token_hex(16)
+        fields = {"code_salt": salt, "code_hash": _password_hash(code, salt)}
+        fields.update(self._encrypt_student_access_code(student_id, code))
+        return code, fields
+
+    def _student_code_key(self):
+        from .secret_keys import master_key
+        try:
+            root_key = master_key(self.settings)
+        except RuntimeError:
+            raise IdentityError("학생 접속 코드 보호 키가 준비되지 않았습니다.", 503,
+                                "STUDENT_CODE_KEY_UNAVAILABLE") from None
+        # Domain separation keeps student PIN encryption independent from AI keys.
+        return hmac.new(root_key, b"thinkgrow/student-access-code/v1", hashlib.sha256).digest()
+
+    def _encrypt_student_access_code(self, student_id, code):
+        from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+        nonce = secrets.token_bytes(12)
+        aad = ("thinkgrow/student-access-code/v1:" + student_id).encode("utf-8")
+        ciphertext = AESGCM(self._student_code_key()).encrypt(nonce, code.encode("utf-8"), aad)
+        return {
+            "code_ciphertext": base64.b64encode(ciphertext).decode("ascii"),
+            "code_nonce": base64.b64encode(nonce).decode("ascii"),
+            "code_encryption_version": 1,
+        }
+
+    def _decrypt_student_access_code(self, student_id, student):
+        ciphertext = student.get("code_ciphertext")
+        nonce = student.get("code_nonce")
+        version = student.get("code_encryption_version")
+        if not ciphertext or not nonce or version is None:
+            return None
+        if version != 1:
+            raise IdentityError("학생 접속 코드 암호화 형식을 확인할 수 없습니다.", 503,
+                                "STUDENT_CODE_FORMAT_UNAVAILABLE")
+        try:
+            from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+            aad = ("thinkgrow/student-access-code/v1:" + student_id).encode("utf-8")
+            return AESGCM(self._student_code_key()).decrypt(
+                base64.b64decode(nonce, validate=True),
+                base64.b64decode(ciphertext, validate=True), aad,
+            ).decode("utf-8")
+        except IdentityError:
+            raise
+        except Exception:
+            raise IdentityError("학생 접속 코드를 안전하게 확인할 수 없습니다.", 503,
+                                "STUDENT_CODE_UNAVAILABLE") from None
+
+    def register_teacher(self, payload, remote_addr=""):
+        if self.settings.teacher_signup_mode == "school_approval":
+            from .school_enrollment import SchoolEnrollmentService
+            return SchoolEnrollmentService(self).complete_registration(payload, remote_addr)
         return self._teacher_register(payload)
+
+    def signup_school_preview(self, payload, remote_addr=""):
+        from .school_enrollment import SchoolEnrollmentService
+        return SchoolEnrollmentService(self).preview_school(payload, remote_addr)
+
+    def submit_join_request(self, payload, remote_addr=""):
+        from .school_enrollment import SchoolEnrollmentService
+        return SchoolEnrollmentService(self).submit_request(payload, remote_addr)
+
+    def public_join_request_status(self, payload, remote_addr=""):
+        from .school_enrollment import SchoolEnrollmentService
+        return SchoolEnrollmentService(self).public_status(payload, remote_addr)
+
+    def withdraw_join_request(self, payload, remote_addr=""):
+        from .school_enrollment import SchoolEnrollmentService
+        return SchoolEnrollmentService(self).withdraw_request(payload, remote_addr)
 
     def update_account(self, actor, payload):
         if actor.get("role") != "teacher":
@@ -386,21 +670,52 @@ class IdentityService:
         row = teacher.to_dict(); uid = row["uid"]
         self._teacher_profile(uid)
         action = payload.get("action")
-        if action in {"reissue", "deactivate"}:
+        if action in {"view-code", "reissue", "deactivate"}:
             class_id = _field(payload.get("class_id"), "학급", 128)
-            self.authorize_teacher_class(uid, class_id, action="assign", roster=True)
+            room = self.authorize_teacher_class(uid, class_id, action="assign", roster=True)
+            if room.get("owner_id") != actor["id"]:
+                raise IdentityError("학생 접속 정보는 담당 교사만 열람·변경할 수 있습니다.", 403,
+                                    "ROSTER_OWNER_REQUIRED")
             student_id = _field(payload.get("student_id"), "학생", 128)
             self.authorize_student_class(student_id, class_id)
             ref = self.db.collection("students").document(student_id)
             student = ref.get().to_dict()
+            if action == "view-code":
+                code = self._decrypt_student_access_code(student_id, student)
+                self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+                    "actor_id": actor["id"], "action": "view_student_access_code",
+                    "target_type": "user", "target_id": student_id,
+                    "details": {"class_id": class_id, "available": code is not None},
+                    "created_at": datetime.now(timezone.utc),
+                })
+                return {"login": student["login"], "code": code,
+                        "reset_required": code is None}
             update = {"updated_at": datetime.now(timezone.utc)}
             code = None
             if action == "reissue":
-                code = secrets.token_urlsafe(9); salt = secrets.token_hex(16)
-                update.update(code_salt=salt, code_hash=_password_hash(code, salt))
+                code, credential_fields = self.new_student_access_code(student_id)
+                update.update(credential_fields)
+                # A new numeric code invalidates the optional picture credential
+                # too, so a lost device cannot keep the old picture login.
+                update.update({
+                    "picture_salt": self.firestore.DELETE_FIELD,
+                    "picture_hash": self.firestore.DELETE_FIELD,
+                    "picture_length": self.firestore.DELETE_FIELD,
+                    "picture_catalog_version": self.firestore.DELETE_FIELD,
+                    "picture_updated_at": datetime.now(timezone.utc),
+                })
             else:
                 update["active"] = False
-            ref.update(update)
+            audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
+            batch = self.db.batch()
+            batch.update(ref, update)
+            batch.set(audit_ref, {
+                "actor_id": actor["id"],
+                "action": "reset_student_access_code" if action == "reissue" else "deactivate_student_login",
+                "target_type": "user", "target_id": student_id,
+                "details": {"class_id": class_id}, "created_at": datetime.now(timezone.utc),
+            })
+            batch.commit()
             if student.get("uid"):
                 self.auth.revoke_refresh_tokens(student["uid"], app=self.app)
             return {"login": student["login"], **({"code": code} if code else {}), "saved": True}
@@ -579,6 +894,8 @@ class IdentityService:
                 raise IdentityError("계정이 비활성화되었습니다.", 401, "ACCOUNT_INACTIVE")
             if data.get("role") == "teacher":
                 return self._teacher_profile(uid)
+            if data.get("role") == "school_admin":
+                return self._school_admin_profile(uid)
             if data.get("role") == "student":
                 profile, _ = self._student_profile(data.get("app_user_id", ""))
                 if profile["id"] != data.get("app_user_id"):
@@ -592,7 +909,10 @@ class IdentityService:
 
     @staticmethod
     def cookie_header(value, secure):
-        flags = "; Path=/; HttpOnly; SameSite=Strict"
+        # Cloud's OIDC top-level authorization callback must receive the verified
+        # ThinkGrow session cookie. Local/emulator behavior remains Strict.
+        same_site = "Lax" if secure else "Strict"
+        flags = f"; Path=/; HttpOnly; SameSite={same_site}"
         if secure:
             flags += "; Secure"
         if value:

@@ -1,0 +1,80 @@
+{
+  "number": 1,
+  "koreanName": "상수리나무",
+  "scientificName": "Quercus acutissima",
+  "slug": "quercus-acutissima",
+  "groupNumber": 1,
+  "group": "국내 참나무",
+  "architecture": "oak",
+  "leafType": "toothed",
+  "signature": "길고 톱니 있는 잎·굵은 가지·도토리",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-quercus-acutissima-003-v1",
+  "glb": "001-quercus-acutissima/ew3d-nature-broadleaf-quercus-acutissima-003-v1.glb",
+  "preview": "001-quercus-acutissima/ew3d-nature-broadleaf-quercus-acutissima-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.596,
+    "depth": 6.3406,
+    "height": 5.9123
+  },
+  "triangles": 3976,
+  "bytes": 508960,
+  "geometrySHA256": "1a242b2e7255ee79a232a96cbb38492a4b7db842a82346460472811d96b902d7",
+  "fileSHA256": "de03e64cf546f7665272ae269ca5227fa6a4f678b691c9e357a6548e9ac57f2f",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.25849351665197684,
+        0.018535944159296644,
+        -0.032109995930479585
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.1403614381226634,
+        1.5375359441592966,
+        0.04355756725092372
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.01723946982001881,
+        4.757815944159296,
+        0.4977419326554162
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3062303999999999,
+      "height": 1.519,
+      "center": [
+        -0.25849351665197684,
+        0.7780359441592966,
+        -0.032109995930479585
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

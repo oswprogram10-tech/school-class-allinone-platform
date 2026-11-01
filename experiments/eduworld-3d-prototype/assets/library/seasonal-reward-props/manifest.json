@@ -1,0 +1,1042 @@
+{
+  "assetCount": 24,
+  "assets": [
+    {
+      "number": 57,
+      "slug": "trophy",
+      "koreanName": "트로피·기념 조형물",
+      "variant": 1,
+      "variantName": "탐험",
+      "group": "성취·행사·계절",
+      "folder": "seasonal-reward-props",
+      "assetId": "ew3d-seasonal-reward-trophy-001",
+      "glb": "seasonal-reward-props/ew3d-seasonal-reward-trophy-001-v1.glb",
+      "preview": "seasonal-reward-props/ew3d-seasonal-reward-trophy-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.4,
+        "depth": 0.32,
+        "height": 0.62
+      },
+      "triangles": 92,
+      "bytes": 17632,
+      "geometrySHA256": "76a21be89de2bce697e1e0a40b959c6af89e29400c5e4eccaf302912185c97d2",
+      "fileSHA256": "6ed77e3ba466bcd64adfe5549bba393fe6f307497c5de6f2a104444316d3ffd2",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "높이0.25~0.7. 성취 내용을 하나의 큰 심볼로 구별하고 가느다란 줄기와 컵은 받침에 확실히 연결합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 57,
+      "slug": "trophy",
+      "koreanName": "트로피·기념 조형물",
+      "variant": 2,
+      "variantName": "협력",
+      "group": "성취·행사·계절",
+      "folder": "seasonal-reward-props",
+      "assetId": "ew3d-seasonal-reward-trophy-002",
+      "glb": "seasonal-reward-props/ew3d-seasonal-reward-trophy-002-v1.glb",
+      "preview": "seasonal-reward-props/ew3d-seasonal-reward-trophy-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.4429,
+        "depth": 0.32,
+        "height": 0.5717
+      },
+      "triangles": 460,
+      "bytes": 63388,
+      "geometrySHA256": "da579586d04942eada49ef1a026b668be94e34a7482dab1db921367fc830f645",
+      "fileSHA256": "f0871cf4becee2f835919cf2c9338a2c1da2bf567359860faee4c4379e78ba76",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "높이0.25~0.7. 성취 내용을 하나의 큰 심볼로 구별하고 가느다란 줄기와 컵은 받침에 확실히 연결합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 57,
+      "slug": "trophy",
+      "koreanName": "트로피·기념 조형물",
+      "variant": 3,
+      "variantName": "만들기",
+      "group": "성취·행사·계절",
+      "folder": "seasonal-reward-props",
+      "assetId": "ew3d-seasonal-reward-trophy-003",
+      "glb": "seasonal-reward-props/ew3d-seasonal-reward-trophy-003-v1.glb",
+      "preview": "seasonal-reward-props/ew3d-seasonal-reward-trophy-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.4826,
+        "depth": 0.32,
+        "height": 0.47
+      },
+      "triangles": 268,
+      "bytes": 39192,
+      "geometrySHA256": "7799bd6973b91f35b52b28c3e24263961defe4369dd6ea3ada8b04eee9fedba1",
+      "fileSHA256": "4572a9a0ca7d876762507f887f89e11c740afac7de57153849fb158c15edba87",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "높이0.25~0.7. 성취 내용을 하나의 큰 심볼로 구별하고 가느다란 줄기와 컵은 받침에 확실히 연결합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 58,
+      "slug": "badge",
+      "koreanName": "메달·배지",
+      "variant": 1,
+      "variantName": "책",
+      "group": "성취·행사·계절",
+      "folder": "seasonal-reward-props",
+      "assetId": "ew3d-seasonal-reward-badge-001",
+      "glb": "seasonal-reward-props/ew3d-seasonal-reward-badge-001-v1.glb",
+      "preview": "seasonal-reward-props/ew3d-seasonal-reward-badge-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.28,
+        "depth": 0.07,
+        "height": 0.4857
+      },
+      "triangles": 216,
+      "bytes": 33380,
+      "geometrySHA256": "a614751b3a98460a7bfdab21e1caf0ac681e3579ad7f61319eba19e7ced16ad2",
+      "fileSHA256": "e599f15611f4fb6e627e980a75564c70d34f195abff90babfd7eedccdb9aa51b",
+      "anchors": {
+        "mount": {
+          "position": [
+            0.0,
+            0.47787308542170914,
+            -0.017
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.1~0.3. 작은 크기에서도 테두리·중앙 심볼이 읽히게 하고 금·은 색만으로 의미를 구분하지 않습니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "non-blocking decoration",
+      "animation": "static; none"
+    },
+    {
+      "number": 58,
+      "slug": "badge",
+      "koreanName": "메달·배지",
+      "variant": 2,
+      "variantName": "나침반",
+      "group": "성취·행사·계절",
+      "folder": "seasonal-reward-props",
+      "assetId": "ew3d-seasonal-reward-badge-002",
+      "glb": "seasonal-reward-props/ew3d-seasonal-reward-badge-002-v1.glb",
+      "preview": "seasonal-reward-props/ew3d-seasonal-reward-badge-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.28,
+        "depth": 0.0805,
+        "height": 0.4857
+      },
+      "triangles": 208,
+      "bytes": 32432,
+      "geometrySHA256": "efe3fc544bb566783777a766e75089d01e4f88751c5a4894e94f6e565f49f868",
+      "fileSHA256": "d5e94665bef6cdc2d1f16f3dd7312af4d55f2d893494b4e4a028eb5788b5d10c",
+      "anchors": {
+        "mount": {
+          "position": [
+            0.0,
+            0.47787308542170914,
+            -0.02225
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.1~0.3. 작은 크기에서도 테두리·중앙 심볼이 읽히게 하고 금·은 색만으로 의미를 구분하지 않습니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "non-blocking decoration",
+      "animation": "static; none"
+    },
+    {
+      "number": 58,
+      "slug": "badge",
+      "koreanName": "메달·배지",
+      "variant": 3,
+      "variantName": "연결 고리",
+      "group": "성취·행사·계절",
+      "folder": "seasonal-reward-props",
+      "assetId": "ew3d-seasonal-reward-badge-003",
+      "glb": "seasonal-reward-props/ew3d-seasonal-reward-badge-003-v1.glb",
+      "preview": "seasonal-reward-props/ew3d-seasonal-reward-badge-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.28,
+        "depth": 0.068,
+        "height": 0.4857
+      },
+      "triangles": 480,
+      "bytes": 66032,
+      "geometrySHA256": "281f9868ef81b0a0634bbbc8d23ab3b7727329ec2f0ae8c4e9f1d3795765377b",
+      "fileSHA256": "0d7225ee498556b13e07fecba553c6a78351be18e37e13290af5c414da7402b6",
+      "anchors": {
+        "mount": {
+          "position": [
+            0.0,
+            0.47787308542170914,
+            -0.016
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.1~0.3. 작은 크기에서도 테두리·중앙 심볼이 읽히게 하고 금·은 색만으로 의미를 구분하지 않습니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "non-blocking decoration",
+      "animation": "static; none"
+    },
+    {
+      "number": 59,
+      "slug": "collectiondisplay",
+      "koreanName": "수집 전시대",
+      "variant": 1,
+      "variantName": "표본 진열",
+      "group": "성취·행사·계절",
+      "folder": "seasonal-reward-props",
+      "assetId": "ew3d-seasonal-reward-collectiondisplay-001",
+      "glb": "seasonal-reward-props/ew3d-seasonal-reward-collectiondisplay-001-v1.glb",
+      "preview": "seasonal-reward-props/ew3d-seasonal-reward-collectiondisplay-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.4,
+        "depth": 0.6,
+        "height": 0.79
+      },
+      "triangles": 264,
+      "bytes": 39148,
+      "geometrySHA256": "e50e92097503770b4c2ee5d955062da966d67cb414812fe712c479b34af27946",
+      "fileSHA256": "797b862ce2a2959e245e9cbe347c3dfba2d0a28667d2d852e4180a0301f0abd4",
+      "anchors": {
+        "slot.0": {
+          "position": [
+            -0.45,
+            0.79,
+            0.0
+          ]
+        },
+        "slot.1": {
+          "position": [
+            0.0,
+            0.79,
+            0.0
+          ]
+        },
+        "slot.2": {
+          "position": [
+            0.45,
+            0.79,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "폭1~2.5. 전시물과 빈 받침을 분리하고 각 슬롯의 위치·방향을 기록해 교체 가능하게 만듭니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 59,
+      "slug": "collectiondisplay",
+      "koreanName": "수집 전시대",
+      "variant": 2,
+      "variantName": "탐험 기념",
+      "group": "성취·행사·계절",
+      "folder": "seasonal-reward-props",
+      "assetId": "ew3d-seasonal-reward-collectiondisplay-002",
+      "glb": "seasonal-reward-props/ew3d-seasonal-reward-collectiondisplay-002-v1.glb",
+      "preview": "seasonal-reward-props/ew3d-seasonal-reward-collectiondisplay-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.8,
+        "depth": 0.82,
+        "height": 0.51
+      },
+      "triangles": 36,
+      "bytes": 10788,
+      "geometrySHA256": "0f8afcedf699fac801136acb7adedf1667f950f37e1889df07bf391760c1625c",
+      "fileSHA256": "a627038f0c8c294027dfb3efa36e605737ac426feef89ed9c5de2f0043a2a4d2",
+      "anchors": {
+        "slot.0.0": {
+          "position": [
+            -0.6,
+            0.15,
+            0.25
+          ]
+        },
+        "slot.0.1": {
+          "position": [
+            0.0,
+            0.15,
+            0.25
+          ]
+        },
+        "slot.0.2": {
+          "position": [
+            0.6,
+            0.15,
+            0.25
+          ]
+        },
+        "slot.1.0": {
+          "position": [
+            -0.6,
+            0.32999999999999996,
+            0.0
+          ]
+        },
+        "slot.1.1": {
+          "position": [
+            0.0,
+            0.32999999999999996,
+            0.0
+          ]
+        },
+        "slot.1.2": {
+          "position": [
+            0.6,
+            0.32999999999999996,
+            0.0
+          ]
+        },
+        "slot.2.0": {
+          "position": [
+            -0.6,
+            0.51,
+            -0.25
+          ]
+        },
+        "slot.2.1": {
+          "position": [
+            0.0,
+            0.51,
+            -0.25
+          ]
+        },
+        "slot.2.2": {
+          "position": [
+            0.6,
+            0.51,
+            -0.25
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "폭1~2.5. 전시물과 빈 받침을 분리하고 각 슬롯의 위치·방향을 기록해 교체 가능하게 만듭니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 59,
+      "slug": "collectiondisplay",
+      "koreanName": "수집 전시대",
+      "variant": 3,
+      "variantName": "학급 공동 전시",
+      "group": "성취·행사·계절",
+      "folder": "seasonal-reward-props",
+      "assetId": "ew3d-seasonal-reward-collectiondisplay-003",
+      "glb": "seasonal-reward-props/ew3d-seasonal-reward-collectiondisplay-003-v1.glb",
+      "preview": "seasonal-reward-props/ew3d-seasonal-reward-collectiondisplay-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.97,
+        "depth": 0.57,
+        "height": 1.02
+      },
+      "triangles": 72,
+      "bytes": 14380,
+      "geometrySHA256": "669d3d61680fcb7bbfae43b7235ae2239b47785ea002694196d90d4b4f995e7e",
+      "fileSHA256": "8c7204a0c6cdf7ef822b4fad40d0eba6dde275a7e03103b77f7ab00b97492468",
+      "anchors": {
+        "slot.0": {
+          "position": [
+            -0.7,
+            0.72,
+            0.0
+          ]
+        },
+        "slot.1": {
+          "position": [
+            0.0,
+            1.02,
+            0.0
+          ]
+        },
+        "slot.2": {
+          "position": [
+            0.7,
+            0.8200000000000001,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "폭1~2.5. 전시물과 빈 받침을 분리하고 각 슬롯의 위치·방향을 기록해 교체 가능하게 만듭니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 60,
+      "slug": "garland",
+      "koreanName": "축제 가랜드·현수 장식",
+      "variant": 1,
+      "variantName": "삼각 깃발",
+      "group": "성취·행사·계절",
+      "folder": "seasonal-reward-props",
+      "assetId": "ew3d-seasonal-reward-garland-001",
+      "glb": "seasonal-reward-props/ew3d-seasonal-reward-garland-001-v1.glb",
+      "preview": "seasonal-reward-props/ew3d-seasonal-reward-garland-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 3.0139,
+        "depth": 0.03,
+        "height": 0.7433
+      },
+      "triangles": 360,
+      "bytes": 50704,
+      "geometrySHA256": "5f14b5fa98297b9400949992c1085fafe174f34ce9652dae1835d612396345d1",
+      "fileSHA256": "8c78e2c07847aef1a9fed0dce08d66f0629282be2286bfc8200fa20eed3edbc6",
+      "anchors": {
+        "mount.left": {
+          "position": [
+            -1.5,
+            0.7323356009070294,
+            0.0
+          ]
+        },
+        "mount.right": {
+          "position": [
+            1.5,
+            0.7323356009070294,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Hanging asset: use the mount anchors, not the root ground plane, to attach above the walking clearance."
+      ],
+      "rule": "길이2~6. 양 끝 부착점과 처짐을 명시하고 통행 높이를 확보합니다. 읽어야 할 글은 모델에 굽지 않고 교체 면으로 둡니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "non-blocking decoration",
+      "animation": "static; none"
+    },
+    {
+      "number": 60,
+      "slug": "garland",
+      "koreanName": "축제 가랜드·현수 장식",
+      "variant": 2,
+      "variantName": "꽃 장식",
+      "group": "성취·행사·계절",
+      "folder": "seasonal-reward-props",
+      "assetId": "ew3d-seasonal-reward-garland-002",
+      "glb": "seasonal-reward-props/ew3d-seasonal-reward-garland-002-v1.glb",
+      "preview": "seasonal-reward-props/ew3d-seasonal-reward-garland-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 3.0139,
+        "depth": 0.1924,
+        "height": 0.6333
+      },
+      "triangles": 1896,
+      "bytes": 244248,
+      "geometrySHA256": "e868d3b8a3b8ada7448e2c4790d16afec420716da34c83311d228f7e6ded9566",
+      "fileSHA256": "8a57f6d37025ed0609b35896b78869eb9dc30e6ae6f9ef0c64e38576d6b892e6",
+      "anchors": {
+        "mount.left": {
+          "position": [
+            -1.5,
+            0.6223356009070296,
+            0.0
+          ]
+        },
+        "mount.right": {
+          "position": [
+            1.5,
+            0.6223356009070296,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Hanging asset: use the mount anchors, not the root ground plane, to attach above the walking clearance."
+      ],
+      "rule": "길이2~6. 양 끝 부착점과 처짐을 명시하고 통행 높이를 확보합니다. 읽어야 할 글은 모델에 굽지 않고 교체 면으로 둡니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "non-blocking decoration",
+      "animation": "static; none"
+    },
+    {
+      "number": 60,
+      "slug": "garland",
+      "koreanName": "축제 가랜드·현수 장식",
+      "variant": 3,
+      "variantName": "종이 띠",
+      "group": "성취·행사·계절",
+      "folder": "seasonal-reward-props",
+      "assetId": "ew3d-seasonal-reward-garland-003",
+      "glb": "seasonal-reward-props/ew3d-seasonal-reward-garland-003-v1.glb",
+      "preview": "seasonal-reward-props/ew3d-seasonal-reward-garland-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 3.0139,
+        "depth": 0.03,
+        "height": 0.7033
+      },
+      "triangles": 360,
+      "bytes": 50692,
+      "geometrySHA256": "e9d6bf31fa5ce6f786d7abc4b62f564090a257d785662fd51f25ef858575aaf3",
+      "fileSHA256": "9b9504e4e29066787eea7ebed93dcc2c520d499395b657b0a0866102b7eb0b95",
+      "anchors": {
+        "mount.left": {
+          "position": [
+            -1.5,
+            0.6923356009070295,
+            0.0
+          ]
+        },
+        "mount.right": {
+          "position": [
+            1.5,
+            0.6923356009070295,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [
+        "Hanging asset: use the mount anchors, not the root ground plane, to attach above the walking clearance."
+      ],
+      "rule": "길이2~6. 양 끝 부착점과 처짐을 명시하고 통행 높이를 확보합니다. 읽어야 할 글은 모델에 굽지 않고 교체 면으로 둡니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "non-blocking decoration",
+      "animation": "static; none"
+    },
+    {
+      "number": 61,
+      "slug": "hangingdecor",
+      "koreanName": "풍선·등 장식",
+      "variant": 1,
+      "variantName": "줄 달린 풍선",
+      "group": "성취·행사·계절",
+      "folder": "seasonal-reward-props",
+      "assetId": "ew3d-seasonal-reward-hangingdecor-001",
+      "glb": "seasonal-reward-props/ew3d-seasonal-reward-hangingdecor-001-v1.glb",
+      "preview": "seasonal-reward-props/ew3d-seasonal-reward-hangingdecor-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.4185,
+        "depth": 0.398,
+        "height": 1.2413
+      },
+      "triangles": 146,
+      "bytes": 24020,
+      "geometrySHA256": "2206c19f758c01cccf6b636ef32901a9bbac99d64e07a8a9fa6d2efc82026c28",
+      "fileSHA256": "3f3087fc9f49053f6dbb6289d7074d532958e5d5087d1538bdf4197034ca7e7b",
+      "anchors": {
+        "mount": {
+          "position": [
+            0.0,
+            0.0012697213895053528,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "본체 폭0.2~0.6. 줄과 고정점을 연결하고 공중 배치 높이·장착점을 기록합니다. 투명 재질 의존은 줄입니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "non-blocking decoration",
+      "animation": "static; none"
+    },
+    {
+      "number": 61,
+      "slug": "hangingdecor",
+      "koreanName": "풍선·등 장식",
+      "variant": 2,
+      "variantName": "종이등",
+      "group": "성취·행사·계절",
+      "folder": "seasonal-reward-props",
+      "assetId": "ew3d-seasonal-reward-hangingdecor-002",
+      "glb": "seasonal-reward-props/ew3d-seasonal-reward-hangingdecor-002-v1.glb",
+      "preview": "seasonal-reward-props/ew3d-seasonal-reward-hangingdecor-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.44,
+        "depth": 0.44,
+        "height": 0.875
+      },
+      "triangles": 200,
+      "bytes": 30704,
+      "geometrySHA256": "365e4cbde77341ce93773d622f148e4020d139340e753758f1238cf34b44590a",
+      "fileSHA256": "6cda25abed7314003ef66990feeb554d7a0959ba53ffd56f2f9c11ed6f28ce8b",
+      "anchors": {
+        "mount": {
+          "position": [
+            0.0,
+            0.875,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "본체 폭0.2~0.6. 줄과 고정점을 연결하고 공중 배치 높이·장착점을 기록합니다. 투명 재질 의존은 줄입니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "non-blocking decoration",
+      "animation": "static; none"
+    },
+    {
+      "number": 61,
+      "slug": "hangingdecor",
+      "koreanName": "풍선·등 장식",
+      "variant": 3,
+      "variantName": "매단 별",
+      "group": "성취·행사·계절",
+      "folder": "seasonal-reward-props",
+      "assetId": "ew3d-seasonal-reward-hangingdecor-003",
+      "glb": "seasonal-reward-props/ew3d-seasonal-reward-hangingdecor-003-v1.glb",
+      "preview": "seasonal-reward-props/ew3d-seasonal-reward-hangingdecor-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.4375,
+        "depth": 0.07,
+        "height": 0.8861
+      },
+      "triangles": 60,
+      "bytes": 12532,
+      "geometrySHA256": "a001082e5b3e547cc6b6a85107e3714baa08809aa14f0a01f7d779ae52d8d047",
+      "fileSHA256": "acb44a365ab81a9c502a28e1042379814300e75065c7970062c40d460754e430",
+      "anchors": {
+        "mount": {
+          "position": [
+            -1.3877787807814457e-17,
+            0.8860739087062379,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "본체 폭0.2~0.6. 줄과 고정점을 연결하고 공중 배치 높이·장착점을 기록합니다. 투명 재질 의존은 줄입니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "non-blocking decoration",
+      "animation": "static; none"
+    },
+    {
+      "number": 62,
+      "slug": "snowice",
+      "koreanName": "눈·얼음 덩어리",
+      "variant": 1,
+      "variantName": "낮은 눈더미",
+      "group": "성취·행사·계절",
+      "folder": "seasonal-reward-props",
+      "assetId": "ew3d-seasonal-reward-snowice-001",
+      "glb": "seasonal-reward-props/ew3d-seasonal-reward-snowice-001-v1.glb",
+      "preview": "seasonal-reward-props/ew3d-seasonal-reward-snowice-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.6753,
+        "depth": 0.9832,
+        "height": 0.41
+      },
+      "triangles": 156,
+      "bytes": 24472,
+      "geometrySHA256": "7e671239c94c3f63a1ae74cb1df30098921fbf5eaaf8fca9e4db9c251e303337",
+      "fileSHA256": "02f381a1fc4d8619f68292ed13bdc070a8d4d316988f31744c1d53c360bf5cb5",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.3~2. 지붕·지면·벽 장착형을 구별하고 기존 통로와 난간을 덮지 않습니다. 불투명 옅은 파랑으로 읽히게 합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 62,
+      "slug": "snowice",
+      "koreanName": "눈·얼음 덩어리",
+      "variant": 2,
+      "variantName": "매단 고드름",
+      "group": "성취·행사·계절",
+      "folder": "seasonal-reward-props",
+      "assetId": "ew3d-seasonal-reward-snowice-002",
+      "glb": "seasonal-reward-props/ew3d-seasonal-reward-snowice-002-v1.glb",
+      "preview": "seasonal-reward-props/ew3d-seasonal-reward-snowice-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.9,
+        "depth": 0.14,
+        "height": 0.51
+      },
+      "triangles": 60,
+      "bytes": 12468,
+      "geometrySHA256": "0b1767d88d361278427224cd562ce448a5271e77fef1452c9977e95aad89dba9",
+      "fileSHA256": "b33e23ee30168601a7c1e70e448d103e2bfcafb7a24277560a533742cbb84507",
+      "anchors": {
+        "mount": {
+          "position": [
+            0.0,
+            0.51,
+            -0.06
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.3~2. 지붕·지면·벽 장착형을 구별하고 기존 통로와 난간을 덮지 않습니다. 불투명 옅은 파랑으로 읽히게 합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 62,
+      "slug": "snowice",
+      "koreanName": "눈·얼음 덩어리",
+      "variant": 3,
+      "variantName": "얼음 조각",
+      "group": "성취·행사·계절",
+      "folder": "seasonal-reward-props",
+      "assetId": "ew3d-seasonal-reward-snowice-003",
+      "glb": "seasonal-reward-props/ew3d-seasonal-reward-snowice-003-v1.glb",
+      "preview": "seasonal-reward-props/ew3d-seasonal-reward-snowice-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.6853,
+        "depth": 0.4914,
+        "height": 0.9
+      },
+      "triangles": 60,
+      "bytes": 12352,
+      "geometrySHA256": "71e423a80a7cea44d773910c58d3c4336a94ce94815c3e75daa152caea610702",
+      "fileSHA256": "7228ffe5b25fd5986651fc7a0cbc40973f5b2316bb666bae5cee27b9a167a9d2",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.3~2. 지붕·지면·벽 장착형을 구별하고 기존 통로와 난간을 덮지 않습니다. 불투명 옅은 파랑으로 읽히게 합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 63,
+      "slug": "seasonalvegetation",
+      "koreanName": "계절 식생 교체형",
+      "variant": 1,
+      "variantName": "새싹",
+      "group": "성취·행사·계절",
+      "folder": "seasonal-reward-props",
+      "assetId": "ew3d-seasonal-reward-seasonalvegetation-001",
+      "glb": "seasonal-reward-props/ew3d-seasonal-reward-seasonalvegetation-001-v1.glb",
+      "preview": "seasonal-reward-props/ew3d-seasonal-reward-seasonalvegetation-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 3.0378,
+        "depth": 2.4604,
+        "height": 3.791
+      },
+      "triangles": 1420,
+      "bytes": 184024,
+      "geometrySHA256": "6958b7e040380aaa236423472c6ae09191d081bcb5b91fd293b684bcc3e5b54f",
+      "fileSHA256": "38a5b211ae57044c6071b62df0cf0dd7e7724c4a880cf6d69d8434df95576be3",
+      "anchors": {
+        "trunk": {
+          "position": [
+            0.032299999999999995,
+            0.0,
+            -0.16601999705900905
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "원래 식생과 같은 피벗·줄기 위치를 유지합니다. 꽃·잎 수·빈 가지 등 구조를 바꾸고 단순 색 변경으로 끝내지 않습니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 63,
+      "slug": "seasonalvegetation",
+      "koreanName": "계절 식생 교체형",
+      "variant": 2,
+      "variantName": "단풍",
+      "group": "성취·행사·계절",
+      "folder": "seasonal-reward-props",
+      "assetId": "ew3d-seasonal-reward-seasonalvegetation-002",
+      "glb": "seasonal-reward-props/ew3d-seasonal-reward-seasonalvegetation-002-v1.glb",
+      "preview": "seasonal-reward-props/ew3d-seasonal-reward-seasonalvegetation-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 2.7217,
+        "depth": 1.4759,
+        "height": 3.95
+      },
+      "triangles": 332,
+      "bytes": 46872,
+      "geometrySHA256": "d085dbbfcf22938d86f8262e76dcb01a187cc043f21bb50775d87703f356dbc4",
+      "fileSHA256": "5ad32abdb298ac4e409833a26a5926cf4a4c05bccdb1b45b594abcebdda4f322",
+      "anchors": {
+        "trunk": {
+          "position": [
+            0.0,
+            0.0,
+            0.050000000000000044
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "원래 식생과 같은 피벗·줄기 위치를 유지합니다. 꽃·잎 수·빈 가지 등 구조를 바꾸고 단순 색 변경으로 끝내지 않습니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 63,
+      "slug": "seasonalvegetation",
+      "koreanName": "계절 식생 교체형",
+      "variant": 3,
+      "variantName": "낙엽 진 수형",
+      "group": "성취·행사·계절",
+      "folder": "seasonal-reward-props",
+      "assetId": "ew3d-seasonal-reward-seasonalvegetation-003",
+      "glb": "seasonal-reward-props/ew3d-seasonal-reward-seasonalvegetation-003-v1.glb",
+      "preview": "seasonal-reward-props/ew3d-seasonal-reward-seasonalvegetation-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 2.0956,
+        "depth": 0.3295,
+        "height": 3.4
+      },
+      "triangles": 176,
+      "bytes": 27248,
+      "geometrySHA256": "8dd3c766713460ca54f729e0f98aa368df5e7dfae2261ca571ff799ed47fcb84",
+      "fileSHA256": "c41041c1011a9612c0b4eaa135052aa155c4bd6c9dbaba0350d24fbcfa61fa0c",
+      "anchors": {
+        "trunk": {
+          "position": [
+            0.0,
+            0.0,
+            -0.02474442425869311
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "원래 식생과 같은 피벗·줄기 위치를 유지합니다. 꽃·잎 수·빈 가지 등 구조를 바꾸고 단순 색 변경으로 끝내지 않습니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 64,
+      "slug": "backdrop",
+      "koreanName": "먼 배경 실루엣",
+      "variant": 1,
+      "variantName": "먼 산",
+      "group": "성취·행사·계절",
+      "folder": "seasonal-reward-props",
+      "assetId": "ew3d-seasonal-reward-backdrop-001",
+      "glb": "seasonal-reward-props/ew3d-seasonal-reward-backdrop-001-v1.glb",
+      "preview": "seasonal-reward-props/ew3d-seasonal-reward-backdrop-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 14.0,
+        "depth": 4.0,
+        "height": 4.0693
+      },
+      "triangles": 213,
+      "bytes": 31676,
+      "geometrySHA256": "e99b031a18ce4db71b277c90d331a98020a4e3ec2ab14bf98cbc0e98e1c0b6f8",
+      "fileSHA256": "a66e5bf5cfef391bed9993b3b8e88cf41793558dde487aa75a816e0e4b5ec2be",
+      "anchors": {},
+      "regions": [],
+      "notes": [
+        "Distant background only: exclude from collision, selection and walkable ground."
+      ],
+      "rule": "지도 크기에 맞춘 별도 범위. 적은 면과2~3겹 색으로 깊이를 표현하고 실제 이동 영역·선택 대상과 구별합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "non-blocking decoration",
+      "animation": "static; none"
+    },
+    {
+      "number": 64,
+      "slug": "backdrop",
+      "koreanName": "먼 배경 실루엣",
+      "variant": 2,
+      "variantName": "먼 숲",
+      "group": "성취·행사·계절",
+      "folder": "seasonal-reward-props",
+      "assetId": "ew3d-seasonal-reward-backdrop-002",
+      "glb": "seasonal-reward-props/ew3d-seasonal-reward-backdrop-002-v1.glb",
+      "preview": "seasonal-reward-props/ew3d-seasonal-reward-backdrop-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 11.1442,
+        "depth": 2.1295,
+        "height": 3.7
+      },
+      "triangles": 1088,
+      "bytes": 141972,
+      "geometrySHA256": "ab2bae3af284bdbf6f41fdf7c57730b05a3084ad2f867b8261770341343aa8ff",
+      "fileSHA256": "5acc578f7f949d4d174396d4b736ee3659a6d2579e311c425a33e0fe3ff857f4",
+      "anchors": {},
+      "regions": [],
+      "notes": [
+        "Distant background only: exclude from collision, selection and walkable ground."
+      ],
+      "rule": "지도 크기에 맞춘 별도 범위. 적은 면과2~3겹 색으로 깊이를 표현하고 실제 이동 영역·선택 대상과 구별합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "non-blocking decoration",
+      "animation": "static; none"
+    },
+    {
+      "number": 64,
+      "slug": "backdrop",
+      "koreanName": "먼 배경 실루엣",
+      "variant": 3,
+      "variantName": "먼 섬",
+      "group": "성취·행사·계절",
+      "folder": "seasonal-reward-props",
+      "assetId": "ew3d-seasonal-reward-backdrop-003",
+      "glb": "seasonal-reward-props/ew3d-seasonal-reward-backdrop-003-v1.glb",
+      "preview": "seasonal-reward-props/ew3d-seasonal-reward-backdrop-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 11.7933,
+        "depth": 4.6094,
+        "height": 3.216
+      },
+      "triangles": 1332,
+      "bytes": 172728,
+      "geometrySHA256": "9afa7df0f4601ed9b648aa43febf37a3b2fe3612a7ae1e80b9f465dddcf2f3ce",
+      "fileSHA256": "97679eb9b946798ae3bfb342bc49e97fbf2a9257c6213f1f76248b8ed5a2a3ab",
+      "anchors": {},
+      "regions": [],
+      "notes": [
+        "Distant background only: exclude from collision, selection and walkable ground."
+      ],
+      "rule": "지도 크기에 맞춘 별도 범위. 적은 면과2~3겹 색으로 깊이를 표현하고 실제 이동 영역·선택 대상과 구별합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "non-blocking decoration",
+      "animation": "static; none"
+    }
+  ]
+}

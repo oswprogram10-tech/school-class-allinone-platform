@@ -1,0 +1,33 @@
+{
+  "number": 53,
+  "slug": "craftmaterial",
+  "koreanName": "공예·제작 재료",
+  "variant": 3,
+  "variantName": "천·실 묶음",
+  "group": "생활·문화",
+  "folder": "theme-props",
+  "assetId": "ew3d-theme-craftmaterial-003",
+  "glb": "theme-props/ew3d-theme-craftmaterial-003-v1.glb",
+  "preview": "theme-props/ew3d-theme-craftmaterial-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.525,
+    "depth": 0.24,
+    "height": 0.22
+  },
+  "triangles": 180,
+  "bytes": 27464,
+  "geometrySHA256": "2e2edb23701fb7ace5a2750505500dcb3e980f9ce4eb637c8247962ccf023349",
+  "fileSHA256": "0a72cfc48dc8ec08b7a9ecfb5160cb534df52af056554af288ee2e1acfa04b68",
+  "anchors": {},
+  "regions": [],
+  "notes": [],
+  "rule": "폭0.2~0.8. 재료 차이를 형태와 큰 색면으로 표현하고 자르기·조립용이면 분리된 파트를 제공합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

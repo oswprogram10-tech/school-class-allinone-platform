@@ -1,0 +1,81 @@
+{
+  "number": 93,
+  "koreanName": "커먼코드그라스",
+  "scientificName": "Sporobolus anglicus",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "side-oats",
+  "height": 0.85,
+  "seed": 2847526204,
+  "variantCount": 2,
+  "slug": "sporobolus-anglicus",
+  "source": {
+    "title": "Wisconsin DNR wetland ecology",
+    "url": "https://dnr.wisconsin.gov/topic/wetlands/ecology"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "한쪽으로 늘어선 낟알",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-sporobolus-anglicus-002-v1",
+  "glb": "093-sporobolus-anglicus/ew3d-nature-landscape-plus-sporobolus-anglicus-002-v1.glb",
+  "preview": "093-sporobolus-anglicus/ew3d-nature-landscape-plus-sporobolus-anglicus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1576,
+    "depth": 1.0669,
+    "height": 0.8939
+  },
+  "triangles": 6096,
+  "bytes": 775536,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.20585754282493177,
+        0.0008391494449408176,
+        0.07128801548691818
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.21909540165362124,
+        0.0008391494449408176,
+        0.23651082200696294
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.017356048520471637,
+        0.0008391494449408176,
+        -0.17237157454829435
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.03873845717506824,
+        0.0008391494449408176,
+        0.07128801548691818
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "04fa3a80a781fb3c2c7bfbf6e04ff1aaacdbc7f804831255cc310eed31ccf0db",
+  "fileSHA256": "0d03655776d7da639efce3a9b17934ff9b7dc86894dd1de3c6373d459dc47128",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

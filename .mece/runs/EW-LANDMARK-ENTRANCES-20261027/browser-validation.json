@@ -1,0 +1,183 @@
+{
+  "allPassed": true,
+  "galleryModels": 8,
+  "search": true,
+  "modalModels": 8,
+  "actualGameRenders": [
+    {
+      "candidateId": "SKY-01",
+      "triangles": 6472,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "candidateId": "SKY-04",
+      "triangles": 16496,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "candidateId": "SKY-13",
+      "triangles": 4636,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "candidateId": "SKY-15",
+      "triangles": 4964,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "candidateId": "TWR-01",
+      "triangles": 8996,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "candidateId": "CUL-03",
+      "triangles": 2380,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "candidateId": "HER-09",
+      "triangles": 10304,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "candidateId": "HER-10",
+      "triangles": 15000,
+      "drawCalls": 2,
+      "opaque": true
+    }
+  ],
+  "performance": {
+    "load8Ms": 432.6999999284744,
+    "memory": {
+      "geometries": 22,
+      "textures": 0
+    },
+    "scenarios": [
+      {
+        "models": 0,
+        "completedRenderMedianMs": 0.19999992847442627,
+        "completedRenderP95Ms": 0.2999999523162842,
+        "triangles": 0,
+        "drawCalls": 0
+      },
+      {
+        "models": 1,
+        "completedRenderMedianMs": 0.5,
+        "completedRenderP95Ms": 0.6000000238418579,
+        "triangles": 6472,
+        "drawCalls": 3
+      },
+      {
+        "models": 8,
+        "completedRenderMedianMs": 1.0999999046325684,
+        "completedRenderP95Ms": 1.7000000476837158,
+        "triangles": 69248,
+        "drawCalls": 22
+      },
+      {
+        "models": 16,
+        "completedRenderMedianMs": 1.100000023841858,
+        "completedRenderP95Ms": 1.5,
+        "triangles": 138496,
+        "drawCalls": 44
+      }
+    ],
+    "viewport": "1280x720",
+    "geometrySharing": true,
+    "environment": "headless Chrome / SwiftShader synthetic scene; completed render timings, not classroom FPS or memory-in-bytes"
+  },
+  "exhibit": {
+    "models": 8,
+    "bindings": 5,
+    "catalogueLoaded": true,
+    "profiles": [
+      {
+        "id": "landmark-0",
+        "profile": "shared-office"
+      },
+      {
+        "id": "landmark-1",
+        "profile": "shared-office"
+      },
+      {
+        "id": "landmark-2",
+        "profile": "shared-office"
+      },
+      {
+        "id": "landmark-3",
+        "profile": "shared-office"
+      },
+      {
+        "id": "landmark-4",
+        "profile": null
+      },
+      {
+        "id": "landmark-5",
+        "profile": "shared-culture"
+      },
+      {
+        "id": "landmark-6",
+        "profile": null
+      },
+      {
+        "id": "landmark-7",
+        "profile": null
+      }
+    ]
+  },
+  "entryChecks": [
+    {
+      "instanceId": "landmark-0",
+      "profileId": "shared-office",
+      "entered": true,
+      "loadedInterior": true,
+      "exited": true
+    },
+    {
+      "instanceId": "landmark-1",
+      "profileId": "shared-office",
+      "entered": true,
+      "loadedInterior": true,
+      "exited": true
+    },
+    {
+      "instanceId": "landmark-2",
+      "profileId": "shared-office",
+      "entered": true,
+      "loadedInterior": true,
+      "exited": true
+    },
+    {
+      "instanceId": "landmark-3",
+      "profileId": "shared-office",
+      "entered": true,
+      "loadedInterior": true,
+      "exited": true
+    },
+    {
+      "instanceId": "landmark-5",
+      "profileId": "shared-culture",
+      "entered": true,
+      "loadedInterior": true,
+      "exited": true
+    }
+  ],
+  "stairCheck": {
+    "enteredByKeyboard": true,
+    "deckY": 4.26,
+    "renderY": 4.259999948357172,
+    "groundY": 0.8,
+    "edgeBlocked": true,
+    "roofHiddenOnlyForActiveInstance": true,
+    "roofRestored": true,
+    "spaceId": "outdoor"
+  },
+  "limitations": "Synthetic local browser; real classroom hardware and general multi-storey physics not tested."
+}

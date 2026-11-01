@@ -1,0 +1,62 @@
+{
+  "number": 181,
+  "koreanName": "큰구슬붕이",
+  "scientificName": "Gentiana zollingeri",
+  "modeledTaxon": "Gentiana zollingeri",
+  "slug": "gentiana-zollingeri",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "큰구슬붕이"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-gentiana-zollingeri-002-v1",
+  "glb": "181-gentiana-zollingeri/ew3d-nature-flower-groundcover-gentiana-zollingeri-002-v1.glb",
+  "preview": "181-gentiana-zollingeri/ew3d-nature-flower-groundcover-gentiana-zollingeri-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1362,
+    "depth": 0.1205,
+    "height": 0.1645
+  },
+  "triangles": 1376,
+  "bytes": 180132,
+  "habit": "clump",
+  "floralArchitecture": "gentian",
+  "leafType": "lance",
+  "signature": "clump / gentian / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "A8B3D4",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.010649293002086689,
+        0.00044708503718523596,
+        -0.009411124547995246
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.010649293002086689,
+        0.00044708503718523596,
+        -0.009411124547995246
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "8496b392a9afd50e723753bd67eee58b69054cabd854fba9ec4cc274fcc7812d",
+  "fileSHA256": "c8cb438e50f1537a4374951cac530ff6b6bf94334dd58e2962f4a685a6f3efde",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

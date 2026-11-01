@@ -1,0 +1,62 @@
+User request (2026-10-25): implement A08 only, a cross-game common learning report for teachers
+that organizes each game's real records (participation vs learning results) with explicit
+provenance, in an existing teacher surface, without fabricating results.
+A09 (in-class help-request queue) is out of scope.
+
+Repository: C:\Users\oswtv\Documents\Codex\thinkgrow-platform-integration
+Branch: codex/integrate-remote-main-20261019
+Preserve all uncommitted prior work (A01, A02, A06, marketplace). Do not reset/initialize files,
+do not revert A01/A02/A06, do not clean the worktree.
+
+Problem:
+- Teachers have no single view that shows, per game, what actually happened in a class and how much
+  the record can be trusted. Existing surfaces show participation and self-reported logs but do not
+  separate them from server-graded results, and there is a risk of presenting self-report or
+  participation as learning outcomes.
+
+Required:
+- Aggregate only real, stably stored records; no new event collection, no game-engine edit, no DB
+  schema change, no migration.
+- Keep record trust levels separate: game room participants = participation only; game activity
+  logs = student self-report (never verified); question-game content progress/attempts = server
+  graded, and only for finished sessions.
+- A game appears only if it has at least one real record for the selected class.
+- Never sum, rank, or grade across games; never link game scores to official grades or class
+  economy; never judge learning level from score/time/repeat counts.
+- Do not link reflection assignments to games by title/time/student-name similarity; no stable
+  game identifier exists on reflection assignments, so omit and document it.
+- Show first attempt / latest attempt / repeat count only when the original records support it;
+  when only a cumulative attempts count exists, never fabricate a first result.
+- Keep the existing class selection and teacher permission checks; include only active students of
+  the selected class; student detail only within the existing roster permission; no cross-student
+  rankings and no student-public data.
+- Show loading, fetch-error, and legitimate empty states distinctly; never render an error as a
+  0-count or non-participation result.
+- Do not change A06 standards aggregation, A02 student home, or A01 teacher action list.
+- Place the report in an existing teacher surface; add no new top-level menu.
+- Report limitations and needed follow-up for games that lack trustworthy data.
+- Add/modify synthetic unit/UI tests; run only tests related to the changed scope.
+
+Constraints:
+- No production data access/change, external service calls, package installs, deploy, push, commit,
+  or merge.
+- Final report must list changed files, aggregation rules, permission boundaries, verification
+  results, and unresolved items.
+
+Existing observations:
+- `gameActivityLogs` is written by students (and minigame submissions) with
+  `score_source: student_device_report`, `official_grade: False` -> never verified.
+- `gameContentProgress` fields: class_id, session_id, set_id, game_id, owner_id, student_id,
+  problem_id, question_type, subject, attempts (cumulative per problem), solved, score (best),
+  max_score, updated_at.
+- `gameContentAttempts` fields: class_id, session_id, game_id, owner_id, student_id, problem_id,
+  answer_grade, attempt_number, created_at, result.
+- Cloud content session statuses include `ended`; only `{completed, stopped, ended}` are finished.
+- `gameRooms` doc id is `f"{game_id}__{class_id}"`; participants reset when a room starts; room
+  `status` in {running, stopped, completed}.
+- Cloud gate helper is `GameService._verify_class_access(actor, class_id, required_role, action)`;
+  `IdentityService.authorize_teacher_class(uid, class_id, action, subject, roster)` already accepts
+  `roster` (used by `classroom_data.get_students`).
+- Class roster authority = `classMemberships` with `active is True`; the student name comes from
+  `students.<id>.name` (fallback "학생").
+- Known game labels live in `cloud/growth_timeline.py` `KNOWN_GAMES` (title, subject).

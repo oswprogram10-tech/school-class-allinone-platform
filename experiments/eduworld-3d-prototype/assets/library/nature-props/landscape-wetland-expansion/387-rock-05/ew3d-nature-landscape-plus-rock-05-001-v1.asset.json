@@ -1,0 +1,54 @@
+{
+  "number": 387,
+  "koreanName": "얇은 점판암",
+  "scientificName": "designed landscape asset",
+  "group": "바위",
+  "groupNumber": 13,
+  "kind": "extra",
+  "form": "rock",
+  "designIndex": 4,
+  "variantCount": 1,
+  "seed": 10858,
+  "height": 1.0,
+  "slug": "rock-05",
+  "placement": "ground-root",
+  "sourceScope": "게임용 독자 조형",
+  "visualSignature": "얇은 점판암",
+  "variant": 1,
+  "variantName": "얇은 점판암",
+  "assetId": "ew3d-nature-landscape-plus-rock-05-001-v1",
+  "glb": "387-rock-05/ew3d-nature-landscape-plus-rock-05-001-v1.glb",
+  "preview": "387-rock-05/ew3d-nature-landscape-plus-rock-05-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.8569,
+    "depth": 1.3987,
+    "height": 0.55
+  },
+  "triangles": 204,
+  "bytes": 31228,
+  "anchors": {
+    "placement": {
+      "position": [
+        0.006717250105256922,
+        0.0,
+        -0.0027002458613272218
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "b39d71b5777375f305047548351c7b76d1a59e3ac384aff28409f46995f00f27",
+  "fileSHA256": "2e7cf25fed59ccd745da53292169434fe468d0dbca663f437d199645a13a3f14",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,177 @@
+{
+  "candidateId": "SKY-21",
+  "assetId": "ew3d-landmark-sky-21-v1",
+  "phase": 2,
+  "koreanName": "56 레너드 스트리트",
+  "englishName": "56 Leonard Street",
+  "group": "마천루·고층",
+  "glb": "SKY-21/ew3d-landmark-sky-21-v1.glb",
+  "preview": "SKY-21/ew3d-landmark-sky-21-v1-preview.png",
+  "sidePreview": "SKY-21/ew3d-landmark-sky-21-v1-side.png",
+  "rearPreview": "SKY-21/ew3d-landmark-sky-21-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.4,
+    "depth": 7.4,
+    "height": 25.36
+  },
+  "triangles": 840,
+  "bytes": 114440,
+  "fileSHA256": "57f5c5d03fcc6e670f00e323a6c9342c2cffd11c7fc6d31eacc6d6c9722057f7",
+  "geometrySHA256": "910798655aa79e1423c7a0c91405f1a15801947f3ab4294b9940636d5796cbf5",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 2.865,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "office",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "돌출 차이가 있는 상자 적층",
+    "큰 상자들의 돌출 차이를 우선 만들기",
+    "본체 한 동"
+  ],
+  "landmarkStructure": {
+    "offsetGroups": 14,
+    "cantileveredSlabs": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.herzogdemeuron.com/projects/305-56-leonard-street/"
+  ],
+  "sourceScope": "본체 한 동",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "sky-21-offset",
+    "description": "엇갈린 두 장의 층판 캐노피",
+    "kind": "offset",
+    "canopy": "offset",
+    "surround": "white",
+    "leafMaterial": "blueframe",
+    "leafWidth": 1.4,
+    "leafHeight": 1.85,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.105,
+      2.745
+    ],
+    "portalBounds": {
+      "min": [
+        -0.8799999999999999,
+        0.18,
+        2.26
+      ],
+      "max": [
+        0.8799999999999999,
+        2.2500000000000004,
+        2.67
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.5319999999999999,
+        0.34,
+        2.4
+      ],
+      [
+        -0.5319999999999999,
+        0.65,
+        2.4
+      ],
+      [
+        -0.5319999999999999,
+        1.05,
+        2.4
+      ],
+      [
+        -0.5319999999999999,
+        1.5,
+        2.4
+      ],
+      [
+        -0.5319999999999999,
+        1.85,
+        2.55
+      ],
+      [
+        0.0,
+        0.34,
+        2.4
+      ],
+      [
+        0.0,
+        0.65,
+        2.4
+      ],
+      [
+        0.0,
+        1.05,
+        2.4
+      ],
+      [
+        0.0,
+        1.5,
+        2.4
+      ],
+      [
+        0.0,
+        1.85,
+        2.55
+      ],
+      [
+        0.5319999999999999,
+        0.34,
+        2.4
+      ],
+      [
+        0.5319999999999999,
+        0.65,
+        2.4
+      ],
+      [
+        0.5319999999999999,
+        1.05,
+        2.4
+      ],
+      [
+        0.5319999999999999,
+        1.5,
+        2.4
+      ],
+      [
+        0.5319999999999999,
+        1.85,
+        2.55
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 696,
+      "matchedOriginalBodyTriangles": 696,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.1060000000000001
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      3.7190000000000003
+    ]
+  }
+}

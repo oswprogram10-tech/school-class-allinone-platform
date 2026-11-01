@@ -1,0 +1,81 @@
+{
+  "number": 152,
+  "koreanName": "마디골풀",
+  "scientificName": "Juncus articulatus",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "rush",
+  "height": 0.35,
+  "seed": 4226595547,
+  "variantCount": 2,
+  "slug": "juncus-articulatus",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "원통 줄기와 옆 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-juncus-articulatus-002-v1",
+  "glb": "152-juncus-articulatus/ew3d-nature-landscape-plus-juncus-articulatus-002-v1.glb",
+  "preview": "152-juncus-articulatus/ew3d-nature-landscape-plus-juncus-articulatus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3666,
+    "depth": 0.3574,
+    "height": 0.3445
+  },
+  "triangles": 2964,
+  "bytes": 380876,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.1184306664636763,
+        0.0003370484450603841,
+        0.02907595233259458
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.13175013782139633,
+        0.0003370484450603841,
+        0.12634689764194731
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.01298095577764444,
+        0.0003370484450603841,
+        -0.11437275886902196
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.025569333536323693,
+        0.0003370484450603841,
+        0.02907595233259458
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "6bddaf142fb735a0e59828f06f3e2edfcc02e09dbb6b15a8036ac2c91975541d",
+  "fileSHA256": "a224bf00fd25da68836ffb902c6ccc182b91eedffcb8bf0b62d65a02f004bfc4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

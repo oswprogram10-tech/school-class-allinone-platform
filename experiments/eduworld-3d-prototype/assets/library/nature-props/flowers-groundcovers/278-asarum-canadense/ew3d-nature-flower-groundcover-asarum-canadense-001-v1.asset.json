@@ -1,0 +1,78 @@
+{
+  "number": 278,
+  "koreanName": "북미족도리풀",
+  "scientificName": "Asarum canadense",
+  "modeledTaxon": "Asarum canadense",
+  "slug": "asarum-canadense",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "북미족도리풀"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-asarum-canadense-001-v1",
+  "glb": "278-asarum-canadense/ew3d-nature-flower-groundcover-asarum-canadense-001-v1.glb",
+  "preview": "278-asarum-canadense/ew3d-nature-flower-groundcover-asarum-canadense-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3885,
+    "depth": 0.4174,
+    "height": 0.1021
+  },
+  "triangles": 2256,
+  "bytes": 290916,
+  "habit": "mat",
+  "floralArchitecture": "foliage",
+  "leafType": "heart",
+  "signature": "mat / foliage / heart 잎",
+  "petalColor": "9DAF98",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.019523354597048598,
+        0.0028957953036978777,
+        0.042259318906659696
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.050322533219688784,
+        0.0028957953036978777,
+        0.042259318906659696
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.03610526436850391,
+        0.0028957953036978777,
+        0.09322002116792322
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.02845317556701042,
+        0.0028957953036978777,
+        -0.059498932550245215
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "f161d72180f436f4a6f66769bc0345c9264061161d337fd5c3ec2e1564c6824a",
+  "fileSHA256": "f15b756e431820ef3a5bc1aa76f8724dddfb9224775de53aafabb2d74e3b6be4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

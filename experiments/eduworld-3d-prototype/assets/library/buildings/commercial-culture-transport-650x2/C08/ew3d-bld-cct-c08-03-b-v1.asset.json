@@ -1,0 +1,52 @@
+{
+  "number": 174,
+  "assetId": "ew3d-bld-cct-c08-03-b-v1",
+  "candidateId": "C08-03",
+  "groupId": "C08",
+  "domain": "상업·생활",
+  "family": "미용·개인 서비스",
+  "name": "네일숍",
+  "koreanName": "네일숍",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "shop",
+  "interiorType": "shop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "예약 입구·반투명 창·작업 좌석",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C08/ew3d-bld-cct-c08-03-b-v1.glb",
+  "preview": "C08/ew3d-bld-cct-c08-03-b-v1-preview.png",
+  "rearPreview": "C08/ew3d-bld-cct-c08-03-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.6662,
+    "depth": 5.0067,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 6.6662,
+    "depth": 5.0067,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 2.07835,
+    "side": "+Z"
+  },
+  "triangles": 1276,
+  "bytes": 167092,
+  "geometrySHA256": "458ace79cfbb13d20490d3f12f0ff39566cbabeae902b022f07aa92520fb579a",
+  "fileSHA256": "e79d06d2dc4b31d68403e15b90fb8600b55d35429835079d1499cbef01474b35",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

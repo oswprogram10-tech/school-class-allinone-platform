@@ -1,0 +1,73 @@
+{
+  "number": 59,
+  "koreanName": "키큰개보리",
+  "scientificName": "Arrhenatherum elatius",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "grain-panicle",
+  "height": 0.75,
+  "seed": 2785929885,
+  "variantCount": 2,
+  "slug": "arrhenatherum-elatius",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "분지된 낟알 꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-arrhenatherum-elatius-001-v1",
+  "glb": "059-arrhenatherum-elatius/ew3d-nature-landscape-plus-arrhenatherum-elatius-001-v1.glb",
+  "preview": "059-arrhenatherum-elatius/ew3d-nature-landscape-plus-arrhenatherum-elatius-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8392,
+    "depth": 0.6971,
+    "height": 0.7908
+  },
+  "triangles": 3240,
+  "bytes": 415336,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.16071346234372058,
+        0.0006625320987208997,
+        -0.05724788962205943
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.12595204256625853,
+        0.0006625320987208997,
+        0.05420840187824061
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.004286537656279427,
+        0.0006625320987208997,
+        -0.05724788962205943
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "59185ebf0e3eca1600a50d7f15955bd568214f4f614f56d10de8a6cb3e972928",
+  "fileSHA256": "621bdcc15413e33ef0da3953c2c68fd80b52f6f0d67f50780802f938b1992781",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

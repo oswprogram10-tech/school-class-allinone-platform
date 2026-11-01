@@ -1,0 +1,68 @@
+{
+  "number": 158,
+  "localIndex": 7,
+  "groupNumber": 16,
+  "group": "침실 가구",
+  "koreanName": "머리맡 협탁",
+  "scientificName": "bedside table",
+  "slug": "bedside-table",
+  "form": "bedside-table",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "1열·1단 수납 · 기본 균형형",
+  "designFeatures": [
+    "1열·1단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-bedside-table-001-v1",
+  "glb": "158-bedside-table/ew3d-interior-200-bedside-table-001-v1.glb",
+  "preview": "158-bedside-table/ew3d-interior-200-bedside-table-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.48,
+    "depth": 0.488,
+    "height": 0.55
+  },
+  "triangles": 176,
+  "bytes": 28632,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.049,
+        -0.034000000000000016
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-01": {
+      "position": [
+        -0.22749999999999998,
+        0.275,
+        0.188
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "3764c534415264b63783458a0c2077d49d1f823c30df62e9a3a791209a0e2a09",
+  "fileSHA256": "fc6d9d1e1ca2d8894f7f8ad2e01a2f4cc9888eaaab4eaff9ae27035700ea151d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

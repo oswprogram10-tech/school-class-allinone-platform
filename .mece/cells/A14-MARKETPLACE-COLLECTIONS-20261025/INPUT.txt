@@ -1,0 +1,26 @@
+A14 input record - 2026-10-25
+Repository: C:\Users\oswtv\Documents\Codex\thinkgrow-platform-integration
+Branch: codex/integrate-remote-main-20261019
+Worktree: existing uncommitted integration worktree; nothing was reverted or cleaned.
+
+Instructions read before implementation
+- AGENTS.md
+- .mece/WAVE.md
+- .mece/SYNTHESIS.md
+- docs/research/thinkgrow-feature-gap-triage-2026-10-25.md (A14 row)
+- .mece/cells/MARKETPLACE-20261024/REPORT.md
+- .mece/cells/MARKETPLACE-FOLLOWUP-20261024/REPORT.md
+
+Existing implementation inspected
+- cloud/marketplace.py (unified search/detail/download and share-state checks)
+- cloud/learning_extensions.py (problem share read/publish/withdraw contracts)
+- cloud/game_service.py (static game share install and approval binding)
+- cloud/server_game_service.py (server game marketplace share record)
+- cloud/site/marketplace.html / marketplace.js / marketplace.css
+- cloud/backup_scope.py (owner-scoped collection rules)
+- tests/test_marketplace.py, tests/test_firebase_learning_extensions.py
+
+Synthetic fixtures only
+- In-memory MockFirestore from tests/test_firebase_learning_extensions.py.
+- Synthetic teachers, problem shares, game shares and approvals.
+- No production data, real accounts, secrets, backups or live services.

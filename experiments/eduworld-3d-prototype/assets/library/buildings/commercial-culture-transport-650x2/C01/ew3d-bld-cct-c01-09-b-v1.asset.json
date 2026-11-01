@@ -1,0 +1,52 @@
+{
+  "number": 18,
+  "assetId": "ew3d-bld-cct-c01-09-b-v1",
+  "candidateId": "C01-09",
+  "groupId": "C01",
+  "domain": "상업·생활",
+  "family": "신선 식재료 판매",
+  "name": "두부 전문점",
+  "koreanName": "두부 전문점",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "shop",
+  "interiorType": "shop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "개방 진열대·냉장 쇼케이스·하역문",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C01/ew3d-bld-cct-c01-09-b-v1.glb",
+  "preview": "C01/ew3d-bld-cct-c01-09-b-v1-preview.png",
+  "rearPreview": "C01/ew3d-bld-cct-c01-09-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.8598,
+    "depth": 5.2671,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 5.8598,
+    "depth": 5.2671,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 2.20855,
+    "side": "+Z"
+  },
+  "triangles": 1058,
+  "bytes": 139632,
+  "geometrySHA256": "b52e6c0dc5df71efd6a2c1b89ee0743ba3e1c3beedce96b499bca5bac60275df",
+  "fileSHA256": "22f3e538c17d1ced8940548da158794b2fc5e1430512749d7947e69329a6ef49",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

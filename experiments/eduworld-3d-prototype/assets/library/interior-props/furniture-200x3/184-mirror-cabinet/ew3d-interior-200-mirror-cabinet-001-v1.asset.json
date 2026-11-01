@@ -1,0 +1,84 @@
+{
+  "number": 184,
+  "localIndex": 3,
+  "groupNumber": 19,
+  "group": "현관·욕실·생활 가구",
+  "koreanName": "전신거울 수납장",
+  "scientificName": "mirror cabinet",
+  "slug": "mirror-cabinet",
+  "form": "mirror-cabinet",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "1열·3단 수납 · 기본 균형형",
+  "designFeatures": [
+    "1열·3단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-mirror-cabinet-001-v1",
+  "glb": "184-mirror-cabinet/ew3d-interior-200-mirror-cabinet-001-v1.glb",
+  "preview": "184-mirror-cabinet/ew3d-interior-200-mirror-cabinet-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.64,
+    "depth": 0.338,
+    "height": 1.75
+  },
+  "triangles": 256,
+  "bytes": 39252,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.049,
+        -0.034
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.6173333333333333,
+        -0.034
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        1.1856666666666666,
+        -0.034
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-03": {
+      "position": [
+        -0.3075,
+        0.875,
+        0.11300000000000002
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "87c0bb460180b27420ff59857039c44ae0e56c1af5731ec26fbf0c345535d8b9",
+  "fileSHA256": "219f587ad0de1c4cdc66ad80edc8d77a58a58f065536c9a603209389946fe2e6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

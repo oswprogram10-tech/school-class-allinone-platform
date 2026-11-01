@@ -1,0 +1,81 @@
+{
+  "number": 161,
+  "koreanName": "루줄라 루줄로이데스",
+  "scientificName": "Luzula luzuloides",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "woodrush",
+  "height": 0.35,
+  "seed": 1657369819,
+  "variantCount": 2,
+  "slug": "luzula-luzuloides",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "낮은 잎과 갈색 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-luzula-luzuloides-002-v1",
+  "glb": "161-luzula-luzuloides/ew3d-nature-landscape-plus-luzula-luzuloides-002-v1.glb",
+  "preview": "161-luzula-luzuloides/ew3d-nature-landscape-plus-luzula-luzuloides-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5301,
+    "depth": 0.516,
+    "height": 0.3418
+  },
+  "triangles": 3720,
+  "bytes": 476176,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.1277257751608243,
+        0.0003449341913982999,
+        0.020119864024867873
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.12245502912424833,
+        0.0003449341913982999,
+        0.11739080933422061
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.0036858470804964245,
+        0.0003449341913982999,
+        -0.12332884717674866
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.016274224839175677,
+        0.0003449341913982999,
+        0.020119864024867873
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "64f4d31ea9c72e1f2376578430b1bc1f84b90264a1b5e240a19d3edafe3adc32",
+  "fileSHA256": "db79cbeab7f06b9b3671ce711e60b99b2cc0ad2782e361336a52feec6cbafb1d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

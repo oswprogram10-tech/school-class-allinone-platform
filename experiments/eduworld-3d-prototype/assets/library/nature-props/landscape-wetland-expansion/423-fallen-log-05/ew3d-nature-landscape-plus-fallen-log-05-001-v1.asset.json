@@ -1,0 +1,62 @@
+{
+  "number": 423,
+  "koreanName": "짧은 쪼개진 통나무",
+  "scientificName": "designed landscape asset",
+  "group": "쓰러진 고목",
+  "groupNumber": 16,
+  "kind": "extra",
+  "form": "fallen-log",
+  "designIndex": 4,
+  "variantCount": 1,
+  "seed": 11791,
+  "height": 1.0,
+  "slug": "fallen-log-05",
+  "placement": "ground-root",
+  "sourceScope": "게임용 독자 조형",
+  "visualSignature": "짧은 쪼개진 통나무",
+  "variant": 1,
+  "variantName": "짧은 쪼개진 통나무",
+  "assetId": "ew3d-nature-landscape-plus-fallen-log-05-001-v1",
+  "glb": "423-fallen-log-05/ew3d-nature-landscape-plus-fallen-log-05-001-v1.glb",
+  "preview": "423-fallen-log-05/ew3d-nature-landscape-plus-fallen-log-05-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3439,
+    "depth": 0.4355,
+    "height": 0.4464
+  },
+  "triangles": 1128,
+  "bytes": 148852,
+  "anchors": {
+    "interaction": {
+      "position": [
+        -0.016453818254732744,
+        0.303200469849669,
+        0.4889432664866923
+      ],
+      "kind": "optional-inspect-trigger"
+    },
+    "placement": {
+      "position": [
+        -0.016453818254732744,
+        0.0032004698496689776,
+        -0.011056733513307687
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "d737d4ca1b54e6a6f86c1940444ab172c914b10d4b05714d2cdc58038e5dc41e",
+  "fileSHA256": "6c93bfc206b1ce1e685022dd23614293ee1e5dd9f672746ed4dcb77f406d3044",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,65 @@
+{
+  "number": 348,
+  "koreanName": "로탈라 로툰디폴리아",
+  "scientificName": "Rotala rotundifolia",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "red-stem",
+  "height": 0.4,
+  "seed": 2688728467,
+  "variantCount": 2,
+  "slug": "rotala-rotundifolia",
+  "source": {
+    "title": "Tropica aquatic plant profiles",
+    "url": "https://tropica.com/en/plants/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "붉은 잎의 층층 배열",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-rotala-rotundifolia-002-v1",
+  "glb": "348-rotala-rotundifolia/ew3d-nature-landscape-plus-rotala-rotundifolia-002-v1.glb",
+  "preview": "348-rotala-rotundifolia/ew3d-nature-landscape-plus-rotala-rotundifolia-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3851,
+    "depth": 0.4033,
+    "height": 0.4108
+  },
+  "triangles": 2400,
+  "bytes": 308568,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0007974019149329103,
+        0.00042309512607427636,
+        0.011842057990295252
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.0007974019149329103,
+        0.5004230951260743,
+        0.011842057990295252
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "7be9b71e0dc2d3709429b1a0d3697297d3bd3e61bf88293edf1ed06beb27bb97",
+  "fileSHA256": "ae442fa176359f1ca1c5a793df0c7a90402a23b14b1ccb613a1bf921224414c4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

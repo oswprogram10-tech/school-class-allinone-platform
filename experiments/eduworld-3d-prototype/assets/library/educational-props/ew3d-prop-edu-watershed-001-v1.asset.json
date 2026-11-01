@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 37,
+  "slug": "watershed",
+  "variant": 1,
+  "koreanName": "유역·강물 흐름 지형 모형",
+  "variationName": "산지 지류 합류형",
+  "assetId": "ew3d-prop-edu-watershed-001",
+  "glb": "ew3d-prop-edu-watershed-001-v1.glb",
+  "preview": "ew3d-prop-edu-watershed-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.5,
+    "depth": 1.0,
+    "height": 0.6691
+  },
+  "triangles": 2282,
+  "bytes": 293076,
+  "meshSHA256": "58ab17e4227a3faa7e5dcf3fc9c8fa01ac54864bfef6aba0ca4d7e0f65fbac86",
+  "features": [
+    "two tributaries and forested catchment"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

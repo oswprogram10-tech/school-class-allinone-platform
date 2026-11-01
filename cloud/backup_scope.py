@@ -20,7 +20,13 @@ documents, and published game-share snapshots belong to their explicit owner_id.
 Unattributed legacy module/share documents require operator review and are excluded;
 ownership is never inferred. The shared BUILTIN_GAMES catalog lives in trusted
 application code, not Firestore. The shared curriculum ``standards`` catalog is also
-excluded.
+excluded. The administrator-owned ``schools`` directory,
+``schoolMemberships``, and ``schoolAdminMemberships`` are authoritative shared
+registries, not teacher-owned backup data; restoring them from an individual
+teacher backup could recreate a school, silently reinstate/reassign a teacher,
+or revive a revoked school-administrator role. School-administrator membership
+is the source of truth for school-wide access, so it is never captured in a
+teacher backup nor recreated by restore.
 """
 import ast
 from pathlib import Path
@@ -41,6 +47,9 @@ WHERE_MEDIA = "where_media"      # where(field in owned media ids)
 WHERE_STUDENT = "where_student"  # where(field in owned student ids)
 WHERE_ACTIVITY = "where_activity"  # where(field in owned inquiry-activity ids)
 WHERE_GROUP = "where_group"      # where(field in owned inquiry-group ids)
+WHERE_VIDEO_ACTIVITY = "where_video_activity"  # where(field in owned video-activity ids)
+WHERE_ATTACHMENT = "where_attachment"  # where(field in owned attachment ids)
+WHERE_TEMPLATE = "where_template"  # where(field in owned lesson-template ids)
 
 
 class ScopeError(ValueError):
@@ -98,6 +107,11 @@ COLLECTION_RULES = (
                    note="migration receipt and idempotency ledger; no source identity map retained after completion"),
     CollectionRule("migrationRecords", ((WHERE_TEACHER, "owner_id"),), privacy="student_work",
                    note="teacher-private, imported historical student/extension records; never activated by restore"),
+    CollectionRule("migrationV3Jobs", ((WHERE_TEACHER, "owner_id"),), privacy="student_work", runtime=True,
+                   note="teacher-owned direct-migration job ledger with source/target class and student map; "
+                        "imported results also live in the authoritative collections; the job document is kept so a "
+                        "restored assignment stays reviewable, but an in-progress upload is never resumed by restore "
+                        "and its nested items/chunks/mappings staging is excluded"),
     CollectionRule("gameModules", ((WHERE_TEACHER, "owner_id"),), storage=True,
                    note="owner-scoped install metadata (install_id/source_module_id split) plus verified immutable package ZIP containing every serving file"),
     CollectionRule("gameModuleBackups", ((WHERE_TEACHER, "owner_id"),), storage=True,
@@ -106,6 +120,16 @@ COLLECTION_RULES = (
                    note="publisher-owned immutable shared-game snapshot and verified package ZIP; withdrawn records stay in the owner's backup"),
     CollectionRule("gameShareReports", ((WHERE_TEACHER, "owner_id"),), privacy="audit",
                    note="teacher-submitted reports and reviewer decisions; each reporting teacher owns their report record"),
+    CollectionRule("problemShareReports", ((WHERE_TEACHER, "owner_id"),), privacy="audit",
+                   note="teacher-submitted marketplace question reports and reviewer decisions"),
+    CollectionRule("teacherCollections", ((WHERE_TEACHER, "owner_id"),),
+                   note="teacher-private named marketplace collections; never published or shown in search"),
+    CollectionRule("teacherCollectionItems", ((WHERE_TEACHER, "owner_id"),),
+                   note="owner-scoped references and display snapshots; source access is revalidated on every read, copy or assignment"),
+    CollectionRule("marketplaceCopyJobs", ((WHERE_TEACHER, "owner_id"),), privacy="audit",
+                   note="copy-and-assign idempotency ledger and partial progress; no student data or package bytes"),
+    CollectionRule("serverGameShareReports", ((WHERE_TEACHER, "owner_id"),), privacy="audit",
+                   note="teacher-submitted server-game source reports and reviewer decisions"),
     CollectionRule("gameSubmissions", ((WHERE_TEACHER, "owner_id"),), storage=True,
                    note="teacher-owned original package submission, review metadata, and immutable ZIP; review state changes never delete the original"),
     CollectionRule("serverGameSubmissions", ((WHERE_TEACHER, "owner_id"),), storage=True, runtime=True,
@@ -125,6 +149,10 @@ COLLECTION_RULES = (
                    note="also copies the media/{id} object bytes"),
     CollectionRule("answerTranscripts", ((WHERE_ASSIGNMENT, "assignment_id"),)),
     CollectionRule("selfReflections", ((WHERE_ASSIGNMENT, "assignment_id"),)),
+    CollectionRule("helpRequests", ((WHERE_CLASS, "class_id"),), privacy="student_work",
+                   note="copies the whole request document: student id/name, class and activity "
+                        "context, status, handler/timestamps and status history; never reflection "
+                        "notes or answer text"),
     CollectionRule("gradingResults", ((WHERE_VERSION, "answer_version_id"),)),
     CollectionRule("answerVersionMedia", ((WHERE_VERSION, "version_id"),)),
     CollectionRule("aiVirtualDeliberations", ((WHERE_VERSION, "version_id"),)),
@@ -133,6 +161,38 @@ COLLECTION_RULES = (
                    note="salted code hash, never a plaintext code"),
     CollectionRule("studentLogins", ((WHERE_STUDENT, "student_id"),), privacy="identity"),
     CollectionRule("studentProcessingPermissions", ((WHERE_CLASS, "class_id"),)),
+    CollectionRule("guardianInvites", ((WHERE_CLASS, "class_id"),), privacy="identity", runtime=True,
+                   note="single-use email-bound invitation digests; archived in backups but never auto-restored as access capabilities"),
+    CollectionRule("guardianLinks", ((WHERE_CLASS, "class_id"),), privacy="identity", runtime=True,
+                   note="guardian-to-child relationship approvals; archived for the teacher but never auto-restored or reactivated"),
+    CollectionRule("guardianReports", ((WHERE_CLASS, "class_id"),), privacy="student_work",
+                   note="teacher-authored summaries and selected record IDs; archived but excluded from active restore; parent access is revalidated live and records follow approved class retention"),
+    CollectionRule("guardianMessages", ((WHERE_CLASS, "class_id"),), privacy="student_work",
+                   note="plain teacher/guardian messages tied to one approved link revision; archived but excluded from active restore; no attachments or delivery metadata"),
+    CollectionRule("guardianTranslationDrafts", ((WHERE_CLASS, "class_id"),), privacy="student_work", runtime=True,
+                   note="short-lived AI translation drafts with a TTL; archived only if present, never restored or reactivated"),
+    CollectionRule("guardianNotices", ((WHERE_CLASS, "class_id"),), privacy="student_work",
+                   note="published notice head and current version pointer; archived but excluded from active restore"),
+    CollectionRule("guardianNoticeVersions", ((WHERE_CLASS, "class_id"),), privacy="student_work",
+                   note="immutable notice version snapshots and target link revisions; prior versions never count as current replies"),
+    CollectionRule("guardianNoticeReads", ((WHERE_CLASS, "class_id"),), privacy="student_work",
+                   note="explicit read receipts separate from consent; current link revision required; never restored"),
+    CollectionRule("guardianNoticeReplies", ((WHERE_CLASS, "class_id"),), privacy="student_work",
+                   note="structured 확인/동의/미동의 replies per notice version; read alone is not consent; never restored"),
+    CollectionRule("attendanceRecords", ((WHERE_CLASS, "class_id"),), privacy="student_work",
+                   note="teacher-entered internal attendance reference; one document per class/date/student; never an official record and excluded from active restore"),
+    CollectionRule("attendanceChanges", ((WHERE_CLASS, "class_id"),), privacy="audit",
+                   note="minimal previous/new status, changer and time only; no reasons or evidence; excluded from active restore"),
+    CollectionRule("wellbeingCheckins", ((WHERE_CLASS, "class_id"),), privacy="student_work",
+                   note="fixed emotion choice and optional 200-character memo; homeroom owner and explicit support grant only; no diagnosis or score; archived but never auto-restored; eligible for deletion 30 days after semester end and purged on the next wellbeing request, or immediately by the owner"),
+    CollectionRule("wellbeingCases", ((WHERE_CLASS, "class_id"),), privacy="student_work",
+                   note="teacher-authored support status, action and next step; no diagnosis or risk score; archived but never auto-restored; eligible after the same 30-day semester retention and purged on the next wellbeing request, or immediately by the owner"),
+    CollectionRule("classWellbeingGrants", ((WHERE_CLASS, "class_id"),), privacy="identity", runtime=True,
+                   note="class-owner-managed support staff grants separate from classTeacherGrants; archived but never auto-restored or reactivated"),
+    CollectionRule("wellbeingSettings", ((DOC_CLASS, None),),
+                   note="teacher-recorded semester end and the derived 30-day retention end date; purged on the next wellbeing request after expiry; no student content; copied but not auto-activated"),
+    CollectionRule("guardianWellbeingSummaries", ((WHERE_CLASS, "class_id"),), privacy="student_work",
+                   note="teacher-authored guardian wellbeing summaries only; no raw check-ins or case notes; live link revision required; archived but never auto-restored; eligible after the same 30-day semester retention and purged on the next wellbeing request, or immediately by the owner"),
     CollectionRule("studentPortfolios", ((WHERE_CLASS, "class_id"),)),
     CollectionRule("schoolRecordDrafts", ((WHERE_CLASS, "class_id"),)),
     CollectionRule("lessons", ((WHERE_CLASS, "class_id"),)),
@@ -162,6 +222,26 @@ COLLECTION_RULES = (
     CollectionRule("commonFeedbackReceipts", ((WHERE_TEACHER, "owner_id"),)),
     CollectionRule("scaffoldUsageLogs", ((WHERE_ASSIGNMENT, "assignment_id"),)),
     CollectionRule("lessonTemplates", ((WHERE_TEACHER, "created_by"),)),
+    CollectionRule("lessonTemplateEditors", ((WHERE_TEMPLATE, "template_id"),),
+                   note="editor grants on owner-created lesson materials; sharing stays owner-only"),
+    CollectionRule("lessonTemplateRevisions", ((WHERE_TEMPLATE, "template_id"),),
+                   note="immutable revision snapshots of owner-created lesson materials"),
+    CollectionRule("lessonFlowRuns", ((WHERE_TEACHER, "teacher_id"),),
+                   note="teacher-owned run ledger with source reference IDs only; no student work"),
+    CollectionRule("anonymousDisplaySessions", ((WHERE_TEACHER, "teacher_id"),), privacy="student_work",
+                   note="expiring anonymous answer snapshots; token hash only, no student IDs, names, scores, or feedback"),
+    CollectionRule("videoActivities", ((WHERE_TEACHER, "owner_id"),),
+                   note="teacher-supplied video link and timestamp prompts; no video bytes are copied"),
+    CollectionRule("videoResponses", ((WHERE_VIDEO_ACTIVITY, "activity_id"),), privacy="student_work",
+                   note="student answers with self-reported video position; never used as watch-time or comprehension evidence"),
+    CollectionRule("worksheetAnnotations", ((WHERE_ATTACHMENT, "attachment_id"),), privacy="student_work",
+                   note="normalized page/coordinate annotations on owner attachments; private student notes stay class-scoped"),
+    CollectionRule("classScheduleEntries", ((WHERE_CLASS, "class_id"),),
+                   note="teacher-authored weekly timetable and dated activity schedules; no student work"),
+    CollectionRule("paperCardSessions", ((WHERE_CLASS, "class_id"),), privacy="student_work",
+                   note="paper-card scan sessions with confirmed answers; token digests only, no raw card tokens"),
+    CollectionRule("paperCardTokens", ((WHERE_CLASS, "class_id"),), privacy="student_work",
+                   note="single-use token index for cards; SHA-256 digests and used state only"),
     CollectionRule("classroomAiPromises", ((DOC_CLASS, None),)),
     CollectionRule("studentAiAcknowledgments", ((WHERE_CLASS, "class_id"),)),
     CollectionRule("gameActivityLogs", ((WHERE_CLASS, "class_id"),)),
@@ -215,6 +295,64 @@ COLLECTION_RULES = (
                    note="class-scoped persisted teacher drawing board strokes; cleared only by explicit teacher action"),
     CollectionRule("classPickers", ((WHERE_CLASS, "class_id"),), runtime=True,
                    note="class-scoped picker exclusions and last pick; ephemeral convenience state"),
+    # B11 classroom positive-behaviour point store. The store never feeds grades,
+    # assignments or support access; all records are class-scoped.
+    CollectionRule("classPointSettings", ((DOC_CLASS, None),),
+                   note="teacher-enabled store flag and student notice only"),
+    CollectionRule("classPointBehaviors", ((WHERE_CLASS, "class_id"),),
+                   note="teacher-defined positive behaviour labels with fixed 1-5 point values"),
+    CollectionRule("classPointRewards", ((WHERE_CLASS, "class_id"),),
+                   note="teacher-defined classroom rewards, announced cost, optional stock and per-student limit"),
+    CollectionRule("classPointAccounts", ((WHERE_CLASS, "class_id"),), privacy="student_work",
+                   note="per-student balance and held amount; derived from the append-only ledger and "
+                        "excluded from active restore so restore cannot desynchronise balances"),
+    CollectionRule("classPointEntries", ((WHERE_CLASS, "class_id"),), privacy="student_work",
+                   note="append-only award/hold/refund/reversal ledger with actor and reason; "
+                        "never used for grades, rankings or support eligibility; the class owner can "
+                        "explicitly reset student records, while archiving alone never deletes them; "
+                        "excluded from active restore"),
+    CollectionRule("classPointRequests", ((WHERE_CLASS, "class_id"),), privacy="student_work",
+                   note="student reward requests and teacher decisions; excluded from active restore"),
+    # B12 teacher-controlled seating and group plan. One document per class holds
+    # seat coordinates, group membership and at most ten prior revisions. No
+    # personality, relationship, medical or behavioural notes are stored.
+    CollectionRule("seatingPlans", ((DOC_CLASS, None),),
+                   note="manual seat coordinates and group membership per class; last ten revisions kept; "
+                        "not connected to grades, points, ranking or support access; the class owner can "
+                        "explicitly reset the plan, while archiving alone never deletes it; "
+                        "excluded from active restore"),
+    # B08 course publication references are class-scoped; the assignment service
+    # owns any created assignment documents, so this row is reference-only.
+    CollectionRule("courseOfferings", ((WHERE_CLASS, "class_id"),),
+                   note="published course/unit/session references per class; no answers or grades; "
+                        "excluded from active restore to avoid replaying publication"),
+    # B14 Adaptive Diagnostics and Personalized Learning Paths
+    CollectionRule("adaptiveDiagnosticPaths", ((WHERE_TEACHER, "owner_id"),),
+                   note="teacher-authored diagnostic paths with achievement standard links and node graphs"),
+    CollectionRule("adaptivePathRuns", ((WHERE_CLASS, "class_id"),),
+                   note="class-scoped diagnostic runs"),
+    CollectionRule("adaptiveStudentProgress", ((WHERE_CLASS, "class_id"),), privacy="student_work",
+                   note="student diagnostic progress and teacher-approved learning steps"),
+    # B15 Socratic Student AI Tutor
+    CollectionRule("aiTutoringActivities", ((WHERE_CLASS, "class_id"),),
+                   note="teacher-governed Socratic AI tutoring activities and limits"),
+    CollectionRule("aiTutoringSessions", ((WHERE_CLASS, "class_id"),), privacy="student_work",
+                   note="student tutoring dialogue and reflection; class-private, purgeable immediately by teacher"),
+    # B16 Visual Interactive Branching Materials and Quests
+    CollectionRule("interactiveMaterials", ((WHERE_TEACHER, "owner_id"),),
+                   note="teacher-authored interactive quest materials and card branch graphs"),
+    CollectionRule("interactiveMaterialRuns", ((WHERE_CLASS, "class_id"),),
+                   note="class-assigned interactive quest snapshot runs"),
+    CollectionRule("interactiveStudentProgress", ((WHERE_CLASS, "class_id"),), privacy="student_work",
+                   note="student progress and attempts in interactive branching quests"),
+    # B17 Classroom Showcase and Moderated Comments
+    CollectionRule("classShowcaseItems", ((WHERE_CLASS, "class_id"),),
+                   note="teacher-curated student works exhibited strictly within their class"),
+    CollectionRule("classShowcaseComments", ((WHERE_CLASS, "class_id"),), privacy="student_work",
+                   note="moderated student peer comments on exhibited works"),
+    # B19 In-App Classroom Focus Mode
+    CollectionRule("classFocusSessions", ((WHERE_CLASS, "class_id"),), runtime=True,
+                   note="class-scoped active focus session guide and activity link; transient"),
 )
 
 # --- Deliberately excluded collections ------------------------------------
@@ -231,7 +369,7 @@ EXCLUDED_RULES = (
     CollectionRule("lessonEntryTokens", (),
                    note="one-time lesson entry capability; excluded so a backup cannot replay entry"),
     CollectionRule("rateLimits", (),
-                   note="ephemeral shared rate-limit ledger"),
+                   note="ephemeral shared rate-limit ledger; new records store only key digests and have a configured TTL"),
     CollectionRule("aiAuthoringDailyUsage", (),
                    note="ephemeral daily quota tracking ledger; resets daily and never replayed on restore"),
     CollectionRule("aiProviderUsageDaily", (),
@@ -240,6 +378,67 @@ EXCLUDED_RULES = (
                    note="operational per-teacher daily download counters and storage-commit guards; never replayed on restore"),
     CollectionRule("standards", (),
                    note="shared reference curriculum catalog; not per-teacher data"),
+    CollectionRule("schools", (),
+                   note="administrator-owned authoritative school directory; never copied or recreated from a teacher backup"),
+    CollectionRule("schoolMemberships", (),
+                   note="administrator-owned authoritative teacher-school affiliation; never restored from a teacher backup"),
+    CollectionRule("schoolAdminMemberships", (), privacy="identity",
+                   note="school-registry-owned authoritative school-administrator role and school affiliation; "
+                        "excluded so a teacher backup cannot recreate an administrator or revive a disabled role"),
+    CollectionRule("oidcAuthorizationCodes", (), privacy="identity", runtime=True,
+                   note="short-lived single-use OIDC authorization credentials; excluded so backup cannot replay a login flow"),
+    CollectionRule("oidcAccessTokens", (), privacy="identity", runtime=True,
+                   note="short-lived OIDC access credentials; excluded so backup cannot restore or revive a login token"),
+    CollectionRule("schoolExternalHosts", (),
+                   note="B20 school-administrator-owned exact-host approvals; excluded so a teacher backup "
+                        "cannot recreate an approval or revive a revoked host"),
+    CollectionRule("classExternalLinks", (),
+                   note="B20 expiring class external links contain full URLs; excluded from teacher backups and "
+                        "never restored so old backups cannot revive expired or revoked links"),
+    CollectionRule("classExternalLinkTombstones", (),
+                   note="B20 URL-free purge tombstones are operational revocation state; excluded and never restored"),
+    # Direct-migration staging and short-lived connectivity state. The job
+    # ledger itself is teacher-owned and included above; these are either nested
+    # under it, one-time capabilities, or expiring rate/pairing records.
+    CollectionRule("items", (), privacy="student_work",
+                   note="nested migrationV3Jobs upload staging; imported results live in the authoritative "
+                        "collections, so raw staging is never replayed by restore"),
+    CollectionRule("chunks", (),
+                   note="nested migrationV3Jobs file-chunk staging; transient upload queue, never replayed"),
+    CollectionRule("mappings", (),
+                   note="nested migrationV3Jobs source-to-target id map; deterministic staging data, never replayed"),
+    CollectionRule("migrationV3Pairs", (), runtime=True,
+                   note="short-lived device-pairing approvals for direct migration; never replayed"),
+    CollectionRule("migrationV3Rates", (), runtime=True,
+                   note="ephemeral direct-migration pairing rate limits; never replayed"),
+    CollectionRule("migrationV3Sources", (), runtime=True,
+                   note="direct-migration completion lock; operational mutual exclusion, never restored"),
+    CollectionRule("migrationV3Tokens", (), privacy="identity", runtime=True,
+                   note="15-minute direct-migration access capabilities; excluded so a backup cannot replay a connection"),
+    # Notification delivery state. Preferences are account-scoped (keyed by a
+    # role+id hash) and delivery rows are queues; restoring either could re-enable
+    # consent, resend e-mail/push, or revive a verified address.
+    CollectionRule("notificationSettings", (), privacy="identity",
+                   note="account-scoped opt-in e-mail/push preferences keyed by a role+id hash; never restored so a "
+                        "backup cannot re-enable consent or revive a verified address"),
+    CollectionRule("pushSubscriptions", (), privacy="identity", runtime=True,
+                   note="per-device push endpoints and keys; never restored so a backup cannot send pushes to a device"),
+    CollectionRule("notificationEmailChallenges", (), privacy="identity", runtime=True,
+                   note="short-lived e-mail verification OTP digest and attempt counter; never restored"),
+    CollectionRule("notificationRateLimits", (), runtime=True,
+                   note="ephemeral notification request-rate ledger with TTL; never replayed"),
+    CollectionRule("notificationJobs", (), runtime=True,
+                   note="queued deadline-notification deliveries; excluded so restore cannot resend notices"),
+    CollectionRule("notificationEmailDigests", (), runtime=True,
+                   note="queued daily e-mail digests and event ids; excluded so restore cannot resend e-mail"),
+    CollectionRule("marketplacePaymentOrders", (), privacy="audit",
+                   note="PortOne TEST-only order ledger; no real charges or settlement are supported; excluded from teacher data backup"),
+    CollectionRule("marketplaceEntitlements", (), privacy="identity", runtime=True,
+                   note="PortOne TEST-only access capabilities; never restored or reactivated from backup"),
+    CollectionRule("marketplacePaymentActiveOrders", (), runtime=True,
+                   note="ephemeral one-active-checkout-per-share guard; never replayed on restore"),
+    CollectionRule("marketplacePaymentWebhooks", (), privacy="audit", runtime=True,
+                   note="PortOne TEST webhook replay ledger; excluded from restore so event IDs are never replayed"),
 )
 
 # These are document-level exclusions within included collections, not rules
@@ -272,24 +471,37 @@ EXTERNAL_DEPENDENCIES = ({
 # excluded) must exist for each name or validate_coverage() fails.
 KNOWN_COLLECTIONS = (
     "engineStates", "engineLeases", "engineSessions", "engineEntryTokens", "schoolDecisions",
+    "schools", "schoolMemberships", "schoolAdminMemberships",
+    "oidcAuthorizationCodes", "oidcAccessTokens",
     "backupRuns", "backupRehearsals", "backupRestoreLocks", "backupRestoreOperations", "participants",
     "studentOfflineKeys", "privacyRequests", "commonFeedbackReceipts", "scaffoldUsageLogs",
-    "lessonTemplates", "classroomAiPromises", "studentAiAcknowledgments", "gameActivityLogs",
+    "lessonTemplates", "lessonFlowRuns", "lessonTemplateEditors", "lessonTemplateRevisions",
+    "anonymousDisplaySessions", "videoActivities", "videoResponses", "worksheetAnnotations",
+    "classScheduleEntries", "paperCardSessions", "paperCardTokens",
+    "classroomAiPromises", "studentAiAcknowledgments", "gameActivityLogs",
     "supportProfiles", "voiceFeedbacks", "peerReviewPairs", "peerReviews", "backupPolicies",
     "aiProposals", "aiRequestMetrics", "aiVirtualDeliberations", "answerMedia",
     "migrationImports", "migrationRecords",
+    "migrationV3Jobs", "items", "chunks", "mappings",
+    "migrationV3Pairs", "migrationV3Rates", "migrationV3Sources", "migrationV3Tokens",
+    "notificationSettings", "pushSubscriptions", "notificationEmailChallenges",
+    "notificationRateLimits", "notificationJobs", "notificationEmailDigests",
     "answerRevisions", "answers", "answerTranscripts", "answerVersionMedia",
     "answerVersions", "assignmentBundles", "assignmentExceptions", "assignments",
     "attachments", "auditLogs", "classes", "classMemberships", "classTeacherGrants",
     "curriculumReleases", "curriculumStandards", "gameModuleBackups", "gameModules",
-    "gameShares", "gameShareReports", "gameUsageDaily", "gameSubmissions", "serverGameSubmissions", "serverGameSessions", "gameRooms", "gameScopes", "gradingResults",
+    "gameShares", "gameShareReports", "problemShareReports", "serverGameShareReports", "gameUsageDaily", "gameSubmissions", "serverGameSubmissions", "serverGameSessions", "gameRooms", "gameScopes", "gradingResults",
     "lessonEntryTokens", "lessons", "classroomDiagnosticClassState", "classroomDiagnosticSessions",
     "classroomDiagnosticEvents", "classroomDiagnosticSubmissions",
     "localEvidenceRecords", "observations", "pollRetentionPolicies", "polls",
     "pollVoterHashes", "problems", "rateLimits", "retentionDeletionLogs",
     "retentionPolicies", "schoolRecordDrafts", "selfReflections", "problemShares", "standards",
+    "helpRequests",
     "studentLogins", "studentPortfolios", "studentProcessingPermissions", "students",
     "teacherAIAccounts", "teacherDrafts", "teacherEmails", "teacherLibraries",
+    "teacherCollections", "teacherCollectionItems", "marketplaceCopyJobs",
+    "marketplacePaymentOrders", "marketplaceEntitlements", "marketplacePaymentActiveOrders",
+    "marketplacePaymentWebhooks",
     "teacherPolicies", "teacherRecovery", "teachers", "teacherSetups",
     "teacherVoiceFeedbacks", "uidMappings", "inquiryActivities", "inquiryExitTickets",
     "inquiryFiles", "inquiryGroupHistory", "inquiryGroupMembers", "inquiryGroupReflections",
@@ -299,6 +511,21 @@ KNOWN_COLLECTIONS = (
     "classTimers", "focusGuides", "classBoards", "classPickers",
     "aiAuthoringJobs", "aiAuthoringDailyUsage", "aiProviderUsageDaily",
     "gameContentSets", "gameContentSessions", "gameContentAttempts", "gameContentProgress",
+    "guardianInvites", "guardianLinks", "guardianReports",
+    "guardianMessages", "guardianTranslationDrafts", "guardianNotices",
+    "guardianNoticeVersions", "guardianNoticeReads", "guardianNoticeReplies",
+    "attendanceRecords", "attendanceChanges",
+    "wellbeingCheckins", "wellbeingCases", "classWellbeingGrants",
+    "wellbeingSettings", "guardianWellbeingSummaries",
+    "schoolExternalHosts", "classExternalLinks", "classExternalLinkTombstones",
+    "classPointSettings", "classPointBehaviors", "classPointRewards",
+    "classPointAccounts", "classPointEntries", "classPointRequests",
+    "seatingPlans",
+    "courseOfferings",
+    "adaptiveDiagnosticPaths", "adaptivePathRuns", "adaptiveStudentProgress",
+    "aiTutoringActivities", "aiTutoringSessions",
+    "interactiveMaterials", "interactiveMaterialRuns", "interactiveStudentProgress",
+    "classShowcaseItems", "classShowcaseComments", "classFocusSessions",
 )
 
 # Storage object families. Keys are collection rules whose documents point at an

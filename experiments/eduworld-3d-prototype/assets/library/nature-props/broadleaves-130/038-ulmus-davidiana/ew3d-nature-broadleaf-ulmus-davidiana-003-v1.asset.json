@@ -1,0 +1,80 @@
+{
+  "number": 38,
+  "koreanName": "당느릅나무",
+  "scientificName": "Ulmus davidiana",
+  "slug": "ulmus-davidiana",
+  "groupNumber": 8,
+  "group": "느릅나무",
+  "architecture": "vase",
+  "leafType": "toothed",
+  "signature": "넓은 타원형 잎·잔가지가 많은 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-ulmus-davidiana-003-v1",
+  "glb": "038-ulmus-davidiana/ew3d-nature-broadleaf-ulmus-davidiana-003-v1.glb",
+  "preview": "038-ulmus-davidiana/ew3d-nature-broadleaf-ulmus-davidiana-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.0204,
+    "depth": 5.7037,
+    "height": 5.5308
+  },
+  "triangles": 3096,
+  "bytes": 397320,
+  "geometrySHA256": "ea0d63bebd0e2a606d346bd914e841db0a444e3f5dbc75b9385ac691a678e4d1",
+  "fileSHA256": "5e4a302a9a57a7a732fce3bbcc5702f373860bc16090916f6083c8595dac0484",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.12629897245907507,
+        0.017314360357912333,
+        -0.010585440012396141
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.009895800157872059,
+        1.4383143603579123,
+        0.029777340661592454
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.3101979483888914,
+        4.450834360357913,
+        -0.35155012335442515
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.2864736,
+      "height": 1.421,
+      "center": [
+        0.12629897245907507,
+        0.7278143603579124,
+        -0.010585440012396141
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

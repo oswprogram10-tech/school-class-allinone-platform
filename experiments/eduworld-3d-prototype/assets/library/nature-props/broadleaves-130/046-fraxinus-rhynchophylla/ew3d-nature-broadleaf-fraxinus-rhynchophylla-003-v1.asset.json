@@ -1,0 +1,80 @@
+{
+  "number": 46,
+  "koreanName": "물푸레나무",
+  "scientificName": "Fraxinus rhynchophylla",
+  "slug": "fraxinus-rhynchophylla",
+  "groupNumber": 10,
+  "group": "물푸레나무",
+  "architecture": "ash",
+  "leafType": "compound",
+  "signature": "깃꼴겹잎·밝은 줄기 무늬",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-fraxinus-rhynchophylla-003-v1",
+  "glb": "046-fraxinus-rhynchophylla/ew3d-nature-broadleaf-fraxinus-rhynchophylla-003-v1.glb",
+  "preview": "046-fraxinus-rhynchophylla/ew3d-nature-broadleaf-fraxinus-rhynchophylla-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.2196,
+    "depth": 5.7928,
+    "height": 5.8141
+  },
+  "triangles": 3248,
+  "bytes": 416504,
+  "geometrySHA256": "c6b5ff76fbf9a08645debdff5f60e112e1ae312a7246b7b98662333e7424dcad",
+  "fileSHA256": "dbf08989ed219b2748a8903bac7294d06fc9fbda6d4dd6e33cf629be42c6dd67",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.23894007606293566,
+        0.015472292703193374,
+        -0.1833519718779293
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.026338842270869273,
+        1.9284322927031934,
+        -0.11756973399641739
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.5084285051972659,
+        4.678312292703193,
+        -0.2558296355244515
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3012912,
+      "height": 1.91296,
+      "center": [
+        0.23894007606293566,
+        0.9719522927031934,
+        -0.1833519718779293
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

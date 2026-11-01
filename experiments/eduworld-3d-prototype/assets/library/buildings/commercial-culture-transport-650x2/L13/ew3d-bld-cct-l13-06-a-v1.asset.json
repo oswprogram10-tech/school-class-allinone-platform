@@ -1,0 +1,52 @@
+{
+  "number": 807,
+  "assetId": "ew3d-bld-cct-l13-06-a-v1",
+  "candidateId": "L13-06",
+  "groupId": "L13",
+  "domain": "문화·여가",
+  "family": "빙상·설상·등반",
+  "name": "실내암벽등반장",
+  "koreanName": "실내암벽등반장",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "sports",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물",
+  "visualFocus": "단열 외피·특수층고·설비실",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L13/ew3d-bld-cct-l13-06-a-v1.glb",
+  "preview": "L13/ew3d-bld-cct-l13-06-a-v1-preview.png",
+  "rearPreview": "L13/ew3d-bld-cct-l13-06-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 10.625,
+    "depth": 9.915,
+    "height": 5.8
+  },
+  "dimensions": {
+    "width": 10.625,
+    "depth": 9.915,
+    "height": 5.8
+  },
+  "entrance": {
+    "x": -0.0225,
+    "y": 0.18,
+    "z": 4.5075,
+    "side": "+Z"
+  },
+  "triangles": 888,
+  "bytes": 118172,
+  "geometrySHA256": "e00eb786ad4748b2c0c5d597f33293b218a25d5ccfa1439f6e85e0dde5390632",
+  "fileSHA256": "92466954af2f11b098d9bb87873ca285438505f8cd23d273cc55c15b6fa82e2b",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

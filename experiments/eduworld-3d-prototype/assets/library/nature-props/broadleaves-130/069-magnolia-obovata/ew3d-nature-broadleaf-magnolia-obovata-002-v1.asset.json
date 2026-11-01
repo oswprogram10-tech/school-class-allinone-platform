@@ -1,0 +1,79 @@
+{
+  "number": 69,
+  "koreanName": "일본목련",
+  "scientificName": "Magnolia obovata",
+  "slug": "magnolia-obovata",
+  "groupNumber": 14,
+  "group": "목련",
+  "architecture": "magnolia",
+  "leafType": "large-oval",
+  "signature": "매우 큰 잎·크림색 꽃",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-magnolia-obovata-002-v1",
+  "glb": "069-magnolia-obovata/ew3d-nature-broadleaf-magnolia-obovata-002-v1.glb",
+  "preview": "069-magnolia-obovata/ew3d-nature-broadleaf-magnolia-obovata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.4425,
+    "depth": 6.7294,
+    "height": 6.0922
+  },
+  "triangles": 6020,
+  "bytes": 766224,
+  "geometrySHA256": "8440bdcdaea2722065ba8ce5f51f7de755ff0db0586b5a9c725a410f12958905",
+  "fileSHA256": "6a8ad5f6f9db61076cd3a843f11bb942ca10a5785644502a52a20bbf5ec623f7",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        0.08986653209002071,
+        0.008363665130732006,
+        -0.034594377308803326
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.1799968934559306,
+        2.015403665130732,
+        0.02045517738679324
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.1276606990622409,
+        4.9005236651307325,
+        -0.009315007997961255
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.31610879999999997,
+      "height": 2.00704,
+      "center": [
+        0.08986653209002071,
+        1.011883665130732,
+        -0.034594377308803326
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

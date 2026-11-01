@@ -1,0 +1,62 @@
+{
+  "number": 75,
+  "koreanName": "가을세이지",
+  "scientificName": "Salvia greggii",
+  "modeledTaxon": "Salvia greggii",
+  "slug": "salvia-greggii",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "가을세이지"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-salvia-greggii-002-v1",
+  "glb": "075-salvia-greggii/ew3d-nature-flower-groundcover-salvia-greggii-002-v1.glb",
+  "preview": "075-salvia-greggii/ew3d-nature-flower-groundcover-salvia-greggii-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3332,
+    "depth": 0.3607,
+    "height": 0.4789
+  },
+  "triangles": 1390,
+  "bytes": 181904,
+  "habit": "clump",
+  "floralArchitecture": "snap",
+  "leafType": "oval",
+  "signature": "clump / snap / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "D8ADB8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.007284356614374224,
+        0.0016745294029378468,
+        -0.012645745280612991
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.007284356614374224,
+        0.0016745294029378468,
+        -0.012645745280612991
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "b464aac2ea29cae85cdbf967691d8b4354d7493693316881d4ff53089cbe6270",
+  "fileSHA256": "ec3eb8d62fd52907d2c848ac3b05656883581e80c5beeeaac9917cc4e9e80e69",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

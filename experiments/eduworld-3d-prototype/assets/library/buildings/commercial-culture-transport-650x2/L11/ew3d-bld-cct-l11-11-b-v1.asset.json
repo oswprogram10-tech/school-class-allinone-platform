@@ -1,0 +1,52 @@
+{
+  "number": 774,
+  "assetId": "ew3d-bld-cct-l11-11-b-v1",
+  "candidateId": "L11-11",
+  "groupId": "L11",
+  "domain": "문화·여가",
+  "family": "운동·개인 훈련",
+  "name": "댄스스튜디오",
+  "koreanName": "댄스스튜디오",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "fitness",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물/점포 유형",
+  "visualFocus": "층고·기구실·보호 바닥·환기",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L11/ew3d-bld-cct-l11-11-b-v1.glb",
+  "preview": "L11/ew3d-bld-cct-l11-11-b-v1-preview.png",
+  "rearPreview": "L11/ew3d-bld-cct-l11-11-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.8716,
+    "depth": 6.3314,
+    "height": 4.8983
+  },
+  "dimensions": {
+    "width": 7.8716,
+    "depth": 6.3314,
+    "height": 4.8983
+  },
+  "entrance": {
+    "x": -1.27626,
+    "y": 0.18,
+    "z": 2.7157,
+    "side": "+Z"
+  },
+  "triangles": 1088,
+  "bytes": 143420,
+  "geometrySHA256": "e1ef8ee9aa8ee1bbaa8287ca7e1f2e716bdf1a34cf31f1c92001af4e054148c8",
+  "fileSHA256": "df22b6e7d0a19dcfd7cf4d3e1d53935fe0306353c35b12016f0a63915aa720f3",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

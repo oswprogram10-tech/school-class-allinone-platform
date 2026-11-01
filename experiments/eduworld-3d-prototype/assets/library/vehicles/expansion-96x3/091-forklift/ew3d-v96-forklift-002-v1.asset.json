@@ -1,0 +1,120 @@
+{
+  "number": 91,
+  "groupNumber": 16,
+  "group": "산업·시설 내 운반 수단",
+  "name": "지게차",
+  "slug": "forklift",
+  "identifyingStructure": "앞 포크·수직 마스트·운전석",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "지게차",
+  "scientificName": "forklift",
+  "form": "forklift",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "2축 바퀴 · 높은 마스트·평행 포크 · 운반·지지 구조 2",
+  "designFeatures": [
+    "2축 바퀴",
+    "높은 마스트·평행 포크",
+    "운반·지지 구조 2"
+  ],
+  "assetId": "ew3d-v96-forklift-002-v1",
+  "glb": "091-forklift/ew3d-v96-forklift-002-v1.glb",
+  "preview": "091-forklift/ew3d-v96-forklift-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 2.22,
+    "height": 1.8595
+  },
+  "triangles": 1440,
+  "bytes": 189896,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.45,
+        0.21448414068000118,
+        0.89
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.45,
+        0.21448414068000118,
+        0.89
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.45,
+        0.21448414068000118,
+        -0.03999999999999998
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.45,
+        0.21448414068000118,
+        -0.03999999999999998
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.1099999999999999
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "f1609023561d526fe8269a8107a19fa62735307ad73be00063a638baf2492ee1",
+  "fileSHA256": "3e5f3d8caa34242cc79489c01e86b5d13012aca7c1d6a7aac937eb840b3fd069",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "number": 340,
+  "koreanName": "크립토코리네 웬드티",
+  "scientificName": "Cryptocoryne wendtii",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "crinkled-rosette",
+  "height": 0.22,
+  "seed": 2816117304,
+  "variantCount": 2,
+  "slug": "cryptocoryne-wendtii",
+  "source": {
+    "title": "Tropica aquatic plant profiles",
+    "url": "https://tropica.com/en/plants/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "주름진 수중 로제트 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-cryptocoryne-wendtii-001-v1",
+  "glb": "340-cryptocoryne-wendtii/ew3d-nature-landscape-plus-cryptocoryne-wendtii-001-v1.glb",
+  "preview": "340-cryptocoryne-wendtii/ew3d-nature-landscape-plus-cryptocoryne-wendtii-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2229,
+    "depth": 0.1757,
+    "height": 0.1906
+  },
+  "triangles": 888,
+  "bytes": 118008,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.02035215837404407,
+        0.004562260424776982,
+        0.004411175270007901
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.02035215837404407,
+        0.279562260424777,
+        0.004411175270007901
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "508a51944598fb4da2d60a8ce36032ccb65b283b6c2e1e42248f54a9812295bf",
+  "fileSHA256": "937e562b390130f62c8069afb1df7bcebf9bc8ee61807157b6d33a7aa34a90e2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

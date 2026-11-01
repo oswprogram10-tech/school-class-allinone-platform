@@ -1,0 +1,68 @@
+{
+  "number": 179,
+  "localIndex": 8,
+  "groupNumber": 18,
+  "group": "유아·놀이 가구",
+  "koreanName": "역할놀이 주방",
+  "scientificName": "play kitchen",
+  "slug": "play-kitchen",
+  "form": "play-kitchen",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "뚫린 싱크 개구부 · 기본 균형형",
+  "designFeatures": [
+    "뚫린 싱크 개구부",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-play-kitchen-001-v1",
+  "glb": "179-play-kitchen/ew3d-interior-200-play-kitchen-001-v1.glb",
+  "preview": "179-play-kitchen/ew3d-interior-200-play-kitchen-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.95,
+    "depth": 0.572,
+    "height": 1.015
+  },
+  "triangles": 568,
+  "bytes": 77964,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        -0.3135,
+        0.554,
+        -0.036000000000000004
+      ],
+      "kind": "work-surface"
+    },
+    "blank-display-01": {
+      "position": [
+        0.0,
+        0.8,
+        -0.213
+      ],
+      "kind": "blank-display",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "02aece525255368b8b4430b44d35f2dc489373c7e52a9c74a5193c8b033e6f2d",
+  "fileSHA256": "ad7cce958d820c13d3e36a70ba430bb7160e61480e4ebe6772f61e370810a79a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

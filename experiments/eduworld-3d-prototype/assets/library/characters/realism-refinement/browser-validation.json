@@ -1,0 +1,299 @@
+{
+  "allPassed": true,
+  "galleryCounts": [
+    448,
+    276,
+    172
+  ],
+  "stanceGalleryCount": 57,
+  "faceGalleryCount": 172,
+  "faceViews": [
+    "side",
+    "face"
+  ],
+  "searchAndPagination": true,
+  "loadedBeforeAfterAndSide": true,
+  "renders": [
+    {
+      "assetId": "ew3d-characters-student-001",
+      "koreanName": "학생 캐릭터",
+      "path": "game-renders/ew3d-characters-student-001.png",
+      "triangles": 2996,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-c132-preschool-learner-001-v1",
+      "koreanName": "유아 학습자",
+      "path": "game-renders/ew3d-c132-preschool-learner-001-v1.png",
+      "triangles": 3040,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-c132-homeroom-teacher-001-v1",
+      "koreanName": "담임교사",
+      "path": "game-renders/ew3d-c132-homeroom-teacher-001-v1.png",
+      "triangles": 2932,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-c132-small-guide-robot-001-v1",
+      "koreanName": "작은 안내 로봇",
+      "path": "game-renders/ew3d-c132-small-guide-robot-001-v1.png",
+      "triangles": 1334,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-cattle-001-v1",
+      "koreanName": "소",
+      "path": "game-renders/ew3d-a160-cattle-001-v1.png",
+      "triangles": 4502,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-horse-001-v1",
+      "koreanName": "말",
+      "path": "game-renders/ew3d-a160-horse-001-v1.png",
+      "triangles": 3532,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-dog-001-v1",
+      "koreanName": "개",
+      "path": "game-renders/ew3d-a160-dog-001-v1.png",
+      "triangles": 3824,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-cat-001-v1",
+      "koreanName": "고양이",
+      "path": "game-renders/ew3d-a160-cat-001-v1.png",
+      "triangles": 3940,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-rabbit-001-v1",
+      "koreanName": "토끼",
+      "path": "game-renders/ew3d-a160-rabbit-001-v1.png",
+      "triangles": 3392,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-hamster-001-v1",
+      "koreanName": "햄스터",
+      "path": "game-renders/ew3d-a160-hamster-001-v1.png",
+      "triangles": 3316,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-badger-001-v1",
+      "koreanName": "오소리",
+      "path": "game-renders/ew3d-a160-badger-001-v1.png",
+      "triangles": 4244,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-deer-001-v1",
+      "koreanName": "사슴",
+      "path": "game-renders/ew3d-a160-deer-001-v1.png",
+      "triangles": 4032,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-tiger-001-v1",
+      "koreanName": "호랑이",
+      "path": "game-renders/ew3d-a160-tiger-001-v1.png",
+      "triangles": 5534,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-leopard-001-v1",
+      "koreanName": "표범",
+      "path": "game-renders/ew3d-a160-leopard-001-v1.png",
+      "triangles": 8458,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-cheetah-001-v1",
+      "koreanName": "치타",
+      "path": "game-renders/ew3d-a160-cheetah-001-v1.png",
+      "triangles": 5290,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-elephant-001-v1",
+      "koreanName": "코끼리",
+      "path": "game-renders/ew3d-a160-elephant-001-v1.png",
+      "triangles": 3960,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-giraffe-001-v1",
+      "koreanName": "기린",
+      "path": "game-renders/ew3d-a160-giraffe-001-v1.png",
+      "triangles": 4482,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-yak-001-v1",
+      "koreanName": "야크",
+      "path": "game-renders/ew3d-a160-yak-001-v1.png",
+      "triangles": 4440,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-bottlenose-dolphin-001-v1",
+      "koreanName": "큰돌고래",
+      "path": "game-renders/ew3d-a160-bottlenose-dolphin-001-v1.png",
+      "triangles": 1184,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-orca-001-v1",
+      "koreanName": "범고래",
+      "path": "game-renders/ew3d-a160-orca-001-v1.png",
+      "triangles": 1736,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-blue-whale-001-v1",
+      "koreanName": "대왕고래",
+      "path": "game-renders/ew3d-a160-blue-whale-001-v1.png",
+      "triangles": 1404,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-white-eye-001-v1",
+      "koreanName": "동박새",
+      "path": "game-renders/ew3d-a160-white-eye-001-v1.png",
+      "triangles": 2344,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-penguin-001-v1",
+      "koreanName": "펭귄",
+      "path": "game-renders/ew3d-a160-penguin-001-v1.png",
+      "triangles": 2192,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-owl-001-v1",
+      "koreanName": "올빼미",
+      "path": "game-renders/ew3d-a160-owl-001-v1.png",
+      "triangles": 2272,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-sea-turtle-001-v1",
+      "koreanName": "바다거북",
+      "path": "game-renders/ew3d-a160-sea-turtle-001-v1.png",
+      "triangles": 1376,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-chameleon-001-v1",
+      "koreanName": "카멜레온",
+      "path": "game-renders/ew3d-a160-chameleon-001-v1.png",
+      "triangles": 3812,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-tree-frog-001-v1",
+      "koreanName": "청개구리",
+      "path": "game-renders/ew3d-a160-tree-frog-001-v1.png",
+      "triangles": 3360,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-manta-ray-001-v1",
+      "koreanName": "만타가오리",
+      "path": "game-renders/ew3d-a160-manta-ray-001-v1.png",
+      "triangles": 948,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-great-white-shark-001-v1",
+      "koreanName": "백상아리",
+      "path": "game-renders/ew3d-a160-great-white-shark-001-v1.png",
+      "triangles": 1352,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-octopus-001-v1",
+      "koreanName": "문어",
+      "path": "game-renders/ew3d-a160-octopus-001-v1.png",
+      "triangles": 3288,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-bivalve-001-v1",
+      "koreanName": "조개",
+      "path": "game-renders/ew3d-a160-bivalve-001-v1.png",
+      "triangles": 8080,
+      "drawCalls": 1,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-jellyfish-001-v1",
+      "koreanName": "해파리",
+      "path": "game-renders/ew3d-a160-jellyfish-001-v1.png",
+      "triangles": 2880,
+      "drawCalls": 1,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-sponge-001-v1",
+      "koreanName": "해면동물",
+      "path": "game-renders/ew3d-a160-sponge-001-v1.png",
+      "triangles": 840,
+      "drawCalls": 1,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-butterfly-001-v1",
+      "koreanName": "나비",
+      "path": "game-renders/ew3d-a160-butterfly-001-v1.png",
+      "triangles": 2624,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "assetId": "ew3d-a160-spider-001-v1",
+      "koreanName": "거미",
+      "path": "game-renders/ew3d-a160-spider-001-v1.png",
+      "triangles": 3008,
+      "drawCalls": 2,
+      "opaque": true
+    }
+  ],
+  "limitations": "Synthetic headless Chrome and game THREE/GLB parser; not a full classroom gameplay or device performance test."
+}

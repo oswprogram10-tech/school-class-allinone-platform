@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 44,
+  "slug": "greenhouse",
+  "variant": 2,
+  "koreanName": "온실 효과 비교 모형",
+  "variationName": "두 온도 비교 챔버",
+  "assetId": "ew3d-prop-edu-greenhouse-002",
+  "glb": "ew3d-prop-edu-greenhouse-002-v1.glb",
+  "preview": "ew3d-prop-edu-greenhouse-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.7,
+    "height": 0.93
+  },
+  "triangles": 1136,
+  "bytes": 150164,
+  "meshSHA256": "dd2f3ee6b838371dbb3d6af7625aefc07e7faf5c009d177f212e127c9924d87c",
+  "features": [
+    "two clear temperature comparison chambers"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

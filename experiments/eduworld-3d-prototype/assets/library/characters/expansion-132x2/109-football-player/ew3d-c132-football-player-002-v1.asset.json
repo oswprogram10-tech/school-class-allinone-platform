@@ -1,0 +1,168 @@
+{
+  "number": 109,
+  "groupNumber": 19,
+  "group": "체육·스포츠",
+  "name": "축구 선수",
+  "slug": "football-player",
+  "kind": "character",
+  "identifyingFeatures": "축구 유니폼·축구공·운동화",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "축구 선수",
+  "scientificName": "football player",
+  "form": "football-player",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-football-player-002-v1",
+  "glb": "109-football-player/ew3d-c132-football-player-002-v1.glb",
+  "preview": "109-football-player/ew3d-c132-football-player-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9771,
+    "depth": 0.4373,
+    "height": 1.784
+  },
+  "nominalBodyHeightGameUnits": 1.784,
+  "triangles": 3924,
+  "bytes": 505544,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.43375616229113434,
+        1.3039841830926848,
+        0.05513914510316814
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.34649666857579997,
+        0.9940207297345877,
+        0.05513914510316814
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.016866005919437037,
+        1.640347971960937,
+        0.06371123784776106
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.06855564646807721,
+        1.640347971960937,
+        0.06371123784776106
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.025844820274320085,
+        1.6246360313941646,
+        -0.07312159421742379
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.025844820274320085,
+        0.0,
+        -0.03571221191558446
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11631083247266932,
+        0.0,
+        -0.0944983841041891
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.1680004730213095,
+        0.0,
+        0.023073960273020167
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.025844820274320085,
+        1.0902162842250316,
+        0.5468053124987705
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.025844820274320085,
+        0.05,
+        0.21867158773692288
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "sport 역할 의상",
+    "single 정적 자세",
+    "football 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "sport",
+    "headgear": "none",
+    "primary": "football",
+    "secondary": "none",
+    "pose": "single"
+  },
+  "visualSignature": "둥근 곱슬 머리 · sport 역할 의상 · single 정적 자세 · football 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "df364a3dc6841bfe9c6147f6280be4be118b9b5e48f1e6236bb94e591d5b33dd",
+  "fileSHA256": "3f4bee5707bdfb9d1aab604108f008a80d9b9bbd6dde484607c026c628dec306",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "109-football-player/ew3d-c132-football-player-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

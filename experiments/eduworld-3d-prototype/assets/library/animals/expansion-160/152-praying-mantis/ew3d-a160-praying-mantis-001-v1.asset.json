@@ -1,0 +1,187 @@
+{
+  "number": 152,
+  "groupNumber": 19,
+  "group": "날개·꽃 주변 관찰 곤충",
+  "koreanName": "사마귀",
+  "slug": "praying-mantis",
+  "silhouetteCue": "접힌 앞다리·긴 앞가슴·삼각 머리",
+  "habitat": "풀밭·정원·숲",
+  "placement": "ground",
+  "scaleClass": "미소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/152-praying-mantis/ew3d-a160-praying-mantis-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "praying mantis",
+  "form": "praying-mantis",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-praying-mantis-001-v1",
+  "glb": "152-praying-mantis/ew3d-a160-praying-mantis-001-v1.glb",
+  "preview": "152-praying-mantis/ew3d-a160-praying-mantis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0543,
+    "depth": 0.0961,
+    "height": 0.0342
+  },
+  "triangles": 2648,
+  "bytes": 345920,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.012314458027292852,
+        0.021643263965804425,
+        0.034170139118499046
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.8575365629190411,
+        0.10088665446106367,
+        0.5044332723053183
+      ]
+    },
+    "leg.-1.0": {
+      "position": [
+        -0.010833333333333334,
+        0.026003858743159233,
+        0.03707001785307675
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.1": {
+      "position": [
+        -0.026666666666666665,
+        0.00017052540982589624,
+        0.012070017853076754
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.2": {
+      "position": [
+        -0.026666666666666665,
+        0.00017052540982589624,
+        -0.0054299821469232425
+      ],
+      "kind": "limb-tip"
+    },
+    "eye.right": {
+      "position": [
+        0.011310558176697336,
+        0.021643263965804425,
+        0.03587676886451144
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.8575365629190411,
+        0.10088665446106367,
+        0.5044332723053183
+      ]
+    },
+    "leg.1.0": {
+      "position": [
+        0.010833333333333334,
+        0.026003858743159233,
+        0.03707001785307675
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.1": {
+      "position": [
+        0.026666666666666665,
+        0.00017052540982589624,
+        0.012070017853076754
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.2": {
+      "position": [
+        0.026666666666666665,
+        0.00017052540982589624,
+        -0.0054299821469232425
+      ],
+      "kind": "limb-tip"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "ground-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "ground-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.01708896746313804,
+        0.04802865588871155
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "길게 선 앞가슴·접힌 낫 앞다리·네 보행 다리·긴 배",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 152,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.1,
+    "eyeStyle": "faceted compound eye with small reflection",
+    "bodyPlan": "adult-insect",
+    "legCount": 6,
+    "antennaCount": 2,
+    "visibleBodyRegions": 3,
+    "wingCountRepresented": 0
+  },
+  "recommendedDisplayScale": 3.1231354953502946,
+  "appliedScale": 1.0,
+  "geometrySHA256": "368b8dd604709516b06c7012c5878001b7ae00795c74c1fc678bc32f678d1d20",
+  "fileSHA256": "9f4b9406396dd676c5d9102b4f8a22eee3fe24ee5cc0ec31040c175a7b0570ce",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "152-praying-mantis/ew3d-a160-praying-mantis-001-v1-side.png",
+  "visualSignature": "길게 선 앞가슴·접힌 낫 앞다리·네 보행 다리·긴 배 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 152,
+    "face": "머리 양옆의 겹눈을 부드럽게 키움",
+    "identity": "삼각형 머리와 낫 모양 앞다리 유지",
+    "caution": "앞다리를 더듬이나 귀로 표현하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

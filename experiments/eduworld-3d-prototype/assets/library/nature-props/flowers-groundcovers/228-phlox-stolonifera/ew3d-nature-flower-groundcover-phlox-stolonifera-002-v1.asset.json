@@ -1,0 +1,86 @@
+{
+  "number": 228,
+  "koreanName": "지면플록스",
+  "scientificName": "Phlox stolonifera",
+  "modeledTaxon": "Phlox stolonifera",
+  "slug": "phlox-stolonifera",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "지면플록스"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-phlox-stolonifera-002-v1",
+  "glb": "228-phlox-stolonifera/ew3d-nature-flower-groundcover-phlox-stolonifera-002-v1.glb",
+  "preview": "228-phlox-stolonifera/ew3d-nature-flower-groundcover-phlox-stolonifera-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3792,
+    "depth": 0.511,
+    "height": 0.1517
+  },
+  "triangles": 6672,
+  "bytes": 848480,
+  "habit": "mat",
+  "floralArchitecture": "star",
+  "leafType": "lance",
+  "signature": "mat / star / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "DAB5D8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0016953738674665986,
+        0.003619164121376686,
+        0.0035575076124258753
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.033503595658275695,
+        0.003619164121376686,
+        0.014445824835642414
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.0832867171515013,
+        0.003619164121376686,
+        0.04213198294096377
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.044484319284776114,
+        0.003619164121376686,
+        -0.1095804078901479
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.049407742305749625,
+        0.003619164121376686,
+        0.14179222842969097
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "578bad3d4836e823edd426b385ed18a7e29df6a3a2b70bca1c980eb24c307390",
+  "fileSHA256": "481c14ca1b05ef21eec32a39a74f66b72c045f89cd83d90d0e40b1a3d2230ff3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "number": 99,
+  "groupNumber": 13,
+  "group": "파충류",
+  "koreanName": "육지거북",
+  "slug": "tortoise",
+  "silhouetteCue": "높은 등딱지·기둥 같은 다리",
+  "habitat": "육지·하천·바다·전시 구역",
+  "placement": "ground",
+  "scaleClass": "소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/099-tortoise/ew3d-a160-tortoise-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "tortoise",
+  "form": "tortoise",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-tortoise-001-v1",
+  "glb": "099-tortoise/ew3d-a160-tortoise-001-v1.glb",
+  "preview": "099-tortoise/ew3d-a160-tortoise-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4079,
+    "depth": 0.6002,
+    "height": 0.2897
+  },
+  "triangles": 2544,
+  "bytes": 335136,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.051554573395293284,
+        0.15473336671987714,
+        0.27100802012419833
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04948031857424066,
+        0.15473336671987714,
+        0.27377369321893513
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "leg.-1.-1.root": {
+      "position": [
+        -0.11315789473684211,
+        0.11315789473684212,
+        -0.11658195438387024
+      ],
+      "kind": "limb-root"
+    },
+    "leg.-1.-1.tip": {
+      "position": [
+        -0.1765263157894737,
+        0.028176315789473695,
+        -0.1573187964891334
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.-1.contact": {
+      "position": [
+        -0.1765263157894737,
+        0.0,
+        -0.1573187964891334
+      ],
+      "kind": "ground-contact"
+    },
+    "leg.-1.1.root": {
+      "position": [
+        -0.11315789473684211,
+        0.11315789473684212,
+        0.09162857193191924
+      ],
+      "kind": "limb-root"
+    },
+    "leg.-1.1.tip": {
+      "position": [
+        -0.1765263157894737,
+        0.028176315789473695,
+        0.1323654140371824
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.1.contact": {
+      "position": [
+        -0.1765263157894737,
+        0.0,
+        0.1323654140371824
+      ],
+      "kind": "ground-contact"
+    },
+    "leg.1.-1.root": {
+      "position": [
+        0.11315789473684211,
+        0.11315789473684212,
+        -0.11658195438387024
+      ],
+      "kind": "limb-root"
+    },
+    "leg.1.-1.tip": {
+      "position": [
+        0.1765263157894737,
+        0.028176315789473695,
+        -0.1573187964891334
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.-1.contact": {
+      "position": [
+        0.1765263157894737,
+        0.0,
+        -0.1573187964891334
+      ],
+      "kind": "ground-contact"
+    },
+    "leg.1.1.root": {
+      "position": [
+        0.11315789473684211,
+        0.11315789473684212,
+        0.09162857193191924
+      ],
+      "kind": "limb-root"
+    },
+    "leg.1.1.tip": {
+      "position": [
+        0.1765263157894737,
+        0.028176315789473695,
+        0.1323654140371824
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.1.contact": {
+      "position": [
+        0.1765263157894737,
+        0.0,
+        0.1323654140371824
+      ],
+      "kind": "ground-contact"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.1448421052631579,
+        0.30010707535698644
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "높게 솟은 등갑·두꺼운 육상 다리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 99,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "limbCount": 4,
+    "shellCount": 1,
+    "bodyPlan": "turtle-legs"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "121f966952a99c6bfd1b7384828d69a0cab45aee1b5199f17a15efcfae8542e9",
+  "fileSHA256": "861e1e182c730a40cdf4f79af61cc9eb6f94bcb7707c58a4a0959034c3df9f2a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "099-tortoise/ew3d-a160-tortoise-001-v1-side.png",
+  "visualSignature": "높게 솟은 등갑·두꺼운 육상 다리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 99,
+    "face": "작은 옆눈을 둥글게 하되 머리 옆 위치 유지",
+    "identity": "짧은 부리형 입과 높은 등갑을 살림",
+    "caution": "머리를 과도하게 키워 등갑과 분리하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

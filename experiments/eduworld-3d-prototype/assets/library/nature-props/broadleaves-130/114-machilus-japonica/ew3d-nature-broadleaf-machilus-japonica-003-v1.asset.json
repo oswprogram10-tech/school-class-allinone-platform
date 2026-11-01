@@ -1,0 +1,80 @@
+{
+  "number": 114,
+  "koreanName": "센달나무",
+  "scientificName": "Machilus japonica",
+  "slug": "machilus-japonica",
+  "groupNumber": 23,
+  "group": "녹나무 계열",
+  "architecture": "laurel",
+  "leafType": "oval",
+  "signature": "길쭉한 잎·곧은 상록 수형",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-machilus-japonica-003-v1",
+  "glb": "114-machilus-japonica/ew3d-nature-broadleaf-machilus-japonica-003-v1.glb",
+  "preview": "114-machilus-japonica/ew3d-nature-broadleaf-machilus-japonica-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.1352,
+    "depth": 5.3544,
+    "height": 5.3396
+  },
+  "triangles": 2488,
+  "bytes": 320768,
+  "geometrySHA256": "04a6afe976a03d14a5d16babaa747aee3197afa728fc46a82c84499dbf3e3185",
+  "fileSHA256": "528950a184a2549f26d1249a966fcb5b5ae7e9d8e9baaeb69cef08335668f825",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.2283080821869934,
+        0.016213627641409954,
+        -0.10536545946746423
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.029715318259181334,
+        1.77237362764141,
+        0.018057592274209278
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.3089387099161709,
+        4.2968536276414095,
+        0.21329811692672668
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.27659519999999993,
+      "height": 1.75616,
+      "center": [
+        -0.2283080821869934,
+        0.89429362764141,
+        -0.10536545946746423
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

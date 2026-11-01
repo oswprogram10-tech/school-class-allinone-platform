@@ -1,0 +1,171 @@
+{
+  "number": 77,
+  "groupNumber": 13,
+  "group": "건설·설비",
+  "name": "도장 작업자",
+  "slug": "painting-worker",
+  "kind": "character",
+  "identifyingFeatures": "작업용 덧옷·롤러·작은 도료 통",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "도장 작업자",
+  "scientificName": "painting worker",
+  "form": "painting-worker",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-painting-worker-002-v1",
+  "glb": "077-painting-worker/ew3d-c132-painting-worker-002-v1.glb",
+  "preview": "077-painting-worker/ew3d-c132-painting-worker-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0486,
+    "depth": 0.3646,
+    "height": 1.7861
+  },
+  "nominalBodyHeightGameUnits": 1.748,
+  "triangles": 3112,
+  "bytes": 403372,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.47060983061493405,
+        1.2776706009226528,
+        0.09835145645330194
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.29389798796993205,
+        0.9739620154574322,
+        0.09835145645330194
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.062132255874055735,
+        1.6072467797016357,
+        0.10675056974789184
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.021565641196221667,
+        1.6072467797016357,
+        0.10675056974789184
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.020283307338917034,
+        1.591851896231502,
+        -0.027321061670237692
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.020283307338917034,
+        0.0,
+        0.009333422782461374
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.15957034825917346,
+        0.0,
+        -0.0482664813574943
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.1190037335813394,
+        0.0,
+        0.06693332692241703
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.020283307338917034,
+        1.068216404050087,
+        0.5800961092602038
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.020283307338917034,
+        0.05,
+        0.18231716735593656
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "coverall 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "pouch 착용 소품",
+    "roller 손 도구",
+    "roller 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "coverall",
+    "headgear": "cap",
+    "primary": "roller",
+    "secondary": "pouch",
+    "pose": "single"
+  },
+  "visualSignature": "둥근 곱슬 머리 · coverall 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · roller 손 도구 · roller 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "c8aedb4b8deed43d5cc0852c8445cac63ed61fa8ccbf59567ea072488ba65424",
+  "fileSHA256": "b13f2b6a504c2074d3e6c41b8ad38a515444d8a3512d61e3ae3ad21f9e1d493d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "077-painting-worker/ew3d-c132-painting-worker-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

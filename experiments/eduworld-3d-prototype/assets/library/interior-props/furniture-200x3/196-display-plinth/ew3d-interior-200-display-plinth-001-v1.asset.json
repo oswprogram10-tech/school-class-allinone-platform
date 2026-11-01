@@ -1,0 +1,55 @@
+{
+  "number": 196,
+  "localIndex": 5,
+  "groupNumber": 20,
+  "group": "공간 구획·다목적 가구",
+  "koreanName": "전시 받침대",
+  "scientificName": "display plinth",
+  "slug": "display-plinth",
+  "form": "display-plinth",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "1열·1단 수납 · 기본 균형형",
+  "designFeatures": [
+    "1열·1단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-display-plinth-001-v1",
+  "glb": "196-display-plinth/ew3d-interior-200-display-plinth-001-v1.glb",
+  "preview": "196-display-plinth/ew3d-interior-200-display-plinth-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.75,
+    "depth": 0.75,
+    "height": 0.88
+  },
+  "triangles": 120,
+  "bytes": 20488,
+  "anchors": {
+    "display-surface-00": {
+      "position": [
+        0.0,
+        0.884,
+        0.0
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "2363e3860beef84aa6e181811758583de05e5abe6036666071ced952ef6caa7f",
+  "fileSHA256": "7f5a29014fc15e8ebc726b2db949439bf623e0697170e12235a3ca1f7c0bfd25",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

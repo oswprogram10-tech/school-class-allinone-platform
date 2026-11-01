@@ -1,0 +1,68 @@
+{
+  "number": 46,
+  "family": "water",
+  "group": "수변·홍수",
+  "name": "정박형 주거선",
+  "slug": "houseboat",
+  "features": "평저 선체·선수 데크·좁고 긴 거주실",
+  "assetId": "ew3d-bld-res-rural-water-006-v1",
+  "glb": "05-water/ew3d-bld-res-rural-water-006-v1.glb",
+  "dimensions": {
+    "width": 3.1,
+    "depth": 5.0,
+    "height": 2.85
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": -0.05,
+    "z": 2.62,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "water",
+    "runtime": "land-display-only",
+    "needs": [
+      "water-level anchoring",
+      "shore connection",
+      "walkable deck"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 766,
+  "bytes": 102688,
+  "geometrySHA256": "41fbfdd5926b4de66047fb6e3d76bb463eead9d636303bba77506ef945a5ac7f",
+  "fileSHA256": "71e07203ddd8c6a83014070ba3ca844a51f615640e70f3e1a2a552c5fb03dff2",
+  "preview": "05-water/ew3d-bld-res-rural-water-006-v1-preview.png",
+  "rearPreview": "05-water/ew3d-bld-res-rural-water-006-v1-rear.png",
+  "koreanName": "정박형 주거선",
+  "englishName": "rural water houseboat",
+  "dimensionsGameUnits": {
+    "width": 3.1,
+    "depth": 5.0,
+    "height": 2.85
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.375,
+        -0.1
+      ],
+      "size": [
+        2.6,
+        1.65,
+        3.2
+      ],
+      "rotation": 0
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "number": 65,
+  "localIndex": 4,
+  "groupNumber": 7,
+  "group": "옷장·사물함",
+  "koreanName": "서랍 결합 옷장",
+  "scientificName": "wardrobe with drawers",
+  "slug": "wardrobe-with-drawers",
+  "form": "wardrobe-with-drawers",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "2열·2단 수납 · 1열·1단 수납 · 아래 서랍·위 여닫이 분리 · 기본 균형형",
+  "designFeatures": [
+    "2열·2단 수납",
+    "1열·1단 수납",
+    "아래 서랍·위 여닫이 분리",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-wardrobe-with-drawers-001-v1",
+  "glb": "065-wardrobe-with-drawers/ew3d-interior-200-wardrobe-with-drawers-001-v1.glb",
+  "preview": "065-wardrobe-with-drawers/ew3d-interior-200-wardrobe-with-drawers-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.05,
+    "depth": 0.588,
+    "height": 1.8
+  },
+  "triangles": 668,
+  "bytes": 91996,
+  "anchors": {
+    "static-hinge-reference-00": {
+      "position": [
+        -0.5125,
+        0.105,
+        0.238
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-01": {
+      "position": [
+        -0.5125,
+        0.315,
+        0.238
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-02": {
+      "position": [
+        0.012500000000000067,
+        0.105,
+        0.238
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-03": {
+      "position": [
+        0.012500000000000067,
+        0.315,
+        0.238
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-04": {
+      "position": [
+        -0.5125000000000001,
+        1.11,
+        0.238
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d8d44e594df3838e344c879c56435dbd1033a48f22bda47fefff18e3491a2ff3",
+  "fileSHA256": "ce01d19f9ab7b42edc280436cb9174c0fe172d41a5fcadccdde120ef3e5f47c5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

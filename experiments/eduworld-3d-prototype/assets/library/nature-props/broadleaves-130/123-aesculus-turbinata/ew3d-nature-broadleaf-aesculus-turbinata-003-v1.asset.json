@@ -1,0 +1,80 @@
+{
+  "number": 123,
+  "koreanName": "칠엽수",
+  "scientificName": "Aesculus turbinata",
+  "slug": "aesculus-turbinata",
+  "groupNumber": 25,
+  "group": "개성 있는 낙엽수",
+  "architecture": "specimen",
+  "leafType": "palmate-compound",
+  "signature": "손바닥형 겹잎·위로 선 흰 꽃차례",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-aesculus-turbinata-003-v1",
+  "glb": "123-aesculus-turbinata/ew3d-nature-broadleaf-aesculus-turbinata-003-v1.glb",
+  "preview": "123-aesculus-turbinata/ew3d-nature-broadleaf-aesculus-turbinata-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.4689,
+    "depth": 5.936,
+    "height": 5.7893
+  },
+  "triangles": 6896,
+  "bytes": 876868,
+  "geometrySHA256": "623423b8f9b654a3ac5912f5adf1ff350271e4aab4fa2f89a9ad02557a4b5127",
+  "fileSHA256": "100245910954ca8b6555d0964c0909219c1f5c1618114483c652c32b2f97cfdd",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.21303259507854033,
+        0.017690991915429447,
+        -0.18533973120047187
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.0009125244191564019,
+        1.8992909919154295,
+        -0.042907645215057966
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.32653003305714334,
+        4.60409099191543,
+        0.21837670796701897
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.29635199999999995,
+      "height": 1.8816,
+      "center": [
+        -0.21303259507854033,
+        0.9584909919154294,
+        -0.18533973120047187
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

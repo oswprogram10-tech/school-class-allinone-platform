@@ -1,0 +1,77 @@
+{
+  "number": 65,
+  "koreanName": "록키산향나무",
+  "scientificName": "Juniperus scopulorum",
+  "slug": "juniperus-scopulorum",
+  "groupNumber": 13,
+  "group": "향나무류",
+  "architecture": "columnjuniper",
+  "signature": "회청색 수관·조밀한 기둥형",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-juniperus-scopulorum-002-v1",
+  "glb": "065-juniperus-scopulorum/ew3d-nature-conifer-juniperus-scopulorum-002-v1.glb",
+  "preview": "065-juniperus-scopulorum/ew3d-nature-conifer-juniperus-scopulorum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.2818,
+    "depth": 2.8582,
+    "height": 5.912
+  },
+  "triangles": 13820,
+  "bytes": 1748912,
+  "geometrySHA256": "a6a197b743cdb620a03301b351ebdfbd65b17d2d2208a4a3a69e29fc1a15f085",
+  "fileSHA256": "7050d5b4dd684f273c9dcf2d57b0f5d0d6d15207a17e34e1664fa13d9733bf60",
+  "anchors": {
+    "root": {
+      "position": [
+        0.03974088865011827,
+        0.00309329505052516,
+        0.04113334820152903
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.030626918109167015,
+        0.6870932950505251,
+        0.054400594290901334
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.019615741071741598,
+        5.674593295050524,
+        -0.16512506520151957
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.25621499999999997,
+      "height": 0.6839999999999999,
+      "center": [
+        0.03974088865011827,
+        0.3450932950505251,
+        0.04113334820152903
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

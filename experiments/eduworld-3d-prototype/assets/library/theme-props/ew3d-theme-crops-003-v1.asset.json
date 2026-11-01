@@ -1,0 +1,33 @@
+{
+  "number": 49,
+  "slug": "crops",
+  "koreanName": "작물·텃밭 단위",
+  "variant": 3,
+  "variantName": "이삭 작물",
+  "group": "생활·문화",
+  "folder": "theme-props",
+  "assetId": "ew3d-theme-crops-003",
+  "glb": "theme-props/ew3d-theme-crops-003-v1.glb",
+  "preview": "theme-props/ew3d-theme-crops-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.81,
+    "depth": 0.65,
+    "height": 0.78
+  },
+  "triangles": 468,
+  "bytes": 63700,
+  "geometrySHA256": "8d3898b3a7837b93fb6a8bbaf592195f3a928335d5ddc3a409bec40d06dbcc21",
+  "fileSHA256": "1ef1a0c5852f9ee83914a5ecd28eda734db4b06d7f716c1340569474ce5522dc",
+  "anchors": {},
+  "regions": [],
+  "notes": [],
+  "rule": "높이0.2~1.2. 작물과 작은 두둑을 구분하고 성장 단계가 잎 수·실루엣으로 다르게 보이게 합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

@@ -1,0 +1,165 @@
+{
+  "number": 78,
+  "groupNumber": 10,
+  "group": "숲·도심의 작은 조류",
+  "koreanName": "찌르레기",
+  "slug": "starling",
+  "silhouetteCue": "짧은 꼬리·뾰족한 부리·단단한 몸통",
+  "habitat": "숲·정원·도시 녹지",
+  "placement": "ground",
+  "scaleClass": "소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/078-starling/ew3d-a160-starling-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "starling",
+  "form": "starling",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-starling-001-v1",
+  "glb": "078-starling/ew3d-a160-starling-001-v1.glb",
+  "preview": "078-starling/ew3d-a160-starling-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1325,
+    "depth": 0.3256,
+    "height": 0.2563
+  },
+  "triangles": 2958,
+  "bytes": 383748,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.03302946870105886,
+        0.22378991213585062,
+        0.11466484892408717
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.03160120758105887,
+        0.22378991213585062,
+        0.11656919708408718
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.0374,
+        0.0,
+        0.026273268292682915
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.0374,
+        0.0,
+        0.026273268292682915
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.15306410161513778,
+        0.015273268292682912
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.21667410161513778,
+        0.09007326829268292
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.12813705080756888,
+        0.1627932682926829
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "짧은 꼬리·밝은 점무늬·곧은 부리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 78,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 3,
+    "rearToesPerFoot": 1,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "eddb8346bd3ec484ca118beaea22bf71fb400a755d9922b99d3531f3d05f9afb",
+  "fileSHA256": "63c169d6820595362b588468195f96e977cec9ab16ea6caae7cbe2b7e3038739",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "078-starling/ew3d-a160-starling-001-v1-side.png",
+  "visualSignature": "짧은 꼬리·밝은 점무늬·곧은 부리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 78,
+    "face": "작은 옆눈의 대비를 높이고 둥근 머리를 살림",
+    "identity": "곧은 부리와 작은 밝은 점무늬를 유지",
+    "caution": "반점을 모두 없애거나 눈처럼 키우지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

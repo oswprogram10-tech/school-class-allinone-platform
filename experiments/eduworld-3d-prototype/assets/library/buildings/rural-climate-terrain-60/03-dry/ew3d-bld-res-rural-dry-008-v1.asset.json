@@ -1,0 +1,92 @@
+{
+  "number": 28,
+  "family": "dry",
+  "group": "고온·건조",
+  "name": "오아시스 회랑 주택",
+  "slug": "oasis",
+  "features": "ㄱ자 거주동·그늘 회랑·물 저장조",
+  "assetId": "ew3d-bld-res-rural-dry-008-v1",
+  "glb": "03-dry/ew3d-bld-res-rural-dry-008-v1.glb",
+  "dimensions": {
+    "width": 7.0,
+    "depth": 5.3,
+    "height": 2.43
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.15,
+    "z": 2.5,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "courtyard",
+  "triangles": 1284,
+  "bytes": 167884,
+  "geometrySHA256": "55b90a4228d93f16e645f73c2e93e0fc55396706b295624e3d6cfa7a4fc79f7a",
+  "fileSHA256": "e9e497a1446bbfce86263d8da13cf35f9f45e448fc39e1cc1c5168f7e5828b23",
+  "preview": "03-dry/ew3d-bld-res-rural-dry-008-v1-preview.png",
+  "rearPreview": "03-dry/ew3d-bld-res-rural-dry-008-v1-rear.png",
+  "koreanName": "오아시스 회랑 주택",
+  "englishName": "rural dry oasis",
+  "dimensionsGameUnits": {
+    "width": 7.0,
+    "depth": 5.3,
+    "height": 2.43
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.15,
+        -1.7
+      ],
+      "size": [
+        6.5,
+        2,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -2.55,
+        1.15,
+        0.7
+      ],
+      "size": [
+        1.4,
+        2,
+        3.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        2.55,
+        1.15,
+        0.7
+      ],
+      "size": [
+        1.4,
+        2,
+        3.4
+      ],
+      "rotation": 0
+    }
+  ]
+}

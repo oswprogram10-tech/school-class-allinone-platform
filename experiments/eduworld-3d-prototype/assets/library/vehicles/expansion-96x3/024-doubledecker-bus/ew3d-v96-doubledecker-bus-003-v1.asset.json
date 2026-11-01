@@ -1,0 +1,128 @@
+{
+  "number": 24,
+  "groupNumber": 4,
+  "group": "버스",
+  "name": "이층버스",
+  "slug": "doubledecker-bus",
+  "identifyingStructure": "두 층 창문·높은 차체",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "이층버스",
+  "scientificName": "doubledecker bus",
+  "form": "doubledecker-bus",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 3,
+  "variantName": "다단 장비·운반형",
+  "visualSignature": "2축 바퀴 · 두 층 객실 창문 · 창문·지붕 모듈 3",
+  "designFeatures": [
+    "2축 바퀴",
+    "두 층 객실 창문",
+    "창문·지붕 모듈 3"
+  ],
+  "assetId": "ew3d-v96-doubledecker-bus-003-v1",
+  "glb": "024-doubledecker-bus/ew3d-v96-doubledecker-bus-003-v1.glb",
+  "preview": "024-doubledecker-bus/ew3d-v96-doubledecker-bus-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.42,
+    "depth": 5.135,
+    "height": 2.553
+  },
+  "triangles": 1748,
+  "bytes": 229152,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.61,
+        0.27297981541091065,
+        1.7000000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.61,
+        0.27297981541091065,
+        1.7000000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.61,
+        0.27297981541091065,
+        -1.7000000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.61,
+        0.27297981541091065,
+        -1.7000000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "passenger-door": {
+      "position": [
+        -0.671,
+        0.09297981541091063,
+        -1.4000000000000001
+      ],
+      "kind": "entry-reference"
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -2.5675000000000003
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "826f14033a6a7249aa6ecc9209178c3c3e84f587e88275cfaf0afe5d43069d09",
+  "fileSHA256": "888dd0c7106f776fd1d40af3b1fe96b5340b4752ca67961a6c37cca1a3986aba",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

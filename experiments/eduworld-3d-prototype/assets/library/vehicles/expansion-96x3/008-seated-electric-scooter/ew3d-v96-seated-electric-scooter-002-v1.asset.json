@@ -1,0 +1,80 @@
+{
+  "number": 8,
+  "groupNumber": 2,
+  "group": "스쿠터·오토바이",
+  "name": "좌석형 전동 스쿠터",
+  "slug": "seated-electric-scooter",
+  "identifyingStructure": "안장·발판·배터리 몸체",
+  "status": "generated",
+  "existingGLB": "ew3d-vehicle-scooter-002-v1.glb",
+  "existingVariationName": "좌석형 전동 스쿠터",
+  "newGLBCreated": true,
+  "koreanName": "좌석형 전동 스쿠터",
+  "scientificName": "seated electric scooter",
+  "form": "seated-electric-scooter",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "안장형 전동 차체 · 차체 보강·수납 설계 2",
+  "designFeatures": [
+    "안장형 전동 차체",
+    "차체 보강·수납 설계 2"
+  ],
+  "assetId": "ew3d-v96-seated-electric-scooter-002-v1",
+  "glb": "008-seated-electric-scooter/ew3d-v96-seated-electric-scooter-002-v1.glb",
+  "preview": "008-seated-electric-scooter/ew3d-v96-seated-electric-scooter-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.46,
+    "depth": 1.6338,
+    "height": 0.9854
+  },
+  "triangles": 1240,
+  "bytes": 163692,
+  "frontAxis": "-Z",
+  "anchors": {
+    "rider-seat": {
+      "position": [
+        -0.0,
+        0.7443982698923638,
+        0.23250000000000004
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -0.8168982698923638
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "095152d014d3d22d215c6ec7ee2c5a72fbffd6bf4f590c39db13a4b7443fa302",
+  "fileSHA256": "b778eaa60667c4b1883be5ade111f176c28e986381cb96a8e558048acdc3c95d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

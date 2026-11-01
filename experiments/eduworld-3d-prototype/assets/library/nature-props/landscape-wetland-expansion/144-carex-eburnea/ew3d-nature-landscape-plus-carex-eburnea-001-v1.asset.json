@@ -1,0 +1,73 @@
+{
+  "number": 144,
+  "koreanName": "아이보리세지",
+  "scientificName": "Carex eburnea",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "hair-sedge",
+  "height": 0.2,
+  "seed": 2715043856,
+  "variantCount": 2,
+  "slug": "carex-eburnea",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가는 갈색·녹색 사초 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-eburnea-001-v1",
+  "glb": "144-carex-eburnea/ew3d-nature-landscape-plus-carex-eburnea-001-v1.glb",
+  "preview": "144-carex-eburnea/ew3d-nature-landscape-plus-carex-eburnea-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4206,
+    "depth": 0.294,
+    "height": 0.2149
+  },
+  "triangles": 3192,
+  "bytes": 409176,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.09618504548808787,
+        0.000180589018352922,
+        -0.026667213365572692
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.112298958082806,
+        0.000180589018352922,
+        0.05439190772555459
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.023814954511912123,
+        0.000180589018352922,
+        -0.026667213365572692
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "999eab75c522f0fec3d1d9f1f70f0c016510927382cf1a8a18c7510180e928d7",
+  "fileSHA256": "40b81baad0a8606d8b1bc3183a0bebe9da9d129811a85adc02ffda4099710580",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

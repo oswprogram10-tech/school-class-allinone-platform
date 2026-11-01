@@ -1,0 +1,79 @@
+{
+  "number": 25,
+  "koreanName": "물박달나무",
+  "scientificName": "Betula dahurica",
+  "slug": "betula-dahurica",
+  "groupNumber": 5,
+  "group": "자작나무",
+  "architecture": "birch",
+  "leafType": "toothed",
+  "signature": "갈라져 벗겨지는 수피·열린 가지",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-betula-dahurica-002-v1",
+  "glb": "025-betula-dahurica/ew3d-nature-broadleaf-betula-dahurica-002-v1.glb",
+  "preview": "025-betula-dahurica/ew3d-nature-broadleaf-betula-dahurica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.7558,
+    "depth": 5.7656,
+    "height": 6.4135
+  },
+  "triangles": 4636,
+  "bytes": 591136,
+  "geometrySHA256": "bae6f379e25ed43aacdac9db2cdba19c7b1e6cd8a6a5f51672d018eb4527fec9",
+  "fileSHA256": "9be553d5159fa3d75e3545ed15486896da128144a3c7e51b222c0445ffdc00ff",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.29324309166967066,
+        0.0037628210517019994,
+        0.07445135396897529
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.210452763796743,
+        2.118322821051702,
+        0.132449991951836
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.13475719015578982,
+        5.158002821051704,
+        0.1010849752071839
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.277536,
+      "height": 2.1145600000000004,
+      "center": [
+        -0.29324309166967066,
+        1.0610428210517022,
+        0.07445135396897529
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

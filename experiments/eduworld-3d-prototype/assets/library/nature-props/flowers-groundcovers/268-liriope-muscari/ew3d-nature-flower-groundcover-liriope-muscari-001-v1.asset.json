@@ -1,0 +1,78 @@
+{
+  "number": 268,
+  "koreanName": "맥문동",
+  "scientificName": "Liriope muscari",
+  "modeledTaxon": "Liriope muscari",
+  "slug": "liriope-muscari",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "맥문동"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-liriope-muscari-001-v1",
+  "glb": "268-liriope-muscari/ew3d-nature-flower-groundcover-liriope-muscari-001-v1.glb",
+  "preview": "268-liriope-muscari/ew3d-nature-flower-groundcover-liriope-muscari-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6387,
+    "depth": 0.7463,
+    "height": 0.4373
+  },
+  "triangles": 1788,
+  "bytes": 232544,
+  "habit": "grass",
+  "floralArchitecture": "grass-flower",
+  "leafType": "blade",
+  "signature": "grass / grass-flower / blade 잎 / 5갈래 기본 화피",
+  "petalColor": "BDB1D0",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.028249962288318414,
+        0.0,
+        0.06146023462035102
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.10206544045891529,
+        0.0,
+        0.06146023462035102
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.10507349932808083,
+        0.0,
+        0.1835962386811672
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.049651799426631366,
+        0.0,
+        -0.18242074938659786
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "ec0208c8ad78145bf7de3735e2ae199af69e9b11b9523cfbdf951139d8f8d60a",
+  "fileSHA256": "94fa6d36d51251bdc2c0c50b5398b16c69b60707320429e16d3c69574cd14392",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "number": 88,
+  "groupNumber": 15,
+  "group": "과학·디지털",
+  "name": "소프트웨어 개발자",
+  "slug": "software-developer",
+  "kind": "character",
+  "identifyingFeatures": "자유로운 업무 복장·노트북·출입증",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "소프트웨어 개발자",
+  "scientificName": "software developer",
+  "form": "software-developer",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-software-developer-002-v1",
+  "glb": "088-software-developer/ew3d-c132-software-developer-002-v1.glb",
+  "preview": "088-software-developer/ew3d-c132-software-developer-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7671,
+    "depth": 0.6429,
+    "height": 1.766
+  },
+  "nominalBodyHeightGameUnits": 1.766,
+  "triangles": 3192,
+  "bytes": 413416,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2407181475046432,
+        1.1109580013180758,
+        0.17333060931040684
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.19308450062908158,
+        1.1850218680726141,
+        0.19449171409741778
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.10312864417949791,
+        1.6237973758312862,
+        -0.04037538793361692
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        -0.018568869450602092,
+        1.6237973758312862,
+        -0.04037538793361692
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.060848756815050004,
+        1.6082439638128334,
+        -0.1758276196752741
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.060848756815050004,
+        0.0,
+        -0.13879568629800493
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.20157010364867292,
+        0.0,
+        -0.19698872446228508
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.07987259001857291,
+        0.0,
+        -0.08060264813372477
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.060848756815050004,
+        1.0792163441375593,
+        0.4378444191480438
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.060848756815050004,
+        0.05,
+        0.32145834281948354
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "shirt 역할 의상",
+    "work 정적 자세",
+    "glasses 착용 소품",
+    "laptop 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "shirt",
+    "headgear": "none",
+    "primary": "laptop",
+    "secondary": "glasses",
+    "pose": "work"
+  },
+  "visualSignature": "턱선 길이 머리 · shirt 역할 의상 · work 정적 자세 · glasses 착용 소품 · laptop 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "56af9fa5b86a8875177a7d79ef0489c9246e5df1d749fc4bb4f4f1711635109a",
+  "fileSHA256": "d9d8ba0a98e338ce33d2727ae651de73a35beee24578db183a745927d1d78886",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "088-software-developer/ew3d-c132-software-developer-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

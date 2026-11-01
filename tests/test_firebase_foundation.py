@@ -8,6 +8,7 @@ import sqlite3
 import tempfile
 import threading
 import unittest
+from urllib.parse import quote
 
 from cloud.api_server import ThreadingHTTPServer, handler_for
 from cloud.config import Settings
@@ -80,12 +81,25 @@ class FirebaseFoundationTests(unittest.TestCase):
         self.assertEqual(status, 503)
         self.assertEqual(json.loads(body)["code"], "CLOUD_DATA_MIGRATION_PENDING")
 
+    def test_public_signup_routes_require_the_expected_origin(self):
+        for path in ("/api/essay/signup-school-preview", "/api/essay/join-requests",
+                     "/api/essay/join-requests/status", "/api/essay/join-requests/withdraw"):
+            status, _, body = self.request(path, "POST", "{}", {"Origin": "https://unexpected.invalid"})
+            self.assertEqual(status, 403, path)
+            self.assertEqual(json.loads(body)["code"], "ORIGIN_REJECTED")
+
     def test_private_files_traversal_and_listing_are_not_served(self):
         for path in ("/.env", "/cloud/config.py", "/%2e%2e/version.json", "/%5c..%5cversion.json", "/api/../.env"):
             self.assertEqual(self.request(path)[0], 404, path)
         status, _, body = self.request("/")
         self.assertEqual(status, 200)
-        self.assertIn(b'id="auth"', body)
+        # The root now serves the public home page; the teacher login app is
+        # reachable from it and still served at its own path.
+        self.assertIn(b'id="hero-title"', body)
+        self.assertIn("/교사용_프로그램/essay.html".encode(), body)
+        self.assertIn("/학생용_프로그램/essay.html".encode(), body)
+        status, _, body = self.request(quote("/교사용_프로그램/essay.html"))
+        self.assertEqual(status, 200)
         self.assertIn(b'id="login-form"', body)
         self.assertNotIn("로그인 화면으로 이동하고 있습니다".encode(), body)
 
@@ -102,6 +116,14 @@ class FirebaseFoundationTests(unittest.TestCase):
         names = {entry["path"] for entry in manifest["files"]}
         self.assertIn("학생용_프로그램/essay-app.js", names)
         self.assertIn("교사용_프로그램/essay-app.js", names)
+        self.assertIn("cloud-signup-ui.js", names)
+        self.assertIn("email-verification.html", names)
+        self.assertIn("email-verification.js", names)
+        self.assertIn("cloud-email-verification-ui.js", names)
+        teacher_bundle = (self.output / "hosting/교사용_프로그램/essay-app.js").read_bytes()
+        student_bundle = (self.output / "hosting/학생용_프로그램/essay-app.js").read_bytes()
+        self.assertIn(b"/cloud-email-verification-ui.js", teacher_bundle)
+        self.assertNotIn(b"/cloud-email-verification-ui.js", student_bundle)
         self.assertIn("game-content-teacher.html", names)
         self.assertIn("game-content-student.html", names)
         self.assertIn("inquiry-pdf-viewer.html", names)
@@ -119,11 +141,76 @@ class FirebaseFoundationTests(unittest.TestCase):
         self.assertFalse(any("node_modules" in name or name.startswith("서버/") for name in names))
         self.assertFalse(manifest["production_ready"])
 
-    def test_root_teacher_game_link_resolves_to_hosted_game_hub(self):
+    def test_student_service_worker_ships_and_is_registered(self):
+        manifest = json.loads((self.output / "build-manifest.json").read_text(encoding="utf-8"))
+        names = {entry["path"] for entry in manifest["files"]}
+        self.assertIn("학생용_프로그램/sw.js", names)
+        worker = (self.output / "hosting" / "학생용_프로그램" / "sw.js").read_text(encoding="utf-8")
+        for asset in ("essay.html", "essay-app.js", "essay.css", "help-request-widget.js"):
+            self.assertIn(asset, worker)
+        student = (self.output / "hosting" / "학생용_프로그램" / "essay.html").read_text(encoding="utf-8")
+        self.assertIn("'serviceWorker' in navigator", student)
+        self.assertIn("register('./sw.js')", student)
+        teacher = (self.output / "hosting" / "교사용_프로그램" / "essay.html").read_text(encoding="utf-8")
+        self.assertNotIn("serviceWorker", teacher)
+
+    def test_login_screen_split_preserves_teacher_and_student_cloud_flows(self):
+        teacher = (self.output / "hosting" / "교사용_프로그램" / "essay.html").read_text(encoding="utf-8")
+        student = (self.output / "hosting" / "학생용_프로그램" / "essay.html").read_text(encoding="utf-8")
+        for page in (teacher, student):
+            self.assertIn('class="login-shell"', page)
+            self.assertIn('class="login-story"', page)
+            self.assertIn('class="login-panel"', page)
+            self.assertIn('id="auth-boot"', page)
+            self.assertIn('id="login-form"', page)
+        self.assertIn('id="cloud-signup-ui"', teacher)
+        self.assertIn('id="recovery-form"', teacher)
+        self.assertNotIn('id="register-form"', teacher)
+        self.assertIn("교사 이메일과 비밀번호로 로그인합니다", teacher)
+        self.assertNotIn("교사용 온라인 배움터입니다", teacher)
+        self.assertIn('name="login" type="email"', teacher)
+        self.assertIn('<form id="login-form" method="post">', student)
+        self.assertNotIn('<form id="login-form" method="post" hidden>', student)
+        self.assertNotIn('id="register-form"', student)
+        self.assertNotIn('id="recovery-form"', student)
+        self.assertIn("학생 ID와 숫자 접속 코드", student)
+        self.assertIn('inputmode="numeric" pattern="[0-9]{6}"', student)
+        self.assertIn('required maxlength="6"', student)
+        bundle = (self.output / "hosting" / "교사용_프로그램" / "essay-app.js").read_text(encoding="utf-8")
+        self.assertIn("finishLoginView", bundle)
+        self.assertIn("auth-leaving", bundle)
+        self.assertIn("start({animateLogin:true,focusAfter:true})", bundle)
+        self.assertIn("login-panel-inner", bundle)
+        self.assertIn("email-verification-link", bundle)
+
+    def test_home_entry_and_teacher_navigation_resolve_to_hosted_pages(self):
+        # The Hosting root is the public home page and links to both apps
+        # without proxying them through itself.
         root_page = (self.output / "hosting" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('id="cloud-game-link" href="/cloud-games.html" hidden', root_page)
+        self.assertIn('id="hero-title"', root_page)
+        self.assertIn('href="/교사용_프로그램/essay.html"', root_page)
+        self.assertIn('href="/학생용_프로그램/essay.html"', root_page)
+        self.assertIn("online-scope.html", root_page)
+        self.assertIn("thinkgrow-admin-schoolclassscorecheck.web.app", root_page)
+        self.assertNotIn('id="login-form"', root_page)
+        teacher_page = (self.output / "hosting" / "교사용_프로그램" / "essay.html").read_text(encoding="utf-8")
+        self.assertIn('id="primary-nav"', teacher_page)
+        self.assertIn('id="brand-home"', teacher_page)
         self.assertTrue((self.output / "hosting" / "cloud-games.html").is_file())
-        self.assertNotIn('id="cloud-game-link" href="game-hub.html"', root_page)
+        game_page = (self.output / "hosting" / "cloud-games.html").read_text(encoding="utf-8")
+        for asset in ("cloud-games.css", "cloud-games-ui.js"):
+            self.assertIn("/" + asset, game_page)
+            self.assertTrue((self.output / "hosting" / asset).is_file())
+        self.assertNotIn('id="cloud-game-link" href="game-hub.html"', teacher_page)
+        self.assertIn('id="cloud-signup-ui"', teacher_page)
+        self.assertNotIn('id="register-form"', teacher_page)
+        self.assertNotIn('name="signup_invite"', teacher_page)
+        teacher_bundle = (self.output / "hosting" / "교사용_프로그램" / "essay-app.js").read_text(encoding="utf-8")
+        self.assertIn("cloud-game-link", teacher_bundle)
+        self.assertIn("/cloud-games.html", teacher_bundle)
+        self.assertIn("THINK_GROW_CLOUD_GAME_LINKS=true", teacher_bundle)
+        for endpoint in ("signup-school-preview", "join-requests/status", "join-requests/withdraw"):
+            self.assertIn(endpoint, teacher_bundle)
 
     def test_hosted_inquiry_upload_uses_supported_json_transport(self):
         source = (self.output / "hosting" / "학생용_프로그램" / "inquiry.js").read_text(encoding="utf-8")
@@ -171,7 +258,9 @@ class FirebaseFoundationTests(unittest.TestCase):
                     {"THINKGROW_ENV": "cloud", "GCLOUD_PROJECT": "live-school-project", "THINKGROW_PUBLIC_ORIGIN": "http://example.invalid"}):
             with self.assertRaises(ValueError):
                 Settings.load(env)
-        settings = Settings.load({"THINKGROW_ENV": "cloud", "GCLOUD_PROJECT": "live-school-project", "THINKGROW_PUBLIC_ORIGIN": "https://example.invalid"})
+        settings = Settings.load({"THINKGROW_ENV": "cloud", "GCLOUD_PROJECT": "live-school-project",
+                                 "THINKGROW_PUBLIC_ORIGIN": "https://example.invalid",
+                                 "THINKGROW_ADMIN_API_URL": "https://admin.example.invalid"})
         with self.assertRaises(ValueError):
             handler_for(settings, self.output)
 

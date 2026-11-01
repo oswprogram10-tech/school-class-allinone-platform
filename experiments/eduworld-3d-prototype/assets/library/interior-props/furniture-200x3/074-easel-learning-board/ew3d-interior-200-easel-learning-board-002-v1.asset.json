@@ -1,0 +1,59 @@
+{
+  "number": 74,
+  "localIndex": 3,
+  "groupNumber": 8,
+  "group": "교실·학습 가구",
+  "koreanName": "이젤형 학습 보드",
+  "scientificName": "easel learning board",
+  "slug": "easel-learning-board",
+  "form": "easel-learning-board",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "보강·분할형",
+  "designFeatures": [
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-easel-learning-board-002-v1",
+  "glb": "074-easel-learning-board/ew3d-interior-200-easel-learning-board-002-v1.glb",
+  "preview": "074-easel-learning-board/ew3d-interior-200-easel-learning-board-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1328,
+    "depth": 0.7444,
+    "height": 1.5904
+  },
+  "triangles": 112,
+  "bytes": 20308,
+  "anchors": {
+    "blank-display-00": {
+      "position": [
+        0.0,
+        1.085823232315654,
+        0.16554452225570027
+      ],
+      "kind": "blank-display",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "88eaa9606f9c11e20cf2d310318f28e69e33410c9607d1dd258348b5737a769c",
+  "fileSHA256": "faaac2f154be24985c46d8d65ee6a3d02a2a668d2b46a541fc57d1cfbe7c174e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "number": 56,
+  "groupNumber": 10,
+  "group": "치안·교통·안전",
+  "name": "교통 경찰관",
+  "slug": "traffic-police-officer",
+  "kind": "character",
+  "identifyingFeatures": "교통 조끼·유도봉·교통 안내 자세",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "교통 경찰관",
+  "scientificName": "traffic police officer",
+  "form": "traffic-police-officer",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-traffic-police-officer-001-v1",
+  "glb": "056-traffic-police-officer/ew3d-c132-traffic-police-officer-001-v1.glb",
+  "preview": "056-traffic-police-officer/ew3d-c132-traffic-police-officer-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7773,
+    "depth": 0.3421,
+    "height": 1.733
+  },
+  "nominalBodyHeightGameUnits": 1.696,
+  "triangles": 2904,
+  "bytes": 377176,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2819723204121982,
+        0.9449883170570967,
+        0.04536960038344018
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2972140674615062,
+        0.9449883170570967,
+        0.10125600623090288
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.048224887664010556,
+        1.5594339464382003,
+        0.10940526031993289
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.032983140614702526,
+        1.5594339464382003,
+        0.10940526031993289
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.007620873524654015,
+        1.5444970343298785,
+        -0.02067797016356121
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.007620873524654015,
+        0.0,
+        0.014886106284824153
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.12447426756934878,
+        0.0,
+        0.014886106284824153
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.10923252052004075,
+        0.0,
+        0.014886106284824153
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.007620873524654015,
+        1.0364387993529447,
+        0.5686695824096818
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.007620873524654015,
+        0.05,
+        0.17106320771673358
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "vest 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "radio 착용 소품",
+    "baton 손 도구",
+    "baton 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "cap",
+    "primary": "baton",
+    "secondary": "radio",
+    "pose": "single"
+  },
+  "visualSignature": "짧은 머리 · vest 역할 의상 · single 정적 자세 · cap 머리 장비 · radio 착용 소품 · baton 손 도구 · baton 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "1b0bad68a568e3904b7bed764b566312ef673765efa316ba13813723b6c161fc",
+  "fileSHA256": "4baee1fdf8e8202a41d250f1ab36e46c44f6afe401172e24a1066521b5dd970f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "056-traffic-police-officer/ew3d-c132-traffic-police-officer-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

@@ -1,0 +1,80 @@
+{
+  "number": 28,
+  "koreanName": "까치박달",
+  "scientificName": "Carpinus cordata",
+  "slug": "carpinus-cordata",
+  "groupNumber": 6,
+  "group": "서어나무",
+  "architecture": "hornbeam",
+  "leafType": "heart",
+  "signature": "큰 심장형 잎·늘어진 열매차례",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-carpinus-cordata-003-v1",
+  "glb": "028-carpinus-cordata/ew3d-nature-broadleaf-carpinus-cordata-003-v1.glb",
+  "preview": "028-carpinus-cordata/ew3d-nature-broadleaf-carpinus-cordata-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.0275,
+    "depth": 6.4308,
+    "height": 5.1483
+  },
+  "triangles": 2880,
+  "bytes": 370160,
+  "geometrySHA256": "8ae2468a868474d120e296c013b8b7bfa3078598a73ccbd03bd1e5490bc77692",
+  "fileSHA256": "78739d9f7d479b7570ea910cfd3645305c92cf0eec7e1b69157084cf768513fe",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.26578521650465614,
+        0.015048908257936583,
+        -0.18517593509292296
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.15870087965102722,
+        1.7084889082579366,
+        -0.026422575845558405
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.3063321369319014,
+        4.142808908257937,
+        0.3649518048608258
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.2667168,
+      "height": 1.69344,
+      "center": [
+        -0.26578521650465614,
+        0.8617689082579366,
+        -0.18517593509292296
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

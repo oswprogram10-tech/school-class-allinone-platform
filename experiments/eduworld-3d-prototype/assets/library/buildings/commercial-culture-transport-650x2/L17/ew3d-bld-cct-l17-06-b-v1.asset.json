@@ -1,0 +1,52 @@
+{
+  "number": 888,
+  "assetId": "ew3d-bld-cct-l17-06-b-v1",
+  "candidateId": "L17-06",
+  "groupId": "L17",
+  "domain": "문화·여가",
+  "family": "자연·공원 방문객 시설",
+  "name": "수목원 방문자센터",
+  "koreanName": "수목원 방문자센터",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "visitor",
+  "interiorType": "learning",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "지형 순응·관찰창·그늘·탐방 입구",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L17/ew3d-bld-cct-l17-06-b-v1.glb",
+  "preview": "L17/ew3d-bld-cct-l17-06-b-v1-preview.png",
+  "rearPreview": "L17/ew3d-bld-cct-l17-06-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.064,
+    "depth": 5.8161,
+    "height": 4.43
+  },
+  "dimensions": {
+    "width": 7.064,
+    "depth": 5.8161,
+    "height": 4.43
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.68305,
+    "side": "+Z"
+  },
+  "triangles": 1694,
+  "bytes": 219804,
+  "geometrySHA256": "388d246ea4e6d9a619b186b7d519836a07a0222149c85e6cd215c03bd4a192b6",
+  "fileSHA256": "1e4dd2f3b22e758c20d400e3d9823ca2bea2a6b0d1a877c6735cf29b4aeabde8",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

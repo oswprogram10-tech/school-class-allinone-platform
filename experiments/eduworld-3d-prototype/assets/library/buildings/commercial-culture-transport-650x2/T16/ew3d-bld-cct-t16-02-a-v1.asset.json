@@ -1,0 +1,53 @@
+{
+  "number": 1283,
+  "assetId": "ew3d-bld-cct-t16-02-a-v1",
+  "candidateId": "T16-02",
+  "groupId": "T16",
+  "domain": "교통",
+  "family": "통합환승·교통 지원",
+  "name": "공항철도 도심터미널",
+  "koreanName": "공항철도 도심터미널",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "interchange",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/복합시설 후보",
+  "visualFocus": "보행 환승·대기·종합 안내·관제",
+  "sourceRefs": [
+    "rail",
+    "transport",
+    "industry"
+  ],
+  "glb": "T16/ew3d-bld-cct-t16-02-a-v1.glb",
+  "preview": "T16/ew3d-bld-cct-t16-02-a-v1-preview.png",
+  "rearPreview": "T16/ew3d-bld-cct-t16-02-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 9.38,
+    "depth": 8.13,
+    "height": 3.63
+  },
+  "dimensions": {
+    "width": 9.38,
+    "depth": 8.13,
+    "height": 3.63
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 4.215,
+    "side": "+Z"
+  },
+  "triangles": 846,
+  "bytes": 112884,
+  "geometrySHA256": "ef82d3f3fb855035d84949a9a85292277325fcfc6b80907286e5d111a7d8c5ee",
+  "fileSHA256": "4850fb6dad486f13759bde169d4dcabdfd6cd9a0d0f55fae11f698352e2257ea",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

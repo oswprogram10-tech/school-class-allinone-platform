@@ -1,0 +1,96 @@
+{
+  "number": 6,
+  "typeNumber": 2,
+  "family": "bungalow",
+  "typeName": "단층 방갈로",
+  "groupNumber": 1,
+  "group": "독립·소규모 주거",
+  "variant": 2,
+  "variantName": "교차 생활 날개",
+  "name": "단층 방갈로 · 교차 생활 날개",
+  "features": "교차 생활 날개",
+  "assetId": "ew3d-bld-res-urban-bungalow-002-v1",
+  "glb": "02-bungalow/ew3d-bld-res-urban-bungalow-002-v1.glb",
+  "dimensions": {
+    "width": 5.76,
+    "depth": 4.765,
+    "height": 2.6783
+  },
+  "entrance": {
+    "x": 0.7,
+    "y": 0.0,
+    "z": 2.3025,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 1436,
+  "bytes": 187612,
+  "geometrySHA256": "df6608ae04e9012b18e71a83d6c0b947082f6ca114ca3ad711c51f042f2c9d94",
+  "fileSHA256": "5bf73f2bc19da05b71c23ff9c3e5571ca549291c47c62c2a95f55153b2fbc57f",
+  "preview": "02-bungalow/ew3d-bld-res-urban-bungalow-002-v1-oblique.png",
+  "frontPreview": "02-bungalow/ew3d-bld-res-urban-bungalow-002-v1-front.png",
+  "sidePreview": "02-bungalow/ew3d-bld-res-urban-bungalow-002-v1-side.png",
+  "koreanName": "단층 방갈로",
+  "englishName": "urban bungalow structure 2",
+  "dimensionsGameUnits": {
+    "width": 5.76,
+    "depth": 4.765,
+    "height": 2.6783
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        0.985,
+        -0.8375
+      ],
+      "size": [
+        5.4,
+        1.65,
+        2.7
+      ],
+      "rotation": 0,
+      "floors": 1
+    },
+    {
+      "center": [
+        0.7,
+        0.985,
+        -0.0375
+      ],
+      "size": [
+        2.6,
+        1.65,
+        3.4
+      ],
+      "rotation": 0,
+      "floors": 1
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 2,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

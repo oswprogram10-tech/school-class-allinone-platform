@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 41,
+  "slug": "erosiontray",
+  "variant": 1,
+  "koreanName": "침식·빙하 지형 실험 트레이",
+  "variationName": "하천·강둑 침식",
+  "assetId": "ew3d-prop-edu-erosiontray-001",
+  "glb": "ew3d-prop-edu-erosiontray-001-v1.glb",
+  "preview": "ew3d-prop-edu-erosiontray-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4,
+    "depth": 0.9154,
+    "height": 0.4686
+  },
+  "triangles": 1962,
+  "bytes": 252792,
+  "meshSHA256": "2a7f1d6739c6e1a796d8a1c701d8c8cb60aa786b6c23459c00a96112fb8da2a9",
+  "features": [
+    "meandering stream and eroding banks"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

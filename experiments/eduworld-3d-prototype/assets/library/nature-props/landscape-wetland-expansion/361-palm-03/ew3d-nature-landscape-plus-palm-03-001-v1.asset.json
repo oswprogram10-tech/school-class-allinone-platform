@@ -1,0 +1,54 @@
+{
+  "number": 361,
+  "koreanName": "키 큰 부채야자",
+  "scientificName": "designed landscape asset",
+  "group": "야자수",
+  "groupNumber": 9,
+  "kind": "extra",
+  "form": "palm",
+  "designIndex": 2,
+  "variantCount": 1,
+  "seed": 9468,
+  "height": 1.0,
+  "slug": "palm-03",
+  "placement": "ground-root",
+  "sourceScope": "게임용 독자 조형",
+  "visualSignature": "키 큰 부채야자",
+  "variant": 1,
+  "variantName": "키 큰 부채야자",
+  "assetId": "ew3d-nature-landscape-plus-palm-03-001-v1",
+  "glb": "361-palm-03/ew3d-nature-landscape-plus-palm-03-001-v1.glb",
+  "preview": "361-palm-03/ew3d-nature-landscape-plus-palm-03-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.0683,
+    "depth": 4.0906,
+    "height": 6.442
+  },
+  "triangles": 2232,
+  "bytes": 286836,
+  "anchors": {
+    "placement": {
+      "position": [
+        -0.17750149818516991,
+        0.01581450966148499,
+        -0.03523527528949533
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "667f45ce17f1ff49a25dfab654c38c6966744366890d64688ad8139ec2a26b04",
+  "fileSHA256": "450dfa523e31edbb63f61eda439fafde406912030e99d583efb75b9d99c48377",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

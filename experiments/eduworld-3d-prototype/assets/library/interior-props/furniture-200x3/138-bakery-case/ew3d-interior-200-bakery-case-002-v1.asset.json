@@ -1,0 +1,98 @@
+{
+  "number": 138,
+  "localIndex": 7,
+  "groupNumber": 14,
+  "group": "카페·식당 가구",
+  "koreanName": "베이커리 진열장",
+  "scientificName": "bakery case",
+  "slug": "bakery-case",
+  "form": "bakery-case",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "2열·2단 수납 · 2분할 전면 · 보강·분할형",
+  "designFeatures": [
+    "2열·2단 수납",
+    "2분할 전면",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-bakery-case-002-v1",
+  "glb": "138-bakery-case/ew3d-interior-200-bakery-case-002-v1.glb",
+  "preview": "138-bakery-case/ew3d-interior-200-bakery-case-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4496,
+    "depth": 0.8169,
+    "height": 1.3475
+  },
+  "triangles": 432,
+  "bytes": 62896,
+  "anchors": {
+    "static-hinge-reference-00": {
+      "position": [
+        -0.6839999999999999,
+        0.27499999999999997,
+        0.34965
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-01": {
+      "position": [
+        0.011999999999999957,
+        0.27499999999999997,
+        0.34965
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "display-surface-02": {
+      "position": [
+        0.0,
+        0.604,
+        -0.01995000000000005
+      ],
+      "kind": "display-surface"
+    },
+    "display-surface-03": {
+      "position": [
+        0.0,
+        0.797,
+        -0.01995000000000005
+      ],
+      "kind": "display-surface"
+    },
+    "display-surface-04": {
+      "position": [
+        0.0,
+        1.047,
+        -0.01995000000000005
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "0c4cdb936f661ad51d9f02d2dac7b62d65c8e8cfc1bba6fcca617efb318053c2",
+  "fileSHA256": "ad3a9b42767e525bf5ed39f36fa5906813540a51b53fcab4e059d84fa5d2c865",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

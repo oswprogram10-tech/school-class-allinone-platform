@@ -1,0 +1,80 @@
+{
+  "number": 5,
+  "groupNumber": 1,
+  "group": "자전거",
+  "name": "산악 자전거",
+  "slug": "mountain-bicycle",
+  "identifyingStructure": "굵은 타이어·앞 서스펜션",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "산악 자전거",
+  "scientificName": "mountain bicycle",
+  "form": "mountain-bicycle",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "서스펜션 포크 · 프레임·운반부 구성 1",
+  "designFeatures": [
+    "서스펜션 포크",
+    "프레임·운반부 구성 1"
+  ],
+  "assetId": "ew3d-v96-mountain-bicycle-001-v1",
+  "glb": "005-mountain-bicycle/ew3d-v96-mountain-bicycle-001-v1.glb",
+  "preview": "005-mountain-bicycle/ew3d-v96-mountain-bicycle-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.44,
+    "depth": 1.8388,
+    "height": 1.0484
+  },
+  "triangles": 1696,
+  "bytes": 220376,
+  "frontAxis": "-Z",
+  "anchors": {
+    "rider-seat": {
+      "position": [
+        -0.0,
+        1.0173982698923638,
+        0.24
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -0.9193982698923638
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "4ecaff267efda4cdcd4d34d6bddc2f38336a97ed6f00830ae1f12f63efdd572a",
+  "fileSHA256": "7425ad9db63bfb24a3a641a5ac26f65fad5fe28b4e78a1d8073d85efa8ec5916",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

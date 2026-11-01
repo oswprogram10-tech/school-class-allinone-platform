@@ -1,0 +1,78 @@
+{
+  "number": 255,
+  "koreanName": "에리게론 카르빈스키아누스",
+  "scientificName": "Erigeron karvinskianus",
+  "modeledTaxon": "Erigeron karvinskianus",
+  "slug": "erigeron-karvinskianus",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "애리조나데이지"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-erigeron-karvinskianus-001-v1",
+  "glb": "255-erigeron-karvinskianus/ew3d-nature-flower-groundcover-erigeron-karvinskianus-001-v1.glb",
+  "preview": "255-erigeron-karvinskianus/ew3d-nature-flower-groundcover-erigeron-karvinskianus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4624,
+    "depth": 0.4744,
+    "height": 0.1951
+  },
+  "triangles": 7440,
+  "bytes": 944968,
+  "habit": "mat",
+  "floralArchitecture": "daisy",
+  "leafType": "oval",
+  "signature": "mat / daisy / oval 잎 / 14갈래 기본 화피",
+  "petalColor": "E4CED8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.011943797321412458,
+        0.004808590993273947,
+        0.04376599979632252
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.05201140479577663,
+        0.004808590993273947,
+        0.04376599979632252
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.060425199798993884,
+        0.004808590993273947,
+        0.11006235918433839
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.023560878602202306,
+        0.004808590993273947,
+        -0.08861446809238259
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "985e60e3dc50aca5aa1dd35fbb710f7e979230a8a73c1cca62c047d54a6cf7fc",
+  "fileSHA256": "76a41a5816d41caeda654e4437ba61a64dccecbbbc354283c90fb9324d0a50bd",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

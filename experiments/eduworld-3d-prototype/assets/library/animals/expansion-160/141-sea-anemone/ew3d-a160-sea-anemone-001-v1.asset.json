@@ -1,0 +1,107 @@
+{
+  "number": 141,
+  "groupNumber": 18,
+  "group": "그 밖의 수중 무척추동물",
+  "koreanName": "말미잘",
+  "slug": "sea-anemone",
+  "silhouetteCue": "붙어 있는 기둥형 몸·윗부분 촉수 고리",
+  "habitat": "바다·갯벌·해양 관찰 수조",
+  "placement": "substrate",
+  "scaleClass": "미소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/141-sea-anemone/ew3d-a160-sea-anemone-001-v1.glb",
+  "actualPlacement": "substrate",
+  "scientificName": "sea anemone",
+  "form": "sea-anemone",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-sea-anemone-001-v1",
+  "glb": "141-sea-anemone/ew3d-a160-sea-anemone-001-v1.glb",
+  "preview": "141-sea-anemone/ew3d-a160-sea-anemone-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1921,
+    "depth": 0.1892,
+    "height": 0.1658
+  },
+  "triangles": 2584,
+  "bytes": 333564,
+  "frontAxis": "+Z",
+  "anchors": {
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "substrate-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "substrate-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.0829013543590054,
+        0.0945999046412225
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "부착 기둥·입 주위를 둘러싼 촉수 고리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 141,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 0,
+    "bodyPlan": "sea-anemone"
+  },
+  "recommendedDisplayScale": 1.5617404577681169,
+  "appliedScale": 1.0,
+  "geometrySHA256": "6f0b6234c4ced3d3a888a651ac317e917ff703b0e1134fee594fa8d5a9d19ed7",
+  "fileSHA256": "14a9f77e73cc16f9a6dc868d16ba52a76ce932541679debf177c607baa243c6a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "141-sea-anemone/ew3d-a160-sea-anemone-001-v1-side.png",
+  "visualSignature": "부착 기둥·입 주위를 둘러싼 촉수 고리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 141,
+    "face": "촉수 끝과 기둥 색을 부드럽게 조절",
+    "identity": "중앙 입 주변의 촉수 고리 구조 유지",
+    "caution": "촉수 양쪽에 사람 눈이나 웃는 입을 추가하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

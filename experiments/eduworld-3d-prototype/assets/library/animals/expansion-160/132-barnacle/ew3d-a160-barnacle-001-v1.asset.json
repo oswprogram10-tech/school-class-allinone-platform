@@ -1,0 +1,107 @@
+{
+  "number": 132,
+  "groupNumber": 17,
+  "group": "갑각류·연체동물",
+  "koreanName": "따개비",
+  "slug": "barnacle",
+  "silhouetteCue": "바위에 붙은 원뿔형 껍데기·열린 윗부분",
+  "habitat": "해안·바다·민물·육상",
+  "placement": "substrate",
+  "scaleClass": "미소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/132-barnacle/ew3d-a160-barnacle-001-v1.glb",
+  "actualPlacement": "substrate",
+  "scientificName": "barnacle",
+  "form": "barnacle",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-barnacle-001-v1",
+  "glb": "132-barnacle/ew3d-a160-barnacle-001-v1.glb",
+  "preview": "132-barnacle/ew3d-a160-barnacle-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0449,
+    "depth": 0.0394,
+    "height": 0.0296
+  },
+  "triangles": 472,
+  "bytes": 67448,
+  "frontAxis": "+Z",
+  "anchors": {
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "substrate-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "substrate-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.014782651989193155,
+        0.019716088054162667
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "바닥에 붙는 원뿔 석회판·중앙 덮개",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 132,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 0,
+    "bodyPlan": "single-barnacle"
+  },
+  "recommendedDisplayScale": 6.674191263163485,
+  "appliedScale": 1.0,
+  "geometrySHA256": "64e120508aec41a159c4940b5673c08bf7f2aa1cec859a1a4b7708d14bc0fd12",
+  "fileSHA256": "db6f27b7e6ae0c3a5bf5b5cf3bed1d1aa96b38328a776e4cba4c92f229ad679d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "132-barnacle/ew3d-a160-barnacle-001-v1-side.png",
+  "visualSignature": "바닥에 붙는 원뿔 석회판·중앙 덮개 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 132,
+    "face": "사람 얼굴 대신 열린 껍질 입구를 부드럽게 정리",
+    "identity": "석회판과 윗부분의 닫힘 구조 유지",
+    "caution": "눈·입·웃음 표정을 임의로 추가하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

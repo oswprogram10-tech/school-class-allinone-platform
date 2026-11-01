@@ -1,0 +1,77 @@
+{
+  "number": 27,
+  "koreanName": "프레이저전나무",
+  "scientificName": "Abies fraseri",
+  "slug": "abies-fraseri",
+  "groupNumber": 6,
+  "group": "해외 전나무류",
+  "architecture": "fir",
+  "signature": "위로 향하는 끝가지·밝은 잎 뒷면",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-abies-fraseri-002-v1",
+  "glb": "027-abies-fraseri/ew3d-nature-conifer-abies-fraseri-002-v1.glb",
+  "preview": "027-abies-fraseri/ew3d-nature-conifer-abies-fraseri-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.1508,
+    "depth": 3.885,
+    "height": 6.2274
+  },
+  "triangles": 13562,
+  "bytes": 1716408,
+  "geometrySHA256": "b6ceb7379e816fd416112f4f480b27fd50f314ebc11923ab056ba29a543b17d5",
+  "fileSHA256": "1be27ee75fcd475d49fa3243b81e63073bd156dd993218a79710708138016032",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.03833537056192071,
+        0.01938064012786405,
+        -0.08794328362279735
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.09328084837212224,
+        0.8048406401278639,
+        -0.07157381129288341
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.3588130010971653,
+        6.031170640127863,
+        -0.30657720183002884
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.27158789999999994,
+      "height": 0.7854599999999999,
+      "center": [
+        -0.03833537056192071,
+        0.412110640127864,
+        -0.08794328362279735
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

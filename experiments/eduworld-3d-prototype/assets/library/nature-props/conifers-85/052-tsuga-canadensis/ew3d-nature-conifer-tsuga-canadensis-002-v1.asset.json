@@ -1,0 +1,77 @@
+{
+  "number": 52,
+  "koreanName": "캐나다솔송나무",
+  "scientificName": "Tsuga canadensis",
+  "slug": "tsuga-canadensis",
+  "groupNumber": 11,
+  "group": "솔송·금송류",
+  "architecture": "hemlock",
+  "signature": "섬세한 잎·처진 수관 끝·작은 구과",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-tsuga-canadensis-002-v1",
+  "glb": "052-tsuga-canadensis/ew3d-nature-conifer-tsuga-canadensis-002-v1.glb",
+  "preview": "052-tsuga-canadensis/ew3d-nature-conifer-tsuga-canadensis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.4922,
+    "depth": 5.1612,
+    "height": 6.8492
+  },
+  "triangles": 14100,
+  "bytes": 1784144,
+  "geometrySHA256": "5156dab42012d9064afff13c4d7a0c9f238f155f4b31bc2b01e924b76cc61ee3",
+  "fileSHA256": "4bfadc5bec664f8c4ed79e058603f0a18ce51645a61057bbc46b9ad2ea38a3c2",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.2840439446344012,
+        0.021911009553595186,
+        -0.1728954505104856
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.21252899101671968,
+        1.0479110095535953,
+        -0.148676721740683
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.7323145749863695,
+        6.827711009553595,
+        -0.420405546594144
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.307458,
+      "height": 1.026,
+      "center": [
+        -0.2840439446344012,
+        0.5349110095535952,
+        -0.1728954505104856
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

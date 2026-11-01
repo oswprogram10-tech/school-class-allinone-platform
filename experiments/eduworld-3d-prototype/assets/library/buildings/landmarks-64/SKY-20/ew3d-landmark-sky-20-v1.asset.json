@@ -1,0 +1,178 @@
+{
+  "candidateId": "SKY-20",
+  "assetId": "ew3d-landmark-sky-20-v1",
+  "phase": 2,
+  "koreanName": "중국존",
+  "englishName": "CITIC Tower China Zun",
+  "group": "마천루·고층",
+  "glb": "SKY-20/ew3d-landmark-sky-20-v1.glb",
+  "preview": "SKY-20/ew3d-landmark-sky-20-v1-preview.png",
+  "sidePreview": "SKY-20/ew3d-landmark-sky-20-v1-side.png",
+  "rearPreview": "SKY-20/ew3d-landmark-sky-20-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.6,
+    "depth": 6.7072,
+    "height": 32.0015
+  },
+  "triangles": 9223,
+  "bytes": 1171280,
+  "fileSHA256": "a0eac1854b9097d2f5b73918cc71f05788a1e1b91877947dc825379aa6fbf968",
+  "geometrySHA256": "8f8589f87ca1ee6d5351b83785262b8de6e1bbf16a96e11eb94c54b67f0b4e98",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 3.24858,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "office",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "상하로 벌어진 사각 단면",
+    "네모 단면의 폭 변화를 적은 단계로 표현",
+    "본체 한 동"
+  ],
+  "landmarkStructure": {
+    "roundedSquarePlan": true,
+    "narrowWaist": true,
+    "flaredCrown": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.kpf.com/project/citic-tower-china-zun"
+  ],
+  "sourceScope": "본체 한 동",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "sky-20-flare",
+    "description": "아래로 벌어진 기둥과 유리 양개문",
+    "kind": "flare",
+    "canopy": "flare",
+    "surround": "silver",
+    "leafMaterial": "glassdeep",
+    "leafWidth": 1.4,
+    "leafHeight": 1.95,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.155,
+      3.128578716867041
+    ],
+    "portalBounds": {
+      "min": [
+        -0.8799999999999999,
+        0.18,
+        2.603807061281515
+      ],
+      "max": [
+        0.8799999999999999,
+        2.35,
+        3.0535787168670407
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.5319999999999999,
+        0.34,
+        2.893498966970405
+      ],
+      [
+        -0.5319999999999999,
+        0.65,
+        2.862539749178454
+      ],
+      [
+        -0.5319999999999999,
+        1.05,
+        2.8225923713823873
+      ],
+      [
+        -0.5319999999999999,
+        1.5,
+        2.7776515713618126
+      ],
+      [
+        -0.5319999999999999,
+        1.85,
+        2.7438070629018734
+      ],
+      [
+        0.0,
+        0.34,
+        2.9335787168670406
+      ],
+      [
+        0.0,
+        0.65,
+        2.9026194995109553
+      ],
+      [
+        0.0,
+        1.05,
+        2.862672122277297
+      ],
+      [
+        0.0,
+        1.5,
+        2.817731322889432
+      ],
+      [
+        0.0,
+        1.85,
+        2.783863455344792
+      ],
+      [
+        0.5319999999999999,
+        0.34,
+        2.8934989652129826
+      ],
+      [
+        0.5319999999999999,
+        0.65,
+        2.862539747449379
+      ],
+      [
+        0.5319999999999999,
+        1.05,
+        2.82259236968989
+      ],
+      [
+        0.5319999999999999,
+        1.5,
+        2.7776515697104647
+      ],
+      [
+        0.5319999999999999,
+        1.85,
+        2.7438070612815153
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 9080,
+      "matchedOriginalBodyTriangles": 9080,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.1060000000000001
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.05357871686704074
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      3.319
+    ]
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "number": 53,
+  "groupNumber": 9,
+  "group": "소방·구조",
+  "name": "도시 탐색 구조 대원",
+  "slug": "urban-search-rescuer",
+  "kind": "character",
+  "identifyingFeatures": "구조 헬멧·탐색 장비·장갑",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "도시 탐색 구조 대원",
+  "scientificName": "urban search rescuer",
+  "form": "urban-search-rescuer",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-urban-search-rescuer-001-v1",
+  "glb": "053-urban-search-rescuer/ew3d-c132-urban-search-rescuer-001-v1.glb",
+  "preview": "053-urban-search-rescuer/ew3d-c132-urban-search-rescuer-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7938,
+    "depth": 0.4258,
+    "height": 1.7698
+  },
+  "nominalBodyHeightGameUnits": 1.732,
+  "triangles": 3004,
+  "bytes": 389760,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2879575819303816,
+        0.965047031334252,
+        0.1049989486581975
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.30352285662932116,
+        0.965047031334252,
+        0.16207162255430918
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.04924852914744472,
+        1.5925351386975013,
+        0.17039385609334218
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.03368325444850519,
+        1.5925351386975013,
+        0.17039385609334218
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.007782637349469768,
+        1.5772811694925406,
+        0.0375494249627928
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.007782637349469768,
+        0.0,
+        0.07386839926031841
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1271164100413396,
+        0.0,
+        0.07386839926031841
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11155113534240009,
+        0.0,
+        0.07386839926031841
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.007782637349469768,
+        1.058438679527889,
+        0.6394067133217886
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.007782637349469768,
+        0.05,
+        0.21291818657084505
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "vest 역할 의상",
+    "single 정적 자세",
+    "helmet 머리 장비",
+    "radio 착용 소품",
+    "detector 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "helmet",
+    "primary": "detector",
+    "secondary": "radio",
+    "pose": "single"
+  },
+  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · radio 착용 소품 · detector 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "4e970da05e76a1969df1d7a3a7c2686c32ff12d3971a524ab3bbf0e10e9ecfe1",
+  "fileSHA256": "acfc94448db32bb02d8964067a66cc86253d1db389393b8ccc041c7d546c348f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "053-urban-search-rescuer/ew3d-c132-urban-search-rescuer-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

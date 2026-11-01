@@ -1,0 +1,77 @@
+{
+  "number": 81,
+  "koreanName": "삼나무",
+  "scientificName": "Cryptomeria japonica",
+  "slug": "cryptomeria-japonica",
+  "groupNumber": 17,
+  "group": "그 밖의 침엽수",
+  "architecture": "cryptomeria",
+  "signature": "첨탑형 수관·굽은 송곳형 잎",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-cryptomeria-japonica-002-v1",
+  "glb": "081-cryptomeria-japonica/ew3d-nature-conifer-cryptomeria-japonica-002-v1.glb",
+  "preview": "081-cryptomeria-japonica/ew3d-nature-conifer-cryptomeria-japonica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.3957,
+    "depth": 4.408,
+    "height": 8.165
+  },
+  "triangles": 15122,
+  "bytes": 1912944,
+  "geometrySHA256": "2c80586945d971f9b64a80e13963851358783f0a98150d259b67597283d252f5",
+  "fileSHA256": "a3af723c779aa6e1307c4b2cc8a17c25a8e6aa02da9f31811bef81acd88b8bb1",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.27112360649525225,
+        0.02541765629187163,
+        -0.08040864571458428
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.20388496046301455,
+        1.0628176562918714,
+        -0.05878858792035832
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.826878197543332,
+        7.965517656291871,
+        -0.3691704244788523
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.358701,
+      "height": 1.0373999999999999,
+      "center": [
+        -0.27112360649525225,
+        0.5441176562918716,
+        -0.08040864571458428
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

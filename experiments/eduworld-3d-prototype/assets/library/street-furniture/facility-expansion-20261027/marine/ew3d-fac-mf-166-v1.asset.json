@@ -1,0 +1,67 @@
+{
+  "number": 96,
+  "researchId": "MF-166",
+  "assetId": "ew3d-fac-mf-166-v1",
+  "name": "항로 준설토 중간 처리장",
+  "field": "해양·항만",
+  "family": "marine",
+  "group": "equipment.facility.marine",
+  "features": "탈수 구획·침전지",
+  "drawnFunctionalFeatures": [
+    "pool"
+  ],
+  "assetUnit": "옥외 고정 설비",
+  "catalogueCategory": "outdoor-equipment",
+  "glb": "../../street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-166-v1.glb",
+  "gamePath": "assets/library/street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-166-v1.glb",
+  "dimensions": {
+    "width": 5.0,
+    "depth": 3.0,
+    "height": 0.63
+  },
+  "entrance": null,
+  "interiorType": null,
+  "triangles": 96,
+  "bytes": 16100,
+  "geometrySHA256": "063fa6340c01af8bc3a6d20884a1b6fa42610858d41b721c871f39167e7e32b2",
+  "fileSHA256": "c983cf6e1e46f89a916f4c59f8cb7e0eb905554c114a4f0b038c408c77201050",
+  "preview": "../../street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-166-v1-oblique.png",
+  "frontPreview": "../../street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-166-v1-front.png",
+  "sidePreview": "../../street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-166-v1-side.png",
+  "sourceRefs": [
+    "port"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": false,
+  "koreanName": "항로 준설토 중간 처리장",
+  "dimensionsGameUnits": {
+    "width": 5.0,
+    "depth": 3.0,
+    "height": 0.63
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": false,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "정해진 부지 경계와 고정 설비만. 차량·선박·크레인 애니메이션·실제 운영 기능은 별도 작업.",
+  "comparison": {
+    "name": "등대 관리동 · A · 기본형",
+    "id": "model:ew3d-bld-cct-t13-12-a-v1",
+    "assetId": "ew3d-bld-cct-t13-12-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/T13/ew3d-bld-cct-t13-12-a-v1.glb"
+  },
+  "differences": "보유 명세의 ‘등대 관리동’와 비교해 탈수 구획·침전지의 전용 구성은 명시되지 않았다. 별도 공정·장치와 배치 단위를 가진 후보로 분류했다. 메시를 직접 대조하면 일부가 이미 표현되어 있을 수 있다.",
+  "collisionRecommendation": "blocking conservative equipment footprint; no runtime operation"
+}

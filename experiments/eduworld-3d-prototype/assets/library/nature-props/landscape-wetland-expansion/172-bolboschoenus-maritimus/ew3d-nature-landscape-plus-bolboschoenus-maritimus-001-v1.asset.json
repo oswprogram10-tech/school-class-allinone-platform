@@ -1,0 +1,73 @@
+{
+  "number": 172,
+  "koreanName": "매자기형",
+  "scientificName": "Bolboschoenus maritimus",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "bulrush",
+  "height": 0.65,
+  "seed": 4117643745,
+  "variantCount": 2,
+  "slug": "bolboschoenus-maritimus",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "곧은 줄기 끝의 갈색 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-bolboschoenus-maritimus-001-v1",
+  "glb": "172-bolboschoenus-maritimus/ew3d-nature-landscape-plus-bolboschoenus-maritimus-001-v1.glb",
+  "preview": "172-bolboschoenus-maritimus/ew3d-nature-landscape-plus-bolboschoenus-maritimus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7651,
+    "depth": 0.5542,
+    "height": 0.5786
+  },
+  "triangles": 2004,
+  "bytes": 259604,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.12655138457645068,
+        0.0005724429039362398,
+        -0.054951212178412215
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.12189205301219788,
+        0.0005724429039362398,
+        0.041644240455181156
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.016448615423549334,
+        0.0005724429039362398,
+        -0.054951212178412215
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "6bea2094314ca9416e3e063b4e7802f72bf27d8ed09d08bf1548d77dad2a8a5d",
+  "fileSHA256": "f8a602f30f4f0979c9931031e9986d2254ee8575dc55fbe0b5cba9f5a73498ed",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

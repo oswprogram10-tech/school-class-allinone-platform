@@ -1,0 +1,62 @@
+{
+  "operation": "operations/build/schoolclassscorecheck/ODlmNGZiNWEtYmEyYi00YjFlLTgwZTMtYzUyOTBjZGI5MmMz",
+  "parent_image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/api@sha256:2e6f06286e3d8c98e84cb31787c69b2a00d34f16a6a347c4e84be81e855c35bd",
+  "previous_revision": "projects/schoolclassscorecheck/locations/us-central1/services/think-grow-api/revisions/think-grow-api-00082-jud",
+  "image_tag": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/api:oidc-basic-6bede3e01c31",
+  "changed_source": "cloud/oidc_provider.py",
+  "source_sha256": "561373655d0414e2b2638c430292982392bd08c6bbfe54b92eaba65f3712d500",
+  "activated": true,
+  "build_id": "89f4fb5a-ba2b-4b1e-80e3-c5290cdb92c3",
+  "image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/api@sha256:a94102e5857e8f0afec9becbc9d9dd2a9de1e80fa63d71143a74f0031415e875",
+  "candidate_revision": "projects/schoolclassscorecheck/locations/us-central1/services/think-grow-api/revisions/think-grow-api-00084-vom",
+  "preview_checks": {
+    "/health": 200,
+    "/ready": 200,
+    "/api/essay/classes": 401,
+    "/api/marketplace/search": 401,
+    "/api/oidc/b22-roster": 401,
+    "discovery": 200,
+    "public_jwks": 200
+  },
+  "environment_preserved": true,
+  "real_library_preview_checks": {
+    "b21": {
+      "valid_client_invalid_code": 400,
+      "wrong_secret_denied": 401
+    },
+    "b22": {
+      "valid_client_invalid_code": 400,
+      "wrong_secret_denied": 401
+    }
+  },
+  "hosting_checks": {
+    "/health": 200,
+    "/ready": 200,
+    "/api/essay/classes": 401,
+    "/api/marketplace/search": 401,
+    "/api/oidc/b22-roster": 401,
+    "discovery": 200,
+    "public_jwks": 200
+  },
+  "real_library_hosting_checks": {
+    "b21": {
+      "valid_client_invalid_code": 400,
+      "wrong_secret_denied": 401
+    },
+    "b22": {
+      "valid_client_invalid_code": 400,
+      "wrong_secret_denied": 401
+    }
+  },
+  "full_live_sso_verified": false,
+  "catalog_advertised": false,
+  "hosting_app_ui_deployed": false,
+  "github_pushed": false,
+  "protocol_unit_tests": 9,
+  "academic_profile_tests": 5,
+  "launcher_scenarios": 27,
+  "academic_ui_tests": 1,
+  "cleanup_receipt": "docs/releases/b21-b22-interrupted-probe-cleanup-2026-10-29.json",
+  "build_source_sha256": "6bede3e01c31417bd03f3f9aa41e9123a7c1d325a96413b23373620c1f28b599",
+  "build_source_object": "sources/apps/oidc-basic-fix/6bede3e01c31417bd03f3f9aa41e9123a7c1d325a96413b23373620c1f28b599.tar.gz"
+}

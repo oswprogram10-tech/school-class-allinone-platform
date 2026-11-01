@@ -1,0 +1,317 @@
+{
+  "number": 22,
+  "groupNumber": 3,
+  "group": "숲·강가의 소형 포유동물",
+  "koreanName": "오소리",
+  "slug": "badger",
+  "silhouetteCue": "낮은 몸통·긴 주둥이·튼튼한 앞발",
+  "habitat": "숲·강가·도시 녹지",
+  "placement": "ground",
+  "scaleClass": "소형–중형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/022-badger/ew3d-a160-badger-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "badger",
+  "form": "badger",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-badger-001-v1",
+  "glb": "022-badger/ew3d-a160-badger-001-v1.glb",
+  "preview": "022-badger/ew3d-a160-badger-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3447,
+    "depth": 0.99,
+    "height": 0.5259
+  },
+  "triangles": 4244,
+  "bytes": 552804,
+  "frontAxis": "+Z",
+  "anchors": {
+    "hind.left.knee": {
+      "position": [
+        -0.09757999999999999,
+        0.15867,
+        -0.21480077244835633
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.left.hock": {
+      "position": [
+        -0.10933999999999999,
+        0.072885,
+        -0.23453777244835633
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
+    "hind.left.root": {
+      "position": [
+        -0.0875,
+        0.23220000000000002,
+        -0.22641077244835633
+      ],
+      "kind": "limb-root"
+    },
+    "hind.left.tip": {
+      "position": [
+        -0.11549999999999999,
+        0.027950000000000003,
+        -0.22641077244835633
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.left.contact": {
+      "position": [
+        -0.11549999999999999,
+        0.0,
+        -0.22641077244835633
+      ],
+      "kind": "ground-contact"
+    },
+    "front.left.knee": {
+      "position": [
+        -0.09757999999999999,
+        0.15867,
+        0.13631822755164363
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.left.hock": {
+      "position": [
+        -0.10933999999999999,
+        0.072885,
+        0.13817582755164365
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
+    "front.left.root": {
+      "position": [
+        -0.0875,
+        0.23220000000000002,
+        0.13980122755164365
+      ],
+      "kind": "limb-root"
+    },
+    "front.left.tip": {
+      "position": [
+        -0.11549999999999999,
+        0.027950000000000003,
+        0.13980122755164365
+      ],
+      "kind": "limb-tip"
+    },
+    "front.left.contact": {
+      "position": [
+        -0.11549999999999999,
+        0.0,
+        0.13980122755164365
+      ],
+      "kind": "ground-contact"
+    },
+    "hind.right.knee": {
+      "position": [
+        0.09757999999999999,
+        0.15867,
+        -0.21480077244835633
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.right.hock": {
+      "position": [
+        0.10933999999999999,
+        0.072885,
+        -0.23453777244835633
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
+    "hind.right.root": {
+      "position": [
+        0.0875,
+        0.23220000000000002,
+        -0.22641077244835633
+      ],
+      "kind": "limb-root"
+    },
+    "hind.right.tip": {
+      "position": [
+        0.11549999999999999,
+        0.027950000000000003,
+        -0.22641077244835633
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.right.contact": {
+      "position": [
+        0.11549999999999999,
+        0.0,
+        -0.22641077244835633
+      ],
+      "kind": "ground-contact"
+    },
+    "front.right.knee": {
+      "position": [
+        0.09757999999999999,
+        0.15867,
+        0.13631822755164363
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.right.hock": {
+      "position": [
+        0.10933999999999999,
+        0.072885,
+        0.13817582755164365
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
+    "front.right.root": {
+      "position": [
+        0.0875,
+        0.23220000000000002,
+        0.13980122755164365
+      ],
+      "kind": "limb-root"
+    },
+    "front.right.tip": {
+      "position": [
+        0.11549999999999999,
+        0.027950000000000003,
+        0.13980122755164365
+      ],
+      "kind": "limb-tip"
+    },
+    "front.right.contact": {
+      "position": [
+        0.11549999999999999,
+        0.0,
+        0.13980122755164365
+      ],
+      "kind": "ground-contact"
+    },
+    "eye.left": {
+      "position": [
+        -0.09035697695264165,
+        0.4401577671697998,
+        0.40759136396480855
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.08734437390464166,
+        0.4401577671697998,
+        0.4116081680288085
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.2537,
+        -0.04330477244835634
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.4257000000000001,
+        0.33214722755164366
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.26296650000000005,
+        0.49501526733376794
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "종별 몸 비율·귀·주둥이·꼬리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+    "완만한 발바닥 지지 자세"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 22,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "legPosture": "plantigrade-standing",
+    "legPostureRevision": "2026-10-27-species-stance-r3",
+    "legCount": 4,
+    "bodyPlan": "quadruped",
+    "tailStyle": "short",
+    "faceEyeScaleFactor": 1.19,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "3a3d6639949d39c872937651271cbbfe3949f92c8f24e47004d7de55a88f11d9",
+  "fileSHA256": "8bd147f6bda4db1d4bd96bea5726c06186e1d3cbc31406f9029baf2968ae2aa2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "022-badger/ew3d-a160-badger-001-v1-side.png",
+  "visualSignature": "종별 몸 비율·귀·주둥이·꼬리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴 · 완만한 발바닥 지지 자세",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 22,
+    "face": "눈을 작게 유지하면서 흰 얼굴 줄과 분리",
+    "identity": "길쭉한 머리와 흑백 얼굴 무늬를 분명히",
+    "caution": "너구리형 원형 마스크로 통일하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

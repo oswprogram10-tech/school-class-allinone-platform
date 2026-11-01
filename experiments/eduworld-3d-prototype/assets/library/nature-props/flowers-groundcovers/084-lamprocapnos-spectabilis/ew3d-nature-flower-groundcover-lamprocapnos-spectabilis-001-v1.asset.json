@@ -1,0 +1,62 @@
+{
+  "number": 84,
+  "koreanName": "금낭화",
+  "scientificName": "Lamprocapnos spectabilis",
+  "modeledTaxon": "Lamprocapnos spectabilis",
+  "slug": "lamprocapnos-spectabilis",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "금낭화"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-lamprocapnos-spectabilis-001-v1",
+  "glb": "084-lamprocapnos-spectabilis/ew3d-nature-flower-groundcover-lamprocapnos-spectabilis-001-v1.glb",
+  "preview": "084-lamprocapnos-spectabilis/ew3d-nature-flower-groundcover-lamprocapnos-spectabilis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8118,
+    "depth": 0.2937,
+    "height": 0.6031
+  },
+  "triangles": 1776,
+  "bytes": 230540,
+  "habit": "clump",
+  "floralArchitecture": "heart-raceme",
+  "leafType": "pinnate",
+  "signature": "clump / heart-raceme / pinnate 잎 / 5갈래 기본 화피",
+  "petalColor": "E6B0BF",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.26051694151313276,
+        0.001057199795337114,
+        -0.006166855750315725
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.26051694151313276,
+        0.001057199795337114,
+        -0.006166855750315725
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "0910b9515e9e3f092da342746e0b6ce0682b05c92cb3b4b0bc4e7dad88259e6b",
+  "fileSHA256": "bd6eb375e2692f38494d5e481864f59996f843a83abe2b17260ff57e059e6832",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

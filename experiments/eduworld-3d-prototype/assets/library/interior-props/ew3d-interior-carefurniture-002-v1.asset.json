@@ -1,0 +1,48 @@
+{
+  "number": 40,
+  "slug": "carefurniture",
+  "koreanName": "돌봄·휴식 가구",
+  "variant": 2,
+  "variantName": "대기 소파",
+  "group": "실내 가구",
+  "folder": "interior-props",
+  "assetId": "ew3d-interior-carefurniture-002",
+  "glb": "interior-props/ew3d-interior-carefurniture-002-v1.glb",
+  "preview": "interior-props/ew3d-interior-carefurniture-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.76,
+    "depth": 0.725,
+    "height": 1.005
+  },
+  "triangles": 72,
+  "bytes": 14148,
+  "geometrySHA256": "f1afee30daaafe73c2e96ef08f7c499e1c6b1cb5b020e1139f5b32afa4929841",
+  "fileSHA256": "6256f15a7a0136591d75f22f46b045844a031000321841210a8d818fa1c943b3",
+  "anchors": {
+    "sit.0": {
+      "position": [
+        -0.4,
+        0.53,
+        0.0625
+      ]
+    },
+    "sit.1": {
+      "position": [
+        0.4,
+        0.53,
+        0.0625
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "길이1.5~2, 좌·누움 높이0.4~0.6. 사람 비례를 지키고 눕기·앉기 접속점 및 주변 접근 공간을 기록합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

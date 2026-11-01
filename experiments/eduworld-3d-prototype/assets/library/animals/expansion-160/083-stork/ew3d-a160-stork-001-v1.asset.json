@@ -1,0 +1,165 @@
+{
+  "number": 83,
+  "groupNumber": 11,
+  "group": "물가·바다 조류",
+  "koreanName": "황새",
+  "slug": "stork",
+  "silhouetteCue": "큰 몸통·곧은 긴 부리·긴 다리",
+  "habitat": "습지·하천·해안",
+  "placement": "ground",
+  "scaleClass": "소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/083-stork/ew3d-a160-stork-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "stork",
+  "form": "stork",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-stork-001-v1",
+  "glb": "083-stork/ew3d-a160-stork-001-v1.glb",
+  "preview": "083-stork/ew3d-a160-stork-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3942,
+    "depth": 1.1307,
+    "height": 1.6236
+  },
+  "triangles": 2152,
+  "bytes": 282248,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.09840871737506403,
+        1.5151749539310135,
+        0.26575089560178694
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.09440958623906402,
+        1.5151749539310135,
+        0.2710830704497869
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.11220000000000001,
+        0.0,
+        0.0007883658536585736
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.11220000000000001,
+        0.0,
+        0.0007883658536585736
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.9283225935443049,
+        -0.03221163414634143
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.494152593544305,
+        0.1921883658536586
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.8118222967721525,
+        0.5653483658536586
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "긴 정강이·종별 길이의 목·물가 관찰 부리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 83,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.12,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 3,
+    "rearToesPerFoot": 1,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "4cf6339cc7846d6af4aba77d74dc175ff438b3992d5b78ff1935146b7edacdcd",
+  "fileSHA256": "6a0b7603624473ac0c2106205b4b4ffe7f6f4a97e5df4fcd1bb477806c6b861c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "083-stork/ew3d-a160-stork-001-v1-side.png",
+  "visualSignature": "긴 정강이·종별 길이의 목·물가 관찰 부리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 83,
+    "face": "작은 옆눈 주변을 부드럽게 정리",
+    "identity": "긴 곧은 부리와 흰 머리 형태 유지",
+    "caution": "부리를 왜가리보다 짧고 넓은 오리형으로 바꾸지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

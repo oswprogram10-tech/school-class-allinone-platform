@@ -1,0 +1,12 @@
+{
+  "checkedDate": "2026-10-28",
+  "modelsPresent": 430,
+  "fileHashesMatch": 430,
+  "registeredModels": 430,
+  "viewsPresent": 1290,
+  "pendingSetsUncreated": 121,
+  "firstExistingModel": "assets/library/buildings/facility-expansion-20261027/industry/ew3d-fac-mf-011-v1.glb",
+  "restartedOrOverwritten": false,
+  "catalogueModified": false,
+  "scope": "Resume readiness audit of completed existing assets; no new models or runtime/source changes"
+}

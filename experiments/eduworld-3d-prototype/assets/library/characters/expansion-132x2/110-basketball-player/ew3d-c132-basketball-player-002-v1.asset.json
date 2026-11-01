@@ -1,0 +1,168 @@
+{
+  "number": 110,
+  "groupNumber": 19,
+  "group": "체육·스포츠",
+  "name": "농구 선수",
+  "slug": "basketball-player",
+  "kind": "character",
+  "identifyingFeatures": "농구 유니폼·농구공·농구화",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "농구 선수",
+  "scientificName": "basketball player",
+  "form": "basketball-player",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-basketball-player-002-v1",
+  "glb": "110-basketball-player/ew3d-c132-basketball-player-002-v1.glb",
+  "preview": "110-basketball-player/ew3d-c132-basketball-player-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9377,
+    "depth": 0.4197,
+    "height": 1.712
+  },
+  "nominalBodyHeightGameUnits": 1.712,
+  "triangles": 3728,
+  "bytes": 480848,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.41625030820763564,
+        1.251357018752621,
+        0.05291379843981159
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.33251249809516226,
+        0.9539033011802768,
+        0.05291379843981159
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.016185315097576335,
+        1.574145587442334,
+        0.061139932284398485
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.06578882665546423,
+        1.574145587442334,
+        0.061139932284398485
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.024801755778943946,
+        1.5590677610688395,
+        -0.07017049848667573
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.024801755778943946,
+        0.0,
+        -0.03427091188311692
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1116166733145795,
+        0.0,
+        -0.0906845479744236
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.1612201848724674,
+        0.0,
+        0.02214272420818976
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.024801755778943946,
+        1.0462165238751422,
+        0.524736936658013
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.024801755778943946,
+        0.05,
+        0.20984627702108294
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "sport 역할 의상",
+    "single 정적 자세",
+    "basketball 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "sport",
+    "headgear": "none",
+    "primary": "basketball",
+    "secondary": "none",
+    "pose": "single"
+  },
+  "visualSignature": "짧은 머리 · sport 역할 의상 · single 정적 자세 · basketball 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "a7e56368f0f104a9a2296306eab49b9ca382f62fb5e6427d128a5127c36e14f6",
+  "fileSHA256": "62d08202b1b0cefa384a1e9b87931bb1e504503e81fd6d7a2ca53012b4f5d7db",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "110-basketball-player/ew3d-c132-basketball-player-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

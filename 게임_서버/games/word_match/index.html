@@ -187,6 +187,7 @@
       tile.className = 'tile';
       tile.innerText = item.text;
       tile.dataset.id = item.id;
+      tile.dataset.type = item.type;
       tile.onclick = () => onTileClick(tile, item);
       grid.appendChild(tile);
     });
@@ -199,7 +200,19 @@
       selectedTile = tile;
       tile.classList.add('selected');
     } else {
-      if (selectedTile.dataset.id === tile.dataset.id) {
+      // Online builds record each resolved pair for server-side answer checks.
+      // Local builds retain the existing device-reported score path.
+      if (typeof ClassroomGame.submitAnswer === 'function') {
+        ClassroomGame.submitAnswer(Number(selectedTile.dataset.id), {
+          pair_id: Number(tile.dataset.id),
+          first_type: selectedTile.dataset.type,
+          second_type: tile.dataset.type
+        });
+      }
+      const samePair = selectedTile.dataset.id === tile.dataset.id;
+      const distinctCardTypes = typeof ClassroomGame.submitAnswer !== 'function'
+        || selectedTile.dataset.type !== tile.dataset.type;
+      if (samePair && distinctCardTypes) {
         // 일치
         selectedTile.classList.remove('selected');
         selectedTile.classList.add('matched');

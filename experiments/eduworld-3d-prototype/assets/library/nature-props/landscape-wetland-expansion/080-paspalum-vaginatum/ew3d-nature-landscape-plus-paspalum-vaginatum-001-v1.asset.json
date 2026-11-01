@@ -1,0 +1,73 @@
+{
+  "number": 80,
+  "koreanName": "시쇼어패스팔럼",
+  "scientificName": "Paspalum vaginatum",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "fork-spike",
+  "height": 0.15,
+  "seed": 637601917,
+  "variantCount": 2,
+  "slug": "paspalum-vaginatum",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "두 갈래 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-paspalum-vaginatum-001-v1",
+  "glb": "080-paspalum-vaginatum/ew3d-nature-landscape-plus-paspalum-vaginatum-001-v1.glb",
+  "preview": "080-paspalum-vaginatum/ew3d-nature-landscape-plus-paspalum-vaginatum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3138,
+    "depth": 0.1926,
+    "height": 0.1393
+  },
+  "triangles": 2040,
+  "bytes": 264080,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.10536533476905632,
+        0.0001335183400478816,
+        -0.04177904113198586
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.10311866880183755,
+        0.0001335183400478816,
+        0.03928007995914142
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.014634665230943672,
+        0.0001335183400478816,
+        -0.04177904113198586
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "698dffb785e1406048f8d87374d399d4dbd2f65ee8805a7722f774b0ed9027c3",
+  "fileSHA256": "9ceb758b8612b93983c83ab4d99b4e1834fb8fac9bd9b464aec81f1c733a55a5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

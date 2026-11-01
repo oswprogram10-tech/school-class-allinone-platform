@@ -1,0 +1,64 @@
+A04 input record — 2026-10-25
+Repository: C:\Users\oswtv\Documents\Codex\thinkgrow-platform-integration
+Branch: codex/integrate-remote-main-20261019
+Worktree: existing uncommitted integration worktree; nothing was reverted or cleaned.
+
+Instructions and scope read before implementation
+- AGENTS.md
+- .mece/WAVE.md
+- .mece/SYNTHESIS.md
+- docs/research/thinkgrow-feature-gap-triage-2026-10-25.md (A04 여러 활동을 묶는 수업 흐름 저장·재실행)
+- .mece/cells/A03-WEEKLY-CALENDAR-20261025/REPORT.md
+- .mece/cells/A07-CHOICE-DISTRIBUTIONS-20261025/REPORT.md
+- .mece/cells/A14-MARKETPLACE-COLLECTIONS-20261025/REPORT.md (reference-only reuse pattern)
+- .mece/cells/A16-COPY-AND-ASSIGN-20261025/REPORT.md (copy-then-assign and idempotency pattern)
+
+Existing implementation inspected
+- 서버/essay_stage2.py (lesson_templates, builtin W32 template, clone, AI promise,
+  game reflection assignment)
+- 서버/essay_service.py (problems, assignment creation, draft/published status,
+  class access, bundle creation)
+- 서버/essay_foundation.py (class_access with owner and co-teacher grants)
+- 서버/inquiry_service.py (activity ownership, entry code, groups, clone)
+- 서버/essay_api.py (GET/POST action routing)
+- cloud/learning_extensions.py (lesson template actions, assignment delegation,
+  game reflection assignment, audit helper, COLLECTIONS tuple)
+- cloud/assessment_data.py (create_assignment/create_bundle authorization and
+  draft handling)
+- cloud/inquiry_service.py (activity ownership and class access)
+- cloud/service_container.py (lazy service providers)
+- cloud/backup_scope.py (CollectionRule and KNOWN_COLLECTIONS coverage)
+- 학생용_프로그램/essay-stage2.js (local lessonTemplatesView)
+- cloud/site/cloud-learning-ui.js (cloud lessonTemplatesView)
+- 학생용_프로그램/essay.js, cloud/site/cloud-ui-scope.js (el/button/field/api/card)
+- tests/test_essay_stage2.py, tests/test_firebase_learning_extensions.py,
+  tests/test_firebase_inquiry.py, tests/test_firebase_backup*.py,
+  tests/test_firebase_cloud_ui.js, tests/test_essay_browser.js
+
+Constraints identified before implementation
+- Reuse the existing lesson template, problem, assignment, inquiry, and game
+  reflection contracts. Do not create a parallel lesson or activity system.
+- A stored flow must reference only teacher-owned sources. Builtin templates are
+  read-only, so a flow can be saved only on a teacher-owned clone.
+- Running a flow in another class must copy the inquiry activity definition only.
+  Groups, members, notes, reflections, exit tickets, and files must not be copied.
+- Original problems, inquiry activities, games, and template sessions must remain
+  unchanged.
+- A retry must not silently duplicate already-created assignments. A deterministic
+  run key and an idempotency ledger are required on both backends.
+- Partial failures must be reported per step, never hidden or auto-retried.
+- Use the existing learning-review gate for non-draft assignments; the UI should
+  default to draft.
+- No new public feed, student messaging, or cross-teacher flow sharing.
+- The cloud backup manifest must classify the new collection and continue to
+  validate coverage.
+
+Synthetic fixtures only
+- Local: temporary SQLite database from the existing EssayService fixture, with a
+  teacher, two classes, two problems, and one inquiry activity.
+- Cloud: MockFirestore with two classes, a stored problem, an inquiry activity, a
+  cloned template, and a fake inquiry provider that clones only the definition.
+- UI: controlled Node VM DOM with mocked lesson-templates, detail, problems,
+  lesson-flow-save, lesson-flow-run, problem-shares, ai-promise, and students.
+- No production data, real accounts, live Firebase/Cloud Run, network, browser, or
+  package installs. No commit, push, merge, or deploy.

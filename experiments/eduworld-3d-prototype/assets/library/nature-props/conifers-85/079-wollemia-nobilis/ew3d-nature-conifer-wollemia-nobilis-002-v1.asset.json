@@ -1,0 +1,77 @@
+{
+  "number": 79,
+  "koreanName": "울레미소나무",
+  "scientificName": "Wollemia nobilis",
+  "slug": "wollemia-nobilis",
+  "groupNumber": 16,
+  "group": "남반구 침엽수",
+  "architecture": "wollemi",
+  "signature": "길쭉한 평면 잎가지·울퉁불퉁한 수피",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-wollemia-nobilis-002-v1",
+  "glb": "079-wollemia-nobilis/ew3d-nature-conifer-wollemia-nobilis-002-v1.glb",
+  "preview": "079-wollemia-nobilis/ew3d-nature-conifer-wollemia-nobilis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.9201,
+    "depth": 4.8006,
+    "height": 7.23
+  },
+  "triangles": 16130,
+  "bytes": 2039960,
+  "geometrySHA256": "96bb30fd1db2664160ea1c3dfe200abe272fcaa6dd5551be85e9279fa102c94e",
+  "fileSHA256": "ddf4dac7ce834cc096ee4510bea15eb86ed62a186ffc3ac2901c2d0cc1bfca86",
+  "anchors": {
+    "root": {
+      "position": [
+        0.08893657590920245,
+        0.02061518280494464,
+        -0.13871800464727868
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.18781063072647058,
+        1.4342151828049445,
+        -0.09677162019763272
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.30672031522334586,
+        7.053275182804945,
+        -0.39447843726705895
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3177066,
+      "height": 1.4136,
+      "center": [
+        0.08893657590920245,
+        0.7274151828049447,
+        -0.13871800464727868
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

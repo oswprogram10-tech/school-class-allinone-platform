@@ -1,0 +1,81 @@
+{
+  "number": 16,
+  "koreanName": "스티파 페나타",
+  "scientificName": "Stipa pennata",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "awned",
+  "height": 0.6,
+  "seed": 1291018356,
+  "variantCount": 2,
+  "slug": "stipa-pennata",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "길게 뻗은 까끄라기",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-stipa-pennata-002-v1",
+  "glb": "016-stipa-pennata/ew3d-nature-landscape-plus-stipa-pennata-002-v1.glb",
+  "preview": "016-stipa-pennata/ew3d-nature-landscape-plus-stipa-pennata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7832,
+    "depth": 0.7402,
+    "height": 0.7506
+  },
+  "triangles": 7056,
+  "bytes": 896436,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.15364665406219252,
+        0.0005946112337543772,
+        0.009712736726985888
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1463201302756096,
+        0.0005946112337543772,
+        0.12634060015289983
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.003915881005151056,
+        0.0005946112337543772,
+        -0.16228226800375237
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.01900934593780748,
+        0.0005946112337543772,
+        0.009712736726985888
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "af9595fa6d0c5b987d607d66a86486d66eda55cb48271effe614446293c2d991",
+  "fileSHA256": "752300b84b85499dd4f6e6b433fe0aa0b6ae01dfb54042d63a0aefa5d789fbf9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

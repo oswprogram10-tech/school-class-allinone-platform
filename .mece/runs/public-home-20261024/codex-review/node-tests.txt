@@ -1,0 +1,60 @@
+✔ AT11 save error keeps input, shows failure, and retries the same receipt (45.0372ms)
+✔ FR12 continuous typing has a 30-second save and 5-second debounce (8.3604ms)
+✔ FR13 submission waits for acknowledgement and never claims success on failure (6.8767ms)
+✔ transient read failure recovers but a write is never replayed automatically (167.7015ms)
+✔ cloud school signup UI previews, applies without a password, resumes after approval, then completes registration (6.6602ms)
+✔ Teacher Pilot UI: dashboard renders accessible program scope, assignment counts, and no fabricated stats (16.9234ms)
+✔ Teacher Pilot UI: dashboard includes accessible co-teacher classes and excludes non-analyze classes from learning results (8.5097ms)
+✔ Teacher Pilot UI: dashboard keeps score and level learning groups separate and hides student identities (5.8808ms)
+✔ Teacher Pilot UI: dashboard distinguishes a real zero from missing data (5.4033ms)
+✔ Teacher Pilot UI: dashboard shows report error instead of inventing zero submission counts (5.7853ms)
+✔ Teacher Pilot UI: classView renders compact roster rows and accessible credentialModal on code issue (5.8899ms)
+✔ Teacher Pilot UI: gradeView renders split-view layout and updates accessible grading stamp (6.7115ms)
+✔ Student Expansion UI: multimodal tabs preserve DOM state and auto-stop microphone on tab switch (15.0939ms)
+✔ Question Types UI: teacher editor dynamically switches config forms for all question types (8.0028ms)
+✔ Question Types UI: student solving widgets render, interact, sync structured answer and submit (6.1812ms)
+✔ Question Types UI: gradeView renders structured comparisons for true_false, matching, and ordering (8.0004ms)
+✔ Question Types UI: editor serializes matching pairs and converts fill_in_blank tokens on save (28.7779ms)
+✔ Question Types UI: matching draft then save preserves pair text and generates non-correlating IDs (11.2963ms)
+✔ Question Types UI: score editing persists to max_score and binds correctly from existing max_score (15.9544ms)
+✔ Student UI: save failure retry reuses request_id if answer unchanged, issues new request_id if answer changed (8.419ms)
+✔ General Tasks & Announcements UI: teacher create/publish -> student complete -> teacher revision request -> student re-complete -> teacher verify -> announcement publish/ack -> recheck cycle (24.3271ms)
+✔ Classroom Toolkit UI: teacher panel names class, ticks timer DOM-only, and drives focus/picker/board (16.1924ms)
+✔ Classroom Toolkit UI: student receiver shows focus guide, auto-clears on expiry, and badges the timer (3.7006ms)
+✔ Classroom Toolkit UI: teacher controls stay hidden without an authenticated teacher session (4.8303ms)
+✔ Classroom Toolkit UI: an unmarked page does not assume the teacher role (8.5518ms)
+✔ AI Authoring UI: open modal -> search standards -> inspect masked PII preview -> agree -> generate -> load draft into editor (12.1903ms)
+✔ AI Authoring UI: teacher unlinked draft history listing, load, and deletion (7.6795ms)
+{
+  "kind": "controlled DOM/VM UI smoke (mock API only; not real backend)",
+  "passed": true,
+  "checks": 14,
+  "scenarios": [
+    "foundation: cloud disk, ISO/epoch dates, grant editing, persistent login QR, separate lesson record",
+    "foundation: shared teacher, no class, failed/foreign status, empty students",
+    "operations: independent API failure, libraries, privacy review, audit and archive",
+    "AI settings: OpenAI, Claude and Gemini can be selected and saved without exposing existing keys",
+    "student privacy: request payload and empty membership disables submission",
+    "templates: text-safe list, clone, AI rules and stale import preview",
+    "support/voice: load before save, lexical class, preserve unseen fields, audio upload, student scoped GET",
+    "peer review: actual button helper submits without event; moderation redraw clears",
+    "existing scaffold, common feedback, compare, statistics and curriculum use implemented shapes",
+    "stage4: evidence results map without rewriting actual provider responses",
+    "student portfolio: membership chosen explicitly; OCR unavailable is visible",
+    "full stage4 requires a reviewed preview before provider-backed batch proposal",
+    "student AI promise acknowledgement and OCR upload/recognition use actual payloads",
+    "full submitted student answer tolerates cloud detail without history and fetches public tools"
+  ],
+  "firebaseEmulatorsStarted": 0,
+  "networkRequests": 0,
+  "physicalDevicesTested": 0
+}
+✔ tests\test_firebase_cloud_ui.js (340.985ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 691.3648

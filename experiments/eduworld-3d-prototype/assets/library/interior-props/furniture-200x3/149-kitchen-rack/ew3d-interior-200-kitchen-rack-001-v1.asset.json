@@ -1,0 +1,71 @@
+{
+  "number": 149,
+  "localIndex": 8,
+  "groupNumber": 15,
+  "group": "주방 가구",
+  "koreanName": "오픈 주방 랙",
+  "scientificName": "kitchen rack",
+  "slug": "kitchen-rack",
+  "form": "kitchen-rack",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "1열·3단 수납 · 기본 균형형",
+  "designFeatures": [
+    "1열·3단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-kitchen-rack-001-v1",
+  "glb": "149-kitchen-rack/ew3d-interior-200-kitchen-rack-001-v1.glb",
+  "preview": "149-kitchen-rack/ew3d-interior-200-kitchen-rack-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.45,
+    "height": 1.5
+  },
+  "triangles": 136,
+  "bytes": 22984,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.534,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        1.0190000000000001,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "fc016b47ce9c9e19600878e0dd997dcc1017783f11afdc0bef9891c2b72cd8fa",
+  "fileSHA256": "6ba5c3434b5253234a8ce99b3de0a48d4baed579ec8ad6212d4f57dcf6e9bb8c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

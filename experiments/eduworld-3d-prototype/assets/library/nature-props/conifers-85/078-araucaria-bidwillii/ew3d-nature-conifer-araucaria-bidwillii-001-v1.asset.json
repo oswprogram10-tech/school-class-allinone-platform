@@ -1,0 +1,77 @@
+{
+  "number": 78,
+  "koreanName": "부냐파인",
+  "scientificName": "Araucaria bidwillii",
+  "slug": "araucaria-bidwillii",
+  "groupNumber": 16,
+  "group": "남반구 침엽수",
+  "architecture": "bunya",
+  "signature": "둥근 윗수관·두꺼운 가지·큰 구과",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-araucaria-bidwillii-001-v1",
+  "glb": "078-araucaria-bidwillii/ew3d-nature-conifer-araucaria-bidwillii-001-v1.glb",
+  "preview": "078-araucaria-bidwillii/ew3d-nature-conifer-araucaria-bidwillii-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.0482,
+    "depth": 3.9645,
+    "height": 6.331
+  },
+  "triangles": 16130,
+  "bytes": 2039888,
+  "geometrySHA256": "5d457ba75f64e49ba002c2558c19572994e1c7e1b16c90b01a94000db6e7f033",
+  "fileSHA256": "f523ad65e2890bf8b972f0f64e3498aa67d886d3ccd3950de162db1d33d0f549",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.030007327543064788,
+        0.006980898152109235,
+        -0.11295712367028465
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.004221191824182471,
+        1.4329808981521095,
+        -0.09633204458115255
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.1838694293198545,
+        6.17598089815211,
+        -0.1930825724860053
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.27869,
+      "height": 1.4260000000000002,
+      "center": [
+        -0.030007327543064788,
+        0.7199808981521093,
+        -0.11295712367028465
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

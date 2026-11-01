@@ -1,0 +1,45 @@
+{
+  "number": 189,
+  "localIndex": 8,
+  "groupNumber": 19,
+  "group": "현관·욕실·생활 가구",
+  "koreanName": "빨래 건조대",
+  "scientificName": "drying clothes rack",
+  "slug": "drying-clothes-rack",
+  "form": "drying-clothes-rack",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "기본 균형형",
+  "designFeatures": [
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-drying-clothes-rack-001-v1",
+  "glb": "189-drying-clothes-rack/ew3d-interior-200-drying-clothes-rack-001-v1.glb",
+  "preview": "189-drying-clothes-rack/ew3d-interior-200-drying-clothes-rack-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9788,
+    "depth": 0.525,
+    "height": 1.0464
+  },
+  "triangles": 192,
+  "bytes": 29332,
+  "anchors": {},
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "7742f4d4ce1c7498a0640eb072ef31b580ded5ebfb6f51a82cfe16e8b4574163",
+  "fileSHA256": "04b857d38120ec2d1574036e1f591ec805e49a492446d35adc4276d24cf5ebb6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

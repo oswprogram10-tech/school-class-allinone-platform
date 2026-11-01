@@ -1,0 +1,2 @@
+# Developer-only schema validation; not part of the app runtime.
+jsonschema==4.26.0

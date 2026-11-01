@@ -1,0 +1,86 @@
+{
+  "number": 303,
+  "koreanName": "포복로즈마리",
+  "scientificName": "Salvia rosmarinus prostrate",
+  "modeledTaxon": "Salvia rosmarinus prostrate",
+  "slug": "salvia-rosmarinus-prostrate",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "horticultural-form",
+  "scopeNote": "포복 원예형",
+  "sourceLabels": [
+    "포복로즈마리"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-salvia-rosmarinus-prostrate-002-v1",
+  "glb": "303-salvia-rosmarinus-prostrate/ew3d-nature-flower-groundcover-salvia-rosmarinus-prostrate-002-v1.glb",
+  "preview": "303-salvia-rosmarinus-prostrate/ew3d-nature-flower-groundcover-salvia-rosmarinus-prostrate-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7564,
+    "depth": 0.8552,
+    "height": 0.2703
+  },
+  "triangles": 8312,
+  "bytes": 1055356,
+  "habit": "woody-mat",
+  "floralArchitecture": "snap",
+  "leafType": "needle",
+  "signature": "woody-mat / snap / needle 잎 / 5갈래 기본 화피",
+  "petalColor": "ACC1DB",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.03432618056162165,
+        0.0032570362122631004,
+        -0.05992614267504712
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0810423867912547,
+        0.0032570362122631004,
+        -0.04547512664398271
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07396216056785827,
+        0.0032570362122631004,
+        -0.008729952305611417
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.09561604495221417,
+        0.0032570362122631004,
+        -0.21008321443658398
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.10215043071130042,
+        0.0032570362122631004,
+        0.1235395045528434
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "0154338454b107c70d69e64beafdb54d852b5b75a6bb03b707b4c59692085ea1",
+  "fileSHA256": "f8abb60e696c130f3da5729076b1d3cd7db4f5ec52b4f5eb5c7804ce3e9bd1d8",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

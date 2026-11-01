@@ -1,0 +1,52 @@
+{
+  "number": 782,
+  "assetId": "ew3d-bld-cct-l12-03-b-v1",
+  "candidateId": "L12-03",
+  "groupId": "L12",
+  "domain": "문화·여가",
+  "family": "실내 구기·라켓 운동",
+  "name": "실내배구장",
+  "koreanName": "실내배구장",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "sports",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물",
+  "visualFocus": "큰 무주공간·코트 채광·관람석",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L12/ew3d-bld-cct-l12-03-b-v1.glb",
+  "preview": "L12/ew3d-bld-cct-l12-03-b-v1-preview.png",
+  "rearPreview": "L12/ew3d-bld-cct-l12-03-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 11.2132,
+    "depth": 9.9361,
+    "height": 4.8983
+  },
+  "dimensions": {
+    "width": 11.2132,
+    "depth": 9.9361,
+    "height": 4.8983
+  },
+  "entrance": {
+    "x": -1.81091,
+    "y": 0.18,
+    "z": 4.51805,
+    "side": "+Z"
+  },
+  "triangles": 1064,
+  "bytes": 140404,
+  "geometrySHA256": "9185a18322f210d5d1da24d3a48770badb48d0811d7f42a30fb960c75d899b70",
+  "fileSHA256": "69e08aaeabc907d91b69bfd662e2bd8084ee82abb98e3b17f8dd108daf844ee6",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

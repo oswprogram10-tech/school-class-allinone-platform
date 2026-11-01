@@ -1,0 +1,170 @@
+{
+  "number": 46,
+  "groupNumber": 8,
+  "group": "의료·돌봄",
+  "name": "치과 진료 인력",
+  "slug": "dental-care-worker",
+  "kind": "character",
+  "identifyingFeatures": "의료 작업복·안면 보호 소품·진료 거울",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "치과 진료 인력",
+  "scientificName": "dental care worker",
+  "form": "dental-care-worker",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-dental-care-worker-002-v1",
+  "glb": "046-dental-care-worker/ew3d-c132-dental-care-worker-002-v1.glb",
+  "preview": "046-dental-care-worker/ew3d-c132-dental-care-worker-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.903,
+    "depth": 0.3555,
+    "height": 1.7641
+  },
+  "nominalBodyHeightGameUnits": 1.73,
+  "triangles": 3048,
+  "bytes": 395280,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.39838173168432844,
+        1.264513809837637,
+        0.09465418338934657
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.35825358075950353,
+        0.9639326583188546,
+        0.09465418338934657
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        0.005889552241140371,
+        1.5906961835719848,
+        0.10296680695893497
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.08872557165279935,
+        1.5906961835719848,
+        0.10296680695893497
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.04730756194696986,
+        1.5754598286501706,
+        -0.029724224135666902
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.04730756194696986,
+        0.0,
+        0.006552811392462034
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.09054517305992008,
+        0.0,
+        -0.05045395872316914
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.1851602969538598,
+        0.0,
+        0.06355958150809321
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.04730756194696986,
+        1.0572164639626145,
+        0.5714380789018982
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.04730756194696986,
+        0.05,
+        0.17775525882502047
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "medical 역할 의상",
+    "single 정적 자세",
+    "hairnet 머리 장비",
+    "mask 착용 소품",
+    "dentalmirror 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "medical",
+    "headgear": "hairnet",
+    "primary": "dentalmirror",
+    "secondary": "mask",
+    "pose": "single"
+  },
+  "visualSignature": "짧은 머리 · medical 역할 의상 · single 정적 자세 · hairnet 머리 장비 · mask 착용 소품 · dentalmirror 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "1617cc5a8c175e1dc6b5667e8eff6bdcefa2ac0b707f14df39a3c776247280cc",
+  "fileSHA256": "1d98e66c2bb3dcd860577ab3db3429d4ae59caf3f5a69e51f31c8b095f2cd8f1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "046-dental-care-worker/ew3d-c132-dental-care-worker-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

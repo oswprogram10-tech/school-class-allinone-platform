@@ -1,0 +1,88 @@
+{
+  "number": 66,
+  "koreanName": "꽃잔디",
+  "scientificName": "Phlox subulata",
+  "modeledTaxon": "Phlox subulata",
+  "slug": "phlox-subulata",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화",
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "지면패랭이",
+    "꽃잔디"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-phlox-subulata-002-v1",
+  "glb": "066-phlox-subulata/ew3d-nature-flower-groundcover-phlox-subulata-002-v1.glb",
+  "preview": "066-phlox-subulata/ew3d-nature-flower-groundcover-phlox-subulata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2838,
+    "depth": 0.4072,
+    "height": 0.1013
+  },
+  "triangles": 5904,
+  "bytes": 751680,
+  "habit": "mat",
+  "floralArchitecture": "star",
+  "leafType": "needle",
+  "signature": "mat / star / needle 잎 / 5갈래 기본 화피",
+  "petalColor": "DAB5D8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0005005536788808274,
+        0.002295574985303284,
+        0.002706628165408259
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.03179961433906469,
+        0.002295574985303284,
+        0.012388562206333633
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.072050786238194,
+        0.002295574985303284,
+        0.03700720171940671
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.04156371651334,
+        0.002295574985303284,
+        -0.09789604651494196
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.045941643420447265,
+        0.002295574985303284,
+        0.12562547978232702
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "9d11834d7736bd791aae5423aa6971b94068c0d47d8fb42e72ec06ef1c1109a6",
+  "fileSHA256": "610c2951b009e368687fff3b0257906a6e47c1af4969193e39f216eb718f74cd",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "number": 157,
+  "koreanName": "블랙니들러시",
+  "scientificName": "Juncus roemerianus",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "rush",
+  "height": 0.75,
+  "seed": 3429220039,
+  "variantCount": 2,
+  "slug": "juncus-roemerianus",
+  "source": {
+    "title": "Wisconsin DNR wetland ecology",
+    "url": "https://dnr.wisconsin.gov/topic/wetlands/ecology"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "원통 줄기와 옆 꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-juncus-roemerianus-001-v1",
+  "glb": "157-juncus-roemerianus/ew3d-nature-landscape-plus-juncus-roemerianus-001-v1.glb",
+  "preview": "157-juncus-roemerianus/ew3d-nature-landscape-plus-juncus-roemerianus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5155,
+    "depth": 0.3361,
+    "height": 0.6775
+  },
+  "triangles": 1572,
+  "bytes": 205128,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.1302402183550026,
+        0.0006769017085287597,
+        -0.04156909706963963
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.15642528655497648,
+        0.0006769017085287597,
+        0.06988719443066041
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.03475978164499739,
+        0.0006769017085287597,
+        -0.04156909706963963
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "ee07a23f0708ea778cf0b44eb0d6ed39ccf476dd442ff21c05ee774c90fc9664",
+  "fileSHA256": "fa4c7712cabff251684e8203567a66aecf3da3775ca69fce459705d11fb53b63",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

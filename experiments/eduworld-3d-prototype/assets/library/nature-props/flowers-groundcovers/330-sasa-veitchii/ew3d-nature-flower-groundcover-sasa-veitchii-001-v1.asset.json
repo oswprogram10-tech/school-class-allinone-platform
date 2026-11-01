@@ -1,0 +1,78 @@
+{
+  "number": 330,
+  "koreanName": "사사 베이치이",
+  "scientificName": "Sasa veitchii",
+  "modeledTaxon": "Sasa veitchii",
+  "slug": "sasa-veitchii",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "구갑죽"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-sasa-veitchii-001-v1",
+  "glb": "330-sasa-veitchii/ew3d-nature-flower-groundcover-sasa-veitchii-001-v1.glb",
+  "preview": "330-sasa-veitchii/ew3d-nature-flower-groundcover-sasa-veitchii-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6992,
+    "depth": 0.9529,
+    "height": 0.5393
+  },
+  "triangles": 5604,
+  "bytes": 712752,
+  "habit": "bamboo",
+  "floralArchitecture": "bamboo",
+  "leafType": "lance",
+  "signature": "bamboo / bamboo / lance 잎 / 특징적 반점",
+  "petalColor": "C5D1AE",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.018186571643903665,
+        0.0013154103190592314,
+        0.13953562876132033
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.1185337981909729,
+        0.0013154103190592314,
+        0.13953562876132033
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.1630577952345521,
+        0.0013154103190592314,
+        0.3055713921647532
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.04728094389572815,
+        0.0013154103190592314,
+        -0.1920043268033891
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "82bd9a0fb2d4b049c5c4bc0cfc435cba683f14096d10e22f8f2699c65964b511",
+  "fileSHA256": "7822aae0e4d877f1ef00e6cb38c2afdbb77d94ce425818ecf41433e9478c5885",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "number": 4,
+  "groupNumber": 1,
+  "group": "자전거",
+  "name": "로드 자전거",
+  "slug": "road-bicycle",
+  "identifyingStructure": "드롭 핸들·얇은 타이어",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "로드 자전거",
+  "scientificName": "road bicycle",
+  "form": "road-bicycle",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "드롭 핸들 · 프레임·운반부 구성 2",
+  "designFeatures": [
+    "드롭 핸들",
+    "프레임·운반부 구성 2"
+  ],
+  "assetId": "ew3d-v96-road-bicycle-002-v1",
+  "glb": "004-road-bicycle/ew3d-v96-road-bicycle-002-v1.glb",
+  "preview": "004-road-bicycle/ew3d-v96-road-bicycle-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4907,
+    "depth": 1.8388,
+    "height": 1.045
+  },
+  "triangles": 1680,
+  "bytes": 219136,
+  "frontAxis": "-Z",
+  "anchors": {
+    "rider-seat": {
+      "position": [
+        -0.00025150622237833653,
+        1.0423982698923637,
+        0.24
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.00025150622237833653,
+        0.05,
+        -0.9193982698923638
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "df99a7e229890fa1dda0dcca4215630b112ece6b149a5ef292c31ace98f7bb0d",
+  "fileSHA256": "4ea5c18f3ece5095b6e38fd1ad6136d63e135709b0eab6cfe0c398f50a7983b6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

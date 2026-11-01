@@ -1,0 +1,62 @@
+{
+  "number": 156,
+  "koreanName": "아룸",
+  "scientificName": "Arum italicum",
+  "modeledTaxon": "Arum italicum",
+  "slug": "arum-italicum",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "아룸"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-arum-italicum-002-v1",
+  "glb": "156-arum-italicum/ew3d-nature-flower-groundcover-arum-italicum-002-v1.glb",
+  "preview": "156-arum-italicum/ew3d-nature-flower-groundcover-arum-italicum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6153,
+    "depth": 0.6756,
+    "height": 0.5913
+  },
+  "triangles": 716,
+  "bytes": 96932,
+  "habit": "clump",
+  "floralArchitecture": "spathe",
+  "leafType": "arrow",
+  "signature": "clump / spathe / arrow 잎 / 5갈래 기본 화피",
+  "petalColor": "F0EADB",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.002318781069091058,
+        0.0018912039617502586,
+        -0.15383938442654568
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.002318781069091058,
+        0.0018912039617502586,
+        -0.15383938442654568
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "b0a5d78a89e2203550073d00db60995d9ff31be8301f2b6a45e5f4381167e459",
+  "fileSHA256": "77cc7b59b81c3e187a7f3fb4f2e39f3a5ec24e4be8a064ba6c70aa1ad869e5a4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

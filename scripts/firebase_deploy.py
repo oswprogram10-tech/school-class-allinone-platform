@@ -30,23 +30,28 @@ RUNTIME = f"think-grow-api-sa@{PROJECT}.iam.gserviceaccount.com"
 BUILDER = f"think-grow-build-sa@{PROJECT}.iam.gserviceaccount.com"
 STATE = ROOT / "cloud/deployment-state.json"
 SOURCE_FILES = (".dockerignore", "version.json", "cloud/Dockerfile", "cloud/requirements.txt",
-                "cloud/__init__.py", "cloud/config.py", "cloud/api_server.py", "cloud/identity.py", "cloud/identity_routes.py", "cloud/evaluation_materials_routes.py", "cloud/account_setup_routes.py", "cloud/network_diagnostics_routes.py", "cloud/assessment_routes.py", "cloud/backup_routes.py", "cloud/classroom_routes.py", "cloud/curriculum_routes.py", "cloud/teacher_tools_routes.py",
+                 "cloud/__init__.py", "cloud/config.py", "cloud/admin_application_bridge.py", "cloud/admin_directory_routes.py", "cloud/internal_service_auth.py", "cloud/school_enrollment.py", "cloud/school_admin.py", "cloud/school_admin_routes.py", "cloud/api_server.py", "cloud/oidc_provider.py", "cloud/identity.py", "cloud/identity_routes.py", "cloud/guardian_portal.py", "cloud/guardian_routes.py", "cloud/guardian_engagement.py", "cloud/notifications.py", "cloud/notifications_routes.py", "cloud/direct_migration.py", "cloud/direct_migration_routes.py", "cloud/attendance.py", "cloud/attendance_routes.py", "cloud/evaluation_materials_routes.py", "cloud/account_setup_routes.py", "cloud/network_diagnostics_routes.py", "cloud/assessment_routes.py", "cloud/backup_routes.py", "cloud/classroom_routes.py", "cloud/curriculum_routes.py", "cloud/teacher_tools_routes.py",
                 "cloud/account_setup.py", "cloud/teacher_tools.py", "cloud/classroom_data.py", "cloud/assessment_data.py",
                 "cloud/curriculum_data.py", "cloud/evaluation_materials.py", "cloud/vote_service.py",
-                "cloud/game_service.py", "cloud/minigame_service.py", "cloud/game_package.py", "cloud/game_routes.py", "cloud/game_content.py", "cloud/game_content_routes.py", "cloud/rate_limiter.py", "cloud/learning_extensions.py", "cloud/learning_routes.py", "cloud/vote_routes.py",
+                "cloud/game_service.py", "cloud/minigame_service.py", "cloud/game_package.py", "cloud/game_routes.py", "cloud/game_content.py", "cloud/game_content_routes.py", "cloud/rate_limiter.py", "cloud/learning_extensions.py", "cloud/class_point_store.py", "cloud/seating_chart.py", "cloud/wellbeing.py",
+                "cloud/adaptive_diagnostics.py", "cloud/ai_tutoring.py", "cloud/interactive_materials.py",
+                "cloud/class_showcase.py", "cloud/class_focus_mode.py", "cloud/learning_routes.py", "cloud/vote_routes.py",
                 "cloud/backup_service.py", "cloud/backup_schedule.py", "cloud/backup_scope.py", "cloud/backup_manifest.py", "cloud/backup_snapshot.py",
                 "cloud/backup_oidc.py", "cloud/learning_common.py", "cloud/learning_peer_review.py", "cloud/migration.py", "cloud/engine_bridge.py", "cloud/games_runtime.js", "cloud/engine_state.js",
+                "cloud/picture_password.py",
                 "cloud/inquiry_service.py", "cloud/inquiry_routes.py", "cloud/inquiry_file_validation.py", "cloud/inquiry_pptx.py", "cloud/jigsaw_inquiry.py", "cloud/evaluation_exports.py",
                 "cloud/evaluation_common.py", "cloud/evaluation_ocr.py", "cloud/evaluation_ai.py", "cloud/evaluation_ai_workflow.py", "cloud/evaluation_ai_live.py", "cloud/ai_provider_client.py",
-                "cloud/evaluation_media.py", "cloud/evaluation_growth.py", "cloud/evaluation_retention_logic.py", "cloud/question_types.py",
+                "cloud/evaluation_media.py", "cloud/evaluation_growth.py", "cloud/evaluation_retention_logic.py", "cloud/question_types.py", "cloud/qti_export.py",
                 "cloud/secret_keys.py", "cloud/service_container.py", "cloud/network_diagnostics.py",
                 "cloud/tasks_announcements.py", "cloud/tasks_announcements_routes.py",
                 "cloud/classroom_toolkit.py", "cloud/classroom_toolkit_routes.py",
                 "cloud/classroom_diagnostics.py", "cloud/classroom_diagnostic_routes.py",
                 "cloud/site/cloud-classroom-diagnostics-ui.js",
+                "cloud/external_links.py", "cloud/external_link_routes.py",
                 "cloud/growth_timeline.py", "cloud/growth_timeline_routes.py",
                 "cloud/ai_authoring.py", "cloud/ai_authoring_routes.py",
                 "cloud/server_game_package.py", "cloud/server_game_service.py", "cloud/server_game_routes.py",
+                "cloud/marketplace.py", "cloud/marketplace_payments.py",
                 "cloud/server_game_build.py", "cloud/server_game_cloud.py", "cloud/server_game_gateway.js",
                 "cloud/run-server-game.template.yaml",
                 "서버/classroom_security.js", "게임_서버/game_gateway.js", "교사용_프로그램/qrcode.min.js")
@@ -55,6 +60,25 @@ SOURCE_FILES = (".dockerignore", "version.json", "cloud/Dockerfile", "cloud/requ
 def build_source_files():
     """Positive source selection; never archive local DBs, credentials or installs."""
     names = set(SOURCE_FILES)
+    # EduWorld runtime only: explicit app files, plus future GLBs under assets/.
+    names.update(('experiments/eduworld-3d-prototype/home.html', 'experiments/eduworld-3d-prototype/index.html', 'experiments/eduworld-3d-prototype/teacher.html', 'experiments/eduworld-3d-prototype/student.html', 'experiments/eduworld-3d-prototype/room.html', 'experiments/eduworld-3d-prototype/performance.html', 'experiments/eduworld-3d-prototype/map-lab.html', 'experiments/eduworld-3d-prototype/styles.css', 'experiments/eduworld-3d-prototype/classroom.css', 'experiments/eduworld-3d-prototype/server.cjs', 'experiments/eduworld-3d-prototype/server/store.cjs', 'experiments/eduworld-3d-prototype/server/classroom.cjs', 'experiments/eduworld-3d-prototype/server/platform.cjs', 'experiments/eduworld-3d-prototype/server/tasks.cjs', 'experiments/eduworld-3d-prototype/src/core.js', 'experiments/eduworld-3d-prototype/src/terrain.js', 'experiments/eduworld-3d-prototype/src/process.js', 'experiments/eduworld-3d-prototype/src/map.js', 'experiments/eduworld-3d-prototype/src/map-editor.js', 'experiments/eduworld-3d-prototype/src/map-lab.js', 'experiments/eduworld-3d-prototype/src/assets.js', 'experiments/eduworld-3d-prototype/src/lessons.js', 'experiments/eduworld-3d-prototype/src/app.js', 'experiments/eduworld-3d-prototype/src/api.js', 'experiments/eduworld-3d-prototype/src/teacher.js', 'experiments/eduworld-3d-prototype/src/student.js', 'experiments/eduworld-3d-prototype/src/room.js', 'experiments/eduworld-3d-prototype/src/glb-loader.js', 'experiments/eduworld-3d-prototype/src/view.js', 'experiments/eduworld-3d-prototype/src/performance.js', 'experiments/eduworld-3d-prototype/vendor/three.min.js', 'experiments/eduworld-3d-prototype/vendor/THREE_LICENSE.txt'))
+    names.add("experiments/eduworld-3d-prototype/assets/asset-catalog.json")
+    names.update(("experiments/eduworld-3d-prototype/server/spaces.cjs", "experiments/eduworld-3d-prototype/src/spaces.js", "experiments/eduworld-3d-prototype/src/interior-view.js", "experiments/eduworld-3d-prototype/src/entry-controls.js", "experiments/eduworld-3d-prototype/src/entry-editor.js"))
+    eduworld_assets = ROOT / "experiments/eduworld-3d-prototype/assets"
+    if eduworld_assets.is_symlink():
+        raise RuntimeError("EduWorld asset directory must not be a symlink")
+    if eduworld_assets.is_dir():
+        asset_root = eduworld_assets.resolve()
+        for file in sorted(eduworld_assets.rglob("*")):
+            if file.is_symlink():
+                raise RuntimeError("EduWorld asset tree must not contain symlinks: " + str(file.relative_to(ROOT)))
+            if file.is_dir():
+                continue
+            if file.suffix.lower() != ".glb":
+                continue
+            if not file.is_file() or not file.resolve().is_relative_to(asset_root):
+                raise RuntimeError("EduWorld GLB must be a regular in-assets file: " + str(file.relative_to(ROOT)))
+            names.add(file.relative_to(ROOT).as_posix())
     roots = ("교사용_프로그램/alley8", "교사용_프로그램/donut", "교사용_프로그램/pico",
              "학생용_프로그램/alley8", "학생용_프로그램/donut", "학생용_프로그램/pico",
              "교사용_프로그램/edu-runner-3d/frontend_build", "교사용_프로그램/edu-runner-3d/public")
@@ -122,7 +146,8 @@ class Client:
     def request(self, host, path, method="GET", payload=None, raw=None, content_type="application/json", _retry=0):
         if not host.endswith(".googleapis.com"):
             raise ValueError("Cloud API host refused")
-        headers = {"Authorization": "Bearer " + self.access_token(), "Content-Type": content_type}
+        headers = {"Authorization": "Bearer " + self.access_token(), "Content-Type": content_type,
+                   "x-goog-user-project": PROJECT}
         if host == "billingbudgets.googleapis.com":
             headers["x-goog-user-project"] = PROJECT
         data = json.dumps(payload).encode() if payload is not None else raw
@@ -509,12 +534,24 @@ def deploy(client, activate=False, runtime_policy=None):
         raise RuntimeError("Live Auth, direct-URL and Hosting image verification are required before activation")
     if existing:
         if not activate:
-            state["previous_ready_revision"] = existing.get("latestReadyRevision") or state.get("previous_ready_revision")
+            state["previous_ready_revision"] = current_traffic_revision(existing)
         op = client.request("run.googleapis.com", base + "?updateMask=description,ingress,scaling,template", "PATCH", body)
     else:
         op = client.request("run.googleapis.com", f"/v2/projects/{PROJECT}/locations/{REGION}/services?serviceId={SERVICE}", "POST", body)
     state["deploy_operation"] = op["name"]; save_state(state)
     client.wait("run.googleapis.com", op["name"], "v2")
+    if not activate:
+        # Cloud Run keeps an explicit traffic target pinned to the old
+        # revision after a template update. Move traffic to the new maintenance
+        # revision so the release probe actually exercises this image.
+        deployed = client.request("run.googleapis.com", base)
+        target = deployed.get("latestCreatedRevision", "")
+        revision_prefix = base.removeprefix("/v2/") + "/revisions/"
+        if not target.startswith(revision_prefix):
+            raise RuntimeError("New maintenance revision is missing")
+        from scripts.school_signup_release import checked_runtime, route
+        route(client, target)
+        checked_runtime(client, state["image"])
     bind(client, "run.googleapis.com", base, "roles/run.invoker", "allUsers", "GET")
     deployed = route_to_ready_revision(client, base, state["image"])
     deployed_image = state["image"]
@@ -523,6 +560,20 @@ def deploy(client, activate=False, runtime_policy=None):
                  service_state="active" if activate else "maintenance", production_ready=activate)
     save_state(state)
     log("Cloud Run deployed in " + state["service_state"] + " mode: " + deployed["uri"])
+
+
+def current_traffic_revision(service):
+    """Return the single revision actually serving all traffic, not merely latest ready."""
+    rows = [row for row in service.get("trafficStatuses", []) if int(row.get("percent", 0) or 0) > 0]
+    if len(rows) != 1 or int(rows[0].get("percent", 0) or 0) != 100:
+        raise RuntimeError("A settled 100% traffic revision is required before preserving a rollback target")
+    name = rows[0].get("revision") or rows[0].get("revisionName")
+    prefix = f"projects/{PROJECT}/locations/{REGION}/services/{SERVICE}/revisions/"
+    if isinstance(name, str) and name.startswith(SERVICE + "-") and "/" not in name:
+        name = prefix + name
+    if not isinstance(name, str) or not name.startswith(prefix):
+        raise RuntimeError("The active traffic revision is missing or outside the teacher service")
+    return name
 
 
 def configure_backup_scheduler(client):
@@ -634,110 +685,12 @@ def verify_auth(client):
 
 
 def verify_app(client, hosting=False, active=False):
-    import firebase_admin
-    from firebase_admin import auth, firestore
-    from http.cookies import SimpleCookie
-    state = load_state(); origin = f"https://{PROJECT}.web.app"; base = origin if hosting else state["cloud_run_url"]
-    service = client.request("run.googleapis.com", f"/v2/projects/{PROJECT}/locations/{REGION}/services/{SERVICE}")
-    revision = client.request("run.googleapis.com", "/v2/" + service["latestReadyRevision"])
-    actual_image = revision["containers"][0]["image"]
-    if service.get("reconciling") or actual_image != state["image"]:
-        raise RuntimeError("Deploy the current immutable image completely before running verify-app")
-    email = "thinkgrow-deploy-" + secrets.token_hex(10) + "@example.invalid"
-    password = secrets.token_urlsafe(24); teacher_id = None; uid = None; app = admin_app(client)
-    cookie = ""
-    def call(path, payload=None, request_origin=origin):
-        headers = {"Origin": request_origin, "Content-Type": "application/json", "Cookie": cookie}
-        req = urllib.request.Request(base + path, data=json.dumps(payload).encode() if payload is not None else None,
-                                     headers=headers, method="POST" if payload is not None else "GET")
-        try:
-            with urllib.request.urlopen(req, timeout=75) as response:
-                return response.status, json.load(response), response.headers
-        except urllib.error.HTTPError as error:
-            return error.code, json.loads(error.read()), error.headers
-    try:
-        status, _, _ = call("/health")
-        if status != 200:
-            raise RuntimeError("Cloud Run liveness failed")
-        if call("/ready")[0] != (200 if active else 503) or call("/api/essay/classes")[0] != 401:
-            raise RuntimeError("Initial readiness/authentication gate failed")
-        invite = secret_value(client, "thinkgrow-signup-invite")
-        status, row, _ = call("/api/essay/register", {"name": "배포 확인용 합성 교사", "login": email,
-                             "password": password, "signup_invite": invite})
-        if status != 201:
-            raise RuntimeError("Cloud teacher signup failed: " + row.get("code", "unknown"))
-        teacher_id = row["id"]; uid = auth.get_user_by_email(email, app=app).uid
-        status, _, headers = call("/api/essay/login", {"login": email, "password": password})
-        if status != 200:
-            raise RuntimeError("Cloud teacher login failed")
-        jar = SimpleCookie(); jar.load(headers.get("Set-Cookie", ""))
-        cookie = "__session=" + jar["__session"].value
-        if call("/api/essay/session")[0] != 200:
-            raise RuntimeError("Cloud session restoration failed")
-        status, setup, _ = call("/api/essay/teacher-setup")
-        if status != 200 or setup["cloud"]["data_access_allowed"]:
-            raise RuntimeError("Initial school setup boundary failed")
-        payload = {"revision": setup["revision"], "complete": False, "document": setup["document"],
-                   "policy": {}, "cloud_approvals": {}}
-        status, draft, _ = call("/api/essay/teacher-setup-save", payload)
-        if status != 200 or draft["cloud"]["data_access_allowed"]:
-            raise RuntimeError("Pending school policy must save without enabling student data")
-        if call("/api/essay/class", {"name": "must-not-be-created"})[0] != (409 if active else 503):
-            raise RuntimeError("School/maintenance write guard failed")
-        if call("/api/essay/login", {"login": email, "password": password}, "https://wrong.invalid")[0] != 403:
-            raise RuntimeError("Cross-origin authentication write was not blocked")
-        if call("/api/essay/classes")[0] != 409:
-            raise RuntimeError("Unapproved teacher could access student data")
-        if active:
-            time.sleep(2)
-            previous_cookie = cookie
-            if call("/api/essay/account", {"action": "revoke"})[0] != 200:
-                raise RuntimeError("Account revocation is unavailable before school setup")
-            cookie = previous_cookie
-            if call("/api/essay/session")[0] != 401:
-                raise RuntimeError("Revoked production API session did not return 401")
-    finally:
-        if not uid:
-            try:
-                uid = auth.get_user_by_email(email, app=app).uid
-            except auth.UserNotFoundError:
-                pass
-        if teacher_id:
-            db = firestore.client(app=app)
-            profile = db.collection("teachers").document(teacher_id).get()
-            if profile.exists and profile.to_dict().get("email") != email:
-                raise RuntimeError("Cleanup ownership mismatch; no existing records were deleted")
-            for name in ("teacherSetups", "teacherPolicies", "teacherAIAccounts", "teachers"):
-                ref = db.collection(name).document(teacher_id); ref.delete()
-                if ref.get().exists:
-                    raise RuntimeError("Synthetic teacher fixture cleanup failed")
-            if uid:
-                for name in ("uidMappings", "teacherRecovery"):
-                    ref = db.collection(name).document(uid); ref.delete()
-                    if ref.get().exists:
-                        raise RuntimeError("Synthetic mapping cleanup was not confirmed")
-                ref = db.collection("teacherEmails").document(hashlib.sha256(email.casefold().encode()).hexdigest())
-                ref.delete()
-                if ref.get().exists:
-                    raise RuntimeError("Synthetic email mapping cleanup was not confirmed")
-            for row in db.collection("auditLogs").where("actor_id", "==", teacher_id).stream():
-                row.reference.delete()
-        if uid:
-            auth.delete_user(uid, app=app)
-            try:
-                auth.get_user(uid, app=app)
-            except auth.UserNotFoundError:
-                pass
-            else:
-                raise RuntimeError("Synthetic Auth cleanup was not confirmed")
-        firebase_admin.delete_app(app)
-    state = load_state(); state.update(verified_image=actual_image, live_onboarding_verified=True)
-    if hosting:
-        state.update(live_hosting_verified=True, hosting_verified_image=actual_image)
-    if active:
-        state.update(live_active_verified=True, live_session_api_revocation_verified=True)
-    save_state(state)
-    log("Deployed signup/login/setup, school/write/Origin boundaries" + (" and revoked-session 401" if active else "") + " passed; exact fixtures removed")
+    # Never use the retired common invitation or synthesize an administrator decision.
+    raise RuntimeError(
+        "School approval is required. Run scripts/live_school_signup_probe.py "
+        "--base-url https://schoolclassscorecheck.web.app --school-id <synthetic-school> "
+        "--invite-code <one-seat-synthetic-invite> --verify-release --activate-after. "
+        "The probe pauses for real administrator approval and checks both endpoints.")
 
 
 def main():

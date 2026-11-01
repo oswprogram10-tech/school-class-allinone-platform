@@ -1,0 +1,54 @@
+{
+  "number": 376,
+  "koreanName": "넓은 꽃 철쭉",
+  "scientificName": "designed landscape asset",
+  "group": "관목",
+  "groupNumber": 11,
+  "kind": "extra",
+  "form": "shrub",
+  "designIndex": 5,
+  "variantCount": 1,
+  "seed": 10309,
+  "height": 1.0,
+  "slug": "shrub-06",
+  "placement": "ground-root",
+  "sourceScope": "게임용 독자 조형",
+  "visualSignature": "넓은 꽃 철쭉",
+  "variant": 1,
+  "variantName": "넓은 꽃 철쭉",
+  "assetId": "ew3d-nature-landscape-plus-shrub-06-001-v1",
+  "glb": "376-shrub-06/ew3d-nature-landscape-plus-shrub-06-001-v1.glb",
+  "preview": "376-shrub-06/ew3d-nature-landscape-plus-shrub-06-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4576,
+    "depth": 1.4491,
+    "height": 0.635
+  },
+  "triangles": 4900,
+  "bytes": 623684,
+  "anchors": {
+    "placement": {
+      "position": [
+        -0.03957001127235521,
+        0.01140910071787373,
+        0.009660812473449965
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "082664127449ffa523ce35a2bfddc09d1435b257a79a5aecab48b822299ebd26",
+  "fileSHA256": "b9eb34227455e8598b2462cdddf58b906d66b29c7e7f87364eeea436c004845a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

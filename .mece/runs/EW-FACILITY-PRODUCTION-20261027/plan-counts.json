@@ -1,0 +1,42 @@
+{
+  "total": 551,
+  "ready": 430,
+  "pendingSets": 121,
+  "fields": {
+    "\uc0b0\uc5c5\u00b7\uc81c\uc791": {
+      "originalNew": 80,
+      "refinements": 20,
+      "supplementNew": 0,
+      "setApprovalPending": 30,
+      "readyModels": 70
+    },
+    "\ud574\uc591\u00b7\ud56d\ub9cc": {
+      "originalNew": 50,
+      "refinements": 30,
+      "supplementNew": 20,
+      "setApprovalPending": 50,
+      "readyModels": 50
+    },
+    "\uc758\ub8cc\u00b7\ub3cc\ubd04": {
+      "originalNew": 10,
+      "refinements": 70,
+      "supplementNew": 31,
+      "setApprovalPending": 1,
+      "readyModels": 110
+    },
+    "\uacfc\ud559\u00b7\ud658\uacbd": {
+      "originalNew": 10,
+      "refinements": 80,
+      "supplementNew": 40,
+      "setApprovalPending": 40,
+      "readyModels": 90
+    },
+    "\uad50\ud1b5": {
+      "originalNew": 10,
+      "refinements": 70,
+      "supplementNew": 30,
+      "setApprovalPending": 0,
+      "readyModels": 110
+    }
+  }
+}

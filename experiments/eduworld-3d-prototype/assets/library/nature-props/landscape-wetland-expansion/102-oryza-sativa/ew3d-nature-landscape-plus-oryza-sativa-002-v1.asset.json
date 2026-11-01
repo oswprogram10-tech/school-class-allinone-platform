@@ -1,0 +1,81 @@
+{
+  "number": 102,
+  "koreanName": "벼",
+  "scientificName": "Oryza sativa",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "rice",
+  "height": 0.65,
+  "seed": 991267036,
+  "variantCount": 2,
+  "slug": "oryza-sativa",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "고개 숙인 분지형 벼 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-oryza-sativa-002-v1",
+  "glb": "102-oryza-sativa/ew3d-nature-landscape-plus-oryza-sativa-002-v1.glb",
+  "preview": "102-oryza-sativa/ew3d-nature-landscape-plus-oryza-sativa-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8588,
+    "depth": 0.8707,
+    "height": 0.7609
+  },
+  "triangles": 6192,
+  "bytes": 787556,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.1567973336016069,
+        0.000643143133702612,
+        0.030321113037541675
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1681666827643455,
+        0.000643143133702612,
+        0.1566679650822818
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.013895412721348692,
+        0.000643143133702612,
+        -0.15600680875409148
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.030246666398393157,
+        0.000643143133702612,
+        0.030321113037541675
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "b5a8e9898ec037462ad8857183794c9fd61a287a1bff167cfe2e89e343316c6a",
+  "fileSHA256": "e01d6960319ed0e6afb5e3d6f0848a6b09b27844c35224b70f165e8012a9208f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

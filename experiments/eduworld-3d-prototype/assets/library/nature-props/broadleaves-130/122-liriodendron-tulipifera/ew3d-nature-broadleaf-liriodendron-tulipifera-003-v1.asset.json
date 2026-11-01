@@ -1,0 +1,80 @@
+{
+  "number": 122,
+  "koreanName": "백합나무",
+  "scientificName": "Liriodendron tulipifera",
+  "slug": "liriodendron-tulipifera",
+  "groupNumber": 25,
+  "group": "개성 있는 낙엽수",
+  "architecture": "tulip",
+  "leafType": "tulip",
+  "signature": "끝이 잘린 듯한 4갈래 잎·곧은 줄기",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-liriodendron-tulipifera-003-v1",
+  "glb": "122-liriodendron-tulipifera/ew3d-nature-broadleaf-liriodendron-tulipifera-003-v1.glb",
+  "preview": "122-liriodendron-tulipifera/ew3d-nature-broadleaf-liriodendron-tulipifera-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.261,
+    "depth": 6.1116,
+    "height": 6.6715
+  },
+  "triangles": 2640,
+  "bytes": 339916,
+  "geometrySHA256": "05ae2112336a28aec5e91ba43bcd891e72efdbb3923c1ace928d415fcbbd5869",
+  "fileSHA256": "fd21f7ae1a64863ba1b7b595f1f11d092e3fce8d5a16b2136e85aaa9e10277a2",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.21194846252696253,
+        0.017307543921499483,
+        -0.31315671087398544
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.01641396923012728,
+        2.2125075439214994,
+        -0.23072640684980236
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.5853507719915838,
+        5.368107543921499,
+        -0.3539014721490229
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.34574399999999994,
+      "height": 2.1952,
+      "center": [
+        0.21194846252696253,
+        1.1149075439214995,
+        -0.31315671087398544
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

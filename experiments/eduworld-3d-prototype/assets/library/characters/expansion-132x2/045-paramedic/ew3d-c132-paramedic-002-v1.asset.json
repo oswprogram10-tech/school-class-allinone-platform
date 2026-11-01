@@ -1,0 +1,170 @@
+{
+  "number": 45,
+  "groupNumber": 8,
+  "group": "의료·돌봄",
+  "name": "응급구조사",
+  "slug": "paramedic",
+  "kind": "character",
+  "identifyingFeatures": "구조 조끼·응급 가방·무전기",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "응급구조사",
+  "scientificName": "paramedic",
+  "form": "paramedic",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-paramedic-002-v1",
+  "glb": "045-paramedic/ew3d-c132-paramedic-002-v1.glb",
+  "preview": "045-paramedic/ew3d-c132-paramedic-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9449,
+    "depth": 0.404,
+    "height": 1.7493
+  },
+  "nominalBodyHeightGameUnits": 1.712,
+  "triangles": 3172,
+  "bytes": 410848,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.41988953833157916,
+        1.251357018752621,
+        0.09944185489185788
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.32887326797121874,
+        0.9539033011802768,
+        0.09944185489185788
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.019824545221519878,
+        1.574145587442334,
+        0.10766798873644477
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.06214959653152068,
+        1.574145587442334,
+        0.10766798873644477
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.021162525655000403,
+        1.5590677610688395,
+        -0.023642442034629438
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.021162525655000403,
+        0.0,
+        0.012257144568929366
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11525590343852304,
+        0.0,
+        -0.04415649152237732
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.15758095474852385,
+        0.0,
+        0.06867078066023605
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.021162525655000403,
+        1.0462165238751422,
+        0.5712649931100593
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.021162525655000403,
+        0.05,
+        0.2020121023305973
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "vest 역할 의상",
+    "single 정적 자세",
+    "helmet 머리 장비",
+    "radio 착용 소품",
+    "firstaid 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "helmet",
+    "primary": "firstaid",
+    "secondary": "radio",
+    "pose": "single"
+  },
+  "visualSignature": "둥근 곱슬 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · radio 착용 소품 · firstaid 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "1c45466ad42a9f383a39604ccebda1a90e6329457a22dbb6ce01856303a3fdd7",
+  "fileSHA256": "84e4a9b846aad5ddd688702566a9ecfb57e1403cca7adfeafc4353207fa983a4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "045-paramedic/ew3d-c132-paramedic-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

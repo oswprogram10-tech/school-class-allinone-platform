@@ -1,0 +1,79 @@
+{
+  "number": 103,
+  "koreanName": "자귀나무",
+  "scientificName": "Albizia julibrissin",
+  "slug": "albizia-julibrissin",
+  "groupNumber": 21,
+  "group": "콩과 나무",
+  "architecture": "umbrella",
+  "leafType": "bipinnate",
+  "signature": "우산형 가지·섬세한 겹잎·분홍 꽃",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-albizia-julibrissin-002-v1",
+  "glb": "103-albizia-julibrissin/ew3d-nature-broadleaf-albizia-julibrissin-002-v1.glb",
+  "preview": "103-albizia-julibrissin/ew3d-nature-broadleaf-albizia-julibrissin-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 8.2703,
+    "depth": 8.4437,
+    "height": 4.3604
+  },
+  "triangles": 13020,
+  "bytes": 1648296,
+  "geometrySHA256": "415662149cb856b80ac503fd85a9138604042a35850efed1dcfcff364e857135",
+  "fileSHA256": "598273a552a3175b7ae80f06be505b3a1d0b7bc1ce459d0e897befbc12be0899",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.10319103212116598,
+        0.0024250591518321448,
+        0.08734985224845682
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.046129467233090055,
+        1.6869050591518326,
+        0.1335521570822611
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.04767097668917711,
+        4.108345059151834,
+        0.10856646577719926
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.26530560000000003,
+      "height": 1.6844800000000004,
+      "center": [
+        -0.10319103212116598,
+        0.8446650591518323,
+        0.08734985224845682
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

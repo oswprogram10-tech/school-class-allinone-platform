@@ -1,0 +1,170 @@
+{
+  "number": 68,
+  "groupNumber": 12,
+  "group": "어업·해양",
+  "name": "양식장 관리인",
+  "slug": "aquaculture-worker",
+  "kind": "character",
+  "identifyingFeatures": "구명 조끼·사료 통·관리 도구",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "양식장 관리인",
+  "scientificName": "aquaculture worker",
+  "form": "aquaculture-worker",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-aquaculture-worker-002-v1",
+  "glb": "068-aquaculture-worker/ew3d-c132-aquaculture-worker-002-v1.glb",
+  "preview": "068-aquaculture-worker/ew3d-c132-aquaculture-worker-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0012,
+    "depth": 0.4364,
+    "height": 1.8045
+  },
+  "nominalBodyHeightGameUnits": 1.766,
+  "triangles": 3252,
+  "bytes": 421000,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.4463594081867235,
+        1.2908273920076687,
+        0.08596698819723207
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.32602091653917675,
+        0.9839913725960099,
+        0.08596698819723207
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.03367554263043566,
+        1.6237973758312862,
+        0.09445259121682346
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.050884232098460165,
+        1.6237973758312862,
+        0.09445259121682346
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.008604344734012254,
+        1.6082439638128334,
+        -0.04099964052483372
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.008604344734012254,
+        0.0,
+        -0.003967707147564531
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.13211700209961066,
+        0.0,
+        -0.06216074531184468
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.14932569156763517,
+        0.0,
+        0.05422533101671562
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.008604344734012254,
+        1.0792163441375593,
+        0.5726723982984842
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.008604344734012254,
+        0.05,
+        0.21822389311605056
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "rain 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "lifevest 착용 소품",
+    "feedbasket 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "rain",
+    "headgear": "cap",
+    "primary": "feedbasket",
+    "secondary": "lifevest",
+    "pose": "single"
+  },
+  "visualSignature": "턱선 길이 머리 · rain 역할 의상 · single 정적 자세 · cap 머리 장비 · lifevest 착용 소품 · feedbasket 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "aa678065d434de1b63f6c6cb73c331ae5bd2c6bf6684d5a6c04cf8efd93841d8",
+  "fileSHA256": "e3b70e744c157c70c8163a5c5162c02262bc0c3249b20bb8c1b748a7eff59102",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "068-aquaculture-worker/ew3d-c132-aquaculture-worker-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

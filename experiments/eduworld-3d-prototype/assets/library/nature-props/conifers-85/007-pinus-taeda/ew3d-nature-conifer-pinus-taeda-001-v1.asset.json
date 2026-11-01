@@ -1,0 +1,77 @@
+{
+  "number": 7,
+  "koreanName": "테다소나무",
+  "scientificName": "Pinus taeda",
+  "slug": "pinus-taeda",
+  "groupNumber": 2,
+  "group": "도입 소나무류",
+  "architecture": "longpine",
+  "signature": "긴 3엽 다발·곧고 높은 줄기",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-pinus-taeda-001-v1",
+  "glb": "007-pinus-taeda/ew3d-nature-conifer-pinus-taeda-001-v1.glb",
+  "preview": "007-pinus-taeda/ew3d-nature-conifer-pinus-taeda-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.8639,
+    "depth": 5.3697,
+    "height": 7.4353
+  },
+  "triangles": 6962,
+  "bytes": 884692,
+  "geometrySHA256": "f61b8f056fbb7ef3d35a1aa8717655c545aeea9f5fa77b3203d80c3ff2fcfdcb",
+  "fileSHA256": "0eacfc3613d608b9d3cb0c92ef0b27e2d4eb26f36c1f8f16f75035d604d5b4ad",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.21927618213939803,
+        0.0012986408729073198,
+        -0.13753029035955167
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.1572058111907419,
+        2.8152986408729075,
+        -0.10031489741965384
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.18276740663591476,
+        6.667798640872907,
+        -0.22411746891847556
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.30116499999999996,
+      "height": 2.814,
+      "center": [
+        -0.21927618213939803,
+        1.4082986408729075,
+        -0.13753029035955167
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

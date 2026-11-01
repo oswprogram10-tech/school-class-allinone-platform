@@ -1,0 +1,62 @@
+{
+  "number": 116,
+  "koreanName": "트리토마",
+  "scientificName": "Kniphofia uvaria",
+  "modeledTaxon": "Kniphofia uvaria",
+  "slug": "kniphofia-uvaria",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "트리토마"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-kniphofia-uvaria-002-v1",
+  "glb": "116-kniphofia-uvaria/ew3d-nature-flower-groundcover-kniphofia-uvaria-002-v1.glb",
+  "preview": "116-kniphofia-uvaria/ew3d-nature-flower-groundcover-kniphofia-uvaria-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2154,
+    "depth": 1.2112,
+    "height": 1.5062
+  },
+  "triangles": 9660,
+  "bytes": 1223948,
+  "habit": "clump",
+  "floralArchitecture": "torch",
+  "leafType": "blade",
+  "signature": "clump / torch / blade 잎 / 5갈래 기본 화피",
+  "petalColor": "DDB18A",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.012512803045758747,
+        0.0021924265855365914,
+        -0.04877167566710555
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.012512803045758747,
+        0.0021924265855365914,
+        -0.04877167566710555
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "9826b1f2403f82c718b7f00f65c4a69d2c496e6679da12f9b8047ce9d5415689",
+  "fileSHA256": "19f14a7d1849e7ebde39480857828efa844d096d64be5b37ff4780856ba1c5ef",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

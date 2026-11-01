@@ -4,9 +4,12 @@
 
 별도로 [온라인 시범 운영판](https://schoolclassscorecheck.web.app)을 배포했습니다. 온라인판은 핵심 평가 기능과 일부 학습 도구를 제공하지만 로컬판 전체 기능의 완전 이전은 아닙니다. 신규 교사는 운영자 초대 코드로 가입한 뒤 학교 확인·개인정보·개인 AI 설정을 진행합니다. [온라인 제공 기능·제한 안내](https://schoolclassscorecheck.web.app/online-scope.html)와 [온라인 배포 보고서](cloud/DEPLOYMENT_REPORT.md)를 확인하세요. 기존 로컬 데이터는 자동 이관하지 않았습니다.
 
+**2026-10-30 온라인 반영:** [자료 이관 v3](docs/local-online-direct-migration-v3.md), 푸시·이메일 알림 화면/API, 게임 실행·EduWorld 변경을 운영 Cloud Run과 Firebase Hosting에 배포했습니다. 이관 기능은 실제 교사 자료를 옮기지 않은 상태이며, 교사가 온라인 계정을 연결하고 검토·확정해야 합니다. 알림 발송은 운영 키 설정 전까지 비활성이고, 업로드 게임의 격리 실행은 검증 전까지 비활성입니다. 세부 범위와 증거는 [온라인 배포 보고서](cloud/DEPLOYMENT_REPORT.md)를 확인하세요.
+
 ## 사용 안내
 
 - [프로젝트 구조와 데이터 경계](docs/architecture.md)
+- [B21·B22 앱 진입·연동 계약](docs/app-integration-contract.md)
 - [온라인 서버 업로드 파일 분류·준비](docs/online-upload-preparation.md)
 - [온라인 통합 반영 2단계 검증 결과](docs/online-stage2-results-2026-10-20.md)
 - [학생용 안내](docs/3.0/student.md)
@@ -32,7 +35,7 @@
 
 ## 실행
 
-Firebase 온라인 시범판은 기존 교사 PC 실행과 분리해 배포·운영합니다. 온라인판은 Hosting·Cloud Run·Firestore 기반이며 기존 평가 DB를 읽거나 변경하지 않았고, 기존 과제·답안·채점 기록도 이관하지 않았습니다. 이 저장소의 교사 PC판은 계속 로컬/학교 내부망에서 별도로 실행됩니다. 온라인판의 저장 위치·기능 범위·검증 한계는 [온라인 안내](https://schoolclassscorecheck.web.app/online-scope.html)와 [배포 보고서](cloud/DEPLOYMENT_REPORT.md), 운영 설정은 [클라우드 안내](cloud/README.md)를 참고하세요.
+Firebase 온라인 시범판은 교사 PC판과 별도로 배포·운영하며, Hosting·Cloud Run·Firestore를 사용합니다. 기존 로컬 SQLite 평가 자료와 게임 자료는 온라인으로 자동 이관되지 않습니다. 로그인 후 [앱 목록](https://schoolclassscorecheck.web.app/apps.html)에서 역할에 맞는 독립 앱을 열 수 있습니다. ThinkGrow SSO가 연결되어 있으며, B22는 교사와 학생, B21은 학교 관리자에게 표시됩니다. [B21 학교 운영](https://b21-school-operations-hsadavgjkq-uc.a.run.app)은 일정·급식 관리 앱이고, [B22 중학교 전환 지원](https://b22-transition-support-hsadavgjkq-uc.a.run.app)은 초6 2학기~중1 1학기 전환 준비 앱입니다. 합성 교사 계정으로 B22 SSO와 B21 역할 차단을 검증했으며, 학교 관리자·학생 계정의 실제 로그인은 별도로 검증하지 않았습니다. 온라인판은 로컬판 전체 기능의 완전 이전이 아닙니다. 기능 범위와 제한은 [온라인 안내](https://schoolclassscorecheck.web.app/online-scope.html)와 [배포 보고서](cloud/DEPLOYMENT_REPORT.md), 운영 설정은 [클라우드 안내](cloud/README.md)를 참고하세요.
 
 Python 3.10 이상, `requirements.txt`의 암호화 의존성, Node.js 22.5 이상이 필요합니다. 게임 서버 라이브러리가 없는 PC는 첫 일반 실행 때 `npm`으로 잠금 파일 기준 의존성을 설치하므로 초기 설치에는 인터넷 연결이 필요합니다. `--check`는 설치를 변경하지 않고 필요한 의존성만 점검합니다.
 
@@ -72,8 +75,9 @@ python -B launch.py --config "C:\학교운영\classroom.env"
 
 ~~~powershell
 python -B -m unittest discover -s tests -p "test_*.py"
-node --test tests/test_game_security.js tests/test_essay_browser.js tests/test_game_hub.js tests/test_game_gateway.js
+node --test tests/test_game_security.js tests/test_essay_browser.js tests/test_essay_offline.js tests/test_student_service_worker.js tests/test_picture_password_ui.js tests/test_firebase_cloud_ui.js tests/test_app_launcher.js tests/test_game_hub.js tests/test_game_gateway.js
 node tests/run_browser_35.js
+node tests/run_edge_offline_service_worker.js
 ~~~
 
-Python 시험에는 Pillow가 필요하며 실제 OCR 시험에는 Tesseract와 `kor` 언어팩·한글 글꼴이 필요합니다. 브라우저 시험에는 Playwright가 필요합니다. 자동 시험은 합성 자료와 격리된 DB를 사용합니다. TLS·게임 통합 시험의 실행 조건은 GitHub Actions 설정을 참고하세요.
+Python 시험에는 Pillow가 필요하며 실제 OCR 시험에는 Tesseract와 `kor` 언어팩·한글 글꼴이 필요합니다. 브라우저 시험에는 Playwright가 필요합니다. `run_edge_offline_service_worker.js`는 Microsoft Edge가 설치된 Windows에서 실행하며, 루프백 서버·임시 프로필·합성 수업만 사용해 오프라인 새로고침을 확인합니다. 자동 시험은 합성 자료와 격리된 DB를 사용합니다. TLS·게임 통합 시험의 실행 조건은 GitHub Actions 설정을 참고하세요.

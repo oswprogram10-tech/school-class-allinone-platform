@@ -1,0 +1,97 @@
+{
+  "number": 202,
+  "koreanName": "락스만부들",
+  "scientificName": "Typha laxmannii",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "cattail",
+  "height": 0.65,
+  "seed": 3353327641,
+  "variantCount": 2,
+  "slug": "typha-laxmannii",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "갈색 부들 이삭과 긴 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-typha-laxmannii-001-v1",
+  "glb": "202-typha-laxmannii/ew3d-nature-landscape-plus-typha-laxmannii-001-v1.glb",
+  "preview": "202-typha-laxmannii/ew3d-nature-landscape-plus-typha-laxmannii-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5241,
+    "depth": 0.4769,
+    "height": 0.7235
+  },
+  "triangles": 1760,
+  "bytes": 229884,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.09873025001600452,
+        0.00026994672644226324,
+        0.0326814588495396
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.08195588641210352,
+        0.00026994672644226324,
+        0.10293269712851659
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.0038218561750506426,
+        0.00026994672644226324,
+        -0.0709203881294057
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.05800869124674257,
+        0.00026994672644226324,
+        0.11521532387116591
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        -0.1076801864733954,
+        0.00026994672644226324,
+        0.014567859040263958
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.0052697499839954864,
+        0.00026994672644226324,
+        0.0326814588495396
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "029a24d3fe6b79abc5b186c08309a03516eabecd74a67dfc3d0d6405018fec92",
+  "fileSHA256": "ff36365383a0ce63438d7554d12a54f484f759e34c493ceff17171ae415f7be4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

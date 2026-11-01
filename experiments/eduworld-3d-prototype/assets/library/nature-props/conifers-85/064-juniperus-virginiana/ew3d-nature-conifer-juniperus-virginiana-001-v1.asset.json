@@ -1,0 +1,77 @@
+{
+  "number": 64,
+  "koreanName": "연필향나무",
+  "scientificName": "Juniperus virginiana",
+  "slug": "juniperus-virginiana",
+  "groupNumber": 13,
+  "group": "향나무류",
+  "architecture": "columnjuniper",
+  "signature": "좁은 기둥형 수관·붉은 갈색 줄기",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-juniperus-virginiana-001-v1",
+  "glb": "064-juniperus-virginiana/ew3d-nature-conifer-juniperus-virginiana-001-v1.glb",
+  "preview": "064-juniperus-virginiana/ew3d-nature-conifer-juniperus-virginiana-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.8104,
+    "depth": 2.7766,
+    "height": 5.7066
+  },
+  "triangles": 11988,
+  "bytes": 1518052,
+  "geometrySHA256": "a0c38089bffb57c0884ca51f2f5812555b13de9cad2e4b705a1876c82d9f32ef",
+  "fileSHA256": "a379a8101947a82042536aeff4e78ef5e950f0326950ee860bc7cb2bc51b4776",
+  "anchors": {
+    "root": {
+      "position": [
+        0.10603572136511452,
+        0.005673144857126367,
+        -0.047737984214981655
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.09036733569119366,
+        0.6656731448571263,
+        -0.043165938256864635
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.21408008568172213,
+        5.478173144857126,
+        -0.11881701139021769
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.24722499999999997,
+      "height": 0.6599999999999999,
+      "center": [
+        0.10603572136511452,
+        0.33567314485712635,
+        -0.047737984214981655
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "number": 74,
+  "groupNumber": 13,
+  "group": "건설·설비",
+  "name": "목공 작업자",
+  "slug": "construction-carpenter",
+  "kind": "character",
+  "identifyingFeatures": "공구 벨트·직각자·망치 소품",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "목공 작업자",
+  "scientificName": "construction carpenter",
+  "form": "construction-carpenter",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-construction-carpenter-002-v1",
+  "glb": "074-construction-carpenter/ew3d-c132-construction-carpenter-002-v1.glb",
+  "preview": "074-construction-carpenter/ew3d-c132-construction-carpenter-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7279,
+    "depth": 0.5974,
+    "height": 1.8229
+  },
+  "nominalBodyHeightGameUnits": 1.784,
+  "triangles": 2956,
+  "bytes": 383048,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.21965720448145706,
+        1.1222814690551794,
+        0.23990162316140545
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.21856698819723205,
+        1.1971002336588583,
+        0.2612784130481708
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.08066531663770893,
+        1.640347971960937,
+        0.02401742209496245
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.004756335749805322,
+        1.640347971960937,
+        0.02401742209496245
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.0379544904439518,
+        1.6246360313941646,
+        -0.1128154099702224
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.0379544904439518,
+        0.0,
+        -0.07540602766838307
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1801101431909412,
+        0.0,
+        -0.13419219985698772
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.10420116230303761,
+        0.0,
+        -0.016619855479778442
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.0379544904439518,
+        1.0902162842250316,
+        0.5071114967459719
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0379544904439518,
+        0.05,
+        0.2986865980356469
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "coverall 역할 의상",
+    "work 정적 자세",
+    "helmet 머리 장비",
+    "toolbelt 착용 소품",
+    "square 손 도구",
+    "square 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "coverall",
+    "headgear": "helmet",
+    "primary": "square",
+    "secondary": "toolbelt",
+    "pose": "work"
+  },
+  "visualSignature": "짧은 머리 · coverall 역할 의상 · work 정적 자세 · helmet 머리 장비 · toolbelt 착용 소품 · square 손 도구 · square 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "42da8e32f7e7293305bf85038a2d3bae2b6ce017149d38e4c75fdfa6849c6811",
+  "fileSHA256": "6039b9aa8ebe09ac9e614fbf14b9bba0d8972fb19e192890a809da7db393d7ce",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "074-construction-carpenter/ew3d-c132-construction-carpenter-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

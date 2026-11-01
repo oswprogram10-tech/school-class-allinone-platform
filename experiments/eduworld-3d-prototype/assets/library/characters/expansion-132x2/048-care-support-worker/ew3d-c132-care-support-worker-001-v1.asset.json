@@ -1,0 +1,169 @@
+{
+  "number": 48,
+  "groupNumber": 8,
+  "group": "의료·돌봄",
+  "name": "돌봄 지원 인력",
+  "slug": "care-support-worker",
+  "kind": "character",
+  "identifyingFeatures": "활동하기 편한 작업복·돌봄 가방·지원 자세",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "돌봄 지원 인력",
+  "scientificName": "care support worker",
+  "form": "care-support-worker",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-care-support-worker-001-v1",
+  "glb": "048-care-support-worker/ew3d-c132-care-support-worker-001-v1.glb",
+  "preview": "048-care-support-worker/ew3d-c132-care-support-worker-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8457,
+    "depth": 0.366,
+    "height": 1.732
+  },
+  "nominalBodyHeightGameUnits": 1.732,
+  "triangles": 2912,
+  "bytes": 378096,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.3139100832784135,
+        0.965047031334252,
+        0.02216457270514631
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.27757035528128926,
+        0.965047031334252,
+        0.07923724660125797
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.07520103049547659,
+        1.5925351386975013,
+        0.087559480140291
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.007730753100473317,
+        1.5925351386975013,
+        0.087559480140291
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.03373513869750164,
+        1.5772811694925406,
+        -0.045284950990258394
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.03373513869750164,
+        0.0,
+        -0.008965976692732781
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1530689113893715,
+        0.0,
+        -0.008965976692732781
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.08559863399436822,
+        0.0,
+        -0.008965976692732781
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.03373513869750164,
+        1.058438679527889,
+        0.5565723373687373
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.03373513869750164,
+        0.05,
+        0.18300574459418828
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "medical 역할 의상",
+    "single 정적 자세",
+    "badge 착용 소품",
+    "carebag 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "medical",
+    "headgear": "none",
+    "primary": "carebag",
+    "secondary": "badge",
+    "pose": "single"
+  },
+  "visualSignature": "짧은 머리 · medical 역할 의상 · single 정적 자세 · badge 착용 소품 · carebag 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d633dd46a6959aea22aac95c449693a97b6b32244a313799bb48572418d32df1",
+  "fileSHA256": "f1caff6d4e021629f2fa87457fec0d5cd8d4d722d86d1a4c28e606ebff282a5c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "048-care-support-worker/ew3d-c132-care-support-worker-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

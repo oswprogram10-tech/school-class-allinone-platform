@@ -1,0 +1,170 @@
+{
+  "number": 84,
+  "groupNumber": 14,
+  "group": "제조·정비·물류",
+  "name": "창고 관리원",
+  "slug": "warehouse-controller",
+  "kind": "character",
+  "identifyingFeatures": "작업 조끼·재고 기록판·분류 표찰",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "창고 관리원",
+  "scientificName": "warehouse controller",
+  "form": "warehouse-controller",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-warehouse-controller-002-v1",
+  "glb": "084-warehouse-controller/ew3d-c132-warehouse-controller-002-v1.glb",
+  "preview": "084-warehouse-controller/ew3d-c132-warehouse-controller-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6519,
+    "depth": 0.6107,
+    "height": 1.8229
+  },
+  "nominalBodyHeightGameUnits": 1.784,
+  "triangles": 3216,
+  "bytes": 416240,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.18170271403750526,
+        1.1757234437720927,
+        0.23856497513630098
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.18170271403750526,
+        1.1757234437720927,
+        0.23856497513630098
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.04271082619375712,
+        1.640347971960937,
+        0.017336576598166634
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04271082619375712,
+        1.640347971960937,
+        0.017336576598166634
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.6246360313941646,
+        -0.11949625546701821
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.08208687316517889
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1421556527469894,
+        0.0,
+        -0.14087304535378353
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.1421556527469894,
+        0.0,
+        -0.02330070097657426
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0902162842250316,
+        0.5004306512491761
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.3053674435324427
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "vest 역할 의상",
+    "both 정적 자세",
+    "helmet 머리 장비",
+    "keys 착용 소품",
+    "inventory 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "helmet",
+    "primary": "inventory",
+    "secondary": "keys",
+    "pose": "both"
+  },
+  "visualSignature": "턱선 길이 머리 · vest 역할 의상 · both 정적 자세 · helmet 머리 장비 · keys 착용 소품 · inventory 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d8051f1362890ef32f045081bb11e781c0651f580acfd96da9fa270182d1a861",
+  "fileSHA256": "d39644854e2f9cef37adae3ffb18e2bd45ffd66b7c2c032748e0312dcd0ab231",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "084-warehouse-controller/ew3d-c132-warehouse-controller-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

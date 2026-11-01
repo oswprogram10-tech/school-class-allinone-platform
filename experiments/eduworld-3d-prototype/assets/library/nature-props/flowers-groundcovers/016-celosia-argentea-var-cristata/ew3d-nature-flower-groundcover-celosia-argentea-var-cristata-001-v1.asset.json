@@ -1,0 +1,62 @@
+{
+  "number": 16,
+  "koreanName": "맨드라미 볏형",
+  "scientificName": "Celosia argentea var cristata",
+  "modeledTaxon": "Celosia argentea var cristata",
+  "slug": "celosia-argentea-var-cristata",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "맨드라미"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-celosia-argentea-var-cristata-001-v1",
+  "glb": "016-celosia-argentea-var-cristata/ew3d-nature-flower-groundcover-celosia-argentea-var-cristata-001-v1.glb",
+  "preview": "016-celosia-argentea-var-cristata/ew3d-nature-flower-groundcover-celosia-argentea-var-cristata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4561,
+    "depth": 0.3865,
+    "height": 0.5174
+  },
+  "triangles": 1190,
+  "bytes": 156820,
+  "habit": "clump",
+  "floralArchitecture": "crest",
+  "leafType": "lance",
+  "signature": "clump / crest / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "E1A4B1",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.009193331939898575,
+        0.0018797225386227858,
+        0.03219672783837281
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.009193331939898575,
+        0.0018797225386227858,
+        0.03219672783837281
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "11a72a2fc8ad241a63814316780ea26e49918102b0ad88bf03f3134506eb9df5",
+  "fileSHA256": "777788a07b8da7516d72ffcfd36e171f41eb69e3ccbd38fcc62b3397ef576951",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

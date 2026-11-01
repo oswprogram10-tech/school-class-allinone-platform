@@ -1,0 +1,62 @@
+{
+  "number": 42,
+  "koreanName": "스카비오사",
+  "scientificName": "Scabiosa atropurpurea",
+  "modeledTaxon": "Scabiosa atropurpurea",
+  "slug": "scabiosa-atropurpurea",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "스카비오사"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-scabiosa-atropurpurea-002-v1",
+  "glb": "042-scabiosa-atropurpurea/ew3d-nature-flower-groundcover-scabiosa-atropurpurea-002-v1.glb",
+  "preview": "042-scabiosa-atropurpurea/ew3d-nature-flower-groundcover-scabiosa-atropurpurea-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4102,
+    "depth": 0.444,
+    "height": 0.5521
+  },
+  "triangles": 1970,
+  "bytes": 255064,
+  "habit": "clump",
+  "floralArchitecture": "pincushion",
+  "leafType": "oval",
+  "signature": "clump / pincushion / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "BCADD2",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.008967077238220891,
+        0.0019408767739671595,
+        -0.015566971891843001
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.008967077238220891,
+        0.0019408767739671595,
+        -0.015566971891843001
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "1fc1762746ca3d834c25e60af0b72c0b02e3c01a182b2b94263f39eb3a2ac53c",
+  "fileSHA256": "7f8efa31369779ea0aaa096fa57d1433605c2298c7a03bb554f033b922b07803",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

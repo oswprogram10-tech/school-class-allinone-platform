@@ -1,0 +1,78 @@
+{
+  "number": 68,
+  "koreanName": "못낙우송",
+  "scientificName": "Taxodium ascendens",
+  "slug": "taxodium-ascendens",
+  "groupNumber": 14,
+  "group": "거대목·습지 침엽수",
+  "architecture": "pondcypress",
+  "signature": "위로 선 가는 잎가지·좁은 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-taxodium-ascendens-002-v1",
+  "glb": "068-taxodium-ascendens/ew3d-nature-conifer-taxodium-ascendens-002-v1.glb",
+  "preview": "068-taxodium-ascendens/ew3d-nature-conifer-taxodium-ascendens-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.0014,
+    "depth": 3.529,
+    "height": 8.1135
+  },
+  "triangles": 14108,
+  "bytes": 1785320,
+  "geometrySHA256": "62a385fee99353221021afbafd79be726f5598fbf9b3ae118fbea91e9ea355a0",
+  "fileSHA256": "14b7d6ed06a161112d215a854e9f94922a3adbf9693ca2dace13dada55a14cd2",
+  "anchors": {
+    "root": {
+      "position": [
+        0.15357729219215177,
+        0.024020805075382165,
+        -0.025908654229437555
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.050807460147564015,
+        1.4969008050753818,
+        0.016165255505855368
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.6311493765329022,
+        7.7372608050753815,
+        -0.30642009645758367
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.34845239999999994,
+      "height": 1.4728799999999997,
+      "center": [
+        0.15357729219215177,
+        0.760460805075382,
+        -0.025908654229437555
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation.",
+    "Deciduous conifer: both variants depict leaf-on growing season."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

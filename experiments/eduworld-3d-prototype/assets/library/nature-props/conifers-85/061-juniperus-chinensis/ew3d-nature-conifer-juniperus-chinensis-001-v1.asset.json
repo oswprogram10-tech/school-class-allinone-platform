@@ -1,0 +1,77 @@
+{
+  "number": 61,
+  "koreanName": "향나무",
+  "scientificName": "Juniperus chinensis",
+  "slug": "juniperus-chinensis",
+  "groupNumber": 13,
+  "group": "향나무류",
+  "architecture": "juniper",
+  "signature": "비틀린 줄기·불규칙한 비늘잎 덩어리",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-juniperus-chinensis-001-v1",
+  "glb": "061-juniperus-chinensis/ew3d-nature-conifer-juniperus-chinensis-001-v1.glb",
+  "preview": "061-juniperus-chinensis/ew3d-nature-conifer-juniperus-chinensis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.6697,
+    "depth": 3.8128,
+    "height": 4.8247
+  },
+  "triangles": 10508,
+  "bytes": 1331580,
+  "geometrySHA256": "a221e44f9e5facf44b3d1c2f53022c0fb24e608348f4ff57340af23572286e2e",
+  "fileSHA256": "0821a836493b1c5b3746dfe522cfeee3e0b90d706d90bf810b867990d7e72432",
+  "anchors": {
+    "root": {
+      "position": [
+        0.1490312618277736,
+        0.0013335116599762498,
+        -0.03779893567751913
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.14091577849019665,
+        0.6893335116599761,
+        -0.02800182828851397
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.12003555572567443,
+        4.279833511659977,
+        -0.12671233694399622
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.19328499999999998,
+      "height": 0.688,
+      "center": [
+        0.1490312618277736,
+        0.3453335116599762,
+        -0.03779893567751913
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

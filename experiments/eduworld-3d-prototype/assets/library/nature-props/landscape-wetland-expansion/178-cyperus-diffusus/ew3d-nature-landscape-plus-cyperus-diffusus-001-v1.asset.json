@@ -1,0 +1,73 @@
+{
+  "number": 178,
+  "koreanName": "키페루스 디푸수스",
+  "scientificName": "Cyperus diffusus",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "umbrella",
+  "height": 0.45,
+  "seed": 2680305752,
+  "variantCount": 2,
+  "slug": "cyperus-diffusus",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "우산형 방사 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-cyperus-diffusus-001-v1",
+  "glb": "178-cyperus-diffusus/ew3d-nature-landscape-plus-cyperus-diffusus-001-v1.glb",
+  "preview": "178-cyperus-diffusus/ew3d-nature-landscape-plus-cyperus-diffusus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5031,
+    "depth": 0.3977,
+    "height": 0.385
+  },
+  "triangles": 760,
+  "bytes": 102104,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.09403072523073133,
+        0.0004084498013199073,
+        -0.02063352881873974
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.11445327834016254,
+        0.0004084498013199073,
+        0.06042559227238754
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.025969274769268663,
+        0.0004084498013199073,
+        -0.02063352881873974
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "fbc23ea3a645b0225a7245bd1361fe88ab14c71f4eed0ffc574760f615128993",
+  "fileSHA256": "8a55602e814ce37aad8cf2be0a8b6560c68cb234b024ab5674300951e7a3a776",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

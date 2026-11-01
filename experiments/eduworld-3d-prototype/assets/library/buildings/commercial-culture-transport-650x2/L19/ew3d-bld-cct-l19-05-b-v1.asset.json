@@ -1,0 +1,52 @@
+{
+  "number": 934,
+  "assetId": "ew3d-bld-cct-l19-05-b-v1",
+  "candidateId": "L19-05",
+  "groupId": "L19",
+  "domain": "문화·여가",
+  "family": "휴양·치유·야외 레저",
+  "name": "캠핑장 관리동",
+  "koreanName": "캠핑장 관리동",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "lodge",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "접수·탈의·장비대여·지형 연결",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L19/ew3d-bld-cct-l19-05-b-v1.glb",
+  "preview": "L19/ew3d-bld-cct-l19-05-b-v1-preview.png",
+  "rearPreview": "L19/ew3d-bld-cct-l19-05-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.2432,
+    "depth": 6.4671,
+    "height": 4.43
+  },
+  "dimensions": {
+    "width": 7.2432,
+    "depth": 6.4671,
+    "height": 4.43
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.00855,
+    "side": "+Z"
+  },
+  "triangles": 1718,
+  "bytes": 222808,
+  "geometrySHA256": "65fa6b3ffdf448231156e4ba58edfc23bf845640a307a09e9979a466ecca6dfe",
+  "fileSHA256": "39fe93c6bb73aeca97bac0046c329c2c1b5d4d1ea1f44699a9bba5a0c228faeb",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

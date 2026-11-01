@@ -1,0 +1,79 @@
+{
+  "number": 49,
+  "koreanName": "구주물푸레나무",
+  "scientificName": "Fraxinus excelsior",
+  "slug": "fraxinus-excelsior",
+  "groupNumber": 10,
+  "group": "물푸레나무",
+  "architecture": "ash",
+  "leafType": "compound",
+  "signature": "큰 깃꼴겹잎·높게 퍼지는 가지",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-fraxinus-excelsior-001-v1",
+  "glb": "049-fraxinus-excelsior/ew3d-nature-broadleaf-fraxinus-excelsior-001-v1.glb",
+  "preview": "049-fraxinus-excelsior/ew3d-nature-broadleaf-fraxinus-excelsior-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.2682,
+    "depth": 6.6579,
+    "height": 6.6003
+  },
+  "triangles": 2720,
+  "bytes": 349676,
+  "geometrySHA256": "ab12532cb5da5da0c5ea297a80da55a5ed059515ddcde40b2e27832ffcfb0e6d",
+  "fileSHA256": "012a03c705f139b8766e86e0e75b0d38564f550eb03bccc9b237dd044abd156f",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.2057465514753094,
+        0.004283130690586172,
+        0.01154683906889642
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.2116307659860784,
+        2.1802831306905865,
+        0.04470452153152191
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.08096775462744418,
+        5.308283130690587,
+        0.026773216559128676
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3427199999999999,
+      "height": 2.176,
+      "center": [
+        0.2057465514753094,
+        1.0922831306905862,
+        0.01154683906889642
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

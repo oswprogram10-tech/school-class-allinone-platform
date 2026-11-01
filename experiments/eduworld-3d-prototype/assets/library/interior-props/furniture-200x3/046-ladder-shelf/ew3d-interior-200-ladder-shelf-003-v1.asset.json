@@ -1,0 +1,86 @@
+{
+  "number": 46,
+  "localIndex": 5,
+  "groupNumber": 5,
+  "group": "책장·선반",
+  "koreanName": "사다리형 선반",
+  "scientificName": "ladder shelf",
+  "slug": "ladder-shelf",
+  "form": "ladder-shelf",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "다단·모듈형",
+  "designFeatures": [
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-ladder-shelf-003-v1",
+  "glb": "046-ladder-shelf/ew3d-interior-200-ladder-shelf-003-v1.glb",
+  "preview": "046-ladder-shelf/ew3d-interior-200-ladder-shelf-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0759,
+    "depth": 0.5238,
+    "height": 1.6996
+  },
+  "triangles": 164,
+  "bytes": 28068,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.1818065139433164,
+        -0.01940000000000003
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.5418065139433165,
+        -0.01940000000000003
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        0.9018065139433165,
+        -0.01940000000000003
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.0,
+        1.2618065139433163,
+        -0.01940000000000003
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.0,
+        1.6218065139433162,
+        -0.01940000000000003
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "18d50309296fe99293454974564b9213f2f3df11f434b3acdd85e53c2a01c09c",
+  "fileSHA256": "fba1682232698d8dbc0706797108e6e705d31034ff27b183e129eed75bef8fc0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

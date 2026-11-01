@@ -1,0 +1,75 @@
+{
+  "number": 341,
+  "researchId": "MF-462",
+  "assetId": "ew3d-fac-mf-462-v1",
+  "name": "위성 음향시험동",
+  "field": "과학·환경",
+  "family": "science",
+  "group": "building.facility.science",
+  "features": "높은 음향 혼·대형 시험실",
+  "drawnFunctionalFeatures": [
+    "고유 기능 조형 위성 음향시험동",
+    "높은 음향 혼·대형 시험실"
+  ],
+  "assetUnit": "독립 건물+부속 설비",
+  "catalogueCategory": "building",
+  "glb": "science/ew3d-fac-mf-462-v1.glb",
+  "gamePath": "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-462-v1.glb",
+  "dimensions": {
+    "width": 7.18,
+    "depth": 6.24,
+    "height": 3.84
+  },
+  "entrance": {
+    "x": -2.38,
+    "y": 0.0,
+    "z": 3.195,
+    "side": "+Z"
+  },
+  "interiorType": "learning",
+  "triangles": 680,
+  "bytes": 91092,
+  "geometrySHA256": "9ed7cc0934b3c2e37efa3cf432e30efba8a9d01abd1b2a51ba9640a1c38363a8",
+  "fileSHA256": "86e761fae2fdf829db7bd4d48cc4ef6b012f466ad224b61e7c252a0a858743a0",
+  "preview": "science/ew3d-fac-mf-462-v1-oblique.png",
+  "frontPreview": "science/ew3d-fac-mf-462-v1-front.png",
+  "sidePreview": "science/ew3d-fac-mf-462-v1-side.png",
+  "sourceRefs": [
+    "nasaenv",
+    "jaxaenv",
+    "nist",
+    "energy"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": true,
+  "koreanName": "위성 음향시험동",
+  "dimensionsGameUnits": {
+    "width": 7.18,
+    "depth": 6.24,
+    "height": 3.84
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": true,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "하나의 시설/설비/실내 모듈. 캠퍼스 배치 세트는 포함하지 않는다.",
+  "comparison": {
+    "name": "시민천문대 · A · 기본형",
+    "id": "model:ew3d-bld-cct-l03-11-a-v1",
+    "assetId": "ew3d-bld-cct-l03-11-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/L03/ew3d-bld-cct-l03-11-a-v1.glb"
+  },
+  "differences": "기존 보유 시설의 일반 기능과 구분되는 전용 장치/공간을 제작한다. 이름의 차이만으로 신규를 확정하지 않고 실제 형상을 비교한다."
+}

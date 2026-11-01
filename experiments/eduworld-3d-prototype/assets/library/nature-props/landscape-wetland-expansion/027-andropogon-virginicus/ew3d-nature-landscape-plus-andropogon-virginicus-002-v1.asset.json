@@ -1,0 +1,81 @@
+{
+  "number": 27,
+  "koreanName": "브룸세지",
+  "scientificName": "Andropogon virginicus",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "raceme",
+  "height": 0.75,
+  "seed": 3009801385,
+  "variantCount": 2,
+  "slug": "andropogon-virginicus",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가는 줄기 위의 작은 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-andropogon-virginicus-002-v1",
+  "glb": "027-andropogon-virginicus/ew3d-nature-landscape-plus-andropogon-virginicus-002-v1.glb",
+  "preview": "027-andropogon-virginicus/ew3d-nature-landscape-plus-andropogon-virginicus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9531,
+    "depth": 0.9104,
+    "height": 0.872
+  },
+  "triangles": 6192,
+  "bytes": 787628,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.2046350216126796,
+        0.000730700182565564,
+        0.06960049654211342
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.17032345880957311,
+        0.000730700182565564,
+        0.21538532582450587
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.007681852778500097,
+        0.000730700182565564,
+        -0.14539325937130942
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.011184978387320438,
+        0.000730700182565564,
+        0.06960049654211342
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "1141d176e1338e1e081487713d1c7ffdd1a6e338a294018c61a0f6fbe062ab25",
+  "fileSHA256": "b54ba54a52cee55fed36199e9ab9ae2b781d74ca7134dab89310f14e6aed12d9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,52 @@
+{
+  "number": 870,
+  "assetId": "ew3d-bld-cct-l16-09-b-v1",
+  "candidateId": "L16-09",
+  "groupId": "L16",
+  "domain": "문화·여가",
+  "family": "실내 놀이·가족 여가",
+  "name": "가상현실 체험관",
+  "koreanName": "가상현실 체험관",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "leisure",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물/점포 유형",
+  "visualFocus": "큰 입구·테마 실내·대기·보호 구역",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L16/ew3d-bld-cct-l16-09-b-v1.glb",
+  "preview": "L16/ew3d-bld-cct-l16-09-b-v1-preview.png",
+  "rearPreview": "L16/ew3d-bld-cct-l16-09-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.5132,
+    "depth": 6.7871,
+    "height": 4.8983
+  },
+  "dimensions": {
+    "width": 7.5132,
+    "depth": 6.7871,
+    "height": 4.8983
+  },
+  "entrance": {
+    "x": -1.21891,
+    "y": 0.18,
+    "z": 2.94355,
+    "side": "+Z"
+  },
+  "triangles": 1160,
+  "bytes": 152520,
+  "geometrySHA256": "0ce62156fd2f94fc99f69a3ab1ff7256f34eeb25c00d680ddf463cd77057a0b2",
+  "fileSHA256": "71be2a2dcad04fa2e4593c407ab9abce92bef026e3f6279aeaa984e3443b98d2",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

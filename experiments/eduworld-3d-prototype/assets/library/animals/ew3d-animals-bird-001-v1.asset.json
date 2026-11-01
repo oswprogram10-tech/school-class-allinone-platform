@@ -1,0 +1,152 @@
+{
+  "number": 31,
+  "slug": "bird",
+  "koreanName": "새",
+  "variant": 1,
+  "variantName": "참새",
+  "group": "동물",
+  "folder": "animals",
+  "assetId": "ew3d-animals-bird-001",
+  "glb": "animals/ew3d-animals-bird-001-v1.glb",
+  "preview": "animals/ew3d-animals-bird-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0883,
+    "depth": 0.2082,
+    "height": 0.1506
+  },
+  "triangles": 2504,
+  "bytes": 326768,
+  "geometrySHA256": "52720194953090cfba3671bfe194dd90b91218360b2a59ea294d8aa5a5ce6489",
+  "fileSHA256": "c29c584c04684517ee09211c49d54399105719e469a023962da2c2a580b48278",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.022620513349642858,
+        0.1303889861593484,
+        0.06896679625910405
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.021695259827722857,
+        0.1303889861593484,
+        0.07014714587318406
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.024228400000000004,
+        0.0,
+        0.013302179317073152
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.024228400000000004,
+        0.0,
+        0.013302179317073152
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.0915521323957561,
+        0.006484179317073151
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.12570729239575615,
+        0.05284657931707316
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.07530244619787806,
+        0.10411793931707317
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "rule": "몸길이0.15~0.8. 서 있는 형과 나는 형의 기준점을 구별하고 수변·육지·공중 배치 높이를 기록합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "non-blocking decoration",
+  "animation": "static; none",
+  "sidePreview": "animals/ew3d-animals-bird-001-v1-side.png",
+  "designFeatures": [
+    "짧고 굵은 씨앗 부리·뺨 반점·작은 몸",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "visualSignature": "짧고 굵은 씨앗 부리·뺨 반점·작은 몸 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "frontAxis": "+Z",
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 71,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 3,
+    "rearToesPerFoot": 1,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "placement": "ground",
+  "recommendedDisplayScale": 1.4032164001544223,
+  "faceDesignPlan": {
+    "number": 71,
+    "face": "옆눈을 살짝 키우고 하얀 뺨 패치를 살림",
+    "identity": "짧고 굵은 부리와 밤색 머리, 뺨 무늬 구분; 기존 모델의 색·크기와 개별 ID를 유지",
+    "caution": "검은 뺨 무늬를 실제 눈으로 대체하지 않음; 대응 유형을 참고하되 별도 파일로 작업"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

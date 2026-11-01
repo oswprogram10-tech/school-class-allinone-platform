@@ -1,0 +1,81 @@
+{
+  "number": 39,
+  "koreanName": "자이언트사카톤",
+  "scientificName": "Sporobolus wrightii",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "plume",
+  "height": 1.4,
+  "seed": 2516044805,
+  "variantCount": 2,
+  "slug": "sporobolus-wrightii",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가는 잎 위의 깃털 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-sporobolus-wrightii-002-v1",
+  "glb": "039-sporobolus-wrightii/ew3d-nature-landscape-plus-sporobolus-wrightii-002-v1.glb",
+  "preview": "039-sporobolus-wrightii/ew3d-nature-landscape-plus-sporobolus-wrightii-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.7851,
+    "depth": 1.7049,
+    "height": 1.731
+  },
+  "triangles": 11520,
+  "bytes": 1458968,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.409780730758424,
+        0.0013753065886012515,
+        0.07405450278478604
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.2901417660297809,
+        0.0013753065886012515,
+        0.3461861841119186
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.04213481560128902,
+        0.0013753065886012515,
+        -0.32726717492026985
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        0.006916730758424028,
+        0.0013753065886012515,
+        0.07405450278478604
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "e68cb222a59e7d18172c0130079c4586174066fcf6a9645f4a7eeaacb1f01b7c",
+  "fileSHA256": "8931d1232682b639a5c50986c49d6a85916ed006dc1d04fa83303ca810d98b3f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

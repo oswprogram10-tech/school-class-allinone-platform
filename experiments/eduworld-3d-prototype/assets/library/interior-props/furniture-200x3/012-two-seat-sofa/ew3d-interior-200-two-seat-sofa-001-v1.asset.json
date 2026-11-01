@@ -1,0 +1,74 @@
+{
+  "number": 12,
+  "localIndex": 1,
+  "groupNumber": 2,
+  "group": "소파·라운지 좌석",
+  "koreanName": "2인 소파",
+  "scientificName": "two seat sofa",
+  "slug": "two-seat-sofa",
+  "form": "two-seat-sofa",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · 2개 분할 쿠션 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "2개 분할 쿠션",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-two-seat-sofa-001-v1",
+  "glb": "012-two-seat-sofa/ew3d-interior-200-two-seat-sofa-001-v1.glb",
+  "preview": "012-two-seat-sofa/ew3d-interior-200-two-seat-sofa-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.58,
+    "depth": 0.805,
+    "height": 0.92
+  },
+  "triangles": 168,
+  "bytes": 27592,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        -0.3875,
+        0.464,
+        0.022500000000000003
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-01": {
+      "position": [
+        0.38750000000000007,
+        0.464,
+        0.022500000000000003
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "211b51a40f34ef92faf408060358bddc85ce589803b2ec144b42fdb4addc5d9d",
+  "fileSHA256": "dc02f5d894dca825e54df908323d10e7cb4a578b5d451b1198ac315c48272d2e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

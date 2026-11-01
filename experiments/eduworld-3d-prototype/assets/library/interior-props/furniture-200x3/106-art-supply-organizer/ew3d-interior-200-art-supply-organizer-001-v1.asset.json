@@ -1,0 +1,143 @@
+{
+  "number": 106,
+  "localIndex": 5,
+  "groupNumber": 11,
+  "group": "미술·음악 가구",
+  "koreanName": "미술 재료 분류장",
+  "scientificName": "art supply organizer",
+  "slug": "art-supply-organizer",
+  "form": "art-supply-organizer",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "4열·3단 수납 · 기본 균형형",
+  "designFeatures": [
+    "4열·3단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-art-supply-organizer-001-v1",
+  "glb": "106-art-supply-organizer/ew3d-interior-200-art-supply-organizer-001-v1.glb",
+  "preview": "106-art-supply-organizer/ew3d-interior-200-art-supply-organizer-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4,
+    "depth": 0.38,
+    "height": 1.2
+  },
+  "triangles": 184,
+  "bytes": 31904,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.5249999999999999,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        -0.17500000000000004,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.17500000000000004,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.5249999999999999,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        -0.5249999999999999,
+        0.43400000000000005,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        -0.17500000000000004,
+        0.43400000000000005,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-06": {
+      "position": [
+        0.17500000000000004,
+        0.43400000000000005,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-07": {
+      "position": [
+        0.5249999999999999,
+        0.43400000000000005,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-08": {
+      "position": [
+        -0.5249999999999999,
+        0.819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-09": {
+      "position": [
+        -0.17500000000000004,
+        0.819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-10": {
+      "position": [
+        0.17500000000000004,
+        0.819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-11": {
+      "position": [
+        0.5249999999999999,
+        0.819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "cbe7a271b9d948417d61e6447fe8703fa3174860478e3a587496ba47f4279b10",
+  "fileSHA256": "a6fd794e741c501aca2ae6398bf42bd0814b06041dce12b1fe50cb40f822b0a7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

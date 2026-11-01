@@ -1,0 +1,78 @@
+{
+  "number": 272,
+  "koreanName": "노란에피메디움",
+  "scientificName": "Epimedium x perralchicum",
+  "modeledTaxon": "Epimedium x perralchicum",
+  "slug": "epimedium-x-perralchicum",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "노란에피메디움"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-epimedium-x-perralchicum-001-v1",
+  "glb": "272-epimedium-x-perralchicum/ew3d-nature-flower-groundcover-epimedium-x-perralchicum-001-v1.glb",
+  "preview": "272-epimedium-x-perralchicum/ew3d-nature-flower-groundcover-epimedium-x-perralchicum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4712,
+    "depth": 0.5477,
+    "height": 0.2203
+  },
+  "triangles": 7590,
+  "bytes": 963944,
+  "habit": "mat",
+  "floralArchitecture": "epimedium",
+  "leafType": "trifoliate",
+  "signature": "mat / epimedium / trifoliate 잎 / 5갈래 기본 화피",
+  "petalColor": "E9D7B7",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.06452833828790192,
+        0.005309361419864206,
+        0.03482863164388514
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.1134752334480778,
+        0.005309361419864206,
+        0.03482863164388514
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.0238781810473485,
+        0.005309361419864206,
+        0.11581677036773465
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.07871985346339308,
+        0.005309361419864206,
+        -0.12688835849956748
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "dd11ae5c0071ce0cd5215f5025a953efb3b79035d3a85b87a47b19b5aff41f6c",
+  "fileSHA256": "e1dc24dc8472490d7cb13a1ef8710fe051a4911e40fbc64f6aac945fb72af20b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

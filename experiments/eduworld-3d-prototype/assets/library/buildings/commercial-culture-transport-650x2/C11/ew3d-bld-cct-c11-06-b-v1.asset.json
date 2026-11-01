@@ -1,0 +1,52 @@
+{
+  "number": 244,
+  "assetId": "ew3d-bld-cct-c11-06-b-v1",
+  "candidateId": "C11-06",
+  "groupId": "C11",
+  "domain": "상업·생활",
+  "family": "취미·서적·문구",
+  "name": "악기점",
+  "koreanName": "악기점",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "shop",
+  "interiorType": "shop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "테마 진열·체험 테이블·작은 쇼윈도",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C11/ew3d-bld-cct-c11-06-b-v1.glb",
+  "preview": "C11/ew3d-bld-cct-c11-06-b-v1-preview.png",
+  "rearPreview": "C11/ew3d-bld-cct-c11-06-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.6662,
+    "depth": 4.9416,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 6.6662,
+    "depth": 4.9416,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 2.0458,
+    "side": "+Z"
+  },
+  "triangles": 1208,
+  "bytes": 158512,
+  "geometrySHA256": "bcce64eab51c2bb8ebca8f17015cf891e8cf64bb4f42897135e496793b2e88dc",
+  "fileSHA256": "9dd0ec76f98094b8c14b8c2d426a0bbb10374b58815f50e0898dd4abb74b0d37",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

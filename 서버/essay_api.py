@@ -53,6 +53,18 @@ def dispatch(handler):
         if action == 'restore-backup':
             raise EssayError('데이터베이스 복원은 서버를 중지한 뒤 교사 PC의 오프라인 운영 도구에서 실행해 주세요.', 403)
         service=store()
+        if parsed.path=='/api/essay/public-anonymous-compare':
+            if handler.command!='GET':
+                raise EssayError('지원하지 않는 요청입니다.',405)
+            query=parse_qs(parsed.query)
+            client_address=getattr(handler,'client_address',None)
+            client_ip=(client_address[0] if isinstance(client_address,(tuple,list))
+                       and client_address else '')
+            data=service.public_anonymous_compare(query.get('token',[''])[0],client_ip)
+            handler.json_response(200,data,(('Cache-Control','no-store'),
+                                            ('Referrer-Policy','no-referrer'),
+                                            ('X-Content-Type-Options','nosniff')))
+            return True
         payload={}
         if handler.command=='POST':
             if not handler.same_origin():
@@ -95,6 +107,9 @@ def dispatch(handler):
         token=cookie_token(handler)
         user=service.authenticate(token)
         actor=user['id']
+        if action.startswith('direct-migration-'):
+            from .direct_migration import local_dispatch
+            return local_dispatch(handler,service,user,action,payload)
         query=parse_qs(parsed.query)
         q=lambda key: query.get(key,[''])[0]
         if local_game_content:
@@ -141,6 +156,14 @@ def dispatch(handler):
                 'library':lambda:service.library(actor,q('kind')),
                 'statistics':lambda:service.statistics(actor,q('class_id'),q('since') or None,q('until') or None),
                 'compare':lambda:service.compare(actor,q('assignment_id'),q('student_id') or None),
+                'anonymous-compare':lambda:service.anonymous_compare(actor,q('assignment_id')),
+                'anonymous-displays':lambda:service.list_anonymous_displays(actor,q('assignment_id') or None),
+                'video-activities':lambda:service.list_video_activities(actor),
+                'video-activity-detail':lambda:service.video_activity_detail(actor,q('id')),
+                'schedules':lambda:service.list_class_schedules(actor,q('class_id') or None),
+                'paper-card-session':lambda:service.paper_card_session(actor,q('id')),
+                'worksheet-annotations':lambda:service.worksheet_annotations(
+                    actor,q('attachment_id'),q('problem_id') or None,q('assignment_id') or None),
                 'policy':lambda:service.policy(actor,q('class_id') or None),
                 'privacy-requests':lambda:service.privacy_requests(actor),
                 'audit':lambda:service.audit(actor),
@@ -158,10 +181,17 @@ def dispatch(handler):
                 'package-export':lambda:service.export_problem_package(actor,q('problem_id')),
                 'revision-history':lambda:service.revision_history(actor,q('assignment_id'),q('student_id')),
                 'reflections-summary':lambda:service.class_reflections_summary(actor,q('assignment_id')),
+                'help-requests':lambda:service.get_help_requests(actor,q('class_id')),
+                'my-help-requests':lambda:service.my_help_requests(
+                    actor,q('class_id') or None,q('context_type') or None,q('context_id') or None),
                 'observations':lambda:service.list_observations(actor,q('class_id'),q('student_id') or None),
                 'learning-analysis':lambda:service.learning_analysis(actor,q('class_id')),
                 'lesson-templates':lambda:service.list_lesson_templates(actor),
                 'lesson-template-detail':lambda:service.get_lesson_template(actor,q('id')),
+                'lesson-template-materials':lambda:service.lesson_template_materials(actor,q('id')),
+                'lesson-template-revisions':lambda:service.lesson_template_revisions(actor,q('id')),
+                'lesson-flow-runs':lambda:service.list_lesson_flow_runs(
+                    actor,q('template_id') or None),
                 'ai-promise':lambda:service.get_ai_promise(actor,q('class_id')),
                 'transcripts':lambda:service.list_transcripts(actor,q('assignment_id'),q('student_id') or None),
                 'support-profile':lambda:service.get_support_profile(actor,student_id=q('student_id') or None,class_id=q('class_id') or None),
@@ -280,6 +310,17 @@ def dispatch(handler):
                 'attachment-add':lambda:service.attachment_add(actor,payload),
                 'retake':lambda:service.retake(actor,payload),
                 'common-feedback':lambda:service.common_feedback(actor,payload),
+                'anonymous-display-create':lambda:service.create_anonymous_display(actor,payload),
+                'anonymous-display-revoke':lambda:service.revoke_anonymous_display(actor,payload),
+                'video-activity-save':lambda:service.video_activity_save(actor,payload),
+                'video-response-save':lambda:service.video_response_save(actor,payload),
+                'worksheet-annotation-save':lambda:service.worksheet_annotation_save(actor,payload),
+                'worksheet-annotation-delete':lambda:service.worksheet_annotation_delete(actor,payload),
+                'schedule-save':lambda:service.save_class_schedule(actor,payload),
+                'schedule-delete':lambda:service.delete_class_schedule(actor,payload),
+                'paper-card-session-create':lambda:service.create_paper_card_session(actor,payload),
+                'paper-card-resolve':lambda:service.resolve_paper_card(actor,payload),
+                'paper-card-confirm':lambda:service.confirm_paper_card(actor,payload),
                 'policy-save':lambda:service.policy_save(actor,payload),
                 'privacy-request':lambda:service.privacy_request(actor,payload),
                 'privacy-review':lambda:service.privacy_review(actor,payload),
@@ -301,11 +342,19 @@ def dispatch(handler):
                 'revision-guidance':lambda:service.save_revision_guidance(actor,payload),
                 'revision-submit':lambda:service.submit_revision(actor,payload),
                 'self-reflection':lambda:service.submit_self_reflection(actor,payload),
+                'help-request':lambda:service.create_help_request(actor,payload),
+                'help-request-status':lambda:service.update_help_request_status(actor,payload),
                 'observation-create':lambda:service.create_observation(actor,payload),
                 'remedial-assign':lambda:service.assign_remedial_task(actor,payload),
                 'game-event':lambda:service.log_game_event(actor,payload),
                 'game-reflection-assign':lambda:service.assign_game_reflection(actor,payload),
                 'lesson-template-clone':lambda:service.clone_lesson_template(actor,payload.get('id')),
+                'lesson-template-save':lambda:service.save_lesson_template(actor,payload),
+                'lesson-template-share':lambda:service.share_lesson_template(actor,payload),
+                'lesson-template-restore':lambda:service.restore_lesson_template(actor,payload),
+                'lesson-flow-save':lambda:service.save_lesson_flow(actor,payload),
+                'lesson-flow-run':lambda:service.run_lesson_flow(actor,payload),
+                'lesson-flow-resume':lambda:service.resume_lesson_flow(actor,payload),
                 'ai-promise-save':lambda:service.save_ai_promise(actor,payload),
                 'ai-promise-ack':lambda:service.acknowledge_ai_promise(actor,payload),
                 'media-upload':lambda:service.upload_answer_media(actor,payload),

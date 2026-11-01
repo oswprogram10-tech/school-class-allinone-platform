@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <title>종이 카드 스캔</title>
+  <style>
+    :root { color-scheme: light; --ink:#17221c; --muted:#5b6b62; --line:#d8e3dc; --accent:#1f6b4d; --paper:#f6faf7; --warn:#8a4b12; --warn-bg:#fdf4e6; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"Pretendard","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--paper); }
+    header { padding:1.4rem clamp(1rem,3vw,2.2rem) 1rem; background:#fff; border-bottom:1px solid var(--line); }
+    h1 { margin:0 0 .4rem; font-size:clamp(1.3rem,2.6vw,2rem); }
+    header nav { display:flex; flex-wrap:wrap; gap:.8rem; margin:.5rem 0 0; font-size:.92rem; }
+    header nav a { color:var(--accent); }
+    main { display:grid; gap:1rem; padding:1rem clamp(1rem,3vw,2.2rem) 3rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr)); align-items:start; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:.85rem; padding:1rem 1.1rem; min-width:0; }
+    .card h2 { margin:0 0 .5rem; font-size:1.08rem; }
+    .card h3 { margin:.9rem 0 .4rem; font-size:.98rem; }
+    .notice { margin:0 0 1rem; padding:.8rem .9rem; border:1px solid #e6c99a; border-radius:.6rem; background:var(--warn-bg); color:var(--warn); font-size:.94rem; line-height:1.55; }
+    .muted { color:var(--muted); font-size:.9rem; line-height:1.55; }
+    label { display:block; margin:.55rem 0 0; font-size:.9rem; color:var(--muted); }
+    label input[type="checkbox"] { display:inline-block; width:auto; margin:0 .45rem 0 0; vertical-align:middle; }
+    input, select, textarea { display:block; width:100%; margin-top:.25rem; padding:.5rem .55rem; border:1px solid var(--line); border-radius:.45rem; font:inherit; color:var(--ink); background:#fff; }
+    textarea { min-height:5rem; resize:vertical; }
+    button { font:inherit; padding:.48rem .9rem; border-radius:.5rem; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; }
+    button:hover { border-color:var(--accent); }
+    button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    button.danger { color:#9b2c2c; border-color:#e2bcbc; }
+    button:disabled { opacity:.5; cursor:default; }
+    .row { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-top:.7rem; }
+    .status { margin:.4rem 0; font-size:.92rem; color:var(--muted); }
+    .status[data-tone="error"] { color:#9b2c2c; font-weight:600; }
+    .status[data-tone="ok"] { color:var(--accent); font-weight:600; }
+    video { width:100%; max-height:20rem; background:#0e1511; border-radius:.6rem; margin-top:.6rem; }
+    .cards-grid { display:grid; gap:.6rem; grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr)); margin-top:.8rem; }
+    .paper-card { border:1.5px dashed #6d7d73; border-radius:.5rem; padding:.5rem; text-align:center; background:#fff; break-inside:avoid; }
+    .paper-card .label { font-size:.8rem; font-weight:700; margin:.1rem 0 .3rem; }
+    .paper-card .meta { font-size:.68rem; color:var(--muted); }
+    .paper-card .qr { display:grid; place-items:center; min-height:6.6rem; }
+    .paper-card .qr canvas, .paper-card .qr img { width:6.4rem !important; height:6.4rem !important; }
+    .pending { border:1px solid var(--line); border-left:4px solid var(--warn); border-radius:.5rem; padding:.55rem .7rem; margin:.5rem 0; }
+    .pending p { margin:.15rem 0; }
+    .pending .tag { font-size:.75rem; color:var(--warn); font-weight:700; }
+    .tag-ok { color:var(--accent); }
+    table { width:100%; border-collapse:collapse; margin-top:.6rem; font-size:.92rem; }
+    th, td { border-bottom:1px solid var(--line); padding:.4rem .35rem; text-align:left; }
+    th { color:var(--muted); font-weight:600; font-size:.85rem; }
+    .table-wrap { overflow-x:auto; }
+    .current { margin:.6rem 0 0; padding:.55rem .7rem; border-radius:.5rem; background:#edf4ef; }
+    .current strong { color:var(--accent); }
+    @media print {
+      body { background:#fff; }
+      header, main > .card:not(#cards-card), .no-print { display:none !important; }
+      main { display:block; padding:0; }
+      #cards-card { border:0; padding:0; }
+      #cards-card > h2, #cards-card > .muted, #cards-card .row, #cards-card .setup-controls { display:none !important; }
+      .cards-grid { grid-template-columns:repeat(3,1fr); gap:.35rem; }
+      .paper-card { border-style:solid; }
+    }
+  </style>
+  <script defer src="qrcode.min.js"></script>
+  <script defer src="paper-card-scan-core.js"></script>
+  <script defer src="paper-card-scan.js"></script>
+</head>
+<body data-role="teacher">
+  <header>
+    <h1>종이 카드 스캔</h1>
+    <p class="muted">교사가 선택한 학급·활동의 학생별 일회용 카드를 발급하고, 교사 기기로 QR을 읽어 응답을 모읍니다. 카드에는 이름·학번 대신 불투명 토큰만 들어가며, 스캔은 교사가 확인할 때만 서버에 저장됩니다. 채점·성적·출결 기록으로 자동 반영되지 않습니다.</p>
+    <nav><a href="essay.html">평가 관리</a><a href="game-hub.html">통합 게임 관제실</a></nav>
+  </header>
+  <main>
+    <p class="notice" role="note"><strong>정확도를 보장하지 않습니다.</strong> 인쇄 품질, 카메라, 조명, 각도에 따라 QR 인식이 실패하거나 잘못 읽힐 수 있습니다. 잘못 읽음·중복·다른 학급 카드는 결과에 반영하지 말고 원본 카드와 대조해 주세요. 확인되지 않은 스캔은 이 탭을 벗어나 저장되지 않습니다. 이 화면은 OCR·손글씨 인식이나 외부 업로드를 사용하지 않습니다.</p>
+
+    <section class="card" id="cards-card">
+      <h2>1. 학급·활동 선택과 카드 인쇄</h2>
+      <p class="muted">서버가 담당 학급의 활성 학생 명단으로 일회용 학생 카드를 발급합니다. 토큰은 발급 응답에서 한 번만 표시되므로 지금 인쇄하거나 저장해 주세요.</p>
+      <div class="setup-controls">
+        <label>학급<select id="scan-class"><option value="">학급을 불러오는 중…</option></select></label>
+        <label>연결할 활동<select id="scan-activity"><option value="">활동 연결 안 함(수업 이름만 사용)</option></select></label>
+        <label>수업 이름 (카드에는 넣지 않음)<input id="activity-name" maxlength="120" placeholder="비워 두면 활동 제목을 사용"></label>
+        <div class="row">
+          <button type="button" class="primary" id="create-session">수업 세션 만들고 학생 카드 발급</button>
+        </div>
+        <p class="status" id="session-status" role="status" aria-live="polite"></p>
+        <p class="muted" id="session-note">학급과 활동을 선택한 뒤 수업 세션을 만들면 학생별 일회용 카드가 발급됩니다.</p>
+        <label>답 카드 값 (쉼표로 구분)<input id="answer-values" maxlength="120" value="A,B,C,D"></label>
+        <div class="row">
+          <button type="button" id="generate-answers">답 카드 만들기</button>
+          <button type="button" id="print-cards" disabled>인쇄</button>
+          <button type="button" id="clear-cards">화면의 카드 지우기</button>
+        </div>
+      </div>
+      <div class="cards-grid" id="cards"></div>
+      <p class="muted">학생 카드는 한 번만 사용됩니다. 답 카드는 여러 학생이 함께 사용할 수 있습니다. 같은 학생·같은 답 조합은 확인 단계에서 중복으로 표시됩니다.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. 카드 읽기</h2>
+      <p class="status" id="scan-status" role="status" aria-live="polite">카메라를 시작하거나 아래 수동 입력을 사용하세요.</p>
+      <div class="row">
+        <button type="button" class="primary" id="start-camera">카메라 시작</button>
+        <button type="button" id="stop-camera" disabled>카메라 중지</button>
+      </div>
+      <video id="camera" playsinline muted hidden></video>
+      <h3>이미지 파일에서 읽기 (선택)</h3>
+      <label>카드 사진 선택<input id="card-image" type="file" accept="image/*"></label>
+      <p class="muted" id="support-note">브라우저의 QR 감지 기능을 확인하는 중입니다.</p>
+      <h3>수동 입력 (카메라 미지원 대체)</h3>
+      <p class="muted">QR을 읽지 못하면 카드의 QR 내용을 한 줄에 하나씩 붙여넣으세요. 학생 카드 줄이 먼저 와야 뒤의 답 카드가 그 학생에게 연결됩니다. 이름이 들어간 예전 카드는 서버에서 확인할 수 없습니다.</p>
+      <label>QR 내용<textarea id="manual-input" spellcheck="false" placeholder='{"v":2,"kind":"student","t":"…"}'></textarea></label>
+      <div class="row"><button type="button" id="manual-read">수동으로 읽기</button></div>
+    </section>
+
+    <section class="card">
+      <h2>3. 교사 확인</h2>
+      <p class="muted">아래 스캔은 아직 서버에 저장되지 않았습니다. 학생과 답을 확인한 뒤 <strong>확인</strong>을 눌러야 저장되고 학생 카드가 사용 처리됩니다.</p>
+      <p class="current" id="current-student" hidden></p>
+      <p class="status" id="confirm-status" role="status" aria-live="polite"></p>
+      <div id="pending"></div>
+      <div class="row">
+        <button type="button" class="danger" id="clear-pending">확인 대기 비우기</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. 교사 확인 체크리스트</h2>
+      <p class="muted">이 화면은 카메라·프린터·QR 인쇄 상태와 인식 정확도를 검증할 수 없습니다. 결과를 저장하거나 옮기기 전에 아래 항목을 직접 확인해 주세요.</p>
+      <label><input type="checkbox" id="check-physical"> 인쇄한 카드의 QR과 학생에게 배부한 내용을 눈으로 대조했습니다.</label>
+      <label><input type="checkbox" id="check-duplicates"> 중복·다른 학급·잘못 읽힘 경고를 원본 카드와 대조해 처리했습니다.</label>
+      <label><input type="checkbox" id="check-no-hardware"> 이 앱이 카메라·프린터·QR 하드웨어의 정상 동작을 보증하지 않는다는 점을 확인했습니다.</label>
+      <label><input type="checkbox" id="check-not-official"> 이 결과를 공식 성적·출결로 바로 옮기지 않고, 옮기기 전에 원본과 다시 대조하겠습니다.</label>
+      <p class="status" id="checklist-status" role="status" aria-live="polite">체크리스트 4개 항목을 모두 확인해야 CSV로 저장할 수 있습니다.</p>
+    </section>
+
+    <section class="card">
+      <h2>5. 확인된 결과</h2>
+      <p class="status" id="result-status" role="status" aria-live="polite">확인된 스캔이 없습니다.</p>
+      <div id="results"></div>
+      <div class="row">
+        <button type="button" id="refresh-session">서버 결과 새로고침</button>
+        <button type="button" id="export-csv" disabled>결과 CSV 저장</button>
+      </div>
+      <p class="muted">확인된 결과는 서버에 저장되며, 이 탭의 확인 대기 스캔은 브라우저 탭을 닫으면 사라집니다. CSV는 이 기기에서만 만들어집니다. 결과는 수업 참고용이며 공식 기록으로 옮기기 전에 반드시 원본 카드와 대조해 주세요.</p>
+    </section>
+  </main>
+</body>
+</html>

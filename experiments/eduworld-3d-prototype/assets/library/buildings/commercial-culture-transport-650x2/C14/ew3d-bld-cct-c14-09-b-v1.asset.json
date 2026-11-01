@@ -1,0 +1,52 @@
+{
+  "number": 318,
+  "assetId": "ew3d-bld-cct-c14-09-b-v1",
+  "candidateId": "C14-09",
+  "groupId": "C14",
+  "domain": "상업·생활",
+  "family": "금융·전문 상담",
+  "name": "법률사무소",
+  "koreanName": "법률사무소",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "office",
+  "interiorType": "office",
+  "assetUnit": "점포 유형",
+  "visualFocus": "접수 홀·상담실·보안 전면",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C14/ew3d-bld-cct-c14-09-b-v1.glb",
+  "preview": "C14/ew3d-bld-cct-c14-09-b-v1-preview.png",
+  "rearPreview": "C14/ew3d-bld-cct-c14-09-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.764,
+    "depth": 4.4864,
+    "height": 5.2
+  },
+  "dimensions": {
+    "width": 5.764,
+    "depth": 4.4864,
+    "height": 5.2
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.3832,
+    "side": "+Z"
+  },
+  "triangles": 1533,
+  "bytes": 199448,
+  "geometrySHA256": "749ed9a72506f48f9815809cc193abac349f0d6335dc5d285bf15f232f4399f7",
+  "fileSHA256": "ece2e7b15cf4e7056d8e7b2ec95486a82944c97571af08c4cdcf616e38128990",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

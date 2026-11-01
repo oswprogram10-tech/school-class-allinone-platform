@@ -1,0 +1,79 @@
+{
+  "number": 11,
+  "family": "cold",
+  "group": "한랭·적설",
+  "name": "이중 현관 한랭 주택",
+  "slug": "vestibule",
+  "features": "작은 외피·돌출 방풍실·굴뚝",
+  "assetId": "ew3d-bld-res-rural-cold-001-v1",
+  "glb": "02-cold/ew3d-bld-res-rural-cold-001-v1.glb",
+  "dimensions": {
+    "width": 4.0,
+    "depth": 4.485,
+    "height": 3.7
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.9425,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 1312,
+  "bytes": 171440,
+  "geometrySHA256": "027d061024f45205fb4ccc3651a395d77208f675da5be10d6e52089b95b7f50e",
+  "fileSHA256": "45960f9e22eca5c580312ab0fa7f95be0c127cf2863732d7cdd9f6f724f9dd52",
+  "preview": "02-cold/ew3d-bld-res-rural-cold-001-v1-preview.png",
+  "rearPreview": "02-cold/ew3d-bld-res-rural-cold-001-v1-rear.png",
+  "koreanName": "이중 현관 한랭 주택",
+  "englishName": "rural cold vestibule",
+  "dimensionsGameUnits": {
+    "width": 4.0,
+    "depth": 4.485,
+    "height": 3.7
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.28,
+        -0.5975
+      ],
+      "size": [
+        3.6,
+        2.2,
+        2.8
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        0.0,
+        1.005,
+        1.2525
+      ],
+      "size": [
+        1.25,
+        1.65,
+        1.1
+      ],
+      "rotation": 0
+    }
+  ]
+}

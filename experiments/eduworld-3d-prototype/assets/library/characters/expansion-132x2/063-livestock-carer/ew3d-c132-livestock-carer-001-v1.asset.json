@@ -1,0 +1,170 @@
+{
+  "number": 63,
+  "groupNumber": 11,
+  "group": "농림·원예",
+  "name": "축산 관리인",
+  "slug": "livestock-carer",
+  "kind": "character",
+  "identifyingFeatures": "작업복·사료 양동이·관리 기록판",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "축산 관리인",
+  "scientificName": "livestock carer",
+  "form": "livestock-carer",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-livestock-carer-001-v1",
+  "glb": "063-livestock-carer/ew3d-c132-livestock-carer-001-v1.glb",
+  "preview": "063-livestock-carer/ew3d-c132-livestock-carer-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8249,
+    "depth": 0.4026,
+    "height": 1.7698
+  },
+  "nominalBodyHeightGameUnits": 1.732,
+  "triangles": 3178,
+  "bytes": 411688,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.3035332334791204,
+        0.965047031334252,
+        0.01971601461865677
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.28794720508058236,
+        0.965047031334252,
+        0.07678868851476843
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.06482418069618355,
+        1.5925351386975013,
+        0.08511092205380145
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.01810760289976636,
+        1.5925351386975013,
+        0.08511092205380145
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.023358288898208596,
+        1.5772811694925406,
+        -0.047733509076747935
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.023358288898208596,
+        0.0,
+        -0.011414534779222323
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.14269206159007847,
+        0.0,
+        -0.011414534779222323
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.09597548379366126,
+        0.0,
+        -0.011414534779222323
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.023358288898208596,
+        1.058438679527889,
+        0.5541237792822479
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.023358288898208596,
+        0.05,
+        0.20131088610628478
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "coverall 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "pouch 착용 소품",
+    "feedbucket 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "coverall",
+    "headgear": "cap",
+    "primary": "feedbucket",
+    "secondary": "pouch",
+    "pose": "single"
+  },
+  "visualSignature": "둥근 곱슬 머리 · coverall 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · feedbucket 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "e50808e4b500f43fd613d4cf00806431cdc2f64140cebb998d28e648b7f2d72f",
+  "fileSHA256": "1a70f0652341989197c75ed4607cca4dec81c0e4cb7f1a8c26ac3e85fbe72120",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "063-livestock-carer/ew3d-c132-livestock-carer-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

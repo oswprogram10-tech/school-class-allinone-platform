@@ -1,0 +1,66 @@
+{
+  "number": 13,
+  "family": "cold",
+  "group": "한랭·적설",
+  "name": "설원 A프레임 주택",
+  "slug": "a-frame",
+  "features": "지면 가까이 내려오는 삼각 지붕·전면 채광",
+  "assetId": "ew3d-bld-res-rural-cold-003-v1",
+  "glb": "02-cold/ew3d-bld-res-rural-cold-003-v1.glb",
+  "dimensions": {
+    "width": 4.29,
+    "depth": 4.425,
+    "height": 4.0183
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.1725,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 881,
+  "bytes": 117184,
+  "geometrySHA256": "3c5210dd6b26e4323bbc5b87fc0dfd41899e0d583e222759d7710d1d21335c34",
+  "fileSHA256": "da9dc73a5389f27e7d9cdec972d8eecebdf540903045d405b902ff9f4fee0e48",
+  "preview": "02-cold/ew3d-bld-res-rural-cold-003-v1-preview.png",
+  "rearPreview": "02-cold/ew3d-bld-res-rural-cold-003-v1-rear.png",
+  "koreanName": "설원 A프레임 주택",
+  "englishName": "rural cold a-frame",
+  "dimensionsGameUnits": {
+    "width": 4.29,
+    "depth": 4.425,
+    "height": 4.0183
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        0.805,
+        -0.1275
+      ],
+      "size": [
+        3.7,
+        1.25,
+        3.8
+      ],
+      "rotation": 0
+    }
+  ]
+}

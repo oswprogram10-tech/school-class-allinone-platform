@@ -1,0 +1,30 @@
+User request (2026-10-23): redesign ThinkGrow teacher/student login screens.
+
+Reference image: C:\Users\oswtv\AppData\Local\Temp\codex-clipboard-70644c6f-9021-4027-8da7-aa9b293c9072.png
+- Dark charcoal left half with restrained brand/story/three feature cells.
+- White right half with compact centered sign-in form.
+- Do not copy reference product name or copy.
+
+Repository: C:\Users\oswtv\Documents\Codex\thinkgrow-platform-integration
+Branch: codex/integrate-remote-main-20261019
+Preserve prior cells: UI-NAV-REFRESH-20261023 and DASHBOARD-OVERVIEW-20261023.
+
+Key constraints:
+- Keep form IDs/names, login/register/recovery API flows, role/session checks, student access-code flow, cloud signup/email verification, and setup routing.
+- Teacher signup/recovery only on teacher screen.
+- Initial entry: fade + short horizontal motion, 100-160ms stagger, calm.
+- Success: login overlay moves up/fades after successful auth + initial data; main appears; no blank; form remains until end.
+- Failure: stay on login with existing error.
+- Session restore: no login flash/no success animation.
+- Login measurement excludes animation time.
+- Reduced motion, responsive stack, accessibility.
+
+Source review:
+- AGENTS.md
+- .mece/WAVE.md
+- .mece/cells/UI-NAV-REFRESH-20261023/TASK.md and REPORT.md
+- teacher/student essay.html
+- essay.css login/card/theme rules
+- essay.js start, login/register/recovery submit, session bootstrap, 401 reauth, logout
+- scripts/firebase_prepare.py cloud login/signup/student conversions
+- cloud-email-verification-ui.js #auth append point

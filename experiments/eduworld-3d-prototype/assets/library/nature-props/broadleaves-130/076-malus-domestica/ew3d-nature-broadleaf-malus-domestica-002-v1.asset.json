@@ -1,0 +1,79 @@
+{
+  "number": 76,
+  "koreanName": "사과나무",
+  "scientificName": "Malus domestica",
+  "slug": "malus-domestica",
+  "groupNumber": 16,
+  "group": "과수 A",
+  "architecture": "orchard",
+  "leafType": "oval",
+  "signature": "낮게 벌어진 가지·붉은 사과",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-malus-domestica-002-v1",
+  "glb": "076-malus-domestica/ew3d-nature-broadleaf-malus-domestica-002-v1.glb",
+  "preview": "076-malus-domestica/ew3d-nature-broadleaf-malus-domestica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.6142,
+    "depth": 5.5243,
+    "height": 3.6967
+  },
+  "triangles": 4578,
+  "bytes": 584508,
+  "geometrySHA256": "b8b5955ec5f238fecf90e189d18d17b04c4dff3bcbb5078a7cfc0289d37b6edb",
+  "fileSHA256": "e991918d49bc8f295eb5686d812189f62053b4f52581cc31e13a726fd2444a2f",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.010921623166517458,
+        0.0029563071894772577,
+        -0.06753530536636232
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.000612127598536058,
+        1.2215163071894772,
+        -0.03411236144403582
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.12258738912216247,
+        2.9731963071894776,
+        -0.05218711685620821
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.19192319999999996,
+      "height": 1.21856,
+      "center": [
+        -0.010921623166517458,
+        0.6122363071894773,
+        -0.06753530536636232
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

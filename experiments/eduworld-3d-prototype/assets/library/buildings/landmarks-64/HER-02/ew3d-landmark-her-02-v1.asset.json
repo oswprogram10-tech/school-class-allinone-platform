@@ -1,0 +1,68 @@
+{
+  "candidateId": "HER-02",
+  "assetId": "ew3d-landmark-her-02-v1",
+  "phase": 2,
+  "koreanName": "콜로세움",
+  "englishName": "Colosseum",
+  "group": "역사·문화유산",
+  "glb": "HER-02/ew3d-landmark-her-02-v1.glb",
+  "preview": "HER-02/ew3d-landmark-her-02-v1-preview.png",
+  "sidePreview": "HER-02/ew3d-landmark-her-02-v1-side.png",
+  "rearPreview": "HER-02/ew3d-landmark-her-02-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 21.0,
+    "depth": 16.0,
+    "height": 6.04
+  },
+  "triangles": 10870,
+  "bytes": 1374496,
+  "fileSHA256": "a49eec0a8262f4d0166d6adf3cce5a40011099dc8ae09e2350a74e04cd381d0a",
+  "geometrySHA256": "0a6c645749bbc744ee94001f3681a53d8988182cce1c6d50752605fadd001669",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 0.0,
+    "side": "+Z",
+    "source": "authored ground approach"
+  },
+  "interiorType": "none",
+  "collisionRecommendation": "non-blocking decorative open structure; no indoor portal",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "타원 외벽 아치·빈 경기장",
+    "반복 아치 모듈과 비어 있는 중앙 경기장",
+    "경기장 본체"
+  ],
+  "landmarkStructure": {
+    "ellipticalArena": true,
+    "archLevels": 3,
+    "missingUpperSector": true
+  },
+  "openingProbes": [
+    {
+      "name": "open-arena",
+      "origin": [
+        0.0,
+        10.0,
+        0.0
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "maxDistance": 8
+    }
+  ],
+  "sourceReferences": [
+    "https://colosseo.it/en/opening-times-and-tickets/"
+  ],
+  "sourceScope": "경기장 본체",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "phase 2 ready for user review"
+}

@@ -1,0 +1,138 @@
+{
+  "number": 129,
+  "groupNumber": 17,
+  "group": "갑각류·연체동물",
+  "koreanName": "게",
+  "slug": "crab",
+  "silhouetteCue": "넓은 등딱지·집게·옆으로 뻗은 다리",
+  "habitat": "해안·바다·민물·육상",
+  "placement": "underwater",
+  "scaleClass": "미소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "ew3d-animals-aquaticlife-003-v1.glb",
+  "existingReferenceLabel": "게",
+  "existingReferenceMatch": "same-label",
+  "createdGLB": "expansion-160/129-crab/ew3d-a160-crab-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "crab",
+  "form": "crab",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-crab-001-v1",
+  "glb": "129-crab/ew3d-a160-crab-001-v1.glb",
+  "preview": "129-crab/ew3d-a160-crab-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2175,
+    "depth": 0.0843,
+    "height": 0.0613
+  },
+  "triangles": 2592,
+  "bytes": 336712,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.023123449057744664,
+        0.058866711342179745,
+        0.02829118349486653
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.351514777346213,
+        0.15064919029123414,
+        0.9239817004529028
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.021201229148492633,
+        0.058866711342179745,
+        0.029022462808168937
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.351514777346213,
+        0.15064919029123414,
+        0.9239817004529028
+      ]
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "swim-centre": {
+      "position": [
+        0.0,
+        0.030653103737482208,
+        0.0
+      ],
+      "kind": "swim-centre"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.030653103737482208,
+        0.042166003460306536
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "넓은 등갑·네 보행 다리 쌍과 집게 한 쌍",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 129,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.06,
+    "eyeStyle": "small rounded eye; species position retained",
+    "bodyPlan": "decapod",
+    "legPairsRepresented": 5,
+    "clawPairsRepresented": 1,
+    "antennaPairsRepresented": 0
+  },
+  "recommendedDisplayScale": 1.3792517119458378,
+  "appliedScale": 1.0,
+  "geometrySHA256": "a831eba6dab8195cb67edf8ad4fdb4d19dd7d02b6f80376fc0edf993a36b35cc",
+  "fileSHA256": "ea1c6d898a589e5b5a6d974c23bc90bf0be1cf16926361e341c682b40aecca27",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "129-crab/ew3d-a160-crab-001-v1-side.png",
+  "visualSignature": "넓은 등갑·네 보행 다리 쌍과 집게 한 쌍 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 129,
+    "face": "눈자루 끝의 작은 눈을 둥글게 선명하게",
+    "identity": "짧은 눈자루와 넓은 등갑·집게 유지",
+    "caution": "눈자루를 더듬이나 두 뿔처럼 길게 키우지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

@@ -1,0 +1,56 @@
+{
+  "number": 87,
+  "localIndex": 6,
+  "groupNumber": 9,
+  "group": "도서관 가구",
+  "koreanName": "칸막이 독서 캐럴",
+  "scientificName": "reading carrel",
+  "slug": "reading-carrel",
+  "form": "reading-carrel",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "측면·뒤 보강대 · 직선 상판 · 보강·분할형",
+  "designFeatures": [
+    "측면·뒤 보강대",
+    "직선 상판",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-reading-carrel-002-v1",
+  "glb": "087-reading-carrel/ew3d-interior-200-reading-carrel-002-v1.glb",
+  "preview": "087-reading-carrel/ew3d-interior-200-reading-carrel-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.056,
+    "depth": 0.6851,
+    "height": 1.255
+  },
+  "triangles": 148,
+  "bytes": 24128,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.744,
+        0.0013124999999999942
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "32d6cc3ff03c036161c90d40018a779dba18c9b500b1c89ec10902c2421ec643",
+  "fileSHA256": "6cf884e8813f615201f248dcb8d74cb83abfa019644868a46a4477a28389abba",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

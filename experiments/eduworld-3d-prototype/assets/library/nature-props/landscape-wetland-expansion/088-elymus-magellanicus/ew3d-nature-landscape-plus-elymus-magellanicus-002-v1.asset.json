@@ -1,0 +1,81 @@
+{
+  "number": 88,
+  "koreanName": "블루휘트그라스",
+  "scientificName": "Elymus magellanicus",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "tuft",
+  "height": 0.25,
+  "seed": 4101116462,
+  "variantCount": 2,
+  "slug": "elymus-magellanicus",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "낮은 잎 다발",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-elymus-magellanicus-002-v1",
+  "glb": "088-elymus-magellanicus/ew3d-nature-landscape-plus-elymus-magellanicus-002-v1.glb",
+  "preview": "088-elymus-magellanicus/ew3d-nature-landscape-plus-elymus-magellanicus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4584,
+    "depth": 0.4514,
+    "height": 0.2346
+  },
+  "triangles": 2256,
+  "bytes": 291000,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.12888836694841085,
+        0.00024438475895125487,
+        0.02757622881219389
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.12129243733666178,
+        0.00024438475895125487,
+        0.12484717412154663
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.0025232552929098824,
+        0.00024438475895125487,
+        -0.11587248238942265
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.015111633051589135,
+        0.00024438475895125487,
+        0.02757622881219389
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "ac9ae8ec91dd28a185cab94593bf39bd48b4a333f316a597a24997fc23bf8b01",
+  "fileSHA256": "9d48e9198cdeb06fd6ab4fe4477c3ba446f313354a5b3bc07e0c3a44d2021309",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

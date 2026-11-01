@@ -1,0 +1,65 @@
+{
+  "number": 346,
+  "koreanName": "워터위스테리아",
+  "scientificName": "Hygrophila difformis",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "divided-stem",
+  "height": 0.5,
+  "seed": 3155422070,
+  "variantCount": 2,
+  "slug": "hygrophila-difformis",
+  "source": {
+    "title": "Tropica aquatic plant profiles",
+    "url": "https://tropica.com/en/plants/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "갈라진 잎의 마주나기",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-hygrophila-difformis-001-v1",
+  "glb": "346-hygrophila-difformis/ew3d-nature-landscape-plus-hygrophila-difformis-001-v1.glb",
+  "preview": "346-hygrophila-difformis/ew3d-nature-landscape-plus-hygrophila-difformis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4176,
+    "depth": 0.4587,
+    "height": 0.4566
+  },
+  "triangles": 4672,
+  "bytes": 594796,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.015570402997713145,
+        0.0005134075267721541,
+        0.013456884079880937
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.015570402997713145,
+        0.6255134075267722,
+        0.013456884079880937
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "48e439af47a9e0f6df1de07aa314b9075d313bdd5e02e60d304b89fb59e514d6",
+  "fileSHA256": "bb1a1289545e590adcc86ee874886f87e4165e997c63d4c197e9063b8fac2e91",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

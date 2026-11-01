@@ -1,0 +1,86 @@
+{
+  "number": 312,
+  "koreanName": "루부스 칼리키노이데스",
+  "scientificName": "Rubus low species",
+  "modeledTaxon": "Rubus calycinoides",
+  "slug": "rubus-low-species",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "representative-group",
+  "scopeNote": "원 목록의 포괄 항목을 대표 형태로 제작",
+  "sourceLabels": [
+    "낮게 퍼지는 찔레류"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-rubus-low-species-002-v1",
+  "glb": "312-rubus-low-species/ew3d-nature-flower-groundcover-rubus-low-species-002-v1.glb",
+  "preview": "312-rubus-low-species/ew3d-nature-flower-groundcover-rubus-low-species-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6515,
+    "depth": 0.777,
+    "height": 0.1827
+  },
+  "triangles": 11048,
+  "bytes": 1400068,
+  "habit": "woody-mat",
+  "floralArchitecture": "berry",
+  "leafType": "lobed",
+  "signature": "woody-mat / berry / lobed 잎 / 5갈래 기본 화피",
+  "petalColor": "EDE7D9",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.001117318959166197,
+        0.002803967484107775,
+        -0.028362581542106552
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.03982663872972394,
+        0.002803967484107775,
+        -0.01638838573934258
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.0886110293489067,
+        0.002803967484107775,
+        0.014058879102695515
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.05190245651352196,
+        0.002803967484107775,
+        -0.15278360319049852
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.05731688649975235,
+        0.002803967484107775,
+        0.12365811916607547
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "51e6f9332e25e1783c131f32728fc85d5c744c3ff68d49c571ab5dd1a6b1c6e5",
+  "fileSHA256": "dac08ec1d2b2bdfdb00d196156983a26a895dbb0344c630a4e3ec801ebc6078f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

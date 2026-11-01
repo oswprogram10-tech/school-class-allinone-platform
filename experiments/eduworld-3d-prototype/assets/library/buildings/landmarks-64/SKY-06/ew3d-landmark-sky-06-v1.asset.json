@@ -1,0 +1,178 @@
+{
+  "candidateId": "SKY-06",
+  "assetId": "ew3d-landmark-sky-06-v1",
+  "phase": 2,
+  "koreanName": "엠파이어 스테이트 빌딩",
+  "englishName": "Empire State Building",
+  "group": "마천루·고층",
+  "glb": "SKY-06/ew3d-landmark-sky-06-v1.glb",
+  "preview": "SKY-06/ew3d-landmark-sky-06-v1-preview.png",
+  "sidePreview": "SKY-06/ew3d-landmark-sky-06-v1-side.png",
+  "rearPreview": "SKY-06/ew3d-landmark-sky-06-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 8.8,
+    "depth": 6.654,
+    "height": 34.0
+  },
+  "triangles": 2684,
+  "bytes": 346932,
+  "fileSHA256": "6da2a22dbc5b87107c27e1375cc93c9a894e3b7d708c8db005878e7b9fd7d69b",
+  "geometrySHA256": "859d0e588eb198e5fd32f4aa588c332c08e11a6ec24aa618f43f9597bc536356",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 3.332,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "office",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "직육면체 단계 후퇴",
+    "밝은 석재 덩어리와 좁아지는 상층을 강조",
+    "본체 한 동"
+  ],
+  "landmarkStructure": {
+    "setbackGroups": 6,
+    "verticalMasonryRibs": true,
+    "antenna": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.esbnyc.com/about/architecture-design"
+  ],
+  "sourceScope": "본체 한 동",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "sky-06-deco",
+    "description": "석재 층단과 청동 세로살의 아르데코 입구",
+    "kind": "deco",
+    "canopy": "stepped",
+    "surround": "cream",
+    "leafMaterial": "bronze",
+    "leafWidth": 1.5,
+    "leafHeight": 2.0,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.18,
+      3.212
+    ],
+    "portalBounds": {
+      "min": [
+        -0.9299999999999999,
+        0.18,
+        2.877
+      ],
+      "max": [
+        0.9299999999999999,
+        2.4000000000000004,
+        3.137
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.5700000000000001,
+        0.34,
+        3.017
+      ],
+      [
+        -0.5700000000000001,
+        0.65,
+        3.017
+      ],
+      [
+        -0.5700000000000001,
+        1.05,
+        3.017
+      ],
+      [
+        -0.5700000000000001,
+        1.5,
+        3.017
+      ],
+      [
+        -0.5700000000000001,
+        1.85,
+        3.017
+      ],
+      [
+        0.0,
+        0.34,
+        3.017
+      ],
+      [
+        0.0,
+        0.65,
+        3.017
+      ],
+      [
+        0.0,
+        1.05,
+        3.017
+      ],
+      [
+        0.0,
+        1.5,
+        3.017
+      ],
+      [
+        0.0,
+        1.85,
+        3.017
+      ],
+      [
+        0.5700000000000001,
+        0.34,
+        3.017
+      ],
+      [
+        0.5700000000000001,
+        0.65,
+        3.017
+      ],
+      [
+        0.5700000000000001,
+        1.05,
+        3.017
+      ],
+      [
+        0.5700000000000001,
+        1.5,
+        3.017
+      ],
+      [
+        0.5700000000000001,
+        1.85,
+        3.017
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 2492,
+      "matchedOriginalBodyTriangles": 2492,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.1060000000000001
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.027000000000000135
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      3.319
+    ]
+  }
+}

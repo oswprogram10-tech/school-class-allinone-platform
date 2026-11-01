@@ -1,0 +1,170 @@
+{
+  "number": 23,
+  "groupNumber": 4,
+  "group": "주민·가족·생활 인물",
+  "name": "청소년 동네 방문객",
+  "slug": "teen-neighbourhood-visitor",
+  "kind": "character",
+  "identifyingFeatures": "캐주얼 복장·크로스백·헬멧 소품 선택형",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "청소년 동네 방문객",
+  "scientificName": "teen neighbourhood visitor",
+  "form": "teen-neighbourhood-visitor",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-teen-neighbourhood-visitor-002-v1",
+  "glb": "023-teen-neighbourhood-visitor/ew3d-c132-teen-neighbourhood-visitor-002-v1.glb",
+  "preview": "023-teen-neighbourhood-visitor/ew3d-c132-teen-neighbourhood-visitor-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8927,
+    "depth": 0.5264,
+    "height": 1.6
+  },
+  "nominalBodyHeightGameUnits": 1.6,
+  "triangles": 3366,
+  "bytes": 435380,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.39721313149861326,
+        1.1694925408903003,
+        0.13557106834518173
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.30256519214886146,
+        0.8914984123180159,
+        0.13557106834518173
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.02332061457332414,
+        1.4711641004133964,
+        0.1432590439008704
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.05329073285942405,
+        1.4711641004133964,
+        0.1432590439008704
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.014985059143049956,
+        1.4570726738961117,
+        0.02053901514285711
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.014985059143049956,
+        0.0,
+        0.05409003066020179
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11250879982285983,
+        0.0,
+        0.0013670062758030094
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.14247891810895974,
+        0.0,
+        0.10681305504460056
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.014985059143049956,
+        0.9777724522197593,
+        0.576527272287426
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.014985059143049956,
+        0.05,
+        0.2632067160895436
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "sport 역할 의상",
+    "single 정적 자세",
+    "등에 붙은 pack",
+    "pack 착용 소품",
+    "helmetcarry 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "sport",
+    "headgear": "none",
+    "primary": "helmetcarry",
+    "secondary": "pack",
+    "pose": "single"
+  },
+  "visualSignature": "뒤로 묶은 머리 · sport 역할 의상 · single 정적 자세 · 등에 붙은 pack · pack 착용 소품 · helmetcarry 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "c9b7d20a3d5feb9b4ccf783c5b78ae7f921f07253f412b17db01a414721f763a",
+  "fileSHA256": "a9731947b39b5a3959ea727afa17acbc14f361ad07f56f991b21fec8fa380331",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "023-teen-neighbourhood-visitor/ew3d-c132-teen-neighbourhood-visitor-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

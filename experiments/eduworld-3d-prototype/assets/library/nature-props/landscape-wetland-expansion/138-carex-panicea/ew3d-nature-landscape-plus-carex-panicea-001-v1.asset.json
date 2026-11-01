@@ -1,0 +1,73 @@
+{
+  "number": 138,
+  "koreanName": "카네이션세지",
+  "scientificName": "Carex panicea",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "sedge",
+  "height": 0.3,
+  "seed": 378372910,
+  "variantCount": 2,
+  "slug": "carex-panicea",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "사초형 잎과 작은 갈색 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-panicea-001-v1",
+  "glb": "138-carex-panicea/ew3d-nature-landscape-plus-carex-panicea-001-v1.glb",
+  "preview": "138-carex-panicea/ew3d-nature-landscape-plus-carex-panicea-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4286,
+    "depth": 0.2717,
+    "height": 0.3218
+  },
+  "triangles": 2472,
+  "bytes": 318460,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.10977156377157175,
+        0.0002706818770268979,
+        -0.0353249899145029
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.09871243979932212,
+        0.0002706818770268979,
+        0.045734131176624386
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.010228436228428242,
+        0.0002706818770268979,
+        -0.0353249899145029
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "0999514558bd96fccd2c16d8d0d94d69292ab2ffa6f5be8e4a9f8c56f388ec8d",
+  "fileSHA256": "9eb60f3e78f4e59b214d62890675277db6b21516fb8a87e6c104b957b2ca03ba",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

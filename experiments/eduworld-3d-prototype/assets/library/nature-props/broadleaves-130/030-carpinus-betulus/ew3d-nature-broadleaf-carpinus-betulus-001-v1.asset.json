@@ -1,0 +1,79 @@
+{
+  "number": 30,
+  "koreanName": "유럽서어나무",
+  "scientificName": "Carpinus betulus",
+  "slug": "carpinus-betulus",
+  "groupNumber": 6,
+  "group": "서어나무",
+  "architecture": "hornbeam",
+  "leafType": "toothed",
+  "signature": "세로로 굴곡진 줄기·치밀한 난형 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-carpinus-betulus-001-v1",
+  "glb": "030-carpinus-betulus/ew3d-nature-broadleaf-carpinus-betulus-001-v1.glb",
+  "preview": "030-carpinus-betulus/ew3d-nature-broadleaf-carpinus-betulus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.0688,
+    "depth": 5.8467,
+    "height": 6.1139
+  },
+  "triangles": 2792,
+  "bytes": 358800,
+  "geometrySHA256": "d66802f651668e2f167591c0f85896827dbfdbb1156d9e251cb15ed1a86cc1e6",
+  "fileSHA256": "7490525dc066cd32a1662dd908be881bb85ad39905d80f6027eef5d3c623deae",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.007927943236141877,
+        0.0029172626186595957,
+        -0.059010409034422784
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.03908012585250333,
+        2.01891726261866,
+        -0.02829079145875505
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.062021759101793805,
+        4.916917262618659,
+        -0.044903618124354665
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.31751999999999997,
+      "height": 2.016,
+      "center": [
+        0.007927943236141877,
+        1.0109172626186596,
+        -0.059010409034422784
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

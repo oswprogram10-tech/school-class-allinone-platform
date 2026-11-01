@@ -1,0 +1,52 @@
+{
+  "number": 203,
+  "assetId": "ew3d-bld-cct-c09-08-a-v1",
+  "candidateId": "C09-08",
+  "groupId": "C09",
+  "domain": "상업·생활",
+  "family": "생활·가정용품",
+  "name": "청소용품점",
+  "koreanName": "청소용품점",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "shop",
+  "interiorType": "shop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "깊은 쇼윈도·적재 진열·대형 반입문",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C09/ew3d-bld-cct-c09-08-a-v1.glb",
+  "preview": "C09/ew3d-bld-cct-c09-08-a-v1-preview.png",
+  "rearPreview": "C09/ew3d-bld-cct-c09-08-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.2,
+    "depth": 4.54,
+    "height": 3.33
+  },
+  "dimensions": {
+    "width": 5.2,
+    "depth": 4.54,
+    "height": 3.33
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.04,
+    "side": "+Z"
+  },
+  "triangles": 687,
+  "bytes": 92760,
+  "geometrySHA256": "abbe433b1d3f672e625a0ad61b751f0ad1cf15a4033d758b7e4cfa10cf709156",
+  "fileSHA256": "0825759f8756cef1d8273a72d78ac6ceec3ab014b9d04e2b4f63653645e59314",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

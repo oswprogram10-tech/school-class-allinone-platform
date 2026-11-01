@@ -1,0 +1,10 @@
+{
+  "totalSelectable": 6039,
+  "facilityModels": 430,
+  "groups": {
+    "거리 시설물": 100,
+    "건물": 250,
+    "실내 가구·소품": 80
+  },
+  "method": "Actual src/assets.js A.list() query after final catalogue generation"
+}

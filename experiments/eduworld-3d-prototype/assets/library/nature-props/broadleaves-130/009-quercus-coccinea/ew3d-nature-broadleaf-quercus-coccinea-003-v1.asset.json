@@ -1,0 +1,80 @@
+{
+  "number": 9,
+  "koreanName": "스칼렛오크",
+  "scientificName": "Quercus coccinea",
+  "slug": "quercus-coccinea",
+  "groupNumber": 2,
+  "group": "해외 참나무",
+  "architecture": "oak",
+  "leafType": "oak-pointed",
+  "signature": "깊은 잎 갈래·열린 가지 구조",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-quercus-coccinea-003-v1",
+  "glb": "009-quercus-coccinea/ew3d-nature-broadleaf-quercus-coccinea-003-v1.glb",
+  "preview": "009-quercus-coccinea/ew3d-nature-broadleaf-quercus-coccinea-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.785,
+    "depth": 5.5741,
+    "height": 5.7216
+  },
+  "triangles": 3976,
+  "bytes": 508932,
+  "geometrySHA256": "7d9d7920a413d5cc5dcc3fe7a3f3a1b30ba80c99614ef2cf6175eaf26d3d9ea3",
+  "fileSHA256": "3453e55f17999acd7ef4b7dbe3132e04ccc10e69735f250df08b56362161dff7",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.08283668375031183,
+        0.01803640807145708,
+        -0.08780486315699232
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.03476696166221191,
+        1.488036408071457,
+        -0.016885693661950835
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.23847894555226362,
+        4.604436408071457,
+        0.36149869256694367
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.29635199999999995,
+      "height": 1.47,
+      "center": [
+        -0.08283668375031183,
+        0.7530364080714571,
+        -0.08780486315699232
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

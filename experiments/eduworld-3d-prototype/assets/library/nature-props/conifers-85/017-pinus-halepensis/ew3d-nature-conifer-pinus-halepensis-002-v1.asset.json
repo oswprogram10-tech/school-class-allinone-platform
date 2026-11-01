@@ -1,0 +1,77 @@
+{
+  "number": 17,
+  "koreanName": "알레포소나무",
+  "scientificName": "Pinus halepensis",
+  "slug": "pinus-halepensis",
+  "groupNumber": 4,
+  "group": "개성 있는 소나무류",
+  "architecture": "pine",
+  "signature": "성긴 밝은 수관·가느다란 2엽 다발",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-pinus-halepensis-002-v1",
+  "glb": "017-pinus-halepensis/ew3d-nature-conifer-pinus-halepensis-002-v1.glb",
+  "preview": "017-pinus-halepensis/ew3d-nature-conifer-pinus-halepensis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.6326,
+    "depth": 4.8655,
+    "height": 6.3352
+  },
+  "triangles": 9326,
+  "bytes": 1182688,
+  "geometrySHA256": "449388067eaf9c221dc124b9c0f52fe36208a19ba8a79ee6c9a93f5bc89a605d",
+  "fileSHA256": "45551f3debe98915f26352d5e26a5c8d0d85e99af028e4eef4e5d3e0e05cdf41",
+  "anchors": {
+    "root": {
+      "position": [
+        0.17536910507614056,
+        0.012052837928193871,
+        -0.14249356307410288
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.068473658945778,
+        2.221372837928193,
+        -0.007095806851463521
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.32080061228487394,
+        5.796982837928193,
+        -0.47910729374787814
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.26133929999999994,
+      "height": 2.2093199999999995,
+      "center": [
+        0.17536910507614056,
+        1.1167128379281936,
+        -0.14249356307410288
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

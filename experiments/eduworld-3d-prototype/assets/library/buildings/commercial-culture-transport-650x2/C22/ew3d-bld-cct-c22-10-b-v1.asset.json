@@ -1,0 +1,52 @@
+{
+  "number": 492,
+  "assetId": "ew3d-bld-cct-c22-10-b-v1",
+  "candidateId": "C22-10",
+  "groupId": "C22",
+  "domain": "상업·생활",
+  "family": "농어촌 생활 상업",
+  "name": "낚시용품점",
+  "koreanName": "낚시용품점",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "shop",
+  "interiorType": "shop",
+  "assetUnit": "독립 건물/점포 유형",
+  "visualFocus": "큰 차양·저장부·작업 차량 진입",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C22/ew3d-bld-cct-c22-10-b-v1.glb",
+  "preview": "C22/ew3d-bld-cct-c22-10-b-v1-preview.png",
+  "rearPreview": "C22/ew3d-bld-cct-c22-10-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.6806,
+    "depth": 4.551,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 5.6806,
+    "depth": 4.551,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 1.8505,
+    "side": "+Z"
+  },
+  "triangles": 980,
+  "bytes": 129788,
+  "geometrySHA256": "d5ab90b097b4f1977ed7c237cc960b40e436183112bf881c4fe0d9a60ec46cd1",
+  "fileSHA256": "f23930eaf7c5464632aeba5dd68ea5b8bb9f1be89a9c7080d4294a85ee386301",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

@@ -1,0 +1,62 @@
+{
+  "number": 178,
+  "koreanName": "마타리",
+  "scientificName": "Patrinia scabiosifolia",
+  "modeledTaxon": "Patrinia scabiosifolia",
+  "slug": "patrinia-scabiosifolia",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "마타리"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-patrinia-scabiosifolia-002-v1",
+  "glb": "178-patrinia-scabiosifolia/ew3d-nature-flower-groundcover-patrinia-scabiosifolia-002-v1.glb",
+  "preview": "178-patrinia-scabiosifolia/ew3d-nature-flower-groundcover-patrinia-scabiosifolia-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4845,
+    "depth": 0.5071,
+    "height": 0.5933
+  },
+  "triangles": 7370,
+  "bytes": 935468,
+  "habit": "clump",
+  "floralArchitecture": "umbel",
+  "leafType": "pinnate",
+  "signature": "clump / umbel / pinnate 잎 / 5갈래 기본 화피",
+  "petalColor": "E5D17D",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.008471614951523168,
+        0.0021452117095577873,
+        -0.010936920242802545
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.008471614951523168,
+        0.0021452117095577873,
+        -0.010936920242802545
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "9c0afacb4336b79f4be8e7f2c184b61bd639c715754664b05d3ed530ecdaf82c",
+  "fileSHA256": "8b950d1a638be7b7786c7b61750b081bb75ecc96abf7e3cd7697a14cb36921eb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

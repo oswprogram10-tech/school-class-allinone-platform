@@ -1,0 +1,52 @@
+{
+  "number": 1240,
+  "assetId": "ew3d-bld-cct-t13-12-b-v1",
+  "candidateId": "T13-12",
+  "groupId": "T13",
+  "domain": "교통",
+  "family": "항만 운영·정비",
+  "name": "등대 관리동",
+  "koreanName": "등대 관리동",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "office",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "해상 시야·작업동·장비 반입",
+  "sourceRefs": [
+    "port",
+    "industry"
+  ],
+  "glb": "T13/ew3d-bld-cct-t13-12-b-v1.glb",
+  "preview": "T13/ew3d-bld-cct-t13-12-b-v1-preview.png",
+  "rearPreview": "T13/ew3d-bld-cct-t13-12-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.9432,
+    "depth": 4.2911,
+    "height": 5.2
+  },
+  "dimensions": {
+    "width": 5.9432,
+    "depth": 4.2911,
+    "height": 5.2
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.28555,
+    "side": "+Z"
+  },
+  "triangles": 1510,
+  "bytes": 196560,
+  "geometrySHA256": "01354fcf18fb8d7411f4265c0ea66a631341a063179d09a0fc85b179b343297b",
+  "fileSHA256": "52027e2cda1c9f02262e06714351a6fe7e9be8b864372c3e09a5fab6f3e209fc",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

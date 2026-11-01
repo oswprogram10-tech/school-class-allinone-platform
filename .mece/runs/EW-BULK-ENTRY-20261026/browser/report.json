@@ -1,0 +1,15 @@
+{
+  "status": "pass",
+  "checks": [
+    "HTTP catalogue import and batch connection of 12 building functions",
+    "batch undo and redo preserve the entire map",
+    "new catalogue building automatically receives a shared interior",
+    "manual side entrance persists and out-of-bounds edits are rejected atomically",
+    "HTTP interior loads, keyboard movement, return and exit work",
+    "all 12 offline templates enter successfully with embedded models",
+    "legacy pilot button also works in the shared-template offline preview"
+  ],
+  "uncaughtBrowserErrors": [],
+  "syntheticOnly": true,
+  "productionAccess": false
+}

@@ -1,0 +1,65 @@
+{
+  "number": 28,
+  "localIndex": 7,
+  "groupNumber": 3,
+  "group": "책상",
+  "koreanName": "롤톱 책상",
+  "scientificName": "rolltop desk",
+  "slug": "rolltop-desk",
+  "form": "rolltop-desk",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · 직선 상판 · 2열·1단 수납 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "직선 상판",
+    "2열·1단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-rolltop-desk-001-v1",
+  "glb": "028-rolltop-desk/ew3d-interior-200-rolltop-desk-001-v1.glb",
+  "preview": "028-rolltop-desk/ew3d-interior-200-rolltop-desk-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.68,
+    "height": 1.16
+  },
+  "triangles": 264,
+  "bytes": 38900,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.744,
+        0.014999999999999986
+      ],
+      "kind": "work-surface"
+    },
+    "approach-01": {
+      "position": [
+        0.0,
+        0.0,
+        0.865
+      ],
+      "kind": "approach"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "5c1a3af80c603a0788f44e08af387790e878ae9a2691df05149be48389f2a7bc",
+  "fileSHA256": "8af1f35df0121d57645a01b6cdb30198487977fede8c9bd78a31b3ae1bbc87f4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

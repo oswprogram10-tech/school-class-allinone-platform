@@ -1,0 +1,177 @@
+{
+  "candidateId": "TWR-05",
+  "assetId": "ew3d-landmark-twr-05-v1",
+  "phase": 2,
+  "koreanName": "CN 타워",
+  "englishName": "CN Tower",
+  "group": "전망·기념탑",
+  "glb": "TWR-05/ew3d-landmark-twr-05-v1.glb",
+  "preview": "TWR-05/ew3d-landmark-twr-05-v1-preview.png",
+  "sidePreview": "TWR-05/ew3d-landmark-twr-05-v1-side.png",
+  "rearPreview": "TWR-05/ew3d-landmark-twr-05-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.2,
+    "depth": 6.2,
+    "height": 29.91
+  },
+  "triangles": 951,
+  "bytes": 128132,
+  "fileSHA256": "4afb84f34da58a712e8a85faec9edb5dfe472ae0bbe0e8a6b98df5233fd591aa",
+  "geometrySHA256": "68aced70160c5e3882c8242687b3a6524127630092e9060782d2284b76492ba6",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 1.665,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "office",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "기둥·크기가 다른 두 전망부",
+    "가는 몸체와 두 전망부의 크기 차이 유지",
+    "탑 구조물"
+  ],
+  "landmarkStructure": {
+    "observationHeads": 2,
+    "taperedShaft": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.cntower.ca/explore-the-tower"
+  ],
+  "sourceScope": "탑 구조물",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "twr-05-taper",
+    "description": "콘크리트 축의 테이퍼를 잇는 로비 문틀",
+    "kind": "taper",
+    "canopy": "flare",
+    "surround": "white",
+    "leafMaterial": "glassdeep",
+    "leafWidth": 1.35,
+    "leafHeight": 1.9,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.13,
+      1.5450000000000002
+    ],
+    "portalBounds": {
+      "min": [
+        -0.855,
+        0.18,
+        1.21
+      ],
+      "max": [
+        0.855,
+        2.3000000000000003,
+        1.4700000000000002
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.513,
+        0.34,
+        1.35
+      ],
+      [
+        -0.513,
+        0.65,
+        1.35
+      ],
+      [
+        -0.513,
+        1.05,
+        1.35
+      ],
+      [
+        -0.513,
+        1.5,
+        1.35
+      ],
+      [
+        -0.513,
+        1.85,
+        1.35
+      ],
+      [
+        0.0,
+        0.34,
+        1.35
+      ],
+      [
+        0.0,
+        0.65,
+        1.35
+      ],
+      [
+        0.0,
+        1.05,
+        1.35
+      ],
+      [
+        0.0,
+        1.5,
+        1.35
+      ],
+      [
+        0.0,
+        1.85,
+        1.35
+      ],
+      [
+        0.513,
+        0.34,
+        1.35
+      ],
+      [
+        0.513,
+        0.65,
+        1.35
+      ],
+      [
+        0.513,
+        1.05,
+        1.35
+      ],
+      [
+        0.513,
+        1.5,
+        1.35
+      ],
+      [
+        0.513,
+        1.85,
+        1.35
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 808,
+      "matchedOriginalBodyTriangles": 808,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.1060000000000001
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      3.1189999999999998
+    ]
+  }
+}

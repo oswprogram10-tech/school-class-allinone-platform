@@ -1,0 +1,54 @@
+{
+  "number": 401,
+  "koreanName": "모래빛 암석 지대",
+  "scientificName": "designed landscape asset",
+  "group": "암석 군집",
+  "groupNumber": 14,
+  "kind": "extra",
+  "form": "rock-cluster",
+  "designIndex": 6,
+  "variantCount": 1,
+  "seed": 11315,
+  "height": 1.0,
+  "slug": "rock-cluster-07",
+  "placement": "ground-root",
+  "sourceScope": "게임용 독자 조형",
+  "visualSignature": "모래빛 암석 지대",
+  "variant": 1,
+  "variantName": "모래빛 암석 지대",
+  "assetId": "ew3d-nature-landscape-plus-rock-cluster-07-001-v1",
+  "glb": "401-rock-cluster-07/ew3d-nature-landscape-plus-rock-cluster-07-001-v1.glb",
+  "preview": "401-rock-cluster-07/ew3d-nature-landscape-plus-rock-cluster-07-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.1201,
+    "depth": 2.4068,
+    "height": 0.8065
+  },
+  "triangles": 736,
+  "bytes": 98348,
+  "anchors": {
+    "placement": {
+      "position": [
+        -0.058535727760664846,
+        0.0,
+        -0.015250208359148476
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "b3a36216bf6b20dec83c76a3ad845b2896f24a4cdc8f93f06e25fe2f44cdafb9",
+  "fileSHA256": "14c835271790a509ef47ea31e00109de7397cc05ad5c3f76473d3969669f1672",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

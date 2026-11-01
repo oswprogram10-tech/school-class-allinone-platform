@@ -1,0 +1,134 @@
+{
+  "number": 132,
+  "localIndex": 1,
+  "groupNumber": 14,
+  "group": "카페·식당 가구",
+  "koreanName": "카페 부스 좌석",
+  "scientificName": "cafe booth",
+  "slug": "cafe-booth",
+  "form": "cafe-booth",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "측면·뒤 보강대 · 직선 상판 · 보강·분할형",
+  "designFeatures": [
+    "측면·뒤 보강대",
+    "직선 상판",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-cafe-booth-002-v1",
+  "glb": "132-cafe-booth/ew3d-interior-200-cafe-booth-002-v1.glb",
+  "preview": "132-cafe-booth/ew3d-interior-200-cafe-booth-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.0928,
+    "depth": 1.365,
+    "height": 1.04
+  },
+  "triangles": 360,
+  "bytes": 53004,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.744,
+        0.0
+      ],
+      "kind": "work-surface"
+    },
+    "seat-01": {
+      "position": [
+        -0.7296,
+        0.53,
+        -0.455
+      ],
+      "kind": "seat",
+      "forward": [
+        1,
+        0,
+        0
+      ]
+    },
+    "seat-02": {
+      "position": [
+        -0.7296,
+        0.53,
+        0.0
+      ],
+      "kind": "seat",
+      "forward": [
+        1,
+        0,
+        0
+      ]
+    },
+    "seat-03": {
+      "position": [
+        -0.7296,
+        0.53,
+        0.4549999999999999
+      ],
+      "kind": "seat",
+      "forward": [
+        1,
+        0,
+        0
+      ]
+    },
+    "seat-04": {
+      "position": [
+        0.7296,
+        0.53,
+        -0.455
+      ],
+      "kind": "seat",
+      "forward": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "seat-05": {
+      "position": [
+        0.7296,
+        0.53,
+        0.0
+      ],
+      "kind": "seat",
+      "forward": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "seat-06": {
+      "position": [
+        0.7296,
+        0.53,
+        0.4549999999999999
+      ],
+      "kind": "seat",
+      "forward": [
+        -1,
+        0,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "08aacb82e3872d3f724735a6e5cb0adba8f5afc69443d72ca560fe3ed122bfd8",
+  "fileSHA256": "60905dafd543b41e1ad225cacaccc2849ee496af186def3dbc22f8fad065a3db",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

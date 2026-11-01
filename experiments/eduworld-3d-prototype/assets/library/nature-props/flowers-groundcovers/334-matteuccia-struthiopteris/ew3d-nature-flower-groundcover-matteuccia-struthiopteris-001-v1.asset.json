@@ -1,0 +1,78 @@
+{
+  "number": 334,
+  "koreanName": "타조고사리",
+  "scientificName": "Matteuccia struthiopteris",
+  "modeledTaxon": "Matteuccia struthiopteris",
+  "slug": "matteuccia-struthiopteris",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "관중"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-matteuccia-struthiopteris-001-v1",
+  "glb": "334-matteuccia-struthiopteris/ew3d-nature-flower-groundcover-matteuccia-struthiopteris-001-v1.glb",
+  "preview": "334-matteuccia-struthiopteris/ew3d-nature-flower-groundcover-matteuccia-struthiopteris-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0268,
+    "depth": 1.3181,
+    "height": 0.5487
+  },
+  "triangles": 7548,
+  "bytes": 957800,
+  "habit": "fern",
+  "floralArchitecture": "fern",
+  "leafType": "fern",
+  "signature": "fern / fern / fern 잎",
+  "petalColor": "C5D7AD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.04826614334790419,
+        0.002174486500878244,
+        0.1271235179638473
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.1828876018102107,
+        0.002174486500878244,
+        0.1271235179638473
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.19488338700618302,
+        0.002174486500878244,
+        0.349869849829712
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.08729788304176286,
+        0.002174486500878244,
+        -0.3176560129952275
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "846bad8d8b51253722ce9b5f6307c1fde39bb4b5e8067bc540c4d7b291bf0797",
+  "fileSHA256": "548da1025950ff6a46760b2e15f1a1e65362ca65e836991d569602f4410c8931",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

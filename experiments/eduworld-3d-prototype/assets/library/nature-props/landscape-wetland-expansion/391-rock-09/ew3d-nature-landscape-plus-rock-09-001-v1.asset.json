@@ -1,0 +1,54 @@
+{
+  "number": 391,
+  "koreanName": "이끼 낀 바위",
+  "scientificName": "designed landscape asset",
+  "group": "바위",
+  "groupNumber": 13,
+  "kind": "extra",
+  "form": "rock",
+  "designIndex": 8,
+  "variantCount": 1,
+  "seed": 11150,
+  "height": 1.0,
+  "slug": "rock-09",
+  "placement": "ground-root",
+  "sourceScope": "게임용 독자 조형",
+  "visualSignature": "이끼 낀 바위",
+  "variant": 1,
+  "variantName": "이끼 낀 바위",
+  "assetId": "ew3d-nature-landscape-plus-rock-09-001-v1",
+  "glb": "391-rock-09/ew3d-nature-landscape-plus-rock-09-001-v1.glb",
+  "preview": "391-rock-09/ew3d-nature-landscape-plus-rock-09-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.5678,
+    "depth": 1.2083,
+    "height": 0.85
+  },
+  "triangles": 116,
+  "bytes": 20140,
+  "anchors": {
+    "placement": {
+      "position": [
+        -0.001785957309476005,
+        0.0,
+        0.0018949515081281842
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "cd176b914b4bc0b82fac75f17278761df5a88a2a2ed81d123da658ab546aadb1",
+  "fileSHA256": "6188a2c6728fc5bba9a8d710106c1a6af9abac31f21198e0f4b609a74ea8a209",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

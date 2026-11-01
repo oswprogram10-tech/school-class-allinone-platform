@@ -1,0 +1,317 @@
+{
+  "number": 52,
+  "groupNumber": 7,
+  "group": "특징적 몸 구조의 포유동물",
+  "koreanName": "아르마딜로",
+  "slug": "armadillo",
+  "silhouetteCue": "등의 갑옷 띠·짧은 다리·긴 꼬리",
+  "habitat": "숲·초원·특수 전시 구역",
+  "placement": "ground",
+  "scaleClass": "다양",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/052-armadillo/ew3d-a160-armadillo-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "armadillo",
+  "form": "armadillo",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-armadillo-001-v1",
+  "glb": "052-armadillo/ew3d-a160-armadillo-001-v1.glb",
+  "preview": "052-armadillo/ew3d-a160-armadillo-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.38,
+    "depth": 1.5322,
+    "height": 0.404
+  },
+  "triangles": 4148,
+  "bytes": 540236,
+  "frontAxis": "+Z",
+  "anchors": {
+    "hind.left.knee": {
+      "position": [
+        -0.080852,
+        0.14598599999999998,
+        0.0754244152246018
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.left.hock": {
+      "position": [
+        -0.090596,
+        0.06255299999999998,
+        0.05245641522460176
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
+    "hind.left.root": {
+      "position": [
+        -0.0725,
+        0.21749999999999997,
+        0.06341841522460179
+      ],
+      "kind": "limb-root"
+    },
+    "hind.left.tip": {
+      "position": [
+        -0.0957,
+        0.01885,
+        0.060518415224601774
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.left.contact": {
+      "position": [
+        -0.0957,
+        0.0,
+        0.060518415224601774
+      ],
+      "kind": "ground-contact"
+    },
+    "front.left.knee": {
+      "position": [
+        -0.080852,
+        0.14598599999999998,
+        0.4172474152246017
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.left.hock": {
+      "position": [
+        -0.090596,
+        0.06255299999999998,
+        0.4206404152246017
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
+    "front.left.root": {
+      "position": [
+        -0.0725,
+        0.21749999999999997,
+        0.4201184152246017
+      ],
+      "kind": "limb-root"
+    },
+    "front.left.tip": {
+      "position": [
+        -0.0957,
+        0.01885,
+        0.4230184152246017
+      ],
+      "kind": "limb-tip"
+    },
+    "front.left.contact": {
+      "position": [
+        -0.0957,
+        0.0,
+        0.4230184152246017
+      ],
+      "kind": "ground-contact"
+    },
+    "hind.right.knee": {
+      "position": [
+        0.080852,
+        0.14598599999999998,
+        0.0754244152246018
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.right.hock": {
+      "position": [
+        0.090596,
+        0.06255299999999998,
+        0.05245641522460176
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
+    "hind.right.root": {
+      "position": [
+        0.0725,
+        0.21749999999999997,
+        0.06341841522460179
+      ],
+      "kind": "limb-root"
+    },
+    "hind.right.tip": {
+      "position": [
+        0.0957,
+        0.01885,
+        0.060518415224601774
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.right.contact": {
+      "position": [
+        0.0957,
+        0.0,
+        0.060518415224601774
+      ],
+      "kind": "ground-contact"
+    },
+    "front.right.knee": {
+      "position": [
+        0.080852,
+        0.14598599999999998,
+        0.4172474152246017
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.right.hock": {
+      "position": [
+        0.090596,
+        0.06255299999999998,
+        0.4206404152246017
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
+    "front.right.root": {
+      "position": [
+        0.0725,
+        0.21749999999999997,
+        0.4201184152246017
+      ],
+      "kind": "limb-root"
+    },
+    "front.right.tip": {
+      "position": [
+        0.0957,
+        0.01885,
+        0.4230184152246017
+      ],
+      "kind": "limb-tip"
+    },
+    "front.right.contact": {
+      "position": [
+        0.0957,
+        0.0,
+        0.4230184152246017
+      ],
+      "kind": "ground-contact"
+    },
+    "eye.left": {
+      "position": [
+        -0.07339657236549907,
+        0.345975720163416,
+        0.6801682638328778
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.07151847900549907,
+        0.345975720163416,
+        0.6826723883128778
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.21169999999999997,
+        0.24176841522460174
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.33640000000000003,
+        0.6074684152246017
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.20199950000000003,
+        0.7661061163110865
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "등의 단단한 띠 갑옷·가늘어지는 꼬리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+    "낮은 몸의 짧은 휴식 자세"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 52,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "legPosture": "compact-rest",
+    "legPostureRevision": "2026-10-27-species-stance-r3",
+    "legCount": 4,
+    "bodyPlan": "quadruped",
+    "tailStyle": "thin",
+    "faceEyeScaleFactor": 1.1,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "ba14bb5cde51bd4b65e7c419c4f07f777868e36d53bd444c62eea8da65e623c9",
+  "fileSHA256": "47c06992587b2c9afd5ba2a06cbb5a4e9db8be9b69a2151337e4c771a9945031",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "052-armadillo/ew3d-a160-armadillo-001-v1-side.png",
+  "visualSignature": "등의 단단한 띠 갑옷·가늘어지는 꼬리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴 · 낮은 몸의 짧은 휴식 자세",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 52,
+    "face": "작은 눈을 갑옷과 얼굴에서 구별",
+    "identity": "좁고 긴 코와 작은 귀, 갑옷 경계 유지",
+    "caution": "머리에 갑옷 무늬로 눈을 덮지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

@@ -78,8 +78,13 @@ function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstrea
         route(prefix+entry);
         res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'no-referrer',
           'Content-Security-Policy':"default-src 'none'; frame-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'"});
+        const teacher=result.role==='teacher';
+        const host=hostingOrigin.replace(/\/$/,'');
+        const back=teacher?host+'/cloud-games.html'+(result.class_id?'?class_id='+encodeURIComponent(result.class_id):''):host+'/학생용_프로그램/essay.html';
+        const label=teacher?'← 게임 관제실':'← 학생 배움터';
         res.end('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>게임 활동</title>'+
-          '<a href="'+escape(hostingOrigin)+'" rel="noreferrer">배움터로 돌아가기</a><iframe title="게임 활동" referrerpolicy="no-referrer" sandbox="allow-scripts allow-forms" style="display:block;width:100%;height:92vh;border:0" src="'+escape(prefix+entry)+'"></iframe>');
+          '<a href="'+escape(back)+'" rel="noreferrer" style="display:inline-block;margin:12px;padding:10px 14px;border-radius:10px;background:#172033;color:#fff;font:600 14px system-ui,sans-serif;text-decoration:none">'+escape(label)+'</a>'+
+          '<iframe title="게임 활동" referrerpolicy="no-referrer" sandbox="allow-scripts allow-forms" style="display:block;width:100%;height:92vh;border:0" src="'+escape(prefix+entry)+'"></iframe>');
       }catch(e){error(res,e.status||503,e.status?e.message:'게임 입장을 준비하지 못했습니다. 다시 입장해 주세요.');}
       return true;
     }

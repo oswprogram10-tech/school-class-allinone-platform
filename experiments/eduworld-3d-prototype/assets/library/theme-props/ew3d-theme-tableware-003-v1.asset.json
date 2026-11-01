@@ -1,0 +1,41 @@
+{
+  "number": 52,
+  "slug": "tableware",
+  "koreanName": "식기·생활 도구",
+  "variant": 3,
+  "variantName": "주전자",
+  "group": "생활·문화",
+  "folder": "theme-props",
+  "assetId": "ew3d-theme-tableware-003",
+  "glb": "theme-props/ew3d-theme-tableware-003-v1.glb",
+  "preview": "theme-props/ew3d-theme-tableware-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5449,
+    "depth": 0.29,
+    "height": 0.265
+  },
+  "triangles": 288,
+  "bytes": 41220,
+  "geometrySHA256": "21657def70ca5e86810e47fe2a326c53fde6cee80638b6a1673d8884b22c4738",
+  "fileSHA256": "112fa9e3510bb5a17bf2d4e389f98aaa9c04bb621aafb705d669c3adc8ad6c2f",
+  "anchors": {
+    "grip": {
+      "position": [
+        0.14973806412926818,
+        0.12,
+        0.0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "폭0.15~0.5. 손잡이·주둥이·바닥을 연결하고 빈 용기는 입구와 두께가 보이게 합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

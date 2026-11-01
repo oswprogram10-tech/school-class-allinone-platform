@@ -1,0 +1,77 @@
+{
+  "number": 2,
+  "koreanName": "곰솔",
+  "scientificName": "Pinus thunbergii",
+  "slug": "pinus-thunbergii",
+  "groupNumber": 1,
+  "group": "익숙한 소나무류",
+  "architecture": "pine",
+  "signature": "검은 수피·굵은 가지·단단한 2엽 다발",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-pinus-thunbergii-002-v1",
+  "glb": "002-pinus-thunbergii/ew3d-nature-conifer-pinus-thunbergii-002-v1.glb",
+  "preview": "002-pinus-thunbergii/ew3d-nature-conifer-pinus-thunbergii-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.979,
+    "depth": 5.4508,
+    "height": 6.561
+  },
+  "triangles": 9326,
+  "bytes": 1182640,
+  "geometrySHA256": "fa1ee7ff062d39ab6805015d8ac16b393f404194ab5ab5aaf4abd47245103ca6",
+  "fileSHA256": "83190622bc670aab60e85d97148e50ab290a6f430f02f457de6360a7bd1f6944",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.1526164586519383,
+        0.027501202914437604,
+        -0.37656257403454996
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.03400216635401318,
+        1.7192612029144376,
+        -0.2782740719746253
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.6763112189314306,
+        6.039291202914436,
+        -0.7263768431661204
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.27158789999999994,
+      "height": 1.69176,
+      "center": [
+        -0.1526164586519383,
+        0.8733812029144375,
+        -0.37656257403454996
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 45,
+  "slug": "airquality",
+  "variant": 1,
+  "koreanName": "공기질 관측 모니터",
+  "variationName": "야외 입자 센서",
+  "assetId": "ew3d-prop-edu-airquality-001",
+  "glb": "ew3d-prop-edu-airquality-001-v1.glb",
+  "preview": "ew3d-prop-edu-airquality-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8201,
+    "depth": 0.6939,
+    "height": 1.35
+  },
+  "triangles": 312,
+  "bytes": 45548,
+  "meshSHA256": "8917ba4c3525102d60b3ae502f5bfdf292c3d82a78042a3dc0ea10153832d93a",
+  "features": [
+    "mast-mounted particle sensor and intake cap"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

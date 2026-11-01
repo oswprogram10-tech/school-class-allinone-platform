@@ -1,0 +1,65 @@
+{
+  "number": 195,
+  "koreanName": "떠다니는스위트그라스",
+  "scientificName": "Glyceria fluitans",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "floating-grass",
+  "height": 0.35,
+  "seed": 1517021971,
+  "variantCount": 2,
+  "slug": "glyceria-fluitans",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "수면에 퍼지는 풀줄기",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-glyceria-fluitans-001-v1",
+  "glb": "195-glyceria-fluitans/ew3d-nature-landscape-plus-glyceria-fluitans-001-v1.glb",
+  "preview": "195-glyceria-fluitans/ew3d-nature-landscape-plus-glyceria-fluitans-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0872,
+    "depth": 0.3679,
+    "height": 0.1142
+  },
+  "triangles": 756,
+  "bytes": 101328,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        -0.05000000000000007,
+        0.01893708336034708,
+        -0.024698651291247473
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        -0.05000000000000007,
+        -0.20106291663965292,
+        -0.024698651291247473
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "23776a8f9acd03be06fd2851d8e3aae10e8bdf88695449c349bedc77faa787f4",
+  "fileSHA256": "f310a0e7d26b5f7fcbeba935f8816ae92b1f5b7a5248042152fdfbbc17a79758",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

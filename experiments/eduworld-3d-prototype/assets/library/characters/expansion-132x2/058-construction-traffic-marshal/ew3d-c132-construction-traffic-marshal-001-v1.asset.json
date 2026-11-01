@@ -1,0 +1,171 @@
+{
+  "number": 58,
+  "groupNumber": 10,
+  "group": "치안·교통·안전",
+  "name": "공사 현장 교통 유도원",
+  "slug": "construction-traffic-marshal",
+  "kind": "character",
+  "identifyingFeatures": "안전모·반사 조끼·유도봉",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "공사 현장 교통 유도원",
+  "scientificName": "construction traffic marshal",
+  "form": "construction-traffic-marshal",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-construction-traffic-marshal-001-v1",
+  "glb": "058-construction-traffic-marshal/ew3d-c132-construction-traffic-marshal-001-v1.glb",
+  "preview": "058-construction-traffic-marshal/ew3d-c132-construction-traffic-marshal-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.965,
+    "depth": 0.3496,
+    "height": 1.7698
+  },
+  "nominalBodyHeightGameUnits": 1.732,
+  "triangles": 3028,
+  "bytes": 392176,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.3735769696243484,
+        0.965047031334252,
+        0.07310490683601939
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2179034689353544,
+        0.965047031334252,
+        0.13017758073213104
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.13486791684141147,
+        1.5925351386975013,
+        0.1384998142711641
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        -0.05193613324546158,
+        1.5925351386975013,
+        0.1384998142711641
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.09340202504343653,
+        1.5772811694925406,
+        0.0056553831406146865
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.09340202504343653,
+        0.0,
+        0.0419743574381403
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.21273579773530638,
+        0.0,
+        0.0419743574381403
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.025931747648433326,
+        0.0,
+        0.0419743574381403
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.09340202504343653,
+        1.058438679527889,
+        0.6075126714996104
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.09340202504343653,
+        0.05,
+        0.17479803486909112
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "vest 역할 의상",
+    "single 정적 자세",
+    "helmet 머리 장비",
+    "utility 착용 소품",
+    "flag 손 도구",
+    "flag 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "helmet",
+    "primary": "flag",
+    "secondary": "utility",
+    "pose": "single"
+  },
+  "visualSignature": "턱선 길이 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · utility 착용 소품 · flag 손 도구 · flag 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "fdb53390f2c6881765279fa15c58c84658705c132fa4da751b8b8c022c57ce0b",
+  "fileSHA256": "3dde6fcc4fbfa0a5da32eb70958b7da626a65d9a9fff37964cabab2348253251",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "058-construction-traffic-marshal/ew3d-c132-construction-traffic-marshal-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

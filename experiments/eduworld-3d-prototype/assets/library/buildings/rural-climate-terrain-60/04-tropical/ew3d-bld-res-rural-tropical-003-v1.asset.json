@@ -1,0 +1,66 @@
+{
+  "number": 33,
+  "family": "tropical",
+  "group": "열대·다우",
+  "name": "빗물 집수 나비지붕 주택",
+  "slug": "butterfly",
+  "features": "가운데 낮은 두 지붕·빗물통",
+  "assetId": "ew3d-bld-res-rural-tropical-003-v1",
+  "glb": "04-tropical/ew3d-bld-res-rural-tropical-003-v1.glb",
+  "dimensions": {
+    "width": 5.63,
+    "depth": 3.64,
+    "height": 2.9
+  },
+  "entrance": {
+    "x": -0.365,
+    "y": 0.18,
+    "z": 1.52,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 752,
+  "bytes": 100892,
+  "geometrySHA256": "5bcf860abdb09a1150c387b7ea6abee39af888d3915d8ea07b630bdd88afc339",
+  "fileSHA256": "bf4323464af0740eefba831210b2f7ae7bc989aa7e6b19c644d0fcfd8f37305e",
+  "preview": "04-tropical/ew3d-bld-res-rural-tropical-003-v1-preview.png",
+  "rearPreview": "04-tropical/ew3d-bld-res-rural-tropical-003-v1-rear.png",
+  "koreanName": "빗물 집수 나비지붕 주택",
+  "englishName": "rural tropical butterfly",
+  "dimensionsGameUnits": {
+    "width": 5.63,
+    "depth": 3.64,
+    "height": 2.9
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        -0.365,
+        1.205,
+        -0.02
+      ],
+      "size": [
+        4.1,
+        2.05,
+        2.8
+      ],
+      "rotation": 0
+    }
+  ]
+}

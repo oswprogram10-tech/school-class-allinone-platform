@@ -1,0 +1,171 @@
+{
+  "number": 60,
+  "groupNumber": 10,
+  "group": "치안·교통·안전",
+  "name": "철도 안전 요원",
+  "slug": "railway-safety-worker",
+  "kind": "character",
+  "identifyingFeatures": "안전모·무전기·신호 깃발",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "철도 안전 요원",
+  "scientificName": "railway safety worker",
+  "form": "railway-safety-worker",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-railway-safety-worker-001-v1",
+  "glb": "060-railway-safety-worker/ew3d-c132-railway-safety-worker-001-v1.glb",
+  "preview": "060-railway-safety-worker/ew3d-c132-railway-safety-worker-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9349,
+    "depth": 0.3387,
+    "height": 1.7146
+  },
+  "nominalBodyHeightGameUnits": 1.678,
+  "triangles": 2912,
+  "bytes": 378180,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.36192965070996347,
+        0.9349589599185191,
+        0.07082565454436522
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.21110971182074173,
+        0.9349589599185191,
+        0.12611892636750344
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.13066302797915041,
+        1.5428833503085495,
+        0.13418169073153197
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        -0.05031687735905575,
+        1.5428833503085495,
+        0.13418169073153197
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.09048995266910309,
+        1.5281049667485471,
+        0.005479060571565511
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.09048995266910309,
+        0.0,
+        0.04066568809538074
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.2061031573902103,
+        0.0,
+        0.04066568809538074
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.025123252052004094,
+        0.0,
+        0.04066568809538074
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.09048995266910309,
+        1.0254388592654724,
+        0.5885717452519322
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.09048995266910309,
+        0.05,
+        0.16934821161104785
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "vest 역할 의상",
+    "single 정적 자세",
+    "helmet 머리 장비",
+    "radio 착용 소품",
+    "flag 손 도구",
+    "flag 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "helmet",
+    "primary": "flag",
+    "secondary": "radio",
+    "pose": "single"
+  },
+  "visualSignature": "짧은 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · radio 착용 소품 · flag 손 도구 · flag 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "758c10fc2f03c14e7cf7228fd64a4480471c4b168825e19eb6b12d0fe1b8ca51",
+  "fileSHA256": "5f4964a0ceecb275ccf27eaf1774e3658836d050a29aee5eb78108b36545698c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "060-railway-safety-worker/ew3d-c132-railway-safety-worker-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

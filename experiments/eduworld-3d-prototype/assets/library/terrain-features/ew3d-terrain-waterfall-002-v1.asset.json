@@ -1,0 +1,48 @@
+{
+  "number": 15,
+  "slug": "waterfall",
+  "koreanName": "폭포·계류",
+  "variant": 2,
+  "variantName": "두 단 폭포",
+  "group": "지형·수변",
+  "folder": "terrain-features",
+  "assetId": "ew3d-terrain-waterfall-002",
+  "glb": "terrain-features/ew3d-terrain-waterfall-002-v1.glb",
+  "preview": "terrain-features/ew3d-terrain-waterfall-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.3007,
+    "depth": 1.8,
+    "height": 2.8
+  },
+  "triangles": 252,
+  "bytes": 37592,
+  "geometrySHA256": "78e2e7b5f14fb41fe923d5352553e4c3f89163dcc1685703a72befd7fc0a78fe",
+  "fileSHA256": "0738427120294cc68f0afa9d5c9c3856c84777cba8fd409eb6cffcf303438dd8",
+  "anchors": {
+    "upstream": {
+      "position": [
+        -0.06316186798086953,
+        2.8,
+        -0.8500000000000001
+      ]
+    },
+    "downstream": {
+      "position": [
+        -0.06316186798086953,
+        0.14,
+        0.85
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "높이1.5~4. 상류·낙수·하류의 연결이 보이게 만들고 정적 물줄기를 바위에 묻히지 않게 합니다. 수면 애니메이션은 별도입니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

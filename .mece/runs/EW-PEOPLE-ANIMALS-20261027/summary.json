@@ -1,0 +1,20 @@
+{
+  "allPassed": true,
+  "models": 448,
+  "charactersIncludingMascots": 276,
+  "humanModels": 261,
+  "fictionalMascots": 15,
+  "animals": 172,
+  "baselineTriangleCount": 526761,
+  "triangleCount": 1298848,
+  "maxTrianglesPerModel": 7952,
+  "baselineGLBBytes": 71033516,
+  "GLBBytes": 168707328,
+  "regressionTestsPassed": 10,
+  "gameParserAndPlacementModels": 448,
+  "browserRenderedSamples": 19,
+  "wholeLibraryGLBCount": 5442,
+  "wholeLibraryGLBBytes": 1787752516,
+  "stableExistingIDs": true,
+  "productionDeployment": false
+}

@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 43,
+  "slug": "cloudtypes",
+  "variant": 2,
+  "koreanName": "구름 종류 회전 전시판",
+  "variationName": "회전식 구름 모형대",
+  "assetId": "ew3d-prop-edu-cloudtypes-002",
+  "glb": "ew3d-prop-edu-cloudtypes-002-v1.glb",
+  "preview": "ew3d-prop-edu-cloudtypes-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8325,
+    "depth": 0.75,
+    "height": 1.11
+  },
+  "triangles": 1406,
+  "bytes": 183408,
+  "meshSHA256": "895083e713714462444a107741fe108056b1f21990a52b8596aa8d77f54e1b37",
+  "features": [
+    "rotating three-cloud carousel"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

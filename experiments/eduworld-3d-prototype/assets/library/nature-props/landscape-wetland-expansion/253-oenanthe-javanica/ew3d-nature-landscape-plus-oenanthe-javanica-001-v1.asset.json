@@ -1,0 +1,57 @@
+{
+  "number": 253,
+  "koreanName": "물미나리",
+  "scientificName": "Oenanthe javanica",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "white-umbel",
+  "height": 0.35,
+  "seed": 1696612826,
+  "variantCount": 2,
+  "slug": "oenanthe-javanica",
+  "source": {
+    "title": "NC State Extension Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "작은 흰 산형 꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-oenanthe-javanica-001-v1",
+  "glb": "253-oenanthe-javanica/ew3d-nature-landscape-plus-oenanthe-javanica-001-v1.glb",
+  "preview": "253-oenanthe-javanica/ew3d-nature-landscape-plus-oenanthe-javanica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3666,
+    "depth": 0.3544,
+    "height": 0.3175
+  },
+  "triangles": 4908,
+  "bytes": 624748,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.022745136314370903,
+        0.0003892365063975361,
+        0.028050801262735972
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "50be3d139b2a3dc5f161673ae4dc435aa121cbd5d12bbe6b1263ff0a0ad1d15d",
+  "fileSHA256": "225701415534b122af1847e5f73474b93a8efe59ca017bd5b12416a98614cda5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,56 @@
+{
+  "number": 194,
+  "localIndex": 3,
+  "groupNumber": 20,
+  "group": "공간 구획·다목적 가구",
+  "koreanName": "개인 집중 부스",
+  "scientificName": "focus booth",
+  "slug": "focus-booth",
+  "form": "focus-booth",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "측판 지지대 · 직선 상판 · 다단·모듈형",
+  "designFeatures": [
+    "측판 지지대",
+    "직선 상판",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-focus-booth-003-v1",
+  "glb": "194-focus-booth/ew3d-interior-200-focus-booth-003-v1.glb",
+  "preview": "194-focus-booth/ew3d-interior-200-focus-booth-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2932,
+    "depth": 0.8269,
+    "height": 2.115
+  },
+  "triangles": 164,
+  "bytes": 26124,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.734,
+        0.0012124999999999775
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "e69890b9a0ccf24357ca0644dabc73041446cfcdd0a25c1a9455a03ad55410af",
+  "fileSHA256": "dc0093377d1227bfee07899badde4b09ab7698a46c0da2745554fa5c3065851f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

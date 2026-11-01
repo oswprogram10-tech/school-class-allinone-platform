@@ -1,0 +1,169 @@
+{
+  "number": 113,
+  "groupNumber": 19,
+  "group": "체육·스포츠",
+  "name": "수영 선수",
+  "slug": "swimmer",
+  "kind": "character",
+  "identifyingFeatures": "수영복·수모·수경·수건 선택형",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "수영 선수",
+  "scientificName": "swimmer",
+  "form": "swimmer",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-swimmer-002-v1",
+  "glb": "113-swimmer/ew3d-c132-swimmer-002-v1.glb",
+  "preview": "113-swimmer/ew3d-c132-swimmer-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9377,
+    "depth": 0.3645,
+    "height": 1.786
+  },
+  "nominalBodyHeightGameUnits": 1.766,
+  "triangles": 3344,
+  "bytes": 432440,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.414617751006207,
+        1.2908273920076687,
+        0.09740682669537726
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.35776257371969317,
+        0.9839913725960099,
+        0.09740682669537726
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.0019338854499192162,
+        1.6237973758312862,
+        0.10589242971496865
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.0826258892789766,
+        1.6237973758312862,
+        0.10589242971496865
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.040346001914528695,
+        1.6082439638128334,
+        -0.029559802026688536
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.040346001914528695,
+        0.0,
+        0.007472131350580655
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.10037534491909422,
+        0.0,
+        -0.05072090681369949
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.1810673487481516,
+        0.0,
+        0.0656651695148608
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.040346001914528695,
+        1.0792163441375593,
+        0.5841122367966294
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.040346001914528695,
+        0.05,
+        0.18223717306497267
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "swim 역할 의상",
+    "single 정적 자세",
+    "swim 머리 장비",
+    "towel 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "swim",
+    "headgear": "swim",
+    "primary": "towel",
+    "secondary": "none",
+    "pose": "single"
+  },
+  "visualSignature": "둥근 곱슬 머리 · swim 역할 의상 · single 정적 자세 · swim 머리 장비 · towel 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "cb6c4ab5f9ba2b8dc64dee1f0f28aa19bc40cea91f607df03eb8b939779f3554",
+  "fileSHA256": "ce1c61d5548ada46d8c14a95f568d61267f01d236a91df00c47018f7d7481c99",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "113-swimmer/ew3d-c132-swimmer-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

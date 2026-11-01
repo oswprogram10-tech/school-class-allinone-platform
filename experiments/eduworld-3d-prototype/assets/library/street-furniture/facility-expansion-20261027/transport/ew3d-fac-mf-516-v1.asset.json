@@ -1,0 +1,72 @@
+{
+  "number": 395,
+  "researchId": "MF-516",
+  "assetId": "ew3d-fac-mf-516-v1",
+  "name": "고가철도 피난계단 탑",
+  "field": "교통",
+  "family": "transport",
+  "group": "equipment.facility.transport",
+  "features": "다층 접힌 계단·보호 난간",
+  "drawnFunctionalFeatures": [
+    "해당 전용 교통 고정시설 형상",
+    "다층 접힌 계단·보호 난간"
+  ],
+  "assetUnit": "옥외 고정 설비",
+  "catalogueCategory": "outdoor-equipment",
+  "glb": "../../street-furniture/facility-expansion-20261027/transport/ew3d-fac-mf-516-v1.glb",
+  "gamePath": "assets/library/street-furniture/facility-expansion-20261027/transport/ew3d-fac-mf-516-v1.glb",
+  "dimensions": {
+    "width": 5.0,
+    "depth": 3.3259,
+    "height": 3.0151
+  },
+  "entrance": null,
+  "interiorType": null,
+  "triangles": 392,
+  "bytes": 54092,
+  "geometrySHA256": "f2070dd33acb39b685176b0fc5d225b45a41c982813d92e24bf2f1a7c9a3c005",
+  "fileSHA256": "48100fb5b9735e028396aa93b79cc8c843c142f0d44de738104e7d3dfe046a7e",
+  "preview": "../../street-furniture/facility-expansion-20261027/transport/ew3d-fac-mf-516-v1-oblique.png",
+  "frontPreview": "../../street-furniture/facility-expansion-20261027/transport/ew3d-fac-mf-516-v1-front.png",
+  "sidePreview": "../../street-furniture/facility-expansion-20261027/transport/ew3d-fac-mf-516-v1-side.png",
+  "sourceRefs": [
+    "rail",
+    "depots",
+    "faa",
+    "tunneldesign",
+    "emas"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": true,
+  "koreanName": "고가철도 피난계단 탑",
+  "dimensionsGameUnits": {
+    "width": 5.0,
+    "depth": 3.3259,
+    "height": 3.0151
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": false,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "하나의 시설/설비/실내 모듈. 캠퍼스 배치 세트는 포함하지 않는다.",
+  "comparison": {
+    "name": "철도 차량정비고 · A · 기본형",
+    "id": "model:ew3d-bld-cct-t05-01-a-v1",
+    "assetId": "ew3d-bld-cct-t05-01-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/T05/ew3d-bld-cct-t05-01-a-v1.glb"
+  },
+  "differences": "기존 보유 시설의 일반 기능과 구분되는 전용 장치/공간을 제작한다. 이름의 차이만으로 신규를 확정하지 않고 실제 형상을 비교한다.",
+  "collisionRecommendation": "blocking conservative equipment footprint; no runtime operation"
+}

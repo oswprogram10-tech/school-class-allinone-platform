@@ -1,0 +1,52 @@
+{
+  "number": 38,
+  "assetId": "ew3d-bld-cct-c02-07-b-v1",
+  "candidateId": "C02-07",
+  "groupId": "C02",
+  "domain": "상업·생활",
+  "family": "식료품·생활 식품",
+  "name": "반찬가게",
+  "koreanName": "반찬가게",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "shop",
+  "interiorType": "shop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "선반형 매장·차양·입고 출입구",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C02/ew3d-bld-cct-c02-07-b-v1.glb",
+  "preview": "C02/ew3d-bld-cct-c02-07-b-v1-preview.png",
+  "rearPreview": "C02/ew3d-bld-cct-c02-07-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.7702,
+    "depth": 4.6812,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 5.7702,
+    "depth": 4.6812,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 1.9156,
+    "side": "+Z"
+  },
+  "triangles": 1070,
+  "bytes": 141132,
+  "geometrySHA256": "e7c7c42836c7ca3fb9fe5deb5262304c3412a96c0d28b20789aec913e4f2bebf",
+  "fileSHA256": "05db230607dd1d1763079167ef9c99cd8ffe6d82e753b5cdf67152621ca723f0",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

@@ -1,0 +1,80 @@
+{
+  "number": 71,
+  "koreanName": "벚나무",
+  "scientificName": "Prunus serrulata var. spontanea",
+  "slug": "prunus-serrulata-var-spontanea",
+  "groupNumber": 15,
+  "group": "벚나무",
+  "architecture": "cherry",
+  "leafType": "toothed",
+  "signature": "연분홍 꽃구름·가로 무늬 수피",
+  "deciduous": true,
+  "taxonRank": "variety",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-prunus-serrulata-var-spontanea-003-v1",
+  "glb": "071-prunus-serrulata-var-spontanea/ew3d-nature-broadleaf-prunus-serrulata-var-spontanea-003-v1.glb",
+  "preview": "071-prunus-serrulata-var-spontanea/ew3d-nature-broadleaf-prunus-serrulata-var-spontanea-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.5473,
+    "depth": 6.1964,
+    "height": 4.8632
+  },
+  "triangles": 6136,
+  "bytes": 781180,
+  "geometrySHA256": "53003b4f5b5e1c0cc7aa66ea37950c36e608f5954bf42f4d5c56da907c46f259",
+  "fileSHA256": "25dbf8c72afd0988b9e73f95321671b980b0ec37743554e791ff26c095f64e76",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        0.09912829266493794,
+        0.01517080531685912,
+        -0.08096043987000456
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.08836924128127599,
+        1.614530805316859,
+        -0.07534905657725385
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.38834694129899927,
+        3.913610805316859,
+        -0.44336523754617213
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.25189919999999993,
+      "height": 1.59936,
+      "center": [
+        0.09912829266493794,
+        0.814850805316859,
+        -0.08096043987000456
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

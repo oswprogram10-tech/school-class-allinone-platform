@@ -1,0 +1,62 @@
+{
+  "number": 156,
+  "localIndex": 5,
+  "groupNumber": 16,
+  "group": "침실 가구",
+  "koreanName": "접이식 벽 침대",
+  "scientificName": "murphy bed",
+  "slug": "murphy-bed",
+  "form": "murphy-bed",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "1열·1단 수납 · 측면·뒤 보강대 · legs 침상 하부 · 보강·분할형",
+  "designFeatures": [
+    "1열·1단 수납",
+    "측면·뒤 보강대",
+    "legs 침상 하부",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-murphy-bed-002-v1",
+  "glb": "156-murphy-bed/ew3d-interior-200-murphy-bed-002-v1.glb",
+  "preview": "156-murphy-bed/ew3d-interior-200-murphy-bed-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.104,
+    "depth": 2.1105,
+    "height": 2.15
+  },
+  "triangles": 308,
+  "bytes": 45668,
+  "anchors": {
+    "lie-down-00": {
+      "position": [
+        0.0,
+        0.515,
+        0.057750000000000135
+      ],
+      "kind": "lie-down",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "1f49120065df0b8047f1d0e8f8f76320deb2b598bc9ad6e7bcb48bb8a9214b75",
+  "fileSHA256": "700be72dfe717a7d8298c9aeff8850e8a6aef9b11cb5fe24422633a6eeb6e0df",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

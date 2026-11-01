@@ -1,0 +1,54 @@
+{
+  "candidateId": "HER-12",
+  "assetId": "ew3d-landmark-her-12-v1",
+  "phase": 2,
+  "koreanName": "치첸이트사 엘 카스티요",
+  "englishName": "El Castillo Chichen Itza",
+  "group": "역사·문화유산",
+  "glb": "HER-12/ew3d-landmark-her-12-v1.glb",
+  "preview": "HER-12/ew3d-landmark-her-12-v1-preview.png",
+  "sidePreview": "HER-12/ew3d-landmark-her-12-v1-side.png",
+  "rearPreview": "HER-12/ew3d-landmark-her-12-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 17.2,
+    "depth": 17.2,
+    "height": 9.28
+  },
+  "triangles": 1608,
+  "bytes": 208204,
+  "fileSHA256": "6fd242196e49cff00be50a80da52dc18c7aa5c50241eb30bd681844c997ec048",
+  "geometrySHA256": "32f4d431a0fe95f2f4d056fed93dcf3ae2a66ba79dd96d0fcd932032e6b37390",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 0.0,
+    "side": "+Z",
+    "source": "authored ground approach"
+  },
+  "interiorType": "none",
+  "collisionRecommendation": "non-blocking decorative open structure; no indoor portal",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "층단·중앙 계단·상부 신전",
+    "층단과 중앙 계단을 구별해 기하학 학습용으로",
+    "엘 카스티요 한 기"
+  ],
+  "landmarkStructure": {
+    "steppedTerraces": 9,
+    "stairFacades": 4,
+    "upperTemple": true,
+    "stairsAreExteriorOnly": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://whc.unesco.org/en/list/483/"
+  ],
+  "sourceScope": "엘 카스티요 한 기",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "phase 2 ready for user review"
+}

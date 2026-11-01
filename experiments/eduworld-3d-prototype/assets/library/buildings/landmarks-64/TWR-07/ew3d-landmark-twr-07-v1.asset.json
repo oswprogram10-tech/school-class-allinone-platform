@@ -1,0 +1,173 @@
+{
+  "candidateId": "TWR-07",
+  "assetId": "ew3d-landmark-twr-07-v1",
+  "phase": 4,
+  "koreanName": "광저우타워",
+  "englishName": "Canton Tower",
+  "group": "전망·기념탑",
+  "glb": "TWR-07/ew3d-landmark-twr-07-v1.glb",
+  "preview": "TWR-07/ew3d-landmark-twr-07-v1-preview.png",
+  "sidePreview": "TWR-07/ew3d-landmark-twr-07-v1-side.png",
+  "rearPreview": "TWR-07/ew3d-landmark-twr-07-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 9.0,
+    "depth": 8.0,
+    "height": 38.0
+  },
+  "triangles": 17120,
+  "bytes": 2166136,
+  "fileSHA256": "1bdf06ad0b3338a041d83e705590610891c634e05b3ea40109509b14d217ef2c",
+  "geometrySHA256": "6e59bf97aefdf1c3ae84edfc0817188a85b292d68ee52e9c3b1fb8d3aa9d1564",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 3.7504,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "office",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "허리 단면 회전·교차 구조선",
+    "중앙 허리와 적은 수의 교차 구조선 표현",
+    "탑 구조물"
+  ],
+  "landmarkStructure": {
+    "twistedCrossingLattice": true,
+    "pinchedWaist": true,
+    "antenna": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.arup.com/globalassets/downloads/countries/arup-in-japan-english.pdf"
+  ],
+  "sourceScope": "탑 구조물",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "twr-07-lattice",
+    "description": "비틀린 격자와 이어지는 곡선 유리 전실",
+    "kind": "lattice",
+    "canopy": "wave",
+    "surround": "white",
+    "leafMaterial": "blueframe",
+    "leafWidth": 1.45,
+    "leafHeight": 1.9,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.13,
+      3.630401484834419
+    ],
+    "portalBounds": {
+      "min": [
+        -0.905,
+        0.18,
+        0.18325625842204074
+      ],
+      "max": [
+        0.905,
+        2.3000000000000003,
+        3.5554014848344186
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.5509999999999999,
+        0.34,
+        0.32325625842204075
+      ],
+      [
+        -0.5509999999999999,
+        0.65,
+        0.32325625842204075
+      ],
+      [
+        -0.5509999999999999,
+        1.05,
+        0.32325625842204075
+      ],
+      [
+        -0.5509999999999999,
+        1.5,
+        0.32325625842204075
+      ],
+      [
+        -0.5509999999999999,
+        1.85,
+        0.32325625842204075
+      ],
+      [
+        0.0,
+        0.65,
+        0.64
+      ],
+      [
+        0.0,
+        1.05,
+        0.64
+      ],
+      [
+        0.0,
+        1.5,
+        0.64
+      ],
+      [
+        0.0,
+        1.85,
+        0.64
+      ],
+      [
+        0.5509999999999999,
+        0.34,
+        0.32325625842204075
+      ],
+      [
+        0.5509999999999999,
+        0.65,
+        0.32325625842204075
+      ],
+      [
+        0.5509999999999999,
+        1.05,
+        0.32325625842204075
+      ],
+      [
+        0.5509999999999999,
+        1.5,
+        0.32325625842204075
+      ],
+      [
+        0.5509999999999999,
+        1.85,
+        0.3232562584220408
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 16632,
+      "matchedOriginalBodyTriangles": 16632,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.10600000000000032
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      4.019
+    ]
+  }
+}

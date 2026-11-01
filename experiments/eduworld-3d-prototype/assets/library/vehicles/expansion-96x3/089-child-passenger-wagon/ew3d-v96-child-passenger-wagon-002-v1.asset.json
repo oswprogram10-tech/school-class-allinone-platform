@@ -1,0 +1,120 @@
+{
+  "number": 89,
+  "groupNumber": 15,
+  "group": "접근성·돌봄 이동 수단",
+  "name": "어린이 탑승 웨건",
+  "slug": "child-passenger-wagon",
+  "identifyingStructure": "낮은 탑승함·견인 손잡이",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "어린이 탑승 웨건",
+  "scientificName": "child passenger wagon",
+  "form": "child-passenger-wagon",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "2축 바퀴 · 어린이 탑승함·견인 핸들 · 좌석·보조 구조 2",
+  "designFeatures": [
+    "2축 바퀴",
+    "어린이 탑승함·견인 핸들",
+    "좌석·보조 구조 2"
+  ],
+  "assetId": "ew3d-v96-child-passenger-wagon-002-v1",
+  "glb": "089-child-passenger-wagon/ew3d-v96-child-passenger-wagon-002-v1.glb",
+  "preview": "089-child-passenger-wagon/ew3d-v96-child-passenger-wagon-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.99,
+    "depth": 1.765,
+    "height": 1.2432
+  },
+  "triangles": 1476,
+  "bytes": 194656,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.395,
+        0.16573774507091002,
+        0.6565000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.395,
+        0.16573774507091002,
+        0.6565000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.395,
+        0.16573774507091002,
+        -0.27150000000000013
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.395,
+        0.16573774507091002,
+        -0.27150000000000013
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -0.8825000000000001
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d043005550951f75f37c04205581e26d7a1c7e8a9d5e98713ee335625087c60e",
+  "fileSHA256": "74813ea4db74bd8b2ebd8f4c94f6ee9885a42251a47c33a12a4a2af5ede4aef2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

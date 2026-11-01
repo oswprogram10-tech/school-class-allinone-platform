@@ -1,0 +1,57 @@
+{
+  "number": 221,
+  "koreanName": "폰테데리아 란세올라타",
+  "scientificName": "Pontederia lancifolia",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "pickerel",
+  "height": 0.75,
+  "seed": 3078103209,
+  "variantCount": 2,
+  "slug": "pontederia-lancifolia",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "세운 넓은 잎과 보라색 꽃대",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-pontederia-lancifolia-002-v1",
+  "glb": "221-pontederia-lancifolia/ew3d-nature-landscape-plus-pontederia-lancifolia-002-v1.glb",
+  "preview": "221-pontederia-lancifolia/ew3d-nature-landscape-plus-pontederia-lancifolia-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0358,
+    "depth": 1.0617,
+    "height": 0.7736
+  },
+  "triangles": 3776,
+  "bytes": 482192,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.07533709558603885,
+        0.0009207341547626364,
+        0.060087134797456726
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "6093c7c5c1591c09b02286fdca81552e439620560a2b895514811b1b63c8d2a3",
+  "fileSHA256": "63d37d6dfbb1b2ebfcf4c399650f2800246dac7faed040d5f743fbb4ce551688",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

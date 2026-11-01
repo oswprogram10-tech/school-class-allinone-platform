@@ -1,0 +1,89 @@
+{
+  "number": 73,
+  "koreanName": "금잔디",
+  "scientificName": "Zoysia matrella",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "lawn",
+  "height": 0.07,
+  "seed": 252814283,
+  "variantCount": 2,
+  "slug": "zoysia-matrella",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "아주 낮게 퍼지는 잔디",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-zoysia-matrella-001-v1",
+  "glb": "073-zoysia-matrella/ew3d-nature-landscape-plus-zoysia-matrella-001-v1.glb",
+  "preview": "073-zoysia-matrella/ew3d-nature-landscape-plus-zoysia-matrella-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2616,
+    "depth": 0.261,
+    "height": 0.0579
+  },
+  "triangles": 2304,
+  "bytes": 297048,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.10542984619018378,
+        0.0,
+        0.01029990362339682
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.10305415738071008,
+        0.0,
+        0.0913590247145241
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.004079839010916832,
+        0.0,
+        -0.10924068904461698
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.058443432225650786,
+        0.0,
+        0.10553128634065793
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.01457015380981621,
+        0.0,
+        0.01029990362339682
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "e010f45a637315fe708ab302dcbcee25aa2e739041130e0d53ad8b1b27541b93",
+  "fileSHA256": "622ada96ef2eea596823d35df01c313aa3bf9a5c34ba31753f50a9b70992b622",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

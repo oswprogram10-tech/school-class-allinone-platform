@@ -1,0 +1,228 @@
+{
+  "number": 110,
+  "groupNumber": 14,
+  "group": "양서류",
+  "koreanName": "도롱뇽",
+  "slug": "salamander",
+  "silhouetteCue": "네 다리·긴 꼬리·매끈한 몸통",
+  "habitat": "연못·습지·숲·관찰 수조",
+  "placement": "ground",
+  "scaleClass": "미소형–소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/110-salamander/ew3d-a160-salamander-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "salamander",
+  "form": "salamander",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-salamander-001-v1",
+  "glb": "110-salamander/ew3d-a160-salamander-001-v1.glb",
+  "preview": "110-salamander/ew3d-a160-salamander-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1569,
+    "depth": 0.2306,
+    "height": 0.08
+  },
+  "triangles": 2236,
+  "bytes": 295804,
+  "frontAxis": "+Z",
+  "anchors": {
+    "hind.-1.root": {
+      "position": [
+        -0.018666666666666668,
+        0.045000000000000005,
+        0.006865055867160869
+      ],
+      "kind": "limb-root"
+    },
+    "hind.-1.tip": {
+      "position": [
+        -0.07333333333333335,
+        0.0034666666666666674,
+        -0.016468277466172472
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.-1.contact": {
+      "position": [
+        -0.07333333333333335,
+        0.0,
+        -0.016468277466172472
+      ],
+      "kind": "ground-contact"
+    },
+    "front.-1.root": {
+      "position": [
+        -0.018666666666666668,
+        0.045000000000000005,
+        0.06686505586716088
+      ],
+      "kind": "limb-root"
+    },
+    "front.-1.tip": {
+      "position": [
+        -0.05166666666666667,
+        0.0034666666666666674,
+        0.09019838920049422
+      ],
+      "kind": "limb-tip"
+    },
+    "front.-1.contact": {
+      "position": [
+        -0.05166666666666667,
+        0.0,
+        0.09019838920049422
+      ],
+      "kind": "ground-contact"
+    },
+    "hind.1.root": {
+      "position": [
+        0.018666666666666668,
+        0.045000000000000005,
+        0.006865055867160869
+      ],
+      "kind": "limb-root"
+    },
+    "hind.1.tip": {
+      "position": [
+        0.07333333333333335,
+        0.0034666666666666674,
+        -0.016468277466172472
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.1.contact": {
+      "position": [
+        0.07333333333333335,
+        0.0,
+        -0.016468277466172472
+      ],
+      "kind": "ground-contact"
+    },
+    "front.1.root": {
+      "position": [
+        0.018666666666666668,
+        0.045000000000000005,
+        0.06686505586716088
+      ],
+      "kind": "limb-root"
+    },
+    "front.1.tip": {
+      "position": [
+        0.05166666666666667,
+        0.0034666666666666674,
+        0.09019838920049422
+      ],
+      "kind": "limb-tip"
+    },
+    "front.1.contact": {
+      "position": [
+        0.05166666666666667,
+        0.0,
+        0.09019838920049422
+      ],
+      "kind": "ground-contact"
+    },
+    "eye.left": {
+      "position": [
+        -0.024810300660481847,
+        0.05816053573319671,
+        0.10475251818920425
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.02381739186048185,
+        0.05816053573319671,
+        0.10607639658920426
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.04,
+        0.11529706294228251
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "길쭉한 몸·네 짧은 다리·길게 가는 꼬리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 110,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.17,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "legCount": 4,
+    "frontDigitsPerFoot": 4,
+    "hindDigitsPerFoot": 5,
+    "externalGillPairs": 0,
+    "bodyPlan": "salamander"
+  },
+  "recommendedDisplayScale": 1.3009871732386602,
+  "appliedScale": 1.0,
+  "geometrySHA256": "79e9f19f7300464d761bc8dff99065cd945b03545b6ee17dfff6645e3ff2acdb",
+  "fileSHA256": "029cc2bb817b325e1c4134dad29b3bb018ad44177ce9415c888c77fa70e86f1a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "110-salamander/ew3d-a160-salamander-001-v1-side.png",
+  "visualSignature": "길쭉한 몸·네 짧은 다리·길게 가는 꼬리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 110,
+    "face": "작은 옆눈을 대비되게 정리",
+    "identity": "둥근 코·낮고 긴 머리·긴 꼬리 유지",
+    "caution": "개구리처럼 큰 돌출 눈을 임의로 추가하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

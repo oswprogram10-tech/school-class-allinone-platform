@@ -1,0 +1,62 @@
+{
+  "number": 3,
+  "koreanName": "황화코스모스",
+  "scientificName": "Cosmos sulphureus",
+  "modeledTaxon": "Cosmos sulphureus",
+  "slug": "cosmos-sulphureus",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "황화코스모스"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-cosmos-sulphureus-001-v1",
+  "glb": "003-cosmos-sulphureus/ew3d-nature-flower-groundcover-cosmos-sulphureus-001-v1.glb",
+  "preview": "003-cosmos-sulphureus/ew3d-nature-flower-groundcover-cosmos-sulphureus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.467,
+    "depth": 0.5287,
+    "height": 0.6226
+  },
+  "triangles": 5162,
+  "bytes": 657188,
+  "habit": "clump",
+  "floralArchitecture": "daisy",
+  "leafType": "thread",
+  "signature": "clump / daisy / thread 잎 / 8갈래 기본 화피",
+  "petalColor": "E9C477",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.01650734549941872,
+        0.0020473270915577517,
+        0.029983765928692993
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.01650734549941872,
+        0.0020473270915577517,
+        0.029983765928692993
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "b9419db41c405d322d7bea66077febdbd45f30d22d7258c62f7148a13a4a3f7b",
+  "fileSHA256": "b28c6a832db981ac6dc2fd4ba8f3820cda6f302fcb898ee65276f4037928165e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

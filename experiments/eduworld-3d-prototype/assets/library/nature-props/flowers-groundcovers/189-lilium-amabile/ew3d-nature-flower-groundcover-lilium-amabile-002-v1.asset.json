@@ -1,0 +1,62 @@
+{
+  "number": 189,
+  "koreanName": "털중나리",
+  "scientificName": "Lilium amabile",
+  "modeledTaxon": "Lilium amabile",
+  "slug": "lilium-amabile",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "털중나리"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-lilium-amabile-002-v1",
+  "glb": "189-lilium-amabile/ew3d-nature-flower-groundcover-lilium-amabile-002-v1.glb",
+  "preview": "189-lilium-amabile/ew3d-nature-flower-groundcover-lilium-amabile-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4117,
+    "depth": 0.4043,
+    "height": 0.5009
+  },
+  "triangles": 2756,
+  "bytes": 354092,
+  "habit": "clump",
+  "floralArchitecture": "lily",
+  "leafType": "whorled",
+  "signature": "clump / lily / whorled 잎 / 6갈래 기본 화피 / 아래로 향한 꽃 / 특징적 반점",
+  "petalColor": "DCB27D",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.010753991714234953,
+        0.001960175220456603,
+        0.013309669978708319
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.010753991714234953,
+        0.001960175220456603,
+        0.013309669978708319
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "3598f1558accd659ab6682bdf3ad72f760268807ee5a78996119b8bf48cecedb",
+  "fileSHA256": "6885f40434d04539a1e40eca18f7f30bd7827e9025726c9b4945d5151a5a0762",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

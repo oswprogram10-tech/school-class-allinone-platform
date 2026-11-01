@@ -1,0 +1,178 @@
+{
+  "candidateId": "TWR-06",
+  "assetId": "ew3d-landmark-twr-06-v1",
+  "phase": 2,
+  "koreanName": "동방명주",
+  "englishName": "Oriental Pearl Tower",
+  "group": "전망·기념탑",
+  "glb": "TWR-06/ew3d-landmark-twr-06-v1.glb",
+  "preview": "TWR-06/ew3d-landmark-twr-06-v1-preview.png",
+  "sidePreview": "TWR-06/ew3d-landmark-twr-06-v1-side.png",
+  "rearPreview": "TWR-06/ew3d-landmark-twr-06-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 8.9,
+    "depth": 8.9,
+    "height": 28.7
+  },
+  "triangles": 2256,
+  "bytes": 293044,
+  "fileSHA256": "9fc326a7c02fed8ef97131d049bdbff6ea526c424376e4ed7a982bea4cbfc750",
+  "geometrySHA256": "182dd651db75799486e71ea65181337629e740c3197e5af831dd477fcd7bd34f",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 1.565,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "office",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "크기가 다른 구체·세 다리",
+    "대표 구체와 세 다리의 실루엣을 강조",
+    "탑 구조물"
+  ],
+  "landmarkStructure": {
+    "mainSpheres": 2,
+    "upperSmallSphere": 1,
+    "supportColumns": 3
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://english.shanghai.gov.cn/en-ScenicSpots/20231205/19a5f5184eca45728fd57a4d4c8efc61.html"
+  ],
+  "sourceScope": "탑 구조물",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "twr-06-radial",
+    "description": "구체의 색과 방사선으로 꾸민 기단 현관",
+    "kind": "radial",
+    "canopy": "round",
+    "surround": "pearl",
+    "leafMaterial": "glassdeep",
+    "leafWidth": 1.5,
+    "leafHeight": 1.85,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.105,
+      1.445
+    ],
+    "portalBounds": {
+      "min": [
+        -0.9299999999999999,
+        0.18,
+        1.1099999999999999
+      ],
+      "max": [
+        0.9299999999999999,
+        2.2500000000000004,
+        1.37
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.5700000000000001,
+        0.34,
+        1.25
+      ],
+      [
+        -0.5700000000000001,
+        0.65,
+        1.25
+      ],
+      [
+        -0.5700000000000001,
+        1.05,
+        1.25
+      ],
+      [
+        -0.5700000000000001,
+        1.5,
+        1.25
+      ],
+      [
+        -0.5700000000000001,
+        1.85,
+        1.25
+      ],
+      [
+        0.0,
+        0.34,
+        1.25
+      ],
+      [
+        0.0,
+        0.65,
+        1.25
+      ],
+      [
+        0.0,
+        1.05,
+        1.25
+      ],
+      [
+        0.0,
+        1.5,
+        1.25
+      ],
+      [
+        0.0,
+        1.85,
+        1.25
+      ],
+      [
+        0.5700000000000001,
+        0.34,
+        1.25
+      ],
+      [
+        0.5700000000000001,
+        0.65,
+        1.25
+      ],
+      [
+        0.5700000000000001,
+        1.05,
+        1.25
+      ],
+      [
+        0.5700000000000001,
+        1.5,
+        1.25
+      ],
+      [
+        0.5700000000000001,
+        1.85,
+        1.25
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 1684,
+      "matchedOriginalBodyTriangles": 1684,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.10600000000000032
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      4.468999999999999
+    ]
+  }
+}

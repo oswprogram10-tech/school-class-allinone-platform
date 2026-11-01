@@ -1,0 +1,77 @@
+{
+  "number": 53,
+  "koreanName": "서부솔송나무",
+  "scientificName": "Tsuga heterophylla",
+  "slug": "tsuga-heterophylla",
+  "groupNumber": 11,
+  "group": "솔송·금송류",
+  "architecture": "hemlock",
+  "signature": "길게 처진 꼭대기·가벼운 잔가지",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-tsuga-heterophylla-001-v1",
+  "glb": "053-tsuga-heterophylla/ew3d-nature-conifer-tsuga-heterophylla-001-v1.glb",
+  "preview": "053-tsuga-heterophylla/ew3d-nature-conifer-tsuga-heterophylla-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.3956,
+    "depth": 4.6864,
+    "height": 7.0881
+  },
+  "triangles": 11964,
+  "bytes": 1515032,
+  "geometrySHA256": "c4d6dca1081e88ad0e6e59ec4fec170fd647e939b3638216e41e5bacf693ce0d",
+  "fileSHA256": "87f30f5f2c61d99a57efb5bb7c025ed6c0d018ee89d70473c29abae66c54dff8",
+  "anchors": {
+    "root": {
+      "position": [
+        0.22179472669733313,
+        0.001376171671289846,
+        -0.08764384601001884
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.20694706074276353,
+        1.4213761716712898,
+        -0.07259516939951646
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.19259735474091677,
+        7.06587617167129,
+        -0.17940040836350538
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.31914499999999996,
+      "height": 1.42,
+      "center": [
+        0.22179472669733313,
+        0.7113761716712899,
+        -0.08764384601001884
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

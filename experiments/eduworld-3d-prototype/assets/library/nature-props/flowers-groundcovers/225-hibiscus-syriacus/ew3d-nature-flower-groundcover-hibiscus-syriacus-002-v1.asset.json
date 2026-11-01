@@ -1,0 +1,62 @@
+{
+  "number": 225,
+  "koreanName": "무궁화",
+  "scientificName": "Hibiscus syriacus",
+  "modeledTaxon": "Hibiscus syriacus",
+  "slug": "hibiscus-syriacus",
+  "groupNumber": 5,
+  "group": "꽃 관목",
+  "groups": [
+    "꽃 관목"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "무궁화"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-hibiscus-syriacus-002-v1",
+  "glb": "225-hibiscus-syriacus/ew3d-nature-flower-groundcover-hibiscus-syriacus-002-v1.glb",
+  "preview": "225-hibiscus-syriacus/ew3d-nature-flower-groundcover-hibiscus-syriacus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.8761,
+    "depth": 1.8056,
+    "height": 1.2584
+  },
+  "triangles": 3740,
+  "bytes": 477908,
+  "habit": "shrub",
+  "floralArchitecture": "hibiscus",
+  "leafType": "lobed",
+  "signature": "shrub / hibiscus / lobed 잎 / 5갈래 기본 화피",
+  "petalColor": "D4BED6",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.02648680469360465,
+        0.0,
+        -0.07408789507522834
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.02648680469360465,
+        0.0,
+        -0.07408789507522834
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "32d7ff7056a6c200a36402f564a6ca3eae56a5a352b6bf1eef99bbfc1bb9e4a8",
+  "fileSHA256": "809aef82620093913325c1c63422610312e96b83c38e474e04e57670f0bc048b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

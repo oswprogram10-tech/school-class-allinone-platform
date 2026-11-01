@@ -1,0 +1,62 @@
+{
+  "number": 128,
+  "koreanName": "시베리아무릇",
+  "scientificName": "Scilla siberica",
+  "modeledTaxon": "Scilla siberica",
+  "slug": "scilla-siberica",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "시베리아무릇"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-scilla-siberica-001-v1",
+  "glb": "128-scilla-siberica/ew3d-nature-flower-groundcover-scilla-siberica-001-v1.glb",
+  "preview": "128-scilla-siberica/ew3d-nature-flower-groundcover-scilla-siberica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2451,
+    "depth": 0.2296,
+    "height": 0.1588
+  },
+  "triangles": 1150,
+  "bytes": 151576,
+  "habit": "clump",
+  "floralArchitecture": "star",
+  "leafType": "blade",
+  "signature": "clump / star / blade 잎 / 6갈래 기본 화피",
+  "petalColor": "A8C1DF",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.006232761349971583,
+        0.0007476941041157529,
+        0.009879608730584369
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.006232761349971583,
+        0.0007476941041157529,
+        0.009879608730584369
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "e947bee84fa346cd839de7a3914ed76d1852734ad4586127cc36fe48c4c94dbb",
+  "fileSHA256": "7dac1882751704f42bf836b79ef04a8c312660825604abf4667bd9db7ffd49c4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

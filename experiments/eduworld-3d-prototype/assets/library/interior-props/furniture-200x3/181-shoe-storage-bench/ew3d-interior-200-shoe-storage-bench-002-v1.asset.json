@@ -1,0 +1,87 @@
+{
+  "number": 181,
+  "localIndex": 0,
+  "groupNumber": 19,
+  "group": "현관·욕실·생활 가구",
+  "koreanName": "신발 수납형 현관 벤치",
+  "scientificName": "shoe storage bench",
+  "slug": "shoe-storage-bench",
+  "form": "shoe-storage-bench",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "4열·1단 수납 · 보강·분할형",
+  "designFeatures": [
+    "4열·1단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-shoe-storage-bench-002-v1",
+  "glb": "181-shoe-storage-bench/ew3d-interior-200-shoe-storage-bench-002-v1.glb",
+  "preview": "181-shoe-storage-bench/ew3d-interior-200-shoe-storage-bench-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1328,
+    "depth": 0.483,
+    "height": 0.46
+  },
+  "triangles": 156,
+  "bytes": 26128,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.414,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        -0.13799999999999998,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.13800000000000004,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.4139999999999999,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "seat-04": {
+      "position": [
+        0.0,
+        0.464,
+        0.0
+      ],
+      "kind": "seat"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "72961a658c8d1a249e58d459ba4015e500a132b9c6ef3112fe60be2413b183aa",
+  "fileSHA256": "78ea7718784e06a50874502a104a7a3d9bb5f679d80299d310867911ad3f92e8",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "number": 37,
+  "koreanName": "검은가문비나무",
+  "scientificName": "Picea mariana",
+  "slug": "picea-mariana",
+  "groupNumber": 8,
+  "group": "가문비나무류 B",
+  "architecture": "narrowspruce",
+  "signature": "가는 탑형·짧은 가지·상부 구과",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-picea-mariana-001-v1",
+  "glb": "037-picea-mariana/ew3d-nature-conifer-picea-mariana-001-v1.glb",
+  "preview": "037-picea-mariana/ew3d-nature-conifer-picea-mariana-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.8247,
+    "depth": 2.3783,
+    "height": 5.819
+  },
+  "triangles": 14650,
+  "bytes": 1853396,
+  "geometrySHA256": "8d1e61fbff879b529fa3ba68fd3d1ff16d82e390d7ffe33b057b72703877079c",
+  "fileSHA256": "db03fe22dbf9e5da88af69b99b36dea3e5ac4ef793e4af74a0f052397f33c2be",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.050531656321676444,
+        0.0050238881284706445,
+        -0.05029287664643667
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.0761802055450064,
+        1.0880238881284705,
+        -0.03924405581258873
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.03852996320879111,
+        5.676523888128471,
+        -0.12395659571895402
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.25621499999999997,
+      "height": 1.083,
+      "center": [
+        -0.050531656321676444,
+        0.5465238881284706,
+        -0.05029287664643667
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

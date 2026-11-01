@@ -1,0 +1,52 @@
+{
+  "number": 549,
+  "assetId": "ew3d-bld-cct-l01-07-a-v1",
+  "candidateId": "L01-07",
+  "groupId": "L01",
+  "domain": "문화·여가",
+  "family": "도서관·자료 열람",
+  "name": "음악도서관",
+  "koreanName": "음악도서관",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "library",
+  "interiorType": "library",
+  "assetUnit": "독립 건물/시설 내 공간",
+  "visualFocus": "서가 채광·열람실·자료 반입",
+  "sourceRefs": [
+    "bca",
+    "culture"
+  ],
+  "glb": "L01/ew3d-bld-cct-l01-07-a-v1.glb",
+  "preview": "L01/ew3d-bld-cct-l01-07-a-v1-preview.png",
+  "rearPreview": "L01/ew3d-bld-cct-l01-07-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.88,
+    "depth": 6.64,
+    "height": 4.28
+  },
+  "dimensions": {
+    "width": 6.88,
+    "depth": 6.64,
+    "height": 4.28
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.52,
+    "side": "+Z"
+  },
+  "triangles": 470,
+  "bytes": 65444,
+  "geometrySHA256": "6ae6e1600a04d4b3d73cc2563a8d874806bb8a020f329f61969f31525ec0eb03",
+  "fileSHA256": "1bc0722c61063b1d288eabc088737ad4de425d1d316e5ce34321dc3af7542148",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

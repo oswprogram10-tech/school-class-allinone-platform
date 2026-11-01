@@ -1,0 +1,162 @@
+{
+  "number": 44,
+  "groupNumber": 8,
+  "group": "소방 차량",
+  "name": "3축 사다리차",
+  "slug": "three-axle-ladder-truck",
+  "identifyingStructure": "회전 받침·접힌 긴 사다리",
+  "status": "generated",
+  "existingGLB": "ew3d-vehicle-fire-engine-002-v1.glb",
+  "existingVariationName": "3축 사다리차",
+  "newGLBCreated": true,
+  "koreanName": "3축 사다리차",
+  "scientificName": "three axle ladder truck",
+  "form": "three-axle-ladder-truck",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "3축 바퀴 · 분리 운전석 · 3단 패널 보강 · 3중 신축 사다리 · 3축 신축 사다리 · 소방 장비 설계 2",
+  "designFeatures": [
+    "3축 바퀴",
+    "분리 운전석",
+    "3단 패널 보강",
+    "3중 신축 사다리",
+    "3축 신축 사다리",
+    "소방 장비 설계 2"
+  ],
+  "assetId": "ew3d-v96-three-axle-ladder-truck-002-v1",
+  "glb": "044-three-axle-ladder-truck/ew3d-v96-three-axle-ladder-truck-002-v1.glb",
+  "preview": "044-three-axle-ladder-truck/ew3d-v96-three-axle-ladder-truck-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4784,
+    "depth": 4.295,
+    "height": 1.9792
+  },
+  "triangles": 3528,
+  "bytes": 454212,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.62,
+        0.2827290945327288,
+        1.3728
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.62,
+        0.2827290945327288,
+        1.3728
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.62,
+        0.2827290945327288,
+        0.7488
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.62,
+        0.2827290945327288,
+        0.7488
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-4": {
+      "position": [
+        0.62,
+        0.2827290945327288,
+        -1.3312000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-5": {
+      "position": [
+        -0.62,
+        0.2827290945327288,
+        -1.3312000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-6": {
+      "position": [
+        -0.0,
+        0.9112290945327287,
+        -1.456
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -2.1475000000000004
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "a061d3c4d6adbcb1f2fb4ff6755a927edd7d5c8b8da7e699e06f29a17314cdfa",
+  "fileSHA256": "f17d0074018a70f8ad8e3283185f01d6b68e7f13fd3c6e674d193562294bd890",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

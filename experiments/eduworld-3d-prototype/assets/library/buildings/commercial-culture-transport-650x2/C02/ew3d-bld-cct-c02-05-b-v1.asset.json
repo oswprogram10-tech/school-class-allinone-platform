@@ -1,0 +1,52 @@
+{
+  "number": 34,
+  "assetId": "ew3d-bld-cct-c02-05-b-v1",
+  "candidateId": "C02-05",
+  "groupId": "C02",
+  "domain": "상업·생활",
+  "family": "식료품·생활 식품",
+  "name": "수입식품점",
+  "koreanName": "수입식품점",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "shop",
+  "interiorType": "shop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "선반형 매장·차양·입고 출입구",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C02/ew3d-bld-cct-c02-05-b-v1.glb",
+  "preview": "C02/ew3d-bld-cct-c02-05-b-v1-preview.png",
+  "rearPreview": "C02/ew3d-bld-cct-c02-05-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.0246,
+    "depth": 4.551,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 7.0246,
+    "depth": 4.551,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 1.8505,
+    "side": "+Z"
+  },
+  "triangles": 1082,
+  "bytes": 142648,
+  "geometrySHA256": "07e1c1fb58d26189a1bc2edf47c1da07b642cabe7cde6c54e1439b680faa9ca0",
+  "fileSHA256": "65fbbc11d7ccdc3c40e096a6147e919f6694236448061468e5cd58e4d39eb548",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

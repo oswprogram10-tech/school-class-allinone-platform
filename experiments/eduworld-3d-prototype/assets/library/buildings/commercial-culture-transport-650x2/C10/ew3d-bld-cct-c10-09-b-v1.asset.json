@@ -1,0 +1,52 @@
+{
+  "number": 230,
+  "assetId": "ew3d-bld-cct-c10-09-b-v1",
+  "candidateId": "C10-09",
+  "groupId": "C10",
+  "domain": "상업·생활",
+  "family": "전자·통신·광학",
+  "name": "스마트홈 기기점",
+  "koreanName": "스마트홈 기기점",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "shop",
+  "interiorType": "shop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "전자제품 진열·상담창구·작업실",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C10/ew3d-bld-cct-c10-09-b-v1.glb",
+  "preview": "C10/ew3d-bld-cct-c10-09-b-v1-preview.png",
+  "rearPreview": "C10/ew3d-bld-cct-c10-09-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.591,
+    "depth": 5.0718,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 5.591,
+    "depth": 5.0718,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 2.1109,
+    "side": "+Z"
+  },
+  "triangles": 928,
+  "bytes": 123248,
+  "geometrySHA256": "e4882c4ff0c4d1c8217a4d143f91e26b9ac1a8542a86eb3a4255965d6de49801",
+  "fileSHA256": "8d5ade9cf70908f3c4138353e49df77b79b153cb8835cbbaa8e30222d4dde7cb",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

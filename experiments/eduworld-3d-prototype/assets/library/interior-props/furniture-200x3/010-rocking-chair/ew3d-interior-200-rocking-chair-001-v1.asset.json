@@ -1,0 +1,60 @@
+{
+  "number": 10,
+  "localIndex": 9,
+  "groupNumber": 1,
+  "group": "의자·스툴",
+  "koreanName": "흔들의자",
+  "scientificName": "rocking chair",
+  "slug": "rocking-chair",
+  "form": "rocking-chair",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "rock 좌석 프레임 · 기본 균형형",
+  "designFeatures": [
+    "rock 좌석 프레임",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-rocking-chair-001-v1",
+  "glb": "010-rocking-chair/ew3d-interior-200-rocking-chair-001-v1.glb",
+  "preview": "010-rocking-chair/ew3d-interior-200-rocking-chair-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.58,
+    "depth": 0.7138,
+    "height": 0.7618
+  },
+  "triangles": 548,
+  "bytes": 75136,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        0.0,
+        0.43534812571672743,
+        0.0
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "3ac2f29be09a1a7fef431043621d4039698bd447105e542c8fe2a4c1b81d274e",
+  "fileSHA256": "c11bd8416edbc6226e7dc4fc67dd9b5a6538c3076e7a3a386aeff9dd907bf042",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "number": 239,
+  "koreanName": "돌나물",
+  "scientificName": "Sedum sarmentosum",
+  "modeledTaxon": "Sedum sarmentosum",
+  "slug": "sedum-sarmentosum",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "돌나물"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-sedum-sarmentosum-001-v1",
+  "glb": "239-sedum-sarmentosum/ew3d-nature-flower-groundcover-sedum-sarmentosum-001-v1.glb",
+  "preview": "239-sedum-sarmentosum/ew3d-nature-flower-groundcover-sedum-sarmentosum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3078,
+    "depth": 0.5087,
+    "height": 0.1411
+  },
+  "triangles": 3864,
+  "bytes": 494104,
+  "habit": "succulent",
+  "floralArchitecture": "sedum-flower",
+  "leafType": "succulent",
+  "signature": "succulent / sedum-flower / succulent 잎 / 5갈래 기본 화피",
+  "petalColor": "E7D479",
+  "foliageColor": "BAD19E",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0013597667850935996,
+        0.0,
+        0.010001458256764517
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.035901310492069106,
+        0.0,
+        0.010001458256764517
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.06102820780669773,
+        0.0,
+        0.06715432411928618
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.011374637801902603,
+        0.0,
+        -0.1041212959020209
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "0521d1b01a339dfcafcadc8f3abfa0a9a524bc118db68405919281c0ba112b0d",
+  "fileSHA256": "e872c5c88c4cf780d4d571c43641cb50c9b9f263c3dd9bee63c0e69621785ec2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

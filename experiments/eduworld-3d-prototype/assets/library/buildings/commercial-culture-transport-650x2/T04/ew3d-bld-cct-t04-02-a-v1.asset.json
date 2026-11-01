@@ -1,0 +1,52 @@
+{
+  "number": 1035,
+  "assetId": "ew3d-bld-cct-t04-02-a-v1",
+  "candidateId": "T04-02",
+  "groupId": "T04",
+  "domain": "교통",
+  "family": "도시철도·노면전차",
+  "name": "고가 도시철도역사",
+  "koreanName": "고가 도시철도역사",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "station",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/승하차 구조물",
+  "visualFocus": "지상·고가·지하 전환·수직 출입",
+  "sourceRefs": [
+    "rail",
+    "transport"
+  ],
+  "glb": "T04/ew3d-bld-cct-t04-02-a-v1.glb",
+  "preview": "T04/ew3d-bld-cct-t04-02-a-v1-preview.png",
+  "rearPreview": "T04/ew3d-bld-cct-t04-02-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 9.62,
+    "depth": 9.0525,
+    "height": 4.3
+  },
+  "dimensions": {
+    "width": 9.62,
+    "depth": 9.0525,
+    "height": 4.3
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 4.57375,
+    "side": "+Z"
+  },
+  "triangles": 978,
+  "bytes": 129512,
+  "geometrySHA256": "62fde85bdbbc1c6d20418684cc37f7ed5f0d90693daa868cc52bec34d19c2bfd",
+  "fileSHA256": "ad0b7b3341c411dd1ce00ec1fd3a7452061953ce7bec33038524b1f3c5d0b43a",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

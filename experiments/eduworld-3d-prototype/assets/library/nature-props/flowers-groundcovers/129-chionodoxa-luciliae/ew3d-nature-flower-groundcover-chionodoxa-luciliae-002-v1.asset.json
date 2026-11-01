@@ -1,0 +1,62 @@
+{
+  "number": 129,
+  "koreanName": "키오노독사 루실리아이",
+  "scientificName": "Chionodoxa luciliae",
+  "modeledTaxon": "Chionodoxa luciliae",
+  "slug": "chionodoxa-luciliae",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "설강화"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-chionodoxa-luciliae-002-v1",
+  "glb": "129-chionodoxa-luciliae/ew3d-nature-flower-groundcover-chionodoxa-luciliae-002-v1.glb",
+  "preview": "129-chionodoxa-luciliae/ew3d-nature-flower-groundcover-chionodoxa-luciliae-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.228,
+    "depth": 0.217,
+    "height": 0.1498
+  },
+  "triangles": 1376,
+  "bytes": 180152,
+  "habit": "clump",
+  "floralArchitecture": "star",
+  "leafType": "blade",
+  "signature": "clump / star / blade 잎 / 6갈래 기본 화피",
+  "petalColor": "A8C1DF",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.006311278001428916,
+        0.0006573073024945008,
+        -0.006625937533828535
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.006311278001428916,
+        0.0006573073024945008,
+        -0.006625937533828535
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "4ac546e2b4fe4a45855a4747c84bcff1e6ec78ba89fdc19dd14c0fee2f215157",
+  "fileSHA256": "c337ebdd15575421feafc1971a664cb15fc276ca17c673dd85bd34dd592a9ab6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

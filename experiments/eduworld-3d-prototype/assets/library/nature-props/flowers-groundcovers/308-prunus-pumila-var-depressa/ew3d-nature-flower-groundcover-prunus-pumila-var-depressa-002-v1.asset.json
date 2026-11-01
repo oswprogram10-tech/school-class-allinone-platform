@@ -1,0 +1,86 @@
+{
+  "number": 308,
+  "koreanName": "왜성자두",
+  "scientificName": "Prunus pumila var depressa",
+  "modeledTaxon": "Prunus pumila var depressa",
+  "slug": "prunus-pumila-var-depressa",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "왜성자두"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-prunus-pumila-var-depressa-002-v1",
+  "glb": "308-prunus-pumila-var-depressa/ew3d-nature-flower-groundcover-prunus-pumila-var-depressa-002-v1.glb",
+  "preview": "308-prunus-pumila-var-depressa/ew3d-nature-flower-groundcover-prunus-pumila-var-depressa-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0193,
+    "depth": 1.2244,
+    "height": 0.3006
+  },
+  "triangles": 12200,
+  "bytes": 1545140,
+  "habit": "woody-mat",
+  "floralArchitecture": "flat",
+  "leafType": "oval",
+  "signature": "woody-mat / flat / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "E9D9DB",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.010086588834029575,
+        0.00472655005236543,
+        -0.03446068160136945
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0752622207223341,
+        0.00472655005236543,
+        -0.014299496067103963
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.14099077015693337,
+        0.00472655005236543,
+        0.03696515381857392
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.0955945091555111,
+        0.00472655005236543,
+        -0.24395076704302124
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.10471088985553975,
+        0.00472655005236543,
+        0.22149951835788256
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "be03921ddc45ca08445f4e6031e73d160b1eb87ce4bb860c4d479c4d9bd08866",
+  "fileSHA256": "baadbe3906159ba9988e5ad455825c9127b049b07684d2a485853bf4587965be",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 53,
+  "slug": "rocketsection",
+  "variant": 2,
+  "koreanName": "로켓 단면 전시물",
+  "variationName": "쌍둥이 부스터 로켓",
+  "assetId": "ew3d-prop-edu-rocketsection-002",
+  "glb": "ew3d-prop-edu-rocketsection-002-v1.glb",
+  "preview": "ew3d-prop-edu-rocketsection-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8167,
+    "depth": 0.7,
+    "height": 1.645
+  },
+  "triangles": 676,
+  "bytes": 91428,
+  "meshSHA256": "c6713ae62fbca06d98a12365527c5c717ec0832c21b18d64cc3b109cad11280b",
+  "features": [
+    "core stage and two solid booster models"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

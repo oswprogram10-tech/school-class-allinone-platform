@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 46,
+  "slug": "marinedebris",
+  "variant": 1,
+  "koreanName": "해양 쓰레기 분류 전시대",
+  "variationName": "쓰레기 표본 분류함",
+  "assetId": "ew3d-prop-edu-marinedebris-001",
+  "glb": "ew3d-prop-edu-marinedebris-001-v1.glb",
+  "preview": "ew3d-prop-edu-marinedebris-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.75,
+    "height": 0.517
+  },
+  "triangles": 1256,
+  "bytes": 164524,
+  "meshSHA256": "501ab129efd0fe2904ff3dd45c60c45317bab22975a72b3d926c6a936f183863",
+  "features": [
+    "plastic, metal and net sample sorting trays"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

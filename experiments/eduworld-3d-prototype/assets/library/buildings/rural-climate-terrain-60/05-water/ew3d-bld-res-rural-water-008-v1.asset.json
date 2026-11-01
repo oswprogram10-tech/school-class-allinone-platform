@@ -1,0 +1,68 @@
+{
+  "number": 48,
+  "family": "water",
+  "group": "수변·홍수",
+  "name": "하구 교각 주택",
+  "slug": "estuary",
+  "features": "반복 교각·가벼운 상부·긴 출입 데크",
+  "assetId": "ew3d-bld-res-rural-water-008-v1",
+  "glb": "05-water/ew3d-bld-res-rural-water-008-v1.glb",
+  "dimensions": {
+    "width": 4.25,
+    "depth": 6.9453,
+    "height": 5.1183
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 3.53235,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "water",
+    "runtime": "land-display-only",
+    "needs": [
+      "water-level anchoring",
+      "shore connection",
+      "walkable deck"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 1268,
+  "bytes": 166012,
+  "geometrySHA256": "06e7cea00b60b0c3d4e79a0a5dfb7a5715d80118cea00e33d5c027093fd7e3be",
+  "fileSHA256": "28787edf2a3db1b0650ccf97172270e08c72715d46136d080408bd3797d4b420",
+  "preview": "05-water/ew3d-bld-res-rural-water-008-v1-preview.png",
+  "rearPreview": "05-water/ew3d-bld-res-rural-water-008-v1-rear.png",
+  "koreanName": "하구 교각 주택",
+  "englishName": "rural water estuary",
+  "dimensionsGameUnits": {
+    "width": 4.25,
+    "depth": 6.9453,
+    "height": 5.1183
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        3.3,
+        -1.6777
+      ],
+      "size": [
+        3.85,
+        1.8,
+        3.0999999999999996
+      ],
+      "rotation": 0
+    }
+  ]
+}

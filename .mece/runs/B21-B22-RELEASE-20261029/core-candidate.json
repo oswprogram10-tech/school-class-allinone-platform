@@ -1,0 +1,49 @@
+{
+  "image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/api@sha256:2e6f06286e3d8c98e84cb31787c69b2a00d34f16a6a347c4e84be81e855c35bd",
+  "build_id": "d29c062f-a117-46db-b488-de4a233f7fd2",
+  "previous_revision": "projects/schoolclassscorecheck/locations/us-central1/services/think-grow-api/revisions/think-grow-api-00080-zac",
+  "candidate_revision": "projects/schoolclassscorecheck/locations/us-central1/services/think-grow-api/revisions/think-grow-api-00082-jud",
+  "preview_checks": {
+    "/health": 200,
+    "/ready": 200,
+    "/api/essay/classes": 401,
+    "/api/marketplace/search": 401,
+    "/api/oidc/b22-roster": 401,
+    "discovery": 200,
+    "public_jwks": 200
+  },
+  "existing_runtime_environment_preserved": true,
+  "eduworld_verified_source_preserved": true,
+  "activated": true,
+  "hosting_checks": {
+    "/health": 200,
+    "/ready": 200,
+    "/api/essay/classes": 401,
+    "/api/marketplace/search": 401,
+    "/api/oidc/b22-roster": 401,
+    "discovery": 200,
+    "public_jwks": 200
+  },
+  "direct_checks": {
+    "/health": 200,
+    "/ready": 200,
+    "/api/essay/classes": 401,
+    "/api/marketplace/search": 401,
+    "/api/oidc/b22-roster": 401,
+    "discovery": 200,
+    "public_jwks": 200
+  },
+  "app_checks": {
+    "b21": {
+      "config": 200,
+      "protected_session": 401,
+      "production_auth_storage_confirmed": true
+    },
+    "b22": {
+      "config": 200,
+      "protected_session": 401,
+      "production_auth_storage_confirmed": true
+    }
+  },
+  "public_login_scope_human_approved": true
+}

@@ -1,0 +1,78 @@
+{
+  "number": 266,
+  "koreanName": "왜성맥문동",
+  "scientificName": "Ophiopogon japonicus",
+  "modeledTaxon": "Ophiopogon japonicus",
+  "slug": "ophiopogon-japonicus",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "왜성맥문동"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-ophiopogon-japonicus-001-v1",
+  "glb": "266-ophiopogon-japonicus/ew3d-nature-flower-groundcover-ophiopogon-japonicus-001-v1.glb",
+  "preview": "266-ophiopogon-japonicus/ew3d-nature-flower-groundcover-ophiopogon-japonicus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.403,
+    "depth": 0.5178,
+    "height": 0.3654
+  },
+  "triangles": 1788,
+  "bytes": 232588,
+  "habit": "grass",
+  "floralArchitecture": "grass-flower",
+  "leafType": "blade",
+  "signature": "grass / grass-flower / blade 잎 / 5갈래 기본 화피",
+  "petalColor": "BDB4D1",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.007155132881297696,
+        0.0,
+        0.021491172571793157
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.05024935786672474,
+        0.0,
+        0.021491172571793157
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07068045652522958,
+        0.0,
+        0.09279541076494775
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.019649742515992268,
+        0.0,
+        -0.12088901996957564
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "b2d7b9c566cde6351c5aa47c3beb28201f1264fc8d38441be8bfb00a2170d2c2",
+  "fileSHA256": "b9d192b23ef43ba37d81abe9197a21fd6d5f6379df16bb3d86132761791c26f1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

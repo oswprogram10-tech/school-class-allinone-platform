@@ -1,0 +1,78 @@
+{
+  "number": 290,
+  "koreanName": "동전초",
+  "scientificName": "Lysimachia nummularia",
+  "modeledTaxon": "Lysimachia nummularia",
+  "slug": "lysimachia-nummularia",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "동전초"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-lysimachia-nummularia-001-v1",
+  "glb": "290-lysimachia-nummularia/ew3d-nature-flower-groundcover-lysimachia-nummularia-001-v1.glb",
+  "preview": "290-lysimachia-nummularia/ew3d-nature-flower-groundcover-lysimachia-nummularia-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2248,
+    "depth": 0.2869,
+    "height": 0.0762
+  },
+  "triangles": 4386,
+  "bytes": 560044,
+  "habit": "mat",
+  "floralArchitecture": "star",
+  "leafType": "round",
+  "signature": "mat / star / round 잎 / 5갈래 기본 화피",
+  "petalColor": "E8D17D",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.013164659400193825,
+        0.0015596850641754437,
+        0.018523071443942482
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0442846121729199,
+        0.0015596850641754437,
+        0.018523071443942482
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.04304333290475059,
+        0.0015596850641754437,
+        0.07001453058531384
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.022187484659885404,
+        0.0015596850641754437,
+        -0.0842949945302665
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "ef8d26d1a1281a567b6e79666ba101bd22e8cd4dcb1866b786f67b016e2f503a",
+  "fileSHA256": "6281551f5fde8b50f74ac270beedcfd454114752b20931965b843e282c893418",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

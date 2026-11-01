@@ -1,0 +1,33 @@
+{
+  "number": 3,
+  "slug": "regionalvegetation",
+  "koreanName": "지역형 식생",
+  "variant": 1,
+  "variantName": "대나무 묶음",
+  "group": "자연물",
+  "folder": "nature-props",
+  "assetId": "ew3d-nature-regionalvegetation-001",
+  "glb": "nature-props/ew3d-nature-regionalvegetation-001-v1.glb",
+  "preview": "nature-props/ew3d-nature-regionalvegetation-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.95,
+    "depth": 0.9407,
+    "height": 4.3
+  },
+  "triangles": 1312,
+  "bytes": 170144,
+  "geometrySHA256": "c8feb7d32aaf2eab26c7446aa6e703a295eff9fa040635e1b3fe164a448de573",
+  "fileSHA256": "3777ba67a2e15a054b1bc9a925f58a69776215d80549787835c9b3c661f6fe88",
+  "anchors": {},
+  "regions": [],
+  "notes": [],
+  "rule": "높이2.5~6. 줄기·잎의 대표 구조를 살리고 가는 잎은 넓은 불투명 면으로 단순화합니다. 변형별 식생 이름을 구별합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

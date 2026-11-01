@@ -1,0 +1,169 @@
+{
+  "number": 27,
+  "groupNumber": 5,
+  "group": "공공 안내·행정",
+  "name": "민원 담당 공무원",
+  "slug": "public-service-officer",
+  "kind": "character",
+  "identifyingFeatures": "이름표·접수 문서·안내 자료",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "민원 담당 공무원",
+  "scientificName": "public service officer",
+  "form": "public-service-officer",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-public-service-officer-001-v1",
+  "glb": "027-public-service-officer/ew3d-c132-public-service-officer-001-v1.glb",
+  "preview": "027-public-service-officer/ew3d-c132-public-service-officer-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6264,
+    "depth": 0.5188,
+    "height": 1.714
+  },
+  "nominalBodyHeightGameUnits": 1.714,
+  "triangles": 3124,
+  "bytes": 404632,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.17457312324006952,
+        1.0628422503145407,
+        0.19522372228575208
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.17457312324006952,
+        1.0628422503145407,
+        0.19522372228575208
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.04103495296866575,
+        1.575984542567851,
+        0.008348328360882368
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04103495296866575,
+        1.575984542567851,
+        0.008348328360882368
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.5608891019112097,
+        -0.12311550244613939
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.0871739770731839
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11809358336828232,
+        0.0,
+        -0.0871739770731839
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11809358336828232,
+        0.0,
+        -0.0871739770731839
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.047438739440417,
+        0.47248691801998005
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.2594050175946012
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "suit 역할 의상",
+    "both 정적 자세",
+    "keys 착용 소품",
+    "inventory 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "suit",
+    "headgear": "none",
+    "primary": "inventory",
+    "secondary": "keys",
+    "pose": "both"
+  },
+  "visualSignature": "둥근 곱슬 머리 · suit 역할 의상 · both 정적 자세 · keys 착용 소품 · inventory 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "3465e6276ccf83cc1dc2596b28af692e08bd6555f30fce54b62616df8722e6b8",
+  "fileSHA256": "ce9a294c226d8bb65d40fa5a0b6566527800a9f7972875040bc1f68fc77a6ef3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "027-public-service-officer/ew3d-c132-public-service-officer-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

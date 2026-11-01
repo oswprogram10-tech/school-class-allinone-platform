@@ -1,0 +1,81 @@
+{
+  "number": 171,
+  "koreanName": "캘리포니아불러시",
+  "scientificName": "Schoenoplectus californicus",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "bulrush",
+  "height": 1.1,
+  "seed": 3308260711,
+  "variantCount": 2,
+  "slug": "schoenoplectus-californicus",
+  "source": {
+    "title": "UF/IFAS Lake Okeechobee aquatic plant guide bibliography",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/357394/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "곧은 줄기 끝의 갈색 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-schoenoplectus-californicus-002-v1",
+  "glb": "171-schoenoplectus-californicus/ew3d-nature-landscape-plus-schoenoplectus-californicus-002-v1.glb",
+  "preview": "171-schoenoplectus-californicus/ew3d-nature-landscape-plus-schoenoplectus-californicus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4334,
+    "depth": 1.455,
+    "height": 1.0697
+  },
+  "triangles": 3720,
+  "bytes": 476192,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.24766889978944406,
+        0.0010603624397006754,
+        0.05282344784029369
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.30227020482986,
+        0.0010603624397006754,
+        0.26664119745446935
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.04119574783401925,
+        0.0010603624397006754,
+        -0.2625007274993932
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.06886710021055603,
+        0.0010603624397006754,
+        0.05282344784029369
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "0e1ee77114517173c951f69aa5879e81f04308193b571e553bdc3a59b9a46800",
+  "fileSHA256": "15dd7af6e9b10b4f147644dda5739ebe2399534a62fa3cecc3d391b90486e655",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

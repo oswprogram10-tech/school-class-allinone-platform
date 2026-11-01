@@ -1,0 +1,62 @@
+{
+  "number": 23,
+  "koreanName": "금잔화",
+  "scientificName": "Calendula officinalis",
+  "modeledTaxon": "Calendula officinalis",
+  "slug": "calendula-officinalis",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "금잔화"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-calendula-officinalis-002-v1",
+  "glb": "023-calendula-officinalis/ew3d-nature-flower-groundcover-calendula-officinalis-002-v1.glb",
+  "preview": "023-calendula-officinalis/ew3d-nature-flower-groundcover-calendula-officinalis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3082,
+    "depth": 0.3613,
+    "height": 0.4295
+  },
+  "triangles": 3692,
+  "bytes": 471960,
+  "habit": "clump",
+  "floralArchitecture": "double",
+  "leafType": "oval",
+  "signature": "clump / double / oval 잎 / 14갈래 기본 화피",
+  "petalColor": "E8B662",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.008544636631167293,
+        0.001172489966600953,
+        -0.009598612478184984
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.008544636631167293,
+        0.001172489966600953,
+        -0.009598612478184984
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "078ffded5bf3e753d156291967ef9939178b2ce44bd733ca7db435e1e99401e1",
+  "fileSHA256": "850fcd30776caa3ac8ba1a0e0c7ba74763f2f95e667525e20f84745342a3e2ec",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

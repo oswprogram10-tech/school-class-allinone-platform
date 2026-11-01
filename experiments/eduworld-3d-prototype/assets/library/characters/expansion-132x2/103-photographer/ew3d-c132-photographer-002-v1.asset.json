@@ -1,0 +1,170 @@
+{
+  "number": 103,
+  "groupNumber": 18,
+  "group": "미디어·기록",
+  "name": "사진가",
+  "slug": "photographer",
+  "kind": "character",
+  "identifyingFeatures": "카메라·어깨 끈·렌즈 가방",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "사진가",
+  "scientificName": "photographer",
+  "form": "photographer",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-photographer-002-v1",
+  "glb": "103-photographer/ew3d-c132-photographer-002-v1.glb",
+  "preview": "103-photographer/ew3d-c132-photographer-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6348,
+    "depth": 0.643,
+    "height": 1.8045
+  },
+  "nominalBodyHeightGameUnits": 1.766,
+  "triangles": 3094,
+  "bytes": 400828,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.1252737403391049,
+        1.5934311904619256,
+        0.12964960830376976
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.1252737403391049,
+        1.5934311904619256,
+        0.12964960830376976
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.04227988736444791,
+        1.6237973758312862,
+        0.06936162076557553
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04227988736444791,
+        1.6237973758312862,
+        0.06936162076557553
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.6082439638128334,
+        -0.06609061097608165
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.029058677598812463
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.14072134683362292,
+        0.0,
+        -0.08725171576309261
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.14072134683362292,
+        0.0,
+        0.029134360565467685
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0792163441375593,
+        0.5475814278472362
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.3214750231980242
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "vest 역할 의상",
+    "camera 정적 자세",
+    "cap 머리 장비",
+    "camerastrap 착용 소품",
+    "camera 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "cap",
+    "primary": "camera",
+    "secondary": "camerastrap",
+    "pose": "camera"
+  },
+  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · camera 정적 자세 · cap 머리 장비 · camerastrap 착용 소품 · camera 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "43dc9fb99456b5b7c6bb5447b246c818cd715dadb0b71af694a1d98890b690a1",
+  "fileSHA256": "617d091a9ba7c16aba242f9579e2ac4f9c57077982047cae38f440ca8fa4fed1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "103-photographer/ew3d-c132-photographer-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

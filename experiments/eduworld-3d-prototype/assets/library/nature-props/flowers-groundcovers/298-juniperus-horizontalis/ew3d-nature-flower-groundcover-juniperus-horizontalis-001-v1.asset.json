@@ -1,0 +1,78 @@
+{
+  "number": 298,
+  "koreanName": "융니페루스 호리존탈리스",
+  "scientificName": "Juniperus horizontalis",
+  "modeledTaxon": "Juniperus horizontalis",
+  "slug": "juniperus-horizontalis",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "눈향나무"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-juniperus-horizontalis-001-v1",
+  "glb": "298-juniperus-horizontalis/ew3d-nature-flower-groundcover-juniperus-horizontalis-001-v1.glb",
+  "preview": "298-juniperus-horizontalis/ew3d-nature-flower-groundcover-juniperus-horizontalis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8387,
+    "depth": 0.8788,
+    "height": 0.2743
+  },
+  "triangles": 6180,
+  "bytes": 785512,
+  "habit": "conifer-mat",
+  "floralArchitecture": "foliage",
+  "leafType": "scale",
+  "signature": "conifer-mat / foliage / scale 잎",
+  "petalColor": "97B7A6",
+  "foliageColor": "9AB8A3",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0301304074070477,
+        0.006193716186019977,
+        0.04480960416020294
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0840292130073878,
+        0.006193716186019977,
+        0.04480960416020294
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.06722011470186572,
+        0.006193716186019977,
+        0.13399123520595965
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.04575766456227614,
+        0.006193716186019977,
+        -0.13326813877916655
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "6c9a422bb6f41e192b161af87e8cdbeb23b4b321e7d5d1f07a9590c5533bde7e",
+  "fileSHA256": "b891c8af3bffc5ec83cc94a29b1dfc74b654be79b114bfe72562ebbb9cd88a48",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

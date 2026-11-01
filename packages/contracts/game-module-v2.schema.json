@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:thinkgrow:game-module:v2",
+  "title": "ThinkGrow Game Module Contract v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "identity", "compatibility", "modes", "artifacts", "entrypoints", "capabilities", "persistence", "rights"],
+  "properties": {
+    "schema_version": { "const": "2.0.0" },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["publisher_id", "game_id", "version", "release_id", "content_sha256", "signing_key_id"],
+      "properties": {
+        "publisher_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{1,62}$" },
+        "game_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,31}$" },
+        "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$" },
+        "release_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "content_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "signing_key_id": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{1,128}$" }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["host_api", "sdk", "event_schema", "platforms", "runtimes"],
+      "properties": {
+        "host_api": { "$ref": "#/$defs/versionRange" },
+        "sdk": { "$ref": "#/$defs/versionRange" },
+        "event_schema": { "$ref": "#/$defs/versionRange" },
+        "runtimes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "version"],
+            "properties": {
+              "type": { "enum": ["webview", "node", "container"] },
+              "version": { "$ref": "#/$defs/versionRange" }
+            }
+          }
+        },
+        "platforms": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["os", "architecture", "minimum_os", "webview"],
+            "properties": {
+              "os": { "enum": ["windows", "macos", "android", "ios", "web"] },
+              "architecture": { "enum": ["x64", "arm64", "armv7", "wasm"] },
+              "minimum_os": { "type": ["string", "null"], "maxLength": 40 },
+              "webview": { "$ref": "#/$defs/versionRange" }
+            }
+          }
+        }
+      }
+    },
+    "modes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cloud", "classroom", "solo"],
+      "properties": {
+        "cloud": { "$ref": "#/$defs/modeStatus" },
+        "classroom": { "$ref": "#/$defs/modeStatus" },
+        "solo": { "$ref": "#/$defs/modeStatus" }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["client", "cloud_server", "windows_local_server"],
+      "properties": {
+        "client": { "$ref": "#/$defs/clientArtifact" },
+        "cloud_server": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["image", "digest"],
+              "properties": {
+                "image": { "type": "string", "pattern": "^.+@sha256:[0-9a-f]{64}$" },
+                "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+              }
+            }
+          ]
+        },
+        "windows_local_server": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/fileArtifact" }
+          ]
+        }
+      }
+    },
+    "entrypoints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["student", "teacher", "static", "server_health"],
+      "properties": {
+        "student": { "$ref": "#/$defs/relativePath" },
+        "teacher": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/relativePath" }] },
+        "static": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/relativePath" }] },
+        "server_health": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/relativePath" }] }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["context", "events", "files", "network_origins", "checkpoint"],
+      "properties": {
+        "checkpoint": { "enum": ["none", "read", "read_write"] },
+        "context": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["class", "student", "install", "release", "run"] }
+        },
+        "events": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["started", "stage_changed", "question_answered", "score_updated", "paused", "resumed", "checkpoint_saved", "completed", "heartbeat"] }
+        },
+        "files": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/relativePath" }
+        },
+        "network_origins": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^https://[A-Za-z0-9.-]+(:[0-9]{1,5})?$" }
+        }
+      }
+    },
+    "persistence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["settings_schema", "content_schema", "run_schema", "student_data_schema", "restore"],
+      "properties": {
+        "settings_schema": { "$ref": "#/$defs/semver" },
+        "content_schema": { "$ref": "#/$defs/semver" },
+        "run_schema": { "$ref": "#/$defs/semver" },
+        "student_data_schema": { "$ref": "#/$defs/semver" },
+        "restore": { "enum": ["preserve", "read_only", "none"] }
+      }
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code_license", "asset_licenses", "price", "age_rating", "personal_data"],
+      "properties": {
+        "code_license": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "asset_licenses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "license", "source"],
+            "properties": {
+              "path": { "$ref": "#/$defs/relativePath" },
+              "license": { "type": "string", "minLength": 1, "maxLength": 100 },
+              "source": { "type": "string", "minLength": 1, "maxLength": 500 }
+            }
+          }
+        },
+        "price": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["amount", "currency"],
+          "properties": {
+            "amount": { "const": 0 },
+            "currency": { "const": "KRW" }
+          }
+        },
+        "age_rating": { "enum": ["all_ages", "13_plus", "unknown"] },
+        "personal_data": { "enum": ["none", "pseudonymous", "identifiable", "unknown"] }
+      }
+    }
+  },
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$"
+    },
+    "versionRange": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^[<>=~^*|xX0-9A-Za-z., -]+$"
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "pattern": "^(?!/)(?!.*\\\\)(?!.*:)[^\\u0000-\\u001F\\u007F]+$"
+    },
+    "fileArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "path", "sha256", "bytes"],
+      "properties": {
+        "kind": { "enum": ["signed_windows_bundle"] },
+        "path": { "$ref": "#/$defs/relativePath" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "bytes": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "clientArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "path", "sha256", "bytes"],
+      "properties": {
+        "kind": { "const": "static_zip" },
+        "path": { "$ref": "#/$defs/relativePath" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "bytes": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "modeStatus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["availability", "verification", "reason"],
+      "properties": {
+        "availability": { "enum": ["supported", "unsupported", "unverified"] },
+        "verification": { "enum": ["verified", "not_run", "not_applicable"] },
+        "reason": { "type": ["string", "null"], "maxLength": 500 }
+      }
+    }
+  }
+}

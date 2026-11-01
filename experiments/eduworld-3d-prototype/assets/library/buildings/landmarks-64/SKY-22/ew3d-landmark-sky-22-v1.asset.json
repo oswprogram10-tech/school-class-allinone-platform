@@ -1,0 +1,179 @@
+{
+  "candidateId": "SKY-22",
+  "assetId": "ew3d-landmark-sky-22-v1",
+  "phase": 3,
+  "koreanName": "마리나 베이 샌즈",
+  "englishName": "Marina Bay Sands",
+  "group": "마천루·고층",
+  "glb": "SKY-22/ew3d-landmark-sky-22-v1.glb",
+  "preview": "SKY-22/ew3d-landmark-sky-22-v1-preview.png",
+  "sidePreview": "SKY-22/ew3d-landmark-sky-22-v1-side.png",
+  "rearPreview": "SKY-22/ew3d-landmark-sky-22-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 14.4,
+    "depth": 7.2,
+    "height": 14.815
+  },
+  "triangles": 5256,
+  "bytes": 671316,
+  "fileSHA256": "d27ff1454cbd1cfa421a0a383694b5875076deda36d8057675c7a598cfa18b41",
+  "geometrySHA256": "6a24e84249241f433e67b21eb71a6855c89419ab30c31d14331ee0ab39eaffe5",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 2.19684,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "office",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "세 타워·상부 데크",
+    "세 지지 매스와 길게 돌출된 상부 데크 강조",
+    "연결 복합체; 단지 세트와 분리 계획"
+  ],
+  "landmarkStructure": {
+    "towers": 3,
+    "boatLikeSkyDeck": true,
+    "scope": "three connected towers and skydeck only",
+    "poolIsStaticColour": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.safdiearchitects.com/projects/marina-bay-sands-integrated-resort"
+  ],
+  "sourceScope": "연결 복합체; 단지 세트와 분리 계획",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "sky-22-boat",
+    "description": "중앙 호텔 탑에 붙는 밝은 곡선 로비",
+    "kind": "boat",
+    "canopy": "boat",
+    "surround": "cream",
+    "leafMaterial": "glassdeep",
+    "leafWidth": 1.65,
+    "leafHeight": 1.9,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.13,
+      2.0768443410454402
+    ],
+    "portalBounds": {
+      "min": [
+        -1.005,
+        0.18,
+        1.5904923382126692
+      ],
+      "max": [
+        1.005,
+        2.3000000000000003,
+        2.00184434104544
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.627,
+        0.34,
+        1.88184434104544
+      ],
+      [
+        -0.627,
+        0.65,
+        1.850576261734809
+      ],
+      [
+        -0.627,
+        1.05,
+        1.8103358800639577
+      ],
+      [
+        -0.627,
+        1.5,
+        1.765256786578197
+      ],
+      [
+        -0.627,
+        1.85,
+        1.7304923382126693
+      ],
+      [
+        0.0,
+        0.34,
+        1.88184434104544
+      ],
+      [
+        0.0,
+        0.65,
+        1.850576261734809
+      ],
+      [
+        0.0,
+        1.05,
+        1.8103358800639577
+      ],
+      [
+        0.0,
+        1.5,
+        1.765256786578197
+      ],
+      [
+        0.0,
+        1.85,
+        1.7304923382126693
+      ],
+      [
+        0.627,
+        0.34,
+        1.88184434104544
+      ],
+      [
+        0.627,
+        0.65,
+        1.850576261734809
+      ],
+      [
+        0.627,
+        1.05,
+        1.8103358800639577
+      ],
+      [
+        0.627,
+        1.5,
+        1.7652567865781972
+      ],
+      [
+        0.627,
+        1.85,
+        1.7304923382126693
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 4788,
+      "matchedOriginalBodyTriangles": 4788,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.1060000000000001
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      3.6189999999999998
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "number": 34,
+  "koreanName": "아게라툼",
+  "scientificName": "Ageratum houstonianum",
+  "modeledTaxon": "Ageratum houstonianum",
+  "slug": "ageratum-houstonianum",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "아게라툼"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-ageratum-houstonianum-001-v1",
+  "glb": "034-ageratum-houstonianum/ew3d-nature-flower-groundcover-ageratum-houstonianum-001-v1.glb",
+  "preview": "034-ageratum-houstonianum/ew3d-nature-flower-groundcover-ageratum-houstonianum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2088,
+    "depth": 0.2104,
+    "height": 0.2285
+  },
+  "triangles": 4738,
+  "bytes": 603792,
+  "habit": "clump",
+  "floralArchitecture": "pom",
+  "leafType": "oval",
+  "signature": "clump / pom / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "ACB5DA",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0027492530686008196,
+        0.000878238234804127,
+        -0.012267575438452374
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0027492530686008196,
+        0.000878238234804127,
+        -0.012267575438452374
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "47915aed2c8ec5cba3891dce27132af192f8fa7f6ef1d34df9a2af3b31c5d1da",
+  "fileSHA256": "a51bff1cf72bdd1d51e36717ab049e3036df9c2938663a35ed9b4fb35e548ede",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

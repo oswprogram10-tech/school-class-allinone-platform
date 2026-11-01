@@ -1,0 +1,107 @@
+{
+  "number": 142,
+  "groupNumber": 18,
+  "group": "그 밖의 수중 무척추동물",
+  "koreanName": "산호",
+  "slug": "coral",
+  "silhouetteCue": "가지형 또는 덩어리형 군체 구조",
+  "habitat": "바다·갯벌·해양 관찰 수조",
+  "placement": "substrate",
+  "scaleClass": "미소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/142-coral/ew3d-a160-coral-001-v1.glb",
+  "actualPlacement": "substrate",
+  "scientificName": "coral",
+  "form": "coral",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-coral-001-v1",
+  "glb": "142-coral/ew3d-a160-coral-001-v1.glb",
+  "preview": "142-coral/ew3d-a160-coral-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3963,
+    "depth": 0.392,
+    "height": 0.4616
+  },
+  "triangles": 2748,
+  "bytes": 354204,
+  "frontAxis": "+Z",
+  "anchors": {
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "substrate-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "substrate-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.230775,
+        0.19599259525748886
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "단일 분지형 산호 군체·붙은 바닥·짧은 폴립 돌기",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 142,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 0,
+    "bodyPlan": "single-branching-coral-colony"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "aca4c23eae55f45302cece4a474cebfbf28bb32207bb4a963db03c1c44f39e3e",
+  "fileSHA256": "8130fb129dd023018bd25f5a249c7d0bf15521e60e2e8912eff7e99f2a60428a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "142-coral/ew3d-a160-coral-001-v1-side.png",
+  "visualSignature": "단일 분지형 산호 군체·붙은 바닥·짧은 폴립 돌기 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 142,
+    "face": "가지의 끝을 둥글게 하고 밝은 색 대비 정리",
+    "identity": "가지 모양 군체와 작은 돌기 유지",
+    "caution": "각 가지에 만화 눈·입을 넣지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

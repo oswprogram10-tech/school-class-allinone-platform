@@ -1,0 +1,170 @@
+{
+  "number": 54,
+  "groupNumber": 9,
+  "group": "소방·구조",
+  "name": "방재 상황 지휘 요원",
+  "slug": "incident-coordinator",
+  "kind": "character",
+  "identifyingFeatures": "지휘 표식 조끼·상황판·무전기",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "방재 상황 지휘 요원",
+  "scientificName": "incident coordinator",
+  "form": "incident-coordinator",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-incident-coordinator-002-v1",
+  "glb": "054-incident-coordinator/ew3d-c132-incident-coordinator-002-v1.glb",
+  "preview": "054-incident-coordinator/ew3d-c132-incident-coordinator-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7642,
+    "depth": 0.6268,
+    "height": 1.8229
+  },
+  "nominalBodyHeightGameUnits": 1.784,
+  "triangles": 2932,
+  "bytes": 380652,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2378274758852076,
+        1.1222814690551794,
+        0.22520448145707267
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2003967167934815,
+        1.1971002336588583,
+        0.246581271343838
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.09883558804145948,
+        1.640347971960937,
+        0.009320280390629682
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        -0.013413935653945226,
+        1.640347971960937,
+        0.009320280390629682
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.05612476184770235,
+        1.6246360313941646,
+        -0.12751255167455516
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.05612476184770235,
+        0.0,
+        -0.09010316937271584
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.19828041459469176,
+        0.0,
+        -0.1488893415613205
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.08603089089928706,
+        0.0,
+        -0.03131699718411121
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.05612476184770235,
+        1.0902162842250316,
+        0.49241435504163916
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.05612476184770235,
+        0.05,
+        0.3133837397399797
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "vest 역할 의상",
+    "work 정적 자세",
+    "helmet 머리 장비",
+    "radio 착용 소품",
+    "board 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "helmet",
+    "primary": "board",
+    "secondary": "radio",
+    "pose": "work"
+  },
+  "visualSignature": "짧은 머리 · vest 역할 의상 · work 정적 자세 · helmet 머리 장비 · radio 착용 소품 · board 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d16b5a0f2503860aa627e6fb2c90907f89b8cd031353e93e5e966a2c3360baa7",
+  "fileSHA256": "bb4d2b2b57f455f9709ae5bcf4b391ea476d591b3fad7e89c873859b5027c9f3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "054-incident-coordinator/ew3d-c132-incident-coordinator-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

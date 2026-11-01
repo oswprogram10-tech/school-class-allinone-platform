@@ -1,0 +1,173 @@
+{
+  "number": 102,
+  "localIndex": 1,
+  "groupNumber": 11,
+  "group": "미술·음악 가구",
+  "koreanName": "도화지 평면 서랍장",
+  "scientificName": "flatfile cabinet",
+  "slug": "flatfile-cabinet",
+  "form": "flatfile-cabinet",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "1열·6단 수납 · 기본 균형형",
+  "designFeatures": [
+    "1열·6단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-flatfile-cabinet-001-v1",
+  "glb": "102-flatfile-cabinet/ew3d-interior-200-flatfile-cabinet-001-v1.glb",
+  "preview": "102-flatfile-cabinet/ew3d-interior-200-flatfile-cabinet-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.25,
+    "depth": 0.918,
+    "height": 0.85
+  },
+  "triangles": 736,
+  "bytes": 103028,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.049,
+        -0.03400000000000003
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.18316666666666667,
+        -0.03400000000000003
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        0.3173333333333334,
+        -0.03400000000000003
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.0,
+        0.4515000000000001,
+        -0.03400000000000003
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.0,
+        0.5856666666666667,
+        -0.03400000000000003
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        0.0,
+        0.7198333333333333,
+        -0.03400000000000003
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-06": {
+      "position": [
+        -0.6125,
+        0.07083333333333333,
+        0.40299999999999997
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-07": {
+      "position": [
+        -0.6125,
+        0.2125,
+        0.40299999999999997
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-08": {
+      "position": [
+        -0.6125,
+        0.3541666666666667,
+        0.40299999999999997
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-09": {
+      "position": [
+        -0.6125,
+        0.49583333333333335,
+        0.40299999999999997
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-10": {
+      "position": [
+        -0.6125,
+        0.6375,
+        0.40299999999999997
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-11": {
+      "position": [
+        -0.6125,
+        0.7791666666666667,
+        0.40299999999999997
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "fd2b9bc0c0eb4917892d3cd3c94e823893809237aba4ff568840cd2ab528a604",
+  "fileSHA256": "0a2c56512740174b3eadef435fad04598ca6befc2aedb32ef885d76e5b47e177",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

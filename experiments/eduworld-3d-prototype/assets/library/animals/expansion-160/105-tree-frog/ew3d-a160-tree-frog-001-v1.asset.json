@@ -1,0 +1,227 @@
+{
+  "number": 105,
+  "groupNumber": 14,
+  "group": "양서류",
+  "koreanName": "청개구리",
+  "slug": "tree-frog",
+  "silhouetteCue": "발끝 패드·가는 팔다리·작은 몸",
+  "habitat": "연못·습지·숲·관찰 수조",
+  "placement": "ground",
+  "scaleClass": "미소형–소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/105-tree-frog/ew3d-a160-tree-frog-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "tree frog",
+  "form": "tree-frog",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-tree-frog-001-v1",
+  "glb": "105-tree-frog/ew3d-a160-tree-frog-001-v1.glb",
+  "preview": "105-tree-frog/ew3d-a160-tree-frog-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0848,
+    "depth": 0.0731,
+    "height": 0.0445
+  },
+  "triangles": 3360,
+  "bytes": 437088,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.014587827790457834,
+        0.04269335221208958,
+        0.03465529368621331
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.2193320543028929,
+        0.3589069979501884,
+        0.9072371337074207
+      ]
+    },
+    "hind.-1.root": {
+      "position": [
+        -0.015166666666666667,
+        0.0234,
+        -0.019836086852362857
+      ],
+      "kind": "limb-root"
+    },
+    "hind.-1.tip": {
+      "position": [
+        -0.03813333333333333,
+        0.002535,
+        -0.03196942018569619
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.-1.contact": {
+      "position": [
+        -0.03813333333333333,
+        0.0,
+        -0.03196942018569619
+      ],
+      "kind": "ground-contact"
+    },
+    "front.-1.root": {
+      "position": [
+        -0.015166666666666667,
+        0.0234,
+        0.011363913147637142
+      ],
+      "kind": "limb-root"
+    },
+    "front.-1.tip": {
+      "position": [
+        -0.026866666666666667,
+        0.002535,
+        0.023497246480970478
+      ],
+      "kind": "limb-tip"
+    },
+    "front.-1.contact": {
+      "position": [
+        -0.026866666666666667,
+        0.0,
+        0.023497246480970478
+      ],
+      "kind": "ground-contact"
+    },
+    "eye.right": {
+      "position": [
+        0.013002770990027675,
+        0.04269335221208958,
+        0.035038494231372244
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.2193320543028929,
+        0.3589069979501884,
+        0.9072371337074207
+      ]
+    },
+    "hind.1.root": {
+      "position": [
+        0.015166666666666667,
+        0.0234,
+        -0.019836086852362857
+      ],
+      "kind": "limb-root"
+    },
+    "hind.1.tip": {
+      "position": [
+        0.03813333333333333,
+        0.002535,
+        -0.03196942018569619
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.1.contact": {
+      "position": [
+        0.03813333333333333,
+        0.0,
+        -0.03196942018569619
+      ],
+      "kind": "ground-contact"
+    },
+    "front.1.root": {
+      "position": [
+        0.015166666666666667,
+        0.0234,
+        0.011363913147637142
+      ],
+      "kind": "limb-root"
+    },
+    "front.1.tip": {
+      "position": [
+        0.026866666666666667,
+        0.002535,
+        0.023497246480970478
+      ],
+      "kind": "limb-tip"
+    },
+    "front.1.contact": {
+      "position": [
+        0.026866666666666667,
+        0.0,
+        0.023497246480970478
+      ],
+      "kind": "ground-contact"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.02223,
+        0.0365485568267004
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "작은 몸·긴 접힌 뒷다리·발끝 흡착 패드",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 105,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.12,
+    "eyeStyle": "small rounded eye; species position retained",
+    "legCount": 4,
+    "frontDigitsPerFoot": 4,
+    "hindDigitsPerFoot": 5,
+    "externalGillPairs": 0,
+    "bodyPlan": "frog"
+  },
+  "recommendedDisplayScale": 3.539405379896177,
+  "appliedScale": 1.0,
+  "geometrySHA256": "30c6161ace13e284eabfcc48af4effc0f95ac9219ed8f346e56ab5edb4b63287",
+  "fileSHA256": "c130b670123925d84e45642f971b643542ce6cb86977e42a599e3ce4c4e6e184",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "105-tree-frog/ew3d-a160-tree-frog-001-v1-side.png",
+  "visualSignature": "작은 몸·긴 접힌 뒷다리·발끝 흡착 패드 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 105,
+    "face": "머리 위 돌출 눈을 둥글게 강조",
+    "identity": "작은 몸·넓은 입선·발끝 패드 유지",
+    "caution": "눈을 머리 옆으로 내려 일반 물고기처럼 만들지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

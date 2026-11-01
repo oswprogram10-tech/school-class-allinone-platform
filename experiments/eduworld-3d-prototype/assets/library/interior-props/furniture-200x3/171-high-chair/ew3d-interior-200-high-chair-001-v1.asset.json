@@ -1,0 +1,69 @@
+{
+  "number": 171,
+  "localIndex": 0,
+  "groupNumber": 18,
+  "group": "유아·놀이 가구",
+  "koreanName": "유아용 식탁 의자",
+  "scientificName": "high chair",
+  "slug": "high-chair",
+  "form": "high-chair",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · four 좌석 프레임 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "four 좌석 프레임",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-high-chair-001-v1",
+  "glb": "171-high-chair/ew3d-interior-200-high-chair-001-v1.glb",
+  "preview": "171-high-chair/ew3d-interior-200-high-chair-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5266,
+    "depth": 0.61,
+    "height": 0.9715
+  },
+  "triangles": 264,
+  "bytes": 39640,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        0.0,
+        0.645,
+        -0.11500000000000002
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "display-surface-01": {
+      "position": [
+        0.0,
+        0.806,
+        0.145
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "ada8c2432b435874f80a9e4ce2862e2ac5a33f6d2f690826a159e7a02511c6a3",
+  "fileSHA256": "cafa1910f6a60693216ee4d0c2ff501e72acc8daad26ad24c39def476b7a3f89",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "number": 100,
+  "koreanName": "아그배나무",
+  "scientificName": "Malus sieboldii",
+  "slug": "malus-sieboldii",
+  "groupNumber": 20,
+  "group": "관상 열매 나무",
+  "architecture": "berries",
+  "leafType": "oval",
+  "signature": "작은 잎·작은 사과 같은 열매",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-malus-sieboldii-003-v1",
+  "glb": "100-malus-sieboldii/ew3d-nature-broadleaf-malus-sieboldii-003-v1.glb",
+  "preview": "100-malus-sieboldii/ew3d-nature-broadleaf-malus-sieboldii-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.0195,
+    "depth": 5.4734,
+    "height": 3.6233
+  },
+  "triangles": 3768,
+  "bytes": 482752,
+  "geometrySHA256": "b3d48d8ba654164a57254272d354f991d8f2c6a9caa65e5dfe2531182b045aef",
+  "fileSHA256": "7ce84a8ae939b26a8ff81064e19e3d6b8e6babb44eec6ede05503f6cd927d799",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.0439325698720654,
+        0.011014348810049156,
+        0.06524674180312484
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.05329893641014602,
+        1.202694348810049,
+        0.04339953833738239
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.04231378106944028,
+        2.915734348810049,
+        -0.3638417932916593
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.18768959999999998,
+      "height": 1.1916799999999999,
+      "center": [
+        0.0439325698720654,
+        0.6068543488100491,
+        0.06524674180312484
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

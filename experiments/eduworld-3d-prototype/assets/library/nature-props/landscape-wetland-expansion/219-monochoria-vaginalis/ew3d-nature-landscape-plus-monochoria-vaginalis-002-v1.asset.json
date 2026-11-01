@@ -1,0 +1,57 @@
+{
+  "number": 219,
+  "koreanName": "물달개비",
+  "scientificName": "Monochoria vaginalis",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "pickerel",
+  "height": 0.25,
+  "seed": 984911244,
+  "variantCount": 2,
+  "slug": "monochoria-vaginalis",
+  "source": {
+    "title": "NC State Extension Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "세운 넓은 잎과 보라색 꽃대",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-monochoria-vaginalis-002-v1",
+  "glb": "219-monochoria-vaginalis/ew3d-nature-landscape-plus-monochoria-vaginalis-002-v1.glb",
+  "preview": "219-monochoria-vaginalis/ew3d-nature-landscape-plus-monochoria-vaginalis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3453,
+    "depth": 0.3539,
+    "height": 0.2579
+  },
+  "triangles": 3776,
+  "bytes": 482104,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.025112365195346265,
+        0.0003069113849208789,
+        0.020029044932485585
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "6be4b5efcaaeb822c2681e87e665853f62e14df8e470d4d7dda2c1d046663695",
+  "fileSHA256": "0e9b7db340d0f4538142d144ddbc66d09ca18879e199fb92752e000e753a5db8",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

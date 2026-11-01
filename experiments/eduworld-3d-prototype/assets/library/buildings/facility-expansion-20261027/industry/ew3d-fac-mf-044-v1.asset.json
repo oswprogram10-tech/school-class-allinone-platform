@@ -1,0 +1,72 @@
+{
+  "number": 24,
+  "researchId": "MF-044",
+  "assetId": "ew3d-fac-mf-044-v1",
+  "name": "인쇄회로기판 공장",
+  "field": "산업·제작",
+  "family": "industry",
+  "group": "building.facility.industry",
+  "features": "습식처리 배기·PCB 출하동",
+  "drawnFunctionalFeatures": [
+    "kiln",
+    "loading"
+  ],
+  "assetUnit": "독립 건물+부속 설비",
+  "catalogueCategory": "building",
+  "glb": "industry/ew3d-fac-mf-044-v1.glb",
+  "gamePath": "assets/library/buildings/facility-expansion-20261027/industry/ew3d-fac-mf-044-v1.glb",
+  "dimensions": {
+    "width": 8.5851,
+    "depth": 5.34,
+    "height": 4.03
+  },
+  "entrance": {
+    "x": -2.70945,
+    "y": 0.0,
+    "z": 2.745,
+    "side": "+Z"
+  },
+  "interiorType": "workshop",
+  "triangles": 926,
+  "bytes": 122140,
+  "geometrySHA256": "9667f9f7fb1a13995402d37b393d48b4fb4a3b293bdf89c1b8d97de4aa0ff445",
+  "fileSHA256": "93c9562ba5eaceb7cb94089c56c3340e385cbdbb49e3a39c72a4f5a9c7970d00",
+  "preview": "industry/ew3d-fac-mf-044-v1-oblique.png",
+  "frontPreview": "industry/ew3d-fac-mf-044-v1-front.png",
+  "sidePreview": "industry/ew3d-fac-mf-044-v1-side.png",
+  "sourceRefs": [
+    "epa"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": false,
+  "koreanName": "인쇄회로기판 공장",
+  "dimensionsGameUnits": {
+    "width": 8.5851,
+    "depth": 5.34,
+    "height": 4.03
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": true,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "단일 주동과 최소 부속설비. 캠퍼스·대규모 단지 확장은 별도 계획.",
+  "comparison": {
+    "name": "로봇·AI 메이커스페이스",
+    "id": "model:ew3d-bld-sci-robotics-001",
+    "assetId": "ew3d-bld-sci-robotics-001",
+    "path": "assets/library/ew3d-bld-sci-robotics-001-v1.glb"
+  },
+  "differences": "보유 명세의 ‘로봇’와 비교해 습식처리 배기·PCB 출하동의 전용 구성은 명시되지 않았다. 별도 공정·장치와 배치 단위를 가진 후보로 분류했다. 메시를 직접 대조하면 일부가 이미 표현되어 있을 수 있다."
+}

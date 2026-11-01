@@ -1,0 +1,15 @@
+{
+  "b21": {
+    "operation": "operations/build/schoolclassscorecheck/MzE3OTgwNGEtZjU2Mi00ZDc1LTkwMTYtNDQ4Y2ZiMjlkNGFl",
+    "image_tag": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/b21:a91f466442b2fbed",
+    "source_sha256": "a91f466442b2fbed73514ed44fac48b0e751c6eb01ec78f5b698f38918713700",
+    "source_files": 28,
+    "build_id": "3179804a-f562-4d75-9016-448cfb29d4ae"
+  },
+  "b22": {
+    "operation": "operations/build/schoolclassscorecheck/YTJkZjI0OTItZWFhOC00ZDI2LWFhOGQtYjkzMjQ1ZWU0YTky",
+    "image_tag": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/b22:271091af11251401",
+    "source_sha256": "271091af11251401629a490dc8a3b6403381ec49f5506464e278787463e14635",
+    "source_files": 21
+  }
+}

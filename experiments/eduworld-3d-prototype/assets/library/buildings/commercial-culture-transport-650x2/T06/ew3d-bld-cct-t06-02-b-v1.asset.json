@@ -1,0 +1,52 @@
+{
+  "number": 1076,
+  "assetId": "ew3d-bld-cct-t06-02-b-v1",
+  "candidateId": "T06-02",
+  "groupId": "T06",
+  "domain": "교통",
+  "family": "주차·보관",
+  "name": "기계식 주차타워",
+  "koreanName": "기계식 주차타워",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "parking",
+  "interiorType": "none",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "차량 경사로·층간 통풍·출입 차로",
+  "sourceRefs": [
+    "transport",
+    "industry"
+  ],
+  "glb": "T06/ew3d-bld-cct-t06-02-b-v1.glb",
+  "preview": "T06/ew3d-bld-cct-t06-02-b-v1-preview.png",
+  "rearPreview": "T06/ew3d-bld-cct-t06-02-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 4.7038,
+    "depth": 4.5833,
+    "height": 9.46
+  },
+  "dimensions": {
+    "width": 4.7038,
+    "depth": 4.5833,
+    "height": 9.46
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.99166,
+    "side": "+Z"
+  },
+  "triangles": 368,
+  "bytes": 52544,
+  "geometrySHA256": "149bab5cb9057904788c1e15428777bd518794cde76375ca13e94f32876ac063",
+  "fileSHA256": "3b3d5afafb6c99061046d2e5a49da13944db763d3874b8084648acbaf7f53c65",
+  "collisionRecommendation": "non-blocking decorative open structure; no indoor portal",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

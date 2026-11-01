@@ -1,0 +1,62 @@
+{
+  "number": 30,
+  "koreanName": "한련화",
+  "scientificName": "Tropaeolum majus",
+  "modeledTaxon": "Tropaeolum majus",
+  "slug": "tropaeolum-majus",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "한련화"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-tropaeolum-majus-001-v1",
+  "glb": "030-tropaeolum-majus/ew3d-nature-flower-groundcover-tropaeolum-majus-001-v1.glb",
+  "preview": "030-tropaeolum-majus/ew3d-nature-flower-groundcover-tropaeolum-majus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4355,
+    "depth": 0.4323,
+    "height": 0.3665
+  },
+  "triangles": 1310,
+  "bytes": 171732,
+  "habit": "clump",
+  "floralArchitecture": "funnel",
+  "leafType": "peltate",
+  "signature": "clump / funnel / peltate 잎 / 5갈래 기본 화피",
+  "petalColor": "E9B365",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.03223251735563411,
+        0.0012976446003067554,
+        -0.030138605025758824
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.03223251735563411,
+        0.0012976446003067554,
+        -0.030138605025758824
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "9cdf2ea111af59ce9f5da264bd510d939c83078dc1976d942367d859c2fde224",
+  "fileSHA256": "652370bff435261b0e967b51c7be24b899d25d4a1171a9c9d4c68212ebd78b73",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "number": 18,
+  "typeNumber": 6,
+  "family": "villa",
+  "typeName": "대형 단독·빌라",
+  "groupNumber": 1,
+  "group": "독립·소규모 주거",
+  "variant": 2,
+  "variantName": "중앙 홀형",
+  "name": "대형 단독·빌라 · 중앙 홀형",
+  "features": "중앙 홀형",
+  "assetId": "ew3d-bld-res-urban-villa-002-v1",
+  "glb": "06-villa/ew3d-bld-res-urban-villa-002-v1.glb",
+  "dimensions": {
+    "width": 7.2,
+    "depth": 5.52,
+    "height": 4.46
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 2.68,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 2626,
+  "bytes": 337472,
+  "geometrySHA256": "ce468c91bb874b765e5ad48ddbb63947173c8fc75dd03680d8154252a3ead5cb",
+  "fileSHA256": "d2b2982d5dc24f283460aeaae1c178df0f97a955c42883fdd361760f18e85d8e",
+  "preview": "06-villa/ew3d-bld-res-urban-villa-002-v1-oblique.png",
+  "frontPreview": "06-villa/ew3d-bld-res-urban-villa-002-v1-front.png",
+  "sidePreview": "06-villa/ew3d-bld-res-urban-villa-002-v1-side.png",
+  "koreanName": "대형 단독·빌라",
+  "englishName": "urban villa structure 2",
+  "dimensionsGameUnits": {
+    "width": 7.2,
+    "depth": 5.52,
+    "height": 4.46
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.81,
+        -0.26
+      ],
+      "size": [
+        3.1,
+        3.3,
+        4.6
+      ],
+      "rotation": 0,
+      "floors": 2
+    },
+    {
+      "center": [
+        -2.2,
+        0.985,
+        -0.26
+      ],
+      "size": [
+        2.4,
+        1.65,
+        3.3
+      ],
+      "rotation": 0,
+      "floors": 1
+    },
+    {
+      "center": [
+        2.2,
+        0.985,
+        -0.26
+      ],
+      "size": [
+        2.4,
+        1.65,
+        3.3
+      ],
+      "rotation": 0,
+      "floors": 1
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 6,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

@@ -1,0 +1,78 @@
+{
+  "number": 332,
+  "koreanName": "홍지네고사리",
+  "scientificName": "Dryopteris erythrosora",
+  "modeledTaxon": "Dryopteris erythrosora",
+  "slug": "dryopteris-erythrosora",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "홍지네고사리"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-dryopteris-erythrosora-001-v1",
+  "glb": "332-dryopteris-erythrosora/ew3d-nature-flower-groundcover-dryopteris-erythrosora-001-v1.glb",
+  "preview": "332-dryopteris-erythrosora/ew3d-nature-flower-groundcover-dryopteris-erythrosora-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5593,
+    "depth": 0.7309,
+    "height": 0.2974
+  },
+  "triangles": 6396,
+  "bytes": 812648,
+  "habit": "fern",
+  "floralArchitecture": "fern",
+  "leafType": "fern",
+  "signature": "fern / fern / fern 잎",
+  "petalColor": "C5D7AD",
+  "foliageColor": "C5B59A",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.03222327209199749,
+        0.0011785967706943019,
+        0.07021093486063573
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.108080850344328,
+        0.0011785967706943019,
+        0.07021093486063573
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.10478857383906587,
+        0.0011785967706943019,
+        0.19572582299910815
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.054217189569726404,
+        0.0011785967706943019,
+        -0.180416999646625
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "6f874f5c51ec7f9db4493593d96c6ba4ac1ff9763de724ae149dcd5f8ba6d3a5",
+  "fileSHA256": "71f84faf0f109a9dc01c904c6df0d9d9f13c9f99606e33af3bea936629bab2c5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

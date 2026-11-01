@@ -1,0 +1,57 @@
+{
+  "number": 249,
+  "koreanName": "메도우스위트",
+  "scientificName": "Filipendula ulmaria",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "cream-panicle",
+  "height": 0.75,
+  "seed": 1773312043,
+  "variantCount": 2,
+  "slug": "filipendula-ulmaria",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "크림색 분지 꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-filipendula-ulmaria-001-v1",
+  "glb": "249-filipendula-ulmaria/ew3d-nature-landscape-plus-filipendula-ulmaria-001-v1.glb",
+  "preview": "249-filipendula-ulmaria/ew3d-nature-landscape-plus-filipendula-ulmaria-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7855,
+    "depth": 0.7594,
+    "height": 0.6803
+  },
+  "triangles": 4908,
+  "bytes": 624780,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.04873957781650909,
+        0.00083407822799472,
+        0.06010885984871994
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "b50b91eda0e9a44476ab396bdd26a0dec533caabf636723fc115f2b6f0fd5d60",
+  "fileSHA256": "408f5522324386e33d59e4b8f8227a0a8b915543d08ddf7f83fe616af4afed63",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

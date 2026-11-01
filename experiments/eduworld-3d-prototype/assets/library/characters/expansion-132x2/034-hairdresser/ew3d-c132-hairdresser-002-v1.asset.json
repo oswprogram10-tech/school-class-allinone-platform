@@ -1,0 +1,170 @@
+{
+  "number": 34,
+  "groupNumber": 6,
+  "group": "소매·생활 서비스",
+  "name": "미용사",
+  "slug": "hairdresser",
+  "kind": "character",
+  "identifyingFeatures": "도구 앞치마·빗·가위 소품",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "미용사",
+  "scientificName": "hairdresser",
+  "form": "hairdresser",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-hairdresser-002-v1",
+  "glb": "034-hairdresser/ew3d-c132-hairdresser-002-v1.glb",
+  "preview": "034-hairdresser/ew3d-c132-hairdresser-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9312,
+    "depth": 0.3595,
+    "height": 1.784
+  },
+  "nominalBodyHeightGameUnits": 1.784,
+  "triangles": 3120,
+  "bytes": 404280,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.41081676839586245,
+        1.3039841830926848,
+        0.09405787550176742
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.36943606247107186,
+        0.9940207297345877,
+        0.09405787550176742
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        0.0060733879758349055,
+        1.640347971960937,
+        0.10262996824636034
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.09149504036334916,
+        1.640347971960937,
+        0.10262996824636034
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.04878421416959203,
+        1.6246360313941646,
+        -0.03420286381882451
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.04878421416959203,
+        0.0,
+        0.003206518483014814
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.09337143857739738,
+        0.0,
+        -0.05557965370558983
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.19093986691658144,
+        0.0,
+        0.061992690671619444
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.04878421416959203,
+        1.0902162842250316,
+        0.5857240428973698
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.04878421416959203,
+        0.05,
+        0.1797528573383236
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "apron 역할 의상",
+    "single 정적 자세",
+    "toolbelt 착용 소품",
+    "scissors 손 도구",
+    "scissors 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "apron",
+    "headgear": "none",
+    "primary": "scissors",
+    "secondary": "toolbelt",
+    "pose": "single"
+  },
+  "visualSignature": "짧은 머리 · apron 역할 의상 · single 정적 자세 · toolbelt 착용 소품 · scissors 손 도구 · scissors 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "1d9596af83943c5bf37a191cc6d2e2a43913c897faf9fc4f5777b7ffaa8ff4bc",
+  "fileSHA256": "271351a9bef1e80f20ca058a457c38f0fc6a09aa14a14ed6d799194997a46a2d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "034-hairdresser/ew3d-c132-hairdresser-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

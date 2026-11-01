@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 38,
+  "slug": "watercycle",
+  "variant": 3,
+  "koreanName": "물의 순환 전시 모형",
+  "variationName": "빗물 수집 펌프형",
+  "assetId": "ew3d-prop-edu-watercycle-003",
+  "glb": "ew3d-prop-edu-watercycle-003-v1.glb",
+  "preview": "ew3d-prop-edu-watercycle-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1979,
+    "depth": 0.75,
+    "height": 1.0781
+  },
+  "triangles": 1284,
+  "bytes": 168040,
+  "meshSHA256": "c170715ce3bdfc624ea97e30f7112ba298d37dcf24f8eb83d1faf8393d690840",
+  "features": [
+    "pump-fed collection and rainfall loop"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

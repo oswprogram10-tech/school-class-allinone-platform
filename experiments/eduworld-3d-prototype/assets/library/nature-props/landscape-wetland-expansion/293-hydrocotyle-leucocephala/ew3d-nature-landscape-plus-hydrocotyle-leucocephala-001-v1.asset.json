@@ -1,0 +1,65 @@
+{
+  "number": 293,
+  "koreanName": "브라질페니워트",
+  "scientificName": "Hydrocotyle leucocephala",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "pennywort",
+  "height": 0.16,
+  "seed": 3437717320,
+  "variantCount": 2,
+  "slug": "hydrocotyle-leucocephala",
+  "source": {
+    "title": "Tropica aquatic plant profiles",
+    "url": "https://tropica.com/en/plants/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "둥근 방패형 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-hydrocotyle-leucocephala-001-v1",
+  "glb": "293-hydrocotyle-leucocephala/ew3d-nature-landscape-plus-hydrocotyle-leucocephala-001-v1.glb",
+  "preview": "293-hydrocotyle-leucocephala/ew3d-nature-landscape-plus-hydrocotyle-leucocephala-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8155,
+    "depth": 1.0268,
+    "height": 0.1333
+  },
+  "triangles": 640,
+  "bytes": 86720,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        -0.028897875494522496,
+        0.12850640404114122,
+        0.0047479145179227245
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        -0.028897875494522496,
+        -0.011493595958858793,
+        0.0047479145179227245
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "b50173360ccde4207bc5423a0d8b55442add5b49c49093b3b2cb839c4cec5b08",
+  "fileSHA256": "6c11a1aa8063b896a1116dcf5d9c406b0599bf618bad172c58c997239df53876",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

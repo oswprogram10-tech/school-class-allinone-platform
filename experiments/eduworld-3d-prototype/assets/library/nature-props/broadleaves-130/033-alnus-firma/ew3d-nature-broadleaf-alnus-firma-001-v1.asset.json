@@ -1,0 +1,79 @@
+{
+  "number": 33,
+  "koreanName": "사방오리나무",
+  "scientificName": "Alnus firma",
+  "slug": "alnus-firma",
+  "groupNumber": 7,
+  "group": "오리나무",
+  "architecture": "alder",
+  "leafType": "oval",
+  "signature": "길쭉한 톱니 잎·가벼운 가지",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-alnus-firma-001-v1",
+  "glb": "033-alnus-firma/ew3d-nature-broadleaf-alnus-firma-001-v1.glb",
+  "preview": "033-alnus-firma/ew3d-nature-broadleaf-alnus-firma-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.0906,
+    "depth": 4.7221,
+    "height": 5.4353
+  },
+  "triangles": 2784,
+  "bytes": 358420,
+  "geometrySHA256": "ef7067a129dd1f71f9b119022705e366db660cecf39af1daa0f1f916041fe7b7",
+  "fileSHA256": "59d68ac9b8c172fd47151177fd675bde81bacdb0434973382345b765adb11474",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.04751605222359001,
+        0.0033229737017688556,
+        -0.14549523070001902
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.003470134349787317,
+        1.7953229737017686,
+        -0.11818890396609215
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.0029354495945338593,
+        4.371322973701768,
+        -0.13295586100218068
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.28223999999999994,
+      "height": 1.7919999999999998,
+      "center": [
+        -0.04751605222359001,
+        0.8993229737017687,
+        -0.14549523070001902
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "number": 50,
+  "koreanName": "멜리카 실리아타",
+  "scientificName": "Melica ciliata",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "silky-spike",
+  "height": 0.6,
+  "seed": 3931815169,
+  "variantCount": 2,
+  "slug": "melica-ciliata",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "부드러운 털이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-melica-ciliata-001-v1",
+  "glb": "050-melica-ciliata/ew3d-nature-landscape-plus-melica-ciliata-001-v1.glb",
+  "preview": "050-melica-ciliata/ew3d-nature-landscape-plus-melica-ciliata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6635,
+    "depth": 0.524,
+    "height": 0.6505
+  },
+  "triangles": 3672,
+  "bytes": 469680,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.10332646993703862,
+        0.000516315793965257,
+        -0.051076488665394104
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.12600593399094467,
+        0.000516315793965257,
+        0.03808854453484592
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.02867353006296139,
+        0.000516315793965257,
+        -0.051076488665394104
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "6d7d9e06e26908002f406f588e4ff7be1fa2bb67df3eff72f80b7bc5bf892de6",
+  "fileSHA256": "35a571f3d284fd0ae2a86bb10f167a6f1d0b9433019711f7cc3c476b1c83651f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

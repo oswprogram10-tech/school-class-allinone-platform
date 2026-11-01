@@ -1,0 +1,138 @@
+{
+  "number": 114,
+  "groupNumber": 15,
+  "group": "민물 어류",
+  "koreanName": "잉어",
+  "slug": "common-carp",
+  "silhouetteCue": "긴 몸통·입가 수염·큰 비늘 면",
+  "habitat": "하천·연못·호수·수조",
+  "placement": "underwater",
+  "scaleClass": "미소형–중형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/114-common-carp/ew3d-a160-common-carp-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "common carp",
+  "form": "common-carp",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-common-carp-001-v1",
+  "glb": "114-common-carp/ew3d-a160-common-carp-001-v1.glb",
+  "preview": "114-common-carp/ew3d-a160-common-carp-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3049,
+    "depth": 0.5755,
+    "height": 0.2817
+  },
+  "triangles": 1248,
+  "bytes": 167372,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.03638086542915682,
+        0.15633338103938335,
+        0.22997324270681885
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.03484305700858539,
+        0.15633338103938335,
+        0.23202365393424743
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "swim-centre": {
+      "position": [
+        0.0,
+        0.1446860376829643,
+        0.03413204503700773
+      ],
+      "kind": "swim-centre"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.14085950235796565,
+        0.2877360868311241
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "큰 민물 몸·입가 수염·등지느러미",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 114,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.17,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "bodyPlan": "fish",
+    "pectoralFinCount": 2,
+    "tailFinPlane": "vertical-YZ"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "7458d595e11008f023aff92cd80a9529db37cb338d34f229e1a544c275ee4e1d",
+  "fileSHA256": "f098b71d069662b82bbef071281d89050976bb2400efa216fa1c5ae6004d5cd5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "114-common-carp/ew3d-a160-common-carp-001-v1-side.png",
+  "visualSignature": "큰 민물 몸·입가 수염·등지느러미 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 114,
+    "face": "작은 옆눈과 입 주변을 부드럽게",
+    "identity": "입가의 짧은 수염과 잉어형 머리를 유지",
+    "caution": "수염을 메기처럼 길고 여러 갈래로 바꾸지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

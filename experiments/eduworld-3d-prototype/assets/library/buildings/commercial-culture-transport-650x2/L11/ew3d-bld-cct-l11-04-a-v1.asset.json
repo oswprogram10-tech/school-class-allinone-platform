@@ -1,0 +1,52 @@
+{
+  "number": 759,
+  "assetId": "ew3d-bld-cct-l11-04-a-v1",
+  "candidateId": "L11-04",
+  "groupId": "L11",
+  "domain": "문화·여가",
+  "family": "운동·개인 훈련",
+  "name": "에어로빅스튜디오",
+  "koreanName": "에어로빅스튜디오",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "fitness",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물/점포 유형",
+  "visualFocus": "층고·기구실·보호 바닥·환기",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L11/ew3d-bld-cct-l11-04-a-v1.glb",
+  "preview": "L11/ew3d-bld-cct-l11-04-a-v1-preview.png",
+  "rearPreview": "L11/ew3d-bld-cct-l11-04-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.22,
+    "depth": 6.515,
+    "height": 3.81
+  },
+  "dimensions": {
+    "width": 7.22,
+    "depth": 6.515,
+    "height": 3.81
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.8075,
+    "side": "+Z"
+  },
+  "triangles": 824,
+  "bytes": 110092,
+  "geometrySHA256": "047c279a3d4752004331913def53d9c84fef8bc691a51c54ae004488d37118ca",
+  "fileSHA256": "264cc63106d0f2b6d8e092cddac5da6a83e3a71f432ad57faec7f2b6c52e9a0a",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

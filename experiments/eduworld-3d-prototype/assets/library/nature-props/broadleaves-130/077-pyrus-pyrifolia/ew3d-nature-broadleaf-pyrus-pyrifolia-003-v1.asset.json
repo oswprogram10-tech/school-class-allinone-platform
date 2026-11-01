@@ -1,0 +1,80 @@
+{
+  "number": 77,
+  "koreanName": "배나무",
+  "scientificName": "Pyrus pyrifolia",
+  "slug": "pyrus-pyrifolia",
+  "groupNumber": 16,
+  "group": "과수 A",
+  "architecture": "orchard",
+  "leafType": "oval",
+  "signature": "넓은 가지·둥근 황갈색 배",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-pyrus-pyrifolia-003-v1",
+  "glb": "077-pyrus-pyrifolia/ew3d-nature-broadleaf-pyrus-pyrifolia-003-v1.glb",
+  "preview": "077-pyrus-pyrifolia/ew3d-nature-broadleaf-pyrus-pyrifolia-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.87,
+    "depth": 4.8909,
+    "height": 3.5262
+  },
+  "triangles": 3228,
+  "bytes": 414664,
+  "geometrySHA256": "332d9c575210b90e1c3d07af5a4ce283b51ee6efa8044294ee952b206de60aee",
+  "fileSHA256": "a677cebb0947efc3cbad7e80bbba532e853faf8909c2c1f166e5f4f2fe015a1e",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.04236996401191839,
+        0.009016796452738398,
+        -0.011379331467592957
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.19677144737077473,
+        1.1693367964527384,
+        0.028891473446082158
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.6799032366102024,
+        2.8372967964527382,
+        -0.05307945095354677
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.18275039999999998,
+      "height": 1.16032,
+      "center": [
+        -0.04236996401191839,
+        0.5891767964527385,
+        -0.011379331467592957
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

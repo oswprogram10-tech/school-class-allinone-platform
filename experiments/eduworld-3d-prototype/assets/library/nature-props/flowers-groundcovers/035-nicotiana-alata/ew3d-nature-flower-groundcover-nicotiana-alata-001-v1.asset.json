@@ -1,0 +1,62 @@
+{
+  "number": 35,
+  "koreanName": "꽃담배",
+  "scientificName": "Nicotiana alata",
+  "modeledTaxon": "Nicotiana alata",
+  "slug": "nicotiana-alata",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "꽃담배"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-nicotiana-alata-001-v1",
+  "glb": "035-nicotiana-alata/ew3d-nature-flower-groundcover-nicotiana-alata-001-v1.glb",
+  "preview": "035-nicotiana-alata/ew3d-nature-flower-groundcover-nicotiana-alata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5874,
+    "depth": 0.6084,
+    "height": 0.6648
+  },
+  "triangles": 828,
+  "bytes": 111028,
+  "habit": "clump",
+  "floralArchitecture": "funnel",
+  "leafType": "large-oval",
+  "signature": "clump / funnel / large-oval 잎 / 5갈래 기본 화피",
+  "petalColor": "EBEBD9",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.012889719857949594,
+        0.0014943893190146932,
+        0.02603489764023642
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.012889719857949594,
+        0.0014943893190146932,
+        0.02603489764023642
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "0eeac350f39c6aa631f54f6e042fffa9cb425795229a585729875ee9874858ed",
+  "fileSHA256": "2de5f2c27707a573484db932345620955fe077016bf96e4c63f35253fe1ec2e2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "number": 33,
+  "groupNumber": 6,
+  "group": "화물차",
+  "name": "보강 리브 덤프트럭",
+  "slug": "ribbed-dump-truck",
+  "identifyingStructure": "높은 적재함·세로 보강대",
+  "status": "generated",
+  "existingGLB": "ew3d-vehicle-truck-003-v1.glb",
+  "existingVariationName": "보강 리브 덤프트럭",
+  "newGLBCreated": true,
+  "koreanName": "보강 리브 덤프트럭",
+  "scientificName": "ribbed dump truck",
+  "form": "ribbed-dump-truck",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "2축 바퀴 · 분리 운전석 · 비어 있는 리브 적재함 · 적재부·축 구성 1",
+  "designFeatures": [
+    "2축 바퀴",
+    "분리 운전석",
+    "비어 있는 리브 적재함",
+    "적재부·축 구성 1"
+  ],
+  "assetId": "ew3d-v96-ribbed-dump-truck-001-v1",
+  "glb": "033-ribbed-dump-truck/ew3d-v96-ribbed-dump-truck-001-v1.glb",
+  "preview": "033-ribbed-dump-truck/ew3d-v96-ribbed-dump-truck-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3965,
+    "depth": 3.335,
+    "height": 1.3687
+  },
+  "triangles": 1392,
+  "bytes": 184196,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.575,
+        0.2632305362890924,
+        1.024
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.575,
+        0.2632305362890924,
+        1.024
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.575,
+        0.2632305362890924,
+        -1.024
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.575,
+        0.2632305362890924,
+        -1.024
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-4": {
+      "position": [
+        -0.0,
+        0.8787305362890923,
+        -1.12
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.6675
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "9ab83b68a31990f6d254ff553354160e09193f4ed34b7fce207ca5cd5cc16a14",
+  "fileSHA256": "23bda81c7f0e0fcd2bfa74307921ef51c0edade247abd7cb4f4d0abbe32514f4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

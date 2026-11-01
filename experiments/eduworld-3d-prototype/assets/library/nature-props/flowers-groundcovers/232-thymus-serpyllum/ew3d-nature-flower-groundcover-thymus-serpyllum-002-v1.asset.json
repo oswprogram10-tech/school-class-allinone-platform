@@ -1,0 +1,86 @@
+{
+  "number": 232,
+  "koreanName": "백리향",
+  "scientificName": "Thymus serpyllum",
+  "modeledTaxon": "Thymus serpyllum",
+  "slug": "thymus-serpyllum",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "백리향"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-thymus-serpyllum-002-v1",
+  "glb": "232-thymus-serpyllum/ew3d-nature-flower-groundcover-thymus-serpyllum-002-v1.glb",
+  "preview": "232-thymus-serpyllum/ew3d-nature-flower-groundcover-thymus-serpyllum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3199,
+    "depth": 0.4021,
+    "height": 0.1299
+  },
+  "triangles": 15032,
+  "bytes": 1901792,
+  "habit": "mat",
+  "floralArchitecture": "thyme",
+  "leafType": "tiny",
+  "signature": "mat / thyme / tiny 잎 / 5갈래 기본 화피",
+  "petalColor": "D0B5D1",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.01690713098977857,
+        0.002268832762101243,
+        0.008175940499219311
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04875908978271018,
+        0.002268832762101243,
+        0.01802890597494504
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.05692582887123045,
+        0.002268832762101243,
+        0.04308243393292546
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.058695674892455266,
+        0.002268832762101243,
+        -0.09420388115637397
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.06315093791001408,
+        0.002268832762101243,
+        0.13326615451823554
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "3c8ef4e80b2313ba51a965538ca00c9e6245a01df8e6163dff257f76d47e8ee9",
+  "fileSHA256": "28db49dce12e699c617f4dcd9601eb9a506d43114ae07c1d3839962f1c3e0612",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

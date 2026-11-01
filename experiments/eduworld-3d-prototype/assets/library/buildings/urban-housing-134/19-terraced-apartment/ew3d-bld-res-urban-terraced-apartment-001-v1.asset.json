@@ -1,0 +1,124 @@
+{
+  "number": 65,
+  "typeNumber": 19,
+  "family": "terraced-apartment",
+  "typeName": "계단식 테라스 아파트",
+  "groupNumber": 3,
+  "group": "저층~고층 공동주택",
+  "variant": 1,
+  "variantName": "한 방향 후퇴",
+  "name": "계단식 테라스 아파트 · 한 방향 후퇴",
+  "features": "한 방향 후퇴",
+  "assetId": "ew3d-bld-res-urban-terraced-apartment-001-v1",
+  "glb": "19-terraced-apartment/ew3d-bld-res-urban-terraced-apartment-001-v1.glb",
+  "dimensions": {
+    "width": 7.8,
+    "depth": 6.385,
+    "height": 7.04
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 3.1125,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 3956,
+  "bytes": 505212,
+  "geometrySHA256": "41d69fe0e4fb130c3bf31bce1438ba44ddcca2c188781031220ecbbc607d473a",
+  "fileSHA256": "9a9318dd958e22ddd4ba2cbada8b184a1ae9b4ab58b307f30b641dd9958e5bb7",
+  "preview": "19-terraced-apartment/ew3d-bld-res-urban-terraced-apartment-001-v1-oblique.png",
+  "frontPreview": "19-terraced-apartment/ew3d-bld-res-urban-terraced-apartment-001-v1-front.png",
+  "sidePreview": "19-terraced-apartment/ew3d-bld-res-urban-terraced-apartment-001-v1-side.png",
+  "koreanName": "계단식 테라스 아파트",
+  "englishName": "urban terraced-apartment structure 1",
+  "dimensionsGameUnits": {
+    "width": 7.8,
+    "depth": 6.385,
+    "height": 7.04
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        0.985,
+        -0.0275
+      ],
+      "size": [
+        7.4,
+        1.65,
+        5.0
+      ],
+      "rotation": 0,
+      "floors": 1
+    },
+    {
+      "center": [
+        0.0,
+        2.635,
+        -0.5075
+      ],
+      "size": [
+        6.75,
+        1.65,
+        4.35
+      ],
+      "rotation": 0,
+      "floors": 1
+    },
+    {
+      "center": [
+        0.0,
+        4.285,
+        -0.9875
+      ],
+      "size": [
+        6.1000000000000005,
+        1.65,
+        3.7
+      ],
+      "rotation": 0,
+      "floors": 1
+    },
+    {
+      "center": [
+        0.0,
+        5.935,
+        -1.4675
+      ],
+      "size": [
+        5.45,
+        1.65,
+        3.05
+      ],
+      "rotation": 0,
+      "floors": 1
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 19,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

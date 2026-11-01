@@ -1,0 +1,73 @@
+{
+  "number": 117,
+  "koreanName": "카렉스 코니카",
+  "scientificName": "Carex conica",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "sedge",
+  "height": 0.16,
+  "seed": 3966424745,
+  "variantCount": 2,
+  "slug": "carex-conica",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "사초형 잎과 작은 갈색 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-conica-001-v1",
+  "glb": "117-carex-conica/ew3d-nature-landscape-plus-carex-conica-001-v1.glb",
+  "preview": "117-carex-conica/ew3d-nature-landscape-plus-carex-conica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3211,
+    "depth": 0.2026,
+    "height": 0.1705
+  },
+  "triangles": 2472,
+  "bytes": 318468,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.10178457740603668,
+        0.00013969944873790284,
+        -0.040335453786141534
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1066994261648572,
+        0.00013969944873790284,
+        0.04072366730498575
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.018215422593963318,
+        0.00013969944873790284,
+        -0.040335453786141534
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "d94c4abc070d2da09a2b973072516f06a24685c0129566dbce05938a668e10d9",
+  "fileSHA256": "2e3ab2d9a4cc825cb0a20a043235320537af15b2bec5746e55461f29a992e5bf",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

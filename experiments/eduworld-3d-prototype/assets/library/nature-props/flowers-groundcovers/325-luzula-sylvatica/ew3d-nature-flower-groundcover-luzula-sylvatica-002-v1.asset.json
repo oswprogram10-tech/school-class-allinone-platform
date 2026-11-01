@@ -1,0 +1,86 @@
+{
+  "number": 325,
+  "koreanName": "루줄라",
+  "scientificName": "Luzula sylvatica",
+  "modeledTaxon": "Luzula sylvatica",
+  "slug": "luzula-sylvatica",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "루줄라"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-luzula-sylvatica-002-v1",
+  "glb": "325-luzula-sylvatica/ew3d-nature-flower-groundcover-luzula-sylvatica-002-v1.glb",
+  "preview": "325-luzula-sylvatica/ew3d-nature-flower-groundcover-luzula-sylvatica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5941,
+    "depth": 0.83,
+    "height": 0.2996
+  },
+  "triangles": 2928,
+  "bytes": 376680,
+  "habit": "grass",
+  "floralArchitecture": "grass",
+  "leafType": "blade",
+  "signature": "grass / grass / blade 잎",
+  "petalColor": "C9BD96",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.017680725045165296,
+        0.0004443939957212716,
+        -0.028232520264877964
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.08046746840124437,
+        0.0004443939957212716,
+        -0.008810304549906535
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.12785918137470592,
+        0.0004443939957212716,
+        0.040575337328141656
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.1000545155645683,
+        0.0004443939957212716,
+        -0.23004414600882955
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.10883675271003929,
+        0.0004443939957212716,
+        0.21834594654237816
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "49b3572eb3a17eb08d30a0670b05028146736164c0b692ea1f8b2a44e8ebea24",
+  "fileSHA256": "efef4a18f74a55a547e4488f91214a7ca4c4cc8d12065886f99b9eaf59be657c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

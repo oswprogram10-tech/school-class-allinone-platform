@@ -1,0 +1,79 @@
+{
+  "number": 45,
+  "koreanName": "풍게나무",
+  "scientificName": "Celtis jessoensis",
+  "slug": "celtis-jessoensis",
+  "groupNumber": 9,
+  "group": "느티·팽나무 계열",
+  "architecture": "shade",
+  "leafType": "toothed",
+  "signature": "난형 잎·가벼운 잔가지",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-celtis-jessoensis-001-v1",
+  "glb": "045-celtis-jessoensis/ew3d-nature-broadleaf-celtis-jessoensis-001-v1.glb",
+  "preview": "045-celtis-jessoensis/ew3d-nature-broadleaf-celtis-jessoensis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.8932,
+    "depth": 6.3594,
+    "height": 5.7299
+  },
+  "triangles": 2592,
+  "bytes": 333500,
+  "geometrySHA256": "64555d201c4e8f847677b53d72d4d690e7490468a3985483106f03ec1d812daf",
+  "fileSHA256": "74e3889fcc41e2f6c140672d26b2fb397cbbe6cc0b9590f0d88a828aa0ef1764",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.21855848318289595,
+        0.00690046325921927,
+        -0.10869642459317075
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.18546534238224752,
+        1.4819004632592194,
+        -0.08919987171275044
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.26579317452901474,
+        4.60890046325922,
+        -0.09548530294723394
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.386568,
+      "height": 1.475,
+      "center": [
+        0.21855848318289595,
+        0.7444004632592193,
+        -0.10869642459317075
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

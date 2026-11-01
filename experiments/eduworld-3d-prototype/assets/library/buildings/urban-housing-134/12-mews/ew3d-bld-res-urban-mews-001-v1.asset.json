@@ -1,0 +1,82 @@
+{
+  "number": 38,
+  "typeNumber": 12,
+  "family": "mews",
+  "typeName": "미우스·골목 주택",
+  "groupNumber": 2,
+  "group": "연결·다세대 주거",
+  "variant": 1,
+  "variantName": "좁은 골목 전면",
+  "name": "미우스·골목 주택 · 좁은 골목 전면",
+  "features": "좁은 골목 전면",
+  "assetId": "ew3d-bld-res-urban-mews-001-v1",
+  "glb": "12-mews/ew3d-bld-res-urban-mews-001-v1.glb",
+  "dimensions": {
+    "width": 5.06,
+    "depth": 3.415,
+    "height": 4.2283
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 1.6275,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 1160,
+  "bytes": 152820,
+  "geometrySHA256": "8a58161139d03b02c02f2015aaf891d1f143799c5e86c5b545f8d7d5b1fa5d32",
+  "fileSHA256": "db820469f30d18bd7117c773a9b05a67b9d7973e3e0912c89effc4d1ec5bc9ad",
+  "preview": "12-mews/ew3d-bld-res-urban-mews-001-v1-oblique.png",
+  "frontPreview": "12-mews/ew3d-bld-res-urban-mews-001-v1-front.png",
+  "sidePreview": "12-mews/ew3d-bld-res-urban-mews-001-v1-side.png",
+  "koreanName": "미우스·골목 주택",
+  "englishName": "urban mews structure 1",
+  "dimensionsGameUnits": {
+    "width": 5.06,
+    "depth": 3.415,
+    "height": 4.2283
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.81,
+        -0.2625
+      ],
+      "size": [
+        4.7,
+        3.3,
+        2.5
+      ],
+      "rotation": 0,
+      "floors": 2
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 12,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

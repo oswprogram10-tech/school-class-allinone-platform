@@ -1,0 +1,170 @@
+{
+  "number": 62,
+  "groupNumber": 11,
+  "group": "농림·원예",
+  "name": "과수원 작업자",
+  "slug": "orchard-worker",
+  "kind": "character",
+  "identifyingFeatures": "수확 바구니·가지치기 도구·작업 조끼",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "과수원 작업자",
+  "scientificName": "orchard worker",
+  "form": "orchard-worker",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-orchard-worker-002-v1",
+  "glb": "062-orchard-worker/ew3d-c132-orchard-worker-002-v1.glb",
+  "preview": "062-orchard-worker/ew3d-c132-orchard-worker-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9938,
+    "depth": 0.4891,
+    "height": 1.7861
+  },
+  "nominalBodyHeightGameUnits": 1.748,
+  "triangles": 3136,
+  "bytes": 406340,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.4431877715171676,
+        1.2776706009226528,
+        0.1136289018033671
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.32132004706769857,
+        0.9739620154574322,
+        0.1136289018033671
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.03471019677628925,
+        1.6072467797016357,
+        0.122028015097957
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.048987700293988155,
+        1.6072467797016357,
+        0.122028015097957
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.007138751758849454,
+        1.591851896231502,
+        -0.012043616320172534
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.007138751758849454,
+        0.0,
+        0.024610868132526532
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.13214828916140697,
+        0.0,
+        -0.03298903600742914
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.14642579267910588,
+        0.0,
+        0.08221077227248219
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.007138751758849454,
+        1.068216404050087,
+        0.595373554610269
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.007138751758849454,
+        0.05,
+        0.24453777484872086
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "apron 역할 의상",
+    "single 정적 자세",
+    "straw 머리 장비",
+    "utility 착용 소품",
+    "fruitbasket 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "apron",
+    "headgear": "straw",
+    "primary": "fruitbasket",
+    "secondary": "utility",
+    "pose": "single"
+  },
+  "visualSignature": "짧은 머리 · apron 역할 의상 · single 정적 자세 · straw 머리 장비 · utility 착용 소품 · fruitbasket 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "3e5d267377a5707950c23965f92c3fe93515b5c7a6f8a039087c8acd00bb9cc5",
+  "fileSHA256": "5af0eeead6f56599503f11c58be661fc9913d6afe2ec19fd3f7246adfca66fc2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "062-orchard-worker/ew3d-c132-orchard-worker-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

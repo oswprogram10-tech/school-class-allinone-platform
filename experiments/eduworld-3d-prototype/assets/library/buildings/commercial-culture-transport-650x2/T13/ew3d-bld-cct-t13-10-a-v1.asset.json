@@ -1,0 +1,52 @@
+{
+  "number": 1235,
+  "assetId": "ew3d-bld-cct-t13-10-a-v1",
+  "candidateId": "T13-10",
+  "groupId": "T13",
+  "domain": "교통",
+  "family": "항만 운영·정비",
+  "name": "항만 세관검사동",
+  "koreanName": "항만 세관검사동",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "warehouse",
+  "interiorType": "workshop",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "해상 시야·작업동·장비 반입",
+  "sourceRefs": [
+    "port",
+    "industry"
+  ],
+  "glb": "T13/ew3d-bld-cct-t13-10-a-v1.glb",
+  "preview": "T13/ew3d-bld-cct-t13-10-a-v1-preview.png",
+  "rearPreview": "T13/ew3d-bld-cct-t13-10-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 8.69,
+    "depth": 8.775,
+    "height": 4.3
+  },
+  "dimensions": {
+    "width": 8.69,
+    "depth": 8.775,
+    "height": 4.3
+  },
+  "entrance": {
+    "x": -3.6722,
+    "y": 0.18,
+    "z": 3.7175,
+    "side": "+Z"
+  },
+  "triangles": 868,
+  "bytes": 114976,
+  "geometrySHA256": "bf4b7fc9b50d4622d490d0516a9ca53f389fc891193c43a90b4810a040db8ed8",
+  "fileSHA256": "0e764cc3f21b49362ac5f029ba2a7cf2ed7902e0bdd2fb6c9c5df62ba1c2f3f2",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

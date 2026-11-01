@@ -351,6 +351,64 @@ class InquiryService(JigsawInquiryLocalMixin):
             raise InquiryError("해당 학급 학생만 참여할 수 있습니다.", 403)
         return dict(member)
 
+    def list_student_activities(self, actor: str) -> List[Dict[str, Any]]:
+        """Return only the activities this authenticated student is assigned to.
+
+        The caller must pass the session user ID. The query re-checks the active
+        account, student role, active class membership, and an active group
+        membership before exposing the minimal card fields. Finished or paused
+        activities remain visible as their real status; they are not treated as
+        per-student completion.
+        """
+        with self.read_connection() as db:
+            user = db.execute(
+                "SELECT id, role FROM users WHERE id=? AND status='active'", (actor,)
+            ).fetchone()
+            if not user:
+                raise InquiryError("사용자 정보가 유효하지 않습니다.", 401)
+            if user["role"] != "student":
+                raise InquiryError("학생만 자신의 탐구 활동을 조회할 수 있습니다.", 403)
+
+            rows = db.execute(
+                """
+                SELECT DISTINCT a.id, a.class_id, a.title, a.status, a.created_at
+                FROM inquiry_group_members m
+                JOIN inquiry_activities a ON a.id=m.activity_id
+                JOIN classes c ON c.id=a.class_id
+                JOIN class_members cm
+                  ON cm.class_id=a.class_id AND cm.student_id=m.student_id
+                 AND cm.status='active'
+                JOIN users u ON u.id=m.student_id AND u.status='active'
+                WHERE m.student_id=? AND c.status='active'
+                  AND EXISTS (
+                      SELECT 1 FROM inquiry_groups g
+                      WHERE g.activity_id=a.id
+                        AND (g.id=m.group_id OR g.id=m.home_group_id OR g.id=m.expert_group_id)
+                        AND (g.status IS NULL OR g.status!='inactive')
+                  )
+                ORDER BY
+                  CASE a.status
+                    WHEN 'in_progress' THEN 0
+                    WHEN 'waiting' THEN 1
+                    WHEN 'paused' THEN 2
+                    WHEN 'finished' THEN 3
+                    ELSE 4
+                  END,
+                  a.created_at DESC,
+                  a.title
+                """,
+                (actor,),
+            ).fetchall()
+            return [
+                {
+                    "id": row["id"],
+                    "class_id": row["class_id"],
+                    "title": row["title"],
+                    "status": row["status"],
+                }
+                for row in rows
+            ]
+
     def list_class_students(self, actor: str, class_id: str) -> List[Dict[str, Any]]:
         with self.read_connection() as db:
             self._verify_class_owner(db, actor, class_id)
@@ -641,9 +699,24 @@ class InquiryService(JigsawInquiryLocalMixin):
 
         return self.get_activity(actor, activity_id)
 
-    def clone_activity(self, actor: str, activity_id: str) -> Dict[str, Any]:
+    def clone_activity(
+        self, actor: str, activity_id: str, target_class_id: Optional[str] = None
+    ) -> Dict[str, Any]:
+        """Clones the activity definition only.
+
+        Supplying ``target_class_id`` creates a fresh waiting activity in another
+        class the same teacher owns. Groups, members, notes, reflections, exit
+        tickets, and files are intentionally never copied.
+        """
+        target_class_id = (
+            clean_text(target_class_id, "학급 ID", 64) if target_class_id else None
+        )
         with self.connection() as db:
             original = self._verify_activity_owner(db, actor, activity_id)
+            class_id = original["class_id"]
+            if target_class_id and target_class_id != class_id:
+                self._verify_class_owner(db, actor, target_class_id)
+                class_id = target_class_id
             new_id = ident()
             now = utc_now()
             for _ in range(10):
@@ -665,7 +738,7 @@ class InquiryService(JigsawInquiryLocalMixin):
                 """,
                 (
                     new_id,
-                    original["class_id"],
+                    class_id,
                     actor,
                     f"{original['title']} (복사본)",
                     original["learning_goal"],

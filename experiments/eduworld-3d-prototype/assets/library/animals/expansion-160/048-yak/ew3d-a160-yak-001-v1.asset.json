@@ -1,0 +1,317 @@
+{
+  "number": 48,
+  "groupNumber": 6,
+  "group": "초원·사막·고산의 대형 포유동물",
+  "koreanName": "야크",
+  "slug": "yak",
+  "silhouetteCue": "긴 늘어진 몸털·넓은 뿔·굵은 목",
+  "habitat": "초원·사막·고산",
+  "placement": "ground",
+  "scaleClass": "대형–초대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/048-yak/ew3d-a160-yak-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "yak",
+  "form": "yak",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-yak-001-v1",
+  "glb": "048-yak/ew3d-a160-yak-001-v1.glb",
+  "preview": "048-yak/ew3d-a160-yak-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.017,
+    "depth": 2.5952,
+    "height": 1.811
+  },
+  "triangles": 4440,
+  "bytes": 576936,
+  "frontAxis": "+Z",
+  "anchors": {
+    "hind.left.knee": {
+      "position": [
+        -0.253708,
+        0.6544200000000001,
+        -0.49292392744278074
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.left.hock": {
+      "position": [
+        -0.28428400000000004,
+        0.28041,
+        -0.5367989274427807
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
+    "hind.left.root": {
+      "position": [
+        -0.2275,
+        0.9750000000000001,
+        -0.5172989274427807
+      ],
+      "kind": "limb-root"
+    },
+    "hind.left.tip": {
+      "position": [
+        -0.3003,
+        0.0845,
+        -0.5172989274427807
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.left.contact": {
+      "position": [
+        -0.3003,
+        0.0,
+        -0.5172989274427807
+      ],
+      "kind": "ground-contact"
+    },
+    "front.left.knee": {
+      "position": [
+        -0.253708,
+        0.6544200000000001,
+        0.3980525725572192
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.left.hock": {
+      "position": [
+        -0.28428400000000004,
+        0.28041,
+        0.4014650725572192
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
+    "front.left.root": {
+      "position": [
+        -0.2275,
+        0.9750000000000001,
+        0.4053650725572192
+      ],
+      "kind": "limb-root"
+    },
+    "front.left.tip": {
+      "position": [
+        -0.3003,
+        0.0845,
+        0.4053650725572192
+      ],
+      "kind": "limb-tip"
+    },
+    "front.left.contact": {
+      "position": [
+        -0.3003,
+        0.0,
+        0.4053650725572192
+      ],
+      "kind": "ground-contact"
+    },
+    "hind.right.knee": {
+      "position": [
+        0.253708,
+        0.6544200000000001,
+        -0.49292392744278074
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.right.hock": {
+      "position": [
+        0.28428400000000004,
+        0.28041,
+        -0.5367989274427807
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
+    "hind.right.root": {
+      "position": [
+        0.2275,
+        0.9750000000000001,
+        -0.5172989274427807
+      ],
+      "kind": "limb-root"
+    },
+    "hind.right.tip": {
+      "position": [
+        0.3003,
+        0.0845,
+        -0.5172989274427807
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.right.contact": {
+      "position": [
+        0.3003,
+        0.0,
+        -0.5172989274427807
+      ],
+      "kind": "ground-contact"
+    },
+    "front.right.knee": {
+      "position": [
+        0.253708,
+        0.6544200000000001,
+        0.3980525725572192
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.right.hock": {
+      "position": [
+        0.28428400000000004,
+        0.28041,
+        0.4014650725572192
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
+    "front.right.root": {
+      "position": [
+        0.2275,
+        0.9750000000000001,
+        0.4053650725572192
+      ],
+      "kind": "limb-root"
+    },
+    "front.right.tip": {
+      "position": [
+        0.3003,
+        0.0845,
+        0.4053650725572192
+      ],
+      "kind": "limb-tip"
+    },
+    "front.right.contact": {
+      "position": [
+        0.3003,
+        0.0,
+        0.4053650725572192
+      ],
+      "kind": "ground-contact"
+    },
+    "eye.left": {
+      "position": [
+        -0.23796215212855118,
+        1.551709528652883,
+        1.0811845911990043
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.2288542824485512,
+        1.551709528652883,
+        1.0933284174390043
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.949,
+        -0.055966927442780756
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.5080000000000002,
+        0.8899770725572191
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.9055150000000001,
+        1.2976134714383851
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "넓은 이마·좌우 뿔·종별 등선과 긴 털",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+    "발굽동물의 곧은 서 있는 지지축"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 48,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "legPosture": "ungulate-standing",
+    "legPostureRevision": "2026-10-27-species-stance-r3",
+    "legCount": 4,
+    "bodyPlan": "quadruped",
+    "tailStyle": "tuft",
+    "faceEyeScaleFactor": 1.19,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "99fd838b4825dbbe32e48f181973a5bd5688013a4980848de812a993a152ee13",
+  "fileSHA256": "b195d63fd679964ff523d43cb3059ad8c878b3088fe355f2375e3b1b86246f54",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "048-yak/ew3d-a160-yak-001-v1-side.png",
+  "visualSignature": "넓은 이마·좌우 뿔·종별 등선과 긴 털 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴 · 발굽동물의 곧은 서 있는 지지축",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 48,
+    "face": "털에 가린 눈을 작게 드러내고 눈가를 밝힘",
+    "identity": "넓은 코·옆 뿔·긴 얼굴 털을 유지",
+    "caution": "털을 없애거나 눈을 머리 정면에 모으지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

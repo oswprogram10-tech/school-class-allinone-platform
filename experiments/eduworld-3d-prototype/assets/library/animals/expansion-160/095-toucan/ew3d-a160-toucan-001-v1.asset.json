@@ -1,0 +1,165 @@
+{
+  "number": 95,
+  "groupNumber": 12,
+  "group": "맹금·열대·특수 조류",
+  "koreanName": "큰부리새",
+  "slug": "toucan",
+  "silhouetteCue": "몸에 비해 매우 큰 부리·짧은 목",
+  "habitat": "숲·초원·열대·극지",
+  "placement": "ground",
+  "scaleClass": "다양",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/095-toucan/ew3d-a160-toucan-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "toucan",
+  "form": "toucan",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-toucan-001-v1",
+  "glb": "095-toucan/ew3d-a160-toucan-001-v1.glb",
+  "preview": "095-toucan/ew3d-a160-toucan-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2807,
+    "depth": 0.8887,
+    "height": 0.6029
+  },
+  "triangles": 2050,
+  "bytes": 269348,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.07007893510042437,
+        0.5332741180690721,
+        0.14750870614362283
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.06723106898842438,
+        0.5332741180690721,
+        0.15130586095962284
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.0799,
+        0.0,
+        -0.04117673170731708
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.0799,
+        0.0,
+        -0.04117673170731708
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.34581864930884026,
+        -0.06467673170731708
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.5183036493088402,
+        0.09512326829268292
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.30145182465442016,
+        0.44434326829268295
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "큰 부리·짧은 목·넓은 발·큰부리새 대표형",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 95,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.12,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 3,
+    "rearToesPerFoot": 1,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "0e65aeac20087ff04b40ee6d8cdfc20d4c6fb6fd6af021bb20aad43d6139c8bf",
+  "fileSHA256": "879dc4cb6ba46049e86624e9e81d407bb470cb077947a93171f4da7b1ab3327f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "095-toucan/ew3d-a160-toucan-001-v1-side.png",
+  "visualSignature": "큰 부리·짧은 목·넓은 발·큰부리새 대표형 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 95,
+    "face": "옆눈을 큰 부리 위에서 보이게 정리",
+    "identity": "크고 두꺼운 부리의 색과 윤곽 유지",
+    "caution": "큰 부리를 줄여 정체성이 사라지지 않게 함"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

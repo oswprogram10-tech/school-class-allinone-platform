@@ -1,0 +1,78 @@
+{
+  "number": 264,
+  "koreanName": "스클레란투스 비플로루스",
+  "scientificName": "Scleranthus biflorus",
+  "modeledTaxon": "Scleranthus biflorus",
+  "slug": "scleranthus-biflorus",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "실난초"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-scleranthus-biflorus-001-v1",
+  "glb": "264-scleranthus-biflorus/ew3d-nature-flower-groundcover-scleranthus-biflorus-001-v1.glb",
+  "preview": "264-scleranthus-biflorus/ew3d-nature-flower-groundcover-scleranthus-biflorus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3022,
+    "depth": 0.3694,
+    "height": 0.0591
+  },
+  "triangles": 2700,
+  "bytes": 346916,
+  "habit": "moss",
+  "floralArchitecture": "foliage",
+  "leafType": "needle",
+  "signature": "moss / foliage / needle 잎",
+  "petalColor": "B4C78E",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.010411099180107006,
+        0.0020098675386059613,
+        0.02368622118543108
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04449821284112751,
+        0.0020098675386059613,
+        0.02368622118543108
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.051156096514212476,
+        0.0020098675386059613,
+        0.08008718146779997
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.020294214119798853,
+        0.0020098675386059613,
+        -0.08893512907384028
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "d942b743ce930a35f4116e7d6a248c8962eb5ccf40a693529d29fc715eb85285",
+  "fileSHA256": "2945568c1f9297ed12d208e1a4504c8c4cad83d8a86f591e4bebd95abbd6580d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

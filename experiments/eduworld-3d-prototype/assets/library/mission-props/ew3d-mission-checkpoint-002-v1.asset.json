@@ -1,0 +1,43 @@
+{
+  "number": 42,
+  "slug": "checkpoint",
+  "koreanName": "경유지·집결 표식",
+  "variant": 2,
+  "variantName": "짝 활동 지점",
+  "group": "미션 소품",
+  "folder": "mission-props",
+  "assetId": "ew3d-mission-checkpoint-002",
+  "glb": "mission-props/ew3d-mission-checkpoint-002-v1.glb",
+  "preview": "mission-props/ew3d-mission-checkpoint-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4795,
+    "depth": 0.6303,
+    "height": 0.052
+  },
+  "triangles": 480,
+  "bytes": 66316,
+  "geometrySHA256": "46d29159388d54a262dbf194fbd56d707a024339b8549eb2930e7bf753232020",
+  "fileSHA256": "0bd4213a6227c81ca0dee27357fb139992f003c6e63ffc1f5c90b3f33252176c",
+  "anchors": {
+    "target": {
+      "position": [
+        0.00022788370481691134,
+        -0.009019237886466844,
+        2.7755575615628914e-17
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Non-blocking visual target; quest/path logic is not embedded."
+  ],
+  "rule": "폭0.6~2. 학생 발을 가리는 높이를 줄이고 이동 지점은 메타데이터로 기록합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "non-blocking decoration",
+  "animation": "static; none"
+}

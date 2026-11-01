@@ -1,0 +1,172 @@
+{
+  "number": 86,
+  "groupNumber": 15,
+  "group": "과학·디지털",
+  "name": "야외 생태 조사원",
+  "slug": "ecological-field-researcher",
+  "kind": "character",
+  "identifyingFeatures": "조사 조끼·돋보기·관찰 수첩",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "야외 생태 조사원",
+  "scientificName": "ecological field researcher",
+  "form": "ecological-field-researcher",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-ecological-field-researcher-002-v1",
+  "glb": "086-ecological-field-researcher/ew3d-c132-ecological-field-researcher-002-v1.glb",
+  "preview": "086-ecological-field-researcher/ew3d-c132-ecological-field-researcher-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.903,
+    "depth": 0.5216,
+    "height": 1.7677
+  },
+  "nominalBodyHeightGameUnits": 1.73,
+  "triangles": 3192,
+  "bytes": 413552,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.39838173168432844,
+        1.264513809837637,
+        0.17039841830926847
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.35825358075950353,
+        0.9639326583188546,
+        0.17039841830926847
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        0.005889552241140371,
+        1.5906961835719848,
+        0.17871104187885686
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.08872557165279935,
+        1.5906961835719848,
+        0.17871104187885686
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.04730756194696986,
+        1.5754598286501706,
+        0.046020010784254994
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.04730756194696986,
+        0.0,
+        0.08229704631238394
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.09054517305992008,
+        0.0,
+        0.02529027619675275
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.1851602969538598,
+        0.0,
+        0.1393038164280151
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.04730756194696986,
+        1.0572164639626145,
+        0.6471823138218201
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.04730756194696986,
+        0.05,
+        0.2607800611107782
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "vest 역할 의상",
+    "single 정적 자세",
+    "straw 머리 장비",
+    "등에 붙은 fieldpack",
+    "fieldpack 착용 소품",
+    "magnifier 손 도구",
+    "magnifier 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "straw",
+    "primary": "magnifier",
+    "secondary": "fieldpack",
+    "pose": "single"
+  },
+  "visualSignature": "짧은 머리 · vest 역할 의상 · single 정적 자세 · straw 머리 장비 · 등에 붙은 fieldpack · fieldpack 착용 소품 · magnifier 손 도구 · magnifier 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "43719b6cf2da6ccfc7946559c7f67c97f962db61c1804970db32445b0611f639",
+  "fileSHA256": "97805103bfbc5cf26bebab38f577a7bd7ff5c51e86b7842b234f825718b694e4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "086-ecological-field-researcher/ew3d-c132-ecological-field-researcher-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

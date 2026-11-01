@@ -1,0 +1,77 @@
+{
+  "number": 38,
+  "koreanName": "세르비아가문비나무",
+  "scientificName": "Picea omorika",
+  "slug": "picea-omorika",
+  "groupNumber": 8,
+  "group": "가문비나무류 B",
+  "architecture": "narrowspruce",
+  "signature": "매우 좁은 수관·올라가는 가지 끝",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-picea-omorika-002-v1",
+  "glb": "038-picea-omorika/ew3d-nature-conifer-picea-omorika-002-v1.glb",
+  "preview": "038-picea-omorika/ew3d-nature-conifer-picea-omorika-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.4165,
+    "depth": 3.2853,
+    "height": 7.578
+  },
+  "triangles": 16942,
+  "bytes": 2142228,
+  "geometrySHA256": "0f7b89701d5f2786ba712dd7ec5d978d1eba47fa578009d709112993421a7a61",
+  "fileSHA256": "c5304e9e4365f786a6c28d35a432888958e1ff84137fd32f842290ef47fa50f9",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.006905997707191913,
+        0.019796620043972157,
+        0.05509207343304878
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.08000831246978757,
+        1.131296620043972,
+        0.08132902960033495
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.3574324550033026,
+        7.3927466200439715,
+        -0.21304386399091446
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3330795,
+      "height": 1.1115,
+      "center": [
+        -0.006905997707191913,
+        0.5755466200439722,
+        0.05509207343304878
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "number": 176,
+  "localIndex": 5,
+  "groupNumber": 18,
+  "group": "유아·놀이 가구",
+  "koreanName": "장난감 수납 벤치",
+  "scientificName": "toy storage bench",
+  "slug": "toy-storage-bench",
+  "form": "toy-storage-bench",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "3열·1단 수납 · 보강·분할형",
+  "designFeatures": [
+    "3열·1단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-toy-storage-bench-002-v1",
+  "glb": "176-toy-storage-bench/ew3d-interior-200-toy-storage-bench-002-v1.glb",
+  "preview": "176-toy-storage-bench/ew3d-interior-200-toy-storage-bench-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0944,
+    "depth": 0.5596,
+    "height": 0.38
+  },
+  "triangles": 396,
+  "bytes": 58056,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.35200000000000004,
+        0.049,
+        -0.027825000000000016
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.049,
+        -0.027825000000000016
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.3519999999999999,
+        0.049,
+        -0.027825000000000016
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-03": {
+      "position": [
+        -0.516,
+        0.16,
+        0.221025
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-04": {
+      "position": [
+        -0.164,
+        0.16,
+        0.221025
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-05": {
+      "position": [
+        0.18799999999999992,
+        0.16,
+        0.221025
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "seat-06": {
+      "position": [
+        0.0,
+        0.384,
+        -0.027825000000000016
+      ],
+      "kind": "seat"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "5f9308137cd008ef23b313096823240000b2d3c0c5eb07b90613e000d88ed1a6",
+  "fileSHA256": "d1bbd5a56b90739d2bd465ebe8901a3ce68ec8a5a1fbcc34c7744c3bdd2339db",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

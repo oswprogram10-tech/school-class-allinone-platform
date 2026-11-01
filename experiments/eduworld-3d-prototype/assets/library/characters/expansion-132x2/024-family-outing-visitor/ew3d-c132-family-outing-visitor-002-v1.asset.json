@@ -1,0 +1,171 @@
+{
+  "number": 24,
+  "groupNumber": 4,
+  "group": "주민·가족·생활 인물",
+  "name": "가족 나들이 방문객",
+  "slug": "family-outing-visitor",
+  "kind": "character",
+  "identifyingFeatures": "피크닉 가방·물병·길 안내 지도",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "가족 나들이 방문객",
+  "scientificName": "family outing visitor",
+  "form": "family-outing-visitor",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-family-outing-visitor-002-v1",
+  "glb": "024-family-outing-visitor/ew3d-c132-family-outing-visitor-002-v1.glb",
+  "preview": "024-family-outing-visitor/ew3d-c132-family-outing-visitor-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0142,
+    "depth": 0.5782,
+    "height": 1.8229
+  },
+  "nominalBodyHeightGameUnits": 1.784,
+  "triangles": 3272,
+  "bytes": 423564,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.4523152084591687,
+        1.3039841830926848,
+        0.15551614642621772
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.3279376224077656,
+        0.9940207297345877,
+        0.15551614642621772
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.0354250520874714,
+        1.640347971960937,
+        0.16408823917081064
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04999660030004285,
+        1.640347971960937,
+        0.16408823917081064
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.007285774106285725,
+        1.6246360313941646,
+        0.027255407105625795
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.007285774106285725,
+        0.0,
+        0.06466478940746512
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.13486987864070368,
+        0.0,
+        0.005878617218860474
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.14944142685327513,
+        0.0,
+        0.12345096159606975
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.007285774106285725,
+        1.0902162842250316,
+        0.6471823138218201
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.007285774106285725,
+        0.05,
+        0.289121083218501
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "shirt 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "등에 붙은 pack",
+    "pack 착용 소품",
+    "fruitbasket 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "shirt",
+    "headgear": "cap",
+    "primary": "fruitbasket",
+    "secondary": "pack",
+    "pose": "single"
+  },
+  "visualSignature": "턱선 길이 머리 · shirt 역할 의상 · single 정적 자세 · cap 머리 장비 · 등에 붙은 pack · pack 착용 소품 · fruitbasket 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "50914d567f598409bcc6d9f782302cf0ce9947ff455ea7f922b6e2eeac2b0e7e",
+  "fileSHA256": "655d005b0b1fc4ead651b6c94759f1970e452ad0bd3ae3baa902a8672fd6ce43",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "024-family-outing-visitor/ew3d-c132-family-outing-visitor-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

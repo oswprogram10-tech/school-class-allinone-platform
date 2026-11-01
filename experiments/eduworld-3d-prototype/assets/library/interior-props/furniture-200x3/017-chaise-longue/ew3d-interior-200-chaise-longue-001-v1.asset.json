@@ -1,0 +1,56 @@
+{
+  "number": 17,
+  "localIndex": 6,
+  "groupNumber": 2,
+  "group": "소파·라운지 좌석",
+  "koreanName": "긴 휴식 의자",
+  "scientificName": "chaise longue",
+  "slug": "chaise-longue",
+  "form": "chaise-longue",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · 34도 등받이 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "34도 등받이",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-chaise-longue-001-v1",
+  "glb": "017-chaise-longue/ew3d-interior-200-chaise-longue-001-v1.glb",
+  "preview": "017-chaise-longue/ew3d-interior-200-chaise-longue-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8,
+    "depth": 1.7181,
+    "height": 0.9233
+  },
+  "triangles": 140,
+  "bytes": 24352,
+  "anchors": {
+    "recline-00": {
+      "position": [
+        0.0,
+        0.475,
+        0.2790628590709399
+      ],
+      "kind": "recline"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "6eca77f8ca85c751c78368cdd534a67c82918b7735632819368368fa6fb5e8a9",
+  "fileSHA256": "35810628efd9784da39e7e0e78163300eaea5a19386c5915694025e88ef8b65e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

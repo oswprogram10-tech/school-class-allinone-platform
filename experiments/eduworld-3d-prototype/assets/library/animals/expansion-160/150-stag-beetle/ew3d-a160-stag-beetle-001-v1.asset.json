@@ -1,0 +1,187 @@
+{
+  "number": 150,
+  "groupNumber": 19,
+  "group": "날개·꽃 주변 관찰 곤충",
+  "koreanName": "사슴벌레",
+  "slug": "stag-beetle",
+  "silhouetteCue": "큰 턱·딱지날개·굵은 다리",
+  "habitat": "풀밭·정원·숲",
+  "placement": "ground",
+  "scaleClass": "미소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/150-stag-beetle/ew3d-a160-stag-beetle-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "stag beetle",
+  "form": "stag-beetle",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-stag-beetle-001-v1",
+  "glb": "150-stag-beetle/ew3d-a160-stag-beetle-001-v1.glb",
+  "preview": "150-stag-beetle/ew3d-a160-stag-beetle-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.047,
+    "depth": 0.0878,
+    "height": 0.0286
+  },
+  "triangles": 2792,
+  "bytes": 364052,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.010672530290320474,
+        0.018770848559342596,
+        0.012082808916612866
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.8575365629190411,
+        0.10088665446106367,
+        0.5044332723053183
+      ]
+    },
+    "leg.-1.0": {
+      "position": [
+        -0.023111111111111114,
+        0.00016114181082786542,
+        0.008096037153246877
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.1": {
+      "position": [
+        -0.023111111111111114,
+        0.00016114181082786542,
+        -0.0070706295134197895
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.2": {
+      "position": [
+        -0.023111111111111114,
+        0.00016114181082786542,
+        -0.022237296180086456
+      ],
+      "kind": "limb-tip"
+    },
+    "eye.right": {
+      "position": [
+        0.009802483753137692,
+        0.018770848559342596,
+        0.013561888029823603
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.8575365629190411,
+        0.10088665446106367,
+        0.5044332723053183
+      ]
+    },
+    "leg.1.0": {
+      "position": [
+        0.023111111111111114,
+        0.00016114181082786542,
+        0.008096037153246877
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.1": {
+      "position": [
+        0.023111111111111114,
+        0.00016114181082786542,
+        -0.0070706295134197895
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.2": {
+      "position": [
+        0.023111111111111114,
+        0.00016114181082786542,
+        -0.022237296180086456
+      ],
+      "kind": "limb-tip"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "ground-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "ground-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.014277926411572961,
+        0.04390396284675313
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "큰 턱 한 쌍·길쭉한 딱지날개·여섯 다리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 150,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.1,
+    "eyeStyle": "faceted compound eye with small reflection",
+    "bodyPlan": "adult-insect",
+    "legCount": 6,
+    "antennaCount": 2,
+    "visibleBodyRegions": 3,
+    "wingCountRepresented": 0
+  },
+  "recommendedDisplayScale": 3.4165480807182553,
+  "appliedScale": 1.0,
+  "geometrySHA256": "79ec9f4564d3a8b4dd8b25ab2a9022f7aec84e29be2c74f95e2d587e05252f2a",
+  "fileSHA256": "9fddfb8ba12a02bbab2d22c18316c460079c3df2656ebd0610affaad6caf3999",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "150-stag-beetle/ew3d-a160-stag-beetle-001-v1-side.png",
+  "visualSignature": "큰 턱 한 쌍·길쭉한 딱지날개·여섯 다리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 150,
+    "face": "작은 겹눈을 큰 턱과 분리해 또렷하게",
+    "identity": "큰 턱 한 쌍과 딱지날개 유지",
+    "caution": "턱을 뿔이나 입술로 바꾸지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

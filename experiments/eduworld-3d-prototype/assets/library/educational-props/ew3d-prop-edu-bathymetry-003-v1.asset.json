@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 39,
+  "slug": "bathymetry",
+  "variant": 3,
+  "koreanName": "해저 지형 측량 테이블",
+  "variationName": "해저 등고선 관찰형",
+  "assetId": "ew3d-prop-edu-bathymetry-003",
+  "glb": "ew3d-prop-edu-bathymetry-003-v1.glb",
+  "preview": "ew3d-prop-edu-bathymetry-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3,
+    "depth": 0.8667,
+    "height": 0.5552
+  },
+  "triangles": 2614,
+  "bytes": 336456,
+  "meshSHA256": "c9b540a295d410131ba3d4e49b4d1f3ac7cb2e65d2845e1360adeabd3bbdff2e",
+  "features": [
+    "underwater terrain contour lines"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

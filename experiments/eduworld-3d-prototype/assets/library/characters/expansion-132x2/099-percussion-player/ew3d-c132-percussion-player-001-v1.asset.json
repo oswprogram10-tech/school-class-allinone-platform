@@ -1,0 +1,169 @@
+{
+  "number": 99,
+  "groupNumber": 17,
+  "group": "음악·공연",
+  "name": "타악 연주자",
+  "slug": "percussion-player",
+  "kind": "character",
+  "identifyingFeatures": "북채·작은 타악기·리듬 자세",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "타악 연주자",
+  "scientificName": "percussion player",
+  "form": "percussion-player",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-percussion-player-001-v1",
+  "glb": "099-percussion-player/ew3d-c132-percussion-player-001-v1.glb",
+  "preview": "099-percussion-player/ew3d-c132-percussion-player-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7496,
+    "depth": 0.6899,
+    "height": 1.7882
+  },
+  "nominalBodyHeightGameUnits": 1.75,
+  "triangles": 3204,
+  "bytes": 414888,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.27522317416571807,
+        0.9960457731711699,
+        -0.053471930980768106
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.30143490503864356,
+        0.9750763884728296,
+        -0.06395662332993832
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.05500269606374694,
+        1.6090857348271521,
+        -0.05554790006590382
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.028790965190821388,
+        1.6090857348271521,
+        -0.05554790006590382
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.013105865436462777,
+        1.593673237073872,
+        -0.18977293151998084
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.013105865436462777,
+        0.0,
+        -0.1530765082978851
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1336798274519202,
+        0.0,
+        -0.1530765082978851
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.10746809657899464,
+        0.0,
+        -0.1530765082978851
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.013105865436462777,
+        1.0694386196153616,
+        0.41833922473189133
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.013105865436462777,
+        0.05,
+        0.3449463782876999
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "suit 역할 의상",
+    "work 정적 자세",
+    "cap 머리 장비",
+    "drum 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "suit",
+    "headgear": "cap",
+    "primary": "drum",
+    "secondary": "none",
+    "pose": "work"
+  },
+  "visualSignature": "둥근 곱슬 머리 · suit 역할 의상 · work 정적 자세 · cap 머리 장비 · drum 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "faf34839b170c75bd03144a9387bf8cde13f817553623ecc206aabd27d8b878b",
+  "fileSHA256": "09ec006a20d302e6047227c2bae2c33db18a7bfcb3b4487cbed8fc33132fbba6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "099-percussion-player/ew3d-c132-percussion-player-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

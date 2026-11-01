@@ -1,0 +1,79 @@
+{
+  "number": 9,
+  "koreanName": "스칼렛오크",
+  "scientificName": "Quercus coccinea",
+  "slug": "quercus-coccinea",
+  "groupNumber": 2,
+  "group": "해외 참나무",
+  "architecture": "oak",
+  "leafType": "oak-pointed",
+  "signature": "깊은 잎 갈래·열린 가지 구조",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-quercus-coccinea-001-v1",
+  "glb": "009-quercus-coccinea/ew3d-nature-broadleaf-quercus-coccinea-001-v1.glb",
+  "preview": "009-quercus-coccinea/ew3d-nature-broadleaf-quercus-coccinea-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.059,
+    "depth": 5.1904,
+    "height": 5.8247
+  },
+  "triangles": 3296,
+  "bytes": 422944,
+  "geometrySHA256": "899f815240b1b56ba9d8b3c80c8b1dc6cd3429b4c3145d94b70c65a61b454a83",
+  "fileSHA256": "9787ff5dc2ecc83904931ee275b1a125171099767f7695d0f8396a1cc12848c5",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.11139132203755797,
+        0.004692053099583102,
+        -0.020042352104812977
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.1488379548882916,
+        1.504692053099583,
+        -0.0002153491755719876
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.12157530696176927,
+        4.684692053099583,
+        -0.00660731314284334
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.30239999999999995,
+      "height": 1.5,
+      "center": [
+        -0.11139132203755797,
+        0.7546920530995831,
+        -0.020042352104812977
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

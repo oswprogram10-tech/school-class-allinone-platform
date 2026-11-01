@@ -1,0 +1,62 @@
+{
+  "number": 33,
+  "koreanName": "풍접초",
+  "scientificName": "Cleome hassleriana",
+  "modeledTaxon": "Cleome hassleriana",
+  "slug": "cleome-hassleriana",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "풍접초"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-cleome-hassleriana-002-v1",
+  "glb": "033-cleome-hassleriana/ew3d-nature-flower-groundcover-cleome-hassleriana-002-v1.glb",
+  "preview": "033-cleome-hassleriana/ew3d-nature-flower-groundcover-cleome-hassleriana-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5427,
+    "depth": 0.5833,
+    "height": 0.7992
+  },
+  "triangles": 2556,
+  "bytes": 328788,
+  "habit": "clump",
+  "floralArchitecture": "spider",
+  "leafType": "palmate",
+  "signature": "clump / spider / palmate 잎 / 4갈래 기본 화피",
+  "petalColor": "DEB8CE",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.00331268381737157,
+        0.0023814816579802263,
+        -0.0019345011989124195
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.00331268381737157,
+        0.0023814816579802263,
+        -0.0019345011989124195
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "bf436541194ae195559d6e95cf21988d31f145862ef0e776db8c6715431431e8",
+  "fileSHA256": "041a60db1f7f56f9bc4e5750eb85ac10e4d2bd62d62816e05e0ac7c75a0bdb02",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

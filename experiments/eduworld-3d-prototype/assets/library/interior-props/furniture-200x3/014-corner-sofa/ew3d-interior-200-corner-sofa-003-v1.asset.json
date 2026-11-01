@@ -1,0 +1,114 @@
+{
+  "number": 14,
+  "localIndex": 3,
+  "groupNumber": 2,
+  "group": "소파·라운지 좌석",
+  "koreanName": "코너 소파",
+  "scientificName": "corner sofa",
+  "slug": "corner-sofa",
+  "form": "corner-sofa",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "측판 지지대 · 4개 분할 쿠션 · 1개 분할 쿠션 · 다단·모듈형",
+  "designFeatures": [
+    "측판 지지대",
+    "4개 분할 쿠션",
+    "1개 분할 쿠션",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-corner-sofa-003-v1",
+  "glb": "014-corner-sofa/ew3d-interior-200-corner-sofa-003-v1.glb",
+  "preview": "014-corner-sofa/ew3d-interior-200-corner-sofa-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.4804,
+    "depth": 1.2804,
+    "height": 0.935
+  },
+  "triangles": 316,
+  "bytes": 47292,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        -1.005675,
+        0.464,
+        -0.23764999999999994
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-01": {
+      "position": [
+        -0.5684250000000002,
+        0.464,
+        -0.23764999999999994
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-02": {
+      "position": [
+        -0.13117500000000004,
+        0.464,
+        -0.23764999999999994
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-03": {
+      "position": [
+        0.3060749999999999,
+        0.464,
+        -0.23764999999999994
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-04": {
+      "position": [
+        0.8162,
+        0.464,
+        0.10185000000000005
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "eece74dd422ad87abb18ce68189b50a8f5d7b3411380dd50c36999f56d5edd8b",
+  "fileSHA256": "fba1a8d3161e62c3bd61478ecbbaab3eed9529e203fae7aa0291fa1567df1633",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

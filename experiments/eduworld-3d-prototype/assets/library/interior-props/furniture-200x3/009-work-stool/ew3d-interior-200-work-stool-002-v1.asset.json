@@ -1,0 +1,61 @@
+{
+  "number": 9,
+  "localIndex": 8,
+  "groupNumber": 1,
+  "group": "의자·스툴",
+  "koreanName": "작업용 스툴",
+  "scientificName": "work stool",
+  "slug": "work-stool",
+  "form": "work-stool",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "네 다리 · four 좌석 프레임 · 보강·분할형",
+  "designFeatures": [
+    "네 다리",
+    "four 좌석 프레임",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-work-stool-002-v1",
+  "glb": "009-work-stool/ew3d-interior-200-work-stool-002-v1.glb",
+  "preview": "009-work-stool/ew3d-interior-200-work-stool-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4032,
+    "depth": 0.4279,
+    "height": 0.48
+  },
+  "triangles": 112,
+  "bytes": 19560,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        0.0,
+        0.485,
+        -0.0039375000000000104
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "c8685ba6084ff152b3c30fcb29cd983b98d403970c5be2f6911b941e7744b88f",
+  "fileSHA256": "37965e31d1f0c651e0120ff1f49af4bf1225b127f48b65df9730893e49ddb0be",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

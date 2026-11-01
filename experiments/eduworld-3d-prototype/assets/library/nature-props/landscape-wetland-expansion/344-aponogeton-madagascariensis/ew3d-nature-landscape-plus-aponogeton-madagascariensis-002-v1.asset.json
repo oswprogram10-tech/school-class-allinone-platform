@@ -1,0 +1,65 @@
+{
+  "number": 344,
+  "koreanName": "레이스플랜트",
+  "scientificName": "Aponogeton madagascariensis",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "lattice-rosette",
+  "height": 0.4,
+  "seed": 3015071307,
+  "variantCount": 2,
+  "slug": "aponogeton-madagascariensis",
+  "source": {
+    "title": "Tropica aquatic plant profiles",
+    "url": "https://tropica.com/en/plants/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "실제로 구멍이 뚫린 그물 잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-aponogeton-madagascariensis-002-v1",
+  "glb": "344-aponogeton-madagascariensis/ew3d-nature-landscape-plus-aponogeton-madagascariensis-002-v1.glb",
+  "preview": "344-aponogeton-madagascariensis/ew3d-nature-landscape-plus-aponogeton-madagascariensis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5834,
+    "depth": 0.391,
+    "height": 0.3901
+  },
+  "triangles": 11784,
+  "bytes": 1490992,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.07371053078248002,
+        0.009124520849553966,
+        0.018555743071796416
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.07371053078248002,
+        0.509124520849554,
+        0.018555743071796416
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "67395a3c0bd94a91ec943866fd81c62f76c2459b03d8463001fc751dfa9f0dd6",
+  "fileSHA256": "dc51fd448445188de76e6d1a415280d2a11fd9e4029ed3de16b3e0525c5e0a25",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

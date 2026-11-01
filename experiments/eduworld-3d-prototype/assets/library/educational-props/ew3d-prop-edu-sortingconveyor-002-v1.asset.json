@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 64,
+  "slug": "sortingconveyor",
+  "variant": 2,
+  "koreanName": "분류 알고리즘 컨베이어",
+  "variationName": "다단 분류·수거함",
+  "assetId": "ew3d-prop-edu-sortingconveyor-002",
+  "glb": "ew3d-prop-edu-sortingconveyor-002-v1.glb",
+  "preview": "ew3d-prop-edu-sortingconveyor-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3476,
+    "depth": 0.85,
+    "height": 0.7152
+  },
+  "triangles": 1704,
+  "bytes": 221036,
+  "meshSHA256": "a3b4eb86611d0ca9c878082d6d690f9216bab617308f4b827e4b457b365f3c0d",
+  "features": [
+    "three stepped sort conveyors and receiving bins"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "number": 81,
+  "typeNumber": 23,
+  "family": "shophouse",
+  "typeName": "소형 상가주택",
+  "groupNumber": 4,
+  "group": "상업·작업·전환 주거",
+  "variant": 2,
+  "variantName": "모퉁이 점포형",
+  "name": "소형 상가주택 · 모퉁이 점포형",
+  "features": "모퉁이 점포형",
+  "assetId": "ew3d-bld-res-urban-shophouse-002-v1",
+  "glb": "23-shophouse/ew3d-bld-res-urban-shophouse-002-v1.glb",
+  "dimensions": {
+    "width": 6.375,
+    "depth": 5.025,
+    "height": 5.39
+  },
+  "entrance": {
+    "x": 1.8845,
+    "y": 0.0,
+    "z": 2.3875,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 2252,
+  "bytes": 290472,
+  "geometrySHA256": "46931bcf95b99c98f83f76396fd469ac3d7ed08420d20cb8399683d573b9fa51",
+  "fileSHA256": "82394152e92db9f452519b54d8693a210c7feb42856a70a87e2f4bb9ba72adf7",
+  "preview": "23-shophouse/ew3d-bld-res-urban-shophouse-002-v1-oblique.png",
+  "frontPreview": "23-shophouse/ew3d-bld-res-urban-shophouse-002-v1-front.png",
+  "sidePreview": "23-shophouse/ew3d-bld-res-urban-shophouse-002-v1-side.png",
+  "koreanName": "소형 상가주택",
+  "englishName": "urban shophouse structure 2",
+  "dimensionsGameUnits": {
+    "width": 6.375,
+    "depth": 5.025,
+    "height": 5.39
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        -0.0875,
+        0.985,
+        -0.2625
+      ],
+      "size": [
+        5.8,
+        1.65,
+        4
+      ],
+      "rotation": 0,
+      "floors": 1
+    },
+    {
+      "center": [
+        -0.0875,
+        3.46,
+        -0.4625
+      ],
+      "size": [
+        5.8,
+        3.3,
+        3.7
+      ],
+      "rotation": 0,
+      "floors": 2
+    },
+    {
+      "center": [
+        2.4625,
+        2.635,
+        1.2375
+      ],
+      "size": [
+        1.05,
+        4.949999999999999,
+        1.35
+      ],
+      "rotation": 0,
+      "floors": 3
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 23,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

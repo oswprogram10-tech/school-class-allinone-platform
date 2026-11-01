@@ -1,0 +1,28 @@
+{
+  "ideaNumber": 20,
+  "slug": "plantcell",
+  "variant": 2,
+  "koreanName": "식물 세포 단면 모형",
+  "variationName": "소기관 확대 관찰형",
+  "assetId": "ew3d-prop-edu-plantcell-002",
+  "glb": "ew3d-prop-edu-plantcell-002-v1.glb",
+  "preview": "ew3d-prop-edu-plantcell-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.05,
+    "depth": 0.75,
+    "height": 0.625
+  },
+  "triangles": 1672,
+  "bytes": 216964,
+  "meshSHA256": "e6fe81561cd4d0da5a598f8b483c6dbe990434ab969d5ae7fba10ee88074897f",
+  "features": [
+    "rectangular cell wall, vacuole and chloroplasts",
+    "raised organelle study"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

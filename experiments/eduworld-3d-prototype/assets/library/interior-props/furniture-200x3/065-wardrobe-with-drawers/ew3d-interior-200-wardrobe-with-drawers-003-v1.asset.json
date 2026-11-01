@@ -1,0 +1,296 @@
+{
+  "number": 65,
+  "localIndex": 4,
+  "groupNumber": 7,
+  "group": "옷장·사물함",
+  "koreanName": "서랍 결합 옷장",
+  "scientificName": "wardrobe with drawers",
+  "slug": "wardrobe-with-drawers",
+  "form": "wardrobe-with-drawers",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "4열·4단 수납 · 3열·1단 수납 · 아래 서랍·위 여닫이 분리 · 다단·모듈형",
+  "designFeatures": [
+    "4열·4단 수납",
+    "3열·1단 수납",
+    "아래 서랍·위 여닫이 분리",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-wardrobe-with-drawers-003-v1",
+  "glb": "065-wardrobe-with-drawers/ew3d-interior-200-wardrobe-with-drawers-003-v1.glb",
+  "preview": "065-wardrobe-with-drawers/ew3d-interior-200-wardrobe-with-drawers-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3674,
+    "depth": 0.5704,
+    "height": 1.8
+  },
+  "triangles": 1948,
+  "bytes": 259516,
+  "anchors": {
+    "static-hinge-reference-00": {
+      "position": [
+        -0.6704500000000001,
+        0.0525,
+        0.23085999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-01": {
+      "position": [
+        -0.6704500000000001,
+        0.1575,
+        0.23085999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-02": {
+      "position": [
+        -0.6704500000000001,
+        0.2625,
+        0.23085999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-03": {
+      "position": [
+        -0.6704500000000001,
+        0.3675,
+        0.23085999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-04": {
+      "position": [
+        -0.3286,
+        0.0525,
+        0.23085999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-05": {
+      "position": [
+        -0.3286,
+        0.1575,
+        0.23085999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-06": {
+      "position": [
+        -0.3286,
+        0.2625,
+        0.23085999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-07": {
+      "position": [
+        -0.3286,
+        0.3675,
+        0.23085999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-08": {
+      "position": [
+        0.013250000000000012,
+        0.0525,
+        0.23085999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-09": {
+      "position": [
+        0.013250000000000012,
+        0.1575,
+        0.23085999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-10": {
+      "position": [
+        0.013250000000000012,
+        0.2625,
+        0.23085999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-11": {
+      "position": [
+        0.013250000000000012,
+        0.3675,
+        0.23085999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-12": {
+      "position": [
+        0.35510000000000014,
+        0.0525,
+        0.23085999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-13": {
+      "position": [
+        0.35510000000000014,
+        0.1575,
+        0.23085999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-14": {
+      "position": [
+        0.35510000000000014,
+        0.2625,
+        0.23085999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-15": {
+      "position": [
+        0.35510000000000014,
+        0.3675,
+        0.23085999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-16": {
+      "position": [
+        -0.6704500000000001,
+        1.11,
+        0.23085999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-17": {
+      "position": [
+        -0.21465,
+        1.11,
+        0.23085999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-18": {
+      "position": [
+        0.24114999999999995,
+        1.11,
+        0.23085999999999998
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "62a344cfb59c4fa2b6b81a82288b42eec82a03360caf133d7585cb9e0e969078",
+  "fileSHA256": "94e83ad12919cd255835793278d1ce642bcd725908d26bba0cff0f2469a264d2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

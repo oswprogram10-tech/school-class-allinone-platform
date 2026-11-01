@@ -1,0 +1,78 @@
+{
+  "number": 292,
+  "koreanName": "큰빈카",
+  "scientificName": "Vinca major",
+  "modeledTaxon": "Vinca major",
+  "slug": "vinca-major",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "큰빈카"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-vinca-major-001-v1",
+  "glb": "292-vinca-major/ew3d-nature-flower-groundcover-vinca-major-001-v1.glb",
+  "preview": "292-vinca-major/ew3d-nature-flower-groundcover-vinca-major-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3369,
+    "depth": 0.3628,
+    "height": 0.1206
+  },
+  "triangles": 3768,
+  "bytes": 482100,
+  "habit": "mat",
+  "floralArchitecture": "pinwheel",
+  "leafType": "oval",
+  "signature": "mat / pinwheel / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "AEB9DC",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.007782124321780479,
+        0.002757158164590902,
+        0.029379586077903364
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04243059274545128,
+        0.002757158164590902,
+        0.029379586077903364
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.054798974716474824,
+        0.002757158164590902,
+        0.08670937090046098
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.017827996768499402,
+        0.002757158164590902,
+        -0.08509643958665007
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "40d62ec68365c065002c9b415670f9a8db2a44808dbe5b1110f39de4042bbed5",
+  "fileSHA256": "f393a1e636f09ceee726b3b5dcae44d9f9250f91ad08580f3cd9ed8d88f99773",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

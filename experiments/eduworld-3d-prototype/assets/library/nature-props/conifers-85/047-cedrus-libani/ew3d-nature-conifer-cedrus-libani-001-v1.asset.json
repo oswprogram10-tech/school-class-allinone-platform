@@ -1,0 +1,77 @@
+{
+  "number": 47,
+  "koreanName": "레바논시다",
+  "scientificName": "Cedrus libani",
+  "slug": "cedrus-libani",
+  "groupNumber": 10,
+  "group": "시다·미송류",
+  "architecture": "flatcedar",
+  "signature": "굵은 수평 가지·평평한 성목 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-cedrus-libani-001-v1",
+  "glb": "047-cedrus-libani/ew3d-nature-conifer-cedrus-libani-001-v1.glb",
+  "preview": "047-cedrus-libani/ew3d-nature-conifer-cedrus-libani-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.4201,
+    "depth": 5.6412,
+    "height": 4.5863
+  },
+  "triangles": 5866,
+  "bytes": 746624,
+  "geometrySHA256": "e52d88eea2b719031d6f4e08276f9468a719f78f3b6dc562c5a78809499f162f",
+  "fileSHA256": "7e1b0311c0508665252a9a503f2202c2da7815171a8f1473c30df26d586adfe2",
+  "anchors": {
+    "root": {
+      "position": [
+        0.267017436072031,
+        0.00545036565128125,
+        -0.20356320985493426
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.27559090038913314,
+        1.797450365651281,
+        -0.17924900194544321
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.16241964629797193,
+        4.373450365651281,
+        -0.22076094272160765
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.25171999999999994,
+      "height": 1.7919999999999998,
+      "center": [
+        0.267017436072031,
+        0.9014503656512811,
+        -0.20356320985493426
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "candidateId": "SKY-10",
+  "assetId": "ew3d-landmark-sky-10-v1",
+  "phase": 2,
+  "koreanName": "거킨",
+  "englishName": "30 St Mary Axe The Gherkin",
+  "group": "마천루·고층",
+  "glb": "SKY-10/ew3d-landmark-sky-10-v1.glb",
+  "preview": "SKY-10/ew3d-landmark-sky-10-v1-preview.png",
+  "sidePreview": "SKY-10/ew3d-landmark-sky-10-v1-side.png",
+  "rearPreview": "SKY-10/ew3d-landmark-sky-10-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.8,
+    "depth": 6.8,
+    "height": 22.0179
+  },
+  "triangles": 10168,
+  "bytes": 1290064,
+  "fileSHA256": "660a1aa9094303acf75ce8364b9f71e99cdb3bc80aad14671faf17b3567f41ad",
+  "geometrySHA256": "bbd4075653f58ac2bb5dc30c455095f86da9644943ed67f5aab8de38d5674b13",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 2.40639,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "office",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "통형 회전체·대각 띠",
+    "회전체 단면과 성긴 다이아몬드 격자 사용",
+    "본체 한 동"
+  ],
+  "landmarkStructure": {
+    "barrelProfile": true,
+    "diagonalFamilies": 2
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.skanska.com/uk/en-gb/projects/30-st-mary-axe?epslanguage=en-GB"
+  ],
+  "sourceScope": "본체 한 동",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "sky-10-hex",
+    "description": "둥근 외피에 끼워지는 육각 유리 현관",
+    "kind": "hex",
+    "canopy": "round",
+    "surround": "silver",
+    "leafMaterial": "glassdeep",
+    "leafWidth": 1.35,
+    "leafHeight": 1.9,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.13,
+      2.2863901515089364
+    ],
+    "portalBounds": {
+      "min": [
+        -0.855,
+        0.18,
+        1.43194394842524
+      ],
+      "max": [
+        0.855,
+        2.3000000000000003,
+        2.2113901515089363
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.513,
+        0.34,
+        1.5719439484252404
+      ],
+      [
+        -0.513,
+        0.65,
+        1.6722429328765878
+      ],
+      [
+        -0.513,
+        1.05,
+        1.8016609773299395
+      ],
+      [
+        -0.513,
+        1.5,
+        1.9309488470251748
+      ],
+      [
+        -0.513,
+        1.85,
+        2.0238524202466017
+      ],
+      [
+        0.0,
+        0.34,
+        1.6628291751131135
+      ],
+      [
+        0.0,
+        0.65,
+        1.7562929495260104
+      ],
+      [
+        0.0,
+        1.05,
+        1.8768913681232968
+      ],
+      [
+        0.0,
+        1.5,
+        1.9984865782875092
+      ],
+      [
+        0.0,
+        1.85,
+        2.091390151508936
+      ],
+      [
+        0.513,
+        0.34,
+        1.5719439484252402
+      ],
+      [
+        0.513,
+        0.65,
+        1.6722429328765878
+      ],
+      [
+        0.513,
+        1.05,
+        1.801660977329939
+      ],
+      [
+        0.513,
+        1.5,
+        1.9309488470251752
+      ],
+      [
+        0.513,
+        1.85,
+        2.023852420246602
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 9416,
+      "matchedOriginalBodyTriangles": 9416,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.1060000000000001
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      3.4189999999999996
+    ]
+  }
+}

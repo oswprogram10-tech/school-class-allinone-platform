@@ -1,0 +1,144 @@
+{
+  "id": "pilot-library",
+  "name": "도서관 체험 실내",
+  "assetId": "glb:library-neighborhood",
+  "version": 1,
+  "width": 5.8,
+  "depth": 5.8,
+  "height": 3,
+  "spawn": {
+    "x": 0,
+    "y": 0,
+    "z": 2
+  },
+  "exit": {
+    "x": 0,
+    "z": 2.42
+  },
+  "exitRadius": 0.95,
+  "glb": "assets/interiors/pilot-library-v1.glb",
+  "courtyard": false,
+  "boxes": [
+    {
+      "name": "floor",
+      "x": 0,
+      "y": -0.12,
+      "z": 0,
+      "width": 5.8,
+      "height": 0.12,
+      "depth": 5.8,
+      "color": "#D7C5A2",
+      "solid": false
+    },
+    {
+      "name": "wall-north",
+      "x": 0,
+      "y": 0,
+      "z": -2.9,
+      "width": 5.8,
+      "height": 3,
+      "depth": 0.15,
+      "color": "#EEE4CF",
+      "solid": true
+    },
+    {
+      "name": "wall-west",
+      "x": -2.9,
+      "y": 0,
+      "z": 0,
+      "width": 0.15,
+      "height": 3,
+      "depth": 5.8,
+      "color": "#EEE4CF",
+      "solid": true
+    },
+    {
+      "name": "wall-east",
+      "x": 2.9,
+      "y": 0,
+      "z": 0,
+      "width": 0.15,
+      "height": 3,
+      "depth": 5.8,
+      "color": "#EEE4CF",
+      "solid": true
+    },
+    {
+      "name": "wall-south-left",
+      "x": -1.75,
+      "y": 0,
+      "z": 2.9,
+      "width": 2.3,
+      "height": 3,
+      "depth": 0.15,
+      "color": "#EEE4CF",
+      "solid": true
+    },
+    {
+      "name": "wall-south-right",
+      "x": 1.75,
+      "y": 0,
+      "z": 2.9,
+      "width": 2.3,
+      "height": 3,
+      "depth": 0.15,
+      "color": "#EEE4CF",
+      "solid": true
+    },
+    {
+      "name": "door-lintel",
+      "x": 0,
+      "y": 2.7,
+      "z": 2.9,
+      "width": 1.2,
+      "height": 0.3,
+      "depth": 0.15,
+      "color": "#CCB894",
+      "solid": false
+    },
+    {
+      "name": "shelf-left",
+      "y": 0,
+      "height": 1.8,
+      "color": "#A68C67",
+      "solid": true,
+      "x": -2.35,
+      "z": -0.6,
+      "width": 0.45,
+      "depth": 2.6
+    },
+    {
+      "name": "shelf-back",
+      "y": 0,
+      "height": 1.8,
+      "color": "#A68C67",
+      "solid": true,
+      "x": 0,
+      "z": -2.35,
+      "width": 2.6,
+      "depth": 0.4
+    },
+    {
+      "name": "reading-table",
+      "y": 0,
+      "height": 0.75,
+      "color": "#CAB382",
+      "solid": true,
+      "x": 0.9,
+      "z": -0.3,
+      "width": 1.15,
+      "depth": 0.9
+    },
+    {
+      "name": "counter",
+      "y": 0,
+      "height": 0.9,
+      "color": "#90ACA0",
+      "solid": true,
+      "x": 2.3,
+      "z": 1.3,
+      "width": 0.45,
+      "depth": 1
+    }
+  ]
+}

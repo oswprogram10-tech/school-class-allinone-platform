@@ -1,0 +1,86 @@
+{
+  "number": 310,
+  "koreanName": "서양측백 저성형",
+  "scientificName": "Thuja low cultivars",
+  "modeledTaxon": "Thuja occidentalis low cultivar",
+  "slug": "thuja-low-cultivars",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "representative-group",
+  "scopeNote": "원 목록의 포괄 항목을 대표 형태로 제작",
+  "sourceLabels": [
+    "눈측백류"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-thuja-low-cultivars-002-v1",
+  "glb": "310-thuja-low-cultivars/ew3d-nature-flower-groundcover-thuja-low-cultivars-002-v1.glb",
+  "preview": "310-thuja-low-cultivars/ew3d-nature-flower-groundcover-thuja-low-cultivars-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9907,
+    "depth": 1.18,
+    "height": 0.2708
+  },
+  "triangles": 10960,
+  "bytes": 1388288,
+  "habit": "conifer-mat",
+  "floralArchitecture": "foliage",
+  "leafType": "scale",
+  "signature": "conifer-mat / foliage / scale 잎",
+  "petalColor": "97B7A6",
+  "foliageColor": "9AB8A3",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.04285968973095125,
+        0.006673817640867177,
+        -0.007241321898902586
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.10986762603118179,
+        0.006673817640867177,
+        0.013486661810291262
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.11246495775420956,
+        0.006673817640867177,
+        0.06619253200239207
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.13077152291250563,
+        0.006673817640867177,
+        -0.22262087241650985
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.1401441954825707,
+        0.006673817640867177,
+        0.25591477306090044
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "c6c110010f2881752a4c32892385d7a3ffb0f9d1919cb9802e305e39e9713383",
+  "fileSHA256": "1612c2de9364bf574c65727e45609f352009e83e94b31b3e27c2268240261370",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

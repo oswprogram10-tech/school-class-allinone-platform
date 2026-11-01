@@ -1,0 +1,52 @@
+{
+  "number": 901,
+  "assetId": "ew3d-bld-cct-l18-01-a-v1",
+  "candidateId": "L18-01",
+  "groupId": "L18",
+  "domain": "문화·여가",
+  "family": "동식물·환경 관람",
+  "name": "식물원 온실",
+  "koreanName": "식물원 온실",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "greenhouse",
+  "interiorType": "learning",
+  "assetUnit": "독립 건물/복합시설 후보",
+  "visualFocus": "온실·큰 수조·서식환경 전시",
+  "sourceRefs": [
+    "industry",
+    "museums"
+  ],
+  "glb": "L18/ew3d-bld-cct-l18-01-a-v1.glb",
+  "preview": "L18/ew3d-bld-cct-l18-01-a-v1-preview.png",
+  "rearPreview": "L18/ew3d-bld-cct-l18-01-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.5,
+    "depth": 7.23,
+    "height": 4.1016
+  },
+  "dimensions": {
+    "width": 7.5,
+    "depth": 7.23,
+    "height": 4.1016
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.425,
+    "side": "+Z"
+  },
+  "triangles": 3092,
+  "bytes": 395884,
+  "geometrySHA256": "32450583b5700b29106b97f46ca8efd2bf64e93c0d02c74dbfb508477c909265",
+  "fileSHA256": "eb9e75b131e9553faa298de61892912b05886774c7d95000bae7069d4066105d",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

@@ -1,0 +1,173 @@
+{
+  "number": 66,
+  "groupNumber": 11,
+  "group": "농림·원예",
+  "name": "조경·정원 관리인",
+  "slug": "landscape-gardener",
+  "kind": "character",
+  "identifyingFeatures": "원예 장갑·갈퀴·물뿌리개",
+  "existingReferences": [
+    "ew3d-characters-occupationnpc-002-v1.glb"
+  ],
+  "referenceNotes": "기존 단순형을 기본 실루엣 참고로 연결",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "조경·정원 관리인",
+  "scientificName": "landscape gardener",
+  "form": "landscape-gardener",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-landscape-gardener-002-v1",
+  "glb": "066-landscape-gardener/ew3d-c132-landscape-gardener-002-v1.glb",
+  "preview": "066-landscape-gardener/ew3d-c132-landscape-gardener-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9134,
+    "depth": 0.4449,
+    "height": 1.7677
+  },
+  "nominalBodyHeightGameUnits": 1.73,
+  "triangles": 3032,
+  "bytes": 393272,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.40357453019849776,
+        1.264513809837637,
+        0.13204840932238932
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.3530607822453342,
+        0.9639326583188546,
+        0.13204840932238932
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        0.0006967537269710541,
+        1.5906961835719848,
+        0.1403610328919777
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.08353277313863003,
+        1.5906961835719848,
+        0.1403610328919777
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.042114763432800545,
+        1.5754598286501706,
+        0.0076700017973758555
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.042114763432800545,
+        0.0,
+        0.04394703732550479
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.09573797157408939,
+        0.0,
+        -0.013059732790126389
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.17996749843969048,
+        0.0,
+        0.10095380744113597
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.042114763432800545,
+        1.0572164639626145,
+        0.608832304834941
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.042114763432800545,
+        0.05,
+        0.2224300521238991
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "apron 역할 의상",
+    "single 정적 자세",
+    "straw 머리 장비",
+    "pouch 착용 소품",
+    "rake 손 도구",
+    "rake 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "apron",
+    "headgear": "straw",
+    "primary": "rake",
+    "secondary": "pouch",
+    "pose": "single"
+  },
+  "visualSignature": "짧은 머리 · apron 역할 의상 · single 정적 자세 · straw 머리 장비 · pouch 착용 소품 · rake 손 도구 · rake 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "132f8d121c047054e87fe907ddb64cd2999491a3f17f24c336ccb334f28c243a",
+  "fileSHA256": "31a19d054f1e6c1cb1d005b959fb2ef7692cc5fc9680755503152158f70f9fa6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "066-landscape-gardener/ew3d-c132-landscape-gardener-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

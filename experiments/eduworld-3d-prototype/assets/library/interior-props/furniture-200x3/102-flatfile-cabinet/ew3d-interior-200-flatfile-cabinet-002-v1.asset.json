@@ -1,0 +1,194 @@
+{
+  "number": 102,
+  "localIndex": 1,
+  "groupNumber": 11,
+  "group": "미술·음악 가구",
+  "koreanName": "도화지 평면 서랍장",
+  "scientificName": "flatfile cabinet",
+  "slug": "flatfile-cabinet",
+  "form": "flatfile-cabinet",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "1열·7단 수납 · 보강·분할형",
+  "designFeatures": [
+    "1열·7단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-flatfile-cabinet-002-v1",
+  "glb": "102-flatfile-cabinet/ew3d-interior-200-flatfile-cabinet-002-v1.glb",
+  "preview": "102-flatfile-cabinet/ew3d-interior-200-flatfile-cabinet-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2,
+    "depth": 0.9639,
+    "height": 0.85
+  },
+  "triangles": 848,
+  "bytes": 117480,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.049,
+        -0.03570000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.164,
+        -0.03570000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        0.279,
+        -0.03570000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.0,
+        0.3940000000000001,
+        -0.03570000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.0,
+        0.509,
+        -0.03570000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        0.0,
+        0.624,
+        -0.03570000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-06": {
+      "position": [
+        0.0,
+        0.739,
+        -0.03570000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-07": {
+      "position": [
+        -0.588,
+        0.060714285714285714,
+        0.42315
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-08": {
+      "position": [
+        -0.588,
+        0.18214285714285713,
+        0.42315
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-09": {
+      "position": [
+        -0.588,
+        0.30357142857142855,
+        0.42315
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-10": {
+      "position": [
+        -0.588,
+        0.425,
+        0.42315
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-11": {
+      "position": [
+        -0.588,
+        0.5464285714285714,
+        0.42315
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-12": {
+      "position": [
+        -0.588,
+        0.6678571428571428,
+        0.42315
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-13": {
+      "position": [
+        -0.588,
+        0.7892857142857143,
+        0.42315
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "24c9ec51dcfbf4802f568542fa8c62653f09fb1c8e48e66191958777fa0ecffc",
+  "fileSHA256": "c18eba86bd4ed4ee7c822371b463b7bfae0aaff3d0c9c95b2adbde49142d0ff2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

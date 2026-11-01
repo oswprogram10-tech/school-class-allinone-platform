@@ -1,0 +1,171 @@
+{
+  "number": 121,
+  "groupNumber": 21,
+  "group": "환경·공공 관리",
+  "name": "환경 미화원",
+  "slug": "street-cleaning-worker",
+  "kind": "character",
+  "identifyingFeatures": "작업 조끼·빗자루·수거 봉투",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "환경 미화원",
+  "scientificName": "street cleaning worker",
+  "form": "street-cleaning-worker",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-street-cleaning-worker-002-v1",
+  "glb": "121-street-cleaning-worker/ew3d-c132-street-cleaning-worker-002-v1.glb",
+  "preview": "121-street-cleaning-worker/ew3d-c132-street-cleaning-worker-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9134,
+    "depth": 0.3609,
+    "height": 1.7677
+  },
+  "nominalBodyHeightGameUnits": 1.73,
+  "triangles": 3056,
+  "bytes": 395660,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.40357453019849776,
+        1.264513809837637,
+        0.0973386840184281
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.3530607822453342,
+        0.9639326583188546,
+        0.0973386840184281
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        0.0006967537269710541,
+        1.5906961835719848,
+        0.1056513075880165
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.08353277313863003,
+        1.5906961835719848,
+        0.1056513075880165
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.042114763432800545,
+        1.5754598286501706,
+        -0.027039723506585372
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.042114763432800545,
+        0.0,
+        0.009237312021543563
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.09573797157408939,
+        0.0,
+        -0.04776945809408761
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.17996749843969048,
+        0.0,
+        0.06624408213717474
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.042114763432800545,
+        1.0572164639626145,
+        0.5741225795309798
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.042114763432800545,
+        0.05,
+        0.18043975945410198
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "coverall 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "utility 착용 소품",
+    "broom 손 도구",
+    "broom 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "coverall",
+    "headgear": "cap",
+    "primary": "broom",
+    "secondary": "utility",
+    "pose": "single"
+  },
+  "visualSignature": "둥근 곱슬 머리 · coverall 역할 의상 · single 정적 자세 · cap 머리 장비 · utility 착용 소품 · broom 손 도구 · broom 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "5754bcc4e7542973decd8e0ed85d4c3fcd9ec31fe30ed4d17c5731c496112164",
+  "fileSHA256": "3cc26bf5d85b2d0911c542acde6648dc850320f6e143b373ddaf73dbed5cab4e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "121-street-cleaning-worker/ew3d-c132-street-cleaning-worker-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

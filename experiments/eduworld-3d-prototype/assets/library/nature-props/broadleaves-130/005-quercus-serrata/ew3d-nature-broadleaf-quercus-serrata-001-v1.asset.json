@@ -1,0 +1,79 @@
+{
+  "number": 5,
+  "koreanName": "졸참나무",
+  "scientificName": "Quercus serrata",
+  "slug": "quercus-serrata",
+  "groupNumber": 1,
+  "group": "국내 참나무",
+  "architecture": "oak",
+  "leafType": "toothed",
+  "signature": "작은 톱니 잎·둥근 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-quercus-serrata-001-v1",
+  "glb": "005-quercus-serrata/ew3d-nature-broadleaf-quercus-serrata-001-v1.glb",
+  "preview": "005-quercus-serrata/ew3d-nature-broadleaf-quercus-serrata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.7951,
+    "depth": 6.0045,
+    "height": 5.8228
+  },
+  "triangles": 3296,
+  "bytes": 422904,
+  "geometrySHA256": "0244d013ad1e2281f35518e1fb2531fe992086248fbbab439362f6507e85f900",
+  "fileSHA256": "fefab3d308fd7f306eaad58bce508b7518e26ecd53b4ade93ee93929ac376669",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.12135569160513815,
+        0.002817616345665753,
+        -0.29360905278544336
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.1244581889178398,
+        1.5028176163456657,
+        -0.27378204985620236
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.0051504614588743225,
+        4.682817616345665,
+        -0.28017401382347373
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.30239999999999995,
+      "height": 1.5,
+      "center": [
+        -0.12135569160513815,
+        0.7528176163456658,
+        -0.29360905278544336
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "number": 18,
+  "localIndex": 7,
+  "groupNumber": 2,
+  "group": "소파·라운지 좌석",
+  "koreanName": "오토만",
+  "scientificName": "ottoman",
+  "slug": "ottoman",
+  "form": "ottoman",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-ottoman-001-v1",
+  "glb": "018-ottoman/ew3d-interior-200-ottoman-001-v1.glb",
+  "preview": "018-ottoman/ew3d-interior-200-ottoman-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.72,
+    "depth": 0.57,
+    "height": 0.405
+  },
+  "triangles": 88,
+  "bytes": 16972,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        0.0,
+        0.405,
+        0.0
+      ],
+      "kind": "seat"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "5d20326649a5c5fbeb8007e3c23a32429373056efccf9d36c53f6bc477077abc",
+  "fileSHA256": "730db6b5ea7eb5f9be390bc3394ec6d85179da43d4c1583550544993ccc7e969",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

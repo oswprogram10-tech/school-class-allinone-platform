@@ -1,0 +1,62 @@
+{
+  "number": 217,
+  "koreanName": "고광나무",
+  "scientificName": "Philadelphus schrenkii",
+  "modeledTaxon": "Philadelphus schrenkii",
+  "slug": "philadelphus-schrenkii",
+  "groupNumber": 5,
+  "group": "꽃 관목",
+  "groups": [
+    "꽃 관목"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "고광나무"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-philadelphus-schrenkii-002-v1",
+  "glb": "217-philadelphus-schrenkii/ew3d-nature-flower-groundcover-philadelphus-schrenkii-002-v1.glb",
+  "preview": "217-philadelphus-schrenkii/ew3d-nature-flower-groundcover-philadelphus-schrenkii-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.6908,
+    "depth": 1.6273,
+    "height": 1.0889
+  },
+  "triangles": 3050,
+  "bytes": 390996,
+  "habit": "shrub",
+  "floralArchitecture": "flat",
+  "leafType": "oval",
+  "signature": "shrub / flat / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "F0EADF",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.02387147292901226,
+        0.0,
+        -0.066772387311892
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.02387147292901226,
+        0.0,
+        -0.066772387311892
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "e08aaa973f80e8c38989cc2c5efde848391bfb22e97dbb6dd855b27f2c1ae17c",
+  "fileSHA256": "e77e4eeb8c4599ad37255192294da7eee32acc44fa090c32495d6be550cd5e46",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

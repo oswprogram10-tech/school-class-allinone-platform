@@ -1,0 +1,129 @@
+{
+  "number": 46,
+  "family": "izba",
+  "group": "러시아 이즈바",
+  "region": "러시아",
+  "variant": 3,
+  "slug": "family",
+  "name": "가족형 이즈바",
+  "features": "두 층·날개채·큰 현관",
+  "assetId": "glb:regional-izba-003",
+  "glb": "12-izba/ew3d-bld-res-izba-003-v1.glb",
+  "preview": "12-izba/ew3d-bld-res-izba-003-v1-preview.png",
+  "rearPreview": "12-izba/ew3d-bld-res-izba-003-v1-rear.png",
+  "dimensions": {
+    "width": 5.45,
+    "depth": 4.97,
+    "height": 5.4483
+  },
+  "bounds": {
+    "min": [
+      -2.725,
+      0.0,
+      -2.485
+    ],
+    "max": [
+      2.725,
+      5.4483,
+      2.485
+    ]
+  },
+  "triangles": 4780,
+  "bytes": 607964,
+  "geometrySHA256": "860cdbebb6f61c2b33208c59ba2eec4e4314490c9cf79422eb133ed73021ff25",
+  "fileSHA256": "08e9d3243a749fc6f26a820f5dcc7c59e2e1eee270c0c7c822f41106b12e7745",
+  "entrance": {
+    "x": -0.275,
+    "y": 0.15,
+    "z": 2.585
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": false,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        -0.275,
+        2.08,
+        -0.44
+      ],
+      "size": [
+        4.5,
+        3.8,
+        3.6
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        1.725,
+        1.18,
+        0.06
+      ],
+      "size": [
+        1.6,
+        2.0,
+        2.5
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-izba-003",
+    "name": "가족형 이즈바",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 5.45,
+      "depth": 4.97,
+      "height": 5.4483
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 5.45,
+      "depth": 4.97,
+      "height": 5.4483
+    },
+    "entrance": {
+      "x": -0.275,
+      "z": 2.585
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/12-izba/ew3d-bld-res-izba-003-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/12-izba/ew3d-bld-res-izba-003-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

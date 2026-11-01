@@ -1,0 +1,80 @@
+{
+  "number": 126,
+  "koreanName": "바오바브나무",
+  "scientificName": "Adansonia digitata",
+  "slug": "adansonia-digitata",
+  "groupNumber": 26,
+  "group": "열대·아열대 나무",
+  "architecture": "baobab",
+  "leafType": "palmate-compound",
+  "signature": "물병처럼 부푼 굵은 줄기·위쪽의 넓은 가지",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-adansonia-digitata-003-v1",
+  "glb": "126-adansonia-digitata/ew3d-nature-broadleaf-adansonia-digitata-003-v1.glb",
+  "preview": "126-adansonia-digitata/ew3d-nature-broadleaf-adansonia-digitata-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.8757,
+    "depth": 8.053,
+    "height": 6.8539
+  },
+  "triangles": 2840,
+  "bytes": 365132,
+  "geometrySHA256": "8e4b14276e3c519428077febc9c8b77c5e2cca4fa9b1fe906eafd242831b71d8",
+  "fileSHA256": "9db5faee1813927dce5935a5a58d49db4c9881b1b91c4839a5ebb36cf9106571",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.23639181305573098,
+        0.03543177085782925,
+        -0.2193823600374052
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.12528534799069907,
+        3.351751770857829,
+        -0.3013559222220349
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.6896348725045405,
+        5.539111770857829,
+        -0.7092065045044218
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 1.2348,
+      "height": 3.3163199999999997,
+      "center": [
+        -0.23639181305573098,
+        1.6935917708578292,
+        -0.2193823600374052
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

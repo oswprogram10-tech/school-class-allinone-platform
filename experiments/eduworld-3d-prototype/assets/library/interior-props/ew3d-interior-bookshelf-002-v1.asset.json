@@ -1,0 +1,62 @@
+{
+  "number": 35,
+  "slug": "bookshelf",
+  "koreanName": "책장·전시 선반",
+  "variant": 2,
+  "variantName": "양면 서가",
+  "group": "실내 가구",
+  "folder": "interior-props",
+  "assetId": "ew3d-interior-bookshelf-002",
+  "glb": "interior-props/ew3d-interior-bookshelf-002-v1.glb",
+  "preview": "interior-props/ew3d-interior-bookshelf-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.255,
+    "depth": 0.6,
+    "height": 1.8
+  },
+  "triangles": 72,
+  "bytes": 14408,
+  "geometrySHA256": "f5955b28432b71855cbd1ba2e35825a03706f456c45cbf0c04eb7e7ef2a4f100",
+  "fileSHA256": "58b735b9e4b14b8e94daa22ae1c7ca087cd23a03188f2dae2c2cf2e91d094172",
+  "anchors": {
+    "slot.0": {
+      "position": [
+        0.0,
+        0.085,
+        0.0
+      ]
+    },
+    "slot.1": {
+      "position": [
+        0.0,
+        0.655,
+        0.0
+      ]
+    },
+    "slot.2": {
+      "position": [
+        0.0,
+        1.225,
+        0.0
+      ]
+    },
+    "slot.3": {
+      "position": [
+        0.0,
+        1.7950000000000002,
+        0.0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "높이1~2. 진열 공간을 실제로 비우고 책·상자를 분리 배치할 수 있는 기본 빈 선반도 제공합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

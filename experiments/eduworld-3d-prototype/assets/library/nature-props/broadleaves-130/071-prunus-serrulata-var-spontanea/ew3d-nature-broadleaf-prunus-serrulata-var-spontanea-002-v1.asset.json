@@ -1,0 +1,79 @@
+{
+  "number": 71,
+  "koreanName": "벚나무",
+  "scientificName": "Prunus serrulata var. spontanea",
+  "slug": "prunus-serrulata-var-spontanea",
+  "groupNumber": 15,
+  "group": "벚나무",
+  "architecture": "cherry",
+  "leafType": "toothed",
+  "signature": "연분홍 꽃구름·가로 무늬 수피",
+  "deciduous": true,
+  "taxonRank": "variety",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-prunus-serrulata-var-spontanea-002-v1",
+  "glb": "071-prunus-serrulata-var-spontanea/ew3d-nature-broadleaf-prunus-serrulata-var-spontanea-002-v1.glb",
+  "preview": "071-prunus-serrulata-var-spontanea/ew3d-nature-broadleaf-prunus-serrulata-var-spontanea-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.4782,
+    "depth": 6.8672,
+    "height": 5.5454
+  },
+  "triangles": 9036,
+  "bytes": 1146392,
+  "geometrySHA256": "66f59bb2cd190c9a7cd8cd3d8318ea04f87ff5dd27a83888589bdcb5d6002cd6",
+  "fileSHA256": "1fee44d387b6286af3f7fd881f7ac761027498ed398f5cb90ab5b2bd0900896e",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        0.10500511343165408,
+        0.004733005312285397,
+        -0.0871811319927922
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.02843151720567444,
+        1.8325730053122853,
+        -0.03704671610930247
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.009944236805556714,
+        4.460093005312285,
+        -0.06415884922756104
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.28788479999999994,
+      "height": 1.82784,
+      "center": [
+        0.10500511343165408,
+        0.9186530053122853,
+        -0.0871811319927922
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

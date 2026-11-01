@@ -1,0 +1,62 @@
+{
+  "number": 142,
+  "koreanName": "히페아스트룸 원예군",
+  "scientificName": "Hippeastrum hybrids",
+  "modeledTaxon": "Hippeastrum hybrid group",
+  "slug": "hippeastrum-hybrids",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "representative-group",
+  "scopeNote": "원 목록의 포괄 항목을 대표 형태로 제작",
+  "sourceLabels": [
+    "히페아스트룸"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-hippeastrum-hybrids-001-v1",
+  "glb": "142-hippeastrum-hybrids/ew3d-nature-flower-groundcover-hippeastrum-hybrids-001-v1.glb",
+  "preview": "142-hippeastrum-hybrids/ew3d-nature-flower-groundcover-hippeastrum-hybrids-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7747,
+    "depth": 0.7134,
+    "height": 0.5276
+  },
+  "triangles": 1076,
+  "bytes": 142536,
+  "habit": "clump",
+  "floralArchitecture": "lily",
+  "leafType": "blade",
+  "signature": "clump / lily / blade 잎 / 5갈래 기본 화피",
+  "petalColor": "DDA7B8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.013918563511808979,
+        0.0016936642477002203,
+        0.07043824715635372
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.013918563511808979,
+        0.0016936642477002203,
+        0.07043824715635372
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "40ebc8cb3e716ec683cb801095538d5f2369cd1240c4e6ce667f5434f95fb5a0",
+  "fileSHA256": "71e973c4a9bf505ea9f71a32ef2252a1f7ee130e66a37b16905706fffbb326e9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "number": 206,
+  "koreanName": "쇠뜨기",
+  "scientificName": "Equisetum arvense",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "horsetail",
+  "height": 0.4,
+  "seed": 787485863,
+  "variantCount": 2,
+  "slug": "equisetum-arvense",
+  "source": {
+    "title": "NC State Extension Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "마디 줄기와 고리형 가지",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-equisetum-arvense-001-v1",
+  "glb": "206-equisetum-arvense/ew3d-nature-landscape-plus-equisetum-arvense-001-v1.glb",
+  "preview": "206-equisetum-arvense/ew3d-nature-landscape-plus-equisetum-arvense-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.241,
+    "depth": 0.2159,
+    "height": 0.3543
+  },
+  "triangles": 2120,
+  "bytes": 274588,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.06850411905374215,
+        0.00016076351749957595,
+        0.0064824559868673776
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.04268734951740127,
+        0.00016076351749957595,
+        0.049713987235468604
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.010098953613155146,
+        0.00016076351749957595,
+        -0.057272526769406654
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.04344469827265787,
+        0.00016076351749957595,
+        0.05727252676940665
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        -0.058517688016657805,
+        0.00016076351749957595,
+        -0.004664374664994557
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        0.0045041190537421436,
+        0.00016076351749957595,
+        0.0064824559868673776
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "80c9dca3a0d7c414d74d578b3067b3c06d01bee8f6aee4df2c3ccf47760e8e6d",
+  "fileSHA256": "2593f7a8fe386780334e176c50d884778841f14f383a1a09b031a020d4ba77b2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,77 @@
+{
+  "number": 50,
+  "koreanName": "미송",
+  "scientificName": "Pseudotsuga menziesii",
+  "slug": "pseudotsuga-menziesii",
+  "groupNumber": 10,
+  "group": "시다·미송류",
+  "architecture": "douglas",
+  "signature": "곧은 높은 줄기·3갈래 포가 있는 구과",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-pseudotsuga-menziesii-002-v1",
+  "glb": "050-pseudotsuga-menziesii/ew3d-nature-conifer-pseudotsuga-menziesii-002-v1.glb",
+  "preview": "050-pseudotsuga-menziesii/ew3d-nature-conifer-pseudotsuga-menziesii-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.6287,
+    "depth": 5.2994,
+    "height": 8.6273
+  },
+  "triangles": 14642,
+  "bytes": 1852476,
+  "geometrySHA256": "f53809aecc675921b025f0c7014d2c5f442111b56385d914c4bf50018225c62b",
+  "fileSHA256": "523114c10d709a02ee24a7e4f3fb9f8982aaa9505cd22e782572cdd99e111291",
+  "anchors": {
+    "root": {
+      "position": [
+        0.30563238542996074,
+        0.022543076460388688,
+        0.05107681525792396
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.24610542753188863,
+        1.9628230764603887,
+        0.11441514883027423
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.8412870278814818,
+        8.416363076460389,
+        -0.254185636578588
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.37919819999999993,
+      "height": 1.94028,
+      "center": [
+        0.30563238542996074,
+        0.9926830764603887,
+        0.05107681525792396
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "number": 200,
+  "koreanName": "큰부들",
+  "scientificName": "Typha latifolia",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "cattail",
+  "height": 1.1,
+  "seed": 510557809,
+  "variantCount": 2,
+  "slug": "typha-latifolia",
+  "source": {
+    "title": "UF/IFAS aquatic plant identification cards bibliography",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/349426/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "갈색 부들 이삭과 긴 잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-typha-latifolia-002-v1",
+  "glb": "200-typha-latifolia/ew3d-nature-landscape-plus-typha-latifolia-002-v1.glb",
+  "preview": "200-typha-latifolia/ew3d-nature-landscape-plus-typha-latifolia-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9632,
+    "depth": 0.9705,
+    "height": 1.3788
+  },
+  "triangles": 2464,
+  "bytes": 319244,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.17806638613802192,
+        0.000503377511033746,
+        0.013140422264827811
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.15828780628968692,
+        0.000503377511033746,
+        0.14391580429184653
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.0013907606802462322,
+        0.000503377511033746,
+        -0.17971840057290114
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.102261638275242,
+        0.000503377511033746,
+        0.1667803863820091
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        -0.20617458024993796,
+        0.000503377511033746,
+        -0.020578740457054538
+      ],
+      "kind": "planting-point"
+    },
+    "root-05": {
+      "position": [
+        0.14781573317798344,
+        0.000503377511033746,
+        -0.09077276660751031
+      ],
+      "kind": "planting-point"
+    },
+    "root-06": {
+      "position": [
+        -0.065789384253804,
+        0.000503377511033746,
+        0.20010383457409245
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.015533613861978102,
+        0.000503377511033746,
+        0.013140422264827811
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "acb3fd02bce03d1910f8a02828f7ef225d5c1275d02f2f7e0725fe7b2543f7f3",
+  "fileSHA256": "6d9ca298fa1b35505a736ac89b843530ce3d6d6cb1abbc14ff6b7a0121dffa55",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

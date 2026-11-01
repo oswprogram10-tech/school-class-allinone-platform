@@ -1,0 +1,73 @@
+{
+  "number": 37,
+  "koreanName": "프레리드롭시드",
+  "scientificName": "Sporobolus heterolepis",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "airy",
+  "height": 0.55,
+  "seed": 2745125714,
+  "variantCount": 2,
+  "slug": "sporobolus-heterolepis",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가지 친 성긴 꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-sporobolus-heterolepis-001-v1",
+  "glb": "037-sporobolus-heterolepis/ew3d-nature-landscape-plus-sporobolus-heterolepis-001-v1.glb",
+  "preview": "037-sporobolus-heterolepis/ew3d-nature-landscape-plus-sporobolus-heterolepis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6353,
+    "depth": 0.48,
+    "height": 0.5746
+  },
+  "triangles": 3240,
+  "bytes": 415284,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.09700792176737431,
+        0.0004884245177020073,
+        -0.036151348458017124
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1132134484999437,
+        0.0004884245177020073,
+        0.04558326530886957
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.023992078232625696,
+        0.0004884245177020073,
+        -0.036151348458017124
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "81f79649ff8bd4caedb3e573b57335113ef9c2d303cd9f873a3156335aa6e376",
+  "fileSHA256": "792fd38bd9f558af80f662fc735b616999edc4d20d0e3c83750d100c1e77a5ce",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,78 @@
+{
+  "number": 257,
+  "koreanName": "마주스",
+  "scientificName": "Mazus reptans",
+  "modeledTaxon": "Mazus reptans",
+  "slug": "mazus-reptans",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "마주스"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-mazus-reptans-001-v1",
+  "glb": "257-mazus-reptans/ew3d-nature-flower-groundcover-mazus-reptans-001-v1.glb",
+  "preview": "257-mazus-reptans/ew3d-nature-flower-groundcover-mazus-reptans-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2395,
+    "depth": 0.2912,
+    "height": 0.1057
+  },
+  "triangles": 5142,
+  "bytes": 655240,
+  "habit": "mat",
+  "floralArchitecture": "snap",
+  "leafType": "tiny",
+  "signature": "mat / snap / tiny 잎 / 5갈래 기본 화피",
+  "petalColor": "BFB4D8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.009329435612627134,
+        0.0016862020564770775,
+        0.008969565350012726
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.03748222749705877,
+        0.0016862020564770775,
+        0.008969565350012726
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.041519353302942215,
+        0.0016862020564770775,
+        0.05555152335038656
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.017491971192318448,
+        0.0016862020564770775,
+        -0.08404521633913384
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "678f62a4652c78fb23ed5ca3a4ef10f1ac374e64442ae63cc65ba6f959dd7cb1",
+  "fileSHA256": "ad4a8ae7a54b97e7e16ef63de2e27a8bf91ceb00dcb18b898b788dc8bfb1aacb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

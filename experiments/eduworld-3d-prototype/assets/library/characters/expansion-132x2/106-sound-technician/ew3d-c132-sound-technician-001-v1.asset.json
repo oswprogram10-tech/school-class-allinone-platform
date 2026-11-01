@@ -1,0 +1,170 @@
+{
+  "number": 106,
+  "groupNumber": 18,
+  "group": "미디어·기록",
+  "name": "음향 기술자",
+  "slug": "sound-technician",
+  "kind": "character",
+  "identifyingFeatures": "헤드폰·녹음 가방·붐 마이크 소품",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "음향 기술자",
+  "scientificName": "sound technician",
+  "form": "sound-technician",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-sound-technician-001-v1",
+  "glb": "106-sound-technician/ew3d-c132-sound-technician-001-v1.glb",
+  "preview": "106-sound-technician/ew3d-c132-sound-technician-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9196,
+    "depth": 0.4193,
+    "height": 1.7351
+  },
+  "nominalBodyHeightGameUnits": 1.696,
+  "triangles": 3176,
+  "bytes": 411440,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.3531106344736685,
+        0.9449883170570967,
+        -0.003739308609430253
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2260757534000359,
+        0.9449883170570967,
+        0.052147097238032444
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.11936320172548084,
+        1.5594339464382003,
+        0.06029635132706246
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        -0.038155173446767755,
+        1.5594339464382003,
+        0.06029635132706246
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.0787591875861243,
+        1.5444970343298785,
+        -0.06978687915643164
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.0787591875861243,
+        0.0,
+        -0.03422280270804628
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.19561258163081907,
+        0.0,
+        -0.03422280270804628
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.038094206458570465,
+        0.0,
+        -0.03422280270804628
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.0787591875861243,
+        1.0364387993529447,
+        0.5195606734168113
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0787591875861243,
+        0.05,
+        0.20964515008088194
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "vest 역할 의상",
+    "single 정적 자세",
+    "headphones 머리 장비",
+    "mailbag 착용 소품",
+    "boommic 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "headphones",
+    "primary": "boommic",
+    "secondary": "mailbag",
+    "pose": "single"
+  },
+  "visualSignature": "턱선 길이 머리 · vest 역할 의상 · single 정적 자세 · headphones 머리 장비 · mailbag 착용 소품 · boommic 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "897354f54a886224a8c05f1973eecfe10b44068ff5d979588b8633b9b1c5e0c2",
+  "fileSHA256": "771dea660ce1877460644a73085d4467574abafd259470052f8819be6123899b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "106-sound-technician/ew3d-c132-sound-technician-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

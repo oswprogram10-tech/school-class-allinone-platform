@@ -1,0 +1,86 @@
+{
+  "number": 276,
+  "koreanName": "그라운드아이비",
+  "scientificName": "Glechoma hederacea",
+  "modeledTaxon": "Glechoma hederacea",
+  "slug": "glechoma-hederacea",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "그라운드아이비"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-glechoma-hederacea-002-v1",
+  "glb": "276-glechoma-hederacea/ew3d-nature-flower-groundcover-glechoma-hederacea-002-v1.glb",
+  "preview": "276-glechoma-hederacea/ew3d-nature-flower-groundcover-glechoma-hederacea-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3301,
+    "depth": 0.4688,
+    "height": 0.1374
+  },
+  "triangles": 8592,
+  "bytes": 1090448,
+  "habit": "mat",
+  "floralArchitecture": "snap",
+  "leafType": "kidney",
+  "signature": "mat / snap / kidney 잎 / 5갈래 기본 화피",
+  "petalColor": "B8B6D6",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0036668634769447817,
+        0.002631895303909764,
+        -0.003935503092585474
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.039278529572561074,
+        0.002631895303909764,
+        0.007080476139782644
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07888111200281676,
+        0.002631895303909764,
+        0.035091245523133016
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.05038799864350063,
+        0.002631895303909764,
+        -0.11839992417983156
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.055369147212129974,
+        0.002631895303909764,
+        0.13591997526069366
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "74b19c72309a0655c75f7875545a54044ceb7a8d76676dd5dd556a28b59c8232",
+  "fileSHA256": "62fbc12b4b64442678576795669018667d31dbdaad52e291a2a0f4618545ea21",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

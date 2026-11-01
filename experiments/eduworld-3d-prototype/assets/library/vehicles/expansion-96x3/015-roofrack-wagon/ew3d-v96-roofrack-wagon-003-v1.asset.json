@@ -1,0 +1,134 @@
+{
+  "number": 15,
+  "groupNumber": 3,
+  "group": "승용차",
+  "name": "루프랙 왜건",
+  "slug": "roofrack-wagon",
+  "identifyingStructure": "긴 지붕·루프랙",
+  "status": "generated",
+  "existingGLB": "ew3d-vehicle-car-003-v1.glb",
+  "existingVariationName": "루프랙 왜건",
+  "newGLBCreated": true,
+  "koreanName": "루프랙 왜건",
+  "scientificName": "roofrack wagon",
+  "form": "roofrack-wagon",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 3,
+  "variantName": "다단 장비·운반형",
+  "visualSignature": "2축 바퀴 · 5줄 적재대 · 긴 지붕·적재대 · 차체 길이·프레임 설계 3",
+  "designFeatures": [
+    "2축 바퀴",
+    "5줄 적재대",
+    "긴 지붕·적재대",
+    "차체 길이·프레임 설계 3"
+  ],
+  "assetId": "ew3d-v96-roofrack-wagon-003-v1",
+  "glb": "015-roofrack-wagon/ew3d-v96-roofrack-wagon-003-v1.glb",
+  "preview": "015-roofrack-wagon/ew3d-v96-roofrack-wagon-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3419,
+    "depth": 3.155,
+    "height": 1.3407
+  },
+  "triangles": 1884,
+  "bytes": 246220,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.545,
+        0.2437319780454559,
+        0.9664
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.545,
+        0.2437319780454559,
+        0.9664
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.545,
+        0.2437319780454559,
+        -0.9664
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.545,
+        0.2437319780454559,
+        -0.9664
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "driver-seat": {
+      "position": [
+        0.25070000000000003,
+        0.7937319780454559,
+        -0.12
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.5775
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "3c0244f9abfe23c60301bfd915372bb57ac2fd1bc58a18b8d1f835839762abc1",
+  "fileSHA256": "cc2da33b611ba62505fbb5a7ac497c8f26ede4e7829e215944e30d89a77bb58f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

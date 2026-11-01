@@ -1,0 +1,62 @@
+{
+  "number": 135,
+  "koreanName": "아시아틱 백합 원예군",
+  "scientificName": "Lilium hybrids",
+  "modeledTaxon": "Lilium Asiatic hybrid group",
+  "slug": "lilium-hybrids",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "representative-group",
+  "scopeNote": "원 목록의 포괄 항목을 대표 형태로 제작",
+  "sourceLabels": [
+    "백합 원예종"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-lilium-hybrids-001-v1",
+  "glb": "135-lilium-hybrids/ew3d-nature-flower-groundcover-lilium-hybrids-001-v1.glb",
+  "preview": "135-lilium-hybrids/ew3d-nature-flower-groundcover-lilium-hybrids-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4809,
+    "depth": 0.4363,
+    "height": 0.5901
+  },
+  "triangles": 1532,
+  "bytes": 199924,
+  "habit": "clump",
+  "floralArchitecture": "lily",
+  "leafType": "whorled",
+  "signature": "clump / lily / whorled 잎 / 6갈래 기본 화피",
+  "petalColor": "E6C29A",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.006599863334595085,
+        0.0015938623239335338,
+        -0.002855051843018111
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.006599863334595085,
+        0.0015938623239335338,
+        -0.002855051843018111
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "f895e219ce2ff1d159b00215149486968ffb7c7b2cdd02de42b4cd412b662769",
+  "fileSHA256": "396ee86b3e3b059922a643598418647a5c5bdc0c69a58089cc9e281f94152bed",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

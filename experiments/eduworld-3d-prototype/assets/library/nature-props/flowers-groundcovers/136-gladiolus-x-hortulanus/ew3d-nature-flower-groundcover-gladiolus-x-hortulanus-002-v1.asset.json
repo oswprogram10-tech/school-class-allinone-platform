@@ -1,0 +1,62 @@
+{
+  "number": 136,
+  "koreanName": "글라디올러스",
+  "scientificName": "Gladiolus x hortulanus",
+  "modeledTaxon": "Gladiolus x hortulanus",
+  "slug": "gladiolus-x-hortulanus",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "글라디올러스"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-gladiolus-x-hortulanus-002-v1",
+  "glb": "136-gladiolus-x-hortulanus/ew3d-nature-flower-groundcover-gladiolus-x-hortulanus-002-v1.glb",
+  "preview": "136-gladiolus-x-hortulanus/ew3d-nature-flower-groundcover-gladiolus-x-hortulanus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4405,
+    "depth": 1.3917,
+    "height": 1.382
+  },
+  "triangles": 5162,
+  "bytes": 657220,
+  "habit": "clump",
+  "floralArchitecture": "iris-spike",
+  "leafType": "sword",
+  "signature": "clump / iris-spike / sword 잎 / 5갈래 기본 화피",
+  "petalColor": "DBB5C8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.04019936422015169,
+        0.0028307574180440787,
+        -0.011286025767295038
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04019936422015169,
+        0.0028307574180440787,
+        -0.011286025767295038
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "5e10c49bc9306b092f9249c17f483e897674f811e95c80ca57675d61383f12fa",
+  "fileSHA256": "e4dc4f113d52895a16c29d3c689f0fa5a275f365f5b6b6c0e7d82977752dc523",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

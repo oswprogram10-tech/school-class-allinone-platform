@@ -1,0 +1,65 @@
+{
+  "number": 297,
+  "koreanName": "캐나다검정말",
+  "scientificName": "Elodea canadensis",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "whorled",
+  "height": 0.5,
+  "seed": 280293403,
+  "variantCount": 2,
+  "slug": "elodea-canadensis",
+  "source": {
+    "title": "UF/IFAS indexed submerged-plant research",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/342922/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "수중 줄기의 돌려나는 짧은 잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-elodea-canadensis-002-v1",
+  "glb": "297-elodea-canadensis/ew3d-nature-landscape-plus-elodea-canadensis-002-v1.glb",
+  "preview": "297-elodea-canadensis/ew3d-nature-landscape-plus-elodea-canadensis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5256,
+    "depth": 0.5141,
+    "height": 0.5102
+  },
+  "triangles": 5856,
+  "bytes": 743952,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0011545976576967376,
+        0.0004947466395496189,
+        0.00977670850438006
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        0.0011545976576967376,
+        0.6254947466395496,
+        0.00977670850438006
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "d44580d0de4c45c1437b120571e6e26b8156f41a11c34e48bd7c269bd335f584",
+  "fileSHA256": "aaf21746c25daa9eb4838ccc921204e4ce0118c15e6652d19251f22e52e3d9f6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

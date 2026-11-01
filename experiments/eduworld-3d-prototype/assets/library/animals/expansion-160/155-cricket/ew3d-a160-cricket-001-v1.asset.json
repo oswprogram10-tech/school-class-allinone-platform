@@ -1,0 +1,187 @@
+{
+  "number": 155,
+  "groupNumber": 20,
+  "group": "지상·습지의 소형 관찰 생물",
+  "koreanName": "귀뚜라미",
+  "slug": "cricket",
+  "silhouetteCue": "긴 더듬이·큰 뒷다리·짙은 몸 색면",
+  "habitat": "흙·낙엽·풀밭·습지",
+  "placement": "ground",
+  "scaleClass": "미소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/155-cricket/ew3d-a160-cricket-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "cricket",
+  "form": "cricket",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-cricket-001-v1",
+  "glb": "155-cricket/ew3d-a160-cricket-001-v1.glb",
+  "preview": "155-cricket/ew3d-a160-cricket-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0285,
+    "depth": 0.0433,
+    "height": 0.0154
+  },
+  "triangles": 2304,
+  "bytes": 302516,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.005746747079403332,
+        0.010129334768228115,
+        0.015160190337122958
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.8575365629190411,
+        0.10088665446106367,
+        0.5044332723053183
+      ]
+    },
+    "leg.-1.0": {
+      "position": [
+        -0.012444444444444445,
+        0.00010872344210480027,
+        0.013013467079925888
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.1": {
+      "position": [
+        -0.012444444444444445,
+        0.00010872344210480027,
+        0.00484680041325922
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.2": {
+      "position": [
+        -0.014000000000000002,
+        0.00010872344210480027,
+        -0.013430977364518556
+      ],
+      "kind": "limb-tip"
+    },
+    "eye.right": {
+      "position": [
+        0.005278260482458757,
+        0.010129334768228115,
+        0.015956617551928738
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.8575365629190411,
+        0.10088665446106367,
+        0.5044332723053183
+      ]
+    },
+    "leg.1.0": {
+      "position": [
+        0.012444444444444445,
+        0.00010872344210480027,
+        0.013013467079925888
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.1": {
+      "position": [
+        0.012444444444444445,
+        0.00010872344210480027,
+        0.00484680041325922
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.2": {
+      "position": [
+        0.014000000000000002,
+        0.00010872344210480027,
+        -0.013430977364518556
+      ],
+      "kind": "limb-tip"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "ground-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "ground-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.007699091608984183,
+        0.021627498163222125
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "긴 더듬이·큰 뒷다리·꼬리털 한 쌍",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 155,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.1,
+    "eyeStyle": "faceted compound eye with small reflection",
+    "bodyPlan": "adult-insect",
+    "legCount": 6,
+    "antennaCount": 2,
+    "visibleBodyRegions": 3,
+    "wingCountRepresented": 2
+  },
+  "recommendedDisplayScale": 6.935614968867604,
+  "appliedScale": 1.0,
+  "geometrySHA256": "6f7ba2a28b1f0669974cec95f261b5a45ea43b8ab29fa46c5bad9f6c24470a31",
+  "fileSHA256": "a8412ccbfa8411fac63b1872fcba7bd19803e89ce2793385cad8a4293cd751bf",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "155-cricket/ew3d-a160-cricket-001-v1-side.png",
+  "visualSignature": "긴 더듬이·큰 뒷다리·꼬리털 한 쌍 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 155,
+    "face": "겹눈을 또렷하게 하고 머리 윤곽을 정리",
+    "identity": "긴 더듬이와 큰 뒷다리·꼬리털 유지",
+    "caution": "메뚜기처럼 더듬이를 짧게 만들지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

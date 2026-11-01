@@ -1,0 +1,65 @@
+{
+  "number": 319,
+  "koreanName": "빗잎가래",
+  "scientificName": "Stuckenia pectinata",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "fine-pondweed",
+  "height": 0.55,
+  "seed": 341701352,
+  "variantCount": 2,
+  "slug": "stuckenia-pectinata",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "매우 가는 수중 잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-stuckenia-pectinata-002-v1",
+  "glb": "319-stuckenia-pectinata/ew3d-nature-landscape-plus-stuckenia-pectinata-002-v1.glb",
+  "preview": "319-stuckenia-pectinata/ew3d-nature-landscape-plus-stuckenia-pectinata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5295,
+    "depth": 0.5545,
+    "height": 0.5719
+  },
+  "triangles": 672,
+  "bytes": 90780,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0010964276330327483,
+        0.0005569225756826827,
+        0.016282829736655957
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.0010964276330327483,
+        0.6880569225756826,
+        0.016282829736655957
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "94d1beed4ee90425d39ed27ff05f599de9ee14d285ae4191a8b7c572478c6ac4",
+  "fileSHA256": "0dce098db7bc48e9641b717d0b99cf8ae61482423dfe63a5e7e0746ab334800d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

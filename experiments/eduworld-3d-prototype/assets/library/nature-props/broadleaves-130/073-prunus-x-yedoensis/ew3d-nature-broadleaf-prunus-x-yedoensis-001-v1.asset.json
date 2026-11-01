@@ -1,0 +1,79 @@
+{
+  "number": 73,
+  "koreanName": "왕벚나무",
+  "scientificName": "Prunus x yedoensis",
+  "slug": "prunus-x-yedoensis",
+  "groupNumber": 15,
+  "group": "벚나무",
+  "architecture": "cherry",
+  "leafType": "toothed",
+  "signature": "넓게 퍼진 가지·풍성한 연분홍 꽃",
+  "deciduous": true,
+  "taxonRank": "hybrid",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-prunus-x-yedoensis-001-v1",
+  "glb": "073-prunus-x-yedoensis/ew3d-nature-broadleaf-prunus-x-yedoensis-001-v1.glb",
+  "preview": "073-prunus-x-yedoensis/ew3d-nature-broadleaf-prunus-x-yedoensis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.4212,
+    "depth": 7.1019,
+    "height": 5.2424
+  },
+  "triangles": 5152,
+  "bytes": 656848,
+  "geometrySHA256": "b9750ad9682b08d0d4a2033ef38c10b04d6aae74d2addfe57c42b5a069999606",
+  "fileSHA256": "ecdcf7624bb023b3617cc9d9d088697a13575dce019641d56066f338046d8811",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.23639918729798381,
+        0.0044051218133578296,
+        -0.2715839810120597
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.27844665719915446,
+        1.732405121813358,
+        -0.24525288023291594
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.23695584569218028,
+        4.2164051218133585,
+        -0.25949244594628706
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.27215999999999996,
+      "height": 1.7280000000000002,
+      "center": [
+        -0.23639918729798381,
+        0.8684051218133579,
+        -0.2715839810120597
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

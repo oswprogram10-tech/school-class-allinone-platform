@@ -1,0 +1,57 @@
+{
+  "number": 228,
+  "koreanName": "란스리프애로헤드",
+  "scientificName": "Sagittaria lancifolia",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "arrowhead",
+  "height": 0.85,
+  "seed": 4210883958,
+  "variantCount": 2,
+  "slug": "sagittaria-lancifolia",
+  "source": {
+    "title": "UF/IFAS Lake Okeechobee aquatic plant guide bibliography",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/357394/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "화살촉 잎·세 장 꽃잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-sagittaria-lancifolia-002-v1",
+  "glb": "228-sagittaria-lancifolia/ew3d-nature-landscape-plus-sagittaria-lancifolia-002-v1.glb",
+  "preview": "228-sagittaria-lancifolia/ew3d-nature-landscape-plus-sagittaria-lancifolia-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9546,
+    "depth": 0.9834,
+    "height": 0.7862
+  },
+  "triangles": 944,
+  "bytes": 125300,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.07215011884572481,
+        0.0010434987087309883,
+        0.0556514971988219
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "7f0fe3ed53a9f82b6a46ad15a566e6fbe4ecc1a0d1533a9bf646794080a2c4a4",
+  "fileSHA256": "a67f12dcbcb9621e100808a677774194e1e4aca5827c271d8faa2577ffa91bde",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,160 @@
+{
+  "number": 27,
+  "slug": "occupationnpc",
+  "koreanName": "직업 NPC",
+  "variant": 3,
+  "variantName": "정비사",
+  "group": "인물",
+  "folder": "characters",
+  "assetId": "ew3d-characters-occupationnpc-003",
+  "glb": "characters/ew3d-characters-occupationnpc-003-v1.glb",
+  "preview": "characters/ew3d-characters-occupationnpc-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8398,
+    "depth": 0.3751,
+    "height": 1.7009
+  },
+  "triangles": 2900,
+  "bytes": 376960,
+  "geometrySHA256": "0c077b4f2860d250c551130ad1b0e5732573da863e9f0202d84fff6014db9306",
+  "fileSHA256": "a452912194256d3aae32e89d16703bcbab4b58a90b325d467e987a4302076399",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.3117261245581452,
+        0.9274792882391709,
+        0.031944431130549386
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2756392220358276,
+        0.9274792882391709,
+        0.08862003474926605
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.0746778362590618,
+        1.530540283506081,
+        0.09688436822239528
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.007676968126535235,
+        1.530540283506081,
+        0.09688436822239528
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.03350043406626328,
+        1.5158801270145588,
+        -0.035035827691570307
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.03350043406626328,
+        0.0,
+        0.0010304655203403003
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.15200396890539813,
+        0.0,
+        0.0010304655203403003
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.08500310077287157,
+        0.0,
+        0.0010304655203403003
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.03350043406626328,
+        1.0172353483913485,
+        0.5626341741058055
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.03350043406626328,
+        0.049600000000000005,
+        0.18754472470193514
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "rule": "높이1.6~1.8. 공통 신체를 재사용하고 직업 도구·모자·가방으로 역할을 표현합니다. 공공 시설의 입구를 가리지 않게 둡니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none",
+  "sidePreview": "characters/ew3d-characters-occupationnpc-003-v1-side.png",
+  "designFeatures": [
+    "짧은 머리",
+    "coverall 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "pouch 착용 소품",
+    "toolcase 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "visualSignature": "짧은 머리 · coverall 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · toolcase 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "frontAxis": "+Z",
+  "nominalBodyHeightGameUnits": 1.678,
+  "roleConfiguration": {
+    "wear": "coverall",
+    "headgear": "cap",
+    "primary": "toolcase",
+    "secondary": "pouch",
+    "pose": "single"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "number": 33,
+  "koreanName": "사방오리나무",
+  "scientificName": "Alnus firma",
+  "slug": "alnus-firma",
+  "groupNumber": 7,
+  "group": "오리나무",
+  "architecture": "alder",
+  "leafType": "oval",
+  "signature": "길쭉한 톱니 잎·가벼운 가지",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-alnus-firma-003-v1",
+  "glb": "033-alnus-firma/ew3d-nature-broadleaf-alnus-firma-003-v1.glb",
+  "preview": "033-alnus-firma/ew3d-nature-broadleaf-alnus-firma-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.8408,
+    "depth": 4.8563,
+    "height": 5.3356
+  },
+  "triangles": 3368,
+  "bytes": 432256,
+  "geometrySHA256": "2acdfd2a93b2d1d66d7199ad3df78bcced58c52ad32186005596ae14682b4730",
+  "fileSHA256": "42cf8159766ad2896f1cdead0b47a4e60c4794a6e2f248d1faeb1bd78ef7ba92",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.032582968035219206,
+        0.012218589128891908,
+        -0.2721502798705826
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.1403786413330827,
+        1.768378589128892,
+        -0.1921806579816715
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.6692316753915234,
+        4.292858589128892,
+        -0.2190354414654954
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.27659519999999993,
+      "height": 1.75616,
+      "center": [
+        0.032582968035219206,
+        0.8902985891288919,
+        -0.2721502798705826
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "number": 255,
+  "koreanName": "워터스프라이트",
+  "scientificName": "Ceratopteris thalictroides",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "water-fern",
+  "height": 0.35,
+  "seed": 2573800532,
+  "variantCount": 2,
+  "slug": "ceratopteris-thalictroides",
+  "source": {
+    "title": "Tropica aquatic plant profiles",
+    "url": "https://tropica.com/en/plants/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "깊게 갈라지는 양치 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-ceratopteris-thalictroides-001-v1",
+  "glb": "255-ceratopteris-thalictroides/ew3d-nature-landscape-plus-ceratopteris-thalictroides-001-v1.glb",
+  "preview": "255-ceratopteris-thalictroides/ew3d-nature-landscape-plus-ceratopteris-thalictroides-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3666,
+    "depth": 0.3544,
+    "height": 0.2808
+  },
+  "triangles": 1068,
+  "bytes": 140296,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.022745136314370903,
+        0.0003892365063975361,
+        0.028050801262735972
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "13f328bb1cb9a7eaf66fd5bd6b117dbaaf8efb59b0675f02ed7fa03a64ecbea2",
+  "fileSHA256": "9124e9b02b7cc8b07c3b33a1fa9c557bdac85e27afaa1dcec42999a0ddee0370",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

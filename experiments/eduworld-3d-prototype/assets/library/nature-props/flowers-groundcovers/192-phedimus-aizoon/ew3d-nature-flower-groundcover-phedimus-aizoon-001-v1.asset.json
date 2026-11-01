@@ -1,0 +1,63 @@
+{
+  "number": 192,
+  "koreanName": "기린초",
+  "scientificName": "Phedimus aizoon",
+  "modeledTaxon": "Phedimus aizoon",
+  "slug": "phedimus-aizoon",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화",
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "기린초"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-phedimus-aizoon-001-v1",
+  "glb": "192-phedimus-aizoon/ew3d-nature-flower-groundcover-phedimus-aizoon-001-v1.glb",
+  "preview": "192-phedimus-aizoon/ew3d-nature-flower-groundcover-phedimus-aizoon-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.283,
+    "depth": 0.2616,
+    "height": 0.2928
+  },
+  "triangles": 7256,
+  "bytes": 920968,
+  "habit": "clump",
+  "floralArchitecture": "sedum-flower",
+  "leafType": "succulent",
+  "signature": "clump / sedum-flower / succulent 잎 / 5갈래 기본 화피",
+  "petalColor": "EBD27C",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.008216125506876046,
+        0.0008122167740250975,
+        0.002763681677635438
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.008216125506876046,
+        0.0008122167740250975,
+        0.002763681677635438
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "0e986a57ac1c27d620cdbab5286956530528ea63d894e7edb2975c605ec0e094",
+  "fileSHA256": "9efa932a6c06ea1237a2f55905fc40036e7de8aa56e3b6be2e380d1b6504802b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

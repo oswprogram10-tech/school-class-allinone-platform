@@ -1,0 +1,160 @@
+{
+  "number": 25,
+  "slug": "student",
+  "koreanName": "학생 캐릭터",
+  "variant": 1,
+  "variantName": "서 있기",
+  "group": "인물",
+  "folder": "characters",
+  "assetId": "ew3d-characters-student-001",
+  "glb": "characters/ew3d-characters-student-001-v1.glb",
+  "preview": "characters/ew3d-characters-student-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6787,
+    "depth": 0.4072,
+    "height": 1.3782
+  },
+  "triangles": 2996,
+  "bytes": 389080,
+  "geometrySHA256": "cb9ea16c5f76bdf3d63c7e1bc6587855c18d5cb3cbc6dc9bcf33123ccacf76dd",
+  "fileSHA256": "6536e63584ae3abe6bde21cf5c7c923e25912de118cdb23951bbe85f2afdcaca",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.24620220981801502,
+        0.7461176632512617,
+        0.11666879492277106
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2595104373757455,
+        0.7461176632512617,
+        0.16546562930111636
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.044981809145129226,
+        1.2568078039455572,
+        0.18179038843859915
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.031673581587398685,
+        1.2568078039455572,
+        0.18179038843859915
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.006654113778865271,
+        1.243529438752103,
+        0.058999808839272035
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.006654113778865271,
+        0.0,
+        0.09005233980730998
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.10868385838813276,
+        0.0,
+        0.09005233980730998
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.09537563083040221,
+        0.0,
+        0.09005233980730998
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.006654113778865271,
+        0.8219940357852883,
+        0.5735846077381862
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.006654113778865271,
+        0.0487,
+        0.20361588163327723
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "rule": "높이1.2~1.45 제안. 공통 신체 비율과 발바닥 피벗을 쓰고 배낭·머리·자세로 구별합니다. 기본형은 정적으로 제작합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none",
+  "sidePreview": "characters/ew3d-characters-student-001-v1-side.png",
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "shirt 역할 의상",
+    "single 정적 자세",
+    "등에 붙은 schoolbag",
+    "schoolbag 착용 소품",
+    "어린이의 짧은 다리·큰 상대 머리 비율",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "visualSignature": "둥근 곱슬 머리 · shirt 역할 의상 · single 정적 자세 · 등에 붙은 schoolbag · schoolbag 착용 소품 · 어린이의 짧은 다리·큰 상대 머리 비율 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "frontAxis": "+Z",
+  "nominalBodyHeightGameUnits": 1.415,
+  "roleConfiguration": {
+    "wear": "shirt",
+    "headgear": "none",
+    "primary": "none",
+    "secondary": "schoolbag",
+    "pose": "single"
+  }
+}

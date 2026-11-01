@@ -1,0 +1,163 @@
+{
+  "candidateId": "CUL-12",
+  "assetId": "ew3d-landmark-cul-12-v1",
+  "phase": 4,
+  "koreanName": "카타르 국립박물관",
+  "englishName": "National Museum of Qatar",
+  "group": "현대 문화건축",
+  "glb": "CUL-12/ew3d-landmark-cul-12-v1.glb",
+  "preview": "CUL-12/ew3d-landmark-cul-12-v1-preview.png",
+  "sidePreview": "CUL-12/ew3d-landmark-cul-12-v1-side.png",
+  "rearPreview": "CUL-12/ew3d-landmark-cul-12-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 14.4,
+    "depth": 12.6,
+    "height": 7.1182
+  },
+  "triangles": 2076,
+  "bytes": 270776,
+  "fileSHA256": "67282e262f444a07dbdfc0f78728d59d3ad3c736a0d729c87c4bd037de339e82",
+  "geometrySHA256": "6e85dd99088b5b43a1b95b963d067aa9a58b12df7bb7d468a7db6f497e334b02",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 6.07904,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "culture",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 0.86,
+  "designFeatures": [
+    "두께 있는 원반 교차",
+    "큰 원반의 교차 각도를 강조하고 개수를 축약",
+    "연결 전시동 본체; 옛 궁전 범위 별도"
+  ],
+  "landmarkStructure": {
+    "intersectingThickDiscs": 12,
+    "desertRoseInterpretation": true,
+    "scope": "connected exhibition core; old palace excluded"
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://nmoq.org.qa/en/about-us/architecture/"
+  ],
+  "sourceScope": "연결 전시동 본체; 옛 궁전 범위 별도",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "cul-12-discs",
+    "description": "사막장미 원반 세 장이 교차하는 입구",
+    "kind": "discs",
+    "canopy": "discs",
+    "surround": "sand",
+    "leafMaterial": "walnut",
+    "leafWidth": 1.7,
+    "leafHeight": 1.9,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.4414493576088958,
+      5.959040581997588
+    ],
+    "portalBounds": {
+      "min": [
+        -1.03,
+        0.4914493576088959,
+        3.56
+      ],
+      "max": [
+        1.03,
+        2.611449357608896,
+        5.884040581997588
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.646,
+        0.651449357608896,
+        3.7
+      ],
+      [
+        -0.646,
+        0.9614493576088959,
+        3.816383887821934
+      ],
+      [
+        -0.646,
+        1.361449357608896,
+        3.75142162928381
+      ],
+      [
+        -0.646,
+        2.161449357608896,
+        4.022181766082932
+      ],
+      [
+        0.0,
+        0.651449357608896,
+        3.865073675692814
+      ],
+      [
+        0.0,
+        0.9614493576088959,
+        3.704963922934591
+      ],
+      [
+        0.0,
+        1.361449357608896,
+        3.7
+      ],
+      [
+        0.0,
+        2.161449357608896,
+        4.399993449055746
+      ],
+      [
+        0.646,
+        0.651449357608896,
+        3.7536537108054713
+      ],
+      [
+        0.646,
+        0.9614493576088959,
+        3.7
+      ],
+      [
+        0.646,
+        1.361449357608896,
+        3.7
+      ],
+      [
+        0.646,
+        1.811449357608896,
+        3.7
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 1584,
+      "matchedOriginalBodyTriangles": 1584,
+      "sourceToPreviousOffset": [
+        0.0,
+        -0.3114493576088959,
+        0.10600000000000032
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        -0.3114493576088959,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      1.1714493576088958,
+      6.318999999999999
+    ]
+  }
+}

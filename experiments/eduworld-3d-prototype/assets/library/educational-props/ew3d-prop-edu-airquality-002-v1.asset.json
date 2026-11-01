@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 45,
+  "slug": "airquality",
+  "variant": 2,
+  "koreanName": "공기질 관측 모니터",
+  "variationName": "탁상 3채널 모니터",
+  "assetId": "ew3d-prop-edu-airquality-002",
+  "glb": "ew3d-prop-edu-airquality-002-v1.glb",
+  "preview": "ew3d-prop-edu-airquality-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.95,
+    "depth": 0.6861,
+    "height": 0.7917
+  },
+  "triangles": 288,
+  "bytes": 42528,
+  "meshSHA256": "7b33888c5abe1b2330465a157ca8feed41363e9b33b54ada31ddca9e808bf0e8",
+  "features": [
+    "three-channel tabletop air monitor"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

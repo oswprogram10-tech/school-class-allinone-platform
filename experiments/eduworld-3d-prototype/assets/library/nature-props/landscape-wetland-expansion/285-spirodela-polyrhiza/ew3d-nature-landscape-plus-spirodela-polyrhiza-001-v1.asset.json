@@ -1,0 +1,65 @@
+{
+  "number": 285,
+  "koreanName": "개구리밥",
+  "scientificName": "Spirodela polyrhiza",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "duckweed",
+  "height": 0.025,
+  "seed": 569825210,
+  "variantCount": 2,
+  "slug": "spirodela-polyrhiza",
+  "source": {
+    "title": "NC State Extension Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "작은 엽상체와 뿌리",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-spirodela-polyrhiza-001-v1",
+  "glb": "285-spirodela-polyrhiza/ew3d-nature-landscape-plus-spirodela-polyrhiza-001-v1.glb",
+  "preview": "285-spirodela-polyrhiza/ew3d-nature-landscape-plus-spirodela-polyrhiza-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5097,
+    "depth": 0.4996,
+    "height": 0.134
+  },
+  "triangles": 4576,
+  "bytes": 582564,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        0.0044188456049633895,
+        0.133,
+        0.006794191811140923
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        0.0044188456049633895,
+        -0.007000000000000006,
+        0.006794191811140923
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "d6332fb762bff825b5e2a0e3fcce67835f86cdfd31fe5bd67b89b04d054421da",
+  "fileSHA256": "93d666a0edc2cc7ebbd1b61c10b74c09f884bce6b6255cd90b9ea46f368c119a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

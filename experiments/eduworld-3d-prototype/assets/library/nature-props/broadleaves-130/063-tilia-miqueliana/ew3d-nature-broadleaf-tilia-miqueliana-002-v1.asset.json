@@ -1,0 +1,79 @@
+{
+  "number": 63,
+  "koreanName": "보리자나무",
+  "scientificName": "Tilia miqueliana",
+  "slug": "tilia-miqueliana",
+  "groupNumber": 13,
+  "group": "피나무",
+  "architecture": "linden",
+  "leafType": "heart",
+  "signature": "심장형 잎·늘어진 꽃과 포엽",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-tilia-miqueliana-002-v1",
+  "glb": "063-tilia-miqueliana/ew3d-nature-broadleaf-tilia-miqueliana-002-v1.glb",
+  "preview": "063-tilia-miqueliana/ew3d-nature-broadleaf-tilia-miqueliana-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.6444,
+    "depth": 6.1588,
+    "height": 6.2014
+  },
+  "triangles": 3700,
+  "bytes": 473276,
+  "geometrySHA256": "65c5d34219ece0244f27ab01410ce7766034a5ef2d77165be38af61eb3922bc4",
+  "fileSHA256": "eeb00afc61a1f1fcbddade7d2223cec189577e0b5e69d138eaa5b4ebbeb37381",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.11440850210504738,
+        0.008885944209834858,
+        -0.03433176483789557
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.14749130365880814,
+        2.0517659442098353,
+        0.021700817620122374
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.06990588184557578,
+        4.988405944209836,
+        -0.008600978217931318
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.32175360000000003,
+      "height": 2.0428800000000003,
+      "center": [
+        0.11440850210504738,
+        1.030325944209835,
+        -0.03433176483789557
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

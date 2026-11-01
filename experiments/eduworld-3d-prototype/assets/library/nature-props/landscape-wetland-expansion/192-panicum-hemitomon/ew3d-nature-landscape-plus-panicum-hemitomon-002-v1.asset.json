@@ -1,0 +1,113 @@
+{
+  "number": 192,
+  "koreanName": "물패니컴",
+  "scientificName": "Panicum hemitomon",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "reed",
+  "height": 0.9,
+  "seed": 996948999,
+  "variantCount": 2,
+  "slug": "panicum-hemitomon",
+  "source": {
+    "title": "UF/IFAS Lake Okeechobee aquatic plant guide bibliography",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/357394/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "마디 줄기·긴 잎·원추 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-panicum-hemitomon-002-v1",
+  "glb": "192-panicum-hemitomon/ew3d-nature-landscape-plus-panicum-hemitomon-002-v1.glb",
+  "preview": "192-panicum-hemitomon/ew3d-nature-landscape-plus-panicum-hemitomon-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0173,
+    "depth": 0.9827,
+    "height": 1.1515
+  },
+  "triangles": 7532,
+  "bytes": 957864,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.1654545573064317,
+        0.0004308982058608199,
+        0.007983725394271057
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.10974432740714825,
+        0.0004308982058608199,
+        0.11498176523455908
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.020901772840978855,
+        0.0004308982058608199,
+        -0.14980985692750717
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.10343249087324813,
+        0.0004308982058608199,
+        0.13368915058105574
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        -0.1489244151928082,
+        0.0004308982058608199,
+        -0.019604680469087227
+      ],
+      "kind": "planting-point"
+    },
+    "root-05": {
+      "position": [
+        0.1407040230664002,
+        0.0004308982058608199,
+        -0.0770361564103692
+      ],
+      "kind": "planting-point"
+    },
+    "root-06": {
+      "position": [
+        -0.03406380028688042,
+        0.0004308982058608199,
+        0.16095379001094212
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        0.007054557306431675,
+        0.0004308982058608199,
+        0.007983725394271057
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "7fa0ee352510cb6c78563197a93bba111983b2297533943ac3ded2414b11c740",
+  "fileSHA256": "470b8e3580038eb080cd9f526a50cdac19bc55190e88df5ec930a968ed1f5a0e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,56 @@
+{
+  "number": 105,
+  "localIndex": 4,
+  "groupNumber": 11,
+  "group": "미술·음악 가구",
+  "koreanName": "도예 작업 테이블",
+  "scientificName": "pottery table",
+  "slug": "pottery-table",
+  "form": "pottery-table",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "측면·뒤 보강대 · 직선 상판 · 보강·분할형",
+  "designFeatures": [
+    "측면·뒤 보강대",
+    "직선 상판",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-pottery-table-002-v1",
+  "glb": "105-pottery-table/ew3d-interior-200-pottery-table-002-v1.glb",
+  "preview": "105-pottery-table/ew3d-interior-200-pottery-table-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.6128,
+    "depth": 0.945,
+    "height": 0.76
+  },
+  "triangles": 140,
+  "bytes": 23064,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.764,
+        0.0
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "008a20cb6279475329b68e94e0a1f182c72dc4823b4f81de68671b70391ac2ef",
+  "fileSHA256": "fd4e097f09b746a2727345a22898c5ae70816774f046b5729d6039a5c29fb181",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

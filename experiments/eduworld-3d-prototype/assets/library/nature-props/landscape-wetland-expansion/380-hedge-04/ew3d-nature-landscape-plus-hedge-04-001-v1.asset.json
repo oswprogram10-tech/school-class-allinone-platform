@@ -1,0 +1,86 @@
+{
+  "number": 380,
+  "koreanName": "T자 연결 생울타리",
+  "scientificName": "designed landscape asset",
+  "group": "생울타리",
+  "groupNumber": 12,
+  "kind": "extra",
+  "form": "hedge",
+  "designIndex": 3,
+  "variantCount": 1,
+  "seed": 10474,
+  "height": 1.0,
+  "slug": "hedge-04",
+  "placement": "ground-root",
+  "sourceScope": "게임용 독자 조형",
+  "visualSignature": "T자 연결 생울타리",
+  "variant": 1,
+  "variantName": "T자 연결 생울타리",
+  "assetId": "ew3d-nature-landscape-plus-hedge-04-001-v1",
+  "glb": "380-hedge-04/ew3d-nature-landscape-plus-hedge-04-001-v1.glb",
+  "preview": "380-hedge-04/ew3d-nature-landscape-plus-hedge-04-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.2318,
+    "depth": 1.8916,
+    "height": 0.918
+  },
+  "triangles": 884,
+  "bytes": 118160,
+  "anchors": {
+    "snap-0-start": {
+      "position": [
+        -1.2100234388999147,
+        0.0,
+        -0.5726326993910256
+      ],
+      "kind": "hedge-join"
+    },
+    "snap-1-end": {
+      "position": [
+        1.1899765611000852,
+        0.0,
+        -0.5726326993910256
+      ],
+      "kind": "hedge-join"
+    },
+    "snap-2-start": {
+      "position": [
+        -0.01002343889991486,
+        0.0,
+        -0.2726326993910256
+      ],
+      "kind": "hedge-join"
+    },
+    "snap-3-end": {
+      "position": [
+        -0.01002343889991486,
+        0.0,
+        0.6273673006089744
+      ],
+      "kind": "hedge-join"
+    },
+    "placement": {
+      "position": [
+        -0.01002343889991486,
+        0.0,
+        -0.5726326993910256
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "448f3a3d0f47705cc38449f3b641c932226386f78294f8e715e7167c64741397",
+  "fileSHA256": "e697b6001f0499e22c499ac1932f3a2ec7bb9bbc42131e8070a414e999a19552",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

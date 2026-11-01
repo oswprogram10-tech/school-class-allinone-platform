@@ -1,0 +1,73 @@
+{
+  "number": 169,
+  "koreanName": "하드스템불러시",
+  "scientificName": "Schoenoplectus acutus",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "bulrush",
+  "height": 1.0,
+  "seed": 2481295829,
+  "variantCount": 2,
+  "slug": "schoenoplectus-acutus",
+  "source": {
+    "title": "Wisconsin DNR wetland ecology",
+    "url": "https://dnr.wisconsin.gov/topic/wetlands/ecology"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "곧은 줄기 끝의 갈색 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-schoenoplectus-acutus-001-v1",
+  "glb": "169-schoenoplectus-acutus/ew3d-nature-landscape-plus-schoenoplectus-acutus-001-v1.glb",
+  "preview": "169-schoenoplectus-acutus/ew3d-nature-landscape-plus-schoenoplectus-acutus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1067,
+    "depth": 0.8442,
+    "height": 0.901
+  },
+  "triangles": 2004,
+  "bytes": 259556,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.17157054501719074,
+        0.0008697254774563531,
+        -0.05843510477332828
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.2106501281961147,
+        0.0008697254774563531,
+        0.09017328389373841
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.04842945498280926,
+        0.0008697254774563531,
+        -0.05843510477332828
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "192c5606dd04c359d4fc57470ecb92bfe46391520bd5c63d1da11b0f3a169146",
+  "fileSHA256": "03326879523c3c55951b72023726de1a9f278464bdff328dfbbf33a5935849fe",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

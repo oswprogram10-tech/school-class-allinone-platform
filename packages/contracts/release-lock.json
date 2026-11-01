@@ -1,0 +1,22 @@
+{
+  "format": "thinkgrow.game-release-lock.v1",
+  "source_commit": "75196d32f05b66efca38fd569b0103727f9e62dc",
+  "entries": {
+    "legacy/colorful-lab@1.0.0": {
+      "path": "서버/installed_modules/colorful-lab",
+      "package_sha256": "58e6d4e4432bb3cb6a868e32927515fab104e892bd7dadc3a8560812ca4f160a"
+    },
+    "legacy/drawer-sort@1.0.0": {
+      "path": "서버/installed_modules/drawer-sort",
+      "package_sha256": "a40f4adedd50e509085ef5e3a412945607905617191980f8d6935c8c8df064b6"
+    },
+    "legacy/edu-road@1.0.0": {
+      "path": "서버/installed_modules/edu-road",
+      "package_sha256": "efb571fdc01cddaad27da1ce4058b6ff2eac8b96d25d31dc65ea0e77a35a428c"
+    },
+    "legacy/shape-clippers@1.0.0": {
+      "path": "서버/installed_modules/shape-clippers",
+      "package_sha256": "7a5c4411a8840855233238158f2079d3e8aafe5b816ea966f7bccc189c7b6643"
+    }
+  }
+}

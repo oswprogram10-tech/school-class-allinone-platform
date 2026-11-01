@@ -1,0 +1,287 @@
+{
+  "number": 116,
+  "localIndex": 5,
+  "groupNumber": 12,
+  "group": "사무·공공시설 가구",
+  "koreanName": "우편 분류 캐비닛",
+  "scientificName": "mail sorter",
+  "slug": "mail-sorter",
+  "form": "mail-sorter",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "6열·5단 수납 · 다단·모듈형",
+  "designFeatures": [
+    "6열·5단 수납",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-mail-sorter-003-v1",
+  "glb": "116-mail-sorter/ew3d-interior-200-mail-sorter-003-v1.glb",
+  "preview": "116-mail-sorter/ew3d-interior-200-mail-sorter-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.431,
+    "depth": 0.3395,
+    "height": 1.5
+  },
+  "triangles": 264,
+  "bytes": 47180,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.5962500000000001,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        -0.35774999999999996,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        -0.11925000000000005,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.11925000000000005,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.3577499999999999,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        0.5962500000000001,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-06": {
+      "position": [
+        -0.5962500000000001,
+        0.3400000000000001,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-07": {
+      "position": [
+        -0.35774999999999996,
+        0.3400000000000001,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-08": {
+      "position": [
+        -0.11925000000000005,
+        0.3400000000000001,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-09": {
+      "position": [
+        0.11925000000000005,
+        0.3400000000000001,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-10": {
+      "position": [
+        0.3577499999999999,
+        0.3400000000000001,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-11": {
+      "position": [
+        0.5962500000000001,
+        0.3400000000000001,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-12": {
+      "position": [
+        -0.5962500000000001,
+        0.631,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-13": {
+      "position": [
+        -0.35774999999999996,
+        0.631,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-14": {
+      "position": [
+        -0.11925000000000005,
+        0.631,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-15": {
+      "position": [
+        0.11925000000000005,
+        0.631,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-16": {
+      "position": [
+        0.3577499999999999,
+        0.631,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-17": {
+      "position": [
+        0.5962500000000001,
+        0.631,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-18": {
+      "position": [
+        -0.5962500000000001,
+        0.922,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-19": {
+      "position": [
+        -0.35774999999999996,
+        0.922,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-20": {
+      "position": [
+        -0.11925000000000005,
+        0.922,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-21": {
+      "position": [
+        0.11925000000000005,
+        0.922,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-22": {
+      "position": [
+        0.3577499999999999,
+        0.922,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-23": {
+      "position": [
+        0.5962500000000001,
+        0.922,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-24": {
+      "position": [
+        -0.5962500000000001,
+        1.213,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-25": {
+      "position": [
+        -0.35774999999999996,
+        1.213,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-26": {
+      "position": [
+        -0.11925000000000005,
+        1.213,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-27": {
+      "position": [
+        0.11925000000000005,
+        1.213,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-28": {
+      "position": [
+        0.3577499999999999,
+        1.213,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-29": {
+      "position": [
+        0.5962500000000001,
+        1.213,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "5ebb6fa775dbcaeb070d7f62e36925dec28d568302881dfb36c22e6ab8e19a79",
+  "fileSHA256": "75467188579b98a4d8f8c2eb69e8b506fd27e9c8279583b679e6e643ca9a3286",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

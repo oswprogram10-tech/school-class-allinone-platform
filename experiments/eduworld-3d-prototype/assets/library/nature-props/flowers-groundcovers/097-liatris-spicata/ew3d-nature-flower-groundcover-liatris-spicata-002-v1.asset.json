@@ -1,0 +1,62 @@
+{
+  "number": 97,
+  "koreanName": "리아트리스",
+  "scientificName": "Liatris spicata",
+  "modeledTaxon": "Liatris spicata",
+  "slug": "liatris-spicata",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "리아트리스"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-liatris-spicata-002-v1",
+  "glb": "097-liatris-spicata/ew3d-nature-flower-groundcover-liatris-spicata-002-v1.glb",
+  "preview": "097-liatris-spicata/ew3d-nature-flower-groundcover-liatris-spicata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0937,
+    "depth": 1.0844,
+    "height": 1.1036
+  },
+  "triangles": 6990,
+  "bytes": 887520,
+  "habit": "clump",
+  "floralArchitecture": "spike",
+  "leafType": "blade",
+  "signature": "clump / spike / blade 잎 / 5갈래 기본 화피",
+  "petalColor": "C3A8D2",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.009878726303609475,
+        0.002400622482743229,
+        -0.0432395238555785
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.009878726303609475,
+        0.002400622482743229,
+        -0.0432395238555785
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "e5d029cd77307211b66e055bd84f9f8c1a1001f2880d18d7b16022c8d2d7e846",
+  "fileSHA256": "6ed23c9e37bec8810f3fa852be7da161916acba45511160ecf0d1ac7a9329f8a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

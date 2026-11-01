@@ -1,0 +1,3592 @@
+{
+  "allPassed": true,
+  "count": 448,
+  "characters": 276,
+  "animals": 172,
+  "checks": [
+    {
+      "assetId": "ew3d-characters-student-001",
+      "path": "assets/library/characters/ew3d-characters-student-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-characters-student-002",
+      "path": "assets/library/characters/ew3d-characters-student-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-characters-student-003",
+      "path": "assets/library/characters/ew3d-characters-student-003-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-characters-teacher-001",
+      "path": "assets/library/characters/ew3d-characters-teacher-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-characters-teacher-002",
+      "path": "assets/library/characters/ew3d-characters-teacher-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-characters-teacher-003",
+      "path": "assets/library/characters/ew3d-characters-teacher-003-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-characters-occupationnpc-001",
+      "path": "assets/library/characters/ew3d-characters-occupationnpc-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-characters-occupationnpc-002",
+      "path": "assets/library/characters/ew3d-characters-occupationnpc-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-characters-occupationnpc-003",
+      "path": "assets/library/characters/ew3d-characters-occupationnpc-003-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-characters-mascot-001",
+      "path": "assets/library/characters/ew3d-characters-mascot-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-characters-mascot-002",
+      "path": "assets/library/characters/ew3d-characters-mascot-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-characters-mascot-003",
+      "path": "assets/library/characters/ew3d-characters-mascot-003-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-preschool-learner-001-v1",
+      "path": "assets/library/characters/expansion-132x2/001-preschool-learner/ew3d-c132-preschool-learner-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-preschool-learner-002-v1",
+      "path": "assets/library/characters/expansion-132x2/001-preschool-learner/ew3d-c132-preschool-learner-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-early-primary-learner-001-v1",
+      "path": "assets/library/characters/expansion-132x2/002-early-primary-learner/ew3d-c132-early-primary-learner-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-early-primary-learner-002-v1",
+      "path": "assets/library/characters/expansion-132x2/002-early-primary-learner/ew3d-c132-early-primary-learner-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-upper-primary-learner-001-v1",
+      "path": "assets/library/characters/expansion-132x2/003-upper-primary-learner/ew3d-c132-upper-primary-learner-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-upper-primary-learner-002-v1",
+      "path": "assets/library/characters/expansion-132x2/003-upper-primary-learner/ew3d-c132-upper-primary-learner-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-middle-school-learner-001-v1",
+      "path": "assets/library/characters/expansion-132x2/004-middle-school-learner/ew3d-c132-middle-school-learner-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-middle-school-learner-002-v1",
+      "path": "assets/library/characters/expansion-132x2/004-middle-school-learner/ew3d-c132-middle-school-learner-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-high-school-learner-001-v1",
+      "path": "assets/library/characters/expansion-132x2/005-high-school-learner/ew3d-c132-high-school-learner-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-high-school-learner-002-v1",
+      "path": "assets/library/characters/expansion-132x2/005-high-school-learner/ew3d-c132-high-school-learner-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-adult-learner-001-v1",
+      "path": "assets/library/characters/expansion-132x2/006-adult-learner/ew3d-c132-adult-learner-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-adult-learner-002-v1",
+      "path": "assets/library/characters/expansion-132x2/006-adult-learner/ew3d-c132-adult-learner-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-homeroom-teacher-001-v1",
+      "path": "assets/library/characters/expansion-132x2/007-homeroom-teacher/ew3d-c132-homeroom-teacher-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-homeroom-teacher-002-v1",
+      "path": "assets/library/characters/expansion-132x2/007-homeroom-teacher/ew3d-c132-homeroom-teacher-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-science-teacher-001-v1",
+      "path": "assets/library/characters/expansion-132x2/008-science-teacher/ew3d-c132-science-teacher-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-science-teacher-002-v1",
+      "path": "assets/library/characters/expansion-132x2/008-science-teacher/ew3d-c132-science-teacher-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-physical-education-teacher-001-v1",
+      "path": "assets/library/characters/expansion-132x2/009-physical-education-teacher/ew3d-c132-physical-education-teacher-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-physical-education-teacher-002-v1",
+      "path": "assets/library/characters/expansion-132x2/009-physical-education-teacher/ew3d-c132-physical-education-teacher-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-music-teacher-001-v1",
+      "path": "assets/library/characters/expansion-132x2/010-music-teacher/ew3d-c132-music-teacher-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-music-teacher-002-v1",
+      "path": "assets/library/characters/expansion-132x2/010-music-teacher/ew3d-c132-music-teacher-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-art-teacher-001-v1",
+      "path": "assets/library/characters/expansion-132x2/011-art-teacher/ew3d-c132-art-teacher-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-art-teacher-002-v1",
+      "path": "assets/library/characters/expansion-132x2/011-art-teacher/ew3d-c132-art-teacher-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-special-education-teacher-001-v1",
+      "path": "assets/library/characters/expansion-132x2/012-special-education-teacher/ew3d-c132-special-education-teacher-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-special-education-teacher-002-v1",
+      "path": "assets/library/characters/expansion-132x2/012-special-education-teacher/ew3d-c132-special-education-teacher-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-school-administrator-001-v1",
+      "path": "assets/library/characters/expansion-132x2/013-school-administrator/ew3d-c132-school-administrator-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-school-administrator-002-v1",
+      "path": "assets/library/characters/expansion-132x2/013-school-administrator/ew3d-c132-school-administrator-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-school-office-staff-001-v1",
+      "path": "assets/library/characters/expansion-132x2/014-school-office-staff/ew3d-c132-school-office-staff-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-school-office-staff-002-v1",
+      "path": "assets/library/characters/expansion-132x2/014-school-office-staff/ew3d-c132-school-office-staff-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-school-librarian-001-v1",
+      "path": "assets/library/characters/expansion-132x2/015-school-librarian/ew3d-c132-school-librarian-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-school-librarian-002-v1",
+      "path": "assets/library/characters/expansion-132x2/015-school-librarian/ew3d-c132-school-librarian-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-school-counsellor-001-v1",
+      "path": "assets/library/characters/expansion-132x2/016-school-counsellor/ew3d-c132-school-counsellor-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-school-counsellor-002-v1",
+      "path": "assets/library/characters/expansion-132x2/016-school-counsellor/ew3d-c132-school-counsellor-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-school-kitchen-worker-001-v1",
+      "path": "assets/library/characters/expansion-132x2/017-school-kitchen-worker/ew3d-c132-school-kitchen-worker-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-school-kitchen-worker-002-v1",
+      "path": "assets/library/characters/expansion-132x2/017-school-kitchen-worker/ew3d-c132-school-kitchen-worker-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-school-facilities-worker-001-v1",
+      "path": "assets/library/characters/expansion-132x2/018-school-facilities-worker/ew3d-c132-school-facilities-worker-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-school-facilities-worker-002-v1",
+      "path": "assets/library/characters/expansion-132x2/018-school-facilities-worker/ew3d-c132-school-facilities-worker-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-caregiver-with-infant-001-v1",
+      "path": "assets/library/characters/expansion-132x2/019-caregiver-with-infant/ew3d-c132-caregiver-with-infant-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-caregiver-with-infant-002-v1",
+      "path": "assets/library/characters/expansion-132x2/019-caregiver-with-infant/ew3d-c132-caregiver-with-infant-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-shopping-resident-001-v1",
+      "path": "assets/library/characters/expansion-132x2/020-shopping-resident/ew3d-c132-shopping-resident-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-shopping-resident-002-v1",
+      "path": "assets/library/characters/expansion-132x2/020-shopping-resident/ew3d-c132-shopping-resident-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-pet-walking-resident-001-v1",
+      "path": "assets/library/characters/expansion-132x2/021-pet-walking-resident/ew3d-c132-pet-walking-resident-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-pet-walking-resident-002-v1",
+      "path": "assets/library/characters/expansion-132x2/021-pet-walking-resident/ew3d-c132-pet-walking-resident-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-older-walking-resident-001-v1",
+      "path": "assets/library/characters/expansion-132x2/022-older-walking-resident/ew3d-c132-older-walking-resident-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-older-walking-resident-002-v1",
+      "path": "assets/library/characters/expansion-132x2/022-older-walking-resident/ew3d-c132-older-walking-resident-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-teen-neighbourhood-visitor-001-v1",
+      "path": "assets/library/characters/expansion-132x2/023-teen-neighbourhood-visitor/ew3d-c132-teen-neighbourhood-visitor-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-teen-neighbourhood-visitor-002-v1",
+      "path": "assets/library/characters/expansion-132x2/023-teen-neighbourhood-visitor/ew3d-c132-teen-neighbourhood-visitor-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-family-outing-visitor-001-v1",
+      "path": "assets/library/characters/expansion-132x2/024-family-outing-visitor/ew3d-c132-family-outing-visitor-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-family-outing-visitor-002-v1",
+      "path": "assets/library/characters/expansion-132x2/024-family-outing-visitor/ew3d-c132-family-outing-visitor-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-tourist-information-guide-001-v1",
+      "path": "assets/library/characters/expansion-132x2/025-tourist-information-guide/ew3d-c132-tourist-information-guide-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-tourist-information-guide-002-v1",
+      "path": "assets/library/characters/expansion-132x2/025-tourist-information-guide/ew3d-c132-tourist-information-guide-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-museum-docent-001-v1",
+      "path": "assets/library/characters/expansion-132x2/026-museum-docent/ew3d-c132-museum-docent-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-museum-docent-002-v1",
+      "path": "assets/library/characters/expansion-132x2/026-museum-docent/ew3d-c132-museum-docent-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-public-service-officer-001-v1",
+      "path": "assets/library/characters/expansion-132x2/027-public-service-officer/ew3d-c132-public-service-officer-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-public-service-officer-002-v1",
+      "path": "assets/library/characters/expansion-132x2/027-public-service-officer/ew3d-c132-public-service-officer-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-postal-carrier-001-v1",
+      "path": "assets/library/characters/expansion-132x2/028-postal-carrier/ew3d-c132-postal-carrier-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-postal-carrier-002-v1",
+      "path": "assets/library/characters/expansion-132x2/028-postal-carrier/ew3d-c132-postal-carrier-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-community-event-staff-001-v1",
+      "path": "assets/library/characters/expansion-132x2/029-community-event-staff/ew3d-c132-community-event-staff-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-community-event-staff-002-v1",
+      "path": "assets/library/characters/expansion-132x2/029-community-event-staff/ew3d-c132-community-event-staff-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-evacuation-guide-001-v1",
+      "path": "assets/library/characters/expansion-132x2/030-evacuation-guide/ew3d-c132-evacuation-guide-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-evacuation-guide-002-v1",
+      "path": "assets/library/characters/expansion-132x2/030-evacuation-guide/ew3d-c132-evacuation-guide-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-grocery-shop-clerk-001-v1",
+      "path": "assets/library/characters/expansion-132x2/031-grocery-shop-clerk/ew3d-c132-grocery-shop-clerk-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-grocery-shop-clerk-002-v1",
+      "path": "assets/library/characters/expansion-132x2/031-grocery-shop-clerk/ew3d-c132-grocery-shop-clerk-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-bookshop-clerk-001-v1",
+      "path": "assets/library/characters/expansion-132x2/032-bookshop-clerk/ew3d-c132-bookshop-clerk-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-bookshop-clerk-002-v1",
+      "path": "assets/library/characters/expansion-132x2/032-bookshop-clerk/ew3d-c132-bookshop-clerk-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-florist-001-v1",
+      "path": "assets/library/characters/expansion-132x2/033-florist/ew3d-c132-florist-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-florist-002-v1",
+      "path": "assets/library/characters/expansion-132x2/033-florist/ew3d-c132-florist-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-hairdresser-001-v1",
+      "path": "assets/library/characters/expansion-132x2/034-hairdresser/ew3d-c132-hairdresser-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-hairdresser-002-v1",
+      "path": "assets/library/characters/expansion-132x2/034-hairdresser/ew3d-c132-hairdresser-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-tailor-001-v1",
+      "path": "assets/library/characters/expansion-132x2/035-tailor/ew3d-c132-tailor-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-tailor-002-v1",
+      "path": "assets/library/characters/expansion-132x2/035-tailor/ew3d-c132-tailor-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-guestroom-attendant-001-v1",
+      "path": "assets/library/characters/expansion-132x2/036-guestroom-attendant/ew3d-c132-guestroom-attendant-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-guestroom-attendant-002-v1",
+      "path": "assets/library/characters/expansion-132x2/036-guestroom-attendant/ew3d-c132-guestroom-attendant-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-chef-001-v1",
+      "path": "assets/library/characters/expansion-132x2/037-chef/ew3d-c132-chef-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-chef-002-v1",
+      "path": "assets/library/characters/expansion-132x2/037-chef/ew3d-c132-chef-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-baker-001-v1",
+      "path": "assets/library/characters/expansion-132x2/038-baker/ew3d-c132-baker-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-baker-002-v1",
+      "path": "assets/library/characters/expansion-132x2/038-baker/ew3d-c132-baker-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-barista-001-v1",
+      "path": "assets/library/characters/expansion-132x2/039-barista/ew3d-c132-barista-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-barista-002-v1",
+      "path": "assets/library/characters/expansion-132x2/039-barista/ew3d-c132-barista-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-restaurant-server-001-v1",
+      "path": "assets/library/characters/expansion-132x2/040-restaurant-server/ew3d-c132-restaurant-server-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-restaurant-server-002-v1",
+      "path": "assets/library/characters/expansion-132x2/040-restaurant-server/ew3d-c132-restaurant-server-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-market-food-vendor-001-v1",
+      "path": "assets/library/characters/expansion-132x2/041-market-food-vendor/ew3d-c132-market-food-vendor-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-market-food-vendor-002-v1",
+      "path": "assets/library/characters/expansion-132x2/041-market-food-vendor/ew3d-c132-market-food-vendor-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-food-inspection-worker-001-v1",
+      "path": "assets/library/characters/expansion-132x2/042-food-inspection-worker/ew3d-c132-food-inspection-worker-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-food-inspection-worker-002-v1",
+      "path": "assets/library/characters/expansion-132x2/042-food-inspection-worker/ew3d-c132-food-inspection-worker-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-doctor-001-v1",
+      "path": "assets/library/characters/expansion-132x2/043-doctor/ew3d-c132-doctor-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-doctor-002-v1",
+      "path": "assets/library/characters/expansion-132x2/043-doctor/ew3d-c132-doctor-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-nurse-001-v1",
+      "path": "assets/library/characters/expansion-132x2/044-nurse/ew3d-c132-nurse-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-nurse-002-v1",
+      "path": "assets/library/characters/expansion-132x2/044-nurse/ew3d-c132-nurse-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-paramedic-001-v1",
+      "path": "assets/library/characters/expansion-132x2/045-paramedic/ew3d-c132-paramedic-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-paramedic-002-v1",
+      "path": "assets/library/characters/expansion-132x2/045-paramedic/ew3d-c132-paramedic-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-dental-care-worker-001-v1",
+      "path": "assets/library/characters/expansion-132x2/046-dental-care-worker/ew3d-c132-dental-care-worker-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-dental-care-worker-002-v1",
+      "path": "assets/library/characters/expansion-132x2/046-dental-care-worker/ew3d-c132-dental-care-worker-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-rehabilitation-therapist-001-v1",
+      "path": "assets/library/characters/expansion-132x2/047-rehabilitation-therapist/ew3d-c132-rehabilitation-therapist-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-rehabilitation-therapist-002-v1",
+      "path": "assets/library/characters/expansion-132x2/047-rehabilitation-therapist/ew3d-c132-rehabilitation-therapist-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-care-support-worker-001-v1",
+      "path": "assets/library/characters/expansion-132x2/048-care-support-worker/ew3d-c132-care-support-worker-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-care-support-worker-002-v1",
+      "path": "assets/library/characters/expansion-132x2/048-care-support-worker/ew3d-c132-care-support-worker-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-structural-firefighter-001-v1",
+      "path": "assets/library/characters/expansion-132x2/049-structural-firefighter/ew3d-c132-structural-firefighter-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-structural-firefighter-002-v1",
+      "path": "assets/library/characters/expansion-132x2/049-structural-firefighter/ew3d-c132-structural-firefighter-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-wildland-firefighter-001-v1",
+      "path": "assets/library/characters/expansion-132x2/050-wildland-firefighter/ew3d-c132-wildland-firefighter-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-wildland-firefighter-002-v1",
+      "path": "assets/library/characters/expansion-132x2/050-wildland-firefighter/ew3d-c132-wildland-firefighter-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-mountain-rescuer-001-v1",
+      "path": "assets/library/characters/expansion-132x2/051-mountain-rescuer/ew3d-c132-mountain-rescuer-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-mountain-rescuer-002-v1",
+      "path": "assets/library/characters/expansion-132x2/051-mountain-rescuer/ew3d-c132-mountain-rescuer-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-water-lifeguard-001-v1",
+      "path": "assets/library/characters/expansion-132x2/052-water-lifeguard/ew3d-c132-water-lifeguard-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-water-lifeguard-002-v1",
+      "path": "assets/library/characters/expansion-132x2/052-water-lifeguard/ew3d-c132-water-lifeguard-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-urban-search-rescuer-001-v1",
+      "path": "assets/library/characters/expansion-132x2/053-urban-search-rescuer/ew3d-c132-urban-search-rescuer-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-urban-search-rescuer-002-v1",
+      "path": "assets/library/characters/expansion-132x2/053-urban-search-rescuer/ew3d-c132-urban-search-rescuer-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-incident-coordinator-001-v1",
+      "path": "assets/library/characters/expansion-132x2/054-incident-coordinator/ew3d-c132-incident-coordinator-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-incident-coordinator-002-v1",
+      "path": "assets/library/characters/expansion-132x2/054-incident-coordinator/ew3d-c132-incident-coordinator-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-patrol-police-officer-001-v1",
+      "path": "assets/library/characters/expansion-132x2/055-patrol-police-officer/ew3d-c132-patrol-police-officer-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-patrol-police-officer-002-v1",
+      "path": "assets/library/characters/expansion-132x2/055-patrol-police-officer/ew3d-c132-patrol-police-officer-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-traffic-police-officer-001-v1",
+      "path": "assets/library/characters/expansion-132x2/056-traffic-police-officer/ew3d-c132-traffic-police-officer-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-traffic-police-officer-002-v1",
+      "path": "assets/library/characters/expansion-132x2/056-traffic-police-officer/ew3d-c132-traffic-police-officer-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-school-safety-support-001-v1",
+      "path": "assets/library/characters/expansion-132x2/057-school-safety-support/ew3d-c132-school-safety-support-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-school-safety-support-002-v1",
+      "path": "assets/library/characters/expansion-132x2/057-school-safety-support/ew3d-c132-school-safety-support-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-construction-traffic-marshal-001-v1",
+      "path": "assets/library/characters/expansion-132x2/058-construction-traffic-marshal/ew3d-c132-construction-traffic-marshal-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-construction-traffic-marshal-002-v1",
+      "path": "assets/library/characters/expansion-132x2/058-construction-traffic-marshal/ew3d-c132-construction-traffic-marshal-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-facility-security-guard-001-v1",
+      "path": "assets/library/characters/expansion-132x2/059-facility-security-guard/ew3d-c132-facility-security-guard-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-facility-security-guard-002-v1",
+      "path": "assets/library/characters/expansion-132x2/059-facility-security-guard/ew3d-c132-facility-security-guard-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-railway-safety-worker-001-v1",
+      "path": "assets/library/characters/expansion-132x2/060-railway-safety-worker/ew3d-c132-railway-safety-worker-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-railway-safety-worker-002-v1",
+      "path": "assets/library/characters/expansion-132x2/060-railway-safety-worker/ew3d-c132-railway-safety-worker-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-field-crop-farmer-001-v1",
+      "path": "assets/library/characters/expansion-132x2/061-field-crop-farmer/ew3d-c132-field-crop-farmer-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-field-crop-farmer-002-v1",
+      "path": "assets/library/characters/expansion-132x2/061-field-crop-farmer/ew3d-c132-field-crop-farmer-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-orchard-worker-001-v1",
+      "path": "assets/library/characters/expansion-132x2/062-orchard-worker/ew3d-c132-orchard-worker-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-orchard-worker-002-v1",
+      "path": "assets/library/characters/expansion-132x2/062-orchard-worker/ew3d-c132-orchard-worker-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-livestock-carer-001-v1",
+      "path": "assets/library/characters/expansion-132x2/063-livestock-carer/ew3d-c132-livestock-carer-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-livestock-carer-002-v1",
+      "path": "assets/library/characters/expansion-132x2/063-livestock-carer/ew3d-c132-livestock-carer-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-greenhouse-grower-001-v1",
+      "path": "assets/library/characters/expansion-132x2/064-greenhouse-grower/ew3d-c132-greenhouse-grower-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-greenhouse-grower-002-v1",
+      "path": "assets/library/characters/expansion-132x2/064-greenhouse-grower/ew3d-c132-greenhouse-grower-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-forestry-worker-001-v1",
+      "path": "assets/library/characters/expansion-132x2/065-forestry-worker/ew3d-c132-forestry-worker-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-forestry-worker-002-v1",
+      "path": "assets/library/characters/expansion-132x2/065-forestry-worker/ew3d-c132-forestry-worker-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-landscape-gardener-001-v1",
+      "path": "assets/library/characters/expansion-132x2/066-landscape-gardener/ew3d-c132-landscape-gardener-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-landscape-gardener-002-v1",
+      "path": "assets/library/characters/expansion-132x2/066-landscape-gardener/ew3d-c132-landscape-gardener-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-coastal-fisher-001-v1",
+      "path": "assets/library/characters/expansion-132x2/067-coastal-fisher/ew3d-c132-coastal-fisher-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-coastal-fisher-002-v1",
+      "path": "assets/library/characters/expansion-132x2/067-coastal-fisher/ew3d-c132-coastal-fisher-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-aquaculture-worker-001-v1",
+      "path": "assets/library/characters/expansion-132x2/068-aquaculture-worker/ew3d-c132-aquaculture-worker-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-aquaculture-worker-002-v1",
+      "path": "assets/library/characters/expansion-132x2/068-aquaculture-worker/ew3d-c132-aquaculture-worker-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-commercial-diver-001-v1",
+      "path": "assets/library/characters/expansion-132x2/069-commercial-diver/ew3d-c132-commercial-diver-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-commercial-diver-002-v1",
+      "path": "assets/library/characters/expansion-132x2/069-commercial-diver/ew3d-c132-commercial-diver-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-marine-field-researcher-001-v1",
+      "path": "assets/library/characters/expansion-132x2/070-marine-field-researcher/ew3d-c132-marine-field-researcher-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-marine-field-researcher-002-v1",
+      "path": "assets/library/characters/expansion-132x2/070-marine-field-researcher/ew3d-c132-marine-field-researcher-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-port-worker-001-v1",
+      "path": "assets/library/characters/expansion-132x2/071-port-worker/ew3d-c132-port-worker-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-port-worker-002-v1",
+      "path": "assets/library/characters/expansion-132x2/071-port-worker/ew3d-c132-port-worker-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-fish-market-vendor-001-v1",
+      "path": "assets/library/characters/expansion-132x2/072-fish-market-vendor/ew3d-c132-fish-market-vendor-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-fish-market-vendor-002-v1",
+      "path": "assets/library/characters/expansion-132x2/072-fish-market-vendor/ew3d-c132-fish-market-vendor-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-construction-site-technician-001-v1",
+      "path": "assets/library/characters/expansion-132x2/073-construction-site-technician/ew3d-c132-construction-site-technician-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-construction-site-technician-002-v1",
+      "path": "assets/library/characters/expansion-132x2/073-construction-site-technician/ew3d-c132-construction-site-technician-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-construction-carpenter-001-v1",
+      "path": "assets/library/characters/expansion-132x2/074-construction-carpenter/ew3d-c132-construction-carpenter-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-construction-carpenter-002-v1",
+      "path": "assets/library/characters/expansion-132x2/074-construction-carpenter/ew3d-c132-construction-carpenter-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-electrical-technician-001-v1",
+      "path": "assets/library/characters/expansion-132x2/075-electrical-technician/ew3d-c132-electrical-technician-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-electrical-technician-002-v1",
+      "path": "assets/library/characters/expansion-132x2/075-electrical-technician/ew3d-c132-electrical-technician-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-plumbing-technician-001-v1",
+      "path": "assets/library/characters/expansion-132x2/076-plumbing-technician/ew3d-c132-plumbing-technician-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-plumbing-technician-002-v1",
+      "path": "assets/library/characters/expansion-132x2/076-plumbing-technician/ew3d-c132-plumbing-technician-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-painting-worker-001-v1",
+      "path": "assets/library/characters/expansion-132x2/077-painting-worker/ew3d-c132-painting-worker-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-painting-worker-002-v1",
+      "path": "assets/library/characters/expansion-132x2/077-painting-worker/ew3d-c132-painting-worker-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-road-construction-worker-001-v1",
+      "path": "assets/library/characters/expansion-132x2/078-road-construction-worker/ew3d-c132-road-construction-worker-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-road-construction-worker-002-v1",
+      "path": "assets/library/characters/expansion-132x2/078-road-construction-worker/ew3d-c132-road-construction-worker-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-mechanical-maintenance-worker-001-v1",
+      "path": "assets/library/characters/expansion-132x2/079-mechanical-maintenance-worker/ew3d-c132-mechanical-maintenance-worker-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-mechanical-maintenance-worker-002-v1",
+      "path": "assets/library/characters/expansion-132x2/079-mechanical-maintenance-worker/ew3d-c132-mechanical-maintenance-worker-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-vehicle-mechanic-001-v1",
+      "path": "assets/library/characters/expansion-132x2/080-vehicle-mechanic/ew3d-c132-vehicle-mechanic-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-vehicle-mechanic-002-v1",
+      "path": "assets/library/characters/expansion-132x2/080-vehicle-mechanic/ew3d-c132-vehicle-mechanic-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-welder-001-v1",
+      "path": "assets/library/characters/expansion-132x2/081-welder/ew3d-c132-welder-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-welder-002-v1",
+      "path": "assets/library/characters/expansion-132x2/081-welder/ew3d-c132-welder-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-parcel-sorting-worker-001-v1",
+      "path": "assets/library/characters/expansion-132x2/082-parcel-sorting-worker/ew3d-c132-parcel-sorting-worker-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-parcel-sorting-worker-002-v1",
+      "path": "assets/library/characters/expansion-132x2/082-parcel-sorting-worker/ew3d-c132-parcel-sorting-worker-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-parcel-courier-001-v1",
+      "path": "assets/library/characters/expansion-132x2/083-parcel-courier/ew3d-c132-parcel-courier-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-parcel-courier-002-v1",
+      "path": "assets/library/characters/expansion-132x2/083-parcel-courier/ew3d-c132-parcel-courier-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-warehouse-controller-001-v1",
+      "path": "assets/library/characters/expansion-132x2/084-warehouse-controller/ew3d-c132-warehouse-controller-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-warehouse-controller-002-v1",
+      "path": "assets/library/characters/expansion-132x2/084-warehouse-controller/ew3d-c132-warehouse-controller-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-laboratory-researcher-001-v1",
+      "path": "assets/library/characters/expansion-132x2/085-laboratory-researcher/ew3d-c132-laboratory-researcher-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-laboratory-researcher-002-v1",
+      "path": "assets/library/characters/expansion-132x2/085-laboratory-researcher/ew3d-c132-laboratory-researcher-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-ecological-field-researcher-001-v1",
+      "path": "assets/library/characters/expansion-132x2/086-ecological-field-researcher/ew3d-c132-ecological-field-researcher-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-ecological-field-researcher-002-v1",
+      "path": "assets/library/characters/expansion-132x2/086-ecological-field-researcher/ew3d-c132-ecological-field-researcher-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-astronomy-observer-001-v1",
+      "path": "assets/library/characters/expansion-132x2/087-astronomy-observer/ew3d-c132-astronomy-observer-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-astronomy-observer-002-v1",
+      "path": "assets/library/characters/expansion-132x2/087-astronomy-observer/ew3d-c132-astronomy-observer-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-software-developer-001-v1",
+      "path": "assets/library/characters/expansion-132x2/088-software-developer/ew3d-c132-software-developer-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-software-developer-002-v1",
+      "path": "assets/library/characters/expansion-132x2/088-software-developer/ew3d-c132-software-developer-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-robotics-technician-001-v1",
+      "path": "assets/library/characters/expansion-132x2/089-robotics-technician/ew3d-c132-robotics-technician-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-robotics-technician-002-v1",
+      "path": "assets/library/characters/expansion-132x2/089-robotics-technician/ew3d-c132-robotics-technician-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-survey-mapping-technician-001-v1",
+      "path": "assets/library/characters/expansion-132x2/090-survey-mapping-technician/ew3d-c132-survey-mapping-technician-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-survey-mapping-technician-002-v1",
+      "path": "assets/library/characters/expansion-132x2/090-survey-mapping-technician/ew3d-c132-survey-mapping-technician-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-painter-artist-001-v1",
+      "path": "assets/library/characters/expansion-132x2/091-painter-artist/ew3d-c132-painter-artist-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-painter-artist-002-v1",
+      "path": "assets/library/characters/expansion-132x2/091-painter-artist/ew3d-c132-painter-artist-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-sculptor-001-v1",
+      "path": "assets/library/characters/expansion-132x2/092-sculptor/ew3d-c132-sculptor-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-sculptor-002-v1",
+      "path": "assets/library/characters/expansion-132x2/092-sculptor/ew3d-c132-sculptor-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-ceramic-artist-001-v1",
+      "path": "assets/library/characters/expansion-132x2/093-ceramic-artist/ew3d-c132-ceramic-artist-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-ceramic-artist-002-v1",
+      "path": "assets/library/characters/expansion-132x2/093-ceramic-artist/ew3d-c132-ceramic-artist-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-woodcraft-artist-001-v1",
+      "path": "assets/library/characters/expansion-132x2/094-woodcraft-artist/ew3d-c132-woodcraft-artist-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-woodcraft-artist-002-v1",
+      "path": "assets/library/characters/expansion-132x2/094-woodcraft-artist/ew3d-c132-woodcraft-artist-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-textile-craftsperson-001-v1",
+      "path": "assets/library/characters/expansion-132x2/095-textile-craftsperson/ew3d-c132-textile-craftsperson-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-textile-craftsperson-002-v1",
+      "path": "assets/library/characters/expansion-132x2/095-textile-craftsperson/ew3d-c132-textile-craftsperson-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-metal-jewellery-craftsperson-001-v1",
+      "path": "assets/library/characters/expansion-132x2/096-metal-jewellery-craftsperson/ew3d-c132-metal-jewellery-craftsperson-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-metal-jewellery-craftsperson-002-v1",
+      "path": "assets/library/characters/expansion-132x2/096-metal-jewellery-craftsperson/ew3d-c132-metal-jewellery-craftsperson-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-violin-player-001-v1",
+      "path": "assets/library/characters/expansion-132x2/097-violin-player/ew3d-c132-violin-player-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-violin-player-002-v1",
+      "path": "assets/library/characters/expansion-132x2/097-violin-player/ew3d-c132-violin-player-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-flute-player-001-v1",
+      "path": "assets/library/characters/expansion-132x2/098-flute-player/ew3d-c132-flute-player-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-flute-player-002-v1",
+      "path": "assets/library/characters/expansion-132x2/098-flute-player/ew3d-c132-flute-player-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-percussion-player-001-v1",
+      "path": "assets/library/characters/expansion-132x2/099-percussion-player/ew3d-c132-percussion-player-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-percussion-player-002-v1",
+      "path": "assets/library/characters/expansion-132x2/099-percussion-player/ew3d-c132-percussion-player-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-choir-singer-001-v1",
+      "path": "assets/library/characters/expansion-132x2/100-choir-singer/ew3d-c132-choir-singer-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-choir-singer-002-v1",
+      "path": "assets/library/characters/expansion-132x2/100-choir-singer/ew3d-c132-choir-singer-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-dancer-001-v1",
+      "path": "assets/library/characters/expansion-132x2/101-dancer/ew3d-c132-dancer-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-dancer-002-v1",
+      "path": "assets/library/characters/expansion-132x2/101-dancer/ew3d-c132-dancer-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-theatre-actor-001-v1",
+      "path": "assets/library/characters/expansion-132x2/102-theatre-actor/ew3d-c132-theatre-actor-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-theatre-actor-002-v1",
+      "path": "assets/library/characters/expansion-132x2/102-theatre-actor/ew3d-c132-theatre-actor-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-photographer-001-v1",
+      "path": "assets/library/characters/expansion-132x2/103-photographer/ew3d-c132-photographer-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-photographer-002-v1",
+      "path": "assets/library/characters/expansion-132x2/103-photographer/ew3d-c132-photographer-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-video-camera-operator-001-v1",
+      "path": "assets/library/characters/expansion-132x2/104-video-camera-operator/ew3d-c132-video-camera-operator-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-video-camera-operator-002-v1",
+      "path": "assets/library/characters/expansion-132x2/104-video-camera-operator/ew3d-c132-video-camera-operator-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-field-reporter-001-v1",
+      "path": "assets/library/characters/expansion-132x2/105-field-reporter/ew3d-c132-field-reporter-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-field-reporter-002-v1",
+      "path": "assets/library/characters/expansion-132x2/105-field-reporter/ew3d-c132-field-reporter-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-sound-technician-001-v1",
+      "path": "assets/library/characters/expansion-132x2/106-sound-technician/ew3d-c132-sound-technician-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-sound-technician-002-v1",
+      "path": "assets/library/characters/expansion-132x2/106-sound-technician/ew3d-c132-sound-technician-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-stage-lighting-technician-001-v1",
+      "path": "assets/library/characters/expansion-132x2/107-stage-lighting-technician/ew3d-c132-stage-lighting-technician-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-stage-lighting-technician-002-v1",
+      "path": "assets/library/characters/expansion-132x2/107-stage-lighting-technician/ew3d-c132-stage-lighting-technician-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-archive-records-worker-001-v1",
+      "path": "assets/library/characters/expansion-132x2/108-archive-records-worker/ew3d-c132-archive-records-worker-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-archive-records-worker-002-v1",
+      "path": "assets/library/characters/expansion-132x2/108-archive-records-worker/ew3d-c132-archive-records-worker-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-football-player-001-v1",
+      "path": "assets/library/characters/expansion-132x2/109-football-player/ew3d-c132-football-player-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-football-player-002-v1",
+      "path": "assets/library/characters/expansion-132x2/109-football-player/ew3d-c132-football-player-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-basketball-player-001-v1",
+      "path": "assets/library/characters/expansion-132x2/110-basketball-player/ew3d-c132-basketball-player-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-basketball-player-002-v1",
+      "path": "assets/library/characters/expansion-132x2/110-basketball-player/ew3d-c132-basketball-player-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-baseball-player-001-v1",
+      "path": "assets/library/characters/expansion-132x2/111-baseball-player/ew3d-c132-baseball-player-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-baseball-player-002-v1",
+      "path": "assets/library/characters/expansion-132x2/111-baseball-player/ew3d-c132-baseball-player-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-athletics-runner-001-v1",
+      "path": "assets/library/characters/expansion-132x2/112-athletics-runner/ew3d-c132-athletics-runner-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-athletics-runner-002-v1",
+      "path": "assets/library/characters/expansion-132x2/112-athletics-runner/ew3d-c132-athletics-runner-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-swimmer-001-v1",
+      "path": "assets/library/characters/expansion-132x2/113-swimmer/ew3d-c132-swimmer-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-swimmer-002-v1",
+      "path": "assets/library/characters/expansion-132x2/113-swimmer/ew3d-c132-swimmer-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-hiking-guide-001-v1",
+      "path": "assets/library/characters/expansion-132x2/114-hiking-guide/ew3d-c132-hiking-guide-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-hiking-guide-002-v1",
+      "path": "assets/library/characters/expansion-132x2/114-hiking-guide/ew3d-c132-hiking-guide-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-bus-driver-001-v1",
+      "path": "assets/library/characters/expansion-132x2/115-bus-driver/ew3d-c132-bus-driver-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-bus-driver-002-v1",
+      "path": "assets/library/characters/expansion-132x2/115-bus-driver/ew3d-c132-bus-driver-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-train-driver-001-v1",
+      "path": "assets/library/characters/expansion-132x2/116-train-driver/ew3d-c132-train-driver-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-train-driver-002-v1",
+      "path": "assets/library/characters/expansion-132x2/116-train-driver/ew3d-c132-train-driver-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-aircraft-pilot-001-v1",
+      "path": "assets/library/characters/expansion-132x2/117-aircraft-pilot/ew3d-c132-aircraft-pilot-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-aircraft-pilot-002-v1",
+      "path": "assets/library/characters/expansion-132x2/117-aircraft-pilot/ew3d-c132-aircraft-pilot-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-cabin-attendant-001-v1",
+      "path": "assets/library/characters/expansion-132x2/118-cabin-attendant/ew3d-c132-cabin-attendant-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-cabin-attendant-002-v1",
+      "path": "assets/library/characters/expansion-132x2/118-cabin-attendant/ew3d-c132-cabin-attendant-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-ship-captain-001-v1",
+      "path": "assets/library/characters/expansion-132x2/119-ship-captain/ew3d-c132-ship-captain-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-ship-captain-002-v1",
+      "path": "assets/library/characters/expansion-132x2/119-ship-captain/ew3d-c132-ship-captain-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-traveller-001-v1",
+      "path": "assets/library/characters/expansion-132x2/120-traveller/ew3d-c132-traveller-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-traveller-002-v1",
+      "path": "assets/library/characters/expansion-132x2/120-traveller/ew3d-c132-traveller-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-street-cleaning-worker-001-v1",
+      "path": "assets/library/characters/expansion-132x2/121-street-cleaning-worker/ew3d-c132-street-cleaning-worker-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-street-cleaning-worker-002-v1",
+      "path": "assets/library/characters/expansion-132x2/121-street-cleaning-worker/ew3d-c132-street-cleaning-worker-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-recycling-sorter-001-v1",
+      "path": "assets/library/characters/expansion-132x2/122-recycling-sorter/ew3d-c132-recycling-sorter-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-recycling-sorter-002-v1",
+      "path": "assets/library/characters/expansion-132x2/122-recycling-sorter/ew3d-c132-recycling-sorter-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-park-keeper-001-v1",
+      "path": "assets/library/characters/expansion-132x2/123-park-keeper/ew3d-c132-park-keeper-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-park-keeper-002-v1",
+      "path": "assets/library/characters/expansion-132x2/123-park-keeper/ew3d-c132-park-keeper-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-water-quality-technician-001-v1",
+      "path": "assets/library/characters/expansion-132x2/124-water-quality-technician/ew3d-c132-water-quality-technician-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-water-quality-technician-002-v1",
+      "path": "assets/library/characters/expansion-132x2/124-water-quality-technician/ew3d-c132-water-quality-technician-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-wildlife-care-worker-001-v1",
+      "path": "assets/library/characters/expansion-132x2/125-wildlife-care-worker/ew3d-c132-wildlife-care-worker-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-wildlife-care-worker-002-v1",
+      "path": "assets/library/characters/expansion-132x2/125-wildlife-care-worker/ew3d-c132-wildlife-care-worker-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-weather-observer-001-v1",
+      "path": "assets/library/characters/expansion-132x2/126-weather-observer/ew3d-c132-weather-observer-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-weather-observer-002-v1",
+      "path": "assets/library/characters/expansion-132x2/126-weather-observer/ew3d-c132-weather-observer-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-small-guide-robot-001-v1",
+      "path": "assets/library/characters/expansion-132x2/127-small-guide-robot/ew3d-c132-small-guide-robot-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-small-guide-robot-002-v1",
+      "path": "assets/library/characters/expansion-132x2/127-small-guide-robot/ew3d-c132-small-guide-robot-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-rabbit-guide-mascot-001-v1",
+      "path": "assets/library/characters/expansion-132x2/128-rabbit-guide-mascot/ew3d-c132-rabbit-guide-mascot-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-rabbit-guide-mascot-002-v1",
+      "path": "assets/library/characters/expansion-132x2/128-rabbit-guide-mascot/ew3d-c132-rabbit-guide-mascot-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-expedition-helper-mascot-001-v1",
+      "path": "assets/library/characters/expansion-132x2/129-expedition-helper-mascot/ew3d-c132-expedition-helper-mascot-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-expedition-helper-mascot-002-v1",
+      "path": "assets/library/characters/expansion-132x2/129-expedition-helper-mascot/ew3d-c132-expedition-helper-mascot-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-book-fairy-mascot-001-v1",
+      "path": "assets/library/characters/expansion-132x2/130-book-fairy-mascot/ew3d-c132-book-fairy-mascot-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-book-fairy-mascot-002-v1",
+      "path": "assets/library/characters/expansion-132x2/130-book-fairy-mascot/ew3d-c132-book-fairy-mascot-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-seedling-mascot-001-v1",
+      "path": "assets/library/characters/expansion-132x2/131-seedling-mascot/ew3d-c132-seedling-mascot-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-seedling-mascot-002-v1",
+      "path": "assets/library/characters/expansion-132x2/131-seedling-mascot/ew3d-c132-seedling-mascot-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-cloud-mascot-001-v1",
+      "path": "assets/library/characters/expansion-132x2/132-cloud-mascot/ew3d-c132-cloud-mascot-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-c132-cloud-mascot-002-v1",
+      "path": "assets/library/characters/expansion-132x2/132-cloud-mascot/ew3d-c132-cloud-mascot-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-animals-farmanimal-001",
+      "path": "assets/library/animals/ew3d-animals-farmanimal-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-animals-farmanimal-002",
+      "path": "assets/library/animals/ew3d-animals-farmanimal-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-animals-farmanimal-003",
+      "path": "assets/library/animals/ew3d-animals-farmanimal-003-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-animals-forestanimal-001",
+      "path": "assets/library/animals/ew3d-animals-forestanimal-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-animals-forestanimal-002",
+      "path": "assets/library/animals/ew3d-animals-forestanimal-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-animals-forestanimal-003",
+      "path": "assets/library/animals/ew3d-animals-forestanimal-003-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-animals-bird-001",
+      "path": "assets/library/animals/ew3d-animals-bird-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-animals-bird-002",
+      "path": "assets/library/animals/ew3d-animals-bird-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-animals-bird-003",
+      "path": "assets/library/animals/ew3d-animals-bird-003-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-animals-aquaticlife-001",
+      "path": "assets/library/animals/ew3d-animals-aquaticlife-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-animals-aquaticlife-002",
+      "path": "assets/library/animals/ew3d-animals-aquaticlife-002-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-animals-aquaticlife-003",
+      "path": "assets/library/animals/ew3d-animals-aquaticlife-003-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-sheep-001-v1",
+      "path": "assets/library/animals/expansion-160/001-sheep/ew3d-a160-sheep-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-goat-001-v1",
+      "path": "assets/library/animals/expansion-160/002-goat/ew3d-a160-goat-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-cattle-001-v1",
+      "path": "assets/library/animals/expansion-160/003-cattle/ew3d-a160-cattle-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-pig-001-v1",
+      "path": "assets/library/animals/expansion-160/004-pig/ew3d-a160-pig-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-horse-001-v1",
+      "path": "assets/library/animals/expansion-160/005-horse/ew3d-a160-horse-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-donkey-001-v1",
+      "path": "assets/library/animals/expansion-160/006-donkey/ew3d-a160-donkey-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-alpaca-001-v1",
+      "path": "assets/library/animals/expansion-160/007-alpaca/ew3d-a160-alpaca-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-llama-001-v1",
+      "path": "assets/library/animals/expansion-160/008-llama/ew3d-a160-llama-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-dog-001-v1",
+      "path": "assets/library/animals/expansion-160/009-dog/ew3d-a160-dog-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-cat-001-v1",
+      "path": "assets/library/animals/expansion-160/010-cat/ew3d-a160-cat-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-rabbit-001-v1",
+      "path": "assets/library/animals/expansion-160/011-rabbit/ew3d-a160-rabbit-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-hamster-001-v1",
+      "path": "assets/library/animals/expansion-160/012-hamster/ew3d-a160-hamster-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-guinea-pig-001-v1",
+      "path": "assets/library/animals/expansion-160/013-guinea-pig/ew3d-a160-guinea-pig-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-chinchilla-001-v1",
+      "path": "assets/library/animals/expansion-160/014-chinchilla/ew3d-a160-chinchilla-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-ferret-001-v1",
+      "path": "assets/library/animals/expansion-160/015-ferret/ew3d-a160-ferret-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-house-mouse-001-v1",
+      "path": "assets/library/animals/expansion-160/016-house-mouse/ew3d-a160-house-mouse-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-chipmunk-001-v1",
+      "path": "assets/library/animals/expansion-160/017-chipmunk/ew3d-a160-chipmunk-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-tree-squirrel-001-v1",
+      "path": "assets/library/animals/expansion-160/018-tree-squirrel/ew3d-a160-tree-squirrel-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-hedgehog-001-v1",
+      "path": "assets/library/animals/expansion-160/019-hedgehog/ew3d-a160-hedgehog-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-mole-001-v1",
+      "path": "assets/library/animals/expansion-160/020-mole/ew3d-a160-mole-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-raccoon-dog-001-v1",
+      "path": "assets/library/animals/expansion-160/021-raccoon-dog/ew3d-a160-raccoon-dog-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-badger-001-v1",
+      "path": "assets/library/animals/expansion-160/022-badger/ew3d-a160-badger-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-otter-001-v1",
+      "path": "assets/library/animals/expansion-160/023-otter/ew3d-a160-otter-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-beaver-001-v1",
+      "path": "assets/library/animals/expansion-160/024-beaver/ew3d-a160-beaver-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-deer-001-v1",
+      "path": "assets/library/animals/expansion-160/025-deer/ew3d-a160-deer-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-roe-deer-001-v1",
+      "path": "assets/library/animals/expansion-160/026-roe-deer/ew3d-a160-roe-deer-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-water-deer-001-v1",
+      "path": "assets/library/animals/expansion-160/027-water-deer/ew3d-a160-water-deer-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-reindeer-001-v1",
+      "path": "assets/library/animals/expansion-160/028-reindeer/ew3d-a160-reindeer-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-moose-001-v1",
+      "path": "assets/library/animals/expansion-160/029-moose/ew3d-a160-moose-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-wild-boar-001-v1",
+      "path": "assets/library/animals/expansion-160/030-wild-boar/ew3d-a160-wild-boar-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-bison-001-v1",
+      "path": "assets/library/animals/expansion-160/031-bison/ew3d-a160-bison-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-goral-001-v1",
+      "path": "assets/library/animals/expansion-160/032-goral/ew3d-a160-goral-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-fox-001-v1",
+      "path": "assets/library/animals/expansion-160/033-fox/ew3d-a160-fox-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-wolf-001-v1",
+      "path": "assets/library/animals/expansion-160/034-wolf/ew3d-a160-wolf-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-brown-bear-001-v1",
+      "path": "assets/library/animals/expansion-160/035-brown-bear/ew3d-a160-brown-bear-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-polar-bear-001-v1",
+      "path": "assets/library/animals/expansion-160/036-polar-bear/ew3d-a160-polar-bear-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-tiger-001-v1",
+      "path": "assets/library/animals/expansion-160/037-tiger/ew3d-a160-tiger-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-lion-001-v1",
+      "path": "assets/library/animals/expansion-160/038-lion/ew3d-a160-lion-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-leopard-001-v1",
+      "path": "assets/library/animals/expansion-160/039-leopard/ew3d-a160-leopard-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-cheetah-001-v1",
+      "path": "assets/library/animals/expansion-160/040-cheetah/ew3d-a160-cheetah-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-elephant-001-v1",
+      "path": "assets/library/animals/expansion-160/041-elephant/ew3d-a160-elephant-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-giraffe-001-v1",
+      "path": "assets/library/animals/expansion-160/042-giraffe/ew3d-a160-giraffe-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-zebra-001-v1",
+      "path": "assets/library/animals/expansion-160/043-zebra/ew3d-a160-zebra-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-rhinoceros-001-v1",
+      "path": "assets/library/animals/expansion-160/044-rhinoceros/ew3d-a160-rhinoceros-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-hippopotamus-001-v1",
+      "path": "assets/library/animals/expansion-160/045-hippopotamus/ew3d-a160-hippopotamus-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-dromedary-001-v1",
+      "path": "assets/library/animals/expansion-160/046-dromedary/ew3d-a160-dromedary-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-bactrian-camel-001-v1",
+      "path": "assets/library/animals/expansion-160/047-bactrian-camel/ew3d-a160-bactrian-camel-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-yak-001-v1",
+      "path": "assets/library/animals/expansion-160/048-yak/ew3d-a160-yak-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-kangaroo-001-v1",
+      "path": "assets/library/animals/expansion-160/049-kangaroo/ew3d-a160-kangaroo-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-koala-001-v1",
+      "path": "assets/library/animals/expansion-160/050-koala/ew3d-a160-koala-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-sloth-001-v1",
+      "path": "assets/library/animals/expansion-160/051-sloth/ew3d-a160-sloth-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-armadillo-001-v1",
+      "path": "assets/library/animals/expansion-160/052-armadillo/ew3d-a160-armadillo-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-anteater-001-v1",
+      "path": "assets/library/animals/expansion-160/053-anteater/ew3d-a160-anteater-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-porcupine-001-v1",
+      "path": "assets/library/animals/expansion-160/054-porcupine/ew3d-a160-porcupine-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-bat-001-v1",
+      "path": "assets/library/animals/expansion-160/055-bat/ew3d-a160-bat-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-monkey-001-v1",
+      "path": "assets/library/animals/expansion-160/056-monkey/ew3d-a160-monkey-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-bottlenose-dolphin-001-v1",
+      "path": "assets/library/animals/expansion-160/057-bottlenose-dolphin/ew3d-a160-bottlenose-dolphin-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-orca-001-v1",
+      "path": "assets/library/animals/expansion-160/058-orca/ew3d-a160-orca-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-beluga-001-v1",
+      "path": "assets/library/animals/expansion-160/059-beluga/ew3d-a160-beluga-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-humpback-whale-001-v1",
+      "path": "assets/library/animals/expansion-160/060-humpback-whale/ew3d-a160-humpback-whale-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-blue-whale-001-v1",
+      "path": "assets/library/animals/expansion-160/061-blue-whale/ew3d-a160-blue-whale-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-seal-001-v1",
+      "path": "assets/library/animals/expansion-160/062-seal/ew3d-a160-seal-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-sea-lion-001-v1",
+      "path": "assets/library/animals/expansion-160/063-sea-lion/ew3d-a160-sea-lion-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-sea-otter-001-v1",
+      "path": "assets/library/animals/expansion-160/064-sea-otter/ew3d-a160-sea-otter-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-chicken-001-v1",
+      "path": "assets/library/animals/expansion-160/065-chicken/ew3d-a160-chicken-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-domestic-duck-001-v1",
+      "path": "assets/library/animals/expansion-160/066-domestic-duck/ew3d-a160-domestic-duck-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-goose-001-v1",
+      "path": "assets/library/animals/expansion-160/067-goose/ew3d-a160-goose-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-turkey-001-v1",
+      "path": "assets/library/animals/expansion-160/068-turkey/ew3d-a160-turkey-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-peafowl-001-v1",
+      "path": "assets/library/animals/expansion-160/069-peafowl/ew3d-a160-peafowl-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-pigeon-001-v1",
+      "path": "assets/library/animals/expansion-160/070-pigeon/ew3d-a160-pigeon-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-sparrow-001-v1",
+      "path": "assets/library/animals/expansion-160/071-sparrow/ew3d-a160-sparrow-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-magpie-001-v1",
+      "path": "assets/library/animals/expansion-160/072-magpie/ew3d-a160-magpie-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-brown-eared-bulbul-001-v1",
+      "path": "assets/library/animals/expansion-160/073-brown-eared-bulbul/ew3d-a160-brown-eared-bulbul-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-great-tit-001-v1",
+      "path": "assets/library/animals/expansion-160/074-great-tit/ew3d-a160-great-tit-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-white-eye-001-v1",
+      "path": "assets/library/animals/expansion-160/075-white-eye/ew3d-a160-white-eye-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-woodpecker-001-v1",
+      "path": "assets/library/animals/expansion-160/076-woodpecker/ew3d-a160-woodpecker-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-cuckoo-001-v1",
+      "path": "assets/library/animals/expansion-160/077-cuckoo/ew3d-a160-cuckoo-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-starling-001-v1",
+      "path": "assets/library/animals/expansion-160/078-starling/ew3d-a160-starling-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-oriole-001-v1",
+      "path": "assets/library/animals/expansion-160/079-oriole/ew3d-a160-oriole-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-crow-001-v1",
+      "path": "assets/library/animals/expansion-160/080-crow/ew3d-a160-crow-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-grey-heron-001-v1",
+      "path": "assets/library/animals/expansion-160/081-grey-heron/ew3d-a160-grey-heron-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-egret-001-v1",
+      "path": "assets/library/animals/expansion-160/082-egret/ew3d-a160-egret-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-stork-001-v1",
+      "path": "assets/library/animals/expansion-160/083-stork/ew3d-a160-stork-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-crane-001-v1",
+      "path": "assets/library/animals/expansion-160/084-crane/ew3d-a160-crane-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-mallard-001-v1",
+      "path": "assets/library/animals/expansion-160/085-mallard/ew3d-a160-mallard-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-whooper-swan-001-v1",
+      "path": "assets/library/animals/expansion-160/086-whooper-swan/ew3d-a160-whooper-swan-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-gull-001-v1",
+      "path": "assets/library/animals/expansion-160/087-gull/ew3d-a160-gull-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-shorebird-001-v1",
+      "path": "assets/library/animals/expansion-160/088-shorebird/ew3d-a160-shorebird-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-ostrich-001-v1",
+      "path": "assets/library/animals/expansion-160/089-ostrich/ew3d-a160-ostrich-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-penguin-001-v1",
+      "path": "assets/library/animals/expansion-160/090-penguin/ew3d-a160-penguin-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-eagle-001-v1",
+      "path": "assets/library/animals/expansion-160/091-eagle/ew3d-a160-eagle-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-falcon-001-v1",
+      "path": "assets/library/animals/expansion-160/092-falcon/ew3d-a160-falcon-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-owl-001-v1",
+      "path": "assets/library/animals/expansion-160/093-owl/ew3d-a160-owl-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-parrot-001-v1",
+      "path": "assets/library/animals/expansion-160/094-parrot/ew3d-a160-parrot-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-toucan-001-v1",
+      "path": "assets/library/animals/expansion-160/095-toucan/ew3d-a160-toucan-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-flamingo-001-v1",
+      "path": "assets/library/animals/expansion-160/096-flamingo/ew3d-a160-flamingo-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-sea-turtle-001-v1",
+      "path": "assets/library/animals/expansion-160/097-sea-turtle/ew3d-a160-sea-turtle-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-freshwater-turtle-001-v1",
+      "path": "assets/library/animals/expansion-160/098-freshwater-turtle/ew3d-a160-freshwater-turtle-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-tortoise-001-v1",
+      "path": "assets/library/animals/expansion-160/099-tortoise/ew3d-a160-tortoise-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-crocodile-001-v1",
+      "path": "assets/library/animals/expansion-160/100-crocodile/ew3d-a160-crocodile-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-iguana-001-v1",
+      "path": "assets/library/animals/expansion-160/101-iguana/ew3d-a160-iguana-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-chameleon-001-v1",
+      "path": "assets/library/animals/expansion-160/102-chameleon/ew3d-a160-chameleon-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-gecko-001-v1",
+      "path": "assets/library/animals/expansion-160/103-gecko/ew3d-a160-gecko-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-cobra-001-v1",
+      "path": "assets/library/animals/expansion-160/104-cobra/ew3d-a160-cobra-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-tree-frog-001-v1",
+      "path": "assets/library/animals/expansion-160/105-tree-frog/ew3d-a160-tree-frog-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-pond-frog-001-v1",
+      "path": "assets/library/animals/expansion-160/106-pond-frog/ew3d-a160-pond-frog-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-bullfrog-001-v1",
+      "path": "assets/library/animals/expansion-160/107-bullfrog/ew3d-a160-bullfrog-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-toad-001-v1",
+      "path": "assets/library/animals/expansion-160/108-toad/ew3d-a160-toad-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-narrow-mouthed-toad-001-v1",
+      "path": "assets/library/animals/expansion-160/109-narrow-mouthed-toad/ew3d-a160-narrow-mouthed-toad-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-salamander-001-v1",
+      "path": "assets/library/animals/expansion-160/110-salamander/ew3d-a160-salamander-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-newt-001-v1",
+      "path": "assets/library/animals/expansion-160/111-newt/ew3d-a160-newt-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-axolotl-001-v1",
+      "path": "assets/library/animals/expansion-160/112-axolotl/ew3d-a160-axolotl-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-crucian-carp-001-v1",
+      "path": "assets/library/animals/expansion-160/113-crucian-carp/ew3d-a160-crucian-carp-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-common-carp-001-v1",
+      "path": "assets/library/animals/expansion-160/114-common-carp/ew3d-a160-common-carp-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-goldfish-001-v1",
+      "path": "assets/library/animals/expansion-160/115-goldfish/ew3d-a160-goldfish-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-catfish-001-v1",
+      "path": "assets/library/animals/expansion-160/116-catfish/ew3d-a160-catfish-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-loach-001-v1",
+      "path": "assets/library/animals/expansion-160/117-loach/ew3d-a160-loach-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-trout-001-v1",
+      "path": "assets/library/animals/expansion-160/118-trout/ew3d-a160-trout-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-sturgeon-001-v1",
+      "path": "assets/library/animals/expansion-160/119-sturgeon/ew3d-a160-sturgeon-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-pale-chub-001-v1",
+      "path": "assets/library/animals/expansion-160/120-pale-chub/ew3d-a160-pale-chub-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-clownfish-001-v1",
+      "path": "assets/library/animals/expansion-160/121-clownfish/ew3d-a160-clownfish-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-butterflyfish-001-v1",
+      "path": "assets/library/animals/expansion-160/122-butterflyfish/ew3d-a160-butterflyfish-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-pufferfish-001-v1",
+      "path": "assets/library/animals/expansion-160/123-pufferfish/ew3d-a160-pufferfish-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-filefish-001-v1",
+      "path": "assets/library/animals/expansion-160/124-filefish/ew3d-a160-filefish-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-manta-ray-001-v1",
+      "path": "assets/library/animals/expansion-160/125-manta-ray/ew3d-a160-manta-ray-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-great-white-shark-001-v1",
+      "path": "assets/library/animals/expansion-160/126-great-white-shark/ew3d-a160-great-white-shark-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-tuna-001-v1",
+      "path": "assets/library/animals/expansion-160/127-tuna/ew3d-a160-tuna-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-seahorse-001-v1",
+      "path": "assets/library/animals/expansion-160/128-seahorse/ew3d-a160-seahorse-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-crab-001-v1",
+      "path": "assets/library/animals/expansion-160/129-crab/ew3d-a160-crab-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-lobster-001-v1",
+      "path": "assets/library/animals/expansion-160/130-lobster/ew3d-a160-lobster-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-shrimp-001-v1",
+      "path": "assets/library/animals/expansion-160/131-shrimp/ew3d-a160-shrimp-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-barnacle-001-v1",
+      "path": "assets/library/animals/expansion-160/132-barnacle/ew3d-a160-barnacle-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-octopus-001-v1",
+      "path": "assets/library/animals/expansion-160/133-octopus/ew3d-a160-octopus-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-squid-001-v1",
+      "path": "assets/library/animals/expansion-160/134-squid/ew3d-a160-squid-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-snail-001-v1",
+      "path": "assets/library/animals/expansion-160/135-snail/ew3d-a160-snail-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-bivalve-001-v1",
+      "path": "assets/library/animals/expansion-160/136-bivalve/ew3d-a160-bivalve-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-jellyfish-001-v1",
+      "path": "assets/library/animals/expansion-160/137-jellyfish/ew3d-a160-jellyfish-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-sea-star-001-v1",
+      "path": "assets/library/animals/expansion-160/138-sea-star/ew3d-a160-sea-star-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-sea-urchin-001-v1",
+      "path": "assets/library/animals/expansion-160/139-sea-urchin/ew3d-a160-sea-urchin-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-sea-cucumber-001-v1",
+      "path": "assets/library/animals/expansion-160/140-sea-cucumber/ew3d-a160-sea-cucumber-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-sea-anemone-001-v1",
+      "path": "assets/library/animals/expansion-160/141-sea-anemone/ew3d-a160-sea-anemone-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-coral-001-v1",
+      "path": "assets/library/animals/expansion-160/142-coral/ew3d-a160-coral-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-sponge-001-v1",
+      "path": "assets/library/animals/expansion-160/143-sponge/ew3d-a160-sponge-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-bristle-worm-001-v1",
+      "path": "assets/library/animals/expansion-160/144-bristle-worm/ew3d-a160-bristle-worm-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-honeybee-001-v1",
+      "path": "assets/library/animals/expansion-160/145-honeybee/ew3d-a160-honeybee-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-bumblebee-001-v1",
+      "path": "assets/library/animals/expansion-160/146-bumblebee/ew3d-a160-bumblebee-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-butterfly-001-v1",
+      "path": "assets/library/animals/expansion-160/147-butterfly/ew3d-a160-butterfly-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-moth-001-v1",
+      "path": "assets/library/animals/expansion-160/148-moth/ew3d-a160-moth-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-ladybird-001-v1",
+      "path": "assets/library/animals/expansion-160/149-ladybird/ew3d-a160-ladybird-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-stag-beetle-001-v1",
+      "path": "assets/library/animals/expansion-160/150-stag-beetle/ew3d-a160-stag-beetle-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-dragonfly-001-v1",
+      "path": "assets/library/animals/expansion-160/151-dragonfly/ew3d-a160-dragonfly-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-praying-mantis-001-v1",
+      "path": "assets/library/animals/expansion-160/152-praying-mantis/ew3d-a160-praying-mantis-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-ant-001-v1",
+      "path": "assets/library/animals/expansion-160/153-ant/ew3d-a160-ant-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-grasshopper-001-v1",
+      "path": "assets/library/animals/expansion-160/154-grasshopper/ew3d-a160-grasshopper-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-cricket-001-v1",
+      "path": "assets/library/animals/expansion-160/155-cricket/ew3d-a160-cricket-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-rhinoceros-beetle-001-v1",
+      "path": "assets/library/animals/expansion-160/156-rhinoceros-beetle/ew3d-a160-rhinoceros-beetle-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-spider-001-v1",
+      "path": "assets/library/animals/expansion-160/157-spider/ew3d-a160-spider-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-scorpion-001-v1",
+      "path": "assets/library/animals/expansion-160/158-scorpion/ew3d-a160-scorpion-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-earthworm-001-v1",
+      "path": "assets/library/animals/expansion-160/159-earthworm/ew3d-a160-earthworm-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    },
+    {
+      "assetId": "ew3d-a160-millipede-001-v1",
+      "path": "assets/library/animals/expansion-160/160-millipede/ew3d-a160-millipede-001-v1.glb",
+      "parser": "pass",
+      "catalogueAndStableID": "pass",
+      "scale": "pass",
+      "syntheticPlacement": "pass"
+    }
+  ]
+}

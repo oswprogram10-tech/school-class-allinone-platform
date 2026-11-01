@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 54,
+  "slug": "stationmodule",
+  "variant": 3,
+  "koreanName": "우주정거장 연구 모듈",
+  "variationName": "다방향 허브·관측창",
+  "assetId": "ew3d-prop-edu-stationmodule-003",
+  "glb": "ew3d-prop-edu-stationmodule-003-v1.glb",
+  "preview": "ew3d-prop-edu-stationmodule-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4,
+    "depth": 0.9,
+    "height": 0.9312
+  },
+  "triangles": 844,
+  "bytes": 112612,
+  "meshSHA256": "8f7d9426855231fef8503bed1f4ce5f63ab20984a9d181c82dd68e6ef464d387",
+  "features": [
+    "four-port station hub and observation cupola"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

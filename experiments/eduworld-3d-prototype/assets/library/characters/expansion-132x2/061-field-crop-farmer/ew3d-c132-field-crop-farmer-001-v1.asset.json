@@ -1,0 +1,171 @@
+{
+  "number": 61,
+  "groupNumber": 11,
+  "group": "농림·원예",
+  "name": "논밭 농업인",
+  "slug": "field-crop-farmer",
+  "kind": "character",
+  "identifyingFeatures": "작업복·작업 모자·작은 농기구",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "논밭 농업인",
+  "scientificName": "field crop farmer",
+  "form": "field-crop-farmer",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-field-crop-farmer-001-v1",
+  "glb": "061-field-crop-farmer/ew3d-c132-field-crop-farmer-001-v1.glb",
+  "preview": "061-field-crop-farmer/ew3d-c132-field-crop-farmer-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7773,
+    "depth": 0.4558,
+    "height": 1.733
+  },
+  "nominalBodyHeightGameUnits": 1.696,
+  "triangles": 3020,
+  "bytes": 391104,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.28198248157689776,
+        0.9449883170570967,
+        0.0834086978974972
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.29720390629680665,
+        0.9449883170570967,
+        0.1392951037449599
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.048235048828710096,
+        1.5594339464382003,
+        0.1474443578339899
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.032972979450002986,
+        1.5594339464382003,
+        0.1474443578339899
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.007631034689353555,
+        1.5444970343298785,
+        0.017361127350495817
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.007631034689353555,
+        0.0,
+        0.05292520379888118
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.12448442873404832,
+        0.0,
+        0.05292520379888118
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.1092223593553412,
+        0.0,
+        0.05292520379888118
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.007631034689353555,
+        1.0364387993529447,
+        0.6067086799237388
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.007631034689353555,
+        0.05,
+        0.22790045992493713
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "coverall 역할 의상",
+    "single 정적 자세",
+    "straw 머리 장비",
+    "pouch 착용 소품",
+    "hoe 손 도구",
+    "hoe 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "coverall",
+    "headgear": "straw",
+    "primary": "hoe",
+    "secondary": "pouch",
+    "pose": "single"
+  },
+  "visualSignature": "뒤로 묶은 머리 · coverall 역할 의상 · single 정적 자세 · straw 머리 장비 · pouch 착용 소품 · hoe 손 도구 · hoe 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "98aee91e26e45209c1e412b67b6c2f79d4ecfe4775332871f9cbbce1d2dae8dc",
+  "fileSHA256": "2e74167945a39ce63544e93136a07b10b84a2d80c8a1a44b3d57692ad6d905f0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "061-field-crop-farmer/ew3d-c132-field-crop-farmer-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

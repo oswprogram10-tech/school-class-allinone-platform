@@ -1,0 +1,52 @@
+{
+  "number": 845,
+  "assetId": "ew3d-bld-cct-l15-09-a-v1",
+  "candidateId": "L15-09",
+  "groupId": "L15",
+  "domain": "문화·여가",
+  "family": "경기장·야외 운동 부속",
+  "name": "양궁장 관리동",
+  "koreanName": "양궁장 관리동",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "office",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "관람석·선수 출입·장비 반입",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L15/ew3d-bld-cct-l15-09-a-v1.glb",
+  "preview": "L15/ew3d-bld-cct-l15-09-a-v1-preview.png",
+  "rearPreview": "L15/ew3d-bld-cct-l15-09-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.04,
+    "depth": 4.59,
+    "height": 3.68
+  },
+  "dimensions": {
+    "width": 5.04,
+    "depth": 4.59,
+    "height": 3.68
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.435,
+    "side": "+Z"
+  },
+  "triangles": 1146,
+  "bytes": 150660,
+  "geometrySHA256": "54a7ac38e845dd484400b11022163df25476ddee73a09bc6e67faf02f3fc3379",
+  "fileSHA256": "81eec4f2969c428517e89478278b793963038d18db0b281c739ea5def26d0949",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

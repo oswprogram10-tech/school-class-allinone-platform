@@ -1,0 +1,81 @@
+{
+  "number": 3,
+  "groupNumber": 1,
+  "group": "자전거",
+  "name": "보조바퀴 어린이 자전거",
+  "slug": "child-bicycle",
+  "identifyingStructure": "작은 프레임·보조바퀴",
+  "status": "generated",
+  "existingGLB": "ew3d-vehicle-bicycle-003-v1.glb",
+  "existingVariationName": "보조바퀴 어린이 자전거",
+  "newGLBCreated": true,
+  "koreanName": "보조바퀴 어린이 자전거",
+  "scientificName": "child bicycle",
+  "form": "child-bicycle",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 3,
+  "variantName": "다단 장비·운반형",
+  "visualSignature": "5줄 적재대 · 어린이 보조바퀴 · 프레임·운반부 구성 3",
+  "designFeatures": [
+    "5줄 적재대",
+    "어린이 보조바퀴",
+    "프레임·운반부 구성 3"
+  ],
+  "assetId": "ew3d-v96-child-bicycle-003-v1",
+  "glb": "003-child-bicycle/ew3d-v96-child-bicycle-003-v1.glb",
+  "preview": "003-child-bicycle/ew3d-v96-child-bicycle-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.53,
+    "depth": 1.3388,
+    "height": 0.9
+  },
+  "triangles": 2124,
+  "bytes": 274356,
+  "frontAxis": "-Z",
+  "anchors": {
+    "rider-seat": {
+      "position": [
+        -0.0,
+        0.8480000000000001,
+        0.24
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -0.6693982698923638
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "e15ea64e963ada112ebf2ad2edbf47a4dce5cea6194c526ef108fef35f3c3be5",
+  "fileSHA256": "3da05774908fb98e4d369face6a1ba277d4395c6f7ffc8e69313a0b0aebc12f8",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "number": 25,
+  "koreanName": "개양귀비",
+  "scientificName": "Papaver rhoeas",
+  "modeledTaxon": "Papaver rhoeas",
+  "slug": "papaver-rhoeas",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "개양귀비"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-papaver-rhoeas-002-v1",
+  "glb": "025-papaver-rhoeas/ew3d-nature-flower-groundcover-papaver-rhoeas-002-v1.glb",
+  "preview": "025-papaver-rhoeas/ew3d-nature-flower-groundcover-papaver-rhoeas-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3946,
+    "depth": 0.4364,
+    "height": 0.5251
+  },
+  "triangles": 7044,
+  "bytes": 894320,
+  "habit": "clump",
+  "floralArchitecture": "poppy",
+  "leafType": "thread",
+  "signature": "clump / poppy / thread 잎 / 4갈래 기본 화피",
+  "petalColor": "DFA59D",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.003752417275702233,
+        0.0014722019454735055,
+        -0.013394075985364962
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.003752417275702233,
+        0.0014722019454735055,
+        -0.013394075985364962
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "6be334db4c8946c6cfd1be182a29dbcdc17ac05c355a9d1678b606aa87586d3a",
+  "fileSHA256": "1ec8550d5fb716f6db1d5c26ba06b64475119bb2120e3761cc1ba502a7216e06",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

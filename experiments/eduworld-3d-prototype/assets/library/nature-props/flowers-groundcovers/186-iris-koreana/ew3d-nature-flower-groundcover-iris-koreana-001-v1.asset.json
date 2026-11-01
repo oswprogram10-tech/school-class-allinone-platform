@@ -1,0 +1,62 @@
+{
+  "number": 186,
+  "koreanName": "노랑붓꽃",
+  "scientificName": "Iris koreana",
+  "modeledTaxon": "Iris koreana",
+  "slug": "iris-koreana",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "노랑붓꽃"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-iris-koreana-001-v1",
+  "glb": "186-iris-koreana/ew3d-nature-flower-groundcover-iris-koreana-001-v1.glb",
+  "preview": "186-iris-koreana/ew3d-nature-flower-groundcover-iris-koreana-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2969,
+    "depth": 0.2933,
+    "height": 0.2498
+  },
+  "triangles": 734,
+  "bytes": 99132,
+  "habit": "clump",
+  "floralArchitecture": "iris",
+  "leafType": "sword",
+  "signature": "clump / iris / sword 잎 / 6갈래 기본 화피",
+  "petalColor": "E4D488",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.007895580491364462,
+        0.0008857525971987633,
+        0.02491558637973669
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.007895580491364462,
+        0.0008857525971987633,
+        0.02491558637973669
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "0303aaff6c128f67e045fef3cc646072fe7cbeafa200fc512fae421f19228216",
+  "fileSHA256": "8822f8815e8ddc4e01e94cc0d2f3e2ece3750c3034e08753837b99f41f997675",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

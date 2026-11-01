@@ -1,0 +1,62 @@
+{
+  "number": 203,
+  "koreanName": "장미 원예군",
+  "scientificName": "Rosa spp.",
+  "modeledTaxon": "Rosa Hybrid Tea Group",
+  "slug": "rosa-spp",
+  "groupNumber": 5,
+  "group": "꽃 관목",
+  "groups": [
+    "꽃 관목"
+  ],
+  "taxonRank": "representative-group",
+  "scopeNote": "원 목록의 포괄 항목을 대표 형태로 제작",
+  "sourceLabels": [
+    "장미"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-rosa-spp-001-v1",
+  "glb": "203-rosa-spp/ew3d-nature-flower-groundcover-rosa-spp-001-v1.glb",
+  "preview": "203-rosa-spp/ew3d-nature-flower-groundcover-rosa-spp-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3047,
+    "depth": 1.2958,
+    "height": 0.8863
+  },
+  "triangles": 9386,
+  "bytes": 1189332,
+  "habit": "shrub",
+  "floralArchitecture": "rose",
+  "leafType": "pinnate",
+  "signature": "shrub / rose / pinnate 잎 / 8갈래 기본 화피",
+  "petalColor": "E2B5C5",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.015618771753850902,
+        0.0,
+        -0.05863773265681521
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.015618771753850902,
+        0.0,
+        -0.05863773265681521
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "1239208eeaea927367ab063296168632579782cecb0126f7fb385158dfaf698e",
+  "fileSHA256": "e43265908e40c5de71adb7cad538e1146866c2eb5f046654c5d75916f4377e09",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

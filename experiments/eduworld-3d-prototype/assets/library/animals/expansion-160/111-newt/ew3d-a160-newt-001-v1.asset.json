@@ -1,0 +1,228 @@
+{
+  "number": 111,
+  "groupNumber": 14,
+  "group": "양서류",
+  "koreanName": "영원",
+  "slug": "newt",
+  "silhouetteCue": "가느다란 몸·헤엄치는 납작한 꼬리",
+  "habitat": "연못·습지·숲·관찰 수조",
+  "placement": "ground",
+  "scaleClass": "미소형–소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/111-newt/ew3d-a160-newt-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "newt",
+  "form": "newt",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-newt-001-v1",
+  "glb": "111-newt/ew3d-a160-newt-001-v1.glb",
+  "preview": "111-newt/ew3d-a160-newt-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1098,
+    "depth": 0.1614,
+    "height": 0.056
+  },
+  "triangles": 2248,
+  "bytes": 297296,
+  "frontAxis": "+Z",
+  "anchors": {
+    "hind.-1.root": {
+      "position": [
+        -0.013066666666666667,
+        0.03150000000000001,
+        0.004805539107012615
+      ],
+      "kind": "limb-root"
+    },
+    "hind.-1.tip": {
+      "position": [
+        -0.05133333333333334,
+        0.0024266666666666672,
+        -0.01152779422632072
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.-1.contact": {
+      "position": [
+        -0.05133333333333334,
+        0.0,
+        -0.01152779422632072
+      ],
+      "kind": "ground-contact"
+    },
+    "front.-1.root": {
+      "position": [
+        -0.013066666666666667,
+        0.03150000000000001,
+        0.046805539107012614
+      ],
+      "kind": "limb-root"
+    },
+    "front.-1.tip": {
+      "position": [
+        -0.03616666666666667,
+        0.0024266666666666672,
+        0.06313887244034595
+      ],
+      "kind": "limb-tip"
+    },
+    "front.-1.contact": {
+      "position": [
+        -0.03616666666666667,
+        0.0,
+        0.06313887244034595
+      ],
+      "kind": "ground-contact"
+    },
+    "hind.1.root": {
+      "position": [
+        0.013066666666666667,
+        0.03150000000000001,
+        0.004805539107012615
+      ],
+      "kind": "limb-root"
+    },
+    "hind.1.tip": {
+      "position": [
+        0.05133333333333334,
+        0.0024266666666666672,
+        -0.01152779422632072
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.1.contact": {
+      "position": [
+        0.05133333333333334,
+        0.0,
+        -0.01152779422632072
+      ],
+      "kind": "ground-contact"
+    },
+    "front.1.root": {
+      "position": [
+        0.013066666666666667,
+        0.03150000000000001,
+        0.046805539107012614
+      ],
+      "kind": "limb-root"
+    },
+    "front.1.tip": {
+      "position": [
+        0.03616666666666667,
+        0.0024266666666666672,
+        0.06313887244034595
+      ],
+      "kind": "limb-tip"
+    },
+    "front.1.contact": {
+      "position": [
+        0.03616666666666667,
+        0.0,
+        0.06313887244034595
+      ],
+      "kind": "ground-contact"
+    },
+    "eye.left": {
+      "position": [
+        -0.01736721046233729,
+        0.0407123750132377,
+        0.07332676273244298
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.016672174302337295,
+        0.0407123750132377,
+        0.07425347761244298
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.028000000000000004,
+        0.08070794405959777
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "길고 납작한 꼬리·낮은 몸·등 무늬",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 111,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.17,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "legCount": 4,
+    "frontDigitsPerFoot": 4,
+    "hindDigitsPerFoot": 5,
+    "externalGillPairs": 0,
+    "bodyPlan": "salamander"
+  },
+  "recommendedDisplayScale": 1.8585531046266568,
+  "appliedScale": 1.0,
+  "geometrySHA256": "3b541a3cde3adb2c6240ca272b0efe1a78f0694b4a70a0dd66d1dfb4b4050dc6",
+  "fileSHA256": "378a3eed53b5dd0688fac70686d8a4d124fb6fcfdbad5f298db1616ef1e5f512",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "111-newt/ew3d-a160-newt-001-v1-side.png",
+  "visualSignature": "길고 납작한 꼬리·낮은 몸·등 무늬 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 111,
+    "face": "작은 옆눈과 둥근 코를 부드럽게",
+    "identity": "길고 납작한 꼬리와 낮은 머리 형태 유지",
+    "caution": "외부 깃털 아가미를 임의로 추가하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

@@ -1,0 +1,57 @@
+{
+  "number": 215,
+  "koreanName": "버지니아붓꽃",
+  "scientificName": "Iris virginica",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "water-iris",
+  "height": 0.6,
+  "seed": 3139432684,
+  "variantCount": 2,
+  "slug": "iris-virginica",
+  "source": {
+    "title": "UF/IFAS aquatic plant identification cards bibliography",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/349426/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "칼날 잎과 처진 세 갈래 꽃",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-iris-virginica-001-v1",
+  "glb": "215-iris-virginica/ew3d-nature-landscape-plus-iris-virginica-001-v1.glb",
+  "preview": "215-iris-virginica/ew3d-nature-landscape-plus-iris-virginica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3733,
+    "depth": 0.359,
+    "height": 0.5766
+  },
+  "triangles": 844,
+  "bytes": 112628,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.017823291253738285,
+        0.0009354992635509993,
+        0.0005080646377691872
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "de2150f165bc798bce59e963a1c59e7b7467816e178e8d67870f79d1b9afbdc9",
+  "fileSHA256": "67f50cc311853b8fafe8efae0dcb83bc6b6d58534a1ea4757d63996510eec51f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

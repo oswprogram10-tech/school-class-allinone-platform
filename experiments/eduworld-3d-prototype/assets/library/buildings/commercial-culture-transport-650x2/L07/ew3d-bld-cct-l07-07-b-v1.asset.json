@@ -1,0 +1,52 @@
+{
+  "number": 686,
+  "assetId": "ew3d-bld-cct-l07-07-b-v1",
+  "candidateId": "L07-07",
+  "groupId": "L07",
+  "domain": "문화·여가",
+  "family": "영화·영상 관람",
+  "name": "자동차극장 운영동",
+  "koreanName": "자동차극장 운영동",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "cinema",
+  "interiorType": "culture",
+  "assetUnit": "독립 건물/시설 내 공간",
+  "visualFocus": "차광 홀·스크린 공간·대기 로비",
+  "sourceRefs": [
+    "bca",
+    "industry"
+  ],
+  "glb": "L07/ew3d-bld-cct-l07-07-b-v1.glb",
+  "preview": "L07/ew3d-bld-cct-l07-07-b-v1-preview.png",
+  "rearPreview": "L07/ew3d-bld-cct-l07-07-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 9.6466,
+    "depth": 8.7468,
+    "height": 5.48
+  },
+  "dimensions": {
+    "width": 9.6466,
+    "depth": 8.7468,
+    "height": 5.48
+  },
+  "entrance": {
+    "x": -1.51076,
+    "y": 0.18,
+    "z": 3.9234,
+    "side": "+Z"
+  },
+  "triangles": 1116,
+  "bytes": 146956,
+  "geometrySHA256": "bc93eb3ec564c3b4680d68a7ea66c45a924412578cc7efdc44d55da12d5d903b",
+  "fileSHA256": "0f929ed0cc35631521f568cf09b0825eae6737ca6a511670d81ac467ae1c6e1f",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

@@ -1,0 +1,96 @@
+{
+  "number": 78,
+  "localIndex": 7,
+  "groupNumber": 8,
+  "group": "교실·학습 가구",
+  "koreanName": "교실 수납 카트",
+  "scientificName": "classroom cart",
+  "slug": "classroom-cart",
+  "form": "classroom-cart",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "3열·2단 수납 · 캐스터 네 바퀴 · 보강·분할형",
+  "designFeatures": [
+    "3열·2단 수납",
+    "캐스터 네 바퀴",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-classroom-cart-002-v1",
+  "glb": "078-classroom-cart/ew3d-interior-200-classroom-cart-002-v1.glb",
+  "preview": "078-classroom-cart/ew3d-interior-200-classroom-cart-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.008,
+    "depth": 0.5775,
+    "height": 0.9478
+  },
+  "triangles": 400,
+  "bytes": 58108,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.33599999999999997,
+        0.1767975432332819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.1767975432332819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.33599999999999997,
+        0.1767975432332819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        -0.33599999999999997,
+        0.564297543233282,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.0,
+        0.564297543233282,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        0.33599999999999997,
+        0.564297543233282,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "7ee11618bdc10a56f1273f83d52e1233ca2474c86bbba663e70f3645cc6ac32c",
+  "fileSHA256": "2234c04d078b32facf0ad335cf8f602d179f1fdaa0445c6ec5d9a3b885f4e85c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

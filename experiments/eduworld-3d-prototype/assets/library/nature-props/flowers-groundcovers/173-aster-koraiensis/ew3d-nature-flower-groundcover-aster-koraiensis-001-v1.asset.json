@@ -1,0 +1,62 @@
+{
+  "number": 173,
+  "koreanName": "벌개미취",
+  "scientificName": "Aster koraiensis",
+  "modeledTaxon": "Aster koraiensis",
+  "slug": "aster-koraiensis",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "벌개미취"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-aster-koraiensis-001-v1",
+  "glb": "173-aster-koraiensis/ew3d-nature-flower-groundcover-aster-koraiensis-001-v1.glb",
+  "preview": "173-aster-koraiensis/ew3d-nature-flower-groundcover-aster-koraiensis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4441,
+    "depth": 0.4185,
+    "height": 0.5113
+  },
+  "triangles": 2230,
+  "bytes": 287724,
+  "habit": "clump",
+  "floralArchitecture": "daisy",
+  "leafType": "oval",
+  "signature": "clump / daisy / oval 잎 / 14갈래 기본 화피",
+  "petalColor": "C8B9D9",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.02155169118745051,
+        0.0017307043337014085,
+        0.01833147223342188
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.02155169118745051,
+        0.0017307043337014085,
+        0.01833147223342188
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "9a4e2c4ab1c730fce95cf884e58624d696fecab8b679e6fb0455d4b58271f345",
+  "fileSHA256": "d2cfb41c3c0990cab02c22248aa62cad2d2dfe0c91e7f321db5bb80ca1496195",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

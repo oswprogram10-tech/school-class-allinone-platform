@@ -1,0 +1,140 @@
+"""HTTP routes for the B05 school dashboard and its provisioning contract."""
+from urllib.parse import parse_qs, urlsplit
+
+from .internal_service_auth import require_admin_directory_service
+
+DASHBOARD_PATH = "/api/essay/school-admin/dashboard"
+SESSION_PATH = "/api/essay/school-admin/session"
+LOGIN_PATH = "/api/essay/school-admin/login"
+LOGOUT_PATH = "/api/essay/school-admin/logout"
+PROVISION_PATH = "/api/internal/admin/school-admins"
+HOSTS_PATH = "/api/essay/school-admin/external-hosts"
+HOST_DECISION_PATH = "/api/essay/school-admin/external-hosts/decision"
+HOST_REVOKE_PATH = "/api/essay/school-admin/external-hosts/revoke"
+
+PUBLIC_PATHS = frozenset({DASHBOARD_PATH, SESSION_PATH, LOGIN_PATH, LOGOUT_PATH})
+HOST_PATHS = frozenset({HOSTS_PATH, HOST_DECISION_PATH, HOST_REVOKE_PATH})
+
+
+def dispatch_school_admin_route(handler, path, *, settings, identity_provider,
+                                dashboard_provider, provisioning_provider,
+                                external_links_provider=None):
+    if path == PROVISION_PATH:
+        return _provision(handler, settings, provisioning_provider)
+    if path in HOST_PATHS:
+        return _external_hosts(handler, path, settings=settings,
+                               identity_provider=identity_provider,
+                               external_links_provider=external_links_provider)
+    if path not in PUBLIC_PATHS:
+        return False
+
+    if path == LOGIN_PATH:
+        if handler.command != "POST":
+            handler.send_json(405, {"error": "Method not allowed", "code": "METHOD_NOT_ALLOWED"})
+            return True
+        if handler.headers.get("Origin", "") != settings.public_origin:
+            handler.send_json(403, {"error": "허용된 웹 주소에서만 요청할 수 있습니다.",
+                                    "code": "ORIGIN_REJECTED"})
+            return True
+        payload = handler.read_json()
+        if payload is None:
+            return True
+        try:
+            profile, session = identity_provider().school_admin_login(
+                payload, getattr(handler, "client_address", ("unknown", 0))[0])
+            cookie = identity_provider().cookie_header(session, settings.mode == "cloud")
+            handler.send_json(200, profile, (("Set-Cookie", cookie),))
+        except Exception as error:
+            handler.identity_error(error)
+        return True
+
+    if path == LOGOUT_PATH:
+        if handler.command != "POST":
+            handler.send_json(405, {"error": "Method not allowed", "code": "METHOD_NOT_ALLOWED"})
+            return True
+        if handler.headers.get("Origin", "") != settings.public_origin:
+            handler.send_json(403, {"error": "허용된 웹 주소에서만 요청할 수 있습니다.",
+                                    "code": "ORIGIN_REJECTED"})
+            return True
+        cookie = identity_provider().cookie_header("", settings.mode == "cloud")
+        handler.send_json(200, {}, (("Set-Cookie", cookie),))
+        return True
+
+    if handler.command not in {"GET", "HEAD"}:
+        return False
+    try:
+        actor = identity_provider().session(handler.cookie_value())
+        if path == SESSION_PATH:
+            handler.send_json(200, actor)
+        else:
+            query = parse_qs(urlsplit(handler.path).query)
+            days = query.get("days", ["28"])[0]
+            handler.send_json(200, dashboard_provider().dashboard(actor, days))
+    except Exception as error:
+        handler.identity_error(error)
+    return True
+
+
+def _external_hosts(handler, path, *, settings, identity_provider,
+                    external_links_provider):
+    if path == HOSTS_PATH and handler.command not in {"GET", "HEAD"}:
+        return False
+    if path != HOSTS_PATH and handler.command != "POST":
+        return False
+    if external_links_provider is None:
+        handler.send_json(503, {"error": "외부 사이트 승인 기능을 사용할 수 없습니다.",
+                                "code": "EXTERNAL_LINKS_UNAVAILABLE"})
+        return True
+    try:
+        payload = {}
+        if handler.command == "POST":
+            if handler.headers.get("Origin", "") != settings.public_origin:
+                handler.send_json(403, {"error": "허용된 웹 주소에서만 요청할 수 있습니다.",
+                                        "code": "ORIGIN_REJECTED"})
+                return True
+            payload = handler.read_json(max_bytes=16 * 1024)
+            if payload is None:
+                return True
+        actor = identity_provider().session(handler.cookie_value())
+        service = external_links_provider()
+        if path == HOSTS_PATH:
+            result = service.admin_hosts(actor)
+        elif path == HOST_DECISION_PATH:
+            result = service.admin_decide(actor, payload)
+        else:
+            result = service.admin_revoke(actor, payload)
+        handler.send_json(200, result, headers=(("Cache-Control", "no-store"),))
+    except Exception as error:
+        handler.identity_error(error)
+    return True
+
+
+def _provision(handler, settings, provisioning_provider):
+    if handler.command != "POST":
+        handler.send_json(405, {"error": "Method not allowed", "code": "METHOD_NOT_ALLOWED"})
+        return True
+    try:
+        require_admin_directory_service(handler.headers.get("Authorization", ""), settings)
+        payload = handler.read_json()
+        if payload is None:
+            return True
+        action = payload.get("action", "provision")
+        if action == "provision" and getattr(settings, "service_state", "active") != "active":
+            handler.send_json(503, {"error": "서비스 점검 중에는 계정을 지정할 수 없습니다.",
+                                    "code": "MAINTENANCE_READ_ONLY"})
+            return True
+        service = provisioning_provider()
+        if action == "provision":
+            result = service.provision(payload)
+        elif action == "deactivate":
+            result = service.deactivate(payload)
+        elif action == "list":
+            result = service.list_admins(payload)
+        else:
+            handler.send_json(400, {"error": "처리 작업을 확인해 주세요.",
+                                    "code": "INVALID_REQUEST"})
+            return True
+        handler.send_json(200, result)
+    except Exception as error:
+        handler.identity_error(error)
+    return True

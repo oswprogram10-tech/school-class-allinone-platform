@@ -1,0 +1,69 @@
+{
+  "number": 312,
+  "researchId": "MF-433",
+  "assetId": "ew3d-fac-mf-433-v1",
+  "name": "근접방사선 치료실",
+  "field": "의료·돌봄",
+  "family": "healthcare",
+  "group": "interior.facility.healthcare",
+  "features": "방사원 후장전기·삽입 처치대",
+  "drawnFunctionalFeatures": [
+    "전용 장치 근접방사선 치료실",
+    "방사원 후장전기·삽입 처치대"
+  ],
+  "assetUnit": "부속동/실내 모듈",
+  "catalogueCategory": "interior-module",
+  "glb": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-433-v1.glb",
+  "gamePath": "assets/library/interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-433-v1.glb",
+  "dimensions": {
+    "width": 3.6,
+    "depth": 3.0,
+    "height": 1.65
+  },
+  "entrance": null,
+  "interiorType": null,
+  "triangles": 208,
+  "bytes": 30868,
+  "geometrySHA256": "98a3f71f75ad8a23b232c1de21356501ce6080567f3d33ae3377cdfa283cd2a6",
+  "fileSHA256": "a968e2843eee7f4d1ef9843d4b9ea794cb32845cce5b2cdb6c3a11745b902f82",
+  "preview": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-433-v1-oblique.png",
+  "frontPreview": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-433-v1-front.png",
+  "sidePreview": "../../interior-props/facility-expansion-20261027/healthcare/ew3d-fac-mf-433-v1-side.png",
+  "sourceRefs": [
+    "hbn",
+    "cancer"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": true,
+  "koreanName": "근접방사선 치료실",
+  "dimensionsGameUnits": {
+    "width": 3.6,
+    "depth": 3.0,
+    "height": 1.65
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": false,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "하나의 시설/설비/실내 모듈. 캠퍼스 배치 세트는 포함하지 않는다.",
+  "comparison": {
+    "name": "내과 의원 · A · 기본형",
+    "id": "model:ew3d-bld-cct-c15-02-a-v1",
+    "assetId": "ew3d-bld-cct-c15-02-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/C15/ew3d-bld-cct-c15-02-a-v1.glb"
+  },
+  "differences": "기존 보유 시설의 일반 기능과 구분되는 전용 장치/공간을 제작한다. 이름의 차이만으로 신규를 확정하지 않고 실제 형상을 비교한다.",
+  "collisionRecommendation": "nonblocking interior display module"
+}

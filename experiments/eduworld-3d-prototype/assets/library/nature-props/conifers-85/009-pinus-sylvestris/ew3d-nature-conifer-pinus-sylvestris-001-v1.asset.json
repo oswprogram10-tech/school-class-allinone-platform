@@ -1,0 +1,77 @@
+{
+  "number": 9,
+  "koreanName": "구주소나무",
+  "scientificName": "Pinus sylvestris",
+  "slug": "pinus-sylvestris",
+  "groupNumber": 2,
+  "group": "도입 소나무류",
+  "architecture": "pine",
+  "signature": "주황빛 윗수피·2엽 다발·둥근 상부 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-pinus-sylvestris-001-v1",
+  "glb": "009-pinus-sylvestris/ew3d-nature-conifer-pinus-sylvestris-001-v1.glb",
+  "preview": "009-pinus-sylvestris/ew3d-nature-conifer-pinus-sylvestris-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.9111,
+    "depth": 4.1804,
+    "height": 6.3836
+  },
+  "triangles": 6194,
+  "bytes": 787932,
+  "geometrySHA256": "93cc446420a4337b72903dca0459417e9da2351d689a13d388d2414563566e1f",
+  "fileSHA256": "56c3a409695b662f289cce1c60ec9a06edd1d515c6fa5d76b1fc557be44e16a1",
+  "anchors": {
+    "root": {
+      "position": [
+        0.01668256978378313,
+        0.010279744808225485,
+        -0.036642885238587386
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.031646926326715404,
+        2.370279744808226,
+        0.01435056690719777
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.2145912203036371,
+        5.880779744808226,
+        -0.15864034279026526
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.265205,
+      "height": 2.3600000000000003,
+      "center": [
+        0.01668256978378313,
+        1.1902797448082256,
+        -0.036642885238587386
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

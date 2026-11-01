@@ -1,0 +1,54 @@
+{
+  "candidateId": "INF-01",
+  "assetId": "ew3d-landmark-inf-01-v1",
+  "phase": 3,
+  "koreanName": "금문교",
+  "englishName": "Golden Gate Bridge",
+  "group": "교통·인프라",
+  "glb": "INF-01/ew3d-landmark-inf-01-v1.glb",
+  "preview": "INF-01/ew3d-landmark-inf-01-v1-preview.png",
+  "sidePreview": "INF-01/ew3d-landmark-inf-01-v1-side.png",
+  "rearPreview": "INF-01/ew3d-landmark-inf-01-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 42.0,
+    "depth": 4.5,
+    "height": 11.56
+  },
+  "triangles": 6960,
+  "bytes": 882584,
+  "fileSHA256": "c5ba63d84710fc055a3549942ddbce5a6939987bf23d3a4a611483580545a13c",
+  "geometrySHA256": "6f1ba1f826d26f9ed962f76ef0c04d74664325b025c0b40d193ffa2770d9f7f3",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 0.0,
+    "side": "+Z",
+    "source": "authored ground approach"
+  },
+  "interiorType": "none",
+  "collisionRecommendation": "non-blocking decorative open structure; no indoor portal",
+  "recommendedDisplayScale": 0.6,
+  "designFeatures": [
+    "두 교탑·상판·케이블·행어",
+    "교탑·상판·주케이블·행어를 별도 구성",
+    "교량 구조물; 도로 접속 별도"
+  ],
+  "landmarkStructure": {
+    "suspensionTowers": 2,
+    "mainCables": 2,
+    "verticalHangers": true,
+    "staticExhibit": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.goldengate.org/exhibits/how-the-bridge-spans-the-golden-gate/"
+  ],
+  "sourceScope": "교량 구조물; 도로 접속 별도",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "phase 3 ready for user review"
+}

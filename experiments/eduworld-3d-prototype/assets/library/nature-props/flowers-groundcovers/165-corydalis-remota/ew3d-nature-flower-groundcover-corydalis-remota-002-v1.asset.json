@@ -1,0 +1,62 @@
+{
+  "number": 165,
+  "koreanName": "현호색",
+  "scientificName": "Corydalis remota",
+  "modeledTaxon": "Corydalis remota",
+  "slug": "corydalis-remota",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "현호색"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-corydalis-remota-002-v1",
+  "glb": "165-corydalis-remota/ew3d-nature-flower-groundcover-corydalis-remota-002-v1.glb",
+  "preview": "165-corydalis-remota/ew3d-nature-flower-groundcover-corydalis-remota-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2678,
+    "depth": 0.2867,
+    "height": 0.5827
+  },
+  "triangles": 9910,
+  "bytes": 1255468,
+  "habit": "clump",
+  "floralArchitecture": "spur-spike",
+  "leafType": "pinnate",
+  "signature": "clump / spur-spike / pinnate 잎 / 5갈래 기본 화피",
+  "petalColor": "C3AFD5",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.013561623021688125,
+        0.001167394602071292,
+        -0.009155104330609357
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.013561623021688125,
+        0.001167394602071292,
+        -0.009155104330609357
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "9a1454698f64ebe0f8a2af275ff0e026abbbd20eeb1d5a013e9644709c4f49d1",
+  "fileSHA256": "4680da9c0368895ab579e9e091136549b3eafdfea8a7df272a4de20ef5536cc2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "number": 13,
+  "localIndex": 2,
+  "groupNumber": 2,
+  "group": "소파·라운지 좌석",
+  "koreanName": "3인 소파",
+  "scientificName": "three seat sofa",
+  "slug": "three-seat-sofa",
+  "form": "three-seat-sofa",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · 3개 분할 쿠션 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "3개 분할 쿠션",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-three-seat-sofa-001-v1",
+  "glb": "013-three-seat-sofa/ew3d-interior-200-three-seat-sofa-001-v1.glb",
+  "preview": "013-three-seat-sofa/ew3d-interior-200-three-seat-sofa-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.18,
+    "depth": 0.805,
+    "height": 0.92
+  },
+  "triangles": 196,
+  "bytes": 31452,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        -0.7166666666666666,
+        0.464,
+        0.022500000000000003
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-01": {
+      "position": [
+        0.0,
+        0.464,
+        0.022500000000000003
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-02": {
+      "position": [
+        0.7166666666666668,
+        0.464,
+        0.022500000000000003
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "c249af4efb34c666f8f0af50dab0d5c4cae20bbbd0579d9b0662c1f59f09a983",
+  "fileSHA256": "9fcf3112ba7aae43bb0a96aae5442a9f1f2c931c7977b98e070ad7246be335c4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

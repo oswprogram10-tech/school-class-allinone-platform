@@ -1,0 +1,81 @@
+{
+  "number": 83,
+  "koreanName": "톨페스큐",
+  "scientificName": "Lolium arundinaceum",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "grain-panicle",
+  "height": 0.3,
+  "seed": 731375456,
+  "variantCount": 2,
+  "slug": "lolium-arundinaceum",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "분지된 낟알 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-lolium-arundinaceum-002-v1",
+  "glb": "083-lolium-arundinaceum/ew3d-nature-landscape-plus-lolium-arundinaceum-002-v1.glb",
+  "preview": "083-lolium-arundinaceum/ew3d-nature-landscape-plus-lolium-arundinaceum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5032,
+    "depth": 0.4783,
+    "height": 0.3506
+  },
+  "triangles": 6192,
+  "bytes": 787624,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.1237063605108138,
+        0.00029690573358860054,
+        0.01686065983945445
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.12647444377425884,
+        0.00029690573358860054,
+        0.11413160514880719
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.007705261730506941,
+        0.00029690573358860054,
+        -0.12658805136216209
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.020293639489186194,
+        0.00029690573358860054,
+        0.01686065983945445
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "16a339d6b8ebef538e0b02876c5babf96a213614804da64bb720a782ea2f74e0",
+  "fileSHA256": "2dd63268aa69d47b2d507243d370fbfd57fa3793a3c113cd9e914dabd6d97525",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

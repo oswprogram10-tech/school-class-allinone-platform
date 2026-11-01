@@ -1,0 +1,55 @@
+{
+  "number": 133,
+  "localIndex": 2,
+  "groupNumber": 14,
+  "group": "카페·식당 가구",
+  "koreanName": "스탠딩 바 테이블",
+  "scientificName": "standing bar table",
+  "slug": "standing-bar-table",
+  "form": "standing-bar-table",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "직선 상판 · 기본 균형형",
+  "designFeatures": [
+    "직선 상판",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-standing-bar-table-001-v1",
+  "glb": "133-standing-bar-table/ew3d-interior-200-standing-bar-table-001-v1.glb",
+  "preview": "133-standing-bar-table/ew3d-interior-200-standing-bar-table-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8,
+    "depth": 0.7,
+    "height": 1.06
+  },
+  "triangles": 144,
+  "bytes": 24152,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        1.064,
+        0.0
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "545ae6566d1fba78ef94d790078fd9ae81600decb62481c23a3dc96a326d7426",
+  "fileSHA256": "85fde60842d5789c7d316b2b877f172a76a2c5ec38f9d7986eda9a23576996f3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

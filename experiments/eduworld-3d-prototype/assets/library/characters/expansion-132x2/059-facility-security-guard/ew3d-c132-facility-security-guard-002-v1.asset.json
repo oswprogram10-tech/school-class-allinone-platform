@@ -1,0 +1,171 @@
+{
+  "number": 59,
+  "groupNumber": 10,
+  "group": "치안·교통·안전",
+  "name": "시설 경비원",
+  "slug": "facility-security-guard",
+  "kind": "character",
+  "identifyingFeatures": "명찰·손전등·순찰 기록판",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "시설 경비원",
+  "scientificName": "facility security guard",
+  "form": "facility-security-guard",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-facility-security-guard-002-v1",
+  "glb": "059-facility-security-guard/ew3d-c132-facility-security-guard-002-v1.glb",
+  "preview": "059-facility-security-guard/ew3d-c132-facility-security-guard-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9312,
+    "depth": 0.4719,
+    "height": 1.8229
+  },
+  "nominalBodyHeightGameUnits": 1.784,
+  "triangles": 3188,
+  "bytes": 412936,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.41081676839586245,
+        1.3039841830926848,
+        0.15027659091754036
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.36943606247107186,
+        0.9940207297345877,
+        0.15027659091754036
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        0.0060733879758349055,
+        1.640347971960937,
+        0.15884868366213328
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.09149504036334916,
+        1.640347971960937,
+        0.15884868366213328
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.04878421416959203,
+        1.6246360313941646,
+        0.022015851596948438
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.04878421416959203,
+        0.0,
+        0.05942523389878776
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.09337143857739738,
+        0.0,
+        0.000639061710183117
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.19093986691658144,
+        0.0,
+        0.11821140608739239
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.04878421416959203,
+        1.0902162842250316,
+        0.6419427583131427
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.04878421416959203,
+        0.05,
+        0.23597157275409655
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "suit 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "keys 착용 소품",
+    "torch 손 도구",
+    "torch 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "suit",
+    "headgear": "cap",
+    "primary": "torch",
+    "secondary": "keys",
+    "pose": "single"
+  },
+  "visualSignature": "뒤로 묶은 머리 · suit 역할 의상 · single 정적 자세 · cap 머리 장비 · keys 착용 소품 · torch 손 도구 · torch 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "7550fef4a751dffa1c60cc183a6ae5a7c7e6e42146f28f48ef36f9621a7a4153",
+  "fileSHA256": "95d76c282b5354dc185e17bb3dc3cf933e5df5060a66eb84ccb54351e1985adb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "059-facility-security-guard/ew3d-c132-facility-security-guard-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

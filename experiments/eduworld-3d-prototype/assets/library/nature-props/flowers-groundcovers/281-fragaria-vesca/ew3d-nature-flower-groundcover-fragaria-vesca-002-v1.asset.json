@@ -1,0 +1,86 @@
+{
+  "number": 281,
+  "koreanName": "유럽산딸기",
+  "scientificName": "Fragaria vesca",
+  "modeledTaxon": "Fragaria vesca",
+  "slug": "fragaria-vesca",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "양지꽃·딸기류"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-fragaria-vesca-002-v1",
+  "glb": "281-fragaria-vesca/ew3d-nature-flower-groundcover-fragaria-vesca-002-v1.glb",
+  "preview": "281-fragaria-vesca/ew3d-nature-flower-groundcover-fragaria-vesca-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3496,
+    "depth": 0.3864,
+    "height": 0.126
+  },
+  "triangles": 9656,
+  "bytes": 1224492,
+  "habit": "mat",
+  "floralArchitecture": "strawberry",
+  "leafType": "trifoliate",
+  "signature": "mat / strawberry / trifoliate 잎 / 5갈래 기본 화피",
+  "petalColor": "F1EBDD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.010618483362619877,
+        0.0030390377836463788,
+        -0.014522752964795174
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.020404128231190113,
+        0.0030390377836463788,
+        -0.004926334641269976
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.08252901330772759,
+        0.0030390377836463788,
+        0.019474860649349425
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.030081988937730536,
+        0.0030390377836463788,
+        -0.11423685415752385
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.034421247789612024,
+        0.0030390377836463788,
+        0.10731041745107482
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "6d567a542d02f13771c4898dc9070b0fdc9075302bce870a230404fc71e70fb1",
+  "fileSHA256": "0f33f184bf3e5759e358e04d3a96dab1ec502a6b0a7495e2ea76a16a95250038",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "number": 19,
+  "koreanName": "데샴프시아 세스피토사",
+  "scientificName": "Deschampsia cespitosa",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "airy",
+  "height": 0.8,
+  "seed": 2038812508,
+  "variantCount": 2,
+  "slug": "deschampsia-cespitosa",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가지 친 성긴 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-deschampsia-cespitosa-002-v1",
+  "glb": "019-deschampsia-cespitosa/ew3d-nature-landscape-plus-deschampsia-cespitosa-002-v1.glb",
+  "preview": "019-deschampsia-cespitosa/ew3d-nature-landscape-plus-deschampsia-cespitosa-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0677,
+    "depth": 0.998,
+    "height": 0.9368
+  },
+  "triangles": 6192,
+  "bytes": 787684,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.19368439858900324,
+        0.0007921733053751532,
+        0.0038010839800318164
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.20627131386139963,
+        0.0007921733053751532,
+        0.15930490188125043
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.016398981500788213,
+        0.0007921733053751532,
+        -0.22552558899428587
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.03652360141099678,
+        0.0007921733053751532,
+        0.0038010839800318164
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "19f61aa910766ab24d6599b6d72011a7b81e72e94b5e6ce11e037e19616701ad",
+  "fileSHA256": "35334850312a30575b17cf53fb32fa24993a1973f6b6c6aa56bdf30ef68eeaca",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

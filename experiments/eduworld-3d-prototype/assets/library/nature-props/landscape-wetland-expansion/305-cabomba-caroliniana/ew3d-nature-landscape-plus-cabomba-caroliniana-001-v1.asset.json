@@ -1,0 +1,65 @@
+{
+  "number": 305,
+  "koreanName": "어항마름",
+  "scientificName": "Cabomba caroliniana",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "fanwort",
+  "height": 0.55,
+  "seed": 443350762,
+  "variantCount": 2,
+  "slug": "cabomba-caroliniana",
+  "source": {
+    "title": "UF/IFAS indexed submerged-plant research",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/342922/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "부채처럼 갈라진 마주난 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-cabomba-caroliniana-001-v1",
+  "glb": "305-cabomba-caroliniana/ew3d-nature-landscape-plus-cabomba-caroliniana-001-v1.glb",
+  "preview": "305-cabomba-caroliniana/ew3d-nature-landscape-plus-cabomba-caroliniana-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4966,
+    "depth": 0.528,
+    "height": 0.5081
+  },
+  "triangles": 2752,
+  "bytes": 352824,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.019190990682723535,
+        0.0004973350460770869,
+        0.01575757716450575
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.019190990682723535,
+        0.6879973350460771,
+        0.01575757716450575
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "d67eb1e6b8dfe523967ef2fc81a64c0085fe2dde6cb27aafeb18a0e6aac951fc",
+  "fileSHA256": "5109ee7d9847f84d00d3114a25d1da739397c37dc9b97591eb250ba7174376cb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

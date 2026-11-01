@@ -1,0 +1,62 @@
+{
+  "number": 198,
+  "koreanName": "숫잔대",
+  "scientificName": "Lobelia sessilifolia",
+  "modeledTaxon": "Lobelia sessilifolia",
+  "slug": "lobelia-sessilifolia",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "숫잔대"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-lobelia-sessilifolia-001-v1",
+  "glb": "198-lobelia-sessilifolia/ew3d-nature-flower-groundcover-lobelia-sessilifolia-001-v1.glb",
+  "preview": "198-lobelia-sessilifolia/ew3d-nature-flower-groundcover-lobelia-sessilifolia-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4166,
+    "depth": 0.4756,
+    "height": 0.8172
+  },
+  "triangles": 5378,
+  "bytes": 684444,
+  "habit": "clump",
+  "floralArchitecture": "lobelia-spike",
+  "leafType": "lance",
+  "signature": "clump / lobelia-spike / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "B2B1D8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.01919052879189491,
+        0.0016606094091077457,
+        0.0273511043431673
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.01919052879189491,
+        0.0016606094091077457,
+        0.0273511043431673
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "438a6000b30cc56f9cc2fb6056916915f724663c7b853b6f8bc0b3011cd0714c",
+  "fileSHA256": "f512c66e83eaf44125c8338bccdaf3f83b92d09102434bc13e1dd1521676e940",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

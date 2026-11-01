@@ -1,0 +1,77 @@
+{
+  "number": 25,
+  "koreanName": "사할린전나무",
+  "scientificName": "Abies sachalinensis",
+  "slug": "abies-sachalinensis",
+  "groupNumber": 5,
+  "group": "동아시아 전나무류",
+  "architecture": "fir",
+  "signature": "가늘고 높은 수관·부드러운 납작한 잎",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-abies-sachalinensis-001-v1",
+  "glb": "025-abies-sachalinensis/ew3d-nature-conifer-abies-sachalinensis-001-v1.glb",
+  "preview": "025-abies-sachalinensis/ew3d-nature-conifer-abies-sachalinensis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.9574,
+    "depth": 3.7405,
+    "height": 6.4793
+  },
+  "triangles": 11510,
+  "bytes": 1457764,
+  "geometrySHA256": "2d648502b8c6b5ba5727cace20ae1a19a1959c60e8873d2efc2aca1f073a1a57",
+  "fileSHA256": "1baaf1f76987ac91bf50a8308bd0dda6a4be8c6ade00852e4f2a64e732ecfe83",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.09312181595567948,
+        0.006764241164365952,
+        -0.01862233996647633
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.11110957357686138,
+        0.8887642411643659,
+        -0.011615373567665743
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.0601104424233275,
+        6.275264241164366,
+        -0.10004013473083762
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.283185,
+      "height": 0.882,
+      "center": [
+        -0.09312181595567948,
+        0.447764241164366,
+        -0.01862233996647633
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

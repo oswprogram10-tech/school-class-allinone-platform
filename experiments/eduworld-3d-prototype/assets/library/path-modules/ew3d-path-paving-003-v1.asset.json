@@ -1,0 +1,62 @@
+{
+  "number": 18,
+  "slug": "paving",
+  "koreanName": "보도·광장 포장",
+  "variant": 3,
+  "variantName": "광장 조각",
+  "group": "길·높이 연결",
+  "folder": "path-modules",
+  "assetId": "ew3d-path-paving-003",
+  "glb": "path-modules/ew3d-path-paving-003-v1.glb",
+  "preview": "path-modules/ew3d-path-paving-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.0,
+    "depth": 3.0,
+    "height": 0.094
+  },
+  "triangles": 72,
+  "bytes": 14864,
+  "geometrySHA256": "29a194bf1f320ee3310f0a26415ee2c313b3581ab9aadc83104a3f5b207690d2",
+  "fileSHA256": "4ae489018a033fd10b728b6e67a7999997c2631388cf1d314361fc9fff93a756",
+  "anchors": {
+    "north": {
+      "position": [
+        0.0,
+        0.08,
+        -1.5
+      ]
+    },
+    "south": {
+      "position": [
+        0.0,
+        0.08,
+        1.5
+      ]
+    },
+    "west": {
+      "position": [
+        -1.5,
+        0.08,
+        0.0
+      ]
+    },
+    "east": {
+      "position": [
+        1.5,
+        0.08,
+        0.0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "3×3 또는6×6. 테두리를 공유하게 만들고 무늬는 큰 면으로 표현합니다. 바닥과의 중첩 깜빡임을 피합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "non-blocking decoration",
+  "animation": "static; none"
+}

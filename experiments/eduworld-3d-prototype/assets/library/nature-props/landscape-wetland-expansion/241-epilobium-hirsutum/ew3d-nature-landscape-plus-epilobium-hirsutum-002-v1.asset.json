@@ -1,0 +1,57 @@
+{
+  "number": 241,
+  "koreanName": "큰바늘꽃",
+  "scientificName": "Epilobium hirsutum",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "pink-stars",
+  "height": 0.7,
+  "seed": 3930734577,
+  "variantCount": 2,
+  "slug": "epilobium-hirsutum",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "분홍 꽃과 곧은 줄기",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-epilobium-hirsutum-002-v1",
+  "glb": "241-epilobium-hirsutum/ew3d-nature-landscape-plus-epilobium-hirsutum-002-v1.glb",
+  "preview": "241-epilobium-hirsutum/ew3d-nature-landscape-plus-epilobium-hirsutum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7908,
+    "depth": 0.8098,
+    "height": 0.6488
+  },
+  "triangles": 1104,
+  "bytes": 145456,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.057100191768179015,
+        0.0008593518777784608,
+        0.04583064475197102
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "75250ccf25f5320daf88afa15a6146488d40ae47a6557028e7be647f6ab4d675",
+  "fileSHA256": "c92cd9dcc6d87aa8d2f5dec099c7983e4cb26466d74d1039d3d3266bccd6b74a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,81 @@
+{
+  "number": 48,
+  "koreanName": "노던시로츠",
+  "scientificName": "Chasmanthium latifolium",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "flat-oats",
+  "height": 0.65,
+  "seed": 1062341122,
+  "variantCount": 2,
+  "slug": "chasmanthium-latifolium",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "넓고 납작한 늘어진 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-chasmanthium-latifolium-002-v1",
+  "glb": "048-chasmanthium-latifolium/ew3d-nature-landscape-plus-chasmanthium-latifolium-002-v1.glb",
+  "preview": "048-chasmanthium-latifolium/ew3d-nature-landscape-plus-chasmanthium-latifolium-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8541,
+    "depth": 0.7845,
+    "height": 0.7612
+  },
+  "triangles": 4752,
+  "bytes": 605560,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.1603987955507076,
+        0.0006410012135121792,
+        0.038738615725257025
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.16456522081524477,
+        0.0006410012135121792,
+        0.16508546776999716
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.010293950772247977,
+        0.0006410012135121792,
+        -0.14758930606637613
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.026645204449292442,
+        0.0006410012135121792,
+        0.038738615725257025
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "fd9631f8d53eff7c99957c7c8f70e3f92a10fcb91d420fef308231b603df92c7",
+  "fileSHA256": "4a7993d93045acfcc13a327596e9c704c2168969d102879ccc1461fe7cf37fa7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

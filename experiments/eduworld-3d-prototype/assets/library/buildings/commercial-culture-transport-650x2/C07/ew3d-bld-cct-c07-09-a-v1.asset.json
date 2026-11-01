@@ -1,0 +1,52 @@
+{
+  "number": 161,
+  "assetId": "ew3d-bld-cct-c07-09-a-v1",
+  "candidateId": "C07-09",
+  "groupId": "C07",
+  "domain": "상업·생활",
+  "family": "의류·패션·잡화",
+  "name": "가방가게",
+  "koreanName": "가방가게",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "shop",
+  "interiorType": "shop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "유리 전면·마네킹 진열·넓은 간판부",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C07/ew3d-bld-cct-c07-09-a-v1.glb",
+  "preview": "C07/ew3d-bld-cct-c07-09-a-v1-preview.png",
+  "rearPreview": "C07/ew3d-bld-cct-c07-09-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.04,
+    "depth": 4.4,
+    "height": 3.33
+  },
+  "dimensions": {
+    "width": 5.04,
+    "depth": 4.4,
+    "height": 3.33
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.97,
+    "side": "+Z"
+  },
+  "triangles": 618,
+  "bytes": 84064,
+  "geometrySHA256": "9241c8ba0b6f374d36600c2cbce47129783676e4513410e0ec5982b6d3715a9b",
+  "fileSHA256": "140edfae3d7dc00219f8a2ed1b4a042408de8c1dba91b6ef2fa537542fc5e9cc",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

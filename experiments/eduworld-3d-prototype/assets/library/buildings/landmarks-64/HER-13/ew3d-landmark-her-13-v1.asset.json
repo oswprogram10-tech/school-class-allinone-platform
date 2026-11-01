@@ -1,0 +1,180 @@
+{
+  "candidateId": "HER-13",
+  "assetId": "ew3d-landmark-her-13-v1",
+  "phase": 4,
+  "koreanName": "사그라다 파밀리아",
+  "englishName": "Sagrada Familia",
+  "group": "역사·문화유산",
+  "glb": "HER-13/ew3d-landmark-her-13-v1.glb",
+  "preview": "HER-13/ew3d-landmark-her-13-v1-preview.png",
+  "sidePreview": "HER-13/ew3d-landmark-her-13-v1-side.png",
+  "rearPreview": "HER-13/ew3d-landmark-her-13-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 12.8,
+    "depth": 14.4,
+    "height": 20.0
+  },
+  "triangles": 13101,
+  "bytes": 1659804,
+  "fileSHA256": "8a854126d9f3dd81e1491c38451feea7a4d75dbdc32323774beada756a01483b",
+  "geometrySHA256": "9b71597d078212954a093072fcb84cf4227f1bbcbbdda9e064c869b1a243ba63",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 6.30399,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "culture",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "기준 시점 탑군·큰 입면",
+    "주요 탑과 큰 입면 구성만 축약; 기준 시점 고정",
+    "성당 본체; 시점별 공사 외형 구분"
+  ],
+  "landmarkStructure": {
+    "architecturalTowerPlan": 18,
+    "apostleTowers": 12,
+    "centralTowers": 6,
+    "organicFacadeBranches": true,
+    "referenceState": "2026-02 official architectural scheme; not a snapshot of all physically completed towers"
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://sagradafamilia.org/documents/20142/1693659/SF_Booklet_04_20260227_digital_AF.pdf/6887364b-2f83-e9ae-006f-b3d08fba4428"
+  ],
+  "sourceScope": "성당 본체; 시점별 공사 외형 구분",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "her-13-organic",
+    "description": "가지처럼 갈라지는 돌기둥과 유기적 문두",
+    "kind": "organic",
+    "canopy": "branch",
+    "surround": "sand",
+    "leafMaterial": "walnut",
+    "leafWidth": 1.65,
+    "leafHeight": 2.1,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.23,
+      6.183991869381245
+    ],
+    "portalBounds": {
+      "min": [
+        -1.005,
+        0.18,
+        5.66
+      ],
+      "max": [
+        1.005,
+        2.5000000000000004,
+        6.108991869381245
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.627,
+        0.34,
+        5.8
+      ],
+      [
+        -0.627,
+        0.65,
+        5.8
+      ],
+      [
+        -0.627,
+        1.05,
+        5.8
+      ],
+      [
+        -0.627,
+        1.5,
+        5.8
+      ],
+      [
+        -0.627,
+        1.85,
+        5.8
+      ],
+      [
+        0.0,
+        0.34,
+        5.988991869381245
+      ],
+      [
+        0.0,
+        0.65,
+        5.988991869381245
+      ],
+      [
+        0.0,
+        1.05,
+        5.988991869381245
+      ],
+      [
+        0.0,
+        1.5,
+        5.988991869381245
+      ],
+      [
+        0.0,
+        1.85,
+        5.988991869381245
+      ],
+      [
+        0.627,
+        0.34,
+        5.8
+      ],
+      [
+        0.627,
+        0.65,
+        5.8
+      ],
+      [
+        0.627,
+        1.05,
+        5.8
+      ],
+      [
+        0.627,
+        1.5,
+        5.8
+      ],
+      [
+        0.627,
+        1.85,
+        5.8
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 12364,
+      "matchedOriginalBodyTriangles": 12364,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.10600000000000032
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      7.218999999999999
+    ]
+  }
+}

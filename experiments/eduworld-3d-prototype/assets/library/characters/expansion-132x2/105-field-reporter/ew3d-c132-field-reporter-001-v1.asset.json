@@ -1,0 +1,170 @@
+{
+  "number": 105,
+  "groupNumber": 18,
+  "group": "미디어·기록",
+  "name": "방송 기자",
+  "slug": "field-reporter",
+  "kind": "character",
+  "identifyingFeatures": "마이크·취재 기록판·출입증",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "방송 기자",
+  "scientificName": "field reporter",
+  "form": "field-reporter",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-field-reporter-001-v1",
+  "glb": "105-field-reporter/ew3d-c132-field-reporter-001-v1.glb",
+  "preview": "105-field-reporter/ew3d-c132-field-reporter-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.769,
+    "depth": 0.4156,
+    "height": 1.678
+  },
+  "nominalBodyHeightGameUnits": 1.678,
+  "triangles": 2896,
+  "bytes": 376112,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2789796896531065,
+        0.9349589599185191,
+        0.10021731105887609
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2940596728775987,
+        0.9349589599185191,
+        0.1555105828820143
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.047713066922293476,
+        1.5428833503085495,
+        0.16357334724604283
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.0326330836978012,
+        1.5428833503085495,
+        0.16357334724604283
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.0075399916122461386,
+        1.5281049667485471,
+        0.03487071708607638
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.0075399916122461386,
+        0.0,
+        0.0700573446098916
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.12315319633335332,
+        0.0,
+        0.0700573446098916
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.10807321310886105,
+        0.0,
+        0.0700573446098916
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.0075399916122461386,
+        1.0254388592654724,
+        0.617963401766443
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0075399916122461386,
+        0.05,
+        0.20778785806025407
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "suit 역할 의상",
+    "single 정적 자세",
+    "pouch 착용 소품",
+    "microphone 손 도구",
+    "microphone 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "suit",
+    "headgear": "none",
+    "primary": "microphone",
+    "secondary": "pouch",
+    "pose": "single"
+  },
+  "visualSignature": "뒤로 묶은 머리 · suit 역할 의상 · single 정적 자세 · pouch 착용 소품 · microphone 손 도구 · microphone 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "6dceba2d7230fd5217b276729aed880b4959e5efea7a3951977ed3b663dae8ca",
+  "fileSHA256": "c3bcea094c17f25704772d76f84672155c837e81fb5c45e2962f82fc291c2c74",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "105-field-reporter/ew3d-c132-field-reporter-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

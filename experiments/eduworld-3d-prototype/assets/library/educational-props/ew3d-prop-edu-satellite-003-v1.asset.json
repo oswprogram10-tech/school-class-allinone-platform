@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 51,
+  "slug": "satellite",
+  "variant": 3,
+  "koreanName": "투명 위성 단면 모형",
+  "variationName": "관측 기기 탑재 위성",
+  "assetId": "ew3d-prop-edu-satellite-003",
+  "glb": "ew3d-prop-edu-satellite-003-v1.glb",
+  "preview": "ew3d-prop-edu-satellite-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.7464,
+    "height": 0.7296
+  },
+  "triangles": 564,
+  "bytes": 77348,
+  "meshSHA256": "0be551b1313c00511523f45f65d7075c3ec89695ba14357c77c36917dc383f34",
+  "features": [
+    "orbital observatory with instrument tube and thrusters"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

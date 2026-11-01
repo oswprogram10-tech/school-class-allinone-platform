@@ -1,0 +1,3612 @@
+[
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 1,
+    "sourceName": "백일홍",
+    "sourceScientificName": "Zinnia elegans",
+    "catalogNumber": 1,
+    "normalizedName": "백일홍",
+    "modeledTaxon": "Zinnia elegans",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 2,
+    "sourceName": "코스모스",
+    "sourceScientificName": "Cosmos bipinnatus",
+    "catalogNumber": 2,
+    "normalizedName": "코스모스",
+    "modeledTaxon": "Cosmos bipinnatus",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 3,
+    "sourceName": "황화코스모스",
+    "sourceScientificName": "Cosmos sulphureus",
+    "catalogNumber": 3,
+    "normalizedName": "황화코스모스",
+    "modeledTaxon": "Cosmos sulphureus",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 4,
+    "sourceName": "아프리칸메리골드",
+    "sourceScientificName": "Tagetes erecta",
+    "catalogNumber": 4,
+    "normalizedName": "아프리칸메리골드",
+    "modeledTaxon": "Tagetes erecta",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 5,
+    "sourceName": "프렌치메리골드",
+    "sourceScientificName": "Tagetes patula",
+    "catalogNumber": 5,
+    "normalizedName": "프렌치메리골드",
+    "modeledTaxon": "Tagetes patula",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 6,
+    "sourceName": "해바라기",
+    "sourceScientificName": "Helianthus annuus",
+    "catalogNumber": 6,
+    "normalizedName": "해바라기",
+    "modeledTaxon": "Helianthus annuus",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 7,
+    "sourceName": "페튜니아",
+    "sourceScientificName": "Petunia x atkinsiana",
+    "catalogNumber": 7,
+    "normalizedName": "페튜니아",
+    "modeledTaxon": "Petunia x atkinsiana",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 8,
+    "sourceName": "밀리언벨·칼리브라코아",
+    "sourceScientificName": "Calibrachoa x hybrida",
+    "catalogNumber": 8,
+    "normalizedName": "밀리언벨·칼리브라코아",
+    "modeledTaxon": "Calibrachoa x hybrida",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 9,
+    "sourceName": "팬지",
+    "sourceScientificName": "Viola x wittrockiana",
+    "catalogNumber": 9,
+    "normalizedName": "팬지",
+    "modeledTaxon": "Viola x wittrockiana",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 10,
+    "sourceName": "비올라",
+    "sourceScientificName": "Viola cornuta",
+    "catalogNumber": 10,
+    "normalizedName": "비올라",
+    "modeledTaxon": "Viola cornuta",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 11,
+    "sourceName": "금어초",
+    "sourceScientificName": "Antirrhinum majus",
+    "catalogNumber": 11,
+    "normalizedName": "금어초",
+    "modeledTaxon": "Antirrhinum majus",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 12,
+    "sourceName": "아프리칸봉선화",
+    "sourceScientificName": "Impatiens walleriana",
+    "catalogNumber": 12,
+    "normalizedName": "아프리칸봉선화",
+    "modeledTaxon": "Impatiens walleriana",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 13,
+    "sourceName": "뉴기니봉선화",
+    "sourceScientificName": "Impatiens hawkeri",
+    "catalogNumber": 13,
+    "normalizedName": "뉴기니봉선화",
+    "modeledTaxon": "Impatiens hawkeri",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 14,
+    "sourceName": "봉선화",
+    "sourceScientificName": "Impatiens balsamina",
+    "catalogNumber": 14,
+    "normalizedName": "봉선화",
+    "modeledTaxon": "Impatiens balsamina",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 15,
+    "sourceName": "사계베고니아",
+    "sourceScientificName": "Begonia Semperflorens-Cultorum Group",
+    "catalogNumber": 15,
+    "normalizedName": "사계베고니아",
+    "modeledTaxon": "Begonia Semperflorens-Cultorum Group",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 16,
+    "sourceName": "맨드라미",
+    "sourceScientificName": "Celosia argentea var cristata",
+    "catalogNumber": 16,
+    "normalizedName": "맨드라미 볏형",
+    "modeledTaxon": "Celosia argentea var cristata",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 17,
+    "sourceName": "촛불맨드라미",
+    "sourceScientificName": "Celosia argentea var plumosa",
+    "catalogNumber": 17,
+    "normalizedName": "깃털맨드라미",
+    "modeledTaxon": "Celosia argentea var plumosa",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 18,
+    "sourceName": "천일홍",
+    "sourceScientificName": "Gomphrena globosa",
+    "catalogNumber": 18,
+    "normalizedName": "천일홍",
+    "modeledTaxon": "Gomphrena globosa",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 19,
+    "sourceName": "샐비어",
+    "sourceScientificName": "Salvia splendens",
+    "catalogNumber": 19,
+    "normalizedName": "샐비어",
+    "modeledTaxon": "Salvia splendens",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 20,
+    "sourceName": "버베나",
+    "sourceScientificName": "Verbena x hybrida",
+    "catalogNumber": 20,
+    "normalizedName": "버베나",
+    "modeledTaxon": "Verbena x hybrida",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 21,
+    "sourceName": "스위트앨리섬",
+    "sourceScientificName": "Lobularia maritima",
+    "catalogNumber": 21,
+    "normalizedName": "스위트앨리섬",
+    "modeledTaxon": "Lobularia maritima",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 22,
+    "sourceName": "로벨리아",
+    "sourceScientificName": "Lobelia erinus",
+    "catalogNumber": 22,
+    "normalizedName": "로벨리아",
+    "modeledTaxon": "Lobelia erinus",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 23,
+    "sourceName": "금잔화",
+    "sourceScientificName": "Calendula officinalis",
+    "catalogNumber": 23,
+    "normalizedName": "금잔화",
+    "modeledTaxon": "Calendula officinalis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 24,
+    "sourceName": "수레국화",
+    "sourceScientificName": "Centaurea cyanus",
+    "catalogNumber": 24,
+    "normalizedName": "수레국화",
+    "modeledTaxon": "Centaurea cyanus",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 25,
+    "sourceName": "개양귀비",
+    "sourceScientificName": "Papaver rhoeas",
+    "catalogNumber": 25,
+    "normalizedName": "개양귀비",
+    "modeledTaxon": "Papaver rhoeas",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 26,
+    "sourceName": "캘리포니아양귀비",
+    "sourceScientificName": "Eschscholzia californica",
+    "catalogNumber": 26,
+    "normalizedName": "캘리포니아양귀비",
+    "modeledTaxon": "Eschscholzia californica",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 27,
+    "sourceName": "흑종초",
+    "sourceScientificName": "Nigella damascena",
+    "catalogNumber": 27,
+    "normalizedName": "흑종초",
+    "modeledTaxon": "Nigella damascena",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 28,
+    "sourceName": "델피니움 일년초",
+    "sourceScientificName": "Consolida ajacis",
+    "catalogNumber": 28,
+    "normalizedName": "델피니움 일년초",
+    "modeledTaxon": "Consolida ajacis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 29,
+    "sourceName": "스위트피",
+    "sourceScientificName": "Lathyrus odoratus",
+    "catalogNumber": 29,
+    "normalizedName": "스위트피",
+    "modeledTaxon": "Lathyrus odoratus",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 30,
+    "sourceName": "한련화",
+    "sourceScientificName": "Tropaeolum majus",
+    "catalogNumber": 30,
+    "normalizedName": "한련화",
+    "modeledTaxon": "Tropaeolum majus",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 31,
+    "sourceName": "채송화",
+    "sourceScientificName": "Portulaca grandiflora",
+    "catalogNumber": 31,
+    "normalizedName": "채송화",
+    "modeledTaxon": "Portulaca grandiflora",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 32,
+    "sourceName": "분꽃",
+    "sourceScientificName": "Mirabilis jalapa",
+    "catalogNumber": 32,
+    "normalizedName": "분꽃",
+    "modeledTaxon": "Mirabilis jalapa",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 33,
+    "sourceName": "풍접초",
+    "sourceScientificName": "Cleome hassleriana",
+    "catalogNumber": 33,
+    "normalizedName": "풍접초",
+    "modeledTaxon": "Cleome hassleriana",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 34,
+    "sourceName": "아게라툼",
+    "sourceScientificName": "Ageratum houstonianum",
+    "catalogNumber": 34,
+    "normalizedName": "아게라툼",
+    "modeledTaxon": "Ageratum houstonianum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 35,
+    "sourceName": "꽃담배",
+    "sourceScientificName": "Nicotiana alata",
+    "catalogNumber": 35,
+    "normalizedName": "꽃담배",
+    "modeledTaxon": "Nicotiana alata",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 36,
+    "sourceName": "드럼몬드플록스",
+    "sourceScientificName": "Phlox drummondii",
+    "catalogNumber": 36,
+    "normalizedName": "드럼몬드플록스",
+    "modeledTaxon": "Phlox drummondii",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 37,
+    "sourceName": "클라키아",
+    "sourceScientificName": "Clarkia amoena",
+    "catalogNumber": 37,
+    "normalizedName": "클라키아",
+    "modeledTaxon": "Clarkia amoena",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 38,
+    "sourceName": "일년생 안개초",
+    "sourceScientificName": "Gypsophila elegans",
+    "catalogNumber": 38,
+    "normalizedName": "일년생 안개초",
+    "modeledTaxon": "Gypsophila elegans",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 39,
+    "sourceName": "아프리칸데이지",
+    "sourceScientificName": "Osteospermum ecklonis",
+    "catalogNumber": 39,
+    "normalizedName": "아프리칸데이지",
+    "modeledTaxon": "Osteospermum ecklonis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 40,
+    "sourceName": "가자니아",
+    "sourceScientificName": "Gazania rigens",
+    "catalogNumber": 40,
+    "normalizedName": "가자니아",
+    "modeledTaxon": "Gazania rigens",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 41,
+    "sourceName": "꽃쑥갓",
+    "sourceScientificName": "Glebionis coronaria",
+    "catalogNumber": 41,
+    "normalizedName": "꽃쑥갓",
+    "modeledTaxon": "Glebionis coronaria",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 42,
+    "sourceName": "스카비오사",
+    "sourceScientificName": "Scabiosa atropurpurea",
+    "catalogNumber": 42,
+    "normalizedName": "스카비오사",
+    "modeledTaxon": "Scabiosa atropurpurea",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 43,
+    "sourceName": "라바테라",
+    "sourceScientificName": "Lavatera trimestris",
+    "catalogNumber": 43,
+    "normalizedName": "라바테라",
+    "modeledTaxon": "Lavatera trimestris",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 44,
+    "sourceName": "꼬리맨드라미",
+    "sourceScientificName": "Amaranthus caudatus",
+    "catalogNumber": 44,
+    "normalizedName": "꼬리맨드라미",
+    "modeledTaxon": "Amaranthus caudatus",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 45,
+    "sourceName": "리시안셔스",
+    "sourceScientificName": "Eustoma grandiflorum",
+    "catalogNumber": 45,
+    "normalizedName": "리시안셔스",
+    "modeledTaxon": "Eustoma grandiflorum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 46,
+    "sourceName": "토레니아",
+    "sourceScientificName": "Torenia fournieri",
+    "catalogNumber": 46,
+    "normalizedName": "토레니아",
+    "modeledTaxon": "Torenia fournieri",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 47,
+    "sourceName": "네메시아",
+    "sourceScientificName": "Nemesia strumosa",
+    "catalogNumber": 47,
+    "normalizedName": "네메시아",
+    "modeledTaxon": "Nemesia strumosa",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "화단 초화",
+    "sourcePosition": 48,
+    "sourceName": "오색마삭풀·디아시아",
+    "sourceScientificName": "Diascia barberae",
+    "catalogNumber": 48,
+    "normalizedName": "디아시아",
+    "modeledTaxon": "Diascia barberae",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 1,
+    "sourceName": "작약",
+    "sourceScientificName": "Paeonia lactiflora",
+    "catalogNumber": 49,
+    "normalizedName": "작약",
+    "modeledTaxon": "Paeonia lactiflora",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 2,
+    "sourceName": "달리아",
+    "sourceScientificName": "Dahlia pinnata",
+    "catalogNumber": 50,
+    "normalizedName": "달리아",
+    "modeledTaxon": "Dahlia pinnata",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 3,
+    "sourceName": "국화",
+    "sourceScientificName": "Chrysanthemum morifolium",
+    "catalogNumber": 51,
+    "normalizedName": "국화",
+    "modeledTaxon": "Chrysanthemum morifolium",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 4,
+    "sourceName": "자주천인국",
+    "sourceScientificName": "Echinacea purpurea",
+    "catalogNumber": 52,
+    "normalizedName": "자주천인국",
+    "modeledTaxon": "Echinacea purpurea",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 5,
+    "sourceName": "창포천인국",
+    "sourceScientificName": "Echinacea pallida",
+    "catalogNumber": 53,
+    "normalizedName": "에키네시아 팔리다",
+    "modeledTaxon": "Echinacea pallida",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 6,
+    "sourceName": "원추천인국",
+    "sourceScientificName": "Rudbeckia fulgida",
+    "catalogNumber": 54,
+    "normalizedName": "원추천인국",
+    "modeledTaxon": "Rudbeckia fulgida",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 7,
+    "sourceName": "루드베키아",
+    "sourceScientificName": "Rudbeckia hirta",
+    "catalogNumber": 55,
+    "normalizedName": "루드베키아",
+    "modeledTaxon": "Rudbeckia hirta",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 8,
+    "sourceName": "큰금계국",
+    "sourceScientificName": "Coreopsis lanceolata",
+    "catalogNumber": 56,
+    "normalizedName": "큰금계국",
+    "modeledTaxon": "Coreopsis lanceolata",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 9,
+    "sourceName": "실금계국",
+    "sourceScientificName": "Coreopsis verticillata",
+    "catalogNumber": 57,
+    "normalizedName": "실금계국",
+    "modeledTaxon": "Coreopsis verticillata",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 10,
+    "sourceName": "천인국",
+    "sourceScientificName": "Gaillardia aristata",
+    "catalogNumber": 58,
+    "normalizedName": "천인국",
+    "modeledTaxon": "Gaillardia aristata",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 11,
+    "sourceName": "샤스타데이지",
+    "sourceScientificName": "Leucanthemum x superbum",
+    "catalogNumber": 59,
+    "normalizedName": "샤스타데이지",
+    "modeledTaxon": "Leucanthemum x superbum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 12,
+    "sourceName": "헬레니움",
+    "sourceScientificName": "Helenium autumnale",
+    "catalogNumber": 60,
+    "normalizedName": "헬레니움",
+    "modeledTaxon": "Helenium autumnale",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 13,
+    "sourceName": "다년생해바라기",
+    "sourceScientificName": "Helianthus x multiflorus",
+    "catalogNumber": 61,
+    "normalizedName": "다년생해바라기",
+    "modeledTaxon": "Helianthus x multiflorus",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 14,
+    "sourceName": "뉴잉글랜드아스터",
+    "sourceScientificName": "Symphyotrichum novae-angliae",
+    "catalogNumber": 62,
+    "normalizedName": "뉴잉글랜드아스터",
+    "modeledTaxon": "Symphyotrichum novae-angliae",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 15,
+    "sourceName": "뉴욕아스터",
+    "sourceScientificName": "Symphyotrichum novi-belgii",
+    "catalogNumber": 63,
+    "normalizedName": "뉴욕아스터",
+    "modeledTaxon": "Symphyotrichum novi-belgii",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 16,
+    "sourceName": "알프스아스터",
+    "sourceScientificName": "Aster alpinus",
+    "catalogNumber": 64,
+    "normalizedName": "알프스아스터",
+    "modeledTaxon": "Aster alpinus",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 17,
+    "sourceName": "플록스",
+    "sourceScientificName": "Phlox paniculata",
+    "catalogNumber": 65,
+    "normalizedName": "플록스",
+    "modeledTaxon": "Phlox paniculata",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 18,
+    "sourceName": "지면패랭이",
+    "sourceScientificName": "Phlox subulata",
+    "catalogNumber": 66,
+    "normalizedName": "꽃잔디",
+    "modeledTaxon": "Phlox subulata",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 19,
+    "sourceName": "숲플록스",
+    "sourceScientificName": "Phlox divaricata",
+    "catalogNumber": 67,
+    "normalizedName": "숲플록스",
+    "modeledTaxon": "Phlox divaricata",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 20,
+    "sourceName": "수염패랭이꽃",
+    "sourceScientificName": "Dianthus barbatus",
+    "catalogNumber": 68,
+    "normalizedName": "수염패랭이꽃",
+    "modeledTaxon": "Dianthus barbatus",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 21,
+    "sourceName": "카네이션",
+    "sourceScientificName": "Dianthus caryophyllus",
+    "catalogNumber": 69,
+    "normalizedName": "카네이션",
+    "modeledTaxon": "Dianthus caryophyllus",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 22,
+    "sourceName": "비단패랭이꽃",
+    "sourceScientificName": "Dianthus plumarius",
+    "catalogNumber": 70,
+    "normalizedName": "비단패랭이꽃",
+    "modeledTaxon": "Dianthus plumarius",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 23,
+    "sourceName": "서양톱풀",
+    "sourceScientificName": "Achillea millefolium",
+    "catalogNumber": 71,
+    "normalizedName": "서양톱풀",
+    "modeledTaxon": "Achillea millefolium",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 24,
+    "sourceName": "잉글리시라벤더",
+    "sourceScientificName": "Lavandula angustifolia",
+    "catalogNumber": 72,
+    "normalizedName": "잉글리시라벤더",
+    "modeledTaxon": "Lavandula angustifolia",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 25,
+    "sourceName": "숙근샐비어",
+    "sourceScientificName": "Salvia nemorosa",
+    "catalogNumber": 73,
+    "normalizedName": "숙근샐비어",
+    "modeledTaxon": "Salvia nemorosa",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 26,
+    "sourceName": "블루샐비어",
+    "sourceScientificName": "Salvia farinacea",
+    "catalogNumber": 74,
+    "normalizedName": "블루샐비어",
+    "modeledTaxon": "Salvia farinacea",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 27,
+    "sourceName": "가을세이지",
+    "sourceScientificName": "Salvia greggii",
+    "catalogNumber": 75,
+    "normalizedName": "가을세이지",
+    "modeledTaxon": "Salvia greggii",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 28,
+    "sourceName": "네페타",
+    "sourceScientificName": "Nepeta x faassenii",
+    "catalogNumber": 76,
+    "normalizedName": "네페타",
+    "modeledTaxon": "Nepeta x faassenii",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 29,
+    "sourceName": "베르가못",
+    "sourceScientificName": "Monarda didyma",
+    "catalogNumber": 77,
+    "normalizedName": "베르가못",
+    "modeledTaxon": "Monarda didyma",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 30,
+    "sourceName": "펜스테몬",
+    "sourceScientificName": "Penstemon digitalis",
+    "catalogNumber": 78,
+    "normalizedName": "펜스테몬",
+    "modeledTaxon": "Penstemon digitalis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 31,
+    "sourceName": "델피니움",
+    "sourceScientificName": "Delphinium elatum",
+    "catalogNumber": 79,
+    "normalizedName": "델피니움",
+    "modeledTaxon": "Delphinium elatum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 32,
+    "sourceName": "루핀",
+    "sourceScientificName": "Lupinus polyphyllus",
+    "catalogNumber": 80,
+    "normalizedName": "루핀",
+    "modeledTaxon": "Lupinus polyphyllus",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 33,
+    "sourceName": "접시꽃",
+    "sourceScientificName": "Alcea rosea",
+    "catalogNumber": 81,
+    "normalizedName": "접시꽃",
+    "modeledTaxon": "Alcea rosea",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 34,
+    "sourceName": "디기탈리스",
+    "sourceScientificName": "Digitalis purpurea",
+    "catalogNumber": 82,
+    "normalizedName": "디기탈리스",
+    "modeledTaxon": "Digitalis purpurea",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 35,
+    "sourceName": "매발톱",
+    "sourceScientificName": "Aquilegia vulgaris",
+    "catalogNumber": 83,
+    "normalizedName": "매발톱",
+    "modeledTaxon": "Aquilegia vulgaris",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 36,
+    "sourceName": "금낭화",
+    "sourceScientificName": "Lamprocapnos spectabilis",
+    "catalogNumber": 84,
+    "normalizedName": "금낭화",
+    "modeledTaxon": "Lamprocapnos spectabilis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 37,
+    "sourceName": "아스틸베",
+    "sourceScientificName": "Astilbe chinensis",
+    "catalogNumber": 85,
+    "normalizedName": "아스틸베",
+    "modeledTaxon": "Astilbe chinensis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 38,
+    "sourceName": "비비추",
+    "sourceScientificName": "Hosta sieboldiana",
+    "catalogNumber": 86,
+    "normalizedName": "비비추",
+    "modeledTaxon": "Hosta sieboldiana",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 39,
+    "sourceName": "붉은바위취·휴케라",
+    "sourceScientificName": "Heuchera sanguinea",
+    "catalogNumber": 87,
+    "normalizedName": "붉은바위취·휴케라",
+    "modeledTaxon": "Heuchera sanguinea",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 40,
+    "sourceName": "헬레보루스",
+    "sourceScientificName": "Helleborus orientalis",
+    "catalogNumber": 88,
+    "normalizedName": "헬레보루스",
+    "modeledTaxon": "Helleborus orientalis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 41,
+    "sourceName": "프리뮬라",
+    "sourceScientificName": "Primula vulgaris",
+    "catalogNumber": 89,
+    "normalizedName": "프리뮬라",
+    "modeledTaxon": "Primula vulgaris",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 42,
+    "sourceName": "일본앵초",
+    "sourceScientificName": "Primula japonica",
+    "catalogNumber": 90,
+    "normalizedName": "일본앵초",
+    "modeledTaxon": "Primula japonica",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 43,
+    "sourceName": "피빛쥐손이풀",
+    "sourceScientificName": "Geranium sanguineum",
+    "catalogNumber": 91,
+    "normalizedName": "피빛쥐손이풀",
+    "modeledTaxon": "Geranium sanguineum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 44,
+    "sourceName": "큰쥐손이풀",
+    "sourceScientificName": "Geranium macrorrhizum",
+    "catalogNumber": 92,
+    "normalizedName": "게라늄 마크로리줌",
+    "modeledTaxon": "Geranium macrorrhizum",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 45,
+    "sourceName": "초롱꽃",
+    "sourceScientificName": "Campanula persicifolia",
+    "catalogNumber": 93,
+    "normalizedName": "복숭아잎초롱꽃",
+    "modeledTaxon": "Campanula persicifolia",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 46,
+    "sourceName": "카르파티아초롱꽃",
+    "sourceScientificName": "Campanula carpatica",
+    "catalogNumber": 94,
+    "normalizedName": "카르파티아초롱꽃",
+    "modeledTaxon": "Campanula carpatica",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 47,
+    "sourceName": "캄파눌라",
+    "sourceScientificName": "Campanula lactiflora",
+    "catalogNumber": 95,
+    "normalizedName": "캄파눌라",
+    "modeledTaxon": "Campanula lactiflora",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 48,
+    "sourceName": "꼬리풀",
+    "sourceScientificName": "Veronica spicata",
+    "catalogNumber": 96,
+    "normalizedName": "꼬리풀",
+    "modeledTaxon": "Veronica spicata",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 49,
+    "sourceName": "리아트리스",
+    "sourceScientificName": "Liatris spicata",
+    "catalogNumber": 97,
+    "normalizedName": "리아트리스",
+    "modeledTaxon": "Liatris spicata",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 50,
+    "sourceName": "도라지",
+    "sourceScientificName": "Platycodon grandiflorus",
+    "catalogNumber": 98,
+    "normalizedName": "도라지",
+    "modeledTaxon": "Platycodon grandiflorus",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 51,
+    "sourceName": "미국부용",
+    "sourceScientificName": "Hibiscus moscheutos",
+    "catalogNumber": 99,
+    "normalizedName": "미국부용",
+    "modeledTaxon": "Hibiscus moscheutos",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 52,
+    "sourceName": "가을바람꽃",
+    "sourceScientificName": "Anemone hupehensis",
+    "catalogNumber": 100,
+    "normalizedName": "가을바람꽃",
+    "modeledTaxon": "Anemone hupehensis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 53,
+    "sourceName": "자주달개비",
+    "sourceScientificName": "Tradescantia x andersoniana",
+    "catalogNumber": 101,
+    "normalizedName": "자주달개비",
+    "modeledTaxon": "Tradescantia x andersoniana",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 54,
+    "sourceName": "인디고",
+    "sourceScientificName": "Baptisia australis",
+    "catalogNumber": 102,
+    "normalizedName": "인디고",
+    "modeledTaxon": "Baptisia australis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 55,
+    "sourceName": "나비꽃·버터플라이위드",
+    "sourceScientificName": "Asclepias tuberosa",
+    "catalogNumber": 103,
+    "normalizedName": "나비꽃·버터플라이위드",
+    "modeledTaxon": "Asclepias tuberosa",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 56,
+    "sourceName": "자주등골나물",
+    "sourceScientificName": "Eupatorium purpureum",
+    "catalogNumber": 104,
+    "normalizedName": "자주등골나물",
+    "modeledTaxon": "Eupatorium purpureum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 57,
+    "sourceName": "리구라리아",
+    "sourceScientificName": "Ligularia dentata",
+    "catalogNumber": 105,
+    "normalizedName": "리구라리아",
+    "modeledTaxon": "Ligularia dentata",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 58,
+    "sourceName": "산부채꽃·트리키르티스",
+    "sourceScientificName": "Tricyrtis hirta",
+    "catalogNumber": 106,
+    "normalizedName": "트리키르티스 히르타",
+    "modeledTaxon": "Tricyrtis hirta",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 59,
+    "sourceName": "트롤리우스",
+    "sourceScientificName": "Trollius chinensis",
+    "catalogNumber": 107,
+    "normalizedName": "트롤리우스",
+    "modeledTaxon": "Trollius chinensis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 60,
+    "sourceName": "돌단풍 비슷한 잎을 가진 바위취",
+    "sourceScientificName": "Bergenia cordifolia",
+    "catalogNumber": 108,
+    "normalizedName": "베르게니아",
+    "modeledTaxon": "Bergenia cordifolia",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 61,
+    "sourceName": "브루네라",
+    "sourceScientificName": "Brunnera macrophylla",
+    "catalogNumber": 109,
+    "normalizedName": "브루네라",
+    "modeledTaxon": "Brunnera macrophylla",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 62,
+    "sourceName": "폐나물·풀모나리아",
+    "sourceScientificName": "Pulmonaria saccharata",
+    "catalogNumber": 110,
+    "normalizedName": "풀모나리아 사카라타",
+    "modeledTaxon": "Pulmonaria saccharata",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 63,
+    "sourceName": "큰뿌리큰금계국",
+    "sourceScientificName": "Geum chiloense",
+    "catalogNumber": 111,
+    "normalizedName": "칠레뱀무",
+    "modeledTaxon": "Geum chiloense",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 64,
+    "sourceName": "아스트란티아",
+    "sourceScientificName": "Astrantia major",
+    "catalogNumber": 112,
+    "normalizedName": "아스트란티아",
+    "modeledTaxon": "Astrantia major",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 65,
+    "sourceName": "알케밀라",
+    "sourceScientificName": "Alchemilla mollis",
+    "catalogNumber": 113,
+    "normalizedName": "알케밀라",
+    "modeledTaxon": "Alchemilla mollis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 66,
+    "sourceName": "터리풀",
+    "sourceScientificName": "Filipendula ulmaria",
+    "catalogNumber": 114,
+    "normalizedName": "메도스위트",
+    "modeledTaxon": "Filipendula ulmaria",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 67,
+    "sourceName": "에린지움",
+    "sourceScientificName": "Eryngium planum",
+    "catalogNumber": 115,
+    "normalizedName": "에린지움",
+    "modeledTaxon": "Eryngium planum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 68,
+    "sourceName": "트리토마",
+    "sourceScientificName": "Kniphofia uvaria",
+    "catalogNumber": 116,
+    "normalizedName": "트리토마",
+    "modeledTaxon": "Kniphofia uvaria",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 69,
+    "sourceName": "붉은로벨리아",
+    "sourceScientificName": "Lobelia cardinalis",
+    "catalogNumber": 117,
+    "normalizedName": "붉은로벨리아",
+    "modeledTaxon": "Lobelia cardinalis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 70,
+    "sourceName": "스토크시아",
+    "sourceScientificName": "Stokesia laevis",
+    "catalogNumber": 118,
+    "normalizedName": "스토크시아",
+    "modeledTaxon": "Stokesia laevis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 71,
+    "sourceName": "도로니쿰",
+    "sourceScientificName": "Doronicum orientale",
+    "catalogNumber": 119,
+    "normalizedName": "도로니쿰",
+    "modeledTaxon": "Doronicum orientale",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "숙근 초화",
+    "sourcePosition": 72,
+    "sourceName": "큰달맞이꽃류",
+    "sourceScientificName": "Oenothera spp.",
+    "catalogNumber": 120,
+    "normalizedName": "큰달맞이꽃류 대표형",
+    "modeledTaxon": "Oenothera glazioviana",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 1,
+    "sourceName": "튤립",
+    "sourceScientificName": "Tulipa gesneriana",
+    "catalogNumber": 121,
+    "normalizedName": "튤립",
+    "modeledTaxon": "Tulipa gesneriana",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 2,
+    "sourceName": "수선화",
+    "sourceScientificName": "Narcissus spp.",
+    "catalogNumber": 122,
+    "normalizedName": "수선화류 대표형",
+    "modeledTaxon": "Narcissus pseudonarcissus",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 3,
+    "sourceName": "히아신스",
+    "sourceScientificName": "Hyacinthus orientalis",
+    "catalogNumber": 123,
+    "normalizedName": "히아신스",
+    "modeledTaxon": "Hyacinthus orientalis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 4,
+    "sourceName": "크로커스",
+    "sourceScientificName": "Crocus vernus",
+    "catalogNumber": 124,
+    "normalizedName": "크로커스",
+    "modeledTaxon": "Crocus vernus",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 5,
+    "sourceName": "무스카리",
+    "sourceScientificName": "Muscari armeniacum",
+    "catalogNumber": 125,
+    "normalizedName": "무스카리",
+    "modeledTaxon": "Muscari armeniacum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 6,
+    "sourceName": "알리움",
+    "sourceScientificName": "Allium giganteum",
+    "catalogNumber": 126,
+    "normalizedName": "알리움",
+    "modeledTaxon": "Allium giganteum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 7,
+    "sourceName": "스노드롭",
+    "sourceScientificName": "Galanthus nivalis",
+    "catalogNumber": 127,
+    "normalizedName": "스노드롭",
+    "modeledTaxon": "Galanthus nivalis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 8,
+    "sourceName": "시베리아무릇",
+    "sourceScientificName": "Scilla siberica",
+    "catalogNumber": 128,
+    "normalizedName": "시베리아무릇",
+    "modeledTaxon": "Scilla siberica",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 9,
+    "sourceName": "설강화",
+    "sourceScientificName": "Chionodoxa luciliae",
+    "catalogNumber": 129,
+    "normalizedName": "키오노독사 루실리아이",
+    "modeledTaxon": "Chionodoxa luciliae",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 10,
+    "sourceName": "왕관패모",
+    "sourceScientificName": "Fritillaria imperialis",
+    "catalogNumber": 130,
+    "normalizedName": "왕관패모",
+    "modeledTaxon": "Fritillaria imperialis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 11,
+    "sourceName": "그물무늬붓꽃",
+    "sourceScientificName": "Iris reticulata",
+    "catalogNumber": 131,
+    "normalizedName": "그물무늬붓꽃",
+    "modeledTaxon": "Iris reticulata",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 12,
+    "sourceName": "아네모네",
+    "sourceScientificName": "Anemone blanda",
+    "catalogNumber": 132,
+    "normalizedName": "아네모네",
+    "modeledTaxon": "Anemone blanda",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 13,
+    "sourceName": "라넌큘러스",
+    "sourceScientificName": "Ranunculus asiaticus",
+    "catalogNumber": 133,
+    "normalizedName": "라넌큘러스",
+    "modeledTaxon": "Ranunculus asiaticus",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 14,
+    "sourceName": "참나리",
+    "sourceScientificName": "Lilium lancifolium",
+    "catalogNumber": 134,
+    "normalizedName": "참나리",
+    "modeledTaxon": "Lilium lancifolium",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 15,
+    "sourceName": "백합 원예종",
+    "sourceScientificName": "Lilium hybrids",
+    "catalogNumber": 135,
+    "normalizedName": "아시아틱 백합 원예군",
+    "modeledTaxon": "Lilium Asiatic hybrid group",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 16,
+    "sourceName": "글라디올러스",
+    "sourceScientificName": "Gladiolus x hortulanus",
+    "catalogNumber": 136,
+    "normalizedName": "글라디올러스",
+    "modeledTaxon": "Gladiolus x hortulanus",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 17,
+    "sourceName": "프리지아",
+    "sourceScientificName": "Freesia refracta",
+    "catalogNumber": 137,
+    "normalizedName": "프리지아",
+    "modeledTaxon": "Freesia refracta",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 18,
+    "sourceName": "크로코스미아",
+    "sourceScientificName": "Crocosmia x crocosmiiflora",
+    "catalogNumber": 138,
+    "normalizedName": "크로코스미아",
+    "modeledTaxon": "Crocosmia x crocosmiiflora",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 19,
+    "sourceName": "칸나",
+    "sourceScientificName": "Canna indica",
+    "catalogNumber": 139,
+    "normalizedName": "칸나",
+    "modeledTaxon": "Canna indica",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 20,
+    "sourceName": "흰꽃나도샤프란",
+    "sourceScientificName": "Zephyranthes candida",
+    "catalogNumber": 140,
+    "normalizedName": "흰꽃나도샤프란",
+    "modeledTaxon": "Zephyranthes candida",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 21,
+    "sourceName": "아마릴리스",
+    "sourceScientificName": "Amaryllis belladonna",
+    "catalogNumber": 141,
+    "normalizedName": "아마릴리스",
+    "modeledTaxon": "Amaryllis belladonna",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 22,
+    "sourceName": "히페아스트룸",
+    "sourceScientificName": "Hippeastrum hybrids",
+    "catalogNumber": 142,
+    "normalizedName": "히페아스트룸 원예군",
+    "modeledTaxon": "Hippeastrum hybrid group",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 23,
+    "sourceName": "네리네",
+    "sourceScientificName": "Nerine bowdenii",
+    "catalogNumber": 143,
+    "normalizedName": "네리네",
+    "modeledTaxon": "Nerine bowdenii",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 24,
+    "sourceName": "콜키쿰",
+    "sourceScientificName": "Colchicum autumnale",
+    "catalogNumber": 144,
+    "normalizedName": "콜키쿰",
+    "modeledTaxon": "Colchicum autumnale",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 25,
+    "sourceName": "시클라멘",
+    "sourceScientificName": "Cyclamen coum",
+    "catalogNumber": 145,
+    "normalizedName": "시클라멘",
+    "modeledTaxon": "Cyclamen coum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 26,
+    "sourceName": "여름눈꽃",
+    "sourceScientificName": "Leucojum aestivum",
+    "catalogNumber": 146,
+    "normalizedName": "여름눈꽃",
+    "modeledTaxon": "Leucojum aestivum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 27,
+    "sourceName": "익시아",
+    "sourceScientificName": "Ixia maculata",
+    "catalogNumber": 147,
+    "normalizedName": "익시아",
+    "modeledTaxon": "Ixia maculata",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 28,
+    "sourceName": "스파락시스",
+    "sourceScientificName": "Sparaxis tricolor",
+    "catalogNumber": 148,
+    "normalizedName": "스파락시스",
+    "modeledTaxon": "Sparaxis tricolor",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 29,
+    "sourceName": "타이거플라워",
+    "sourceScientificName": "Tigridia pavonia",
+    "catalogNumber": 149,
+    "normalizedName": "타이거플라워",
+    "modeledTaxon": "Tigridia pavonia",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 30,
+    "sourceName": "오니소갈룸",
+    "sourceScientificName": "Ornithogalum umbellatum",
+    "catalogNumber": 150,
+    "normalizedName": "오니소갈룸",
+    "modeledTaxon": "Ornithogalum umbellatum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 31,
+    "sourceName": "얼레지",
+    "sourceScientificName": "Erythronium japonicum",
+    "catalogNumber": 151,
+    "normalizedName": "얼레지",
+    "modeledTaxon": "Erythronium japonicum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 32,
+    "sourceName": "카마시아",
+    "sourceScientificName": "Camassia quamash",
+    "catalogNumber": 152,
+    "normalizedName": "카마시아",
+    "modeledTaxon": "Camassia quamash",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 33,
+    "sourceName": "블루벨",
+    "sourceScientificName": "Hyacinthoides non-scripta",
+    "catalogNumber": 153,
+    "normalizedName": "블루벨",
+    "modeledTaxon": "Hyacinthoides non-scripta",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 34,
+    "sourceName": "코리달리스",
+    "sourceScientificName": "Corydalis solida",
+    "catalogNumber": 154,
+    "normalizedName": "코리달리스",
+    "modeledTaxon": "Corydalis solida",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 35,
+    "sourceName": "복수초류",
+    "sourceScientificName": "Eranthis hyemalis",
+    "catalogNumber": 155,
+    "normalizedName": "복수초류",
+    "modeledTaxon": "Eranthis hyemalis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 36,
+    "sourceName": "아룸",
+    "sourceScientificName": "Arum italicum",
+    "catalogNumber": 156,
+    "normalizedName": "아룸",
+    "modeledTaxon": "Arum italicum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "구근·덩이뿌리",
+    "sourcePosition": 37,
+    "sourceName": "칼라",
+    "sourceScientificName": "Zantedeschia aethiopica",
+    "catalogNumber": 157,
+    "normalizedName": "칼라",
+    "modeledTaxon": "Zantedeschia aethiopica",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 1,
+    "sourceName": "깽깽이풀",
+    "sourceScientificName": "Jeffersonia dubia",
+    "catalogNumber": 158,
+    "normalizedName": "깽깽이풀",
+    "modeledTaxon": "Jeffersonia dubia",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 2,
+    "sourceName": "복수초",
+    "sourceScientificName": "Adonis amurensis",
+    "catalogNumber": 159,
+    "normalizedName": "복수초",
+    "modeledTaxon": "Adonis amurensis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 3,
+    "sourceName": "노루귀",
+    "sourceScientificName": "Hepatica asiatica",
+    "catalogNumber": 160,
+    "normalizedName": "노루귀",
+    "modeledTaxon": "Hepatica asiatica",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 4,
+    "sourceName": "할미꽃",
+    "sourceScientificName": "Pulsatilla koreana",
+    "catalogNumber": 161,
+    "normalizedName": "할미꽃",
+    "modeledTaxon": "Pulsatilla koreana",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 5,
+    "sourceName": "매발톱",
+    "sourceScientificName": "Aquilegia buergeriana var oxysepala",
+    "catalogNumber": 162,
+    "normalizedName": "매발톱",
+    "modeledTaxon": "Aquilegia buergeriana var oxysepala",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 6,
+    "sourceName": "얼레지",
+    "sourceScientificName": "Erythronium japonicum",
+    "catalogNumber": 151,
+    "normalizedName": "얼레지",
+    "modeledTaxon": "Erythronium japonicum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 7,
+    "sourceName": "꿩의바람꽃",
+    "sourceScientificName": "Anemone raddeana",
+    "catalogNumber": 163,
+    "normalizedName": "꿩의바람꽃",
+    "modeledTaxon": "Anemone raddeana",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 8,
+    "sourceName": "산괴불주머니",
+    "sourceScientificName": "Corydalis speciosa",
+    "catalogNumber": 164,
+    "normalizedName": "산괴불주머니",
+    "modeledTaxon": "Corydalis speciosa",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 9,
+    "sourceName": "현호색",
+    "sourceScientificName": "Corydalis remota",
+    "catalogNumber": 165,
+    "normalizedName": "현호색",
+    "modeledTaxon": "Corydalis remota",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 10,
+    "sourceName": "제비꽃",
+    "sourceScientificName": "Viola mandshurica",
+    "catalogNumber": 166,
+    "normalizedName": "제비꽃",
+    "modeledTaxon": "Viola mandshurica",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 11,
+    "sourceName": "고깔제비꽃",
+    "sourceScientificName": "Viola rossii",
+    "catalogNumber": 167,
+    "normalizedName": "고깔제비꽃",
+    "modeledTaxon": "Viola rossii",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 12,
+    "sourceName": "앵초",
+    "sourceScientificName": "Primula sieboldii",
+    "catalogNumber": 168,
+    "normalizedName": "앵초",
+    "modeledTaxon": "Primula sieboldii",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 13,
+    "sourceName": "큰앵초",
+    "sourceScientificName": "Primula japonica",
+    "catalogNumber": 90,
+    "normalizedName": "일본앵초",
+    "modeledTaxon": "Primula japonica",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 14,
+    "sourceName": "은방울꽃",
+    "sourceScientificName": "Convallaria keiskei",
+    "catalogNumber": 169,
+    "normalizedName": "은방울꽃",
+    "modeledTaxon": "Convallaria keiskei",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 15,
+    "sourceName": "둥굴레",
+    "sourceScientificName": "Polygonatum odoratum",
+    "catalogNumber": 170,
+    "normalizedName": "둥굴레",
+    "modeledTaxon": "Polygonatum odoratum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 16,
+    "sourceName": "도라지",
+    "sourceScientificName": "Platycodon grandiflorus",
+    "catalogNumber": 98,
+    "normalizedName": "도라지",
+    "modeledTaxon": "Platycodon grandiflorus",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 17,
+    "sourceName": "초롱꽃",
+    "sourceScientificName": "Campanula punctata",
+    "catalogNumber": 171,
+    "normalizedName": "초롱꽃",
+    "modeledTaxon": "Campanula punctata",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 18,
+    "sourceName": "섬초롱꽃",
+    "sourceScientificName": "Campanula takesimana",
+    "catalogNumber": 172,
+    "normalizedName": "섬초롱꽃",
+    "modeledTaxon": "Campanula takesimana",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 19,
+    "sourceName": "벌개미취",
+    "sourceScientificName": "Aster koraiensis",
+    "catalogNumber": 173,
+    "normalizedName": "벌개미취",
+    "modeledTaxon": "Aster koraiensis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 20,
+    "sourceName": "쑥부쟁이",
+    "sourceScientificName": "Aster yomena",
+    "catalogNumber": 174,
+    "normalizedName": "쑥부쟁이",
+    "modeledTaxon": "Aster yomena",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 21,
+    "sourceName": "구절초",
+    "sourceScientificName": "Dendranthema zawadskii var latilobum",
+    "catalogNumber": 175,
+    "normalizedName": "구절초",
+    "modeledTaxon": "Dendranthema zawadskii var latilobum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 22,
+    "sourceName": "감국",
+    "sourceScientificName": "Chrysanthemum indicum",
+    "catalogNumber": 176,
+    "normalizedName": "감국",
+    "modeledTaxon": "Chrysanthemum indicum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 23,
+    "sourceName": "산국",
+    "sourceScientificName": "Chrysanthemum boreale",
+    "catalogNumber": 177,
+    "normalizedName": "산국",
+    "modeledTaxon": "Chrysanthemum boreale",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 24,
+    "sourceName": "마타리",
+    "sourceScientificName": "Patrinia scabiosifolia",
+    "catalogNumber": 178,
+    "normalizedName": "마타리",
+    "modeledTaxon": "Patrinia scabiosifolia",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 25,
+    "sourceName": "뚝갈",
+    "sourceScientificName": "Patrinia villosa",
+    "catalogNumber": 179,
+    "normalizedName": "뚝갈",
+    "modeledTaxon": "Patrinia villosa",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 26,
+    "sourceName": "용담",
+    "sourceScientificName": "Gentiana scabra",
+    "catalogNumber": 180,
+    "normalizedName": "용담",
+    "modeledTaxon": "Gentiana scabra",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 27,
+    "sourceName": "큰구슬붕이",
+    "sourceScientificName": "Gentiana zollingeri",
+    "catalogNumber": 181,
+    "normalizedName": "큰구슬붕이",
+    "modeledTaxon": "Gentiana zollingeri",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 28,
+    "sourceName": "원추리",
+    "sourceScientificName": "Hemerocallis fulva",
+    "catalogNumber": 182,
+    "normalizedName": "원추리",
+    "modeledTaxon": "Hemerocallis fulva",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 29,
+    "sourceName": "골잎원추리",
+    "sourceScientificName": "Hemerocallis dumortieri",
+    "catalogNumber": 183,
+    "normalizedName": "골잎원추리",
+    "modeledTaxon": "Hemerocallis dumortieri",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 30,
+    "sourceName": "붓꽃",
+    "sourceScientificName": "Iris sanguinea",
+    "catalogNumber": 184,
+    "normalizedName": "붓꽃",
+    "modeledTaxon": "Iris sanguinea",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 31,
+    "sourceName": "꽃창포",
+    "sourceScientificName": "Iris ensata",
+    "catalogNumber": 185,
+    "normalizedName": "꽃창포",
+    "modeledTaxon": "Iris ensata",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 32,
+    "sourceName": "노랑붓꽃",
+    "sourceScientificName": "Iris koreana",
+    "catalogNumber": 186,
+    "normalizedName": "노랑붓꽃",
+    "modeledTaxon": "Iris koreana",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 33,
+    "sourceName": "패랭이꽃",
+    "sourceScientificName": "Dianthus chinensis",
+    "catalogNumber": 187,
+    "normalizedName": "패랭이꽃",
+    "modeledTaxon": "Dianthus chinensis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 34,
+    "sourceName": "술패랭이꽃",
+    "sourceScientificName": "Dianthus superbus var longicalycinus",
+    "catalogNumber": 188,
+    "normalizedName": "술패랭이꽃",
+    "modeledTaxon": "Dianthus superbus var longicalycinus",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 35,
+    "sourceName": "털중나리",
+    "sourceScientificName": "Lilium amabile",
+    "catalogNumber": 189,
+    "normalizedName": "털중나리",
+    "modeledTaxon": "Lilium amabile",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 36,
+    "sourceName": "하늘말나리",
+    "sourceScientificName": "Lilium tsingtauense",
+    "catalogNumber": 190,
+    "normalizedName": "하늘말나리",
+    "modeledTaxon": "Lilium tsingtauense",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 37,
+    "sourceName": "솔나리",
+    "sourceScientificName": "Lilium cernuum",
+    "catalogNumber": 191,
+    "normalizedName": "솔나리",
+    "modeledTaxon": "Lilium cernuum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 38,
+    "sourceName": "기린초",
+    "sourceScientificName": "Phedimus aizoon",
+    "catalogNumber": 192,
+    "normalizedName": "기린초",
+    "modeledTaxon": "Phedimus aizoon",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 39,
+    "sourceName": "섬기린초",
+    "sourceScientificName": "Phedimus takesimensis",
+    "catalogNumber": 193,
+    "normalizedName": "섬기린초",
+    "modeledTaxon": "Phedimus takesimensis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 40,
+    "sourceName": "바위취",
+    "sourceScientificName": "Saxifraga stolonifera",
+    "catalogNumber": 194,
+    "normalizedName": "바위취",
+    "modeledTaxon": "Saxifraga stolonifera",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 41,
+    "sourceName": "동의나물",
+    "sourceScientificName": "Caltha palustris",
+    "catalogNumber": 195,
+    "normalizedName": "동의나물",
+    "modeledTaxon": "Caltha palustris",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 42,
+    "sourceName": "터리풀",
+    "sourceScientificName": "Filipendula glaberrima",
+    "catalogNumber": 196,
+    "normalizedName": "터리풀",
+    "modeledTaxon": "Filipendula glaberrima",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 43,
+    "sourceName": "오이풀",
+    "sourceScientificName": "Sanguisorba officinalis",
+    "catalogNumber": 197,
+    "normalizedName": "오이풀",
+    "modeledTaxon": "Sanguisorba officinalis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 44,
+    "sourceName": "숫잔대",
+    "sourceScientificName": "Lobelia sessilifolia",
+    "catalogNumber": 198,
+    "normalizedName": "숫잔대",
+    "modeledTaxon": "Lobelia sessilifolia",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 45,
+    "sourceName": "금꿩의다리",
+    "sourceScientificName": "Thalictrum rochebrunianum",
+    "catalogNumber": 199,
+    "normalizedName": "금꿩의다리",
+    "modeledTaxon": "Thalictrum rochebrunianum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 46,
+    "sourceName": "투구꽃",
+    "sourceScientificName": "Aconitum jaluense",
+    "catalogNumber": 200,
+    "normalizedName": "투구꽃",
+    "modeledTaxon": "Aconitum jaluense",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 47,
+    "sourceName": "솜다리",
+    "sourceScientificName": "Leontopodium japonicum",
+    "catalogNumber": 201,
+    "normalizedName": "왜솜다리",
+    "modeledTaxon": "Leontopodium japonicum",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "한국 야생화",
+    "sourcePosition": 48,
+    "sourceName": "제비동자꽃",
+    "sourceScientificName": "Lychnis wilfordii",
+    "catalogNumber": 202,
+    "normalizedName": "제비동자꽃",
+    "modeledTaxon": "Lychnis wilfordii",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "꽃 관목",
+    "sourcePosition": 1,
+    "sourceName": "장미",
+    "sourceScientificName": "Rosa spp.",
+    "catalogNumber": 203,
+    "normalizedName": "장미 원예군",
+    "modeledTaxon": "Rosa Hybrid Tea Group",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "꽃 관목",
+    "sourcePosition": 2,
+    "sourceName": "해당화",
+    "sourceScientificName": "Rosa rugosa",
+    "catalogNumber": 204,
+    "normalizedName": "해당화",
+    "modeledTaxon": "Rosa rugosa",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "꽃 관목",
+    "sourcePosition": 3,
+    "sourceName": "수국",
+    "sourceScientificName": "Hydrangea macrophylla",
+    "catalogNumber": 205,
+    "normalizedName": "수국",
+    "modeledTaxon": "Hydrangea macrophylla",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "꽃 관목",
+    "sourcePosition": 4,
+    "sourceName": "나무수국",
+    "sourceScientificName": "Hydrangea paniculata",
+    "catalogNumber": 206,
+    "normalizedName": "나무수국",
+    "modeledTaxon": "Hydrangea paniculata",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "꽃 관목",
+    "sourcePosition": 5,
+    "sourceName": "미국수국",
+    "sourceScientificName": "Hydrangea arborescens",
+    "catalogNumber": 207,
+    "normalizedName": "미국수국",
+    "modeledTaxon": "Hydrangea arborescens",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "꽃 관목",
+    "sourcePosition": 6,
+    "sourceName": "철쭉",
+    "sourceScientificName": "Rhododendron schlippenbachii",
+    "catalogNumber": 208,
+    "normalizedName": "철쭉",
+    "modeledTaxon": "Rhododendron schlippenbachii",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "꽃 관목",
+    "sourcePosition": 7,
+    "sourceName": "산철쭉",
+    "sourceScientificName": "Rhododendron yedoense var poukhanense",
+    "catalogNumber": 209,
+    "normalizedName": "산철쭉",
+    "modeledTaxon": "Rhododendron yedoense var poukhanense",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "꽃 관목",
+    "sourcePosition": 8,
+    "sourceName": "영산홍류",
+    "sourceScientificName": "Rhododendron simsii",
+    "catalogNumber": 210,
+    "normalizedName": "영산홍류",
+    "modeledTaxon": "Rhododendron simsii",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "꽃 관목",
+    "sourcePosition": 9,
+    "sourceName": "라일락",
+    "sourceScientificName": "Syringa vulgaris",
+    "catalogNumber": 211,
+    "normalizedName": "라일락",
+    "modeledTaxon": "Syringa vulgaris",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "꽃 관목",
+    "sourcePosition": 10,
+    "sourceName": "개나리",
+    "sourceScientificName": "Forsythia koreana",
+    "catalogNumber": 212,
+    "normalizedName": "개나리",
+    "modeledTaxon": "Forsythia koreana",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "꽃 관목",
+    "sourcePosition": 11,
+    "sourceName": "조팝나무",
+    "sourceScientificName": "Spiraea prunifolia",
+    "catalogNumber": 213,
+    "normalizedName": "조팝나무",
+    "modeledTaxon": "Spiraea prunifolia",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "꽃 관목",
+    "sourcePosition": 12,
+    "sourceName": "일본조팝나무",
+    "sourceScientificName": "Spiraea japonica",
+    "catalogNumber": 214,
+    "normalizedName": "일본조팝나무",
+    "modeledTaxon": "Spiraea japonica",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "꽃 관목",
+    "sourcePosition": 13,
+    "sourceName": "병꽃나무",
+    "sourceScientificName": "Weigela florida",
+    "catalogNumber": 215,
+    "normalizedName": "병꽃나무",
+    "modeledTaxon": "Weigela florida",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "꽃 관목",
+    "sourcePosition": 14,
+    "sourceName": "빈도리",
+    "sourceScientificName": "Deutzia crenata",
+    "catalogNumber": 216,
+    "normalizedName": "빈도리",
+    "modeledTaxon": "Deutzia crenata",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "꽃 관목",
+    "sourcePosition": 15,
+    "sourceName": "고광나무",
+    "sourceScientificName": "Philadelphus schrenkii",
+    "catalogNumber": 217,
+    "normalizedName": "고광나무",
+    "modeledTaxon": "Philadelphus schrenkii",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "꽃 관목",
+    "sourcePosition": 16,
+    "sourceName": "산수국류 비버넘",
+    "sourceScientificName": "Viburnum carlesii",
+    "catalogNumber": 218,
+    "normalizedName": "분꽃나무",
+    "modeledTaxon": "Viburnum carlesii",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "꽃 관목",
+    "sourcePosition": 17,
+    "sourceName": "불두화·유럽불두화",
+    "sourceScientificName": "Viburnum opulus cultivars",
+    "catalogNumber": 219,
+    "normalizedName": "유럽불두화 원예형",
+    "modeledTaxon": "Viburnum opulus Roseum",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "꽃 관목",
+    "sourcePosition": 18,
+    "sourceName": "부들레야",
+    "sourceScientificName": "Buddleja davidii",
+    "catalogNumber": 220,
+    "normalizedName": "부들레야",
+    "modeledTaxon": "Buddleja davidii",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "꽃 관목",
+    "sourcePosition": 19,
+    "sourceName": "황매화",
+    "sourceScientificName": "Kerria japonica",
+    "catalogNumber": 221,
+    "normalizedName": "황매화",
+    "modeledTaxon": "Kerria japonica",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "꽃 관목",
+    "sourcePosition": 20,
+    "sourceName": "동백나무",
+    "sourceScientificName": "Camellia japonica",
+    "catalogNumber": 222,
+    "normalizedName": "동백나무",
+    "modeledTaxon": "Camellia japonica",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "꽃 관목",
+    "sourcePosition": 21,
+    "sourceName": "치자나무",
+    "sourceScientificName": "Gardenia jasminoides",
+    "catalogNumber": 223,
+    "normalizedName": "치자나무",
+    "modeledTaxon": "Gardenia jasminoides",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "꽃 관목",
+    "sourcePosition": 22,
+    "sourceName": "서향",
+    "sourceScientificName": "Daphne odora",
+    "catalogNumber": 224,
+    "normalizedName": "서향",
+    "modeledTaxon": "Daphne odora",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "꽃 관목",
+    "sourcePosition": 23,
+    "sourceName": "무궁화",
+    "sourceScientificName": "Hibiscus syriacus",
+    "catalogNumber": 225,
+    "normalizedName": "무궁화",
+    "modeledTaxon": "Hibiscus syriacus",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "꽃 관목",
+    "sourcePosition": 24,
+    "sourceName": "꽃댕강나무",
+    "sourceScientificName": "Abelia x grandiflora",
+    "catalogNumber": 226,
+    "normalizedName": "꽃댕강나무",
+    "modeledTaxon": "Abelia x grandiflora",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "꽃 관목",
+    "sourcePosition": 25,
+    "sourceName": "명자나무",
+    "sourceScientificName": "Chaenomeles speciosa",
+    "catalogNumber": 227,
+    "normalizedName": "명자나무",
+    "modeledTaxon": "Chaenomeles speciosa",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 1,
+    "sourceName": "꽃잔디",
+    "sourceScientificName": "Phlox subulata",
+    "catalogNumber": 66,
+    "normalizedName": "꽃잔디",
+    "modeledTaxon": "Phlox subulata",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 2,
+    "sourceName": "지면플록스",
+    "sourceScientificName": "Phlox stolonifera",
+    "catalogNumber": 228,
+    "normalizedName": "지면플록스",
+    "modeledTaxon": "Phlox stolonifera",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 3,
+    "sourceName": "이베리스",
+    "sourceScientificName": "Iberis sempervirens",
+    "catalogNumber": 229,
+    "normalizedName": "이베리스",
+    "modeledTaxon": "Iberis sempervirens",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 4,
+    "sourceName": "애기패랭이꽃",
+    "sourceScientificName": "Dianthus deltoides",
+    "catalogNumber": 230,
+    "normalizedName": "애기패랭이꽃",
+    "modeledTaxon": "Dianthus deltoides",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 5,
+    "sourceName": "갯패랭이꽃",
+    "sourceScientificName": "Armeria maritima",
+    "catalogNumber": 231,
+    "normalizedName": "아르메리아 마리티마",
+    "modeledTaxon": "Armeria maritima",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 6,
+    "sourceName": "백리향",
+    "sourceScientificName": "Thymus serpyllum",
+    "catalogNumber": 232,
+    "normalizedName": "백리향",
+    "modeledTaxon": "Thymus serpyllum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 7,
+    "sourceName": "크리핑타임",
+    "sourceScientificName": "Thymus praecox",
+    "catalogNumber": 233,
+    "normalizedName": "크리핑타임",
+    "modeledTaxon": "Thymus praecox",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 8,
+    "sourceName": "사포나리아",
+    "sourceScientificName": "Saponaria ocymoides",
+    "catalogNumber": 234,
+    "normalizedName": "사포나리아",
+    "modeledTaxon": "Saponaria ocymoides",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 9,
+    "sourceName": "땅채송화",
+    "sourceScientificName": "Sedum oryzifolium",
+    "catalogNumber": 235,
+    "normalizedName": "땅채송화",
+    "modeledTaxon": "Sedum oryzifolium",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 10,
+    "sourceName": "바위솔·세덤류",
+    "sourceScientificName": "Sedum spp.",
+    "catalogNumber": 236,
+    "normalizedName": "세덤류 대표형",
+    "modeledTaxon": "Sedum sexangulare",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 11,
+    "sourceName": "땅채송화 비슷한 세덤",
+    "sourceScientificName": "Sedum acre",
+    "catalogNumber": 237,
+    "normalizedName": "땅채송화 비슷한 세덤",
+    "modeledTaxon": "Sedum acre",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 12,
+    "sourceName": "흰세덤",
+    "sourceScientificName": "Sedum album",
+    "catalogNumber": 238,
+    "normalizedName": "흰세덤",
+    "modeledTaxon": "Sedum album",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 13,
+    "sourceName": "돌나물",
+    "sourceScientificName": "Sedum sarmentosum",
+    "catalogNumber": 239,
+    "normalizedName": "돌나물",
+    "modeledTaxon": "Sedum sarmentosum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 14,
+    "sourceName": "기린초",
+    "sourceScientificName": "Phedimus aizoon",
+    "catalogNumber": 192,
+    "normalizedName": "기린초",
+    "modeledTaxon": "Phedimus aizoon",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 15,
+    "sourceName": "바위기린초류",
+    "sourceScientificName": "Phedimus spurius",
+    "catalogNumber": 240,
+    "normalizedName": "바위기린초류",
+    "modeledTaxon": "Phedimus spurius",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 16,
+    "sourceName": "송엽국",
+    "sourceScientificName": "Delosperma cooperi",
+    "catalogNumber": 241,
+    "normalizedName": "송엽국",
+    "modeledTaxon": "Delosperma cooperi",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 17,
+    "sourceName": "노랑송엽국",
+    "sourceScientificName": "Delosperma nubigenum",
+    "catalogNumber": 242,
+    "normalizedName": "노랑송엽국",
+    "modeledTaxon": "Delosperma nubigenum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 18,
+    "sourceName": "바위알리섬",
+    "sourceScientificName": "Aurinia saxatilis",
+    "catalogNumber": 243,
+    "normalizedName": "바위알리섬",
+    "modeledTaxon": "Aurinia saxatilis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 19,
+    "sourceName": "산알리섬",
+    "sourceScientificName": "Alyssum montanum",
+    "catalogNumber": 244,
+    "normalizedName": "산알리섬",
+    "modeledTaxon": "Alyssum montanum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 20,
+    "sourceName": "바위취",
+    "sourceScientificName": "Arabis caucasica",
+    "catalogNumber": 245,
+    "normalizedName": "아라비스 카우카시카",
+    "modeledTaxon": "Arabis caucasica",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 21,
+    "sourceName": "아우브리에타",
+    "sourceScientificName": "Aubrieta deltoidea",
+    "catalogNumber": 246,
+    "normalizedName": "아우브리에타",
+    "modeledTaxon": "Aubrieta deltoidea",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 22,
+    "sourceName": "비단세덤",
+    "sourceScientificName": "Cerastium tomentosum",
+    "catalogNumber": 247,
+    "normalizedName": "세라스티움 토멘토숨",
+    "modeledTaxon": "Cerastium tomentosum",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 23,
+    "sourceName": "산벼랑꽃",
+    "sourceScientificName": "Arenaria montana",
+    "catalogNumber": 248,
+    "normalizedName": "산벼랑꽃",
+    "modeledTaxon": "Arenaria montana",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 24,
+    "sourceName": "아나사이클루스",
+    "sourceScientificName": "Anacyclus pyrethrum var depressus",
+    "catalogNumber": 249,
+    "normalizedName": "아나사이클루스",
+    "modeledTaxon": "Anacyclus pyrethrum var depressus",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 25,
+    "sourceName": "안테나리아",
+    "sourceScientificName": "Antennaria dioica",
+    "catalogNumber": 250,
+    "normalizedName": "안테나리아",
+    "modeledTaxon": "Antennaria dioica",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 26,
+    "sourceName": "양털톱풀",
+    "sourceScientificName": "Achillea tomentosa",
+    "catalogNumber": 251,
+    "normalizedName": "양털톱풀",
+    "modeledTaxon": "Achillea tomentosa",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 27,
+    "sourceName": "크리핑포텐틸라",
+    "sourceScientificName": "Potentilla neumanniana",
+    "catalogNumber": 252,
+    "normalizedName": "크리핑포텐틸라",
+    "modeledTaxon": "Potentilla neumanniana",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 28,
+    "sourceName": "회색쥐손이풀",
+    "sourceScientificName": "Geranium cinereum",
+    "catalogNumber": 253,
+    "normalizedName": "회색쥐손이풀",
+    "modeledTaxon": "Geranium cinereum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 29,
+    "sourceName": "달마티아쥐손이풀",
+    "sourceScientificName": "Geranium dalmaticum",
+    "catalogNumber": 254,
+    "normalizedName": "달마티아쥐손이풀",
+    "modeledTaxon": "Geranium dalmaticum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 30,
+    "sourceName": "애리조나데이지",
+    "sourceScientificName": "Erigeron karvinskianus",
+    "catalogNumber": 255,
+    "normalizedName": "에리게론 카르빈스키아누스",
+    "modeledTaxon": "Erigeron karvinskianus",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 31,
+    "sourceName": "포복꼬리풀",
+    "sourceScientificName": "Veronica prostrata",
+    "catalogNumber": 256,
+    "normalizedName": "포복꼬리풀",
+    "modeledTaxon": "Veronica prostrata",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 32,
+    "sourceName": "마주스",
+    "sourceScientificName": "Mazus reptans",
+    "catalogNumber": 257,
+    "normalizedName": "마주스",
+    "modeledTaxon": "Mazus reptans",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 33,
+    "sourceName": "별꽃잔디",
+    "sourceScientificName": "Isotoma fluviatilis",
+    "catalogNumber": 258,
+    "normalizedName": "별꽃잔디",
+    "modeledTaxon": "Isotoma fluviatilis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 34,
+    "sourceName": "레프티넬라",
+    "sourceScientificName": "Leptinella squalida",
+    "catalogNumber": 259,
+    "normalizedName": "레프티넬라",
+    "modeledTaxon": "Leptinella squalida",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 35,
+    "sourceName": "디몬디아",
+    "sourceScientificName": "Dymondia margaretae",
+    "catalogNumber": 260,
+    "normalizedName": "디몬디아",
+    "modeledTaxon": "Dymondia margaretae",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 36,
+    "sourceName": "디콘드라",
+    "sourceScientificName": "Dichondra repens",
+    "catalogNumber": 261,
+    "normalizedName": "디콘드라",
+    "modeledTaxon": "Dichondra repens",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 37,
+    "sourceName": "사기나",
+    "sourceScientificName": "Sagina subulata",
+    "catalogNumber": 262,
+    "normalizedName": "사기나",
+    "modeledTaxon": "Sagina subulata",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 38,
+    "sourceName": "포복안개초",
+    "sourceScientificName": "Gypsophila repens",
+    "catalogNumber": 263,
+    "normalizedName": "포복안개초",
+    "modeledTaxon": "Gypsophila repens",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "양지·암석 지피",
+    "sourcePosition": 39,
+    "sourceName": "실난초",
+    "sourceScientificName": "Scleranthus biflorus",
+    "catalogNumber": 264,
+    "normalizedName": "스클레란투스 비플로루스",
+    "modeledTaxon": "Scleranthus biflorus",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 1,
+    "sourceName": "아주가",
+    "sourceScientificName": "Ajuga reptans",
+    "catalogNumber": 265,
+    "normalizedName": "아주가",
+    "modeledTaxon": "Ajuga reptans",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 2,
+    "sourceName": "왜성맥문동",
+    "sourceScientificName": "Ophiopogon japonicus",
+    "catalogNumber": 266,
+    "normalizedName": "왜성맥문동",
+    "modeledTaxon": "Ophiopogon japonicus",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 3,
+    "sourceName": "검은맥문동",
+    "sourceScientificName": "Ophiopogon planiscapus",
+    "catalogNumber": 267,
+    "normalizedName": "검은맥문동",
+    "modeledTaxon": "Ophiopogon planiscapus",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 4,
+    "sourceName": "맥문동",
+    "sourceScientificName": "Liriope muscari",
+    "catalogNumber": 268,
+    "normalizedName": "맥문동",
+    "modeledTaxon": "Liriope muscari",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 5,
+    "sourceName": "좀맥문동",
+    "sourceScientificName": "Liriope spicata",
+    "catalogNumber": 269,
+    "normalizedName": "좀맥문동",
+    "modeledTaxon": "Liriope spicata",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 6,
+    "sourceName": "일본수호초",
+    "sourceScientificName": "Pachysandra terminalis",
+    "catalogNumber": 270,
+    "normalizedName": "일본수호초",
+    "modeledTaxon": "Pachysandra terminalis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 7,
+    "sourceName": "에피메디움",
+    "sourceScientificName": "Epimedium grandiflorum",
+    "catalogNumber": 271,
+    "normalizedName": "에피메디움",
+    "modeledTaxon": "Epimedium grandiflorum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 8,
+    "sourceName": "노란에피메디움",
+    "sourceScientificName": "Epimedium x perralchicum",
+    "catalogNumber": 272,
+    "normalizedName": "노란에피메디움",
+    "modeledTaxon": "Epimedium x perralchicum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 9,
+    "sourceName": "라미움",
+    "sourceScientificName": "Lamium maculatum",
+    "catalogNumber": 273,
+    "normalizedName": "라미움",
+    "modeledTaxon": "Lamium maculatum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 10,
+    "sourceName": "노랑꽃무늬광대나물",
+    "sourceScientificName": "Lamiastrum galeobdolon",
+    "catalogNumber": 274,
+    "normalizedName": "노랑꽃무늬광대나물",
+    "modeledTaxon": "Lamiastrum galeobdolon",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 11,
+    "sourceName": "족제비고사리류",
+    "sourceScientificName": "Galium odoratum",
+    "catalogNumber": 275,
+    "normalizedName": "스위트우드러프",
+    "modeledTaxon": "Galium odoratum",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 12,
+    "sourceName": "그라운드아이비",
+    "sourceScientificName": "Glechoma hederacea",
+    "catalogNumber": 276,
+    "normalizedName": "그라운드아이비",
+    "modeledTaxon": "Glechoma hederacea",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 13,
+    "sourceName": "족도리풀",
+    "sourceScientificName": "Asarum sieboldii",
+    "catalogNumber": 277,
+    "normalizedName": "족도리풀",
+    "modeledTaxon": "Asarum sieboldii",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 14,
+    "sourceName": "북미족도리풀",
+    "sourceScientificName": "Asarum canadense",
+    "catalogNumber": 278,
+    "normalizedName": "북미족도리풀",
+    "modeledTaxon": "Asarum canadense",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 15,
+    "sourceName": "티아렐라",
+    "sourceScientificName": "Tiarella cordifolia",
+    "catalogNumber": 279,
+    "normalizedName": "티아렐라",
+    "modeledTaxon": "Tiarella cordifolia",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 16,
+    "sourceName": "풀모나리아",
+    "sourceScientificName": "Pulmonaria saccharata",
+    "catalogNumber": 110,
+    "normalizedName": "풀모나리아 사카라타",
+    "modeledTaxon": "Pulmonaria saccharata",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 17,
+    "sourceName": "노랑무늬비올라",
+    "sourceScientificName": "Viola labradorica",
+    "catalogNumber": 280,
+    "normalizedName": "비올라 라브라도리카",
+    "modeledTaxon": "Viola labradorica",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 18,
+    "sourceName": "양지꽃·딸기류",
+    "sourceScientificName": "Fragaria vesca",
+    "catalogNumber": 281,
+    "normalizedName": "유럽산딸기",
+    "modeledTaxon": "Fragaria vesca",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 19,
+    "sourceName": "칠레딸기",
+    "sourceScientificName": "Fragaria chiloensis",
+    "catalogNumber": 282,
+    "normalizedName": "칠레딸기",
+    "modeledTaxon": "Fragaria chiloensis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 20,
+    "sourceName": "숲개별꽃류",
+    "sourceScientificName": "Waldsteinia ternata",
+    "catalogNumber": 283,
+    "normalizedName": "발트슈타이니아 테르나타",
+    "modeledTaxon": "Waldsteinia ternata",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 21,
+    "sourceName": "괭이밥류",
+    "sourceScientificName": "Oxalis acetosella",
+    "catalogNumber": 284,
+    "normalizedName": "괭이밥류",
+    "modeledTaxon": "Oxalis acetosella",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 22,
+    "sourceName": "오리건괭이밥",
+    "sourceScientificName": "Oxalis oregana",
+    "catalogNumber": 285,
+    "normalizedName": "오리건괭이밥",
+    "modeledTaxon": "Oxalis oregana",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 23,
+    "sourceName": "미첼라",
+    "sourceScientificName": "Mitchella repens",
+    "catalogNumber": 286,
+    "normalizedName": "미첼라",
+    "modeledTaxon": "Mitchella repens",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 24,
+    "sourceName": "산수유층층나무",
+    "sourceScientificName": "Cornus canadensis",
+    "catalogNumber": 287,
+    "normalizedName": "풀산딸나무",
+    "modeledTaxon": "Cornus canadensis",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 25,
+    "sourceName": "윈터그린",
+    "sourceScientificName": "Gaultheria procumbens",
+    "catalogNumber": 288,
+    "normalizedName": "윈터그린",
+    "modeledTaxon": "Gaultheria procumbens",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 26,
+    "sourceName": "은방울꽃",
+    "sourceScientificName": "Convallaria keiskei",
+    "catalogNumber": 169,
+    "normalizedName": "은방울꽃",
+    "modeledTaxon": "Convallaria keiskei",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 27,
+    "sourceName": "바위취",
+    "sourceScientificName": "Saxifraga stolonifera",
+    "catalogNumber": 194,
+    "normalizedName": "바위취",
+    "modeledTaxon": "Saxifraga stolonifera",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 28,
+    "sourceName": "후투티꽃·호우투이니아",
+    "sourceScientificName": "Houttuynia cordata",
+    "catalogNumber": 289,
+    "normalizedName": "약모밀·어성초",
+    "modeledTaxon": "Houttuynia cordata",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 29,
+    "sourceName": "동전초",
+    "sourceScientificName": "Lysimachia nummularia",
+    "catalogNumber": 290,
+    "normalizedName": "동전초",
+    "modeledTaxon": "Lysimachia nummularia",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 30,
+    "sourceName": "빈카",
+    "sourceScientificName": "Vinca minor",
+    "catalogNumber": 291,
+    "normalizedName": "빈카",
+    "modeledTaxon": "Vinca minor",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "그늘 지피",
+    "sourcePosition": 31,
+    "sourceName": "큰빈카",
+    "sourceScientificName": "Vinca major",
+    "catalogNumber": 292,
+    "normalizedName": "큰빈카",
+    "modeledTaxon": "Vinca major",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "목질성 지피",
+    "sourcePosition": 1,
+    "sourceName": "담쟁이덩굴",
+    "sourceScientificName": "Hedera helix",
+    "catalogNumber": 293,
+    "normalizedName": "서양송악·잉글리시아이비",
+    "modeledTaxon": "Hedera helix",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "목질성 지피",
+    "sourcePosition": 2,
+    "sourceName": "줄사철나무",
+    "sourceScientificName": "Euonymus fortunei",
+    "catalogNumber": 294,
+    "normalizedName": "줄사철나무",
+    "modeledTaxon": "Euonymus fortunei",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "목질성 지피",
+    "sourcePosition": 3,
+    "sourceName": "크리핑코토네아스터",
+    "sourceScientificName": "Cotoneaster dammeri",
+    "catalogNumber": 295,
+    "normalizedName": "크리핑코토네아스터",
+    "modeledTaxon": "Cotoneaster dammeri",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "목질성 지피",
+    "sourcePosition": 4,
+    "sourceName": "왜성코토네아스터",
+    "sourceScientificName": "Cotoneaster microphyllus",
+    "catalogNumber": 296,
+    "normalizedName": "왜성코토네아스터",
+    "modeledTaxon": "Cotoneaster microphyllus",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "목질성 지피",
+    "sourcePosition": 5,
+    "sourceName": "수평코토네아스터",
+    "sourceScientificName": "Cotoneaster horizontalis",
+    "catalogNumber": 297,
+    "normalizedName": "수평코토네아스터",
+    "modeledTaxon": "Cotoneaster horizontalis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "목질성 지피",
+    "sourcePosition": 6,
+    "sourceName": "눈향나무",
+    "sourceScientificName": "Juniperus horizontalis",
+    "catalogNumber": 298,
+    "normalizedName": "융니페루스 호리존탈리스",
+    "modeledTaxon": "Juniperus horizontalis",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "목질성 지피",
+    "sourcePosition": 7,
+    "sourceName": "왜성향나무",
+    "sourceScientificName": "Juniperus procumbens Nana",
+    "catalogNumber": 299,
+    "normalizedName": "왜성향나무",
+    "modeledTaxon": "Juniperus procumbens Nana",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "목질성 지피",
+    "sourcePosition": 8,
+    "sourceName": "포복향나무",
+    "sourceScientificName": "Juniperus sabina low cultivars",
+    "catalogNumber": 300,
+    "normalizedName": "포복향나무",
+    "modeledTaxon": "Juniperus sabina low cultivars",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "목질성 지피",
+    "sourcePosition": 9,
+    "sourceName": "미크로비오타",
+    "sourceScientificName": "Microbiota decussata",
+    "catalogNumber": 301,
+    "normalizedName": "미크로비오타",
+    "modeledTaxon": "Microbiota decussata",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "목질성 지피",
+    "sourcePosition": 10,
+    "sourceName": "왜성인동",
+    "sourceScientificName": "Lonicera pileata",
+    "catalogNumber": 302,
+    "normalizedName": "왜성인동",
+    "modeledTaxon": "Lonicera pileata",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "목질성 지피",
+    "sourcePosition": 11,
+    "sourceName": "포복로즈마리",
+    "sourceScientificName": "Salvia rosmarinus prostrate",
+    "catalogNumber": 303,
+    "normalizedName": "포복로즈마리",
+    "modeledTaxon": "Salvia rosmarinus prostrate",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "목질성 지피",
+    "sourcePosition": 12,
+    "sourceName": "포복세아노서스",
+    "sourceScientificName": "Ceanothus thyrsiflorus var repens",
+    "catalogNumber": 304,
+    "normalizedName": "포복세아노서스",
+    "modeledTaxon": "Ceanothus thyrsiflorus var repens",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "목질성 지피",
+    "sourcePosition": 13,
+    "sourceName": "곰취월귤",
+    "sourceScientificName": "Arctostaphylos uva-ursi",
+    "catalogNumber": 305,
+    "normalizedName": "베어베리",
+    "modeledTaxon": "Arctostaphylos uva-ursi",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "목질성 지피",
+    "sourcePosition": 14,
+    "sourceName": "포복마호니아",
+    "sourceScientificName": "Mahonia repens",
+    "catalogNumber": 306,
+    "normalizedName": "포복마호니아",
+    "modeledTaxon": "Mahonia repens",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "목질성 지피",
+    "sourcePosition": 15,
+    "sourceName": "낮게 퍼지는 붉은병꽃나무류",
+    "sourceScientificName": "Rhus aromatica low cultivars",
+    "catalogNumber": 307,
+    "normalizedName": "향기옻나무 저성형",
+    "modeledTaxon": "Rhus aromatica low cultivars",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "목질성 지피",
+    "sourcePosition": 16,
+    "sourceName": "왜성자두",
+    "sourceScientificName": "Prunus pumila var depressa",
+    "catalogNumber": 308,
+    "normalizedName": "왜성자두",
+    "modeledTaxon": "Prunus pumila var depressa",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "목질성 지피",
+    "sourcePosition": 17,
+    "sourceName": "포복피토스포룸",
+    "sourceScientificName": "Pittosporum tobira low cultivars",
+    "catalogNumber": 309,
+    "normalizedName": "포복피토스포룸",
+    "modeledTaxon": "Pittosporum tobira low cultivars",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "목질성 지피",
+    "sourcePosition": 18,
+    "sourceName": "눈측백류",
+    "sourceScientificName": "Thuja low cultivars",
+    "catalogNumber": 310,
+    "normalizedName": "서양측백 저성형",
+    "modeledTaxon": "Thuja occidentalis low cultivar",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "목질성 지피",
+    "sourcePosition": 19,
+    "sourceName": "포복장미",
+    "sourceScientificName": "Rosa groundcover cultivars",
+    "catalogNumber": 311,
+    "normalizedName": "포복장미",
+    "modeledTaxon": "Rosa groundcover cultivars",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "목질성 지피",
+    "sourcePosition": 20,
+    "sourceName": "낮게 퍼지는 찔레류",
+    "sourceScientificName": "Rubus low species",
+    "catalogNumber": 312,
+    "normalizedName": "루부스 칼리키노이데스",
+    "modeledTaxon": "Rubus calycinoides",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "목질성 지피",
+    "sourcePosition": 21,
+    "sourceName": "로우그로우 수마크",
+    "sourceScientificName": "Rhus aromatica Gro-Low",
+    "catalogNumber": 313,
+    "normalizedName": "향기옻나무 그로로우",
+    "modeledTaxon": "Rhus aromatica Gro-Low",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "잔디·사초·고사리",
+    "sourcePosition": 1,
+    "sourceName": "블루페스큐",
+    "sourceScientificName": "Festuca glauca",
+    "catalogNumber": 314,
+    "normalizedName": "블루페스큐",
+    "modeledTaxon": "Festuca glauca",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "잔디·사초·고사리",
+    "sourcePosition": 2,
+    "sourceName": "하코네풀",
+    "sourceScientificName": "Hakonechloa macra",
+    "catalogNumber": 315,
+    "normalizedName": "하코네풀",
+    "modeledTaxon": "Hakonechloa macra",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "잔디·사초·고사리",
+    "sourcePosition": 3,
+    "sourceName": "모로우사초",
+    "sourceScientificName": "Carex morrowii",
+    "catalogNumber": 316,
+    "normalizedName": "모로우사초",
+    "modeledTaxon": "Carex morrowii",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "잔디·사초·고사리",
+    "sourcePosition": 4,
+    "sourceName": "오시멘시스사초",
+    "sourceScientificName": "Carex oshimensis",
+    "catalogNumber": 317,
+    "normalizedName": "오시멘시스사초",
+    "modeledTaxon": "Carex oshimensis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "잔디·사초·고사리",
+    "sourcePosition": 5,
+    "sourceName": "원추리사초",
+    "sourceScientificName": "Carex conica",
+    "catalogNumber": 318,
+    "normalizedName": "카렉스 코니카",
+    "modeledTaxon": "Carex conica",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "잔디·사초·고사리",
+    "sourcePosition": 6,
+    "sourceName": "펜실베이니아사초",
+    "sourceScientificName": "Carex pensylvanica",
+    "catalogNumber": 319,
+    "normalizedName": "펜실베이니아사초",
+    "modeledTaxon": "Carex pensylvanica",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "잔디·사초·고사리",
+    "sourcePosition": 7,
+    "sourceName": "퍼지는사초",
+    "sourceScientificName": "Carex divulsa",
+    "catalogNumber": 320,
+    "normalizedName": "퍼지는사초",
+    "modeledTaxon": "Carex divulsa",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "잔디·사초·고사리",
+    "sourcePosition": 8,
+    "sourceName": "플라카사초",
+    "sourceScientificName": "Carex flacca",
+    "catalogNumber": 321,
+    "normalizedName": "플라카사초",
+    "modeledTaxon": "Carex flacca",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "잔디·사초·고사리",
+    "sourcePosition": 9,
+    "sourceName": "줄사초",
+    "sourceScientificName": "Carex laxiculmis",
+    "catalogNumber": 322,
+    "normalizedName": "줄사초",
+    "modeledTaxon": "Carex laxiculmis",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "잔디·사초·고사리",
+    "sourcePosition": 10,
+    "sourceName": "창포",
+    "sourceScientificName": "Acorus gramineus",
+    "catalogNumber": 323,
+    "normalizedName": "석창포",
+    "modeledTaxon": "Acorus gramineus",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "잔디·사초·고사리",
+    "sourcePosition": 11,
+    "sourceName": "왜성골풀",
+    "sourceScientificName": "Juncus low species",
+    "catalogNumber": 324,
+    "normalizedName": "골풀류 저성 대표형",
+    "modeledTaxon": "Juncus tenuis",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "잔디·사초·고사리",
+    "sourcePosition": 12,
+    "sourceName": "루줄라",
+    "sourceScientificName": "Luzula sylvatica",
+    "catalogNumber": 325,
+    "normalizedName": "루줄라",
+    "modeledTaxon": "Luzula sylvatica",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "잔디·사초·고사리",
+    "sourcePosition": 13,
+    "sourceName": "잔디형 벤트그래스",
+    "sourceScientificName": "Agrostis stolonifera",
+    "catalogNumber": 326,
+    "normalizedName": "잔디형 벤트그래스",
+    "modeledTaxon": "Agrostis stolonifera",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "잔디·사초·고사리",
+    "sourcePosition": 14,
+    "sourceName": "들잔디",
+    "sourceScientificName": "Zoysia japonica",
+    "catalogNumber": 327,
+    "normalizedName": "들잔디",
+    "modeledTaxon": "Zoysia japonica",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "잔디·사초·고사리",
+    "sourcePosition": 15,
+    "sourceName": "비단잔디",
+    "sourceScientificName": "Zoysia tenuifolia",
+    "catalogNumber": 328,
+    "normalizedName": "비단잔디",
+    "modeledTaxon": "Zoysia tenuifolia",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "잔디·사초·고사리",
+    "sourcePosition": 16,
+    "sourceName": "왜성대나무",
+    "sourceScientificName": "Pleioblastus pygmaeus",
+    "catalogNumber": 329,
+    "normalizedName": "왜성대나무",
+    "modeledTaxon": "Pleioblastus pygmaeus",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "잔디·사초·고사리",
+    "sourcePosition": 17,
+    "sourceName": "구갑죽",
+    "sourceScientificName": "Sasa veitchii",
+    "catalogNumber": 330,
+    "normalizedName": "사사 베이치이",
+    "modeledTaxon": "Sasa veitchii",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "잔디·사초·고사리",
+    "sourcePosition": 18,
+    "sourceName": "아디안툼",
+    "sourceScientificName": "Adiantum pedatum",
+    "catalogNumber": 331,
+    "normalizedName": "아디안툼",
+    "modeledTaxon": "Adiantum pedatum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "잔디·사초·고사리",
+    "sourcePosition": 19,
+    "sourceName": "홍지네고사리",
+    "sourceScientificName": "Dryopteris erythrosora",
+    "catalogNumber": 332,
+    "normalizedName": "홍지네고사리",
+    "modeledTaxon": "Dryopteris erythrosora",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "잔디·사초·고사리",
+    "sourcePosition": 20,
+    "sourceName": "나도히초미",
+    "sourceScientificName": "Polystichum polyblepharum",
+    "catalogNumber": 333,
+    "normalizedName": "나도히초미",
+    "modeledTaxon": "Polystichum polyblepharum",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "잔디·사초·고사리",
+    "sourcePosition": 21,
+    "sourceName": "관중",
+    "sourceScientificName": "Matteuccia struthiopteris",
+    "catalogNumber": 334,
+    "normalizedName": "타조고사리",
+    "modeledTaxon": "Matteuccia struthiopteris",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "잔디·사초·고사리",
+    "sourcePosition": 22,
+    "sourceName": "고비",
+    "sourceScientificName": "Osmunda japonica",
+    "catalogNumber": 335,
+    "normalizedName": "고비",
+    "modeledTaxon": "Osmunda japonica",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "잔디·사초·고사리",
+    "sourcePosition": 23,
+    "sourceName": "십자고사리",
+    "sourceScientificName": "Athyrium niponicum",
+    "catalogNumber": 336,
+    "normalizedName": "일본개고사리",
+    "modeledTaxon": "Athyrium niponicum",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "잔디·사초·고사리",
+    "sourcePosition": 24,
+    "sourceName": "꼬리고사리",
+    "sourceScientificName": "Asplenium scolopendrium",
+    "catalogNumber": 337,
+    "normalizedName": "골고사리",
+    "modeledTaxon": "Asplenium scolopendrium",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "잔디·사초·고사리",
+    "sourcePosition": 25,
+    "sourceName": "처녀고사리류",
+    "sourceScientificName": "Thelypteris spp.",
+    "catalogNumber": 338,
+    "normalizedName": "처녀고사리류 대표형",
+    "modeledTaxon": "Thelypteris palustris",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "습지·물가",
+    "sourcePosition": 1,
+    "sourceName": "물망초류",
+    "sourceScientificName": "Myosotis scorpioides",
+    "catalogNumber": 339,
+    "normalizedName": "물망초류",
+    "modeledTaxon": "Myosotis scorpioides",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "습지·물가",
+    "sourcePosition": 2,
+    "sourceName": "물양지꽃",
+    "sourceScientificName": "Caltha palustris",
+    "catalogNumber": 195,
+    "normalizedName": "동의나물",
+    "modeledTaxon": "Caltha palustris",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "습지·물가",
+    "sourcePosition": 3,
+    "sourceName": "물질경이류",
+    "sourceScientificName": "Hydrocotyle vulgaris",
+    "catalogNumber": 340,
+    "normalizedName": "유럽피막이풀",
+    "modeledTaxon": "Hydrocotyle vulgaris",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "습지·물가",
+    "sourcePosition": 4,
+    "sourceName": "병풀",
+    "sourceScientificName": "Centella asiatica",
+    "catalogNumber": 341,
+    "normalizedName": "병풀",
+    "modeledTaxon": "Centella asiatica",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "습지·물가",
+    "sourcePosition": 5,
+    "sourceName": "습지아이리스",
+    "sourceScientificName": "Iris laevigata",
+    "catalogNumber": 342,
+    "normalizedName": "습지아이리스",
+    "modeledTaxon": "Iris laevigata",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "습지·물가",
+    "sourcePosition": 6,
+    "sourceName": "꽃창포",
+    "sourceScientificName": "Iris ensata",
+    "catalogNumber": 185,
+    "normalizedName": "꽃창포",
+    "modeledTaxon": "Iris ensata",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "습지·물가",
+    "sourcePosition": 7,
+    "sourceName": "물매화",
+    "sourceScientificName": "Parnassia palustris",
+    "catalogNumber": 343,
+    "normalizedName": "물매화",
+    "modeledTaxon": "Parnassia palustris",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "습지·물가",
+    "sourcePosition": 8,
+    "sourceName": "물이끼 위에 퍼지는 이끼류",
+    "sourceScientificName": "Sphagnum spp.",
+    "catalogNumber": 344,
+    "normalizedName": "물이끼류 대표형",
+    "modeledTaxon": "Sphagnum palustre",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "습지·물가",
+    "sourcePosition": 9,
+    "sourceName": "습지사초",
+    "sourceScientificName": "Carex wetland species",
+    "catalogNumber": 345,
+    "normalizedName": "습지사초 대표형",
+    "modeledTaxon": "Carex elata",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "습지·물가",
+    "sourcePosition": 10,
+    "sourceName": "골풀",
+    "sourceScientificName": "Juncus effusus",
+    "catalogNumber": 346,
+    "normalizedName": "골풀",
+    "modeledTaxon": "Juncus effusus",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "습지·물가",
+    "sourcePosition": 11,
+    "sourceName": "부들류",
+    "sourceScientificName": "Typha dwarf cultivars",
+    "catalogNumber": 347,
+    "normalizedName": "왜성부들 대표형",
+    "modeledTaxon": "Typha minima",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "습지·물가",
+    "sourcePosition": 12,
+    "sourceName": "물칸나",
+    "sourceScientificName": "Thalia dealbata",
+    "catalogNumber": 348,
+    "normalizedName": "물칸나",
+    "modeledTaxon": "Thalia dealbata",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "습지·물가",
+    "sourcePosition": 13,
+    "sourceName": "습지미나리아재비",
+    "sourceScientificName": "Ranunculus repens",
+    "catalogNumber": 349,
+    "normalizedName": "습지미나리아재비",
+    "modeledTaxon": "Ranunculus repens",
+    "nameCorrected": false
+  },
+  {
+    "sourceGroup": "습지·물가",
+    "sourcePosition": 14,
+    "sourceName": "물수선화",
+    "sourceScientificName": "Nymphoides peltata",
+    "catalogNumber": 350,
+    "normalizedName": "노랑어리연꽃",
+    "modeledTaxon": "Nymphoides peltata",
+    "nameCorrected": true
+  },
+  {
+    "sourceGroup": "습지·물가",
+    "sourcePosition": 15,
+    "sourceName": "네잎개구리밥고사리",
+    "sourceScientificName": "Marsilea quadrifolia",
+    "catalogNumber": 351,
+    "normalizedName": "네가래",
+    "modeledTaxon": "Marsilea quadrifolia",
+    "nameCorrected": true
+  }
+]

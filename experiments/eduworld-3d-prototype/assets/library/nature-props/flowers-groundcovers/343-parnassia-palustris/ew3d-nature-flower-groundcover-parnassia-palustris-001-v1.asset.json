@@ -1,0 +1,62 @@
+{
+  "number": 343,
+  "koreanName": "물매화",
+  "scientificName": "Parnassia palustris",
+  "modeledTaxon": "Parnassia palustris",
+  "slug": "parnassia-palustris",
+  "groupNumber": 10,
+  "group": "습지·물가",
+  "groups": [
+    "습지·물가"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "물매화"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-parnassia-palustris-001-v1",
+  "glb": "343-parnassia-palustris/ew3d-nature-flower-groundcover-parnassia-palustris-001-v1.glb",
+  "preview": "343-parnassia-palustris/ew3d-nature-flower-groundcover-parnassia-palustris-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1662,
+    "depth": 0.1604,
+    "height": 0.1799
+  },
+  "triangles": 930,
+  "bytes": 123884,
+  "habit": "clump",
+  "floralArchitecture": "flat",
+  "leafType": "heart",
+  "signature": "clump / flat / heart 잎 / 5갈래 기본 화피",
+  "petalColor": "EDEBDD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.010823470593450832,
+        0.0006780819867916509,
+        0.004436457446292161
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.010823470593450832,
+        0.0006780819867916509,
+        0.004436457446292161
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "62394a6d6ae34b59230ddc2403bbbbeb4ea070e01b8c43a47f03b1094d2a594b",
+  "fileSHA256": "c54bdd78ad4413ae9e606d89fb993e36ebac9a0504d0b040610eed4bfad579f6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

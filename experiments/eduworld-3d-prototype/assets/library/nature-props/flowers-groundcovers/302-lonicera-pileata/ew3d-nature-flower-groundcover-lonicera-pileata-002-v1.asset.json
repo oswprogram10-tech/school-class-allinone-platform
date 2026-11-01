@@ -1,0 +1,86 @@
+{
+  "number": 302,
+  "koreanName": "왜성인동",
+  "scientificName": "Lonicera pileata",
+  "modeledTaxon": "Lonicera pileata",
+  "slug": "lonicera-pileata",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "왜성인동"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-lonicera-pileata-002-v1",
+  "glb": "302-lonicera-pileata/ew3d-nature-flower-groundcover-lonicera-pileata-002-v1.glb",
+  "preview": "302-lonicera-pileata/ew3d-nature-flower-groundcover-lonicera-pileata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8975,
+    "depth": 1.1465,
+    "height": 0.2585
+  },
+  "triangles": 9072,
+  "bytes": 1150952,
+  "habit": "woody-mat",
+  "floralArchitecture": "berry",
+  "leafType": "tiny",
+  "signature": "woody-mat / berry / tiny 잎 / 5갈래 기본 화피",
+  "petalColor": "E7DDC0",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.002292483527236072,
+        0.0041664465904908896,
+        -0.05159106000301661
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0609175954991502,
+        0.0041664465904908896,
+        -0.032037891219466375
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.1488136836175129,
+        0.0041664465904908896,
+        0.017680730244565873
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.08063670709673215,
+        0.0041664465904908896,
+        -0.2547633879476793
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.08947815792410553,
+        0.0041664465904908896,
+        0.1966499466167788
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "5085fc591f430898225f46c88b9261a83d9a1413a5b87832dcba2d7662c97a77",
+  "fileSHA256": "926fc284cfba2381ba6db944f6c11227cafa6154345da11d4e4c41ef1c157954",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "number": 153,
+  "koreanName": "블루벨",
+  "scientificName": "Hyacinthoides non-scripta",
+  "modeledTaxon": "Hyacinthoides non-scripta",
+  "slug": "hyacinthoides-non-scripta",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "블루벨"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-hyacinthoides-non-scripta-002-v1",
+  "glb": "153-hyacinthoides-non-scripta/ew3d-nature-flower-groundcover-hyacinthoides-non-scripta-002-v1.glb",
+  "preview": "153-hyacinthoides-non-scripta/ew3d-nature-flower-groundcover-hyacinthoides-non-scripta-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4147,
+    "depth": 0.4133,
+    "height": 0.5734
+  },
+  "triangles": 7036,
+  "bytes": 893412,
+  "habit": "clump",
+  "floralArchitecture": "bell-spike",
+  "leafType": "blade",
+  "signature": "clump / bell-spike / blade 잎 / 5갈래 기본 화피",
+  "petalColor": "A8B2D4",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.004269142816558727,
+        0.0008325948751385864,
+        -0.01664001647467235
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.004269142816558727,
+        0.0008325948751385864,
+        -0.01664001647467235
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "847abbe4c064b9ab4ecfee4b36a672c0a54e40c1497cab64e388f373bcec8922",
+  "fileSHA256": "b09c8cfc3c8c2d8fd80665d31c7a2d7fe6eb69b2b27c0ec7311f45f1bdc97ede",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

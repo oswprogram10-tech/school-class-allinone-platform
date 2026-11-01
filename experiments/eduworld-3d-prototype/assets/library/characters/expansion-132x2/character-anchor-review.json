@@ -1,0 +1,3250 @@
+{
+  "allPassed": true,
+  "handReferencesChecked": 528,
+  "handChecks": [
+    {
+      "number": 1,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.1849127598787132e-08
+    },
+    {
+      "number": 1,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.1849127598787132e-08
+    },
+    {
+      "number": 1,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.0291557219021106e-08
+    },
+    {
+      "number": 1,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.0291557219021106e-08
+    },
+    {
+      "number": 2,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.4447796440562905e-08
+    },
+    {
+      "number": 2,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.4447796440562905e-08
+    },
+    {
+      "number": 2,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.0096273920612044e-08
+    },
+    {
+      "number": 2,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.0096273920612044e-08
+    },
+    {
+      "number": 3,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.639678953242879e-08
+    },
+    {
+      "number": 3,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.639678953242879e-08
+    },
+    {
+      "number": 3,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.459232415786243e-09
+    },
+    {
+      "number": 3,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 4.459232415786243e-09
+    },
+    {
+      "number": 4,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.3222453459574107e-08
+    },
+    {
+      "number": 4,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.3222453459574107e-08
+    },
+    {
+      "number": 4,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.708281992063114e-08
+    },
+    {
+      "number": 4,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 5.708281992063114e-08
+    },
+    {
+      "number": 5,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.1917995616325534e-08
+    },
+    {
+      "number": 5,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.1917995616325534e-08
+    },
+    {
+      "number": 5,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.4919659738641375e-08
+    },
+    {
+      "number": 5,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.4919659738641375e-08
+    },
+    {
+      "number": 6,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 9.468480866822891e-09
+    },
+    {
+      "number": 6,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 9.468480866822891e-09
+    },
+    {
+      "number": 6,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.6313100954474584e-08
+    },
+    {
+      "number": 6,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.6313100954474584e-08
+    },
+    {
+      "number": 7,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.439733777370756e-09
+    },
+    {
+      "number": 7,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.439733777370756e-09
+    },
+    {
+      "number": 7,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.0675822148253146e-08
+    },
+    {
+      "number": 7,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.97919330100765e-08
+    },
+    {
+      "number": 8,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.1242888705390418e-08
+    },
+    {
+      "number": 8,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.1242888705390418e-08
+    },
+    {
+      "number": 8,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.5538467752741105e-08
+    },
+    {
+      "number": 8,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 5.5538467752741105e-08
+    },
+    {
+      "number": 9,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.2208704045604749e-08
+    },
+    {
+      "number": 9,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.266085444436177e-08
+    },
+    {
+      "number": 9,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.0685833526540714e-08
+    },
+    {
+      "number": 9,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.9419547781673707e-08
+    },
+    {
+      "number": 10,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.816409185480627e-08
+    },
+    {
+      "number": 10,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.816409185480627e-08
+    },
+    {
+      "number": 10,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.969698047146297e-08
+    },
+    {
+      "number": 10,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.155404983205746e-08
+    },
+    {
+      "number": 11,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.3919787532376322e-08
+    },
+    {
+      "number": 11,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 7.835712417636582e-09
+    },
+    {
+      "number": 11,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.170116666651488e-09
+    },
+    {
+      "number": 11,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 5.170116666651488e-09
+    },
+    {
+      "number": 12,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.644872510248106e-09
+    },
+    {
+      "number": 12,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 5.644872510248106e-09
+    },
+    {
+      "number": 12,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.998219616705135e-08
+    },
+    {
+      "number": 12,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.998219616705135e-08
+    },
+    {
+      "number": 13,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.0399780216651857e-08
+    },
+    {
+      "number": 13,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.0399780216651857e-08
+    },
+    {
+      "number": 13,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.1260255679028722e-08
+    },
+    {
+      "number": 13,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.132037090652126e-08
+    },
+    {
+      "number": 14,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.925068409574154e-08
+    },
+    {
+      "number": 14,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.925068409574154e-08
+    },
+    {
+      "number": 14,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.717132985116382e-08
+    },
+    {
+      "number": 14,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 4.81717050089153e-08
+    },
+    {
+      "number": 15,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.8672020928412535e-08
+    },
+    {
+      "number": 15,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.8672020928412535e-08
+    },
+    {
+      "number": 15,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.0399432527417954e-08
+    },
+    {
+      "number": 15,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 5.0399432527417954e-08
+    },
+    {
+      "number": 16,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.9978858774940445e-08
+    },
+    {
+      "number": 16,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.9978858774940445e-08
+    },
+    {
+      "number": 16,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.4398008604802745e-08
+    },
+    {
+      "number": 16,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 5.127773647773232e-08
+    },
+    {
+      "number": 17,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 8.626219160799693e-09
+    },
+    {
+      "number": 17,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 8.626219160799693e-09
+    },
+    {
+      "number": 17,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.834580217490254e-08
+    },
+    {
+      "number": 17,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.834580217490254e-08
+    },
+    {
+      "number": 18,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.311208297266957e-08
+    },
+    {
+      "number": 18,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.203081548809437e-08
+    },
+    {
+      "number": 18,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.1169311380288517e-08
+    },
+    {
+      "number": 18,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.037193960266766e-08
+    },
+    {
+      "number": 19,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.920370623794472e-08
+    },
+    {
+      "number": 19,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.920370623794472e-08
+    },
+    {
+      "number": 19,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.1655496516046613e-08
+    },
+    {
+      "number": 19,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.1655496516046613e-08
+    },
+    {
+      "number": 20,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.55175525158289e-08
+    },
+    {
+      "number": 20,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.5918814254860384e-08
+    },
+    {
+      "number": 20,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.944526022890513e-08
+    },
+    {
+      "number": 20,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.8548276157324247e-08
+    },
+    {
+      "number": 21,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.171319394045253e-08
+    },
+    {
+      "number": 21,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 6.922195824998575e-09
+    },
+    {
+      "number": 21,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.240428036765618e-08
+    },
+    {
+      "number": 21,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.7965779033552086e-08
+    },
+    {
+      "number": 22,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.2229111088133613e-08
+    },
+    {
+      "number": 22,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.3890930900125963e-08
+    },
+    {
+      "number": 22,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.008604077571954e-08
+    },
+    {
+      "number": 22,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 4.008604077571954e-08
+    },
+    {
+      "number": 23,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.2844903482868662e-08
+    },
+    {
+      "number": 23,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 8.341711219146204e-09
+    },
+    {
+      "number": 23,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.804064240102898e-08
+    },
+    {
+      "number": 23,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.656808726132854e-08
+    },
+    {
+      "number": 24,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.1864925355582524e-08
+    },
+    {
+      "number": 24,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.3506394932098544e-08
+    },
+    {
+      "number": 24,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.816328185048938e-08
+    },
+    {
+      "number": 24,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.109182631132101e-08
+    },
+    {
+      "number": 25,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.859972629282197e-08
+    },
+    {
+      "number": 25,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.859972629282197e-08
+    },
+    {
+      "number": 25,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.67403076291689e-08
+    },
+    {
+      "number": 25,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.3476197406927837e-08
+    },
+    {
+      "number": 26,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.9977730345390028e-08
+    },
+    {
+      "number": 26,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.9977730345390028e-08
+    },
+    {
+      "number": 26,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.2545216128175678e-08
+    },
+    {
+      "number": 26,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 5.0925331533010197e-08
+    },
+    {
+      "number": 27,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.439733777370756e-09
+    },
+    {
+      "number": 27,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.439733777370756e-09
+    },
+    {
+      "number": 27,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.1733615737685594e-08
+    },
+    {
+      "number": 27,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 4.1733615737685594e-08
+    },
+    {
+      "number": 28,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.250633520136114e-08
+    },
+    {
+      "number": 28,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.1688541835471036e-08
+    },
+    {
+      "number": 28,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.371011567401967e-09
+    },
+    {
+      "number": 28,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.3537650531368472e-08
+    },
+    {
+      "number": 29,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.2030017417786049e-08
+    },
+    {
+      "number": 29,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.1134065333991217e-08
+    },
+    {
+      "number": 29,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.044461848846898e-08
+    },
+    {
+      "number": 29,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.022940335659416e-08
+    },
+    {
+      "number": 30,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.5712778341414515e-08
+    },
+    {
+      "number": 30,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.575245316822868e-08
+    },
+    {
+      "number": 30,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.951452678106946e-08
+    },
+    {
+      "number": 30,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.8769083160899114e-08
+    },
+    {
+      "number": 31,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.0672572283969385e-08
+    },
+    {
+      "number": 31,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 6.880273256302728e-09
+    },
+    {
+      "number": 31,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.2110002302095186e-08
+    },
+    {
+      "number": 31,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.8458505692434338e-08
+    },
+    {
+      "number": 32,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 9.98657729017638e-10
+    },
+    {
+      "number": 32,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 9.98657729017638e-10
+    },
+    {
+      "number": 32,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.998219616705135e-08
+    },
+    {
+      "number": 32,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.998219616705135e-08
+    },
+    {
+      "number": 33,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.1441269601618346e-08
+    },
+    {
+      "number": 33,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.304309825442038e-08
+    },
+    {
+      "number": 33,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 8.75046318533406e-09
+    },
+    {
+      "number": 33,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.3412634258762391e-08
+    },
+    {
+      "number": 34,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.176883542339567e-08
+    },
+    {
+      "number": 34,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.14673393062762e-08
+    },
+    {
+      "number": 34,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.044461848846898e-08
+    },
+    {
+      "number": 34,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.022940335659416e-08
+    },
+    {
+      "number": 35,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.915666124236329e-08
+    },
+    {
+      "number": 35,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.573764538355923e-08
+    },
+    {
+      "number": 35,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.970884828699632e-08
+    },
+    {
+      "number": 35,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.747723815482037e-08
+    },
+    {
+      "number": 36,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 7.264399122912501e-09
+    },
+    {
+      "number": 36,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 9.231854561156233e-09
+    },
+    {
+      "number": 36,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.0427652219521054e-08
+    },
+    {
+      "number": 36,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.5648651106268404e-08
+    },
+    {
+      "number": 37,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.8835381356347927e-08
+    },
+    {
+      "number": 37,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.3682211861912521e-08
+    },
+    {
+      "number": 37,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.439767471653857e-08
+    },
+    {
+      "number": 37,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 8.86813587719283e-09
+    },
+    {
+      "number": 38,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.162602700066047e-08
+    },
+    {
+      "number": 38,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.162602700066047e-08
+    },
+    {
+      "number": 38,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.542165870317257e-08
+    },
+    {
+      "number": 38,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 5.542165870317257e-08
+    },
+    {
+      "number": 39,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.8495698243841382e-08
+    },
+    {
+      "number": 39,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.6538557938341012e-08
+    },
+    {
+      "number": 39,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.936822054679329e-08
+    },
+    {
+      "number": 39,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.052576952374711e-08
+    },
+    {
+      "number": 40,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.5746052894889774e-08
+    },
+    {
+      "number": 40,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 4.5746052894889774e-08
+    },
+    {
+      "number": 40,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.184842517796336e-08
+    },
+    {
+      "number": 40,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 4.184842517796336e-08
+    },
+    {
+      "number": 41,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 7.169994139727759e-09
+    },
+    {
+      "number": 41,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.1245149746319754e-08
+    },
+    {
+      "number": 41,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.119304702554827e-08
+    },
+    {
+      "number": 41,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.7811024371746225e-08
+    },
+    {
+      "number": 42,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 8.579041372445211e-09
+    },
+    {
+      "number": 42,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 8.579041372445211e-09
+    },
+    {
+      "number": 42,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.834580217490254e-08
+    },
+    {
+      "number": 42,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.834580217490254e-08
+    },
+    {
+      "number": 43,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.9905645490817608e-08
+    },
+    {
+      "number": 43,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.9905645490817608e-08
+    },
+    {
+      "number": 43,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.608908349153614e-08
+    },
+    {
+      "number": 43,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.608908349153614e-08
+    },
+    {
+      "number": 44,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.5123388749689285e-08
+    },
+    {
+      "number": 44,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 4.5123388749689285e-08
+    },
+    {
+      "number": 44,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.616923218005617e-09
+    },
+    {
+      "number": 44,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 5.616923218005617e-09
+    },
+    {
+      "number": 45,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.55094001352719e-08
+    },
+    {
+      "number": 45,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.6105315454567208e-08
+    },
+    {
+      "number": 45,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.943399791424459e-08
+    },
+    {
+      "number": 45,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.8512149869654354e-08
+    },
+    {
+      "number": 46,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 6.972632461963678e-09
+    },
+    {
+      "number": 46,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 9.863193625721897e-09
+    },
+    {
+      "number": 46,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.1323252987302424e-08
+    },
+    {
+      "number": 46,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.8003521043065825e-08
+    },
+    {
+      "number": 47,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.927374244208409e-08
+    },
+    {
+      "number": 47,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.3585093747341986e-08
+    },
+    {
+      "number": 47,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 7.664434482940543e-09
+    },
+    {
+      "number": 47,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.201764342283727e-08
+    },
+    {
+      "number": 48,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.2489225328447365e-08
+    },
+    {
+      "number": 48,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.1725890286176024e-08
+    },
+    {
+      "number": 48,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.027004944871898e-09
+    },
+    {
+      "number": 48,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.343052525455062e-08
+    },
+    {
+      "number": 49,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.861431897812797e-08
+    },
+    {
+      "number": 49,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.149376558440347e-08
+    },
+    {
+      "number": 49,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.0657270933529273e-08
+    },
+    {
+      "number": 49,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.022345831438466e-08
+    },
+    {
+      "number": 50,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.5949523896962797e-08
+    },
+    {
+      "number": 50,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.6685474739262513e-08
+    },
+    {
+      "number": 50,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.993479530064721e-08
+    },
+    {
+      "number": 50,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.220421749314908e-08
+    },
+    {
+      "number": 51,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 7.092431905948438e-09
+    },
+    {
+      "number": 51,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.0890523825986218e-08
+    },
+    {
+      "number": 51,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.1726134124488494e-08
+    },
+    {
+      "number": 51,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.8490385054584027e-08
+    },
+    {
+      "number": 52,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.8200005949683076e-08
+    },
+    {
+      "number": 52,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.4116186531789582e-08
+    },
+    {
+      "number": 52,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.1251014716597573e-08
+    },
+    {
+      "number": 52,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.61514649020818e-08
+    },
+    {
+      "number": 53,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.9753649006290712e-08
+    },
+    {
+      "number": 53,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.037873995670376e-08
+    },
+    {
+      "number": 53,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 7.231959895070895e-09
+    },
+    {
+      "number": 53,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.515785285551789e-08
+    },
+    {
+      "number": 54,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.911888591963522e-08
+    },
+    {
+      "number": 54,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.911888591963522e-08
+    },
+    {
+      "number": 54,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.7134582791245703e-08
+    },
+    {
+      "number": 54,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 4.805697517776532e-08
+    },
+    {
+      "number": 55,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.5151484985091536e-08
+    },
+    {
+      "number": 55,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.6666235543480464e-08
+    },
+    {
+      "number": 55,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.980637100474419e-08
+    },
+    {
+      "number": 55,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.1855196167266272e-08
+    },
+    {
+      "number": 56,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 7.025440033057738e-09
+    },
+    {
+      "number": 56,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 9.338825335550612e-09
+    },
+    {
+      "number": 56,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.119304702554827e-08
+    },
+    {
+      "number": 56,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.7811024371746225e-08
+    },
+    {
+      "number": 57,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.7178730509400024e-08
+    },
+    {
+      "number": 57,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.4636059035688951e-08
+    },
+    {
+      "number": 57,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.2125217686849975e-08
+    },
+    {
+      "number": 57,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.2893956386665263e-08
+    },
+    {
+      "number": 58,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.973740869766304e-08
+    },
+    {
+      "number": 58,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.046265838194223e-08
+    },
+    {
+      "number": 58,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.0331343549304839e-08
+    },
+    {
+      "number": 58,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.4278234600487252e-08
+    },
+    {
+      "number": 59,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.1712573375605282e-08
+    },
+    {
+      "number": 59,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.126381362811087e-08
+    },
+    {
+      "number": 59,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.0771518299741634e-08
+    },
+    {
+      "number": 59,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.045144289903386e-08
+    },
+    {
+      "number": 60,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.5717798796293494e-08
+    },
+    {
+      "number": 60,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.5216900355055944e-08
+    },
+    {
+      "number": 60,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 6.047684956621856e-08
+    },
+    {
+      "number": 60,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.6635740053372632e-08
+    },
+    {
+      "number": 61,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 6.742561522724321e-09
+    },
+    {
+      "number": 61,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.0663006145019888e-08
+    },
+    {
+      "number": 61,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.3074180411745254e-08
+    },
+    {
+      "number": 61,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.7552733845255686e-08
+    },
+    {
+      "number": 62,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.2005037576030572e-08
+    },
+    {
+      "number": 62,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.4974575879938424e-08
+    },
+    {
+      "number": 62,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.1020646635007987e-08
+    },
+    {
+      "number": 62,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.1804662079054338e-08
+    },
+    {
+      "number": 63,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.0371755956035884e-08
+    },
+    {
+      "number": 63,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.9699810684091532e-08
+    },
+    {
+      "number": 63,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.3633672435407451e-08
+    },
+    {
+      "number": 63,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.625441309151626e-08
+    },
+    {
+      "number": 64,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.541543173776421e-08
+    },
+    {
+      "number": 64,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 4.541543173776421e-08
+    },
+    {
+      "number": 64,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.734551221755449e-09
+    },
+    {
+      "number": 64,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 5.734551221755449e-09
+    },
+    {
+      "number": 65,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.7919224892872344e-08
+    },
+    {
+      "number": 65,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.6696623136964638e-08
+    },
+    {
+      "number": 65,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.968820226711768e-08
+    },
+    {
+      "number": 65,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.0878310166305946e-08
+    },
+    {
+      "number": 66,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 6.983836293740419e-09
+    },
+    {
+      "number": 66,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 9.827363978576359e-09
+    },
+    {
+      "number": 66,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.074218329827625e-08
+    },
+    {
+      "number": 66,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.5213940687407687e-08
+    },
+    {
+      "number": 67,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.8227770568849747e-08
+    },
+    {
+      "number": 67,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.541568607571997e-08
+    },
+    {
+      "number": 67,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.3424518910669264e-08
+    },
+    {
+      "number": 67,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.4210195805434761e-08
+    },
+    {
+      "number": 68,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.993343258960386e-08
+    },
+    {
+      "number": 68,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.9573208649482083e-08
+    },
+    {
+      "number": 68,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.2359147973006093e-08
+    },
+    {
+      "number": 68,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.540600291950732e-08
+    },
+    {
+      "number": 69,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.1843430868803173e-08
+    },
+    {
+      "number": 69,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.321587309786211e-08
+    },
+    {
+      "number": 69,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.1096029175886453e-08
+    },
+    {
+      "number": 69,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.067371593313192e-08
+    },
+    {
+      "number": 70,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.5673538999778707e-08
+    },
+    {
+      "number": 70,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.659502471973689e-08
+    },
+    {
+      "number": 70,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.981021950595469e-08
+    },
+    {
+      "number": 70,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.9686592952478985e-08
+    },
+    {
+      "number": 71,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 8.788050956395272e-09
+    },
+    {
+      "number": 71,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 9.98857003515756e-09
+    },
+    {
+      "number": 71,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.174159422472249e-08
+    },
+    {
+      "number": 71,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.8939401316628196e-08
+    },
+    {
+      "number": 72,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 8.579041372445211e-09
+    },
+    {
+      "number": 72,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 8.579041372445211e-09
+    },
+    {
+      "number": 72,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.834580217490254e-08
+    },
+    {
+      "number": 72,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.834580217490254e-08
+    },
+    {
+      "number": 73,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.171736555979703e-08
+    },
+    {
+      "number": 73,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.171736555979703e-08
+    },
+    {
+      "number": 73,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.542340755215371e-08
+    },
+    {
+      "number": 73,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.542340755215371e-08
+    },
+    {
+      "number": 74,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 7.62192964482818e-09
+    },
+    {
+      "number": 74,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.205240838300172e-08
+    },
+    {
+      "number": 74,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.8015686304701885e-08
+    },
+    {
+      "number": 74,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 4.8845851428380655e-08
+    },
+    {
+      "number": 75,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.554254213329509e-08
+    },
+    {
+      "number": 75,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.595447034179411e-08
+    },
+    {
+      "number": 75,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.946413804794271e-08
+    },
+    {
+      "number": 75,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.8608688790747768e-08
+    },
+    {
+      "number": 76,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 7.690845710229752e-09
+    },
+    {
+      "number": 76,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.1373623956211913e-08
+    },
+    {
+      "number": 76,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.1200786156704415e-08
+    },
+    {
+      "number": 76,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.7822486109032703e-08
+    },
+    {
+      "number": 77,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.3902715668058236e-08
+    },
+    {
+      "number": 77,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.338672436328567e-08
+    },
+    {
+      "number": 77,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.4717491688928123e-08
+    },
+    {
+      "number": 77,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 6.692202185118862e-09
+    },
+    {
+      "number": 78,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.988309355332573e-08
+    },
+    {
+      "number": 78,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.0253214681184765e-08
+    },
+    {
+      "number": 78,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 7.231959895070895e-09
+    },
+    {
+      "number": 78,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.515785285551789e-08
+    },
+    {
+      "number": 79,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.0065480421588155e-08
+    },
+    {
+      "number": 79,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.125427221766836e-08
+    },
+    {
+      "number": 79,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.880999640229721e-08
+    },
+    {
+      "number": 79,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 5.0085256969937915e-08
+    },
+    {
+      "number": 80,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.5512560406639653e-08
+    },
+    {
+      "number": 80,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.5699077648309994e-08
+    },
+    {
+      "number": 80,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.9437912058651524e-08
+    },
+    {
+      "number": 80,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.8524712538069388e-08
+    },
+    {
+      "number": 81,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.151214141450854e-08
+    },
+    {
+      "number": 81,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.0058445721361294e-08
+    },
+    {
+      "number": 81,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.0632087732197224e-08
+    },
+    {
+      "number": 81,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.504616496744883e-08
+    },
+    {
+      "number": 82,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.192481446194531e-08
+    },
+    {
+      "number": 82,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.2559785919049411e-08
+    },
+    {
+      "number": 82,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.2319389152089932e-08
+    },
+    {
+      "number": 82,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.2444431946671425e-08
+    },
+    {
+      "number": 83,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.0255295682896127e-08
+    },
+    {
+      "number": 83,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.94726547369398e-08
+    },
+    {
+      "number": 83,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.503306394972858e-08
+    },
+    {
+      "number": 83,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.51429140066457e-08
+    },
+    {
+      "number": 84,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.911888591963522e-08
+    },
+    {
+      "number": 84,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.911888591963522e-08
+    },
+    {
+      "number": 84,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.31083329187537e-08
+    },
+    {
+      "number": 84,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.31083329187537e-08
+    },
+    {
+      "number": 85,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.595517066471992e-08
+    },
+    {
+      "number": 85,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 4.595517066471992e-08
+    },
+    {
+      "number": 85,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.2056151259263055e-08
+    },
+    {
+      "number": 85,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 4.2056151259263055e-08
+    },
+    {
+      "number": 86,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 7.3199892459033825e-09
+    },
+    {
+      "number": 86,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.0857606699220224e-08
+    },
+    {
+      "number": 86,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.140384692531391e-08
+    },
+    {
+      "number": 86,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.812231309070535e-08
+    },
+    {
+      "number": 87,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.180038481341763e-09
+    },
+    {
+      "number": 87,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 5.180038481341763e-09
+    },
+    {
+      "number": 87,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.191561546012803e-08
+    },
+    {
+      "number": 87,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 4.191561546012803e-08
+    },
+    {
+      "number": 88,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.010528752961807e-08
+    },
+    {
+      "number": 88,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.010528752961807e-08
+    },
+    {
+      "number": 88,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.2492863507396953e-08
+    },
+    {
+      "number": 88,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.1788786218521822e-08
+    },
+    {
+      "number": 89,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.900552887949075e-08
+    },
+    {
+      "number": 89,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.900552887949075e-08
+    },
+    {
+      "number": 89,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.771999303963615e-08
+    },
+    {
+      "number": 89,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 4.8366139589248984e-08
+    },
+    {
+      "number": 90,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.5949523896962797e-08
+    },
+    {
+      "number": 90,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.6685474739262513e-08
+    },
+    {
+      "number": 90,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.993479530064721e-08
+    },
+    {
+      "number": 90,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.220421749314908e-08
+    },
+    {
+      "number": 91,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.3919787532376322e-08
+    },
+    {
+      "number": 91,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 7.835712417636582e-09
+    },
+    {
+      "number": 91,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.1351769917295436e-08
+    },
+    {
+      "number": 91,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 5.075223189793979e-08
+    },
+    {
+      "number": 92,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 6.48684456688797e-09
+    },
+    {
+      "number": 92,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 6.48684456688797e-09
+    },
+    {
+      "number": 92,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.0446035773580796e-08
+    },
+    {
+      "number": 92,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 4.0446035773580796e-08
+    },
+    {
+      "number": 93,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.650967873245044e-08
+    },
+    {
+      "number": 93,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.9928716810592324e-08
+    },
+    {
+      "number": 93,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.1625641097136815e-08
+    },
+    {
+      "number": 93,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.1285384553187578e-08
+    },
+    {
+      "number": 94,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.900081664158944e-08
+    },
+    {
+      "number": 94,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.900081664158944e-08
+    },
+    {
+      "number": 94,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.1354771418905696e-08
+    },
+    {
+      "number": 94,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.1354771418905696e-08
+    },
+    {
+      "number": 95,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.571361456539435e-08
+    },
+    {
+      "number": 95,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.9218659788902104e-08
+    },
+    {
+      "number": 95,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 6.101716091093716e-08
+    },
+    {
+      "number": 95,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.696346402523069e-08
+    },
+    {
+      "number": 96,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 6.969092351312885e-09
+    },
+    {
+      "number": 96,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 9.870970067650417e-09
+    },
+    {
+      "number": 96,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.12051706343712e-08
+    },
+    {
+      "number": 96,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.782897842833039e-08
+    },
+    {
+      "number": 97,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.410689595964133e-08
+    },
+    {
+      "number": 97,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 5.843645334410515e-09
+    },
+    {
+      "number": 97,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.4173860641192957e-08
+    },
+    {
+      "number": 97,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 5.13291162727658e-08
+    },
+    {
+      "number": 98,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.327349045381717e-08
+    },
+    {
+      "number": 98,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.1399225519561087e-08
+    },
+    {
+      "number": 98,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.588707599691208e-08
+    },
+    {
+      "number": 98,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 5.57759583269646e-08
+    },
+    {
+      "number": 99,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 9.76504116917395e-09
+    },
+    {
+      "number": 99,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.1365938039533776e-08
+    },
+    {
+      "number": 99,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.728314686690212e-08
+    },
+    {
+      "number": 99,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 4.8545780083939634e-08
+    },
+    {
+      "number": 100,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.8672020928412535e-08
+    },
+    {
+      "number": 100,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.8672020928412535e-08
+    },
+    {
+      "number": 100,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.045707397707983e-08
+    },
+    {
+      "number": 100,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 5.045707397707983e-08
+    },
+    {
+      "number": 101,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.120039926421214e-08
+    },
+    {
+      "number": 101,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.262143475518563e-08
+    },
+    {
+      "number": 101,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.30468226457784e-08
+    },
+    {
+      "number": 101,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 8.901712969427407e-09
+    },
+    {
+      "number": 102,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.472647941516927e-09
+    },
+    {
+      "number": 102,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.472647941516927e-09
+    },
+    {
+      "number": 102,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 9.067812947244204e-09
+    },
+    {
+      "number": 102,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.080847266827188e-08
+    },
+    {
+      "number": 103,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.6055010551334417e-08
+    },
+    {
+      "number": 103,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.6055010551334417e-08
+    },
+    {
+      "number": 103,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.431886294829683e-08
+    },
+    {
+      "number": 103,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 4.431886294829683e-08
+    },
+    {
+      "number": 104,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.4852209078727593e-08
+    },
+    {
+      "number": 104,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.4852209078727593e-08
+    },
+    {
+      "number": 104,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.974390871760896e-08
+    },
+    {
+      "number": 104,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.974390871760896e-08
+    },
+    {
+      "number": 105,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.519201044833192e-08
+    },
+    {
+      "number": 105,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.7457285526449092e-08
+    },
+    {
+      "number": 105,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.969698047146297e-08
+    },
+    {
+      "number": 105,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.155404983205746e-08
+    },
+    {
+      "number": 106,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 9.537215249247487e-09
+    },
+    {
+      "number": 106,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 6.753289001742409e-09
+    },
+    {
+      "number": 106,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.066008509138407e-08
+    },
+    {
+      "number": 106,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.495074341924975e-08
+    },
+    {
+      "number": 107,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.158440450600309e-09
+    },
+    {
+      "number": 107,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 4.158440450600309e-09
+    },
+    {
+      "number": 107,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.030787644955996e-08
+    },
+    {
+      "number": 107,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 4.030787644955996e-08
+    },
+    {
+      "number": 108,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.970390313551052e-08
+    },
+    {
+      "number": 108,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.970390313551052e-08
+    },
+    {
+      "number": 108,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.5381303779164874e-08
+    },
+    {
+      "number": 108,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.5381303779164874e-08
+    },
+    {
+      "number": 109,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.1351381825017996e-08
+    },
+    {
+      "number": 109,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.2057560790165828e-08
+    },
+    {
+      "number": 109,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.0750777279538363e-08
+    },
+    {
+      "number": 109,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.9465248016866106e-08
+    },
+    {
+      "number": 110,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.5147291264965637e-08
+    },
+    {
+      "number": 110,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.7259730638544596e-08
+    },
+    {
+      "number": 110,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 6.02761801716801e-08
+    },
+    {
+      "number": 110,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.6336126304124975e-08
+    },
+    {
+      "number": 111,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 7.025440033057738e-09
+    },
+    {
+      "number": 111,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 9.338825335550612e-09
+    },
+    {
+      "number": 111,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.1742528418078714e-08
+    },
+    {
+      "number": 111,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.5766277685067214e-08
+    },
+    {
+      "number": 112,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.1947568049936919e-08
+    },
+    {
+      "number": 112,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.2719309810692579e-08
+    },
+    {
+      "number": 112,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.233457686948578e-08
+    },
+    {
+      "number": 112,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.2471650985009003e-08
+    },
+    {
+      "number": 113,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.059169659629438e-08
+    },
+    {
+      "number": 113,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.983463219004725e-08
+    },
+    {
+      "number": 113,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.228093265784597e-09
+    },
+    {
+      "number": 113,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.199771661869391e-08
+    },
+    {
+      "number": 114,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.2181676238603476e-08
+    },
+    {
+      "number": 114,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.2366113795096402e-08
+    },
+    {
+      "number": 114,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.1400227266800297e-08
+    },
+    {
+      "number": 114,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.0883719484986283e-08
+    },
+    {
+      "number": 115,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.882068932169709e-08
+    },
+    {
+      "number": 115,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.882068932169709e-08
+    },
+    {
+      "number": 115,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.9729410500312546e-08
+    },
+    {
+      "number": 115,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.5106665056926318e-08
+    },
+    {
+      "number": 116,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 7.025440033057738e-09
+    },
+    {
+      "number": 116,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 9.338825335550612e-09
+    },
+    {
+      "number": 116,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.119304702554827e-08
+    },
+    {
+      "number": 116,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.7811024371746225e-08
+    },
+    {
+      "number": 117,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.448983241855419e-09
+    },
+    {
+      "number": 117,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 5.448983241855419e-09
+    },
+    {
+      "number": 117,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.0275266865910665e-08
+    },
+    {
+      "number": 117,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 4.0275266865910665e-08
+    },
+    {
+      "number": 118,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.2483545405130054e-08
+    },
+    {
+      "number": 118,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.183946489070752e-08
+    },
+    {
+      "number": 118,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.068472046298775e-09
+    },
+    {
+      "number": 118,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.3443016944816138e-08
+    },
+    {
+      "number": 119,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.9545565459366494e-08
+    },
+    {
+      "number": 119,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.9545565459366494e-08
+    },
+    {
+      "number": 119,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.584061901024456e-08
+    },
+    {
+      "number": 119,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.584061901024456e-08
+    },
+    {
+      "number": 120,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.5609827790087048e-08
+    },
+    {
+      "number": 120,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.5837197255277173e-08
+    },
+    {
+      "number": 120,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.961325357488564e-08
+    },
+    {
+      "number": 120,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.907982144858094e-08
+    },
+    {
+      "number": 121,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 7.217843219605626e-09
+    },
+    {
+      "number": 121,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.1125567094045195e-08
+    },
+    {
+      "number": 121,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.0561446999605285e-08
+    },
+    {
+      "number": 121,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.4920840430843445e-08
+    },
+    {
+      "number": 122,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.1915952424617663e-08
+    },
+    {
+      "number": 122,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.2901656791851321e-08
+    },
+    {
+      "number": 122,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.25142287403355e-08
+    },
+    {
+      "number": 122,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.2790592250754294e-08
+    },
+    {
+      "number": 123,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.955370961234237e-08
+    },
+    {
+      "number": 123,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.0370640061013344e-08
+    },
+    {
+      "number": 123,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.1271125507179296e-09
+    },
+    {
+      "number": 123,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.2103974937341913e-08
+    },
+    {
+      "number": 124,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.6425485240032073e-08
+    },
+    {
+      "number": 124,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.8526971704025938e-08
+    },
+    {
+      "number": 124,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.8439828179057583e-08
+    },
+    {
+      "number": 124,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.058479569095762e-08
+    },
+    {
+      "number": 125,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 3.834993390229208e-08
+    },
+    {
+      "number": 125,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.834993390229208e-08
+    },
+    {
+      "number": 125,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 5.166051359289237e-08
+    },
+    {
+      "number": 125,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 5.166051359289237e-08
+    },
+    {
+      "number": 126,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.0000451924142216e-08
+    },
+    {
+      "number": 126,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.5962661016858672e-08
+    },
+    {
+      "number": 126,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 4.0561013257401106e-08
+    },
+    {
+      "number": 126,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.614516867052805e-08
+    },
+    {
+      "number": 127,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.5831926865838428e-08
+    },
+    {
+      "number": 127,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.8630623332080017e-08
+    },
+    {
+      "number": 127,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.5833663147056292e-08
+    },
+    {
+      "number": 127,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.579512806613458e-08
+    },
+    {
+      "number": 128,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.224378639347854e-08
+    },
+    {
+      "number": 128,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.224378639347854e-08
+    },
+    {
+      "number": 128,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.3395008424502934e-08
+    },
+    {
+      "number": 128,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.3395008424502934e-08
+    },
+    {
+      "number": 129,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.2363474652197043e-08
+    },
+    {
+      "number": 129,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.0362469340440274e-08
+    },
+    {
+      "number": 129,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 8.404217848345838e-09
+    },
+    {
+      "number": 129,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.9828570522158765e-08
+    },
+    {
+      "number": 130,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.68388634348752e-08
+    },
+    {
+      "number": 130,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.3671631565667571e-08
+    },
+    {
+      "number": 130,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.68388634348752e-08
+    },
+    {
+      "number": 130,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.8868563311077086e-08
+    },
+    {
+      "number": 131,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.9839551937987434e-09
+    },
+    {
+      "number": 131,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.9839551937987434e-09
+    },
+    {
+      "number": 131,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.673751680675195e-09
+    },
+    {
+      "number": 131,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 2.387255319022488e-08
+    },
+    {
+      "number": 132,
+      "variant": 1,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 1.984099680741371e-08
+    },
+    {
+      "number": 132,
+      "variant": 1,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 1.984099680741371e-08
+    },
+    {
+      "number": 132,
+      "variant": 2,
+      "anchor": "grip.left",
+      "nearestMeshVertex": 2.3223759480292334e-08
+    },
+    {
+      "number": 132,
+      "variant": 2,
+      "anchor": "grip.right",
+      "nearestMeshVertex": 3.133616207138549e-08
+    }
+  ],
+  "unexpectedFaceOcclusions": [],
+  "intendedEyewearOrCameraOcclusions": [
+    {
+      "number": 69,
+      "variant": 1,
+      "eye": "eye.left",
+      "nearestOccluder": 0.0014539685786352367
+    },
+    {
+      "number": 69,
+      "variant": 1,
+      "eye": "eye.right",
+      "nearestOccluder": 0.0014539685786352367
+    },
+    {
+      "number": 69,
+      "variant": 2,
+      "eye": "eye.left",
+      "nearestOccluder": 0.0014919331315946134
+    },
+    {
+      "number": 69,
+      "variant": 2,
+      "eye": "eye.right",
+      "nearestOccluder": 0.0014919331315946134
+    },
+    {
+      "number": 103,
+      "variant": 2,
+      "eye": "eye.left",
+      "nearestOccluder": 0.008627218679636775
+    },
+    {
+      "number": 103,
+      "variant": 2,
+      "eye": "eye.right",
+      "nearestOccluder": 0.008627218679636778
+    },
+    {
+      "number": 104,
+      "variant": 2,
+      "eye": "eye.left",
+      "nearestOccluder": 0.15883035441129925
+    },
+    {
+      "number": 104,
+      "variant": 2,
+      "eye": "eye.right",
+      "nearestOccluder": 0.11576835774830566
+    },
+    {
+      "number": 113,
+      "variant": 1,
+      "eye": "eye.left",
+      "nearestOccluder": 0.0014338833263741932
+    },
+    {
+      "number": 113,
+      "variant": 1,
+      "eye": "eye.right",
+      "nearestOccluder": 0.0014338833263741932
+    },
+    {
+      "number": 113,
+      "variant": 2,
+      "eye": "eye.left",
+      "nearestOccluder": 0.0014718400986869135
+    },
+    {
+      "number": 113,
+      "variant": 2,
+      "eye": "eye.right",
+      "nearestOccluder": 0.0014718400986869135
+    }
+  ],
+  "method": "Exported GLB node positions: hands near actual mesh, feet on ground, +Z front marker; forward ray from pupil references detects hair/hat/prop occlusion. Opaque diving/swim goggles and raised cameras may intentionally cover eyes."
+}

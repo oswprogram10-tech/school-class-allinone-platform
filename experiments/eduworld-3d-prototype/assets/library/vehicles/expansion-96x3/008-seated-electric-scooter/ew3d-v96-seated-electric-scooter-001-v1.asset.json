@@ -1,0 +1,80 @@
+{
+  "number": 8,
+  "groupNumber": 2,
+  "group": "스쿠터·오토바이",
+  "name": "좌석형 전동 스쿠터",
+  "slug": "seated-electric-scooter",
+  "identifyingStructure": "안장·발판·배터리 몸체",
+  "status": "generated",
+  "existingGLB": "ew3d-vehicle-scooter-002-v1.glb",
+  "existingVariationName": "좌석형 전동 스쿠터",
+  "newGLBCreated": true,
+  "koreanName": "좌석형 전동 스쿠터",
+  "scientificName": "seated electric scooter",
+  "form": "seated-electric-scooter",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "안장형 전동 차체 · 차체 보강·수납 설계 1",
+  "designFeatures": [
+    "안장형 전동 차체",
+    "차체 보강·수납 설계 1"
+  ],
+  "assetId": "ew3d-v96-seated-electric-scooter-001-v1",
+  "glb": "008-seated-electric-scooter/ew3d-v96-seated-electric-scooter-001-v1.glb",
+  "preview": "008-seated-electric-scooter/ew3d-v96-seated-electric-scooter-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.46,
+    "depth": 1.5988,
+    "height": 0.9504
+  },
+  "triangles": 1228,
+  "bytes": 162132,
+  "frontAxis": "-Z",
+  "anchors": {
+    "rider-seat": {
+      "position": [
+        -0.0,
+        0.7443982698923638,
+        0.25
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -0.7993982698923638
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "4fd5a2e5325a210b152d51d82e4ead07e25592dd2f4cfb44de29d6db4a3038e5",
+  "fileSHA256": "bf460e461ca04fb04c915c62f1fd48d3fefaa44439341ccc0dcbaaefe2e16b30",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "number": 77,
+  "koreanName": "베르가못",
+  "scientificName": "Monarda didyma",
+  "modeledTaxon": "Monarda didyma",
+  "slug": "monarda-didyma",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "베르가못"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-monarda-didyma-001-v1",
+  "glb": "077-monarda-didyma/ew3d-nature-flower-groundcover-monarda-didyma-001-v1.glb",
+  "preview": "077-monarda-didyma/ew3d-nature-flower-groundcover-monarda-didyma-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3992,
+    "depth": 0.4558,
+    "height": 0.6156
+  },
+  "triangles": 1430,
+  "bytes": 186888,
+  "habit": "clump",
+  "floralArchitecture": "monarda",
+  "leafType": "oval",
+  "signature": "clump / monarda / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "D9A5B9",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.01839045276952063,
+        0.001780388935154824,
+        0.026210804197833795
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.01839045276952063,
+        0.001780388935154824,
+        0.026210804197833795
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "c5337f358d6ad5becd841e66b0162871acd0654c3f0c8486ffc8a4c65dcc2e40",
+  "fileSHA256": "84aa9f8326caad1114860acf9a1de8a89b22c3635e470bf6c8b17064d920ac62",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

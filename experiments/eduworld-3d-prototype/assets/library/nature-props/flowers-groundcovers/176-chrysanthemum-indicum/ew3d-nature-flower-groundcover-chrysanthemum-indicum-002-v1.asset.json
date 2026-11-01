@@ -1,0 +1,62 @@
+{
+  "number": 176,
+  "koreanName": "감국",
+  "scientificName": "Chrysanthemum indicum",
+  "modeledTaxon": "Chrysanthemum indicum",
+  "slug": "chrysanthemum-indicum",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "감국"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-chrysanthemum-indicum-002-v1",
+  "glb": "176-chrysanthemum-indicum/ew3d-nature-flower-groundcover-chrysanthemum-indicum-002-v1.glb",
+  "preview": "176-chrysanthemum-indicum/ew3d-nature-flower-groundcover-chrysanthemum-indicum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3074,
+    "depth": 0.3328,
+    "height": 0.4467
+  },
+  "triangles": 4070,
+  "bytes": 519632,
+  "habit": "clump",
+  "floralArchitecture": "double",
+  "leafType": "lobed",
+  "signature": "clump / double / lobed 잎 / 12갈래 기본 화피",
+  "petalColor": "E7D39A",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.006720315281329867,
+        0.001613769306070291,
+        -0.011666561613061469
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.006720315281329867,
+        0.001613769306070291,
+        -0.011666561613061469
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "9308415fdaabe4b82498bedfc09b83fbb1ad74be96ffb445b5361388187df984",
+  "fileSHA256": "e18109a4c4dc212e98560db0f86b192132f3d5215c1d5655d7a7377614e658a0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

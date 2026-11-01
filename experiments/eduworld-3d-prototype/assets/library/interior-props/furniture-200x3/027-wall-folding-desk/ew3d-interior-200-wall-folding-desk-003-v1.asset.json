@@ -1,0 +1,70 @@
+{
+  "number": 27,
+  "localIndex": 6,
+  "groupNumber": 3,
+  "group": "책상",
+  "koreanName": "벽 부착 접이 책상",
+  "scientificName": "wall folding desk",
+  "slug": "wall-folding-desk",
+  "form": "wall-folding-desk",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "다단·모듈형",
+  "designFeatures": [
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-wall-folding-desk-003-v1",
+  "glb": "027-wall-folding-desk/ew3d-interior-200-wall-folding-desk-003-v1.glb",
+  "preview": "027-wall-folding-desk/ew3d-interior-200-wall-folding-desk-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.272,
+    "depth": 0.582,
+    "height": 0.62
+  },
+  "triangles": 124,
+  "bytes": 22076,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.614,
+        0.0
+      ],
+      "kind": "work-surface"
+    },
+    "wall-mount-01": {
+      "position": [
+        0.0,
+        0.32,
+        -0.291
+      ],
+      "kind": "wall-mount"
+    },
+    "approach-02": {
+      "position": [
+        0.0,
+        -0.13,
+        0.8245
+      ],
+      "kind": "approach"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "6c930f744ab103d1eacd984af77c5301c02e00a1b11bd4d6d358ecbe64641348",
+  "fileSHA256": "8a980c93bafbc3e52e798c0f8aa2df4b3ad90ad57dc50ab8669d6ad508512373",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "number": 490,
+  "assetId": "ew3d-bld-cct-c22-09-b-v1",
+  "candidateId": "C22-09",
+  "groupId": "C22",
+  "domain": "상업·생활",
+  "family": "농어촌 생활 상업",
+  "name": "정미소 소매동",
+  "koreanName": "정미소 소매동",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "shop",
+  "interiorType": "shop",
+  "assetUnit": "독립 건물/점포 유형",
+  "visualFocus": "큰 차양·저장부·작업 차량 진입",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C22/ew3d-bld-cct-c22-09-b-v1.glb",
+  "preview": "C22/ew3d-bld-cct-c22-09-b-v1-preview.png",
+  "rearPreview": "C22/ew3d-bld-cct-c22-09-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.0204,
+    "depth": 4.551,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 7.0204,
+    "depth": 4.551,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.225,
+    "y": 0.18,
+    "z": 1.8505,
+    "side": "+Z"
+  },
+  "triangles": 1191,
+  "bytes": 156388,
+  "geometrySHA256": "232d9e7a8d51343c3beda41482c5205ad2d26ab37dfc2dbfdeca6facea5eab97",
+  "fileSHA256": "a5b7903115d1fe1740ec51e7d734adaeb2cdc547745567a85e9530b8e3a03056",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

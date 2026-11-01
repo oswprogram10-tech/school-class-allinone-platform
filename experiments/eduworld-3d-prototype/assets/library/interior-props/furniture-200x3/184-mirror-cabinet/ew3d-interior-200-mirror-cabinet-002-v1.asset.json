@@ -1,0 +1,92 @@
+{
+  "number": 184,
+  "localIndex": 3,
+  "groupNumber": 19,
+  "group": "현관·욕실·생활 가구",
+  "koreanName": "전신거울 수납장",
+  "scientificName": "mirror cabinet",
+  "slug": "mirror-cabinet",
+  "form": "mirror-cabinet",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "1열·4단 수납 · 보강·분할형",
+  "designFeatures": [
+    "1열·4단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-mirror-cabinet-002-v1",
+  "glb": "184-mirror-cabinet/ew3d-interior-200-mirror-cabinet-002-v1.glb",
+  "preview": "184-mirror-cabinet/ew3d-interior-200-mirror-cabinet-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6144,
+    "depth": 0.3549,
+    "height": 1.75
+  },
+  "triangles": 296,
+  "bytes": 44712,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.049,
+        -0.03570000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.47525000000000006,
+        -0.03570000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        0.9015,
+        -0.03570000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.0,
+        1.32775,
+        -0.03570000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-04": {
+      "position": [
+        -0.29519999999999996,
+        0.875,
+        0.11865
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "24d5a0da313093fdc0bc8f96d20fec7a926affeb1429c24f75600557108b5a13",
+  "fileSHA256": "e2e1103a686a4e3c02121821391323125045b56910c0c95957ce5f27309b29d5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "number": 4,
+  "groupNumber": 1,
+  "group": "학생·학습자",
+  "name": "중학생 학습자",
+  "slug": "middle-school-learner",
+  "kind": "character",
+  "identifyingFeatures": "청소년 비율·교재·크로스백",
+  "existingReferences": [
+    "ew3d-characters-student-001-v1.glb",
+    "ew3d-characters-student-002-v1.glb",
+    "ew3d-characters-student-003-v1.glb"
+  ],
+  "referenceNotes": "공통 신체·포즈 참고이며 해당 세부 유형의 제작 완료를 뜻하지 않음",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "중학생 학습자",
+  "scientificName": "middle school learner",
+  "form": "middle-school-learner",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-middle-school-learner-002-v1",
+  "glb": "004-middle-school-learner/ew3d-c132-middle-school-learner-002-v1.glb",
+  "preview": "004-middle-school-learner/ew3d-c132-middle-school-learner-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5792,
+    "depth": 0.6761,
+    "height": 1.585
+  },
+  "nominalBodyHeightGameUnits": 1.585,
+  "triangles": 3212,
+  "bytes": 415772,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.1614343059133665,
+        1.0445749206159005,
+        0.2611437301539752
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.1614343059133665,
+        1.0445749206159005,
+        0.2611437301539752
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.037946558025283086,
+        1.4573719369720208,
+        0.06459271463663048
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.037946558025283086,
+        1.4573719369720208,
+        0.06459271463663048
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.4434126175783355,
+        -0.05697681385177644
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.023740339104906867
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.12629860403810436,
+        0.0,
+        -0.07596908513570191
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.12629860403810436,
+        0.0,
+        0.028488406925888166
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        0.9686058354801989,
+        0.4937990533820621
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.33806242885387333
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "vest 역할 의상",
+    "both 정적 자세",
+    "등에 붙은 schoolbag",
+    "schoolbag 착용 소품",
+    "controller 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "none",
+    "primary": "controller",
+    "secondary": "schoolbag",
+    "pose": "both"
+  },
+  "visualSignature": "턱선 길이 머리 · vest 역할 의상 · both 정적 자세 · 등에 붙은 schoolbag · schoolbag 착용 소품 · controller 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "bcd16210a5d8e7fd4084293325a1f2daae8880cb778f623b858e74d609bf34ec",
+  "fileSHA256": "7b511e7ddbaad8f0cf1af4c348e2330010e864b2f16c5fa3b58935181bc1b396",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "004-middle-school-learner/ew3d-c132-middle-school-learner-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

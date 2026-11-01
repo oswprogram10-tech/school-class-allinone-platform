@@ -1,0 +1,135 @@
+{
+  "number": 45,
+  "groupNumber": 8,
+  "group": "소방 차량",
+  "name": "물탱크 소방차",
+  "slug": "water-tender",
+  "identifyingStructure": "큰 물탱크·뒤 호스함",
+  "status": "generated",
+  "existingGLB": "ew3d-vehicle-fire-engine-003-v1.glb",
+  "existingVariationName": "물탱크 소방차",
+  "newGLBCreated": true,
+  "koreanName": "물탱크 소방차",
+  "scientificName": "water tender",
+  "form": "water-tender",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "2축 바퀴 · 분리 운전석 · 2단 패널 보강 · 큰 물탱크·점검구 · 소방 장비 설계 1",
+  "designFeatures": [
+    "2축 바퀴",
+    "분리 운전석",
+    "2단 패널 보강",
+    "큰 물탱크·점검구",
+    "소방 장비 설계 1"
+  ],
+  "assetId": "ew3d-v96-water-tender-001-v1",
+  "glb": "045-water-tender/ew3d-v96-water-tender-001-v1.glb",
+  "preview": "045-water-tender/ew3d-v96-water-tender-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4784,
+    "depth": 3.435,
+    "height": 1.8027
+  },
+  "triangles": 1616,
+  "bytes": 212436,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.62,
+        0.2827290945327288,
+        1.056
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.62,
+        0.2827290945327288,
+        1.056
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.62,
+        0.2827290945327288,
+        -1.056
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.62,
+        0.2827290945327288,
+        -1.056
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-4": {
+      "position": [
+        -0.0,
+        0.9112290945327287,
+        -1.155
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.7174999999999998
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "534d261597ded0a696d0239e5e390402e824a155cdb461485fd74cf83d6b0394",
+  "fileSHA256": "efc09d8376101ea198493eebcc70fc740da618c367450a7cae65d8a9dd32f39a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

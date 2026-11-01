@@ -1,0 +1,82 @@
+{
+  "number": 15,
+  "typeNumber": 5,
+  "family": "multigeneration",
+  "typeName": "다세대 가족 단독주택",
+  "groupNumber": 1,
+  "group": "독립·소규모 주거",
+  "variant": 2,
+  "variantName": "상하 분리 생활부",
+  "name": "다세대 가족 단독주택 · 상하 분리 생활부",
+  "features": "상하 분리 생활부",
+  "assetId": "ew3d-bld-res-urban-multigeneration-002-v1",
+  "glb": "05-multigeneration/ew3d-bld-res-urban-multigeneration-002-v1.glb",
+  "dimensions": {
+    "width": 5.6,
+    "depth": 5.3149,
+    "height": 4.16
+  },
+  "entrance": {
+    "x": -0.4,
+    "y": 0.0,
+    "z": 1.88253,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 1730,
+  "bytes": 224748,
+  "geometrySHA256": "871cd073ea464f52baa95922ac62c79b75600d648fc805702ec77159f7a56b49",
+  "fileSHA256": "2ad51a8123e8b35f69e30bfb386ff032b19f32501d5b3cbf738a6d5896f1bacb",
+  "preview": "05-multigeneration/ew3d-bld-res-urban-multigeneration-002-v1-oblique.png",
+  "frontPreview": "05-multigeneration/ew3d-bld-res-urban-multigeneration-002-v1-front.png",
+  "sidePreview": "05-multigeneration/ew3d-bld-res-urban-multigeneration-002-v1-side.png",
+  "koreanName": "다세대 가족 단독주택",
+  "englishName": "urban multigeneration structure 2",
+  "dimensionsGameUnits": {
+    "width": 5.6,
+    "depth": 5.3149,
+    "height": 4.16
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        -0.4,
+        1.81,
+        -0.6075
+      ],
+      "size": [
+        4.4,
+        3.3,
+        3.7
+      ],
+      "rotation": 0,
+      "floors": 2
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 5,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

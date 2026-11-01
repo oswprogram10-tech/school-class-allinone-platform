@@ -1,0 +1,78 @@
+{
+  "number": 282,
+  "koreanName": "칠레딸기",
+  "scientificName": "Fragaria chiloensis",
+  "modeledTaxon": "Fragaria chiloensis",
+  "slug": "fragaria-chiloensis",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "칠레딸기"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-fragaria-chiloensis-001-v1",
+  "glb": "282-fragaria-chiloensis/ew3d-nature-flower-groundcover-fragaria-chiloensis-001-v1.glb",
+  "preview": "282-fragaria-chiloensis/ew3d-nature-flower-groundcover-fragaria-chiloensis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.293,
+    "depth": 0.3149,
+    "height": 0.0971
+  },
+  "triangles": 6216,
+  "bytes": 790692,
+  "habit": "mat",
+  "floralArchitecture": "strawberry",
+  "leafType": "trifoliate",
+  "signature": "mat / strawberry / trifoliate 잎 / 5갈래 기본 화피",
+  "petalColor": "F1EBDD",
+  "foliageColor": "9DB498",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.003519233450878359,
+        0.002286219800900351,
+        0.033261769636891404
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.03749942239520357,
+        0.002286219800900351,
+        0.033261769636891404
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.05785483779697716,
+        0.002286219800900351,
+        0.08948581095922437
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.013371346960660285,
+        0.002286219800900351,
+        -0.07900630911661194
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "0c883521d6b22a3f549bf04cda85be0c1b04dbefe4ea6961da8f6a09fedb240f",
+  "fileSHA256": "4f72a006ec499147047fa72b3692c18c952fc9b2d28f07501f0efe35c4bc0679",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

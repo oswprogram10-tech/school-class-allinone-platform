@@ -1,0 +1,52 @@
+{
+  "number": 280,
+  "assetId": "ew3d-bld-cct-c13-02-b-v1",
+  "candidateId": "C13-02",
+  "groupId": "C13",
+  "domain": "상업·생활",
+  "family": "수선·세탁·생활 수리",
+  "name": "셀프빨래방",
+  "koreanName": "셀프빨래방",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "shop",
+  "interiorType": "workshop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "작업창·수리대·픽업 선반",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C13/ew3d-bld-cct-c13-02-b-v1.glb",
+  "preview": "C13/ew3d-bld-cct-c13-02-b-v1-preview.png",
+  "rearPreview": "C13/ew3d-bld-cct-c13-02-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.7558,
+    "depth": 4.8114,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 6.7558,
+    "depth": 4.8114,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 1.9807,
+    "side": "+Z"
+  },
+  "triangles": 1179,
+  "bytes": 154896,
+  "geometrySHA256": "6af97da6f719b27972fd024b3c172782389572c67124759fc474dcd5e001f75c",
+  "fileSHA256": "669f17687d46a0eb2fb4ba95d98a24a4ba37c97651dae9728bbaa072358bab30",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

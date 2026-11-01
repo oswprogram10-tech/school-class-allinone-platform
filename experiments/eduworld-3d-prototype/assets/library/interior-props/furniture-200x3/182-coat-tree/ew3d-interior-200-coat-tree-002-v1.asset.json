@@ -1,0 +1,45 @@
+{
+  "number": 182,
+  "localIndex": 1,
+  "groupNumber": 19,
+  "group": "현관·욕실·생활 가구",
+  "koreanName": "코트 트리",
+  "scientificName": "coat tree",
+  "slug": "coat-tree",
+  "form": "coat-tree",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "보강·분할형",
+  "designFeatures": [
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-coat-tree-002-v1",
+  "glb": "182-coat-tree/ew3d-interior-200-coat-tree-002-v1.glb",
+  "preview": "182-coat-tree/ew3d-interior-200-coat-tree-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.624,
+    "depth": 0.6825,
+    "height": 1.65
+  },
+  "triangles": 260,
+  "bytes": 37832,
+  "anchors": {},
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "5b7e54f3d124dadd62ecca17d1a01c35bad715eb2abb66ad135f034278895dc5",
+  "fileSHA256": "d0ebf57a77af004d787e25c11ae82abb6bff863eff2bc816a526f7ac4cb13c46",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

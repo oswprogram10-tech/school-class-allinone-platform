@@ -1,0 +1,88 @@
+{
+  "checks": {
+    "teacherGroups": [
+      "수업하기",
+      "자료 준비",
+      "활동·기록",
+      "학급·설정"
+    ],
+    "localDiagnosticFunction": "undefined",
+    "localDiagnosticDestination": {
+      "context": "수업하기/실시간 생각 진단",
+      "headings": [
+        "자료 다운로드·운영 설정",
+        "온라인 이관 파일 만들기",
+        "AI 연결·운영 상태",
+        "학교 개인정보 처리 안내·승인 설정",
+        "저장한 문구·평가 기준 템플릿",
+        "개인정보 요청 처리",
+        "관리·평가 변경 이력 (최근 200건)",
+        "백업·복구·보존"
+      ]
+    },
+    "horizontal_1440": {
+      "viewport": 1440,
+      "scroll": 1440
+    },
+    "horizontal_1280": {
+      "viewport": 1280,
+      "scroll": 1280
+    },
+    "horizontal_1024": {
+      "viewport": 1024,
+      "scroll": 1024
+    },
+    "horizontal_768": {
+      "viewport": 768,
+      "scroll": 768
+    },
+    "touchSwitch": [
+      {
+        "id": "primary-nav-teacher-learn-menu",
+        "hidden": false,
+        "opacity": "0",
+        "open": false,
+        "focusable": 6
+      },
+      {
+        "id": "primary-nav-teacher-prepare-menu",
+        "hidden": false,
+        "opacity": "1",
+        "open": true,
+        "focusable": 3
+      },
+      {
+        "id": "primary-nav-teacher-activities-menu",
+        "hidden": true,
+        "opacity": "0",
+        "open": false,
+        "focusable": 5
+      },
+      {
+        "id": "primary-nav-teacher-settings-menu",
+        "hidden": true,
+        "opacity": "0",
+        "open": false,
+        "focusable": 4
+      }
+    ],
+    "touchSwitchKeyboardFocus": {
+      "label": "기존 학급 화면",
+      "menu": "primary-nav-teacher-learn-menu",
+      "opacity": "0"
+    },
+    "shortViewport": {
+      "height": 400,
+      "headerBottom": 121.796875,
+      "menuBottom": 381.796875,
+      "innerBottom": 431.796875,
+      "lastLabel": "기존 학급 화면",
+      "lastBottom": 422.609375,
+      "innerClientHeight": 310,
+      "innerScrollHeight": 370
+    }
+  },
+  "errors": [],
+  "scope": "local synthetic fixture only",
+  "completed": true
+}

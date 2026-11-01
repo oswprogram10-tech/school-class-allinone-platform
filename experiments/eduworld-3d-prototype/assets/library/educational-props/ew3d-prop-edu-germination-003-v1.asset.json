@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 30,
+  "slug": "germination",
+  "variant": 3,
+  "koreanName": "씨앗 발아 관찰대",
+  "variationName": "수경 재배 발아컵",
+  "assetId": "ew3d-prop-edu-germination-003",
+  "glb": "ew3d-prop-edu-germination-003-v1.glb",
+  "preview": "ew3d-prop-edu-germination-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.65,
+    "height": 0.7954
+  },
+  "triangles": 1952,
+  "bytes": 252988,
+  "meshSHA256": "6bcdb7c0b3d7dc0f17fa18c1d172442bf5c7d17b828a33d4ef89c75ca1410392",
+  "features": [
+    "hydroponic cups with visible roots"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

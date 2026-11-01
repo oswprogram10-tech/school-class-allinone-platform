@@ -1,0 +1,62 @@
+{
+  "number": 54,
+  "koreanName": "원추천인국",
+  "scientificName": "Rudbeckia fulgida",
+  "modeledTaxon": "Rudbeckia fulgida",
+  "slug": "rudbeckia-fulgida",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "원추천인국"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-rudbeckia-fulgida-002-v1",
+  "glb": "054-rudbeckia-fulgida/ew3d-nature-flower-groundcover-rudbeckia-fulgida-002-v1.glb",
+  "preview": "054-rudbeckia-fulgida/ew3d-nature-flower-groundcover-rudbeckia-fulgida-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5317,
+    "depth": 0.5793,
+    "height": 0.7133
+  },
+  "triangles": 2140,
+  "bytes": 276432,
+  "habit": "clump",
+  "floralArchitecture": "cone",
+  "leafType": "lance",
+  "signature": "clump / cone / lance 잎 / 12갈래 기본 화피",
+  "petalColor": "E5CA72",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.011859593180437944,
+        0.002009240273808111,
+        -0.020958339849030228
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.011859593180437944,
+        0.002009240273808111,
+        -0.020958339849030228
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "2655cf025cd32e3194c3493f6ab583c2766bf6f64f628d3c1b0187447486fb16",
+  "fileSHA256": "ca9e65ed5c5b6a5bde2d7a2a57edba86d9b63a0986de4c6af33ed5b2a7e44dff",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

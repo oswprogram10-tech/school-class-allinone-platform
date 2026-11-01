@@ -1,0 +1,15 @@
+기존 기준:
+- .mece/cells/A10-PUBLIC-SAFETY-20261025/TASK.md 및 REPORT.md
+- .mece/cells/A10-RATE-LIMIT-PRIVACY-20261025/REPORT.md
+- cloud/learning_routes.py, cloud/learning_extensions.py
+- firebase.production.json, cloud/run-service.template.yaml, cloud/DEPLOYMENT_REPORT.md, cloud/PHASE7_DEPLOYMENT_GATE.md
+- .mece/cells/A06-STANDARD-EVIDENCE-20261025/REPORT.md
+- .mece/cells/A07-CHOICE-DISTRIBUTIONS-20261025/REPORT.md
+
+공식 기술 근거:
+- Cloud Armor 요청 제한 개요: https://docs.cloud.google.com/armor/docs/rate-limiting-overview
+- Cloud Armor와 Cloud Run 통합 및 우회 차단: https://docs.cloud.google.com/armor/docs/integrating-cloud-armor?hl=en
+- Cloud Run 인그레스: https://docs.cloud.google.com/run/docs/securing/ingress?hl=en
+- Cloud Armor 보안 정책: https://docs.cloud.google.com/armor/docs/security-policy-overview
+- Cloud Armor 설정 권한: https://docs.cloud.google.com/armor/docs/configure-rate-limiting
+- Load Balancer IAM 역할: https://docs.cloud.google.com/load-balancing/docs/access-control

@@ -1,0 +1,78 @@
+{
+  "number": 47,
+  "localIndex": 6,
+  "groupNumber": 5,
+  "group": "책장·선반",
+  "koreanName": "벽 부착 선반",
+  "scientificName": "wall shelf",
+  "slug": "wall-shelf",
+  "form": "wall-shelf",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "보강·분할형",
+  "designFeatures": [
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-wall-shelf-002-v1",
+  "glb": "047-wall-shelf/ew3d-interior-200-wall-shelf-002-v1.glb",
+  "preview": "047-wall-shelf/ew3d-interior-200-wall-shelf-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.008,
+    "depth": 0.315,
+    "height": 0.9205
+  },
+  "triangles": 156,
+  "bytes": 26504,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.20454576859665136,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.5645457685966513,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        0.9245457685966514,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "wall-mount-03": {
+      "position": [
+        0.0,
+        0.3505457685966514,
+        -0.168
+      ],
+      "kind": "wall-mount"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "893448669acc59f6571414df9f3154cf5b3d887b3c22adc91b51940320cfc49b",
+  "fileSHA256": "adc0870d0312ec9e6842da4de75087d1ce5d7481c82e085790c63567cab6d946",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

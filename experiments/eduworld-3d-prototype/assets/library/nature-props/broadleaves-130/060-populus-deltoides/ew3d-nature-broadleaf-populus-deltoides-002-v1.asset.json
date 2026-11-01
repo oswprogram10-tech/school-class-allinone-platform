@@ -1,0 +1,79 @@
+{
+  "number": 60,
+  "koreanName": "미루나무",
+  "scientificName": "Populus deltoides",
+  "slug": "populus-deltoides",
+  "groupNumber": 12,
+  "group": "포플러·사시나무",
+  "architecture": "poplar",
+  "leafType": "triangle",
+  "signature": "삼각형 잎·높고 넓은 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-populus-deltoides-002-v1",
+  "glb": "060-populus-deltoides/ew3d-nature-broadleaf-populus-deltoides-002-v1.glb",
+  "preview": "060-populus-deltoides/ew3d-nature-broadleaf-populus-deltoides-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.5765,
+    "depth": 7.2869,
+    "height": 7.6132
+  },
+  "triangles": 3236,
+  "bytes": 414720,
+  "geometrySHA256": "92a7ed26443e98f06912f22a9237c6947021afc928f60ecca044fa689b423509",
+  "fileSHA256": "c8ae976142f7205fafb0b93e0d7ff36e2a72ea5cac06e01f50ef4cacef9ed6d7",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.06804882584474492,
+        0.008355249472101424,
+        -0.11452876136657175
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.06224506874553408,
+        2.517155249472102,
+        -0.04571681799707604
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.33188131093990403,
+        6.123555249472102,
+        -0.08292954972801916
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.395136,
+      "height": 2.5088000000000004,
+      "center": [
+        0.06804882584474492,
+        1.2627552494721017,
+        -0.11452876136657175
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

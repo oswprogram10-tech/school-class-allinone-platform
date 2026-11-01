@@ -1,0 +1,82 @@
+{
+  "number": 17,
+  "typeNumber": 6,
+  "family": "villa",
+  "typeName": "대형 단독·빌라",
+  "groupNumber": 1,
+  "group": "독립·소규모 주거",
+  "variant": 1,
+  "variantName": "긴 단층 빌라",
+  "name": "대형 단독·빌라 · 긴 단층 빌라",
+  "features": "긴 단층 빌라",
+  "assetId": "ew3d-bld-res-urban-villa-001-v1",
+  "glb": "06-villa/ew3d-bld-res-urban-villa-001-v1.glb",
+  "dimensions": {
+    "width": 7.5,
+    "depth": 4.62,
+    "height": 2.61
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 2.23,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 1202,
+  "bytes": 158060,
+  "geometrySHA256": "7b2710780eb5c482b68e849afc435883f81839fc15fbf689e90fcb14bd678556",
+  "fileSHA256": "5a2380c16beb056c71a61cce9d2d2cb2cf5abb41513268b3e147f7511ff4ba22",
+  "preview": "06-villa/ew3d-bld-res-urban-villa-001-v1-oblique.png",
+  "frontPreview": "06-villa/ew3d-bld-res-urban-villa-001-v1-front.png",
+  "sidePreview": "06-villa/ew3d-bld-res-urban-villa-001-v1-side.png",
+  "koreanName": "대형 단독·빌라",
+  "englishName": "urban villa structure 1",
+  "dimensionsGameUnits": {
+    "width": 7.5,
+    "depth": 4.62,
+    "height": 2.61
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        0.985,
+        -0.26
+      ],
+      "size": [
+        7.1,
+        1.65,
+        3.7
+      ],
+      "rotation": 0,
+      "floors": 1
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 6,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

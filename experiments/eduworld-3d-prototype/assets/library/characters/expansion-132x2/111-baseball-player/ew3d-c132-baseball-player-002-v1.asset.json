@@ -1,0 +1,171 @@
+{
+  "number": 111,
+  "groupNumber": 19,
+  "group": "체육·스포츠",
+  "name": "야구 선수",
+  "slug": "baseball-player",
+  "kind": "character",
+  "identifyingFeatures": "야구 모자·글러브·방망이 선택형",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "야구 선수",
+  "scientificName": "baseball player",
+  "form": "baseball-player",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-baseball-player-002-v1",
+  "glb": "111-baseball-player/ew3d-c132-baseball-player-002-v1.glb",
+  "preview": "111-baseball-player/ew3d-c132-baseball-player-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9473,
+    "depth": 0.4577,
+    "height": 1.7677
+  },
+  "nominalBodyHeightGameUnits": 1.73,
+  "triangles": 3334,
+  "bytes": 430596,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.37625024761968656,
+        1.264513809837637,
+        0.1457278600265386
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.3803850648241454,
+        0.9639326583188546,
+        0.1457278600265386
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        0.028021036305782225,
+        1.5906961835719848,
+        0.154040483596127
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.1108570557174412,
+        1.5906961835719848,
+        0.154040483596127
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.06943904601161172,
+        1.5754598286501706,
+        0.021349452501525118
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.06943904601161172,
+        0.0,
+        0.057626488029654054
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.06841368899527822,
+        0.0,
+        0.0006197179140228735
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.20729178101850165,
+        0.0,
+        0.11463325814528523
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.06943904601161172,
+        1.0572164639626145,
+        0.6225117555390902
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.06943904601161172,
+        0.05,
+        0.22882893546221247
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "sport 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "pouch 착용 소품",
+    "bat 손 도구",
+    "glove 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "sport",
+    "headgear": "cap",
+    "primary": "glove",
+    "secondary": "pouch",
+    "pose": "single"
+  },
+  "visualSignature": "뒤로 묶은 머리 · sport 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · bat 손 도구 · glove 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "ea94e9a76b97bd9dbe3d673631f5ae9ccbe2dd3f44e9c5b8126944d05756cd0e",
+  "fileSHA256": "f790cde029d3f7e1aa19b6455c652415f2867fcbc2598824472a4567e5a892ec",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "111-baseball-player/ew3d-c132-baseball-player-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

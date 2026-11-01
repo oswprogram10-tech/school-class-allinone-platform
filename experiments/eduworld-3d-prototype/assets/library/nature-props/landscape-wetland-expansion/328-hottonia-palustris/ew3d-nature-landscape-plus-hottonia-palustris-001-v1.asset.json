@@ -1,0 +1,65 @@
+{
+  "number": 328,
+  "koreanName": "물바이올렛",
+  "scientificName": "Hottonia palustris",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "water-violet",
+  "height": 0.35,
+  "seed": 1992441629,
+  "variantCount": 2,
+  "slug": "hottonia-palustris",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "깃털 잎과 수면 위 꽃대",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-hottonia-palustris-001-v1",
+  "glb": "328-hottonia-palustris/ew3d-nature-landscape-plus-hottonia-palustris-001-v1.glb",
+  "preview": "328-hottonia-palustris/ew3d-nature-landscape-plus-hottonia-palustris-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2923,
+    "depth": 0.3211,
+    "height": 0.3273
+  },
+  "triangles": 5120,
+  "bytes": 651928,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.01089928209839923,
+        0.0003610579783017646,
+        0.009419818855916667
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.01089928209839923,
+        0.43786105797830177,
+        0.009419818855916667
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "2f6f5701f1a82297ad58cc23c5cbd1fd5dc84fc8dc6fa15790d9a3e65f322b44",
+  "fileSHA256": "c7b0440c5ffd7b6c82652b8f41f325341c30883f6e4e8d19afaf187d1b45df5f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}
