@@ -797,6 +797,9 @@ class JigsawInquiryLocalMixin:
         now = utc_now()
 
         with self.connection() as db:
+            activity = self._get_activity_row(db, activity_id)
+            if activity['status'] in ('finished', 'paused'):
+                raise InquiryError('종료되거나 일시정지된 활동에는 제출할 수 없습니다.', 409)
             note_row = db.execute("SELECT version, mission_progress_json, conclusion FROM inquiry_shared_notes WHERE group_id=?", (group_id,)).fetchone()
             curr_version = note_row["version"] if note_row else 1
             new_version = curr_version + 1

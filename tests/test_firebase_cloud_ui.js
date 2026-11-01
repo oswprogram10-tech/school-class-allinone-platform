@@ -502,8 +502,8 @@ async function test(name,fn){await fn();checkNames.push(name);}
     h.context.FileReader=class { readAsDataURL(){this.result='data:image/png;base64,cG5n';this.onload();} };
     h.set('media-upload',({data})=>{assert.equal(data.media_type,'ocr_photo');assert.equal(data.assignment_id,'a1');assert.equal(data.base64,'cG5n');return {media_id:'m1'};});
     h.set('ocr-recognize',({data})=>{assert.deepEqual(data,{assignment_id:'a1',media_id:'m1'});return {raw_transcript:'읽어낸 문장'};});
-    h.run('var attached=[];var answer=el("textarea",null,{className:"answer"});answer.value="기존 글";mount.append(answer);');
-    await h.run('renderOcrPhotoComponent(mount,"a1",id=>attached.push(id))');h.field('cloudPhotoConsent').checked=true;h.field('cloudPhoto').files=[{name:'photo.png',type:'image/png',size:3}];
+    h.run('var attached=[];var writePane=el("div"),ocrPane=el("div");var answer=el("textarea",null,{className:"answer"});answer.value="기존 글";writePane.append(answer);mount.append(writePane,ocrPane);');
+    await h.run('renderOcrPhotoComponent(ocrPane,"a1",id=>attached.push(id))');h.field('cloudPhotoConsent').checked=true;h.field('cloudPhoto').files=[{name:'photo.png',type:'image/png',size:3}];
     await h.click('사진 자료로 등록하기');assert.deepEqual(Array.from(h.run('attached')),['m1']);await h.click('사진 글자 읽기 (온라인 서버)');assert.equal(h.field('cloudOcrDraft').value,'읽어낸 문장');await h.click('확인한 초안을 답안 상자에 넣기');assert.equal(h.run('answer.value'),'기존 글\n읽어낸 문장');
     assert.deepEqual(h.failures,[]);
   });

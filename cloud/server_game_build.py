@@ -11,7 +11,7 @@ import uuid
 from urllib.parse import urlsplit
 
 from .identity import IdentityError
-from .server_game_package import inspect_server_package
+from .server_game_package import inspect_server_package, validate_hashed_requirements
 
 
 def _validate_node_lockfiles(raw):
@@ -102,11 +102,7 @@ def prepare_build(source_bucket, build_bucket, submission, project, region):
             if "requirements.txt" not in archive.namelist():
                 raise IdentityError("Python 게임은 해시가 고정된 requirements.txt가 필요합니다.", 400, "HASHED_REQUIREMENTS_REQUIRED")
             requirements = archive.read("requirements.txt").decode("utf-8")
-        logical = requirements.replace("\\\n", " ")
-        for line in logical.splitlines():
-            line = line.strip()
-            if line and not line.startswith("#") and not re.fullmatch(r"[A-Za-z0-9_.-]+(?:\[[A-Za-z0-9_,.-]+\])?==[A-Za-z0-9_.+!-]+(?:\s+--hash=sha256:[a-f0-9]{64})+", line):
-                raise IdentityError("Python 의존성은 정확한 버전과 SHA-256 해시로 고정해 주세요.", 400, "HASHED_REQUIREMENTS_REQUIRED")
+        validate_hashed_requirements(requirements)
         lines.append(
             "RUN --mount=type=secret,id=artifact_token "
             "token=\"$(cat /run/secrets/artifact_token)\" && "

@@ -395,7 +395,10 @@ export const App: React.FC = () => {
 
   // Evaluate Stage Clear & Multi-Solution Rules
   const checkStageClear = (currentState: Record<string, PlacedItemState>) => {
-    const allSnapped = Object.values(currentState).every((s) => s.is_snapped);
+    const requiredItems = currentStage.items.filter(item => currentStage.containers.some(slot =>
+      slot.accept_tags.includes('*') || slot.accept_tags.includes(item.tag) ||
+      !!(item.sub_tag && slot.accept_tags.includes(item.sub_tag))));
+    const allSnapped = requiredItems.length > 0 && requiredItems.every(item => currentState[item.item_id]?.is_snapped);
     if (!allSnapped) return;
 
     let stars = 1;

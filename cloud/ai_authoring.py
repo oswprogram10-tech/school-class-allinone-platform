@@ -519,10 +519,15 @@ class AIAuthoringService:
         # Legacy rows are included when initializing the atomic usage ledger.
         daily_limit = int(os.environ.get("ESSAY_AI_DAILY_AUTHORING_LIMIT", "30"))
         usage_ref = self.db.collection("aiAuthoringDailyUsage").document(f"{teacher_id}__{today_prefix}")
-        legacy_daily_count = sum(
-            1 for job in self.db.collection("aiAuthoringJobs").where("owner_id", "==", teacher_id).stream()
-            if str((job.to_dict() or {}).get("created_at", "")).startswith(today_prefix)
-        )
+        legacy_daily_count = 0
+        if not usage_ref.get().exists:
+            from datetime import timedelta
+            day_start = today_prefix + 'T00:00:00'
+            day_end = (now + timedelta(days=1)).strftime('%Y-%m-%d') + 'T00:00:00'
+            legacy_daily_count = sum(1 for _ in self.db.collection('aiAuthoringJobs')
+                .where('owner_id', '==', teacher_id)
+                .where('created_at', '>=', day_start).where('created_at', '<', day_end).stream())
+
 
         transaction = self.db.transaction()
 

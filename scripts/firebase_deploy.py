@@ -472,6 +472,48 @@ def resume_build(client):
     log("Cloud Build succeeded")
 
 
+def route_to_ready_revision(client, service_path, expected_image, timeout=900):
+    """Route all service traffic to the verified image after its revision is ready."""
+    deadline = time.monotonic() + timeout
+    service = client.request("run.googleapis.com", service_path)
+    candidate = service.get("latestCreatedRevision")
+    if not candidate:
+        raise RuntimeError("Cloud Run did not report the newly created revision")
+
+    while True:
+        service = client.request("run.googleapis.com", service_path)
+        if service.get("latestCreatedRevision") != candidate:
+            raise RuntimeError("Cloud Run candidate changed during deployment")
+        revision = client.request("run.googleapis.com", "/v2/" + candidate)
+        image = (revision.get("containers") or [{}])[0].get("image")
+        if image != expected_image:
+            raise RuntimeError("Cloud Run candidate image does not match the requested release")
+        ready = next((row for row in revision.get("conditions", []) if row.get("type") == "Ready"), {})
+        if ready.get("state") == "CONDITION_SUCCEEDED":
+            break
+        if ready.get("state") == "CONDITION_FAILED":
+            raise RuntimeError("Cloud Run candidate failed readiness: " + (ready.get("message") or "unknown error"))
+        if time.monotonic() >= deadline:
+            raise RuntimeError("Cloud Run candidate is still not ready; inspect the revision before retrying")
+        time.sleep(3)
+
+    revision_id = candidate.rsplit("/", 1)[-1]
+    operation = client.request("run.googleapis.com", service_path + "?updateMask=traffic", "PATCH", {
+        "traffic": [{"type": "TRAFFIC_TARGET_ALLOCATION_TYPE_REVISION", "revision": revision_id, "percent": 100}]
+    })
+    client.wait("run.googleapis.com", operation["name"], "v2")
+
+    while True:
+        service = client.request("run.googleapis.com", service_path)
+        traffic = service.get("traffic") or []
+        if (service.get("latestReadyRevision") == candidate and len(traffic) == 1
+                and traffic[0].get("revision") == revision_id and traffic[0].get("percent") == 100):
+            return service
+        if time.monotonic() >= deadline:
+            raise RuntimeError("Cloud Run traffic did not converge on the verified candidate revision")
+        time.sleep(3)
+
+
 def deploy(client, activate=False, runtime_policy=None):
     state = load_state()
     if not state.get("image"):
@@ -511,7 +553,7 @@ def deploy(client, activate=False, runtime_policy=None):
         route(client, target)
         checked_runtime(client, state["image"])
     bind(client, "run.googleapis.com", base, "roles/run.invoker", "allUsers", "GET")
-    deployed = client.request("run.googleapis.com", base)
+    deployed = route_to_ready_revision(client, base, state["image"])
     deployed_image = state["image"]
     state = load_state()
     state.update(cloud_run_url=deployed["uri"], ready_revision=deployed.get("latestReadyRevision"), deployed_image=deployed_image,

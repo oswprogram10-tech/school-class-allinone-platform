@@ -211,8 +211,11 @@ class TasksAnnouncementsService:
         for sid in student_ids:
             record_id = f"{task_id}__{sid}"
             rec_ref = self.db.collection("generalTaskRecords").document(record_id)
-            if not rec_ref.get().exists:
-                rec_ref.set({
+            @self.identity._transactional
+            def initialize(tx):
+                if rec_ref.get(transaction=tx).exists:
+                    return
+                tx.create(rec_ref, {
                     "id": record_id,
                     "task_id": task_id,
                     "class_id": class_id,
@@ -227,6 +230,7 @@ class TasksAnnouncementsService:
                     "created_at": now_dt,
                     "updated_at": now_dt,
                 })
+            initialize(self.db.transaction())
 
     def _format_task(self, data):
         data = dict(data)

@@ -120,6 +120,14 @@ class GameHTTPHandler(http.server.SimpleHTTPRequestHandler):
 
         # 1) 교사 게임 룸 제어 (/api/game/control)
         if parsed.path == '/api/game/control':
+            origin = urllib.parse.urlsplit(self.headers.get('Origin', ''))
+            local = self.client_address[0] in {'127.0.0.1', '::1'}
+            allowed_origin = not self.headers.get('Origin') or (
+                origin.scheme == 'http' and origin.hostname in {'localhost', '127.0.0.1', '::1'}
+                and origin.port == GAME_PORT)
+            if not local or not allowed_origin:
+                self.send_error(403, 'Teacher control is available on the server PC only')
+                return
             action = payload.get('action') # 'start', 'stop', 'reset', 'change_game'
             with game_lock:
                 if action == 'start':

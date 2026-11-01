@@ -709,7 +709,8 @@ async function refresh() {
 }
 async function start({animateLogin = false, loginStartedAt = null, recordLogin = false, focusAfter = false} = {}) {
   if(user.role!==role) { await api('logout',{}); throw new Error('이 화면에 맞는 계정으로 로그인해 주세요.'); }
-  $('logout').hidden=false; $('identity').textContent=user.name;
+  $('auth').hidden=true; $('logout').hidden=false; $('identity').textContent=user.name;
+  try{Object.keys(localStorage).filter(k=>k.startsWith('tg3_canvas_draft_')).forEach(k=>localStorage.removeItem(k));}catch{}
   $('workspace').hidden=false; await refresh();
   if(role==='student'&&typeof EssayOffline!=='undefined'){
     try{const protectedKey=await api('offline-key');await EssayOffline.unlock(user,protectedKey.key);}
@@ -2774,7 +2775,7 @@ async function gradeView(parent,report,student) {
     mediaWrap.append(el('strong','제출된 그림·미디어 답안:'));
     student.version.media.forEach(m=>{
       if(m.media_type==='drawing'||m.mime_type?.startsWith('image/')){
-        mediaWrap.append(el('img',null,{src:'/api/media-download?id='+encodeURIComponent(m.id),alt:m.metadata?.alt_text||'학생 그림 답안',style:'max-width:100%;border-radius:6px;margin:8px 0;display:block;'}));
+        mediaWrap.append(el('img',null,{src:'/api/essay/media-download?id='+encodeURIComponent(m.id),alt:m.metadata?.alt_text||'학생 그림 답안',style:'max-width:100%;border-radius:6px;margin:8px 0;display:block;'}));
         if(m.metadata?.alt_text)mediaWrap.append(el('p','그림 설명: '+m.metadata.alt_text,{className:'muted'}));
       }
     });
@@ -3985,7 +3986,7 @@ async function studentAnswer(parent,id,options={}) {
   if(detail.problem.hint){const hint=el('details');add(hint,el('summary','힌트 보기'),el('p',detail.problem.hint));box.append(hint);}
   if(typeof renderAttachments==='function')renderAttachments(box,detail.problem.attachments||[],id,detail.problem.id);
   if(typeof renderWritingScaffold==='function')renderWritingScaffold(box,detail.problem,id);
-  let pendingMedia=[],voiceCard=null;
+  let pendingMedia=(detail.version?.media||[]).map(m=>m.id),mediaDirty=false,voiceCard=null;
   const editable=!['submitted','resubmission_complete'].includes(detail.answer?.submission_status);
   const hasMultimodal=editable&&qType==='essay'&&(typeof renderTouchCanvas==='function'||typeof renderVoiceInputComponent==='function'||typeof renderOcrPhotoComponent==='function');
   const writePane=el('div',null,{className:'expression-pane',role:hasMultimodal?'tabpanel':undefined,hidden:qType!=='essay'});
@@ -4035,7 +4036,7 @@ async function studentAnswer(parent,id,options={}) {
   const answer=field(writePane,'내 생각을 써 보세요','body',detail.version?.body||'','textarea');answer.className='answer';
   box.append(writePane);
   if(typeof renderTouchCanvas==='function'&&editable&&qType==='essay'){
-    renderTouchCanvas(drawPane,id,mid=>pendingMedia.push(mid));
+    renderTouchCanvas(drawPane,id,mid=>{if(!pendingMedia.includes(mid)){pendingMedia.push(mid);mediaDirty=true;dirty=true;}});
     box.append(drawPane);
   }
   if(typeof renderVoiceInputComponent==='function'&&editable&&qType==='essay'){
@@ -4043,14 +4044,14 @@ async function studentAnswer(parent,id,options={}) {
     box.append(voicePane);
   }
   if(typeof renderOcrPhotoComponent==='function'&&editable&&qType==='essay'){
-    renderOcrPhotoComponent(ocrPane,id,mid=>pendingMedia.push(mid));
+    renderOcrPhotoComponent(ocrPane,id,mid=>{if(!pendingMedia.includes(mid)){pendingMedia.push(mid);mediaDirty=true;dirty=true;}});
     box.append(ocrPane);
   }
   if(detail.version?.media?.length){
     const mediaCard=card(box,'제출한 그림·미디어 답안');
     detail.version.media.forEach(m=>{
       if(m.media_type==='drawing'||m.mime_type?.startsWith('image/')){
-        mediaCard.append(el('img',null,{src:'/api/media-download?id='+encodeURIComponent(m.id),alt:m.metadata?.alt_text||'학생 그림 답안',style:'max-width:100%;border-radius:6px;margin:8px 0;display:block;'}));
+        mediaCard.append(el('img',null,{src:'/api/essay/media-download?id='+encodeURIComponent(m.id),alt:m.metadata?.alt_text||'학생 그림 답안',style:'max-width:100%;border-radius:6px;margin:8px 0;display:block;'}));
         if(m.metadata?.alt_text)mediaCard.append(el('p','그림 설명: '+m.metadata.alt_text,{className:'muted'}));
       }
     });
@@ -4284,7 +4285,7 @@ async function studentAnswer(parent,id,options={}) {
   let localRevision='',localWrites=Promise.resolve();
   async function preserve(){
     if(typeof EssayOffline==='undefined'||!EssayOffline.ready())return;
-    const record={body:answer.value,structured_answer:currentStructured,baseVersion:version,pending,revision:crypto.randomUUID(),updatedAt:Date.now()};localRevision=record.revision;
+    const record={body:answer.value,structured_answer:currentStructured,baseVersion:version,pending,media_ids:[...new Set(pendingMedia)],revision:crypto.randomUUID(),updatedAt:Date.now()};localRevision=record.revision;
     localWrites=localWrites.catch(()=>{}).then(()=>EssayOffline.put(id,localClient,record));
     try{await localWrites;}catch(error){saved.textContent='기기 보관 실패: '+error.message;saved.className='error';}
   }
@@ -4302,7 +4303,7 @@ async function studentAnswer(parent,id,options={}) {
     };
     chain=chain.catch(()=>{}).then(async()=>{
       if(disposed)return;
-      if(!submit&&!dirty&&!pending&&!pendingMedia.length)return;
+      if(!submit&&!dirty&&!pending&&!mediaDirty)return;
       if(submit&&(!navigator.onLine||(typeof EssayOffline!=='undefined'&&EssayOffline.isOffline()))){
         if(pending&&pending.submit)pending=null;
         await preserve();
@@ -4317,14 +4318,14 @@ async function studentAnswer(parent,id,options={}) {
         async function transmit() {
           await preserve();
           const result=await api('answer',pending);
-          version=result.version;pending=null;pendingMedia=[];return result;
+          version=result.version;mediaDirty=JSON.stringify([...new Set(pendingMedia)].sort())!==JSON.stringify([...(pending.media_ids||[])].sort());pending=null;return result;
         }
         if(pending){
           const previous=pending,replayed=await transmit();
           const isSameBody=(previous.body===body);
           const isSameStructured=sameStructured(previous.structured_answer,currentStructured);
-          if(previous.submit||(isSameBody&&isSameStructured&&previous.submit===submit)){
-            dirty=(answer.value!==previous.body)||!sameStructured(previous.structured_answer,currentStructured);
+          if(previous.submit||(isSameBody&&isSameStructured&&!mediaDirty&&previous.submit===submit)){
+            dirty=mediaDirty||(answer.value!==previous.body)||!sameStructured(previous.structured_answer,currentStructured);
             await finished(replayed,previous.submit);
             return;
           }
@@ -4335,19 +4336,19 @@ async function studentAnswer(parent,id,options={}) {
           structured_answer:currentStructured?JSON.parse(JSON.stringify(currentStructured)):null,
           expected_version:version,
           submit,
-          media_ids:pendingMedia,
+          media_ids:[...new Set(pendingMedia)],
           request_id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2)
         };
         const savedStructured=pending.structured_answer;
         const r=await transmit();
-        dirty=(answer.value!==body)||!sameStructured(currentStructured,savedStructured);
+        dirty=mediaDirty||(answer.value!==body)||!sameStructured(currentStructured,savedStructured);
         await finished(r,submit);
       } catch(error) {if(error.status&&error.status<500&&error.status!==401)pending=null;dirty=true;await preserve();saved.textContent='저장 실패: '+error.message+' 기기 보관 상태를 확인하고 재시도해 주세요.';saved.className='error';if(error.status===409)conflicts.hidden=false;throw error;}
     });
     return chain;
   }
   async function finished(r,submitted){
-    if(submitted){dirty=false;pendingMedia=[];isSubmitted=true;updateStepBar(answer.value);}
+    if(submitted){dirty=false;isSubmitted=true;updateStepBar(answer.value);}
     notice();
     saved.textContent=submitted?'제출 완료 · '+stamp(r.saved_at):'저장됨 · '+stamp(r.saved_at);saved.className='saved';
     if(typeof EssayOffline!=='undefined'&&EssayOffline.ready()){
@@ -4378,7 +4379,7 @@ async function studentAnswer(parent,id,options={}) {
     records.forEach(record=>{
       const row=card(recovery,'보관 시각 '+stamp(record.updatedAt));row.append(el('pre',record.body));
       const restored=()=>{row.remove();if(!recovery.querySelector('.card'))recovery.hidden=true;};
-      const restore=button('이 답안 이어 쓰기',async()=>{if(!confirm('기기 보관 답안을 화면에 불러올까요? 서버 답안은 아직 바뀌지 않습니다.'))return;answer.value=record.body;if(record.structured_answer){currentStructured=record.structured_answer;renderStudentWidget();}version=record.baseVersion;pending=record.pending;dirty=true;count.textContent=answer.value.length+'자';await preserve();await EssayOffline.remove(id,record.client,record.revision);restored();saved.textContent='기기 답안 복원 · 서버 확인 전';},true);restore.disabled=answer.disabled;
+      const restore=button('이 답안 이어 쓰기',async()=>{if(!confirm('기기 보관 답안을 화면에 불러올까요? 서버 답안은 아직 바뀌지 않습니다.'))return;answer.value=record.body;if(record.structured_answer){currentStructured=record.structured_answer;renderStudentWidget();}version=record.baseVersion;pending=record.pending;pendingMedia=[...new Set(record.media_ids||record.pending?.media_ids||pendingMedia)];dirty=true;count.textContent=answer.value.length+'자';await preserve();await EssayOffline.remove(id,record.client,record.revision);restored();saved.textContent='기기 답안 복원 · 서버 확인 전';},true);restore.disabled=answer.disabled;
       add(row,restore,button('이 기기 보관본 지우기',async()=>{if(!confirm('서버 자료는 유지됩니다. 이 기기의 보관본을 지울까요?'))return;await EssayOffline.remove(id,record.client,record.revision);restored();},true));
     });
   }else recovery.hidden=true;

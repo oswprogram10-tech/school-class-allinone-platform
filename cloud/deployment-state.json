@@ -12,30 +12,30 @@
     "currency": "KRW",
     "units": "10000"
   },
-  "build_operation": "operations/build/schoolclassscorecheck/NWU0ZjQyZDEtYmQxMy00MjMwLWEyZGUtMmY3NTBjODQyNjE4",
-  "build_image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/api:32350358a27bf445",
-  "build_source_sha256": "32350358a27bf4454e524212d3c19700a08ff6c39134a9051985f57daeae3be1",
+  "build_operation": "operations/build/schoolclassscorecheck/ODMzMjljMWEtYzg0ZS00N2VjLThkZDgtNDJkYzBhYmMyNzRk",
+  "build_image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/api:f0e74ca7b6f8fea4",
+  "build_source_sha256": "f0e74ca7b6f8fea490db10df1dc457461f8cf8b47ebad8f16c404e1c9bbcccfe",
   "live_auth_revocation_verified": true,
-  "build_id": "5e4f42d1-bd13-4230-a2de-2f750c842618",
-  "image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/api@sha256:c7524de3117f2c82a3549dbeebb7cb06dd71ec71372681e37572f553479d6e70",
+  "build_id": "83329c1a-c84e-47ec-8dd8-42dc0abc274d",
+  "image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/api@sha256:e74902aba433328a2f74430d190a1f2c8e3e5040348d048bf69f9ef48813d144",
   "build_status": "SUCCESS",
   "cloud_run_url": "https://think-grow-api-hsadavgjkq-uc.a.run.app",
-  "ready_revision": "projects/schoolclassscorecheck/locations/us-central1/services/think-grow-api/revisions/think-grow-api-00056-kk8",
+  "ready_revision": "projects/schoolclassscorecheck/locations/us-central1/services/think-grow-api/revisions/think-grow-api-00058-976",
   "service_state": "active",
   "production_ready": true,
-  "previous_ready_revision": "projects/schoolclassscorecheck/locations/us-central1/services/think-grow-api/revisions/think-grow-api-00054-4st",
-  "deploy_operation": "projects/schoolclassscorecheck/locations/us-central1/operations/7c654e20-b925-42d4-94d6-f6a731f2bb9b",
-  "deployed_image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/api@sha256:c7524de3117f2c82a3549dbeebb7cb06dd71ec71372681e37572f553479d6e70",
-  "verified_image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/api@sha256:c7524de3117f2c82a3549dbeebb7cb06dd71ec71372681e37572f553479d6e70",
+  "previous_ready_revision": "projects/schoolclassscorecheck/locations/us-central1/services/think-grow-api/revisions/think-grow-api-00056-kk8",
+  "deploy_operation": "projects/schoolclassscorecheck/locations/us-central1/operations/adb37c7a-389a-466a-a6d5-fc9a86ff4a38",
+  "deployed_image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/api@sha256:e74902aba433328a2f74430d190a1f2c8e3e5040348d048bf69f9ef48813d144",
+  "verified_image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/api@sha256:e74902aba433328a2f74430d190a1f2c8e3e5040348d048bf69f9ef48813d144",
   "live_onboarding_verified": true,
   "live_hosting_verified": true,
-  "hosting_verified_image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/api@sha256:c7524de3117f2c82a3549dbeebb7cb06dd71ec71372681e37572f553479d6e70",
-  "hosting_release": "sites/schoolclassscorecheck/releases/1793450792478000",
-  "hosting_release_time": "2026-10-31T12:46:32.478Z",
-  "hosting_file_count": 350,
-  "hosting_total_bytes": 12535477,
-  "hosting_manifest_sha256": "a587c86e50c806a9b5cad81fe3e07c6964b05fccbb3df6c3dee4e71a3a472a42",
-  "github_release_commit": "e6b8b4e4",
+  "hosting_verified_image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/api@sha256:e74902aba433328a2f74430d190a1f2c8e3e5040348d048bf69f9ef48813d144",
+  "hosting_release": "sites/schoolclassscorecheck/releases/1793507109085000",
+  "hosting_release_time": "2026-11-01T04:25:09.085Z",
+  "hosting_file_count": 298,
+  "hosting_total_bytes": 10335306,
+  "hosting_manifest_sha256": "7973b6172baea78d1fc27716de62b9ad373d9c2dacb31ff726c66da16cb166a1",
+  "github_release_commit": "00ea3080642ddb26685aaec6d788b04d5cbabc0b",
   "live_active_verified": true,
   "live_session_api_revocation_verified": true,
   "backup_scheduler": "projects/schoolclassscorecheck/locations/us-central1/jobs/think-grow-account-backups",
@@ -53,204 +53,13 @@
   "lesson_close_backup_verified": true,
   "lesson_close_backup_verified_run_id": "65eb6d915ca7c67a887c36c277e97c21",
   "lesson_close_backup_manifest_sha256": "edd074ebb8c4e3117cb0e628cdbabca4d82b80d5310ce450022715b6d6a2d21e",
-  "traffic_rollback_revision": "projects/schoolclassscorecheck/locations/us-central1/services/think-grow-api/revisions/think-grow-api-00027-q4s",
-  "traffic_rollback_percent": 100,
-  "school_signup_verified_revision": "projects/schoolclassscorecheck/locations/us-central1/services/think-grow-api/revisions/think-grow-api-00056-kk8",
-  "school_signup_cleanup_pending": false,
-  "school_signup_release": {
-    "report": "docs/live-school-signup-release-2026-10-22.json",
-    "hosting_version": "sites/schoolclassscorecheck/versions/97adfeb39333b8b7",
-    "hosting_file_count": 304,
-    "runtime_revision": "think-grow-api-00030-6rt",
-    "operational_checks_passed": 51,
-    "synthetic_documents_removed": 14,
-    "cleanup_verified": true,
-    "finished_at": "2026-10-22T10:06:33.854107+00:00"
-  },
-  "hosting_ui_release": {
-    "report": "docs/releases/hosting-ui-release-2026-10-23.json",
-    "version": "sites/schoolclassscorecheck/versions/459937b9d9117c07",
-    "public_assets_verified": 302,
-    "changed_files": 285,
-    "preserved_firebase_system_files": 2,
-    "verified_at": "2026-10-23T08:17:01.138741+00:00"
-  },
-  "school_signup_release_latest": {
-    "report": "docs/releases/live-school-signup-verification-2026-10-23.json",
-    "hosting_version": "sites/schoolclassscorecheck/versions/459937b9d9117c07",
-    "hosting_file_count": 304,
-    "runtime_revision": "think-grow-api-00033-t8n",
-    "operational_checks_passed": 51,
-    "synthetic_documents_removed": 14,
-    "cleanup_verified": true,
-    "finished_at": "2026-10-23T08:04:02.604756+00:00"
-  },
-  "school_signup_release_2026_10_28": {
-    "report": "docs/live-school-signup-release-2026-10-28.json",
-    "runtime_revision": "think-grow-api-00044-v9k",
-    "operational_checks_passed": 63,
-    "synthetic_documents_removed": 14,
-    "cleanup_verified": true,
-    "finished_at": "2026-10-28T08:45:36.038931+00:00"
-  },
-  "static_ui_release_20261024": {
-    "receipt": "docs/public-home-release-2026-10-24.json",
-    "hosting_version": "sites/schoolclassscorecheck/versions/2ee898d41c56ca5b",
-    "backend_revision_unchanged": "projects/schoolclassscorecheck/locations/us-central1/services/think-grow-api/revisions/think-grow-api-00035-bfv",
-    "verified_assets": 308,
-    "anonymous_browser_checks": 33,
-    "no_production_data_mutation": true
-  },
-  "eduworld_marketplace_release": {
-    "captured_at": "2026-10-24T05:05:40.008191+00:00",
-    "passed": true,
-    "hosting_release": "sites/schoolclassscorecheck/releases/1792818016990000",
-    "hosting_version": "sites/schoolclassscorecheck/versions/d4937b7750918b77",
-    "active_revision": "projects/schoolclassscorecheck/locations/us-central1/services/think-grow-api/revisions/think-grow-api-00037-6dp",
-    "hosting_file_count": 307,
-    "hosting_managed_extra_paths": [
-      "__/firebase/init.js",
-      "__/firebase/init.json"
-    ],
-    "hosting_bytes": 10757016,
-    "all_hosting_sha256_match": true,
-    "public_probes": {
-      "health": {
-        "actual": 200,
-        "expected": 200
-      },
-      "ready": {
-        "actual": 200,
-        "expected": 200
-      },
-      "api/essay/classes": {
-        "actual": 401,
-        "expected": 401
-      },
-      "api/marketplace/search": {
-        "actual": 401,
-        "expected": 401
-      }
-    },
-    "eduworld_unauthenticated_status": 401,
-    "synthetic_signup_checks": 51,
-    "synthetic_cleanup_verified": true,
-    "live_gameplay_verified": false
-  },
-  "engine_origin_fix_release": {
-    "captured_at": "2026-10-24T05:24:19.249612+00:00",
-    "passed": true,
-    "hosting_release": "sites/schoolclassscorecheck/releases/1792819259820000",
-    "hosting_version": "sites/schoolclassscorecheck/versions/4c37fdf7d2df15a0",
-    "unchanged_backend_revision": "projects/schoolclassscorecheck/locations/us-central1/services/think-grow-api/revisions/think-grow-api-00037-6dp",
-    "changed_public_files": [
-      {
-        "path": "cloud-games.html",
-        "status": 200,
-        "sha256": "a2ea85ddfe3a5193bebb761c34c96288a897ca2904ec841663bd7f507a1bfe2d"
-      },
-      {
-        "path": "game-entry.html",
-        "status": 200,
-        "sha256": "9854d2293204f6425226c515fbff6d193da387fa8e57a6fea07a57829c5f36fb"
-      },
-      {
-        "path": "교사용_프로그램/game-hub.html",
-        "status": 200,
-        "sha256": "a2ea85ddfe3a5193bebb761c34c96288a897ca2904ec841663bd7f507a1bfe2d"
-      }
-    ],
-    "unchanged_file_count": 304,
-    "origin_and_ticket_guards": [
-      {
-        "origin": "null",
-        "status": 403,
-        "expected": 403
-      },
-      {
-        "origin": "https://wrong.invalid",
-        "status": 403,
-        "expected": 403
-      },
-      {
-        "origin": "https://schoolclassscorecheck.web.app",
-        "status": 401,
-        "expected": 401
-      }
-    ],
-    "foundation_regression_tests_passed": 14,
-    "live_teacher_entry": {
-      "game": "alley8",
-      "teacher_host_loaded": true,
-      "server_connected": true,
-      "existing_room_reopened_or_code_changed": false
-    },
-    "student_entry_policy_fixed": true,
-    "student_gameplay_verified": false
-  },
-  "eduworld_release_20261029": {
-    "report": "docs/releases/eduworld-release-2026-10-29.json",
-    "passed": true,
-    "code_commit": "bc07ff87",
-    "image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/api@sha256:c4592b13852ee2125d87af161657e3bc91684e25e10c53b6ebbd3575bda23276",
-    "active_revision": "projects/schoolclassscorecheck/locations/us-central1/services/think-grow-api/revisions/think-grow-api-00080-zac",
-    "previous_revision": "projects/schoolclassscorecheck/locations/us-central1/services/think-grow-api/revisions/think-grow-api-00044-v9k",
-    "runtime_environment_unchanged": true,
-    "api_source_base": "e1e68132",
-    "eduworld_tests_passed": 126,
-    "registration_tests_passed": 3,
-    "preview_checks": {
-      "/health": 200,
-      "/ready": 200,
-      "/api/essay/classes": 401,
-      "/api/marketplace/search": 401
-    },
-    "direct_checks": {
-      "/health": 200,
-      "/ready": 200,
-      "/api/essay/classes": 401,
-      "/api/marketplace/search": 401
-    },
-    "hosting_checks": {
-      "/health": 200,
-      "/ready": 200,
-      "/api/essay/classes": 401,
-      "/api/marketplace/search": 401
-    },
-    "live_gameplay_verified": false,
-    "b21_b22_included": false,
-    "finished_at": "2026-10-28T20:23:39.768726+00:00"
-  },
-  "build_source_kind": "single_file_overlay",
-  "build_parent_image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/api@sha256:2e6f06286e3d8c98e84cb31787c69b2a00d34f16a6a347c4e84be81e855c35bd",
-  "build_patch_sha256": "561373655d0414e2b2638c430292982392bd08c6bbfe54b92eaba65f3712d500",
-  "b21_b22_integration": {
-    "status": "deployed_and_pushed",
-    "runtime_revision": "projects/schoolclassscorecheck/locations/us-central1/services/think-grow-api/revisions/think-grow-api-00084-vom",
-    "hosting_version": "sites/schoolclassscorecheck/versions/3badfdb0f5ce80b1",
-    "teacher_b22_sso_verified": true,
-    "teacher_b21_denied": true,
-    "student_and_school_admin_live_e2e": false,
-    "catalog_advertised": true,
-    "cleanup_verified": true,
-    "receipt": "docs/releases/b21-b22-hosting-release-2026-10-29.json",
-    "github_pushed": true,
-    "github_commit": "20a04bdf"
-  },
-  "build_source_object": "sources/apps/oidc-basic-fix/6bede3e01c31417bd03f3f9aa41e9123a7c1d325a96413b23373620c1f28b599.tar.gz",
-  "portone_marketplace_test_release": {
-    "github_commit": "becc38b5",
-    "release_tool_commit": "e6b8b4e4",
-    "runtime_revision": "think-grow-api-00056-kk8",
-    "maintenance_revision": "think-grow-api-00055-w5g",
-    "image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/api@sha256:c7524de3117f2c82a3549dbeebb7cb06dd71ec71372681e37572f553479d6e70",
-    "hosting_release": "sites/schoolclassscorecheck/releases/1793450792478000",
-    "hosting_file_count": 350,
-    "operational_checks_passed": 63,
-    "synthetic_documents_removed": 14,
-    "cleanup_verified": true,
-    "payment_mode": "off",
-    "portone_test_credentials_configured": false,
-    "finished_at": "2026-10-31T12:50:01.135293+00:00"
-  }
+  "source_commit": "1fd27db46b02530e0c2396b4b42642a1c99c916f",
+  "source_tree": "dd476d55fe7b10fe35c329375f43805770b4a475",
+  "hosting_bytes": 10329385,
+  "firestore_index_count": 44,
+  "firestore_field_override_count": 12,
+  "firestore_required_index": "projects/schoolclassscorecheck/databases/(default)/collectionGroups/aiAuthoringJobs/indexes/CICAgNj4ho8K",
+  "firestore_required_index_state": "READY",
+  "release_scope": "limited_online_pilot",
+  "legacy_feature_parity": false
 }

@@ -39,10 +39,12 @@ def validate_release_identity(version):
     fields = set(version)
     valid_fields = fields in ({'name', 'version', 'tag'}, {'name', 'version', 'tag', 'releaseName'})
     supported_version = isinstance(value, str) and bool(
-        re.fullmatch(r'(?:2\.0|3\.[01](?:-(?:alpha|beta|rc)\.[1-9][0-9]*)?)', value)
+        re.fullmatch(r'(?:2\.0|3\.[01](?:-(?:alpha|beta|rc)\.[1-9][0-9]*)?|4\.0)', value)
     )
-    stable_label_matches = (value == '3.1' and version.get('releaseName') == 'Stable 1.0') or (
-        value != '3.1' and 'releaseName' not in version
+    release_labels = {'3.1': 'Stable 1.0', '4.0': '정식 버전 2.0'}
+    stable_label_matches = (
+        version.get('releaseName') == release_labels[value]
+        if value in release_labels else 'releaseName' not in version
     )
     if (not valid_fields or version.get('name') != '생각쑥쑥' or not supported_version
             or version.get('tag') != 'v' + value or not stable_label_matches):

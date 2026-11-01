@@ -276,13 +276,6 @@ class EvaluationMediaMixin:
         else:
             raise IdentityError("미디어 업로드 권한이 없습니다.", 403, "ACCESS_DENIED")
 
-        existing_media = self.db.collection("answerMedia")\
-            .where("assignment_id", "==", assignment_id)\
-            .where("student_id", "==", student_id).stream()
-        current_total = sum((m.to_dict() or {}).get("byte_size", 0) for m in existing_media)
-        if current_total + byte_size > MAX_MEDIA_TOTAL_BYTES:
-            raise IdentityError("과제당 미디어 총 허용 용량(15MB)을 초과했습니다.", 413, "REQUEST_TOO_LARGE")
-
         same_hash_docs = list(self.db.collection("answerMedia")
                               .where("assignment_id", "==", assignment_id)
                               .where("student_id", "==", student_id)
@@ -298,6 +291,13 @@ class EvaluationMediaMixin:
                 "reused": True,
                 "deduplicated": True,
             }
+
+        existing_media = self.db.collection("answerMedia")\
+            .where("assignment_id", "==", assignment_id)\
+            .where("student_id", "==", student_id).stream()
+        current_total = sum((m.to_dict() or {}).get("byte_size", 0) for m in existing_media)
+        if current_total + byte_size > MAX_MEDIA_TOTAL_BYTES:
+            raise IdentityError("과제당 미디어 총 허용 용량(15MB)을 초과했습니다.", 413, "REQUEST_TOO_LARGE")
 
         media_id = uuid.uuid4().hex
         now = datetime.now(timezone.utc)

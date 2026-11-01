@@ -199,7 +199,7 @@ def dispatch(handler):
                 'peer-review-task':lambda:service.get_peer_review_task(actor,q('assignment_id')),
                 'peer-reviews-teacher':lambda:service.list_peer_reviews_for_teacher(actor,q('assignment_id'),q('status') or None),
                 'peer-reviews-received':lambda:service.get_received_peer_reviews(actor,q('assignment_id')),
-                'media-integrity':lambda:service.verify_media_integrity(),
+                'media-integrity':lambda:service.verify_media_integrity(actor),
                 'ocr-available':lambda:{'available':service.is_local_ocr_available(),'engine':'Tesseract (kor)','languages':list(service.get_tesseract_languages())},
                 'evidence-search':lambda:service.search_local_evidence(actor,{'query':q('query') or '','class_id':q('class_id') or None,'subject':q('subject') or None}),
                 'ai-cost-observability':lambda:service.get_ai_cost_observability(actor,q('class_id') or None),

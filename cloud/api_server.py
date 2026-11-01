@@ -352,7 +352,7 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                     from .engine_bridge import EngineBridge
                     EngineBridge.require_internal(self.headers.get("Authorization", ""))
                     action = path.removeprefix("/internal/engines/")
-                    if self.command != "POST" or action not in {"exchange", "authorize", "lease", "checkpoint"}:
+                    if self.command != "POST" or action not in {"exchange", "authorize", "lease", "renew_lease", "checkpoint"}:
                         self.send_json(404, {"error": "Not found"}); return
                     if settings.service_state != "active" and action != "checkpoint":
                         self.send_json(503, {"error": "게임 서버 점검 중입니다.", "code": "MAINTENANCE_READ_ONLY"}); return

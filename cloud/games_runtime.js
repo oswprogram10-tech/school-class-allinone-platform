@@ -113,7 +113,7 @@ function createGateway(options){
    const spec=SPECS[id],port=await availablePort(),dataDir=path.join(root,id,ctx.class_id,crypto.randomUUID());fs.mkdirSync(dataDir,{recursive:true});
    if(engines.size>=maxEngines){const e=Error('동시에 실행할 수 있는 게임 방 수에 도달했습니다. 다른 방을 닫고 다시 시도해 주세요.');e.status=429;e.code='GAME_RUNTIME_CAPACITY';throw e;}
    if(id==='edu-runner-3d'&&lease.state?.database){const raw=Buffer.from(lease.state.database,'base64');if(raw.length>8*1024*1024)throw Error('Engine database too large');fs.writeFileSync(path.join(dataDir,'edu-runner.sqlite'),raw,{flag:'wx'});}
-   const engine={id,key,port,secret:crypto.randomBytes(32).toString('hex'),instance:crypto.randomUUID(),scope:{class_id:ctx.class_id},roomCode:ctx.room_code,fence:lease.fence,ready:false,sockets:new Set()};
+   const engine={id,key,port,secret:crypto.randomBytes(32).toString('hex'),instance:crypto.randomUUID(),scope:{class_id:ctx.class_id},roomCode:ctx.room_code,fence:lease.fence,runId:lease.run_id,ready:false,sockets:new Set()};
    const env={PATH:process.env.PATH,NODE_ENV:'production',PORT:String(spec.port),PICO_PORT:String(spec.port),CLASSROOM_GAME_PORT:String(spec.port),CLASSROOM_GAME_ID:id,
     CLASSROOM_GAME_INSTANCE:engine.instance,CLASSROOM_GAME_SCOPE:JSON.stringify(engine.scope),CLASSROOM_AUTH_SECRET:engine.secret,
     CLASSROOM_GAME_DATA_DIR:dataDir,THINKGROW_CLOUD_RUNTIME:'1'};
@@ -128,7 +128,7 @@ function createGateway(options){
     while(true){if(engine.child.exitCode!==null)throw Error('Bundled engine exited');try{await new Promise((resolve,reject)=>{const r=http.get({host:'127.0.0.1',port,path:'/api/health',headers:childHeaders({headers:{},method:'GET'},engine,{role:'health'},'/api/health')},s=>{s.resume();s.statusCode===200?resolve():reject(Error('health'));});r.on('error',reject);r.setTimeout(1000,()=>r.destroy());});break;}catch(e){if(Date.now()>until)throw e;await new Promise(r=>setTimeout(r,100));}}
     if(lease.state)await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>{engine.child.off('message',listener);reject(Error('Restore timeout'));},4000);const listener=m=>{if(m?.type==='thinkgrow-restored'){clearTimeout(timeout);engine.child.off('message',listener);resolve();}};engine.child.on('message',listener);engine.child.send({type:'thinkgrow-restore',state:lease.state});});
     engine.ready=true;let busy=false;
-    engine.timer=setInterval(async()=>{if(busy)return;busy=true;try{const renewed=await call('lease',{game_id:id,session,runtime_id:runtimeId});if(renewed.fence!==engine.fence)throw Error('Fence lost');await snapshot(engine);}catch{await stop(engine);}finally{busy=false;}},5000);
+    engine.timer=setInterval(async()=>{if(busy)return;busy=true;try{const renewed=await call('renew_lease',{game_id:id,class_id:engine.scope.class_id,run_id:engine.runId,runtime_id:runtimeId,fence:engine.fence});if(renewed.fence!==engine.fence)throw Error('Fence lost');await snapshot(engine);}catch{await stop(engine);}finally{busy=false;}},5000);
     return engine;
    }catch(e){await stop(engine);throw e;}
   })();starting.set(key,job);try{return await job;}finally{starting.delete(key);}

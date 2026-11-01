@@ -294,14 +294,6 @@ class EssayStage3Mixin:
             else:
                 raise self.Error('미디어 업로드 권한이 없습니다.', 403)
 
-            # Quota check: 15MB total per student per assignment
-            current_total = db.execute(
-                "SELECT COALESCE(SUM(byte_size), 0) as total FROM answer_media WHERE assignment_id=? AND student_id=?",
-                (assignment_id, student_id)
-            ).fetchone()['total']
-            if current_total + byte_size > 15 * 1024 * 1024:
-                raise self.Error('과제당 미디어 총 허용 용량(15MB)을 초과했습니다.', 413)
-
             # Idempotency: check if identical content already uploaded for this student on this assignment
             existing = db.execute(
                 "SELECT id, sha256, byte_size FROM answer_media WHERE assignment_id=? AND student_id=? AND sha256=?",
@@ -316,6 +308,14 @@ class EssayStage3Mixin:
                     'reused': True,
                     'deduplicated': True
                 }
+
+            # Quota check: 15MB total per student per assignment
+            current_total = db.execute(
+                "SELECT COALESCE(SUM(byte_size), 0) as total FROM answer_media WHERE assignment_id=? AND student_id=?",
+                (assignment_id, student_id)
+            ).fetchone()['total']
+            if current_total + byte_size > 15 * 1024 * 1024:
+                raise self.Error('과제당 미디어 총 허용 용량(15MB)을 초과했습니다.', 413)
 
             media_id = uuid.uuid4().hex
             now_ts = datetime.now(timezone.utc).isoformat()
@@ -391,12 +391,19 @@ class EssayStage3Mixin:
             db.execute("INSERT OR IGNORE INTO answer_version_media(version_id, media_id) VALUES (?,?)", (version_id, mid))
             db.execute("UPDATE answer_media SET answer_version_id=? WHERE id=? AND answer_version_id IS NULL", (version_id, mid))
 
-    def verify_media_integrity(self):
+    def verify_media_integrity(self, actor=None):
         """Audit and disaster recovery tool: verifies SHA-256 and byte sizes of all stored media blobs."""
         with self.read_connection() as db:
-            rows = db.execute("SELECT id, sha256, byte_size, content FROM answer_media").fetchall()
+            if actor is not None:
+                actor_id = actor['id'] if isinstance(actor, dict) else actor
+                user = db.execute("SELECT role FROM users WHERE id=?", (actor_id,)).fetchone()
+                if not user or user['role'] != 'teacher':
+                    raise self.Error('교사만 미디어 무결성을 검사할 수 있습니다.', 403)
+            rows = db.execute("SELECT id, sha256, byte_size, content FROM answer_media")
+            total = 0
             corrupt = []
             for r in rows:
+                total += 1
                 content = r['content']
                 if len(content) != r['byte_size']:
                     corrupt.append(r['id'])
@@ -405,8 +412,8 @@ class EssayStage3Mixin:
                 if sha != r['sha256']:
                     corrupt.append(r['id'])
             return {
-                'total_count': len(rows),
-                'healthy_count': len(rows) - len(corrupt),
+                'total_count': total,
+                'healthy_count': total - len(corrupt),
                 'corrupt_ids': corrupt,
                 'status': 'valid' if not corrupt else 'corrupt'
             }
@@ -419,45 +426,27 @@ class EssayStage3Mixin:
         and links them immutably to the created answer version with strict ownership verification.
         """
         media_ids = payload.get('media_ids', [])
-        if not isinstance(media_ids, list):
+        if not isinstance(media_ids, list) or any(not isinstance(mid, str) or not mid or len(mid) > 128 for mid in media_ids):
             raise self.Error('첨부 미디어 목록을 확인해 주세요.')
 
-        actor_id = actor['id'] if isinstance(actor, dict) else actor
         asgn_id = payload.get('assignment_id')
         if not asgn_id:
             raise self.Error('과제 ID를 확인해 주세요.')
 
-        # Validate media ownership and assignment BEFORE saving
-        if media_ids:
-            with self.read_connection() as db:
-                for mid in media_ids:
-                    row = db.execute(
-                        "SELECT id, student_id, assignment_id FROM answer_media WHERE id = ?",
-                        (mid,)
-                    ).fetchone()
-                    if not row:
-                        raise self.Error('첨부 미디어를 찾을 수 없습니다.', 404)
-                    if row['student_id'] != actor_id:
-                        raise self.Error('다른 학생의 미디어 자료는 본인 답안에 연결할 수 없습니다.', 403)
-                    if row['assignment_id'] != asgn_id:
-                        raise self.Error('해당 과제의 미디어 자료만 연결할 수 있습니다.', 400)
-
-        # If student submits drawing/media without text body, use standard indicator
         if payload.get('submit') and not payload.get('body', '').strip() and media_ids:
             payload = dict(payload, body='[미디어 표현 답안]')
+        return super().save(actor, payload)
 
-        res = super().save(actor, payload)
+    def validate_answer_media(self, db, actor, assignment_id, media_ids):
+        for mid in media_ids:
+            row = db.execute("SELECT student_id, assignment_id FROM answer_media WHERE id=?", (mid,)).fetchone()
+            if not row:
+                raise self.Error('첨부 미디어를 찾을 수 없습니다.', 404)
+            if row['student_id'] != actor:
+                raise self.Error('다른 학생의 미디어 자료는 본인 답안에 연결할 수 없습니다.', 403)
+            if row['assignment_id'] != assignment_id:
+                raise self.Error('해당 과제의 미디어 자료만 연결할 수 있습니다.', 400)
 
-        if media_ids and res.get('answer_id'):
-            with self.connection() as db:
-                ver_row = db.execute(
-                    "SELECT id FROM answer_versions WHERE answer_id=? AND version=?",
-                    (res['answer_id'], res['version'])
-                ).fetchone()
-                if ver_row:
-                    self.link_version_media(db, ver_row['id'], media_ids, student_id=actor_id, assignment_id=asgn_id)
-
-        return res
 
     def detail(self, actor, assignment_id):
         """Extended detail: populates current version media items and teacher voice feedback."""

@@ -1,13 +1,23 @@
 # 생각쑥쑥 온라인 시범 운영 배포 결과
 
-확인일: 2026-10-31 (한국 시간)
-최신 전체 소스 배포·실사이트 검증: 2026-10-31 (한국 시간)
+확인일: 2026-11-01 (한국 시간)
+최신 전체 소스 배포·실사이트 검증: 2026-11-01 (한국 시간)
 프로젝트: `thinkgrowing` / `schoolclassscorecheck` / `633953503766`  
 접속: **https://schoolclassscorecheck.web.app**  
 판정: **온라인 시범 운영 배포 완료. 기존 로컬 버전의 모든 기능을 옮긴 정식 완전 전환판은 아님.**
 최신 실사이트·백업 점검 세부 결과: [온라인 통합 반영 7단계 결과](../docs/online-stage7-results-2026-10-20.md)
 최신 수업 종료 백업·실제 파일 무결성·격리 복원 결과: [수업 종료 백업 검증](../docs/lesson-close-backup-verification-2026-10-20.md). 이전 단계에서 미검증으로 기록했던 실제 백업·복원과 버킷 보존 상태는 이 최신 결과로 갱신한다.
 운영 자료 복원 검증: [합성 교사 백업의 실제 복원](../docs/backup-restore-live-verification-2026-10-21.md). 누락된 합성 문항 1건을 덮어쓰기 없이 복구했고 시험 계정·학급·문항·정책을 정리했다. 백업 객체 68개는 2026-10-22 04:27:18.993 KST 보존 만료 전까지 유지한다.
+
+## 2026-11-01 검토 수정분 배포
+
+- 배포 소스: GitHub `main` 커밋 `1fd27db46b02530e0c2396b4b42642a1c99c916f` (PR #8 병합), 트리 `dd476d55fe7b10fe35c329375f43805770b4a475`.
+- Cloud Build 이미지: `us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/api@sha256:e74902aba433328a2f74430d190a1f2c8e3e5040348d048bf69f9ef48813d144`. 활성 Cloud Run 리비전 `think-grow-api-00058-976`, 트래픽 100%, 상태 `active`.
+- Firebase Hosting 출시 `1793507109085000` (UTC `2026-11-01T04:25:09.085Z`, KST `2026-11-01 13:25:09.085`), 298개 파일·10,329,385바이트. 생성 manifest SHA-256은 `7973b6172baea78d1fc27716de62b9ad373d9c2dacb31ff726c66da16cb166a1`이다.
+- 운영과 저장소의 Firestore 인덱스 명세를 맞췄다. 복합 인덱스 44개와 필드 재정의 12개가 있으며, `aiAuthoringJobs(owner_id ASC, created_at ASC)`가 `READY`다. 기존 운영 인덱스는 삭제하지 않았다.
+- `verify-auth`, Cloud Run 직접 경로, Hosting 경유 경로, 활성 상태 검증이 통과했다. 검증용 합성 계정과 소유 기록은 각 검사 뒤 삭제 확인했다. 읽기 전용 실사이트 브라우저 검사도 통과했고, 정적 게임 4종이 표시되며 출처가 분리됨을 확인했다.
+- PR 및 메인 푸시 CI가 통과했다. 최종 Windows Python 회귀는 892건 중 794건 통과·98건 환경 조건으로 건너뜀·실패 0건이며, JavaScript 회귀 45건도 통과했다.
+- 학교·학생 자료를 만들거나 수정하는 DB 마이그레이션은 수행하지 않았다. 현재 서비스는 `limited_online_pilot`, `legacy_feature_parity=false`다. 실제 학교 Wi-Fi와 물리 기기 검증은 이번 배포에 포함되지 않는다.
 
 ## 2026-10-31 PortOne 테스트 결제 경로 배포
 
@@ -74,6 +84,8 @@
 - `python -B scripts/firebase_prepare.py`로 Hosting 산출물 302개(10,660,341바이트)를 생성했다. 이번 변경은 운영 사이트에 아직 배포하지 않았다.
 - 배포 스크립트의 `verify-app`은 실제 합성학교 1석 초대 발급과 실제 관리자 승인 후 `scripts/live_school_signup_probe.py --verify-release --activate-after` 검증을 요구한다. 그 승인 입력 없이 Hosting만 직접 출시하지 않았다.
 - 점검 결과: UI Node 테스트 36/36 통과, `test_essay_assets.py` 통과, Firebase foundation 14/14 통과(로컬 루프백 허용 후). 전체 Node 묶음은 로컬 `ws` 모듈 부재로 1건 실패했고, 전체 Python discovery는 샌드박스 루프백 차단 오류가 확인되어 완료하지 않았다.
+
+2026-10-22 이전 배포 기록: Cloud Run 활성 리비전 `think-grow-api-00027-q4s`, 이미지 digest `sha256:94895ce5994e69034a582a302e9f4024172a671ea5697dfc07e57b993c4b732f`; Firebase Hosting 출시 `1792609251624000` (UTC `2026-10-21T19:00:51.624Z`, KST `2026-10-22 04:00:51`). 배포 소스는 GitHub `main` 커밋 `90d3bbf`이다. 서버형 게임은 계속 비활성 상태다.
 
 ## 1. 사용자가 직접 할 일
 

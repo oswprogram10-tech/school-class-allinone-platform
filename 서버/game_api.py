@@ -1,3 +1,4 @@
+import io
 """Unified management API, with old per-game APIs as compatibility wrappers."""
 import json
 from urllib.parse import urlsplit
@@ -115,7 +116,7 @@ def dispatch(handler, runtime, append_message, public_host, main_port):
             if not 0 < length <= game_installer.MAX_ZIP_BYTES:
                 raise RuntimeErrorResponse("요청 크기가 올바르지 않습니다.", 413)
             raw = handler.rfile.read(length)
-            import base64, io
+            import base64
             body = json.loads(raw.decode("utf-8"))
             user = game_access.actor(handler)
             is_operator = bool(handler.local_teacher() or (user and user.get("role") == "admin"))
@@ -182,18 +183,20 @@ def dispatch(handler, runtime, append_message, public_host, main_port):
             payload = json.loads(handler.rfile.read(length).decode("utf-8") or "{}") if length else {}
             keep_data = payload.get("keep_data", True)
             installed_dir = runtime.registry.installed_dir if hasattr(runtime, "registry") and runtime.registry else None
-            try:
-                res = game_installer.uninstall_module(
-                    key,
-                    project_root=runtime.root,
-                    installed_dir=installed_dir,
-                    runtime=runtime,
-                    keep_data=keep_data,
-                )
-                append_message({"type": "CLASSROOM_GAME_UPDATE", "action": key + "_uninstalled"})
-                handler.json_response(200, res)
-            except ValueError as val_err:
-                raise RuntimeErrorResponse(str(val_err), 400)
+            with runtime.locks[key]:
+                scope = runtime.states[key].get('scope')
+                owner = game_access.actor(handler)
+                if scope and (not owner or owner.get('role') != 'teacher' or owner.get('id') != scope['teacher_id']):
+                    raise RuntimeErrorResponse('담당 교사만 연결된 모듈을 제거할 수 있습니다.', 403)
+                try:
+                    res = game_installer.uninstall_module(
+                        key, project_root=runtime.root, installed_dir=installed_dir,
+                        runtime=runtime, keep_data=keep_data,
+                    )
+                    append_message({"type": "CLASSROOM_GAME_UPDATE", "action": key + "_uninstalled"})
+                    handler.json_response(200, res)
+                except ValueError as val_err:
+                    raise RuntimeErrorResponse(str(val_err), 400)
             return True
         with runtime.locks[key]:
             if action == 'release' and runtime.states[key]['scope']:

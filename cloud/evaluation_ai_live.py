@@ -169,7 +169,8 @@ class EvaluationAILiveWorkflowMixin:
                 results.append({"student_id": item["student_id"], "version_id": item["version_id"],
                                 "status": doc.get("state", "ready"), "proposal_id": proposal_id,
                                 "result": doc.get("result"), "cached": True,
-                                "provider_id": doc.get("provider_id"), "model": doc.get("model")})
+                                "provider_id": doc.get("provider_id"), "model": doc.get("model"),
+                                "is_simulated": doc.get("is_simulated", True)})
             else:
                 uncached.append((item, req_id, proposal_id))
         for item, req_id, proposal_id in uncached:
@@ -186,7 +187,7 @@ class EvaluationAILiveWorkflowMixin:
                             "assignment_id": assignment_id, "student_id": item["student_id"],
                             "source_version_id": item["version_id"], "request_id": req_id,
                             "input_json": current["_envelope"], "state": "ready", "provider_id": provider,
-                            "model": model, "result": result, "error": None, "created_at": now}
+                            "model": model, "result": result, "is_simulated": simulated, "error": None, "created_at": now}
                 self.db.collection("aiProposals").document(proposal_id).create(proposal)
                 self._write_ai_metric(teacher_id, req_id, assignment_id, item["student_id"], provider, model,
                                       usage, "batch_feedback", simulated)
@@ -207,7 +208,7 @@ class EvaluationAILiveWorkflowMixin:
                 "processed": sum(1 for row in results if row.get("status") == "ready"),
                 "results": results, "skipped": preview["skipped"], "provider_id": provider,
                 "model": model, "is_simulated": bool(results) and all(row.get("is_simulated") is True for row in results if row.get("status") == "ready"),
-                "external_api_connected": provider in PROVIDERS and not any(row.get("is_simulated") for row in results)}
+                "external_api_connected": any(row.get("status") == "ready" and row.get("is_simulated") is False for row in results)}
 
     def ai_propose(self, actor, payload):
         teacher_id = self._teacher(actor)
@@ -238,7 +239,7 @@ class EvaluationAILiveWorkflowMixin:
             "id": proposal_id, "owner_id": teacher_id, "kind": payload["kind"],
             "assignment_id": payload["assignment_id"], "student_id": payload.get("student_id"),
             "request_id": request_id, "input_json": preview["_envelope"], "state": "ready",
-            "provider_id": provider, "model": model, "result": result, "error": None, "created_at": now})
+            "provider_id": provider, "model": model, "result": result, "is_simulated": simulated, "error": None, "created_at": now})
         self._write_ai_metric(teacher_id, request_id, payload["assignment_id"], payload.get("student_id"),
                               provider, model, usage, payload["kind"], simulated)
         self.db.collection("auditLogs").document(uuid.uuid4().hex).set({

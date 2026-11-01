@@ -510,6 +510,16 @@ class TestLocalJigsawInquiry(unittest.TestCase):
         self.assertTrue(sub_res["success"])
         self.assertEqual(sub_res["status"], "submitted")
 
+        for status in ('paused', 'finished'):
+            with self.inquiry_service.connection() as db:
+                db.execute('UPDATE inquiry_activities SET status=? WHERE id=?', (status, act['id']))
+            with self.assertRaises(InquiryError):
+                self.inquiry_service.submit_final_jigsaw('s1', act['id'], home_g1, {'final_report': '수정 시도'})
+            with self.inquiry_service.connection() as db:
+                note = db.execute('SELECT conclusion, version FROM inquiry_shared_notes WHERE group_id=?', (home_g1,)).fetchone()
+            self.assertEqual(note['conclusion'], '최종 모둠 종합 보고서')
+            self.assertEqual(note['version'], sub_res['version'])
+
     def test_no_surveillance_in_process_events_ledger(self):
         """Process events ledger records purposeful events only; rejects keystrokes/audio/free-rider ranking."""
         act = self.inquiry_service.create_activity(
@@ -789,6 +799,14 @@ class TestCloudJigsawInquiry(unittest.TestCase):
         sub = self.inquiry_service.submit_final_jigsaw(s1, act["id"], home_g1, {"final_report": "최종 완성본"})
         self.assertTrue(sub["success"])
         self.assertEqual(sub["status"], "submitted")
+
+        for status in ('paused', 'finished'):
+            self.db.collection('inquiryActivities').document(act['id']).update({'status': status})
+            with self.assertRaises(IdentityError):
+                self.inquiry_service.submit_final_jigsaw(s1, act['id'], home_g1, {'final_report': '수정 시도'})
+            note = self.db.collection('inquirySharedNotes').document(home_g1).get().to_dict()
+            self.assertEqual(note['conclusion'], '최종 완성본')
+            self.assertEqual(note['version'], sub['version'])
 
         # Timeline check
         tl = self.timeline_service.get_growth_timeline(teacher, "c_cloud", "cs1")

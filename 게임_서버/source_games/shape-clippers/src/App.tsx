@@ -21,6 +21,7 @@ export const App: React.FC = () => {
   // Navigation & Mode
   const [activeTab, setActiveTab] = useState<'adventure' | 'sandbox'>('adventure');
   const [currentStageIndex, setCurrentStageIndex] = useState<number>(0);
+  const [restartGeneration, setRestartGeneration] = useState(0);
   const [isSelectorOpen, setIsSelectorOpen] = useState<boolean>(false);
   const [isControlsModalOpen, setIsControlsModalOpen] = useState<boolean>(false);
 
@@ -86,7 +87,7 @@ export const App: React.FC = () => {
   const handleRestartStage = () => {
     sounds.playClickSound();
     // Re-mount triggers by setting index again
-    setCurrentStageIndex((p) => p);
+    setRestartGeneration((value) => value + 1);
     setAreaData({
       nemoniRatio: 1,
       semoniRatio: 1,
@@ -205,7 +206,7 @@ export const App: React.FC = () => {
             />
 
             {/* Canvas Playfield */}
-            <GameCanvas
+            <GameCanvas key={`${currentStage.id}:${restartGeneration}`}
               stage={currentStage}
               showGrid={showGrid}
               showProtractor={showProtractor}

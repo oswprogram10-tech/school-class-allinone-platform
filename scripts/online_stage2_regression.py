@@ -51,8 +51,13 @@ def main():
         sys.path.insert(0, str(dependencies))
     started = time.monotonic()
     patterns = args.pattern or ["test_*.py"]
-    suite = unittest.TestSuite(unittest.defaultTestLoader.discover(str(ROOT / "tests"), pattern=pattern)
-                               for pattern in patterns)
+    suites = []
+    for pattern in patterns:
+        selected = unittest.defaultTestLoader.discover(str(ROOT / "tests"), pattern=pattern)
+        if selected.countTestCases() == 0:
+            parser.error(f'No tests matched pattern: {pattern}')
+        suites.append(selected)
+    suite = unittest.TestSuite(suites)
     result = unittest.TextTestRunner(verbosity=0, resultclass=Progress).run(suite)
     report = {"captured_at_utc": datetime.now(timezone.utc).isoformat(), "production_access": False,
               "kind": ("targeted isolated Python regression" if args.pattern else
