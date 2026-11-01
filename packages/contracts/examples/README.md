@@ -1,0 +1,1 @@
+game-module-v2.example.json is schema-only example data. It contains placeholder hashes and a key id that is not trusted. It must never be installed, published, or used as a signed artifact.

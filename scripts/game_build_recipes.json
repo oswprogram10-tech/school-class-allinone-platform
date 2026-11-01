@@ -1,0 +1,37 @@
+{
+  "format": "thinkgrow.game-build-recipes.v1",
+  "recipes": {
+    "drawer-sort": {
+      "source_dir": "게임_서버/source_games/drawer-sort",
+      "installed_dir": "서버/installed_modules/drawer-sort",
+      "output_dir": "dist",
+      "entry_file": "index.html",
+      "prepare_args": ["ci", "--offline", "--no-audit", "--no-fund"],
+      "build_args": ["run", "build"]
+    },
+    "shape-clippers": {
+      "source_dir": "게임_서버/source_games/shape-clippers",
+      "installed_dir": "서버/installed_modules/shape-clippers",
+      "output_dir": "dist",
+      "entry_file": "index.html",
+      "prepare_args": ["ci", "--offline", "--no-audit", "--no-fund"],
+      "build_args": ["run", "build"]
+    },
+    "edu-road": {
+      "source_dir": "게임_서버/source_games/edu-road",
+      "installed_dir": "서버/installed_modules/edu-road",
+      "output_dir": "dist",
+      "entry_file": "index.html",
+      "prepare_args": ["ci", "--offline", "--no-audit", "--no-fund"],
+      "build_args": ["run", "build"]
+    },
+    "colorful-lab": {
+      "source_dir": "게임_서버/source_games/colorful-lab",
+      "installed_dir": "서버/installed_modules/colorful-lab",
+      "output_dir": "dist",
+      "entry_file": "index.html",
+      "prepare_args": ["ci", "--offline", "--no-audit", "--no-fund"],
+      "build_args": ["run", "build"]
+    }
+  }
+}
