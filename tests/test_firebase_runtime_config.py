@@ -71,14 +71,31 @@ class RuntimeConfigTests(unittest.TestCase):
 
     def test_actual_deploy_and_activate_request_keep_existing_environment(self):
         class Client:
-            def __init__(self, existing): self.existing, self.bodies = existing, []
+            def __init__(self, existing):
+                self.existing, self.bodies = existing, []
+                self.base = f"/v2/projects/{firebase_deploy.PROJECT}/locations/{firebase_deploy.REGION}/services/{firebase_deploy.SERVICE}"
+                self.candidate = f"projects/{firebase_deploy.PROJECT}/locations/{firebase_deploy.REGION}/services/{firebase_deploy.SERVICE}/revisions/synthetic-revision"
+                self.old_revision = f"projects/{firebase_deploy.PROJECT}/locations/{firebase_deploy.REGION}/services/{firebase_deploy.SERVICE}/revisions/previous-revision"
+                self.existing["latestReadyRevision"] = self.old_revision
+                self.service = {"uri": "https://synthetic.invalid", "latestReadyRevision": self.old_revision,
+                                "latestCreatedRevision": self.old_revision,
+                                "traffic": [{"revision": "previous-revision", "percent": 100}]}
+                self.revision = {"containers": [{"image": "synthetic-image"}],
+                                 "conditions": [{"type": "Ready", "state": "CONDITION_SUCCEEDED"}]}
             def optional(self, *args): return self.existing
             def wait(self, *args): pass
             def request(self, host, path, method="GET", body=None):
                 if method == "PATCH":
                     self.bodies.append(body)
+                    if "updateMask=traffic" in path:
+                        self.service["traffic"] = body["traffic"]
+                        self.service["latestReadyRevision"] = self.candidate
+                    else:
+                        self.service["latestCreatedRevision"] = self.candidate
                     return {"name": "synthetic-operation"}
-                return {"uri": "https://synthetic.invalid", "latestReadyRevision": "synthetic-revision"}
+                if path == self.base: return self.service
+                if path == "/v2/" + self.candidate: return self.revision
+                raise AssertionError("Unexpected Cloud Run read: " + path)
         state = {"image": "synthetic-image", "live_auth_revocation_verified": True, "live_hosting_verified": True,
                  "verified_image": "synthetic-image", "hosting_verified_image": "synthetic-image"}
         for activate in (False, True):
@@ -87,12 +104,16 @@ class RuntimeConfigTests(unittest.TestCase):
                  patch.object(firebase_deploy, "save_state"), patch.object(firebase_deploy, "bind"), \
                  patch.object(firebase_deploy, "log"):
                 firebase_deploy.deploy(client, activate)
-            self.assertEqual(len(client.bodies), 1)
+            self.assertEqual(len(client.bodies), 2)
             env = {r["name"]: r for r in client.bodies[0]["template"]["containers"][0]["env"]}
             self.assertEqual(env[REVIEWERS]["value"], "actualReviewer-123")
             self.assertEqual(env["THINKGROW_SECRET_MASTER_KEY"]["valueSource"]["secretKeyRef"]["version"], "7")
             self.assertEqual(env["OTHER_SETTING"]["value"], "must-preserve")
             self.assertEqual(env["THINKGROW_SERVICE_STATE"]["value"], "active" if activate else "maintenance")
+            self.assertEqual(client.bodies[1]["traffic"], [{
+                "type": "TRAFFIC_TARGET_ALLOCATION_TYPE_REVISION", "revision": "synthetic-revision", "percent": 100
+            }])
+            self.assertEqual(client.service["latestReadyRevision"], client.candidate)
 
 
 if __name__ == "__main__":
