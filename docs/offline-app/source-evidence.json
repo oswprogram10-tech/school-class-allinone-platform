@@ -7,8 +7,8 @@
   "source_files": [
     {
       "path": "AGENTS.md",
-      "sha256": "c421b0dff3c46a305f2ce3d4661c9eb54da051483610f2620a69b17cf5e05083",
-      "bytes": 3048
+      "sha256": "6544aece6086f2382088bdd84e33e2415204bab6c8c1eac2eed8b2e7c5a36f91",
+      "bytes": 4579
     },
     {
       "path": "README.md",
@@ -17,8 +17,8 @@
     },
     {
       "path": "cloud/README.md",
-      "sha256": "113cad00337ec27ba526ccd09330195c95fe64b7facbc253c05cbdcae929e4fd",
-      "bytes": 19819
+      "sha256": "264fc2075176fbf67dfb567638d4e9b4d597663fdda2fcc0e414bcf89728e2fd",
+      "bytes": 20536
     },
     {
       "path": "docs/architecture.md",
@@ -228,13 +228,13 @@
     },
     {
       "path": "docs/game-modules/phase2-completion-report-2026-10-30.md",
-      "sha256": "4e795c4511b88abe9685912921147aaa19e4d814aa98ecbe66927b7bb05c9421",
-      "bytes": 8306
+      "sha256": "feacae0ce6d3af31d61186594fccecef668f8a44a6e73ede4749aa677271c239",
+      "bytes": 10966
     },
     {
       "path": "cloud/DEPLOYMENT_REPORT.md",
-      "sha256": "1726ba31028c604cacdf4501e18adb4f45ae0463691ac3ee3633b4ca4f39aa3f",
-      "bytes": 39990
+      "sha256": "a518b3c75397cd6af516223e041bc99a79665e11fd3755dbdf5bf88519850261",
+      "bytes": 41975
     },
     {
       "path": "cloud/account_setup_routes.py",
@@ -492,8 +492,8 @@
     },
     {
       "path": "cloud/game_routes.py",
-      "sha256": "1266a97612037b9e649d581316bd4c5d0edcc80cee15346df7292b527f98991f",
-      "bytes": 17010,
+      "sha256": "406f2f2bc24e5256ae5f1f545033b27ee2efb4ab4baa7a2e41b42a35d00784a0",
+      "bytes": 17350,
       "functions": [
         "dispatch_game_route"
       ],
@@ -730,6 +730,66 @@
         "/api/vote/toggle-results",
         "/api/vote/verify-code"
       ]
+    },
+    {
+      "path": "docs/offline-app/feature-matrix.md",
+      "sha256": "803d097e9a950c22c6d237074847277dc443058b58b25294e051bdc09dcf8419",
+      "bytes": 14996,
+      "note": "Design artifact updated 2026-11-01; not product test evidence."
+    },
+    {
+      "path": "docs/offline-app/technology-and-distribution.md",
+      "sha256": "0c6461d99e4c530a636f429dfff300317873a8b232279dab8e68ee7528a92520",
+      "bytes": 11351,
+      "note": "Design artifact updated 2026-11-01; not product test evidence."
+    },
+    {
+      "path": "docs/offline-app/storage-and-sync-contract.md",
+      "sha256": "b6a2f364a815276e1d48f36a53bf14ad378a31d5113bd52f28103e06ded03956",
+      "bytes": 16385,
+      "note": "Design artifact updated 2026-11-01; not product test evidence."
+    },
+    {
+      "path": "docs/offline-app/implementation-and-validation.md",
+      "sha256": "e1a83fc8523b1f86f863f9bd43684f38565673324e8f47bb307eebac5d4882a6",
+      "bytes": 16099,
+      "note": "Design artifact updated 2026-11-01; not product test evidence."
+    },
+    {
+      "path": "docs/offline-app/README.md",
+      "sha256": "3f306ef23b9676ba70867435eeda545fd8488f0a5f375f9f7a02a7c551d51f85",
+      "bytes": 4183,
+      "note": "Design artifact updated 2026-11-01; not product test evidence."
+    },
+    {
+      "path": "docs/offline-app/pending-decisions.md",
+      "sha256": "7738e4d7f91808fe5c7224d4eb0f5efae4c8e4977a4af327619cb23180c3d4b2",
+      "bytes": 7759,
+      "note": "Design artifact updated 2026-11-01; not product test evidence."
+    },
+    {
+      "path": "docs/offline-app/decisions-2026-11-01.md",
+      "bytes": 6541,
+      "sha256": "eb5589587c1593700d304f584ad02890ad1db910be079e8bfb61222cbdcd7444",
+      "note": "Design artifact updated 2026-11-01; not product test evidence."
+    },
+    {
+      "path": "docs/offline-app/online-handoff-game-marketplace-2026-11-01.md",
+      "bytes": 2360,
+      "sha256": "8e6ebd3a1472ae1540313ffc819312a0aec09e230c6f74338efefdaa4df54833",
+      "note": "Design artifact updated 2026-11-01; not product test evidence."
+    },
+    {
+      "path": "docs/offline-app/research-emulator-validation-2026-11-01.md",
+      "bytes": 4854,
+      "sha256": "177584cee2f1cfdf154ecfa7b9a3459a751ec9d72d01c45d148e72631ebfb141",
+      "note": "Design artifact updated 2026-11-01; not product test evidence."
+    },
+    {
+      "path": "docs/offline-app/research-games-modularity-2026-11-01.md",
+      "bytes": 8082,
+      "sha256": "196ff29a668cb0e43eac037f105fde7b3685ce21586eee23456911d03d264790",
+      "note": "Design artifact updated 2026-11-01; not product test evidence."
     }
   ],
   "document_link_errors": [],
@@ -740,5 +800,7 @@
     " M .mece/runs/game-execution-phase2-20261030/server-game-lifecycle-result.md",
     " M tests/run_eduworld_perf_phase2.js"
   ],
-  "scope": "Static source/document inspection only. No product tests, native builds, live deployment or real device validation performed."
+  "scope": "Static source/document inspection only. No product tests, native builds, live deployment or real device validation performed. Records role-separated teacher/student/parent apps, admin excluded from installers, online cloud and offline classroom game runtimes, live telemetry, monorepo recommendation, and implementation deferred until the user requests it after current feature completion.",
+  "document_update_kst": "2026-11-01",
+  "source_snapshot_note": "Original code hashes preserved. New game source audit has separate game-modularization-evidence-2026-11-01.json."
 }

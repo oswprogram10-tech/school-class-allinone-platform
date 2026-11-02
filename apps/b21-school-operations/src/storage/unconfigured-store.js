@@ -4,6 +4,7 @@ const STORAGE_METHODS = [
   'createSession', 'getSession', 'updateSession', 'deleteSession',
   'listSchedules', 'getSchedule', 'insertSchedule', 'replaceSchedule', 'deleteSchedule',
   'listMeals', 'getMeal', 'findMealSlot', 'insertMeal', 'replaceMeal', 'deleteMeal',
+  'getNeisSchool', 'setNeisSchool',
   'hasStaffGrant', 'addStaffGrant', 'listStaffGrants',
   'appendAudit', 'listAudit'
 ];

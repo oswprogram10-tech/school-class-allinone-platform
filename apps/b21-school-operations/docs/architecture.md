@@ -14,6 +14,10 @@ apps/b21-school-operations/
 │  ├─ validation.js             날짜·시각·필드 검증
 │  ├─ time.js                   Asia/Seoul 기준 오늘·월 계산
 │  ├─ errors.js                 AppError(상태, 코드, 메시지, 상세)
+│  ├─ domain/
+│  │  ├─ schedules.js           수기 일정 유스케이스
+│  │  ├─ meals.js               수기 급식 유스케이스
+│  │  └─ neis-openapi.js        나이스 공개정보 프록시·변환·캐시
 │  ├─ auth/
 │  │  ├─ cookies.js             b21_session 쿠키 직렬화·파싱
 │  │  ├─ dev-accounts.js        개발용 합성 계정 정의
@@ -23,9 +27,6 @@ apps/b21-school-operations/
 │  │  ├─ state-store.js         저장소 계약의 기준 구현
 │  │  ├─ dev-file-store.js      개발용 JSON 파일 어댑터
 │  │  └─ unconfigured-store.js  운영 저장 경계(503)
-│  └─ domain/
-│     ├─ schedules.js           일정 유스케이스
-│     └─ meals.js               급식 유스케이스
 ├─ public/                      vanilla HTML/CSS/JS 화면
 ├─ tests/                       node:test 기반 합성 검증
 └─ README.md
@@ -48,6 +49,8 @@ apps/b21-school-operations/
    - 도메인 서비스가 학교 범위를 다시 적용해 조회·변경한다.
 4. 그 외 경로는 `public/` 정적 파일로 처리한다. `/`는 `index.html`이다.
 
+나이스 공개정보 경로는 B21 세션과 활성 학교의 읽기 권한을 매번 확인한다. 학교 연결 변경에는 학교 관리자 쓰기 권한이 필요하다. 서버는 고정된 HTTPS 호스트 `open.neis.go.kr`에 요청하며 브라우저에는 인증키를 전달하지 않는다. 검색·시간표·학사일정·급식 응답은 5분 인스턴스 메모리 캐시를 사용한다. 키가 없거나 유효하지 않으면 설정 오류를 반환한다.
+
 ## 3. 저장소 계약
 
 `src/storage/state-store.js`가 기준 구현이며, 운영 어댑터도 아래 메서드를 구현해야 한다.
@@ -57,6 +60,7 @@ apps/b21-school-operations/
 - 급식: `listMeals`, `getMeal`, `findMealSlot(schoolId, date, mealType, excludeId)`, `insertMeal`, `replaceMeal`, `deleteMeal`
 - 위임: `hasStaffGrant`, `addStaffGrant`, `listStaffGrants`
 - 감사: `appendAudit`, `listAudit`
+- 나이스 연결: `getNeisSchool`, `setNeisSchool`
 
 모든 조회·변경은 `schoolId`를 첫 번째 범위로 받는다. 기준 구현은 변경 전 초안을 복제해 `persist(draft)`가 성공한 뒤에만 메모리 상태를 교체하므로, 파일 저장 실패 시 이전 상태가 유지된다.
 

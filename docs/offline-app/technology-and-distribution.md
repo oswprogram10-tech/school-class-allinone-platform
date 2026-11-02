@@ -1,5 +1,7 @@
 # 기술·배포 선택
 
+> 현행 기준(2026-11-01): [사용자 답변](decisions-2026-11-01.md)이 이전 권고에 우선한다. 두 GitHub 저장소·역할별 독립앱·학부모 Android/iPhone 전기능·게임 기본0/무료 마켓·자격만료 읽기/복구만·약30명/공개배포를 적용한다.
+
 조사일2026-10-30. 권고는 설계 판단이며 설치·빌드·서명·스토어 제출을 수행하지 않았다.
 
 ## 권고와 대안
@@ -57,4 +59,14 @@ Android APK도 장기 무조건무계정/무료로 확정하지 않는다. [개�
 
 공식: [Android network security](https://developer.android.com/privacy-and-security/security-config), [iOS LAN privacy](https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy), [Android Keystore](https://developer.android.com/privacy-and-security/keystore). iPad LAN/Bonjour권한, Windows방화벽, 카메라/마이크를 최소범위로 요청한다. OS키후보는 Windows DPAPI/Credential Manager·Android Keystore·iOS Keychain. 하드웨어보호는 기기별기록이다. random data key로 레코드/첨부를 AEAD봉인하고 OS키로 감싼다. 자체암호알고리즘 금지. SQLCipher는 별도라이선스/빌드검증 후 대안이다.
 
-용량은 **미확정 제안**이다. 기존3수업·수업50MiB·전체150MiB는 일반자료 참고프리셋으로 남기고 게임은 수업별 실제자산총량·별도교사한도·기기여유공간을 확인한다. 무제한/수GB자동다운로드를 확정하지 않는다. EduWorld 전체가 아닌 선택수업 dependency closure를 검증한다. 필수누락/공간부족은 준비완료가 아니다. 미전송자료는 cache회수 대상에서 제외한다. 최종예산은 실측·사용자확인 필요다.
+용량관리 방식은 **설치형 기준 재산정으로 확정**했다. 기존3수업·수업50MiB·전체150MiB는 역사적 참고값이며 고정정책으로 채택하지 않는다. 수업별 실제자산총량·별도교사한도·기기여유공간을 확인한다. 무제한/수GB자동다운로드를 확정하지 않는다. EduWorld 전체가 아닌 선택수업 dependency closure를 검증한다. 필수누락/공간부족은 준비완료가 아니다. 미전송자료는 cache회수 대상에서 제외한다. 최종예산은 실측·사용자확인 필요다.
+
+## 역할별 패키징 결정 (2026-11-01)
+
+설치 산출물은 `ThinkGrow Teacher`, `ThinkGrow Student`, `ThinkGrow Parent` 세 앱으로 나누며 app/bundle/package ID·스토어 목록·권한·인증 시작 화면·업데이트 채널을 분리한다. 교사 Windows 앱, 학생 Windows/Android/iPad 지원 범위는 유지한다. 학부모 앱은 Android/iPhone 독립 앱으로 확정됐다. 개인 명의 공개 배포의 계정·서명·스토어 준비는 아직 미완료다. 하나의 실행파일에 역할 선택기를 제공하지 않는다.
+
+공통 런타임/규칙 패키지를 앱별 빌드에 포함할 수 있지만, 교사 로컬 DB·학생 보관함·학부모 자격과 저장소는 공유하지 않는다. 학교의 앱 설치 권한·MDM 설정도 역할별 패키지로 배포한다. 관리자 앱·관리자 로그인은 설치판에 만들지 않는다. 관리자 작업은 온라인 전용이다.
+
+## 현행 배포·검수 조건
+
+개인 명의 공개 배포, 계정·서명 수단 없음. 학부모 Android/iPhone 추가. 현재 권고 기술의 iOS 범위는 학생 iPad·학부모 iPhone 각각 검증한다. Android emulator는 Windows에서 사용 가능, Apple Simulator는 Mac/Xcode 환경 필요, 실제기기검수를 대체하지 않음. [공식 문서 조사](research-emulator-validation-2026-11-01.md) 참조. 마켓게임 iOS 구현은 Apple 2.5.2/4.7 조건과 제한된 브리지를 검토한다. 기존3수업/150MB 정책은 고정안으로 채택하지 않고 기기 실측 예산으로 재산정한다.

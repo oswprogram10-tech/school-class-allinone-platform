@@ -23,7 +23,12 @@ const state = {
   today: '',
   tab: 'schedules',
   schedule: { month: '', date: '', items: [] },
-  meal: { month: '', date: '', items: [] }
+  meal: { month: '', date: '', items: [] },
+  neis: {
+    view: 'school', mapping: null, profile: null, loaded: false, editing: false,
+    searchResults: [], calendarMonth: '', calendarItems: [], mealDate: '', mealItems: [],
+    timetableDate: '', timetableGrade: '1', timetableClass: '1', timetableItems: []
+  }
 };
 
 let scheduleRequest = 0;
@@ -234,6 +239,7 @@ async function logout() {
   state.access = null;
   state.schedule = { month: '', date: '', items: [] };
   state.meal = { month: '', date: '', items: [] };
+  state.neis = { ...state.neis, mapping: null, profile: null, loaded: false, searchResults: [], calendarItems: [], mealItems: [], timetableItems: [] };
   showLogin('로그아웃했습니다.');
 }
 
@@ -267,6 +273,9 @@ async function applySession(payload, { reload = false } = {}) {
     state.meal.month = payload.today.slice(0, 7);
     state.meal.date = '';
   }
+  if (!state.neis.calendarMonth) state.neis.calendarMonth = payload.today.slice(0, 7);
+  if (!state.neis.mealDate) state.neis.mealDate = payload.today;
+  if (!state.neis.timetableDate) state.neis.timetableDate = payload.today;
   $('login-panel').hidden = true;
   $('app-panel').hidden = false;
   populateIdentity(payload.user);
@@ -276,8 +285,10 @@ async function applySession(payload, { reload = false } = {}) {
     $('no-access').hidden = false;
     $('schedules-view').hidden = true;
     $('meals-view').hidden = true;
+    $('neis-view').hidden = true;
     $('tab-schedules').hidden = true;
     $('tab-meals').hidden = true;
+    $('tab-neis').hidden = true;
     $('no-access-message').textContent = payload.access.reason === 'STAFF_NOT_DELEGATED'
       ? '교직원 열람 권한이 아직 위임되지 않았습니다. 학교 관리자에게 이 학교의 일정·급식 열람 권한을 요청해 주세요.'
       : '이 계정으로는 B21 학교 운영 자료를 볼 수 없습니다. 필요한 경우 학교 관리자에게 문의해 주세요.';
@@ -288,6 +299,7 @@ async function applySession(payload, { reload = false } = {}) {
   $('no-access').hidden = true;
   $('tab-schedules').hidden = false;
   $('tab-meals').hidden = false;
+  $('tab-neis').hidden = false;
   syncAdminControls();
   switchTab(state.tab, { force: reload });
 }
@@ -299,12 +311,17 @@ function clearErrorStatus() {
 function switchTab(tab, { force = false } = {}) {
   state.tab = tab;
   const schedulesActive = tab === 'schedules';
+  const mealsActive = tab === 'meals';
+  const neisActive = tab === 'neis';
   $('tab-schedules').setAttribute('aria-selected', String(schedulesActive));
-  $('tab-meals').setAttribute('aria-selected', String(!schedulesActive));
+  $('tab-meals').setAttribute('aria-selected', String(mealsActive));
+  $('tab-neis').setAttribute('aria-selected', String(neisActive));
   $('schedules-view').hidden = !schedulesActive;
-  $('meals-view').hidden = schedulesActive;
+  $('meals-view').hidden = !mealsActive;
+  $('neis-view').hidden = !neisActive;
   if (schedulesActive && (force || !state.schedule.month)) loadSchedules();
-  if (!schedulesActive && (force || !state.meal.month)) loadMeals();
+  if (mealsActive && (force || !state.meal.month)) loadMeals();
+  if (neisActive && (force || !state.neis.loaded)) loadNeisSchool();
 }
 
 function renderMonthLabels() {
@@ -368,8 +385,10 @@ function handleForbidden(result) {
   $('no-access-message').textContent = errorMessage(result, '이 학교 자료를 볼 권한이 없습니다.');
   $('schedules-view').hidden = true;
   $('meals-view').hidden = true;
+  $('neis-view').hidden = true;
   $('tab-schedules').hidden = true;
   $('tab-meals').hidden = true;
+  $('tab-neis').hidden = true;
   syncAdminControls();
 }
 
@@ -547,6 +566,291 @@ function renderMeals() {
     }
     list.append(row);
   }
+}
+
+function setNeisStatus(text, tone = '') {
+  const box = $('neis-status');
+  box.textContent = text || '';
+  box.dataset.tone = tone;
+  box.hidden = !text;
+}
+
+async function neisRequest(path, fallback) {
+  try {
+    const result = await api(path);
+    if (result.status === 401) {
+      showLogin('로그인 시간이 만료되었습니다. 다시 로그인해 주세요.');
+      return null;
+    }
+    if (result.status === 403) {
+      handleForbidden(result);
+      return null;
+    }
+    if (!result.ok) {
+      setNeisStatus(errorMessage(result, fallback), 'error');
+      return null;
+    }
+    setNeisStatus('');
+    return result.data;
+  } catch {
+    setNeisStatus('나이스 공개자료에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'error');
+    return null;
+  }
+}
+
+function switchNeisView(view) {
+  state.neis.view = view;
+  const names = ['school', 'timetable', 'calendar', 'meals'];
+  for (const name of names) {
+    const active = name === view;
+    $(`neis-tab-${name}`).setAttribute('aria-selected', String(active));
+    $(`neis-${name}-view`).hidden = !active;
+    $(`neis-tab-${name}`).disabled = name !== 'school' && !state.neis.mapping;
+  }
+  if (!state.neis.mapping && view !== 'school') {
+    setNeisStatus('먼저 학교 관리자가 나이스 학교를 연결해야 합니다.', 'warning');
+    return;
+  }
+  setNeisStatus('');
+  syncNeisInputs();
+  if (view === 'school' && !state.neis.loaded) loadNeisSchool();
+  if (view === 'timetable') searchNeisTimetable();
+  if (view === 'calendar') searchNeisCalendar();
+  if (view === 'meals') searchNeisMeals();
+}
+
+function syncNeisInputs() {
+  $('neis-calendar-month').value = state.neis.calendarMonth || state.today.slice(0, 7);
+  $('neis-meals-date').value = state.neis.mealDate || state.today;
+  $('neis-timetable-date').value = state.neis.timetableDate || state.today;
+  $('neis-timetable-grade').value = state.neis.timetableGrade || '1';
+  $('neis-timetable-class').value = state.neis.timetableClass || '1';
+}
+
+async function loadNeisSchool() {
+  setNeisStatus('연결된 나이스 학교를 확인하고 있습니다.');
+  const result = await neisRequest('/api/neis/school', '연결된 학교를 불러오지 못했습니다.');
+  if (!result) return;
+  state.neis.mapping = result.item || null;
+  state.neis.loaded = true;
+  state.neis.editing = !state.neis.mapping;
+  renderNeisSchool();
+  if (!state.neis.mapping) {
+    setNeisStatus(state.access?.canWrite
+      ? '나이스 학교를 검색해 연결해 주세요. 이 연결은 현재 학교의 B21 계정에만 적용됩니다.'
+      : '학교 관리자가 나이스 학교 연결을 완료하면 이곳에서 공개자료를 볼 수 있습니다.', 'warning');
+    return;
+  }
+  const profile = await neisRequest('/api/neis/school-info', '나이스 학교 정보를 불러오지 못했습니다.');
+  if (profile?.item) {
+    state.neis.profile = profile.item;
+    renderNeisSchool();
+  }
+}
+
+function appendSchoolField(parent, label, value) {
+  if (!value) return;
+  const cell = el('div');
+  cell.append(el('dt', '', label), el('dd', '', value));
+  parent.append(cell);
+}
+
+function renderNeisSchool() {
+  const mapping = state.neis.mapping;
+  const profile = state.neis.profile || mapping;
+  const canWrite = Boolean(state.access?.canWrite);
+  const formVisible = canWrite && (!mapping || state.neis.editing);
+  $('neis-school-empty').hidden = Boolean(mapping);
+  if (!mapping && !canWrite) $('neis-school-empty').textContent = '학교 관리자가 나이스 학교를 연결해야 공개자료를 볼 수 있습니다.';
+  else $('neis-school-empty').textContent = '아직 나이스 학교가 연결되지 않았습니다.';
+  $('neis-school-summary').textContent = '';
+  $('neis-school-summary').hidden = !mapping;
+  $('neis-school-change').hidden = !mapping || !canWrite || state.neis.editing;
+  $('neis-school-search-form').hidden = !formVisible;
+  $('neis-school-cancel').hidden = !mapping || !state.neis.editing;
+  $('neis-school-hint').hidden = !formVisible;
+  $('neis-school-results').hidden = !formVisible || state.neis.searchResults.length === 0;
+  if (profile) {
+    const summary = $('neis-school-summary');
+    appendSchoolField(summary, '학교명', profile.name);
+    appendSchoolField(summary, '학교 종류', profile.schoolKind);
+    appendSchoolField(summary, '소재지', profile.location);
+    appendSchoolField(summary, '주소', profile.address);
+    appendSchoolField(summary, '전화번호', profile.phone);
+    appendSchoolField(summary, '홈페이지', profile.homepage);
+    appendSchoolField(summary, '교육청', profile.officeName);
+    appendSchoolField(summary, '개교일', profile.openingDate);
+    const timestamp = profile.checkedAt || profile.sourceUpdatedAt || profile.linkedAt;
+    if (timestamp) appendSchoolField(summary, '자료 확인 시각', formatStamp(timestamp));
+  } else if (mapping) {
+    appendSchoolField($('neis-school-summary'), '연결된 나이스 코드', `${mapping.officeCode} · ${mapping.schoolCode}`);
+    if (mapping.linkedAt) appendSchoolField($('neis-school-summary'), '연결 시각', formatStamp(mapping.linkedAt));
+  }
+  renderNeisSchoolResults();
+  for (const name of ['timetable', 'calendar', 'meals']) {
+    $(`neis-tab-${name}`).disabled = !mapping;
+  }
+}
+
+function renderNeisSchoolResults() {
+  const list = $('neis-school-results');
+  list.textContent = '';
+  for (const item of state.neis.searchResults) {
+    const row = el('li');
+    const info = el('div');
+    info.append(el('div', 'neis-result-name', item.name));
+    info.append(el('div', 'neis-result-meta', [item.schoolKind, item.address || item.location, item.officeName].filter(Boolean).join(' · ')));
+    const button = el('button', 'button small primary', '이 학교 연결');
+    button.type = 'button';
+    button.addEventListener('click', () => linkNeisSchool(item, button));
+    row.append(info, button);
+    list.append(row);
+  }
+  list.hidden = state.neis.searchResults.length === 0 || !state.access?.canWrite;
+}
+
+async function searchNeisSchools(event) {
+  event?.preventDefault();
+  const button = $('neis-school-search-button');
+  const query = $('neis-school-query').value.trim();
+  if (query.length < 2) {
+    setNeisStatus('학교명을 두 글자 이상 입력해 주세요.', 'error');
+    return;
+  }
+  state.neis.searchResults = [];
+  renderNeisSchoolResults();
+  button.disabled = true;
+  setNeisStatus('나이스에서 학교를 찾고 있습니다.');
+  const result = await neisRequest(`/api/neis/schools?query=${encodeURIComponent(query)}`, '학교 검색을 완료하지 못했습니다.');
+  button.disabled = false;
+  if (!result) return;
+  state.neis.searchResults = Array.isArray(result.items) ? result.items : [];
+  renderNeisSchoolResults();
+  setNeisStatus(state.neis.searchResults.length
+    ? '검색 결과의 학교명과 주소를 확인한 뒤 연결해 주세요.'
+    : '일치하는 학교를 찾지 못했습니다. 학교 이름을 확인해 다시 검색해 주세요.', state.neis.searchResults.length ? '' : 'warning');
+}
+
+async function linkNeisSchool(item, button) {
+  if (!state.access?.canWrite) return;
+  button.disabled = true;
+  setNeisStatus(`${item.name} 연결을 확인하고 있습니다.`);
+  try {
+    const result = await api('/api/neis/school', {
+      method: 'PUT',
+      body: { officeCode: item.officeCode, schoolCode: item.schoolCode }
+    });
+    if (result.status === 401) {
+      showLogin('로그인 시간이 만료되었습니다. 다시 로그인해 주세요.');
+      return;
+    }
+    if (!result.ok || !result.data?.item) {
+      setNeisStatus(errorMessage(result, '학교를 연결하지 못했습니다.'), 'error');
+      return;
+    }
+    state.neis.mapping = result.data.item;
+    state.neis.profile = result.data.item;
+    state.neis.searchResults = [];
+    state.neis.editing = false;
+    state.neis.loaded = true;
+    renderNeisSchool();
+    setNeisStatus(`${item.name}을(를) 현재 B21 학교에 연결했습니다.`, 'success');
+  } catch {
+    setNeisStatus('학교 연결 중 네트워크 오류가 발생했습니다.', 'error');
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function showNeisSource(id, data) {
+  const node = $(id);
+  const stamp = data?.checkedAt ? formatStamp(data.checkedAt) : '';
+  node.textContent = stamp ? `자료 제공: 나이스 · 조회 ${stamp}` : '자료 제공: 나이스 교육정보 개방 포털';
+  node.hidden = false;
+}
+
+async function searchNeisTimetable(event) {
+  event?.preventDefault();
+  if (!state.neis.mapping) return;
+  const date = $('neis-timetable-date').value || state.today;
+  const grade = $('neis-timetable-grade').value.trim();
+  const className = $('neis-timetable-class').value.trim();
+  state.neis.timetableDate = date;
+  state.neis.timetableGrade = grade;
+  state.neis.timetableClass = className;
+  const button = $('neis-timetable-search');
+  button.disabled = true;
+  $('neis-timetable-source').hidden = true;
+  $('neis-timetable-empty').hidden = true;
+  $('neis-timetable-list').textContent = '';
+  setNeisStatus('시간표를 불러오고 있습니다.');
+  const query = new URLSearchParams({ date, grade, class: className });
+  const result = await neisRequest(`/api/neis/timetable?${query}`, '시간표를 불러오지 못했습니다.');
+  button.disabled = false;
+  if (!result) return;
+  state.neis.timetableItems = Array.isArray(result.items) ? result.items : [];
+  $('neis-timetable-empty').hidden = state.neis.timetableItems.length > 0;
+  for (const item of state.neis.timetableItems) {
+    const row = el('li');
+    row.append(el('span', 'badge', `${item.period || '—'}교시`));
+    row.append(el('strong', '', item.subject || '과목 정보 없음'));
+    if (item.classroom) row.append(el('span', 'record-meta', item.classroom));
+    $('neis-timetable-list').append(row);
+  }
+  showNeisSource('neis-timetable-source', result);
+}
+
+async function searchNeisCalendar(event) {
+  event?.preventDefault();
+  if (!state.neis.mapping) return;
+  const month = $('neis-calendar-month').value || state.today.slice(0, 7);
+  state.neis.calendarMonth = month;
+  const button = $('neis-calendar-search');
+  button.disabled = true;
+  $('neis-calendar-source').hidden = true;
+  $('neis-calendar-empty').hidden = true;
+  $('neis-calendar-list').textContent = '';
+  setNeisStatus('학사일정을 불러오고 있습니다.');
+  const result = await neisRequest(`/api/neis/calendar?month=${encodeURIComponent(month)}`, '학사일정을 불러오지 못했습니다.');
+  button.disabled = false;
+  if (!result) return;
+  state.neis.calendarItems = Array.isArray(result.items) ? result.items : [];
+  $('neis-calendar-empty').hidden = state.neis.calendarItems.length > 0;
+  for (const item of state.neis.calendarItems) {
+    const row = el('li', 'record');
+    const date = item.date.length === 8 ? `${item.date.slice(0, 4)}-${item.date.slice(4, 6)}-${item.date.slice(6, 8)}` : '';
+    row.append(el('div', 'record-head', date ? dateLabel(date) : '날짜 정보 없음'));
+    row.append(el('strong', '', item.name || '행사명 없음'));
+    if (item.content) row.append(el('p', 'record-note', item.content));
+    if (item.grades?.length) row.append(el('p', 'record-meta', `대상 학년: ${item.grades.join(', ')}`));
+    $('neis-calendar-list').append(row);
+  }
+  showNeisSource('neis-calendar-source', result);
+}
+
+async function searchNeisMeals(event) {
+  event?.preventDefault();
+  if (!state.neis.mapping) return;
+  const date = $('neis-meals-date').value || state.today;
+  state.neis.mealDate = date;
+  const button = $('neis-meals-search');
+  button.disabled = true;
+  $('neis-meals-source').hidden = true;
+  $('neis-meals-empty').hidden = true;
+  $('neis-meals-list').textContent = '';
+  setNeisStatus('급식 정보를 불러오고 있습니다.');
+  const result = await neisRequest(`/api/neis/meals?date=${encodeURIComponent(date)}`, '급식 정보를 불러오지 못했습니다.');
+  button.disabled = false;
+  if (!result) return;
+  state.neis.mealItems = Array.isArray(result.items) ? result.items : [];
+  $('neis-meals-empty').hidden = state.neis.mealItems.length > 0;
+  for (const item of state.neis.mealItems) {
+    const row = el('li', 'record');
+    row.append(el('div', 'record-head', item.mealName || '급식'));
+    row.append(el('p', 'record-note neis-data-pre', item.menu || '메뉴 정보 없음'));
+    $('neis-meals-list').append(row);
+  }
+  showNeisSource('neis-meals-source', result);
 }
 
 function clearFieldErrors(form) {
@@ -785,6 +1089,7 @@ async function changeSchool() {
     }
     state.schedule = { month: '', date: '', items: [] };
     state.meal = { month: '', date: '', items: [] };
+    state.neis = { ...state.neis, mapping: null, profile: null, loaded: false, searchResults: [], calendarItems: [], mealItems: [], timetableItems: [] };
     await applySession(result.data, { reload: true });
     setStatus('학교를 전환했습니다.', 'success');
   } catch {
@@ -799,6 +1104,25 @@ function bindEvents() {
   $('school-select').addEventListener('change', changeSchool);
   $('tab-schedules').addEventListener('click', () => switchTab('schedules'));
   $('tab-meals').addEventListener('click', () => switchTab('meals'));
+  $('tab-neis').addEventListener('click', () => switchTab('neis'));
+  $('neis-tab-school').addEventListener('click', () => switchNeisView('school'));
+  $('neis-tab-timetable').addEventListener('click', () => switchNeisView('timetable'));
+  $('neis-tab-calendar').addEventListener('click', () => switchNeisView('calendar'));
+  $('neis-tab-meals').addEventListener('click', () => switchNeisView('meals'));
+  $('neis-school-search-form').addEventListener('submit', searchNeisSchools);
+  $('neis-school-change').addEventListener('click', () => {
+    state.neis.editing = true;
+    renderNeisSchool();
+    $('neis-school-query').focus();
+  });
+  $('neis-school-cancel').addEventListener('click', () => {
+    state.neis.editing = false;
+    state.neis.searchResults = [];
+    renderNeisSchool();
+  });
+  $('neis-timetable-form').addEventListener('submit', searchNeisTimetable);
+  $('neis-calendar-form').addEventListener('submit', searchNeisCalendar);
+  $('neis-meals-form').addEventListener('submit', searchNeisMeals);
   $('no-access-retry').addEventListener('click', init);
 
   $('schedule-prev').addEventListener('click', () => {

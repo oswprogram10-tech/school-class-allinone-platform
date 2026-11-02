@@ -1,0 +1,452 @@
+{
+  "date_kst": "2026-11-01",
+  "repository": "oswprogram10-tech/school-class-allinone-platform",
+  "remote_main": "32ad886e5493b6e070666cef3cc955f9f8dbbe69",
+  "local_branch": "codex/integrate-remote-main-20261019",
+  "integration_head": "9f3cceeed91b213a7bb729c0662fbea8d4997a06",
+  "merge_base": "8e270f302ae7aa07bf990bb310f0080d39eaabb3",
+  "main_unique_commits": 9,
+  "integration_unique_commits": 38,
+  "graph_note": "Local graph used for navigation only; GitHub immutable commit files are remote evidence.",
+  "read_sources": [
+    {
+      "path": "AGENTS.md",
+      "status": "read",
+      "git_blob_sha": "c2cc13872816d1bd78e27d78dc379b5b4d28b0c8",
+      "lines": 18,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/AGENTS.md"
+    },
+    {
+      "path": "README.md",
+      "status": "read",
+      "git_blob_sha": "c20d94bde580dbf1daace3d46aa86ae4ae39cfae",
+      "lines": 80,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/README.md"
+    },
+    {
+      "path": "cloud/DEPLOYMENT_REPORT.md",
+      "status": "read",
+      "git_blob_sha": "5ceaab2ad3ac2bbda2d148ab6d1148bba73c5d26",
+      "lines": 131,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/cloud/DEPLOYMENT_REPORT.md"
+    },
+    {
+      "path": "docs/reviews/REVIEW_FIXES_4.0.md",
+      "status": "read",
+      "git_blob_sha": "bdd68de97cb254c37a096e4d31d32bdbd3805343",
+      "lines": 69,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/docs/reviews/REVIEW_FIXES_4.0.md"
+    },
+    {
+      "path": "cloud/game_service.py",
+      "status": "read",
+      "git_blob_sha": "8572cef32f12c2167f7ab6b38015e29807c712b8",
+      "lines": 2963,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/cloud/game_service.py"
+    },
+    {
+      "path": "cloud/game_routes.py",
+      "status": "read",
+      "git_blob_sha": "556b805d3ede14424e6ac52215fda00356231f89",
+      "lines": 317,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/cloud/game_routes.py"
+    },
+    {
+      "path": "cloud/marketplace.py",
+      "status": "not_present_at_main",
+      "git_blob_sha": null,
+      "lines": null,
+      "url": null
+    },
+    {
+      "path": "cloud/game_content.py",
+      "status": "read",
+      "git_blob_sha": "22a92a8c35e47c1ac060e89cc804ba9da941126c",
+      "lines": 467,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/cloud/game_content.py"
+    },
+    {
+      "path": "cloud/game_package.py",
+      "status": "read",
+      "git_blob_sha": "b1b53f2f4c7c6ee264246d88c1d87555a9527833",
+      "lines": 272,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/cloud/game_package.py"
+    },
+    {
+      "path": "cloud/engine_bridge.py",
+      "status": "read",
+      "git_blob_sha": "cc125180b4dc7cb8dfbb510e086c6ec16cd51477",
+      "lines": 212,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/cloud/engine_bridge.py"
+    },
+    {
+      "path": "cloud/server_game_service.py",
+      "status": "read",
+      "git_blob_sha": "0b63f46a8af76c858838a060e56d0c1b360cc983",
+      "lines": 1231,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/cloud/server_game_service.py"
+    },
+    {
+      "path": "cloud/server_game_package.py",
+      "status": "read",
+      "git_blob_sha": "67ce01859cd1d5121efb24ef21de7bb62d6d2340",
+      "lines": 573,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/cloud/server_game_package.py"
+    },
+    {
+      "path": "서버/game_registry.py",
+      "status": "read",
+      "git_blob_sha": "49f8852f2ba807e49b95eec7ef10392832e0052c",
+      "lines": 433,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/%EC%84%9C%EB%B2%84/game_registry.py"
+    },
+    {
+      "path": "서버/game_installer.py",
+      "status": "read",
+      "git_blob_sha": "cb86fce539c7cd84547b6da3e50c427367b512cb",
+      "lines": 611,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/%EC%84%9C%EB%B2%84/game_installer.py"
+    },
+    {
+      "path": "서버/game_runtime.py",
+      "status": "read",
+      "git_blob_sha": "c92c726c3a7aa98964b9ffb590d41ea22046d4ca",
+      "lines": 544,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/%EC%84%9C%EB%B2%84/game_runtime.py"
+    },
+    {
+      "path": "서버/game_gateway.py",
+      "status": "read",
+      "git_blob_sha": "3cbb0217ab777358d54cee20bf894f7472632c6c",
+      "lines": 464,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/%EC%84%9C%EB%B2%84/game_gateway.py"
+    },
+    {
+      "path": "서버/game_api.py",
+      "status": "read",
+      "git_blob_sha": "1b028d6419107998be6339affce5eb501b513ab3",
+      "lines": 267,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/%EC%84%9C%EB%B2%84/game_api.py"
+    },
+    {
+      "path": "scripts/firebase_prepare.py",
+      "status": "read",
+      "git_blob_sha": "f6f7e7ad77b517809d76363cca36374c26c7918d",
+      "lines": 261,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/scripts/firebase_prepare.py"
+    },
+    {
+      "path": "scripts/firebase_deploy.py",
+      "status": "read",
+      "git_blob_sha": "086ac494a18e0ef691994daa68aaffa2f860ef6b",
+      "lines": 781,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/scripts/firebase_deploy.py"
+    },
+    {
+      "path": "cloud/site/cloud-games.js",
+      "status": "read",
+      "git_blob_sha": "2b1b256db57b569e7b2749d627b9e1b1305081e9",
+      "lines": 558,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/cloud/site/cloud-games.js"
+    },
+    {
+      "path": "cloud/site/game-sdk-cloud.js",
+      "status": "read",
+      "git_blob_sha": "3bf5fd40d31be997faebb5cb0472eda8f0e40bf4",
+      "lines": 101,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/cloud/site/game-sdk-cloud.js"
+    },
+    {
+      "path": "cloud/games_runtime.js",
+      "status": "read",
+      "git_blob_sha": "a1896efd8bcf0fd92d3c2497bfc29feaf78499b1",
+      "lines": 176,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/cloud/games_runtime.js"
+    },
+    {
+      "path": "서버/game_manifest.py",
+      "status": "read",
+      "git_blob_sha": "881a031c2854d748abce5a70ffd759a601552e7c",
+      "lines": 286,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/%EC%84%9C%EB%B2%84/game_manifest.py"
+    },
+    {
+      "path": "cloud/minigame_service.py",
+      "status": "read",
+      "git_blob_sha": "6aebd4384681afb3ab4afd4e2422644f0101b11b",
+      "lines": 166,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/cloud/minigame_service.py"
+    },
+    {
+      "path": "cloud/server_game_build.py",
+      "status": "read",
+      "git_blob_sha": "bcb7ef4a8415b21423830fdb9e83dcf55cc5179c",
+      "lines": 167,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/cloud/server_game_build.py"
+    },
+    {
+      "path": "게임_서버/game_sdk.js",
+      "status": "read",
+      "git_blob_sha": "14ea4c40406c9404f1360bf59ba86ea8ce198fc0",
+      "lines": 118,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/%EA%B2%8C%EC%9E%84_%EC%84%9C%EB%B2%84/game_sdk.js"
+    },
+    {
+      "path": "게임_서버/source_games/drawer-sort/package.json",
+      "status": "read",
+      "git_blob_sha": "5f45d9e555ce4557fb99dff5ec78cad556bd6206",
+      "lines": 32,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/%EA%B2%8C%EC%9E%84_%EC%84%9C%EB%B2%84/source_games/drawer-sort/package.json"
+    },
+    {
+      "path": "게임_서버/source_games/edu-runner-3d/package.json",
+      "status": "read",
+      "git_blob_sha": "4d90276924c112ee7ce4a6356d88bf63c1fca8ee",
+      "lines": 37,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/%EA%B2%8C%EC%9E%84_%EC%84%9C%EB%B2%84/source_games/edu-runner-3d/package.json"
+    },
+    {
+      "path": "교사용_프로그램/edu-runner-3d/package.json",
+      "status": "read",
+      "git_blob_sha": "4d90276924c112ee7ce4a6356d88bf63c1fca8ee",
+      "lines": 37,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/%EA%B5%90%EC%82%AC%EC%9A%A9_%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8/edu-runner-3d/package.json"
+    },
+    {
+      "path": "서버/installed_modules/drawer-sort/manifest.json",
+      "status": "read",
+      "git_blob_sha": "54be82b8c07d4186b2e4a4fde26f9488fa003abf",
+      "lines": 31,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/%EC%84%9C%EB%B2%84/installed_modules/drawer-sort/manifest.json"
+    },
+    {
+      "path": ".dockerignore",
+      "status": "read",
+      "git_blob_sha": "90374d0cd66764ca855ec12cb520deaba9c4ca48",
+      "lines": 125,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/.dockerignore"
+    },
+    {
+      "path": "cloud/Dockerfile",
+      "status": "read",
+      "git_blob_sha": "4b5e50816a4bdc2575926d731ef1760fa8e2ca2a",
+      "lines": 33,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/cloud/Dockerfile"
+    },
+    {
+      "path": "tests/test_review_game_regressions.py",
+      "status": "read",
+      "git_blob_sha": "f5acc801a3bfebb94d32644512716806b5c65403",
+      "lines": 104,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/tests/test_review_game_regressions.py"
+    },
+    {
+      "path": "게임_서버/source_games/drawer-sort/src/App.tsx",
+      "status": "read",
+      "git_blob_sha": "e2fb2ea8bcb681a020caec8f2f48ffed79e19b28",
+      "lines": 666,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/%EA%B2%8C%EC%9E%84_%EC%84%9C%EB%B2%84/source_games/drawer-sort/src/App.tsx"
+    },
+    {
+      "path": "게임_서버/source_games/shape-clippers/src/App.tsx",
+      "status": "read",
+      "git_blob_sha": "e93d240030e59edc760d6aa1dd090622b14003ad",
+      "lines": 322,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/%EA%B2%8C%EC%9E%84_%EC%84%9C%EB%B2%84/source_games/shape-clippers/src/App.tsx"
+    },
+    {
+      "path": "게임_서버/source_games/edu-road/src/App.tsx",
+      "status": "read",
+      "git_blob_sha": "e36fc1d26dcfd2687a972701a55d106932a05b6a",
+      "lines": 180,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/%EA%B2%8C%EC%9E%84_%EC%84%9C%EB%B2%84/source_games/edu-road/src/App.tsx"
+    },
+    {
+      "path": "게임_서버/source_games/colorful-lab/src/App.tsx",
+      "status": "read",
+      "git_blob_sha": "36609b335f27c05b68c2c13b740adca80ffc96c0",
+      "lines": 201,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/%EA%B2%8C%EC%9E%84_%EC%84%9C%EB%B2%84/source_games/colorful-lab/src/App.tsx"
+    },
+    {
+      "path": "게임_서버/games/fraction_blitz/index.html",
+      "status": "read",
+      "git_blob_sha": "749c73ebb2c8ff711c22693cc88f2e2125194be6",
+      "lines": 391,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/%EA%B2%8C%EC%9E%84_%EC%84%9C%EB%B2%84/games/fraction_blitz/index.html"
+    },
+    {
+      "path": "게임_서버/games/word_match/index.html",
+      "status": "read",
+      "git_blob_sha": "65c26fc71aa216ae0abf3041da400fd7a8673c44",
+      "lines": 236,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/%EA%B2%8C%EC%9E%84_%EC%84%9C%EB%B2%84/games/word_match/index.html"
+    },
+    {
+      "path": ".github/workflows/essay-regression.yml",
+      "status": "read",
+      "git_blob_sha": "a0a3095018a29598db9d55c46340868916a15dac",
+      "lines": 112,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/.github/workflows/essay-regression.yml"
+    },
+    {
+      "path": ".github/workflows/firebase-foundation.yml",
+      "status": "read",
+      "git_blob_sha": "38f1225b548db0a4c6fdbcb66aba8797258fc2f1",
+      "lines": 83,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/.github/workflows/firebase-foundation.yml"
+    },
+    {
+      "path": "scripts/build_release.py",
+      "status": "read",
+      "git_blob_sha": "813271908a1b51892c3bc5f8f88d2391c2040499",
+      "lines": 108,
+      "url": "https://github.com/oswprogram10-tech/school-class-allinone-platform/blob/32ad886e5493b6e070666cef3cc955f9f8dbbe69/scripts/build_release.py"
+    }
+  ],
+  "integration_sources": [
+    {
+      "path": "cloud/marketplace.py",
+      "sha": "f9ad0a7c6d7c24149798c645ab32f03de014b514",
+      "scope": "header/small excerpt; full local implementation examined in earlier audit"
+    },
+    {
+      "path": "cloud/games_runtime.js",
+      "sha": "ae5167704eb10ee6124e37227bd8c5e31906429a",
+      "scope": "header/small excerpt; full local implementation examined in earlier audit"
+    },
+    {
+      "path": "experiments/eduworld-3d-prototype/server.cjs",
+      "sha": "96bc9ca0a98a2fb1e080f3fa2768b86f2acce7a2",
+      "scope": "header/small excerpt; full local implementation examined in earlier audit"
+    },
+    {
+      "path": "cloud/site/game-sdk-cloud.js",
+      "sha": "5f3851bbb898625d64caf3352b25cbcd1afd296c",
+      "scope": "header/small excerpt; full local implementation examined in earlier audit"
+    }
+  ],
+  "reference_projects": [
+    {
+      "repo": "h5p/h5p-php-library",
+      "pushed_at": "2026-10-30T12:57:09Z",
+      "license": "GPL-3.0",
+      "archived": false,
+      "releases": [],
+      "issues": [
+        {
+          "title": "[Bug]: Infinite loop prevents new installs when server is in maintenance mode",
+          "url": "https://github.com/h5p/h5p-php-library/issues/322",
+          "updated": "2026-10-22T14:06:04Z"
+        },
+        {
+          "title": ".h5p files with zipfile records for directories are rejected as invalid",
+          "url": "https://github.com/h5p/h5p-php-library/issues/79",
+          "updated": "2026-10-12T19:30:01Z"
+        },
+        {
+          "title": "[BUG] Invalid argument supplied for foreach()",
+          "url": "https://github.com/h5p/h5p-php-library/issues/141",
+          "updated": "2026-10-12T08:32:26Z"
+        }
+      ]
+    },
+    {
+      "repo": "jupyterlab/jupyterlab",
+      "pushed_at": "2026-10-31T21:51:26Z",
+      "license": "BSD-3-Clause",
+      "archived": false,
+      "releases": [
+        {
+          "name": "v4.6.5",
+          "date": "2026-10-29T15:36:59Z"
+        },
+        {
+          "name": "v4.7.0b0",
+          "date": "2026-10-28T19:12:27Z"
+        },
+        {
+          "name": "v4.7.0a2",
+          "date": "2026-09-21T17:11:41Z"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "repo": "microsoft/vscode",
+      "pushed_at": "2026-11-01T04:37:19Z",
+      "license": "MIT",
+      "archived": false,
+      "releases": [
+        {
+          "name": "1.144.0",
+          "date": "2026-10-28T18:51:38Z"
+        },
+        {
+          "name": "1.143.1",
+          "date": "2026-10-22T23:04:14Z"
+        },
+        {
+          "name": "1.143.0",
+          "date": "2026-10-22T13:00:11Z"
+        }
+      ],
+      "issues": [
+        {
+          "title": "Support a proxy PAC file URL (http.proxyPacUrl) and an enterprise policy for it",
+          "url": "https://github.com/microsoft/vscode/issues/345402",
+          "updated": "2026-11-01T05:14:26Z"
+        },
+        {
+          "title": "MCP: optional content pinning for package-based servers in `mcp.json`",
+          "url": "https://github.com/microsoft/vscode/issues/345409",
+          "updated": "2026-11-01T05:13:51Z"
+        },
+        {
+          "title": "Codex Agent Host on macOS: vscode-workspace blocks pinned pyenv runtime; need supported read-only path configuration",
+          "url": "https://github.com/microsoft/vscode/issues/345154",
+          "updated": "2026-11-01T05:13:01Z"
+        },
+        {
+          "title": "run_in_terminal tool schema fails strict-mode validation: unknown keyword \"enumDescriptions\"",
+          "url": "https://github.com/microsoft/vscode/issues/345408",
+          "updated": "2026-11-01T05:04:22Z"
+        }
+      ]
+    }
+  ],
+  "validation": "Static analysis and document checks only. No implementation changes, product tests, builds, emulator/device runs, new resources, live deployment, git branch switch/merge/reset/push.",
+  "remote_checked_at_kst": "2026-11-01",
+  "source_count": 41,
+  "main_ref_unchanged_at_end": true,
+  "document_artifacts": [
+    {
+      "path": "docs/offline-app/README.md",
+      "sha256": "b440dc11d2a2c6e962bc9aac155e04aaf61eb2666182e3d79bb4720c50e98cd2",
+      "bytes": 5066
+    },
+    {
+      "path": "docs/offline-app/game-modularization-plan-2026-11-01.md",
+      "sha256": "4a986abd93e27ed07e9189937f2e5b9c489a095d971081482b14a548c6349c9e",
+      "bytes": 28193
+    },
+    {
+      "path": "docs/offline-app/research-games-modularity-2026-11-01.md",
+      "sha256": "45ca43e3409c5b0fcbdb8bec94c46a6e578d05b7827e692a27a3a85a6d01ff07",
+      "bytes": 8418
+    },
+    {
+      "path": "docs/offline-app/online-handoff-game-marketplace-2026-11-01.md",
+      "sha256": "2dfc5f37a7563c5b84c8d71a4a2194912421d91d72141661038484eb9fe440b9",
+      "bytes": 2696
+    },
+    {
+      "path": "docs/offline-app/decisions-2026-11-01.md",
+      "sha256": "699af072c1a6a497496c3a4de583d8635a96b59d9b038f00b79dfe515ac5bc5b",
+      "bytes": 6959
+    }
+  ],
+  "document_local_link_errors": [],
+  "local_head_at_end": "9f3cceeed91b213a7bb729c0662fbea8d4997a06",
+  "local_branch_at_end": "codex/integrate-remote-main-20261019"
+}

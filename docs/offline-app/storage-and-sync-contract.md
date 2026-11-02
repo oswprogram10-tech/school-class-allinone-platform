@@ -1,5 +1,7 @@
 # 저장·계정·전송 공통 계약 v0.1
 
+> 현행 기준(2026-11-01): [사용자 답변](decisions-2026-11-01.md)이 이전 권고에 우선한다. 두 GitHub 저장소·역할별 독립앱·학부모 Android/iPhone 전기능·게임 기본0/무료 마켓·자격만료 읽기/복구만·약30명/공개배포를 적용한다.
+
 2026-10-30. 아래 /api/offline/v1은 제안이며 미구현·미배포다. 기존 쿠키/Origin 기반 /api/essay/answer나 과거복원 /api/migration/v3을 동기화로 재사용하지 않는다. 온라인 담당과 계약시험 합의 후 구현한다.
 
 ## 준비·세 환경
@@ -97,3 +99,21 @@ JSON메타·별도chunk blob. batch100/chunk1MiB는 초기제안으로 실측후
 교실은 같은envelope/수신/상태계약을 제공하되 사전온라인위임 밖의 등록/자격갱신·계정관리권한을 생성하지 않는다. relayactor와 학생원본서명을 둘 다 확인한다. native추가를 위해 기존Origin검사를 완화하지 않고 별도proof인증경계를 만든다. 기존도메인의 ownership/과제상태/재제출/transaction검사를 호출한다.
 
 오류구조: code/message/operation_id/retryable/required_action/허용current_revisions/receipt/conflictID/server_now. 로그에 답안·자격원문 금지. version불일치도 미전송보존·업데이트필요 상태다.
+
+## 설치 앱 간 역할 경계 결정 (2026-11-01)
+
+교사·학생·학부모는 별도 앱 ID·인증 진입점·자격 namespace·OS 저장소 partition을 사용한다. 한 설치 앱에서 역할 계정 전환을 제공하지 않는다. 공통 operation/package schema를 공유해도 role scope와 recipient proof를 매 작업 검증한다. 교사 앱의 명부/채점 저장소, 학생 앱의 개인 답안 저장소, 학부모 앱의 승인된 자녀 보기 저장소를 합치지 않는다. 학부모는 Android/iPhone이며 승인된 요약·공지와 선택 다운로드한 공개 상세/첨부만 사용한다. 학생/교사 권한을 자동 상속하지 않는다. 관리자 역할·자격은 설치형 API에서 거부하고 온라인 서비스에만 둔다.
+
+## 게임 실시간 이벤트와 전송 수신 확인 추가 결정 (2026-11-01)
+
+게임 실행과 현황 전송은 별도다. 정적 게임은 로컬 실행 중이어도 교사가 실시간 현황을 받으려면 온라인 수신기 또는 교사 PC의 교실망 수신기가 살아 있어야 한다. WAN/LAN이 모두 없으면 이벤트를 로컬 `game_event_outbox`에 저장하고 복귀 후 재전송하며, 교사는 그동안 현황을 실시간으로 볼 수 없다.
+
+게임 이벤트 envelope는 `game_run_id`, `event_id`(고유), `sequence`, `game_id/version/digest`, `mode`(`cloud_server`/`classroom_server`/`device_solo`), `student_id` 범위, `event_type`, 허용된 진행 요약, `base_session_revision`, `client_claimed_at`(표시 참고), signature를 포함한다. 서버는 수신·영속 저장한 뒤 event receipt/마지막 sequence를 반환한다. 재전송은 멱등 처리하고 같은 ID에 다른 내용이면 거부한다. 클라이언트 시각을 공식 제출/마감 시각으로 사용하지 않는다. 원시 화면·키 입력을 보내지 않는다.
+
+교사 현황 화면은 수신 영수증이 있는 최근 이벤트만 보여주고 `last_received_at`과 `fresh/stale/disconnected` 상태를 분리한다. LAN 복구 후 pending 이벤트가 도착해도 실시간 발생한 것처럼 가장하지 않고 지연 수신으로 표시한다. 교실 PC 저장 receipt와 온라인 서버 receipt를 별도로 유지한다. 단독 점수는 온라인 서버 검증 점수가 아니다. 이벤트 내용과 빈도는 학생에게 안내하고, 교사가 보는 요약 범위를 최소화한다.
+
+## 2026-11-01 반영: 자격 만료·마켓 게임
+
+7일 만료 후 기존 자료 읽기·복구만 허용한다. 새 초안 작성/편집·게임 진행·확정/제출은 제한하고 자격 갱신 후 재개한다. 만료 직전 편집 내용과 outbox/첨부는 안전 저장·보존한다. 복구·백업·재인증 경로를 막지 않는다.
+
+게임은 기본 설치0개이며 마켓 설치ID/판본·class assignment를 검증한다. 수업 패키지는 선택 게임의 정확한 digest·필수자산·라이선스를 참조한다. 게임 삭제/업데이트와 기록 수명은 분리한다. 정적 게임을 포함해 모든 제공 가능한 단계/점수/문항별응답·오답 이벤트를 보관·전송하되 없는 정보는 해당 없음, 미수신은 미수신으로 표시한다.

@@ -14,5 +14,9 @@
   "dependencies": {
     "@google-cloud/firestore": "9.1.0",
     "openid-client": "6.8.8"
+  },
+  "overrides": {
+    "glob": "14.0.3",
+    "minimatch": "11.0.3"
   }
 }

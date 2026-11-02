@@ -11,7 +11,7 @@ import { createUnconfiguredStore } from '../src/storage/unconfigured-store.js';
 export const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const FIXED_NOW = () => new Date('2026-10-28T03:00:00.000Z');
 
-export async function startApp({ env = {}, store = null, now = FIXED_NOW } = {}) {
+export async function startApp({ env = {}, store = null, now = FIXED_NOW, neisFetchImpl = globalThis.fetch } = {}) {
   const config = loadConfig({ B21_ENV: 'test', B21_DEV_AUTH: '1', B21_DEV_STORAGE: 'file', ...env });
   const activeStore = store || (config.storage.mode === 'development-file'
     ? createStateStore({ mode: 'memory' })
@@ -25,6 +25,7 @@ export async function startApp({ env = {}, store = null, now = FIXED_NOW } = {})
     auth,
     store: activeStore,
     publicDir: path.join(appRoot, 'public'),
+    neisFetchImpl,
     now,
     logger: { error() {} }
   });

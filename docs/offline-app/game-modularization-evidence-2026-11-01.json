@@ -1,0 +1,67 @@
+{
+  "date_kst": "2026-11-01",
+  "head": "9f3cceeed91b213a7bb729c0662fbea8d4997a06",
+  "scope": "Static audit, no product/native/emulator/live tests or deployment. Existing worktree changes preserved.",
+  "sources": [
+    {
+      "path": "cloud/game_service.py",
+      "bytes": 197709,
+      "sha256": "d6b74e206a59db5be958bcd625e9ce5d4c58a3367343164fc8adbc37739e15f1"
+    },
+    {
+      "path": "cloud/marketplace.py",
+      "bytes": 127985,
+      "sha256": "e8f1074c15b0ca01aacded8c70ae867cf6e247e3c9a6040ca93f8c2ded07dcb1"
+    },
+    {
+      "path": "cloud/server_game_service.py",
+      "bytes": 84427,
+      "sha256": "00db02416b726241641a549c9c1cd5b75c2a7764c32a99d2facb427f870ee2e0"
+    },
+    {
+      "path": "cloud/games_runtime.js",
+      "bytes": 20830,
+      "sha256": "ffc1e4b15fc1f3be90ca40051a246dd61bef5936059c51a95bc745a74ab60f06"
+    },
+    {
+      "path": "cloud/game_content.py",
+      "bytes": 30073,
+      "sha256": "d92d889c6924e057046093041c9de47b318938d32a1e666ae287468968c53c4d"
+    },
+    {
+      "path": "서버/game_registry.py",
+      "bytes": 15224,
+      "sha256": "2f8d5f819b996de3559af6b809753833e4835be966ed3549e27c8ab92ede9899"
+    },
+    {
+      "path": "서버/game_runtime.py",
+      "bytes": 28843,
+      "sha256": "796663527b64dcbf89cf1e4863d72279a98195b259f6107d64b8241f86ed6d8c"
+    },
+    {
+      "path": "서버/game_installer.py",
+      "bytes": 26513,
+      "sha256": "5e5e14ed65b8c24c698850ccc10bed8c2bc04b9debeb393bf365ff3c8a14a98e"
+    },
+    {
+      "path": "scripts/firebase_prepare.py",
+      "bytes": 22316,
+      "sha256": "cf131f04e38cf05e71cc02515c39ee19f19262b15f2da70a8491773aa2c8f945"
+    },
+    {
+      "path": "scripts/firebase_deploy.py",
+      "bytes": 45820,
+      "sha256": "c18c39647a11ad9b93621b515538496eb99a62e33615f5c36ccd84267fb2bbc8"
+    },
+    {
+      "path": ".dockerignore",
+      "bytes": 6835,
+      "sha256": "00eab49a5e341c923ef4d6d83dc05c5d7aa5a926e77be2b5c8ba644b9ea1d657"
+    },
+    {
+      "path": "cloud/DEPLOYMENT_REPORT.md",
+      "bytes": 41975,
+      "sha256": "a518b3c75397cd6af516223e041bc99a79665e11fd3755dbdf5bf88519850261"
+    }
+  ]
+}

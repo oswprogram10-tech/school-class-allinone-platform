@@ -1089,22 +1089,22 @@
     "ast_empty": true
   },
   "apps/b21-school-operations/package.json": {
-    "mtime": 1793141540.1566727,
-    "seen": 1793363765.2657027,
-    "ast_hash": "cbf1d3fe0f26091b109ef3bfcc9ab94d",
-    "semantic_hash": "cbf1d3fe0f26091b109ef3bfcc9ab94d"
+    "mtime": 1793432406.381596,
+    "seen": 1793438049.6003103,
+    "ast_hash": "5f5c80dbfd3a57ca03c13105eeaca1e7",
+    "semantic_hash": ""
   },
   "apps/b21-school-operations/public/app.js": {
-    "mtime": 1793141958.3157861,
-    "seen": 1793363765.2657027,
-    "ast_hash": "0aeb1f87195e5d65e5d0f15b7c441150",
-    "semantic_hash": "0aeb1f87195e5d65e5d0f15b7c441150"
+    "mtime": 1793426801.3728826,
+    "seen": 1793438049.6003103,
+    "ast_hash": "b79f09b11ee4189e776ed3ba5b2444ce",
+    "semantic_hash": ""
   },
   "apps/b21-school-operations/src/app.js": {
-    "mtime": 1793141950.5079055,
-    "seen": 1793363765.2657027,
-    "ast_hash": "7b1080bc4dee478378cd96a26bb50662",
-    "semantic_hash": "7b1080bc4dee478378cd96a26bb50662"
+    "mtime": 1793428614.7294638,
+    "seen": 1793438049.6003103,
+    "ast_hash": "fe10c0eb3351752460a116df13c7844c",
+    "semantic_hash": ""
   },
   "apps/b21-school-operations/src/auth/cookies.js": {
     "mtime": 1793136710.6781318,
@@ -1137,10 +1137,10 @@
     "semantic_hash": "1444da3ee30a577bbd085e4409955535"
   },
   "apps/b21-school-operations/src/config.js": {
-    "mtime": 1793142242.0598283,
-    "seen": 1793363765.2684114,
-    "ast_hash": "bf05020b4239db9a96f8ba989fe42aa0",
-    "semantic_hash": "bf05020b4239db9a96f8ba989fe42aa0"
+    "mtime": 1793426218.8031662,
+    "seen": 1793438049.6028183,
+    "ast_hash": "2bb57d46c50ff8896ea3cbd02aaee878",
+    "semantic_hash": ""
   },
   "apps/b21-school-operations/src/domain/meals.js": {
     "mtime": 1793146479.879505,
@@ -1191,22 +1191,22 @@
     "semantic_hash": "a0ed567aca32eca94f75ea17321a0c3e"
   },
   "apps/b21-school-operations/src/storage/firestore-store.js": {
-    "mtime": 1793220346.015745,
-    "seen": 1793363765.2716763,
-    "ast_hash": "22d6d59552228ae5f21afe67206c9f14",
-    "semantic_hash": "22d6d59552228ae5f21afe67206c9f14"
+    "mtime": 1793426218.2815235,
+    "seen": 1793438049.6077702,
+    "ast_hash": "a79908671ad05625b5a560adab45b303",
+    "semantic_hash": ""
   },
   "apps/b21-school-operations/src/storage/state-store.js": {
-    "mtime": 1793136693.6364546,
-    "seen": 1793363765.2716763,
-    "ast_hash": "1b7bea64677eafb930ce3247b2f40d97",
-    "semantic_hash": "1b7bea64677eafb930ce3247b2f40d97"
+    "mtime": 1793426218.0294812,
+    "seen": 1793438049.6077702,
+    "ast_hash": "790dd54b74e249914ab147f9bba603a8",
+    "semantic_hash": ""
   },
   "apps/b21-school-operations/src/storage/unconfigured-store.js": {
-    "mtime": 1793136693.6364546,
-    "seen": 1793363765.2716763,
-    "ast_hash": "1fa493a5e1e907da181af58d7e8d36a8",
-    "semantic_hash": "1fa493a5e1e907da181af58d7e8d36a8"
+    "mtime": 1793426218.5492163,
+    "seen": 1793438049.6077702,
+    "ast_hash": "6298b3b8ad5b0c5ba976c5891bf0368f",
+    "semantic_hash": ""
   },
   "apps/b21-school-operations/src/time.js": {
     "mtime": 1793136661.282011,
@@ -1275,10 +1275,10 @@
     "semantic_hash": "9ff894c3bf426a7d58e73099b5c396f8"
   },
   "apps/b21-school-operations/tests/support.js": {
-    "mtime": 1793138208.0179527,
-    "seen": 1793363765.2759392,
-    "ast_hash": "ae83a8f1589be0cb218e1fa48b888330",
-    "semantic_hash": "ae83a8f1589be0cb218e1fa48b888330"
+    "mtime": 1793428614.9591713,
+    "seen": 1793438049.6134765,
+    "ast_hash": "aa90b166ec7cc3f509b8b192dc8b1c99",
+    "semantic_hash": ""
   },
   "apps/b21-school-operations/tests/ui.test.js": {
     "mtime": 1793137151.0005393,
@@ -1509,10 +1509,10 @@
     "semantic_hash": "02ec695b79b144dcd3574e59daecb409"
   },
   "cloud/api_server.py": {
-    "mtime": 1793263519.5307052,
-    "seen": 1793363765.2879767,
-    "ast_hash": "da18288c14d3e4c760e29922396a7781",
-    "semantic_hash": "da18288c14d3e4c760e29922396a7781"
+    "mtime": 1793448411.0300643,
+    "seen": 1793449271.502771,
+    "ast_hash": "48c50dac71d5fd6bf2ce0aecdb3de614",
+    "semantic_hash": ""
   },
   "cloud/assessment_data.py": {
     "mtime": 1793265684.0715911,
@@ -1563,10 +1563,10 @@
     "semantic_hash": "b91eb53aa7495c76685835c81fcb86c2"
   },
   "cloud/backup_scope.py": {
-    "mtime": 1793292791.1576593,
-    "seen": 1793363765.2912192,
-    "ast_hash": "1207c98524d9fd0f97e01e672cc60c20",
-    "semantic_hash": "1207c98524d9fd0f97e01e672cc60c20"
+    "mtime": 1793448811.6520705,
+    "seen": 1793449271.5067706,
+    "ast_hash": "877749e7d1a72f8fd6c3bb63fd0a3043",
+    "semantic_hash": ""
   },
   "cloud/backup_service.py": {
     "mtime": 1793295568.3553333,
@@ -1635,10 +1635,10 @@
     "semantic_hash": "28cf29aad463100830a24ba3a5c6ec8b"
   },
   "cloud/config.py": {
-    "mtime": 1792650085.9194946,
-    "seen": 1793363765.295237,
-    "ast_hash": "ac2e9c91f9893f5886ad3f015544eedf",
-    "semantic_hash": "ac2e9c91f9893f5886ad3f015544eedf"
+    "mtime": 1793448286.7726028,
+    "seen": 1793449271.5112886,
+    "ast_hash": "2a6500e65e2b272ab7f8c24e5d1d0755",
+    "semantic_hash": ""
   },
   "cloud/curriculum_data.py": {
     "mtime": 1792905329.6154563,
@@ -1653,9 +1653,9 @@
     "semantic_hash": "9134ed7c11190b582276070b8e546cfb"
   },
   "cloud/deployment-state.json": {
-    "mtime": 1793393402.8125842,
-    "seen": 1793393658.0452573,
-    "ast_hash": "36af64a6c0141beec07bf804fe6c8888",
+    "mtime": 1793395757.2433717,
+    "seen": 1793438049.645212,
+    "ast_hash": "54f1142e68e5d83566b39af2a1b07dcd",
     "semantic_hash": ""
   },
   "cloud/direct_migration.py": {
@@ -1799,9 +1799,9 @@
     "semantic_hash": "f9862c312a59e3c16938f1961ca46797"
   },
   "cloud/game_service.py": {
-    "mtime": 1793390563.4340396,
-    "seen": 1793391130.3999932,
-    "ast_hash": "3044aa89d8d9ac5afb5fa060343d2d68",
+    "mtime": 1793448403.5816534,
+    "seen": 1793449271.523807,
+    "ast_hash": "6f6e8b881b328bbeebc3dfadb6d6a0ed",
     "semantic_hash": ""
   },
   "cloud/games_runtime.js": {
@@ -1901,10 +1901,10 @@
     "semantic_hash": "3b954f0cb37192c3d457b34a4371ffb5"
   },
   "cloud/learning_extensions.py": {
-    "mtime": 1793125071.0272384,
-    "seen": 1793363765.3091922,
-    "ast_hash": "ce3e2b3ed195d5e9d7905d98a4697e28",
-    "semantic_hash": "ce3e2b3ed195d5e9d7905d98a4697e28"
+    "mtime": 1793448396.7030284,
+    "seen": 1793449271.5313203,
+    "ast_hash": "4854b0c677c395097b04b38ed7214636",
+    "semantic_hash": ""
   },
   "cloud/learning_peer_review.py": {
     "mtime": 1792613610.589683,
@@ -1919,10 +1919,10 @@
     "semantic_hash": "812990a5f35c4bfdaecc76813e0da53f"
   },
   "cloud/marketplace.py": {
-    "mtime": 1793337586.657388,
-    "seen": 1793363765.3091922,
-    "ast_hash": "f14f91df5a43f05e1776d1791e8bf7a7",
-    "semantic_hash": "f14f91df5a43f05e1776d1791e8bf7a7"
+    "mtime": 1793448691.4501092,
+    "seen": 1793449271.5323265,
+    "ast_hash": "ef7a0f717e424d932e5d5b0aa15aad68",
+    "semantic_hash": ""
   },
   "cloud/migration.py": {
     "mtime": 1792613610.5906918,
@@ -2083,9 +2083,9 @@
     "semantic_hash": "acde2b1706305b78ab8182fd29e82658"
   },
   "cloud/server_game_service.py": {
-    "mtime": 1793388841.0937889,
-    "seen": 1793389589.1326985,
-    "ast_hash": "29ff17a8d74b4d80558579a42b6bf7b0",
+    "mtime": 1793448602.7109034,
+    "seen": 1793449271.543844,
+    "ast_hash": "3d0fc318f15bd29451f3bea068680286",
     "semantic_hash": ""
   },
   "cloud/service_container.py": {
@@ -2095,8 +2095,8 @@
     "semantic_hash": "5df23f9246cc44978b1765d51afe9ab1"
   },
   "cloud/site/apps-catalog.js": {
-    "mtime": 1793232832.2550354,
-    "seen": 1793363765.3181794,
+    "mtime": 1793426421.875069,
+    "seen": 1793438049.679813,
     "ast_hash": "712575f5cf02e9534be05257f2ba1f35",
     "semantic_hash": "712575f5cf02e9534be05257f2ba1f35"
   },
@@ -2299,10 +2299,10 @@
     "semantic_hash": "974f8d8aa5c6ee8afd621797b923f4d5"
   },
   "cloud/site/marketplace.js": {
-    "mtime": 1793337586.6596673,
-    "seen": 1793363765.3306742,
-    "ast_hash": "121973acfb70d7d601a805c67cb14846",
-    "semantic_hash": "121973acfb70d7d601a805c67cb14846"
+    "mtime": 1793448487.7433784,
+    "seen": 1793449271.5608745,
+    "ast_hash": "849902bb8452594ca783d5b51150af39",
+    "semantic_hash": ""
   },
   "cloud/site/migration-connect.js": {
     "mtime": 1793265372.6374261,
@@ -45358,9 +45358,9 @@
     "semantic_hash": "3abb4314813a27020874ae9cc94934f9"
   },
   "scripts/live_school_signup_probe.py": {
-    "mtime": 1793392090.6193173,
-    "seen": 1793392351.1038337,
-    "ast_hash": "1f28296a3443e674709b7efa766b263f",
+    "mtime": 1793394356.9596148,
+    "seen": 1793394633.8323293,
+    "ast_hash": "f2197778f583f056ee4faa63f740b9ca",
     "semantic_hash": ""
   },
   "scripts/online_stage2_emulator.py": {
@@ -46222,10 +46222,10 @@
     "semantic_hash": "a74dacef52f24a840d01ccceebec799d"
   },
   "tests/test_marketplace.py": {
-    "mtime": 1793009628.8880444,
-    "seen": 1793363765.4871428,
-    "ast_hash": "b4fca069a853d07b8f92c1ef4b7efde0",
-    "semantic_hash": "b4fca069a853d07b8f92c1ef4b7efde0"
+    "mtime": 1793448833.3687096,
+    "seen": 1793449274.8900385,
+    "ast_hash": "d3bad9dcbf929ccacc0eadd49f1c7c54",
+    "semantic_hash": ""
   },
   "tests/test_marketplace_ui.js": {
     "mtime": 1793388872.7762175,
@@ -46336,9 +46336,9 @@
     "semantic_hash": "421435d676bf658a6c2a60a97bbb3be8"
   },
   "tests/test_school_signup_release.py": {
-    "mtime": 1793393298.443386,
-    "seen": 1793393661.1787903,
-    "ast_hash": "5fdbaee0afd3150723f7ab1ae3698d97",
+    "mtime": 1793394357.188723,
+    "seen": 1793394633.9044392,
+    "ast_hash": "bd101d0e39d3ae4299d823b8d10422fe",
     "semantic_hash": ""
   },
   "tests/test_server_game_gateway.js": {
@@ -49033,27 +49033,27 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1793319818.364901,
-    "seen": 1793365344.8611045,
+    "mtime": 1793426422.100576,
+    "seen": 1793438053.3256269,
     "ast_hash": "2e0cc26234623de20dfe92009ba2376f",
     "semantic_hash": ""
   },
   "apps/b21-school-operations/README.md": {
-    "mtime": 1793147847.7022295,
-    "seen": 1793365344.8611045,
-    "ast_hash": "48133eb40062f6447d6f9999dbe0f077",
+    "mtime": 1793428578.6911502,
+    "seen": 1793438053.3256269,
+    "ast_hash": "ecd805069cde90553131a9d50b56e19a",
     "semantic_hash": ""
   },
   "apps/b21-school-operations/docs/architecture.md": {
-    "mtime": 1793147842.6789653,
-    "seen": 1793365344.8611045,
-    "ast_hash": "1c60f0fca77ab667991de069ac54547b",
+    "mtime": 1793426364.7800412,
+    "seen": 1793438053.3256269,
+    "ast_hash": "2a547787f865b08535655a55430ac960",
     "semantic_hash": ""
   },
   "apps/b21-school-operations/public/index.html": {
-    "mtime": 1793141953.339853,
-    "seen": 1793365344.8611045,
-    "ast_hash": "bebe56caee2c955855f5b224c2d26067",
+    "mtime": 1793426792.5206084,
+    "seen": 1793438053.3256269,
+    "ast_hash": "52ace07c562754ed04732ae221b395b1",
     "semantic_hash": ""
   },
   "apps/b22-transition-support/README.md": {
@@ -49123,9 +49123,9 @@
     "semantic_hash": ""
   },
   "cloud/README.md": {
-    "mtime": 1792780119.3316243,
-    "seen": 1793365344.8611045,
-    "ast_hash": "ea49ea57cdf75fb8c9b96b5abd7c86ff",
+    "mtime": 1793448730.5570774,
+    "seen": 1793449275.1251497,
+    "ast_hash": "6c05b09bd3f20d913e63656d724345a1",
     "semantic_hash": ""
   },
   "cloud/VALIDATION.md": {
@@ -49201,9 +49201,9 @@
     "semantic_hash": ""
   },
   "cloud/site/marketplace.html": {
-    "mtime": 1792889753.556132,
-    "seen": 1793365344.8611045,
-    "ast_hash": "1306d08302ac3bf662a8bd6f3169d4ed",
+    "mtime": 1793448444.2727087,
+    "seen": 1793449275.130154,
+    "ast_hash": "d39e5454a2f8252541747d4b4625f54a",
     "semantic_hash": ""
   },
   "cloud/site/migration-connect.html": {
@@ -127255,15 +127255,57 @@
     "semantic_hash": ""
   },
   "docs/live-school-signup-release-2026-10-31.json": {
-    "mtime": 1793393403.033808,
-    "seen": 1793393658.1036012,
-    "ast_hash": "9ee1eec5e28ae9bf29fe091c123a4605",
+    "mtime": 1793395757.4763737,
+    "seen": 1793438049.7068317,
+    "ast_hash": "ba1655c43a260a177be299c6b71ae8ae",
+    "semantic_hash": ""
+  },
+  "apps/b21-school-operations/src/domain/neis-openapi.js": {
+    "mtime": 1793428575.3963184,
+    "seen": 1793438049.6046605,
+    "ast_hash": "35ee41c00d933b4c4584a97f45b1a33f",
+    "semantic_hash": ""
+  },
+  "apps/b21-school-operations/tests/neis-openapi.test.js": {
+    "mtime": 1793428615.1855993,
+    "seen": 1793438049.6109679,
+    "ast_hash": "577ec6067ed71472a82d817fe97b12da",
+    "semantic_hash": ""
+  },
+  "docs/live-school-signup-precheck-2026-10-31-2.json": {
+    "mtime": 1793395820.355919,
+    "seen": 1793438049.7048316,
+    "ast_hash": "234db543dda64253cf9215a072139686",
+    "semantic_hash": ""
+  },
+  "apps/b21-school-operations/docs/neis-public-data.md": {
+    "mtime": 1793428578.914984,
+    "seen": 1793438053.3256269,
+    "ast_hash": "42c7bd320003a421fa9b98ed262110c3",
+    "semantic_hash": ""
+  },
+  "cloud/marketplace_payments.py": {
+    "mtime": 1793448847.3133836,
+    "seen": 1793449271.5323265,
+    "ast_hash": "dad32886505ed5f1fb0aaf476daac2f7",
+    "semantic_hash": ""
+  },
+  "tests/test_marketplace_payments.py": {
+    "mtime": 1793448850.543021,
+    "seen": 1793449274.8900385,
+    "ast_hash": "511f27acd663989852db5d6ec234a073",
+    "semantic_hash": ""
+  },
+  "docs/portone-marketplace-test-payments.md": {
+    "mtime": 1793448926.4608984,
+    "seen": 1793449275.1675193,
+    "ast_hash": "133c3d2e13bd69875fe21eb5019790b9",
     "semantic_hash": ""
   },
   "apps/b21-school-operations/package-lock.json": {
-    "mtime": 1793141540.1938722,
-    "seen": 1793365344.8801718,
-    "ast_hash": "755c709b968b8e8d0d392d95ea4d62b5",
+    "mtime": 1793432414.553864,
+    "seen": 1793438060.288768,
+    "ast_hash": "5a994223178314086c9395d6d8db9028",
     "semantic_hash": ""
   },
   "apps/b22-transition-support/package-lock.json": {
