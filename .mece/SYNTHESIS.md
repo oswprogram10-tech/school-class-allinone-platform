@@ -100,3 +100,13 @@ Evidence: `tests/device-results/dashboard-overview/teacher-dashboard-desktop-ful
 - Browser evidence is synthetic; no live cloud/Firebase login, deployment, production data, or physical device was tested.
 - Password recovery was not exercised end-to-end. The existing Playwright browser suites were syntax-checked but not run because Playwright is unavailable; interactions are covered by the project's UI tests and the implementation report's local CDP run.
 - The dashboard remains a long scrolling overview and refreshes class/assignment lists only on manual refresh or a new session, as documented in its report.
+
+## EduWorld stage 8 — Thinkgrow integration (2026-10-24)
+
+- Applied the reviewed local and online integration patches only in `thinkgrow-platform-integration-new-game` on `codex/eduworld-stage4`. The separate Thinkgrow working checkout and live Firebase service were left untouched.
+- Online game catalog, class-scoped entry, runtime, and positive source allowlist now include EduWorld. The source selector discovers future nested regular `.glb` files below the game `assets/` directory and excludes tests/reports/non-GLB files and symlinks. Docker context patterns allow nested GLBs.
+- Local Thinkgrow gateway signs actor/class/method/path claims for this game after existing authorization. The module package remains unsigned and the existing signature gate correctly rejects it.
+- Independently checked Thinkgrow gateway/hub 21 tests, cloud EduWorld route/claim 2 tests, EduWorld gateway 3 tests, local gateway synthetic teacher + two students, build-source 4 tests, and the full EduWorld 0–7 suite (95 tests). Package review verified 82 classroom ZIP files, 46 unsigned module files, 44 runtime files, startup health, and signature rejection.
+- Build inventory: 176 source files, 44 EduWorld runtime files, 12 current GLBs. Future GLBs use the same recursive selector on a later build.
+- Limitation: existing `tests/test_cloud_games_runtime.js` cannot start because this checkout lacks `교사용_프로그램/pico/node_modules/ws`; no dependency installation was made. Full app browser regression requiring that dependency, physical devices, school network, signed local installation, and live Firebase were not tested.
+- Rollback uses reverse application of the two patches only; no broad reset. Runner `.mece/Run-Cell.ps1` is missing from this worktree; user direct authorization was recorded in the task file. No deployment, merge, commit, push, or external service change occurred.

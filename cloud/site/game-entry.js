@@ -7,7 +7,7 @@
  const activityId=getParam('activity_id');
  let groupName=getParam('group');
  history.replaceState(null,'',location.pathname+location.search);
- const engines=new Set(['alley8','donut','pico','edu-runner-3d']);
+ const engines=new Set(['alley8','donut','pico','edu-runner-3d','eduworld-3d']);
  const note=text=>document.getElementById('notice').textContent=text;
  const loginHelp=document.getElementById('qr-help'),join=document.getElementById('join');
  async function api(path,data){const response=await fetch('/api/'+path,data===undefined?{cache:'no-store'}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});let value;try{value=await response.json();}catch{value={};}if(!response.ok)throw Error(value.error||'입장하지 못했습니다.');return value;}

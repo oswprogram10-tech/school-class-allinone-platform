@@ -60,12 +60,27 @@
  async function call(path,body){const r=await fetch(path,body===undefined?{cache:'no-store'}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});let d;try{d=await r.json();}catch{d={};}if(!r.ok)throw Error(d.error||'요청을 완료하지 못했습니다.');return d;}
 --- a/scripts/firebase_deploy.py
 +++ b/scripts/firebase_deploy.py
-@@ -55,6 +55,8 @@
+@@ -55,6 +55,23 @@
  def build_source_files():
      """Positive source selection; never archive local DBs, credentials or installs."""
      names = set(SOURCE_FILES)
-+    # EduWorld runtime only: explicit files, no tests, state, accounts or setup material.
-+    names.update(('experiments/eduworld-3d-prototype/home.html', 'experiments/eduworld-3d-prototype/index.html', 'experiments/eduworld-3d-prototype/teacher.html', 'experiments/eduworld-3d-prototype/student.html', 'experiments/eduworld-3d-prototype/room.html', 'experiments/eduworld-3d-prototype/performance.html', 'experiments/eduworld-3d-prototype/map-lab.html', 'experiments/eduworld-3d-prototype/styles.css', 'experiments/eduworld-3d-prototype/classroom.css', 'experiments/eduworld-3d-prototype/server.cjs', 'experiments/eduworld-3d-prototype/server/store.cjs', 'experiments/eduworld-3d-prototype/server/classroom.cjs', 'experiments/eduworld-3d-prototype/server/platform.cjs', 'experiments/eduworld-3d-prototype/server/tasks.cjs', 'experiments/eduworld-3d-prototype/src/core.js', 'experiments/eduworld-3d-prototype/src/map.js', 'experiments/eduworld-3d-prototype/src/map-editor.js', 'experiments/eduworld-3d-prototype/src/map-lab.js', 'experiments/eduworld-3d-prototype/src/lessons.js', 'experiments/eduworld-3d-prototype/src/app.js', 'experiments/eduworld-3d-prototype/src/api.js', 'experiments/eduworld-3d-prototype/src/teacher.js', 'experiments/eduworld-3d-prototype/src/student.js', 'experiments/eduworld-3d-prototype/src/room.js', 'experiments/eduworld-3d-prototype/src/view.js', 'experiments/eduworld-3d-prototype/src/performance.js', 'experiments/eduworld-3d-prototype/vendor/three.min.js', 'experiments/eduworld-3d-prototype/vendor/THREE_LICENSE.txt'))
++    # EduWorld runtime only: explicit app files, plus future GLBs under assets/.
++    names.update(('experiments/eduworld-3d-prototype/home.html', 'experiments/eduworld-3d-prototype/index.html', 'experiments/eduworld-3d-prototype/teacher.html', 'experiments/eduworld-3d-prototype/student.html', 'experiments/eduworld-3d-prototype/room.html', 'experiments/eduworld-3d-prototype/performance.html', 'experiments/eduworld-3d-prototype/map-lab.html', 'experiments/eduworld-3d-prototype/styles.css', 'experiments/eduworld-3d-prototype/classroom.css', 'experiments/eduworld-3d-prototype/server.cjs', 'experiments/eduworld-3d-prototype/server/store.cjs', 'experiments/eduworld-3d-prototype/server/classroom.cjs', 'experiments/eduworld-3d-prototype/server/platform.cjs', 'experiments/eduworld-3d-prototype/server/tasks.cjs', 'experiments/eduworld-3d-prototype/src/core.js', 'experiments/eduworld-3d-prototype/src/terrain.js', 'experiments/eduworld-3d-prototype/src/process.js', 'experiments/eduworld-3d-prototype/src/map.js', 'experiments/eduworld-3d-prototype/src/map-editor.js', 'experiments/eduworld-3d-prototype/src/map-lab.js', 'experiments/eduworld-3d-prototype/src/assets.js', 'experiments/eduworld-3d-prototype/src/lessons.js', 'experiments/eduworld-3d-prototype/src/app.js', 'experiments/eduworld-3d-prototype/src/api.js', 'experiments/eduworld-3d-prototype/src/teacher.js', 'experiments/eduworld-3d-prototype/src/student.js', 'experiments/eduworld-3d-prototype/src/room.js', 'experiments/eduworld-3d-prototype/src/glb-loader.js', 'experiments/eduworld-3d-prototype/src/view.js', 'experiments/eduworld-3d-prototype/src/performance.js', 'experiments/eduworld-3d-prototype/vendor/three.min.js', 'experiments/eduworld-3d-prototype/vendor/THREE_LICENSE.txt'))
++    eduworld_assets = ROOT / "experiments/eduworld-3d-prototype/assets"
++    if eduworld_assets.is_symlink():
++        raise RuntimeError("EduWorld asset directory must not be a symlink")
++    if eduworld_assets.is_dir():
++        asset_root = eduworld_assets.resolve()
++        for file in sorted(eduworld_assets.rglob("*")):
++            if file.is_symlink():
++                raise RuntimeError("EduWorld asset tree must not contain symlinks: " + str(file.relative_to(ROOT)))
++            if file.is_dir():
++                continue
++            if file.suffix.lower() != ".glb":
++                continue
++            if not file.is_file() or not file.resolve().is_relative_to(asset_root):
++                raise RuntimeError("EduWorld GLB must be a regular in-assets file: " + str(file.relative_to(ROOT)))
++            names.add(file.relative_to(ROOT).as_posix())
      roots = ("교사용_프로그램/alley8", "교사용_프로그램/donut", "교사용_프로그램/pico",
               "학생용_프로그램/alley8", "학생용_프로그램/donut", "학생용_프로그램/pico",
               "교사용_프로그램/edu-runner-3d/frontend_build", "교사용_프로그램/edu-runner-3d/public")
@@ -81,7 +96,7 @@
  COPY ["교사용_프로그램/alley8/", "/app/교사용_프로그램/alley8/"]
 --- a/.dockerignore
 +++ b/.dockerignore
-@@ -126,3 +126,38 @@
+@@ -126,3 +126,57 @@
  **/*.map
  !cloud/requirements.txt
  !version.json
@@ -92,6 +107,9 @@
 +!experiments/eduworld-3d-prototype/server/
 +!experiments/eduworld-3d-prototype/src/
 +!experiments/eduworld-3d-prototype/vendor/
++!experiments/eduworld-3d-prototype/assets/
++!experiments/eduworld-3d-prototype/assets/*.glb
++!experiments/eduworld-3d-prototype/assets/**/*.glb
 +!experiments/eduworld-3d-prototype/home.html
 +!experiments/eduworld-3d-prototype/index.html
 +!experiments/eduworld-3d-prototype/teacher.html
@@ -107,16 +125,32 @@
 +!experiments/eduworld-3d-prototype/server/platform.cjs
 +!experiments/eduworld-3d-prototype/server/tasks.cjs
 +!experiments/eduworld-3d-prototype/src/core.js
++!experiments/eduworld-3d-prototype/src/terrain.js
++!experiments/eduworld-3d-prototype/src/process.js
 +!experiments/eduworld-3d-prototype/src/map.js
 +!experiments/eduworld-3d-prototype/src/map-editor.js
 +!experiments/eduworld-3d-prototype/src/map-lab.js
++!experiments/eduworld-3d-prototype/src/assets.js
 +!experiments/eduworld-3d-prototype/src/lessons.js
 +!experiments/eduworld-3d-prototype/src/app.js
 +!experiments/eduworld-3d-prototype/src/api.js
 +!experiments/eduworld-3d-prototype/src/teacher.js
 +!experiments/eduworld-3d-prototype/src/student.js
 +!experiments/eduworld-3d-prototype/src/room.js
++!experiments/eduworld-3d-prototype/src/glb-loader.js
 +!experiments/eduworld-3d-prototype/src/view.js
 +!experiments/eduworld-3d-prototype/src/performance.js
 +!experiments/eduworld-3d-prototype/vendor/three.min.js
 +!experiments/eduworld-3d-prototype/vendor/THREE_LICENSE.txt
++!experiments/eduworld-3d-prototype/assets/buildings/ew3d-bld-civ-firestation-001-v1.glb
++!experiments/eduworld-3d-prototype/assets/buildings/ew3d-bld-civ-library-001-v1.glb
++!experiments/eduworld-3d-prototype/assets/buildings/ew3d-bld-civ-library-neighborhood-001-v1.glb
++!experiments/eduworld-3d-prototype/assets/buildings/ew3d-bld-civ-museum-001-v1.glb
++!experiments/eduworld-3d-prototype/assets/buildings/ew3d-bld-com-bakery-001-v1.glb
++!experiments/eduworld-3d-prototype/assets/buildings/ew3d-bld-edu-conservatory-001-v1.glb
++!experiments/eduworld-3d-prototype/assets/buildings/ew3d-bld-ind-windmill-001-v1.glb
++!experiments/eduworld-3d-prototype/assets/buildings/ew3d-bld-med-hospital-001-v1.glb
++!experiments/eduworld-3d-prototype/assets/buildings/ew3d-bld-res-cottage-001-v1.glb
++!experiments/eduworld-3d-prototype/assets/buildings/ew3d-bld-sci-observatory-001-v1.glb
++!experiments/eduworld-3d-prototype/assets/buildings/ew3d-bld-trn-station-001-v1.glb
++!experiments/eduworld-3d-prototype/assets/terrain/ew3d-ter-coa-sea-arch-001-v1-1.glb

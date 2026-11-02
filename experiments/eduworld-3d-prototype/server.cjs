@@ -3,8 +3,9 @@ const http=require('node:http'),https=require('node:https'),fs=require('node:fs'
 const {Store}=require('./server/store.cjs'),{Classroom,Fault}=require('./server/classroom.cjs'),{verifyProxy,attachSnapshots}=require('./server/platform.cjs');
 const Lessons=require('./src/lessons.js');
 const ROOT=__dirname,VERSION='0.4.0';
-const STATIC=new Set(['home.html','index.html','teacher.html','student.html','room.html','performance.html','map-lab.html','styles.css','classroom.css','src/core.js','src/map.js','src/map-editor.js','src/map-lab.js','src/lessons.js','src/app.js','src/api.js','src/teacher.js','src/student.js','src/room.js','src/view.js','src/performance.js','vendor/three.min.js']);
-const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8'};
+const STATIC=new Set(['home.html','index.html','teacher.html','student.html','room.html','performance.html','map-lab.html','styles.css','classroom.css','src/core.js','src/terrain.js','src/process.js','src/map.js','src/assets.js','src/glb-loader.js','src/map-editor.js','src/map-lab.js','src/lessons.js','src/app.js','src/api.js','src/teacher.js','src/student.js','src/room.js','src/view.js','src/performance.js','vendor/three.min.js']);
+const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.glb':'model/gltf-binary'};
+const GLB_ASSET=/^assets\/.+\.glb$/i;
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function worksheetMap(lesson){
  const world=Lessons.worldFor(lesson),bounds=world.bounds||{minX:-42,minZ:-42,maxX:42,maxZ:42},span=Math.max(bounds.maxX-bounds.minX,bounds.maxZ-bounds.minZ),scale=380/span,px=x=>20+(x-bounds.minX)*scale,pz=z=>20+(z-bounds.minZ)*scale;let shapes='';
@@ -78,7 +79,7 @@ function createApplication(options={}){
      if(!lessonMatch[2]&&req.method==='GET')return send(res,200,model.lessonOwner(current,lessonMatch[1]));
      if((!lessonMatch[2]&&req.method==='PUT')||(lessonMatch[2]==='/update'&&req.method==='POST')){const data=await body(req);return send(res,200,model.saveLesson(current,lessonMatch[1],data.lesson,data.expectedVersion));}
     }
-    if(route==='/api/connect'&&req.method==='POST')return send(res,200,model.connect(current,(await body(req)).tabId));
+    if(route==='/api/connect'&&req.method==='POST'){const data=await body(req);return send(res,200,model.connect(current,data.tabId,{recover:data.recover===undefined?false:data.recover}));}
     if(route==='/api/start'&&req.method==='POST')return send(res,200,model.start(current,await body(req)));
     if(route==='/api/control'&&req.method==='POST')return send(res,200,model.control(current,await body(req)));
     if(route==='/api/command'&&req.method==='POST'){rate('command:'+current.id,40,1000);return send(res,200,model.command(current,await body(req),req.headers['x-eduworld-tab']));}
@@ -108,9 +109,18 @@ function createApplication(options={}){
    }
    if(!['GET','HEAD'].includes(req.method))throw new Fault('METHOD_NOT_ALLOWED',405);
    let name=decodeURIComponent(route).replace(/^\//,'')||'home.html';
-   if(!STATIC.has(name))throw new Fault('FILE_NOT_FOUND',404);
+   const isGlb=GLB_ASSET.test(name)&&!name.includes('\\')&&!name.split('/').some(part=>part==='.'||part==='..');
+   const filename=path.resolve(ROOT,...name.split('/'));
+   const assetRoot=path.resolve(ROOT,'assets'),relativeAsset=path.relative(assetRoot,filename);
+   const insideAssets=relativeAsset!==''&&relativeAsset!=='..'&&!relativeAsset.startsWith('..'+path.sep)&&!path.isAbsolute(relativeAsset);
+   let validGlb=false;
+   if(isGlb&&insideAssets)try{
+    const realRoot=fs.realpathSync(assetRoot),realFile=fs.realpathSync(filename),realRelative=path.relative(realRoot,realFile);
+    validGlb=realRelative!==''&&realRelative!=='..'&&!realRelative.startsWith('..'+path.sep)&&!path.isAbsolute(realRelative)&&fs.statSync(realFile).isFile();
+   }catch{}
+   if(!STATIC.has(name)&&!validGlb)throw new Fault('FILE_NOT_FOUND',404);
    if(proxy&&name==='home.html'){const current=actor(req,url);name=current.role==='teacher'?'teacher.html':'student.html';}
-   const filename=path.join(ROOT,...name.split('/'));res.writeHead(200,{'Content-Type':MIME[path.extname(filename)]||'application/octet-stream','Cache-Control':'no-cache'});if(req.method==='HEAD')res.end();else fs.createReadStream(filename).on('error',()=>res.destroy()).pipe(res);
+   res.writeHead(200,{'Content-Type':MIME[path.extname(filename)]||'application/octet-stream','Cache-Control':'no-cache'});if(req.method==='HEAD')res.end();else fs.createReadStream(filename).on('error',()=>res.destroy()).pipe(res);
   }catch(error){send(res,error instanceof Fault?error.status:error.code==='STATE_WRITE_FAILED'?503:400,{error:error instanceof Fault?error.code:error.code==='STATE_WRITE_FAILED'?'STATE_WRITE_FAILED':'REQUEST_FAILED'});}
  };
  server=options.tls?https.createServer(options.tls,handler):http.createServer(handler);

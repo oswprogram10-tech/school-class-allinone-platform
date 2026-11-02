@@ -1,17 +1,11 @@
-# Teacher and student navigation refresh
+# EduWorld stage 8 — Thinkgrow integration and release preparation
 
-Active cell: `TOOLKIT-DASHBOARD-OVERLAP-20261023` in `.mece/cells/TOOLKIT-DASHBOARD-OVERLAP-20261023/` (implementation and review complete).
+Completed cell: `EDUWORLD-STAGE8-20261024` in `.mece/cells/EDUWORLD-STAGE8-20261024/`.
 
-Completed prior cells: `UI-NAV-REFRESH-20261023`, `DASHBOARD-OVERVIEW-20261023`, and `LOGIN-SCREEN-20261023`.
+Authorization: user request, “8단계 해줘.”
 
-Status: dashboard toolkit-overlap fix complete for local/synthetic verification at 1440, 1024, 768, and 390px. Commit `62a9b63` was pushed to `codex/integrate-remote-main-20261019`. A 302-file Cloud Hosting bundle was generated locally. Production deployment is waiting for the required live synthetic-school signup and actual administrator approval; Playwright and physical-device checks were not executed.
+Scope: integrate the EduWorld game paths into the current `codex/eduworld-stage4` worktree; keep the separate `thinkgrow-platform-integration` checkout and live service untouched. Reviewable local package and cloud source preparation are in scope. Cloud deployment, local signed installation, commit, push, and merge are not authorized.
 
-Scope: local UI-shell changes for the teacher and student `essay.html` applications, the shared `essay.css` / `essay.js`, and only the online-build conversion needed to keep the new shell working. Preserve authentication, class permissions, student QR entry, autosave/submission, grading publication, and `beforeNavigate` / `cleanup` behavior.
+Status: implementation and local/synthetic review complete. The full stage-8 report is `.mece/cells/EDUWORLD-STAGE8-20261024/REPORT.md`; release gates and limitations are recorded in `experiments/eduworld-3d-prototype/integration/STAGE8_REPORT.md`.
 
-Reference inputs:
-- Style reference: https://styles.refero.design/style/bb2e29c9-d20a-4b8d-8959-5b506f517ec4
-- Motion/layout video: `C:\Users\oswtv\Desktop\56a7fee9-5711-4844-b21f-7d99e488b465.mp4` (28.1s, 1600x1000; frames inspected locally)
-- Repository: `C:\Users\oswtv\Documents\Codex\thinkgrow-platform-integration`
-- Branch: `codex/integrate-remote-main-20261019`
-
-Constraints: no commit, push, deployment, production data access, package installation, server API/schema changes, or authentication changes. Verification uses synthetic data and local/mock browser tooling only.
+Verification was limited to synthetic fixtures and local automated checks. Preserve app data, credentials, databases, backups, and existing changes.

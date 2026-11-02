@@ -1,8 +1,22 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),http=require('node:http'),crypto=require('node:crypto');
-const {runtimeFiles,addRuntime}=require('../integration/registry.js'),L=require('../src/lessons.js');
+const {runtimeFiles,addRuntime,findGlb}=require('../integration/registry.js'),L=require('../src/lessons.js');
 const source=path.resolve(__dirname,'..'),repo=path.resolve(source,'../..');
 const listen=server=>new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',()=>resolve(server.address().port));});
+test('nested future GLB assets are discovered for the next package',t=>{
+ const fixture=fs.mkdtempSync(path.join(os.tmpdir(),'eduworld-glb-list-'));
+ t.after(()=>fs.rmSync(fixture,{recursive:true,force:true}));
+ const assets=path.join(fixture,'assets');fs.mkdirSync(path.join(assets,'future','set'),{recursive:true});
+ fs.writeFileSync(path.join(assets,'future','set','next.glb'),'glTF');
+ fs.writeFileSync(path.join(assets,'future','set','notes.txt'),'ignore');
+ assert.deepEqual(findGlb(assets,fixture),['assets/future/set/next.glb']);
+});
+test('runtime registration fixture accepts both baseline and integrated gateway source',()=>{
+ const source=fs.readFileSync(path.join(repo,'cloud/games_runtime.js'),'utf8');
+ const integrated=addRuntime(source);
+ assert.equal((integrated.match(/'eduworld-3d':\{port:13866/g)||[]).length,1);
+ assert.equal((integrated.match(/if\(engine\.id==='eduworld-3d'\)return raw;/g)||[]).length,1);
+});
 test('actual Thinkgrow gateway fixture: teacher + two students, scopes, replay, checkpoint restart',{timeout:60000},async t=>{
  const repository=path.resolve(source,'../..');
  const fixture=fs.mkdtempSync(path.join(os.tmpdir(),'eduworld-gateway-test-'));

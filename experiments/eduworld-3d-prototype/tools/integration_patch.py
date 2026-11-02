@@ -7,7 +7,33 @@ from pathlib import Path
 GAME = Path(__file__).resolve().parents[1]
 REPO = GAME.parents[1]
 PREFIX = "experiments/eduworld-3d-prototype/"
-RUNTIME = ["home.html", "index.html", "teacher.html", "student.html", "room.html", "performance.html", "map-lab.html", "styles.css", "classroom.css", "server.cjs", "server/store.cjs", "server/classroom.cjs", "server/platform.cjs", "server/tasks.cjs", "src/core.js", "src/map.js", "src/map-editor.js", "src/map-lab.js", "src/lessons.js", "src/app.js", "src/api.js", "src/teacher.js", "src/student.js", "src/room.js", "src/view.js", "src/performance.js", "vendor/three.min.js", "vendor/THREE_LICENSE.txt"]
+RUNTIME_BASE = ["home.html", "index.html", "teacher.html", "student.html", "room.html", "performance.html", "map-lab.html", "styles.css", "classroom.css", "server.cjs", "server/store.cjs", "server/classroom.cjs", "server/platform.cjs", "server/tasks.cjs", "src/core.js", "src/terrain.js", "src/process.js", "src/map.js", "src/map-editor.js", "src/map-lab.js", "src/assets.js", "src/lessons.js", "src/app.js", "src/api.js", "src/teacher.js", "src/student.js", "src/room.js", "src/glb-loader.js", "src/view.js", "src/performance.js", "vendor/three.min.js", "vendor/THREE_LICENSE.txt"]
+
+
+def glb_assets(root=GAME):
+    """Discover every packageable GLB under assets/, including future subfolders."""
+    root = Path(root).resolve()
+    asset_root = root / "assets"
+    if asset_root.is_symlink():
+        raise RuntimeError("EduWorld asset directory must not be a symlink")
+    if not asset_root.is_dir():
+        return []
+    files = []
+    for item in asset_root.rglob("*"):
+        if item.suffix.lower() != ".glb":
+            continue
+        if item.is_symlink() or not item.is_file():
+            raise RuntimeError("EduWorld GLB must be a regular file: " + item.relative_to(root).as_posix())
+        resolved = item.resolve()
+        try:
+            resolved.relative_to(root)
+        except ValueError:
+            continue
+        files.append(item.relative_to(root).as_posix())
+    return sorted(files)
+
+
+RUNTIME = RUNTIME_BASE + glb_assets()
 
 
 def replace_once(source, old, new):
@@ -34,7 +60,26 @@ def changes(repo=REPO):
         result[name] = (source, replace_once(source, "new Set(['alley8','donut','pico','edu-runner-3d'])", "new Set(['alley8','donut','pico','edu-runner-3d','eduworld-3d'])"))
     name = "scripts/firebase_deploy.py"
     source = (repo / name).read_text(encoding="utf-8")
-    addition = "    names = set(SOURCE_FILES)\n    # EduWorld runtime only: explicit files, no tests, state, accounts or setup material.\n    names.update(" + repr(tuple(PREFIX + file for file in RUNTIME)) + ")"
+    addition = (
+        "    names = set(SOURCE_FILES)\n"
+        "    # EduWorld runtime only: explicit app files, plus future GLBs under assets/.\n"
+        "    names.update(" + repr(tuple(PREFIX + file for file in RUNTIME_BASE)) + ")\n"
+        "    eduworld_assets = ROOT / \"experiments/eduworld-3d-prototype/assets\"\n"
+        "    if eduworld_assets.is_symlink():\n"
+        "        raise RuntimeError(\"EduWorld asset directory must not be a symlink\")\n"
+        "    if eduworld_assets.is_dir():\n"
+        "        asset_root = eduworld_assets.resolve()\n"
+        "        for file in sorted(eduworld_assets.rglob(\"*\")):\n"
+        "            if file.is_symlink():\n"
+        "                raise RuntimeError(\"EduWorld asset tree must not contain symlinks: \" + str(file.relative_to(ROOT)))\n"
+        "            if file.is_dir():\n"
+        "                continue\n"
+        "            if file.suffix.lower() != \".glb\":\n"
+        "                continue\n"
+        "            if not file.is_file() or not file.resolve().is_relative_to(asset_root):\n"
+        "                raise RuntimeError(\"EduWorld GLB must be a regular in-assets file: \" + str(file.relative_to(ROOT)))\n"
+        "            names.add(file.relative_to(ROOT).as_posix())"
+    )
     result[name] = (source, replace_once(source, "    names = set(SOURCE_FILES)", addition))
     name = "cloud/Dockerfile"
     source = (repo / name).read_text(encoding="utf-8")
@@ -42,8 +87,9 @@ def changes(repo=REPO):
     name = ".dockerignore"
     source = (repo / name).read_text(encoding="utf-8")
     addition = "\n# EduWorld runtime; deployment source selection remains an explicit file allowlist.\n!experiments/\n!experiments/eduworld-3d-prototype/\n"
-    for directory in ("server", "src", "vendor"):
+    for directory in ("server", "src", "vendor", "assets"):
         addition += "!" + PREFIX + directory + "/\n"
+    addition += "!" + PREFIX + "assets/*.glb\n!" + PREFIX + "assets/**/*.glb\n"
     addition += "".join("!" + PREFIX + file + "\n" for file in RUNTIME)
     result[name] = (source, source + addition)
     return result

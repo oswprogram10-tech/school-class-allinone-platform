@@ -28,12 +28,20 @@ from local_integration_patch import changes
 def main(node):
     game_access = importlib.import_module('서버.game_access')
     runtime_module = importlib.import_module('서버.game_runtime')
-    changed = changes()["서버/game_gateway.py"][1]
+    gateway_path = REPO / '서버/game_gateway.py'
+    current_gateway = gateway_path.read_text(encoding='utf-8')
+    if 'if key == "eduworld-3d":' in current_gateway:
+        prepared = {}
+        changed = current_gateway
+    else:
+        prepared = changes()
+        changed = prepared["서버/game_gateway.py"][1]
     gateway = types.ModuleType('서버.eduworld_gateway_fixture')
     gateway.__package__ = '서버'
     exec(compile(changed, 'eduworld-local-gateway-fixture.py', 'exec'), gateway.__dict__)
-    for _, after in changes().values():
-        compile(after, '<prepared-local-patch>', 'exec')
+    for name in ('서버/game_gateway.py', '서버/game_runtime.py', '서버/game_module.py'):
+        source = prepared[name][1] if name in prepared else (REPO / name).read_text(encoding='utf-8')
+        compile(source, '<prepared-local-patch>', 'exec')
     identities = {'teacher': {'id': 'fixture-teacher', 'role': 'teacher', 'name': '합성 교사'},
                   'one': {'id': 'fixture-one', 'role': 'student', 'name': '합성 1'},
                   'two': {'id': 'fixture-two', 'role': 'student', 'name': '합성 2'}}
@@ -41,7 +49,7 @@ def main(node):
     game_access.actor = lambda handler: getattr(handler, 'synthetic_actor', None)
     scope = {'teacher_id': 'fixture-teacher', 'class_id': 'fixture-local-class'}
     token = secrets.token_hex(16)
-    directory = Path(tempfile.mkdtemp(prefix='eduworld-test-local-')).resolve()
+    directory = Path(tempfile.mkdtemp(prefix='eduworld-test-local-', dir=REPO)).resolve()
     child = None
     server = None
     try:
@@ -145,7 +153,7 @@ def main(node):
             if child.stdin: child.stdin.close()
             try: child.wait(timeout=5)
             except subprocess.TimeoutExpired: child.terminate();child.wait(timeout=5)
-        assert directory.parent==Path(tempfile.gettempdir()).resolve() and directory.name.startswith('eduworld-test-local-')
+        assert directory.parent==REPO.resolve() and directory.name.startswith('eduworld-test-local-')
         shutil.rmtree(directory)
 
 

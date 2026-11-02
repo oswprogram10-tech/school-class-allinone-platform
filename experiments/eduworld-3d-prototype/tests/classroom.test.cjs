@@ -25,6 +25,15 @@ test('student login derives identity from private roster code and fences duplica
  f.model.connect(f.students[1],'replacement-tab');assert.throws(()=>f.send(f.students[1],'move',{x:0,z:-1}),/TAB_REPLACED/);
  const old=f.model.join({classCode:f.row.code,studentCode:f.row.students[0].code});f.model.join({classCode:f.row.code,studentCode:f.row.students[0].code});assert.throws(()=>f.model.authenticate(old.token),/SESSION_EXPIRED/);
 });
+test('same-tab recovery restores a lost lease and cannot replace a newer tab',()=>{
+ const f=fixture(),student=f.students[0],original='test-tab-0';
+ assert.throws(()=>f.model.connect(student,'older-tab',{recover:true}),/TAB_REPLACED/);
+ assert.equal(f.model.connections.get(student.id).tabId,original);
+ f.model.connections.clear();
+ assert.deepEqual(f.model.connect(student,original,{recover:true}),{tabId:original,recovered:true});
+ assert.doesNotThrow(()=>f.model.tab(student,original));
+ assert.throws(()=>f.model.connect(student,'bad-recovery-flag',{recover:'true'}),/CONNECT_RECOVERY_INVALID/);
+});
 test('draft conflict, immutable published revision, and immutable active lesson',()=>{
  const f=fixture();assert.throws(()=>f.model.publish(f.teacher,f.lesson.id,1),/CURRICULUM_REVIEW_REQUIRED/);
  const copy=L.clone(f.lesson.draft);copy.seed=99;copy.curriculum.reviewed=true;copy.curriculum.standardCode='SYNTHETIC-TEST-ONLY';const updated=f.model.saveLesson(f.teacher,f.lesson.id,copy,1);

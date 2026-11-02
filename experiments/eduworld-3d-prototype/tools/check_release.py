@@ -32,7 +32,7 @@ def check(output,node):
     map_html=(output/'EduWorld_3D_Map_Lab_0.4.0.html').read_text(encoding='utf-8')
     assert not re.search(r'<script\b[^>]*\bsrc=',map_html,re.I) and '<link rel="stylesheet"' not in map_html
     assert 'EduMapEditor' in map_html and '20×20' in map_html
-    directory=Path(tempfile.mkdtemp(prefix='eduworld-test-package-')).resolve();child=None
+    directory=Path(tempfile.mkdtemp(prefix='eduworld-test-package-',dir=output)).resolve();child=None
     try:
         module=directory/'module';module.mkdir()
         with zipfile.ZipFile(output/'EduWorld_3D_Module_UNSIGNED_0.4.0.zip') as archive:
@@ -78,7 +78,7 @@ def check(output,node):
             child.terminate()
             try:child.wait(timeout=5)
             except subprocess.TimeoutExpired:child.kill();child.wait(timeout=5)
-        assert directory.parent==Path(tempfile.gettempdir()).resolve() and directory.name.startswith('eduworld-test-package-')
+        assert directory.parent==output.resolve() and directory.name.startswith('eduworld-test-package-')
         shutil.rmtree(directory)
 
 

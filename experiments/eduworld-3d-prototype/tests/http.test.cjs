@@ -15,7 +15,7 @@ test('HTTP rejects forged origins, missing request headers, oversized bodies and
  assert.equal((await f.teacher.post('lessons',{title:'x'.repeat(70000)})).status,413);
  for(const route of ['/server.cjs','/server/store.cjs','/data/state.json','/vendor/THREE_LICENSE.txt','/%252e%252e/server.cjs'])assert.equal((await fetch(f.base+route)).status,404);
  const page=await fetch(f.base+'/room.html');assert.equal(page.status,200);assert.match(page.headers.get('Content-Security-Policy'),/script-src 'self'/);
- for(const route of ['/src/student.js','/src/teacher.js','/src/view.js','/src/room.js','/performance.html'])assert.equal((await fetch(f.base+route)).status,200);
+ for(const route of ['/src/student.js','/src/teacher.js','/src/terrain.js','/src/view.js','/src/room.js','/performance.html'])assert.equal((await fetch(f.base+route)).status,200);
 });
 test('HTTP editor rejects conflicts, isolates ownership and preserves running snapshots',async t=>{
  const f=await serverFixture(t),invite=(await f.teacher.post('invites',{})).value.code,second=new Client(f.base);
@@ -61,7 +61,10 @@ test('HTTP restart keeps sessions, round progress and duplicate receipts, then r
  const command={classId:row.id,runId:run.id,round:0,requestId:crypto.randomUUID(),action:'work',work:privateState.run.pair.task.targetVoxels};assert.equal((await students[1].post('command',command)).status,200);
  const completion={...command,requestId:crypto.randomUUID(),action:'submit'};assert.equal((await students[1].post('command',completion)).status,200);
  await app.close();app=null;app=createApplication({dataDir:directory});await app.listen(port);
- assert.equal((await students[0].call('state?classId='+row.id)).value.error,'CONNECT_REQUIRED');await students[0].post('connect',{tabId:students[0].tabId});await students[1].post('connect',{tabId:students[1].tabId});
+ assert.equal((await students[0].call('state?classId='+row.id)).value.error,'CONNECT_REQUIRED');
+ const oldTab=students[0].tabId,recovered=await students[0].post('connect',{tabId:oldTab,recover:true});assert.equal(recovered.status,200);assert.equal(recovered.value.recovered,true);
+ const newTab=crypto.randomUUID();assert.equal((await students[0].post('connect',{tabId:newTab})).status,200);const staleRecovery=await students[0].post('connect',{tabId:oldTab,recover:true});assert.equal(staleRecovery.status,409);assert.equal(staleRecovery.value.error,'TAB_REPLACED');students[0].tabId=newTab;
+ const secondRecovery=await students[1].post('connect',{tabId:students[1].tabId,recover:true});assert.equal(secondRecovery.status,200);assert.equal(secondRecovery.value.recovered,true);
  const restored=(await students[0].call('state?classId='+row.id)).value;assert.equal(restored.run.id,run.id);assert.equal(restored.run.pair.round,1);assert.equal(restored.run.pair.role,'runner');assert.equal((await students[1].post('command',completion)).status,200);
  assert.equal((await teacher.call('state?classId='+row.id)).value.run.results.length,1);
 });

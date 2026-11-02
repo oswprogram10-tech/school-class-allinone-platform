@@ -55,6 +55,23 @@ SOURCE_FILES = (".dockerignore", "version.json", "cloud/Dockerfile", "cloud/requ
 def build_source_files():
     """Positive source selection; never archive local DBs, credentials or installs."""
     names = set(SOURCE_FILES)
+    # EduWorld runtime only: explicit app files, plus future GLBs under assets/.
+    names.update(('experiments/eduworld-3d-prototype/home.html', 'experiments/eduworld-3d-prototype/index.html', 'experiments/eduworld-3d-prototype/teacher.html', 'experiments/eduworld-3d-prototype/student.html', 'experiments/eduworld-3d-prototype/room.html', 'experiments/eduworld-3d-prototype/performance.html', 'experiments/eduworld-3d-prototype/map-lab.html', 'experiments/eduworld-3d-prototype/styles.css', 'experiments/eduworld-3d-prototype/classroom.css', 'experiments/eduworld-3d-prototype/server.cjs', 'experiments/eduworld-3d-prototype/server/store.cjs', 'experiments/eduworld-3d-prototype/server/classroom.cjs', 'experiments/eduworld-3d-prototype/server/platform.cjs', 'experiments/eduworld-3d-prototype/server/tasks.cjs', 'experiments/eduworld-3d-prototype/src/core.js', 'experiments/eduworld-3d-prototype/src/terrain.js', 'experiments/eduworld-3d-prototype/src/process.js', 'experiments/eduworld-3d-prototype/src/map.js', 'experiments/eduworld-3d-prototype/src/map-editor.js', 'experiments/eduworld-3d-prototype/src/map-lab.js', 'experiments/eduworld-3d-prototype/src/assets.js', 'experiments/eduworld-3d-prototype/src/lessons.js', 'experiments/eduworld-3d-prototype/src/app.js', 'experiments/eduworld-3d-prototype/src/api.js', 'experiments/eduworld-3d-prototype/src/teacher.js', 'experiments/eduworld-3d-prototype/src/student.js', 'experiments/eduworld-3d-prototype/src/room.js', 'experiments/eduworld-3d-prototype/src/glb-loader.js', 'experiments/eduworld-3d-prototype/src/view.js', 'experiments/eduworld-3d-prototype/src/performance.js', 'experiments/eduworld-3d-prototype/vendor/three.min.js', 'experiments/eduworld-3d-prototype/vendor/THREE_LICENSE.txt'))
+    eduworld_assets = ROOT / "experiments/eduworld-3d-prototype/assets"
+    if eduworld_assets.is_symlink():
+        raise RuntimeError("EduWorld asset directory must not be a symlink")
+    if eduworld_assets.is_dir():
+        asset_root = eduworld_assets.resolve()
+        for file in sorted(eduworld_assets.rglob("*")):
+            if file.is_symlink():
+                raise RuntimeError("EduWorld asset tree must not contain symlinks: " + str(file.relative_to(ROOT)))
+            if file.is_dir():
+                continue
+            if file.suffix.lower() != ".glb":
+                continue
+            if not file.is_file() or not file.resolve().is_relative_to(asset_root):
+                raise RuntimeError("EduWorld GLB must be a regular in-assets file: " + str(file.relative_to(ROOT)))
+            names.add(file.relative_to(ROOT).as_posix())
     roots = ("교사용_프로그램/alley8", "교사용_프로그램/donut", "교사용_프로그램/pico",
              "학생용_프로그램/alley8", "학생용_프로그램/donut", "학생용_프로그램/pico",
              "교사용_프로그램/edu-runner-3d/frontend_build", "교사용_프로그램/edu-runner-3d/public")
