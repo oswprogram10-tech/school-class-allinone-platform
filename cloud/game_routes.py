@@ -293,6 +293,14 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                 payload = handler.read_json(max_bytes=64 * 1024)
                 if payload is None:
                     return True
+                if action in {"start", "stop"} and server_game_service_provider:
+                    room = svc.db.collection("gameRooms").document(game_id + "__" + str(payload.get("class_id", ""))).get()
+                    previous = room.to_dict() or {}
+                    if (previous.get("status") == "running"
+                            and (previous.get("runtime_snapshot") or {}).get("runtime_type") == "server"):
+                        server_game_service_provider().terminate_run(
+                            actor, payload.get("class_id", ""), game_id, previous.get("run_id", ""),
+                            reason="teacher_restart" if action == "start" else "teacher_stop")
                 if action == "start":
                     result = svc.start_game(actor, game_id, payload)
                 elif action == "stop":

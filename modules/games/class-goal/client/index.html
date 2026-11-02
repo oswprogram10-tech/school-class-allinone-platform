@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>학급 공동 목표 · 생각쑥쑥</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <header>
+    <h1 id="game-title">학급 공동 목표</h1>
+    <div id="room-badge" class="badge">협력 미션</div>
+  </header>
+  <main>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <section class="card goal-card">
+      <div class="goal-header">
+        <strong>우리 반 공동 목표 달성도:</strong> <span id="goal-fraction">0 / 0</span>
+      </div>
+      <div class="progress-bar">
+        <div id="goal-bar-fill" class="progress-fill" style="width: 0%;"></div>
+      </div>
+    </section>
+    <section id="game-card" class="card" hidden>
+      <div class="progress-bar-container">
+        <p id="progress-text">문항 준비 중...</p>
+      </div>
+      <h2 id="question-title"></h2>
+      <div id="question-body" class="body-text"></div>
+      <div id="answer-controls"></div>
+      <div class="action-bar">
+        <button id="submit-btn" type="button">답안 제출 (목표 기여)</button>
+      </div>
+    </section>
+    <section id="finish-card" class="card" hidden>
+      <h2>문항 풀이 완료</h2>
+      <p id="finish-message">모든 문항을 풀었습니다. 학급 공동 목표에 기여했습니다.</p>
+    </section>
+  </main>
+</body>
+</html>

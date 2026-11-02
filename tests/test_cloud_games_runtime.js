@@ -15,11 +15,19 @@ test('gateway rejects traversals and strips bearer/cookies/forged proxy headers'
  assert.match(rewriteHtml('<head></head><img src="/image.png">',{id:'pico',port:13500,scope:{class_id:'synthetic-class'}},'https://synthetic.invalid','https://synthetic-host.invalid'),/src="\/play\/pico\/class\/synthetic-class\/image.png"/);
 });
 test('actual bundled engines: admission, role boundaries, snapshot and restart',{timeout:120000},async()=>{
- const origin='http://127.0.0.1:19876',secret='synthetic-internal-'.repeat(3),states=new Map(),classes=new Map();let revoked=false;
+ const origin='http://127.0.0.1:19876',secret='synthetic-internal-'.repeat(3),states=new Map(),classes=new Map();let revoked=false,currentRun='synthetic-run';
  process.env.THINKGROW_MAX_GAME_ENGINES='8';
  const fixture=http.createServer(async(req,res)=>{
   assert.equal(req.headers.authorization,'Bearer '+secret);let raw='';for await(const part of req)raw+=part;
   const p=JSON.parse(raw),action=req.url.split('/').pop();let result;
+  if(action==='resource-asset'){
+   assert.equal(p.game_id,'eduworld-3d');
+   if(revoked){res.writeHead(403,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'revoked'}));return;}
+   if(p.path!=='/assets/model.glb'){res.writeHead(404,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'not declared'}));return;}
+   const bytes=Buffer.from('synthetic model bytes');
+   res.writeHead(200,{'Content-Type':'model/gltf-binary','Content-Length':String(p.head?0:bytes.length),'X-Resource-Content-Length':String(bytes.length),'Cache-Control':'private, max-age=300','ETag':'"synthetic"','X-Content-Type-Options':'nosniff'});
+   if(!p.head)res.end(bytes);else res.end();return;
+  }
   if(action==='exchange'){
    const classId=p.token==='class-b-token'?'synthetic-class-b':'synthetic-class';
    const session=classId==='synthetic-class-b'?'class-b-teacher':'teacher-session';classes.set(session,classId);
@@ -27,10 +35,10 @@ test('actual bundled engines: admission, role boundaries, snapshot and restart',
   }
   else if(action==='authorize'||action==='lease'){
    if(revoked){res.writeHead(403);res.end(JSON.stringify({error:'revoked'}));return;}
-   const classId=classes.get(p.session)||'synthetic-class',scopeKey=p.game_id+'__'+classId;
-   result=action==='lease'?{fence:1,run_id:'synthetic-run',state:p.load?states.get(scopeKey)||null:null}:
-    {game_id:p.game_id,class_id:classId,role:p.session==='student-session'?'student':'teacher',actor_id:p.session==='student-session'?'synthetic-student':'synthetic-teacher',display_name:'합성 시험'};
-  }else if(action==='renew_lease'){result={fence:1};}else if(action==='checkpoint'){states.set(p.game_id+'__'+p.class_id,p.state);result={saved:true};}
+   const classId=classes.get(p.session)||'synthetic-class',scopeKey=p.game_id+'__'+classId+'__'+currentRun+'__'+p.engine_revision;
+   result=action==='lease'?{fence:1,run_id:currentRun,engine_revision:p.engine_revision,state:p.load?states.get(scopeKey)||null:null}:
+    {run_id:currentRun,game_id:p.game_id,class_id:classId,role:p.session==='student-session'?'student':'teacher',actor_id:p.session==='student-session'?'synthetic-student':'synthetic-teacher',display_name:'합성 시험'};
+  }else if(action==='renew_lease'){result={fence:1};}else if(action==='checkpoint'){states.set(p.game_id+'__'+p.class_id+'__'+p.run_id+'__'+p.engine_revision,p.state);result={saved:true};}
   else throw Error('Unexpected bridge action');
   res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify(result));
  });
@@ -39,6 +47,7 @@ test('actual bundled engines: admission, role boundaries, snapshot and restart',
  const entries={alley8:['/teacher/','/student/'],donut:['/teacher.html','/student.html'],pico:['/dashboard','/student.html'],'edu-runner-3d':['/teacher.html','/'],'eduworld-3d':['/teacher.html','/student.html']};
  const classId='synthetic-class';
  const request=(base,id,path,role='teacher',extra={},cid=classId)=>fetch(base+'/play/'+id+'/class/'+cid+path,{headers:{cookie:'tg_engine_'+id+'_'+cid+'='+role+'-session',origin},...extra});
+ const savedState=(id,run='synthetic-run')=>[...states].find(([key])=>key.startsWith(id+'__synthetic-class__'+run+'__'))?.[1];
  const sockets=[];
  const open=async(base,id,path,role,cid=classId)=>{const ws=new WebSocket(base.replace('http:','ws:')+'/play/'+id+'/class/'+cid+path,{headers:{Cookie:'tg_engine_'+id+'_'+cid+'='+role+'-session',Origin:origin}});sockets.push(ws);await new Promise((resolve,reject)=>{ws.once('open',resolve);ws.once('error',reject);});return ws;};
  const receive=(ws,filter)=>new Promise((resolve,reject)=>{const timer=setTimeout(()=>{ws.off('message',listener);reject(Error('Game packet timeout'));},5000);const listener=raw=>{const value=JSON.parse(raw);if(filter(value)){clearTimeout(timer);ws.off('message',listener);resolve(value);}};ws.on('message',listener);});
@@ -56,6 +65,18 @@ test('actual bundled engines: admission, role boundaries, snapshot and restart',
    assert.equal((await fetch(base+'/play/'+id+'/class/'+classId+teacher)).status,401,id+' anonymous');
    const response=await request(base,id,teacher);assert.equal(response.status,200,id+' teacher');
    const html=await response.text();
+   if(id==='eduworld-3d'){
+    const catalog=await request(base,id,'/assets/asset-catalog.json','teacher');
+    assert.equal(catalog.status,200,'signed base-package asset catalog remains available');
+    assert.match(await catalog.text(),/models|assets|format/i);
+    const asset=await request(base,id,'/assets/model.glb','teacher');
+    assert.equal(asset.status,200);assert.equal(await asset.text(),'synthetic model bytes');
+    assert.equal(asset.headers.get('cache-control'),'private, max-age=300');
+    const head=await request(base,id,'/assets/model.glb','teacher',{method:'HEAD'});
+    assert.equal(head.status,200);assert.equal(head.headers.get('content-length'),'21');
+    assert.equal((await fetch(base+'/play/eduworld-3d/class/'+classId+'/assets/model.glb')).status,401);
+    const missing=await request(base,id,'/assets/not-in-release.glb','teacher');assert.equal(missing.status,404);
+   }
    if(id==='eduworld-3d'){assert.match(html,/id="thinkgrow-teacher-exit"/,id+' teacher exit');assert.match(html,/<script src="src\/teacher\.js"/);assert.match(html,/href="classroom\.css"/);}
    else {assert.match(html,/ClassroomGamePublicOrigin/,id+' bootstrap');assert.match(html,/"class_id":"synthetic-class"/,id+' class bootstrap');}
    const pupil=await request(base,id,student,'student');assert.equal(pupil.status,200,id+' student');
@@ -81,13 +102,20 @@ test('actual bundled engines: admission, role boundaries, snapshot and restart',
   const legacy=await fetch(base+'/play/pico/dashboard',{headers:{cookie:'tg_engine_pico=teacher-session',origin}});assert.equal(legacy.status,200);
   for(const ws of sockets)ws.close();
   await gateway.close();gateway=null;
-  for(const id of Object.keys(entries))assert.ok(states.has(id+'__synthetic-class'),id+' durable snapshot');
-  assert.equal(states.get('donut__synthetic-class').rooms[room.pin].title,'합성 복구 시험');
-  assert.ok(states.get('edu-runner-3d__synthetic-class').database.length>100,'SQLite consistent snapshot');
+  for(const id of Object.keys(entries))assert.ok(Boolean(savedState(id)),id+' durable snapshot');
+  assert.equal(savedState('donut').rooms[room.pin].title,'합성 복구 시험');
+  assert.ok(savedState('edu-runner-3d').database.format==='sqlite-gzip/1' && savedState('edu-runner-3d').database.data.length>100,'SQLite consistent snapshot');
   base=await start();
   for(const [id,[teacher]]of Object.entries(entries))assert.equal((await request(base,id,teacher)).status,200,id+' restart');
+  const previousEngine=gateway.engines.get('pico__synthetic-class');
+  currentRun='synthetic-run-2';
+  assert.equal((await request(base,'pico','/dashboard')).status,200);
+  const freshEngine=gateway.engines.get('pico__synthetic-class');
+  assert.notEqual(freshEngine.instance,previousEngine.instance,'new run must never reuse the previous process');
+  assert.equal(freshEngine.runId,currentRun);
   await gateway.close();gateway=null;
-  assert.equal(states.get('donut__synthetic-class').rooms[room.pin].title,'합성 복구 시험','restored room preserved');
+  assert.equal(savedState('donut').rooms[room.pin].title,'합성 복구 시험','restored room preserved');
   revoked=true;base=await start();assert.equal((await request(base,'pico','/student.html','student')).status,403);
+  assert.equal((await request(base,'eduworld-3d','/assets/model.glb','teacher')).status,403,'revoked session cannot fetch game assets');
  }finally{for(const ws of sockets)ws.terminate();if(gateway)await gateway.close();fixture.closeIdleConnections();await new Promise(resolve=>fixture.close(resolve));}
 });

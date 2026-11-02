@@ -1,0 +1,81 @@
+{
+  "complete": true,
+  "completed_on": "2026-11-02",
+  "completion_source": "Existing synthesis record plus user confirmation",
+  "games": [
+    "thinkgrow/question-quiz@1.0.0",
+    "thinkgrow/class-goal@1.0.0"
+  ],
+  "contract": "G1 v2",
+  "packages_signature_verified": true,
+  "independently_rechecked_tests": {
+    "test_phase6_content_game_modularization.py": {
+      "passed": 7,
+      "failed": 0
+    },
+    "test_game_verification_phase6.py": {
+      "passed": 8,
+      "failed": 0
+    }
+  },
+  "module_contract_checks": {
+    "question-quiz": "valid; publishable; signature verified",
+    "class-goal": "valid; publishable; signature verified"
+  },
+  "broader_regressions": {
+    "rerun_in_this_confirmation_turn": true,
+    "suites": [
+      {
+        "file": "test_game_content.py",
+        "passed": 8,
+        "failed": 0
+      },
+      {
+        "file": "test_game_content_local.py",
+        "passed": 5,
+        "failed": 0
+      },
+      {
+        "file": "test_game_execution_status.py",
+        "passed": 8,
+        "failed": 0
+      },
+      {
+        "file": "test_cloud_eduworld_catalog.py",
+        "passed": 1,
+        "failed": 0
+      },
+      {
+        "file": "test_game_module_runtime.py",
+        "passed": 23,
+        "failed": 0
+      },
+      {
+        "file": "test_game_installer_phase4.py",
+        "passed": 15,
+        "failed": 0
+      },
+      {
+        "file": "test_game_manifest.py",
+        "passed": 15,
+        "failed": 0
+      },
+      {
+        "file": "test_game_registry.py",
+        "passed": 9,
+        "failed": 0
+      }
+    ],
+    "total_passed": 84,
+    "total_failed": 0,
+    "module_registry_validation": "scripts/check_game_modules.py --all: valid=true; four installed legacy view modules checked; Phase 6 release candidates validated separately."
+  },
+  "online_or_physical_device_verification": "Not claimed",
+  "production_deployment": false,
+  "offline_cloud_sync_validation": {
+    "automated_test": "test_07_offline_local_host_and_cloud_sync",
+    "local_host_and_sqlite": "exercised with synthetic local database",
+    "cloud_side": "mock Firestore/game content service",
+    "live_cloud_end_to_end_verified": false
+  }
+}

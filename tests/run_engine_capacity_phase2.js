@@ -103,14 +103,15 @@ function createCapacityBackend(secret) {
         const value = sessions.get(String(payload.session || ''));
         if (!value) return send(401, { error: 'session expired' });
         return send(200, {
-          game_id: value.game_id, class_id: value.class_id, room_code: '4321',
+          game_id: value.game_id, class_id: value.class_id, room_code: '4321', run_id: 'synthetic-run',
           role: value.role, actor_id: value.actor_id, display_name: value.display_name
         });
       }
       if (action === 'lease') {
         leases.push({ ...payload });
-        return send(200, { fence: 1, state: null });
+        return send(200, { fence: 1, run_id: payload.run_id, engine_revision: payload.engine_revision, state: null });
       }
+      if (action === 'renew_lease') return send(200, {fence: 1});
       if (action === 'checkpoint') {
         checkpoints.push({ ...payload });
         return send(200, { saved: true });
@@ -169,7 +170,7 @@ async function probeSnapshotScope() {
   const root = path.resolve(__dirname, '..', 'experiments', 'eduworld-3d-prototype');
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'thinkgrow-p2-eduworld-snapshot-'));
   const port = await h.freePort();
-  const child = fork(path.join(root, 'server.cjs'), [], {
+  const child = fork(path.resolve(root, '../../서버/game_worker.js'), ['eduworld-3d'], {
     cwd: root,
     stdio: ['ignore', 'ignore', 'ignore', 'ipc'],
     env: {
@@ -178,6 +179,7 @@ async function probeSnapshotScope() {
       TEMP: process.env.TEMP,
       TMP: process.env.TMP,
       THINKGROW_CLOUD_RUNTIME: '1',
+      CLASSROOM_GAME_ID: 'eduworld-3d',
       CLASSROOM_GAME_SCOPE: JSON.stringify({ class_id: 'synthetic-class-a' }),
       CLASSROOM_GAME_INSTANCE: 'synthetic-capacity-instance',
       CLASSROOM_AUTH_SECRET: 'synthetic-capacity-secret',

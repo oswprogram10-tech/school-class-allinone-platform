@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-10-29T22:32:50.866Z",
+  "started_at": "2026-11-01T14:06:07.939Z",
   "kind": "engine-capacity",
   "environment": {
     "host": "LUDICERDEVICE",
@@ -13,22 +13,22 @@
     {
       "name": "cap-a-teacher engine entry starts",
       "ok": true,
-      "detail": "{\"status\":200,\"ms\":154,\"location\":\"/play/alley8/class/synthetic-class-a/teacher/\"}"
+      "detail": "{\"status\":200,\"ms\":165,\"location\":\"/play/alley8/class/synthetic-class-a/teacher/\"}"
     },
     {
       "name": "cap-f-teacher engine entry starts",
       "ok": true,
-      "detail": "{\"status\":200,\"ms\":141,\"location\":\"/play/donut/class/synthetic-class-f/teacher.html\"}"
+      "detail": "{\"status\":200,\"ms\":140,\"location\":\"/play/donut/class/synthetic-class-f/teacher.html\"}"
     },
     {
       "name": "cap-b-teacher engine entry starts",
       "ok": true,
-      "detail": "{\"status\":200,\"ms\":124,\"location\":\"/play/alley8/class/synthetic-class-b/teacher/\"}"
+      "detail": "{\"status\":200,\"ms\":137,\"location\":\"/play/alley8/class/synthetic-class-b/teacher/\"}"
     },
     {
       "name": "cap-c-teacher engine entry starts",
       "ok": true,
-      "detail": "{\"status\":200,\"ms\":123,\"location\":\"/play/alley8/class/synthetic-class-c/teacher/\"}"
+      "detail": "{\"status\":200,\"ms\":143,\"location\":\"/play/alley8/class/synthetic-class-c/teacher/\"}"
     },
     {
       "name": "four concurrent class-scoped engine processes are running",
@@ -38,7 +38,7 @@
     {
       "name": "all four processes are real child processes with pids",
       "ok": true,
-      "detail": "[{\"key\":\"alley8__synthetic-class-a\",\"pid\":13776,\"ready\":true},{\"key\":\"donut__synthetic-class-f\",\"pid\":9688,\"ready\":true},{\"key\":\"alley8__synthetic-class-b\",\"pid\":19820,\"ready\":true},{\"key\":\"alley8__synthetic-class-c\",\"pid\":21760,\"ready\":true}]"
+      "detail": "[{\"key\":\"alley8__synthetic-class-a\",\"pid\":7496,\"ready\":true},{\"key\":\"donut__synthetic-class-f\",\"pid\":25552,\"ready\":true},{\"key\":\"alley8__synthetic-class-b\",\"pid\":39636,\"ready\":true},{\"key\":\"alley8__synthetic-class-c\",\"pid\":25036,\"ready\":true}]"
     },
     {
       "name": "different engine types coexist as separate processes",
@@ -48,7 +48,7 @@
     {
       "name": "same-type/same-class entry reuses the running engine (no new process)",
       "ok": true,
-      "detail": "{\"before\":{\"instance\":\"af018ed6-e6c4-41d7-a8ac-c4a8833a9f11\",\"port\":49156,\"pid\":13776,\"ready\":true,\"exitCode\":null},\"after\":{\"instance\":\"af018ed6-e6c4-41d7-a8ac-c4a8833a9f11\",\"port\":49156,\"pid\":13776,\"ready\":true,\"exitCode\":null},\"count\":4}"
+      "detail": "{\"before\":{\"instance\":\"fdb5a93c-8114-40c1-87e4-9e9e6550b9e9\",\"port\":56949,\"pid\":7496,\"ready\":true,\"exitCode\":null},\"after\":{\"instance\":\"fdb5a93c-8114-40c1-87e4-9e9e6550b9e9\",\"port\":56949,\"pid\":7496,\"ready\":true,\"exitCode\":null},\"count\":4}"
     },
     {
       "name": "fifth concurrent entry is rejected, not queued",
@@ -68,12 +68,12 @@
     {
       "name": "crashed engine slot is released without same-room re-entry",
       "ok": true,
-      "detail": "{\"killed_pid\":13776,\"engine_still_in_map\":false,\"engines\":[\"donut__synthetic-class-f\",\"alley8__synthetic-class-b\",\"alley8__synthetic-class-c\"]}"
+      "detail": "{\"killed_pid\":7496,\"engine_still_in_map\":false,\"engines\":[\"donut__synthetic-class-f\",\"alley8__synthetic-class-b\",\"alley8__synthetic-class-c\"]}"
     },
     {
       "name": "different class can claim the reclaimed slot",
       "ok": true,
-      "detail": "{\"status\":200,\"new_class_engine\":{\"instance\":\"2f447501-f746-4704-b8f3-c19db3b38ab9\",\"port\":49168,\"pid\":19844,\"ready\":true,\"exitCode\":null},\"engines\":[\"donut__synthetic-class-f\",\"alley8__synthetic-class-b\",\"alley8__synthetic-class-c\",\"alley8__synthetic-class-e\"]}"
+      "detail": "{\"status\":200,\"new_class_engine\":{\"instance\":\"47a5715f-6e24-4329-a341-7bc47e11721c\",\"port\":56961,\"pid\":37072,\"ready\":true,\"exitCode\":null},\"engines\":[\"donut__synthetic-class-f\",\"alley8__synthetic-class-b\",\"alley8__synthetic-class-c\",\"alley8__synthetic-class-e\"]}"
     },
     {
       "name": "EduWorld checkpoint restore rejects a foreign class scope",
@@ -95,25 +95,25 @@
         "token": "cap-a-teacher",
         "status": 200,
         "location": "/play/alley8/class/synthetic-class-a/teacher/",
-        "ms": 154
+        "ms": 165
       },
       {
         "token": "cap-f-teacher",
         "status": 200,
         "location": "/play/donut/class/synthetic-class-f/teacher.html",
-        "ms": 141
+        "ms": 140
       },
       {
         "token": "cap-b-teacher",
         "status": 200,
         "location": "/play/alley8/class/synthetic-class-b/teacher/",
-        "ms": 124
+        "ms": 137
       },
       {
         "token": "cap-c-teacher",
         "status": 200,
         "location": "/play/alley8/class/synthetic-class-c/teacher/",
-        "ms": 123
+        "ms": 143
       }
     ],
     "fifth": {
@@ -127,7 +127,7 @@
       ]
     },
     "after_crash": {
-      "killed_pid": 13776,
+      "killed_pid": 7496,
       "engine_still_in_map": false,
       "engines": [
         "donut__synthetic-class-f",
@@ -138,9 +138,9 @@
     "different_class_recovery": {
       "status": 200,
       "new_class_engine": {
-        "instance": "2f447501-f746-4704-b8f3-c19db3b38ab9",
-        "port": 49168,
-        "pid": 19844,
+        "instance": "47a5715f-6e24-4329-a341-7bc47e11721c",
+        "port": 56961,
+        "pid": 37072,
         "ready": true,
         "exitCode": null
       },
@@ -161,7 +161,7 @@
       "messages": 2
     }
   },
-  "finished_at": "2026-10-29T22:33:00.904Z",
+  "finished_at": "2026-11-01T14:06:18.256Z",
   "passed": 15,
   "failed": 0
 }

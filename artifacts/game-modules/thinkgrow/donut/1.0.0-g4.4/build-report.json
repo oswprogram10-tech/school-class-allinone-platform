@@ -1,0 +1,40 @@
+{
+  "game_id": "donut",
+  "version": "1.0.0-g4.4",
+  "unsigned_candidate": false,
+  "production_trusted": false,
+  "server_file_count": 14,
+  "server_unpacked_bytes": 112394,
+  "client_file_count": 5,
+  "client_unpacked_bytes": 75636,
+  "cloud_source": {
+    "valid": true,
+    "package_hash": "2078993464ad10841585b38f4b06604b4fe4577f221775ca0efced436d72096e",
+    "content_hash": "cbba9851dff894f98621d2222a2eda7cebf9622081794110e3be0bf68fe43580",
+    "package_bytes": 38148,
+    "file_count": 17
+  },
+  "server_files": {
+    "manifest.json": "f9d0c59bdc72a5d920babb28b4b9b5b36c4f429fb056e4e5fdd77a5f816e2937",
+    "packages/sdk/server-state.cjs": "d5e5879cc2e12c14c3839801afdc6c6693fd09f1e9c7ce042952259e9aaf8dd7",
+    "packages/server-runtime/cloud-entry.cjs": "336effd4b2d328938152ca582ff155a4f8c514f8354cf2f243669cdd5466fc3c",
+    "packages/server-runtime/sqlite-checkpoint.cjs": "b444b4094d297c23923dad3e01140e70b7b0cd723c74e580d9dd97af5259b1e5",
+    "server-entry.js": "e47ce051a61a2d39433abc79ff0b09a93a3a961c45302986226a31ce09062e96",
+    "교사용_프로그램/donut/qrcode.min.js": "c9691a6c089597c709598622335772fcac6c9b9babe8f7e118f22a75779f6238",
+    "교사용_프로그램/donut/server.js": "b069e3bb95f0fa8083c85d5ec3574a6dc6486e5ff3554734c3a8a7f676f36645",
+    "교사용_프로그램/donut/student.html": "ceceb5aa21f6f974cbe18ba7cef4ff521bff8f485460a608a54eed0d061d4a1d",
+    "교사용_프로그램/donut/teacher.html": "41d4057fdd7a346465dcf6af4529889fcf46ca262593eae300aa7858fb0b41a8",
+    "서버/classroom_security.js": "d95cd1c97002c716822f97aa3a25025fc0ad4c70722ec309c9b27bceed9140fa",
+    "서버/game_state.js": "e709aedde1a546bbb11be379a10fedfef4ec2cf8a298768921478ae66caf191a",
+    "서버/game_worker.js": "98518def09485d8ba67f05c740cf1ed29a39ea28ed1efbdd7c65484b3346430d",
+    "학생용_프로그램/donut/index.html": "1d73531e7704c354bc92655b5f836d153b7f2ae2354656587a3bc8e23fcfc3d9",
+    "학생용_프로그램/donut/student.html": "32714dca1cc929d6a1029dd1deb0bef09dae1ad1425797063076c49cce00e17d"
+  },
+  "pending": [
+    "Actual Firebase admission, revocation and long-session reauthentication",
+    "Signed Windows installation and school LAN/device acceptance",
+    "Public marketplace activation and default release-lock inclusion"
+  ],
+  "signed_candidate": true,
+  "rights_confirmation": "Project owner confirmed direct creation or free-public-distribution rights for all included code, media and learning content on 2026-11-02."
+}

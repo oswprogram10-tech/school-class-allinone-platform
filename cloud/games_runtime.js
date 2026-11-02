@@ -35,6 +35,19 @@ function backend(port,secret,action,data,family='engines'){return new Promise((r
   });res.on('error',reject);
  });req.on('timeout',()=>req.destroy(Error('Backend timeout')));req.on('error',reject);req.end(payload);
 });}
+function streamResourceAsset(backendPort,secret,payload,res,method='GET'){
+ const raw=JSON.stringify(payload),upstream=http.request({host:'127.0.0.1',port:backendPort,path:'/internal/engines/resource-asset',method:'POST',
+  headers:{Authorization:'Bearer '+secret,'Content-Type':'application/json','Content-Length':Buffer.byteLength(raw)},timeout:30000},r=>{
+  const headers={};for(const key of ['content-type','content-length','cache-control','etag','x-content-type-options'])if(r.headers[key])headers[key]=r.headers[key];
+  if(method==='HEAD'&&r.statusCode===200&&/^\d+$/.test(String(r.headers['x-resource-content-length']||'')))headers['content-length']=r.headers['x-resource-content-length'];
+  headers['referrer-policy']='no-referrer';headers['content-security-policy']="default-src 'none'; frame-ancestors 'self'";
+  res.writeHead(r.statusCode,headers);if(method==='HEAD'){r.resume();res.end();}else r.pipe(res);
+  r.on('error',()=>res.destroy());
+ });
+ upstream.on('timeout',()=>upstream.destroy(Error('Resource provider timeout')));
+ upstream.on('error',()=>{if(res.headersSent)res.destroy();else json(res,503,{error:'게임 자료를 준비 중입니다.'});});
+ upstream.end(raw);
+}
 function childHeaders(req,engine,ctx,upstream){
  const headers={};for(const [k,v] of Object.entries(req.headers)){if(!HOP.has(k)&&!['host','cookie','origin','authorization','x-classroom-proxy'].includes(k)&&!k.startsWith('x-forwarded-')&&k!=='forwarded')headers[k]=v;}
  headers.host='127.0.0.1:'+engine.port;headers.origin='http://'+headers.host;
@@ -58,11 +71,11 @@ function rewriteHtml(raw,engine,origin,hostingOrigin,ctx={}){
  return raw.replace(/((?:src|href)=["'])\/(?!\/)([^"']*)/g,(_m,lead,asset)=>lead+(asset==='교사용_프로그램/qrcode.min.js'?'/game-qrcode.js':prefix+'/'+asset)).replace(/<head(?:\s[^>]*)?>/i,m=>m+boot).replace(/<body(?:\s[^>]*)?>/i,match=>match+exitLink);
 }
 function createGateway(options){
- const {backendPort,secret,origin,hostingOrigin}=options,engines=new Map(),starting=new Map();
+ const {backendPort,secret,controlSecret,origin,hostingOrigin}=options,engines=new Map(),starting=new Map();
  const maxEngines=Math.min(12,Math.max(1,Number(process.env.THINKGROW_MAX_GAME_ENGINES)||4));
  const runtimeId=crypto.randomUUID(),root=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'thinkgrow-engines-'));
  const call=(action,data)=>backend(backendPort,secret,action,data);
- const remoteGames=createServerGameGateway({call:(action,data)=>backend(backendPort,secret,action,data,'server-games'),origin,hostingOrigin});
+ const remoteGames=createServerGameGateway({call:(action,data)=>backend(backendPort,secret,action,data,'server-games'),origin,hostingOrigin,controlSecret});
  async function authorized(req,target){
   const session=cookie(req,target.id,target.class_id)||(target.legacy?cookie(req,target.id):'');
   if(!session){const e=Error('학생 또는 교사 화면에서 게임 입장을 눌러 주세요.');e.status=401;throw e;}
@@ -79,7 +92,7 @@ function createGateway(options){
     engine.child.on('message',listener);timer=setTimeout(()=>reject(Error('Snapshot timeout')),4000);engine.child.send({type:'thinkgrow-snapshot',request});
    });
    const digest=crypto.createHash('sha256').update(JSON.stringify(state)).digest('hex');
-   if(digest!==engine.lastDigest){await call('checkpoint',{game_id:engine.id,class_id:engine.scope.class_id,runtime_id:runtimeId,fence:engine.fence,state});engine.lastDigest=digest;}
+   if(digest!==engine.lastDigest){await call('checkpoint',{game_id:engine.id,class_id:engine.scope.class_id,runtime_id:runtimeId,run_id:engine.runId,engine_revision:engine.revision,fence:engine.fence,state});engine.lastDigest=digest;}
   }finally{clearTimeout(timer);if(listener)engine.child.off('message',listener);engine.saving=false;}
  }
  function releaseEngine(engine){
@@ -103,32 +116,55 @@ function createGateway(options){
  }
  const engineKey=(id,class_id)=>id+'__'+class_id;
  async function engineFor(id,ctx,session){
+  if(typeof ctx.run_id!=='string'||!ctx.run_id){const error=Error('게임 실행 회차를 확인하지 못했습니다.');error.status=403;throw error;}
   const key=engineKey(id,ctx.class_id),current=engines.get(key);
-  if(current?.ready&&!current.stopping&&current.child.exitCode===null){current.roomCode=ctx.room_code;return current;}
+  if(current?.ready&&!current.stopping&&current.child.exitCode===null&&current.runId===ctx.run_id){current.roomCode=ctx.room_code;return current;}
   if(starting.has(key)){await starting.get(key);return engineFor(id,ctx,session);}
   const job=(async()=>{
    if(current)await stop(current);
    if(engines.size>=maxEngines){const e=Error('동시에 실행할 수 있는 게임 방 수에 도달했습니다. 다른 방을 닫고 다시 시도해 주세요.');e.status=429;e.code='GAME_RUNTIME_CAPACITY';throw e;}
-   const lease=await call('lease',{game_id:id,session,runtime_id:runtimeId,load:true});
+   const revisionHash=crypto.createHash('sha256');
+   for(const file of [SPECS[id].file,'서버/game_worker.js','서버/game_state.js','서버/classroom_security.js','packages/server-runtime/sqlite-checkpoint.cjs'])revisionHash.update(fs.readFileSync(path.join(ROOT,file)));
+   const moduleDir=path.dirname(path.join(ROOT,SPECS[id].file));
+   for(const file of ['manifest.json','package-lock.json','public/js/game-rules.js','prisma/schema.prisma','server/store.cjs','server/platform.cjs']){
+    const candidate=path.join(moduleDir,file);if(fs.existsSync(candidate))revisionHash.update(fs.readFileSync(candidate));
+   }
+   const revision=revisionHash.digest('hex');
+   const lease=await call('lease',{game_id:id,class_id:ctx.class_id,run_id:ctx.run_id,engine_revision:revision,session,runtime_id:runtimeId,load:true});
+   if(lease.run_id!==ctx.run_id||lease.engine_revision!==revision)throw Error('Engine lease scope mismatch');
    const spec=SPECS[id],port=await availablePort(),dataDir=path.join(root,id,ctx.class_id,crypto.randomUUID());fs.mkdirSync(dataDir,{recursive:true});
    if(engines.size>=maxEngines){const e=Error('동시에 실행할 수 있는 게임 방 수에 도달했습니다. 다른 방을 닫고 다시 시도해 주세요.');e.status=429;e.code='GAME_RUNTIME_CAPACITY';throw e;}
-   if(id==='edu-runner-3d'&&lease.state?.database){const raw=Buffer.from(lease.state.database,'base64');if(raw.length>8*1024*1024)throw Error('Engine database too large');fs.writeFileSync(path.join(dataDir,'edu-runner.sqlite'),raw,{flag:'wx'});}
-   const engine={id,key,port,secret:crypto.randomBytes(32).toString('hex'),instance:crypto.randomUUID(),scope:{class_id:ctx.class_id},roomCode:ctx.room_code,fence:lease.fence,runId:lease.run_id,ready:false,sockets:new Set()};
+   // The worker validates and restores its complete checkpoint before admission.
+   const engine={id,key,port,secret:crypto.randomBytes(32).toString('hex'),instance:crypto.randomUUID(),scope:{class_id:ctx.class_id},roomCode:ctx.room_code,fence:lease.fence,runId:lease.run_id,revision,ready:false,sockets:new Set()};
    const env={PATH:process.env.PATH,NODE_ENV:'production',PORT:String(spec.port),PICO_PORT:String(spec.port),CLASSROOM_GAME_PORT:String(spec.port),CLASSROOM_GAME_ID:id,
     CLASSROOM_GAME_INSTANCE:engine.instance,CLASSROOM_GAME_SCOPE:JSON.stringify(engine.scope),CLASSROOM_AUTH_SECRET:engine.secret,
     CLASSROOM_GAME_DATA_DIR:dataDir,THINKGROW_CLOUD_RUNTIME:'1'};
    env.PORT=String(port);env.PICO_PORT=String(port);env.CLASSROOM_GAME_PORT=String(port);
    for(const k of ['SYSTEMROOT','TEMP','TMP'])if(process.env[k])env[k]=process.env[k];
-   engine.child=fork(path.join(ROOT,spec.file),[],{cwd:path.dirname(path.join(ROOT,spec.file)),env,stdio:['ignore','ignore','ignore','ipc']});engines.set(key,engine);
+   const hostMappingFile=path.join(ROOT,'서버/data/resource_packs/mappings',id+'.asset_manifest.json');
+
+   if(fs.existsSync(hostMappingFile)){env.CLASSROOM_GAME_ASSET_MANIFEST=hostMappingFile;}
+
+   const hostResourcePacksDir=path.join(ROOT,'서버/data/resource_packs');
+
+   if(fs.existsSync(hostResourcePacksDir)){env.CLASSROOM_GAME_ASSET_DIR=hostResourcePacksDir;}
+
+   engine.child=fork(path.join(ROOT,'서버/game_worker.js'),[id],{cwd:path.dirname(path.join(ROOT,spec.file)),env,stdio:['ignore','ignore','ignore','ipc']});engines.set(key,engine);
    // A crashed child must release its process slot even when nobody requests
    // that same room again. `stop()` is idempotent with this exit handler.
    engine.child.once('exit',()=>releaseEngine(engine));
    try{
     const until=Date.now()+20000;
     while(true){if(engine.child.exitCode!==null)throw Error('Bundled engine exited');try{await new Promise((resolve,reject)=>{const r=http.get({host:'127.0.0.1',port,path:'/api/health',headers:childHeaders({headers:{},method:'GET'},engine,{role:'health'},'/api/health')},s=>{s.resume();s.statusCode===200?resolve():reject(Error('health'));});r.on('error',reject);r.setTimeout(1000,()=>r.destroy());});break;}catch(e){if(Date.now()>until)throw e;await new Promise(r=>setTimeout(r,100));}}
-    if(lease.state)await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>{engine.child.off('message',listener);reject(Error('Restore timeout'));},4000);const listener=m=>{if(m?.type==='thinkgrow-restored'){clearTimeout(timeout);engine.child.off('message',listener);resolve();}};engine.child.on('message',listener);engine.child.send({type:'thinkgrow-restore',state:lease.state});});
+    if(lease.state)await new Promise((resolve,reject)=>{
+     const request=crypto.randomUUID();
+     const finish=error=>{clearTimeout(timeout);engine.child.off('message',listener);error?reject(error):resolve();};
+     const timeout=setTimeout(()=>finish(Error('Restore timeout')),4000);
+     const listener=m=>{if(m?.request!==request)return;if(m.type==='thinkgrow-restored')finish();else if(m.error)finish(Error('Engine restore failed'));};
+     engine.child.on('message',listener);engine.child.send({type:'thinkgrow-restore',request,state:lease.state});
+    });
     engine.ready=true;let busy=false;
-    engine.timer=setInterval(async()=>{if(busy)return;busy=true;try{const renewed=await call('renew_lease',{game_id:id,class_id:engine.scope.class_id,run_id:engine.runId,runtime_id:runtimeId,fence:engine.fence});if(renewed.fence!==engine.fence)throw Error('Fence lost');await snapshot(engine);}catch{await stop(engine);}finally{busy=false;}},5000);
+    engine.timer=setInterval(async()=>{if(busy)return;busy=true;try{const renewed=await call('renew_lease',{game_id:id,class_id:engine.scope.class_id,run_id:engine.runId,engine_revision:engine.revision,runtime_id:runtimeId,fence:engine.fence});if(renewed.fence!==engine.fence)throw Error('Fence lost');await snapshot(engine);}catch{await stop(engine);}finally{busy=false;}},5000);
     return engine;
    }catch(e){await stop(engine);throw e;}
   })();starting.set(key,job);try{return await job;}finally{starting.delete(key);}
@@ -150,6 +186,11 @@ function createGateway(options){
    if(!target){const upstream=http.request({host:'127.0.0.1',port:backendPort,path:req.url,method:req.method,headers:req.headers},r=>{res.writeHead(r.statusCode,r.headers);r.pipe(res);});upstream.on('error',()=>json(res,503,{error:'서비스를 준비 중입니다.'}));req.pipe(upstream);return;}
    const {ctx,session}=await authorized(req,target);
    if(!['GET','HEAD'].includes(req.method)&&req.headers.origin!==origin){json(res,403,{error:'다른 사이트의 요청입니다.'});return;}
+   const eduAssetPath=target.upstream.split('?')[0];
+   if(target.id==='eduworld-3d'&&/^\/assets\//.test(eduAssetPath)&&eduAssetPath!=='/assets/asset-catalog.json'){
+    let assetPath=eduAssetPath;for(let i=0;i<2;i++)assetPath=decodeURIComponent(assetPath);
+    streamResourceAsset(backendPort,secret,{session,game_id:target.id,path:assetPath,head:req.method==='HEAD'},res,req.method);return;
+   }
    const engine=await engineFor(target.id,ctx,session);
    const upstream=http.request({host:'127.0.0.1',port:engine.port,path:target.upstream,method:req.method,headers:childHeaders(req,engine,ctx,target.upstream)},r=>{
     const headers={};for(const [k,v]of Object.entries(r.headers))if(!HOP.has(k)&&!['set-cookie','access-control-allow-origin','content-length'].includes(k))headers[k]=v;
@@ -187,12 +228,25 @@ function createGateway(options){
  });
  return {server,close:async()=>{remoteGames.close();await Promise.all([...engines.values()].map(stop));server.closeIdleConnections();await new Promise(resolve=>server.close(resolve));},engines};
 }
-if(require.main===module){
- const secret=crypto.randomBytes(32).toString('hex'),backendPort=18081,port=Number(process.env.PORT||8080);
- const python=spawn(process.env.PYTHON||'python',['-B','-m','cloud.api_server'],{cwd:ROOT,env:{...process.env,PORT:String(backendPort),THINKGROW_ENGINE_BRIDGE_SECRET:secret},stdio:['ignore','inherit','inherit']});
- const gateway=createGateway({backendPort,secret,origin:process.env.THINKGROW_ENGINE_ORIGIN||'http://127.0.0.1:'+port,hostingOrigin:process.env.THINKGROW_PUBLIC_ORIGIN});
- let shuttingDown=false;
- gateway.server.listen(port,'0.0.0.0');python.on('exit',()=>{if(!shuttingDown)process.exit(1);});
- process.on('SIGTERM',async()=>{shuttingDown=true;const timeout=setTimeout(()=>process.exit(0),8000);await gateway.close();python.kill();clearTimeout(timeout);process.exit(0);});
+async function listenWhenBackendReady(server,{backendPort,port,host='0.0.0.0',timeoutMs=180000,intervalMs=100}){
+ const deadline=Date.now()+timeoutMs;
+ while(Date.now()<deadline){
+  const ready=await new Promise(resolve=>{
+   const req=http.get({host:'127.0.0.1',port:backendPort,path:'/health',timeout:Math.min(1000,Math.max(1,deadline-Date.now()))},res=>{res.resume();resolve(res.statusCode===200);});
+   req.on('error',()=>resolve(false));req.on('timeout',()=>req.destroy());
+  });
+  if(ready){await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,host,()=>{server.removeListener('error',reject);resolve();});});return;}
+  await new Promise(resolve=>setTimeout(resolve,Math.min(intervalMs,Math.max(0,deadline-Date.now()))));
+ }
+ throw Error('Python API startup readiness timed out');
 }
-module.exports={createGateway,route,rewriteHtml,childHeaders,entryQuery};
+if(require.main===module){
+ const secret=crypto.randomBytes(32).toString('hex'),controlSecret=crypto.randomBytes(32).toString('hex'),backendPort=18081,port=Number(process.env.PORT||8080);
+ const python=spawn(process.env.PYTHON||'python',['-B','-m','cloud.api_server'],{cwd:ROOT,env:{...process.env,PORT:String(backendPort),THINKGROW_ENGINE_BRIDGE_SECRET:secret,THINKGROW_GATEWAY_CONTROL_SECRET:controlSecret,THINKGROW_GATEWAY_CONTROL_URL:'http://127.0.0.1:'+port},stdio:['ignore','inherit','inherit']});
+ const gateway=createGateway({backendPort,secret,controlSecret,origin:process.env.THINKGROW_ENGINE_ORIGIN||'http://127.0.0.1:'+port,hostingOrigin:process.env.THINKGROW_PUBLIC_ORIGIN});
+ let shuttingDown=false;
+ python.on('error',()=>process.exit(1));python.on('exit',()=>{if(!shuttingDown)process.exit(1);});
+ listenWhenBackendReady(gateway.server,{backendPort,port}).catch(error=>{console.error(error.message);shuttingDown=true;python.kill();process.exit(1);});
+ process.on('SIGTERM',async()=>{shuttingDown=true;const timeout=setTimeout(()=>process.exit(0),8000);if(gateway.server.listening)await gateway.close();python.kill();clearTimeout(timeout);process.exit(0);});
+}
+module.exports={createGateway,route,rewriteHtml,childHeaders,entryQuery,listenWhenBackendReady};

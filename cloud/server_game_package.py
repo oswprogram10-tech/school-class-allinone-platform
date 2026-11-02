@@ -41,6 +41,10 @@ ALLOWED_ENGINES = ALLOWED_SERVER_ENGINES
 
 ALLOWED_TRANSPORTS = {"http", "https", "websocket", "wss", "sse"}
 ALLOWED_ROLES = {"teacher", "student"}
+ALLOWED_SERVER_GAME_EVENTS = {
+    "started", "stage_changed", "question_answered", "score_updated",
+    "paused", "resumed", "checkpoint_saved", "completed", "heartbeat",
+}
 
 MAX_SERVER_PACKAGE_BYTES = 16 * 1024 * 1024      # Base64 JSON stays below Cloud Run's HTTP/1 request limit.
 MAX_PACKAGE_SIZE_BYTES = MAX_SERVER_PACKAGE_BYTES
@@ -267,6 +271,12 @@ def validate_server_manifest(manifest: Any, archive_files: Optional[Set[str]] = 
         if not port_ok:
             reasons.append(port_err or "포트 범위 오류 (1024~65535)")
 
+        protocol = runtime.get("state_protocol", "none")
+        if not isinstance(protocol, str) or protocol not in {"none", "thinkgrow.server-state/1"}:
+            reasons.append("runtime.state_protocol은 none 또는 thinkgrow.server-state/1이어야 합니다.")
+        elif protocol == "none":
+            warnings.append("이 패키지는 프로세스 교체 후 진행 상태 복원을 선언하지 않았습니다. 상태를 유지해야 하는 게임은 thinkgrow.server-state/1을 구현해야 합니다.")
+
         # Health path
         health_path = str(runtime.get("health_path") or "/api/health").strip()
         if not health_path.startswith("/") or ".." in health_path or ":" in health_path:
@@ -309,6 +319,15 @@ def validate_server_manifest(manifest: Any, archive_files: Optional[Set[str]] = 
                 for r in allowed_roles:
                     if str(r) not in ALLOWED_ROLES:
                         reasons.append(f"지원하지 않는 역할입니다: '{r}' (허용: {ALLOWED_ROLES})")
+            events = permissions.get("events", [])
+            if not isinstance(events, list):
+                reasons.append("'permissions.events'는 중복 없는 허용 이벤트 배열이어야 합니다.")
+            elif (len(events) > len(ALLOWED_SERVER_GAME_EVENTS)
+                    or any(not isinstance(event, str) for event in events)
+                    or len(events) != len(set(events))):
+                reasons.append("'permissions.events'는 중복 없는 허용 이벤트 배열이어야 합니다.")
+            elif any(not isinstance(event, str) or event not in ALLOWED_SERVER_GAME_EVENTS for event in events):
+                reasons.append(f"지원하지 않는 학습 이벤트입니다. 허용 값: {sorted(ALLOWED_SERVER_GAME_EVENTS)}")
 
     # 8. resource limits
     resources = manifest.get("resources")
@@ -368,6 +387,7 @@ def normalize_server_manifest(manifest: Dict[str, Any]) -> Dict[str, Any]:
             "entrypoint": str(runtime.get("entrypoint") or "").strip(),
             "port": port_val,
             "health_path": str(runtime.get("health_path") or "/api/health").strip(),
+            "state_protocol": runtime.get("state_protocol", "none"),
         },
         "endpoints": {
             "student": str(endpoints.get("student") or "/").strip(),
@@ -379,6 +399,7 @@ def normalize_server_manifest(manifest: Dict[str, Any]) -> Dict[str, Any]:
             "scope_required": True,
             "allowed_roles": [str(r) for r in permissions.get("allowed_roles", ["teacher", "student"])],
             "network_egress": str(permissions.get("network_egress") or "none").strip().lower(),
+            "events": [str(event) for event in permissions.get("events", [])],
         },
         "resources": {
             "cpu": cpu_val,

@@ -30,7 +30,7 @@ PROHIBITED_EXTENSIONS = {
 ALLOWED_EXTENSIONS = {
     ".html", ".css", ".js", ".mjs", ".json", ".png", ".jpg", ".jpeg",
     ".gif", ".svg", ".webp", ".ico", ".mp3", ".wav", ".ogg",
-    ".woff", ".woff2", ".ttf", ".glb", ".gltf", ".md", ".txt", ".sig"
+    ".woff", ".woff2", ".ttf", ".glb", ".gltf", ".md", ".txt", ".sig", ".zip"
 }
 
 WINDOWS_DEVICE_NAMES = {
@@ -170,7 +170,9 @@ def inspect_package(
 
     # Verify entry file exists
     entry_file = validated_manifest["runtime"]["entry_file"]
-    if entry_file not in files_map:
+    windows_artifact = (validated_manifest.get("artifacts") or {}).get("windows_local_server")
+    archive_entry = bool(windows_artifact and windows_artifact.get("path") in files_map)
+    if entry_file not in files_map and not archive_entry:
         return {
             "valid": False,
             "can_install": False,
@@ -216,9 +218,17 @@ def inspect_package(
                     target.write_bytes(fbytes)
                 valid, msg = verify_package_signature(tmp_path, trusted_keys=trusted_keys)
                 if valid:
-                    signature_status = "verified"
-                    can_install = True
-                    requires_operator_approval = False
+                    try:
+                        from .game_manifest import validate_module_files
+                        validate_module_files(tmp_path, validated_manifest, trusted_keys=trusted_keys)
+                    except (ManifestError, ManifestSecurityError) as exc:
+                        signature_status = "invalid_package"
+                        requires_operator_approval = True
+                        reasons.append(f"서명된 패키지 구조 검증 실패: {exc}")
+                    else:
+                        signature_status = "verified"
+                        can_install = True
+                        requires_operator_approval = False
                 else:
                     signature_status = "invalid_signature"
                     can_install = False
@@ -246,6 +256,8 @@ def inspect_package(
         "reasons": reasons,
         "warnings": warnings,
         "manifest": validated_manifest,
+        "has_resource_packs": bool(validated_manifest and "resource_packs" in validated_manifest),
+        "resource_packs": validated_manifest.get("resource_packs") if validated_manifest else None,
     }
 
 
@@ -287,8 +299,16 @@ def _inspect_directory(dir_path: Path, trusted_keys: Optional[Dict[str, str]] = 
         else:
             valid, msg = verify_package_signature(dir_path, trusted_keys=trusted_keys)
             if valid:
-                signature_status = "verified"
-                can_install = True
+                try:
+                    from .game_manifest import validate_module_files
+                    validate_module_files(dir_path, validated, trusted_keys=trusted_keys)
+                except (ManifestError, ManifestSecurityError) as exc:
+                    signature_status = "invalid_package"
+                    requires_operator_approval = True
+                    reasons.append(f"서명된 패키지 구조 검증 실패: {exc}")
+                else:
+                    signature_status = "verified"
+                    can_install = True
             else:
                 signature_status = "invalid_signature"
                 requires_operator_approval = True
@@ -315,6 +335,8 @@ def _inspect_directory(dir_path: Path, trusted_keys: Optional[Dict[str, str]] = 
         "reasons": reasons,
         "warnings": warnings,
         "manifest": validated,
+        "has_resource_packs": bool(validated and "resource_packs" in validated),
+        "resource_packs": validated.get("resource_packs") if validated else None,
     }
 
 
@@ -325,6 +347,8 @@ def install_module(
     trusted_keys: Optional[Dict[str, str]] = None,
     is_operator: bool = False,
     runtime: Optional[Any] = None,
+    resource_packs_dir: Optional[Union[Path, str]] = None,
+    resource_pack_archives: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """Safely unpacks and registers a verified module into installed_modules."""
     inspection = inspect_package(source, trusted_keys=trusted_keys)
@@ -390,18 +414,178 @@ def install_module(
                     dest.parent.mkdir(parents=True, exist_ok=True)
                     dest.write_bytes(zf.read(info))
 
-        # Atomically swap old module directory with backup rollback guarantee
+        # Handle resource packs if declared
+        has_resource_packs = inspection.get("has_resource_packs", False)
+        resource_packs_decl = inspection.get("resource_packs")
+        staged_pack_keys = []
+        pack_mgr = None
+        release_id = f"{module_id}@{inspection['version']}"
+
+        if has_resource_packs and resource_packs_decl:
+            from .game_resource_packs import ResourcePackManager, ResourcePackError
+            pack_mgr = ResourcePackManager(root / "서버" / "data")
+            staged_packs_dir = Path(tmp_work) / "staged_packs"
+            staged_packs_dir.mkdir(parents=True, exist_ok=True)
+
+            def find_archive(p_decl):
+                pid = p_decl["id"]
+                c_sha = p_decl["content_sha256"]
+                art = p_decl.get("artifact", {})
+                a_sha = art.get("sha256") or art.get("archive_sha256") or ""
+                mod_ver = inspection.get("version", "1.0.0")
+
+                if resource_pack_archives:
+                    for lookup_key in (pid, c_sha, a_sha, f"{pid}.zip"):
+                        if lookup_key and lookup_key in resource_pack_archives:
+                            return resource_pack_archives[lookup_key]
+
+                search_dirs = []
+                if resource_packs_dir:
+                    search_dirs.append(Path(resource_packs_dir))
+                # Standard release and test search locations (automatic discovery for normal users)
+                search_dirs.extend([
+                    root / "artifacts" / "eduworld-resource-packs" / f"v{mod_ver}" / "packs",
+                    root / "artifacts" / "eduworld-resource-packs" / "v1.0.0" / "packs",
+                    root / "artifacts" / "eduworld-resource-packs" / "packs",
+                    root / "artifacts" / "resource_packs" / f"v{mod_ver}" / "packs",
+                    root / "artifacts" / "resource_packs" / "packs",
+                    root / "artifacts" / "resource_packs",
+                    staging / "packs",
+                    pack_mgr.archives_dir,
+                ])
+                for sdir in search_dirs:
+                    if sdir and sdir.is_dir():
+                        for fname in (f"{pid}.zip", f"{a_sha}.zip", f"{c_sha}.zip"):
+                            if fname:
+                                cand = sdir / fname
+                                if cand.is_file():
+                                    return cand
+                return None
+
+            for p in resource_packs_decl.get("packs", []):
+                pkey = pack_mgr.pack_key(p["id"], p["version"], p["content_sha256"])
+                # R4: Strict content SHA-256 verification to detect tampered/corrupt cached packs
+                is_valid_on_disk = pack_mgr.verify_installed_pack_integrity(pkey, p)
+                if is_valid_on_disk:
+                    staged_pack_keys.append(pkey)
+                else:
+                    archive = find_archive(p)
+                    if not archive:
+                        if pack_mgr.is_pack_installed(pkey):
+                            raise ResourcePackError(f"기존 설치된 자원팩 '{pkey}' 내용이 변조되었습니다 (해시 불일치). 복원 아카이브가 필요합니다.")
+                        raise ResourcePackError(f"필수 자원팩 아카이브를 찾을 수 없습니다: {p['id']} (v{p['version']})")
+                    key, _ = pack_mgr.stage_and_verify_pack(staged_packs_dir, p, archive)
+                    staged_pack_keys.append(key)
+
+        # Keep the signed G1 release untouched. Materialize its executable
+        # Windows server bundle into a separately verified, versioned runtime.
+        from .game_artifact_runtime import (
+            extract_windows_server_artifact,
+            installed_runtime_path,
+            verify_extracted_windows_server,
+            windows_server_artifact,
+        )
+        runtime_dest = installed_runtime_path(target_installed_dir, inspection["manifest"])
+        runtime_staging = None
+        runtime_backup = None
+        runtime_committed = False
+        if runtime_dest:
+            runtime_dest.parent.mkdir(parents=True, exist_ok=True)
+            if not verify_extracted_windows_server(staging, inspection["manifest"], runtime_dest):
+                runtime_staging = Path(tempfile.mkdtemp(prefix=".staging-", dir=runtime_dest.parent))
+                try:
+                    extract_windows_server_artifact(staging, inspection["manifest"], runtime_staging)
+                except Exception:
+                    shutil.rmtree(runtime_staging, ignore_errors=True)
+                    raise
+
+        # Atomically swap old module directory with backup rollback guarantee (F1)
         backup_dir = None
+        prior_ver = None
+        backup_asset_manifest = None
+        backup_version_manifest = None
+
         if module_dest.exists():
             import time
+            try:
+                prior_manifest = json.loads((module_dest / "manifest.json").read_text(encoding="utf-8"))
+                prior_ver = prior_manifest.get("version", "unknown")
+            except Exception:
+                prior_ver = "unknown"
+
+            # F1: Backup previous asset mappings to guarantee rollback atomicity
+            if pack_mgr:
+                prior_cur_path = pack_mgr.get_asset_manifest_path(module_id)
+                if prior_cur_path and prior_cur_path.is_file():
+                    backup_asset_manifest = prior_cur_path.read_text(encoding="utf-8")
+                prior_ver_path = pack_mgr.mappings_dir / f"{module_id}@{prior_ver}.asset_manifest.json"
+                if prior_ver_path.is_file():
+                    backup_version_manifest = prior_ver_path.read_text(encoding="utf-8")
+
             backup_dir = target_installed_dir / f".{module_id}.backup_{os.getpid()}_{int(time.time() * 1000)}"
             module_dest.rename(backup_dir)
 
+        committed_pack_keys = []
         try:
+            if pack_mgr and staged_pack_keys:
+                committed_pack_keys = pack_mgr.commit_packs(staged_packs_dir, release_id, staged_pack_keys)
+
+            # F3: Build and save enriched asset_manifest mapping with metadata ONLY AFTER packs are committed
+            if pack_mgr and has_resource_packs and resource_packs_decl:
+                asset_manifest = pack_mgr.build_asset_manifest(resource_packs_decl)
+                pack_mgr.save_asset_manifest(module_id, inspection["version"], asset_manifest)
+
+            if runtime_staging:
+                if runtime_dest.exists() or runtime_dest.is_symlink():
+                    runtime_backup = runtime_dest.with_name(
+                        f".{runtime_dest.name}.backup_{os.getpid()}_{int(time.time() * 1000)}"
+                    )
+                    runtime_dest.rename(runtime_backup)
+                runtime_staging.rename(runtime_dest)
+                runtime_committed = True
+
             shutil.copytree(staging, module_dest)
             if backup_dir and backup_dir.exists():
+                # Archive prior release for rollback support
+                try:
+                    prior_manifest = json.loads((backup_dir / "manifest.json").read_text(encoding="utf-8"))
+                    prior_ver = prior_manifest.get("version", "unknown")
+                    archived_release_dir = root / "서버" / "installed_modules_archived" / f"{module_id}@{prior_ver}"
+                    archived_release_dir.parent.mkdir(parents=True, exist_ok=True)
+                    if archived_release_dir.exists():
+                        shutil.rmtree(archived_release_dir)
+                    shutil.copytree(backup_dir, archived_release_dir)
+                except Exception:
+                    pass
                 shutil.rmtree(backup_dir, ignore_errors=True)
         except Exception as exc:
+            # F1: Guaranteed Atomic Rollback for both files and host mappings
+            if pack_mgr:
+                if committed_pack_keys:
+                    try:
+                        # Undo only references introduced by this attempt.
+                        pack_mgr.release_packs(release_id, only_pack_keys=set(committed_pack_keys))
+                    except Exception:
+                        pass
+
+                # Rollback asset manifest mappings
+                new_ver_path = pack_mgr.mappings_dir / f"{module_id}@{inspection['version']}.asset_manifest.json"
+                new_ver_path.unlink(missing_ok=True)
+
+                if backup_asset_manifest is not None:
+                    # Restore prior current mapping
+                    cur_path = pack_mgr.mappings_dir / f"{module_id}.asset_manifest.json"
+                    cur_path.write_text(backup_asset_manifest, encoding="utf-8")
+                    if backup_version_manifest is not None and prior_ver:
+                        ver_path = pack_mgr.mappings_dir / f"{module_id}@{prior_ver}.asset_manifest.json"
+                        ver_path.write_text(backup_version_manifest, encoding="utf-8")
+                else:
+                    # If this was a fresh install (not an update), clean up
+                    try:
+                        pack_mgr.remove_asset_manifest(module_id)
+                    except Exception:
+                        pass
+
             if module_dest.exists():
                 shutil.rmtree(module_dest, ignore_errors=True)
             if backup_dir and backup_dir.exists():
@@ -410,7 +594,29 @@ def install_module(
                 except Exception:
                     shutil.copytree(backup_dir, module_dest)
                     shutil.rmtree(backup_dir, ignore_errors=True)
+            if runtime_committed and (runtime_dest.exists() or runtime_dest.is_symlink()):
+                if runtime_dest.is_symlink() or not runtime_dest.is_dir():
+                    runtime_dest.unlink(missing_ok=True)
+                else:
+                    shutil.rmtree(runtime_dest, ignore_errors=True)
+            if runtime_backup and (runtime_backup.exists() or runtime_backup.is_symlink()):
+                runtime_backup.rename(runtime_dest)
+            if runtime_staging and (runtime_staging.exists() or runtime_staging.is_symlink()):
+                if runtime_staging.is_symlink() or not runtime_staging.is_dir():
+                    runtime_staging.unlink(missing_ok=True)
+                else:
+                    shutil.rmtree(runtime_staging, ignore_errors=True)
             raise RuntimeError(f"모듈 업데이트 설치 중 오류가 발생하여 이전 버전으로 복구되었습니다: {exc}") from exc
+
+        if runtime_backup:
+            if runtime_backup.is_symlink() or not runtime_backup.is_dir():
+                try:
+                    runtime_backup.unlink(missing_ok=True)
+                except OSError:
+                    pass
+            else:
+                shutil.rmtree(runtime_backup, ignore_errors=True)
+
 
     # Initialize data directory if persists_data is True
     if inspection.get("storage", {}).get("persists_data"):
@@ -431,6 +637,7 @@ def install_module(
         "category": inspection["category"],
         "runtime_type": inspection["runtime_type"],
         "signature_status": inspection["signature_status"],
+        "has_resource_packs": bool(inspection.get("has_resource_packs")),
     }
 
 
@@ -466,9 +673,35 @@ def uninstall_module(
                 runtime.states.pop(module_id, None)
             runtime.locks.pop(module_id, None)
 
-    # 2. Safely remove executable code directory
+    # 2. Release resource packs if present
+    try:
+        manifest_file = module_dest / "manifest.json"
+        if manifest_file.is_file():
+            mdata = json.loads(manifest_file.read_text(encoding="utf-8"))
+            mver = mdata.get("version", "unknown")
+            from .game_resource_packs import ResourcePackManager
+            pack_mgr = ResourcePackManager(root / "서버" / "data")
+            pack_mgr.release_packs(f"{module_id}@{mver}")
+            pack_mgr.remove_asset_manifest(module_id)
+    except Exception:
+        pass
+
+    # 3. Safely remove executable code directory
     if module_dest.exists():
         shutil.rmtree(module_dest)
+
+    runtime_root = target_installed_dir.parent / "installed_runtimes"
+    runtime_code_dir = runtime_root / module_id
+    if runtime_root.is_symlink():
+        raise ValueError("설치 런타임 저장소는 심볼릭 링크일 수 없습니다.")
+    try:
+        runtime_code_dir.resolve(strict=False).relative_to(runtime_root.resolve(strict=False))
+    except ValueError as exc:
+        raise ValueError("설치된 실행 파일 경로가 런타임 저장소 밖을 가리킵니다.") from exc
+    if runtime_code_dir.is_symlink() or (runtime_code_dir.exists() and not runtime_code_dir.is_dir()):
+        runtime_code_dir.unlink(missing_ok=True)
+    elif runtime_code_dir.exists():
+        shutil.rmtree(runtime_code_dir)
 
     # 3. Handle data directory with strict lifecycle separation
     data_dir = root / "서버" / "data" / "modules" / module_id
@@ -588,8 +821,9 @@ def install_from_catalog(
     project_root: Path,
     installed_dir: Optional[Path] = None,
     runtime: Optional[Any] = None,
+    resource_pack_archives: Optional[Any] = None,
 ) -> Dict[str, Any]:
-    """Installs a curated pre-approved module from the built-in catalog."""
+    """Installs a curated pre-approved module from the built-in catalog (F5)."""
     target_item = next((item for item in APPROVED_CATALOG if item["id"] == module_id), None)
     if not target_item:
         raise ValueError(f"카탈로그에서 모듈을 찾을 수 없습니다: {module_id}")
@@ -601,10 +835,85 @@ def install_from_catalog(
             zf.writestr(fname, fcontent)
     buf.seek(0)
 
+    archives = resource_pack_archives or target_item.get("resource_pack_archives")
     return install_module(
         buf,
         project_root=project_root,
         installed_dir=installed_dir,
         is_operator=True,  # Catalog items are pre-approved
         runtime=runtime,
+        resource_pack_archives=archives,
     )
+
+
+def rollback_module(
+    module_id: str,
+    target_version: str,
+    project_root: Path,
+    installed_dir: Optional[Path] = None,
+    runtime: Optional[Any] = None,
+) -> Dict[str, Any]:
+    """Rolls back an installed module to a previously archived version, preserving student data."""
+    root = Path(project_root).resolve()
+    target_installed_dir = Path(installed_dir).resolve() if installed_dir else root / "서버" / "installed_modules"
+    module_dest = target_installed_dir / module_id
+    archived_dir = root / "서버" / "installed_modules_archived" / f"{module_id}@{target_version}"
+
+    if not archived_dir.is_dir():
+        raise ValueError(f"이전 릴리스 복구 아카이브를 찾을 수 없습니다: {module_id}@{target_version}")
+
+    if runtime and hasattr(runtime, "stop"):
+        try:
+            runtime.stop(module_id)
+        except Exception:
+            pass
+
+    current_manifest = None
+    current_ver = "unknown"
+    if (module_dest / "manifest.json").is_file():
+        try:
+            current_manifest = json.loads((module_dest / "manifest.json").read_text(encoding="utf-8"))
+            current_ver = current_manifest.get("version", "unknown")
+        except Exception:
+            pass
+
+    # Swap directories with atomic rollback guarantee
+    current_backup = target_installed_dir / f".{module_id}.pre_rollback_{int(time.time()*1000)}"
+    if module_dest.exists():
+        module_dest.rename(current_backup)
+
+    try:
+        shutil.copytree(archived_dir, module_dest)
+        from .game_resource_packs import ResourcePackManager
+        pack_mgr = ResourcePackManager(root / "서버" / "data")
+
+        # Adjust pack references: release current_ver, retain target_ver
+        if current_manifest and "resource_packs" in current_manifest:
+            try:
+                pack_mgr.release_packs(f"{module_id}@{current_ver}")
+            except Exception:
+                pass
+
+        # Re-activate host asset manifest mapping for target version
+        version_mapping_file = pack_mgr.mappings_dir / f"{module_id}@{target_version}.asset_manifest.json"
+        if version_mapping_file.is_file():
+            shutil.copy2(version_mapping_file, pack_mgr.mappings_dir / f"{module_id}.asset_manifest.json")
+
+        if current_backup.exists():
+            shutil.rmtree(current_backup, ignore_errors=True)
+    except Exception as exc:
+        if module_dest.exists():
+            shutil.rmtree(module_dest, ignore_errors=True)
+        if current_backup.exists():
+            current_backup.rename(module_dest)
+        raise RuntimeError(f"롤백 중 오류가 발생하여 기존 버전으로 복구되었습니다: {exc}") from exc
+
+    if runtime and hasattr(runtime, "registry") and runtime.registry:
+        runtime.registry.reload()
+
+    return {
+        "success": True,
+        "module_id": module_id,
+        "version": target_version,
+        "action": "rollback",
+    }

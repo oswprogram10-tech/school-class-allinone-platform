@@ -1,0 +1,559 @@
+{
+  "schema": "thinkgrow.resource-pack-report/1",
+  "version": "1.0.0",
+  "source_root": "C:\\Users\\oswtv\\Documents\\Codex\\thinkgrow-g4-boundary-20261101\\experiments\\eduworld-3d-prototype",
+  "generated_packs_count": 61,
+  "total_archive_bytes": 299405205,
+  "total_unpacked_bytes": 1990128131,
+  "packs": [
+    {
+      "pack_id": "eduworld-resources-fe6fd324c551f750058798ea",
+      "archive_file": "eduworld-resources-fe6fd324c551f750058798ea.zip",
+      "archive_sha256": "e97828fd72beaa7100f7c8889f9765aba415e2a4654bbc47868c72b94bc93ebd",
+      "byte_length": 5242866,
+      "unpacked_bytes": 33415460,
+      "files_count": 164,
+      "content_sha256": "fe6fd324c551f750058798ead7a7c715d8591d930869973a32747bb6a042b1ba"
+    },
+    {
+      "pack_id": "eduworld-resources-5af4395ddf114727987a705c",
+      "archive_file": "eduworld-resources-5af4395ddf114727987a705c.zip",
+      "archive_sha256": "a5cc95a1b13b27bbad87e811a77cecdec32b613f5e0cf74f0ae2b860a85344e8",
+      "byte_length": 5334549,
+      "unpacked_bytes": 33270886,
+      "files_count": 210,
+      "content_sha256": "5af4395ddf114727987a705c0f9caa85050917090ce0f697a6d6c1b475e5186d"
+    },
+    {
+      "pack_id": "eduworld-resources-843c4fbd1283e8180ac21a37",
+      "archive_file": "eduworld-resources-843c4fbd1283e8180ac21a37.zip",
+      "archive_sha256": "c5420d5ebcfdf13a642508a54735617c15d2a7d294413372c7f5be8b9fd12b30",
+      "byte_length": 3956154,
+      "unpacked_bytes": 33404749,
+      "files_count": 530,
+      "content_sha256": "843c4fbd1283e8180ac21a37414f3e2bbe2cfe70e589cbc8050a88f7abc4aff9"
+    },
+    {
+      "pack_id": "eduworld-resources-c301b101fd5bf56264bd7255",
+      "archive_file": "eduworld-resources-c301b101fd5bf56264bd7255.zip",
+      "archive_sha256": "0a727ad21831483647b946f647e62257d6d1e3ca4a57b746fdaab12113731164",
+      "byte_length": 3786513,
+      "unpacked_bytes": 33484871,
+      "files_count": 572,
+      "content_sha256": "c301b101fd5bf56264bd725568958652dfb0fe8172bd4d918455c59b9897a970"
+    },
+    {
+      "pack_id": "eduworld-resources-3f33ce87325e81b199dbac5f",
+      "archive_file": "eduworld-resources-3f33ce87325e81b199dbac5f.zip",
+      "archive_sha256": "9edccd2c145c39cc595b6d6aeb90370c15ac55184622508a4035c9f641c837ad",
+      "byte_length": 3794207,
+      "unpacked_bytes": 33438405,
+      "files_count": 586,
+      "content_sha256": "3f33ce87325e81b199dbac5f65f20fd73e84e2a33ed77a6f854168b6a4c683e8"
+    },
+    {
+      "pack_id": "eduworld-resources-27a4e04b4d14ecac16725cf9",
+      "archive_file": "eduworld-resources-27a4e04b4d14ecac16725cf9.zip",
+      "archive_sha256": "1a1103538ce9dd4806802ff4ade5e822133ff71da3dc264ff7b65664b1bfc47a",
+      "byte_length": 3738245,
+      "unpacked_bytes": 33517580,
+      "files_count": 456,
+      "content_sha256": "27a4e04b4d14ecac16725cf9e1447981734084acfcf50103caf29b644be6c188"
+    },
+    {
+      "pack_id": "eduworld-resources-da5729df8a169d91722cc648",
+      "archive_file": "eduworld-resources-da5729df8a169d91722cc648.zip",
+      "archive_sha256": "c2d1a39fad1641d4570cd94c94d7114577a74769dc94677e398ca9cc15bb6cf1",
+      "byte_length": 3893567,
+      "unpacked_bytes": 33553870,
+      "files_count": 614,
+      "content_sha256": "da5729df8a169d91722cc648f431ec9d28ad47cbfcee21f9560026531d2d1e92"
+    },
+    {
+      "pack_id": "eduworld-resources-658e1565b3cc784187efd9d7",
+      "archive_file": "eduworld-resources-658e1565b3cc784187efd9d7.zip",
+      "archive_sha256": "12a0590f3bcc9e790c2a486191c0023a42ebfdea5141cd06d792533a96a5b782",
+      "byte_length": 4172911,
+      "unpacked_bytes": 33296857,
+      "files_count": 382,
+      "content_sha256": "658e1565b3cc784187efd9d717a7e79cd572052af03dacf86082dbdb3418776e"
+    },
+    {
+      "pack_id": "eduworld-resources-b788e23f5e0dc42b9ff7099b",
+      "archive_file": "eduworld-resources-b788e23f5e0dc42b9ff7099b.zip",
+      "archive_sha256": "8436b2292baee45c7ddeaff34873ef8563235e4edc6ae7b2ec0388c202d49100",
+      "byte_length": 3539505,
+      "unpacked_bytes": 31493076,
+      "files_count": 72,
+      "content_sha256": "b788e23f5e0dc42b9ff7099b06788960212686072a9ee53f425664401d28d0f8"
+    },
+    {
+      "pack_id": "eduworld-resources-3fd8c2b43bee4078b2da4dbd",
+      "archive_file": "eduworld-resources-3fd8c2b43bee4078b2da4dbd.zip",
+      "archive_sha256": "d77496ddf0e4a974635029a3c7ab90c71fe4bee4dbcf1fbcf3bcec55add5ab65",
+      "byte_length": 3540277,
+      "unpacked_bytes": 33388729,
+      "files_count": 94,
+      "content_sha256": "3fd8c2b43bee4078b2da4dbd7b99449f22d85c6a1b5f35a620e066074739c444"
+    },
+    {
+      "pack_id": "eduworld-resources-75469ac0c9904bd3b0501327",
+      "archive_file": "eduworld-resources-75469ac0c9904bd3b0501327.zip",
+      "archive_sha256": "ee7087b9a15feb6420efe7fc532e25419313fb884fe3290167a019f5e7de562d",
+      "byte_length": 3494979,
+      "unpacked_bytes": 33522772,
+      "files_count": 282,
+      "content_sha256": "75469ac0c9904bd3b0501327bf5627cf1d39aa77b075da5369563aff7750cdc3"
+    },
+    {
+      "pack_id": "eduworld-resources-f8459d1b8a3153a43f26a7f3",
+      "archive_file": "eduworld-resources-f8459d1b8a3153a43f26a7f3.zip",
+      "archive_sha256": "d0db485eece672c5c6fe6603bcc90b2fea05e27456f6c086b1d8adca1c11dcb9",
+      "byte_length": 3014787,
+      "unpacked_bytes": 32912711,
+      "files_count": 44,
+      "content_sha256": "f8459d1b8a3153a43f26a7f3b178f096e3a76f75f698d6117edc3126f0783597"
+    },
+    {
+      "pack_id": "eduworld-resources-61f42937cb5c5e6904b3a2c8",
+      "archive_file": "eduworld-resources-61f42937cb5c5e6904b3a2c8.zip",
+      "archive_sha256": "890a06b9c71c162ac04a75fb14a08286afd7fbc6b29070b384f9917e1933330d",
+      "byte_length": 3136210,
+      "unpacked_bytes": 33550594,
+      "files_count": 92,
+      "content_sha256": "61f42937cb5c5e6904b3a2c8b6504d8617f23d55ae185bc6504b94229de5a3cb"
+    },
+    {
+      "pack_id": "eduworld-resources-e7e03902f0f32ceefbc426fa",
+      "archive_file": "eduworld-resources-e7e03902f0f32ceefbc426fa.zip",
+      "archive_sha256": "9ab02a035a089ece5500d08563bad41fe20cc68afb7c74c318399c667cf6f90c",
+      "byte_length": 4164709,
+      "unpacked_bytes": 33550322,
+      "files_count": 168,
+      "content_sha256": "e7e03902f0f32ceefbc426faf21c8f1afc390027d14733874d9e72b2c697abfb"
+    },
+    {
+      "pack_id": "eduworld-resources-7c19ca62a5c080715c95e34b",
+      "archive_file": "eduworld-resources-7c19ca62a5c080715c95e34b.zip",
+      "archive_sha256": "7f972f2ef5e3bd6e146db0524789920fc3548731e0e43e9482b71bab3f6f6e2d",
+      "byte_length": 4285307,
+      "unpacked_bytes": 33249471,
+      "files_count": 160,
+      "content_sha256": "7c19ca62a5c080715c95e34b27a4823414cd64e177b3cd3c37274690501ca5d1"
+    },
+    {
+      "pack_id": "eduworld-resources-c284845dd083e858067c4cc7",
+      "archive_file": "eduworld-resources-c284845dd083e858067c4cc7.zip",
+      "archive_sha256": "cc72ae15e2f7cf7ae7f540d5e049880466ff13cbed960be2b629f5546b2f79b3",
+      "byte_length": 4316051,
+      "unpacked_bytes": 33372560,
+      "files_count": 162,
+      "content_sha256": "c284845dd083e858067c4cc7766c3074c7c3cd563b1bc17e1b0944bf9ed2ba1c"
+    },
+    {
+      "pack_id": "eduworld-resources-7ed0317827b497b7611119b0",
+      "archive_file": "eduworld-resources-7ed0317827b497b7611119b0.zip",
+      "archive_sha256": "f67f94b9411d88213d9b7d6770c28fe6efef726ddd7e2d9a4f6f6041f722a87c",
+      "byte_length": 4505886,
+      "unpacked_bytes": 33519611,
+      "files_count": 262,
+      "content_sha256": "7ed0317827b497b7611119b0c473e275cf6ea3a885bb7c8573fcbad64a47f8e8"
+    },
+    {
+      "pack_id": "eduworld-resources-3c2228591fb809dd136d0a76",
+      "archive_file": "eduworld-resources-3c2228591fb809dd136d0a76.zip",
+      "archive_sha256": "2bb7255495fff856570fc0773799333ff64bf55e22c703f06f6a5346c5c12926",
+      "byte_length": 4171009,
+      "unpacked_bytes": 33485592,
+      "files_count": 273,
+      "content_sha256": "3c2228591fb809dd136d0a76785879bc26736edb744eba65168e860de803dc2b"
+    },
+    {
+      "pack_id": "eduworld-resources-21b1dcf6509951eae859d571",
+      "archive_file": "eduworld-resources-21b1dcf6509951eae859d571.zip",
+      "archive_sha256": "abb89481d7d5f5aaba0c066b26b706c896e5cd6656cf2a0a8f5908640421f0d5",
+      "byte_length": 2875807,
+      "unpacked_bytes": 18963933,
+      "files_count": 800,
+      "content_sha256": "21b1dcf6509951eae859d571d9b8c80adda6b06d20b24f5d2eedd3207975f83c"
+    },
+    {
+      "pack_id": "eduworld-resources-cb1738374e91b0bb7bbec990",
+      "archive_file": "eduworld-resources-cb1738374e91b0bb7bbec990.zip",
+      "archive_sha256": "473f05606a296780e9a18ee2abca5f310e1f870c1300ab8cd84899ccdf452ffe",
+      "byte_length": 5170933,
+      "unpacked_bytes": 32633471,
+      "files_count": 800,
+      "content_sha256": "cb1738374e91b0bb7bbec990b353e1b0a641e72e58785726157115ff453121a4"
+    },
+    {
+      "pack_id": "eduworld-resources-586fbf28a7a2a36cc45778ba",
+      "archive_file": "eduworld-resources-586fbf28a7a2a36cc45778ba.zip",
+      "archive_sha256": "4edcf533f49347cd21df28480b3c4018a8d0631c044d0d1064425c8065970b6c",
+      "byte_length": 6538916,
+      "unpacked_bytes": 33394621,
+      "files_count": 153,
+      "content_sha256": "586fbf28a7a2a36cc45778bade742432bdc6bf403a4b83c01dafb1c3b7023861"
+    },
+    {
+      "pack_id": "eduworld-resources-79a4506c088cc50c73a0d022",
+      "archive_file": "eduworld-resources-79a4506c088cc50c73a0d022.zip",
+      "archive_sha256": "cbb2bab0ab5aea71a2f591e3f002f0c69423dc5214747cf0ea451f8e1ffd1d80",
+      "byte_length": 6389763,
+      "unpacked_bytes": 33322577,
+      "files_count": 142,
+      "content_sha256": "79a4506c088cc50c73a0d022e73cc40750fb14eccb891b182531fedb3cd9a84b"
+    },
+    {
+      "pack_id": "eduworld-resources-25e9462e5231e99fecd18fe6",
+      "archive_file": "eduworld-resources-25e9462e5231e99fecd18fe6.zip",
+      "archive_sha256": "532b6b87dce725ba54688c7987f6c7fe154a39da90a9413ab9448dcda5ade8fe",
+      "byte_length": 6048771,
+      "unpacked_bytes": 33416094,
+      "files_count": 108,
+      "content_sha256": "25e9462e5231e99fecd18fe69a04cb37e0369ea005aba82663a4426ee8b77440"
+    },
+    {
+      "pack_id": "eduworld-resources-e63d3706d2d9850106af7a74",
+      "archive_file": "eduworld-resources-e63d3706d2d9850106af7a74.zip",
+      "archive_sha256": "6b2b8475ed572fa5bfd36aeb5738137eaa335d5f349074733d23c07e7924f7b1",
+      "byte_length": 5800065,
+      "unpacked_bytes": 33085226,
+      "files_count": 114,
+      "content_sha256": "e63d3706d2d9850106af7a749d1a1f6ee0f58623d3062fc77ba8938656c38183"
+    },
+    {
+      "pack_id": "eduworld-resources-5384489ef26cdfd94d95ac81",
+      "archive_file": "eduworld-resources-5384489ef26cdfd94d95ac81.zip",
+      "archive_sha256": "daac317c2119baf1742bac771d387f0f7a818005404bd5ead872a0c3bc4d7e00",
+      "byte_length": 5690051,
+      "unpacked_bytes": 33423548,
+      "files_count": 114,
+      "content_sha256": "5384489ef26cdfd94d95ac815e8b00a08847faa3c2256cc1d4f39acaf1d7d5b7"
+    },
+    {
+      "pack_id": "eduworld-resources-030e3c57e90ddd9e0fa41731",
+      "archive_file": "eduworld-resources-030e3c57e90ddd9e0fa41731.zip",
+      "archive_sha256": "bd0777aa089648a4c35accf1af94a0bd5515d2e7b8711b1be8ca62d563211a9d",
+      "byte_length": 5975958,
+      "unpacked_bytes": 33363299,
+      "files_count": 116,
+      "content_sha256": "030e3c57e90ddd9e0fa4173199ccebd93cde2ca222459b545ff2e64aef011e94"
+    },
+    {
+      "pack_id": "eduworld-resources-99b707e35da81fcc327335d6",
+      "archive_file": "eduworld-resources-99b707e35da81fcc327335d6.zip",
+      "archive_sha256": "5747fa3394c2ac2385d8ac62fb4d81bdc31b5d5bc46ec3605d45f14d5c341b30",
+      "byte_length": 5490268,
+      "unpacked_bytes": 32508785,
+      "files_count": 58,
+      "content_sha256": "99b707e35da81fcc327335d6b20acbe64a21a6e76d5beec0a55e8a1d99b56bba"
+    },
+    {
+      "pack_id": "eduworld-resources-80ceaa6ccbd384103cbf7f0b",
+      "archive_file": "eduworld-resources-80ceaa6ccbd384103cbf7f0b.zip",
+      "archive_sha256": "6fedd052442cbed4f91730733973af78df7eebd4a1d38e64be554f41a3f1cc23",
+      "byte_length": 5791102,
+      "unpacked_bytes": 31841954,
+      "files_count": 44,
+      "content_sha256": "80ceaa6ccbd384103cbf7f0b8f01620c3e0348072e3eb9e18d74114d6f73cbf5"
+    },
+    {
+      "pack_id": "eduworld-resources-70c793c9574138ec710f1854",
+      "archive_file": "eduworld-resources-70c793c9574138ec710f1854.zip",
+      "archive_sha256": "788eed69f3153512899de5a426fd4dcb6a9784d848b3328043a549255aa81e42",
+      "byte_length": 6358701,
+      "unpacked_bytes": 33325969,
+      "files_count": 38,
+      "content_sha256": "70c793c9574138ec710f18549fe63d03443a6da028360b2709a68ff37d7f95d0"
+    },
+    {
+      "pack_id": "eduworld-resources-4b185315bb8016aeecd870fd",
+      "archive_file": "eduworld-resources-4b185315bb8016aeecd870fd.zip",
+      "archive_sha256": "2edbd132a1f7e374f815082df46fbc41cb348d92b76dc83c08d76bec4611893a",
+      "byte_length": 5411305,
+      "unpacked_bytes": 32066978,
+      "files_count": 34,
+      "content_sha256": "4b185315bb8016aeecd870fd1420528e1b94a2abc55122ea42db861ee67dbb22"
+    },
+    {
+      "pack_id": "eduworld-resources-9bcfbb29b5614e4bbdd7f32c",
+      "archive_file": "eduworld-resources-9bcfbb29b5614e4bbdd7f32c.zip",
+      "archive_sha256": "8a6c9bb4b4a8e792df5ec9609b76efabebf7de9f4780aeeb68a655e6e68c19cb",
+      "byte_length": 5731558,
+      "unpacked_bytes": 32865805,
+      "files_count": 44,
+      "content_sha256": "9bcfbb29b5614e4bbdd7f32c16986d67bc31e6309b27889f704e37f9f5e4152e"
+    },
+    {
+      "pack_id": "eduworld-resources-9ecd60d9c80bf9c24ba292fa",
+      "archive_file": "eduworld-resources-9ecd60d9c80bf9c24ba292fa.zip",
+      "archive_sha256": "76e9739aac536ea8564d41a4713566037f1f447fd592adb328c996275bfb50c7",
+      "byte_length": 5671889,
+      "unpacked_bytes": 33193688,
+      "files_count": 42,
+      "content_sha256": "9ecd60d9c80bf9c24ba292fa32b632e9eef285f969578c8ad973933ff91b7d31"
+    },
+    {
+      "pack_id": "eduworld-resources-133caa41e3d75d83399575bf",
+      "archive_file": "eduworld-resources-133caa41e3d75d83399575bf.zip",
+      "archive_sha256": "765b9466eb9fc595935438edd70cee66a15bb781aa86001668a0ddc91bdbc2ea",
+      "byte_length": 5295050,
+      "unpacked_bytes": 32589818,
+      "files_count": 36,
+      "content_sha256": "133caa41e3d75d83399575bf73d25e526a42acfa12a64fcb8bb88e14eccc2feb"
+    },
+    {
+      "pack_id": "eduworld-resources-ecd0e05eac66bad85c79b1e2",
+      "archive_file": "eduworld-resources-ecd0e05eac66bad85c79b1e2.zip",
+      "archive_sha256": "6f3cdd30377fed178e281c821c825159a22ce3942b046d1027656733a7474ddb",
+      "byte_length": 5622681,
+      "unpacked_bytes": 33453286,
+      "files_count": 86,
+      "content_sha256": "ecd0e05eac66bad85c79b1e2ebccac77aae2464e8f430175de89a880374ae2f4"
+    },
+    {
+      "pack_id": "eduworld-resources-5a95eda298634631b4ddb2f7",
+      "archive_file": "eduworld-resources-5a95eda298634631b4ddb2f7.zip",
+      "archive_sha256": "de97f3d3ea4d4f585c990b7092e2582595a1a6d4f2b08874a637c3870dae08a6",
+      "byte_length": 5915330,
+      "unpacked_bytes": 33485730,
+      "files_count": 140,
+      "content_sha256": "5a95eda298634631b4ddb2f761fe351ff00bcce6d2898d33f8cdef5778822159"
+    },
+    {
+      "pack_id": "eduworld-resources-cc7462307108a0868c77dc7b",
+      "archive_file": "eduworld-resources-cc7462307108a0868c77dc7b.zip",
+      "archive_sha256": "855e3479384561ed36c846fff68f0aea398f2651fdd7cf94760a4c1acc1baff5",
+      "byte_length": 5629688,
+      "unpacked_bytes": 33255917,
+      "files_count": 146,
+      "content_sha256": "cc7462307108a0868c77dc7bbfe73f851a5d906155bdd6ed8bd3198c7dd75813"
+    },
+    {
+      "pack_id": "eduworld-resources-150e70d579726b303d0ff447",
+      "archive_file": "eduworld-resources-150e70d579726b303d0ff447.zip",
+      "archive_sha256": "5b2066d3f747f8ccee5c02705c7bcffc247fef71624ef121b4c2fd0c9ed761f4",
+      "byte_length": 5613921,
+      "unpacked_bytes": 33124651,
+      "files_count": 116,
+      "content_sha256": "150e70d579726b303d0ff4471341b9cc1b41ae0eb49b64845a13907227683cf9"
+    },
+    {
+      "pack_id": "eduworld-resources-27b462a217722be68fd2ee69",
+      "archive_file": "eduworld-resources-27b462a217722be68fd2ee69.zip",
+      "archive_sha256": "0cb598f8903f1d1d518d8b4b214cf7cfbc09487cc5da447f5f37ca830b7ae813",
+      "byte_length": 5720728,
+      "unpacked_bytes": 33484623,
+      "files_count": 162,
+      "content_sha256": "27b462a217722be68fd2ee693efe33afc45f4bb26adcd54615d34128003e6bc8"
+    },
+    {
+      "pack_id": "eduworld-resources-c1123afa2c7f4a9780dc13cf",
+      "archive_file": "eduworld-resources-c1123afa2c7f4a9780dc13cf.zip",
+      "archive_sha256": "113ada031611b347d687985daae2cc1f94d178a77887a0d88ab76a451ea7a2cf",
+      "byte_length": 6092542,
+      "unpacked_bytes": 33522255,
+      "files_count": 188,
+      "content_sha256": "c1123afa2c7f4a9780dc13cf6c24a2166b905977cf9ec87c4ed6df1dd5dfd746"
+    },
+    {
+      "pack_id": "eduworld-resources-8e79b7a3dda68aa16f4a11ea",
+      "archive_file": "eduworld-resources-8e79b7a3dda68aa16f4a11ea.zip",
+      "archive_sha256": "22633330f91b334f5fd4c0241fa9f009a17e335b4802f42a554a604439627720",
+      "byte_length": 5184671,
+      "unpacked_bytes": 33113578,
+      "files_count": 88,
+      "content_sha256": "8e79b7a3dda68aa16f4a11ea6803d904820b9d0ba81c16d389af568f1496f9e4"
+    },
+    {
+      "pack_id": "eduworld-resources-8458b745f7a23d2c5bed6c3c",
+      "archive_file": "eduworld-resources-8458b745f7a23d2c5bed6c3c.zip",
+      "archive_sha256": "dc45dd9f61c34b58fad063f8e7ac71ccbef7257a5a5e64ad957ea58e80b70312",
+      "byte_length": 5057978,
+      "unpacked_bytes": 32989623,
+      "files_count": 78,
+      "content_sha256": "8458b745f7a23d2c5bed6c3c943eba6455484cd4a4b6c7f63f142a22612172b7"
+    },
+    {
+      "pack_id": "eduworld-resources-4824b2bc04ece2d1fdba355a",
+      "archive_file": "eduworld-resources-4824b2bc04ece2d1fdba355a.zip",
+      "archive_sha256": "5e40ec81fbaa53c22248430dd50490ae88631c4ab7b1dd2a39d9d13476642765",
+      "byte_length": 4878021,
+      "unpacked_bytes": 33105351,
+      "files_count": 80,
+      "content_sha256": "4824b2bc04ece2d1fdba355ad79981181914377999e4918f69afae18ac155e9a"
+    },
+    {
+      "pack_id": "eduworld-resources-8bf68193173eecabb2032b79",
+      "archive_file": "eduworld-resources-8bf68193173eecabb2032b79.zip",
+      "archive_sha256": "f91dba59065f864908bc2d5f707413c7d25afad6d1a38c0e94ded8595bc7541e",
+      "byte_length": 5835175,
+      "unpacked_bytes": 33327711,
+      "files_count": 72,
+      "content_sha256": "8bf68193173eecabb2032b79c015d6bafc62088630736a3f2ce70bd798517189"
+    },
+    {
+      "pack_id": "eduworld-resources-dd189c26f6e35eec91cab0e4",
+      "archive_file": "eduworld-resources-dd189c26f6e35eec91cab0e4.zip",
+      "archive_sha256": "0892f3459f24f0b281d4f970d3fcd9851e9454c1f93b90d5c114cabd65e105af",
+      "byte_length": 5715700,
+      "unpacked_bytes": 32950163,
+      "files_count": 70,
+      "content_sha256": "dd189c26f6e35eec91cab0e4da38712b4ff64691b4e3f0798d2efc5621be8bd2"
+    },
+    {
+      "pack_id": "eduworld-resources-13b191c13d820aac8dc28aee",
+      "archive_file": "eduworld-resources-13b191c13d820aac8dc28aee.zip",
+      "archive_sha256": "38472a5b6184c21ee63e59577958aea6c31157418bdcbe78ca6d07a8d76a069c",
+      "byte_length": 4641348,
+      "unpacked_bytes": 32977162,
+      "files_count": 70,
+      "content_sha256": "13b191c13d820aac8dc28aee0d62436de3d2d71bb89964366939c5f93afbff63"
+    },
+    {
+      "pack_id": "eduworld-resources-3701f964cfcee81a5f0f097a",
+      "archive_file": "eduworld-resources-3701f964cfcee81a5f0f097a.zip",
+      "archive_sha256": "65302c08aaf984ea03609fc215fb1e763a98ed457b9efc286285c7f782505f17",
+      "byte_length": 5003673,
+      "unpacked_bytes": 33429097,
+      "files_count": 94,
+      "content_sha256": "3701f964cfcee81a5f0f097a0ce58368e882f71d7ce433076a60d88e1baee410"
+    },
+    {
+      "pack_id": "eduworld-resources-8c64a9868d324312e7697d12",
+      "archive_file": "eduworld-resources-8c64a9868d324312e7697d12.zip",
+      "archive_sha256": "385cf52ea9d8831aa2d039e1701f0b9ab5fd5dba9bf116018bdaf758d0548cc7",
+      "byte_length": 4993895,
+      "unpacked_bytes": 33300702,
+      "files_count": 102,
+      "content_sha256": "8c64a9868d324312e7697d123208478e397053f5ba90ca98b228a0ef14be9b01"
+    },
+    {
+      "pack_id": "eduworld-resources-9cee4991e21a7517e39d094e",
+      "archive_file": "eduworld-resources-9cee4991e21a7517e39d094e.zip",
+      "archive_sha256": "41fb3a2ca451d467e415323d04af83207334633ae33019ad43f02a04622984cd",
+      "byte_length": 5057573,
+      "unpacked_bytes": 33010135,
+      "files_count": 90,
+      "content_sha256": "9cee4991e21a7517e39d094e717c68808c120baa7bbb2d3a24f2962a6a21208c"
+    },
+    {
+      "pack_id": "eduworld-resources-81fb1a4a563ab78ed52c9cd9",
+      "archive_file": "eduworld-resources-81fb1a4a563ab78ed52c9cd9.zip",
+      "archive_sha256": "0245410c566be8853b472201101665c31fbb2a41c456e974d120a83913868460",
+      "byte_length": 5282927,
+      "unpacked_bytes": 33150961,
+      "files_count": 104,
+      "content_sha256": "81fb1a4a563ab78ed52c9cd999965656ec6110a59e9c0155b91b6dea64ef24cb"
+    },
+    {
+      "pack_id": "eduworld-resources-8321ca20cf387c11f6720a0b",
+      "archive_file": "eduworld-resources-8321ca20cf387c11f6720a0b.zip",
+      "archive_sha256": "5e148b29dc16627f50b45c9ceea4d2ba6ffcd717ceb2fe55fa700836cfd71709",
+      "byte_length": 5585256,
+      "unpacked_bytes": 33313687,
+      "files_count": 122,
+      "content_sha256": "8321ca20cf387c11f6720a0b1e841a3198875f1603cf92e4ca7fe0fb0a74e9b1"
+    },
+    {
+      "pack_id": "eduworld-resources-7baa6d8e32b1006263ee0e99",
+      "archive_file": "eduworld-resources-7baa6d8e32b1006263ee0e99.zip",
+      "archive_sha256": "1de9f384fa1e7413da53dbcd5a1cc466c233fa00a3cfe3a7244d8d1c00ca985d",
+      "byte_length": 5363353,
+      "unpacked_bytes": 33198666,
+      "files_count": 122,
+      "content_sha256": "7baa6d8e32b1006263ee0e99a287b1f213aadcae56d63383ce7c2cae54f4024f"
+    },
+    {
+      "pack_id": "eduworld-resources-286f6a07cce1bc7c0750618a",
+      "archive_file": "eduworld-resources-286f6a07cce1bc7c0750618a.zip",
+      "archive_sha256": "ba0724906affd25ba8455eb77a6f74bd13f9ac92b04afd557b5561f338ad78b9",
+      "byte_length": 5479675,
+      "unpacked_bytes": 33337033,
+      "files_count": 130,
+      "content_sha256": "286f6a07cce1bc7c0750618a2164e88c6c080132d1ad3a9ab6576cbfd16172d5"
+    },
+    {
+      "pack_id": "eduworld-resources-b1b0797b60df2828d4704ece",
+      "archive_file": "eduworld-resources-b1b0797b60df2828d4704ece.zip",
+      "archive_sha256": "1d2e661f25257a5dc629211c47d935f8e6ea7ce0aa0e32648ba4461dd750da84",
+      "byte_length": 5342419,
+      "unpacked_bytes": 33008793,
+      "files_count": 178,
+      "content_sha256": "b1b0797b60df2828d4704ecebd17fa7393aaa970c0d738236b1cb76bb9136564"
+    },
+    {
+      "pack_id": "eduworld-resources-891bc5725153be74c953314c",
+      "archive_file": "eduworld-resources-891bc5725153be74c953314c.zip",
+      "archive_sha256": "50bfb25d0fa6d7b359bdbe328206339193de56eb52d79a3c0e2141f7c14b376b",
+      "byte_length": 4786244,
+      "unpacked_bytes": 33253238,
+      "files_count": 188,
+      "content_sha256": "891bc5725153be74c953314ca2e5a785fb022328ef6d491ff9d7b965dd254a12"
+    },
+    {
+      "pack_id": "eduworld-resources-a293ac0ac6c2f212c4605a69",
+      "archive_file": "eduworld-resources-a293ac0ac6c2f212c4605a69.zip",
+      "archive_sha256": "2f3e7eada7a36e72a846727f9dd1e98cc637501fd8e006f4795934c5689650e3",
+      "byte_length": 4619335,
+      "unpacked_bytes": 33199823,
+      "files_count": 188,
+      "content_sha256": "a293ac0ac6c2f212c4605a6993a2f930d8235bb0394bfe65c66fe691024f468f"
+    },
+    {
+      "pack_id": "eduworld-resources-1e88e68d3fe0613de7e7df0b",
+      "archive_file": "eduworld-resources-1e88e68d3fe0613de7e7df0b.zip",
+      "archive_sha256": "6bbd3c6af4f3ed98b046b276dc02451079eddfd4d89123de197da290a438acfa",
+      "byte_length": 5524586,
+      "unpacked_bytes": 32583559,
+      "files_count": 88,
+      "content_sha256": "1e88e68d3fe0613de7e7df0b8aea9e7b6df7b7dc7e9d6cac48557d47f1d564bd"
+    },
+    {
+      "pack_id": "eduworld-resources-91d15c328f7d91a0eda0d35b",
+      "archive_file": "eduworld-resources-91d15c328f7d91a0eda0d35b.zip",
+      "archive_sha256": "a0d359069c53239bfc429e50de31d49179f57801d7de7a1d649b4e3839895930",
+      "byte_length": 5679221,
+      "unpacked_bytes": 33188159,
+      "files_count": 196,
+      "content_sha256": "91d15c328f7d91a0eda0d35bbe43c3d0bd5475061171045258153c42b8fcc311"
+    },
+    {
+      "pack_id": "eduworld-resources-c2ee0a3accaab7bfb754d38a",
+      "archive_file": "eduworld-resources-c2ee0a3accaab7bfb754d38a.zip",
+      "archive_sha256": "d9c1229b3383067beab914f55943c4ee71b705afbf53db07ddb1f7775a815aa1",
+      "byte_length": 4739686,
+      "unpacked_bytes": 33532046,
+      "files_count": 170,
+      "content_sha256": "c2ee0a3accaab7bfb754d38a6964cbfd929ba5e65a7e6213dd855fe3b043cbe3"
+    },
+    {
+      "pack_id": "eduworld-resources-aec81634cdc637417256c637",
+      "archive_file": "eduworld-resources-aec81634cdc637417256c637.zip",
+      "archive_sha256": "5d1afbf69c798f1931f752bb97924e1425dd33f01e590c07b70c346ee9c607d9",
+      "byte_length": 4355863,
+      "unpacked_bytes": 33550669,
+      "files_count": 610,
+      "content_sha256": "aec81634cdc637417256c637e00fcbf312118b9abf62a2863c94c0dae43c7092"
+    },
+    {
+      "pack_id": "eduworld-resources-57faa9ad0c2ff619bfdc3837",
+      "archive_file": "eduworld-resources-57faa9ad0c2ff619bfdc3837.zip",
+      "archive_sha256": "d4344565db7c187fd57b22685dcb0bc3d3e3c855275a16a242dd21588a64bb82",
+      "byte_length": 3760002,
+      "unpacked_bytes": 33538046,
+      "files_count": 266,
+      "content_sha256": "57faa9ad0c2ff619bfdc38370a3be7a0001182b5f98074924dc6783a0f4180dc"
+    },
+    {
+      "pack_id": "eduworld-resources-b7a2df9fb3e3e9d95f377cb6",
+      "archive_file": "eduworld-resources-b7a2df9fb3e3e9d95f377cb6.zip",
+      "archive_sha256": "ac9d2d6bd90ee7818f6e13df89fb2b8caa3f9416e5804097aec89a9e9add9d2d",
+      "byte_length": 1595845,
+      "unpacked_bytes": 13319585,
+      "files_count": 156,
+      "content_sha256": "b7a2df9fb3e3e9d95f377cb682d58339960b37dae20512b613bd948893f6f174"
+    }
+  ]
+}

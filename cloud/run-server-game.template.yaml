@@ -11,7 +11,9 @@
 # 1. Zero Cloud Permissions: Untrusted service account with NO IAM roles, NO Secret Manager access, NO Firestore access.
 # 2. Direct VPC egress routes all outbound traffic through a dedicated network. A deny-all
 #    egress firewall rule targeting thinkgrow-untrusted-game is required before deployment.
-# 3. Dedicated second-generation Cloud Run container; no project credentials or IAM roles.
+# 3. Dedicated second-generation Cloud Run container; no platform keys or data IAM roles.
+#    Cloud Run still exposes its own service identity through metadata. VPC egress
+#    configuration is not proof that metadata or identity-token access is blocked.
 # 4. Strict Resource Limits: 1.0 CPU, 512Mi memory, 300s timeout, max 2 instances.
 # 5. Scope-Limited Sessions: Accepts only short-lived HMAC session tickets via Gateway; no teacher/student cookies.
 # 6. Cloud Run IAM restricts invocation to the API service account. Ingress is set to all
@@ -60,10 +62,17 @@ spec:
           env:
             - name: NODE_ENV
               value: production
-            - name: PORT
-              value: '8080'
+            # Cloud Run injects PORT from containerPort; it must not be sent as env.
             - name: THINKGROW_RUNTIME_ISOLATION
               value: '1'
+            - name: THINKGROW_GAME_ID
+              value: REPLACE_WITH_SOURCE_GAME_ID
+            - name: THINKGROW_CLASS_ID
+              value: release-probe
+            - name: THINKGROW_RUN_ID
+              value: release-probe
+            - name: THINKGROW_RUNTIME_MODE
+              value: release-probe
             # Untrusted container must NEVER receive database credentials or master keys
           startupProbe:
             httpGet:

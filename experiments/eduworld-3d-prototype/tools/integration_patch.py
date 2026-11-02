@@ -33,7 +33,7 @@ def glb_assets(root=GAME):
     return sorted(files)
 
 
-RUNTIME = RUNTIME_BASE + glb_assets()
+RUNTIME = list(RUNTIME_BASE)  # Models are external signed resource packs.
 
 
 def replace_once(source, old, new):
@@ -62,23 +62,8 @@ def changes(repo=REPO):
     source = (repo / name).read_text(encoding="utf-8")
     addition = (
         "    names = set(SOURCE_FILES)\n"
-        "    # EduWorld runtime only: explicit app files, plus future GLBs under assets/.\n"
-        "    names.update(" + repr(tuple(PREFIX + file for file in RUNTIME_BASE)) + ")\n"
-        "    eduworld_assets = ROOT / \"experiments/eduworld-3d-prototype/assets\"\n"
-        "    if eduworld_assets.is_symlink():\n"
-        "        raise RuntimeError(\"EduWorld asset directory must not be a symlink\")\n"
-        "    if eduworld_assets.is_dir():\n"
-        "        asset_root = eduworld_assets.resolve()\n"
-        "        for file in sorted(eduworld_assets.rglob(\"*\")):\n"
-        "            if file.is_symlink():\n"
-        "                raise RuntimeError(\"EduWorld asset tree must not contain symlinks: \" + str(file.relative_to(ROOT)))\n"
-        "            if file.is_dir():\n"
-        "                continue\n"
-        "            if file.suffix.lower() != \".glb\":\n"
-        "                continue\n"
-        "            if not file.is_file() or not file.resolve().is_relative_to(asset_root):\n"
-        "                raise RuntimeError(\"EduWorld GLB must be a regular in-assets file: \" + str(file.relative_to(ROOT)))\n"
-        "            names.add(file.relative_to(ROOT).as_posix())"
+        "    # EduWorld runtime and catalog only; models come from signed resource packs.\n"
+        "    names.update(" + repr(tuple(PREFIX + file for file in RUNTIME_BASE)) + ")"
     )
     result[name] = (source, replace_once(source, "    names = set(SOURCE_FILES)", addition))
     name = "cloud/Dockerfile"
@@ -89,7 +74,6 @@ def changes(repo=REPO):
     addition = "\n# EduWorld runtime; deployment source selection remains an explicit file allowlist.\n!experiments/\n!experiments/eduworld-3d-prototype/\n"
     for directory in ("server", "src", "vendor", "assets"):
         addition += "!" + PREFIX + directory + "/\n"
-    addition += "!" + PREFIX + "assets/*.glb\n!" + PREFIX + "assets/**/*.glb\n"
     addition += "".join("!" + PREFIX + file + "\n" for file in RUNTIME)
     result[name] = (source, source + addition)
     return result

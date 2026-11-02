@@ -85,14 +85,14 @@ class CompletionIntegrationTests(unittest.TestCase):
         self.assertNotIn(ticket["token"],ticket["launch_url"])
         session=bridge.exchange({"token":ticket["token"]})
         with self.assertRaises(IdentityError):bridge.exchange({"token":ticket["token"]})
-        request={"session":session["session"],"game_id":"alley8","runtime_id":"synthetic-runtime"}
+        request={"session":session["session"],"game_id":"alley8","runtime_id":"synthetic-runtime","run_id":session["run_id"],"engine_revision":"a"*64}
         self.assertEqual(bridge.authorize(request)["actor_id"],student["id"])
         lease=bridge.lease({**request,"load":True})
         with self.assertRaises(IdentityError) as error:
             bridge.lease({**request,"runtime_id":"competing-runtime"})
         self.assertEqual(error.exception.code,"ENGINE_LEASE_BUSY")
         state={"quizData":[],"students":[],"roomCode":"4321"}
-        checkpoint={"game_id":"alley8","class_id":room["id"],"runtime_id":"synthetic-runtime","fence":lease["fence"],"state":state}
+        checkpoint={"game_id":"alley8","class_id":room["id"],"runtime_id":"synthetic-runtime","fence":lease["fence"],"state":state,"run_id":lease["run_id"],"engine_revision":"a"*64}
         self.assertTrue(bridge.checkpoint(checkpoint)["saved"])
         self.assertEqual(bridge.lease({**request,"load":True})["state"],state)
         with self.assertRaises(IdentityError) as error:bridge.checkpoint({**checkpoint,"fence":lease["fence"]+1})

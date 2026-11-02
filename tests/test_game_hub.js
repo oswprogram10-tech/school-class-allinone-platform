@@ -1,12 +1,12 @@
 'use strict';
-const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
+const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const source=fs.readFileSync(path.join(__dirname,'../교사용_프로그램/game-hub.js'),'utf8');
 function harness(page=false,fetcher=async()=>({ok:true,json:async()=>({running:false})})){
   const nodes=new Map(),listeners={},timers=new Set(),navigations=[];
-  function node(){const values=new Set();return {style:{},dataset:{},children:[],src:'about:blank',hidden:false,disabled:false,textContent:'',classList:{toggle(c,on){if(on)values.add(c);else values.delete(c);},contains(c){return values.has(c);}},setAttribute(k,v){this[k]=v;},append(...ns){this.children.push(...ns);},appendChild(n){this.children.push(n);return n;},addEventListener(name,fn){(this._listeners=this._listeners||{})[name]=fn;},replaceChildren(){this.children=[];}};}
+  function node(){const values=new Set();return {style:{},dataset:{},children:[],src:'about:blank',hidden:false,disabled:false,textContent:'',classList:{toggle(c,on){if(on)values.add(c);else values.delete(c);},contains(c){return values.has(c);}},setAttribute(k,v){this[k]=v;},append(...ns){this.children.push(...ns);},appendChild(n){this.children.push(n);return n;},addEventListener(name,fn){(this._listeners=this._listeners||{})[name]=fn;},replaceChildren(){this.children=[];},close(){},removeAttribute(k){delete this[k];}};}
   const document={body:{dataset:{gameHubPage:page?'true':''}},getElementById(id){if(!nodes.has(id))nodes.set(id,node());return nodes.get(id);},createElement:node,createTextNode(t){return {textContent:t,nodeType:3};},querySelectorAll(){return [];}};
   const location={href:'https://localhost:8000/교사용_프로그램/index.html?code=synthetic',origin:'https://localhost:8000',protocol:'https:',hostname:'localhost',search:'?code=synthetic',assign(u){navigations.push(u);}};
-  const context=vm.createContext({document,window:{addEventListener(name,fn){listeners[name]=fn;},location},location,history:{replaceState(a,b,u){location.href=u;}},URL,AbortController,fetch:fetcher,navigator:{clipboard:{writeText:async()=>{}}},setTimeout,clearTimeout,setInterval(fn,ms){const id={fn,ms};timers.add(id);return id;},clearInterval(id){timers.delete(id);},BroadcastChannel:class{postMessage(){}close(){}},console});
+  const context=vm.createContext({document,window:{addEventListener(name,fn){listeners[name]=fn;},location},location,history:{replaceState(a,b,u){location.href=u;}},URL,AbortController,fetch:fetcher,navigator:{clipboard:{writeText:async()=>{}}},crypto:crypto.webcrypto,setTimeout,clearTimeout,setInterval(fn,ms){const id={fn,ms};timers.add(id);return id;},clearInterval(id){timers.delete(id);},BroadcastChannel:class{postMessage(){}close(){}},console});
   vm.runInContext(source,context);return {context,nodes,listeners,timers,navigations,location};
 }
 test('legacy game entry points navigate in the same page, preserving known context',()=>{
@@ -118,4 +118,29 @@ test('module signature badges display project trusted signature text correctly',
   })`, h.context);
   const inspectBadge=h.nodes.get('inspectBadge');
   assert.equal(inspectBadge.textContent, '🟢 프로젝트 서명 확인');
+});
+
+
+test('declared resource packs upload by SHA-256 before the module install request',async()=>{
+  const bytes=Buffer.from('small verified resource pack archive');
+  const sha=crypto.createHash('sha256').update(bytes).digest('hex');
+  const calls=[];
+  const h=harness(true,async(url,options={})=>{
+    calls.push({url,options});
+    if(url==='/api/games/resource-packs/'+sha)return {ok:true,json:async()=>({success:true,sha256:sha,bytes:bytes.length})};
+    if(url==='/api/games/install')return {ok:true,json:async()=>({name:'검수 게임'})};
+    return {ok:true,json:async()=>({games:[]})};
+  });
+  const report={can_install:true,name:'검수 게임',resource_packs:{packs:[{id:'models',version:'1.0.0',artifact:{sha256:sha,bytes:bytes.length}}]}};
+  vm.runInContext('displayInspectCard(testReport); packageBase64="cGFja2FnZQ=="',Object.assign(h.context,{testReport:report}));
+  assert.equal(h.nodes.get('btnConfirmInstall').disabled,true);
+  const file={name:'models.zip',size:bytes.length,arrayBuffer:async()=>Uint8Array.from(bytes).buffer};
+  h.context.testResourceFile=file;
+  await vm.runInContext('handleResourcePackFilesSelect({target:{files:[testResourceFile],value:"selected"}})',h.context);
+  assert.equal(h.nodes.get('btnConfirmInstall').disabled,false);
+  assert.equal(calls[0].url,'/api/games/resource-packs/'+sha);
+  assert.equal(calls[0].options.method,'PUT');
+  assert.equal(calls[0].options.body,file);
+  await vm.runInContext('confirmPackageInstall()',h.context);
+  assert.equal(calls[1].url,'/api/games/install');
 });

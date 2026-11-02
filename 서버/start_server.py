@@ -26,6 +26,7 @@ from 서버 import classroom_tls, game_api, game_gateway, game_access
 from 서버 import vote_runtime, vote_gateway, vote_ops
 from 서버.app_version import RELEASE, VERSION
 from 서버.game_runtime import GameRuntime, GameScopeStore, RuntimeErrorResponse
+from 서버.game_checkpoints import GameCheckpointStore, companion_path
 from http.cookies import SimpleCookie, CookieError
 
 try:
@@ -80,7 +81,8 @@ def child_environment():
     return {k:v for k,v in os.environ.items() if k not in {'OPENAI_API_KEY','OPENAI_MODEL','ESSAY_AI_ENABLED'}}
 
 GAME_RUNTIME = GameRuntime(PROJECT_ROOT, AUTH_SECRET, child_environment, classroom_tls.protocol, classroom_tls.client_context,
-    scope_store=GameScopeStore(os.environ.get('ESSAY_DB_PATH', os.path.join(SERVER_DIR, 'data', 'essay_assessment.sqlite3'))))
+    scope_store=GameScopeStore(os.environ.get('ESSAY_DB_PATH', os.path.join(SERVER_DIR, 'data', 'essay_assessment.sqlite3'))),
+    checkpoint_store=GameCheckpointStore(companion_path(os.environ.get('ESSAY_DB_PATH', os.path.join(SERVER_DIR, 'data', 'essay_assessment.sqlite3')))))
 GAME_RUNTIME.public_origin = lambda: f'{classroom_tls.protocol()}://{LOCAL_IP}:{PORT}'
 
 VOTE_PORT = int(os.environ.get('VOTE_PORT', '3100'))
@@ -277,7 +279,7 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
         # 실시간 통신 및 캐시 방지
         self.send_header('Cache-Control', 'no-store, no-cache, must-revalidate')
-        self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+        self.send_header('Access-Control-Allow-Methods', 'GET, POST, PUT, OPTIONS')
         self.send_header('Access-Control-Allow-Headers', 'Content-Type')
         self.send_header('X-Content-Type-Options', 'nosniff')
         self.send_header('Cross-Origin-Resource-Policy', 'same-origin')
@@ -438,6 +440,11 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
                     return
                 self.serve_public_file(safe_file(base, relative), teacher)
                 return
+        self.send_error(404)
+
+    def do_PUT(self):
+        if game_api.dispatch(self, GAME_RUNTIME, append_message, LOCAL_IP, PORT):
+            return
         self.send_error(404)
 
     def do_POST(self):
@@ -653,22 +660,6 @@ def cleanup_subprocesses():
 
 atexit.register(cleanup_subprocesses)
 
-def start_game_background(key):
-    try:
-        result = GAME_RUNTIME.start(key, GAME_RUNTIME.states[key]['scope'])
-        print(f"  [{result['title']}] 준비 확인 완료 (Port {result['port']})")
-    except RuntimeErrorResponse as error:
-        print(f"  [{key}] 자동 실행 보류: {error}")
-
-def start_alley8_background():
-    start_game_background('alley8')
-
-def start_donut_background():
-    start_game_background('donut')
-
-def start_pico_background():
-    start_game_background('pico')
-
 def open_teacher_tab():
     time.sleep(1.2)
     teacher_url = f"{classroom_tls.protocol()}://localhost:{PORT}/교사용_프로그램/"
@@ -686,10 +677,7 @@ def main():
     print(f"  [1] 학급 교사용 대시보드 : {scheme}://localhost:{PORT}/교사용_프로그램/")
     print(f"  [2] 학생 태블릿 접속 주소: {scheme}://{LOCAL_IP}:{PORT}/학생용_프로그램/?code={CLASS_CODE}")
     print(f"  [3] 6자리 수업 입장 코드 : [ {CLASS_CODE[:3]}-{CLASS_CODE[3:]} ] ({CLASS_CODE})")
-    print(f"  [4] 8번 골목 3D 게임 서버: http://{LOCAL_IP}:8080 (자동 연동)")
-    print(f"  [5] 도넛 카운티 퀴즈 배틀: http://{LOCAL_IP}:3000 (자동 연동)")
-    print(f"  [6] 피코 파크 협동 액션 : http://{LOCAL_IP}:5000 (자동 연동)")
-    print(f"  [7] 교과 학습 게임존 허브 : 분수 블리츠, 어휘 매칭, 8번 골목 3D, 도넛 카운티, 피코 파크 통합 탑재")
+    print("  게임 실행·종료·현황은 교사용 앱의 게임 관제실에서 관리합니다.")
     print(f"  [8] 익명 투표·확률 룰렛 : {scheme}://localhost:{PORT}/vote/ (학생: {scheme}://{LOCAL_IP}:{PORT}/student)")
     print("=" * 72)
     print("  * 선생님 컴퓨터와 같은 Wi-Fi에 연결된 학생 태블릿에서")
@@ -701,9 +689,6 @@ def main():
     try:
         socketserver.TCPServer.allow_reuse_address = True
         with ClassroomHTTPServer(("", PORT), ClassroomHTTPHandler) as httpd:
-            start_alley8_background()
-            start_donut_background()
-            start_pico_background()
             threading.Thread(target=VOTE_RUNTIME.ensure_running, daemon=True).start()
             if os.environ.get('CLASSROOM_NO_BROWSER')!='1':
                 threading.Thread(target=open_teacher_tab, daemon=True).start()

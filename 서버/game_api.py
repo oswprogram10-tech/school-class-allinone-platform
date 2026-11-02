@@ -1,5 +1,6 @@
-import io
 """Unified management API, with old per-game APIs as compatibility wrappers."""
+import io
+from pathlib import Path
 import json
 from urllib.parse import urlsplit
 from . import game_access
@@ -82,9 +83,33 @@ def dispatch(handler, runtime, append_message, public_host, main_port):
             handler.json_response(200, {"catalog": catalog})
             return True
 
+        if unified and len(parts) == 4 and parts[:3] == ["api", "games", "resource-packs"] and handler.command == "PUT":
+            from .game_resource_packs import MAX_PACK_ARCHIVE_BYTES, ResourcePackError, ResourcePackManager
+            length = int(handler.headers.get("Content-Length", "0"))
+            if not 0 < length <= MAX_PACK_ARCHIVE_BYTES:
+                raise RuntimeErrorResponse("자원팩 ZIP 크기가 허용 한도를 초과했습니다.", 413)
+            content_type = handler.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
+            if content_type != "application/zip":
+                raise RuntimeErrorResponse("자원팩은 application/zip 형식으로 보내야 합니다.", 415)
+            archive_bytes = handler.rfile.read(length)
+            if len(archive_bytes) != length:
+                raise RuntimeErrorResponse("자원팩 업로드가 끝까지 전달되지 않았습니다.", 400)
+            manager = ResourcePackManager(Path(runtime.root) / "서버" / "data")
+            try:
+                cached = manager.cache_resource_pack_archive(parts[3], archive_bytes)
+            except ResourcePackError as error:
+                raise RuntimeErrorResponse(str(error), 400)
+            handler.json_response(200, {
+                "success": True,
+                "sha256": parts[3].lower(),
+                "bytes": length,
+                "cached": cached.name,
+            })
+            return True
+
         if unified and parts == ["api", "games", "inspect"] and handler.command == "POST":
             length = int(handler.headers.get("Content-Length", "0"))
-            if not 0 < length <= game_installer.MAX_ZIP_BYTES:
+            if not 0 < length <= 72 * 1024 * 1024:
                 raise RuntimeErrorResponse("요청 크기가 올바르지 않습니다.", 413)
             raw = handler.rfile.read(length)
             content_type = handler.headers.get("Content-Type", "")
@@ -108,27 +133,72 @@ def dispatch(handler, runtime, append_message, public_host, main_port):
             else:
                 source_bytes = raw
             report = game_installer.inspect_package(source_bytes, trusted_keys=trusted_keys)
+            resource_pack_decl = report.get("resource_packs") if report.get("valid") else None
+            if isinstance(resource_pack_decl, dict) and isinstance(resource_pack_decl.get("packs"), list):
+                from .game_resource_packs import ResourcePackManager
+                manager = ResourcePackManager(Path(runtime.root) / "서버" / "data")
+                installed_shas = []
+                for pack in resource_pack_decl["packs"]:
+                    try:
+                        pack_key = manager.pack_key(pack["id"], pack["version"], pack["content_sha256"])
+                        artifact_sha = pack["artifact"]["sha256"].lower()
+                        if manager.verify_installed_pack_integrity(pack_key, pack):
+                            installed_shas.append(artifact_sha)
+                    except (KeyError, TypeError, ValueError, AttributeError):
+                        continue
+                report["installed_resource_pack_shas"] = installed_shas
             handler.json_response(200, report)
             return True
 
         if unified and parts == ["api", "games", "install"] and handler.command == "POST":
             length = int(handler.headers.get("Content-Length", "0"))
-            if not 0 < length <= game_installer.MAX_ZIP_BYTES:
+            if not 0 < length <= 72 * 1024 * 1024:
                 raise RuntimeErrorResponse("요청 크기가 올바르지 않습니다.", 413)
             raw = handler.rfile.read(length)
             import base64
             body = json.loads(raw.decode("utf-8"))
             user = game_access.actor(handler)
             is_operator = bool(handler.local_teacher() or (user and user.get("role") == "admin"))
+            # Resource pack bytes may be supplied by the local API, but never accept
+            # caller-controlled filesystem paths from JSON.
+            resource_pack_archives = None
+            archive_payload = body.get("resource_packs_base64", body.get("resource_pack_archives"))
+            if archive_payload is not None:
+                if not isinstance(archive_payload, dict):
+                    raise RuntimeErrorResponse("자원팩은 키별 base64 사전으로 전달해야 합니다.", 400)
+                import binascii
+                resource_pack_archives = {}
+                total_archive_bytes = 0
+                for archive_key, encoded in archive_payload.items():
+                    if not isinstance(archive_key, str) or not archive_key or len(archive_key) > 256:
+                        raise RuntimeErrorResponse("자원팩 식별자가 올바르지 않습니다.", 400)
+                    if not isinstance(encoded, str):
+                        raise RuntimeErrorResponse("자원팩 데이터는 base64 문자열이어야 합니다.", 400)
+                    try:
+                        archive_bytes = base64.b64decode(encoded, validate=True)
+                    except (binascii.Error, ValueError):
+                        raise RuntimeErrorResponse("자원팩 base64 데이터가 올바르지 않습니다.", 400)
+                    total_archive_bytes += len(archive_bytes)
+                    if total_archive_bytes > game_installer.MAX_ZIP_BYTES:
+                        raise RuntimeErrorResponse("자원팩 전체 크기가 허용 한도를 초과했습니다.", 413)
+                    resource_pack_archives[archive_key] = archive_bytes
+
             if "catalog_id" in body:
                 result = game_installer.install_from_catalog(
                     body["catalog_id"],
                     project_root=runtime.root,
                     installed_dir=runtime.registry.installed_dir if hasattr(runtime, "registry") and runtime.registry else None,
                     runtime=runtime,
+                    resource_pack_archives=resource_pack_archives,
                 )
             elif "package_base64" in body:
-                source_bytes = base64.b64decode(body["package_base64"])
+                import binascii
+                try:
+                    source_bytes = base64.b64decode(body["package_base64"], validate=True)
+                except (binascii.Error, ValueError):
+                    raise RuntimeErrorResponse("게임 패키지 base64 데이터가 올바르지 않습니다.", 400)
+                if len(source_bytes) > game_installer.MAX_ZIP_BYTES:
+                    raise RuntimeErrorResponse("게임 패키지 크기가 허용 한도를 초과했습니다.", 413)
                 inspection = game_installer.inspect_package(source_bytes, trusted_keys=trusted_keys)
                 if inspection.get("requires_operator_approval") and not is_operator:
                     raise RuntimeErrorResponse("미서명 또는 비인가 서버형 모듈은 일반 교사가 설치할 수 없습니다. 시스템 운영자 승인이 필요합니다.", 403)
@@ -141,6 +211,7 @@ def dispatch(handler, runtime, append_message, public_host, main_port):
                     trusted_keys=trusted_keys,
                     is_operator=is_operator,
                     runtime=runtime,
+                    resource_pack_archives=resource_pack_archives,
                 )
             else:
                 raise RuntimeErrorResponse("catalog_id 또는 package_base64 데이터가 필요합니다.", 400)

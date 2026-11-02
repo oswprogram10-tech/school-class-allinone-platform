@@ -12,8 +12,15 @@ from typing import Dict, Optional, Tuple
 # with user-only filesystem permissions. It is not an education-office certificate.
 PROJECT_SIGNING_KEY_ID = "think-grow-project-2026-10"
 PROJECT_SIGNING_PUBLIC_KEY_HEX = "03e3f10d410859bf31f53024bdb84b2a20a0a429aa6df6f7f8ddb9aefd7edd00"
+# Publisher key added with user approval; its private seed is Windows DPAPI protected.
+GAME_RELEASE_SIGNING_KEY_ID = 'thinkgrow-game-release-2026-11-02'
+GAME_RELEASE_SIGNING_PUBLIC_KEY_HEX = '3f2c61bed5d3b7f893c3f00408341a6180ad64169095c75520364deb40f18593'
+CONTENT_GAME_SIGNING_KEY_ID = 'thinkgrow-content-game-2026-11-02'
+CONTENT_GAME_SIGNING_PUBLIC_KEY_HEX = '81e58c3affc4513a9d0735fc86319e751f45d084c64a908c0fb5a79b750af3cc'
 TRUSTED_SIGNING_KEYS = MappingProxyType({
     PROJECT_SIGNING_KEY_ID: PROJECT_SIGNING_PUBLIC_KEY_HEX,
+    GAME_RELEASE_SIGNING_KEY_ID: GAME_RELEASE_SIGNING_PUBLIC_KEY_HEX,
+    CONTENT_GAME_SIGNING_KEY_ID: CONTENT_GAME_SIGNING_PUBLIC_KEY_HEX,
 })
 
 

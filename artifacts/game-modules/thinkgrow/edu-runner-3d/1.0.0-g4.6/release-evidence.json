@@ -1,0 +1,15 @@
+{
+  "format": "thinkgrow.server-game-release-evidence/1",
+  "game_id": "edu-runner-3d",
+  "version": "1.0.0-g4.6",
+  "cloud_source_package_sha256": "ef851aaa1c5b7844e6f42547f21ac2380aa06fa4fe3568f11f4ad5da4681a7df",
+  "cloud_image": "us-central1-docker.pkg.dev/schoolclassscorecheck/server-game-images/g-ef851aaa1c5b7844e6f42547@sha256:57759b63053ae3c6a6ef9ac13b5cc2b4fe5912472f30bdf5744687881e82b997",
+  "cloud_build_id": "6a71e755-9b70-4f95-bd14-e9a5c238169a",
+  "cloud_validation_sha256": "35b213060e9245c2b083224a6554bb7d5272e59b7ab2d59a8a816d802cae2a69",
+  "passed_cloud_checks": 15,
+  "synthetic_actors": true,
+  "owner_rights_confirmed": true,
+  "owner_rights_confirmation_date": "2026-11-02",
+  "production_deployed": false,
+  "real_firebase_auth_tested": false
+}

@@ -20,7 +20,7 @@ function loadGame(relative, real = false) {
     constructor() { super(); webSocketServer = this; }
   }
   const context = vm.createContext({
-    Buffer, URL, console: { log() {}, error() {} }, process,
+    module: {exports: {}}, Buffer, URL, console: { log() {}, error() {} }, process,
     __dirname: path.dirname(filename),
     require(name) {
       if (name === 'http') return { createServer(callback) {

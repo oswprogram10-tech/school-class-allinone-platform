@@ -352,13 +352,30 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                     from .engine_bridge import EngineBridge
                     EngineBridge.require_internal(self.headers.get("Authorization", ""))
                     action = path.removeprefix("/internal/engines/")
-                    if self.command != "POST" or action not in {"exchange", "authorize", "lease", "renew_lease", "checkpoint"}:
+                    if self.command != "POST" or action not in {"exchange", "authorize", "lease", "renew_lease", "checkpoint", "resource-asset"}:
                         self.send_json(404, {"error": "Not found"}); return
                     if settings.service_state != "active" and action != "checkpoint":
                         self.send_json(503, {"error": "게임 서버 점검 중입니다.", "code": "MAINTENANCE_READ_ONLY"}); return
-                    payload = self.read_json(16 * 1024 * 1024)
+                    payload = self.read_json(16 * 1024 if action == "resource-asset" else 16 * 1024 * 1024)
                     if payload is not None:
-                        self.send_json(200, getattr(engines(), action)(payload))
+                        if action == "resource-asset":
+                            info, content = services.resource_packs().read_authorized(
+                                payload.get("session", ""), payload.get("game_id", ""),
+                                payload.get("path", ""), head=payload.get("head") is True)
+                            self.send_response(200)
+                            self.send_header("Content-Type", info["content_type"])
+                            self.send_header("Content-Length", str(len(content)))
+                            self.send_header("X-Resource-Content-Length", str(info["bytes"]))
+                            self.send_header("Cache-Control", info["cache_control"])
+                            self.send_header("ETag", info["etag"])
+                            self.send_header("X-Content-Type-Options", "nosniff")
+                            self.send_header("Connection", "close")
+                            self.end_headers()
+                            self.close_connection = True
+                            if self.command != "HEAD":
+                                self.wfile.write(content)
+                        else:
+                            self.send_json(200, getattr(engines(), action)(payload))
                 except Exception as error:
                     self.identity_error(error)
                 return
@@ -367,13 +384,21 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                     from .engine_bridge import EngineBridge
                     EngineBridge.require_internal(self.headers.get("Authorization", ""))
                     action = path.removeprefix("/internal/server-games/")
-                    if self.command != "POST" or action not in {"exchange", "authorize"}:
+                    if self.command != "POST" or action not in {"exchange", "authorize", "event"}:
                         self.send_json(404, {"error": "Not found"}); return
                     if settings.service_state != "active":
                         self.send_json(503, {"error": "게임 서버 점검 중입니다."}); return
-                    payload = self.read_json(16384)
+                    payload = self.read_json(128 * 1024 if action == "event" else 16384)
                     if payload is not None:
-                        method = services.server_game().exchange_gateway_ticket if action == "exchange" else services.server_game().authorize_gateway
+                        if not isinstance(payload, dict):
+                            self.send_json(400, {"error": "요청 본문은 JSON 객체여야 합니다.", "code": "INVALID_REQUEST"}); return
+                        if action == "exchange":
+                            method = services.server_game().exchange_gateway_ticket
+                        elif action == "authorize":
+                            method = services.server_game().authorize_gateway
+                        else:
+                            method = lambda data: services.server_game().record_game_event(
+                                data.get("session_id", ""), data.get("session", ""), data.get("envelope"))
                         self.send_json(200, method(payload))
                 except Exception as error:
                     self.identity_error(error)
@@ -394,6 +419,23 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                     if settings.service_state != "active":
                         self.send_json(503, {"error": "점검 중입니다.", "code": "MAINTENANCE_READ_ONLY"}); return
                     self.send_json(200, backups().run_due(deadline_seconds=40))
+                except Exception as error:
+                    self.identity_error(error)
+                return
+            if path == "/internal/server-games/check-idle":
+                try:
+                    if self.command != "POST":
+                        self.send_json(405, {"error": "Method not allowed"})
+                        return
+                    from .backup_oidc import verify_scheduler_request
+                    verify_scheduler_request(
+                        self.headers.get("Authorization", ""),
+                        os.environ.get("THINKGROW_SERVER_GAME_SCHEDULER_AUDIENCE", ""),
+                        os.environ.get("THINKGROW_SERVER_GAME_SCHEDULER_EMAIL", ""))
+                    if settings.service_state != "active":
+                        self.send_json(503, {"error": "점검 중입니다.", "code": "MAINTENANCE_READ_ONLY"})
+                        return
+                    self.send_json(200, services.server_game().sweep_idle_runs())
                 except Exception as error:
                     self.identity_error(error)
                 return

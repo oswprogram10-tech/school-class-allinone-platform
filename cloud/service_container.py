@@ -36,6 +36,7 @@ class CloudServices:
         self._game_content = None
         self._network_diagnostics = None
         self._server_game = None
+        self._resource_pack_service = None
         self._guardian_portal = None
         self._guardian_engagement = None
         self._attendance = None
@@ -212,6 +213,13 @@ class CloudServices:
                                      build_bucket=build_bucket,
                                      cloud_client=ServerGameCloudClient.from_environment(self.settings.project_id))
         return self._get("_server_game", create)
+
+    def resource_packs(self):
+        def create():
+            from .resource_pack_service import CloudResourcePackService
+            games = self.game()
+            return CloudResourcePackService(self.identity(), games, self.engines(), games.bucket)
+        return self._get("_resource_pack_service", create)
 
     def guardian_portal(self):
         def create():

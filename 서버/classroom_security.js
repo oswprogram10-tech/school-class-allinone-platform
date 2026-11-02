@@ -2,7 +2,7 @@
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
-const secret = process.env.CLASSROOM_AUTH_SECRET || crypto.randomBytes(32).toString('hex');
+const secret = process.env.CLASSROOM_AUTH_SECRET || process.env.CLASSROOM_INSTANCE_TOKEN || crypto.randomBytes(32).toString('hex');
 const gameId=process.env.CLASSROOM_GAME_ID || null;
 const instance=process.env.CLASSROOM_GAME_INSTANCE || null;
 const gameScope=JSON.parse(process.env.CLASSROOM_GAME_SCOPE || 'null');
@@ -37,9 +37,11 @@ function gameAccess(req,res){return gameRequestAllowed(req)||deny(res);}
 function healthIdentity(){return {gameId,instance,accessMode:gameScope?'class':'shared'};}
 
 function sameOrigin(req) {
+  if (req.headers['x-classroom-proxy']) return Boolean(proxyIdentity(req));
   return !req.headers.origin || req.headers.origin === `${req.socket.encrypted?'https':'http'}://${req.headers.host}`;
 }
 function classroomOrigin(req) {
+  if (req.headers['x-classroom-proxy']) return Boolean(proxyIdentity(req));
   if (!req.headers.origin) return true;
   try {
     const source = new URL(req.headers.origin);

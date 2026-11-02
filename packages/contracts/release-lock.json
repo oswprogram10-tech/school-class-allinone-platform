@@ -17,6 +17,14 @@
     "legacy/shape-clippers@1.0.0": {
       "path": "서버/installed_modules/shape-clippers",
       "package_sha256": "7a5c4411a8840855233238158f2079d3e8aafe5b816ea966f7bccc189c7b6643"
+    },
+    "thinkgrow/question-quiz@1.0.0": {
+      "path": "artifacts/game-modules/thinkgrow/question-quiz/1.0.0",
+      "package_sha256": "f87a726c71ecca02b8d160c2841c99d8e342a162987e4510dfdbcb47ee72fb64"
+    },
+    "thinkgrow/class-goal@1.0.0": {
+      "path": "artifacts/game-modules/thinkgrow/class-goal/1.0.0",
+      "package_sha256": "750d414441d896b6da914b445a65455ec982c5a77b0295d6c6fb5f7e3b93852a"
     }
   }
 }

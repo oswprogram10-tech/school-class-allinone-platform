@@ -38,6 +38,10 @@ spec:
               value: https://REPLACE_WITH_CLOUD_RUN_HOST
             - name: THINKGROW_BACKUP_SCHEDULER_EMAIL
               value: REPLACE_WITH_DEDICATED_SCHEDULER_ACCOUNT
+            - name: THINKGROW_SERVER_GAME_SCHEDULER_AUDIENCE
+              value: https://REPLACE_WITH_CLOUD_RUN_HOST
+            - name: THINKGROW_SERVER_GAME_SCHEDULER_EMAIL
+              value: REPLACE_WITH_DEDICATED_SERVER_GAME_SCHEDULER_ACCOUNT
             - name: THINKGROW_SECRET_MASTER_KEY
               valueFrom:
                 secretKeyRef:

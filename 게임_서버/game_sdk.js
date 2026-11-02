@@ -56,7 +56,7 @@
         window.parent.postMessage(payload, '*');
       }
 
-      // 2) 로컬 게임 서버 API 직접 전송 (포트 8000 또는 8001)
+      // 2) 교사용 앱의 공통 게임 API로 전송
       this._sendToApi('/api/game/score', payload);
     },
 
@@ -102,14 +102,7 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
-      }).catch(() => {
-        // 단독 실행 중이거나 포트가 다를 때 포트 8001 시도
-        fetch('http://localhost:8001' + endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        }).catch(() => {});
-      });
+      }).catch(() => {});
     }
   };
 

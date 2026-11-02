@@ -1,0 +1,15 @@
+{
+  "format": "thinkgrow.server-game-release-evidence/1",
+  "game_id": "donut",
+  "version": "1.0.0-g4.4",
+  "cloud_source_package_sha256": "2078993464ad10841585b38f4b06604b4fe4577f221775ca0efced436d72096e",
+  "cloud_image": "us-central1-docker.pkg.dev/schoolclassscorecheck/server-game-images/g-2078993464ad10841585b38f@sha256:62a0c78af0da516198890fa9075430b5eb3cf20da2f330e5c89776688aea32ba",
+  "cloud_build_id": "37bbb813-c7f0-4cb7-bc9c-6a52a3df5217",
+  "cloud_validation_sha256": "c5ee8bc6670ee458ff9453f85be6a7de20b045f9d30e7d7b8b551218598bd5fd",
+  "passed_cloud_checks": 14,
+  "synthetic_actors": true,
+  "owner_rights_confirmed": true,
+  "owner_rights_confirmation_date": "2026-11-02",
+  "production_deployed": false,
+  "real_firebase_auth_tested": false
+}

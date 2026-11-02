@@ -60,7 +60,17 @@ body.game-console {
 .game-console .active-games { display: grid; gap: 22px; }
 .game-console .active-games .console-game { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 12px 22px; margin: 0; }
 .game-console .active-games .game-cover { grid-row: 1 / 5; height: 100%; margin: 0; }
+.game-console .active-games .console-game.has-server-activity .game-cover { grid-row: 1 / 6; }
 .game-console .active-games .game-title, .game-console .active-games .room-state, .game-console .active-games .game-meta { margin: 0; }
+.game-console .server-game-activity { grid-column: 2; min-width: 0; padding-top: 10px; border-top: 1px solid var(--console-shadow); color: var(--console-muted); }
+.game-console .server-game-activity > p { margin: 3px 0 8px; font-size: 12px; }
+.game-console .server-activity-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; }
+.game-console .server-activity-heading h4 { margin: 0; color: var(--console-ink); font-size: 14px; }
+.game-console .server-activity-count, .game-console .server-activity-connection { font-size: 12px; }
+.game-console .server-activity-list { display: grid; gap: 5px; margin: 0; padding-left: 20px; font-size: 13px; }
+.game-console .server-activity-list li { display: grid; grid-template-columns: minmax(70px, 0.7fr) minmax(100px, 1fr) minmax(150px, auto); gap: 8px; align-items: baseline; }
+.game-console .server-activity-list time { font-size: 12px; text-align: right; }
+.game-console .server-activity-list li > * { overflow-wrap: anywhere; }
 .game-console .active-games .game-actions { margin: 0; }
 .game-console .active-games .game-more { grid-column: 2; }
 .game-console .empty-state { margin: 0; padding: 20px; border-radius: 14px; color: var(--console-muted); box-shadow: var(--console-inset); }
@@ -118,6 +128,9 @@ body.game-console {
   .game-console .active-games .console-game { display: block; }
   .game-console .active-games .game-cover { min-height: 120px; margin-bottom: 16px; }
   .game-console .active-games .room-state, .game-console .active-games .game-title, .game-console .active-games .game-meta { margin-bottom: 10px; }
+  .game-console .server-game-activity { margin: 12px 0; }
+  .game-console .server-activity-list li { grid-template-columns: minmax(65px, 0.7fr) minmax(100px, 1fr); }
+  .game-console .server-activity-list time { grid-column: 2; text-align: left; }
   .game-console .browse-callout { align-items: flex-start; flex-direction: column; }
   .game-console .discovery-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .game-console .card { padding: 18px; }

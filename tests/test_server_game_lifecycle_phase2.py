@@ -510,6 +510,11 @@ class ServerGameLifecyclePhase2Tests(unittest.TestCase):
             },
         }
         room_ref.set(room)
+        self.db.collection("serverGameRuns").document("phase2-synthetic-run").set({
+            "class_id": self.class_id, "game_id": GAME_ID, "status": "active", "module_digest": build_digest,
+            "lease_owner": "phase2-synthetic-worker", "fence": 1, "lease_expires_at": time.time()+180,
+            "worker": {"status": "ready", "origin": "https://phase2-synthetic-run.us-central1.run.app",
+                       "service_name": "phase2-synthetic-worker", "requires_lease": True}})
         broken = copy.deepcopy(room)
         broken["runtime_snapshot"]["image_digest"] = "sha256:" + "0" * 64
         room_ref.set(broken)

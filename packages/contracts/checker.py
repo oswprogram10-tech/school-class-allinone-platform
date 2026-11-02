@@ -14,6 +14,7 @@ import zipfile
 import unicodedata
 
 from jsonschema import Draft202012Validator, FormatChecker
+from .native_module import validate_native_module
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
@@ -28,6 +29,10 @@ LOCK_PATH = ROOT / "packages" / "contracts" / "release-lock.json"
 INSTALLED_DIR = ROOT / "서버" / "installed_modules"
 MAX_ARCHIVE_FILES = 1000
 MAX_ARCHIVE_BYTES = 200 * 1024 * 1024
+MAX_PACK_FILES = 800
+MAX_PACK_UNPACKED_BYTES = 32 * 1024 * 1024  # 32 MiB
+MAX_PACK_ARCHIVE_BYTES = 50 * 1024 * 1024   # 50 MiB
+ALLOWED_RESOURCE_PACK_EXTENSIONS = {".glb", ".png", ".jpg", ".jpeg", ".webp", ".json"}
 FORBIDDEN_PACKAGE_DIRS = {".git", "node_modules", "__pycache__"}
 STATIC_FORBIDDEN_EXTENSIONS = {
     ".exe", ".dll", ".so", ".dylib", ".bat", ".cmd", ".ps1", ".vbs",
@@ -165,6 +170,133 @@ def _archive_names(archive_path: Path, *, static_client: bool) -> set[str]:
         raise ModuleCheckError(f"유효한 ZIP 아카이브가 아닙니다: {archive_path}: {exc}") from exc
 
 
+def _validate_native_modules(archive_path: Path, archive_names: set[str], declarations: Any) -> None:
+    if not isinstance(declarations, list):
+        raise ModuleCheckError("windows_local_server.native_modules는 배열이어야 합니다.")
+    actual = {name for name in archive_names if Path(name).suffix.casefold() == ".node"}
+    declared: dict[str, dict[str, Any]] = {}
+    folded: set[str] = set()
+    for item in declarations:
+        if not isinstance(item, dict):
+            raise ModuleCheckError("네이티브 모듈 선언은 객체여야 합니다.")
+        path = safe_relative_path(item.get("path"), "windows_local_server.native_modules.path")
+        if path.casefold() in folded:
+            raise ModuleCheckError("네이티브 모듈 경로가 중복 선언되었습니다.")
+        folded.add(path.casefold())
+        if path not in archive_names:
+            raise ModuleCheckError("네이티브 모듈이 Windows 서버 ZIP에 없습니다: " + path)
+        declared[path] = item
+    if set(declared) != actual:
+        raise ModuleCheckError("Windows 서버 ZIP의 .node 파일과 명시적 native_modules 선언이 일치하지 않습니다.")
+    if not declared:
+        return
+    try:
+        with zipfile.ZipFile(archive_path) as archive:
+            infos = {info.filename.rstrip("/"): info for info in archive.infolist() if not info.is_dir()}
+            for path, item in declared.items():
+                validate_native_module(archive.read(infos[path]), item)
+    except (KeyError, OSError, RuntimeError, ValueError, zipfile.BadZipFile) as exc:
+        raise ModuleCheckError("Windows 네이티브 모듈 검증 실패: " + str(exc)) from exc
+
+
+def compute_resource_pack_content_sha256(files: list[dict[str, Any]]) -> str:
+    """Canonical digest of file metadata within a resource pack."""
+    sorted_files = sorted(
+        [{"bytes": f["bytes"], "path": f["path"], "sha256": f["sha256"]} for f in files],
+        key=lambda item: item["path"]
+    )
+    return hashlib.sha256(
+        json.dumps(sorted_files, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+
+
+def _inspect_resource_pack_archive(archive_path: Path) -> dict[str, dict[str, Any]]:
+    """Strictly validates a resource pack ZIP archive, enforcing no-executable and bounded size invariants."""
+    archive_path = Path(archive_path)
+    if not archive_path.is_file():
+        raise ModuleCheckError(f"자원팩 아카이브가 없습니다: {archive_path}")
+    if archive_path.stat().st_size > MAX_PACK_ARCHIVE_BYTES:
+        raise ModuleCheckError(f"자원팩 압축 용량이 {MAX_PACK_ARCHIVE_BYTES}바이트를 초과합니다: {archive_path.stat().st_size}")
+    try:
+        with zipfile.ZipFile(archive_path) as archive:
+            infos = archive.infolist()
+            if len(infos) > MAX_PACK_FILES:
+                raise ModuleCheckError(f"자원팩 파일 수가 {MAX_PACK_FILES}개를 초과합니다: {len(infos)}")
+
+            # PASS 1: Strict metadata check BEFORE ANY DATA READ (R6)
+            total_declared = 0
+            folded: set[str] = set()
+            valid_infos = []
+
+            for info in infos:
+                raw = info.filename.rstrip("/")
+                if not raw:
+                    continue
+                if unicodedata.normalize("NFC", raw) != raw:
+                    raise ModuleCheckError(f"자원팩 경로가 정규화된 Unicode NFC 형식이 아닙니다: {raw}")
+                if any(part.endswith(".") or part.endswith(" ") for part in raw.split("/")):
+                    raise ModuleCheckError(f"자원팩 경로에 후행 점 또는 공백이 포함되었습니다: {raw}")
+
+                name = safe_relative_path(raw, "pack file path")
+                if not name.startswith("assets/"):
+                    raise ModuleCheckError(f"자원팩 파일은 assets/ 디렉터리 내에 있어야 합니다: {name}")
+
+                mode = info.external_attr >> 16
+                if stat.S_ISLNK(mode) or ((mode & 0o170000) == 0o120000):
+                    raise ModuleCheckError(f"자원팩에 심볼릭 링크가 있습니다: {name}")
+                if info.flag_bits & 0x1:
+                    raise ModuleCheckError(f"자원팩에 암호화된 파일은 허용되지 않습니다: {name}")
+                if info.is_dir():
+                    continue
+                if name.casefold() in folded:
+                    raise ModuleCheckError(f"자원팩에 대소문자만 다른 중복 경로가 있습니다: {name}")
+                folded.add(name.casefold())
+
+                if info.file_size < 0 or info.file_size > MAX_PACK_UNPACKED_BYTES:
+                    raise ModuleCheckError(f"자원팩 개별 파일 크기가 상한을 초과합니다: {name}")
+
+                total_declared += info.file_size
+                if total_declared > MAX_PACK_UNPACKED_BYTES:
+                    raise ModuleCheckError(f"자원팩 압축 해제 총 용량이 {MAX_PACK_UNPACKED_BYTES}바이트를 초과합니다: {total_declared}")
+
+                suffix = Path(name).suffix.lower()
+                if suffix not in ALLOWED_RESOURCE_PACK_EXTENSIONS:
+                    raise ModuleCheckError(f"자원팩에 허용되지 않은 파일 형식/실행 코드가 포함되었습니다: {name}")
+
+                valid_infos.append((info, name))
+
+            # PASS 2: Streaming decompression with byte budget
+            results: dict[str, dict[str, Any]] = {}
+            total_actual_bytes = 0
+
+            for info, name in valid_infos:
+                file_hasher = hashlib.sha256()
+                file_bytes_read = 0
+                with archive.open(info) as stream:
+                    while True:
+                        chunk = stream.read(65536)
+                        if not chunk:
+                            break
+                        file_bytes_read += len(chunk)
+                        total_actual_bytes += len(chunk)
+                        if file_bytes_read > info.file_size:
+                            raise ModuleCheckError(f"압축 해제 크기가 선언된 크기를 초과했습니다: {name}")
+                        if total_actual_bytes > MAX_PACK_UNPACKED_BYTES:
+                            raise ModuleCheckError(f"압축 해제 총 용량이 상한을 초과했습니다: {total_actual_bytes}")
+                        file_hasher.update(chunk)
+
+                if file_bytes_read != info.file_size:
+                    raise ModuleCheckError(f"파일 크기 불일치: {name} (선언 {info.file_size}, 실제 {file_bytes_read})")
+                results[name] = {"bytes": file_bytes_read, "sha256": file_hasher.hexdigest()}
+
+            damaged = archive.testzip()
+            if damaged:
+                raise ModuleCheckError(f"자원팩 아카이브 CRC 오류: {damaged}")
+            return results
+    except (OSError, RuntimeError, ValueError, zipfile.BadZipFile) as exc:
+        raise ModuleCheckError(f"유효한 자원팩 ZIP 아카이브가 아닙니다: {archive_path}: {exc}") from exc
+
+
 def _check_artifact(module_dir: Path, artifact: dict[str, Any], field: str) -> Path:
     relative = safe_relative_path(artifact["path"], f"{field}.path")
     root = Path(module_dir).resolve(strict=True)
@@ -226,8 +358,8 @@ def validate_v2_semantics(manifest: dict[str, Any], module_dir: Path | None = No
         ("artifacts.client.path", manifest["artifacts"]["client"]["path"]),
         ("entrypoints.student", manifest["entrypoints"]["student"]),
     ]
-    for key in ("teacher", "static", "server_health"):
-        value = manifest["entrypoints"][key]
+    for key in ("teacher", "static", "server", "server_health"):
+        value = manifest["entrypoints"].get(key)
         if value is not None:
             path_fields.append((f"entrypoints.{key}", value))
     for value in path_fields:
@@ -246,6 +378,42 @@ def validate_v2_semantics(manifest: dict[str, Any], module_dir: Path | None = No
     image = manifest["artifacts"]["cloud_server"]
     if image is not None and not image["image"].endswith("@" + image["digest"]):
         raise ModuleCheckError("cloud_server.image 뒤의 digest와 digest 필드가 일치해야 합니다.")
+
+    resource_packs = manifest.get("resource_packs")
+    if resource_packs is not None:
+        if resource_packs.get("format") != "thinkgrow.resource-pack-manifest/1":
+            raise ModuleCheckError("resource_packs.format은 'thinkgrow.resource-pack-manifest/1'이어야 합니다.")
+        packs = resource_packs.get("packs")
+        if not isinstance(packs, list):
+            raise ModuleCheckError("resource_packs.packs는 배열이어야 합니다.")
+        pack_ids: set[str] = set()
+        seen_files: dict[str, str] = {}
+        for pack in packs:
+            pack_id = pack["id"]
+            if pack_id in pack_ids:
+                raise ModuleCheckError(f"중복된 resource pack id입니다: {pack_id}")
+            pack_ids.add(pack_id)
+            safe_relative_path(pack["artifact"]["path"], f"resource_packs.packs[{pack_id}].artifact.path")
+            total_pack_file_bytes = 0
+            if len(pack["files"]) > MAX_PACK_FILES:
+                raise ModuleCheckError(f"자원팩 {pack_id}의 파일 수가 {MAX_PACK_FILES}개를 초과합니다: {len(pack['files'])}")
+            for f in pack["files"]:
+                safe_relative_path(f["path"], f"resource_packs.packs[{pack_id}].files.path")
+                if not f["path"].startswith("assets/"):
+                    raise ModuleCheckError(f"자원팩 {pack_id} 내 파일은 assets/로 시작해야 합니다: {f['path']}")
+                if Path(f["path"]).suffix.lower() not in ALLOWED_RESOURCE_PACK_EXTENSIONS:
+                    raise ModuleCheckError(f"자원팩 {pack_id}에 허용되지 않은 파일 형식/실행 코드가 있습니다: {f['path']}")
+                if f["path"] in seen_files:
+                    raise ModuleCheckError(f"파일 {f['path']}가 자원팩 {seen_files[f['path']]}와 {pack_id}에 중복 선언되었습니다.")
+                seen_files[f["path"]] = pack_id
+                total_pack_file_bytes += f["bytes"]
+            if total_pack_file_bytes > MAX_PACK_UNPACKED_BYTES:
+                raise ModuleCheckError(f"자원팩 {pack_id}의 총 용량이 {MAX_PACK_UNPACKED_BYTES}바이트를 초과합니다: {total_pack_file_bytes}")
+            if pack["unpacked_bytes"] != total_pack_file_bytes:
+                raise ModuleCheckError(f"자원팩 {pack_id}의 unpacked_bytes({pack['unpacked_bytes']})가 파일 합계({total_pack_file_bytes})와 다릅니다.")
+            computed_pack_sha = compute_resource_pack_content_sha256(pack["files"])
+            if pack["content_sha256"] != computed_pack_sha:
+                raise ModuleCheckError(f"자원팩 {pack_id}의 content_sha256가 파일 목록 해시와 다릅니다.")
 
     if module_dir is None:
         return
@@ -276,8 +444,33 @@ def validate_v2_semantics(manifest: dict[str, Any], module_dir: Path | None = No
             raise ModuleCheckError("windows_local_server artifact에는 Windows compatibility target가 필요합니다.")
         bundle_file = _check_artifact(root, windows_bundle, "artifacts.windows_local_server")
         bundle_names = _archive_names(bundle_file, static_client=False)
+        server_entry = manifest["entrypoints"].get("server") or "server-entry.js"
+        server_entry = safe_relative_path(server_entry, "entrypoints.server")
+        if server_entry not in bundle_names:
+            raise ModuleCheckError(f"Windows 서버 ZIP에서 서버 진입 파일을 찾을 수 없습니다: {server_entry}")
+        _validate_native_modules(bundle_file, bundle_names, windows_bundle.get("native_modules", []))
+
+    pack_names: set[str] = set()
+    if resource_packs is not None:
+        for pack in resource_packs.get("packs", []):
+            pack_id = pack["id"]
+            art_file = _check_artifact(root, pack["artifact"], f"resource_packs.packs[{pack_id}].artifact")
+            inspected = _inspect_resource_pack_archive(art_file)
+            declared_map = {f["path"]: f for f in pack["files"]}
+            if set(inspected.keys()) != set(declared_map.keys()):
+                missing = set(declared_map.keys()) - set(inspected.keys())
+                extra = set(inspected.keys()) - set(declared_map.keys())
+                raise ModuleCheckError(f"자원팩 {pack_id} ZIP 내용이 선언과 일치하지 않습니다. 누락: {missing}, 초과: {extra}")
+            for path, file_info in inspected.items():
+                decl = declared_map[path]
+                if file_info["bytes"] != decl["bytes"]:
+                    raise ModuleCheckError(f"자원팩 {pack_id}의 {path} 크기 불일치: 실제 {file_info['bytes']} != 선언 {decl['bytes']}")
+                if file_info["sha256"] != decl["sha256"]:
+                    raise ModuleCheckError(f"자원팩 {pack_id}의 {path} 해시 불일치: 실제 {file_info['sha256']} != 선언 {decl['sha256']}")
+            pack_names.update(inspected.keys())
+
     declared_assets = {item["path"] for item in manifest["rights"]["asset_licenses"]}
-    packaged_assets = client_names | bundle_names
+    packaged_assets = client_names | bundle_names | pack_names
     missing_assets = sorted(declared_assets - packaged_assets)
     if missing_assets:
         raise ModuleCheckError("라이선스 정보에 선언했지만 artifact에 없는 자산: " + ", ".join(missing_assets))

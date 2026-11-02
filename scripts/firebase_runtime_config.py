@@ -70,7 +70,9 @@ def merge_environment(existing, state, project, activate=False, policy=None):
                     "admin_service_account_email", f"thinkgrow-admin-api-sa@{project}.iam.gserviceaccount.com"),
                 "THINKGROW_SERVICE_URL": state.get(
                     "cloud_run_url", "https://think-grow-api-hsadavgjkq-uc.a.run.app"),
-                "THINKGROW_BACKUP_SCHEDULER_EMAIL": f"think-grow-backup-scheduler@{project}.iam.gserviceaccount.com"}
+                "THINKGROW_BACKUP_SCHEDULER_EMAIL": f"think-grow-backup-scheduler@{project}.iam.gserviceaccount.com",
+                 "THINKGROW_SERVER_GAME_SCHEDULER_AUDIENCE": state.get("cloud_run_url", ""),
+                 "THINKGROW_SERVER_GAME_SCHEDULER_EMAIL": f"think-grow-server-game-scheduler@{project}.iam.gserviceaccount.com"}
     for name, value in defaults.items():
         env.setdefault(name, {"name": name, "value": value})
     # These deployment controls must never inherit the previous revision's mode.

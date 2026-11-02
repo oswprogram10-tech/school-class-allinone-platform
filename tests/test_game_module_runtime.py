@@ -171,7 +171,8 @@ class GameRuntimeIntegrationTests(unittest.TestCase):
         (static_dir / "manifest.json").write_text(json.dumps(manifest_static), encoding="utf-8")
 
         registry = GameRegistry(ROOT, installed_modules_dir=self.installed_dir, load_builtins=True)
-        self.runtime = GameRuntime(ROOT, "secret", lambda: {}, lambda: "http", lambda: None, registry=registry)
+        self.runtime = GameRuntime(ROOT, "secret", lambda: {}, lambda: "http", lambda: None,
+                                   registry=registry, data_root=Path(self.tmp.name) / "runtime-data")
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -194,6 +195,116 @@ class GameRuntimeIntegrationTests(unittest.TestCase):
         self.assertIn("alley8", GAMES)
         self.assertIn("donut", GAMES)
         self.assertIn("pico", GAMES)
+
+    def test_installed_same_id_uses_its_own_entry_port_and_no_platform_secret(self):
+        import copy
+        from 서버.game_gateway import validate_upstream_port
+        desc = copy.deepcopy(self.runtime.registry["pico"])
+        desc.is_builtin = False
+        desc.runtime_type = "node_packaged"
+        desc.module_dir = Path(self.tmp.name) / "replacement-pico"
+        desc.module_dir.mkdir()
+        desc.entry_file = "approved-entry.js"
+        (desc.module_dir / desc.entry_file).write_text("// synthetic entry", encoding="utf-8")
+        desc.port = 8207
+        desc.name = "Installed Pico"
+        from 서버.game_crypto import create_package_signature, ed25519_publickey
+        import secrets
+        raw = {**desc.manifest, "name": desc.name,
+               "runtime": {**desc.manifest["runtime"], "type": desc.runtime_type, "entry_file": desc.entry_file}}
+        (desc.module_dir / "manifest.json").write_text(json.dumps(raw), encoding="utf-8")
+        seed = secrets.token_bytes(32)
+        self.runtime.registry.trusted_keys = {"ephemeral-module-test": ed25519_publickey(seed).hex()}
+        create_package_signature(desc.module_dir, seed, "ephemeral-module-test")
+        from 서버.game_manifest import load_and_validate_manifest
+        desc.manifest = load_and_validate_manifest(desc.module_dir / "manifest.json", trusted_keys=self.runtime.registry.trusted_keys)
+        self.runtime.registry.modules["pico"] = desc
+        self.runtime.registry.port_pool.leases["pico"] = desc.port
+        self.runtime.checkpoint_store = Mock()
+        with patch.object(self.runtime, "occupied", return_value=False), \
+             patch.object(self.runtime, "health", return_value={"ok": True}), \
+             patch("서버.game_runtime.WindowsChildren"), \
+             patch("서버.game_runtime.subprocess.Popen") as popen:
+            popen.return_value.poll.return_value = None
+            try:
+                status = self.runtime.start("pico", {"teacher_id":"synthetic-teacher", "class_id":"synthetic-class"})
+                call = popen.call_args
+                self.assertEqual(call.args[0], ["node", str(desc.module_dir / desc.entry_file)])
+                self.assertEqual(call.kwargs["cwd"], desc.module_dir)
+                self.assertEqual(call.kwargs["env"]["PORT"], "8207")
+                self.assertNotIn("CLASSROOM_AUTH_SECRET", call.kwargs["env"])
+                self.assertEqual(status["title"], desc.name)
+                self.assertEqual(status["port"], desc.port)
+                self.runtime.checkpoint_store.claim.assert_not_called()
+                self.assertEqual(validate_upstream_port("pico", desc.port, self.runtime.registry), desc.port)
+                with self.assertRaises(RuntimeErrorResponse):
+                    validate_upstream_port("pico", 8208, self.runtime.registry)
+            finally:
+                self.runtime.close()
+
+    def test_installed_payload_is_rechecked_and_data_isolated_by_scope_and_version(self):
+        import secrets
+        from 서버.game_crypto import create_package_signature, ed25519_publickey
+        from 서버.game_manifest import load_and_validate_manifest
+        from dataclasses import replace
+        raw = dict(self.runtime.registry["pico"].manifest)
+        raw["runtime"] = {**raw["runtime"], "entry_file": "server.js", "type": "node_packaged"}
+        directory = Path(self.tmp.name) / "signed-runtime"
+        directory.mkdir()
+        (directory / "server.js").write_text("// approved first version", encoding="utf-8")
+        (directory / "manifest.json").write_text(json.dumps(raw), encoding="utf-8")
+        seed = secrets.token_bytes(32)
+        self.runtime.registry.trusted_keys = {"ephemeral-module-test": ed25519_publickey(seed).hex()}
+        create_package_signature(directory, seed, "ephemeral-module-test")
+        desc = replace(self.runtime.registry["pico"], is_builtin=False, module_dir=directory,
+                       manifest=load_and_validate_manifest(directory / "manifest.json", trusted_keys=self.runtime.registry.trusted_keys))
+        scope = {"teacher_id": "synthetic-teacher", "class_id": "synthetic-a"}
+        first = self.runtime._installed_release_data_dir(desc, scope)
+        first.mkdir(parents=True)
+        (first / "preserved.txt").write_text("old progress", encoding="utf-8")
+        self.assertNotEqual(first, self.runtime._installed_release_data_dir(desc, {**scope, "class_id": "synthetic-b"}))
+        self.assertEqual(first, self.runtime._installed_release_data_dir(desc, scope))
+        self.assertEqual(first.parent.parent.name, "v1")
+        self.assertLess(len(str(first / "edu-runner.sqlite")), 260)
+
+        # Existing records at the historical path remain authoritative.
+        import hashlib
+        package_digest = json.loads((directory / "package.sig").read_text(encoding="utf-8"))["package_digest"]
+        scope_digest = hashlib.sha256(json.dumps(scope, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        legacy = self.runtime.data_root / desc.id / desc.version / package_digest / scope_digest
+        legacy.mkdir(parents=True)
+        (legacy / "preserved-legacy.txt").write_text("legacy records", encoding="utf-8")
+        self.assertEqual(legacy, self.runtime._installed_release_data_dir(desc, scope))
+        self.assertEqual((legacy / "preserved-legacy.txt").read_text(encoding="utf-8"), "legacy records")
+
+        raw["version"] = "2.0.0"
+        (directory / "manifest.json").write_text(json.dumps(raw), encoding="utf-8")
+        create_package_signature(directory, seed, "ephemeral-module-test")
+        upgraded = replace(desc, version="2.0.0", manifest=load_and_validate_manifest(directory / "manifest.json", trusted_keys=self.runtime.registry.trusted_keys))
+        self.assertNotEqual(first, self.runtime._installed_release_data_dir(upgraded, scope))
+        self.assertEqual((first / "preserved.txt").read_text(), "old progress")
+        self.runtime.registry.modules["pico"] = upgraded
+        (directory / "server.js").write_text("// changed after registration", encoding="utf-8")
+        with patch("서버.game_runtime.subprocess.Popen") as popen:
+            with self.assertRaises(RuntimeErrorResponse):
+                self.runtime.start("pico", scope)
+            popen.assert_not_called()
+        self.assertEqual((first / "preserved.txt").read_text(), "old progress")
+
+    def test_explicit_empty_registry_does_not_restore_builtins_or_direct_start(self):
+        empty = Path(self.tmp.name) / "empty-modules"
+        empty.mkdir()
+        registry = GameRegistry(ROOT, installed_modules_dir=empty, load_builtins=False)
+        runtime = GameRuntime(ROOT, "test", lambda: {}, lambda: "http", lambda: None, registry=registry)
+        self.assertEqual(runtime.all_keys(), [])
+        # A retained lifecycle tombstone must not resurrect removed built-in code.
+        runtime.states["pico"] = self.runtime.states["pico"]
+        runtime.locks["pico"] = self.runtime.locks["pico"]
+        self.assertEqual(runtime.all_keys(), [])
+        with patch("서버.game_runtime.subprocess.Popen") as popen:
+            with self.assertRaises(RuntimeErrorResponse):runtime.start("pico")
+            popen.assert_not_called()
+        runtime.close()
 
     def test_gateway_route_resolution_with_registry(self):
         from 서버.game_gateway import resolve_route

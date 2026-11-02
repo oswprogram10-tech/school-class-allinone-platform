@@ -12,8 +12,9 @@ const listen=s=>new Promise(resolve=>s.listen(0,'127.0.0.1',()=>resolve(s.addres
   if(!req.url.startsWith('/internal/engines/')){res.writeHead(404);res.end();return;}
   assert.equal(req.headers.authorization,'Bearer '+secret);let raw='';for await(const chunk of req)raw+=chunk;
   const p=JSON.parse(raw),action=req.url.split('/').pop();let result;
-  if(action==='authorize')result={game_id:p.game_id,class_id:'synthetic-browser-class',room_code:'4321',role:p.session==='student-session'?'student':'teacher',actor_id:p.session==='student-session'?'synthetic-pupil':'synthetic-teacher',display_name:'합성 브라우저 시험'};
-  else if(action==='lease')result={fence:1,state:p.load?checkpoints.get(p.game_id)||null:null};
+  if(action==='authorize')result={run_id:'synthetic-run',game_id:p.game_id,class_id:'synthetic-browser-class',room_code:'4321',role:p.session==='student-session'?'student':'teacher',actor_id:p.session==='student-session'?'synthetic-pupil':'synthetic-teacher',display_name:'합성 브라우저 시험'};
+  else if(action==='lease')result={fence:1,run_id:p.run_id,engine_revision:p.engine_revision,state:p.load?checkpoints.get(p.game_id)||null:null};
+  else if(action==='renew_lease')result={fence:1};
   else if(action==='checkpoint'){checkpoints.set(p.game_id,p.state);result={saved:true};}
   else throw Error('Unexpected bridge call');
   res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify(result));

@@ -91,7 +91,7 @@
         "windows_local_server": {
           "oneOf": [
             { "type": "null" },
-            { "$ref": "#/$defs/fileArtifact" }
+            { "$ref": "#/$defs/windowsServerArtifact" }
           ]
         }
       }
@@ -104,6 +104,7 @@
         "student": { "$ref": "#/$defs/relativePath" },
         "teacher": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/relativePath" }] },
         "static": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/relativePath" }] },
+        "server": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/relativePath" }] },
         "server_health": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/relativePath" }] }
       }
     },
@@ -178,6 +179,46 @@
         "age_rating": { "enum": ["all_ages", "13_plus", "unknown"] },
         "personal_data": { "enum": ["none", "pseudonymous", "identifiable", "unknown"] }
       }
+    },
+    "resource_packs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "packs"],
+      "properties": {
+        "format": { "const": "thinkgrow.resource-pack-manifest/1" },
+        "rights_notice": { "type": "string", "maxLength": 500 },
+        "packs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "version", "content_sha256", "signing_key_id", "artifact", "unpacked_bytes", "required", "files"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$" },
+              "version": { "$ref": "#/$defs/semver" },
+              "content_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+              "signing_key_id": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{1,128}$" },
+              "artifact": { "$ref": "#/$defs/resourcePackArtifact" },
+              "unpacked_bytes": { "type": "integer", "minimum": 1, "maximum": 33554432 },
+              "required": { "type": "boolean" },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["path", "bytes", "sha256"],
+                  "properties": {
+                    "path": { "$ref": "#/$defs/relativePath" },
+                    "bytes": { "type": "integer", "minimum": 1 },
+                    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "$defs": {
@@ -208,6 +249,35 @@
         "bytes": { "type": "integer", "minimum": 1 }
       }
     },
+    "windowsServerArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "path", "sha256", "bytes"],
+      "properties": {
+        "kind": { "const": "signed_windows_bundle" },
+        "path": { "$ref": "#/$defs/relativePath" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "native_modules": {
+          "type": "array",
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nativeModule" }
+        }
+      }
+    },
+    "nativeModule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "bytes", "architecture", "purpose"],
+      "properties": {
+        "path": { "$ref": "#/$defs/relativePath", "pattern": "(?i)\\.node$" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "bytes": { "type": "integer", "minimum": 1, "maximum": 52428800 },
+        "architecture": { "enum": ["win-x64", "win-arm64"] },
+        "purpose": { "type": "string", "minLength": 1, "maxLength": 200 }
+      }
+    },
     "clientArtifact": {
       "type": "object",
       "additionalProperties": false,
@@ -217,6 +287,17 @@
         "path": { "$ref": "#/$defs/relativePath" },
         "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
         "bytes": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "resourcePackArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "path", "sha256", "bytes"],
+      "properties": {
+        "kind": { "const": "resource_pack_zip" },
+        "path": { "$ref": "#/$defs/relativePath" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "bytes": { "type": "integer", "minimum": 1, "maximum": 52428800 }
       }
     },
     "modeStatus": {

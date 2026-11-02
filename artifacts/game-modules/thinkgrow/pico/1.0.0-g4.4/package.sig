@@ -1,0 +1,6 @@
+{
+  "key_id": "thinkgrow-game-release-2026-11-02",
+  "public_key": "3f2c61bed5d3b7f893c3f00408341a6180ad64169095c75520364deb40f18593",
+  "signature": "e701d6aff73baf8828abb31a07b124aa9dfb02ab255452a9ced98da4b8b458ef083b363678002eaceb952bf38d84850ceb9a4d1b946af906b876f4a2145f820d",
+  "package_digest": "42832e7bcc9c207d4011e301b0b12390ac5e6aa35561f8f2f8c150ed273a94ef"
+}

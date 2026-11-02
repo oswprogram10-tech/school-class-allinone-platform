@@ -75,14 +75,15 @@ function createSyntheticBackend(options = {}) {
       if (action === 'authorize') {
         const value = sessions.get(String(payload.session || ''));
         if (!value) return send(401, { error: 'session expired' });
-        return send(200, { game_id: payload.game_id, class_id: value.class_id, room_code: options.roomCode || '4321',
+        return send(200, { game_id: payload.game_id, class_id: value.class_id, room_code: options.roomCode || '4321', run_id: value.run_id || 'synthetic-run',
           role: value.role, actor_id: value.actor_id, display_name: value.display_name });
       }
       if (action === 'lease') {
-        return send(200, { fence: 1, state: payload.load ? checkpoints.get(payload.game_id + ':' + payload.class_id) || null : null });
+        return send(200, { fence: 1, run_id: payload.run_id, engine_revision: payload.engine_revision, state: payload.load ? checkpoints.get(payload.game_id + ':' + payload.class_id + ':' + payload.run_id + ':' + payload.engine_revision) || null : null });
       }
+      if (action === 'renew_lease') return send(200, {fence: 1});
       if (action === 'checkpoint') {
-        checkpoints.set(payload.game_id + ':' + payload.class_id, payload.state);
+        checkpoints.set(payload.game_id + ':' + payload.class_id + ':' + payload.run_id + ':' + payload.engine_revision, payload.state);
         return send(200, { saved: true });
       }
       return send(404, { error: 'unknown bridge action' });

@@ -3,7 +3,7 @@ from urllib.parse import parse_qs, urlsplit
 
 
 GET_ACTIONS = {"content-library", "content-sets", "content-run", "content-session"}
-POST_ACTIONS = {"content-sets", "content-start", "content-stop", "content-answer"}
+POST_ACTIONS = {"content-sets", "content-start", "content-stop", "content-answer", "content-sync"}
 
 
 def dispatch_game_content_route(handler, path, *, settings, identity_provider, service_provider):
@@ -43,6 +43,8 @@ def dispatch_game_content_route(handler, path, *, settings, identity_provider, s
             result = service.start(actor, payload)
         elif action == "content-stop":
             result = service.stop(actor, payload)
+        elif action == "content-sync":
+            result = service.sync_records(actor, payload.get("class_id"), payload)
         else:
             result = service.submit_answer(actor, payload)
         handler.send_json(200, result)

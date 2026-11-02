@@ -1,3 +1,5 @@
+'use strict';
+if (require.main === module) { console.error('게임은 생각쑥쑥 교사용 앱에서 실행해 주세요.'); process.exit(1); }
 /**
  * 8번 골목 - 교사 호스트 서버 (무설치 Node.js 내장 모듈 전용)
  */
@@ -300,7 +302,7 @@ server.on('upgrade', (req, socket) => {
     if (socket._studentId) {
       const pupil=students.get(socket._studentId);
       if(pupil?.socket!==socket)return;
-      if(process.env.THINKGROW_CLOUD_RUNTIME==='1')pupil.socket=null;
+      if(process.env.THINKGROW_CLOUD_RUNTIME==='1'||process.env.CLASSROOM_MANAGED_CHILD==='1')pupil.socket=null;
       else students.delete(socket._studentId);
       broadcastTeacher(JSON.stringify({ type: 'student_left', id: socket._studentId }));
     }
@@ -308,16 +310,8 @@ server.on('upgrade', (req, socket) => {
   socket.on('error', () => socket.destroy());
 });
 
-if(process.env.THINKGROW_CLOUD_RUNTIME==='1')require('../../cloud/engine_state').attach(
+if(process.env.THINKGROW_CLOUD_RUNTIME==='1'||process.env.CLASSROOM_MANAGED_CHILD==='1')require('../../서버/game_state').attach(
   () => ({roomCode, quizData, sessionEnded, students:[...students.entries()].map(([id,s])=>[id,{...s,socket:null}])}),
   data => {if(data&&Array.isArray(data.quizData)&&Array.isArray(data.students)){roomCode=data.roomCode;quizData=data.quizData;sessionEnded=data.sessionEnded===true;students=new Map(data.students.map(([id,s])=>[id,{...s,socket:null}]));}}
 );
-server.listen(PORT, process.env.THINKGROW_CLOUD_RUNTIME==='1'?'127.0.0.1':'0.0.0.0', () => {
-  const ip = getLocalIP();
-  console.log('========================================');
-  console.log('  8번 골목 - 교사 호스트 서버 시작!');
-  console.log('========================================');
-  console.log('  교사 대시보드: http://localhost:' + PORT + '/teacher/');
-  console.log('  학생 접속 URL: http://' + ip + ':' + PORT + '/student/');
-  console.log('========================================');
-});
+module.exports = {server};

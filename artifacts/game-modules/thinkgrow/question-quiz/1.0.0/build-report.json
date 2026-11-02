@@ -1,0 +1,14 @@
+{
+  "game_id": "question-quiz",
+  "version": "1.0.0",
+  "client_files": [
+    "game.js",
+    "index.html",
+    "LICENSE",
+    "style.css",
+    "teacher.html",
+    "teacher.js"
+  ],
+  "client_archive_bytes": 7011,
+  "client_archive_sha256": "64de1eb80fe8147d4ed7c2c1b9b3c33d7d9e5ecc2c2b1fe66adcef81cc95a351"
+}

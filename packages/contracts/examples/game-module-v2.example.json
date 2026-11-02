@@ -34,6 +34,7 @@
     "student": "index.html",
     "teacher": null,
     "static": "index.html",
+    "server": null,
     "server_health": null
   },
   "capabilities": {

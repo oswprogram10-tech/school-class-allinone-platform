@@ -18,10 +18,23 @@
     "studio": null,
     "health": "/api/health"
   },
-  "transports": ["http", "websocket"],
+  "transports": [
+    "http",
+    "websocket"
+  ],
   "permissions": {
     "scope_required": true,
-    "allowed_roles": ["teacher", "student"]
+    "allowed_roles": [
+      "teacher",
+      "student"
+    ],
+    "events": [
+      "started",
+      "question_answered",
+      "score_updated",
+      "stage_changed",
+      "completed"
+    ]
   },
   "storage": {
     "persists_data": true,

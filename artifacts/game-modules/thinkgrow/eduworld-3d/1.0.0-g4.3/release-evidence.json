@@ -1,0 +1,14 @@
+{
+  "format": "thinkgrow.eduworld-release-evidence/1",
+  "resource_package_sha256": "e4292076236dc358c18c096a534b49a709fcadad2c3a477d498b095f89aa6c7c",
+  "runtime_package_sha256": "be1d1f454ed7be75c77fccc5e91ea0a0ccd66789e98e3aa0cb358d6430a53c5a",
+  "cloud_image": "us-central1-docker.pkg.dev/schoolclassscorecheck/server-game-images/g-be1d1f454ed7be75c77fccc5@sha256:e8dd5a6309480e20f05cd712b0bd7ada09f3cf466ff9e614906b6dfec981a920",
+  "cloud_build_id": "0b2fe5ae-2bfd-4bb3-b676-e80a493b5399",
+  "cloud_validation_sha256": "e120ba2d8fb5753a89977d373c9fc03ef17de3e18badfec3b85ed81f862d0b41",
+  "synthetic_actors": true,
+  "production_deployed": false,
+  "remaining": [
+    "Actual Firebase admission and extended reauthentication",
+    "Final signed Windows installation/LAN/device acceptance"
+  ]
+}

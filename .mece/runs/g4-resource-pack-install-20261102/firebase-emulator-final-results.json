@@ -1,0 +1,29 @@
+{
+  "project_id": "demo-think-grow",
+  "emulators": {
+    "auth": "127.0.0.1:9099",
+    "firestore": "127.0.0.1:8085",
+    "storage": "127.0.0.1:9199",
+    "hub": "127.0.0.1:4401"
+  },
+  "synthetic_data_only": true,
+  "production_project": false,
+  "production_api_deployed": false,
+  "production_student_data_changed": false,
+  "checks": [
+    {
+      "test": "test_firebase_game_submissions.GameSubmissionEmulatorTests.test_server_game_real_identity_transaction_snapshot_and_revocation",
+      "passed": true
+    },
+    {
+      "test": "test_firebase_completion.CompletionIntegrationTests.test_engine_admission_replay_scope_fencing_and_revocation",
+      "passed": true
+    }
+  ],
+  "passed": 2,
+  "failed": 0,
+  "skipped": 0,
+  "initial_failure": "The first run reached the emulator but the synthetic run fixture lacked active/ready worker state; the test fixture was corrected to isolate Firebase identity and revocation from Cloud Run provisioning.",
+  "scope_limit": "This emulator result does not verify production Firebase session-cookie revocation, Cloud HTTPS/browser behavior, or reauthentication after 55 minutes.",
+  "emulators_stopped": true
+}

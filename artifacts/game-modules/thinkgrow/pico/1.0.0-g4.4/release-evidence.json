@@ -1,0 +1,15 @@
+{
+  "format": "thinkgrow.server-game-release-evidence/1",
+  "game_id": "pico",
+  "version": "1.0.0-g4.4",
+  "cloud_source_package_sha256": "578709bb28a9c3f794df66931a625c28c61ca9fc4a9edda5126b914b1ce25487",
+  "cloud_image": "us-central1-docker.pkg.dev/schoolclassscorecheck/server-game-images/g-578709bb28a9c3f794df6693@sha256:9bdb7ad19c33926575b91c8c665e024e9d2bcf40b3df3255135137321e8e8fcd",
+  "cloud_build_id": "e93d7d7a-313c-4baf-a124-60d800020992",
+  "cloud_validation_sha256": "7f5c0d4c1f25bc22ace885bdcfc4c85d8451a3e6ab0c175a78c2e07d4d8668c6",
+  "passed_cloud_checks": 14,
+  "synthetic_actors": true,
+  "owner_rights_confirmed": true,
+  "owner_rights_confirmation_date": "2026-11-02",
+  "production_deployed": false,
+  "real_firebase_auth_tested": false
+}

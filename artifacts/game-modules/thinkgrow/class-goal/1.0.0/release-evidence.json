@@ -1,0 +1,14 @@
+{
+  "format": "thinkgrow.content-game-release-evidence/1",
+  "game_id": "class-goal",
+  "version": "1.0.0",
+  "name": "학급 공동 목표",
+  "client_sha256": "e45c372f632b53835df3bea04453c52987ab6f6a5699660e635c99252ff16c84",
+  "answer_protection": {
+    "verified": true,
+    "client_bundle_contains_no_answer_keys": true,
+    "server_only_autograding": true
+  },
+  "price_krw": 0,
+  "synthetic_actors_tested": true
+}

@@ -1,0 +1,14 @@
+{
+  "game_id": "class-goal",
+  "version": "1.0.0",
+  "client_files": [
+    "game.js",
+    "index.html",
+    "LICENSE",
+    "style.css",
+    "teacher.html",
+    "teacher.js"
+  ],
+  "client_archive_bytes": 7572,
+  "client_archive_sha256": "e45c372f632b53835df3bea04453c52987ab6f6a5699660e635c99252ff16c84"
+}

@@ -1,3 +1,4 @@
+if (require.main === module) { console.error('게임은 생각쑥쑥 교사용 앱에서 실행해 주세요.'); process.exit(1); }
 // Edu-Runner 3D 서버: REST(인증/맵/룸/QR) + Socket.io(실시간 룸/관제) + Prisma(DB)
 const express = require('express');
 const http = require('http');
@@ -9,7 +10,8 @@ const crypto = require('crypto');
 const { promisify } = require('util');
 const QRCode = require('qrcode');
 const { Server } = require('socket.io');
-const { PrismaClient } = require('@prisma/client');
+const { PrismaClient } = process.env.THINKGROW_CLOUD_RUNTIME==='1' && fs.existsSync(path.join(__dirname,'prisma-client/index.js'))
+  ? require('./prisma-client') : require('@prisma/client');
 const security = require('../../서버/classroom_security');
 const Rules = require('./public/js/game-rules');
 
@@ -107,8 +109,8 @@ app.use('/api', async (req, _res, next) => {
     const actor=security.proxyIdentity(req);
     if(actor?.role==='teacher'){
       req.teacher=await prisma.teacher.upsert({where:{id:actor.actor_id},
-        create:{id:actor.actor_id,email:actor.actor_id+'@thinkgrow.invalid',displayName:actor.display_name,passwordHash:'central-auth-only'},
-        update:{displayName:actor.display_name}});
+        create:{id:actor.actor_id,email:actor.actor_id+'@thinkgrow.invalid',displayName:actor.display_name||'교사',passwordHash:'central-auth-only'},
+        update:{displayName:actor.display_name||'교사'}});
     }
     return next();
   }
@@ -562,17 +564,21 @@ async function seed() {
     ] } });
 }
 ensureDatabaseSchema();
-if(process.env.THINKGROW_CLOUD_RUNTIME==='1')require('../../cloud/engine_state').attach(
+if(process.env.THINKGROW_CLOUD_RUNTIME==='1'||process.env.CLASSROOM_MANAGED_CHILD==='1')require('../../서버/game_state').attach(
   () => {
-    // VACUUM INTO is a consistent SQLite snapshot, including outstanding WAL data.
-    const target=path.join(path.dirname(DATABASE_FILE),'snapshot-'+crypto.randomUUID()+'.sqlite');
-    const db=new DatabaseSync(DATABASE_FILE);
-    try{
-      db.exec("VACUUM INTO '"+target.replace(/'/g,"''")+"'");
-      const raw=fs.readFileSync(target);if(raw.length>8*1024*1024)throw Error('Snapshot capacity exceeded');
-      return {database:raw.toString('base64'),rooms:[...rooms].map(([code,r])=>[code,{...r,players:[...r.players].map(([id,p])=>[id,{...p,connected:false,socketId:null}])}])};
-    }finally{db.close();if(fs.existsSync(target))fs.unlinkSync(target);}
+    const roomState=[...rooms].map(([code,r])=>[code,{...r,players:[...r.players].map(([id,p])=>[id,{...p,connected:false,socketId:null}])}]);
+    // Local SQLite is already durable. Never roll it back to an older memory checkpoint.
+    if(process.env.THINKGROW_CLOUD_RUNTIME!=='1')return {rooms:roomState};
+    const database=require('../../packages/server-runtime/sqlite-checkpoint.cjs').capture(DATABASE_FILE);
+    return {database,rooms:roomState};
   },
-  state=>{if(!Array.isArray(state?.rooms))throw Error('Invalid room snapshot');rooms.clear();for(const [code,r]of state.rooms)rooms.set(code,{...r,players:new Map(r.players)});}
+  async state=>{
+    if(!Array.isArray(state?.rooms)||state.rooms.some(row=>!Array.isArray(row)||row.length!==2||
+      typeof row[0]!=='string'||!row[1]||!Array.isArray(row[1].players)))throw Error('Invalid room snapshot');
+    const restored=new Map(state.rooms.map(([code,r])=>[code,{...r,players:new Map(r.players)}]));
+    if(process.env.THINKGROW_CLOUD_RUNTIME==='1')
+      await require('../../packages/server-runtime/sqlite-checkpoint.cjs').restore(DATABASE_FILE,state.database,prisma);
+    rooms.clear();for(const [code,r]of restored)rooms.set(code,r);
+  }
 );
-seed().then(() => server.listen(PORT, '127.0.0.1', () => console.log(`Edu-Runner 3D running: http://localhost:${server.address().port}`))).catch(e => { console.error(e); process.exit(1); });
+module.exports = {server, initialize: seed};

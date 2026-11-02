@@ -1,3 +1,4 @@
+if (require.main === module) { console.error('게임은 생각쑥쑥 교사용 앱에서 실행해 주세요.'); process.exit(1); }
 const http = process.env.CLASSROOM_TLS_CERT ? require('https') : require('http');
 const fs = require('fs');
 const path = require('path');
@@ -442,6 +443,17 @@ function handleMessage(ws, data) {
             groups: sessionState.groups
           });
 
+          // G1 활동 어댑터가 서버 승인 결과를 학생 프레임에 전달한다.
+          if (ws.readyState === ws.OPEN) {
+            ws.send(JSON.stringify({
+              event: 'STAGE_CLEARED_CONFIRMED',
+              stageId: grp.currentStage - 1,
+              nextStage: grp.currentStage,
+              elapsedSeconds: rawSec,
+              stagesCleared: grp.clearedStages.length
+            }));
+          }
+
           // 룸 내 학생들에게 클리어 팡파레 브로드캐스트
           broadcastToRoom(info.groupId, {
             event: 'ROOM_STAGE_CLEARED_ANNOUNCEMENT',
@@ -455,15 +467,8 @@ function handleMessage(ws, data) {
   }
 }
 
-if(process.env.THINKGROW_CLOUD_RUNTIME==='1')require('../../cloud/engine_state').attach(
+if(process.env.THINKGROW_CLOUD_RUNTIME==='1'||process.env.CLASSROOM_MANAGED_CHILD==='1')require('../../서버/game_state').attach(
   () => ({sessionState,joinCodes}),
   data => {if(data?.sessionState&&data.joinCodes){Object.assign(sessionState,data.sessionState);for(const key of Object.keys(joinCodes))delete joinCodes[key];Object.assign(joinCodes,data.joinCodes);}}
 );
-server.listen(PORT, process.env.THINKGROW_CLOUD_RUNTIME==='1'?'127.0.0.1':'0.0.0.0', () => {
-  console.log('================================================================');
-  console.log('🎮 [에듀 파크 (Edu-Park)] 교사 마스터 서버 & 룸 중계 시스템 구동 완료');
-  console.log(`🌐 로컬 관제 대시보드:  http://localhost:${PORT}`);
-  console.log(`🎨 맵 커스텀 스튜디오:  http://localhost:${PORT}/studio`);
-  console.log(`🔌 웹소켓 룸 중계 포트: ws://${LOCAL_IP}:${PORT}`);
-  console.log('================================================================');
-});
+module.exports = {server};

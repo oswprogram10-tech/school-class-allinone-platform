@@ -1,0 +1,14 @@
+{
+  "format": "thinkgrow.content-game-release-evidence/1",
+  "game_id": "question-quiz",
+  "version": "1.0.0",
+  "name": "공통 문항 퀴즈",
+  "client_sha256": "64de1eb80fe8147d4ed7c2c1b9b3c33d7d9e5ecc2c2b1fe66adcef81cc95a351",
+  "answer_protection": {
+    "verified": true,
+    "client_bundle_contains_no_answer_keys": true,
+    "server_only_autograding": true
+  },
+  "price_krw": 0,
+  "synthetic_actors_tested": true
+}

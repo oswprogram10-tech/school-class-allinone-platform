@@ -58,11 +58,11 @@ class PortPool:
         self.leases = {}  # game_id -> port
         self.lock = threading.Lock()
 
-    def get_port(self, game_id: str) -> int:
+    def get_port(self, game_id: str, *, legacy: bool = True) -> int:
         """Returns the assigned port for game_id, allocating dynamically if not fixed or leased."""
         with self.lock:
             # Check legacy fixed port first
-            if game_id in LEGACY_FIXED_PORTS:
+            if legacy and game_id in LEGACY_FIXED_PORTS:
                 return LEGACY_FIXED_PORTS[game_id]
 
             # Check existing active lease

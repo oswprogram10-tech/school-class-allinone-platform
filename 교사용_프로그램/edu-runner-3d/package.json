@@ -4,7 +4,6 @@
   "description": "Edu-Runner 3D: OX Run & Solve",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
     "dev": "vite",
     "build": "tsc && vite build",
     "postinstall": "prisma generate",

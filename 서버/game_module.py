@@ -107,7 +107,8 @@ class StaticGameModule(BaseGameModule):
 
     def health(self) -> Optional[Dict[str, Any]]:
         if self.descriptor.module_dir:
-            entry = self.descriptor.module_dir / self.descriptor.entry_file
+            module_root = self.descriptor.runtime_dir or self.descriptor.module_dir
+            entry = module_root / self.descriptor.entry_file
             if entry.is_file():
                 return {"gameId": self.id, "status": "healthy"}
         return {"gameId": self.id, "status": "healthy"}
@@ -254,6 +255,7 @@ class ProcessGameModule(BaseGameModule):
                 raise RuntimeErrorResponse("다른 프로그램이 게임 포트를 사용 중입니다. 자동 종료하지 않습니다.")
 
             cwd = self.descriptor.module_dir
+            cwd = self.descriptor.runtime_dir or cwd
             if not cwd or not (cwd / self.descriptor.entry_file).is_file():
                 raise RuntimeErrorResponse("게임 실행 파일이 없습니다.", 503)
 
@@ -272,7 +274,9 @@ class ProcessGameModule(BaseGameModule):
                 "CLASSROOM_MANAGED_CHILD": "1",
             }
             # Dedicated data directory
-            data_dir = cwd.parents[1] / "data" / "modules" / self.id
+            module_root = self.descriptor.module_dir
+            data_root = module_root.parents[1] if module_root else cwd.parents[1]
+            data_dir = data_root / "data" / "modules" / self.id
             env["CLASSROOM_GAME_DATA_DIR"] = str(data_dir)
 
             # Minimal OS variables

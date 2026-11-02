@@ -314,6 +314,19 @@ class GameSubmissionEmulatorTests(unittest.TestCase):
             self.assertEqual(status, 200, opened)
             status, joined, _ = self.call(f"/api/games/{install_id}/join", "POST", {"class_id": room_class["id"], "room_code": opened["room_code"]}, student["cookie"])
             self.assertEqual(status, 200, joined)
+
+            # The emulator test isolates Firebase identity/snapshot/revocation
+            # behavior; Cloud Run worker provisioning is covered separately.
+            room_ref = admin.db.collection("gameRooms").document(install_id + "__" + room_class["id"])
+            run_id = (room_ref.get().to_dict() or {}).get("run_id")
+            self.assertTrue(run_id)
+            run_ref = admin.db.collection("serverGameRuns").document(run_id)
+            run_ref.set({"status": "active", "class_id": room_class["id"], "game_id": install_id,
+                         "module_digest": module["image_digest"],
+                         "worker": {"status": "ready", "origin": module["cloud_run_url"],
+                                    "requires_lease": False}}, merge=True)
+            self.addCleanup(run_ref.delete)
+
             admin.db.collection("gameModules").document(install_id).update({"version": "2.0.0", "cloud_run_url": "https://other-version.us-central1.run.app"})
             status, ticket, _ = self.call("/api/games/server-sessions/ticket", "POST", {"class_id": room_class["id"], "game_id": install_id}, student["cookie"])
             self.assertEqual(status, 200, ticket)

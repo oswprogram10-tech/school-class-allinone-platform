@@ -19,7 +19,11 @@ class RuntimeSourceTests(unittest.TestCase):
         files=set(build_source_files())
         for name in SOURCE_FILES:
             self.assertIn(name, files)
+        self.assertEqual(_PATCH_MODULE.RUNTIME, EDUWORLD_RUNTIME_BASE)
         self.assertIn("cloud/game_package.py", files)
+        for name in ("cloud/resource_pack_store.py", "cloud/resource_pack_service.py", "서버/game_resource_packs.py"):
+            self.assertIn(name, files)
+        self.assertFalse(any(name.endswith(".glb") or name.startswith("artifacts/eduworld-resource-packs/") for name in files))
         self.assertIn("cloud/picture_password.py", files)
         self.assertIn("cloud/marketplace_payments.py", files)
         docker_rules = set((ROOT / ".dockerignore").read_text(encoding="utf-8-sig").splitlines())
@@ -29,6 +33,14 @@ class RuntimeSourceTests(unittest.TestCase):
             self.assertIn(name, files)
             self.assertIn(f"!{name}", docker_rules)
         self.assertIn("cloud/site/cloud-classroom-diagnostics-ui.js", files)
+        self.assertIn("packages/sdk/game-sdk.mjs", files)
+        self.assertIn("서버/game_worker.js", files)
+        self.assertIn("서버/game_state.js", files)
+        self.assertIn("!서버/game_state.js", docker_rules)
+        self.assertIn("!서버/game_worker.js", docker_rules)
+        self.assertIn("!packages/sdk/game-sdk.mjs", docker_rules)
+        self.assertIn("COPY packages/sdk/game-sdk.mjs /app/packages/sdk/game-sdk.mjs",
+                      (ROOT / "cloud/Dockerfile").read_text(encoding="utf-8"))
         for game in ("alley8", "donut", "pico", "edu-runner-3d"):
             self.assertIn(f"교사용_프로그램/{game}/server.js",files)
         self.assertIn("교사용_프로그램/edu-runner-3d/frontend_build/teacher.html",files)
@@ -46,7 +58,7 @@ class RuntimeSourceTests(unittest.TestCase):
     def test_source_selection_is_deterministic(self):
         self.assertEqual(build_source_files(),build_source_files())
 
-    def test_future_nested_eduworld_glbs_are_included_but_other_assets_are_not(self):
+    def test_eduworld_models_and_resource_packs_are_not_bundled(self):
         with tempfile.TemporaryDirectory(prefix="thinkgrow-build-fixture-", dir=ROOT) as temp:
             root = Path(temp)
             (root / ".dockerignore").write_text("**\n", encoding="utf-8")
@@ -72,7 +84,7 @@ class RuntimeSourceTests(unittest.TestCase):
             (root / "experiments/eduworld-3d-prototype/tests/case.js").write_text("test", encoding="utf-8")
             with patch("scripts.firebase_deploy.ROOT", root), patch("scripts.firebase_deploy.SOURCE_FILES", (".dockerignore",)):
                 files = set(build_source_files())
-        self.assertIn("experiments/eduworld-3d-prototype/assets/future/library/new-library.glb", files)
+        self.assertNotIn("experiments/eduworld-3d-prototype/assets/future/library/new-library.glb", files)
         self.assertNotIn("experiments/eduworld-3d-prototype/assets/future/library/notes.txt", files)
         self.assertNotIn("experiments/eduworld-3d-prototype/tests/case.js", files)
 

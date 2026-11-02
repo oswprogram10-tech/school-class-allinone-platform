@@ -1,0 +1,64 @@
+{
+  "run_id": "g4-resource-pack-install-20261102-codex-final-review",
+  "date": "2026-11-02",
+  "status": "LOCAL_INSTALLATION_VERIFIED_ONLINE_RESOURCE_PACK_INTEGRATION_BLOCKED",
+  "test_suites": [
+    {
+      "name": "test_eduworld_resource_pack_followup2.py",
+      "tests": 16,
+      "passed": 16
+    },
+    {
+      "name": "test_eduworld_resource_pack_followup.py",
+      "tests": 8,
+      "passed": 8
+    },
+    {
+      "name": "test_eduworld_resource_pack_lifecycle.py",
+      "tests": 13,
+      "passed": 13
+    },
+    {
+      "name": "test_eduworld_resource_packs.py",
+      "tests": 5,
+      "passed": 5
+    },
+    {
+      "name": "test_game_contracts.py",
+      "tests": 10,
+      "passed": 10
+    },
+    {
+      "name": "test_game_module_runtime.py",
+      "tests": 23,
+      "passed": 23
+    },
+    {
+      "name": "test_game_runtime.py",
+      "tests": 15,
+      "passed": 15
+    },
+    {
+      "name": "test_game_hub.js",
+      "tests": 12,
+      "passed": 12
+    }
+  ],
+  "total_tests": 102,
+  "passed": 102,
+  "failed": 0,
+  "graphify": {
+    "nodes": 40438,
+    "edges": 85423,
+    "communities": 1988
+  },
+  "browser_rendering_verified": false,
+  "cloud_resource_pack_transfer_and_storage_verified": false,
+  "production_deploy": false,
+  "release_lock_modified": false,
+  "git_commit_or_push": false,
+  "phase5_complete": false,
+  "phase6_started": false,
+  "teacher_resource_pack_upload_verified": true,
+  "offline_http_put_handler_verified": true
+}

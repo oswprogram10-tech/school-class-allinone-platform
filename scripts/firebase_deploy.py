@@ -38,7 +38,7 @@ SOURCE_FILES = (".dockerignore", "version.json", "cloud/Dockerfile", "cloud/requ
                 "cloud/class_showcase.py", "cloud/class_focus_mode.py", "cloud/learning_routes.py", "cloud/vote_routes.py",
                 "cloud/backup_service.py", "cloud/backup_schedule.py", "cloud/backup_scope.py", "cloud/backup_manifest.py", "cloud/backup_snapshot.py",
                 "cloud/backup_oidc.py", "cloud/learning_common.py", "cloud/learning_peer_review.py", "cloud/migration.py", "cloud/engine_bridge.py", "cloud/games_runtime.js", "cloud/engine_state.js",
-                "cloud/picture_password.py",
+                "cloud/picture_password.py", "cloud/resource_pack_store.py", "cloud/resource_pack_service.py", "서버/game_resource_packs.py",
                 "cloud/inquiry_service.py", "cloud/inquiry_routes.py", "cloud/inquiry_file_validation.py", "cloud/inquiry_pptx.py", "cloud/jigsaw_inquiry.py", "cloud/evaluation_exports.py",
                 "cloud/evaluation_common.py", "cloud/evaluation_ocr.py", "cloud/evaluation_ai.py", "cloud/evaluation_ai_workflow.py", "cloud/evaluation_ai_live.py", "cloud/ai_provider_client.py",
                 "cloud/evaluation_media.py", "cloud/evaluation_growth.py", "cloud/evaluation_retention_logic.py", "cloud/question_types.py", "cloud/qti_export.py",
@@ -53,32 +53,18 @@ SOURCE_FILES = (".dockerignore", "version.json", "cloud/Dockerfile", "cloud/requ
                 "cloud/server_game_package.py", "cloud/server_game_service.py", "cloud/server_game_routes.py",
                 "cloud/marketplace.py", "cloud/marketplace_payments.py",
                 "cloud/server_game_build.py", "cloud/server_game_cloud.py", "cloud/server_game_gateway.js",
-                "cloud/run-server-game.template.yaml",
-                "서버/classroom_security.js", "게임_서버/game_gateway.js", "교사용_프로그램/qrcode.min.js")
+                "packages/sdk/game-sdk.mjs", "cloud/run-server-game.template.yaml",
+                "서버/classroom_security.js", "서버/game_worker.js", "서버/game_state.js", "게임_서버/game_gateway.js", "교사용_프로그램/qrcode.min.js")
 
 
 def build_source_files():
     """Positive source selection; never archive local DBs, credentials or installs."""
     names = set(SOURCE_FILES)
-    # EduWorld runtime only: explicit app files, plus future GLBs under assets/.
+    # EduWorld executable runtime and base catalog only; resource packs stay external.
     names.update(('experiments/eduworld-3d-prototype/home.html', 'experiments/eduworld-3d-prototype/index.html', 'experiments/eduworld-3d-prototype/teacher.html', 'experiments/eduworld-3d-prototype/student.html', 'experiments/eduworld-3d-prototype/room.html', 'experiments/eduworld-3d-prototype/performance.html', 'experiments/eduworld-3d-prototype/map-lab.html', 'experiments/eduworld-3d-prototype/styles.css', 'experiments/eduworld-3d-prototype/classroom.css', 'experiments/eduworld-3d-prototype/server.cjs', 'experiments/eduworld-3d-prototype/server/store.cjs', 'experiments/eduworld-3d-prototype/server/classroom.cjs', 'experiments/eduworld-3d-prototype/server/platform.cjs', 'experiments/eduworld-3d-prototype/server/tasks.cjs', 'experiments/eduworld-3d-prototype/src/core.js', 'experiments/eduworld-3d-prototype/src/terrain.js', 'experiments/eduworld-3d-prototype/src/process.js', 'experiments/eduworld-3d-prototype/src/map.js', 'experiments/eduworld-3d-prototype/src/map-editor.js', 'experiments/eduworld-3d-prototype/src/map-lab.js', 'experiments/eduworld-3d-prototype/src/assets.js', 'experiments/eduworld-3d-prototype/src/lessons.js', 'experiments/eduworld-3d-prototype/src/app.js', 'experiments/eduworld-3d-prototype/src/api.js', 'experiments/eduworld-3d-prototype/src/teacher.js', 'experiments/eduworld-3d-prototype/src/student.js', 'experiments/eduworld-3d-prototype/src/room.js', 'experiments/eduworld-3d-prototype/src/glb-loader.js', 'experiments/eduworld-3d-prototype/src/view.js', 'experiments/eduworld-3d-prototype/src/performance.js', 'experiments/eduworld-3d-prototype/vendor/three.min.js', 'experiments/eduworld-3d-prototype/vendor/THREE_LICENSE.txt'))
     names.add("experiments/eduworld-3d-prototype/assets/asset-catalog.json")
     names.update(("experiments/eduworld-3d-prototype/server/spaces.cjs", "experiments/eduworld-3d-prototype/src/spaces.js", "experiments/eduworld-3d-prototype/src/interior-view.js", "experiments/eduworld-3d-prototype/src/entry-controls.js", "experiments/eduworld-3d-prototype/src/entry-editor.js"))
-    eduworld_assets = ROOT / "experiments/eduworld-3d-prototype/assets"
-    if eduworld_assets.is_symlink():
-        raise RuntimeError("EduWorld asset directory must not be a symlink")
-    if eduworld_assets.is_dir():
-        asset_root = eduworld_assets.resolve()
-        for file in sorted(eduworld_assets.rglob("*")):
-            if file.is_symlink():
-                raise RuntimeError("EduWorld asset tree must not contain symlinks: " + str(file.relative_to(ROOT)))
-            if file.is_dir():
-                continue
-            if file.suffix.lower() != ".glb":
-                continue
-            if not file.is_file() or not file.resolve().is_relative_to(asset_root):
-                raise RuntimeError("EduWorld GLB must be a regular in-assets file: " + str(file.relative_to(ROOT)))
-            names.add(file.relative_to(ROOT).as_posix())
+    # EduWorld models and pack metadata are supplied only by signed resource releases.
     roots = ("교사용_프로그램/alley8", "교사용_프로그램/donut", "교사용_프로그램/pico",
              "학생용_프로그램/alley8", "학생용_프로그램/donut", "학생용_프로그램/pico",
              "교사용_프로그램/edu-runner-3d/frontend_build", "교사용_프로그램/edu-runner-3d/public")
@@ -629,6 +615,56 @@ def configure_backup_scheduler(client):
     log("Dedicated OIDC backup scheduler configured; undecided policies stay disabled")
 
 
+def configure_server_game_idle_scheduler(client):
+    """Configure a dedicated OIDC scheduler for idle server-game rooms."""
+    state = load_state()
+    if (not state.get("live_active_verified") or not state.get("production_ready")
+            or state.get("verified_image") != state.get("image")):
+        raise RuntimeError("Verify the active image before enabling the server-game idle scheduler")
+    origin = state.get("cloud_run_url", "")
+    parsed = urllib.parse.urlsplit(origin)
+    if parsed.scheme != "https" or not parsed.hostname or parsed.path not in {"", "/"}:
+        raise RuntimeError("Verified HTTPS Cloud Run origin is required")
+    operation = client.request("serviceusage.googleapis.com",
+        f"/v1/projects/{NUMBER}/services/cloudscheduler.googleapis.com:enable", "POST", {})
+    if not operation.get("done"):
+        client.wait("serviceusage.googleapis.com", operation["name"])
+    account_id = "think-grow-server-game-scheduler"
+    email = account_id + "@" + PROJECT + ".iam.gserviceaccount.com"
+    account_path = f"/v1/projects/{PROJECT}/serviceAccounts/{email}"
+    if client.optional("iam.googleapis.com", account_path) is None:
+        client.request("iam.googleapis.com", f"/v1/projects/{PROJECT}/serviceAccounts", "POST",
+            {"accountId": account_id, "serviceAccount": {"displayName": "Thinkgrowing server-game idle scheduler OIDC caller"}})
+    run_path = f"/v2/projects/{PROJECT}/locations/{REGION}/services/{SERVICE}"
+    bind(client, "run.googleapis.com", run_path, "roles/run.invoker", "serviceAccount:" + email, "GET")
+    jobs = f"/v1/projects/{PROJECT}/locations/{REGION}/jobs"
+    name = f"projects/{PROJECT}/locations/{REGION}/jobs/think-grow-server-game-idle"
+    target = origin.rstrip("/") + "/internal/server-games/check-idle"
+    spec = {"name": name, "description": "Authenticated server-game lease, checkpoint and idle cleanup",
+            "schedule": "* * * * *", "timeZone": "Etc/UTC", "attemptDeadline": "50s",
+            "httpTarget": {"uri": target, "httpMethod": "POST", "headers": {"Content-Type": "application/json"},
+                           "body": base64.b64encode(b"{}").decode("ascii"),
+                           "oidcToken": {"serviceAccountEmail": email, "audience": origin}},
+            "retryConfig": {"retryCount": 3, "minBackoffDuration": "60s", "maxBackoffDuration": "300s", "maxDoublings": 2}}
+    existing = client.optional("cloudscheduler.googleapis.com", "/v1/" + name)
+    if existing:
+        old = existing.get("httpTarget", {})
+        if (old.get("uri") != target
+                or old.get("oidcToken", {}).get("serviceAccountEmail") not in (None, email)
+                or old.get("oidcToken", {}).get("audience") not in (None, origin)):
+            raise RuntimeError("Existing scheduler target differs; no job was overwritten")
+        result = client.request("cloudscheduler.googleapis.com", "/v1/" + name +
+            "?updateMask=description,schedule,timeZone,attemptDeadline,httpTarget,retryConfig", "PATCH", spec)
+    else:
+        result = client.request("cloudscheduler.googleapis.com", jobs, "POST", spec)
+    if result.get("state") != "ENABLED":
+        raise RuntimeError("Scheduler is not enabled; inspect its state without silently resuming a paused job")
+    state.update(server_game_idle_scheduler=name, server_game_idle_scheduler_email=email,
+                 server_game_idle_schedule="every minute; worker lease 180 seconds; idle timeout 600 seconds")
+    save_state(state)
+    log("Dedicated OIDC server-game idle scheduler configured; no runtime is deployed or enabled by this command")
+
+
 def admin_app(client):
     import firebase_admin
     from firebase_admin import credentials
@@ -695,7 +731,7 @@ def verify_app(client, hosting=False, active=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("inspect", "provision", "build", "resume-build", "deploy", "verify-auth", "verify-app", "verify-hosting", "verify-active", "activate", "configure-backups"))
+    parser.add_argument("command", choices=("inspect", "provision", "build", "resume-build", "deploy", "verify-auth", "verify-app", "verify-hosting", "verify-active", "activate", "configure-backups", "configure-game-idle-scheduler"))
     parser.add_argument("--runtime-config", type=Path, help="Explicit reviewer/quota JSON; never a secrets file")
     args = parser.parse_args()
     from scripts.firebase_runtime_config import read_policy
@@ -721,6 +757,8 @@ def main():
         verify_app(client, hosting=True, active=True)
     elif args.command == "configure-backups":
         configure_backup_scheduler(client)
+    elif args.command == "configure-game-idle-scheduler":
+        configure_server_game_idle_scheduler(client)
     else:
         deploy(client, args.command == "activate", runtime_policy)
 

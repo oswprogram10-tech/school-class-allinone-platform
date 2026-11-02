@@ -1,0 +1,202 @@
+{
+  "schema_version": "2.0.0",
+  "identity": {
+    "publisher_id": "thinkgrow",
+    "game_id": "donut",
+    "version": "1.0.0-g4.4",
+    "release_id": "thinkgrow/donut@1.0.0-g4.4",
+    "content_sha256": "f2541537c976348e370110543e82f0a85f0388e67b826e51efed09a49d41fc58",
+    "signing_key_id": "thinkgrow-game-release-2026-11-02"
+  },
+  "compatibility": {
+    "host_api": "^2.0.0",
+    "sdk": "^2.0.0",
+    "event_schema": "^1.0.0",
+    "runtimes": [
+      {
+        "type": "node",
+        "version": ">=22.5.0"
+      },
+      {
+        "type": "webview",
+        "version": ">=120"
+      }
+    ],
+    "platforms": [
+      {
+        "os": "windows",
+        "architecture": "x64",
+        "minimum_os": "10.0",
+        "webview": ">=120"
+      }
+    ]
+  },
+  "modes": {
+    "cloud": {
+      "availability": "supported",
+      "verification": "verified",
+      "reason": "Exact G1 cloud-source.zip passed isolated Cloud Run checks with synthetic actors; real Firebase identity and long-session device acceptance remain separate."
+    },
+    "classroom": {
+      "availability": "unverified",
+      "verification": "not_run",
+      "reason": "The signed game-specific Windows installation and school LAN/device acceptance have not been completed."
+    },
+    "solo": {
+      "availability": "unsupported",
+      "verification": "not_run",
+      "reason": "This server game requires a teacher-hosted or Cloud game server."
+    }
+  },
+  "artifacts": {
+    "client": {
+      "kind": "static_zip",
+      "path": "artifacts/client.zip",
+      "sha256": "df679cf6c70b8b33cc1b3bd1791b213430cc5ee85e1e45ca26b8ae436178bde9",
+      "bytes": 21974
+    },
+    "cloud_server": {
+      "image": "us-central1-docker.pkg.dev/schoolclassscorecheck/server-game-images/g-2078993464ad10841585b38f@sha256:62a0c78af0da516198890fa9075430b5eb3cf20da2f330e5c89776688aea32ba",
+      "digest": "sha256:62a0c78af0da516198890fa9075430b5eb3cf20da2f330e5c89776688aea32ba"
+    },
+    "windows_local_server": {
+      "kind": "signed_windows_bundle",
+      "path": "artifacts/windows-server.zip",
+      "sha256": "814c720219617ac7a417b492f77b3bb3e71a8b56dc557541f47b5bb891e6a2b1",
+      "bytes": 37373
+    }
+  },
+  "entrypoints": {
+    "student": "student/index.html",
+    "teacher": "teacher/teacher.html",
+    "static": null,
+    "server": "server-entry.js",
+    "server_health": "api/health"
+  },
+  "capabilities": {
+    "checkpoint": "read_write",
+    "context": [
+      "class",
+      "student",
+      "install",
+      "release",
+      "run"
+    ],
+    "events": [],
+    "files": [],
+    "network_origins": []
+  },
+  "persistence": {
+    "settings_schema": "1.0.0",
+    "content_schema": "1.0.0",
+    "run_schema": "1.0.0",
+    "student_data_schema": "1.0.0",
+    "restore": "preserve"
+  },
+  "rights": {
+    "code_license": "Owner-authorized free public distribution",
+    "asset_licenses": [
+      {
+        "path": "manifest.json",
+        "license": "Owner-authorized free public distribution",
+        "source": "Project owner confirmed direct creation or free-public-distribution rights for all included code, media and learning content on 2026-11-02."
+      },
+      {
+        "path": "packages/sdk/server-state.cjs",
+        "license": "Owner-authorized free public distribution",
+        "source": "Project owner confirmed direct creation or free-public-distribution rights for all included code, media and learning content on 2026-11-02."
+      },
+      {
+        "path": "packages/server-runtime/cloud-entry.cjs",
+        "license": "Owner-authorized free public distribution",
+        "source": "Project owner confirmed direct creation or free-public-distribution rights for all included code, media and learning content on 2026-11-02."
+      },
+      {
+        "path": "packages/server-runtime/sqlite-checkpoint.cjs",
+        "license": "Owner-authorized free public distribution",
+        "source": "Project owner confirmed direct creation or free-public-distribution rights for all included code, media and learning content on 2026-11-02."
+      },
+      {
+        "path": "server-entry.js",
+        "license": "Owner-authorized free public distribution",
+        "source": "Project owner confirmed direct creation or free-public-distribution rights for all included code, media and learning content on 2026-11-02."
+      },
+      {
+        "path": "student/index.html",
+        "license": "Owner-authorized free public distribution",
+        "source": "Project owner confirmed direct creation or free-public-distribution rights for all included code, media and learning content on 2026-11-02."
+      },
+      {
+        "path": "student/student.html",
+        "license": "Owner-authorized free public distribution",
+        "source": "Project owner confirmed direct creation or free-public-distribution rights for all included code, media and learning content on 2026-11-02."
+      },
+      {
+        "path": "teacher/qrcode.min.js",
+        "license": "Owner-authorized free public distribution",
+        "source": "Project owner confirmed direct creation or free-public-distribution rights for all included code, media and learning content on 2026-11-02."
+      },
+      {
+        "path": "teacher/student.html",
+        "license": "Owner-authorized free public distribution",
+        "source": "Project owner confirmed direct creation or free-public-distribution rights for all included code, media and learning content on 2026-11-02."
+      },
+      {
+        "path": "teacher/teacher.html",
+        "license": "Owner-authorized free public distribution",
+        "source": "Project owner confirmed direct creation or free-public-distribution rights for all included code, media and learning content on 2026-11-02."
+      },
+      {
+        "path": "교사용_프로그램/donut/qrcode.min.js",
+        "license": "Owner-authorized free public distribution",
+        "source": "Project owner confirmed direct creation or free-public-distribution rights for all included code, media and learning content on 2026-11-02."
+      },
+      {
+        "path": "교사용_프로그램/donut/server.js",
+        "license": "Owner-authorized free public distribution",
+        "source": "Project owner confirmed direct creation or free-public-distribution rights for all included code, media and learning content on 2026-11-02."
+      },
+      {
+        "path": "교사용_프로그램/donut/student.html",
+        "license": "Owner-authorized free public distribution",
+        "source": "Project owner confirmed direct creation or free-public-distribution rights for all included code, media and learning content on 2026-11-02."
+      },
+      {
+        "path": "교사용_프로그램/donut/teacher.html",
+        "license": "Owner-authorized free public distribution",
+        "source": "Project owner confirmed direct creation or free-public-distribution rights for all included code, media and learning content on 2026-11-02."
+      },
+      {
+        "path": "서버/classroom_security.js",
+        "license": "Owner-authorized free public distribution",
+        "source": "Project owner confirmed direct creation or free-public-distribution rights for all included code, media and learning content on 2026-11-02."
+      },
+      {
+        "path": "서버/game_state.js",
+        "license": "Owner-authorized free public distribution",
+        "source": "Project owner confirmed direct creation or free-public-distribution rights for all included code, media and learning content on 2026-11-02."
+      },
+      {
+        "path": "서버/game_worker.js",
+        "license": "Owner-authorized free public distribution",
+        "source": "Project owner confirmed direct creation or free-public-distribution rights for all included code, media and learning content on 2026-11-02."
+      },
+      {
+        "path": "학생용_프로그램/donut/index.html",
+        "license": "Owner-authorized free public distribution",
+        "source": "Project owner confirmed direct creation or free-public-distribution rights for all included code, media and learning content on 2026-11-02."
+      },
+      {
+        "path": "학생용_프로그램/donut/student.html",
+        "license": "Owner-authorized free public distribution",
+        "source": "Project owner confirmed direct creation or free-public-distribution rights for all included code, media and learning content on 2026-11-02."
+      }
+    ],
+    "price": {
+      "amount": 0,
+      "currency": "KRW"
+    },
+    "age_rating": "unknown",
+    "personal_data": "pseudonymous"
+  }
+}

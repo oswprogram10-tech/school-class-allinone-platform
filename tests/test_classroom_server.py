@@ -143,7 +143,7 @@ class ClassroomTests(unittest.TestCase):
     def test_static_mounts_do_not_escape_or_expose_sources(self):
         blocked = ['/games/../../README.md', '/games/%2e%2e/%2e%2e/README.md',
                    '/games/..\\..\\README.md', '/.git/config', '/서버/start_server.py',
-                   '/교사용_프로그램/pico/server.js', '/교사용_프로그램/pico/package.json']
+                   '/교사용_프로그램/pico/server.js', '/교사용_프로그램/pico/package.json', '/서버/game_worker.js']
         for path in blocked:
             for method in ('GET', 'HEAD'):
                 self.assertIn(request(path, role='teacher', method=method).status, (403, 404), path)

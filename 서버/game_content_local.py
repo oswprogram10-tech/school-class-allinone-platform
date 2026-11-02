@@ -5,6 +5,7 @@ state. Student identity continues to come from the existing essay session;
 the short room code only confirms participation in a teacher-opened session.
 """
 from __future__ import annotations
+from pathlib import Path
 
 import hashlib
 import json
@@ -206,6 +207,18 @@ class GameContentLocalMixin:
                               (class_id, teacher_id)).fetchall()
             return {"sets": [self._set_summary(row) for row in rows]}
 
+    def _is_local_module_installed(self, game_id: str) -> bool:
+        installed_dir = getattr(self, "installed_modules_dir", None)
+        if installed_dir and (Path(installed_dir) / game_id / "manifest.json").is_file():
+            return True
+        root = getattr(self, "project_root", None)
+        if root and (Path(root).resolve() / "서버" / "installed_modules" / game_id / "manifest.json").is_file():
+            return True
+        default_dir = Path(__file__).resolve().parent / "installed_modules" / game_id
+        if (default_dir / "manifest.json").is_file():
+            return True
+        return False
+
     def game_content_start(self, actor, payload):
         if not isinstance(payload, dict) or set(payload) - {"class_id", "set_id", "game_id", "goal_target"}:
             raise self.Error("게임 시작 정보를 확인해 주세요.")
@@ -215,6 +228,8 @@ class GameContentLocalMixin:
         if game_id not in GAME_MODES:
             raise self.Error("지원하지 않는 문항 게임 모드입니다.")
         teacher_id = actor["id"] if isinstance(actor, dict) else actor
+        if not self._is_local_module_installed(game_id):
+            raise self.Error(f"'{game_id}' 게임 모듈이 설치되어 있지 않습니다. 카탈로그에서 먼저 설치해 주세요.", 404)
         target = payload.get("goal_target")
         session_id = self._new_game_content_id()
         now = utc_now()
@@ -485,3 +500,34 @@ class GameContentLocalMixin:
             db.execute("UPDATE game_content_sessions SET goal_progress=?,status=?,closed_at=COALESCE(?,closed_at) WHERE id=?",
                        (new_goal, new_status, closed_at, session["id"]))
             return result
+
+    def game_content_export_records(self, actor, class_id):
+        teacher_id = _actor_id(actor)
+        class_id = _safe_id(class_id, "학급 ID")
+        with self.connection() as db:
+            self.class_access(db, teacher_id, class_id, "game")
+            attempts = db.execute(
+                "SELECT a.id, a.session_id, a.set_id, a.class_id, a.student_id, a.problem_id, "
+                "a.request_id, a.score, a.max_score, a.is_correct, a.attempt_number, a.created_at, "
+                "s.game_id "
+                "FROM game_content_attempts a "
+                "JOIN game_content_sessions s ON a.session_id = s.id "
+                "WHERE a.class_id=? ORDER BY a.created_at ASC",
+                (class_id,)
+            ).fetchall()
+            progress = db.execute(
+                "SELECT p.session_id, p.set_id, p.class_id, p.teacher_id, p.student_id, "
+                "p.problem_id, p.question_type, p.subject, p.attempts, p.solved, p.score, "
+                "p.max_score, p.team_contributed, p.updated_at, s.game_id "
+                "FROM game_content_progress p "
+                "JOIN game_content_sessions s ON p.session_id = s.id "
+                "WHERE p.class_id=? ORDER BY p.updated_at ASC",
+                (class_id,)
+            ).fetchall()
+            return {
+                "class_id": class_id,
+                "exported_at": utc_now(),
+                "attempts": [dict(r) for r in attempts],
+                "progress": [dict(r) for r in progress],
+                "official_grade": False,
+            }

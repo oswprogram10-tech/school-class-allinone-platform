@@ -1,3 +1,4 @@
+if (require.main === module) { console.error('게임은 생각쑥쑥 교사용 앱에서 실행해 주세요.'); process.exit(1); }
 /**
  * 스마트 도넛 카운티 - 무설치 경량 교실 서버 (server.js)
  * 외부 npm 패키지 의존성 없이 Node.js 순수 내장 모듈(http, fs, path, os)만으로 동작합니다.
@@ -297,16 +298,8 @@ const server = createServer((req, res) => {
 });
 
 // 서버 기동
-if(process.env.THINKGROW_CLOUD_RUNTIME==='1')require('../../cloud/engine_state').attach(
+if(process.env.THINKGROW_CLOUD_RUNTIME==='1'||process.env.CLASSROOM_MANAGED_CHILD==='1')require('../../서버/game_state').attach(
   () => ({rooms}),
   data => {if(data?.rooms&&typeof data.rooms==='object'){for(const id of Object.keys(rooms))delete rooms[id];Object.assign(rooms,data.rooms);}}
 );
-server.listen(PORT, process.env.THINKGROW_CLOUD_RUNTIME==='1'?'127.0.0.1':'0.0.0.0', () => {
-  console.log('\n======================================================');
-  console.log('🍩 [스마트 도넛 카운티] 교실 멀티플레이어 서버 가동!');
-  console.log('======================================================');
-  console.log(`📌 교사용 관제 센터 : http://localhost:${PORT}/teacher.html`);
-  console.log(`📌 학생용 접속 주소 : http://${LOCAL_IP}:${PORT}/student.html`);
-  console.log(`📌 통합 런처 포털   : http://${LOCAL_IP}:${PORT}/`);
-  console.log('======================================================\n');
-});
+module.exports = {server};

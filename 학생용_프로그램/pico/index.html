@@ -416,6 +416,16 @@
     let stageElapsedSeconds = 0;
     let isStageRunning = false;
     let isSessionEnded = false;
+    let hostRunStarted = false;
+
+    function reportHostEvent(eventType, payload = {}) {
+      const send = sdk => {
+        if (!sdk) return;
+        try { sdk.emitEvent(eventType, payload); } catch (_) { /* Host reporting is best-effort. */ }
+      };
+      if (window.ThinkgrowGameHost) send(window.ThinkgrowGameHost);
+      else if (window.ThinkgrowGameHostPromise) window.ThinkgrowGameHostPromise.then(send);
+    }
 
     // ─── 1. 교사 서버 가동 여부 실시간 확인 (단독 플레이 방지) ───
     async function checkPicoServer() {
@@ -535,7 +545,19 @@
         // 교사가 관제 대시보드에서 시작을 누른 순간 인게임 전환
         currentStage = msg.stageId || currentStage;
         document.getElementById('hudStagePill').innerText = `STAGE ${currentStage}`;
+        if (!hostRunStarted) {
+          hostRunStarted = true;
+          reportHostEvent('started', { stage_index: currentStage });
+        } else {
+          reportHostEvent('stage_changed', { stage_index: currentStage });
+        }
         startGameEngine({ resume: Boolean(msg.resume), elapsedSeconds: Number(msg.elapsedSeconds) || 0 });
+      } else if (msg.event === 'STAGE_CLEARED_CONFIRMED') {
+        reportHostEvent('score_updated', {
+          stages_cleared: Number(msg.stagesCleared) || 0,
+          elapsed_seconds: Number(msg.elapsedSeconds) || 0
+        });
+        reportHostEvent('stage_changed', { stage_index: Number(msg.nextStage) || currentStage + 1 });
       } else if (msg.event === 'STAGE_PAUSE_SIGNAL') {
         isStageRunning = false;
         stageElapsedSeconds = Math.max(0, Number(msg.elapsedSeconds) || 0);

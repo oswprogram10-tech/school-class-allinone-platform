@@ -60,6 +60,8 @@
 !cloud/backup_oidc.py
 !cloud/engine_bridge.py
 !cloud/games_runtime.js
+!cloud/resource_pack_store.py
+!cloud/resource_pack_service.py
 !cloud/engine_state.js
 !cloud/inquiry_service.py
 !cloud/inquiry_routes.py
@@ -110,8 +112,14 @@
 !cloud/school_admin_routes.py
 !cloud/server_game_gateway.js
 !cloud/run-server-game.template.yaml
+!packages/
+!packages/sdk/
+!packages/sdk/game-sdk.mjs
 !서버/
 !서버/classroom_security.js
+!서버/game_worker.js
+!서버/game_state.js
+!서버/game_resource_packs.py
 !게임_서버/
 !게임_서버/game_gateway.js
 !교사용_프로그램/
@@ -164,7 +172,6 @@
 !experiments/eduworld-3d-prototype/vendor/
 !experiments/eduworld-3d-prototype/assets/
 !experiments/eduworld-3d-prototype/assets/**/
-!experiments/eduworld-3d-prototype/assets/**/*.glb
 !experiments/eduworld-3d-prototype/assets/asset-catalog.json
 !experiments/eduworld-3d-prototype/home.html
 !experiments/eduworld-3d-prototype/index.html

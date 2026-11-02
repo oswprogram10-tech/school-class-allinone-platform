@@ -1,10 +1,10 @@
 'use strict';
 const http=require('node:http'),https=require('node:https'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto');
-const {Store}=require('./server/store.cjs'),{Classroom,Fault}=require('./server/classroom.cjs'),{verifyProxy,attachSnapshots}=require('./server/platform.cjs');
+const {Store}=require('./server/store.cjs'),{Classroom,Fault}=require('./server/classroom.cjs'),{verifyProxy,attachSnapshots,restoreScopedSnapshot}=require('./server/platform.cjs');
 const Lessons=require('./src/lessons.js');
 const ROOT=__dirname,VERSION='0.4.0';
 const STATIC=new Set(['home.html','index.html','teacher.html','student.html','room.html','performance.html','map-lab.html','styles.css','classroom.css','assets/asset-catalog.json','src/core.js','src/terrain.js','src/process.js','src/map.js','src/assets.js','src/spaces.js','src/interior-view.js','src/entry-controls.js','src/entry-editor.js','src/glb-loader.js','src/map-editor.js','src/map-lab.js','src/lessons.js','src/app.js','src/api.js','src/teacher.js','src/student.js','src/room.js','src/view.js','src/performance.js','vendor/three.min.js']);
-const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.glb':'model/gltf-binary'};
+const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.glb':'model/gltf-binary','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp'};
 const GLB_ASSET=/^assets\/.+\.glb$/i;
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function worksheetMap(lesson){
@@ -16,6 +16,9 @@ function worksheetMap(lesson){
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420">'+shapes+'</svg>';
 }
 function createApplication(options={}){
+ let assetManifest=null;
+ const manifestPath=options.assetManifest||process.env.CLASSROOM_GAME_ASSET_MANIFEST||null;
+ if(manifestPath){try{assetManifest=JSON.parse(fs.readFileSync(manifestPath,'utf8'));}catch{assetManifest={};}}
  const proxy=options.proxy||null,store=options.store||new Store(options.dataDir||path.join(os.homedir(),'.eduworld-3d','data'));
  const model=new Classroom(store,{now:options.now,proxy:Boolean(proxy)}),setupToken=options.setupToken||crypto.randomBytes(24).toString('base64url');
  const clients=new Set(),limits=new Map();let server,closed=false;
@@ -44,6 +47,7 @@ function createApplication(options={}){
   try{
    requestGuard(req);const url=new URL(req.url,'http://local'),route=url.pathname;
    if(route==='/api/health'){if(proxy&&!verifyProxy(req,proxy,model.now()))throw new Fault('PLATFORM_IDENTITY_REQUIRED',401);return send(res,200,{ok:true,gameId:'eduworld-3d',instance:proxy?.instance||null,accessMode:proxy?'class':'standalone',version:VERSION});}
+   if(route==='/api/assets/status'&&req.method==='GET'){if(proxy&&!verifyProxy(req,proxy,model.now()))throw new Fault('PLATFORM_IDENTITY_REQUIRED',401);return send(res,200,{ok:true,manifestLoaded:Boolean(manifestPath),manifestCount:assetManifest?Object.keys(assetManifest).filter(key=>key!=='__meta__').length:0});}
    if(proxy&&!verifyProxy(req,proxy,model.now()))throw new Fault('PLATFORM_IDENTITY_REQUIRED',401);
    if(route==='/api/bootstrap'&&req.method==='GET')return send(res,200,{needsSetup:!Object.keys(store.data.teachers).length,proxy:Boolean(proxy),recovered:Boolean(store.recovered)});
    if(!['GET','HEAD'].includes(req.method)){
@@ -109,37 +113,163 @@ function createApplication(options={}){
    }
    if(!['GET','HEAD'].includes(req.method))throw new Fault('METHOD_NOT_ALLOWED',405);
    let name=decodeURIComponent(route).replace(/^\//,'')||'home.html';
-   const isGlb=GLB_ASSET.test(name)&&!name.includes('\\')&&!name.split('/').some(part=>part==='.'||part==='..');
-   const filename=path.resolve(ROOT,...name.split('/'));
-   const assetRoot=path.resolve(ROOT,'assets'),relativeAsset=path.relative(assetRoot,filename);
-   const insideAssets=relativeAsset!==''&&relativeAsset!=='..'&&!relativeAsset.startsWith('..'+path.sep)&&!path.isAbsolute(relativeAsset);
-   let validGlb=false;
-   if(isGlb&&insideAssets)try{
-    const realRoot=fs.realpathSync(assetRoot),realFile=fs.realpathSync(filename),realRelative=path.relative(realRoot,realFile);
-    validGlb=realRelative!==''&&realRelative!=='..'&&!realRelative.startsWith('..'+path.sep)&&!path.isAbsolute(realRelative)&&fs.statSync(realFile).isFile();
-   }catch{}
-   if(!STATIC.has(name)&&!validGlb)throw new Fault('FILE_NOT_FOUND',404);
-   if(proxy&&name==='home.html'){const current=actor(req,url);name=current.role==='teacher'?'teacher.html':'student.html';}
-   const assetCache=isGlb?'public, max-age=31536000, immutable':'no-cache';
-   res.writeHead(200,{'Content-Type':MIME[path.extname(filename)]||'application/octet-stream','Cache-Control':assetCache});if(req.method==='HEAD')res.end();else fs.createReadStream(filename).on('error',()=>res.destroy()).pipe(res);
+   if(name.includes('\\')||name.split('/').some(part=>part==='.'||part==='..'))throw new Fault('FILE_NOT_FOUND',404);
+   let filename=null,isAsset=false,verifiedAssetContent=null;
+   if(name.startsWith('assets/')){
+
+    isAsset=true;
+
+    if(assetManifest!==null&&Object.prototype.hasOwnProperty.call(assetManifest,name)){
+
+     const mapped=assetManifest[name];
+
+     let targetPath=null,expectedSha=null,expectedBytes=null,packRoot=null,packKey=null;
+
+     if(typeof mapped==='string'){
+
+      targetPath=mapped;
+
+      const m=assetManifest.__meta__&&assetManifest.__meta__[name];
+
+      if(m){expectedSha=m.sha256;expectedBytes=m.bytes;packRoot=m.pack_root;packKey=m.pack_key;}
+
+     }else if(mapped&&typeof mapped==='object'){
+
+      targetPath=mapped.path;expectedSha=mapped.sha256;expectedBytes=mapped.bytes;packRoot=mapped.pack_root;packKey=mapped.pack_key;
+
+     }
+
+     if(typeof targetPath==='string'&&typeof expectedSha==='string'&&/^[a-f0-9]{64}$/i.test(expectedSha)&&
+
+        Number.isSafeInteger(expectedBytes)&&expectedBytes>=0&&expectedBytes<=32*1024*1024&&
+
+        typeof packRoot==='string'&&typeof packKey==='string'&&packKey&&path.basename(packKey)===packKey&&
+
+        !packKey.includes('/')&&!packKey.includes('\\')){
+
+      try{
+
+       const assetRoot=options.assetDir||process.env.CLASSROOM_GAME_ASSET_DIR;
+
+       if(!assetRoot)throw new Error('RESOURCE_PACK_ROOT_REQUIRED');
+
+       const resolvedAssetRoot=fs.realpathSync(assetRoot);
+
+       if(fs.lstatSync(assetRoot).isSymbolicLink())throw new Error('RESOURCE_PACK_ROOT_REPARSE');
+
+       const packsRoot=path.basename(path.resolve(assetRoot)).toLowerCase()==='packs'?resolvedAssetRoot:path.join(resolvedAssetRoot,'packs');
+
+       const actualPackRoot=path.resolve(packRoot);
+
+       const expectedPackRoot=path.resolve(packsRoot,packKey);
+
+       if(path.relative(expectedPackRoot,actualPackRoot)!=='')throw new Error('RESOURCE_PACK_ROOT_MISMATCH');
+
+       if(fs.lstatSync(actualPackRoot).isSymbolicLink())throw new Error('RESOURCE_PACK_ROOT_REPARSE');
+
+       const realPackRoot=fs.realpathSync(actualPackRoot);
+
+       if(path.relative(expectedPackRoot,realPackRoot)!=='')throw new Error('RESOURCE_PACK_ROOT_ESCAPE');
+
+       const lexicalFile=path.resolve(targetPath);
+
+       const relFile=path.relative(realPackRoot,lexicalFile);
+
+       if(!relFile||relFile==='..'||relFile.startsWith('..'+path.sep)||path.isAbsolute(relFile))throw new Error('RESOURCE_ASSET_ESCAPE');
+
+       let cursor=realPackRoot;
+
+       for(const part of relFile.split(path.sep)){
+
+        cursor=path.join(cursor,part);
+
+        if(fs.lstatSync(cursor).isSymbolicLink())throw new Error('RESOURCE_ASSET_REPARSE');
+
+       }
+
+       const realFile=fs.realpathSync(lexicalFile);
+
+       const realRel=path.relative(realPackRoot,realFile);
+
+       if(!realRel||realRel==='..'||realRel.startsWith('..'+path.sep)||path.isAbsolute(realRel))throw new Error('RESOURCE_ASSET_ESCAPE');
+
+       const stat=fs.statSync(realFile);
+
+       if(!stat.isFile()||stat.size!==expectedBytes)throw new Error('RESOURCE_ASSET_SIZE_MISMATCH');
+
+       const content=fs.readFileSync(realFile);
+
+       const actualSha=crypto.createHash('sha256').update(content).digest('hex');
+
+       if(actualSha.toLowerCase()!==expectedSha.toLowerCase())throw new Error('RESOURCE_ASSET_HASH_MISMATCH');
+
+       filename=realFile;
+
+       verifiedAssetContent=content;
+
+      }catch{}
+
+     }
+
+     if(!filename)throw new Fault('FILE_NOT_FOUND',404);
+
+}else if(STATIC.has(name)){
+     // Core module static asset shipped in signed base package (e.g. assets/asset-catalog.json)
+     try{
+      const candidate=path.resolve(ROOT,...name.split('/'));
+      const realRoot=fs.realpathSync(ROOT),realFile=fs.realpathSync(candidate),rel=path.relative(realRoot,realFile);
+      if(rel!==''&&rel!=='..'&&!rel.startsWith('..'+path.sep)&&!path.isAbsolute(rel)&&fs.statSync(realFile).isFile()){
+       filename=realFile;
+      }
+     }catch{}
+     if(!filename)throw new Fault('FILE_NOT_FOUND',404);
+    }else if(assetManifest===null&&process.env.THINKGROW_CLOUD_RUNTIME!=='1'){
+     // Unconfigured local dev mode fallback
+     try{
+      const candidate=path.resolve(ROOT,...name.split('/'));
+      const assetRoot=path.resolve(ROOT,'assets'),realRoot=fs.realpathSync(assetRoot),realFile=fs.realpathSync(candidate),rel=path.relative(realRoot,realFile);
+      if(rel!==''&&rel!=='..'&&!rel.startsWith('..'+path.sep)&&!path.isAbsolute(rel)&&fs.statSync(realFile).isFile()){
+       filename=realFile;
+      }
+     }catch{}
+     if(!filename&&!STATIC.has(name))throw new Fault('FILE_NOT_FOUND',404);
+    }else{
+     // Configured resource pack mode: missing asset strictly 404 (NEVER fall back to dev assets!)
+     throw new Fault('FILE_NOT_FOUND',404);
+    }
+   }else if(STATIC.has(name)){
+    try{
+     const candidate=path.resolve(ROOT,...name.split('/'));
+     const realRoot=fs.realpathSync(ROOT),realFile=fs.realpathSync(candidate),rel=path.relative(realRoot,realFile);
+     if(rel!==''&&rel!=='..'&&!rel.startsWith('..'+path.sep)&&!path.isAbsolute(rel)&&fs.statSync(realFile).isFile()){
+      filename=realFile;
+     }
+    }catch{}
+    if(!filename)throw new Fault('FILE_NOT_FOUND',404);
+   }else{
+    throw new Fault('FILE_NOT_FOUND',404);
+   }
+   if(!filename||!fs.existsSync(filename))throw new Fault('FILE_NOT_FOUND',404);
+   if(proxy&&name==='home.html'){const current=actor(req,url);name=current.role==='teacher'?'teacher.html':'student.html';filename=path.resolve(ROOT,name);}
+   if(proxy&&['teacher.html','performance.html','map-lab.html'].includes(name)&&actor(req,url).role!=='teacher')throw new Fault('TEACHER_REQUIRED',403);
+   const assetCache=isAsset?'public, max-age=31536000, immutable':'no-cache';
+   res.writeHead(200,{'Content-Type':MIME[path.extname(filename).toLowerCase()]||'application/octet-stream','Cache-Control':assetCache});if(req.method==='HEAD')res.end();else if(verifiedAssetContent!==null)res.end(verifiedAssetContent);else fs.createReadStream(filename).on('error',()=>res.destroy()).pipe(res);
   }catch(error){send(res,error instanceof Fault?error.status:error.code==='STATE_WRITE_FAILED'?503:400,{error:error instanceof Fault?error.code:error.code==='STATE_WRITE_FAILED'?'STATE_WRITE_FAILED':'REQUEST_FAILED'});}
  };
  server=options.tls?https.createServer(options.tls,handler):http.createServer(handler);
  const checkpoint=setInterval(()=>{try{model.flush();}catch{for(const entry of clients)entry.res.end();}},1000);checkpoint.unref();
  return {server,model,store,setupToken,listen(port=8766,host='127.0.0.1'){return new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,host,()=>{server.off('error',reject);resolve(server.address());});});},async close(){if(closed)return;closed=true;clearInterval(checkpoint);for(const entry of clients)entry.res.end();await new Promise(resolve=>server.close(resolve));store.close();}};
 }
-if(require.main===module){
- let app;try{
-  const proxy=process.env.CLASSROOM_GAME_SCOPE?{secret:process.env.CLASSROOM_AUTH_SECRET||process.env.CLASSROOM_INSTANCE_TOKEN,internalToken:process.env.CLASSROOM_INSTANCE_TOKEN,instance:process.env.CLASSROOM_GAME_INSTANCE,scope:JSON.parse(process.env.CLASSROOM_GAME_SCOPE)}:null;
-  if(proxy&&(!proxy.secret||!proxy.instance||typeof proxy.scope.class_id!=='string'||!proxy.scope.class_id))throw Error('PLATFORM_CONFIG_REQUIRED');
-  const tls=process.env.EDUWORLD_TLS_CERT&&process.env.EDUWORLD_TLS_KEY?{cert:fs.readFileSync(process.env.EDUWORLD_TLS_CERT),key:fs.readFileSync(process.env.EDUWORLD_TLS_KEY),minVersion:'TLSv1.2'}:null;
-  const dataDir=process.env.CLASSROOM_GAME_DATA_DIR||process.env.EDUWORLD_DATA_DIR||path.join(process.env.LOCALAPPDATA||os.homedir(),'EduWorld3D','data');
-  app=createApplication({dataDir,proxy,tls,allowedHosts:process.env.EDUWORLD_ALLOWED_HOSTS?.split(','),frameOrigin:process.env.EDUWORLD_FRAME_ORIGIN});attachSnapshots(app.store);
-  const host=process.env.EDUWORLD_HOST||'127.0.0.1';if(!proxy&&!tls&&!['127.0.0.1','::1','localhost'].includes(host))throw Error('TLS_REQUIRED_FOR_NETWORK');app.listen(Number(process.env.CLASSROOM_GAME_PORT||process.env.PORT||8766),host).then(address=>{
-   console.log('EduWorld '+VERSION+' '+(tls?'https':'http')+'://'+(host==='127.0.0.1'?'127.0.0.1':host)+':'+address.port+'/');
-   if(!proxy&&!Object.keys(app.store.data.teachers).length)console.log('처음 교사 등록: '+(tls?'https':'http')+'://127.0.0.1:'+address.port+'/teacher.html#setup='+app.setupToken);
-  }).catch(error=>{console.error(error.message);app.store.close();process.exitCode=1;});
-  for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>app.close().then(()=>process.exit(0)));
- }catch(error){console.error(error.message);process.exitCode=1;}
+function createManagedRuntime(){
+ const proxy=process.env.CLASSROOM_GAME_SCOPE?{secret:process.env.CLASSROOM_AUTH_SECRET||process.env.CLASSROOM_INSTANCE_TOKEN,internalToken:process.env.CLASSROOM_INSTANCE_TOKEN,instance:process.env.CLASSROOM_GAME_INSTANCE,scope:JSON.parse(process.env.CLASSROOM_GAME_SCOPE)}:null;
+ if(!proxy||!proxy.secret||!proxy.instance||typeof proxy.scope.class_id!=='string'||!proxy.scope.class_id)throw Error('PLATFORM_CONFIG_REQUIRED');
+ const dataDir=process.env.CLASSROOM_GAME_DATA_DIR;
+ if(!dataDir)throw Error('PLATFORM_DATA_DIR_REQUIRED');
+ const app=createApplication({dataDir,proxy,allowedHosts:process.env.EDUWORLD_ALLOWED_HOSTS?.split(','),frameOrigin:process.env.EDUWORLD_FRAME_ORIGIN,assetManifest:process.env.CLASSROOM_GAME_ASSET_MANIFEST,assetDir:process.env.CLASSROOM_GAME_ASSET_DIR});
+ attachSnapshots(app.store);
+ app.getCheckpoint=()=>app.store.export();
+ app.restoreCheckpoint=value=>restoreScopedSnapshot(app.store,value);
+ return app;
 }
-module.exports={createApplication,VERSION};
+if(require.main===module){console.error('게임은 생각쑥쑥 교사용 앱에서 실행해 주세요.');process.exitCode=1;}
+module.exports={createApplication,createManagedRuntime,VERSION};

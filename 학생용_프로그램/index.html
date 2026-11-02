@@ -1924,14 +1924,7 @@ function escapeHtml(value) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(scorePayload)
-      }).catch(() => {
-        if(location.protocol==='https:')return;
-        fetch('http://localhost:8001/api/game/score', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(scorePayload)
-        }).catch(() => {});
-      });
+      }).catch(() => {});
 
       if (channel) {
         channel.postMessage({

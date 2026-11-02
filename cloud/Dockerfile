@@ -15,6 +15,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libstdc++6 \
     && rm -rf /var/lib/apt/lists/*
 COPY cloud/ /app/cloud/
+COPY packages/sdk/game-sdk.mjs /app/packages/sdk/game-sdk.mjs
 RUN pip install --no-cache-dir --disable-pip-version-check -r /app/cloud/requirements.txt
 COPY version.json /app/version.json
 COPY ["experiments/eduworld-3d-prototype/", "/app/experiments/eduworld-3d-prototype/"]
@@ -26,6 +27,9 @@ COPY ["학생용_프로그램/alley8/", "/app/학생용_프로그램/alley8/"]
 COPY ["학생용_프로그램/donut/", "/app/학생용_프로그램/donut/"]
 COPY ["학생용_프로그램/pico/", "/app/학생용_프로그램/pico/"]
 COPY ["서버/classroom_security.js", "/app/서버/classroom_security.js"]
+COPY ["서버/game_worker.js", "/app/서버/game_worker.js"]
+COPY ["서버/game_state.js", "/app/서버/game_state.js"]
+COPY ["서버/game_resource_packs.py", "/app/서버/game_resource_packs.py"]
 COPY ["게임_서버/game_gateway.js", "/app/게임_서버/game_gateway.js"]
 COPY ["교사용_프로그램/qrcode.min.js", "/app/교사용_프로그램/qrcode.min.js"]
 USER app

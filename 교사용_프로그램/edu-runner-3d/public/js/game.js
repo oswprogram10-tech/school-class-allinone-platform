@@ -1544,6 +1544,14 @@ function hideExpl() {
 
 /* =============== 세션 복구 / 소켓 통신 =============== */
 const skey = () => 'er_sess_' + (ROOM || 'demo');
+function reportHostEvent(eventType, payload = {}) {
+  const send = sdk => {
+    if (!sdk) return;
+    try { sdk.emitEvent(eventType, payload); } catch (_) { /* Host reporting is best-effort. */ }
+  };
+  if (window.ThinkgrowGameHost) send(window.ThinkgrowGameHost);
+  else if (window.ThinkgrowGameHostPromise) window.ThinkgrowGameHostPromise.then(send);
+}
 function persist() {
   if (!ROOM || !session) return;
   sessionStorage.setItem(skey(), JSON.stringify({
@@ -1560,11 +1568,24 @@ function reportAction(event, body = {}) {
       if (S.state !== 'over') S.state = 'wait';
       stopBGM();
       showWaiting('⚠ ' + esc(res.error) + '<br><button onclick="location.reload()">기록을 복구하고 다시 연결</button>');
+    } else if (event === 'player:passed_gate' && res?.progress) {
+      const answer = res.progress.answers?.[body.qIndex];
+      if (answer) reportHostEvent('question_answered', {
+        question_index: body.qIndex, choice: answer.choice,
+        is_correct: answer.isCorrect, time_ms: answer.timeMs
+      });
+      reportHostEvent('score_updated', { score: res.progress.score, lives: res.progress.lives });
+      reportHostEvent('stage_changed', { stage_index: res.progress.qIndex });
     } else if (event === 'player:finished' && res?.progress) {
       S.score = res.progress.score;
       S.lives = res.progress.lives;
       if ($('resultScore')) $('resultScore').textContent = S.score;
       updateHud();
+      reportHostEvent('completed', {
+        score: res.progress.score,
+        correct_count: res.progress.answers.filter(answer => answer && answer.isCorrect).length,
+        question_count: game.questions.length
+      });
     }
   });
 }
@@ -1662,6 +1683,7 @@ async function boot() {
       endRun(res.progress.endReason || 'stopped', false);
     } else if (res.status === 'RUNNING') {
       started = true;
+      reportHostEvent('started', { resumed: true });
       startGame(res.progress);
     } else {
       started = false;
@@ -1681,6 +1703,7 @@ async function boot() {
     if (started) return;
     started = true;
     game = g;
+    reportHostEvent('started', { resumed: false });
     startGame(null);
   });
   socket.on('game:ended', (res = {}) => {

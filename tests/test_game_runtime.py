@@ -45,6 +45,7 @@ class GameRuntimeTests(unittest.TestCase):
                 list(pool.map(lambda _:self.runtime.start('pico'),range(8)))
             launch.assert_called_once()
             self.assertEqual(launch.call_args.kwargs['env']['PICO_PORT'],'5000')
+            self.assertEqual(launch.call_args.args[0], ['node', str(ROOT/'서버'/'game_worker.js'), 'pico'])
 
     def test_unhealthy_start_does_not_claim_success_or_spawn_duplicate(self):
         self.runtime.states['pico'].update(proc=Mock(pid=42,poll=Mock(return_value=None)),started=0)

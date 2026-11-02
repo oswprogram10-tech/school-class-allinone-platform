@@ -1,0 +1,43 @@
+{
+  "game_id": "alley8",
+  "version": "1.0.0-g4.4",
+  "unsigned_candidate": false,
+  "production_trusted": false,
+  "server_file_count": 17,
+  "server_unpacked_bytes": 760533,
+  "client_file_count": 7,
+  "client_unpacked_bytes": 719702,
+  "cloud_source": {
+    "valid": true,
+    "package_hash": "361ee802f564d51964b318788c17ead04e1b7a940197acb8fd5a8a1ae0c71406",
+    "content_hash": "3ea950be694381ad368fca068a4e6ecf78f2adf17b163f0bf3aef87e9dc98d20",
+    "package_bytes": 198474,
+    "file_count": 20
+  },
+  "server_files": {
+    "manifest.json": "6059b8190b9507983f4ca5c11b1c2852d61b5fb3838cfbadda93ba2f0e8c517d",
+    "packages/sdk/server-state.cjs": "d5e5879cc2e12c14c3839801afdc6c6693fd09f1e9c7ce042952259e9aaf8dd7",
+    "packages/server-runtime/cloud-entry.cjs": "336effd4b2d328938152ca582ff155a4f8c514f8354cf2f243669cdd5466fc3c",
+    "packages/server-runtime/sqlite-checkpoint.cjs": "b444b4094d297c23923dad3e01140e70b7b0cd723c74e580d9dd97af5259b1e5",
+    "server-entry.js": "34898331ecee41424df64ed6ccffadf88771267bb0485a69da0019f5cb6efc04",
+    "교사용_프로그램/alley8/css/teacher.css": "eb835247169d4fa64d9c9160d891b438cedede65ef0ea1cd2d219ad5ea46d373",
+    "교사용_프로그램/alley8/data/default_quizzes.json": "162664d672b097a123a5610c71c8293744dacea0d94992b8feda899136852ae3",
+    "교사용_프로그램/alley8/index.html": "b15ad11bd6290bf706f2611228e0efe7fea1c71073b68c96291d47aa2f5b9bbc",
+    "교사용_프로그램/alley8/js/teacher.js": "5fce8772dfb32839f441c3ff024f700c6822a4666255a8268b7ef8e8d30cd381",
+    "교사용_프로그램/alley8/server.js": "383065991da14f6b60b0cb604f47598e8c635d88a00952a152a0dd276e522692",
+    "서버/classroom_security.js": "d95cd1c97002c716822f97aa3a25025fc0ad4c70722ec309c9b27bceed9140fa",
+    "서버/game_state.js": "e709aedde1a546bbb11be379a10fedfef4ec2cf8a298768921478ae66caf191a",
+    "서버/game_worker.js": "98518def09485d8ba67f05c740cf1ed29a39ea28ed1efbdd7c65484b3346430d",
+    "학생용_프로그램/alley8/css/style.css": "34e514c56435772645db43625946e946702f9c4e4a7142993463c2379e2d787b",
+    "학생용_프로그램/alley8/index.html": "83c72dbeb304f2bb16191c4890ce2c039f60677584b8472647f86077628571ac",
+    "학생용_프로그램/alley8/js/game.js": "dedcef177d993c34c7e7780257865bbb00054ee0877cc8bd00919b84d485526f",
+    "학생용_프로그램/alley8/js/three.min.js": "7ae04663bb431808bc025280122162029ea3a354efc5fcca8bd8f95d1a1933e9"
+  },
+  "pending": [
+    "Actual Firebase admission, revocation and long-session reauthentication",
+    "Signed Windows installation and school LAN/device acceptance",
+    "Public marketplace activation and default release-lock inclusion"
+  ],
+  "signed_candidate": true,
+  "rights_confirmation": "Project owner confirmed direct creation or free-public-distribution rights for all included code, media and learning content on 2026-11-02."
+}

@@ -1,0 +1,59 @@
+{
+  "candidate": "artifacts\\game-modules\\thinkgrow\\eduworld-3d\\1.0.0-g4.3",
+  "resource_pack_transfer_limits": {
+    "pack_count": 61,
+    "archive_bytes_total": 299405205,
+    "largest_archive_bytes": 6538916,
+    "individual_upload_limit_bytes": 52428800,
+    "individual_archives_within_limit": true,
+    "monolithic_archive_used": false
+  },
+  "synthetic_actors": true,
+  "production_data_used": false,
+  "production_deployed": false,
+  "checks": [
+    {
+      "check": "signed_release_contract",
+      "passed": true,
+      "package_sha256": "34dce959231835702ed50b6033e51d20e69cb46221ca508d26c03905fb35b839"
+    },
+    {
+      "check": "signed_module_installed",
+      "passed": true,
+      "module_id": "eduworld-3d",
+      "version": "1.0.0-g4.3"
+    },
+    {
+      "check": "runtime_extracted_outside_signed_package",
+      "passed": true,
+      "entry_file": "server-entry.js"
+    },
+    {
+      "check": "teacher_host_started_signed_release",
+      "passed": true,
+      "port": 8100,
+      "phase": "healthy"
+    },
+    {
+      "check": "health_route_requires_host_ticket",
+      "passed": true
+    },
+    {
+      "check": "teacher_page_served_by_installed_release",
+      "passed": true
+    },
+    {
+      "check": "student_page_served_by_installed_release",
+      "passed": true
+    },
+    {
+      "check": "signed_release_checkpoint_recovers_after_child_exit",
+      "passed": true
+    }
+  ],
+  "complete": true,
+  "cleanup": {
+    "temporary_installation_removed": true,
+    "resource_pack_data_was_temporary": true
+  }
+}

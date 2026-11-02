@@ -13,6 +13,7 @@ from .game_manifest import (
     ManifestSecurityError,
 )
 from .game_ports import LEGACY_FIXED_PORTS, PortPool
+from .game_artifact_runtime import installed_runtime_path, verify_extracted_windows_server
 
 
 @dataclass(frozen=True)
@@ -45,6 +46,9 @@ class GameModuleDescriptor:
     module_dir: Optional[Path]
     manifest: Dict[str, Any]
     port: Optional[int] = None
+    asset_manifest: Optional[Dict[str, str]] = None
+    has_resource_packs: bool = False
+    runtime_dir: Optional[Path] = None
 
     @property
     def title(self) -> str:
@@ -360,6 +364,9 @@ class GameRegistry:
                         trusted_keys=self.trusted_keys,
                     )
                     module_id = manifest["id"]
+                    runtime_dir = installed_runtime_path(self.installed_dir, manifest)
+                    if runtime_dir and not verify_extracted_windows_server(item, manifest, runtime_dir):
+                        raise ManifestSecurityError("분리된 서버 실행 파일이 서명된 Windows artifact와 다르거나 설치되지 않았습니다.")
 
                     # Duplicate check
                     if module_id in new_modules:
@@ -370,9 +377,26 @@ class GameRegistry:
                     port = None
                     if manifest["runtime"]["type"] in ("node_builtin", "node_packaged"):
                         try:
-                            port = self.port_pool.get_port(module_id)
+                            port = self.port_pool.get_port(module_id, legacy=False)
                         except OSError:
                             port = None
+
+                    asset_manifest = None
+                    has_resource_packs = "resource_packs" in manifest
+                    # R1: Check host-managed mappings first (outside signed package)
+                    host_mapping_file = self.project_root / "서버" / "data" / "resource_packs" / "mappings" / f"{module_id}.asset_manifest.json"
+                    if host_mapping_file.is_file():
+                        try:
+                            asset_manifest = json.loads(host_mapping_file.read_text(encoding="utf-8"))
+                            has_resource_packs = True
+                        except (OSError, json.JSONDecodeError):
+                            pass
+                    elif (item / "asset_manifest.json").is_file():
+                        try:
+                            asset_manifest = json.loads((item / "asset_manifest.json").read_text(encoding="utf-8"))
+                            has_resource_packs = True
+                        except (OSError, json.JSONDecodeError):
+                            pass
 
                     new_modules[module_id] = GameModuleDescriptor(
                         id=module_id,
@@ -391,6 +415,9 @@ class GameRegistry:
                         module_dir=item,
                         manifest=manifest,
                         port=port,
+                        asset_manifest=asset_manifest,
+                        has_resource_packs=has_resource_packs,
+                        runtime_dir=runtime_dir,
                     )
                 except (ManifestError, ManifestSecurityError):
                     # Bad or unverified manifest: safely skip without crashing registry

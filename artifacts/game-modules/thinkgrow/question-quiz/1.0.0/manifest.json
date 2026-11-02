@@ -1,0 +1,117 @@
+{
+  "schema_version": "2.0.0",
+  "identity": {
+    "publisher_id": "thinkgrow",
+    "game_id": "question-quiz",
+    "version": "1.0.0",
+    "release_id": "thinkgrow/question-quiz@1.0.0",
+    "content_sha256": "b8b9f4abe6b7d20c6e26c5ff93a984ae691867cba6162aa3fc3c69414f58f710",
+    "signing_key_id": "thinkgrow-content-game-2026-11-02"
+  },
+  "compatibility": {
+    "host_api": "^2.0.0",
+    "sdk": "^2.0.0",
+    "event_schema": "^1.0.0",
+    "runtimes": [
+      {
+        "type": "webview",
+        "version": ">=120"
+      }
+    ],
+    "platforms": [
+      {
+        "os": "windows",
+        "architecture": "x64",
+        "minimum_os": "10.0",
+        "webview": ">=120"
+      },
+      {
+        "os": "android",
+        "architecture": "arm64",
+        "minimum_os": "10",
+        "webview": ">=120"
+      },
+      {
+        "os": "ios",
+        "architecture": "arm64",
+        "minimum_os": "16.0",
+        "webview": ">=120"
+      },
+      {
+        "os": "macos",
+        "architecture": "arm64",
+        "minimum_os": "13.0",
+        "webview": ">=120"
+      }
+    ]
+  },
+  "modes": {
+    "cloud": {
+      "availability": "unsupported",
+      "verification": "not_run",
+      "reason": "Content game runs through host webview and common content API without dedicated container"
+    },
+    "classroom": {
+      "availability": "supported",
+      "verification": "verified",
+      "reason": "Content game running on teacher host and classroom webview client with verified game_content_local"
+    },
+    "solo": {
+      "availability": "unsupported",
+      "verification": "not_run",
+      "reason": "Content games require a classroom session"
+    }
+  },
+  "artifacts": {
+    "client": {
+      "kind": "static_zip",
+      "path": "artifacts/client.zip",
+      "sha256": "64de1eb80fe8147d4ed7c2c1b9b3c33d7d9e5ecc2c2b1fe66adcef81cc95a351",
+      "bytes": 7011
+    },
+    "cloud_server": null,
+    "windows_local_server": null
+  },
+  "entrypoints": {
+    "student": "index.html",
+    "teacher": "teacher.html",
+    "static": "index.html",
+    "server": null,
+    "server_health": null
+  },
+  "capabilities": {
+    "checkpoint": "none",
+    "context": [
+      "class",
+      "student",
+      "install",
+      "release",
+      "run"
+    ],
+    "events": [
+      "started",
+      "question_answered",
+      "score_updated",
+      "completed"
+    ],
+    "files": [],
+    "network_origins": []
+  },
+  "persistence": {
+    "settings_schema": "1.0.0",
+    "content_schema": "1.0.0",
+    "run_schema": "1.0.0",
+    "student_data_schema": "1.0.0",
+    "restore": "preserve"
+  },
+  "rights": {
+    "code_license": "MIT",
+    "asset_licenses": [],
+    "price": {
+      "amount": 0,
+      "currency": "KRW"
+    },
+    "age_rating": "all_ages",
+    "personal_data": "pseudonymous"
+  }
+}

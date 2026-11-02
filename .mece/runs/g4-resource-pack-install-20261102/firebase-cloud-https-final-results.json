@@ -1,0 +1,25 @@
+{
+  "project": "tg-g4-auth-20261102",
+  "production_deployed": false,
+  "test_build_id": "37dc62fd-e8c0-490a-bb8b-0ee1fc146e96",
+  "test_revision": "g4-auth-api-00004-9l6",
+  "checkpoint_content_addressed_pointer_verified": true,
+  "checkpoint_regression_tests_passed": 5,
+  "revocation": {
+    "before_gateway": 200,
+    "after_api": 401,
+    "after_ticket": 401,
+    "after_gateway": 401,
+    "synthetic_owner_restored": true
+  },
+  "websocket_connect_reconnect_verified": true,
+  "browser_ui_verified": false,
+  "browser_blocker": "Local browser use is disabled in Work settings",
+  "long_session_result": "inconclusive; process canceled after >62 wall-clock minutes without completion",
+  "test_project_deletion_requested": true,
+  "remaining": [
+    "Actual browser cookie/Origin acceptance: local browser use is disabled in Work settings.",
+    "Repeat the >55-minute original-run reauthentication test: this attempt was inconclusive and canceled after more than 62 wall-clock minutes without a result.",
+    "Resolve and verify gateway readiness during a CPU-throttled Cloud Run cold start; test initialization used continuous CPU allocation."
+  ]
+}

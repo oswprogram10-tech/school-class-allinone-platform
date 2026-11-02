@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
 from 서버.essay_service import EssayService
+from 서버.game_checkpoints import GameCheckpointStore, checkpoint_metadata, companion_path
 
 
 def readonly(path):
@@ -69,9 +70,16 @@ def inspect(path):
                 'foundation_sha256':foundation.hexdigest(),'foundation_counts':foundation_counts,'free_bytes':shutil.disk_usage(Path(path).absolute().parent).free}
 
 
-def backup(source, output):
+def backup(source, output, *, checkpoint_source=None):
     source=Path(source).absolute();target=Path(output).absolute()
     if source==target or target.exists():raise ValueError('새 백업 파일 경로를 지정하세요. 기존 파일은 덮어쓰지 않습니다.')
+    game_source = Path(checkpoint_source) if checkpoint_source else (companion_path(source) if checkpoint_source is None else None)
+    game_target = target.with_name(target.name + ".games.sqlite3")
+    game_check = None
+    if game_source is not None and game_source.is_file():
+        if game_target.exists() or game_source.resolve() == game_target.resolve():
+            raise ValueError('새 게임 저장 백업 경로가 필요합니다. 기존 파일은 덮어쓰지 않습니다.')
+        game_check = checkpoint_metadata(game_source)
     check=inspect(source)
     if check['integrity']!='ok' or check['foreign_key_errors']:raise ValueError('원본 DB 무결성이 올바르지 않습니다.')
     target.parent.mkdir(parents=True,exist_ok=True)
@@ -79,11 +87,35 @@ def backup(source, output):
     verified=inspect(target)
     if check['records_sha256']!=verified['records_sha256']:raise ValueError('백업 원문 대조에 실패했습니다. 원본은 그대로 유지됩니다.')
     if check['foundation_sha256']!=verified['foundation_sha256']:raise ValueError('백업 권한·학생 처리 기록 대조에 실패했습니다.')
+    if game_check is not None:
+        # Each SQLite snapshot is consistent. Operators run this outside lessons.
+        # There is no claim of one atomic transaction across two independent databases.
+        with game_target.open("xb"):
+            pass
+        with closing(readonly(game_source)) as db, closing(sqlite3.connect(game_target)) as destination:
+            db.backup(destination)
+        game_verified = checkpoint_metadata(game_target)
+        if game_check != game_verified:
+            raise ValueError('게임 저장 백업 대조에 실패했습니다. 원본은 보존됩니다.')
+        verified["game_checkpoints"] = {**game_verified, "file": game_target.name}
     return verified
 
 
 def restore(source, output):
-    before=backup(source,output)
+    source_path = Path(source).absolute()
+    paired = source_path.with_name(source_path.name + ".games.sqlite3")
+    # A restore never guesses a different live checkpoint file in the backup directory.
+    restored_games = Path(output).absolute().with_name(Path(output).name + ".games.sqlite3")
+    if restored_games.exists():
+        raise ValueError('복구 대상의 게임 저장 파일이 이미 있습니다. 새 경로를 지정해 주세요.')
+    before=backup(source,output,checkpoint_source=paired if paired.is_file() else False)
+    if "game_checkpoints" not in before:
+        # An explicit empty companion prevents an essay-only restore from adopting
+        # unrelated live checkpoints in the same directory on its first launch.
+        with restored_games.open("xb"):
+            pass
+        GameCheckpointStore(restored_games).connect().close()
+        before["game_checkpoints"] = {**checkpoint_metadata(restored_games), "file": restored_games.name}
     # Only a newly created restore candidate is migrated; the live DB is untouched.
     service=EssayService(output)
     with service.connection() as db:
@@ -94,6 +126,8 @@ def restore(source, output):
         db.execute('UPDATE essay_ai_accounts SET enabled=0')
     after=inspect(output)
     if before['records_sha256']!=after['records_sha256']:raise ValueError('복구한 평가 원문이 원본과 다릅니다.')
+    if "game_checkpoints" in before:
+        after["game_checkpoints"] = before["game_checkpoints"]
     after['sessions_revoked']=True;return after
 
 

@@ -1,0 +1,15 @@
+{
+  "format": "thinkgrow.server-game-release-evidence/1",
+  "game_id": "alley8",
+  "version": "1.0.0-g4.4",
+  "cloud_source_package_sha256": "361ee802f564d51964b318788c17ead04e1b7a940197acb8fd5a8a1ae0c71406",
+  "cloud_image": "us-central1-docker.pkg.dev/schoolclassscorecheck/server-game-images/g-361ee802f564d51964b31878@sha256:ae95c3b03da4dd194c88a14a94a7d1aa5cc04e4e7f244058b3864c3892d50555",
+  "cloud_build_id": "832f3e67-eeb8-437b-b14d-48c1cfdf0b6f",
+  "cloud_validation_sha256": "bfa9722b8ac1e3592e0fc12495f233078b1a3911679a6ac0f5c9aaafdfacdbb7",
+  "passed_cloud_checks": 14,
+  "synthetic_actors": true,
+  "owner_rights_confirmed": true,
+  "owner_rights_confirmation_date": "2026-11-02",
+  "production_deployed": false,
+  "real_firebase_auth_tested": false
+}

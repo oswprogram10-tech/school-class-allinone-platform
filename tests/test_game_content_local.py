@@ -18,6 +18,15 @@ class GameContentLocalTests(unittest.TestCase):
         self.temp_dir = tempfile.TemporaryDirectory(dir=temp_root)
         self.db_path = Path(self.temp_dir.name) / "synthetic.sqlite3"
         self.service = EssayService(self.db_path)
+        mod_dir = Path(self.temp_dir.name) / "installed_modules"
+        self.service.installed_modules_dir = mod_dir
+        for gid in ("question-quiz", "class-goal"):
+            g_path = mod_dir / gid
+            g_path.mkdir(parents=True, exist_ok=True)
+            (g_path / "manifest.json").write_text(json.dumps({
+                "schema_version": "1.0", "id": gid, "name": gid, "version": "1.0.0",
+                "runtime": {"type": "content-game", "entry_file": "index.html"}
+            }), encoding="utf-8")
         essay_api._store = self.service
         self.teacher = self.service.register_teacher({
             "login": "game-content-local-teacher", "name": "문항 교사",

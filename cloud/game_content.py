@@ -186,6 +186,30 @@ class GameContentService:
                 rows.append(self._set_summary({**row, "id": snap.id}))
         return sorted(rows, key=lambda row: str(row.get("created_at") or ""), reverse=True)
 
+
+    def _is_module_installed(self, teacher_id, game_id):
+        hashed_id = "install-" + hashlib.sha256(f"{teacher_id}:{game_id}".encode("utf-8")).hexdigest()[:32]
+        snap = self.db.collection("gameModules").document(hashed_id).get()
+        if snap.exists and (snap.to_dict() or {}).get("status") == "installed":
+            return True
+        legacy_id = f"inst__{teacher_id}__{game_id}"
+        snap_leg = self.db.collection("gameModules").document(legacy_id).get()
+        if snap_leg.exists and (snap_leg.to_dict() or {}).get("status") == "installed":
+            return True
+        snap_direct = self.db.collection("gameModules").document(game_id).get()
+        if snap_direct.exists:
+            d = snap_direct.to_dict() or {}
+            if d.get("owner_id") == teacher_id and d.get("status") == "installed":
+                return True
+        try:
+            for doc in self.db.collection("gameModules").where("owner_id", "==", teacher_id).stream():
+                d = doc.to_dict() or {}
+                if (d.get("source_module_id") == game_id or doc.id == game_id) and d.get("status") == "installed":
+                    return True
+        except Exception:
+            pass
+        return False
+
     def start(self, actor, payload):
         if not isinstance(payload, dict) or set(payload) - {"class_id", "set_id", "game_id", "goal_target"}:
             raise IdentityError("게임 시작 정보를 확인해 주세요.", 400, "INVALID_REQUEST")
@@ -195,6 +219,12 @@ class GameContentService:
         if game_id not in GAME_MODES:
             raise IdentityError("지원하지 않는 문항 게임 모드입니다.", 400, "GAME_MODE_UNSUPPORTED")
         teacher_id = self._teacher_class(actor, class_id)
+        if not self._is_module_installed(teacher_id, game_id):
+            raise IdentityError(
+                f"'{game_id}' 게임 모듈이 설치되어 있지 않습니다. 게임 카탈로그에서 먼저 설치해 주세요.",
+                404,
+                "MODULE_NOT_INSTALLED"
+            )
         set_ref = self.db.collection("gameContentSets").document(set_id)
         set_snap = set_ref.get()
         content_set = set_snap.to_dict() if set_snap.exists else None
@@ -475,3 +505,110 @@ class GameContentService:
         summary["room_code"] = room_data.get("room_code")
         summary["participant_count"] = len((room_data.get("participants") or {}))
         return {"session": summary}
+
+    def sync_records(self, actor, class_id, payload):
+        if not isinstance(payload, dict):
+            raise IdentityError("동기화 페이로드를 확인해 주세요.", 400, "INVALID_REQUEST")
+        class_id = _safe_id(class_id, "학급 ID")
+        teacher_id = self._teacher_class(actor, class_id)
+
+        active_students = set()
+        for doc in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+            data = doc.to_dict() or {}
+            if data.get("active") is True:
+                active_students.add(data.get("student_id") or doc.id.split("__")[-1])
+
+        records = payload.get("records") or payload.get("attempts") or []
+        if not isinstance(records, list):
+            raise IdentityError("동기화할 기록 목록을 확인해 주세요.", 400, "INVALID_REQUEST")
+
+        synced_count = 0
+        skipped_count = 0
+        now = _now()
+
+        for rec in records:
+            if not isinstance(rec, dict):
+                skipped_count += 1
+                continue
+            student_id = rec.get("student_id")
+            if not student_id or (active_students and student_id not in active_students):
+                skipped_count += 1
+                continue
+
+            problem_id = rec.get("problem_id")
+            if not problem_id:
+                skipped_count += 1
+                continue
+
+            game_id = rec.get("game_id", "question-quiz")
+            session_id = rec.get("session_id") or f"offline__{class_id}__{game_id}"
+            request_id = rec.get("request_id") or f"req__{rec.get('id', uuid.uuid4().hex)}"
+            attempt_id = _digest(session_id, student_id, problem_id, request_id)
+
+            attempt_ref = self.db.collection("gameContentAttempts").document(attempt_id)
+            progress_ref = self.db.collection("gameContentProgress").document(
+                self._progress_id(session_id, student_id, problem_id)
+            )
+
+            score = int(rec.get("score", 0))
+            max_score = int(rec.get("max_score", score or 1))
+            solved = bool(rec.get("is_correct") or rec.get("solved") or False)
+            attempt_num = min(MAX_ATTEMPTS, max(1, int(rec.get("attempt_number") or rec.get("attempts") or 1)))
+
+            if attempt_ref.get().exists:
+                skipped_count += 1
+                continue
+
+            progress_snap = progress_ref.get()
+            existing_progress = progress_snap.to_dict() if progress_snap.exists else {}
+            old_score = int(existing_progress.get("score", 0))
+            new_score = max(old_score, score)
+            new_solved = bool(existing_progress.get("solved") or solved)
+            new_attempts = max(int(existing_progress.get("attempts", 0)), attempt_num)
+
+            attempt_doc = {
+                "class_id": class_id,
+                "session_id": session_id,
+                "set_id": rec.get("set_id", "offline_set"),
+                "game_id": game_id,
+                "owner_id": teacher_id,
+                "student_id": student_id,
+                "problem_id": problem_id,
+                "score": score,
+                "max_score": max_score,
+                "is_correct": solved,
+                "attempt_number": attempt_num,
+                "official_grade": False,
+                "created_at": rec.get("created_at") or now,
+                "synced_at": now,
+            }
+
+            progress_doc = {
+                "class_id": class_id,
+                "session_id": session_id,
+                "set_id": rec.get("set_id", "offline_set"),
+                "game_id": game_id,
+                "owner_id": teacher_id,
+                "student_id": student_id,
+                "problem_id": problem_id,
+                "question_type": rec.get("question_type", "multiple_choice"),
+                "subject": rec.get("subject", ""),
+                "attempts": new_attempts,
+                "solved": new_solved,
+                "score": new_score,
+                "max_score": max_score,
+                "official_grade": False,
+                "updated_at": now,
+            }
+
+            attempt_ref.set(attempt_doc)
+            progress_ref.set(progress_doc)
+            synced_count += 1
+
+        return {
+            "success": True,
+            "class_id": class_id,
+            "synced_count": synced_count,
+            "skipped_count": skipped_count,
+            "official_grade": False,
+        }

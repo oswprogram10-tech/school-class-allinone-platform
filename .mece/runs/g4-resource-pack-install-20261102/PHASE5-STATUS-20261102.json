@@ -1,0 +1,280 @@
+{
+  "phase5_complete": true,
+  "phase6_started": true,
+  "resource_release_candidate_signed": true,
+  "full_pack_count": 61,
+  "full_cloud_storage_checks": 68,
+  "full_cloud_storage_passed": true,
+  "cloud_run_test_complete": true,
+  "cloud_run_build_id": "93030de4-8e94-4e16-b505-19110375f39b",
+  "cloud_run_image": "us-central1-docker.pkg.dev/schoolclassscorecheck/server-game-images/tg-g4-resource-d500ac09837c@sha256:759a21c7a131fb9ab7a4e0444b80dedca710a786092c4d1fa8045696921694f2",
+  "browser_identity": "synthetic",
+  "browser_transport": "Cloud Run HTTPS",
+  "registry_runtime": "read-only test snapshot; real Firestore registration/revocation tested separately",
+  "production_deployed": false,
+  "production_resource_release_activated": false,
+  "final_teacher_host_install": {
+    "complete": true,
+    "checks_passed": 8,
+    "candidate": "artifacts/game-modules/thinkgrow/eduworld-3d/1.0.0-g4.3",
+    "package_sha256": "34dce959231835702ed50b6033e51d20e69cb46221ca508d26c03905fb35b839",
+    "entrypoint": "server-entry.js",
+    "resource_pack_count": 61,
+    "resource_pack_archive_bytes_total": 299405205,
+    "resource_pack_largest_archive_bytes": 6538916,
+    "individual_upload_limit_bytes": 52428800,
+    "resource_packs_downloaded_as_individual_archives": true,
+    "resource_pack_files": 11866,
+    "resource_pack_unpacked_bytes": 1990128131,
+    "synthetic_actors": true,
+    "actual_firebase_auth": false,
+    "production_deployed": false,
+    "temporary_files_removed": true,
+    "results": ".mece/runs/g4-resource-pack-install-20261102/final-teacher-host-install-results.json",
+    "checks_total": 8
+  },
+  "remaining": [],
+  "cleanup": {
+    "full_pack_trial": {
+      "objects_deleted": 62,
+      "objects_remaining": 0,
+      "marker_exists": false
+    },
+    "cloud_run_trial": {
+      "test_service_deleted": true,
+      "runtime_account_deleted": true,
+      "temporary_bucket_permission_removed": true,
+      "temporary_repository_permission_removed": true,
+      "build_context_deleted": true,
+      "test_image_retained": "us-central1-docker.pkg.dev/schoolclassscorecheck/server-game-images/tg-g4-resource-d500ac09837c@sha256:759a21c7a131fb9ab7a4e0444b80dedca710a786092c4d1fa8045696921694f2"
+    },
+    "cloud_run_pack_trial": {
+      "objects_deleted": 3,
+      "objects_remaining": 0,
+      "marker_exists": false
+    },
+    "final_teacher_host_large_temp_install_removed_after_audit": true,
+    "firebase_auth_trial": {
+      "project": "tg-g4-auth-20261102",
+      "project_deletion_requested": true,
+      "synthetic_data_only": true,
+      "long_session_process_terminated": true
+    },
+    "cold_start_trial": {
+      "project": "tg-g4-cold-20261102",
+      "state": "DELETE_REQUESTED"
+    }
+  },
+  "runnable_eduworld_candidate": "artifacts/game-modules/thinkgrow/eduworld-3d/1.0.0-g4.3",
+  "runnable_candidate_contract": {
+    "valid": true,
+    "contract": "v2",
+    "publishable": true,
+    "id": "thinkgrow/eduworld-3d",
+    "version": "1.0.0-g4.3",
+    "content_sha256": "ac37312cc76563ee4b544b5f2c0531327fc4fccf505dcd0fd7963728538d978a",
+    "package_sha256": "34dce959231835702ed50b6033e51d20e69cb46221ca508d26c03905fb35b839",
+    "signature_status": "verified"
+  },
+  "eduworld_cloud_checks": 14,
+  "eduworld_cloud_image": "us-central1-docker.pkg.dev/schoolclassscorecheck/server-game-images/g-be1d1f454ed7be75c77fccc5@sha256:e8dd5a6309480e20f05cd712b0bd7ada09f3cf466ff9e614906b6dfec981a920",
+  "final_game_release_checks": 69,
+  "final_game_release_passed": true,
+  "final_game_release_cleanup": {
+    "objects_deleted": 62,
+    "objects_remaining": 0,
+    "marker_exists": false
+  },
+  "candidate_lock": ".mece/runs/g4-resource-pack-install-20261102/eduworld-game-candidate-lock.json",
+  "published_lock_changed": false,
+  "post_signature_hardening_regression": {
+    "suite": "test_server_game_bundles, test_game_installer_phase4, test_game_manifest, test_game_registry",
+    "total": 50,
+    "passed": 50,
+    "failed": 0,
+    "skipped": 0,
+    "signature_verification_shortcut_removed": true
+  },
+  "server_game_candidate_lock": {
+    "candidate_lock": ".mece/runs/g4-resource-pack-install-20261102/server-game-candidate-lock-g4.7.json",
+    "checks_file": ".mece/runs/g4-resource-pack-install-20261102/server-game-candidate-lock-results-g4.7.json",
+    "checks_passed": 4,
+    "all_valid": true,
+    "all_signatures_verified": true,
+    "games": [
+      {
+        "id": "thinkgrow/alley8",
+        "version": "1.0.0-g4.4",
+        "package_sha256": "d2fefa07a65bde580ed89ee098bdf17451404f7ad42a23eab76a5330ab8ca0d5"
+      },
+      {
+        "id": "thinkgrow/donut",
+        "version": "1.0.0-g4.4",
+        "package_sha256": "f55ca333c79f770c69f0b4b4cb286a052507244403597d430586b32d582ef2f9"
+      },
+      {
+        "id": "thinkgrow/pico",
+        "version": "1.0.0-g4.4",
+        "package_sha256": "42832e7bcc9c207d4011e301b0b12390ac5e6aa35561f8f2f8c150ed273a94ef"
+      },
+      {
+        "id": "thinkgrow/edu-runner-3d",
+        "version": "1.0.0-g4.7",
+        "package_sha256": "30eb35ee29166c1fde1539772afa8ba6c406ba444cd3e962fd5b55c6a8781826"
+      }
+    ],
+    "production_lock_changed": false
+  },
+  "server_game_host_runtime": {
+    "game_id": "edu-runner-3d",
+    "version": "1.0.0-g4.7",
+    "checks_passed": 8,
+    "checks_total": 8,
+    "complete": true,
+    "results": ".mece/runs/g4-resource-pack-install-20261102/signed-server-game-host-results-g4.7-diagnostic.json",
+    "production_data_used": false,
+    "production_deployed": false
+  },
+  "user_decisions": {
+    "school_lan_acceptance_required_for_phase5": false,
+    "physical_device_acceptance_required_for_phase5": false,
+    "waived_by_user_on": "2026-11-02",
+    "browser_acceptance_required_for_phase5": false,
+    "reauthentication_after_55_minutes_required_for_phase5": false,
+    "additional_waiver_date": "2026-11-02",
+    "additional_waiver_reason": "User explicitly excluded browser and >55-minute reauthentication checks; requested only cold-start resolution."
+  },
+  "firebase_auth_path": {
+    "complete": true,
+    "emulator_hub_port_ready": true,
+    "synthetic_emulator_checks_passed": 2,
+    "synthetic_emulator_checks_total": 2,
+    "results": ".mece/runs/g4-resource-pack-install-20261102/firebase-emulator-final-results.json",
+    "emulator_tests_verify_teacher_student_identity_admission_and_revocation_logic": true,
+    "real_cloud_session_cookie_admission_verified": true,
+    "real_cloud_revocation_verified": true,
+    "reauthentication_after_55_minutes_verified": false,
+    "note": "Required remaining authentication checks passed. Browser acceptance and >55-minute reauthentication were excluded from Phase 5 by user decision, not verified.",
+    "remaining_checks": [],
+    "required_test_environment": "Isolated real Firebase Auth and Cloud Run HTTPS path with synthetic accounts",
+    "production_api_deploy_allowed": false,
+    "real_student_data_changes_allowed": false,
+    "browser_verified": false,
+    "websocket_connect_reconnect_verified": true,
+    "game_gateway_revocation_verified": true
+  },
+  "live_firebase_project": "tg-g4-auth-20261102",
+  "checkpoint_upload_fix": {
+    "local_tests_passed": 5,
+    "test_build": "37dc62fd-e8c0-490a-bb8b-0ee1fc146e96",
+    "live_validation_complete": true,
+    "test_revision": "g4-auth-api-00004-9l6"
+  },
+  "cold_start_readiness": {
+    "complete": true,
+    "fix": "Public gateway listens only after Python API /health returns 200; bounded startup timeout and child failure handling.",
+    "local_tests_passed": 4,
+    "project": "tg-g4-cold-20261102",
+    "build_id": "d8f83668-e913-4e86-a5af-b40228fe9076",
+    "revision": "g4-cold-start-00002-hxx",
+    "actual_gateway_code": true,
+    "backend": "synthetic delayed API (8 seconds), not Firebase",
+    "cpu_throttling": true,
+    "min_instances": 0,
+    "http_statuses": [
+      200,
+      200,
+      200
+    ],
+    "startup_instance_time_utc": "2026-11-02T04:32:17.851919Z",
+    "tcp_probe_success_time_utc": "2026-11-02T04:32:27.188651Z",
+    "production_deployed": false,
+    "cleanup_project_state": "DELETE_REQUESTED",
+    "initial_fixture_failure": "Linux shebang rejected Windows CRLF; corrected to LF before successful build",
+    "graphify_update": "Attempted; hung without output and canceled; graph freshness not verified"
+  },
+  "phase6_complete": true,
+  "phase6_status_file": ".mece/runs/g4-resource-pack-install-20261102/PHASE6-STATUS-20261102.json",
+  "phase6_completion_source": "Existing .mece/SYNTHESIS.md completion record and user confirmation on 2026-11-02",
+  "phase6": {
+    "complete": true,
+    "completed_on": "2026-11-02",
+    "completion_source": "Existing synthesis record plus user confirmation",
+    "games": [
+      "thinkgrow/question-quiz@1.0.0",
+      "thinkgrow/class-goal@1.0.0"
+    ],
+    "contract": "G1 v2",
+    "packages_signature_verified": true,
+    "independently_rechecked_tests": {
+      "test_phase6_content_game_modularization.py": {
+        "passed": 7,
+        "failed": 0
+      },
+      "test_game_verification_phase6.py": {
+        "passed": 8,
+        "failed": 0
+      }
+    },
+    "module_contract_checks": {
+      "question-quiz": "valid; publishable; signature verified",
+      "class-goal": "valid; publishable; signature verified"
+    },
+    "broader_regressions": {
+      "rerun_in_this_confirmation_turn": true,
+      "suites": [
+        {
+          "file": "test_game_content.py",
+          "passed": 8,
+          "failed": 0
+        },
+        {
+          "file": "test_game_content_local.py",
+          "passed": 5,
+          "failed": 0
+        },
+        {
+          "file": "test_game_execution_status.py",
+          "passed": 8,
+          "failed": 0
+        },
+        {
+          "file": "test_cloud_eduworld_catalog.py",
+          "passed": 1,
+          "failed": 0
+        },
+        {
+          "file": "test_game_module_runtime.py",
+          "passed": 23,
+          "failed": 0
+        },
+        {
+          "file": "test_game_installer_phase4.py",
+          "passed": 15,
+          "failed": 0
+        },
+        {
+          "file": "test_game_manifest.py",
+          "passed": 15,
+          "failed": 0
+        },
+        {
+          "file": "test_game_registry.py",
+          "passed": 9,
+          "failed": 0
+        }
+      ],
+      "total_passed": 84,
+      "total_failed": 0,
+      "module_registry_validation": "scripts/check_game_modules.py --all: valid=true; four installed legacy view modules checked; Phase 6 release candidates validated separately."
+    },
+    "online_or_physical_device_verification": "Not claimed",
+    "production_deployment": false,
+    "offline_cloud_sync_validation": {
+      "automated_test": "test_07_offline_local_host_and_cloud_sync",
+      "local_host_and_sqlite": "synthetic local database",
+      "cloud_side": "mock Firestore/game content service",
+      "live_cloud_end_to_end_verified": false
+    }
+  }
+}

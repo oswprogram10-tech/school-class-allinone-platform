@@ -18,16 +18,12 @@ function gameHubNotice(message){const node=gameHubNode('gameHubNotice');if(node)
 function updateUnifiedHeaderStatus(){const node=gameHubNode('headerUnifiedGameDot');if(node)node.style.background=Object.values(gameHubRunning).some(Boolean)?'#10b981':'#ef4444';}
 function updateGameHubNotice(){gameHubNotice([...gameHubProblems.values()].join(' · '));}
 async function gameHubRequest(path,options={}){
-  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),options.method==='POST'?10000:4000);
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),options.method==='PUT'?180000:options.method==='POST'?120000:4000);
   try{const response=await fetch(path,{cache:'no-store',...options,signal:controller.signal});if(!response.ok){let message='요청 실패 (HTTP '+response.status+')';try{message=(await response.json()).error||message;}catch{}const error=Error(message);error.status=response.status;throw error;}return await response.json();}
   finally{clearTimeout(timeout);}
 }
 async function gameHubMiniRequest(path,options){
-  try{return await gameHubRequest(path,options);}catch(error){
-    // Retain the old HTTP-only standalone mini-game fallback, never bypass denial.
-    if(error.status||location.protocol==='https:')throw error;
-    return gameHubRequest('http://localhost:8001'+path,options);
-  }
+  return gameHubRequest(path,options);
 }
 function loadActiveGameHubFrame(){
   const engine=gameHubEngines[currentActiveGameHubTab];if(!engine||!gameHubRunning[currentActiveGameHubTab])return;
@@ -154,7 +150,7 @@ window.addEventListener('DOMContentLoaded',initGameHubPage);
 window.addEventListener('pagehide',()=>{clearInterval(unifiedGameHubInterval);unifiedGameHubInterval=null;if(gameHubChannel)gameHubChannel.close();gameHubChannel=null;});
 window.addEventListener('pageshow',event=>{if(event.persisted)initGameHubPage();});
 
-let currentInstalledModules=[],currentInspectData=null,targetUninstallModuleId=null,packageBase64=null;
+let currentInstalledModules=[],currentInspectData=null,targetUninstallModuleId=null,packageBase64=null,uploadedResourcePackShas=new Set(),resourcePackStatuses=new Map();
 
 function openModuleModal(){
   const modal=gameHubNode('moduleModal');
@@ -174,6 +170,12 @@ function closeModuleModal(){
   }
   currentInspectData=null;
   packageBase64=null;
+  uploadedResourcePackShas=new Set();
+  resourcePackStatuses=new Map();
+  const packInput=gameHubNode('resourcePackFilesInput');
+  if(packInput)packInput.value='';
+  const packStatus=gameHubNode('resourcePackStatus');
+  if(packStatus)packStatus.textContent='';
   const card=gameHubNode('packageInspectCard');
   if(card)card.style.display='none';
   const fileInput=gameHubNode('packageFileInput');
@@ -308,6 +310,9 @@ function handlePackageFileSelect(event){
 
 function displayInspectCard(report){
   currentInspectData=report;
+  uploadedResourcePackShas=new Set((report.installed_resource_pack_shas||[]).map(sha=>String(sha).toLowerCase()));
+  resourcePackStatuses=new Map();
+  uploadedResourcePackShas.forEach(sha=>resourcePackStatuses.set(sha,'이미 설치됨'));
   const card=gameHubNode('packageInspectCard');
   if(!card)return;
   card.style.display='block';
@@ -326,6 +331,7 @@ function displayInspectCard(report){
   setT('inspectFilesSize',`${report.file_count||0}개 파일 / ${(report.total_size?(report.total_size/1024).toFixed(1):0)} KB`);
   setT('inspectTransports',(report.transports||[]).join(', ')||'http');
   setT('inspectStorage',report.storage?.persists_data?'데이터 영속 저장 사용':'데이터 저장 안 함');
+  renderResourcePackRequirements(report);
 
   if(badge){
     if(report.signature_status==='verified'){
@@ -362,13 +368,81 @@ function displayInspectCard(report){
   }
 
   if(btnInstall){
-    btnInstall.disabled=!report.can_install;
     btnInstall.title=(!report.can_install&&report.requires_operator_approval)?'미서명 또는 비인가 서버 모듈은 일반 교사가 설치할 수 없습니다.':'';
+  }
+  updateResourcePackInstallButton();
+}
+
+function declaredResourcePacks(report=currentInspectData){
+  const packs=report?.resource_packs?.packs;
+  return Array.isArray(packs)?packs:[];
+}
+
+function renderResourcePackRequirements(report=currentInspectData){
+  const section=gameHubNode('resourcePackSection');
+  const status=gameHubNode('resourcePackStatus');
+  const packs=declaredResourcePacks(report);
+  if(section)section.style.display=packs.length?'block':'none';
+  if(status){
+    status.textContent=packs.map(pack=>{
+      const sha=String(pack.artifact?.sha256||'').toLowerCase();
+      const label=`${pack.id||'자원팩'} v${pack.version||''}`;
+      const state=resourcePackStatuses.get(sha)||(uploadedResourcePackShas.has(sha)?'업로드 완료':'ZIP 파일 선택 필요');
+      return `${label} — ${state}`;
+    }).join('\n');
+    status.style.whiteSpace='pre-line';
+  }
+  updateResourcePackInstallButton();
+}
+
+function updateResourcePackInstallButton(){
+  const btn=gameHubNode('btnConfirmInstall');
+  if(!btn||!currentInspectData)return;
+  const ready=declaredResourcePacks().every(pack=>uploadedResourcePackShas.has(String(pack.artifact?.sha256||'').toLowerCase()));
+  btn.disabled=!currentInspectData.can_install||!ready;
+}
+
+async function handleResourcePackFilesSelect(event){
+  const files=Array.from(event.target.files||[]);
+  const packs=declaredResourcePacks();
+  const statusMsg=gameHubNode('installStatusMessage');
+  try{
+    for(const file of files){
+      if(typeof crypto==='undefined'||!crypto.subtle)throw Error('이 브라우저에서는 안전한 SHA-256 검증을 사용할 수 없습니다.');
+      const bytes=await file.arrayBuffer();
+      const digestBytes=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+      const sha=Array.from(digestBytes).map(value=>value.toString(16).padStart(2,'0')).join('');
+      const pack=packs.find(item=>String(item.artifact?.sha256||'').toLowerCase()===sha&&item.artifact?.bytes===file.size);
+      if(!pack){
+        resourcePackStatuses.set(sha,`${file.name}: 선언된 해시/크기와 일치하지 않음`);
+        renderResourcePackRequirements();
+        continue;
+      }
+      if(uploadedResourcePackShas.has(sha))continue;
+      resourcePackStatuses.set(sha,'해시 확인 완료, 로컬 서버로 전송 중');
+      renderResourcePackRequirements();
+      await gameHubRequest('/api/games/resource-packs/'+sha,{
+        method:'PUT',
+        headers:{'Content-Type':'application/zip'},
+        body:file
+      });
+      uploadedResourcePackShas.add(sha);
+      resourcePackStatuses.set(sha,'업로드 완료');
+      renderResourcePackRequirements();
+    }
+    const missing=packs.filter(pack=>!uploadedResourcePackShas.has(String(pack.artifact?.sha256||'').toLowerCase()));
+    if(statusMsg)statusMsg.textContent=missing.length?'자원팩 ZIP을 확인하고 업로드했습니다. 남은 파일을 추가로 선택해 주세요.':'필요한 자원팩이 모두 로컬 서버에 준비되었습니다.';
+  }catch(error){
+    if(statusMsg)statusMsg.textContent=`자원팩 업로드 실패: ${error.message}`;
+  }finally{
+    if(event.target)event.target.value='';
+    renderResourcePackRequirements();
   }
 }
 
 async function confirmPackageInstall(){
   if(!packageBase64||!currentInspectData||!currentInspectData.can_install)return;
+  if(!declaredResourcePacks().every(pack=>uploadedResourcePackShas.has(String(pack.artifact?.sha256||'').toLowerCase())))return;
   const btn=gameHubNode('btnConfirmInstall');
   if(btn){btn.disabled=true;btn.textContent='설치 중...';}
   const statusMsg=gameHubNode('installStatusMessage');

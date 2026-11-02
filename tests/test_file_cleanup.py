@@ -20,7 +20,7 @@ class FileCleanupTests(unittest.TestCase):
             '학생용_프로그램/donut/index.html', '교사용_프로그램/pico/server.js',
             '교사용_프로그램/pico/package.json', '교사용_프로그램/pico/package-lock.json',
             '교사용_프로그램/pico/studio.html', '학생용_프로그램/pico/index.html',
-            '게임_서버/game_sdk.js', '게임_서버/game_server.py', 'tests/device_server.py',
+            '게임_서버/game_sdk.js', '서버/game_worker.js', 'tests/device_server.py',
             'tests/run_browser_35.js', '.github/workflows/essay-regression.yml',
         ]
         for name in required:

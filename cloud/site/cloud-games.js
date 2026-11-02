@@ -79,6 +79,45 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
  let classes=[],catalog=[],status={games:[]},classId='',shares=[],myShares=[],activeDetail=null,searchInput=null;
  let submissions=[],reviewSubmissions=[],shareReports=[],isReviewer=false,activeSubmission=null,submissionPreview=null,submissionFile=null;
  let reportRequest=0;
+ const serverActivityState=new Map();let serverActivityPollInFlight=false;
+ const serverActivityLabels={started:'참여 시작',stage_changed:'단계 변경',question_answered:'문항 응답',score_updated:'점수 변경 보고',paused:'일시 정지',resumed:'다시 시작',checkpoint_saved:'진행 상태 저장',completed:'완료 보고',heartbeat:'연결 확인'};
+ function serverActivityFor(game,runClass=classId){const key=runClass+'|'+game.id+'|'+game.run_id;if(!serverActivityState.has(key)){serverActivityState.set(key,{cursor:0,events:[]});if(serverActivityState.size>100)serverActivityState.delete(serverActivityState.keys().next().value);}return serverActivityState.get(key);}
+ function renderServerActivity(panel,state){
+  const list=panel.querySelector('.server-activity-list');panel.querySelector('.server-activity-count').textContent=state.cursor+'건 누적';
+  if(!state.events.length){if(list.dataset.empty!=='true'){list.replaceChildren(node('li','아직 수신된 활동 기록이 없습니다.'));list.dataset.empty='true';}return;}
+  if(list.dataset.empty==='true'){list.replaceChildren();list.dataset.empty='false';}
+  let rendered=Number(list.dataset.renderedSequence||0);
+  for(const item of state.events){const sequence=Number(item.run_sequence||item.sequence||0);if(!Number.isFinite(sequence)||sequence<=rendered)continue;
+   const role=item.role==='student'?'학생':item.role==='teacher'?'교사':'참여자',who=String(item.actor_name||role),label=serverActivityLabels[item.event_type]||'활동 기록',time=node('time',fmtDate(item.created_at)||'수신 시각 없음');
+   if(item.created_at){const date=new Date(item.created_at);if(!Number.isNaN(date.getTime()))time.dateTime=date.toISOString();}
+   const row=node('li');row.append(node('span',who),node('span',label),time);list.append(row);rendered=sequence;
+  }
+  list.dataset.renderedSequence=String(rendered);while(list.children.length>5)list.firstElementChild.remove();
+ }
+ function serverActivityPanel(game){
+  const panel=node('section');panel.className='server-game-activity';panel.dataset.activityPanel='true';panel.dataset.gameId=game.id;panel.dataset.runId=game.run_id;
+  const heading=node('div');heading.className='server-activity-heading';heading.append(node('h4','실시간 활동'));
+  const count=node('span','0건 누적');count.className='server-activity-count';heading.append(count);
+  const connection=node('span','연결 중');connection.className='server-activity-connection';heading.append(connection);
+  panel.append(heading,node('p','게임이 보고한 활동이며 공식 성적이 아닙니다.'));
+  const list=node('ol');list.className='server-activity-list';list.setAttribute('aria-live','polite');list.setAttribute('aria-relevant','additions text');panel.append(list);renderServerActivity(panel,serverActivityFor(game));return panel;
+ }
+ async function refreshServerGameActivity(){
+  if(!classId||document.hidden||serverActivityPollInFlight)return;const pollingClass=classId;
+  const targets=(status.games||[]).filter(game=>game.running&&game.runtime_type==='server'&&typeof game.run_id==='string'&&game.run_id);if(!targets.length)return;
+  serverActivityPollInFlight=true;
+  try{await Promise.all(targets.map(async game=>{
+   const state=serverActivityFor(game,pollingClass),panel=document.getElementById('console-game-'+game.id)?.querySelector('[data-activity-panel]');if(!panel||panel.dataset.runId!==game.run_id)return;
+   try{const query=new URLSearchParams({class_id:pollingClass,game_id:game.id,run_id:game.run_id,after_sequence:String(state.cursor),limit:'100'});
+    const data=await call('/api/games/server-sessions/activity?'+query.toString()),current=(status.games||[]).find(item=>item.id===game.id);
+    if(classId!==pollingClass||!current||current.run_id!==game.run_id||panel.dataset.runId!==game.run_id)return;
+    const previous=state.cursor,events=new Map(state.events.map(item=>[Number(item.run_sequence||item.sequence||0),item]));
+    for(const item of data.events||[]){const sequence=Number(item.run_sequence||item.sequence||0);if(Number.isFinite(sequence)&&sequence>previous)events.set(sequence,item);}
+    state.events=[...events.entries()].sort((a,b)=>a[0]-b[0]).map(entry=>entry[1]).slice(-5);state.cursor=Math.max(previous,Number(data.next_sequence)||0);
+    renderServerActivity(panel,state);panel.querySelector('.server-activity-connection').textContent='자동 갱신 중';
+   }catch{if(classId===pollingClass&&panel.isConnected)panel.querySelector('.server-activity-connection').textContent='연결 확인 중';}
+  }));}finally{serverActivityPollInFlight=false;}
+ }
  try{classes=await call('/api/essay/classes');}catch(e){note(e.message);}
  const select=node('select');select.id='game-class-select';select.setAttribute('aria-label','학급');select.append(new Option(classes.length?'학급 선택':'먼저 학급을 만들어 주세요',''));
  for(const cls of classes){const op=node('option',cls.name);op.value=cls.id;select.append(op);}const requestedClassId=new URLSearchParams(location.search).get('class_id');classId=classes.some(cls=>cls.id===requestedClassId)?requestedClassId:(classes[0]?.id||'');select.value=classId;controls.append(select);
@@ -119,6 +158,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
   document.getElementById('panel-operation').setAttribute('aria-busy','false');
   await refreshUsage();
   await refreshGameReport();
+  await refreshServerGameActivity();
  }
  document.getElementById('game-status-refresh').onclick=async event=>{const button=event.currentTarget;button.disabled=true;try{await refreshStatus();}finally{button.disabled=false;}};
  const reportKindLabel={verified_results:'서버 확인 학습 기록',server_checked_answers:'서버 확인 답안 연습 기록',activity_log:'활동 기록(자기 보고)',participation:'참여 기록만',no_records:'결과 자료 없음'};
@@ -240,6 +280,14 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
  function openRoomInfo(game){if(!classId||!game.running||!game.room_code)return;showRoom(document.getElementById('game-room-detail'),game,{room_code:game.room_code});window.GameConsoleUI.openRoom(game.title||game.id);}
  async function launchTeacher(game,roomClassId){
   if(game.runtime_type==='server'){
+   let ready=false;
+   for(let attempt=0;attempt<60;attempt++){
+    const result=await call('/api/games/server-sessions/prepare',{game_id:game.id,class_id:roomClassId,run_id:game.run_id});
+    if(result.status==='ready'){ready=true;break;}
+    note('게임 서버를 준비하고 있습니다. 잠시 기다려 주세요.');
+    await new Promise(resolve=>setTimeout(resolve,3000));
+   }
+   if(!ready)throw Error('게임 서버 준비가 진행 중입니다. 잠시 후 다시 열어 주세요.');
    const ticket=await call('/api/games/server-sessions/ticket',{game_id:game.id,class_id:roomClassId});
    try{sessionStorage.setItem('thinkgrow.serverGameTicket',JSON.stringify({ticket:ticket.ticket,game_id:game.id,class_id:roomClassId}));}
    catch(error){throw Error('브라우저 저장소를 사용할 수 없어 게임 입장 티켓을 전달하지 못했습니다.');}
@@ -265,6 +313,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
    const state=node('span',active?'진행 중':issue?'실행 환경 미설정':'실행 준비');state.className='game-badge room-state'+(active?' is-live':issue?' is-blocked':'');box.append(state);
    const heading=node('h3',title);heading.className='game-title';box.append(heading);
    const meta=node('p',[game.is_builtin?'기본 제공':'내 설치 게임',game.content_mode?'문항 활동':(['bundled-engine','server'].includes(game.runtime_type)?'함께 하는 게임':'브라우저 게임'),game.version?'버전 '+game.version:null,active&&Number.isFinite(game.participant_count)?'참여 기록 '+game.participant_count+'명':null].filter(Boolean).join(' · '));meta.className='game-meta';box.append(meta);
+   if(active&&game.runtime_type==='server'&&typeof game.run_id==='string'&&game.run_id){box.classList.add('has-server-activity');box.append(serverActivityPanel(game));}
    const buttons=node('div');buttons.className='game-actions';box.append(buttons);
    const more=node('details');more.className='game-more';more.append(node('summary','안내 · 추가 관리'));box.append(more);
    if(game.content_mode){
@@ -906,5 +955,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
  await refreshStatus();
  await refreshShares();
  await refreshSubmissions();
+ window.setInterval(refreshServerGameActivity,5000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refreshServerGameActivity();});
  if(['#share','#server-submissions'].includes(location.hash))setTimeout(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'start'}),0);
 })().catch(e=>note(e.message));

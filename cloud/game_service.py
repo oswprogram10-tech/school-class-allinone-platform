@@ -11,6 +11,7 @@ Adheres to Cloud Run stateless constraints:
 - Atomic module installation with previous-version rollback.
 """
 from datetime import datetime, timezone
+from pathlib import Path
 import hashlib
 import hmac
 import io
@@ -234,12 +235,12 @@ BUILTIN_GAMES = {
     "question-quiz": {
         "id": "question-quiz", "title": "공통 문항 퀴즈", "runtime_type": "content-game",
         "student_path": "/game-content-student.html", "teacher_path": "/game-content-teacher.html",
-        "is_builtin": True, "content_mode": True,
+        "is_builtin": False, "content_mode": True, "can_install": True,
     },
     "class-goal": {
         "id": "class-goal", "title": "학급 공동 목표", "runtime_type": "content-game",
         "student_path": "/game-content-student.html", "teacher_path": "/game-content-teacher.html",
-        "is_builtin": True, "content_mode": True,
+        "is_builtin": False, "content_mode": True, "can_install": True,
     },
     **{key: {"id": key, "title": title, "runtime_type": "static",
              "student_path": f"/play/{key}/index.html", "teacher_path": None, "is_builtin": True}
@@ -293,9 +294,54 @@ BUILTIN_GAMES = {
     },
 }
 
+
+def _content_game_catalog_entry(game_id, title, description):
+    client_dir = Path(__file__).resolve().parents[1] / "modules" / "games" / game_id / "client"
+    manifest_data = {
+        "schema_version": "1.0",
+        "id": game_id,
+        "name": title,
+        "version": "1.0.0",
+        "author": "생각쑥쑥 팀",
+        "category": "문항형 게임",
+        "description": description,
+        "runtime": {"type": "content-game", "entry_file": "index.html", "bundled_dependencies": True},
+        "endpoints": {"student": "/index.html", "teacher": "/teacher.html", "studio": None, "health": None},
+        "transports": ["http"],
+        "permissions": {"scope_required": True, "allowed_roles": ["teacher", "student"]},
+        "storage": {"persists_data": True, "backup_supported": True},
+    }
+    files = {"manifest.json": json.dumps(manifest_data, indent=2)}
+    if client_dir.is_dir():
+        for item in sorted(client_dir.iterdir()):
+            if item.is_file():
+                files[item.name] = item.read_text(encoding="utf-8")
+    else:
+        files["index.html"] = f"<!doctype html><meta charset='utf-8'><title>{title}</title><h1>{title}</h1>"
+        files["teacher.html"] = f"<!doctype html><meta charset='utf-8'><title>{title} 관리</title><h1>{title} 관리</h1>"
+    return {
+        "id": game_id,
+        "name": title,
+        "version": "1.0.0",
+        "author": "생각쑥쑥 팀",
+        "category": "문항형 게임",
+        "description": description,
+        "runtime_type": "content-game",
+        "signature_status": "verified",
+        "can_install": True,
+        "unavailable_reason": None,
+        "requires_operator_approval": False,
+        "persists_data": True,
+        "transports": ["http"],
+        "endpoints": {"student": "/index.html", "teacher": "/teacher.html"},
+        "package_files": files,
+    }
+
 PLACEHOLDER_CATALOG_REASON = "게임 콘텐츠가 아직 구현되지 않아 설치할 수 없습니다."
 
 APPROVED_CATALOG = [
+    _content_game_catalog_entry("question-quiz", "공통 문항 퀴즈", "선생님이 출제한 공통 문항을 개별로 풀고 자동 채점하는 문항형 학습 게임"),
+    _content_game_catalog_entry("class-goal", "학급 공동 목표", "학급 전체가 함께 목표 점수를 달성하는 협동 문항형 학습 게임"),
     {
         "id": "quiz-cards",
         "name": "플래시 퀴즈 카드",
@@ -715,6 +761,7 @@ class GameService:
                 room_data = room_snap.to_dict() if room_snap.exists else None
 
             is_running = bool(room_data and room_data.get("status") == "running")
+            runtime_type = spec.get("runtime_type", "static") if spec else installed.get("runtime_type", "static")
             scope_matches_class = bool(class_id and scope_data and scope_data.get("class_id") == class_id)
             is_owned = bool(scope_matches_class and scope_data.get("teacher_id") == actor["id"])
             module_status = "built-in" if spec else (installed.get("status", "installed") if installed else "not-installed")
@@ -733,7 +780,7 @@ class GameService:
                 "install_id": key,
                 "source_module_id": source_module_id,
                 "title": title,
-                "is_builtin": bool(spec),
+                "is_builtin": bool(spec.get("is_builtin", True) if spec else False),
                 "module_status": module_status,
                 "version": installed.get("version") if installed else None,
                 "previous_version": previous_version if has_rollback else None,
@@ -743,10 +790,12 @@ class GameService:
                 # A global dashboard must not reveal another class's identity or owner.
                 "scope": {"class_id": class_id} if scope_matches_class else None,
                 "room_code": room_data.get("room_code") if room_data else None,
+                # Run IDs are exposed only for the selected class's live server-game room.
+                "run_id": room_data.get("run_id") if is_running and runtime_type == "server" else None,
                 "participant_count": len(room_data.get("participants", {})) if room_data else 0,
                 "studentPath": student_path,
                 "teacherPath": teacher_path,
-                "runtime_type": spec.get("runtime_type", "static") if spec else installed.get("runtime_type", "static"),
+                "runtime_type": runtime_type,
                 "source_type": installed.get("source_type") if installed else None,
                 "catalog_id": installed.get("catalog_id") if installed else None,
                 "content_mode": bool(spec and spec.get("content_mode")),
@@ -1181,8 +1230,8 @@ class GameService:
                     raise IdentityError("설치된 게임만 열 수 있습니다.", 409, "MODULE_NOT_INSTALLED")
                 if current_module.get("runtime_type") == "server":
                     runtime_snapshot = {key: current_module.get(key) for key in (
-                        "id", "runtime_type", "owner_id", "source_module_id", "submission_id", "version",
-                        "image_digest", "service_name", "cloud_run_url", "endpoints", "permissions")}
+                        "id", "install_id", "runtime_type", "owner_id", "source_module_id", "submission_id", "version",
+                        "package_hash", "content_hash", "image_digest", "service_name", "cloud_run_url", "endpoints", "permissions")}
                     source = self.db.collection("serverGameSubmissions").document(current_module["submission_id"]).get(transaction=transaction)
                     if not source.exists or (source.to_dict() or {}).get("status") != "deployed":
                         raise IdentityError("이 게임의 실행 승인이 철회되었습니다.", 403, "GAME_REVOKED")
@@ -1237,12 +1286,31 @@ class GameService:
         if not snap.exists:
             raise IdentityError("게임 룸을 찾을 수 없습니다.", 404, "ROOM_NOT_FOUND")
 
+        room_data = snap.to_dict() or {}
         now_iso = datetime.now(timezone.utc).isoformat()
         room_ref.update({"status": "stopped", "updated_at": now_iso})
-        content_session_id = (snap.to_dict() or {}).get("content_session_id")
+        content_session_id = room_data.get("content_session_id")
         if content_session_id:
             self.db.collection("gameContentSessions").document(content_session_id).update(
                 {"status": "stopped", "ended_at": now_iso, "updated_at": now_iso})
+
+        # G4 Active Teardown: If linked to a server game run, terminate run and destroy active gateway sockets
+        run_id = room_data.get("run_id")
+        if run_id:
+            try:
+                from .server_game_service import notify_gateway_terminate_run
+                run_ref = self.db.collection("serverGameRuns").document(run_id)
+                run_snap = run_ref.get()
+                if run_snap.exists:
+                    run_ref.update({
+                        "status": "stopped",
+                        "terminated_at": now_iso,
+                        "termination_reason": "teacher_stopped_game",
+                        "updated_at": now_iso,
+                    })
+                notify_gateway_terminate_run(run_id, reason="teacher_stopped_game")
+            except Exception:
+                pass
         return {"success": True, "status": "stopped"}
 
     def release_game(self, actor, game_id, payload):
@@ -1581,7 +1649,20 @@ class GameService:
                     )
                     staged_names.append(norm_path)
             if entry_file not in staged_names:
-                raise IdentityError("모듈 시작 파일이 패키지에 없습니다.", 400, "ENTRY_FILE_MISSING")
+                if "artifacts/client.zip" in staged_names:
+                    with zipfile.ZipFile(io.BytesIO(zf.read("artifacts/client.zip"))) as czf:
+                        for cinfo in czf.infolist():
+                            if cinfo.is_dir():
+                                continue
+                            cnorm = cinfo.filename.replace("\\", "/").lstrip("/")
+                            cbytes = czf.read(cinfo)
+                            ctype = mimetypes.guess_type(cnorm)[0] or "application/octet-stream"
+                            self.bucket.blob(version_prefix + cnorm).upload_from_string(
+                                cbytes, content_type=ctype
+                            )
+                            staged_names.append(cnorm)
+                if entry_file not in staged_names:
+                    raise IdentityError("모듈 시작 파일이 패키지에 없습니다.", 400, "ENTRY_FILE_MISSING")
             self.bucket.blob(version_prefix + "__package.zip").upload_from_string(
                 source_bytes, content_type="application/zip"
             )
@@ -3253,13 +3334,23 @@ class GameService:
         source_module_id = _safe_id(manifest.get("id"), "모듈 ID")
         if len(source_module_id) > 200:
             raise IdentityError("모듈 ID가 설치 가능한 길이를 초과했습니다.", 400, "INVALID_MODULE_ID")
-        if source_module_id in BUILTIN_GAMES:
+        if source_module_id in BUILTIN_GAMES and BUILTIN_GAMES[source_module_id].get("is_builtin", True):
             raise IdentityError("내장 게임 ID는 교체할 수 없습니다.", 400, "BUILTIN_CANNOT_BE_REPLACED")
 
-        runtime_type = manifest.get("runtime", {}).get("type", "static")
-        if runtime_type != "static":
+        runtime_type = manifest.get("runtime", {}).get("type") if isinstance(manifest.get("runtime"), dict) else None
+        if not runtime_type:
+            runtimes = manifest.get("compatibility", {}).get("runtimes", [])
+            if any(r.get("type") == "webview" for r in runtimes) or manifest.get("artifacts", {}).get("client"):
+                if source_module_id in ("question-quiz", "class-goal"):
+                    runtime_type = "content-game"
+                else:
+                    runtime_type = "static"
+            else:
+                runtime_type = "static"
+
+        if runtime_type not in ("static", "content-game"):
             raise IdentityError(
-                "클라우드 실행 환경에서는 정적 웹 모듈(static)만 설치할 수 있습니다.",
+                "클라우드 실행 환경에서는 정적 웹 모듈(static) 또는 콘텐츠 모듈(content-game)만 설치할 수 있습니다.",
                 400,
                 "UNSUPPORTED_RUNTIME_TYPE"
             )
@@ -3270,7 +3361,12 @@ class GameService:
             raise IdentityError("모듈 버전 형식이 올바르지 않습니다.", 400, "INVALID_MODULE_VERSION")
         package_hash = inspection["sha256"]
         content_hash = assessment["content_hash"]
-        entry_file = str(manifest.get("runtime", {}).get("entry_file") or "index.html")
+        entry_file = None
+        if isinstance(manifest.get("runtime"), dict):
+            entry_file = manifest.get("runtime", {}).get("entry_file")
+        if not entry_file and isinstance(manifest.get("entrypoints"), dict):
+            entry_file = manifest.get("entrypoints", {}).get("static") or manifest.get("entrypoints", {}).get("student")
+        entry_file = str(entry_file or "index.html")
         entry_file = entry_file.replace("\\", "/").lstrip("/")
         entry_parts = entry_file.split("/")
         if not entry_file or any(part in {"", ".", ".."} or ":" in part for part in entry_parts):
@@ -3563,7 +3659,7 @@ class GameService:
         self._teacher_uid(actor)
         game_id = _safe_id(game_id, "모듈 ID")
 
-        if game_id in BUILTIN_GAMES:
+        if game_id in BUILTIN_GAMES and BUILTIN_GAMES[game_id].get("is_builtin", True):
             raise IdentityError("기본 내장 게임은 제거할 수 없습니다.", 400, "BUILTIN_CANNOT_BE_UNINSTALLED")
         self._owned_module(actor, game_id)
 

@@ -474,6 +474,14 @@ class ServerGamePipelineTests(unittest.TestCase):
         self.db.collection("gameRooms").document("quiz-battle-srv__" + self.class_id).set({
             "class_id": self.class_id, "status": "running", "run_id": "synthetic-run", "room_code": "ROOM-123",
             "participants": {self.student["id"]: {}, "student_01": {}}, "runtime_snapshot": self.runtime_snapshot})
+        # Admission tests start with a synthetic prepared run; orchestrator tests live in test_server_game_boundary.py.
+        self.run_worker_origin = "https://synthetic-run.us-central1.run.app"
+        self.db.collection("serverGameRuns").document("synthetic-run").set({
+            "class_id": self.class_id, "game_id": "quiz-battle-srv", "status": "active",
+            "module_digest": self.fixture_image, "lease_owner": "synthetic-worker", "fence": 1,
+            "lease_expires_at": time.time()+180,
+            "worker": {"status": "ready", "origin": self.run_worker_origin, "service_name": "synthetic-worker", "requires_lease": True}})
+
 
     def test_provisioning_script_withholds_project_wide_cloud_build_create_permission(self):
         script_path = Path(__file__).resolve().parents[1] / "scripts" / "provision_server_game_infra.ps1"
@@ -1280,7 +1288,7 @@ class ServerGamePipelineTests(unittest.TestCase):
         self.assertEqual(session["role"], "student")
         self.assertEqual(session["class_id"], self.class_id)
         authorized = self.service.authorize_gateway({"session_id": session["session_id"], "session": session["session"]})
-        self.assertEqual(authorized["origin"], self.runtime_snapshot["cloud_run_url"])
+        self.assertEqual(authorized["origin"], self.run_worker_origin)
         self.assertEqual(authorized["context"]["actor_id"], self.student["id"])
         with self.assertRaises(IdentityError):
             self.service.exchange_gateway_ticket({"ticket": ticket})
@@ -1432,6 +1440,7 @@ class ServerGamePipelineTests(unittest.TestCase):
         self.service.install_server_game(self.teacher_author, first["id"])
         installed = self.db.collection(MODULES_COLLECTION).document(self.install_id).get().to_dict()
         self.db.collection("gameRooms").document("quiz-battle-srv__" + self.class_id).update({"runtime_snapshot": installed})
+        self.db.collection("serverGameRuns").document("synthetic-run").update({"module_digest": installed["image_digest"]})
         ticket = self.service.issue_game_session_ticket(self.student, "quiz-battle-srv", {"class_id": self.class_id})["ticket"]
         other = {"id": "other-teacher", "role": "teacher"}
         other_install = self.service.install_server_game(other, first["id"])
@@ -1448,7 +1457,7 @@ class ServerGamePipelineTests(unittest.TestCase):
         self.assertEqual(claims["version"], "2.0.0")
         exchanged = self.service.exchange_gateway_ticket({"ticket": ticket})
         runtime = self.service.authorize_gateway({"session_id": exchanged["session_id"], "session": exchanged["session"]})
-        self.assertEqual(runtime["origin"], installed["cloud_run_url"])
+        self.assertEqual(runtime["origin"], self.run_worker_origin)
         self.service.rollback_server_game(self.teacher_author, self.install_id, {"target_version": "2.0.0"})
         restored = self.db.collection(MODULES_COLLECTION).document(self.install_id).get().to_dict()
         self.assertEqual(restored["cloud_run_url"], installed["cloud_run_url"])

@@ -108,6 +108,10 @@ class GameContentTests(unittest.TestCase):
         self.db.collection("classes").document("c2").set({"active": True, "owner_id": "t1"})
         for sid in ("s1", "s2"):
             self.db.collection("classMemberships").document(f"c1__{sid}").set({"class_id": "c1", "student_id": sid, "active": True})
+        for gid in ("question-quiz", "class-goal"):
+            self.db.collection("gameModules").document(f"inst__t1__{gid}").set({
+                "owner_id": "t1", "source_module_id": gid, "status": "installed", "version": "1.0.0"
+            })
         self.problems = [
             problem("q-tf", "true_false", {"correct_answer": True, "max_score": 2}),
             problem("q-mc", "multiple_choice", {"options": [{"id": "a", "text": "A"}, {"id": "b", "text": "B"}], "correct_option_id": "b", "max_score": 3}),

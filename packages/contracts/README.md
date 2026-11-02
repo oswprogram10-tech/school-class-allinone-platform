@@ -30,3 +30,15 @@ TUF separates signed repository metadata from target files and verifies target h
 VS Code extension manifests provide a useful precedent for publisher-scoped identity, SemVer, and host-engine compatibility fields. The contract uses those concepts without adopting VS Code extension code or runtime. See the official extension manifest reference at https://github.com/Microsoft/vscode-docs/blob/main/api/references/extension-manifest.md.
 
 The development checker uses the MIT-licensed jsonschema validator as a tooling-only dependency, pinned in requirements-game-tools.txt; it is not added to the online or installed application runtime. See python-jsonschema releases at https://github.com/python-jsonschema/jsonschema/releases and its project license metadata at https://github.com/python-jsonschema/jsonschema/blob/main/pyproject.toml.
+
+## Resource Pack Contract Extension (G4 EduWorld)
+
+Games with heavy 3D or media assets (such as `eduworld-3d`) declare external `resource_packs` in their v2 manifest:
+- **Format**: `thinkgrow.resource-pack-manifest/1`.
+- **Rights notice**: Explicit attribution and non-exclusive educational distribution rights declaration.
+- **Pack identity**: Unique `id`, SemVer `version`, and `content_sha256`.
+- **Pack limits**: Maximum 800 files per pack, maximum 32 MiB unpacked size, maximum 50 MiB compressed archive size.
+- **Allowed file types**: Strictly data assets (`.glb`, `.png`, `.jpg`, `.jpeg`, `.webp`, `.json`). Executable code (`.js`, `.cjs`, `.mjs`, `.exe`, `.bat`, `.sh`, etc.) is strictly prohibited.
+- **Canonical pack digest**: `content_sha256` is computed as SHA-256 over the compact JSON serialization (`separators=(',', ':')`, `sort_keys=True`) of the sorted list of file entries `[{"bytes": f["bytes"], "path": f["path"], "sha256": f["sha256"]}]` ordered bytewise by `path`.
+- **Path security**: Safe POSIX relative paths without `..`, leading slashes, drive letters, or symlinks.
+- **Storage & deduplication**: Installed packs are unpacked into `data/resource_packs/<pack_id>@<version>_<sha[:12]>` and tracked via reference counts in `data/resource_packs/pack_references.json`. Multiple module releases sharing identical packs reuse installed packs without duplication.

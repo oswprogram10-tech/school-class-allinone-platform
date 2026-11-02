@@ -90,6 +90,8 @@ def resolve_route(path, registry=None):
         or any(c in query_decoded for c in "\r\n\x00")
     ):
         raise RuntimeErrorResponse("잘못된 게임 경로입니다.", 400)
+    if decoded2.split("?", 1)[0].startswith("/__thinkgrow_runtime/"):
+        raise RuntimeErrorResponse("내부 게임 관리 경로에는 접속할 수 없습니다.", 403)
     is_known = (key in GAMES) or (registry is not None and key in registry)
     if not is_known:
         return None
@@ -128,7 +130,8 @@ def is_teacher_only_path(key, req_path, desc=None):
 def validate_upstream_port(key, port, registry=None):
     if not isinstance(port, int) or isinstance(port, bool):
         raise RuntimeErrorResponse("게임 포트를 확인할 수 없습니다.", 503)
-    if key in GAMES:
+    desc = registry.get(key) if registry is not None else None
+    if key in GAMES and (desc is None or desc.is_builtin):
         if port != GAMES[key].port:
             raise RuntimeErrorResponse("허용되지 않은 게임 포트 접근입니다.", 403)
         return port
@@ -315,7 +318,8 @@ def relay(handler, runtime, authorize):
             proc = state["proc"]
             if proc is None or proc.poll() is not None:
                 raise RuntimeErrorResponse("게임 서버가 중지되어 있습니다.", 503)
-            raw_port = GAMES[key].port if key in GAMES else (desc.port if desc else None)
+            raw_port = (desc.port if desc is not None and not desc.is_builtin else
+                        GAMES[key].port if key in GAMES else (desc.port if desc else None))
             port = validate_upstream_port(key, raw_port, registry)
             headers = {k: v for k, v in handler.headers.items()
                        if k.lower() not in STRIP_HEADERS
@@ -329,22 +333,14 @@ def relay(handler, runtime, authorize):
                 except CookieError:
                     pass
             headers["Host"] = handler.headers.get("Host", "")
-            headers["X-Classroom-Proxy"] = runtime.ticket(key, role, handler.command, path)
             if key == "eduworld-3d":
-                # The existing authorization above has checked current class membership.
-                # Bind the individual actor into a short-lived, instance-specific claim.
                 from .game_access import actor
-                import base64, hashlib, hmac
                 user = actor(handler)
-                token = state.get("instance_token")
-                if not user or user.get("role") != role or not token or not state.get("scope"):
+                if not user or user.get("role") != role or not user.get("id") or not state.get("instance_token") or not state.get("scope"):
                     raise RuntimeErrorResponse("EduWorld는 담당 학급 계정 입장이 필요합니다.", 403)
-                claim = {"game": key, "instance": state["instance"], "scope": state["scope"],
-                         "role": role, "actor_id": str(user["id"]),
-                         "display_name": str(user.get("display_name") or user.get("name") or role),
-                         "method": handler.command, "path": path, "expires": int(time.time()) + 30}
-                encoded = base64.urlsafe_b64encode(json.dumps(claim, separators=(",", ":")).encode()).decode().rstrip("=")
-                headers["X-Classroom-Proxy"] = encoded + "." + hmac.new(token.encode(), encoded.encode(), hashlib.sha256).hexdigest()
+                headers["X-Classroom-Proxy"] = runtime.ticket(key, role, handler.command, path, actor=user)
+            else:
+                headers["X-Classroom-Proxy"] = runtime.ticket(key, role, handler.command, path)
             headers["X-Classroom-Role"] = role
             if state.get("scope") and isinstance(state["scope"], dict) and state["scope"].get("class_id"):
                 headers["X-Classroom-Scope-Class"] = state["scope"]["class_id"]

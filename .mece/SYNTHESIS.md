@@ -1,789 +1,348 @@
-# Codex review — UI navigation refresh
+# Firebase identity, classroom, curriculum, core assessment, evaluation materials, and live services schema (phase 2 + 3 + 4 + 5)
+
+Status: On 2026-10-19, the local demo-emulator smoke completed successfully: 22 checks passed and one Auth session-revocation sub-scenario remains unverified because the emulator accepted the session cookie after `revoke_refresh_tokens`. The current Phase 4 retention suite also verifies that class-linked AI authoring drafts are included in the dual-approval deletion preview and pre-deletion backup. Production-like verification remains required; deployment and real-data import are not approved by these local results.
+
+All records below are accessed through the Admin SDK on the trusted API. Firestore client rules remain deny-all. The API must derive role and active state from these records on every request; Firebase custom claims are supplementary and never establish class access by themselves.
+
+| Collection | Document ID | Minimum fields | Purpose |
+|---|---|---|---|
+| `uidMappings` | Firebase Auth UID | `app_user_id`, `role`, `active`, `created_at` | Connect Firebase UID to stable application identity |
+| `teachers` | application teacher ID | `uid`, `email`, `name`, `active`, `created_at` | Authoritative teacher profile |
+| `teacherEmails` | SHA-256 of trimmed, case-folded email | `uid`, `active` | Email-to-UID lookup without email in the document path |
+| `teacherRecovery` | Firebase Auth UID | `salt`, `code_hash`, `revision`, `created_at` | One-time teacher recovery code; never store the code itself |
+| `students` | stable application student ID | `uid` (same stable ID by default), `login`, `code_salt`, `code_hash`, `code_ciphertext`, `code_nonce`, `code_encryption_version`, `name`, `active` | Student credential and profile. Six-digit access codes are PBKDF2-HMAC-SHA256 hashed for login and AES-256-GCM encrypted with student-ID AAD for teacher-only explicit reveal. Class membership is stored separately so a student can join more than one class. Hash uses 210,000 rounds, matching the existing local credential format |
+| `studentLogins` | SHA-256 of case-folded student login ID | `student_id` | Student login lookup |
+| `guardianInvites` | SHA-256 of one-time random invitation code | `class_id`, `student_id`, `teacher_id`, SHA-256 email binding, status and expiry | One-use, seven-day account invitation; raw code and email are not stored. Backups archive it but active restore never replays it |
+| `guardianLinks` | SHA-256 of guardian UID + class ID + student ID | guardian UID/email/name, class/student/teacher IDs, approval status and timestamps | Teacher-reviewed parent-to-child relationship. Only the owning teacher approves or revokes; archived links are never restored as active access |
+| `guardianReports` | random report ID | class/student/guardian link IDs, week range, teacher-written summary, selected record IDs, status and timestamps | Read-only weekly share; selected learning excerpts are re-read from their source at access time and score/level/feedback fields are omitted. Archived with class backups but excluded from active restore so restoring a backup cannot revive guardian access or resurface old reports. Class retention deletion removes expired summaries |
+| `classes` | stable class ID | `owner_id`, `name`, `grade`, `section`, `active`, `status`, `created_at` | Class boundary used by server-side authorization |
+| `classTeacherGrants` | `<class_id>__<teacher_id>` | `class_id`, `teacher_id`, `actions`, `subjects`, `revoked`, optional `expires_at` | Optional, revocable and scope-limited co-teacher access. The class owner remains authoritative |
+| `classMemberships` | `<class_id>__<student_id>` | `student_id`, `class_id`, `active`, `number`, `joined_at` | Server-verified current student membership; a student may have multiple membership documents |
+| `curriculumReleases` | stable release ID | `owner_id`, `content_hash`, `document`, `reviewed_at`, `archived`, `standards_count`, `created_at`, `updated_at` | Teacher-reviewed curriculum package release catalog. Contains origin HTTPS URLs, license metadata, SHA-256 of source file, review notes, and status metadata (`review_status`, `license_status`, `errata_status`). Ownership-bound to authoring teacher |
+| `curriculumStandards` | stable standard ID | `release_id`, `owner_id`, `code`, `body`, `subject`, `grade_band`, `content_area`, `source_location`, `archived`, `created_at` | Atomic curricular standards linked to a parent release. Filterable by code, subject, grade band, content area, and query keyword. Ownership-bound to authoring teacher |
+| `problems` | stable problem-version ID | problem content, `author_id`, `version`, `status`, embedded `rubrics` (including `student_description`), optional `learning` specification, `created_at`, `updated_at` | Teacher-owned problem bank. An edit archives the old version and creates a new document. Supports teacher-reviewed curriculum standards (`learning`) and rubric student descriptions; core assessment evaluation and Phase 4 attachments enabled |
+| `problemShares` | SHA-256 of teacher ID + ordered source problem IDs + content hash | `owner_id`, `source_problem_ids`, `status`, `problem_count`, immutable `package` snapshot, content hash/version, attachment snapshot references, reuse-terms version, rights/privacy attestations and timestamps | Teacher-only sharing catalog. Single questions and 2–30 question bundles are immutable content-addressed versions. Question attachments are copied to independent owner-scoped attachment records after size/hash verification; package metadata contains no student records. Import verifies the still-published exact snapshot and creates recipient-owned problems and attachment copies. Withdrawal is soft; original snapshots remain in the owner's backup. The fixed permission allows nonexclusive copying, editing, and classroom use, not external redistribution or sale. |
+| `auditLogs` | random event ID | `actor_id`, `action`, `target_type`, `target_id`, `details`, `created_at` | Server-only audit trail for class, roster, curriculum, problem, assessment, media, retention, vote, and game operations; never includes student access codes or answer text |
+| `lessons` | stable lesson ID | `class_id`, `active`, `expires_at`, `closed_at` | Class lesson lifecycle and optional end-of-lesson backup. Student login QR contains no lesson token and is independent of this record |
+| `assignments` | stable assignment ID | `problem_id`, `class_id`, `author_id`, optional `bundle_id`/`bundle_index`, `starts_at`, `due_at`, `allow_late`, `status`, `snapshot`, `created_at`, `updated_at` | Teacher-created class/individual assignment with immutable problem snapshot |
+| `assignmentBundles` | stable bundle ID | `id`, `title`, `class_id`, `author_id`, `student_id`, `starts_at`, `due_at`, `allow_late`, `status`, `created_at`, `updated_at` | Teacher-created multi-problem assignment bundle. Atomic creation and state propagation across child assignments |
+| `answers` | `<assignment_id>__<student_id>` | `assignment_id`, `student_id`, `current_version`, `submission_status`, `grading_status`, `submitted_at`, `created_at`, `updated_at` | 1:1 assignment answer record per student. Tracks current active version and submission/grading lifecycles |
+| `answerVersions` | stable version ID | `answer_id`, `version`, `body`, `input_mode`, `recorder_id`, `transcribed_at`, `saved_at`, optional `submitted_at` | Append-only immutable answer text revisions with input mode ('student_web', 'proxy_paper', 'proxy_oral') |
+| `gradingResults` | stable grading ID | `answer_version_id`, `answer_id`, `grader_id`, `confirmed`, `scores`, `feedback`, `level`, `public`, `created_at`, `updated_at` | Teacher grading record. Always created with `public: false`; made public only via explicit publish action |
+| `assignmentExceptions` | `<assignment_id>__<student_id>` | `assignment_id`, `student_id`, `due_at`, `allow_resubmission`, `updated_at` | Individual student deadline adjustments and resubmission permissions |
+| `answerRevisions` | stable revision ID | `assignment_id`, `student_id`, `version_id`, `revision_points`, `next_action`, `reason`, `created_at` | Student self-revision commentary linking version updates to teacher guidance |
+| `selfReflections` | `<assignment_id>__<student_id>__<version>` | `assignment_id`, `student_id`, `version_id`, `understanding`, `note`, `created_at` | Student metacognitive traffic-light reflection ('confident', 'confused', 'need_help') |
+| `attachments` | stable attachment ID | `problem_id`, `owner_id`, `name`, `mime`, `storage_path`, `byte_size`, `sha256`, optional `shared_snapshot_id`, `created_at` | Teacher problem attachments (PNG, JPEG, PDF, TXT; 2MB/file). Shared snapshots and recipient imports receive independent immutable bytes and owner metadata; existing `attachments/{id}` storage objects are included in owner backups. |
+| `answerMedia` | stable media ID | `student_id`, `assignment_id`, `media_type`, `file_name`, `mime_type`, `storage_path`, `size_bytes`, `sha256`, `created_at` | Student drawings & teacher voice feedback (5MB per-file, 15MB quota, SHA-256 deduplication) |
+| `answerTranscripts` | stable transcript ID | `assignment_id`, `student_id`, `source_type`, `raw_transcript`, `edited_transcript`, `status`, `created_at`, `updated_at` | Non-destructive OCR & STT transcript drafts ('ocr', 'stt', 'manual') |
+| `teacherAIAccounts` | teacher ID | `owner_id`, active `provider`, provider-specific `provider_keys` (AES-GCM ciphertext, nonce, model, AAD version), `enabled`, `revision`, `updated_at`; legacy OpenAI ciphertext remains readable | Teacher-owned OpenAI, Claude (Anthropic), or Gemini API credentials. New ciphertext is bound to `<teacher_id>:<provider_id>` as AES-256-GCM AAD; plaintext keys are never returned. Provider keys can be selected, tested, rotated, or removed independently |
+| `studentProcessingPermissions` | `<class_id>__<student_id>__external_ai` | `class_id`, `student_id`, `purpose`, `state`, `evidence`, `policy_hash`, `revision`, `updated_at` | School and parent consent record required prior to external AI processing |
+| `aiVirtualDeliberations` | stable deliberation ID | `assignment_id`, `student_id`, `teacher_id`, `perspective_a`, `perspective_b`, `is_simulated`, `status`, `created_at` | Multi-perspective AI virtual deliberations with verbatim quotation verification |
+| `aiAuthoringJobs` | SHA-256 of teacher ID + request ID | `owner_id`, optional `class_id`, `request_id`, `request_fingerprint`, `status`, generated `items`, `usage`, timestamps | Teacher-owned, idempotent AI question drafts. Class-linked jobs are included in the class retention preview and dual-approval deletion backup; unlinked drafts remain teacher-managed. No automatic purge is performed |
+| `aiAuthoringDailyUsage` | `<teacher_id>__<UTC date>` | `owner_id`, `date`, `count`, `updated_at` | Transactional daily AI-authoring quota ledger; operational counters are excluded from backup |
+| `aiRequestMetrics` | SHA-256 of teacher ID + request ID | `actor_id`, `request_id`, `assignment_id`, optional `student_id`, `provider_id`, `model`, token counts, nullable estimated cost, `status`, `is_simulated`, `created_at` | Per-request observability. Request text and API keys are excluded. Provider-reported token usage is recorded; exact USD cost stays unknown unless a trusted pricing source is added |
+| `aiProviderUsageDaily` | SHA-256 of teacher ID + `__` + UTC date | `owner_id`, `date`, `count`, `updated_at` | Transactionally reserved per-teacher daily AI request quota across Cloud Run instances; operational counter is excluded from backups/restores |
+| `localEvidenceRecords` | stable evidence ID | `teacher_id`, `class_id`, `source_type`, `title`, `content`, `is_shared`, `status`, `created_at` | Teacher-curated local evidence records (exemplars, rubrics) scoped to class |
+| `observations` | stable observation ID | `class_id`, `student_id`, `teacher_id`, `note_text`, `is_public`, `created_at` | Teacher observations with student privacy boundary (`is_public` filter) |
+| `studentPortfolios` | `<class_id>__<student_id>` | `student_id`, `class_id`, `version_trajectories`, `saved_at` | Student growth portfolios with unassessed versions explicitly marked `'미평가'` |
+| `schoolRecordDrafts` | `<class_id>__<student_id>__<subject>` | `student_id`, `class_id`, `teacher_id`, `subject`, `draft_text`, `guideline_warnings`, `approval_status`, `updated_at` | School record sentence drafts with MOE guideline validation and teacher approval gate |
+| `retentionPolicies` | class ID | `class_id`, `teacher_id`, `retention_days`, `approver_2_id`, `status`, `approved_at`, `created_at`, `updated_at` | Dual-teacher approved retention policies with Firebase Auth password confirmation; class-linked AI authoring jobs are included in expiration previews and pre-deletion backups |
+| `retentionDeletionLogs` | stable log ID | `class_id`, `teacher_id`, `approver_2_id`, `scope`, `deleted_counts`, `backup_snapshot_path`, `created_at` | Deletion audit records retaining pre-deletion snapshots before purging expired data |
+| `polls` | stable poll ID | `id`, `class_id`, `created_by`, `title`, `description`, `options`, `allow_multiple`, `status`, `total_voters`, `show_results`, `join_code`, `created_at`, `updated_at` | Independent anonymous poll. 6-digit join code, options, tallies, and student view masking |
+| `classroomDiagnosticClassState` | class ID | `class_id`, `active_session_id`, `last_session_id`, `updated_at` | Per-class active-session pointer; all mutations check the teacher/class owner and active student membership |
+| `classroomDiagnosticSessions` | random session ID | `id`, `class_id`, `teacher_id`, `status`, `subject_code`, `subject`, `prompt`, `event_sequence`, `started_at`, `ended_at` | Teacher-started formative diagnosis session; one active session per class; answer text is not stored here |
+| `classroomDiagnosticSubmissions` | `<session_id>__<student_id>` | `class_id`, `session_id`, `student_id`, server-derived `student_name`/`number`, `prompt_snapshot`, `answer`, `revision`, `request_id`, `submitted_at`, optional `resolved`/`teacher_memo` | Latest formative response per student/session; idempotent client request, no client-provided score or identity accepted, not an official grade |
+| `classroomDiagnosticEvents` | `<session_id>__<12-digit sequence>` | `class_id`, `session_id`, `sequence`, `type`, minimal event fields, `target_student_id`, `created_at` | Cursor-paged, class-scoped relay for subject change, new-submission notice and targeted teacher feedback; answer text is never duplicated in the event |
+| `pollVoterHashes` | `<poll_id>__<token_hash>` | `poll_id`, `token_hash`, `class_id`, `created_at` | SHA-256 single-direction device token hash preventing duplicate votes; no student personal identity stored |
+| `pollRetentionPolicies` | class ID | `class_id`, `teacher_id`, `status`, `period`, `reason`, `auto_delete_enabled`, `updated_at`, `last_auto_purge_at`, `last_auto_purge_count` | Retention policy gate required before clearing voter hashes, supports auto-purge |
+| `gameScopes` | `<game_id>__<class_id>` for current sessions; legacy game-ID documents are read during transition | `game_id`, `class_id`, `teacher_id`, `updated_at` | Per-class authorization and session boundary. Multiple classes can operate one bundled engine concurrently; each runtime has an isolated child process/port, lease, checkpoint, session cookie and class-scoped data. A configurable process cap bounds capacity |
+| `gameRooms` | `<game_id>__<class_id>` | `game_id`, `class_id`, `teacher_id`, `room_code`, `status`, `state`, `participants`, `created_at`, `updated_at` | Per-class room state and participant list for Cloud Run reconnection recovery; operations on one class do not mutate another class's room |
+| `gameResourcePackReleases/{game_id}` and `/versions/{version}` | Signed G1 v2 resource release registry for bundled cloud engines. The root document is the active version pointer (`status`, `version`, `release_id`, `package_sha256`); immutable version documents pin the verified index object generation and SHA-256, package digest, signature key ID, and publication status. Full file declarations stay in a generation-pinned Cloud Storage index to remain below Firestore document limits. Engine entry tickets pin the selected release version; each asset read rechecks the existing game session, class, run, and version status. No student data is stored here. |
+| `gameModules` | `install-<32hex>` for new general installs; `share-<32hex>` for shared copies; legacy rows keep their original source ID | `id`, `install_id`, `source_module_id`, `owner_id`, `name`, `version`, `package_hash`, `content_hash`, `source_type` (`approved_catalog`/`trusted_signature`/`approved_submission`), optional `catalog_id`, `signature_status`, `storage_layout`, `storage_prefix`, `previous_version`, `installed_at`, optional `submission_id`/`submission_package_hash`/`submission_content_hash`, optional `shared_from{share_id,source_module_id,source_version,package_hash}` | Per-teacher static game installation registry. `source_module_id` is the ZIP manifest/catalog identity; `id`/`install_id` is the path, room, scope, backup, rollback, and API identity. Legacy rows without the split are read as `install_id = source_module_id = document id`. Existing rows are never reused or re-owned for another teacher. `approved_submission` installs remain valid after reviewer revocation, but cannot be newly published; existing shared copies are not deleted |
+| `gameModuleBackups` | `<install_id>__<version>` | `id`, `install_id`, `source_module_id`, `name`, `version`, `package_hash`, `storage_layout`, `backed_up_at` | Owner-scoped previous installation version metadata and immutable package for rollback. Legacy rows without `install_id` use the document id as both identities |
+| `gameSubmissions` | `sub-<random hex>` | `id`, `owner_id`, `status` (`pending_review`/`approved`/`rejected`/`revoked`), `source_module_id`, `title`, `version`, `manifest`, preview `files`, `package_hash`, `content_hash`, `package_bytes`, `unpacked_bytes`, `file_count`, `entry_file`, `signature_status`, `verification`, `storage_layout` (`submission-archive-v1`), `storage_prefix`, `archive_object`, `archive_generation`, `privacy_confirmed`, `approval{submission_id,reviewer_uid,approved_at,package_hash,content_hash,source_module_id,version,entry_file,archive_generation}`, review/rejection/revocation timestamps and reasons | Teacher-authored static game ZIP submitted for independent review. The original ZIP is immutable under `game-submissions/<submission_id>/<hash>/package.zip`; the owner-only submission list is visible to its submitter, while a server-configured reviewer gets a separate pending-review queue and detail view. Only the submitter can install an approved submission. Only a server-configured reviewer UID can approve/reject/revoke, and approval binds the submission ID, ZIP hash, normalized content hash, source identity, and archive generation. Rejected/revoked rows and archives are retained |
+| `gameShares` | 32-hex SHA-256 of publisher ID + source module ID + package hash | `id`, `owner_id`, `source_module_id`, `status` (`published`/`withdrawn`), `title`, `description`, `category`, `version`, `package_hash`, `content_hash`, `source_type` (`approved_catalog`/`trusted_signature`/`approved_submission`), optional `catalog_id`, optional `source_submission_id`/`submission_package_hash`/`submission_content_hash`, `package_bytes`, `unpacked_bytes`, `file_count`, preview `files`, `manifest`, `verification`, `signature_status`, `storage_layout` (`share-archive-v1`), `storage_prefix`, `archive_object`, rights/privacy attestations and timestamps, `terms_version` | Teacher-only shared static game catalog. The archive is an immutable publish-time snapshot under `game-shares/<share_id>/<hash>/package.zip`; withdrawn snapshots remain for the publisher's backup and existing recipient copies. Publishing and importing both re-evaluate the current approved-catalog-content/trusted-signature source policy, or the current reviewer approval for an `approved_submission` source. Reviewer approval revocation soft-withdraws derived shares and blocks new installs/copies without deleting existing copies. Listings expose only safe metadata, never owner IDs or teacher e-mail |
+| `gameShareReports` | SHA-256 of reporter teacher ID + share ID | `owner_id`, `reporter_id`, `reported_owner_id`, `share_id`, `reason`, `status`, `reviewer_uid`, review note/timestamps | One report per teacher/share. Only an independently configured reviewer may dismiss a report or atomically mark the published share withdrawn. Reports and reviewer decisions are audited and owner-scoped in backups. |
+| `gameUsageDaily` | SHA-256 of teacher ID + UTC date | `owner_id`, `date`, `bytes_downloaded`, `request_count`, `updated_at` | Transactional daily per-publisher download counter; operational usage records are excluded from restore. |
+
+Online mini-games (`fraction_blitz`, `word_match`) add an opaque `run_id` to each newly opened `gameRooms` document. A code-joined participant is bound to that run and owns server-managed `mini_progress` (ordered sequence, attempt, score/status and rate window). Generic room sync cannot overwrite that progress. Mini-game leave preserves progress but disables scoring until rejoin. Old rooms without a run ID require an explicit teacher reopen; no bulk migration runs. `gameActivityLogs` stores immutable, deterministic event IDs scoped to class/game/run/student/sequence. Mini-game records explicitly carry `score_source=student_device_report` and `official_grade=false`; they are class-scoped backup/timeline evidence, not trusted server-graded answers. Request-supplied student IDs are not accepted.
+
+Problem-share attachment groups are stored as `attachment_source_refs: [{attachments: [reference, ...]}, ...]`. Firestore does not support directly nested arrays. Reads also normalize old flat single-problem references, empty attachment-free lists, and legacy mock snapshot groups; no existing share is rewritten automatically.
+
+Local signup retains its existing email/password flow. Online teacher enrollment uses `THINKGROW_TEACHER_SIGNUP_MODE=school_approval` and `THINKGROW_ADMIN_API_URL`: the administrator API owns schools, invite codes, applications, approval audit, seat reservations, and resumable signup jobs in the dedicated `thinkgrow-school-registry` Firestore database. The teacher API calls only the administrator's internal OIDC-protected application endpoints. It creates Firebase Auth identities and teacher-owned profile data in the default database; a minimal school-name and active-membership projection is retained there because the teacher runtime needs it. No invite secret, application record, approval audit, or signup job is copied to the default database. Signup retries reuse the admin-reserved Auth UID and idempotently finalize the teacher profile. The shared `THINKGROW_TEACHER_SIGNUP_INVITE` is not a Cloud Run signup path and is removed from generated runtime configuration. Public rate-limit documents store only hashes and expire through the configured Firestore `delete_after` TTL policy.
+
+Game-package review uses the server-only comma-separated Firebase Auth UID list `THINKGROW_GAME_PACKAGE_REVIEWER_UIDS`. It is empty by default; when empty or absent, all submission review/approval endpoints are denied. The server resolves the authenticated teacher's Auth UID from the session/profile, never from a request field. The submitter's application ID and the reviewer's Auth UID must identify different teacher accounts. `approved=true`, e-mail strings, app IDs, or client-supplied reviewer IDs are not authorization.
+
+The Cloud Run template defaults to a 250 MiB per-teacher installed-game storage ceiling and a 1 GiB per-publisher daily content-download ceiling (UTC reset). Operators can override these nonnegative byte values using `THINKGROW_GAME_STORAGE_QUOTA_BYTES` and `THINKGROW_GAME_DAILY_DOWNLOAD_QUOTA_BYTES`. Each response is charged to the owner of the installed module; every content-file response reserves quota transactionally. Older installs without byte metadata are conservatively estimated at the 50 MiB package maximum. Current usage appears in the game dashboard.
+
+Teacher login is verified by Firebase Auth email/password REST API; student ID and six-digit code login checks the stored PBKDF2 hash and membership, then mints and exchanges a Firebase custom token. Student login QR codes contain only the public student login-page URL; the legacy lesson-token endpoint remains available for compatibility but new student login QR codes never use it. Game-room QR codes remain separate and require an authenticated student session. Both produce an eight-hour Firebase session cookie named `__session`; local/emulator cookies use `HttpOnly`, `SameSite=Strict`, and `Path=/`, while cloud cookies use `Secure`, `HttpOnly`, `SameSite=Lax`, and `Path=/` so registered B21/B22 top-level OIDC callbacks can authenticate the existing session. Cookies remain host-only. Password recovery rotates the recovery code and revokes Auth refresh tokens.
+
+The API checks the exact configured `Origin` on every identity POST, limits request bodies, and never logs request URLs or bodies. The in-memory login throttle is a secondary guard only; it is not a distributed rate limiter and must be replaced or supplemented before a public launch. Firebase Auth and Cloud Run protections remain necessary.
+
+## Classroom and roster authorization (phase 3A)
+
+- A class owner can list and manage their own class and roster.
+- A co-teacher with a live `read` grant can list the class and view its roster. A grant limited to particular subjects does not permit reading assessment data for a different subject; roster access is separate from subject assessment access.
+- Student roster creation, update, and membership changes are owner-only, even if a co-teacher has an `assign` grant. This matches the current local application's class-owner boundary; the grant does not silently broaden roster administration.
+- Student access codes are never included in roster reads or audit records. A class owner can explicitly reveal a code through an authenticated action; the server decrypts the AES-GCM copy and writes an audit record without the code. Code resets replace both the hash and encrypted copy. Existing accounts created before encrypted copies were added remain hash-only and must have their code reset before it can be revealed. Code reveal depends on the configured stable cloud master key.
+- Student credentials and class membership are separate records, so the data model can represent one stable student in multiple classes. The current roster API only creates a new student in one class; linking an existing student to another class is not implemented yet.
+
+## Problem-bank and curriculum criteria boundary (phase 3B/3C)
+
+- Authenticated teachers can list only their own problem documents and create or revise their own problems.
+- Revision is copy-on-write: the prior document is marked archived and retained, and a new document with incremented version and newly generated rubric IDs is created transactionally with its audit entry.
+- Curriculum package management (`curriculumReleases`, `curriculumStandards`) is teacher-owned and verified server-side:
+  - Format `think-grow-curriculum/v1` with 1~500 standards, <= 180KB package payload.
+  - HTTPS origin and license URLs without userinfo or fragments, lowercase 64-char SHA-256 hash.
+  - Dual preview/import verification with teacher-bound SHA-256 preview hash and `reviewed == True` guard.
+  - New release IDs are deterministic 32-hex hashes of the teacher ID and content hash. A transaction checks that identity so concurrent imports create exactly one release and audit event. Existing randomly assigned releases remain valid and are recognized by their owner/content hash.
+  - Release metadata, up to 500 standards, and the audit event are committed in one transaction. There is no multi-batch publication or best-effort compensating deletion.
+  - Archive/unarchive reads the release and its standards within one transaction, then atomically changes the release, every child standard, and the audit event. Active teacher ownership is checked again inside each transaction.
+  - The former 500-write Commit/transaction limit was removed in 2023; request-size and time limits still apply. Packages remain bounded to 180KB and 500 standards. See [Firestore release notes](https://docs.cloud.google.com/firestore/docs/release-notes#March_29_2023) and [quotas](https://firebase.google.com/docs/firestore/quotas).
+- Problems can link teacher-reviewed curriculum standards (`learning`) and rubric-level `student_description`:
+  - Every referenced standard must be owned by the teacher, unarchived, and belong to an unarchived release.
+  - Standard subject must strictly match the problem's subject.
+  - Review flags must contain all four boolean keys: `alignment`, `language`, `evidence`, `fairness`.
+  - Optional writing scaffold (`keywords`, `graphic_organizer`, `sentence_starters`, `approved`, `teacher_memo`) is validated and stored.
+  - Problem revision with pre-existing learning criteria requires `learning` in the update payload (`CURRICULUM_SPEC_REQUIRED` 409) to avoid silent criteria loss.
+- Core assessment APIs (assignments, answers, grading, publication, revisions, reflections), Phase 4 evaluation materials (attachments, multimedia, OCR, AI deliberation, portfolios, CSV exports, dual-approval retention), and Phase 5 independent voting/roulette and realtime game scopes/rooms/modules are implemented in the cloud foundation with server-side authorization. `/readyz` remains 503 (`ready: false`) pending production infrastructure deployment and live token revocation verification.
 
-## Teacher map editing — city-building workflow (2026-10-28)
+## Core assessment and evaluation workflow boundary (phase 3 core evaluation)
 
-Cell `EW-CITY-EDITOR-20261028` is implemented in the EduWorld 3D prototype. Teachers can drag a hand-drawn spline road into the manual road graph, attach its endpoints to an existing road node or split a road segment at the chosen contact point, and choose a road width. Building placement now has an optional grid and a roadside alignment assist that uses the registered footprint and entrance direction; teachers can switch the assist off for unaligned free placement. A footprint and entrance marker previews the placement before the click. The editor, collision validator, and 3D foundation sampling now use the rendered model's Y-axis rotation convention for consistent orientation.
+- **Immutable Assignment Snapshot**: At assignment creation time, a deep snapshot of the authored problem, rubrics, and reviewed learning criteria is embedded directly into the assignment document. Subsequent edits or archiving of the author's problem do not retroactively alter the assigned criteria or rubrics.
+- **Student View Masking (`student_problem`)**:
+  - Teacher-only fields (`model_answer`, `author_id`, `teacher_memo`, unapproved scaffolds) are stripped before sending to students.
+  - Hints are blanked if `show_hint` is false.
+  - Curriculum release `review_note` is excluded from the student view.
+  - Rubric descriptions and level guides are hidden; students receive only element labels, max scores, and `student_description`.
+- **Append-only Answer Versions & Concurrency Control**:
+  - Each student response creates an immutable record in `answerVersions`.
+  - Students must provide `expected_version` matching the current version; concurrent modifications result in a 409 `CONCURRENT_MODIFICATION` error.
+  - Resubmission of the exact same text for an already submitted answer returns the existing submission idempotently without duplicating versions or raising errors. Modifying submitted text without permission is rejected with 409 `ALREADY_SUBMITTED`.
+- **Strict Separation of Grading and Publication**:
+  - Teacher evaluations (`POST /api/essay/grade`) create private `gradingResults` records with `public: false`.
+  - Students querying assignment detail or history cannot see unconfirmed or unpublished evaluations (`result: None`).
+  - Only an explicit `POST /api/essay/publish` operation flips `public: true` and updates the answer's `grading_status: 'published'`.
+- **Teacher Proxy Input & Revision Loops**:
+  - Teachers with `grade` permission can record paper or oral responses (`input_mode: 'proxy_paper' | 'proxy_oral'`), storing the teacher ID in `recorder_id`.
+  - Structured revision guidance (1~2 revision points, 1 next action) sets `allow_resubmission` and updates the answer to `revision_allowed`.
+  - Student revisions document the addressed points and rationale, resetting the resubmission grant to prevent duplicate submissions.
+- **Audit Trails**: All assignment creations, state transitions, proxy inputs, submissions, grading, publishing, guidance, media, and retention events record server-side audit logs with actor and target references, strictly omitting sensitive student passwords and answer bodies.
 
-Limits: the road graph remains capped at 100 nodes and 120 segments, lessons at 64 KB, and existing terrain, water, slope, spawn-connectivity, destination-reachability, and asset-collision rules still apply. Switching from generated roads to manual mode imports spawn-to-destination routes and nearby connected roads that fit the graph limits; it cannot retain every generated road in large layouts. A geometric road crossing only becomes a connected junction when the new stroke snaps to the existing road. Bridges and indoor access are outside this cell. Existing saved lessons are not batch-converted.
+## Evaluation materials and data governance boundary (phase 4 evaluation materials)
 
-Static source review only. No automated tests or browser/runtime validation were run. No commit, push, or deployment.
+- **Problem Attachments & Answer Media Storage**:
+  - Teacher problem attachments (`POST /api/essay/attachment-add`, `GET /api/essay/attachment`) allow PNG, JPEG, PDF, and TXT (up to 2MB). Author-only upload; assigned students access via immutable snapshot linkage with secure download disposition headers (`nosniff`, `private, no-store`).
+  - Student media uploads (`POST /api/essay/media-upload`, `GET /api/essay/media-download`) strictly prohibit SVG formats (preventing stored XSS). Supports drawings and audio/voice recordings (PNG, JPEG, WebP, MP3, WAV, M4A, OGG, WebM) with a 5MB per-file limit and a 15MB total student quota.
+  - Idempotent deduplication uses SHA-256 content hashing to avoid redundant Storage blob uploads (`reused: True`).
+  - Downloads enforce sandboxed headers: `Content-Security-Policy: default-src 'none'; sandbox`, `X-Content-Type-Options: nosniff`, and `Cache-Control: private, no-store`.
+  - Media integrity checks (`GET /api/essay/media-integrity`) verify SHA-256 hash consistency and report corruption or missing blobs.
 
-Details: `.mece/cells/EW-CITY-EDITOR-20261028/REPORT.md`.
+- **Non-Destructive OCR & Transcript Drafts**:
+  - Engine availability (`GET /api/essay/ocr-available`) verifies local Tesseract installation and Korean (`kor`) language pack availability. If uninstalled, returns `available: false` and `ocr-recognize` responds with 501 `NOT_IMPLEMENTED`.
+  - Transcript saving (`POST /api/essay/transcript-save`, `GET /api/essay/transcripts`) preserves raw and edited transcripts separately in `answerTranscripts` as non-destructive drafts without overwriting original student response text.
 
-# Codex review — UI navigation refresh
+- **Teacher AI Account Encryption & Student Consent Gates**:
+  - AI API keys (`POST /api/essay/ai-account-save`, `GET /api/essay/ai-settings`) are encrypted at rest using authenticated encryption with associated data (AES-256-GCM), cryptographically binding `teacher_id` as AAD to prevent cross-account key reuse. Raw API keys are never stored or returned to clients in plaintext; only masked keys (last 4 characters) are visible.
+  - External AI deliberation and batch proposals strictly require both school retention policy approval and individual student/parent consent records (`studentProcessingPermissions` with `purpose: 'external_ai'`). Requests without verified consent are rejected with 403 `CONSENT_REQUIRED`.
 
-Review date: 2026-10-23 (Asia/Seoul)
+- **Multi-Perspective AI Virtual Deliberation & Observability**:
+  - Deliberation previews (`POST /api/essay/ai-deliberation-preview`, `POST /api/essay/ai-deliberation-confirm`) generate dual perspectives (`perspective_a`, `perspective_b`) and verify that verbatim citations appear in the student's submitted text. Quotation mismatches trigger automated fallback to teacher direct scoring.
+  - AI observability (`GET /api/essay/ai-cost-observability`) cleanly separates simulated local requests from actual billable external provider requests, tracking request volume and estimated tokens without mingling simulation with production billing.
 
-Cell: `UI-NAV-REFRESH-20261023`
+- **Classroom Local Evidence & Isolation**:
+  - Local evidence registration (`POST /api/essay/evidence-register`, `POST /api/essay/evidence-revoke`, `GET /api/essay/evidence-search`) supports exemplars, rubric criteria, and class answer banks strictly partitioned by teacher and class boundary. Revoked evidence is immediately excluded from active search results.
 
-Outcome: **follow-up fixes verified**. The initial review found three reproducible UI regressions; the follow-up review below confirms that all three were corrected in the worktree at review time. The four teacher categories, three student categories, adjacent logo/navigation layout, and responsive shell remain implemented.
+- **Growth Portfolios & School Record Drafts**:
+  - Portfolios (`GET /api/essay/portfolio`, `POST /api/essay/portfolio-save`) track score and feedback trajectories across answer revisions. Unassessed submissions are explicitly displayed as `'미평가'` and are never converted to 0.
+  - Classroom observations (`POST /api/essay/observation-create`, `GET /api/essay/observations`) enforce student privacy: only observations flagged with `is_public: 1` are visible to students; private notes remain teacher-only.
+  - School record sentence generation (`GET /api/essay/school-record-draft`, `POST /api/essay/school-record-save`) inspects text against Ministry of Education guidelines to detect dogmatic/speculative language and issues warnings. Final approval requires explicit teacher confirmation (`is_approved: True`); drafts cannot silently become approved records.
 
-## Independent verification
+- **CSV Formula Injection Defense & UTF-8-SIG BOM**:
+  - Education office CSV exports (`GET /api/essay/education-office-csv-preview`, `GET /api/essay/education-office-csv-download`) and standard assessment exports (`GET /api/essay/export`) prefix user-controlled text cells starting with formula trigger characters (`=`, `+`, `-`, `@`, `\t`, `\r`) with a single quotation mark `'` to prevent DDE/formula injection in spreadsheet software.
+  - All CSV files are served with UTF-8-SIG byte order mark (`\ufeff`) for seamless Excel/Hangul compatibility without encoding corruption.
 
-- `node --test tests/test_essay_browser.js`: 23 passed.
-- `python -B -m unittest discover -s tests -p test_essay_assets.py -v`: 5 passed.
-- `python -B -m unittest discover -s tests -p test_firebase_foundation.py -v`: 13 passed. The initial sandbox attempt had five loopback socket permission errors; rerunning the same suite with loopback access passed all 13.
-- `git diff --check`: passed; line-ending notices only.
-- Inspected the implementation report and synthetic screenshots of teacher desktop/tablet and student answer screens.
-- Independently exercised the actual local bundles in headless Chrome against `tests/device_server.py`, using its isolated synthetic SQLite fixture. No production data, credentials, or external service was used.
-- Desktop/tablet document widths matched viewport widths at 1440, 1280, 1024, and 768 pixels.
+- **Dual-Approval Retention & Secure Deletion**:
+  - Retention policies (`GET /api/essay/retention-policy`, `POST /api/essay/retention-policy-save`, `POST /api/essay/retention-policy-confirm`) require two independent teachers. Second approver confirmation requires re-authenticating with their Firebase Auth password.
+  - Deletion previews (`GET /api/essay/retention-delete-preview`) compute exact expiration scopes and deletion candidate counts.
+  - Deletion execution (`POST /api/essay/retention-delete-execute`) requires dual confirmation and password re-entry, creating a permanent audit log and preserving pre-deletion backup snapshots before purging expired data.
 
-Independent browser evidence: `.mece/runs/codex-nav-review-20261023/result.json`. A short-viewport screenshot is stored beside that result. The review driver is an intermediate file in the handoff workspace's `work/` directory.
+## Remaining gates before production use
 
-## Findings
+- Verify Firebase session-cookie revocation against a production-like Auth project or a supported dedicated integration environment; do not weaken `check_revoked=True` to accommodate the emulator result.
+- Operational readiness `/readyz` remains 503 (`ready: false`) pending production infrastructure deployment and live token revocation verification.
+- Phase 5 features (independent voting/roulette, realtime game scopes/rooms, static module lifecycle and rollback) are fully implemented and verified in the local emulator environment. Real production project connection, Cloud Run container build, and live deployment are pending.
+- Have the project owner register the Firebase web app, enable Email/Password Auth, create/confirm the Firestore database in the selected region, configure Cloud Run's service identity for Firestore/Auth and custom-token signing, and set a signup invite secret before any live deployment.
+- Add Firebase Hosting `/api/**` rewrite only after a Cloud Run service has been provisioned and its exact region/name confirmed.
 
-### P2 — Unavailable local diagnosis item opens unrelated settings
+The smoke test used only disposable synthetic users and records in `demo-think-grow`; its cleanup removes the teacher/student Auth users and Firestore fixtures. No real Firebase account, project, collection, database, Hosting rewrite, secret, or deployment was changed.
 
-Location: `학생용_프로그램/essay.js:52`.
 
-The new navigation model always includes `diagnostics`. In the actual local teacher bundle, `typeof classroomDiagnosisView` is `undefined`; its implementation is provided by a cloud-only script. Selecting the item shows the breadcrumb `수업하기 / 실시간 생각 진단` but renders headings including `자료 다운로드·운영 설정` and backup/privacy settings through the fallback at line 480. The previous navigation only included this destination when its view function existed. Restore capability-based visibility or connect a supported local destination without presenting a different screen as diagnosis.
+## 2026-11-02 온라인 자원팩 구현 후 상태
+Cloud Run 경로 구현: 서명된 G1 v2 릴리스 검증 후 GCS immutable pack + generation-pinned index 등록, Firestore 버전 포인터, 검증된 Cloud mode만 활성화, EngineBridge 세션/학급/실행 회차 확인, Node gateway asset streaming, Cloud Run image validator 포함. 합성 테스트 11개 통과(저장 4, 릴리스/세션 5, gateway 2). 61개 생성 pack의 G1 계약/ZIP 검사 통과, unsigned release candidate 준비.
 
-### P2 — Switching dropdowns leaves invisible focusable controls
+미완료: candidate에는 trusted package.sig가 없으며 GCS/Firestore에 등록하지 않았고 Cloud Run 배포와 실제 브라우저 검수를 하지 않았다. 운영 자원 제공은 계속 fail-closed다. `phase5_complete=false`; `phase6_started=false`.
 
-Locations: `학생용_프로그램/essay.js:254` and `:277`.
 
-On a touch-enabled 768x1024 context, tap `수업하기`, then `자료 준비`. The outside pointer handler starts the old menu's delayed hide; opening the new menu cancels that shared timer. After 350ms the old menu still has `hidden=false`, opacity 0, and six focusable items. Shift+Tab from the new trigger moves focus to the invisible `기존 학급 화면` item. Complete hiding/inerting each closing menu independently, including rapid switches, while preserving the exit transition.
+## 2026-11-02 실제 자원 저장소 후속 검수
 
-### P2 — Dropdown inner height ignores the wrapped header
+사용자가 승인한 시험 자원 범위에서 `schoolclassscorecheck-server-game-build` 버킷의 고유 `g4-resource-validation/<run>/` 경로와 `g4ResourcePackValidation/<run>/gameResourcePackReleases` 하위 문서만 사용했다. 기존 운영 릴리스·계정·수업 자료는 읽거나 수정하지 않았다. 임의 생성한 메모리 내 시험 서명키의 공개키를 이 시험 publisher에만 주입했으며, 앱 신뢰키와 실제 후보 서명은 변경하지 않았다.
 
-Location: `학생용_프로그램/essay.css:776`.
+실제 후보의 최소/최대 크기 자원 ZIP 2개(합계 8,134,761 bytes)로 10개 검사가 통과했다: 미검증 모드 활성화 거절, 실제 서명 릴리스 등록, 동일 릴리스 재등록, 두 팩의 generation 고정 range read와 SHA 확인, HEAD, 잘못된 세션 거절, 미등록 경로 거절, 캐시된 index 사용 중에도 철회 재확인, 활성 포인터 미변경. 세션 인증 자체는 합성 주입이므로 실제 Firebase 계정·HTTPS 쿠키·브라우저·Cloud Run 전체 검수를 대신하지 않는다. 61팩 전체 업로드 검수도 아니다.
 
-At 768x400 the header wraps to approximately 122px, but `.nav-dropdown-inner` reserves only 88px from viewport height. After scrolling the dropdown to its end, its inner bottom is approximately 432px and the last item's bottom approximately 423px, outside the 400px viewport. The parent max-height computed in JavaScript does not constrain the overflowing scroll container. Derive the actual scroll container height from the dropdown's current viewport position and maintain access to the last item in short/zoomed windows.
+최초 실검수는 Firestore SDK의 `Transaction not in progress`로 실패했다. 실패 기록은 `live-resource-results-attempt1.json`에 보존했다. `cloud/resource_pack_release.py`를 SDK `transactional` 실행 방식으로 수정해 자동 시작·재시도를 적용했다. 수정 후 결과는 `live-resource-results.json`이며 시험 GCS 객체 3개와 격리 문서를 정리했고 남은 객체 0개를 확인했다.
 
-## Scope of conclusions
+배포 준비에서도 누락을 수정했다. `scripts/firebase_deploy.py`의 명시적 압축 목록에 `cloud/resource_pack_store.py`, `cloud/resource_pack_service.py`, `서버/game_resource_packs.py`를 추가했다. GLB가 기본 컨테이너에 다시 포함되던 선택 규칙과 Docker 예외를 제거해 모델은 자원팩 제공 경로를 사용하도록 했다. 기본 catalog는 계속 포함한다. 자원팩 자동 검사 9개와 배포 범위 검사 4개가 통과했다.
 
-The findings above record the initial review and are resolved by the follow-up fixes below. No deployment or physical-device test was performed.
+사용자는 기존 서명 도구/키 위치를 모른다고 답했다. 현재 저장소의 배포 자동화에도 게임 서명 생성 경로를 찾지 못했다. 기존 공개키만으로 개인키를 복원할 수 없으므로 새 서명 수단 설정에 관한 사용자 결정을 요청했다. 후보는 여전히 unsigned/unverified이며 정식 등록·활성화·Cloud Run 배포·브라우저 실검수는 남아 있다. `phase5_complete=false`; `phase6_started=false`.
 
-## Follow-up verification
 
-- `node --test tests/test_essay_browser.js`: 23 passed.
-- `python -B -m unittest discover -s tests -p test_essay_assets.py -v`: 5 passed.
-- `python -B -m unittest discover -s tests -p test_firebase_foundation.py -v`: 13 passed.
-- An independent headless Chrome run against `tests/device_server.py` with synthetic data verified: the local diagnostics item is absent; a closing menu becomes hidden, inert, `aria-hidden`, and unfocusable while the next menu stays open; and at 768×300 the dropdown stays within the viewport and scrolls to its last item. No browser errors occurred.
-- Browser evidence: `.mece/runs/codex-nav-fixes-review-20261023/result.json`; screenshot: `.mece/runs/codex-nav-fixes-review-20261023/teacher-768x300-menu.png`.
-- Cloud diagnostics remains supplied by `cloud/site/cloud-classroom-diagnostics-ui.js`, which `scripts/firebase_prepare.py` appends to the cloud teacher bundle. The capability check in `teacherNavGroups()` therefore retains the cloud entry when that view is available. The existing cloud build suite passed; no live cloud deployment or production environment was exercised.
-- `git diff --check`: passed; only a line-ending notice was reported.
+## 2026-11-02 새 서명 수단과 전체 팩 실검수
 
-## Codex review — dashboard overview and split login
+사용자가 기존 서명 수단을 모른다고 답한 뒤 새 Windows 보호 키 생성과 공개키 추가를 승인했다. `scripts/sign_game_release_windows.py`를 구현했고 기존 프로젝트 공개키를 보존했다. 개인키는 Windows current-user DPAPI로 저장소 밖에 암호화 보관했다. `docs/game-modules/windows-game-signing-2026-11-02.md`에 경로·공개키·복구 제한·연구 근거를 기록했다. 61팩 후보의 `package.sig`를 생성하고 신뢰키 검증을 통과했다. 기본 팩 생성/후보 준비 도구는 이 새 게임 릴리스 키 ID를 사용한다.
 
-Review date: 2026-10-23 (Asia/Seoul)
+서명된 61팩 전체(299,405,205 archive bytes)를 격리된 실제 GCS/Firestore 경로에 등록했다. 각 팩마다 파일 1개를 generation 고정 range read로 취득해 SHA를 대조했으며, 활성화 거절·HEAD·잘못된 세션·미등록 경로·철회·활성 포인터 보존을 포함한 68개 검사가 통과했다. 각 ZIP의 모든 파일 검사는 로컬 G1/아카이브 검사와 업로드 검증에서 수행했고, 온라인 조회는 팩별 대표 파일 61개다. `live-resource-full-results.json`에 원문과 객체 62개 삭제/남은 객체 0개/격리 문서 삭제를 기록했다. 운영 릴리스 목록은 수정하지 않았다.
 
-Cells: `DASHBOARD-OVERVIEW-20261023`, `LOGIN-SCREEN-20261023`.
+실제 Chrome CDP에서 loopback 게이트웨이→실제 `cloud/api_server.py`→자원 제공기→GCS 경로를 확인했다. 파일 SHA, HEAD 원래 크기/빈 본문, private cache, CORS 헤더 미허용, 비로그인 401, 다른 반 403, 미등록 자원 404를 검사했다. 신원 인증은 합성 세션이며 실제 Firebase 계정 검수가 아니다. Playwright 미설치에 따른 최초 하네스 실패를 보존하고 기존 Chrome CDP 방식으로 전환했다. 후속 통과 결과는 `live-resource-results.json`과 `live-resource-browser-bridge-results.json`에 있다. 첫 실제 API 하네스에서 favicon 경로에 fixture 설정 필드가 없던 오류도 기록했으며 Settings dataclass를 사용하도록 보정했다.
 
-Outcome: **the dashboard and login work are verified, and the previously reported dashboard collision is resolved by `TOOLKIT-DASHBOARD-OVERLAP-20261023`.** The dashboard aggregates accessible classes, active assignments, submissions, and confirmed learning-result groups using existing APIs; the login redesign retains the teacher/student auth forms and adds the requested split panels and transitions. No product source was edited during either Codex review.
+HTTP HEAD의 내부 POST 응답에서 빈 본문에 원래 에셋 Content-Length를 붙이던 오류를 수정했다. 내부 Content-Length는 실제 전송 바이트로, X-Resource-Content-Length는 원본 크기로 분리하고 게이트웨이가 최종 HEAD 헤더를 복원한다. 과거 통합 패치 생성 도구도 GLB를 기본 이미지에 다시 포함하지 않도록 맞췄다.
 
-### Review checks
+검증: 자원팩 관련 기존 회귀 42개, Cloud 자원 제공기 9개, Windows 서명 3개, 게임 계약 10개, 배포 범위 4개, Node 게이트웨이 2개가 통과했다. 서명 자체가 Cloud mode 검증을 뜻하지 않으므로 정식 후보의 mode는 계속 unverified이며 운영 등록/활성화하지 않았다. 별도 Cloud Run 시험 서비스에서 HTTPS 경로를 검수 중이다. `phase5_complete=false`; `phase6_started=false`.
 
-- `node --test tests/test_essay_browser.js tests/test_email_verification_ui.js tests/test_firebase_cloud_ui.js`: **36 passed, 0 failed**.
-- `python -B tests/test_essay_assets.py`: **passed**.
-- `PYTHONPATH=. python -B tests/test_firebase_foundation.py`: **14 passed** after granting the test's local loopback-server access; the sandbox-only attempt had five `WinError 10013` connection errors.
-- `git diff --check`: no whitespace errors; line-ending notices remain for two files.
-- Reviewed desktop, tablet, and phone synthetic screenshots for the dashboard and login. The split panels stack at tablet/phone widths and the login controls remain reachable by scrolling. The dashboard separates assignment progress, learning-result groups, readiness, and feature links; its summary and chart counts match the documented denominators in the fixture.
-- Reviewed auth boot/session restore, failure, successful login, reauthentication, registration, reduced-motion, and cloud HTML conversion paths in source. Existing automated UI coverage passes.
 
-### P2 — Fixed classroom-tool launcher covers dashboard content (resolved)
+## 2026-11-02 Cloud Run 자원팩 HTTPS 실검수 완료
 
-Location: `학생용_프로그램/essay.css:604` (`.toolkit-launcher`, `position: fixed; right: 20px; bottom: 20px`).
+전용 비공개 시험 서비스 `tg-g4-resource-d500ac09837c`에서 실제 Cloud Run → 기존 Node gateway → 실제 Python API 처리 함수 → 자원 제공기 → GCS의 Chrome HTTPS 검수가 통과했다. 전용 풀 빌드 `93030de4-8e94-4e16-b505-19110375f39b`, 이미지 `us-central1-docker.pkg.dev/schoolclassscorecheck/server-game-images/tg-g4-resource-d500ac09837c@sha256:759a21c7a131fb9ab7a4e0444b80dedca710a786092c4d1fa8045696921694f2`다. 익명 Cloud Run 호출을 거절했고 허용된 운영자 신원 아래에서 합성 게임 세션으로 파일 SHA·HEAD·private cache·CORS 미허용·비로그인/다른 반/미등록 자원 차단을 확인했다.
 
-The initial synthetic dashboard screenshots showed the floating `수업 도구` launcher covering dashboard content at desktop, tablet, and phone widths, including the summary/assignment area. This was a shared pre-existing launcher, not part of the dashboard aggregation code, but it was present on the new overview and obscured data teachers came to inspect. The follow-up cell now hides the fixed launcher only while the dashboard is active and provides an in-flow dashboard action to open the same toolkit.
+시험 서비스의 게임 신원은 합성이며 registry는 공개 메타데이터의 읽기 전용 시험 스냅샷이다. 실제 Firestore 등록·트랜잭션·철회 검사는 앞의 독립 실검수로 확인했다. 이 결과를 실제 Firebase 교사/학생 로그인이나 55분 이후 재인증을 검증한 것으로 해석하지 않는다. 시험 이미지는 기존 운영 이미지의 digest를 기반으로 현재 provider/API/gateway 코드를 덧붙이고 전용 합성 진입점만 실행한 검수 이미지이며 정식 게임 배포 이미지가 아니다.
 
-Evidence: `tests/device-results/dashboard-overview/teacher-dashboard-desktop-full.png`, `teacher-dashboard-tablet-full.png`, and `teacher-dashboard-phone-full.png`.
+시험 서비스·전용 런타임 계정·조건부 GCS 읽기 권한·임시 빌더 저장소 읽기 권한·빌드 원본을 정리했다. 해당 시험 팩/인덱스 객체 3개도 삭제했고 남은 객체는 0개다. 시험 이미지와 기존 전용 풀·캐시는 유지해 저장 등의 잔여 비용 가능성이 있다. 운영 `think-grow-api`를 배포하거나 정식 자원 릴리스를 등록/활성화하지 않았다. 검수 도구/결과는 `.mece/runs/g4-resource-pack-install-20261102/cloudrun/` 및 `live-resource-cloudrun-results.json`에 보존한다.
 
-### Follow-up verification — TOOLKIT-DASHBOARD-OVERLAP-20261023
+남은 G4 조건: 서명된 현재 후보는 실행 게임이 없는 자원 전용 G1 후보다. 실행 가능한 EduWorld 게임 릴리스와 연결하지 않고 검수 이미지 digest로 Cloud mode를 지원 완료로 바꾸지 않는다. G4 계획에 있는 실제 Firebase 입장/권한 철회/55분 재인증·최종 게임별 릴리스/lock·설치/LAN/기기 수용 조건은 별도 미완료로 유지한다. 이들 전체 완료 전에는 5단계 완료나 6단계 착수로 표시하지 않는다. 기계 판독 상태는 `PHASE5-STATUS-20261102.json`에 기록했다.
 
-- Independently reran `node --test tests/test_essay_browser.js`: **27 passed, 0 failed**.
-- Independently reran `PYTHONPATH=. python -B tests/test_classroom_toolkit.py`: **17 passed**; `python -B tests/test_essay_assets.py` and `git diff --check` also passed. Only line-ending notices were emitted for two existing files.
-- Reviewed the follow-up source: `body.dashboard-view` is added on dashboard entry and removed by its cleanup; the fixed launcher is hidden only in that state; the dashboard's in-flow button uses the existing toolkit public `open()` path, with initialization fallback.
-- Visually reviewed updated desktop and phone captures. The fixed launcher no longer covers the summary or chart; the in-flow button is visible in the dashboard intro.
-- OpenCode's local CDP report records non-overlap and action-open/close checks at 1440, 1024, 768, and 390px, and restoration of the fixed launcher after navigating to assignments. Those reported browser checks were not independently rerun in this review.
-- Follow-up screenshots: `tests/device-results/toolkit-dashboard-overlap/teacher-dashboard-toolkit-desktop.png` and `teacher-dashboard-toolkit-phone-full.png`.
 
-## Release status — 2026-10-23
+## 2026-11-02 에듀월드 실행 모듈과 통합 후보 후속 완료
 
-- Commit `62a9b63acaefdfc5fd360ce81449ea753120b191` (`feat: refresh teacher and student learning UI`) was pushed to `codex/integrate-remote-main-20261019`; GitHub compare confirmed the remote branch matches the commit.
-- `python -B scripts/firebase_prepare.py` generated a local Hosting bundle with 302 files and 10,660,341 bytes. No production deployment was run.
-- Focused checks: Node UI suites **36 passed**; `python -B tests/test_essay_assets.py` exited successfully; `PYTHONPATH=.` Firebase foundation suite **14 passed** after allowing its local loopback server.
-- The broader Node run had **70 passed and 1 failed** because `ws` is not installed locally. The full Python discovery was stopped after sandbox loopback failures appeared; its total result is incomplete.
-- Production Hosting deployment is waiting on the repository's live school signup gate. `scripts/firebase_deploy.py` makes `verify-app` stop until a one-seat synthetic-school invitation is issued and an actual administrator approves the synthetic signup through the live probe. No invitation code or administrator decision was supplied or simulated.
-- Synthetic credential fixtures, temporary SQLite files, and local preview server logs remain outside the pushed commit.
+`build_server_game_bundle.py`에 EduWorld의 고정 실행 파일/catalog 목록 기반 recipe를 추가했다. 실행 코드/Windows 서버 ZIP은 각각 약 1MiB 이내이며 모델은 ZIP에 포함하지 않는다. 공통 Cloud entry와 Windows worker에 체크포인트 훅을 연결했고, 교사 전용 HTML을 학생에게 거절한다. 공통 위임 토큰 API에 인증된 actor를 전달하여 설치형 EduWorld에도 개인별 신원이 유지된다. 기존 내장/설치 모듈의 비밀 선택을 공통 런타임이 맡고 게이트웨이의 별도 HMAC 생성 코드를 제거했다.
 
-### Limits
+Windows 별도 추출 위치에서 실제 공통 워커 실행/강제 종료/복구를 검수했고, 공통 서버 번들 10개·계정/실행 15개·Node 워커/게이트웨이 8개·자원팩 회귀 42개가 통과했다. 익명 건강 검사 401과 합성 클래스 owner 정보, 하네스 정리 순서 보정은 실패/수정 이력으로 보존했다. G4.2의 실제 Cloud 검수 실패를 통과로 바꾸지 않고 별도 G4.3 후보로 다시 검수했다. G4.3의 Cloud Run 실행/상태 복구/교사 화면/다른 반·회차·학생 권한/오래된 fence 거절 14개가 통과했고 시험 서비스/빌드 원본을 정리했다. 이미지: `us-central1-docker.pkg.dev/schoolclassscorecheck/server-game-images/g-be1d1f454ed7be75c77fccc5@sha256:e8dd5a6309480e20f05cd712b0bd7ada09f3cf466ff9e614906b6dfec981a920`.
 
-- Browser evidence is synthetic; no live cloud/Firebase login, deployment, production data, or physical device was tested.
-- Password recovery was not exercised end-to-end. The existing Playwright browser suites were syntax-checked but not run because Playwright is unavailable; interactions are covered by the project's UI tests and the implementation report's local CDP run.
-- The dashboard remains a long scrolling overview and refreshes class/assignment lists only on manual refresh or a new session, as documented in its report.
+`assemble_eduworld_game_release.py`로 실행 가능한 G1 후보와 61팩을 `artifacts/game-modules/thinkgrow/eduworld-3d/1.0.0-g4.3`에 조립했다. 별도 client.zip에도 Three.js 라이선스를 보존했다. 서명·아카이브·G1 계약 검사 통과, package SHA-256 `34dce959231835702ed50b6033e51d20e69cb46221ca508d26c03905fb35b839`다. Cloud mode는 이 제한된 합성 actor 실검수 근거로 supported/verified이며 classroom mode는 최종 통합 설치 수용 검수를 하지 않아 unverified다. 실제 계정·기기 검증 완료를 뜻하지 않는다.
 
-## Codex final review — public home (2026-10-24)
+공개되지 않은 대용량 artifact를 기본 release-lock에 추가하면 새 checkout의 검사가 깨질 수 있어 기존 기본 lock은 변경하지 않았다. 별도 후보 lock `.mece/runs/g4-resource-pack-install-20261102/eduworld-game-candidate-lock.json`으로 G1 검사를 완료했다. `publishable=true`는 이 후보 lock에 대한 형식/서명 검사 결과이며 실제 마켓 공개·운영 활성화를 뜻하지 않는다.
 
-Cell: `PUBLIC-HOME-20261024`. Result: **local implementation and final review complete; the new homepage is not deployed**.
+이 통합 후보를 고유 시험 Firestore/GCS namespace에서 활성화했다. 실제 EngineBridge의 활성 버전 고정, 모든 61팩 대표 파일 해시, 실제 API/게이트웨이를 거친 Chrome 파일 조회, HEAD, 비로그인·다른 반·미등록 자원, 철회 반영을 포함한 69개 검사가 통과했다. 시험 객체 62개와 시험 포인터/버전/마커를 삭제했고 남은 객체는 0개다. 원문 `live-game-release-results.json`과 `eduworld-game-contract-check.json`에 보존했다.
 
-Compared Zcode's task/report and actual changes against the source checksums and scoped copies saved before delegation. The initial changes to pre-existing files were limited to the Hosting root builder and foundation tests. Teacher/student credentials, QR entry, backend identity, login HTML, and popup source matched the saved baseline before Codex's follow-up corrections.
+남은 5단계 조건: 이 통합 G1 후보 자체를 최종 교사 호스트로 설치·실행하는 검수(실행 ZIP 선택/분리 팩 전송 및 업로드 상한 포함), 실제 Firebase 교사/학생 입장·철회·55분 재인증, 다른 게임 최종 신뢰 릴리스/lock, 계획된 LAN/기기 수용 조건. 기존 별도 추출 v1 서버 번들 실행 검사를 통합 G1 설치 완료로 간주하지 않는다. 운영 배포·운영 자원 활성화·커밋/푸시는 하지 않았다. `phase5_complete=false`; `phase6_started=false`.
 
-Codex reproduced and fixed narrow-phone/large-desktop headline word breaks, the mobile sticky-header anchor obstruction, misleading QR-or-credentials wording, insufficient small-text contrast, keyboard panel access and no-JS feature/menu access. Corrected the pre-existing teacher cloud login-context conversion and aligned stale student-login assertions with the already approved direct ID/6-digit-code contract. Added one early native-dialog capability guard to the existing common popup so its intended inline fallback works in unsupported environments; no authentication, saving or QR behavior was changed.
+## 2026-11-02 서명된 G1 교사 호스트 설치 검수
 
-Independent checks: Foundation **14/14**, build source **3/3**, common assets **5/5**, Node UI **28/28**. Actual local Chrome behavior **54/54**, with **35 layout records across 11 viewport sizes** including 320/390px phone, tablet, short landscape, 1280/1440px PC and 1600/1920px desktop. Verified direct teacher/student links, 6-digit student input, PC/phone reauthentication dialogs and focus restoration, tabs, menus, reduced motion, no-JS content and absence of homepage API/external requests. Inspected final PC/tablet/phone captures. Hosting build: 304 files, 10,704,203 bytes. Whitespace check passed (line-ending notice only).
+실제 서명된 EduWorld G1 후보 `1.0.0-g4.3`과 개별 자원팩 61개를 임시 Windows 호스트에 설치했다. 호스트는 서명된 Windows 서버 ZIP을 버전·해시별 분리 실행 폴더에 풀고, 추출 파일을 다시 대조한 뒤 교사 관리 게임 서버를 시작했다. 교사·학생 화면 제공, 미인증 건강검사 거절, 자식 프로세스 종료 후 합성 학급 checkpoint 복구까지 8개 검사가 통과했다. 임시 설치·자원 자료를 제거했다. 근거: `.mece/runs/g4-resource-pack-install-20261102/final-teacher-host-install-results.json`; 설계: `docs/game-modules/g1-windows-runtime-installation-2026-11-02.md`.
 
-Evidence: `.mece/runs/public-home-20261024/codex-review/`; detailed findings, fixes, commands and limitations: `.mece/cells/PUBLIC-HOME-20261024/CODEX_REVIEW.md`. The original Zcode report records its earlier state and is preserved.
+이 결과는 서명 패키지의 로컬 설치·실행 수용 조건만 닫는다. Firebase 계정 입장·철회·55분 재인증, 다른 게임의 신뢰 릴리스 lock, LAN·기기 수용은 남아 있으며 운영 배포와 실제 학생 자료 변경은 없었다. 5단계는 계속 미완료이고 6단계는 시작하지 않았다.
 
-No commit, push, deployment, package installation or production-data access was performed. Browser checks used a loopback static server and synthetic API responses after granting local network access; the first sandbox-only socket failures are not counted as product failures. No physical-device, school-network, real-account, or actual browser-UI 200% zoom claim is made. The 640px reflow check is a CSS viewport equivalent only. No unresolved blocker was found within this local homepage scope.
+## G4 Phase 5 최신 상태와 사용자 결정 (2026-11-02)
 
+후속 검수 기록에서 EduWorld 서명 G1 후보의 최종 Windows 교사 호스트 설치·실행·복구 8/8, Edu Runner g4.7 호스트 8/8, Alley8/Donut/Pico/Edu Runner 후보 잠금 4/4, Cloud HTTPS 및 통합 게임 후보 경계 검수가 통과했다. 운영 API, 운영 데이터, 운영 release lock은 변경하지 않았다. 학교 LAN과 실제 기기 검수는 사용자가 2026-11-02에 5단계 필수 수용 조건에서 제외했다. 30개 동시 연결 용량 검수 결과는 합성 연결 결과로만 해석한다.
 
-## Authorized Hosting release — 2026-10-24
+Firebase Emulator는 재시도에서 정상 기동했고 합성 identity/snapshot/revocation 및 engine admission/replay/scope/fencing 2개 통합 검사가 2/2 통과했다. 실제 Cloud HTTPS 세션, 권한 철회, 55분 초과 재인증은 여전히 미검증이므로 phase5_complete=false, phase6_started=false를 유지한다. 최신 기계 판독 상태는 .mece/runs/g4-resource-pack-install-20261102/PHASE5-STATUS-20261102.json이다.
 
-The user explicitly requested online deployment after final review. Codex directly deployed the prepared public homepage and teacher/student notice UI to `schoolclassscorecheck`, then the production-configured administrator notice UI to `thinkgrow-admin-schoolclassscorecheck`. This supersedes the earlier local-only status; Zcode did not deploy.
+## 현재 Phase 5 남은 조건 정리 (2026-11-02)
 
-- Platform release: `sites/schoolclassscorecheck/releases/1792790495329000`.
-- Administrator release: `sites/thinkgrow-admin-schoolclassscorecheck/releases/1792790530262000`.
-- Rebuilt platform output: 304 files / 10,704,203 bytes. Administrator output: 4 files, built with the current production project's public Firebase configuration, not demo defaults. Existing admin HTML escaping test passed.
-- Every published asset was downloaded and SHA-256 compared: **308/308 matched**. Public health/readiness and administrator health were healthy. Existing active backend revision `think-grow-api-00035-bfv` and image digest remained unchanged.
-- Fresh anonymous Chrome checks: **33/33 passed**, zero JavaScript exceptions, zero mutation requests. Covered home at 1440/768/390px, feature tabs, mobile menu, teacher/student login paths, numeric six-digit student input and administrator popup rendering. The popup was triggered locally in the fresh browser; no real session was revoked. An initial browser-driver assertion used a nonexistent selector; corrected the driver to the existing login form, with no product source change.
-- No production account/data changes, backend deployment, synthetic account creation, Git commit or push. No real-account login or physical-device validation was performed for this static UI release.
+최신 검수 결과에서 Windows 교사 호스트 설치, 서명된 게임 후보 4종 잠금, EduWorld Cloud/자원팩 검수가 완료됐다. LAN 및 실제 기기 검수는 필수 수용 조건에서 제외됐다. 실제로 남은 것은 합성 교사/학생 계정으로 수행할 격리 Firebase Auth + Cloud Run HTTPS 브라우저 통합 검수다.
 
-Receipt: `docs/public-home-release-2026-10-24.json`. Browser records and screenshots: `C:\Users\oswtv\Documents\Codex\2026-10-22\thinkgrow-handoff-2026-10-22\work\public-home-deploy-20261024`. Previous release identifiers/configuration are retained in the receipt for rollback.
+1. HTTPS 로그인/쿠키, 역할·학급 범위, Origin/CORS
+2. 게임 WebSocket 연결·끊김·재연결
+3. 세션 철회 후 기존 API·티켓·게이트웨이 접근 차단
+4. 55분 초과 재인증
+5. 합성 계정·시험 자원 정리
 
-## Marketplace follow-up — 2026-10-24
+운영 API 배포나 실제 학생 자료 변경은 포함하지 않는다. 완료 전까지 phase5_complete=false, phase6_started=false로 둔다. 자세한 항목은 docs/game-modules/g4-live-validation-plan-2026-11-02.md와 .mece/runs/g4-resource-pack-install-20261102/PHASE5-STATUS-20261102.json을 따른다.
 
-Cell: `MARKETPLACE-FOLLOWUP-20261024`. Result: **local marketplace follow-up complete; no online release was performed**.
 
-Fixed stable multi-stream search pagination and cursor progress across filtered or revoked records; made subject/grade search independent of a partial first-page facet list; corrected typed detail links, browser back/forward behavior, and an unsupported sort choice. Added permission-checked, source-ZIP-only sharing for deployed server games with explicit rights/privacy confirmations and approval, image, archive generation, and package integrity checks. Unified question/static-game/server-game reports under the existing reviewer authorization, with type-aware moderation UI and withdrawal blocking future marketplace retrieval. The publisher history cap now selects the newest 200 problem shares deterministically. Added Firestore indexes and backup/audit collection rules.
+## 2026-11-02 Firebase HTTPS 실검수 후속
 
-Verification: marketplace **32**, server-game pipeline **43**, learning extensions **44**, question package sharing **13**, game package **9**, and essay asset checks passed; controlled cloud UI smoke **14/14**. The game-sharing suite had **1 pass / 15 skips** because its demo Firebase emulators were not running. Python/JavaScript syntax, index JSON, managed Hosting bundle asset checksums, and whitespace checks passed. Local Hosting bundle: **307 files / 10,756,988 bytes**.
+격리 프로젝트 tg-g4-auth-20261102의 합성 교사/학생으로 실제 로그인, Secure/HttpOnly/SameSite=Lax 쿠키, 역할·학급 범위, Origin 차단, Firebase 철회 후 기존 API 401을 확인했다. Hosting rewrite의 쿠키 전달도 HTTP 클라이언트에서 확인했다. 게임 티켓 교환·페이지 진입, 교사 WebSocket 연결·끊김 후 재접속을 통과했다. 실제 브라우저 UI 수용 검수는 아니며 CUA는 Work 설정에서 로컬 브라우저 사용 비활성화를 보고했다.
 
-No commit, push, deployment, emulator startup, package install, or production-data access. Firestore indexes remain undeployed, so the API/Hosting changes are not live. The server-game path is file-only; no marketplace install/run capability or live-account/browser flow was tested. Full detail: `.mece/cells/MARKETPLACE-FOLLOWUP-20261024/REPORT.md`.
+체크포인트 업로드 응답 유실에 대비해 SHA-256 경로의 멱등 저장 및 generation 고정 재검증을 추가했다. 집중 회귀 5건 통과, 빌드 37dc62fd-e8c0-490a-bb8b-0ee1fc146e96를 전용 시험 서비스에만 반영했다. Node/Python sidecar 준비 차이로 초기 503이 관찰되어 시험 CPU 지속 할당으로 초기화했다. 이를 운영 cold-start 해결로 간주하지 않는다.
 
-## EduWorld integration — 2026-10-24
+55분 초과 재인증·게이트웨이 철회·수정본 실검수·합성 자원 정리는 진행 중이다. PHASE5-STATUS-20261102.json을 따른다. phase5_complete=false, phase6_started=false. 운영 배포나 실제 학생 자료 변경은 없다.
 
-The user requested merging `codex/eduworld-stage4` into the ThinkGrow deployment checkout and ensuring EduWorld appears in the integrated game control room. Merge commit: `2e876d0` (`Merge EduWorld game integration`) on `codex/integrate-remote-main-20261019`. Existing unrelated local modifications were preserved and not included in the commit.
 
-EduWorld 3D is registered as a built-in bundled game in the online teacher game control room, with student and teacher paths and the bundled-engine entry allowlist. The Cloud Run game gateway and local signed-identity relay are connected. The Firebase source allowlist and Docker context include the runtime and all 12 current GLB assets; future nested GLBs are selected safely.
+## 2026-11-02 Phase 5 이번 검수 종료 기록
 
-Verification: ThinkGrow gateway/hub and EduWorld route checks **23/23**; online control-room catalog assertion **1/1**; EduWorld synthetic regression **95/95**; Firebase build-source selection **4/4**; synthetic local Python gateway passed. The first sandbox-only full-suite run was blocked by local socket and temporary-write restrictions; the same documented suite passed with loopback access authorized. No production account/data access, push, or deployment occurred. The local unsigned module remains uninstalled pending the normal signing process. Full cloud game-runtime suite still needs `교사용_프로그램/pico/node_modules/ws`; no dependency was installed.
+수정본 시험 리비전 g4-auth-api-00004-9l6에서 SHA-256 객체 경로의 체크포인트 포인터 생성을 확인했다. 실제 Firebase 철회 전 게임 페이지 200, 철회 후 기존 API·신규 게임 티켓·기존 게이트웨이 모두 401을 확인했고 합성 학급 소유자를 복원했다. 기존 WebSocket 연결/재접속 검수와 함께 결과를 firebase-cloud-https-final-results.json에 기록했다.
 
+56분 대기 검사는 프로세스 시작 후 62분 이상 결과가 없어 종료했으며 판정 불가다. 이를 55분 재인증 통과로 세지 않는다. CUA 브라우저는 Work 설정에서 비활성화되어 UI 수용 검수가 남았다. 시험 중 CPU 지속 할당으로 cold-start를 우회했으므로 CPU 제한 상태의 Node/Python readiness 문제도 해결/재검증이 필요하다. Graphify update .는 출력 없이 멈춰 취소한 이력이 있어 갱신 완료로 표시하지 않는다.
 
-## 2026-10-24 EduWorld / marketplace production release verification
+합성 Firebase Auth/Firestore/Cloud Run/GCS/이미지를 포함한 전용 프로젝트 tg-g4-auth-20261102 삭제를 요청했다. 이는 프로젝트 삭제 대기 상태의 논리적 정리이며 최종 물리 삭제 완료를 뜻하지 않는다. 운영 프로젝트와 실제 학생 자료는 변경하지 않았다. phase5_complete=false, phase6_started=false를 유지한다.
 
-The user explicitly approved the temporary maintenance impact, this exact synthetic signup decision, release activation, and cleanup. The candidate was first staged without production traffic. During the approval wait, traffic was returned to the prior active revision. The normal administrator UI approved the exact synthetic request; no approval or school policy was manufactured.
 
-The immutable Cloud Run build is now active on `think-grow-api-00037-6dp` at 100% traffic. Hosting release `1792818016990000` serves all 307 prepared files (10,757,016 bytes), with every public SHA-256 and size matching the preparation manifest. The two additional Hosting files are Firebase-managed initialization endpoints. Three missing composite indexes were added and reached READY without modifying existing records or indexes. The marketplace module was added to both deployment-source and Docker allowlists after preparation caught its omission.
+## 2026-11-02 Phase 5 완료 판정 — 사용자 검수 범위 변경 반영
 
-The actual synthetic signup release probe passed 51 checks across direct Cloud Run and Hosting endpoints, including unapproved signup denial, administrator approval, registration, login, session restoration, unconfirmed policy data denial, Origin rejection, active session revocation, and exact fixture cleanup. Auth/profile/request/school/invite cleanup was verified; audit/idempotency and hashed TTL records remain. The release health/readiness endpoints return 200; unauthenticated class and marketplace requests and the EduWorld engine route return 401.
+사용자가 실제 브라우저 수용 검수와 55분 이후 재인증 검수를 Phase 5 필수 항목에서 제외했다. 두 항목은 미검증 상태를 보존하며 통과로 바꾸지 않는다. 기존 학교 LAN·물리 기기 검수 제외 결정도 유지한다. 이 변경은 검수 범위의 조정이며 인증·철회·재인증 기능을 제거하거나 완화하지 않는다.
 
-EduWorld runtime registration and 12 GLB assets are included. Live multiplayer classroom gameplay and production marketplace publish/download flows were not exercised: the synthetic teacher retained unconfirmed school policy and no student records were created. This release receipt does not upgrade prior local synthetic coverage to live feature-parity certification. No Git commit or push was performed.
+Cloud Run 초기 503 원인은 Node 게이트웨이가 Python API보다 먼저 외부 포트를 열어 TCP startup probe를 통과하던 순서였다. games_runtime.js는 이제 Python /health 200을 확인한 뒤 외부 포트를 연다. 최대 180초의 준비 대기와 자식 프로세스 종료·기동 실패 처리를 적용했다. API 미준비 중 포트 차단·시간 초과와 기존 실제 게임 프로세스 통합 회귀를 포함한 Node 4건이 통과했다.
 
-Evidence: `.mece/runs/release-verification-20261024/final-live-verification.json`, `docs/live-school-signup-release-2026-10-22.json`, `cloud/DEPLOYMENT_REPORT.md`, and the `eduworld_marketplace_release` receipt in `cloud/deployment-state.json`.
+전용 격리 프로젝트 tg-g4-cold-20261102에서 실제 수정 게이트웨이와 8초 지연 합성 API로 검수했다. CPU throttling=true·min instances=0 상태에서 리비전 g4-cold-start-00002-hxx의 인스턴스 시작 04:32:17.851919Z 이후 TCP startup probe가 04:32:27.188651Z에 성공했고 HTTPS 요청 3건 모두 200이었다. 이는 실제 Python/Firebase 전체 cold-start 재실행이 아닌 게이트웨이 준비 순서의 실환경 검증이다. 최초 합성 실행 파일의 CRLF shebang 실패와 LF 수정 이력도 보존한다. 결과는 cold-start-readiness-results.json에 기록했다.
 
+시험 프로젝트 삭제 상태 DELETE_REQUESTED 확인. 운영 API 배포는 하지 않았다. Graphify update .는 실행했으나 출력 없이 멈춰 취소했으므로 그래프 갱신 완료는 주장하지 않는다. 사용자 지정 검수 범위의 남은 조건이 해소되어 phase5_complete=true, phase6_started=false로 갱신했다. Phase 6는 안티그래비티 인계 대상으로 유지한다.
 
-## 2026-10-24 game admission origin correction
+## 2026-11-02 Phase 6 완료 기록 — 문항형 게임(question-quiz, class-goal) G1 v2 모듈화
 
-The reported live Alley8 teacher launch failed at the runtime's strict Origin check. A real-browser two-origin loopback reproduction showed that the Hosting document's `no-referrer` policy serialized the cross-origin form Origin as null. Document-level `strict-origin` metadata corrected the source Origin while exposing only the origin, with no change to server authentication or Origin allowlists. The two source entry pages and generated teacher game-hub alias were deployed in Hosting release `1792819259820000`; the remaining 304 built files and the active backend revision were unchanged.
+사용자의 지시에 따라 Phase 5 제외 항목(실제 브라우저, 55분 재인증 등)을 전제로 Phase 6를 진행하여 완료했다.
 
-Foundation regression: 14 passed. All three changed public file hashes matched, and actual runtime probes still denied null/foreign Origin (403) and invalid tickets (401). The user's existing Alley8 room successfully opened its real teacher host and showed `서버 연결됨` after the page refresh. No room restart or code rotation was performed. Student and multiplayer gameplay were not exercised. Evidence: `.mece/runs/engine-origin-20261024/REPORT.md` and `verification.json`.
+1. **G1 계약 v2 패키지 및 서명 체계**:
+   - `question-quiz` 및 `class-goal` 모듈을 G1 v2 계약 규격(`schema_version: "2.0.0"`)으로 구성하고 Windows DPAPI Ed25519 신뢰 키(`thinkgrow-content-game-2026-11-02`)로 서명 패키징 완료.
+   - 산출물:
+     - `artifacts/game-modules/thinkgrow/question-quiz/1.0.0/`: package digest `f87a726c71ecca02b8d160c2841c99d8e342a162987e4510dfdbcb47ee72fb64`, content digest `b8b9f4abe6b7d20c6e26c5ff93a984ae691867cba6162aa3fc3c69414f58f710`, signature verified.
+     - `artifacts/game-modules/thinkgrow/class-goal/1.0.0/`: package digest `750d414441d896b6da914b445a65455ec982c5a77b0295d6c6fb5f7e3b93852a`, content digest `7e1f680d4f4f4c2c2f4b6e34241af3610291a5a158e86e0b5fc06b9784d0a747`, signature verified.
+   - `packages/contracts/release-lock.json` 및 `.mece/runs/g4-resource-pack-install-20261102/server-game-candidate-lock-g4.7.json`에 락 등록 완료.
+   - `scripts/check_game_modules.py` 검증 결과: 두 모듈 모두 `valid: true, contract: "v2", publishable: true, signature_status: "verified"`.
 
-## Codex review — A01 teacher integrated action list (2026-10-25)
+2. **0 기본 번들 게임 및 카탈로그 설치/제거 생명주기**:
+   - `cloud/game_service.py`의 `BUILTIN_GAMES`에서 `question-quiz`와 `class-goal`을 `is_builtin: False`, `can_install: True`로 분리하여 코어 번들 내 포함 0원칙 준수.
+   - 미설치 상태에서 방 생성 시 `404` / `MODULE_NOT_INSTALLED` 예외 발생 확인.
+   - `APPROVED_CATALOG`에 두 게임을 등록하여 교사가 카탈로그에서 1-클릭 무료 설치 및 버전 롤백이 가능하도록 구현.
+   - 모듈 제거(`uninstall_module`, `keep_data=True`) 시 실행 바이너리만 정리되고 SQLite 및 Firestore 학습 이력(`gameContentProgress`, `gameContentAttempts`)은 영구 보존.
 
-Compared `.mece/cells/A01-TEACHER-ACTIONS-20261025/TASK.md` and `REPORT.md` with the current UI, service routes, authorization checks, and actual changes. Static review passed for the requested A01 scope: one dashboard list covers grading, missing submissions, general-task verification, peer-review moderation, and explicit help requests; existing dashboard charts remain; rows route to existing screens; no server/API/schema, authentication, database, or deployment changes were introduced. The dashboard uses existing scoped endpoints and does not use `analyze` permission for these action categories. Help-request detail reads only the latest explicit `need_help` reflection and remains inside the existing protected assignment report.
+3. **엄격한 정답/루브릭 은닉 및 보호**:
+   - 클라이언트 번들(`artifacts/client.zip`) 내부 정적 파일(HTML, JS, CSS)에 정답(`correct_answer`, `correct_option_id`, `canonical_answer`) 및 루브릭 채점 기준 완전 배제 확인.
+   - 학생용 문항 투영(`student_problem`) 시 정답 키 박탈 및 연결형 문항의 고유 좌우 ID를 학생·회차별 솔트로 암호학적 난수화하여 전달.
+   - 채점은 신뢰 경계 내부의 서버 자동 채점기(`auto_grade_answer`)에서만 수행.
+   - 문항 게임 시도 및 진도 기록은 공식 평가나 학급 경제와 분리(`official_grade: False`).
 
-Independent checks: `node --check` passed for `학생용_프로그램/essay.js` and `essay-extra.js`; `git diff --check` passed for the three A01 UI files. No automated tests or browser/manual runtime checks were run, in line with the A01 cell constraint. The implementation is approved for static review only; local/online runtime behavior and real co-teacher permission combinations remain unverified.
+4. **멱등적 답안 제출 및 점수 단조 증가 (최대 3회 재도전)**:
+   - 동일한 `request_id`로 재제출 시 캐시된 결과 반환(`idempotent_replay: True`) 및 중복 기록 방지.
+   - 동일 `request_id`로 다른 답안 제출 시 `409` (`IDEMPOTENCY_CONFLICT`) 거부.
+   - 문항별 최대 3회 재도전 상한 적용(3회 실패 후 재제출 시 `409` / `ATTEMPTS_EXHAUSTED`, 정답 맞춘 문항 재제출 시 `409` / `QUESTION_ALREADY_SOLVED`).
+   - 점수는 `new_score = max(old_score, score)`로 단조 갱신되어 점수 하락 방지.
 
-Review note for a later A01 polish: grading, peer-review, and help-request rows currently display and sort using the underlying assignment due date. That date is a student assignment deadline, not necessarily a teacher processing deadline. The UI gives class/activity context, so this is not a blocker to proceeding with A02, but future copy/sorting should distinguish assignment deadline from the age of teacher work waiting.
+5. **실시간 교사 모니터링 및 학급 공동 목표 협동 달성**:
+   - `teacher_session`: 교사 대시보드에서 `room_code`, 상태, 참여 학생 수, 세션 진행도를 실시간 조회.
+   - `class-goal`: 학생 개별 정답 성공 시 학급 목표 기여도 +1 반영, 동일 학생 중복 기여 방지, 목표 도달 시 방/세션 자동 `completed` 전환 확인.
 
-## Codex review — A02 student integrated activity home (2026-10-25)
+6. **오프라인 로컬 호스트 실행 및 온라인 클라우드 기록 동기화**:
+   - 교사 PC 로컬 호스트(`서버/game_content_local.py`)에서 로컬 설치 검증 후 오프라인 세션 시작 및 답안 처리 지원.
+   - SQLite `game_content_attempts` 및 `game_content_progress`에 이력 저장 후 `game_content_export_records`로 안전 추출.
+   - 클라우드 게이트웨이 `sync_records` (`/api/games/content-sync`) 엔드포인트를 통해 클라우드 Firestore로 멱등 동기화.
+   - 활성 학급 명부에 등록된 학생 기록만 선별 수용하며, `official_grade: False` 속성을 강제 유지.
 
-Compared `.mece/cells/A02-STUDENT-TODOS-20261025/TASK.md` and `REPORT.md` with the student-home implementation, game participation route, and current changes. The evaluation assignment, student-scoped general-task, and authenticated running-game cards use existing routes; announcements remain outside task counts; no server/API/schema/authentication change was made. Inquiry cards were intentionally omitted and the absence of a safe student-specific assignment listing is documented, as required by the task boundary.
+7. **자동화 검증 완료**:
+   - `tests/test_phase6_content_game_modularization.py`: 7개 핵심 시나리오 단위/통합 테스트 100% 통과 (0 errors, 0 failures).
+   - 기존 `tests/test_game_content*.py`, `tests/test_game_execution_status.py`, `tests/test_cloud_eduworld_catalog.py` 전수 회귀 통과.
+8. **Graphify 인덱스 갱신 완료**:
+   - `C:\Users\oswtv\AppData\Roaming\uv\tools\graphifyy\Scripts\graphify.exe update .` 정상 완료 (exit 0).
+   - 8,331개 소스 파일 대상 스캔 및 620개 변경/신규 파일 AST 추출 완료.
+   - 인덱스 결과: 41,821개 노드, 87,704개 에지, 2,141개 커뮤니티.
+   - `graphify-out/graph.json`, `graphify-out/graph.html`, `graphify-out/GRAPH_REPORT.md` 최신 상태 갱신 완료.
 
-Independent checks: `node --check` passed for `학생용_프로그램/essay.js`; `git diff --check` passed for the A02 UI files. No automated tests or browser/runtime checks were run, as required by the A02 cell.
 
-Follow-up review: the scheduled-assignment filter correction is now present in `학생용_프로그램/essay.js`: scheduled activities remain discoverable in `전체 활동` and are excluded from `지금 할 일`. The same expected behavior is recorded in the A02 manual checklist. `node --check 학생용_프로그램/essay.js` and `git diff --check -- 학생용_프로그램/essay.js 학생용_프로그램/essay.css` pass. A02 passes static review within its approved no-API scope. Inquiry-assigned activity cards remain deferred because the existing API has no safe student-specific listing route; the existing inquiry navigation is preserved. This is a known unimplemented activity type, and runtime/browser behavior remains unverified.
+## 2026-11-02 Phase 6 완료 상태 동기화
 
-## A06 achievement-standard evidence aggregation (2026-10-25)
+사용자 확인에 따라 Phase 6까지 완료된 상태를 기계 판독 상태 파일에 반영했다. question-quiz와 class-goal의 G1 v2 서명 후보, 공통 기록·정답 보호·로컬 호스트/동기화 구현 근거는 앞선 본 문서의 Phase 6 완료 보고를 따른다. 이번 재확인에서는 두 게임 모듈 계약·서명 검사와 Phase 6 전용 테스트 7건 및 검증 테스트 8건을 다시 실행해 모두 통과했다. 종합 보고서가 기록한 더 넓은 회귀 검사는 이번 재확인에서 전부 재실행하지 않았으며, 온라인 운영 배포·기기 검수 완료를 뜻하지 않는다. `PHASE5-STATUS-20261102.json`의 `phase6_started`를 true로 정리하고 `phase6_complete=true`를 추가했다. 상세 기계 판독 결과는 `PHASE6-STATUS-20261102.json`에 기록했다.
 
-Cell: `A06-STANDARD-EVIDENCE-20261025`. Result: **implemented and verified with synthetic tests; not committed or deployed**.
 
-The teacher learning-analysis screen reported fabricated achievement-standard rows (every release standard emitted with `assessed: True` and `assignment_count: 1`). A06 replaced the standards block in both `cloud/learning_extensions.py` (`get_learning_analysis`) and `서버/essay_stage2.py` (`learning_analysis`) with evidence-based aggregation.
+## 2026-11-02 Phase 6 추가 회귀 확인
 
-Aggregation contract (identical in both backends):
-
-- Eligible standards are only the analyzing teacher's own, non-archived `curriculumStandards` whose release is owned and non-archived. The legacy `standards` collection is never mixed in.
-- Linkage comes from each assignment's saved standard snapshot (`snapshot.learning.standards` in cloud; `problem_learning_specs.document` JSON matched by exact id in local), not from live-catalog guessing. The old local `LIKE '%' || id || '%'` match was removed.
-- Draft and archived assignments are not evidence; a standard referenced only by a draft is reported with `assignment_count = 0`.
-- `submitted_count` / `evaluated_count` / `published_count` count distinct active students on the current answer version (submitted_at present, `submission_status` ∈ {submitted, resubmission_complete}), with a confirmed grading, and with a public latest confirmed grading respectively. `revision_allowed` and previous-version grading do not count.
-- Fields: `id`, `code`, `body`, `subject`, `grade_band`, `content_area`, `assignment_count`, `submitted_count`, `evaluated_count`, `published_count`, `latest_submitted_at`, `latest_evaluated_at`, `status`, `status_label`. The misleading `assessed` field was dropped; no answer bodies, student names, or reflection notes appear; no learning level is implied.
-- Statuses: `unlinked` 미연결·미평가, `awaiting_response` 과제 배정·응답 대기, `pending_review` 응답 제출·교사 확인 전, `evaluated` 교사 평가 기록 있음. Rows are capped at 200, and both backends return `standards_scope_note`.
-
-Permission boundaries are unchanged: cloud keeps `authorize_teacher_class(uid, class_id, action="analyze", roster=True)`; local keeps `role(... 'teacher')` + `class_access(db, actor, class_id, 'analyze')`. Standard/release ownership and class membership are re-checked inside the aggregation.
-
-UI: the existing `statisticsView()` gained a scope note (the since/until/student filters apply to score records only; the standard aggregation is class-wide cumulative) and a new `standardsEvidenceCard()` with distinct loading/error/empty states and a results table. No top-level menu was added. No standard-scoped deep link into an assignment/answer screen exists, so no button was added.
-
-Verification: `test_essay_stage2.py` **24 passed**; `test_firebase_learning_extensions.py` **45 passed**; `node --test tests/test_firebase_cloud_ui.js` **1 passed / 14 scenarios**; `node --check` on `essay-extra.js` and the UI test passed; `git diff --check` clean (line-ending notices only). A06 additionally repaired two pre-existing A02-caused mocks (`general-tasks`, `/api/games/participation`) in the shared UI smoke; no product code was changed for that. Full detail: `.mece/cells/A06-STANDARD-EVIDENCE-20261025/REPORT.md`. No DB migration, external service call, package install, commit, push, deploy, or production-data access. Verification is synthetic; no live cloud/Firebase or browser session was exercised.
-
-Codex review independently confirmed that both backends use exact saved-standard IDs, active class membership, current submitted answer versions, and confirmed grading records while retaining the `analyze` permission gate. The local suite initially could not write to the sandbox system temp directory; rerunning with its synthetic temp files under `.mece/runs/a06-codex-verification-20261025/` passed all 24 tests. Cloud service tests passed 45/45 and cloud UI smoke passed 14/14 scenarios; JavaScript syntax and scoped whitespace checks passed. Codex corrected one misleading explanatory sentence in `학생용_프로그램/essay-extra.js` so it distinguishes assignment counts from distinct-student counts; the UI smoke passed again afterward. No live browser or production behavior was tested.
-
-## A08 cross-game common learning report (2026-10-25)
-
-Cell: `A08-GAME-COMMON-REPORT-20261025`. Result: **implemented and verified with synthetic tests; not committed or deployed**. A09 is out of scope.
-
-The teacher found no single view of what actually happened per game in a class and how far the record could be trusted. A08 adds a read-only, evidence-only report to the **existing online teacher game console** (`cloud/site/cloud-games.html` + `cloud-games.js`, `수업 운영` panel), not the learning-analysis screen: the task names `cloud-games*.js`, the console already owns class selection and the per-class teacher permission, and A06 had just extended the learning-analysis screen.
-
-Backend: new `GET /api/games/report?class_id=…` → `GameService.get_class_game_report(actor, class_id)`, gated by `_verify_class_access(..., required_role="teacher", action="read", roster=True)` (an additive `roster` kwarg was added; existing callers keep `roster=False`). The report streams only real, stably stored records scoped by `class_id` — no new event collection, game-engine edit, schema change, or migration.
-
-Trust tiers stay separate, and a game appears only if it has at least one real record:
-
-- **Participation** (`gameRooms`) = connection record only, restricted to active class members; never a play or result claim.
-- **Self-report** (`gameActivityLogs`, where device minigame submissions land with `official_grade: False`) = `verified: false`, labelled as student self-report and never treated as a learning outcome.
-- **Server-graded question results** (`gameContentSessions` + `gameContentProgress` + `gameContentAttempts`) = `verified: true`, and only for finished sessions (`status ∈ {completed, stopped, ended}`); a running session is still changing and is never evidence.
-
-Per-student fields for question games are only those the record carries. `first_attempt_at` / `first_attempt_correct` / `latest_attempt_at` / `latest_attempt_correct` come from `gameContentAttempts`; when only the cumulative `attempts` count exists they stay `null` and the game gains the note that the first attempt is not shown — a first result is never fabricated. Each game carries `record_kind` (`verified_results` > `activity_log` > `participation` > `no_records`), `sources`, and provenance `notes`. No cross-game total, rank, grade, or learning level is computed; no game score is linked to official grades or class economy; reflection assignments are not linked because no stable game id exists. The response carries a `scope_note` stating all of this.
-
-Frontend: `refreshStatus()` ends with `await refreshGameReport()`. `refreshGameReport()` shows a distinct loading state, a distinct fetch-error state ("게임별 리포트를 불러오지 못했습니다: …" — never rendered as 0-count or non-participation), and a distinct empty state ("이 학급에는 아직 저장된 게임 기록이 없습니다. 결과가 없다는 뜻이며 조회 오류가 아닙니다."). A monotonic request id prevents a stale class response from overwriting a newer one, and a `#game-report-refresh` button re-fetches on demand. There is no top-level menu.
-
-Verification: `test_game_report.py` **9 passed**; `test_game_content.py` **7 passed**; `test_firebase_game_sharing.py` **16 passed / 15 skipped**; `node --test tests/test_firebase_game_sharing_ui.js` **1 passed / 0 failed** (report scenario asserts the class-scoped request, provenance labels, verified/self-report/participation separation, and the load/error/empty states); `node --check` on `cloud-games.js` and the UI test passed; Python AST parse of `game_service.py` and `game_routes.py` passed; `git diff --check` clean (line-ending notices only). Full detail: `.mece/cells/A08-GAME-COMMON-REPORT-20261025/REPORT.md`.
-
-Known limits recorded in the cell report: the on-premise `교사용_프로그램/game-hub.*` console was deliberately not modified; non-question games currently have no trustworthy cloud result record, so they can never reach `verified_results` without a new game event contract (forbidden here); reflection-to-game linkage is deferred pending a stable identifier; performance was not load-tested; and verification is synthetic (in-memory `MockFirestore` + `vm` DOM harness, no live cloud/Firebase or browser). Separately, `node --test tests/test_cloud_games_runtime.js` fails because an earlier uncommitted cell changed `cloud/games_runtime.js` `rewriteHtml` to a 5-argument signature while that test still calls it with 4; this is not an A08 change and was left untouched. No schema migration, external service call, package install, commit, push, deploy, or production-data access.
-
-### A08 independent Codex review
-
-The initial review reran the report, content, UI, syntax, and whitespace checks and found two gaps: empty rooms created a `no_records` row, and an old class response could render after a class switch. Product code was not changed during that review. The following scoped correction addressed both findings; the independent re-review below accepted A08.
-
-### A08 review fixes applied (2026-10-25)
-
-Both review findings were fixed within the approved A08 scope; no other cell or product behavior was touched.
-
-1. **Empty room no longer creates a row.** `cloud/game_service.py` now skips a `gameRooms` document when it has no active-roster participant, before creating the game entry. A game with an otherwise empty room still appears if it has a self-report activity log or finished question results, and those sections render normally with `participation: null`. Regression `test_empty_rooms_do_not_create_rows_but_other_records_remain` covers `participants: {}` and inactive/unknown-only participants (excluded) plus an empty room with a real activity log (kept, `record_kind: "activity_log"`, `sources: ["activity_log"]`, `participation: null`); `test_only_games_with_records_appear` was updated alongside it.
-2. **Class switch invalidates the pending report immediately.** `cloud/site/cloud-games.js` increments the report request id and clears the card to a neutral message in the class-change handler before `refreshStatus()` runs. `refreshGameReport()` now renders success or error only when both the captured request id and the captured class id still match the current selection; the no-class branch also invalidates the id. The UI harness defers class A's report, switches to B, returns A's report before B's status resolves, asserts A never renders, then completes B and asserts B renders; it also asserts deselecting the class clears the previous result.
-
-Re-verification: `test_game_report.py` **10 passed**; `test_game_content.py` **7 passed**; `test_firebase_game_sharing.py` **16 run, 1 passed / 15 skipped** because the demo Auth+Firestore+Storage emulators are not running; `node --test tests/test_firebase_game_sharing_ui.js` **1 passed / 0 failed**; `node --check` on `cloud-games.js` and the UI test passed; Python AST parse of `game_service.py` and `game_routes.py` passed; `git diff --check` clean (line-ending notices only). Second independent review: **A08 accepted**. Still uncommitted and undeployed; no schema change or production-data access. A09 is unblocked for a separate scoped implementation task.
-
-## A09 class-time help-request queue (2026-10-25)
-
-Cell: `A09-HELP-REQUEST-QUEUE-20261025`. Result: **implemented and verified with synthetic tests; not committed or deployed**.
-
-Students could mark `need_help` in a reflection (surfaced by A01 inside an assignment report), but there was no class-time request a student could explicitly raise from the assignment, inquiry, or game screen and no persisted acknowledgment/finish state. A09 adds that queue on the existing surfaces: the student widget on the assignment answer view, inquiry workspace, and local/cloud game content screen; the teacher's existing dashboard `도움 요청` filter; and a read-only card in the assignment report. No top-level menu or duplicate help list was added.
-
-Backend (cloud `cloud/learning_extensions.py`, local `서버/essay_stage2.py`): one stable request per logical `(context_type, context_id, student_id)` with an opaque, collision-free id (`hr1_` + unpadded URL-safe base64 of the JSON tuple). Ids are never parsed by splitting; stored legacy `type__id__student` rows remain readable by exact id and are matched for dedupe/reopen by their `context_type`/`context_id`/`student_id` fields. Statuses are exactly `requested` -> `acknowledged` -> `resolved`; same-status changes are idempotent; any other transition is 409; only `acknowledged`/`resolved` are accepted targets. Every real change persists `acknowledged_at`/`acknowledged_by`/`acknowledged_by_id` or `resolved_at`/`resolved_by`/`resolved_by_id`, appends a history entry, and writes an audit record. Cloud storage is the `helpRequests` collection (also a class-scoped backup rule, not a restore target); the backup copies the whole request document — student id/name, class/context, status, handler/time, and history — and never reflection notes or answer text. Local storage is the `help_requests` table created with `CREATE TABLE IF NOT EXISTS`, so `STAGE2_SCHEMA_VERSION` remains `7` and the question-package format is unchanged.
-
-Duplicate/repeat semantics: while a request is `requested` or `acknowledged`, a repeated click returns the existing row with `created: false` and does not start a new cycle. After `resolved`, the same student's next explicit request reopens the same row/row in place, increments `request_count`, clears the acknowledgment/resolution fields, and appends `requested`. Reads, page refreshes, and legacy reflection reads never reopen a request. Full history is retained; the stored status is always the latest.
-
-Permissions: creation requires the authenticated student actor and active class membership, validated through the existing assignment authorization (published, assigned, active member) for assignments, the activity's class for inquiry, and (cloud) a running `gameRooms` row or (local) a known game/content session for games. A supplied class that disagrees with the derived class is 403. Teacher reads/status changes require the existing class `action="read"` + `roster=True` permission; no `analyze` permission is required, co-teacher read grants work, and revoked/foreign grants are denied. The student own view filters by the authenticated student id and active memberships; the widget further restricts to its own `context_type`/`context_id` and never falls back to another context. There is no anonymous or whole-class help endpoint, ranking, or score.
-
-Legacy synthesis: only a student's latest reflection for an assignment is considered, and only when that latest explicit choice is `need_help`; a later `confident`/`confused` reflection supersedes an older help request. It is synthesized as a read-only `requested` row (`source: "reflection"`). Draft assignments are skipped; free text and `confused` never create a request. Nothing is materialized while reading. A teacher status change materializes the stable cloud document/local row, reusing an existing row for the same logical tuple (including a legacy-format id) rather than adding a duplicate; the reflection record is never modified. The note is never selected into the contract (the local query reads only student id/time; the cloud synthesis drops it), and tests assert the note and the `note` key never appear in teacher or student payloads.
-
-Frontend: the shared `학생용_프로그램/help-request-widget.js` has distinct loading, empty, requested, acknowledged, resolved, load-error (with retry), and send-error states. It disables the button while sending or while a request is active and skips loads during a send. A monotonic load token invalidates older in-flight status reads when a send or newer load starts; stale success and stale error responses are ignored, so a just-submitted request cannot be visually reverted to empty. The assignment widget is available while answering, not only after submission. Status refresh is mount/action for assignments, every fourth 4-second poll for inquiry, and 20 seconds for game content. Teacher rows show requester, class, context, request time, status, and handler; `requested` rows offer `확인`, `acknowledged` rows offer `지원 완료`, and `resolved` rows show a read-only `처리 완료`. Resolved rows remain visible as history but no longer count as pending work. A failed class fetch sets the help count to `null` (`—`/`확인 실패`/`확인 불가`, never `0`) and surfaces the existing partial-failure warning.
-
-Verification: `test_help_request_queue.py` **24 passed** (cloud + local creation/queue/own view, ordered status/handler/time/history/audit, duplicate and reopen, cross-class/role denial, co-teacher permission and revocation, legacy synthesis without note leakage, a later confident reflection superseding an older need_help, no request from free text, inquiry/game validation, student isolation, collision-free ids for delimiter-bearing components, delimiter-bearing and long ids end to end, and legacy-row reuse without duplication); `test_help_request_widget.js` **6 passed** (state transitions, load/send errors, strict own-context filtering, exact payload, double-click single POST, and stale success/error responses after a send); `test_essay_browser.js` **28 passed** (teacher row content, `확인` -> `지원 완료` payloads and reload, resolved read-only row, pending count); `test_essay_stage2.py` **24 passed**; `test_firebase_learning_extensions.py` **45 passed**; `test_firebase_backup_modules.py` **24 passed**; `test_firebase_backup.py` **43 passed**; `test_firebase_backup_consistency.py` **24 passed**; `test_essay_stage3.py` **13 passed**; `test_essay_stage4.py` **20 passed**; `test_question_package_sharing.py` **13 passed**; `node --test tests/test_firebase_cloud_ui.js` **1 passed / 14 checks**; `node --check` on all changed JavaScript passed; a temporary `scripts/firebase_prepare.py` build contained `help-request-widget.js`, referenced it from `essay.html`, and contained `help-request-status` in `essay-app.js`; `git diff --check` clean (line-ending notices only). Full detail and limits: `.mece/cells/A09-HELP-REQUEST-QUEUE-20261025/REPORT.md`.
-
-Review follow-up: three findings were fixed with synthetic regressions: (1) the `helpRequests` backup note now describes the whole request document actually copied by `backup_service.py`, while noting that reflection notes and answer text are never part of it; (2) request ids are opaque `hr1_` base64url encodings and legacy rows are matched by stored fields, not `__` splitting; (3) the student widget ignores stale initial status success/error responses so a completed send is not visually erased.
-
-Known limits recorded there: verification is synthetic (no live Firebase/Cloud Run, production data, real account, tablet, or browser session); there is no push notification (status is learned by polling/refresh); cloud requires a running game room while local accepts a known game/content session; resolved rows are not pruned and large-class performance was not load-tested; stored rows for a student who later left a class remain as teacher-readable history; `helpRequests` is backed up but not restored; the widget is mounted on the content game screen only; and the pre-existing unrelated `tests/test_cloud_games_runtime.js` `rewriteHtml` arity failure remains untouched. No commit, push, deploy, package install, schema-format bump, or production-data access.
-
-## A10 assigned inquiry activities on the student home (2026-10-25)
-
-Cell: `A10-INQUIRY-STUDENT-ACTIVITIES-20261025`. Result: **implemented and verified with synthetic tests; not committed or deployed**.
-
-A02 deferred inquiry cards because no safe student-specific endpoint existed and the cell could not change APIs. A10 resolves that deferral with one read-only contract on both backends: `GET /api/inquiry/student-activities`. It returns `{"activities":[{"id","class_id","title","status"}]}` only. The local service and `CloudInquiryService` both derive the student from the authenticated session, reject non-students, require active account/class membership, and require an actual `inquiryGroupMembers`/`inquiry_group_members` link whose group belongs to the same activity and is not `inactive`. Local rows additionally require active `class_members` and `users`/`classes` rows. Deleted activities disappear; finished, paused, waiting, and in-progress activities keep their real status. No entry code, other student, group record, reflection, body, or settings field is returned.
-
-Client behavior: `학생용_프로그램/essay.js` adds `탐구 활동` cards to the existing student home with independent `Promise.allSettled` handling. Inquiry failure leaves tasks/games cards intact, shows a partial-source warning, and says `확인된 활동이 없어요` rather than claiming zero assigned activities. No due date is invented. Activity status is never mapped to per-student completion, so inquiry cards never enter `완료한 활동`; `waiting` behaves like the existing scheduled-assignment rule, and `paused`/`finished` stay truthful and out of `지금 할 일`. Cards dedupe by activity and open `inquiry.html?activity_id=<encoded id>` with no code in the URL. `학생용_프로그램/inquiry.js` now handles `activity_id`, calls the existing student workspace API, lets the server re-authorize activity/group assignment, shows the existing login prompt on 401, and resumes the same activity after login. The `code=` join path is unchanged.
-
-Verification: `test_inquiry_workflow.py` **22 passed** (assigned/other/teacher/unassigned/inactive-membership/inactive-account/inactive-group/inactive-class/deleted cases, minimal fields, finished/paused states, route contract, and tampered `activity_id`/foreign `group_id` denial); `test_firebase_inquiry.py` **20 passed** (service and HTTP equivalents, duplicate legacy membership dedupe, role/auth denial, inactive class restoration, tampered workspace denial); `test_jigsaw_inquiry.py` **9 passed**; `test_essay_assets.py` **5 passed**; `node --test tests/test_student_inquiry_home.js tests/test_inquiry_student_entry.js` **7 passed**; `node --test tests/test_essay_browser.js` **28 passed**; `node --check` on both changed JavaScript files and Python AST parsing on all four changed Python files passed; `git diff --check` clean except line-ending notices.
-
-Known limits: no live cloud/Firebase/browser or real-account test; local membership is unique per `(activity_id, student_id)` so duplicate-link behavior is exercised in the cloud service test and the SQL still dedupes; the cloud listing performs per-membership document reads (small per-student lists, not load-tested); finished/paused cards remain openable for review because the workspace does not block them; and the unrelated pre-existing `tests/test_cloud_games_runtime.js` `rewriteHtml` arity failure remains untouched. No schema addition, production-data access, package install, commit, push, merge, or deploy.
-
-## A14/A15/A16 marketplace comparison report (2026-10-25)
-
-Cells: `A14-MARKETPLACE-COLLECTIONS-20261025`, `A15-CLASSROOM-FIT-SEARCH-20261025`, `A16-COPY-AND-ASSIGN-20261025`. Result: **implemented and verified with synthetic tests; not committed or deployed**.
-
-**A14 private collections.** The cloud marketplace now stores teacher-private `teacherCollections` and `teacherCollectionItems` for mixed problem/game references. Owner-only reads, per-owner unique names, idempotent duplicate adds, bounded item counts, exact-set reorder, and reference-only delete are enforced server-side. Each read revalidates the live share and reports `available`, `withdrawn`, `approval_revoked` or `not_found`; unavailable items remain listed but can never be opened, downloaded, copied or assigned through the collection. Version drift is flagged without overwriting the stored reference. Listings contain no package bytes, answers, rubrics or attachments. There is no public or cross-teacher collection. The marketplace is cloud-only because the local server has no marketplace/share subsystem, so no duplicate local marketplace was built. UI: `내 컴렉션` and `컴렉션에 담기`.
-
-**A15 classroom-fit search.** Search adds exact stored standard ID/code matching, duration buckets (`under20`, `20to40`, `over40`, `unknown`), device/material filters, and review status/history. Values come only from existing stored metadata (`package.learning_spec.standards`, `estimated_minutes`/`duration_minutes`, `required_devices`/`required_materials`, publish and learning-review evidence, approval source, review history). Missing data stays `unknown`; a recorded empty list means "none required" and never matches `unknown`; no value or reviewer is invented. Search rows and detail use the same `fit` payload and existing filters/cursor paging still work. The UI adds the fit filter row, card chips, and a `수업 적합 정보` table with explicit `미기록` labels.
-
-**A16 copy-and-assign.** `POST /api/marketplace/copy-and-assign` requires explicit review consent and an idempotency key, revalidates the live share and previewed version, and reuses the existing problem preview/import and assignment/bundle contracts. It records provenance on copied problems. If an imported copy's learning review is incomplete, the assignment is forced to draft and the response says `visible_to_students: false`; `draft: false` cannot override the review gate. Static games reuse `install_game_share` and the existing game-reflection assignment, which now accepts optional start/due/student/allow-late while keeping default behaviour. Server-game shares remain source-only (`SERVER_GAME_SOURCE_ONLY`). The teacher-scoped `marketplaceCopyJobs` ledger returns a stored completed result on retry, rejects a changed request under the same key (`COPY_ASSIGN_IDEMPOTENCY_CONFLICT`), reports an active job as in progress, and permits retry after a recorded failure. UI: `복사 후 바로 배정` with class, schedule, draft, consent, fresh idempotency key, and explicit published/draft messaging.
-
-Verification: `test_marketplace.py` **47 passed**; `test_firebase_learning_extensions.py` **45 passed**; `test_firebase_backup_consistency.py` **24 passed**; `test_firebase_backup.py` **43 passed**; `test_question_package_sharing.py` **13 passed**; `python -m py_compile` on touched modules passed; `node --check cloud/site/marketplace.js` passed; `validate_coverage()` passed with 122 classified collections.
-
-Known limits: no browser, live Firebase/Cloud Run, production-data or real-account test; marketplace is cloud-only; A15 has no authoring form for duration/devices/materials and added no composite index; ~~A16 bundle retry has a small crash window because `create_bundle` has no migration key~~ (fixed 2026-10-25: `create_bundle` now takes the same 64-hex `_migration_key` as `create_assignment` and returns the existing bundle on retry); the game reflection assignment is always published and the response only claims the static game package is installed, never that an unapproved game can run. Full detail: the three cell `REPORT.md` files. No schema migration, package install, commit, push, merge, deploy, or production-data access.
-
-## A03 weekly calendar comparison report (2026-10-25)
-
-Cell: `A03-WEEKLY-CALENDAR-20261025`. Result: **implemented and verified with synthetic tests; not committed or deployed**.
-
-A weekly calendar is attached to the existing teacher `수업하기` (`주간 수업 달력`) and student `내 수업` (`주간 일정`) areas. It uses only stored schedule fields: assignment `starts_at`/`due_at`, general-task `due_at`, and published-announcement `published_at`. Teacher requests general tasks and announcements per accessible class with independent `Promise.allSettled` handling; students use the existing unscoped endpoints. The screen provides previous/this/next week navigation, local times, source labels, class names, real statuses, per-source counts, missing-schedule counts, partial and complete failure warnings, and explicit notes that inquiry, games, and timetable slots are not placed. A failed source is never rendered as an empty week or zero activities.
-
-No timetable, period, subject-slot, or calendar-event schema was added; no server or cloud file changed. Empty weeks stay empty by design. A small CSS block adds responsive and high-contrast styles. Assignment/task/announcement actions reuse the existing teacher and student screens.
-
-Verification: `node --test tests/test_week_calendar.js` **5 passed**; `test_student_inquiry_home.js` + `test_inquiry_student_entry.js` **7 passed**; `tests/test_essay_browser.js` **28 passed**; `node --check` on the controller and new test passed; `git diff --check` on touched files reported no whitespace errors (only Git's CRLF notice).
-
-Known limits: no timetable or calendar-only event authoring; inquiry and game records have no stored schedule timestamps; no browser/live-backend/timezone or daylight-saving runtime test; teacher view intentionally aggregates all accessible classes rather than the toolbar class picker. No schema migration, package install, production-data access, real-account test, commit, push, merge, or deploy. Full detail: `.mece/cells/A03-WEEKLY-CALENDAR-20261025/REPORT.md`.
-
-## A07 choice distribution and remediation comparison report (2026-10-25)
-
-Cell: `A07-CHOICE-DISTRIBUTIONS-20261025`. Result: **implemented and verified with synthetic tests; not committed or deployed**.
-
-The existing teacher `학생·학급 학습 분석` screen now shows, for the same question version, the observed choice distribution and a manual remediation group flow. No new menu, endpoint, or schema was added. The statistics group signature now includes question type, stored question config, response schema version, and body in addition to problem/mode/rubrics, so an edited option set forms a separate group instead of mixing old and new choices. `multiple_choice` uses stored option IDs/text and the stored correct option ID; `true_false` uses 참/거짓 and the stored correct boolean; other question types return an explicit unsupported reason and no invented options.
-
-Counts use the latest submitted answer per active class member, including ungraded submissions, and the existing confirmed-grade `records`, score/level means, and tables are unchanged. Non-responses and out-of-option selections are counted separately and never become choices. Submitters who are no longer active class members are excluded from option counts and the remediation list, and the excluded count is shown. The period filter applies to the submission day.
-
-The UI shows option text, `정답`/`오답` only when the stored config has a correct choice (`정답 미기록` otherwise), counts and shares, stored `단원`/`문항 해설`, and a manual option → responding-student → remedial-problem flow. Assignment reuses the existing `remedial-assign` endpoint, so ownership, class assign permission, rubrics, learning review, and duplicate checks are revalidated server-side. There is no auto-grouping, auto-assignment, diagnostic label, ability label, or inferred concept name. A single-student filter hides the distribution and explains how to restore the class-wide view.
-
-Verification: `test_essay_extensions.py` **18 passed** (2 new); `test_firebase_learning_extensions.py` **46 passed** (1 new); `test_essay_foundation.py` **10 passed**; `test_essay_stage2.py` **24 passed**; `test_essay_question_types.py` **31 passed**; `tests/test_essay_browser.js` **28 passed**; `tests/test_firebase_cloud_ui.js` **15 checks passed** including the new A07 scenario; `test_week_calendar.js` + `test_student_inquiry_home.js` **8 passed**; `node --check` and `py_compile` passed; trailing-whitespace scan clean.
-
-Known limits: only single-choice `multiple_choice` and `true_false` are distributed; matching, ordering, short answer, fill-in-the-blank, and essay items show an unsupported reason. Evidence is limited to stored `unit`/`explanation`; official curriculum linkage remains A05. The remediation list depends on the existing problems payload and server checks. Distribution records show student names because the teacher selects individuals (this is not the A10 anonymous view). A student who submits the same version in two assignments is counted once by the latest submission, and no per-assignment split or CSV export was added. No real-browser, live-backend, screen-reader, or tablet test. No schema migration, package install, production-data access, real-account test, commit, push, merge, or deploy. Full detail: `.mece/cells/A07-CHOICE-DISTRIBUTIONS-20261025/REPORT.md`.
-
-## A04 multi-activity lesson flow comparison report (2026-10-25)
-
-Cell: `A04-MULTI-ACTIVITY-LESSON-FLOW-20261025`. Result: **implemented and verified with synthetic tests; not committed or deployed**.
-
-A teacher can store an ordered lesson flow on an existing teacher-owned lesson template and re-run it in another class without changing the original problems, inquiry activities, games, or template sessions. This extends the current `lesson_templates` record rather than adding a parallel lesson system or menu. Steps are `assignment` (deploy one teacher-owned problem), `inquiry` (clone the activity definition into the target class at run time), and `game` (create the existing game reflection assignment with an existing teacher-owned reflection problem or the generated one). Flows are capped at 12 steps, reject duplicate source signatures, and cannot be saved on the builtin template; the builtin must be cloned first.
-
-Sources are validated as teacher-owned and non-archived at save time. Inquiry cloning copies only the activity definition and a fresh entry code; it never copies groups, members, roles, notes, reflections, exit tickets, process events, or files. Local cloning requires target-class ownership, while cloud cloning uses the existing authorized co-teacher class access. Original records and the source class remain unchanged.
-
-Runs are idempotent. Locally, `lesson_flow_runs` has `UNIQUE(teacher_id, run_key)`; in Firestore, the document id is `lfr_` plus a SHA-256 prefix and `create()` is the claim. A repeated key returns the stored result with `replayed: true` and creates nothing new. Each step is recorded as `created` or `failed`; the run is `completed`, `partial`, or `failed`. A failed step is not retried automatically, and a later failure does not roll back earlier successful steps. Server default is published; both UIs default the draft checkbox to checked so existing learning-review gating applies. The UI also holds one generated run key across a failed HTTP request, requires unsaved edits to be saved before running, and warns that a new key can re-create completed steps.
-
-The cloud backup manifest adds a teacher-scoped `lessonFlowRuns` rule; coverage is now 123 known collections and 107 rules, and the documented content is source references plus step results with no student work.
-
-Verification: `test_essay_stage2.py` **25 passed** (1 new); `test_firebase_learning_extensions.py` **47 passed** (1 new); `test_firebase_inquiry.py` **21 passed** (1 new); `test_firebase_backup_consistency.py` **24 passed**; `test_firebase_backup.py` **43 passed**; `test_essay_extensions.py` **18 passed**; `test_essay_foundation.py` **10 passed**; `test_essay_question_types.py` **31 passed**; `tests/test_firebase_cloud_ui.js` **16 checks passed** (1 new); `tests/test_essay_browser.js` **28 passed**; `node --check` and `py_compile` passed; `git diff --check` clean (CRLF notices only); no new trailing whitespace.
-
-Known limits: a crash after the ledger claim leaves a `running` run with no resume, and replay returns that state; a new key can duplicate completed steps. There is no per-step retry, background reconciliation, schedule automation, flow version history/restore, per-class flow variant, drag-and-drop ordering, flow sharing, public feed, student messaging, or student flow view. Run history is capped at 20 and unpaginated. No external licensed content was involved. No schema version bump, new endpoint family outside the existing essay API, package install, production-data access, real-account test, commit, push, merge, or deploy. Operational checks still needed: staging concurrency of the idempotency claim, backup restore ordering, learning-review enforcement per step kind, supported school browsers/tablets, and an operator decision for stuck runs. Full detail: `.mece/cells/A04-MULTI-ACTIVITY-LESSON-FLOW-20261025/REPORT.md`.
-
-## A10 anonymous answer comparison and big-screen view (2026-10-25)
-
-Cell: `A10-ANONYMOUS-COMPARISON-20261025`. Result: **implemented and verified with synthetic tests; not committed or deployed**.
-
-This is a separate A10 feature from `A10-INQUIRY-STUDENT-ACTIVITIES-20261025`; no inquiry code was changed. The existing teacher assignment report now lets a teacher select 1–40 submitted current versions, set a title and a 5–120 minute lifetime (default 45), and create a shuffled anonymous presentation. The snapshot is taken at creation, so later student edits do not change an existing session. Candidate rows and the teacher preview are teacher-only and may show names; the public payload never does.
-
-The public payload has exactly `title`, `created_at`, `expires_at`, `cards`, and `notice`, and each card has only `label`, `body`, `word_count`, and `truncated`. It contains no student name/ID/number, score, level, feedback, class/owner/assignment/session identifier, or token hash. Cards are labeled `답안 1`, `답안 2`, … after a secure shuffle. The public page renders with `textContent` only, sets `no-referrer`/`noindex`, fetches with no-store/omit credentials, and has no `innerHTML` or external script. Both public routes are unauthenticated GET-only and send `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, and `Referrer-Policy: no-referrer`; the local route is handled before the session check.
-
-The token is `secrets.token_urlsafe(32)` and only its SHA-256 digest is stored. It is shown once at creation and never returned by list responses. Only the owner teacher can revoke; revoked, expired, unknown, missing, or malformed tokens all return the same 404. Local storage is the additive `essay_anonymous_displays` table with an owner/assignment index and `CREATE TABLE IF NOT EXISTS` (no schema version bump). Cloud storage is `anonymousDisplaySessions` with `ads_` ids and a teacher-scoped `student_work` backup rule; coverage at the time of this cell was **124 known collections / 108 rules**. After the later A11/A12/A17 additions the current coverage is **129 known collections / 113 rules**.
-
-Verification: `test_essay_extensions.py` **19 passed** (1 new); `test_firebase_learning_extensions.py` **48 passed** (1 new); `test_essay_stage2.py` **25 passed**; `test_essay_stage3.py` **13 passed**; `test_essay_stage4.py` **20 passed**; `test_firebase_backup*.py` **133 passed, 8 skipped**; `tests/test_essay_browser.js` **28 passed**; `tests/test_firebase_cloud_ui.js` **17 checks passed** (1 new); `node --check` and `py_compile` passed; UTF-8/BOM/U+FFFD and trailing-whitespace scans were clean (four pre-existing trailing-space lines in `서버/start_server.py` were left untouched). The new local/cloud tests cover candidate selection, duplicates and bounds, targeted/foreign teacher denial, shuffled labels, exact public key sets, absence of IDs/scores/feedback, digest-only storage, one-time token, revoke, manual expiry, and the real public route headers. The UI test covers select → create → one-time URL/preview → revoke and the public-page static safety checks.
-
-Known limits: free-text answers can still contain a name, so the feature is anonymous by metadata construction, not content redaction; the teacher must review before projecting. The token is a bearer link and can leak through browser history, a shared screen, a copied URL, or a proxy. There is no viewer login, one-time view consumption, watermark, view audit, QR/print view, live refresh, per-card reveal, or post-creation edit. Expiry is not deletion: local rows and cloud snapshots remain for status/history and backup consistency, so a school retention/purge decision and an operator cleanup job are still needed. There is no public-endpoint edge rate-limit implementation, real-projector/accessibility test, live Firebase/browser test, or production validation. Operational checks before classroom use: confirm no-cache hosting on both targets, projector/fullscreen/contrast behaviour, retention and backup-restore implications, proxy URL logging/rate limits, and teacher briefing on reviewing free text. No external licensed content, package install, production-data access, real-account test, commit, push, merge, or deploy. Full detail: `.mece/cells/A10-ANONYMOUS-COMPARISON-20261025/REPORT.md`.
-
-## Stage 5–6 implementation wave (2026-10-25)
-
-Cells: `A11-VIDEO-TIMESTAMP-QUESTIONS-20261025`, `A12-WORKSHEET-ANNOTATIONS-20261025`, `A13-PAPER-CARD-SCAN-20261025`, `A17-CO-TEACHER-LESSON-WORKSPACE-20261025`. Result: **all four implemented and verified with synthetic tests; not committed or deployed**. `A05-CURRICULUM-GOVERNANCE-20261025` remains blocked with no code change.
-
-### A11 video time-anchored questions
-
-A teacher can attach 1–20 timestamp-positioned prompts to a teacher-supplied HTTPS video URL after an explicit rights attestation, and each student answers per prompt. A response stores the student, prompt id, prompt version, submission time, and the student's own self-reported position; a stale `prompt_version` returns 409 and the page reloads the current prompts. The student list never exposes the URL; only the per-activity detail does, so the student can open it with `#t=<seconds>` in a new window. The platform does not host, embed, download, proxy, or transcode the media, and the UI states that watch time is never judged as comprehension. Local tables are `essay_video_activities`/`essay_video_responses`; cloud collections are `videoActivities`/`videoResponses`; backup treats the activity as teacher-owned and the response as student work bound to an owned activity and active class membership. Verification: `test_essay_extensions.py` 21 OK, `test_firebase_learning_extensions.py` 50 OK, backup 43 OK / consistency 24 OK, `test_essay_browser.js` 28 pass, stage asset checks 6 pass, syntax and encoding checks clean. Limits: no live video host, school filter, or licensed-content test; no open/close window, notification, transcript, analytics, or watch-time measurement. Full detail: `.mece/cells/A11-VIDEO-TIMESTAMP-QUESTIONS-20261025/REPORT.md`.
-
-### A12 PDF and worksheet annotations
-
-Annotations attach to an existing authorized attachment with optional problem/assignment scope, page (1–500), normalized 0..1 coordinates, kind (`text`/`drawing`/`teacher_feedback`), body ≤2000 characters, and visibility (`student`/`teacher`). Students create notes and see their own annotations plus teacher annotations marked for students; they never see another student's marks and cannot edit teacher feedback. Teachers see all annotations on an attachment they may read. The workspace renders PDFs locally through the already-vendored PDF.js at `/vendor/pdfjs/` (local mount added in `서버/start_server.py`, `.mjs` MIME) or images directly, with click text notes and drag region marks. No PDF bytes are modified, uploaded, or sent to an external annotation service. The shared attachment helper links to the absolute `/학생용_프로그램/worksheet.html?...` path so the same link works on teacher pages; a relative href resolved under `/교사용_프로그램/` and returned 404 (corrected during the post-wave audit). Local storage is `essay_worksheet_annotations`; cloud storage is `worksheetAnnotations`; backup links annotations through owned attachments. Verification: `test_essay_extensions.py` 21 OK, `test_firebase_learning_extensions.py` 50 OK, backup 43 OK / consistency 24 OK, asset checks 6 pass, syntax and encoding checks clean. Limits: PDF.js rendering was not exercised in a real browser; no zoom, continuous scroll, OCR, handwriting recognition, export, or edit conflict detection; normalized coordinates are not print-registration calibration. Full detail: `.mece/cells/A12-WORKSHEET-ANNOTATIONS-20261025/REPORT.md`.
-
-### A13 standalone synthetic paper-card prototype
-
-A teacher-device-only page (`교사용_프로그램/paper-card-scan.html`) prints synthetic student and answer QR cards with the existing local `qrcode.min.js`, reads them via `getUserMedia` + `BarcodeDetector`, an image file, or manual paste, requires an explicit teacher confirmation before a scan enters the result, and exports confirmed rows as a local CSV. The parser rejects wrong versions, unknown kinds, malformed JSON, arrays, and empty/overlong fields instead of guessing. There is no `fetch`, upload, WebSocket, storage API, account link, external script, or student-record access; camera tracks are stopped on pause/unload. The page states prominently that accuracy is not guaranteed and that the result is not an official grade or record. Verification: `tests/test_paper_card_scan.js` 6 pass (payload validation, bounded card sets, duplicate-aware tally, offline/no-upload static guarantees, camera release, confirmation gating); asset checks 6 pass; syntax and encoding checks clean. Limits: no real camera, printer, QR, or spreadsheet test; `BarcodeDetector` support varies by browser; accuracy, range, and false reads are unmeasured; no persistence or account integration. Full detail: `.mece/cells/A13-PAPER-CARD-SCAN-20261025/REPORT.md`.
-
-### A17 co-teacher lesson-material workspace
-
-Existing lesson templates now carry `revision`, `updated_at`, and `updated_by`, plus owner-only editor grants and immutable revision snapshots. Sharing accepts explicit teacher ids or teacher login ids resolved server-side (local `essay_credentials`, cloud `teacherEmails` → uid → active `teachers`) and replaces the editor list; the owner cannot be removed. Owner and editor may list/detail/edit, save requires `expected_revision` and returns 409 on a stale version, and every save/restore writes a snapshot and audit entry; restore creates a new revision rather than deleting history. A co-editor's flow may reference the owner's materials but not a third teacher's private material. Cloud uses separate `lessonTemplateEditors` documents (MockQuery has no `array_contains`) and `lessonTemplateRevisions`. There is no public feed, class feed, student messaging, chat, comment, notification, ownership transfer, or granular per-editor permission. Verification: `test_essay_stage2.py` 26 OK, `test_firebase_learning_extensions.py` 50 OK, backup 43 OK / consistency 24 OK, `test_essay_assets.py` 5 OK, asset checks 6 pass, `test_essay_browser.js` 28 pass, syntax and encoding checks clean. Limits: no browser or live-Firestore run of the new panels; conflict detection is last-write-wins per revision, not field merge; history is capped at 50 and unpaginated; the co-editor flow builder still lists only the editor's own problems, although the backend accepts owner-owned references. Full detail: `.mece/cells/A17-CO-TEACHER-LESSON-WORKSPACE-20261025/REPORT.md`.
-
-### A05 curriculum governance
-
-Still blocked, no code or official content added. Needed before implementation: an approved official source and edition, permission to reuse and display it, an authorized reviewer role with evidence, and an errata/edition-retirement policy. Details: `.mece/cells/A05-CURRICULUM-GOVERNANCE-20261025/REPORT.md`.
-
-### Backup impact of this wave
-
-Adding A11/A12/A17 rules and collections raised coverage from the A10 snapshot of **124 known collections / 108 rules** to **129 known collections / 113 rules**; `MAX_TASKS` is 140. `test_firebase_backup.py` 43 OK and `test_firebase_backup_consistency.py` 24 OK. A13 is client-only and adds no backup rule.
-
-## Follow-up audit wave (2026-10-25)
-
-Cells: `A03-SCHEDULE-20261025`, `A04-FLOW-RESUME-20261025`,
-`A10-PUBLIC-SAFETY-20261025`, `A12-WORKSHEET-USABILITY-20261025`,
-`A15-PUBLISHER-METADATA-20261025`, `A17-COEDITOR-MATERIALS-20261025`, plus
-revised `A13-PAPER-CARD-SCAN-20261025` and `A16-COPY-AND-ASSIGN-20261025`.
-Result: **all requested gaps are implemented and synthetically verified on the
-local SQLite and/or cloud Firestore backends; nothing was committed, pushed,
-deployed, or run against production data.** A05 remains blocked on external
-governance.
-
-### A03 weekly timetable and dated schedules
-
-`essay_class_schedules` (local, additive `CREATE TABLE IF NOT EXISTS` with
-`kind`, `class_id`, `weekday`, `period`, `start_time`, `starts_at`,
-`activity_id`/`activity_kind`, creator) and the cloud `schedules` collection add
-a weekly timetable and dated game/inquiry schedules to the **existing** weekly
-calendar. Teacher CRUD requires the class `assign` permission; students read
-only their own active class. A unique partial index rejects duplicate timetable
-slots, and duplicate dated references are rejected in code. Timestamps are
-normalized to UTC; missing values stay `미정` / `일정 없음`. No date is invented.
-UI: `학생용_프로그램/essay.js`/`essay.css` render the timetable and dated rows
-inside the calendar, with a teacher-only editor. Verification:
-`test_schedule_entries.py` 4 OK; `test_firebase_learning_extensions.py` 54 OK
-including the A03 case; `test_week_calendar.js` A03 cases pass (6).
-
-### A04 resumable, idempotent lesson flows
-
-The local flow run gains an additive `context_json` column and a run snapshot;
-`run_lesson_flow` persists each step result and `resume_lesson_flow` runs in one
-`BEGIN IMMEDIATE` transaction. Completed steps replay from storage, only
-failed/pending steps re-run, a stale/in-progress `running` run is detected, and
-a concurrent duplicate resume is rejected. The cloud path stores the run
-snapshot and per-step state, calls the existing `GameService.start_game`
-approval/install/room gates, persists the room before the reflection
-assignment, and exposes a transactional `lesson-flow-resume` action. An
-unsupported/unapproved game step is stored `blocked` and never shown as
-executed. **Local `launch_room` is intentionally 차단됨:** there is no local
-room/launch contract, so no artifact or execution claim is created.
-Verification: `test_essay_stage2.py` 27 OK;
-`test_firebase_learning_extensions.py` 54 OK including the two A04 cases;
-cloud UI stubs and syntax checks pass.
-
-### A10 public comparison safety
-
-The anonymous comparison now treats expiry as an access boundary, not deletion:
-the stored snapshot remains and the response carries an explicit expiry notice.
-Before publishing, the teacher gets a free-text re-identification warning and
-can exclude candidates or supply `redact_terms`; redaction applies to the stored
-anonymous card copy, never to the original answer body. Limiting is persistent:
-local `essay_anonymous_rate_limits` (hashed key, attempts, timestamp) and the
-shared cloud `rateLimits` collection through `cloud/rate_limiter.py`, shared
-across Cloud Run instances/restarts. Cloud writes retain only the key digest,
-attempt timestamps, and a Firestore `delete_after` timestamp; a TTL field
-override is configured in `cloud/firestore.indexes.json`. The TTL takes effect
-after Firestore configuration deployment. Existing legacy documents may still
-contain `key_repr` until they are overwritten or separately scrubbed. Success
-and failure windows are separate. Revoke, expiry, `no-store`, `no-referrer`,
-token secrecy, and GET-only public routes are
-unchanged. Verification: `test_essay_extensions.py` 25 OK (includes the A10
-persistence test); `test_firebase_learning_extensions.py` 54 OK (A10 redaction,
-exclusion, expiry-not-deletion, and both rate-limit windows). **Limit:** the
-hosting-edge/CDN limit still needs the hosting owner; the application limiter is
-persistent but not a volumetric edge control.
-
-**A10 privacy follow-up (2026-10-25):** `record_failed_attempt` no longer
-persists `key_repr`; new Firestore records retain only the digest and rate-limit
-timestamps, and carry `delete_after` as a UTC Firestore Timestamp at the end of
-the active window. The shared
-`rateLimits.delete_after` TTL field override is configured. This corrects the
-older report's mistaken `anonymousRateLimits` name. The new TTL config is not
-live until deployed, and existing records that still carry `key_repr` have not
-been scrubbed. No tests, production-data access, commit, push, or deployment
-were run for this correction; details are in
-`.mece/cells/A10-RATE-LIMIT-PRIVACY-20261025/REPORT.md`.
-
-### A12 worksheet page/zoom/touch/keyboard
-
-The existing local worksheet gains page navigation and a 0.5–3.0× zoom applied
-as `fitScale * zoom`, pointer/touch/pen drawing, pinch zoom, and keyboard paging/
-zoom (ignored while typing). Annotations remain normalized 0..1 and re-render on
-the correct page after paging and zooming. PDFs are still rendered locally; no
-OCR, handwriting recognition, export, or upload was added. Verification:
-`test_essay_extensions.py` 25 OK and `test_firebase_learning_extensions.py` 54 OK
-with synthetic 3-page PDF + PNG data; `test_stage6_ui_assets.js` 7 pass (three
-A12 cases). **Unverified:** real-browser PDF.js, touch/pinch, and physical
-keyboard.
-
-### A13 server-backed paper-card sessions (revision)
-
-The offline prototype was superseded. A teacher selects one of their authorized
-classes and may link an activity from that class; the server mints one opaque
-token per active student. The QR is only
-`{"v":2,"kind":"student","t":"<token>"}`; the server stores a SHA-256 digest
-(`paperCardTokens`) and never returns the token again. Resolution does not save;
-the teacher's `확인` performs a transactional confirmation that consumes the
-token. Unconfirmed scans live only in `sessionStorage` for the tab; confirmed
-results are read from the server. Unknown, other-class, used, duplicate, and
-misread cards surface explicit warnings. `BarcodeDetector`, camera, image file,
-and manual paste remain, with manual fallback when detection is unavailable; no
-OCR/upload/external URL. Local tables are
-`essay_paper_card_sessions`/`_cards`/`_responses`; cloud collections are
-`paperCardSessions`/`paperCardTokens`. Verification:
-`test_paper_card_scan.js` 12 pass; `test_essay_extensions.py` 25 OK (2 new);
-`test_firebase_learning_extensions.py` 54 OK (2 new); asset checks 7 pass.
-**Unverified:** camera, printer, physical QR, and `BarcodeDetector` matrix.
-
-### A15 publisher metadata
-
-Publishers can enter estimated minutes (1–600), exact standard IDs (≤50),
-devices (≤30), and materials (≤30). Omitted stays `미기록`; an explicit empty list
-is `필요 없음`. Author metadata is stored separately from reviewer-confirmed
-metadata; a publisher payload containing `confirmed_metadata`, `reviewer_id`, or
-`reviewed_by` is rejected with 403 `REVIEWER_METADATA_FORBIDDEN`. `_fit` and the
-detail response expose per-field `metadata_provenance` plus sanitized
-`author_metadata`/`confirmed_metadata`; search, detail, and pagination are
-preserved. UI: publisher form fields and `게시자 입력`/`검토자 확인` labels in
-`cloud/site/marketplace.js`. Verification: `test_marketplace.py` 49 OK;
-`test_marketplace_ui.js` 3 pass; `test_firebase_cloud_ui.js` pass.
-
-### A16 server-game install-and-assign (revision)
-
-Approved server-game shares no longer return `SERVER_GAME_SOURCE_ONLY`.
-`ServerGameService.marketplace_install_source` requires a published share, a
-`deployed` submission, a current approval/deployment hash match, and a real
-HTTPS `cloud_run_url`, returning distinct codes for each failure
-(`SERVER_GAME_SHARE_NOT_FOUND`, `SERVER_GAME_APPROVAL_REVOKED`,
-`SERVER_GAME_NOT_APPROVED`, `SERVER_GAME_APPROVAL_INVALID`,
-`SERVER_GAME_NOT_RUNNABLE`). On success `_copy_game_and_assign` calls the
-existing `install_server_game` (installing the immutable runtime into the
-teacher's account rather than duplicating bytes) and then creates the existing
-reflection assignment. The response reports
-`install_contract: install_server_game` and `runnable: true`, and the ledger
-stores the installed module so a retry revalidates rather than re-installs. UI
-adds `설치 후 바로 배정`, keeps download, and does not call the lower-level
-`/install` route directly. Verification: `test_marketplace.py` 49 OK;
-`test_marketplace_ui.js` 3 pass. **Documented runtime gap:**
-`install_server_game` has no per-teacher install quota and does not pass through
-the static-package byte quota; the correct policy must be decided by product/ops,
-not invented here. **Unverified:** live Cloud Run install and storage bucket.
-
-### A17 co-editor material ownership
-
-The flow-builder material list now returns a co-editor's own materials plus
-materials the lesson owner explicitly granted, on both backends. Third-teacher
-materials are excluded at query time and rejected on save with
-`LESSON_FLOW_SOURCE_DENIED`. Owner-only grant/revocation, `expected_revision`
-409 conflicts, and revision history/restore are preserved. The UI exposes the
-owner-granted list. Verification: `test_essay_stage2.py` 27 OK;
-`test_firebase_learning_extensions.py` 54 OK; `test_stage6_ui_assets.js` 7 pass.
-
-### Backup impact
-
-`paperCardSessions` and `paperCardTokens` were added to the cloud backup scope,
-raising coverage to **132 known collections / 116 included rules** with no
-unclassified collection. The local A13 tables are intentionally outside
-`MIGRATION_RECORD_RULES` (the migration package is a scoped content transfer,
-not a DB clone); local SQLite backups copy the whole database. Backup suites:
-`test_firebase_backup.py` 43 OK, `test_firebase_backup_consistency.py` 24 OK.
-
-### Consolidated verification
-
-`test_essay_extensions.py` 25 OK, `test_firebase_learning_extensions.py` 54 OK,
-`test_essay_stage2.py` 27 OK, `test_schedule_entries.py` 4 OK,
-`test_marketplace.py` 49 OK, `test_firebase_backup.py` 43 OK,
-`test_firebase_backup_consistency.py` 24 OK, `test_paper_card_scan.js` 12 pass,
-`test_marketplace_ui.js` 3 pass, `test_week_calendar.js` A03 cases pass (run
-total 30 with the other suites), `test_stage6_ui_assets.js` 7 pass,
-`test_firebase_cloud_ui.js` pass, `node --check` on all touched JS,
-`py_compile` on all touched Python, and UTF-8/BOM/U+FFFD/whitespace scans.
-`test_firebase_learning_security.py` remains 8 skipped (live-only).
-
-### Remaining blocked / unverified
-
-- **A05** official content: blocked on approved source/edition/hash,
-  reuse/display license, authorized reviewer identity/evidence, and errata/
-  edition-retirement policy. No content imported.
-- **A11** still needs school network/host rights/URL reachability verification.
-- **A12** PDF.js browser, touch/pinch, and physical keyboard.
-- **A13** camera, printer, physical QR, and `BarcodeDetector` matrix.
-- **A16** live Cloud Run install and the per-teacher install-quota policy.
-- All live Firebase/staging/deployment/browser checks. No commit, push, deploy,
-  package install, or production-data access was performed.
-
-## Final feature-gap audit A01–A17 (2026-10-25 follow-up wave)
-
-Reference: the user's ThinkGrow feature-gap document (A01–A17) supplied as
-`C:\Users\oswtv\.codex\attachments\e6d80af4-4523-4ddd-a3d1-198f33fcf480\붙여넣은 텍스트.txt`.
-Every item was checked against the current worktree. No official curriculum
-text, score, provenance record, reviewer identity, or licence was invented. Work
-remains uncommitted and undeployed.
-
-### Classification
-
-| # | Feature | 판정 | Evidence / remaining limit |
-| --- | --- | --- | --- |
-| A01 | 교사 통합 처리 목록 | 구현됨 | `학생용_프로그램/essay.js` separates `마감` from `교사 처리 대기`, adds `priority`/`due`/`wait`/`class` sorting, and shows `권한 없음`/`확인 실패` instead of `0` for under-permissioned co-teachers. `tests/test_essay_browser.js` 31 pass. |
-| A02 | 학생 할 일 | 구현됨 | Implemented on the student home in `A02-STUDENT-TODOS-20261025`; that cell was static-review only, so no automated browser regression exists yet. |
-| A03 | 일정·주간 캘린더 | 구현됨 | `A03-SCHEDULE-20261025` + `A03-WEEKLY-CALENDAR-20261025`; `test_schedule_entries.py` 4 OK and the calendar JS cases pass. |
-| A04 | 멀티 활동 수업 흐름 | 구현됨 | Ordered flow, idempotent `lessonFlowRuns`, save/replay/resume. Local `launch_room` is **deliberately blocked** and reports the blocked state instead of faking a room. `test_essay_stage2.py` 27 OK. |
-| A05 | 교육과정 출처·검수·정오표 | **부분 구현** | Governance enforcement and status display implemented (see below). The teacher catalog and preview state that the teacher supplies the file and is fully responsible for checking its source, edition, accuracy, rights and use; saving requires separate review and responsibility acknowledgements. Official content import stays blocked: needs an approved source/edition/hash, a reuse/display licence, an authorized reviewer identity/evidence, and an errata/edition-retirement policy. |
-| A06 | 성취기준 근거 분석 | 구현됨 | `student_evidence` rows, 600-row cap + truncation note, deterministic order, class-wide aggregate unaffected by filters, submitted/teacher-confirmed/published distinguished, `과제·답안 열기` link. Local 27 OK / cloud 57 OK. |
-| A07 | 문항 형식별 요약 | 구현됨 | Format-aware summaries for single-choice/matching/ordering/short-answer/fill-blank/essay, same-question-version only, no diagnosis labels, no auto-grouping, essay counts only. `test_essay_extensions.py` 28 OK; cloud UI + A07 scenario pass. |
-| A08 | 게임 공통 리포트 | **부분 구현** | Cloud console unifies only real records, separates participation/self-report/server-graded, shows `기록 없음`/`지원되지 않음`, never sums or ranks across games. The on-premise `game-hub` console is not yet aligned, non-question games have no trustworthy result contract, and reflection linking waits for a stable game identifier. |
-| A09 | 도움 요청 큐 | 구현됨 | `A09-HELP-REQUEST-QUEUE-20261025`, `test_help_request_queue.py` and `test_help_request_widget.js` pass. |
-| A10 | 익명 비교·공개 안전·레이트리밋 | 구현됨 | Public payload hides name/student number/grade/notes, token digest only, revoke/expiry, no-store/no-referrer, free-text re-identification warning. New: rate-limit digest-only regression (5 OK) and public-page loading/error/empty/expiry/privacy test (8 pass). Edge/CDN rate limiting remains an ops dependency. |
-| A11 | 영상 시간 위치 질문 | 구현됨 | `A11-VIDEO-TIMESTAMP-QUESTIONS-20261025`; still needs real school network/host rights/URL reachability validation. |
-| A12 | PDF·활동지 주석 | 구현됨 | `A12-WORKSHEET-ANNOTATIONS-20261025` + `A12-WORKSHEET-USABILITY-20261025`; PDF.js browser, touch/pinch and physical keyboard remain unverified. |
-| A13 | 종이 카드 스캔 | 구현됨 | Server-backed class/activity sessions, opaque v2 tokens consumed on confirmation, duplicate/other-class/misread handling, camera→image→manual fallback without `BarcodeDetector`. New teacher checklist gates CSV export. Camera/printer/QR hardware remains unverified. |
-| A14 | 마켓플레이스 컬렉션 | 구현됨 | Owner-only `teacherCollections`/`teacherCollectionItems`, live revalidation, version drift. `test_marketplace.py` 49 OK. |
-| A15 | 교실 적합성 검색·메타데이터 | 구현됨 | Exact standard, duration bucket, device/material filters, review status; `unknown` never guessed. `test_marketplace.py` 49 OK. |
-| A16 | 복사·배정 | 구현됨 | Idempotent `marketplaceCopyJobs`, share revalidation, consent, provenance, forced draft for unreviewed copies, server-game install path. Bundle retry window fixed this wave. Per-teacher server-game install quota still undecided (policy). |
-| A17 | 공동 교사 수업자료 작업공간 | 구현됨 | Local+cloud edit, owner-only sharing, coeditor material selection. |
-
-### Added in this wave
-
-1. **A05 governance** — `official_approved` is normalized to `reviewed`
-   (`서버/essay_stage2.py`, `cloud/curriculum_data.py`); `review_status='unverified'`
-   is refused when linking a standard, when publishing, and when an AI job loads
-   standards (`서버/essay_curriculum.py`, `cloud/assessment_data.py`,
-   `cloud/ai_authoring.py`); unverified releases are excluded from
-   `learning-analysis` (`서버/essay_stage2.py`, `cloud/learning_extensions.py`).
-   The teacher UI shows review/licence/errata state
-   (`학생용_프로그램/essay-curriculum.js`, `essay.css`). It also warns that
-   teachers supply and own responsibility for imported material; saving
-   requires both the source-review and responsibility acknowledgements.
-2. **A16 bundle idempotency** — `create_bundle()` accepts the 64-hex
-   `_migration_key`, stores `problem_ids`/`assignment_ids`, returns the existing
-   bundle on retry, and raises `MIGRATION_CONFLICT` for a changed request.
-   `cloud/marketplace.py` derives the key for the bundle branch.
-3. **A10 rate-limit privacy regression** — `tests/test_cloud_rate_limit_privacy.py`
-   proves only the digest is persisted, `delete_after` is set, and `key_repr`
-   is gone.
-4. **A10 public-page regression** — `tests/test_anonymous_display_ui.js` drives
-   the real inline controller through loading, success, empty, server error,
-   network error, missing token, refresh and fullscreen, and asserts injected
-   identity/grading fields never render.
-5. **A13 teacher checklist** — four acknowledgement boxes; CSV export is
-   disabled until all are checked and re-checks at click time. The page states
-   that hardware and accuracy are not verified.
-6. **Corruption repair** — see the A05 report §8.5. The corrupted test file was
-   reconstructed from the recorded edit log; a repo-wide scan confirms no other
-   file contains `U+FFFD`.
-
-### Consolidated verification (this wave)
-
-`test_firebase_learning_extensions.py` 57 OK · `test_essay_curriculum.py` 12 OK ·
-`test_essay_extensions.py` 28 OK · `test_essay_stage2.py` 27 OK ·
-`test_essay_stage3.py` 13 OK · `test_essay_stage4.py` 20 OK ·
-`test_essay_foundation.py` 10 OK · `test_marketplace.py` 49 OK ·
-`test_question_package_sharing.py` 13 OK · `test_firebase_backup.py` 43 OK ·
-`test_firebase_backup_consistency.py` 24 OK ·
-`test_cloud_rate_limit_privacy.py` 5 OK ·
-`test_firebase_stage4.py` 14 (9 skipped) · `test_firebase_assessment_data.py`
-14 skipped (emulator) · `test_firebase_curriculum_data.py` 12 skipped
-(emulator) · JS: `test_anonymous_display_ui.js` 8 pass,
-`test_paper_card_scan.js` 13 pass, `test_essay_browser.js` 31 pass,
-`test_firebase_cloud_ui.js`, `test_marketplace_ui.js` 3 pass,
-`test_stage6_ui_assets.js` 7 pass.
-
-### Not run / needs a real environment
-
-- Live Firebase/Auth/Firestore/Storage emulator or staging; Cloud Run
-  deployment; live server-game install.
-- Physical camera, printer, printed cards, QR scanning, `BarcodeDetector`
-  browser matrix, real projector/fullscreen, touch/pinch and physical keyboard.
-- School network, host rights, and URL reachability for A11.
-- Edge/CDN rate limiting and Firestore TTL deployment plus cleanup of legacy
-  `key_repr` documents.
-- A16 per-teacher server-game install quota (product/ops decision).
-
-No commit, push, merge, deployment, package installation, production-data
-access, or real-account test was performed.
-
-## Online-only A04/A08 follow-up (2026-10-25)
-
-Cell: `A08-ONLINE-ANSWER-RECORDS-20261025`. The A04 cloud room-launch route was reviewed and no
-online source defect was identified; live Cloud Run behavior remains unverified. For A08,
-Fraction Blitz and Word Match now submit answers through the authenticated online mini-game queue,
-where the server compares them against fixed server-owned answer contracts. Raw answer values are
-not written to answer events or their idempotency digests, and online score details reject
-`lastAnswer`; client-reported scores remain separately labelled self-report. The teacher report
-calls these `서버 확인 답안 연습 기록`,
-uses a separate `server_checked_answers` record kind, and states that server comparison does not
-prove the student personally solved the task. Same-type Word Match cards cannot produce a successful
-server match. Other games without a server-checkable answer contract remain participation and/or
-self-report only. Local A04 launch and the on-premise game console were not changed. Static syntax
-and whitespace checks were run; behavior tests were not run in this turn. No production data,
-deployment, push, commit, merge, migration, or package installation.
-
-## A06/A07 recheck and A10 edge request limit (2026-10-25)
-
-Revalidation on the current online code passed with synthetic inputs: A06 local stage-2 27/27; shared Cloud learning-extension 57/57 (A06 and A07 cases); A07 local extensions 28/28, including five focused format/distribution tests; online browser suite 31/31; and Cloud controlled DOM/VM smoke 18/18. No live Firebase, real account, production data, or GCP setting was accessed.
-
-A10 still has persistent application-layer limiting in Firestore (180 requests/300 seconds and a separate 40 failures/600 seconds). It has no Cloud Armor edge limit. The production config sends Firebase Hosting /api/** rewrites directly to Cloud Run, and the direct Cloud Run origin is a public route. A policy on a new load balancer alone could be bypassed. Changing the current service ingress could also interrupt Hosting rewrites.
-
-Recorded a concrete candidate rule and the required architecture/owners in `.mece/cells/A10-EDGE-RATE-LIMIT-20261025/REPORT.md`: use a dedicated, owner-controlled API host and Cloud Run service behind an HTTPS external Application Load Balancer/serverless NEG; apply a Cloud Armor backend rule to GET/HEAD /api/essay/public-anonymous-compare, IP throttle 180 per 300 seconds, 429 on excess, preview first; block direct-origin bypass and keep the existing app limiter. The candidate must be tuned from traffic logs and reviewed for shared-school-IP impact before enforcement.
-
-Outstanding decisions are custom domain/DNS, GCP security/network operator, billing approval, and rollout window. No application source or production configuration was changed, no deployment was run. Exact command results: `.mece/runs/a06-a07-recheck-20261025/verification.json`.
-
-2026-10-26 update: the user confirmed they do not currently own a domain for the API host. Cloud Armor edge enforcement remains deferred until a domain and DNS owner are available; the application Firestore limiter remains active. No fake load-balancer policy was created.
-
-## EduWorld building entry · 2026-10-26
-
-User-approved recommended first stage completed in `experiments/eduworld-3d-prototype` only. Three single-floor pilot interiors share server-authoritative spaces per class/run/building instance, with exploration mode, enter/exit/cancel/recovery, teacher observation/gathering and separate editor preview. Optional versioned data preserves legacy lesson behavior. Existing Three r128 and HTTP/SSE remain; no dependency or external source code added.
-
-Cross-checked the cell scope and results: feature tests 14/14; an additional 30-actor indoor/outdoor 360-move scenario passes; real isolated-browser flows 11/11 with no uncaught page errors; legacy core 48/48 and remaining suite 46/47. One existing test requires an exact gateway return string that no longer matches the independently modified platform exit-link branch; this task preserved that platform source and test. Actual cloud gateway fixture and Python local gateway flow pass. Isolated packaging verifies 43 runtime files including six models, transformed JS/server boot and offline resources. School devices/network and full-library redeployment remain unverified. No production access or deployment occurred. Evidence and delivery paths: `.mece/cells/EW-BUILDING-ENTRY-20261026/REPORT.md`.
-
-## EW-BULK-ENTRY-20261026 검토
-
-현재 건물 GLB 175종을 공통 실내 12종 및 기존 전용 3종에 연결했다. 새 배치 자동 연결과 기존 지도 일괄 연결을 실제 편집 흐름에 통합했으며, 입구 메타데이터 없는 외관은 추정 표시와 직접 수정 기능을 제공한다. 기존 v1 시범 연결의 문 앞 좌표와 별도 건물 인스턴스 공간 격리를 유지한다. 실제 런타임 GLB 파싱·출구 도달·서버 이동/출입·보존/저장 실패·입구 좌표 범위·JSON 왕복·실패 보고·되돌리기를 확인했다. 합성 69개, 브라우저 11개 점검 묶음, 격리 패키지 검증 통과. 모든 검증은 사용자의 명시적 승인 후 합성 자료로 수행했다. 전체 운영 배포, 실물 기기 성능, 다층 이동은 수행하지 않았으며 완료로 표시하지 않는다. 결과와 근거는 `.mece/cells/EW-BULK-ENTRY-20261026/REPORT.md` 및 `.mece/runs/EW-BULK-ENTRY-20261026/`에 있다.
-
-
-## 농촌 주거 첫 제작 검토 · 2026-10-26
-
-EW-RURAL-HOUSING-20261026의 산출물과 요청을 대조했다. 신규 독립 GLB 60개는 6군 각 10개이며 색을 제외한 형상 해시가 모두 다르다. 전체 60개의 실제 게임 GLB 로드·카탈로그·안전한 육상 출입 연결·JSON 복원을 확인했고, 기존 235종 출입 포함 14개 회귀가 통과했다. 별도 승인 조건의 세트 제작은 하지 않았다. 중요한 한계: 환경 대응 외형을 제작한 것으로 수면 고정·절벽 접지·지형 매립·높이별 실외 보행은 아직 미구현이다. 공통 단층 실내는 계단 아래 지상 포털로 연결한다. 세부 검증 및 브라우저 증거는 셀 REPORT.md와 .mece/runs/EW-RURAL-HOUSING-20261026/browser/에 있다.
-
-
-## 상업·문화·교통 건물 분류 검토 · 2026-10-26
-
-EW-BUILDING-TAXONOMY-20261026 산출물은 요청한 세 분야를 60개 중분류, 고유 명칭/ID 650개로 세분화했다. 상업·생활 268, 문화·여가 216, 교통 166. 공식 분류의 인용과 게임용 세분화를 명확히 구분하고, 점포 용도 수가 외형 모델 수를 의미하지 않음을 표기했다. 기존 보유 모델은 미대조. 범주별 출처와 외형 바리에이션·제작 규칙을 함께 제공했다. 검색/필터와 수량·ID 중복 없음은 브라우저 및 산출물 점검으로 확인했다. 게임/기존 에셋 변경 없음.
-
-
-## 랜드마크 레퍼런스 검토 · 2026-10-26
-
-EW-LANDMARK-REFERENCES-20261026의 64개 후보는 실루엣 차이와 게임 제작 효율을 기준으로 선정했다. 설계사·운영기관·문화유산 자료와 실제 구글 검색을 병행했으며 개별 이름/위치/형태와 제작 제안·정성 난이도를 구분했다. 원본 사진이나 메시를 복제하지 않았다. 복합단지는 본체와 전체 세트를 구분하고 기능 미구현을 완료로 표현하지 않았다. 후보/고유 ID 64, 직접 참조 링크64, 합계 및 HTML JS 구문 확인. 로컬 file:// UI 확인은 URL 정책 차단으로 생략하고 브라우저 기능 검증을 주장하지 않았다.
-
-
-## 1300개 건물/시설 에셋 제작 검토 · 2026-10-27
-
-EW-BUILDINGS-650X2-20261026 산출물은 조사 원본650개 ID 모두에 A/B 두 모델이 대응하며 GLB1300·사양1300·앞뒤PNG2600을 갖는다. 공통 건물 원형에 업종/기능 디테일과 구조 변형을 조합한 모델로 실측 복원·수작업1300종으로 표현하지 않았다. 초기 중복8개는 곡물 호퍼·레저 장비랙·보관대·냉각설비 등 용도 차이로 해소했다. 실제 GLB1300건 형상/재질/치수/등록/배치가 통과하고 닫힌1278개는 공통 실내 바인딩/JSON 복원, 열린22개는 자동 실내 제외를 확인했다. 기존 관련32검사도 통과했으며 전체1513개 출입 대상에 합성 연결이 가능했다. 실제 브라우저에서 검색·GPU뷰·게임자동출입과 진입/퇴장을 확인했다. 큰 건물은 축척0.4~0.6 또는 넓은 블록을 요구한다. 별도 서비스 업무/탑승/다층·수면·철도 연결은 미구현으로 명시했다. 운영/실제 기록/기존 에셋 변경 없이 새 컬렉션과 카탈로그·제외 규칙·문서를 갱신했다.
-
-
-## 인물·동물 전체 형태 보강 · 2026-10-27
-
-EW-PEOPLE-ANIMALS-20261027: 인물276(사람261·마스코트15), 동물172 = 기존448 GLB 전량 형태 보강. 원본 ZIP 보존, 경로/선택ID 유지. 전체 구조·노드·해시·게임 로더·합성 배치448/448, 회귀10/10, 갤러리와 실제 게임 렌더링19표본 통과. 통합 전후/측면 갤러리·38시트·최신 보고서 갱신. 정적 저폴리곤 한계 및 용량 증가/미검증 동시배치 성능은 셀 REPORT.md. 운영 배포 없음.
-
-
-## 동물 다리 자세 재수정 · 2026-10-27
-
-EW-ANIMAL-STANCE-20261027: 과한 공통 관절 굴곡을 7가지 종류별 지지 자세로 교체. 네발 포유류 등 기존57 GLB 갱신, 다른391 GLB 해시 보존, 원본 별도 ZIP. 자세/접지57, 전체 파서·배치448, 회귀10 통과. 직전/수정 후 갤러리57개 및 실제3D24표본 확인. 경로/선택ID·전체수량 유지. 셀 REPORT.md 참고. 운영 배포 없음.
-
-
-## 동물별 얼굴 데포르메 계획 · 2026-10-27
-
-EW-ANIMAL-FACE-PLAN-20261027: 확장160유형과 기존12개, 총172개 동물 모델별 눈·얼굴, 구분 특징, 주의사항 계획. 검색·분류·현재 미리보기 표와 10개 대표 시안 제안. 구조가 다른 생물은 사람 얼굴 임의 추가 금지. 입력·ID·파일 링크 및 합성 브라우저 검증 통과. 계획만 작성, 모델/게임/배포 변경 없음. 셀 REPORT.md 참고.
-
-
-## 동물 얼굴 데포르메 적용 · 2026-10-27
-
-EW-ANIMAL-FACE-APPLY-20261027: 승인한172개 동물 얼굴/윤곽 계획을 기존 경로·ID에 적용. 인물276해시와 다리 상대 자세 보존, 직전 ZIP 보관. 324눈 기준점 가림·계획·크기 검사, 전체448 게임 파서/배치, 회귀10, 실제 게임35표본 통과. 직전/적용 후172개 갤러리·10개 얼굴 확대 제공. 셀 REPORT.md 참고. 운영 배포 없음.
-
-
-## 랜드마크 구현 계획 · 2026-10-27
-
-EW-LANDMARK-PLAN-20261027: 기존64개 후보별 제작법·범위·출입·경로·검토 기준 작성. 대표8개 시범 후23/23/10개 확장 제안. 복합체 범위 승인 및 교량 통행·다층 이동 별도 기능 명시. 기존 보유 대조는 제작 준비 단계에서 수행. 계획 문서만 작성, 모델·게임·배포 변경 없음. 셀 REPORT.md 참고.
-
-
-## 랜드마크 시범8개 · 2026-10-27
-
-EW-LANDMARK-PILOT-20261027: 승인 계획의 첫8개 GLB·자료카드·3방향·3D갤러리·동일축척판·게임체험본 제작/등록. 닫힌5공통실내, 열린3제외. 실제 파서/개방광선·64배치·기존5442해시/5403ID 보존, 회귀32 및 브라우저8·부하0/1/8/16 통과. 첫8개는 사용자 시각 검토 전이며 나머지56개 미제작. 셀 REPORT.md 참고. 운영 배포 없음.
-
-
-## 루브르 입구·경회루 계단 보강 · 2026-10-27
-
-EW-LANDMARK-ENTRANCES-20261027: 루브르 전실/양개문/진입부, 경회루 계단1개20단·마루 보행·인스턴스별 지붕 걷기 구현. 기존ID/다른5448GLB 보존.15회전/배율 보행·새5검사/기존50검사,8GLB/64배치와 실제 키보드 상승·난간·하강/5실내 출입 통과. 제한은 셀 REPORT.md·에셋 README 참고. 운영 배포 없음.
-
-
-## 랜드마크2차23개 · 2026-10-27
-
-EW-LANDMARK-PHASE2-20261027: 계획2차23개 독립 GLB·3방향·설계 카드와 통합31개 갤러리/3D·실제GLB축척·31개 체험 지도 제작·등록. 기존5450 GLB/5411ID 보존,31파서·248배치·24출입·기존50검사·실제31렌더/24진입퇴장/경회루 계단 통과. 전체선택5447. 다음3차23+4차10=33개 미제작. 셀 REPORT.md 참고. 운영 배포 없음.
-
-
-## 도시 주거134종·미보유 시설 조사 통합 · 2026-10-27
-
-EW-URBAN-HOUSING-134-20261027 보고서와 검증근거 확인: 사용자 명시 실행 승인한40유형134종 GLB/사양134·3뷰402·로컬3D/축척·게임출입체험 완료. 실제134파서/배치/저장복원/메모리서버출입,40대표3D·13대표UI출입,기존출입22회귀 통과. 공통단층실내만 지원하며 외관계단/상층 보행은 미포함. 부모 랜드마크3차 완료 후 최종 카탈로그 재생성으로 통합.
-
-EW-MISSING-FACILITIES-20261027 보고서·구조화자료430행/공식출처30개 확인: 산업100/해양80/의료80/과학90/교통80. 이름·명세상 미보유 후보160와 기존 세분화270을 구분. 독립건물210/한정부지세트121/옥외설비40/실내모듈49/부속옥외10. 전수메시 육안미확인,절대미보유나모두독립건물로판정하지않음. 조사스냅샷은도시134등록이전이므로 태그된고령자/공동생활중복은제작전재대조필요. 모델제작/게임등록은이조사에포함하지않음.
-
-
-## 랜드마크3차23개 · 2026-10-27
-
-EW-LANDMARK-PHASE3-20261027: 신규23개·통합54개GLB/갤러리/원본축척/별도23개체험등록. 실제파서54·432배치·새18UI출입·기존경회루계단·회귀50통과. 기존5473GLB/5568ID보존. 총선택5609/생성5591/GLB5630,도시134포함. 마지막4차10개남음. 교량정적/공통단층실내/실측복원아님. 셀REPORT참고. 운영배포없음.
-
-
-## 랜드마크 최종4차·64개 완료 · 2026-10-28
-
-EW-LANDMARK-PHASE4-20261028:마지막10개독립GLB/설계/3뷰/게임렌더/검토·축척/10개체험제작. 64/64제작·등록완료,사용자시각검토대기. 전체파서64/512배치/새10UI출입/경회루보행/기존50회귀통과,기존6060GLB/6021ID보존. 전체선택6049(GLB6044+내장5),생성6031,원본GLB6070. 공통단층52/외관전시12,교량정적. 상층이동/실측복원/운영배포없음. 셀REPORT와RUNsummary참고.
-
-
-## 랜드마크 개별 출입구 보강 · 2026-10-28
-
-EW-LANDMARK-DOORS-20261028: 공통문51개를 본체에 부착한 개별 디자인으로 교체. 루브르 전실1/열린12개 보존. 본체352488삼각형 원본일치(구 단독출입 아치 제외), 접촉점726/문면2499표본 통과. 전체64파서·512배치·52UI출입·64렌더/51입구렌더·경회루보행·기존50검사 통과. 다른6006GLB+보존13/기존6031ID 보존. 선택6049 유지. 갤러리/설계표/확대/전후비교/체험본 갱신. 공통단층실내, 실측복원·상층보행·운영배포 없음. 셀REPORT와RUNsummary 참고.
-
-
-## B21/B22 OIDC·Firestore 운영 준비 · 2026-10-28
-
-APP-SSO-FIRESTORE-20261028: 사용자 선택(Cloud Run 앱별 origin, Seoul named DB, cloud `__session` Lax)을 반영해 ThinkGrow OIDC issuer, B21/B22 RP·전용 Firestore adapter, 역할 경계, 조건부 IAM/TTL/Secret Manager 배포 절차를 준비했다. 최종 B21 54/54, B22 36/36, ThinkGrow OIDC 정책 4/4, 앱 런처 27개 합성 시나리오 통과; JS/Python syntax와 diff whitespace 확인. 앱 런처 안내를 SSO 코드와 일치시켜 상시적인 “SSO 미연결/별도 로그인” 오안내를 제거했다. B21 식단 슬롯·삭제 감사 트랜잭션과 Docker 의존성 설치도 보강했다. 실제 GCP 자원·비밀·운영 데이터·서비스·카탈로그 공개·배포·push/commit은 변경하지 않았다. 운영 통합 검증은 별도 운영 승인과 비용 검토 후 남아 있다. 셀 REPORT 및 runs log 참고.
-
-## 전체 게임 실행 보완 2차 · 2026-10-30
-
-다섯 번들 게임의 최종 loopback 브라우저 묶음은 83/83 통과(Alley8 17, Donut 14, Pico 20, Edu-Runner 14, EduWorld 18), gap 0. 교사/학생 실제 UI 입력, 교사 상태 반영, 재접속, 종료, 학급 경계, 양쪽 복귀 동작을 확인했다. 엔진 슬롯 15/15(기본 4, 다섯 번째 429, 비정상 종료 후 회수·재사용), EduWorld 공개 immutable GLB/교사 HTML cache 3/3. 서버 게임 합성 정적·mock lifecycle 3 Python tests, 로컬 HTTP/WS 브라우저 17/17. 실제 업로드 패키지 격리 실행은 non-root/read-only/no-host-mount/private-network/자원 제한/teardown 경계를 입증할 런타임이 없어 차단·미검증으로 유지하며, Cloud Build/Run·Docker·운영·배포·push를 하지 않았다. EduWorld 3 cold/3 warm 성공 측정 수치는 보존 요약으로 재구성; 후속 진단이 원시 JSON을 덮어써 raw trace 분실을 명시했다. 컨테이너 이미지, 실물 태블릿·학교망·cloud cold start 미측정. 상세: `docs/game-modules/phase2-completion-report-2026-10-30.md` 및 셀 REPORT 3종.
+사용자가 Phase 6 완료 여부를 확인해달라고 요청하여 문항형 전용 7건, 보안·수명주기 검증 8건에 더해 콘텐츠 8건, 로컬 콘텐츠 5건, 실행 상태 8건, EduWorld 카탈로그 1건, 모듈 런타임 23건, 설치기 15건, 매니페스트 15건, 등록부 9건을 다시 실행했다. 합계 84건 모두 통과했다. `scripts/check_game_modules.py --all --json`은 설치된 레거시 모듈 4개를 release lock과 대조해 valid=true를 반환했고, Phase 6 후보 두 개는 각각 별도 계약·서명 검사를 통과했다. Phase 6 상태 파일에 세부 결과를 기록했다.
