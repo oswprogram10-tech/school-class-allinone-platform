@@ -30,7 +30,7 @@ RUNTIME = f"think-grow-api-sa@{PROJECT}.iam.gserviceaccount.com"
 BUILDER = f"think-grow-build-sa@{PROJECT}.iam.gserviceaccount.com"
 STATE = ROOT / "cloud/deployment-state.json"
 SOURCE_FILES = (".dockerignore", "version.json", "cloud/Dockerfile", "cloud/requirements.txt",
-                 "cloud/__init__.py", "cloud/config.py", "cloud/admin_application_bridge.py", "cloud/admin_directory_routes.py", "cloud/internal_service_auth.py", "cloud/school_enrollment.py", "cloud/school_admin.py", "cloud/school_admin_routes.py", "cloud/api_server.py", "cloud/oidc_provider.py", "cloud/identity.py", "cloud/identity_routes.py", "cloud/guardian_portal.py", "cloud/guardian_routes.py", "cloud/guardian_engagement.py", "cloud/notifications.py", "cloud/notifications_routes.py", "cloud/direct_migration.py", "cloud/direct_migration_routes.py", "cloud/attendance.py", "cloud/attendance_routes.py", "cloud/evaluation_materials_routes.py", "cloud/account_setup_routes.py", "cloud/network_diagnostics_routes.py", "cloud/assessment_routes.py", "cloud/backup_routes.py", "cloud/classroom_routes.py", "cloud/curriculum_routes.py", "cloud/teacher_tools_routes.py",
+                 "cloud/__init__.py", "cloud/config.py", "cloud/admin_application_bridge.py", "cloud/admin_directory_routes.py", "cloud/internal_service_auth.py", "cloud/school_enrollment.py", "cloud/school_admin.py", "cloud/school_admin_routes.py", "cloud/api_server.py", "cloud/oidc_provider.py", "cloud/identity.py", "cloud/identity_routes.py", "cloud/offline_devices.py", "cloud/offline_device_routes.py", "cloud/offline_api_server.py", "cloud/offline_lessons.py", "cloud/offline_roles.py", "cloud/guardian_portal.py", "cloud/guardian_routes.py", "cloud/guardian_engagement.py", "cloud/notifications.py", "cloud/notifications_routes.py", "cloud/direct_migration.py", "cloud/direct_migration_routes.py", "cloud/attendance.py", "cloud/attendance_routes.py", "cloud/evaluation_materials_routes.py", "cloud/account_setup_routes.py", "cloud/network_diagnostics_routes.py", "cloud/assessment_routes.py", "cloud/backup_routes.py", "cloud/classroom_routes.py", "cloud/curriculum_routes.py", "cloud/teacher_tools_routes.py",
                 "cloud/account_setup.py", "cloud/teacher_tools.py", "cloud/classroom_data.py", "cloud/assessment_data.py",
                 "cloud/curriculum_data.py", "cloud/evaluation_materials.py", "cloud/vote_service.py",
                 "cloud/game_service.py", "cloud/minigame_service.py", "cloud/game_package.py", "cloud/game_routes.py", "cloud/game_content.py", "cloud/game_content_routes.py", "cloud/rate_limiter.py", "cloud/learning_extensions.py", "cloud/class_point_store.py", "cloud/seating_chart.py", "cloud/wellbeing.py",
@@ -52,6 +52,7 @@ SOURCE_FILES = (".dockerignore", "version.json", "cloud/Dockerfile", "cloud/requ
                 "cloud/ai_authoring.py", "cloud/ai_authoring_routes.py",
                 "cloud/server_game_package.py", "cloud/server_game_service.py", "cloud/server_game_routes.py",
                 "cloud/marketplace.py", "cloud/marketplace_payments.py",
+                "cloud/class_materials.py", "cloud/class_materials_routes.py", "cloud/installer_security.py", "cloud/app_converter.py", "cloud/conversion_worker.py", "cloud/converter_cloud.py", "cloud/security-entrypoint.sh",
                 "cloud/server_game_build.py", "cloud/server_game_cloud.py", "cloud/server_game_gateway.js",
                 "cloud/run-server-game.template.yaml",
                 "서버/classroom_security.js", "게임_서버/game_gateway.js", "교사용_프로그램/qrcode.min.js")
@@ -485,7 +486,7 @@ def deploy(client, activate=False, runtime_policy=None):
             "template": {"serviceAccount": RUNTIME, "maxInstanceRequestConcurrency": 80,
                 "timeout": "3600s", "scaling": {"minInstanceCount": 0, "maxInstanceCount": 1},
                 "containers": [{"image": state["image"], "ports": [{"containerPort": 8080}], "env": env,
-                    "resources": {"limits": {"cpu": "1", "memory": "1Gi"}, "cpuIdle": True, "startupCpuBoost": False},
+                    "resources": {"limits": {"cpu": "1", "memory": "2Gi"}, "cpuIdle": True, "startupCpuBoost": False},
                     "startupProbe": {"httpGet": {"path": "/health", "port": 8080}, "periodSeconds": 3, "failureThreshold": 20}}]}}
     if activate and (not state.get("live_auth_revocation_verified") or not state.get("live_hosting_verified")
                      or state.get("verified_image") != state["image"] or state.get("hosting_verified_image") != state["image"]):

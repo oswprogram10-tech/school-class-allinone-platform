@@ -18,6 +18,7 @@ let paymentConfig = { enabled: false };
 let handledHash = '';
 let state = { tab: 'all', q: '', subject: '', grade: '', bundle: '', qtype: '', category: '',
   runtime: '', ready: '', standard: '', duration: '', device: '', material: '', review: '',
+  material_subtype: '', app_kind: '',
   cursor: null, nextCursor: null, items: [], detail: '', detailType: '',
   collections: [], openCollection: '', copyItem: null };
 
@@ -135,7 +136,7 @@ async function finishReturnedPayment() {
 /* URL state: everything lives in the hash so refresh/back/login-return keep it. */
 function readHash() {
   const params = new URLSearchParams(location.hash.replace(/^#/, ''));
-  state.tab = ['all', 'problem', 'game'].includes(params.get('tab')) ? params.get('tab') : 'all';
+  state.tab = ['all', 'problem', 'game', 'class_material'].includes(params.get('tab')) ? params.get('tab') : 'all';
   state.q = params.get('q') || '';
   state.subject = params.get('subject') || '';
   state.grade = params.get('grade') || '';
@@ -149,11 +150,20 @@ function readHash() {
   state.device = params.get('device') || '';
   state.material = params.get('material') || '';
   state.review = params.get('review') || '';
+  state.material_subtype = params.get('material_subtype') || '';
+  state.app_kind = params.get('app_kind') || '';
   state.detail = params.get('id') || '';
-  state.detailType = ['problem', 'game'].includes(params.get('type')) ? params.get('type') : '';
+  state.detailType = ['problem', 'game', 'class_material'].includes(params.get('type')) ? params.get('type') : '';
   // Type-specific filters only make sense on their own tab.
-  if (state.tab === 'problem') { state.ready = ''; state.runtime = ''; state.category = ''; }
-  if (state.tab === 'game') { state.qtype = ''; state.bundle = ''; }
+  if (state.tab === 'problem') { state.ready = ''; state.runtime = ''; state.category = ''; state.material_subtype = ''; state.app_kind = ''; }
+  if (state.tab === 'game') { state.qtype = ''; state.bundle = ''; state.material_subtype = ''; state.app_kind = ''; }
+  if (state.tab === 'class_material') {
+    state.bundle = ''; state.qtype = ''; state.category = ''; state.runtime = '';
+    state.ready = ''; state.standard = ''; state.duration = ''; state.device = ''; state.material = '';
+  }
+  if (state.tab !== 'class_material') {
+    state.material_subtype = ''; state.app_kind = '';
+  }
 }
 function writeHash() {
   const params = new URLSearchParams();
@@ -171,6 +181,8 @@ function writeHash() {
   if (state.device) params.set('device', state.device);
   if (state.material) params.set('material', state.material);
   if (state.review) params.set('review', state.review);
+  if (state.material_subtype) params.set('material_subtype', state.material_subtype);
+  if (state.app_kind) params.set('app_kind', state.app_kind);
   if (state.detail) { params.set('id', state.detail); params.set('type', state.detailType); }
   const next = '#' + params.toString();
   if (location.hash !== next) history.pushState(null, '', location.pathname + location.search + next);
@@ -238,11 +250,20 @@ function syncControls() {
   $('filter-device').value = state.device;
   $('filter-material').value = state.material;
   $('filter-review').value = state.review;
+  if ($('filter-material-subtype')) $('filter-material-subtype').value = state.material_subtype;
+  if ($('filter-app-kind')) $('filter-app-kind').value = state.app_kind;
   applyFilterVisibility();
 }
 function applyFilterVisibility() {
-  for (const label of document.querySelectorAll('[data-filter]'))
-    label.hidden = state.tab !== 'all' && label.dataset.filter !== state.tab;
+  for (const label of document.querySelectorAll('[data-filter]')) {
+    if (state.tab === 'class_material') {
+      label.hidden = label.dataset.filter !== 'class_material';
+    } else if (label.dataset.filter === 'class_material') {
+      label.hidden = true;
+    } else {
+      label.hidden = state.tab !== 'all' && label.dataset.filter !== state.tab;
+    }
+  }
 }
 
 function searchParams(reset) {
@@ -260,6 +281,10 @@ function searchParams(reset) {
   if (state.device) params.set('device', state.device);
   if (state.material) params.set('material', state.material);
   if (state.review) params.set('review', state.review);
+  if (state.tab === 'class_material') {
+    if (state.material_subtype) params.set('subtype', state.material_subtype);
+    if (state.app_kind) params.set('app_kind', state.app_kind);
+  }
   params.set('sort', 'newest');
   params.set('page_size', '20');
   if (!reset && state.nextCursor) params.set('cursor', state.nextCursor);
@@ -309,12 +334,21 @@ function fitChips(item) {
   return chips;
 }
 
+
+const MATERIAL_SUBTYPES = {
+  pdf: 'PDF', hwp: '한글 파일', ppt: 'PPT', video: '동영상', audio: '음악', app: '애플리케이션'
+};
+const APP_KINDS = {
+  web: '웹 앱', installer: '설치형 실행 파일'
+};
+
 function card(item) {
   const box = document.createElement('article');
   box.className = 'market-card';
+  const isMaterial = item.type === 'class_material';
   const badge = document.createElement('span');
-  badge.className = 'badge ' + (item.type === 'problem' ? 'badge-problem' : 'badge-game');
-  badge.textContent = item.type === 'problem' ? (item.bundle ? '문항 묶음' : '문항') : '게임';
+  badge.className = 'badge ' + (item.type === 'problem' ? 'badge-problem' : isMaterial ? 'badge-material' : 'badge-game');
+  badge.textContent = item.type === 'problem' ? (item.bundle ? '문항 묶음' : '문항') : isMaterial ? '수업 자료' : '게임';
   const title = document.createElement('h3');
   const link = document.createElement('a');
   link.href = '#'; link.textContent = item.title || '(제목 없음)';
@@ -330,6 +364,31 @@ function card(item) {
   if (item.category) chips.push(item.category);
   for (const tag of (item.tags || []).slice(0, 4)) chips.push('#' + tag);
   for (const text of chips) { const chip = document.createElement('span'); chip.className = 'chip'; chip.textContent = text; meta.append(chip); }
+  if (item.type === 'class_material') {
+    const subChip = document.createElement('span');
+    subChip.className = 'chip';
+    subChip.textContent = MATERIAL_SUBTYPES[item.subtype] || item.subtype || '수업 자료';
+    meta.append(subChip);
+
+    if (item.subtype === 'app' && item.app_kind) {
+      const appChip = document.createElement('span');
+      appChip.className = 'chip';
+      appChip.textContent = APP_KINDS[item.app_kind] || item.app_kind;
+      meta.append(appChip);
+    }
+
+    const sizeChip = document.createElement('span');
+    sizeChip.className = 'chip';
+    sizeChip.textContent = fmtBytes(item.size_bytes || item.package_bytes || 0);
+    meta.append(sizeChip);
+
+    if (item.subtype === 'app') {
+      const revChip = document.createElement('span');
+      revChip.className = 'chip';
+      revChip.textContent = item.app_review_status === 'reviewed' ? '앱 검토 완료' : '앱 검토 대기';
+      meta.append(revChip);
+    }
+  }
   if (item.type === 'game') {
     const pubChip = document.createElement('span');
     pubChip.className = 'chip';
@@ -481,8 +540,9 @@ function reviewLabel(detail) {
 function renderDetail(detail) {
   detailBody.replaceChildren();
   const isProblem = detail.type === 'problem';
+  const isMaterial = detail.type === 'class_material';
   const head = document.createElement('p');
-  head.textContent = (isProblem ? (detail.problem_count > 1 ? '문항 묶음' : '문항') : '게임') +
+  head.textContent = (isProblem ? (detail.problem_count > 1 ? '문항 묶음' : '문항') : isMaterial ? ('수업 자료 · ' + (MATERIAL_SUBTYPES[detail.subtype] || detail.subtype || '기타')) : '게임') +
     ' · 버전 ' + (detail.version || '?') + ' · 게시일 ' + fmtDate(detail.published_at);
   detailBody.append(head);
 
@@ -494,6 +554,20 @@ function renderDetail(detail) {
     rows.push(['문항 수', String(detail.problem_count || 1)]);
     rows.push(['내용 해시(SHA-256)', detail.package?.manifest?.sha256 || detail.content_sha256 || '']);
     rows.push(['이용 범위', '생각쑥쑥 교사 간 재사용(게시 시점 스냅샷). 권리·개인정보 확인은 게시자가 완료했습니다.']);
+  } else if (isMaterial) {
+    rows.push(['자료 구분', MATERIAL_SUBTYPES[detail.subtype] || detail.subtype]);
+    rows.push(['파일명', detail.filename]);
+    rows.push(['파일 크기', fmtBytes(detail.size_bytes)]);
+    rows.push(['파일 형식', detail.mime_type]);
+    rows.push(['내용 해시(SHA-256)', detail.sha256]);
+    if (detail.subtype === 'app') {
+      rows.push(['애플리케이션 유형', APP_KINDS[detail.app_kind] || detail.app_kind]);
+      rows.push(['앱 검토 상태', detail.app_review_status === 'reviewed' ? '승인 검토 완료 (설치·실행 허용)' : '미검토·검토 대기 (실행 차단)']);
+      rows.push(['실행 보안 정책', detail.app_kind === 'web'
+        ? '승인된 출처만 브라우저 샌드박스에서 격리 실행되며 인증된 세션이 필요합니다.'
+        : 'OS 코드 서명 및 해시 검증 후 사용자 확인을 거쳐 OS 설치 화면을 호출합니다. 자동 실행은 금지됩니다.']);
+    }
+    rows.push(['이용 범위', '생각쑥쑥 교사 간 열람 및 수업 활용(로그인 교사 전체 열람).']);
   } else {
     rows.push(['분류', detail.category]);
     rows.push(['공개 게시 상태', detail.is_published !== false ? '마켓플레이스 공개 게시 완료' : '미게시']);
@@ -584,7 +658,7 @@ function renderDetail(detail) {
   }
 
   const actions = document.createElement('div'); actions.className = 'dialog-actions';
-  const kind = isProblem ? 'problem' : 'game';
+  const kind = isProblem ? 'problem' : isMaterial ? 'class_material' : 'game';
   if (detail.is_owner && paymentConfig.enabled) {
     const priceControl = document.createElement('div'); priceControl.className = 'test-price-control';
     const label = document.createElement('label'); label.textContent = '테스트 가격(100~100,000원) ';
@@ -602,7 +676,52 @@ function renderDetail(detail) {
     }));
     detailBody.append(priceControl);
   }
-  if (isProblem) {
+  if (isMaterial) {
+    actions.append(actionButton('파일 다운로드', true, async () => {
+      const confirmed = window.confirm('수업 자료 파일을 내려받을까요? 파일 형식·크기·SHA-256은 서버가 검증합니다.');
+      if (!confirmed) return;
+      download('class_material', detail.id, detail.version);
+      popup('다운로드를 시작했습니다. 브라우저 저장 위치를 확인하세요.');
+    }));
+    if (detail.is_owner) {
+      actions.append(actionButton('자료 게시 철회', false, async () => {
+        if (!window.confirm('이 수업 자료의 게시를 철회할까요? 철회된 자료는 신규 검색과 다운로드가 차단됩니다.')) return;
+        await call('/api/class-materials/withdraw', { id: detail.id });
+        popup('자료 게시를 철회했습니다.');
+        detailDialog.close();
+        await search(true);
+      }));
+    }
+    if (detail.subtype === 'app' && detail.review_status === 'pending_review') {
+      const reviewBox = document.createElement('div');
+      reviewBox.className = 'app-review-box';
+      const reviewNotice = document.createElement('p');
+      reviewNotice.className = 'collection-note';
+      reviewNotice.textContent = detail.is_owner
+        ? '현재 독립 검토 대기 중입니다. 작성자 본인은 승인할 수 없으며, 다른 교사의 검토 승인 후 공개됩니다.'
+        : '검토 대기 중인 애플리케이션입니다. 코드 서명 및 실행 안전성을 확인한 후 승인 또는 반려할 수 있습니다.';
+      reviewBox.append(reviewNotice);
+      if (!detail.is_owner) {
+        reviewBox.append(actionButton('앱 검토 승인', true, async () => {
+          const notes = window.prompt('승인 검토 의견을 입력하세요 (선택):', '코드 서명 및 안전성 확인 완료');
+          if (notes === null) return;
+          await call('/api/class-materials/review', { id: detail.id, approved: true, notes: notes || '' });
+          popup('애플리케이션을 승인했습니다.');
+          detailDialog.close();
+          await search(true);
+        }));
+        reviewBox.append(actionButton('앱 반려', false, async () => {
+          const notes = window.prompt('반려 사유를 입력하세요:');
+          if (!notes) return;
+          await call('/api/class-materials/review', { id: detail.id, approved: false, notes });
+          popup('애플리케이션을 반려했습니다.');
+          detailDialog.close();
+          await search(true);
+        }));
+      }
+      actions.append(reviewBox);
+    }
+  } else if (isProblem) {
     actions.append(actionButton('내 문제은행에 담기', true, async () => {
       const confirmed = window.confirm('이 자료를 내 문제은행에 독립 사본으로 가져올까요? 상세 내용을 확인했습니다.');
       if (!confirmed) return;
@@ -919,10 +1038,11 @@ $('open-mine').addEventListener('click', async () => {
   try {
     // The problem endpoint currently returns up to 200 of the publisher's own
     // snapshots, including withdrawn ones (server-checked ownership).
-    const [myProblems, games, serverGames] = await Promise.all([
+    const [myProblems, games, serverGames, materials] = await Promise.all([
       call('/api/essay/my-problem-shares'),
       call('/api/games/shares/mine').catch(() => ({ shares: [] })),
       call('/api/games/server-submissions').catch(() => ({ submissions: [] })),
+      call('/api/class-materials/mine').catch(() => ({ materials: [] })),
     ]);
     const problemRows = (myProblems.shares || myProblems || []).map(item => ({
       title: item.title, version: item.version,
@@ -930,6 +1050,14 @@ $('open-mine').addEventListener('click', async () => {
       status: item.status === 'published' ? 'published' : 'withdrawn',
       count: item.problem_count,
     }));
+    const materialRows = (materials.materials || []).map(item => ({
+      title: `${item.title} (${MATERIAL_SUBTYPES[item.subtype] || item.subtype || '자료'})`,
+      version: item.version,
+      published_at: item.published_at || item.created_at,
+      status: item.review_status === 'approved' ? 'published' : item.review_status === 'withdrawn' ? 'withdrawn' : 'pending_review',
+      count: null,
+    }));
+    mineBody.append(section('수업 자료 게시 이력', materialRows, '게시한 수업 자료가 없습니다. 자료 공유하기에서 업로드할 수 있습니다.'));
     mineBody.append(section('문항 게시 이력 (최근 200건)', problemRows,
       '게시한 문항이 없습니다. 자료 공유하기에서 게시할 수 있습니다.'));
     const withdrawNote = document.createElement('p');
@@ -984,7 +1112,8 @@ for (const tab of document.querySelectorAll('.tab')) tab.addEventListener('click
   writeHash(); syncControls(); search(true);
 });
 for (const id of ['filter-subject', 'filter-grade', 'filter-bundle', 'filter-qtype', 'filter-runtime', 'filter-ready',
-  'filter-standard', 'filter-duration', 'filter-device', 'filter-material', 'filter-review'])
+  'filter-standard', 'filter-duration', 'filter-device', 'filter-material', 'filter-review',
+  'filter-material-subtype', 'filter-app-kind'])
   $(id).addEventListener('change', () => {
     state.subject = $('filter-subject').value; state.grade = $('filter-grade').value;
     state.bundle = $('filter-bundle').value; state.qtype = $('filter-qtype').value; state.runtime = $('filter-runtime').value;
@@ -999,7 +1128,8 @@ $('filter-category').addEventListener('change', () => {
 });
 $('reset-filters').addEventListener('click', () => {
   state = { ...state, q: '', subject: '', grade: '', bundle: '', qtype: '', category: '', runtime: '', ready: '',
-    standard: '', duration: '', device: '', material: '', review: '', detail: '', detailType: '' };
+    standard: '', duration: '', device: '', material: '', review: '',
+    material_subtype: '', app_kind: '', detail: '', detailType: '' };
   writeHash(); syncControls(); search(true);
 });
 moreButton.addEventListener('click', () => search(false));
@@ -1131,5 +1261,166 @@ $('open-reports').addEventListener('click', async () => {
   }
 });
 $('report-close').addEventListener('click', () => reportDialog.close());
+
+
+/* ------------------------------------------------ Class Material Upload */
+const materialUploadDialog = $('material-upload-dialog');
+const materialUploadForm = $('material-upload-form');
+const materialUploadProgress = $('mat-progress-box') || $('material-upload-progress');
+const materialUploadBar = $('mat-progress') || $('material-upload-bar');
+const materialUploadText = $('mat-progress-text');
+const materialUploadStatus = $('mat-upload-status') || $('material-upload-status');
+
+function openMaterialUpload() {
+  if (shareDialog && shareDialog.open) shareDialog.close();
+  if (!materialUploadForm) return;
+  materialUploadForm.reset();
+  if (materialUploadProgress) materialUploadProgress.hidden = true;
+  if (materialUploadBar) materialUploadBar.value = 0;
+  if (materialUploadText) materialUploadText.textContent = '0%';
+  if (materialUploadStatus) materialUploadStatus.textContent = '';
+  const appRow = $('mat-app-kind-row') || $('material-app-kind-row');
+  if (appRow) appRow.hidden = true;
+  if (materialUploadDialog) materialUploadDialog.showModal();
+}
+
+if ($('open-material-upload')) {
+  $('open-material-upload').addEventListener('click', openMaterialUpload);
+}
+if ($('share-material-btn')) {
+  $('share-material-btn').addEventListener('click', openMaterialUpload);
+}
+if ($('material-upload-close')) {
+  $('material-upload-close').addEventListener('click', () => materialUploadDialog?.close());
+}
+
+const subtypeSelect = $('mat-subtype') || $('material-subtype');
+if (subtypeSelect) {
+  subtypeSelect.addEventListener('change', () => {
+    const isApp = subtypeSelect.value === 'app';
+    const appRow = $('mat-app-kind-row') || $('material-app-kind-row');
+    const appSelect = $('mat-app-kind') || $('material-app-kind');
+    if (appRow) appRow.hidden = !isApp;
+    if (!isApp && appSelect) appSelect.value = '';
+  });
+}
+
+async function sha256Hex(arrayBuffer) {
+  const hashBuffer = await crypto.subtle.digest('SHA-256', arrayBuffer);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+if (materialUploadForm) {
+  materialUploadForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const fileInput = $('mat-file') || $('material-file');
+    const file = fileInput?.files?.[0];
+    if (!file) {
+      alert('업로드할 파일을 선택해 주세요.');
+      return;
+    }
+    const stSelect = $('mat-subtype') || $('material-subtype');
+    const subtype = stSelect?.value;
+    if (!subtype) {
+      alert('자료 구분을 선택해 주세요.');
+      return;
+    }
+    const appKindSelect = $('mat-app-kind') || $('material-app-kind');
+    const appKind = subtype === 'app' ? (appKindSelect?.value || '') : '';
+    if (subtype === 'app' && !appKind) {
+      alert('애플리케이션 유형(웹 앱 / 설치형)을 선택해 주세요.');
+      return;
+    }
+    const titleInput = $('mat-title') || $('material-title');
+    const title = titleInput?.value.trim();
+    if (!title) {
+      alert('자료 제목을 입력해 주세요.');
+      return;
+    }
+    const rightsCheck = $('mat-rights') || $('material-rights');
+    if (rightsCheck && !rightsCheck.checked) {
+      alert('저작권 및 개인정보 미포함 확인에 동의해 주세요.');
+      return;
+    }
+
+    const submitBtn = $('mat-submit-btn') || $('material-upload-submit');
+    if (materialUploadProgress) materialUploadProgress.hidden = false;
+    if (materialUploadBar) materialUploadBar.value = 0;
+    if (materialUploadText) materialUploadText.textContent = '0%';
+    if (materialUploadStatus) materialUploadStatus.textContent = '파일 해시를 계산하고 무결성을 확인하는 중입니다…';
+    if (submitBtn) submitBtn.disabled = true;
+
+    try {
+      const buffer = await file.arrayBuffer();
+      const sha256 = await sha256Hex(buffer);
+
+      if (materialUploadStatus) materialUploadStatus.textContent = '업로드 세션을 시작하는 중입니다…';
+      const startRes = await call('/api/class-materials/upload/start', {
+        filename: file.name,
+        size: file.size,
+        size_bytes: file.size,
+        mime_type: file.type || 'application/octet-stream',
+        sha256: sha256,
+        subtype: subtype,
+        app_kind: appKind,
+        title: title,
+        description: ($('mat-desc') || $('material-desc'))?.value.trim() || '',
+        subject: ($('mat-subject') || $('material-subject'))?.value || '',
+        grade_band: ($('mat-grade') || $('material-grade'))?.value || '',
+        unit: ($('mat-unit') || $('material-unit'))?.value.trim() || '',
+        tags: (($('mat-tags') || $('material-tags'))?.value || '').split(',').map(t => t.trim()).filter(Boolean),
+        rights_confirmed: true,
+      });
+
+      const sessionId = startRes.session_id;
+      const chunkSize = startRes.chunk_size;
+      const totalChunks = startRes.total_chunks;
+
+      for (let i = 0; i < totalChunks; i++) {
+        const start = i * chunkSize;
+        const end = Math.min(start + chunkSize, file.size);
+        const chunkBuffer = buffer.slice(start, end);
+        const chunkSha = await sha256Hex(chunkBuffer);
+
+        if (materialUploadStatus) materialUploadStatus.textContent = `조각 전송 중... (${i + 1}/${totalChunks})`;
+
+        const chunkRes = await fetch('/api/class-materials/upload/chunk', {
+          method: 'PUT',
+          headers: {
+            'X-Session-ID': sessionId,
+            'X-Chunk-Index': String(i),
+            'X-Chunk-SHA256': chunkSha,
+            'Content-Type': 'application/octet-stream',
+          },
+          body: chunkBuffer,
+        });
+        if (!chunkRes.ok) {
+          const errBody = await chunkRes.json().catch(() => ({}));
+          throw new Error(errBody.error || `청크 ${i + 1} 업로드 실패 (HTTP ${chunkRes.status})`);
+        }
+
+        const pct = Math.round(((i + 1) / totalChunks) * 100);
+        if (materialUploadBar) materialUploadBar.value = pct;
+        if (materialUploadText) materialUploadText.textContent = `${pct}%`;
+      }
+
+      if (materialUploadStatus) materialUploadStatus.textContent = '업로드 완료 및 보안 검토 등록 중…';
+      await call('/api/class-materials/upload/complete', {
+        session_id: sessionId,
+      });
+
+      if (materialUploadDialog) materialUploadDialog.close();
+      popup('수업 자료를 업로드하고 마켓플레이스에 등록했습니다.');
+      await search(true);
+    } catch (err) {
+      if (materialUploadStatus) materialUploadStatus.textContent = '업로드 실패: ' + err.message;
+      alert('자료 업로드 중 오류가 발생했습니다: ' + err.message);
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
+}
+
 
 boot();

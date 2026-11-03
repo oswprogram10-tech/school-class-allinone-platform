@@ -29,6 +29,7 @@
     <h1>교사 자료 마켓플레이스</h1>
     <p class="market-sub">교사가 게시한 문항과 자작 게임을 한 화면에서 검색하고, 내 계정에 담거나 파일로 내려받으세요. 조회·공유·다운로드는 교사 로그인이 필요합니다.</p>
     <div class="market-head-actions">
+      <button class="pill pill-ghost" type="button" id="open-converter">앱 변환기</button>
       <a class="pill pill-ghost" href="/교사용_프로그램/essay.html">교사 화면으로</a>
       <a class="pill pill-ghost" href="/cloud-games.html">게임 관제실</a>
     </div>
@@ -45,6 +46,7 @@
       <button class="tab" type="button" role="tab" data-tab="all" aria-selected="true">전체</button>
       <button class="tab" type="button" role="tab" data-tab="problem" aria-selected="false">문항</button>
       <button class="tab" type="button" role="tab" data-tab="game" aria-selected="false">게임</button>
+      <button class="tab" type="button" role="tab" data-tab="class_material" aria-selected="false">수업 자료</button>
     </div>
     <div class="filter-row" id="filter-row">
       <label>교과 <input id="filter-subject" type="text" maxlength="100" placeholder="예: 과학"></label>
@@ -64,6 +66,20 @@
       <label data-filter="game">준비 상태 <select id="filter-ready">
         <option value="">전체</option><option value="ready">온라인 실행 준비됨</option><option value="source">소스 패키지만</option>
       </select></label>
+      <label data-filter="class_material" hidden>하위 유형 <select id="filter-material-subtype">
+        <option value="">전체</option>
+        <option value="pdf">PDF</option>
+        <option value="hwp">한글 파일</option>
+        <option value="ppt">PPT</option>
+        <option value="video">동영상</option>
+        <option value="audio">음악</option>
+        <option value="app">애플리케이션</option>
+      </select></label>
+      <label data-filter="class_material" id="filter-app-kind-wrap" hidden>앱 종류 <select id="filter-app-kind">
+        <option value="">전체 앱</option>
+        <option value="web_app">웹 앱</option>
+        <option value="os_installer">설치 파일</option>
+      </select></label>
       <span class="sort-note" aria-label="정렬 기준">최신순</span>
     </div>
     <div class="filter-row fit-row" id="fit-row" aria-label="수업 적합 조건">
@@ -77,7 +93,7 @@
       <label>준비물 <input id="filter-material" type="text" maxlength="100" placeholder="예: 모눈종이 (미기록=unknown)"></label>
       <label>검토 상태 <select id="filter-review">
         <option value="">전체</option><option value="reviewed">검토 완료</option>
-        <option value="not_reviewed">검토 미완료</option><option value="unknown">확인 불가</option>
+        <option value="not_reviewed">검토 미완료</option><option value="unknown">확인 불가</option><option value="pending_review">검토 대기 (앱 심사용)</option>
       </select></label>
     </div>
     <div class="head-actions">
@@ -121,7 +137,62 @@
           <p>검증을 통과해 설치된 정적 게임을 게시하거나, 새 ZIP은 기존 제출·검토 절차로 올립니다. 승인 전 자료는 게시·다운로드·설치가 제한됩니다.</p>
           <a class="pill pill-solid" href="/cloud-games.html#share">게임 공유 화면 열기</a>
         </section>
+        <section class="card share-card">
+          <h3>수업 자료 공유</h3>
+          <p>PDF, 한글 파일, PPT, 동영상, 음악, 애플리케이션(웹 앱 / 검토된 설치 파일)을 분할 업로드하여 공유합니다.</p>
+          <button class="pill pill-solid" type="button" id="open-material-upload">수업 자료 올리기</button>
+        </section>
       </div>
+    </div>
+  </dialog>
+
+  <dialog id="material-upload-dialog" class="market-dialog" aria-labelledby="material-upload-title">
+    <div class="dialog-head">
+      <h2 id="material-upload-title">수업 자료 공유하기</h2>
+      <button class="pill pill-ghost" type="button" id="material-upload-close">닫기</button>
+    </div>
+    <div class="dialog-body">
+      <form id="material-upload-form" class="material-form">
+        <label>하위 유형
+          <select id="mat-subtype" required>
+            <option value="">유형을 선택하세요</option>
+            <option value="pdf">PDF (.pdf)</option>
+            <option value="hwp">한글 파일 (.hwp, .hwpx)</option>
+            <option value="ppt">PPT (.ppt, .pptx)</option>
+            <option value="video">동영상 (.mp4, .webm)</option>
+            <option value="audio">음악 (.mp3, .m4a, .wav, .ogg)</option>
+            <option value="app">애플리케이션</option>
+          </select>
+        </label>
+        <label id="mat-app-kind-row" hidden>애플리케이션 종류
+          <select id="mat-app-kind">
+            <option value="web_app">정적 웹 앱 (.zip)</option>
+            <option value="os_installer">OS 설치 파일 (.msi, .exe, .apk)</option>
+          </select>
+        </label>
+        <label>제목 <input id="mat-title" type="text" maxlength="200" required placeholder="예: 5학년 태양계 행성 비교"></label>
+        <label>설명 <textarea id="mat-desc" rows="3" maxlength="2000" placeholder="수업 활용 안내 또는 단원 연계 내용"></textarea></label>
+        <div class="grid-2">
+          <label>교과 <input id="mat-subject" type="text" maxlength="100" placeholder="예: 과학"></label>
+          <label>학년 <input id="mat-grade" type="text" maxlength="40" placeholder="예: 5학년"></label>
+        </div>
+        <div class="grid-2">
+          <label>단원 <input id="mat-unit" type="text" maxlength="100" placeholder="예: 3단원"></label>
+          <label>태그 <input id="mat-tags" type="text" maxlength="200" placeholder="쉼표(,)로 구분"></label>
+        </div>
+        <label>파일 선택 <input id="mat-file" type="file" required></label>
+        <p id="mat-file-hint" class="hint"></p>
+        <label class="inline-check">
+          <input id="mat-rights" type="checkbox" required>
+          본 자료에 대한 권리를 보유하고 있으며 학생 개인정보가 포함되어 있지 않음을 확인합니다.
+        </label>
+        <div id="mat-progress-box" hidden>
+          <progress id="mat-progress" value="0" max="100" style="width: 100%; height: 12px;"></progress>
+          <p id="mat-progress-text" class="hint" style="text-align: center; margin-top: 4px;">0%</p>
+        </div>
+        <button class="pill pill-solid" type="submit" id="mat-submit-btn">업로드 시작</button>
+      </form>
+      <p id="mat-upload-status" class="market-status" role="status" aria-live="polite"></p>
     </div>
   </dialog>
 
@@ -192,8 +263,36 @@
     </div>
     <div class="dialog-body" id="payment-orders-body"></div>
   </dialog>
+  <dialog id="converter-dialog" class="market-dialog" aria-labelledby="converter-title">
+    <div class="dialog-head"><h2 id="converter-title">앱 변환기</h2><button type="button" class="pill pill-ghost" id="converter-close">닫기</button></div>
+    <div class="dialog-body">
+      <p>앱을 표준 모듈로 변환합니다. 결과를 미리보기한 뒤 다른 교사의 승인을 받아 수업 자료에 게시합니다.</p>
+      <form id="converter-form" class="collection-form">
+        <label>앱 이름 <input id="converter-name" maxlength="100" required></label>
+        <label>원본 종류 <select id="converter-kind"><option value="zip">ZIP 파일</option><option value="git">Git 저장소</option><option value="url">배포된 웹 주소</option></select></label>
+        <label id="converter-file-wrap">원본 ZIP (32 MB 이하) <input id="converter-file" type="file" accept=".zip,application/zip"></label>
+        <label id="converter-url-wrap" hidden>공개 HTTPS 주소 <input id="converter-url" type="url" placeholder="https://" autocomplete="url"></label>
+        <label id="converter-ref-wrap" hidden>브랜치 또는 커밋 <input id="converter-ref" value="main" maxlength="120"><small>공개 GitHub 저장소를 지원합니다.</small></label>
+        <label id="converter-mode-wrap" hidden>웹 주소 처리 <select id="converter-mode"><option value="copy">정적 파일 복사</option><option value="link">외부 웹 앱 연결</option></select></label>
+        <label>서버가 필요한 앱 <select id="converter-hosting"><option value="self">직접 호스팅</option><option value="platform">플랫폼 호스팅</option></select></label>
+        <label>직접 호스팅한 앱 주소 (선택) <input id="converter-hosted" type="url" placeholder="https://"></label>
+        <label class="inline-check"><input id="converter-rights" type="checkbox" required> 앱과 포함 자료를 배포할 권한이 있습니다.</label>
+        <button type="submit" class="pill pill-solid" id="converter-submit">변환 요청</button>
+      </form>
+      <p id="converter-notice" role="status" aria-live="polite"></p>
+      <button type="button" class="pill pill-ghost" id="converter-refresh">작업 목록 새로고침</button>
+      <div id="converter-jobs"></div>
+      <section id="converter-preview" hidden>
+        <h3>변환 결과 미리보기</h3><p id="converter-manifest"></p>
+        <p>미리보기는 저장소·개인정보 접근을 제한합니다. 로그인이나 외부 서비스 정책에 따라 일부 기능이 제한될 수 있습니다.</p>
+        <iframe id="converter-frame" title="변환 앱 미리보기" sandbox="allow-scripts allow-forms" referrerpolicy="no-referrer"></iframe>
+        <button type="button" class="pill pill-solid" id="converter-approve">검토 완료 후 게시 승인</button>
+      </section>
+    </div>
+  </dialog>
 </main>
 
 <script src="/marketplace.js"></script>
+<script src="/app-converter.js"></script>
 </body>
 </html>

@@ -81,3 +81,10 @@ experiments/eduworld-3d-prototype/assets/library/buildings/urban-housing-134/gal
 
 # Local release review cache (binary index, not a project artifact).
 .release-review.index
+
+# Local conversion build staging and synthetic test scratch.
+.build/
+.test-tmp/
+
+# Local cloud rollout state is operational metadata, not source.
+cloud/*deployment-state*.json

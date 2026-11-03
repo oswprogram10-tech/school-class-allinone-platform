@@ -134,6 +134,8 @@ COLLECTION_RULES = (
                    note="teacher-owned original package submission, review metadata, and immutable ZIP; review state changes never delete the original"),
     CollectionRule("serverGameSubmissions", ((WHERE_TEACHER, "owner_id"),), storage=True, runtime=True,
                    note="teacher-owned server game submission, review/build metadata, and quarantined ZIP"),
+    CollectionRule("classMaterials", ((WHERE_TEACHER, "owner_id"),),
+                   note="teacher-owned class materials metadata; file bytes are in Cloud Storage and excluded from database snapshot"),
     # Classes owned by the teacher and everything keyed to them.
     CollectionRule("classes", ((DOC_CLASS, None),)),
     CollectionRule("classMemberships", ((WHERE_CLASS, "class_id"),)),
@@ -358,6 +360,14 @@ COLLECTION_RULES = (
 # --- Deliberately excluded collections ------------------------------------
 
 EXCLUDED_RULES = (
+    CollectionRule("offlineDeviceCodes", (), note="one-time device enrollment capability; never restore"),
+    CollectionRule("offlineDeviceIssuance", (), note="device code issuance rate ledger; never restore"),
+    CollectionRule("offlineDevices", (), note="live device epoch and revocation authority; never restore from teacher backup"),
+    CollectionRule("offlineGradingOperations", (), note="atomic delivery deduplication ledger; never replay on restore"),
+    CollectionRule("offlineGameAssignments", (), note="live game distribution authorization; reissue after restore"),
+    CollectionRule("classMaterialUploadSessions", (), runtime=True,
+                   note="ephemeral chunked upload session state; excluded from backup so restore never revives dead sessions"),
+    CollectionRule("offlineClassMaterialAssignments", (), note="live class material distribution authorization; reissue after restore"),
     CollectionRule("engineLeases", (), note="ephemeral fenced runtime leases; never replay"),
     CollectionRule("engineSessions", (), note="ephemeral runtime credentials; never replay"),
     CollectionRule("engineEntryTokens", (), note="one-time runtime entry capabilities; never replay"),
@@ -470,6 +480,8 @@ EXTERNAL_DEPENDENCIES = ({
 # Every collection this cloud package currently touches. A rule (included or
 # excluded) must exist for each name or validate_coverage() fails.
 KNOWN_COLLECTIONS = (
+    "classMaterials", "classMaterialUploadSessions", "offlineClassMaterialAssignments",
+    "offlineDeviceCodes", "offlineDeviceIssuance", "offlineDevices", "offlineGradingOperations", "offlineGameAssignments",
     "engineStates", "engineLeases", "engineSessions", "engineEntryTokens", "schoolDecisions",
     "schools", "schoolMemberships", "schoolAdminMemberships",
     "oidcAuthorizationCodes", "oidcAccessTokens",

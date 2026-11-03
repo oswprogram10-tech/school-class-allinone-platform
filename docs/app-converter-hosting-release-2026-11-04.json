@@ -1,0 +1,22 @@
+{
+  "source_version": "sites/schoolclassscorecheck/versions/9724477542d92928",
+  "paths": [
+    "/app-converter.js",
+    "/marketplace.css",
+    "/marketplace.html",
+    "/marketplace.js"
+  ],
+  "files_published": true,
+  "version": "sites/schoolclassscorecheck/versions/8551dd243deedda9",
+  "release": "sites/schoolclassscorecheck/releases/1793742467639000",
+  "verified": true,
+  "mismatches": [],
+  "config_preserved": true,
+  "unrelated_files_preserved": true,
+  "sha256": {
+    "/marketplace.html": "1037f5b47be315644353c1a68b1418dc3544e75cae7c2db4804ec2f0aa9f042d",
+    "/marketplace.css": "03d177167775f2142d9cde3d25252776335cc80b77127b307b4b4c90e255621b",
+    "/marketplace.js": "1ad1d953630f73d2081fcd77a7109f1efc2092b0164953efedf5b858fb69de25",
+    "/app-converter.js": "e4d2427a0e81338070f6d1fc146ff9acf19b4cc3abfd6ee4a5c9535a7f9ae0cb"
+  }
+}

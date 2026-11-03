@@ -19,6 +19,9 @@ class RuntimeSourceTests(unittest.TestCase):
         files=set(build_source_files())
         for name in SOURCE_FILES:
             self.assertIn(name, files)
+        for name in ("cloud/offline_devices.py", "cloud/offline_device_routes.py", "cloud/offline_roles.py"):
+            self.assertIn(name, files)
+            self.assertIn("!" + name, (ROOT / ".dockerignore").read_text(encoding="utf-8-sig").splitlines())
         self.assertIn("cloud/game_package.py", files)
         self.assertIn("cloud/picture_password.py", files)
         self.assertIn("cloud/marketplace_payments.py", files)

@@ -30,6 +30,7 @@ from .classroom_diagnostic_routes import dispatch_classroom_diagnostic_route
 from .growth_timeline_routes import dispatch_growth_timeline_route
 from .ai_authoring_routes import dispatch_ai_authoring_route
 from .identity_routes import dispatch_identity_route
+from .offline_device_routes import dispatch_offline_device_route
 from .oidc_provider import dispatch_oidc_route
 from .admin_directory_routes import dispatch_admin_directory_route
 from .school_admin_routes import dispatch_school_admin_route
@@ -41,6 +42,7 @@ from .attendance_routes import dispatch_attendance_route
 from .notifications_routes import dispatch_notifications_route
 from .service_container import CloudServices
 from .direct_migration_routes import dispatch_direct_migration
+from .class_materials_routes import dispatch_class_materials_route
 
 
 MAINTENANCE_POST_ALLOWLIST = frozenset({
@@ -298,6 +300,12 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                 service_provider=game_content_service,
             )
 
+        def class_materials_route(self, path):
+            return dispatch_class_materials_route(
+                self, path, settings=settings, identity_provider=identity,
+                service_provider=services.class_materials,
+            )
+
         def marketplace_route(self, path):
             return dispatch_marketplace_route(
                 self, path, settings=settings, identity_provider=identity,
@@ -422,6 +430,9 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                 return
             if self.notifications_route(path):
                 return
+            if dispatch_offline_device_route(self, path, settings=settings, identity_provider=identity,
+                                             guardian_provider=services.guardian_portal, service_provider=services.offline_devices, role_provider=services.offline_roles):
+                return
             if self.school_admin_route(path):
                 return
             anonymous_vote = (not self.cookie_value() and path in {"/api/vote/verify-code", "/api/vote/submit",
@@ -532,6 +543,8 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
             elif (path.startswith("/api/vote/") or path.startswith("/vote/api/")) and self.vote_route(path):
                 return
             elif path.startswith("/api/games/content-") and self.game_content_route(path):
+                return
+            elif path.startswith("/api/class-materials/") and self.class_materials_route(path):
                 return
             elif path.startswith("/api/marketplace/") and self.marketplace_route(path):
                 return

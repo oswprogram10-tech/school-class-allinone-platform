@@ -256,6 +256,16 @@ def prepare(root, output):
             continue  # Added explicitly below as game_sdk.js.
         # cloud/site/index.html is the public home page and becomes the Hosting root.
         add(relative.as_posix(), canonical_cloud_page(path.read_bytes()) if path.suffix == ".html" else path.read_bytes())
+    # The download catalog is public metadata; other arbitrary JSON remains excluded.
+    catalog_path = root / "cloud/site/downloads/catalog.json"
+    if catalog_path.exists():
+        if catalog_path.is_symlink() or not catalog_path.resolve().is_relative_to((root / "cloud/site").resolve()):
+            raise ValueError("Linked download catalog refused")
+        catalog_data = catalog_path.read_bytes()
+        catalog = json.loads(catalog_data)
+        if catalog.get("schema_version") != 1 or catalog.get("channel") != "stable" or not isinstance(catalog.get("releases"), list):
+            raise ValueError("Invalid public download catalog")
+        add("downloads/catalog.json", catalog_data)
     pdf_vendor = root / "cloud/site/vendor/pdfjs"
     for pdf_license in sorted(pdf_vendor.rglob("LICENSE*.txt")):
         if pdf_license.is_symlink() or not pdf_license.resolve().is_relative_to(pdf_vendor.resolve()):

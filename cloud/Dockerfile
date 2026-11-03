@@ -13,7 +13,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     tesseract-ocr \
     tesseract-ocr-kor \
     libstdc++6 \
+    ca-certificates osslsigncode apksigner clamav clamav-freshclam \
     && rm -rf /var/lib/apt/lists/*
+RUN mkdir -p /var/lib/clamav && chown app:app /var/lib/clamav
+ENV THINKGROW_OSSLSIGNCODE=/usr/bin/osslsigncode THINKGROW_APKSIGNER=/usr/bin/apksigner \
+    THINKGROW_CODE_SIGNING_CA=/etc/ssl/certs/ca-certificates.crt \
+    THINKGROW_CLAMSCAN=/usr/bin/clamscan THINKGROW_CLAMAV_DATABASE=/var/lib/clamav
 COPY cloud/ /app/cloud/
 RUN pip install --no-cache-dir --disable-pip-version-check -r /app/cloud/requirements.txt
 COPY version.json /app/version.json
@@ -29,5 +34,6 @@ COPY ["서버/classroom_security.js", "/app/서버/classroom_security.js"]
 COPY ["게임_서버/game_gateway.js", "/app/게임_서버/game_gateway.js"]
 COPY ["교사용_프로그램/qrcode.min.js", "/app/교사용_프로그램/qrcode.min.js"]
 USER app
+ENTRYPOINT ["/bin/sh", "/app/cloud/security-entrypoint.sh"]
 EXPOSE 8080
 CMD ["node", "cloud/games_runtime.js"]

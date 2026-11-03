@@ -1,0 +1,32 @@
+{
+  "date_kst": "2026-11-04",
+  "local_validation": "passed",
+  "physical_devices_tested": false,
+  "cloud_configuration": "in_progress_pending_bucket_metadata_permission",
+  "production_marketplace_deployed": false,
+  "source_parent": "088bdec4031a18fc91e18a3130ca10cf97bde198",
+  "checks": {
+    "converter_and_security_python_tests": 14,
+    "class_materials_python_tests": 15,
+    "marketplace_materials_python_tests": 7,
+    "marketplace_python_tests": 54,
+    "offline_api_device_lessons_roles_python_tests": 40,
+    "firebase_build_source_tests": 4,
+    "marketplace_node_tests": 4,
+    "converter_browser_checks": 9
+  },
+  "source_sha256": {
+    "cloud/app_converter.py": "db4602acb557141b5fda73e27e6df162bcb84e0d30ef58ae48afa13dd7641a67",
+    "cloud/converter_cloud.py": "0be67fb73b1fedeff6de894fd20b8cb6e1a6ac59a1f9271eb7167db639d01b03",
+    "cloud/conversion_worker.py": "925fc34b9982fdaae28db7a20888bb94728199de5adcd494d69be1277896830d",
+    "cloud/converter_runtime/runner.py": "514439795bfe9649812eb1d78012564b31af7edf21e1b5458633e98119ecb07d",
+    "cloud/installer_security.py": "681547f75bbf102727355749c518020cb458f89ebda6065d12a8a198479aa43b",
+    "cloud/class_materials.py": "1eadd78f46a2f5d7d245b02bdac899043762b3fbfe24b0068f4d42c60040efc9",
+    "cloud/class_materials_routes.py": "699e75ce942b54ea84df1cf2157fb806c19d60065b6d98a30eda39a4db3af0b2",
+    "cloud/offline_roles.py": "9b97883fe33c4d570b5dde8abab131fd016eb5054339b0e3c8977d3214feabea",
+    "cloud/site/app-converter.js": "e4d2427a0e81338070f6d1fc146ff9acf19b4cc3abfd6ee4a5c9535a7f9ae0cb",
+    "cloud/site/marketplace.html": "1037f5b47be315644353c1a68b1418dc3544e75cae7c2db4804ec2f0aa9f042d",
+    "cloud/site/marketplace.css": "03d177167775f2142d9cde3d25252776335cc80b77127b307b4b4c90e255621b",
+    "scripts/provision_app_converter.ps1": "3d50a7877a06e7c2e10253e343ba2a16df7941223ba2cd54871a51bfa2d0da28"
+  }
+}

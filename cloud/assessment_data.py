@@ -1287,7 +1287,7 @@ class AssessmentDataService:
         return result_holder["response"]
 
     # ---------------------------------------------------------------- Grading & Publishing
-    def grade(self, actor, payload):
+    def grade(self, actor, payload, *, offline=None):
         teacher_id = self._teacher(actor)
         answer_version_id = _text(payload.get("answer_version_id"), "답안 버전 ID", 128)
         scores = payload.get("scores", {})
@@ -1350,7 +1350,26 @@ class AssessmentDataService:
 
         @self.identity._transactional
         def persist(tx):
+            current_answer = self.db.collection("answers").document(answer["id"]).get(transaction=tx)
+            current_row = current_answer.to_dict() if current_answer.exists else {}
+            operation_ref = None
+            if offline is not None:
+                operation_ref = self.db.collection("offlineGradingOperations").document(offline["device_id"] + "__" + offline["request_id"])
+                device = self.db.collection("offlineDevices").document(offline["device_id"]).get(transaction=tx)
+                device = device.to_dict() if device.exists else {}
+                previous = operation_ref.get(transaction=tx)
+                if device.get("revoked") or device.get("epoch") != offline["epoch"] or device.get("subject_id") != teacher_id:
+                    raise IdentityError("기기 자격이 변경되었습니다.", 403, "OFFLINE_DEVICE_REVOKED")
+                if previous.exists:
+                    previous = previous.to_dict() or {}
+                    if previous.get("hash") != offline["hash"]: raise IdentityError("요청 내용이 변경되었습니다.", 409, "OFFLINE_CONFLICT")
+                    return previous["result"]
+                if current_row.get("grading_revision", "legacy") != payload.get("base_grading_revision"):
+                    raise IdentityError("다른 채점이 저장되었습니다. 새로 준비한 자료와 비교하세요.", 409, "OFFLINE_CONFLICT")
+            if current_row.get("current_version") != version_doc.get("version") or current_row.get("submission_status") not in {"submitted", "resubmission_complete"}:
+                raise IdentityError("제출 판본이 변경되었습니다.", 409, "CANNOT_GRADE")
             tx.create(self.db.collection("gradingResults").document(gid), g_doc)
+            tx.update(self.db.collection("answers").document(answer["id"]), {"grading_revision": gid})
             if confirm:
                 tx.update(self.db.collection("answers").document(answer["id"]), {
                     "grading_status": "graded", "updated_at": now
@@ -1359,14 +1378,12 @@ class AssessmentDataService:
                 "actor_id": teacher_id, "action": "grade", "target_type": "grading",
                 "target_id": gid, "details": {"confirmed": confirm}, "created_at": now,
             })
+            result = {"grading_id": gid, "confirmed": confirm, "total_score": total_score,
+                      "level": level if mode == "level" else None}
+            if operation_ref is not None: tx.create(operation_ref, {"hash": offline["hash"], "result": result})
+            return result
 
-        persist(transaction)
-        return {
-            "grading_id": gid,
-            "confirmed": confirm,
-            "total_score": total_score,
-            "level": level if mode == "level" else None,
-        }
+        return persist(transaction)
 
     def publish(self, actor, payload):
         teacher_id = self._teacher(actor)
@@ -1397,7 +1414,7 @@ class AssessmentDataService:
         @self.identity._transactional
         def persist(tx):
             tx.update(self.db.collection("gradingResults").document(gid), {"public": True, "updated_at": now})
-            tx.update(self.db.collection("answers").document(answer["id"]), {"grading_status": "published", "updated_at": now})
+            tx.update(self.db.collection("answers").document(answer["id"]), {"grading_status": "published", "grading_revision": uuid.uuid4().hex, "updated_at": now})
             tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
                 "actor_id": teacher_id, "action": "publish", "target_type": "grading",
                 "target_id": gid, "details": {"answer_id": answer["id"]}, "created_at": now,

@@ -13,6 +13,8 @@ class CloudServices:
     def __init__(self, settings, identity_service=None, inquiry_service=None):
         self.settings = settings
         self._lock = threading.RLock()
+        self._offline_devices = None
+        self._offline_roles = None
         self._identity = identity_service
         self._account_setup = None
         self._teacher_tools = None
@@ -42,6 +44,7 @@ class CloudServices:
         self._school_admin = None
         self._school_admin_provisioning = None
         self._external_links = None
+        self._class_materials = None
 
     def _get(self, attribute, factory):
         value = getattr(self, attribute)
@@ -58,6 +61,20 @@ class CloudServices:
             from .identity import IdentityService
             return IdentityService(self.settings)
         return self._get("_identity", create)
+
+    def offline_devices(self):
+        def create():
+            from .offline_devices import OfflineDeviceService
+            return OfflineDeviceService(self.identity(), self.assessment_data, self.guardian_portal, self.account_setup)
+        return self._get("_offline_devices", create)
+
+    def offline_roles(self):
+        def create():
+            from .offline_roles import OfflineRoleService
+            from .marketplace import MarketplaceService
+            return OfflineRoleService(self.offline_devices(), self.guardian_engagement, self.game,
+                    lambda: MarketplaceService(self.learning(), self.game(), self.server_game, class_materials_service=self.class_materials()))
+        return self._get("_offline_roles", create)
 
     def account_setup(self):
         def create():
@@ -197,7 +214,6 @@ class CloudServices:
             )
         return self._get("_ai_authoring", create)
 
-
     def server_game(self):
         def create():
             from .server_game_service import ServerGameService
@@ -258,3 +274,10 @@ class CloudServices:
             return DirectMigrationService(self.identity(), self.classroom_data(),
                                           self.assessment_data(), self.evaluation_materials())
         return self._get("_direct_migration", create)
+
+    def class_materials(self):
+        def create():
+            from .class_materials import ClassMaterialsService
+            source_bucket = getattr(self.game(), "bucket", None)
+            return ClassMaterialsService(self.identity().db, bucket=source_bucket, identity=self.identity())
+        return self._get("_class_materials", create)

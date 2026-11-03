@@ -51,7 +51,7 @@ COLLECTION_SCAN_LIMIT = 2000
 COPY_JOB_PENDING_STALE_SECONDS = 600
 COPY_JOB_KEY_PATTERN = re.compile(r"[A-Za-z0-9_.:-]{8,200}")
 DURATION_FILTERS = frozenset({"", "unknown", "under20", "20to40", "over40"})
-REVIEW_FILTERS = frozenset({"", "reviewed", "not_reviewed", "unknown"})
+REVIEW_FILTERS = frozenset({"", "reviewed", "not_reviewed", "unknown", "pending_review"})
 
 
 def _metadata_text_list(value):
@@ -133,11 +133,12 @@ class MarketplaceService:
     """Read-only unified view over existing published shares."""
 
     def __init__(self, learning_service, game_service, server_game_service=None,
-                 payment_service=None):
+                 payment_service=None, class_materials_service=None):
         self.learning = learning_service
         self.games = game_service
         self._server_games = server_game_service
         self.payment_service = payment_service
+        self.class_materials = class_materials_service
 
     def _server_game_service(self):
         if self._server_games is None:
@@ -695,7 +696,7 @@ class MarketplaceService:
         q = lambda key, default="": (query.get(key, [default])[0] if query.get(key) else default)
         needle = normalize_search_text(q("q"))
         kind = q("type", "all")
-        if kind not in {"all", "problem", "game"}:
+        if kind not in {"all", "problem", "game", "class_material"}:
             raise IdentityError("자료 유형을 확인해 주세요.", 400, "INVALID_REQUEST")
         subject = normalize_search_text(q("subject"))
         grade = normalize_search_text(q("grade"))
@@ -729,6 +730,12 @@ class MarketplaceService:
         except ValueError:
             raise IdentityError("페이지 크기를 확인해 주세요.", 400, "INVALID_REQUEST")
         page_size = min(max(page_size, 1), PAGE_SIZES[-1])
+        if kind == "class_material":
+            if self.class_materials is not None:
+                res = self.class_materials.search(actor, query)
+                items = res.get("items", [])
+                return {"items": items[:page_size], "next_cursor": None, "page_size": page_size}
+            return {"items": [], "next_cursor": None, "page_size": page_size}
         cursor = self._parse_cursor(q("cursor"))
         want_problems = kind in {"all", "problem"}
         want_games = kind in {"all", "game"}
@@ -835,6 +842,11 @@ class MarketplaceService:
         has_more = len(page_entries) > page_size
         returned = page_entries[:page_size]
         page = [row for _, row, _ in returned]
+        if kind == "all" and self.class_materials is not None and not cursor.get("p") and not cursor.get("g"):
+            mat_res = self.class_materials.search(actor, query)
+            page.extend(mat_res.get("items", []))
+            page.sort(key=lambda r: r.get("published_at") or r.get("created_at") or "", reverse=True)
+            page = page[:page_size]
         next_cursor = None
         returned_by_type = {
             key: [(row, pair) for entry_key, row, pair in returned if entry_key == key]
@@ -871,6 +883,10 @@ class MarketplaceService:
     # ------------------------------------------------------------------ detail
     def item(self, actor, kind, share_id):
         teacher_id = self._teacher(actor)
+        if kind == "class_material":
+            if self.class_materials is not None:
+                return self.class_materials.item(actor, share_id)
+            raise IdentityError("수업 자료 서비스를 불러올 수 없습니다.", 503, "SERVICE_UNAVAILABLE")
         if kind == "problem":
             share = self._problem_share_doc(str(share_id or ""))
             if not share:
@@ -1018,6 +1034,10 @@ class MarketplaceService:
         teacher_id = self._teacher(actor)
         share_id = str(share_id or "")
         expected_version = str(expected_version or "")
+        if kind == "class_material":
+            if self.class_materials is not None:
+                return self.class_materials.download(actor, share_id, expected_version=expected_version)
+            raise IdentityError("수업 자료 서비스를 불러올 수 없습니다.", 503, "SERVICE_UNAVAILABLE")
         if kind == "problem":
             share = self._problem_share_doc(share_id)
             if not share:

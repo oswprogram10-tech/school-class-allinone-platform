@@ -260,17 +260,19 @@ class GuardianEngagementService:
         body = _text(payload.get("body"), "메시지", MESSAGE_MAX)
         translation = self._compose_translation(actor, link, payload.get("translation"), body)
         result = self._create_message(link, "teacher", actor["id"], body, translation=translation)
+        result.pop("_created", None)
         self._notify(lambda service, lid, role, eid: service.notify_link_message(lid, role, eid),
                      link.get("id"), "teacher", result["message"]["id"])
         return result
 
-    def send_guardian_message(self, guardian, payload):
+    def send_guardian_message(self, guardian, payload, *, operation_id=None, device_context=None):
         _reject_media(payload)
         link = self._require_guardian_link(guardian, payload.get("link_id"))
         body = _text(payload.get("body"), "메시지", MESSAGE_MAX)
-        result = self._create_message(link, "guardian", guardian["id"], body)
-        self._notify(lambda service, lid, role, eid: service.notify_link_message(lid, role, eid),
-                     link.get("id"), "guardian", result["message"]["id"])
+        result = self._create_message(link, "guardian", guardian["id"], body, operation_id=operation_id, device_context=device_context)
+        if result.pop("_created", True):
+            self._notify(lambda service, lid, role, eid: service.notify_link_message(lid, role, eid),
+                         link.get("id"), "guardian", result["message"]["id"])
         return result
 
     def _compose_translation(self, actor, link, value, body):
@@ -296,9 +298,9 @@ class GuardianEngagementService:
                                 409, "SOURCE_CHANGED")
         return {"draft_id": draft_id, "draft": draft, "text": text}
 
-    def _create_message(self, link, sender_role, sender_id, body, *, translation=None):
+    def _create_message(self, link, sender_role, sender_id, body, *, translation=None, operation_id=None, device_context=None):
         now = _now()
-        message_id = uuid.uuid4().hex
+        message_id = (hashlib.sha256((sender_id + "\0" + operation_id).encode()).hexdigest() if operation_id else uuid.uuid4().hex)
         row = {
             "id": message_id, "guardian_link_id": link.get("id"),
             "guardian_uid": link.get("guardian_uid"), "class_id": link.get("class_id"),
@@ -332,6 +334,12 @@ class GuardianEngagementService:
             # it was still active when the request started.
             current_link = link_ref.get(transaction=tx)
             link_row = current_link.to_dict() if current_link.exists else None
+            previous = message_ref.get(transaction=tx) if operation_id else None
+            if device_context:
+                device = self.db.collection("offlineDevices").document(device_context["device_id"]).get(transaction=tx)
+                device = device.to_dict() if device.exists else {}
+                if device.get("revoked") or device.get("epoch") != device_context["epoch"] or device.get("subject_id") != sender_id:
+                    raise IdentityError("기기 자격이 변경되었습니다.", 403, "OFFLINE_DEVICE_REVOKED")
             if (not link_row or link_row.get("status") != "active"
                     or link_row.get("link_revision") != link.get("link_revision")
                     or link_row.get("guardian_uid") != link.get("guardian_uid")
@@ -339,6 +347,11 @@ class GuardianEngagementService:
                     or link_row.get("teacher_id") != link.get("teacher_id")):
                 raise IdentityError("보호자 연결 상태가 바뀌었습니다. 새로고침해 주세요.",
                                     409, "ACTIVE_LINK_REQUIRED")
+            if previous is not None and previous.exists:
+                old = previous.to_dict() or {}
+                if any(old.get(k) != row.get(k) for k in ("body", "guardian_link_id", "link_revision", "sender_id", "sender_role")):
+                    raise IdentityError("회신 내용이 변경되었습니다.", 409, "OFFLINE_CONFLICT")
+                return old, False
             if draft_ref is not None:
                 current_draft = draft_ref.get(transaction=tx)
                 draft_row = current_draft.to_dict() if current_draft.exists else None
@@ -361,9 +374,10 @@ class GuardianEngagementService:
                             "translation_attached": translation is not None},
                 "created_at": now,
             })
+            return row, True
 
-        create(transaction)
-        return {"status": "sent", "message": self._message_view(message_id, row, teacher=True)}
+        saved, created = create(transaction)
+        return {"status": "sent", "message": self._message_view(message_id, saved, teacher=True), "_created": created}
 
     def mark_teacher_read(self, actor, payload):
         link = self._require_teacher_link(actor, payload.get("link_id"))
