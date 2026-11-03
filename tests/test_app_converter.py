@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import zipfile
-from cloud.app_converter import AppConverter, analyze, unpack, package, public_url, fetch
+from cloud.app_converter import AppConverter, analyze, unpack, package, public_url, fetch, copy_site
 from cloud.class_materials import ClassMaterialsService, check_code_signature
 from cloud.identity import IdentityError
 from cloud.installer_security import verify_installer
@@ -67,6 +67,12 @@ class ConverterTests(unittest.TestCase):
             with self.assertRaises(IdentityError):public_url('https://public.example/app')
         for value in ['http://example.com','https://user:secret@example.com','https://example.com:8443']:
             with self.assertRaises(IdentityError):public_url(value)
+    def test_static_copy_counts_queued_assets_before_fetching_more(self):
+        page=b''.join(('<script src="/'+str(i)+'.js"></script>').encode() for i in range(8))
+        def source(url):return (page if url.endswith('/') else b'console.log(1)'),url,'text/html' if url.endswith('/') else 'application/javascript'
+        with patch('cloud.app_converter.MAX_FILES',3),patch('cloud.app_converter.fetch',side_effect=source) as download:
+            with self.assertRaises(IdentityError):copy_site('https://synthetic.example/')
+            self.assertEqual(download.call_count,3)
     def test_csp_injection_and_paths_are_not_origins(self):
         for value in ['https://example.com; connect-src *','https://example.com/path','https://u:p@example.com','https://example.com\r\nX: y']:
             self.assertFalse(valid_online_origin(value))

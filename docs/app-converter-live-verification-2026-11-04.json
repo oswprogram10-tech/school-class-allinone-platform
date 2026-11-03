@@ -1,0 +1,175 @@
+{
+  "passed": true,
+  "inputs_verified": [
+    "static ZIP",
+    "public GitHub ref",
+    "Next.js platform hosting and HTTPS SSR",
+    "static HTTPS HTML plus JS copy",
+    "external HTTPS link"
+  ],
+  "independent_review_verified": true,
+  "checks": [
+    {
+      "conversion": "passed",
+      "input": "static",
+      "job": "a4a6c8d641194ccb9b74172c43187e17",
+      "manifest": {
+        "allowed_origins": [],
+        "entry": "index.html",
+        "files": {
+          "app.js": "8ad3cc7d8def823dd12ecb8cec0defa53525cbef66e8cebe3eb7971376ea3cf6",
+          "index.html": "317fb974da2225cfcfca6b6034310f37e80a0e590fc4968a58145ad665996d27"
+        },
+        "host_api": 1,
+        "name": "합성 변환 검증 static",
+        "network": "offline",
+        "permissions": [],
+        "runtime": "static",
+        "schema_version": 1,
+        "version": "1.0.0"
+      }
+    },
+    {
+      "conversion": "passed",
+      "input": "git",
+      "job": "7db8a374a03849bf868d8623b636fefa",
+      "manifest": {
+        "allowed_origins": [],
+        "entry": "index.html",
+        "files": {
+          "index.html": "610cffe18a155e1c1af8b1cfda15bd0ed444ba47179c6121b272d0bc98d4381b"
+        },
+        "host_api": 1,
+        "name": "합성 변환 검증 git",
+        "network": "offline",
+        "permissions": [],
+        "runtime": "static",
+        "schema_version": 1,
+        "version": "1.0.0"
+      }
+    },
+    {
+      "conversion": "passed",
+      "input": "retry",
+      "job": "edf143ccc136413e95561c72fb232c48",
+      "manifest": {
+        "allowed_origins": [
+          "https://tg-app-slot-01-hsadavgjkq-uc.a.run.app"
+        ],
+        "entry": "index.html",
+        "files": {
+          "index.html": "3a9b65fe0d15e3730bb63b9c03b7f5d3d791ebb7cad8b4ac28af22046e159a32"
+        },
+        "host_api": 1,
+        "hosted_url": "https://tg-app-slot-01-hsadavgjkq-uc.a.run.app",
+        "name": "합성 변환 검증 next",
+        "network": "online",
+        "permissions": [],
+        "runtime": "hosted",
+        "schema_version": 1,
+        "version": "1.0.0"
+      }
+    },
+    {
+      "conversion": "passed",
+      "input": "url-link",
+      "job": "44a9094e3eb5459598a380f95230ef56",
+      "manifest": {
+        "allowed_origins": [
+          "https://tg-app-slot-01-hsadavgjkq-uc.a.run.app"
+        ],
+        "entry": "index.html",
+        "files": {
+          "index.html": "45ee7d3f8914150d62a2b56144dfc1e383460caaece428d42a9ea0d131d07735"
+        },
+        "host_api": 1,
+        "hosted_url": "https://tg-app-slot-01-hsadavgjkq-uc.a.run.app",
+        "name": "합성 변환 검증 url-link",
+        "network": "online",
+        "permissions": [],
+        "runtime": "hosted",
+        "schema_version": 1,
+        "version": "1.0.0"
+      }
+    },
+    {
+      "conversion": "passed",
+      "input": "url-copy",
+      "job": "e1668123081549d0aeeb0d1792d66198",
+      "manifest": {
+        "allowed_origins": [],
+        "entry": "index.html",
+        "files": {
+          "app.js": "cf7da8e3b6f023f26167c8e61e66586008bea29022c7a2c895bbf9de374125bc",
+          "index.html": "fa16eb93c126207d73dc2b615826315b3a13007a645e9a44d6f7b17848a25248"
+        },
+        "host_api": 1,
+        "name": "합성 변환 검증 url-copy",
+        "network": "offline",
+        "permissions": [],
+        "runtime": "static",
+        "schema_version": 1,
+        "version": "1.0.0"
+      }
+    },
+    {
+      "independent_approval": true,
+      "job": "a4a6c8d641194ccb9b74172c43187e17",
+      "material_withdrawn": true,
+      "network": "offline",
+      "runtime": "static",
+      "sha256": "3feee7c496b6fa22617093879fb6b184a610651ee9ff55b0ee82dfb959033114"
+    },
+    {
+      "independent_approval": true,
+      "job": "edf143ccc136413e95561c72fb232c48",
+      "material_withdrawn": true,
+      "network": "online",
+      "runtime": "hosted",
+      "sha256": "76acdee40898bb7826ba694bdd05125409697ee7f832da8cbef9a1190e6a1f07"
+    },
+    {
+      "independent_approval": true,
+      "job": "7db8a374a03849bf868d8623b636fefa",
+      "material_withdrawn": true,
+      "network": "offline",
+      "runtime": "static",
+      "sha256": "aa920025e4110d4216024323748b87680d4c839ea6d8fd415f70f01f0f2f6ce6"
+    },
+    {
+      "job": "84828463b55346408394c8e193f040c6",
+      "expected_source_rejection": "CONVERSION_INVALID",
+      "reason": "HTML content required"
+    },
+    {
+      "job": "9286e77781cd43afb1b39caf98f921e7",
+      "expected_source_rejection": "CONVERSION_INVALID",
+      "reason": "Complex Next page copy exceeded supported external-origin inference; hosted link succeeded"
+    },
+    {
+      "independent_approval": true,
+      "job": "44a9094e3eb5459598a380f95230ef56",
+      "material_withdrawn": true,
+      "network": "online",
+      "runtime": "hosted",
+      "sha256": "43df57e50554e396e66a0df78a89056c9b20584edefc4b69be68a8f79264f912"
+    },
+    {
+      "independent_approval": true,
+      "job": "e1668123081549d0aeeb0d1792d66198",
+      "material_withdrawn": true,
+      "network": "offline",
+      "runtime": "static",
+      "sha256": "1e840fe8b3f992662d5161ee797bc85e8ba603a9edee13f22066baad399511be"
+    }
+  ],
+  "cleanup": {
+    "materials_withdrawn": true,
+    "synthetic_jobs_retired": true,
+    "slots_reset": [
+      "tg-app-slot-01",
+      "tg-app-slot-20"
+    ]
+  },
+  "physical_devices_tested": false
+}

@@ -60,14 +60,38 @@ def main():
             job=snap.to_dict()
             if job.get('owner_id')!=state['owner'] or not job.get('title','').startswith('합성 변환 검증'):raise RuntimeError('Refusing non-synthetic cleanup')
             if job.get('material_id'):materials.withdraw(owner,job['material_id'])
-        state['materials_withdrawn']=True;save();print('Synthetic materials withdrawn');return
+            db.collection('appConversions').document(job_id).update({'status':'test_retired'})
+        from scripts.provision_converter_slots import BASE,RUNTIME,SLOTS
+        reset=[]
+        for slot in SLOTS:
+            ref=db.collection('appConversionHostingSlots').document(slot);snap=ref.get()
+            if not snap.exists or snap.to_dict().get('owner_id')!=state['owner']:continue
+            claimed=snap.to_dict()
+            if claimed.get('job_id') not in state['jobs']+[state['owner']+'-fixture']:
+                raise RuntimeError('Unexpected synthetic slot ownership')
+            path=f'/v2/projects/{PROJECT}/locations/{REGION}/services/{slot}'
+            current=client.request('run.googleapis.com',path)
+            if current.get('template',{}).get('serviceAccount')!=RUNTIME:raise RuntimeError('Cleanup runtime mismatch')
+            spec={'description':'ThinkGrow reserved isolated application slot','invokerIamDisabled':False,
+                  'template':{'serviceAccount':RUNTIME,'timeout':'60s','scaling':{'minInstanceCount':0,'maxInstanceCount':2},
+                              'containers':[{'image':BASE,'command':['node'],
+                                'args':['-e',"require('http').createServer((req,res)=>{res.writeHead(503);res.end('ThinkGrow reserved application slot');}).listen(8080,'0.0.0.0')"],
+                                'ports':[{'containerPort':8080}],'resources':{'limits':{'cpu':'1','memory':'512Mi'}}}]}}
+            op=client.request('run.googleapis.com',path+'?updateMask=template,description,invokerIamDisabled','PATCH',spec)
+            result=client.wait('run.googleapis.com',op['name'],'v2')
+            if result.get('invokerIamDisabled'):raise RuntimeError('Synthetic service is still public')
+            if ref.get().to_dict()!=claimed:raise RuntimeError('Slot ownership changed during cleanup')
+            ref.delete();reset.append(slot)
+        state.update(materials_withdrawn=True,synthetic_jobs_retired=True,slots_reset=reset);save()
+        print(json.dumps({'synthetic_materials_withdrawn':True,'synthetic_jobs_retired':True,'slots_reset':reset}));return
     if args.command=='verify':
         for job_id in state['jobs']:
             job=converter.get(owner,job_id)
             if job_id in state.get('expected_rejections',{}):
                 if job.get('status')!='needs_attention' or job.get('error_code')!=state['expected_rejections'][job_id]:
                     raise RuntimeError('Expected invalid source rejection was not preserved')
-                state['checks'].append({'job':job_id,'invalid_non_html_url_blocked':True});continue
+                state['checks'].append({'job':job_id,'expected_source_rejection':job['error_code'],
+                                        'message':job.get('error_message','')});continue
             if job['status']=='approved':continue
             if job['status']!='ready':raise RuntimeError('Job not ready: '+job_id+' '+job['status']+' '+job.get('error_message',''))
             try:converter.approve(owner,job_id)

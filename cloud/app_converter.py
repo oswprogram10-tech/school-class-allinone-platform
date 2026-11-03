@@ -124,6 +124,8 @@ def copy_site(address):
     root=urlsplit(final); origin=f'https://{root.netloc}'
     initial=root.path or '/index.html'
     mapping={final:'index.html'};queue=[(final,first)];files={}
+    total_bytes=len(first)
+    if len(first)>16*1024*1024:fail('정적 복사 파일 크기를 초과했습니다.')
     while queue:
         url,data=queue.pop(0);name=mapping[url]
         if len(files)>=MAX_FILES or sum(map(len,files.values()))+len(data)>MAX_EXPANDED:fail("웹 복사 범위를 초과했습니다.")
@@ -142,8 +144,13 @@ def copy_site(address):
             if p.netloc!=root.netloc:target='vendor/'+hashlib.sha256(candidate.encode()).hexdigest()[:16]+PurePosixPath(p.path).suffix
             if PurePosixPath(target).suffix.lower() not in ASSETS:continue
             if p.query:target=hashlib.sha256(candidate.encode()).hexdigest()[:12]+'/'+target
+            # Count queued assets as well as completed files before fetching.
+            if len(mapping)>=MAX_FILES:fail('웹 복사 파일 수를 초과했습니다.')
             body,actual,_=fetch(candidate)
+            if len(body)>16*1024*1024 or total_bytes+len(body)>MAX_EXPANDED:
+                fail('웹 복사 크기를 초과했습니다.')
             if target in mapping.values():fail("정적 복사 경로가 충돌합니다.")
+            total_bytes+=len(body)
             mapping[candidate]=target;queue.append((candidate,body))
     # Replace only fetched references. API endpoints are never guessed/copied.
     import posixpath
@@ -239,13 +246,14 @@ def localize_external(files):
             else:continue
             if not remote.startswith('https://'):fail('HTTPS 외부 자료만 포함할 수 있습니다.')
             if remote not in mapping:
+                if len(files)>=MAX_FILES:fail('외부 자료 파일 수를 초과했습니다.')
                 body,actual,mime=fetch(remote)
                 suffix=PurePosixPath(urlsplit(actual).path).suffix.lower()
                 if suffix not in ASSETS:
                     suffix='.js' if 'javascript' in mime else '.css' if 'text/css' in mime else ''
                 if not suffix:fail('외부 자료의 파일 유형을 확인할 수 없습니다.')
                 target='vendor/'+hashlib.sha256(remote.encode()).hexdigest()[:24]+suffix
-                if len(files)>=MAX_FILES or sum(map(len,files.values()))+len(body)>MAX_EXPANDED:fail('외부 자료 포함 크기를 초과했습니다.')
+                if len(body)>16*1024*1024 or sum(map(len,files.values()))+len(body)>MAX_EXPANDED:fail('외부 자료 포함 크기를 초과했습니다.')
                 mapping[remote]=target;files[target]=body;queue.append((target,actual))
             replacements[ref]=posixpath.relpath(mapping[remote],posixpath.dirname(name) or '.')
         for ref,target in replacements.items():
