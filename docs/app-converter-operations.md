@@ -41,7 +41,7 @@
 | 계정 | 권한 | 목적·범위 |
 |---|---|---|
 | tg-app-operator | 프로젝트 roles/datastore.user | 신뢰된 작업기가 변환 상태·자료 메타데이터 처리. IAM상 공유 Firestore 전체 접근이 가능하므로 이 계정 코드는 운영 신뢰 경계에 속한다. |
-| tg-app-operator | 사용자 정의 tgAppCreate: run.services.create, run.operations.get | 새 앱 서비스 생성과 작업 상태 확인. 기존 서비스 수정·삭제 권한 없음. |
+| tg-app-operator | 사용자 정의 tgAppCreate: run.operations.get | 작업 상태 확인만. 서비스 생성 권한은 실행 공간 20개 방식으로 전환하면서 제거했다. 서비스 생성은 운영자 구성 도구만 수행한다. |
 | tg-app-operator | 사용자 정의 tgAppPublisher: run.services.get/update/setIamPolicy, 실행 공간 20개에 각각 직접 바인딩 | 변환된 앱 서비스만 조회·공개 미리보기 설정. Cloud Run의 프로젝트 resource.name 조건은 서비스 관리에서 동작하지 않아 제거했다. 기존 API 서비스의 수정·공개 정책 변경 권한은 없다. |
 | tg-app-operator | 사용자 정의 tgAppBuildSubmit: cloudbuild.builds.create/get, cloudbuild.operations.get | 결과 이미지 포장 작업 제출과 상태 확인. 기존 빌드 취소·트리거 변경 없음. |
 | tg-app-operator | thinkgrow-converter-build 작업의 roles/run.jobsExecutorWithOverrides | 해당 소스 빌드 작업에 URL 전달·실행. 다른 작업 실행 권한 없음. |

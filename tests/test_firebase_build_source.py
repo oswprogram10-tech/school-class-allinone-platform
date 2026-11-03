@@ -17,8 +17,8 @@ EDUWORLD_RUNTIME_BASE = _PATCH_MODULE.RUNTIME_BASE
 class RuntimeSourceTests(unittest.TestCase):
     def test_runtime_shell_entrypoint_preserves_linux_argument_boundaries(self):
         self.assertNotIn(b'\r',(ROOT/'cloud/security-entrypoint.sh').read_bytes())
-        self.assertIn('*.sh text eol=lf',(ROOT/'.gitattributes').read_text())
-        self.assertIn("sys.argv[1] == 'sentinel'",(ROOT/'cloud/Dockerfile').read_text())
+        self.assertIn('*.sh text eol=lf',(ROOT/'.gitattributes').read_text(encoding='utf-8'))
+        self.assertIn("sys.argv[1] == 'sentinel'",(ROOT/'cloud/Dockerfile').read_text(encoding='utf-8'))
     def test_sources_include_executable_contract_but_never_local_secrets_or_databases(self):
         files=set(build_source_files())
         for name in SOURCE_FILES:
