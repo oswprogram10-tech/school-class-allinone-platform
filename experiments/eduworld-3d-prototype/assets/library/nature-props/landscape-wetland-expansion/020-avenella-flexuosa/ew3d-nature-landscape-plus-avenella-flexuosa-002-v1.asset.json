@@ -1,0 +1,81 @@
+{
+  "number": 20,
+  "koreanName": "웨이비헤어그라스",
+  "scientificName": "Avenella flexuosa",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "hair",
+  "height": 0.45,
+  "seed": 771436895,
+  "variantCount": 2,
+  "slug": "avenella-flexuosa",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "아주 가는 잎과 성긴 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-avenella-flexuosa-002-v1",
+  "glb": "020-avenella-flexuosa/ew3d-nature-landscape-plus-avenella-flexuosa-002-v1.glb",
+  "preview": "020-avenella-flexuosa/ew3d-nature-landscape-plus-avenella-flexuosa-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5766,
+    "depth": 0.5868,
+    "height": 0.5252
+  },
+  "triangles": 6192,
+  "bytes": 787616,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.1216115156556013,
+        0.00044542723061300566,
+        0.008839096852951006
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.12856928862947134,
+        0.00044542723061300566,
+        0.10611004216230374
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.009800106585719438,
+        0.00044542723061300566,
+        -0.13460961434866553
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.02238848434439869,
+        0.00044542723061300566,
+        0.008839096852951006
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "c4ca8a62a3229518c96c86b7db91c5146253f47c48ff12e91f28349b313ddbd8",
+  "fileSHA256": "6018b1b86475d81b3380d291c268e1beba8b93b9f972a29066cfbfbeb56c5fd1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,171 @@
+{
+  "number": 119,
+  "groupNumber": 20,
+  "group": "여행·교통",
+  "name": "선박 선장",
+  "slug": "ship-captain",
+  "kind": "character",
+  "identifyingFeatures": "선박 지휘 복장·무전기·해도",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "선박 선장",
+  "scientificName": "ship captain",
+  "form": "ship-captain",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-ship-captain-001-v1",
+  "glb": "119-ship-captain/ew3d-c132-ship-captain-001-v1.glb",
+  "preview": "119-ship-captain/ew3d-c132-ship-captain-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6395,
+    "depth": 0.5494,
+    "height": 1.7882
+  },
+  "nominalBodyHeightGameUnits": 1.75,
+  "triangles": 3092,
+  "bytes": 399948,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.17823976993589358,
+        1.0851656581391167,
+        0.20549997004373613
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.17823976993589358,
+        1.0851656581391167,
+        0.20549997004373613
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.041896830627284165,
+        1.6090857348271521,
+        0.014699538673536627
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.041896830627284165,
+        1.6090857348271521,
+        0.014699538673536627
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.593673237073872,
+        -0.1195254927805404
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.08282906955844466
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.12057396201545742,
+        0.0,
+        -0.08282906955844466
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.12057396201545742,
+        0.0,
+        -0.08282906955844466
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0694386196153616,
+        0.48858666347133184
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.2746989395482595
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "suit 역할 의상",
+    "both 정적 자세",
+    "cap 머리 장비",
+    "badge 착용 소품",
+    "넓은 정보 도판",
+    "chart 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "suit",
+    "headgear": "cap",
+    "primary": "chart",
+    "secondary": "badge",
+    "pose": "both"
+  },
+  "visualSignature": "둥근 곱슬 머리 · suit 역할 의상 · both 정적 자세 · cap 머리 장비 · badge 착용 소품 · 넓은 정보 도판 · chart 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "2e128f1bbdbf5f9ef401e6135a848f363de52183b55a8bd99e9931047678739e",
+  "fileSHA256": "c51b28d385f6aae7ab219142588503bb9c93891632e791240005d32c98636400",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "119-ship-captain/ew3d-c132-ship-captain-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

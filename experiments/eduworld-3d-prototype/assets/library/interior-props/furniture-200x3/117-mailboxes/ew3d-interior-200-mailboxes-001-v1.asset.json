@@ -1,0 +1,307 @@
+{
+  "number": 117,
+  "localIndex": 6,
+  "groupNumber": 12,
+  "group": "사무·공공시설 가구",
+  "koreanName": "우편 수취함 벽장",
+  "scientificName": "mailboxes",
+  "slug": "mailboxes",
+  "form": "mailboxes",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "4열·3단 수납 · 기본 균형형",
+  "designFeatures": [
+    "4열·3단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-mailboxes-001-v1",
+  "glb": "117-mailboxes/ew3d-interior-200-mailboxes-001-v1.glb",
+  "preview": "117-mailboxes/ew3d-interior-200-mailboxes-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3,
+    "depth": 0.308,
+    "height": 1.2
+  },
+  "triangles": 1192,
+  "bytes": 164636,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.48750000000000004,
+        0.049,
+        -0.034
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        -0.16249999999999998,
+        0.049,
+        -0.034
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.16249999999999998,
+        0.049,
+        -0.034
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.48749999999999993,
+        0.049,
+        -0.034
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        -0.48750000000000004,
+        0.43400000000000005,
+        -0.034
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        -0.16249999999999998,
+        0.43400000000000005,
+        -0.034
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-06": {
+      "position": [
+        0.16249999999999998,
+        0.43400000000000005,
+        -0.034
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-07": {
+      "position": [
+        0.48749999999999993,
+        0.43400000000000005,
+        -0.034
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-08": {
+      "position": [
+        -0.48750000000000004,
+        0.819,
+        -0.034
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-09": {
+      "position": [
+        -0.16249999999999998,
+        0.819,
+        -0.034
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-10": {
+      "position": [
+        0.16249999999999998,
+        0.819,
+        -0.034
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-11": {
+      "position": [
+        0.48749999999999993,
+        0.819,
+        -0.034
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-12": {
+      "position": [
+        -0.6375000000000001,
+        0.19999999999999998,
+        0.098
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-13": {
+      "position": [
+        -0.6375000000000001,
+        0.6,
+        0.098
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-14": {
+      "position": [
+        -0.6375000000000001,
+        1.0,
+        0.098
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-15": {
+      "position": [
+        -0.3125,
+        0.19999999999999998,
+        0.098
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-16": {
+      "position": [
+        -0.3125,
+        0.6,
+        0.098
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-17": {
+      "position": [
+        -0.3125,
+        1.0,
+        0.098
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-18": {
+      "position": [
+        0.012499999999999983,
+        0.19999999999999998,
+        0.098
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-19": {
+      "position": [
+        0.012499999999999983,
+        0.6,
+        0.098
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-20": {
+      "position": [
+        0.012499999999999983,
+        1.0,
+        0.098
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-21": {
+      "position": [
+        0.3374999999999999,
+        0.19999999999999998,
+        0.098
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-22": {
+      "position": [
+        0.3374999999999999,
+        0.6,
+        0.098
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-23": {
+      "position": [
+        0.3374999999999999,
+        1.0,
+        0.098
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "wall-mount-24": {
+      "position": [
+        0.0,
+        0.6,
+        -0.17400000000000002
+      ],
+      "kind": "wall-mount"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "99944780ba879be3eff9e69800dff1194cef3ceb5446ef4c1532fafcf9a6ed12",
+  "fileSHA256": "eae22371eeb7ffa41e6c7740b99dd5a9151708bd3e365a02a594929547a19f37",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

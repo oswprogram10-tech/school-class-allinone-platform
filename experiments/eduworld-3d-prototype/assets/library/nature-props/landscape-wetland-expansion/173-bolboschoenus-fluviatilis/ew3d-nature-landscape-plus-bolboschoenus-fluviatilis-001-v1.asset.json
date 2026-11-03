@@ -1,0 +1,73 @@
+{
+  "number": 173,
+  "koreanName": "리버불러시",
+  "scientificName": "Bolboschoenus fluviatilis",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "bulrush",
+  "height": 0.85,
+  "seed": 1281593267,
+  "variantCount": 2,
+  "slug": "bolboschoenus-fluviatilis",
+  "source": {
+    "title": "Wisconsin DNR wetland ecology",
+    "url": "https://dnr.wisconsin.gov/topic/wetlands/ecology"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "곧은 줄기 끝의 갈색 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-bolboschoenus-fluviatilis-001-v1",
+  "glb": "173-bolboschoenus-fluviatilis/ew3d-nature-landscape-plus-bolboschoenus-fluviatilis-001-v1.glb",
+  "preview": "173-bolboschoenus-fluviatilis/ew3d-nature-landscape-plus-bolboschoenus-fluviatilis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9814,
+    "depth": 0.7562,
+    "height": 0.7619
+  },
+  "triangles": 2004,
+  "bytes": 259576,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.1710824621981925,
+        0.0007712765292643419,
+        -0.07095321377053856
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.15380511003311712,
+        0.0007712765292643419,
+        0.05536391659646814
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.01591753780180749,
+        0.0007712765292643419,
+        -0.07095321377053856
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "7ca8dc68036a44b89b9edf7e16e91f368a566fa32527af39c41a3c31617732a1",
+  "fileSHA256": "827996a9d8317c9c970ea55209a69701af35ed1d9302adce8699de333c361746",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

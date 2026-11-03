@@ -1,0 +1,79 @@
+{
+  "number": 113,
+  "koreanName": "후박나무",
+  "scientificName": "Machilus thunbergii",
+  "slug": "machilus-thunbergii",
+  "groupNumber": 23,
+  "group": "녹나무 계열",
+  "architecture": "laurel",
+  "leafType": "oval",
+  "signature": "두꺼운 큰 잎·둥글고 치밀한 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-machilus-thunbergii-002-v1",
+  "glb": "113-machilus-thunbergii/ew3d-nature-broadleaf-machilus-thunbergii-002-v1.glb",
+  "preview": "113-machilus-thunbergii/ew3d-nature-broadleaf-machilus-thunbergii-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.7643,
+    "depth": 7.3247,
+    "height": 6.42
+  },
+  "triangles": 3468,
+  "bytes": 444064,
+  "geometrySHA256": "4288d8a06d58588aa4f89b53a28ade490211d836d98a5834796957b983ada638",
+  "fileSHA256": "8d4e3bed6deb485c249b4d770f0e91c305096111415f835c8cb94cf489df75d4",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.28014860884129766,
+        0.010257734117951412,
+        -0.15198288130603554
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.22507841725064132,
+        2.124817734117952,
+        -0.09398424332317486
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.4325308841184177,
+        5.164497734117953,
+        -0.12534926006782693
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.33304320000000004,
+      "height": 2.1145600000000004,
+      "center": [
+        0.28014860884129766,
+        1.0675377341179517,
+        -0.15198288130603554
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

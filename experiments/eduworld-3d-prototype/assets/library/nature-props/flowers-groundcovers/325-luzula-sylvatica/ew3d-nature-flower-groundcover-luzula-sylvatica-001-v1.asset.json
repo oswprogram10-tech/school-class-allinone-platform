@@ -1,0 +1,78 @@
+{
+  "number": 325,
+  "koreanName": "루줄라",
+  "scientificName": "Luzula sylvatica",
+  "modeledTaxon": "Luzula sylvatica",
+  "slug": "luzula-sylvatica",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "루줄라"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-luzula-sylvatica-001-v1",
+  "glb": "325-luzula-sylvatica/ew3d-nature-flower-groundcover-luzula-sylvatica-001-v1.glb",
+  "preview": "325-luzula-sylvatica/ew3d-nature-flower-groundcover-luzula-sylvatica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4801,
+    "depth": 0.6179,
+    "height": 0.2785
+  },
+  "triangles": 1644,
+  "bytes": 214448,
+  "habit": "grass",
+  "floralArchitecture": "grass",
+  "leafType": "blade",
+  "signature": "grass / grass / blade 잎",
+  "petalColor": "C9BD96",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.009113815110600887,
+        0.00013796893569504267,
+        0.04890091610185274
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.06430608576866104,
+        0.00013796893569504267,
+        0.04890091610185274
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.09057292757493118,
+        0.00013796893569504267,
+        0.1402227304459837
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.02511609562401235,
+        0.00013796893569504267,
+        -0.13345034153759522
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "ce6822deb34fe6feeb8d95cd26619f55381aff84e5c32715a3b019d70804defd",
+  "fileSHA256": "55dd3db4be5296da5948a9f27e00aba9baf68ecac203d2590ac4b612f73641c6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

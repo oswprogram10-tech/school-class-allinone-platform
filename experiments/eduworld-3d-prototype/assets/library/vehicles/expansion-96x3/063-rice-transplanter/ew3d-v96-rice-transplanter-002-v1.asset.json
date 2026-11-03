@@ -1,0 +1,120 @@
+{
+  "number": 63,
+  "groupNumber": 11,
+  "group": "농업·농촌 이동 수단",
+  "name": "승용 이앙기",
+  "slug": "rice-transplanter",
+  "identifyingStructure": "가느다란 바퀴·뒤 모판 받침",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "승용 이앙기",
+  "scientificName": "rice transplanter",
+  "form": "rice-transplanter",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "2축 바퀴 · 가는 바퀴·후방 모판 · 농작업 부속 구성 2",
+  "designFeatures": [
+    "2축 바퀴",
+    "가는 바퀴·후방 모판",
+    "농작업 부속 구성 2"
+  ],
+  "assetId": "ew3d-v96-rice-transplanter-002-v1",
+  "glb": "063-rice-transplanter/ew3d-v96-rice-transplanter-002-v1.glb",
+  "preview": "063-rice-transplanter/ew3d-v96-rice-transplanter-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.475,
+    "depth": 2.3296,
+    "height": 1.1762
+  },
+  "triangles": 1488,
+  "bytes": 195936,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.55,
+        0.34122476926363826,
+        0.8044
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.55,
+        0.34122476926363826,
+        0.8044
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.55,
+        0.34122476926363826,
+        -0.8148
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.55,
+        0.34122476926363826,
+        -0.8148
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.1648
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "a4537ef7a5a95580d026e4340f353c2b9894e582916903a9e76dda4d470713d5",
+  "fileSHA256": "fe4d17e6ef572587ee2311a9f7ae7f32fe145c0ac4ee9215fa97a35c08dd2d2b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

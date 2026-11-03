@@ -1,0 +1,54 @@
+{
+  "number": 364,
+  "koreanName": "다줄기 난쟁이야자",
+  "scientificName": "designed landscape asset",
+  "group": "야자수",
+  "groupNumber": 9,
+  "kind": "extra",
+  "form": "palm",
+  "designIndex": 5,
+  "variantCount": 1,
+  "seed": 9687,
+  "height": 1.0,
+  "slug": "palm-06",
+  "placement": "ground-root",
+  "sourceScope": "게임용 독자 조형",
+  "visualSignature": "다줄기 난쟁이야자",
+  "variant": 1,
+  "variantName": "다줄기 난쟁이야자",
+  "assetId": "ew3d-nature-landscape-plus-palm-06-001-v1",
+  "glb": "364-palm-06/ew3d-nature-landscape-plus-palm-06-001-v1.glb",
+  "preview": "364-palm-06/ew3d-nature-landscape-plus-palm-06-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.3092,
+    "depth": 1.5175,
+    "height": 2.3902
+  },
+  "triangles": 6696,
+  "bytes": 849332,
+  "anchors": {
+    "placement": {
+      "position": [
+        -0.06584732997191778,
+        0.0063200100356341,
+        -0.013071150510619134
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "2b3cf20311352f6d785193ca42094c82a2760d545847ba91d77a75397d06b1b7",
+  "fileSHA256": "efc70856c69dd6ee94155f7f6089a67d07b80c6a6de5ea406426ceb223dfdecd",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

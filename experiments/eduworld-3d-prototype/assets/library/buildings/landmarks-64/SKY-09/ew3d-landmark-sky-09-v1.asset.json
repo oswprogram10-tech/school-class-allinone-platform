@@ -1,0 +1,177 @@
+{
+  "candidateId": "SKY-09",
+  "assetId": "ew3d-landmark-sky-09-v1",
+  "phase": 2,
+  "koreanName": "더 샤드",
+  "englishName": "The Shard",
+  "group": "마천루·고층",
+  "glb": "SKY-09/ew3d-landmark-sky-09-v1.glb",
+  "preview": "SKY-09/ew3d-landmark-sky-09-v1-preview.png",
+  "sidePreview": "SKY-09/ew3d-landmark-sky-09-v1-side.png",
+  "rearPreview": "SKY-09/ew3d-landmark-sky-09-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.4,
+    "depth": 5.4,
+    "height": 32.0015
+  },
+  "triangles": 3879,
+  "bytes": 497604,
+  "fileSHA256": "c95d254b5ea225d29a9575d2e049fd0bbb76ae34d39af0bfd800b40d5812aafc",
+  "geometrySHA256": "2f0574d288aa79bef6fa92f32c816c95795ed4e6dfa2ade65dde0f3eb720dbd6",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 2.44469,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "office",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "비대칭 삼각 판·열린 정상",
+    "비대칭 판 조각 몇 개로 실루엣 표현",
+    "본체 한 동"
+  ],
+  "landmarkStructure": {
+    "separateUpperShards": 8,
+    "openUnevenCrown": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.the-shard.com/about/"
+  ],
+  "sourceScope": "본체 한 동",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "sky-09-pointed",
+    "description": "뾰족한 유리 단면과 삼각 상부 프레임",
+    "kind": "pointed",
+    "canopy": "chevron",
+    "surround": "silver",
+    "leafMaterial": "glassdeep",
+    "leafWidth": 1.25,
+    "leafHeight": 2.05,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.2049999999999998,
+      2.3246929618691814
+    ],
+    "portalBounds": {
+      "min": [
+        -0.8049999999999999,
+        0.18,
+        1.8548469087939727
+      ],
+      "max": [
+        0.8049999999999999,
+        2.45,
+        2.249692961869181
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.475,
+        0.34,
+        2.0850297967362437
+      ],
+      [
+        -0.475,
+        0.65,
+        2.066515894958847
+      ],
+      [
+        -0.475,
+        1.05,
+        2.042626989439625
+      ],
+      [
+        -0.475,
+        1.5,
+        2.0437344557123334
+      ],
+      [
+        -0.475,
+        1.85,
+        1.9948491784011815
+      ],
+      [
+        0.0,
+        0.34,
+        2.129692961869181
+      ],
+      [
+        0.0,
+        0.65,
+        2.1111790858686357
+      ],
+      [
+        0.0,
+        1.05,
+        2.0872902136098674
+      ],
+      [
+        0.0,
+        1.5,
+        2.0755795167001625
+      ],
+      [
+        0.0,
+        1.85,
+        2.0395124690923314
+      ],
+      [
+        0.475,
+        0.34,
+        2.0850274015708226
+      ],
+      [
+        0.475,
+        0.65,
+        2.066513525570277
+      ],
+      [
+        0.475,
+        1.05,
+        2.042624653311509
+      ],
+      [
+        0.475,
+        1.5,
+        2.0437321356103397
+      ],
+      [
+        0.475,
+        1.85,
+        1.9948469087939726
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 3736,
+      "matchedOriginalBodyTriangles": 3736,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.1060000000000001
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      2.7190000000000003
+    ]
+  }
+}

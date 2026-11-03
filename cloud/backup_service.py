@@ -69,7 +69,15 @@ LEASE_SECONDS = 120
 DEFAULT_USER_DEADLINE = 25
 DEFAULT_OPERATOR_DEADLINE = 40
 MAX_IDS_PER_SET = 5000
-MAX_TASKS = 110
+# The current scope has 152 included collections and 153 (collection, link)
+# pairs, so a plan needs at most 153 tasks once a synthetic class/student/media
+# set exists (a teacher with no classes needs only 44). The limit bounds plan
+# shape, not data volume: ids per task are capped by MAX_IDS_PER_SET, reads are
+# chunked by MAX_QUERY_CHUNK, and execution persists a cursor/deadline so a
+# request never has to finish every task. 160 keeps a small headroom above the
+# structural maximum; tests pin the invariant so new scope families are
+# reviewed instead of silently exceeding a guessed cap.
+MAX_TASKS = 160
 MAX_QUERY_CHUNK = 30
 MAX_GET_CHUNK = 300
 RETENTION_STATUSES = {"undecided", "confirmed"}
@@ -993,6 +1001,8 @@ class BackupService:
         media_ids = sorted(self._ids("answerMedia", "assignment_id", assignment_ids))
         inquiry_activity_ids = sorted(self._ids("inquiryActivities", "class_id", owned_classes))
         inquiry_group_ids = sorted(self._ids("inquiryGroups", "activity_id", inquiry_activity_ids))
+        video_activity_ids = sorted(self._ids("videoActivities", "owner_id", [owner_id]))
+        lesson_template_ids = sorted(self._ids("lessonTemplates", "created_by", [owner_id]))
         inquiry_file_rows = self._where_in("inquiryFiles", "class_id", owned_classes)
         inquiry_file_ids = sorted(row.id for row in inquiry_file_rows)
         inquiry_active_file_ids = sorted(
@@ -1012,6 +1022,7 @@ class BackupService:
         for label, items in (("classes", owned_classes), ("assignments", assignment_ids),
                              ("answerVersions", version_ids), ("answerMedia", media_ids),
                              ("inquiryActivities", inquiry_activity_ids), ("inquiryGroups", inquiry_group_ids),
+                             ("videoActivities", video_activity_ids), ("lessonTemplates", lesson_template_ids),
                              ("inquiryFiles", inquiry_file_ids),
                              ("attachments", attachment_ids), ("students", student_ids)):
             if len(items) > MAX_IDS_PER_SET:
@@ -1033,6 +1044,9 @@ class BackupService:
             S.WHERE_STUDENT: student_ids,
             S.WHERE_ACTIVITY: inquiry_activity_ids,
             S.WHERE_GROUP: inquiry_group_ids,
+            S.WHERE_VIDEO_ACTIVITY: video_activity_ids,
+            S.WHERE_ATTACHMENT: attachment_ids,
+            S.WHERE_TEMPLATE: lesson_template_ids,
         }
         tasks = []
         for rule in S.included_rules():
@@ -2515,6 +2529,9 @@ class BackupService:
         students = records.get("students", {})
         inquiry_activities = records.get("inquiryActivities", {})
         inquiry_groups = records.get("inquiryGroups", {})
+        video_activities = records.get("videoActivities", {})
+        lesson_templates = records.get("lessonTemplates", {})
+        attachments = records.get("attachments", {})
         assignments = records.get("assignments", {})
         versions = records.get("answerVersions", {})
         answers = records.get("answers", {})
@@ -2533,11 +2550,14 @@ class BackupService:
                S.DOC_STUDENT: set(students), S.WHERE_TEACHER: {owner}, S.WHERE_CLASS: set(classes),
                S.WHERE_ASSIGNMENT: set(assignments), S.WHERE_VERSION: set(versions),
                S.WHERE_MEDIA: set(records.get("answerMedia", {})), S.WHERE_STUDENT: set(students),
-               S.WHERE_ACTIVITY: set(inquiry_activities), S.WHERE_GROUP: set(inquiry_groups)}
+               S.WHERE_ACTIVITY: set(inquiry_activities), S.WHERE_GROUP: set(inquiry_groups),
+               S.WHERE_VIDEO_ACTIVITY: set(video_activities),
+               S.WHERE_ATTACHMENT: set(attachments), S.WHERE_TEMPLATE: set(lesson_templates)}
         relations = {"class_id": classes, "student_id": students, "assignment_id": assignments,
                      "answer_id": answers, "answer_version_id": versions, "version_id": versions,
                      "media_id": records.get("answerMedia", {}), "reviewer_id": students, "reviewee_id": students,
-                     "activity_id": inquiry_activities, "group_id": inquiry_groups}
+                     "activity_id": {**inquiry_activities, **video_activities},
+                     "group_id": inquiry_groups}
 
         def references_exist(value):
             if isinstance(value, list):
@@ -2576,7 +2596,7 @@ class BackupService:
                     return False
                 activity_id = row.get("activity_id")
                 if activity_id and row.get("student_id"):
-                    activity = inquiry_activities.get(activity_id)
+                    activity = inquiry_activities.get(activity_id) or video_activities.get(activity_id)
                     if not activity or (activity.get("class_id"), row["student_id"]) not in memberships:
                         return False
                 group_id = row.get("group_id")

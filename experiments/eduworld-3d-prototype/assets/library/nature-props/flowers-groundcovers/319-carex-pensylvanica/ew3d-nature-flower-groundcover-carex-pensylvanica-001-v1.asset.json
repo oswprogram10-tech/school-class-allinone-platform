@@ -1,0 +1,78 @@
+{
+  "number": 319,
+  "koreanName": "펜실베이니아사초",
+  "scientificName": "Carex pensylvanica",
+  "modeledTaxon": "Carex pensylvanica",
+  "slug": "carex-pensylvanica",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "펜실베이니아사초"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-carex-pensylvanica-001-v1",
+  "glb": "319-carex-pensylvanica/ew3d-nature-flower-groundcover-carex-pensylvanica-001-v1.glb",
+  "preview": "319-carex-pensylvanica/ew3d-nature-flower-groundcover-carex-pensylvanica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3514,
+    "depth": 0.4002,
+    "height": 0.1843
+  },
+  "triangles": 1548,
+  "bytes": 202412,
+  "habit": "grass",
+  "floralArchitecture": "grass",
+  "leafType": "blade",
+  "signature": "grass / grass / blade 잎",
+  "petalColor": "D1C6A5",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.010272547997369916,
+        9.308630175591557e-05,
+        0.042051269647893255
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.045563536764091535,
+        9.308630175591557e-05,
+        0.042051269647893255
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.05346905339645523,
+        9.308630175591557e-05,
+        0.10044417658484872
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.02050471085472936,
+        9.308630175591557e-05,
+        -0.07454759661041163
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "d857d985643e37754d471bf1776d144de46c1dbf933732e8ecf9221750b72340",
+  "fileSHA256": "6d1120547d67b8bb98bb9e441f7537a91b9c1cd3f92d69d1e78fde99075d8b38",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "number": 78,
+  "koreanName": "펜스테몬",
+  "scientificName": "Penstemon digitalis",
+  "modeledTaxon": "Penstemon digitalis",
+  "slug": "penstemon-digitalis",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "펜스테몬"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-penstemon-digitalis-001-v1",
+  "glb": "078-penstemon-digitalis/ew3d-nature-flower-groundcover-penstemon-digitalis-001-v1.glb",
+  "preview": "078-penstemon-digitalis/ew3d-nature-flower-groundcover-penstemon-digitalis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4416,
+    "depth": 0.5043,
+    "height": 0.8457
+  },
+  "triangles": 5378,
+  "bytes": 684448,
+  "habit": "clump",
+  "floralArchitecture": "bell-spike",
+  "leafType": "lance",
+  "signature": "clump / bell-spike / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "DAC8DA",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.020344923619854377,
+        0.0019798833658662128,
+        0.028996393732278206
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.020344923619854377,
+        0.0019798833658662128,
+        0.028996393732278206
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "a35e177f01ec4395636073241f054c25ee60877b6a28dfacfd7cec2498f17cb4",
+  "fileSHA256": "7db8f895c7807f308f5dbfa7b594ef29653f0191426cbd6aab32a8cde5146126",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "number": 22,
+  "koreanName": "분비나무",
+  "scientificName": "Abies nephrolepis",
+  "slug": "abies-nephrolepis",
+  "groupNumber": 5,
+  "group": "동아시아 전나무류",
+  "architecture": "fir",
+  "signature": "좁은 원뿔 수관·잎 뒷면의 밝은 띠",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-abies-nephrolepis-002-v1",
+  "glb": "022-abies-nephrolepis/ew3d-nature-conifer-abies-nephrolepis-002-v1.glb",
+  "preview": "022-abies-nephrolepis/ew3d-nature-conifer-abies-nephrolepis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.319,
+    "depth": 4.3861,
+    "height": 6.8137
+  },
+  "triangles": 13562,
+  "bytes": 1716396,
+  "geometrySHA256": "402d4ad1ee143c9c373e9a7d6ba72ec160556eeaf793e36f71cf7fd9fa7c1e10",
+  "fileSHA256": "bb5dee74ed40eb6c688a39d74b614ef29834c7948f239e42a55937e9e87f9af6",
+  "anchors": {
+    "root": {
+      "position": [
+        0.10169727872128287,
+        0.021398582291548562,
+        -0.15286294881104023
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.17004865055757548,
+        1.0131985822915484,
+        -0.12945151100023106
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.3431819791207363,
+        6.600338582291548,
+        -0.39212270835857654
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.29720939999999996,
+      "height": 0.9917999999999998,
+      "center": [
+        0.10169727872128287,
+        0.5172985822915485,
+        -0.15286294881104023
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

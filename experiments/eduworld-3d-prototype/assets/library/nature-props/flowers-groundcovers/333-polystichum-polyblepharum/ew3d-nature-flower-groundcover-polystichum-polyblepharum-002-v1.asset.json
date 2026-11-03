@@ -1,0 +1,86 @@
+{
+  "number": 333,
+  "koreanName": "나도히초미",
+  "scientificName": "Polystichum polyblepharum",
+  "modeledTaxon": "Polystichum polyblepharum",
+  "slug": "polystichum-polyblepharum",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "나도히초미"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-polystichum-polyblepharum-002-v1",
+  "glb": "333-polystichum-polyblepharum/ew3d-nature-flower-groundcover-polystichum-polyblepharum-002-v1.glb",
+  "preview": "333-polystichum-polyblepharum/ew3d-nature-flower-groundcover-polystichum-polyblepharum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9267,
+    "depth": 1.328,
+    "height": 0.4235
+  },
+  "triangles": 13392,
+  "bytes": 1694548,
+  "habit": "fern",
+  "floralArchitecture": "fern",
+  "leafType": "fern",
+  "signature": "fern / fern / fern 잎",
+  "petalColor": "C5D7AD",
+  "foliageColor": "93B090",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.04499619751821882,
+        0.0016783871560397319,
+        -0.023614129290147667
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.16224101105804248,
+        0.0016783871560397319,
+        0.012653941616440956
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.22677771969274696,
+        0.0016783871560397319,
+        0.10487421080126808
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.19881687993908548,
+        0.0016783871560397319,
+        -0.4004670311253145
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.21521638884088878,
+        0.0016783871560397319,
+        0.43683412488663537
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "a04fcc56150ba85d33b8c7926382fa49925cb73deb9db417dd4d27ad334ed473",
+  "fileSHA256": "203b13e49c11636affaeea5b623dc357eb64b4565672d86021f9ea4fe2a8e12c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

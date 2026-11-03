@@ -1,0 +1,317 @@
+{
+  "number": 53,
+  "groupNumber": 7,
+  "group": "특징적 몸 구조의 포유동물",
+  "koreanName": "개미핥기",
+  "slug": "anteater",
+  "silhouetteCue": "긴 가는 주둥이·큰 앞발·털 꼬리",
+  "habitat": "숲·초원·특수 전시 구역",
+  "placement": "ground",
+  "scaleClass": "다양",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/053-anteater/ew3d-a160-anteater-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "anteater",
+  "form": "anteater",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-anteater-001-v1",
+  "glb": "053-anteater/ew3d-a160-anteater-001-v1.glb",
+  "preview": "053-anteater/ew3d-a160-anteater-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.46,
+    "depth": 2.4343,
+    "height": 0.7523
+  },
+  "triangles": 3576,
+  "bytes": 468280,
+  "frontAxis": "+Z",
+  "anchors": {
+    "hind.left.knee": {
+      "position": [
+        -0.09479200000000002,
+        0.271836,
+        -0.03354366121988045
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.left.hock": {
+      "position": [
+        -0.106216,
+        0.116478,
+        -0.07631166121988042
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
+    "hind.left.root": {
+      "position": [
+        -0.085,
+        0.405,
+        -0.05589966121988044
+      ],
+      "kind": "limb-root"
+    },
+    "hind.left.tip": {
+      "position": [
+        -0.11220000000000001,
+        0.035100000000000006,
+        -0.06129966121988045
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.left.contact": {
+      "position": [
+        -0.11220000000000001,
+        0.0,
+        -0.06129966121988045
+      ],
+      "kind": "ground-contact"
+    },
+    "front.left.knee": {
+      "position": [
+        -0.09479200000000002,
+        0.271836,
+        0.43813433878011954
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.left.hock": {
+      "position": [
+        -0.106216,
+        0.116478,
+        0.44445233878011947
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
+    "front.left.root": {
+      "position": [
+        -0.085,
+        0.405,
+        0.4434803387801195
+      ],
+      "kind": "limb-root"
+    },
+    "front.left.tip": {
+      "position": [
+        -0.11220000000000001,
+        0.035100000000000006,
+        0.4488803387801195
+      ],
+      "kind": "limb-tip"
+    },
+    "front.left.contact": {
+      "position": [
+        -0.11220000000000001,
+        0.0,
+        0.4488803387801195
+      ],
+      "kind": "ground-contact"
+    },
+    "hind.right.knee": {
+      "position": [
+        0.09479200000000002,
+        0.271836,
+        -0.03354366121988045
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.right.hock": {
+      "position": [
+        0.106216,
+        0.116478,
+        -0.07631166121988042
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
+    "hind.right.root": {
+      "position": [
+        0.085,
+        0.405,
+        -0.05589966121988044
+      ],
+      "kind": "limb-root"
+    },
+    "hind.right.tip": {
+      "position": [
+        0.11220000000000001,
+        0.035100000000000006,
+        -0.06129966121988045
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.right.contact": {
+      "position": [
+        0.11220000000000001,
+        0.0,
+        -0.06129966121988045
+      ],
+      "kind": "ground-contact"
+    },
+    "front.right.knee": {
+      "position": [
+        0.09479200000000002,
+        0.271836,
+        0.43813433878011954
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.right.hock": {
+      "position": [
+        0.106216,
+        0.116478,
+        0.44445233878011947
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
+    "front.right.root": {
+      "position": [
+        0.085,
+        0.405,
+        0.4434803387801195
+      ],
+      "kind": "limb-root"
+    },
+    "front.right.tip": {
+      "position": [
+        0.11220000000000001,
+        0.035100000000000006,
+        0.4488803387801195
+      ],
+      "kind": "limb-tip"
+    },
+    "front.right.contact": {
+      "position": [
+        0.11220000000000001,
+        0.0,
+        0.4488803387801195
+      ],
+      "kind": "ground-contact"
+    },
+    "eye.left": {
+      "position": [
+        -0.08913307573676836,
+        0.6442306513387744,
+        0.8081948252509993
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.08563593637676835,
+        0.6442306513387744,
+        0.8128576777309994
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.3942,
+        0.19379033878011953
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.6264000000000001,
+        0.7057703387801195
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.376137,
+        1.2171719414383082
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "길고 가는 원추 주둥이·큰 털 꼬리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+    "길고 낮은 몸의 짧은 지지 다리"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 53,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "legPosture": "low-standing",
+    "legPostureRevision": "2026-10-27-species-stance-r3",
+    "legCount": 4,
+    "bodyPlan": "quadruped",
+    "tailStyle": "thin",
+    "faceEyeScaleFactor": 1.1,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "40562b7a3268b64017604603f11662032a8e78386bd9d9244950f0a6d48f4267",
+  "fileSHA256": "31ac376921fa217cbd653cf4027ae0fac015fb4e5defdb9d32466cf4e00a0680",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "053-anteater/ew3d-a160-anteater-001-v1-side.png",
+  "visualSignature": "길고 가는 원추 주둥이·큰 털 꼬리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴 · 길고 낮은 몸의 짧은 지지 다리",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 53,
+    "face": "작은 눈을 약하게 강조하고 얼굴선을 둥글게",
+    "identity": "길고 가는 주둥이 끝을 부드럽게 처리",
+    "caution": "주둥이를 짧은 개 코로 축소하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

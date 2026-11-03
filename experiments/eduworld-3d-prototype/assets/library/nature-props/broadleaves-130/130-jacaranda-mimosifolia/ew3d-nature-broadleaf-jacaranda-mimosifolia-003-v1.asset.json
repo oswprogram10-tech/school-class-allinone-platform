@@ -1,0 +1,80 @@
+{
+  "number": 130,
+  "koreanName": "자카란다",
+  "scientificName": "Jacaranda mimosifolia",
+  "slug": "jacaranda-mimosifolia",
+  "groupNumber": 26,
+  "group": "열대·아열대 나무",
+  "architecture": "jacaranda",
+  "leafType": "bipinnate",
+  "signature": "섬세한 겹잎·보라색 꽃구름",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-jacaranda-mimosifolia-003-v1",
+  "glb": "130-jacaranda-mimosifolia/ew3d-nature-broadleaf-jacaranda-mimosifolia-003-v1.glb",
+  "preview": "130-jacaranda-mimosifolia/ew3d-nature-broadleaf-jacaranda-mimosifolia-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.084,
+    "depth": 6.7483,
+    "height": 4.5687
+  },
+  "triangles": 8888,
+  "bytes": 1127888,
+  "geometrySHA256": "e2a77e4329b42ae7a2ef11802807ac5617e9d647f6e3c598f1d301f4c27abffa",
+  "fileSHA256": "2e30e99176880796c5fde789ec79cda945138e05eefd6e2b7620f11964997eb9",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        0.06057914185183,
+        0.00807844375558507,
+        0.16313225396081732
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.030066565547082966,
+        1.7955984437555852,
+        0.3199089122171166
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.709791395925151,
+        4.365158443755586,
+        0.6778450613208873
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.28153439999999996,
+      "height": 1.7875200000000002,
+      "center": [
+        0.06057914185183,
+        0.9018384437555852,
+        0.16313225396081732
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

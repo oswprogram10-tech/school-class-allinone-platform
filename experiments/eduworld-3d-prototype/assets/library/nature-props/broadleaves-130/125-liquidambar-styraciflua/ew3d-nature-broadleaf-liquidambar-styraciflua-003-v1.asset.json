@@ -1,0 +1,80 @@
+{
+  "number": 125,
+  "koreanName": "미국풍나무",
+  "scientificName": "Liquidambar styraciflua",
+  "slug": "liquidambar-styraciflua",
+  "groupNumber": 25,
+  "group": "개성 있는 낙엽수",
+  "architecture": "specimen",
+  "leafType": "star",
+  "signature": "별 모양 잎·뾰족한 둥근 열매",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-liquidambar-styraciflua-003-v1",
+  "glb": "125-liquidambar-styraciflua/ew3d-nature-broadleaf-liquidambar-styraciflua-003-v1.glb",
+  "preview": "125-liquidambar-styraciflua/ew3d-nature-broadleaf-liquidambar-styraciflua-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.6227,
+    "depth": 5.7585,
+    "height": 6.103
+  },
+  "triangles": 5132,
+  "bytes": 654660,
+  "geometrySHA256": "91a35d88df93f9c3afcad6637c772af1762ae1f38edde2d0e7ad4067d23aac1c",
+  "fileSHA256": "bc6df386082ed689954a1eadec004775c63f69e29437e0c5aa6e354b7a74eb02",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.14607629268849998,
+        0.019193615776518003,
+        -0.029758284434463933
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.037240323171497225,
+        2.0262336157765177,
+        -0.013530721545020052
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.10507168103936937,
+        4.911353615776519,
+        -0.42840516623634844
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.31610879999999997,
+      "height": 2.00704,
+      "center": [
+        0.14607629268849998,
+        1.022713615776518,
+        -0.029758284434463933
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

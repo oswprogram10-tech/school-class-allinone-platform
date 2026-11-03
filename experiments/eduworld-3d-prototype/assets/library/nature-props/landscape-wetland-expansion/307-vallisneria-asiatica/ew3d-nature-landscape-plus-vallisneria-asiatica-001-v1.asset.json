@@ -1,0 +1,65 @@
+{
+  "number": 307,
+  "koreanName": "나사말",
+  "scientificName": "Vallisneria asiatica",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "ribbon",
+  "height": 0.65,
+  "seed": 3401358424,
+  "variantCount": 2,
+  "slug": "vallisneria-asiatica",
+  "source": {
+    "title": "NC State Extension Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "휘고 비틀리는 띠 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-vallisneria-asiatica-001-v1",
+  "glb": "307-vallisneria-asiatica/ew3d-nature-landscape-plus-vallisneria-asiatica-001-v1.glb",
+  "preview": "307-vallisneria-asiatica/ew3d-nature-landscape-plus-vallisneria-asiatica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6664,
+    "depth": 0.5109,
+    "height": 0.5586
+  },
+  "triangles": 888,
+  "bytes": 118008,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.02457276615468937,
+        0.013479405800477446,
+        -0.0008838219967644834
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.02457276615468937,
+        0.8259794058004775,
+        -0.0008838219967644834
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "2a637d7108fe429cf0f6cfdeda6ded18e6b310829bbea53183595098b25711c8",
+  "fileSHA256": "556823d49ef1ad8f47793409ae2428a793dc28549cb7fd463e97fa52d34241e6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

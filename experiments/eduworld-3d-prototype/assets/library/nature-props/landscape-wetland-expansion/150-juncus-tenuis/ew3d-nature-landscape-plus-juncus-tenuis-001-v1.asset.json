@@ -1,0 +1,73 @@
+{
+  "number": 150,
+  "koreanName": "길골풀형",
+  "scientificName": "Juncus tenuis",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "rush",
+  "height": 0.22,
+  "seed": 3560564951,
+  "variantCount": 2,
+  "slug": "juncus-tenuis",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "원통 줄기와 옆 꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-juncus-tenuis-001-v1",
+  "glb": "150-juncus-tenuis/ew3d-nature-landscape-plus-juncus-tenuis-001-v1.glb",
+  "preview": "150-juncus-tenuis/ew3d-nature-landscape-plus-juncus-tenuis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2756,
+    "depth": 0.147,
+    "height": 0.1894
+  },
+  "triangles": 1572,
+  "bytes": 205040,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.10040152511611741,
+        0.0001928369597395438,
+        -0.03637405442390047
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.10808247845477645,
+        0.0001928369597395438,
+        0.04468506666722681
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.019598474883882576,
+        0.0001928369597395438,
+        -0.03637405442390047
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "f3ba0dad20fb196532152bd7d616c5171dbd762d35e2ba0904411f8ca168038d",
+  "fileSHA256": "4c39a5eb22cd9803c0ab53c5edec61f6d7ff1d182d827d636d32c587c3b2035b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

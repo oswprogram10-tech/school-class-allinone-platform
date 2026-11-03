@@ -1,0 +1,86 @@
+{
+  "number": 241,
+  "koreanName": "송엽국",
+  "scientificName": "Delosperma cooperi",
+  "modeledTaxon": "Delosperma cooperi",
+  "slug": "delosperma-cooperi",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "송엽국"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-delosperma-cooperi-002-v1",
+  "glb": "241-delosperma-cooperi/ew3d-nature-flower-groundcover-delosperma-cooperi-002-v1.glb",
+  "preview": "241-delosperma-cooperi/ew3d-nature-flower-groundcover-delosperma-cooperi-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3865,
+    "depth": 0.6894,
+    "height": 0.1222
+  },
+  "triangles": 1936,
+  "bytes": 251520,
+  "habit": "succulent",
+  "floralArchitecture": "iceplant",
+  "leafType": "succulent",
+  "signature": "succulent / iceplant / succulent 잎 / 14갈래 기본 화피",
+  "petalColor": "D4ABD0",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0020065695415922152,
+        0.0,
+        -0.017910730130144575
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.032139916502242544,
+        0.0,
+        -0.00734798419999739
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.08115825216992814,
+        0.0,
+        0.019510330804348518
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.0427923057941872,
+        0.0,
+        -0.12766571173299657
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.04756851367011993,
+        0.0,
+        0.11619063785757622
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "fd98703163436651c889425be408a2bbb14b87a5def2770a49df44f92369e64a",
+  "fileSHA256": "11eaa07c28521d059603b65c94ec259b2b0d7c60c7107dee524f5977228a46d5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "number": 69,
+  "typeNumber": 20,
+  "family": "tower",
+  "typeName": "타워형 아파트",
+  "groupNumber": 3,
+  "group": "저층~고층 공동주택",
+  "variant": 1,
+  "variantName": "사각 타워",
+  "name": "타워형 아파트 · 사각 타워",
+  "features": "사각 타워",
+  "assetId": "ew3d-bld-res-urban-tower-001-v1",
+  "glb": "20-tower/ew3d-bld-res-urban-tower-001-v1.glb",
+  "dimensions": {
+    "width": 5.3,
+    "depth": 5.82,
+    "height": 21.05
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 2.83,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 10328,
+  "bytes": 1307952,
+  "geometrySHA256": "d39dc501f5e55cf90c9442fbe879a47791035ce0053cc937c456c8eeba1a6676",
+  "fileSHA256": "6aeea5b5d632ac6eb519374e4fb918425f9319055673da0a2313ba2c8f6b92e2",
+  "preview": "20-tower/ew3d-bld-res-urban-tower-001-v1-oblique.png",
+  "frontPreview": "20-tower/ew3d-bld-res-urban-tower-001-v1-front.png",
+  "sidePreview": "20-tower/ew3d-bld-res-urban-tower-001-v1-side.png",
+  "koreanName": "타워형 아파트",
+  "englishName": "urban tower structure 1",
+  "dimensionsGameUnits": {
+    "width": 5.3,
+    "depth": 5.82,
+    "height": 21.05
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        10.06,
+        -0.26
+      ],
+      "size": [
+        4.9,
+        19.799999999999997,
+        4.9
+      ],
+      "rotation": 0,
+      "floors": 12
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 20,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

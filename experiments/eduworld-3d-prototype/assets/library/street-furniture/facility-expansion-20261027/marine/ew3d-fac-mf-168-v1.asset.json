@@ -1,0 +1,68 @@
+{
+  "number": 98,
+  "researchId": "MF-168",
+  "assetId": "ew3d-fac-mf-168-v1",
+  "name": "항만 계류 돌핀",
+  "field": "해양·항만",
+  "family": "marine",
+  "group": "equipment.facility.marine",
+  "features": "독립 말뚝 플랫폼·연결 보행교",
+  "drawnFunctionalFeatures": [
+    "고유 기능 조형 항만 계류 돌핀",
+    "독립 말뚝 플랫폼·연결 보행교"
+  ],
+  "assetUnit": "옥외 고정 설비",
+  "catalogueCategory": "outdoor-equipment",
+  "glb": "../../street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-168-v1.glb",
+  "gamePath": "assets/library/street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-168-v1.glb",
+  "dimensions": {
+    "width": 5.0,
+    "depth": 3.1,
+    "height": 1.4
+  },
+  "entrance": null,
+  "interiorType": null,
+  "triangles": 196,
+  "bytes": 29328,
+  "geometrySHA256": "9f6e0427aaf4ded1e2654d777a5dd86a0b78616ac2546d0269e1858313a2eeeb",
+  "fileSHA256": "f714e81ee2b40a859338cab5e390efda4235876a4079d83d273c3a9cec1cbe09",
+  "preview": "../../street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-168-v1-oblique.png",
+  "frontPreview": "../../street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-168-v1-front.png",
+  "sidePreview": "../../street-furniture/facility-expansion-20261027/marine/ew3d-fac-mf-168-v1-side.png",
+  "sourceRefs": [
+    "port"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": false,
+  "koreanName": "항만 계류 돌핀",
+  "dimensionsGameUnits": {
+    "width": 5.0,
+    "depth": 3.1,
+    "height": 1.4
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": false,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "정해진 부지 경계와 고정 설비만. 차량·선박·크레인 애니메이션·실제 운영 기능은 별도 작업.",
+  "comparison": {
+    "name": "등대 관리동 · A · 기본형",
+    "id": "model:ew3d-bld-cct-t13-12-a-v1",
+    "assetId": "ew3d-bld-cct-t13-12-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/T13/ew3d-bld-cct-t13-12-a-v1.glb"
+  },
+  "differences": "보유 명세의 ‘등대 관리동’와 비교해 독립 말뚝 플랫폼·연결 보행교의 전용 구성은 명시되지 않았다. 별도 공정·장치와 배치 단위를 가진 후보로 분류했다. 메시를 직접 대조하면 일부가 이미 표현되어 있을 수 있다.",
+  "collisionRecommendation": "blocking conservative equipment footprint; no runtime operation"
+}

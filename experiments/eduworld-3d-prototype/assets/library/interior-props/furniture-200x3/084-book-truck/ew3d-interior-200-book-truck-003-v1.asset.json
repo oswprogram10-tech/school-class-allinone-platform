@@ -1,0 +1,80 @@
+{
+  "number": 84,
+  "localIndex": 3,
+  "groupNumber": 9,
+  "group": "도서관 가구",
+  "koreanName": "북트럭",
+  "scientificName": "book truck",
+  "slug": "book-truck",
+  "form": "book-truck",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "1열·4단 수납 · 캐스터 네 바퀴 · 다단·모듈형",
+  "designFeatures": [
+    "1열·4단 수납",
+    "캐스터 네 바퀴",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-book-truck-003-v1",
+  "glb": "084-book-truck/ew3d-interior-200-book-truck-003-v1.glb",
+  "preview": "084-book-truck/ew3d-interior-200-book-truck-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.113,
+    "depth": 0.5626,
+    "height": 0.9978
+  },
+  "triangles": 432,
+  "bytes": 61368,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.1767975432332819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.38304754323328194,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        0.589297543233282,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.0,
+        0.7955475432332819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "069624e585e0be0c5c5938aa5060498c75ea393d3c644d0fbfb8d67746e685b6",
+  "fileSHA256": "eae3ab1731e6a3d85c7383eca230603fcc44e302d11b6d0ddabbb448abcdaccd",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

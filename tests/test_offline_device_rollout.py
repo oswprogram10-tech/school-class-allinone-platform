@@ -1,0 +1,53 @@
+import io
+import base64
+import hashlib
+import json
+import tarfile
+import unittest
+from scripts.offline_device_rollout import archive_source, source_environment, main_fingerprint, reuse_issuer, checked_update_anchor, RUNTIME
+
+class RolloutBoundaryTests(unittest.TestCase):
+    def test_reviewed_main_update_requires_exact_pinned_revision(self):
+        service=self.main();state={'main_config_sha256':'previously-verified-deployment'}
+        with self.assertRaises(RuntimeError):checked_update_anchor(state,service)
+        with self.assertRaises(RuntimeError):checked_update_anchor(state,service,'wrong-revision')
+        self.assertEqual(checked_update_anchor(state,service,service['latestReadyRevision']),main_fingerprint(service))
+    def test_update_reuses_only_verified_active_public_issuer_metadata(self):
+        raw=bytes([42])*32
+        policy={"credential_signing_key_ids":["test-issuer"],"credential_keys":{"test-issuer":base64.b64encode(raw).decode()}}
+        state={"credential_key_id":"test-issuer","verified":True,"secret_version":"1"}
+        metadata=reuse_issuer(policy,state)
+        self.assertEqual(metadata["fingerprint"],hashlib.sha256(raw).hexdigest())
+        for changed in ({**state,"verified":False},{**state,"secret_version":None},{**state,"credential_key_id":"foreign"}):
+            with self.assertRaises(RuntimeError):reuse_issuer(policy,changed)
+    def main(self):
+        return {"template":{"serviceAccount":RUNTIME,"containers":[{"env":[
+            {"name":"THINKGROW_SERVICE_STATE","value":"active"},
+            {"name":"THINKGROW_PRODUCTION_VERIFIED","value":"1"},
+            {"name":"THINKGROW_PUBLIC_ORIGIN","value":"https://school.example"},
+            {"name":"THINKGROW_SECRET_MASTER_KEY","valueSource":{"secretKeyRef":{"secret":"synthetic-master","version":"1"}}},
+            {"name":"OTHER_PRIVATE_KEY","value":"must-not-copy"}]}]},"traffic":[],"latestReadyRevision":"synthetic"}
+    def test_source_archive_is_deterministic_and_has_no_site_or_keys(self):
+        first,count=archive_source();second,_=archive_source();self.assertEqual(first,second)
+        with tarfile.open(fileobj=io.BytesIO(first),mode="r:gz") as tar:
+            names=tar.getnames();self.assertEqual(len(names),count)
+            self.assertIn("cloud/offline_api_server.py",names)
+            self.assertIn("cloud/Dockerfile.offline",names)
+            for name in names:
+                self.assertTrue(name==".dockerignore" or name in {"cloud/Dockerfile.offline","cloud/requirements-offline.txt"} or (name.startswith("cloud/") and name.count("/")==1 and name.endswith(".py")))
+    def test_environment_uses_only_allowlist_and_secret_reference(self):
+        before=self.main();env=source_environment(before)
+        self.assertNotIn("OTHER_PRIVATE_KEY",{e["name"] for e in env})
+        self.assertNotIn("THINKGROW_SERVICE_STATE",{e["name"] for e in env})
+        self.assertTrue(next(e for e in env if e["name"]=="THINKGROW_SECRET_MASTER_KEY")["valueSource"])
+        self.assertEqual(before,self.main())
+    def test_plaintext_master_and_unverified_source_are_rejected(self):
+        before=self.main();before["template"]["containers"][0]["env"][3]={"name":"THINKGROW_SECRET_MASTER_KEY","value":"never-copy"}
+        with self.assertRaises(RuntimeError):source_environment(before)
+        before=self.main();before["template"]["containers"][0]["env"][1]["value"]="0"
+        with self.assertRaises(RuntimeError):source_environment(before)
+    def test_main_fingerprint_detects_traffic_and_template_change(self):
+        before=self.main();fingerprint=main_fingerprint(before)
+        before["traffic"]=[{"percent":100,"revision":"changed"}]
+        self.assertNotEqual(fingerprint,main_fingerprint(before))
+if __name__=="__main__":unittest.main()

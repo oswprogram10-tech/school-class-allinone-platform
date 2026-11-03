@@ -1,0 +1,65 @@
+{
+  "number": 283,
+  "koreanName": "아졸라 카롤리니아나",
+  "scientificName": "Azolla caroliniana",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "azolla",
+  "height": 0.03,
+  "seed": 301699719,
+  "variantCount": 2,
+  "slug": "azolla-caroliniana",
+  "source": {
+    "title": "UF/IFAS Lake Okeechobee aquatic plant guide bibliography",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/357394/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "분지된 겹친 작은 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-azolla-caroliniana-001-v1",
+  "glb": "283-azolla-caroliniana/ew3d-nature-landscape-plus-azolla-caroliniana-001-v1.glb",
+  "preview": "283-azolla-caroliniana/ew3d-nature-landscape-plus-azolla-caroliniana-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5866,
+    "depth": 0.5402,
+    "height": 0.1485
+  },
+  "triangles": 4992,
+  "bytes": 635012,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        0.0006418344543028809,
+        0.133,
+        -0.012032196628608549
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        0.0006418344543028809,
+        -0.007000000000000006,
+        -0.012032196628608549
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "f865dc9854ac37a8f0e08e57b133c16c79dfbf5e61931a6dbc76848a994c2525",
+  "fileSHA256": "0950e01b83b907ac39db283cc15fd168029db36b454fffd0dc734059845ccc34",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

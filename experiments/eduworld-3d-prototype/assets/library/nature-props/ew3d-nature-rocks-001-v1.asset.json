@@ -1,0 +1,33 @@
+{
+  "number": 7,
+  "slug": "rocks",
+  "koreanName": "바위·암석 군집",
+  "variant": 1,
+  "variantName": "둥근 돌",
+  "group": "자연물",
+  "folder": "nature-props",
+  "assetId": "ew3d-nature-rocks-001",
+  "glb": "nature-props/ew3d-nature-rocks-001-v1.glb",
+  "preview": "nature-props/ew3d-nature-rocks-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3186,
+    "depth": 1.0079,
+    "height": 0.65
+  },
+  "triangles": 52,
+  "bytes": 11276,
+  "geometrySHA256": "2201b2512557d260693007656f7dcbe49ae78642f9e5240bd7f4b2956c7297b1",
+  "fileSHA256": "819b4a73312387dce421ed2aa8ca8d859edcd8555efb17a5d76575074212eeda",
+  "anchors": {},
+  "regions": [],
+  "notes": [],
+  "rule": "폭0.4~3. 꼭짓점과 면 기울기로 형태를 바꾸고 아랫면을 접지시킵니다. 통행 가능한 틈은 충돌 제안에서도 유지합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

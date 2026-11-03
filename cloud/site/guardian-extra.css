@@ -1,0 +1,39 @@
+.accept-invite-form{display:flex;align-items:end;gap:12px;padding:18px 0;border-bottom:1px solid #e8edf0}
+.accept-invite-form label{display:grid;gap:7px;flex:1;font-size:13px;font-weight:650;color:#475561}
+.accept-invite-form input{width:100%;min-height:42px;border:1px solid #dce3e8;border-radius:8px;padding:10px 12px;font:inherit;font-size:14px}
+.accept-invite-form button{flex:0 0 auto}
+@media(max-width:760px){.accept-invite-form{align-items:stretch;flex-direction:column}}
+
+.portal-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:22px 0 20px;padding:5px;border-radius:11px;background:#f0f3f5}
+.portal-panel{display:grid;gap:16px}
+.thread-card{display:grid;gap:14px;padding:18px;border:1px solid #e5ebef;border-radius:14px;background:#fbfcfd}
+.thread-heading h3{margin:0;font-size:17px;letter-spacing:-.02em}
+.thread-meta{margin:5px 0 0;color:#74808a;font-size:12px;line-height:1.6}
+.message-thread{display:grid;gap:10px;max-height:420px;overflow:auto;padding:4px}
+.message-row{display:grid;gap:4px;justify-self:start;max-width:min(82%,520px);padding:10px 12px;border-radius:12px;background:#eef3f6}
+.message-row.from-teacher{justify-self:start;background:#eef3f6}
+.message-row.from-guardian{justify-self:end;background:#e3f1ee}
+.message-row strong{font-size:11px;color:#536270}
+.message-body{margin:0;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.message-time{margin:0;font-size:11px;color:#7d8a94}
+.message-translation{margin-top:6px;padding-top:6px;border-top:1px dashed #c9d4da}
+.message-translation strong{font-size:11px;color:#23766c}
+.message-translation p{margin:2px 0 0;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.reply-form{display:grid;gap:8px}
+.reply-form label,.notice-card label{display:grid;gap:6px;font-size:12px;font-weight:650;color:#475561}
+.reply-form textarea,.notice-card textarea{width:100%;min-height:74px;border:1px solid #dce3e8;border-radius:8px;padding:10px 12px;font:inherit;font-size:14px;resize:vertical}
+.reply-form button{justify-self:end}
+.notice-card{display:grid;gap:10px;padding:16px;border:1px solid #e5ebef;border-radius:12px;background:#fff}
+.notice-card h4{margin:0;font-size:12px;font-weight:800;letter-spacing:.04em;color:#23766c}
+.notice-card h5{margin:0;font-size:16px;letter-spacing:-.02em}
+.notice-content{margin:0;font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.notice-reply-state{margin:0;font-size:13px;font-weight:650;color:#23766c}
+.notice-reply-message{margin:0;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.notice-choices{display:flex;flex-wrap:wrap;gap:8px}
+.notice-choices button{flex:1 1 120px}
+.notice-disclaimer{margin:0;padding:10px 12px;border-radius:8px;background:#f4f6f7;color:#66747f;font-size:11px;line-height:1.6}
+.secondary.danger{color:#a33a3a;border-color:#ecd3d3;background:#fdf4f4}
+@media(max-width:760px){
+  .portal-tabs{grid-template-columns:1fr}
+  .message-row{max-width:92%}
+}

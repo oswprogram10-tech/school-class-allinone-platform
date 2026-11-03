@@ -1,0 +1,60 @@
+{
+  "number": 7,
+  "localIndex": 6,
+  "groupNumber": 1,
+  "group": "의자·스툴",
+  "koreanName": "쌓아 보관하는 의자",
+  "scientificName": "stacking chair",
+  "slug": "stacking-chair",
+  "form": "stacking-chair",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "sled 좌석 프레임 · 보강·분할형",
+  "designFeatures": [
+    "sled 좌석 프레임",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-stacking-chair-002-v1",
+  "glb": "007-stacking-chair/ew3d-interior-200-stacking-chair-002-v1.glb",
+  "preview": "007-stacking-chair/ew3d-interior-200-stacking-chair-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4656,
+    "depth": 0.483,
+    "height": 0.6986
+  },
+  "triangles": 236,
+  "bytes": 35860,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        0.0,
+        0.41455257323279093,
+        0.0
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "15c7f1181fcf7d09700849fb6e646b853541e22b9260bfd2442494dd440f77d7",
+  "fileSHA256": "f574d62a2cb924934febf6aa331a3b3a59e6baa2df8dc1e9f3088925848e1080",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "number": 273,
+  "koreanName": "라미움",
+  "scientificName": "Lamium maculatum",
+  "modeledTaxon": "Lamium maculatum",
+  "slug": "lamium-maculatum",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "라미움"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-lamium-maculatum-001-v1",
+  "glb": "273-lamium-maculatum/ew3d-nature-flower-groundcover-lamium-maculatum-001-v1.glb",
+  "preview": "273-lamium-maculatum/ew3d-nature-flower-groundcover-lamium-maculatum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3685,
+    "depth": 0.4418,
+    "height": 0.204
+  },
+  "triangles": 6738,
+  "bytes": 856420,
+  "habit": "mat",
+  "floralArchitecture": "snap",
+  "leafType": "heart",
+  "signature": "mat / snap / heart 잎 / 5갈래 기본 화피 / 특징적 반점",
+  "petalColor": "D9B4D0",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.013708032597893535,
+        0.004108704211218531,
+        0.00519312716886243
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.045432758048534055,
+        0.004108704211218531,
+        0.00519312716886243
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.04359228328076298,
+        0.004108704211218531,
+        0.057685250670558325
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.02290620382403016,
+        0.004108704211218531,
+        -0.09962306385236472
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "1315fc9fbab723f2b3170ff491c5e4047c7c6aa6736f7d549952cd69fe1ebadb",
+  "fileSHA256": "e9fcd08b667c5d8eec68d6271dd7f1429a3df572c85d9cb50d005b44405fb556",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "number": 55,
+  "slug": "culturalreplica",
+  "koreanName": "문화·역사 유물",
+  "variant": 1,
+  "variantName": "토기",
+  "group": "생활·문화",
+  "folder": "theme-props",
+  "assetId": "ew3d-theme-culturalreplica-001",
+  "glb": "theme-props/ew3d-theme-culturalreplica-001-v1.glb",
+  "preview": "theme-props/ew3d-theme-culturalreplica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4199,
+    "depth": 0.4136,
+    "height": 0.35
+  },
+  "triangles": 804,
+  "bytes": 107052,
+  "geometrySHA256": "b902bd097a55f4e5eb5c83a846bae5009068ec75cd3f781baacf89307961bad7",
+  "fileSHA256": "c058811c8c3857d3434382293ce172c152dae86eb22ac2d06a08539d80ec1b21",
+  "anchors": {},
+  "regions": [],
+  "notes": [
+    "Generic teaching replica inspired by vessel/tool construction, not an authenticated historical artifact. No specific period or culture is claimed."
+  ],
+  "rule": "실제 도구 비례 또는 전시용 확대 비율 명시. 시대·용도·원형 자료와 단순화한 부분을 사양에 기록하고 서로 다른 시대 요소를 임의 혼합하지 않습니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

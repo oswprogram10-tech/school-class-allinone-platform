@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 26,
+  "slug": "tooth",
+  "variant": 1,
+  "koreanName": "치아 단면·턱 모형",
+  "variationName": "두 뿌리 치아 단면",
+  "assetId": "ew3d-prop-edu-tooth-001",
+  "glb": "ew3d-prop-edu-tooth-001-v1.glb",
+  "preview": "ew3d-prop-edu-tooth-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6875,
+    "depth": 0.55,
+    "height": 0.9396
+  },
+  "triangles": 590,
+  "bytes": 80556,
+  "meshSHA256": "1897904b2dbdf6cd2b8406294e6cf75d97979097454163c33e31fedbc3dd2528",
+  "features": [
+    "two-root tooth section with enamel and pulp"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

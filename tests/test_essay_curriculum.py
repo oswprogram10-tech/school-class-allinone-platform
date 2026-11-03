@@ -165,4 +165,46 @@ class CurriculumTests(unittest.TestCase):
             self.assertEqual({r[0] for r in db.execute('SELECT status FROM assignments WHERE id IN (SELECT assignment_id FROM essay_bundle_items)')},{'published'})
 
 
+    def test_a05_official_claims_and_unverified_material_are_not_trusted(self):
+        claimed=package();claimed['release']['review_status']='official_approved'
+        preview=self.store.curriculum_preview('t',{'package':claimed})
+        self.assertEqual(preview['package']['release']['review_status'],'reviewed')
+        imported=self.store.curriculum_import('t',{'package':preview['package'],'reviewed':True,'preview_hash':preview['preview_hash']})
+        listed=self.store.curriculum_search('t',release_id=imported['id'])
+        self.assertEqual(listed['releases'][0]['document']['review_status'],'reviewed')
+        self.assertNotIn('official_approved',json.dumps(listed,ensure_ascii=False))
+
+        unverified=package(2);unverified['release']['edition']='synthetic-unverified'
+        unverified['release']['review_status']='unverified'
+        _,blocked=self.load(document=unverified)
+        with self.assertRaises(EssayError) as ctx:
+            self.store.problem('t',self.learning_problem(blocked[0]['id']))
+        self.assertEqual(ctx.exception.status,409)
+        self.assertIn('검수 상태가 확인되지 않은',str(ctx.exception))
+
+        _,usable=self.load(document=package(3))
+        standard_id=usable[0]['id']
+        p=self.store.problem('t',self.learning_problem(standard_id))
+        aid=self.store.assignment('t',{'class_id':self.class_id,'problem_id':p['id']})['id']
+        draft=self.store.assignment('t',{'class_id':self.class_id,'problem_id':p['id'],'draft':True})['id']
+        self.store.save(self.sid,{'assignment_id':aid,'body':'합성 제출 답안','expected_version':0,'submit':True})
+        before=self.store.learning_analysis('t',self.class_id)
+        self.assertIn(standard_id,{row['id'] for row in before['standards_progress']})
+        self.assertTrue(any(row['standard_id']==standard_id for row in before['student_evidence']))
+        # Legacy rows can predate the gate: flip only the released status, then
+        # confirm analysis and later deployment refuse the unverified material.
+        with self.store.connection() as db:
+            row=db.execute('SELECT id,document FROM curriculum_releases WHERE owner_id=? AND id IN (SELECT release_id FROM standards WHERE id=?)',('t',standard_id)).fetchone()
+            document=json.loads(row['document']);document['review_status']='unverified'
+            db.execute('UPDATE curriculum_releases SET document=? WHERE id=?',
+                       (json.dumps(document,ensure_ascii=False,sort_keys=True,separators=(',',':')),row['id']))
+        after=self.store.learning_analysis('t',self.class_id)
+        self.assertNotIn(standard_id,{row['id'] for row in after['standards_progress']})
+        self.assertFalse(any(row['standard_id']==standard_id for row in after['student_evidence']))
+        with self.assertRaises(EssayError) as publish:
+            self.store.assignment_state('t',{'assignment_id':draft,'state':'published'})
+        self.assertEqual(publish.exception.status,409)
+        with self.assertRaises(EssayError):
+            self.store.problem('t',self.learning_problem(standard_id))
+
 if __name__=='__main__':unittest.main()

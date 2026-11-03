@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 56,
+  "slug": "fractions",
+  "variant": 1,
+  "koreanName": "분수 원판·막대 교구대",
+  "variationName": "원형 분수 조각",
+  "assetId": "ew3d-prop-edu-fractions-001",
+  "glb": "ew3d-prop-edu-fractions-001-v1.glb",
+  "preview": "ew3d-prop-edu-fractions-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.75,
+    "height": 0.33
+  },
+  "triangles": 472,
+  "bytes": 65692,
+  "meshSHA256": "9aaf1a1513b00f73571200a4f4334b50e2c5459f05f15a0c9be0e2564974a5af",
+  "features": [
+    "halves, quarters and eighths circular manipulatives"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

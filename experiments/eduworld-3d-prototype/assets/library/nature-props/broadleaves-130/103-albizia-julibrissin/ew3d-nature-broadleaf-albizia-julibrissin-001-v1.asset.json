@@ -1,0 +1,79 @@
+{
+  "number": 103,
+  "koreanName": "자귀나무",
+  "scientificName": "Albizia julibrissin",
+  "slug": "albizia-julibrissin",
+  "groupNumber": 21,
+  "group": "콩과 나무",
+  "architecture": "umbrella",
+  "leafType": "bipinnate",
+  "signature": "우산형 가지·섬세한 겹잎·분홍 꽃",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-albizia-julibrissin-001-v1",
+  "glb": "103-albizia-julibrissin/ew3d-nature-broadleaf-albizia-julibrissin-001-v1.glb",
+  "preview": "103-albizia-julibrissin/ew3d-nature-broadleaf-albizia-julibrissin-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.1075,
+    "depth": 6.8252,
+    "height": 3.8319
+  },
+  "triangles": 7160,
+  "bytes": 909852,
+  "geometrySHA256": "ae0b35d1bb53a33677d88b13b91eb3448b79e7ae4973490456296be23809fed1",
+  "fileSHA256": "098fcc0001b3c9e0171c0b03477d42939061f96d67214639b87fb2ae8674799c",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.01672570793706596,
+        0.002559618249207631,
+        0.02552587631362324
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.019669958370947885,
+        1.5065596182492076,
+        0.04844368625102616
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.026453902810064746,
+        3.668559618249208,
+        0.036049990167166125
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.23687999999999998,
+      "height": 1.504,
+      "center": [
+        -0.01672570793706596,
+        0.7545596182492076,
+        0.02552587631362324
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

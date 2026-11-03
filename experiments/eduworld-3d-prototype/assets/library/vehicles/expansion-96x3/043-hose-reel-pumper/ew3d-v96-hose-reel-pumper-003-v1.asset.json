@@ -1,0 +1,135 @@
+{
+  "number": 43,
+  "groupNumber": 8,
+  "group": "소방 차량",
+  "name": "호스릴 펌프차",
+  "slug": "hose-reel-pumper",
+  "identifyingStructure": "옆 펌프 패널·호스릴",
+  "status": "generated",
+  "existingGLB": "ew3d-vehicle-fire-engine-001-v1.glb",
+  "existingVariationName": "호스릴 펌프차",
+  "newGLBCreated": true,
+  "koreanName": "호스릴 펌프차",
+  "scientificName": "hose reel pumper",
+  "form": "hose-reel-pumper",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 3,
+  "variantName": "다단 장비·운반형",
+  "visualSignature": "2축 바퀴 · 분리 운전석 · 4단 패널 보강 · 측면 펌프·호스릴 · 소방 장비 설계 3",
+  "designFeatures": [
+    "2축 바퀴",
+    "분리 운전석",
+    "4단 패널 보강",
+    "측면 펌프·호스릴",
+    "소방 장비 설계 3"
+  ],
+  "assetId": "ew3d-v96-hose-reel-pumper-003-v1",
+  "glb": "043-hose-reel-pumper/ew3d-v96-hose-reel-pumper-003-v1.glb",
+  "preview": "043-hose-reel-pumper/ew3d-v96-hose-reel-pumper-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4784,
+    "depth": 3.755,
+    "height": 1.8527
+  },
+  "triangles": 2664,
+  "bytes": 344664,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.62,
+        0.2827290945327288,
+        1.1583999999999999
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.62,
+        0.2827290945327288,
+        1.1583999999999999
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.62,
+        0.2827290945327288,
+        -1.1583999999999999
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.62,
+        0.2827290945327288,
+        -1.1583999999999999
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-4": {
+      "position": [
+        -0.0,
+        0.9112290945327287,
+        -1.267
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.8774999999999997
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d9a220ee66f828ccdf3d0425aad6f2106e76f7589a3e41d75ad5bebc066144da",
+  "fileSHA256": "3ce8a97b4a82051682b079cedb6beab8a3773fa607485eb58f6e1935e945c598",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

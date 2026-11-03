@@ -1,0 +1,110 @@
+{
+  "number": 109,
+  "typeNumber": 32,
+  "family": "coliving",
+  "typeName": "코리빙 주거",
+  "groupNumber": 5,
+  "group": "생활 목적별 독립 주거",
+  "variant": 2,
+  "variantName": "큰 공용층",
+  "name": "코리빙 주거 · 큰 공용층",
+  "features": "큰 공용층",
+  "assetId": "ew3d-bld-res-urban-coliving-002-v1",
+  "glb": "32-coliving/ew3d-bld-res-urban-coliving-002-v1.glb",
+  "dimensions": {
+    "width": 7.2,
+    "depth": 5.82,
+    "height": 10.34
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 2.83,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 6320,
+  "bytes": 802952,
+  "geometrySHA256": "e3b4c198d347806b5847d5e0bc592455d81a91adbe048f3dffb7d2dd8b1642c0",
+  "fileSHA256": "2df71b02d185e400f594a6cc44b77e17785b4da0a9f64d7569e36b0dafcd1b1a",
+  "preview": "32-coliving/ew3d-bld-res-urban-coliving-002-v1-oblique.png",
+  "frontPreview": "32-coliving/ew3d-bld-res-urban-coliving-002-v1-front.png",
+  "sidePreview": "32-coliving/ew3d-bld-res-urban-coliving-002-v1-side.png",
+  "koreanName": "코리빙 주거",
+  "englishName": "urban coliving structure 2",
+  "dimensionsGameUnits": {
+    "width": 7.2,
+    "depth": 5.82,
+    "height": 10.34
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        2.635,
+        -0.26
+      ],
+      "size": [
+        6.5,
+        4.949999999999999,
+        4.6
+      ],
+      "rotation": 0,
+      "floors": 3
+    },
+    {
+      "center": [
+        0.0,
+        0.985,
+        -0.26
+      ],
+      "size": [
+        6.8,
+        1.65,
+        4.9
+      ],
+      "rotation": 0,
+      "floors": 1
+    },
+    {
+      "center": [
+        0.0,
+        7.585,
+        -0.26
+      ],
+      "size": [
+        5.6,
+        4.949999999999999,
+        4
+      ],
+      "rotation": 0,
+      "floors": 3
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 32,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

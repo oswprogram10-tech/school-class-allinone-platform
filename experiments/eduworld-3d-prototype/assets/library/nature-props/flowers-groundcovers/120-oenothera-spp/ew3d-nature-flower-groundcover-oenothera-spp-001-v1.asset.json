@@ -1,0 +1,62 @@
+{
+  "number": 120,
+  "koreanName": "큰달맞이꽃류 대표형",
+  "scientificName": "Oenothera spp.",
+  "modeledTaxon": "Oenothera glazioviana",
+  "slug": "oenothera-spp",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "representative-group",
+  "scopeNote": "원 목록의 포괄 항목을 대표 형태로 제작",
+  "sourceLabels": [
+    "큰달맞이꽃류"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-oenothera-spp-001-v1",
+  "glb": "120-oenothera-spp/ew3d-nature-flower-groundcover-oenothera-spp-001-v1.glb",
+  "preview": "120-oenothera-spp/ew3d-nature-flower-groundcover-oenothera-spp-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4121,
+    "depth": 0.4657,
+    "height": 0.6022
+  },
+  "triangles": 1476,
+  "bytes": 192916,
+  "habit": "clump",
+  "floralArchitecture": "poppy",
+  "leafType": "lance",
+  "signature": "clump / poppy / lance 잎 / 4갈래 기본 화피",
+  "petalColor": "E7D27F",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.016918374552742615,
+        0.0017039875681510218,
+        0.023034761299618248
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.016918374552742615,
+        0.0017039875681510218,
+        0.023034761299618248
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "956b9f9e163576b6b8d92182e295c361864792ab449794db2c4274472856c08e",
+  "fileSHA256": "edaf77b69f9d3f009f2b7d75314c0ff04bc07d4523f9660e2c9a7184d56d127d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "number": 25,
+  "koreanName": "물박달나무",
+  "scientificName": "Betula dahurica",
+  "slug": "betula-dahurica",
+  "groupNumber": 5,
+  "group": "자작나무",
+  "architecture": "birch",
+  "leafType": "toothed",
+  "signature": "갈라져 벗겨지는 수피·열린 가지",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-betula-dahurica-003-v1",
+  "glb": "025-betula-dahurica/ew3d-nature-broadleaf-betula-dahurica-003-v1.glb",
+  "preview": "025-betula-dahurica/ew3d-nature-broadleaf-betula-dahurica-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.3024,
+    "depth": 5.5252,
+    "height": 5.6219
+  },
+  "triangles": 3384,
+  "bytes": 433656,
+  "geometrySHA256": "50f0a348fd1b3089e663e2141ba99f63150a23480e8531d2a9a198d8a77270bb",
+  "fileSHA256": "efb906ea9484485921d776b082ddd3b07f8d6afc7d144f5ef0bee20dd4ebd91f",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.32048562436156547,
+        0.013319650208971046,
+        -0.26428152835966134
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.22000671913790237,
+        1.863559650208971,
+        -0.2611343151341868
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.44273984525056964,
+        4.523279650208972,
+        -0.7039720583238551
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.24284399999999998,
+      "height": 1.85024,
+      "center": [
+        0.32048562436156547,
+        0.9384396502089711,
+        -0.26428152835966134
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

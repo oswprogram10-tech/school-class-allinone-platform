@@ -1,0 +1,60 @@
+{
+  "number": 17,
+  "slug": "road",
+  "koreanName": "도로 외형 모듈",
+  "variant": 2,
+  "variantName": "곡선",
+  "group": "길·높이 연결",
+  "folder": "path-modules",
+  "assetId": "ew3d-path-road-002",
+  "glb": "path-modules/ew3d-path-road-002-v1.glb",
+  "preview": "path-modules/ew3d-path-road-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 9.6,
+    "depth": 9.6,
+    "height": 0.1
+  },
+  "triangles": 144,
+  "bytes": 23480,
+  "geometrySHA256": "b236e45fd10d1233615cb6d58acc0586cb9113fe128c6630bf68f3923e85083d",
+  "fileSHA256": "47f937cdd186e7206cee0bc4ec23be19394586b4471ae49c3989b0405de0ccdd",
+  "anchors": {
+    "entry": {
+      "position": [
+        1.6000000000000005,
+        0.1,
+        -4.8
+      ],
+      "tangent": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "exit": {
+      "position": [
+        -4.8,
+        0.1,
+        1.6000000000000005
+      ],
+      "tangent": [
+        -1,
+        0,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Nominal width 6.4 matches map.js default road segment width. Custom road widths require a matching skin profile."
+  ],
+  "rule": "길이3·6·12. 실제 도로 생성기의 폭을 기준으로 하며 접속점의 위치·접선·높이를 맞춥니다. 경사로에서는 지형을 따르는 처리가 필요합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

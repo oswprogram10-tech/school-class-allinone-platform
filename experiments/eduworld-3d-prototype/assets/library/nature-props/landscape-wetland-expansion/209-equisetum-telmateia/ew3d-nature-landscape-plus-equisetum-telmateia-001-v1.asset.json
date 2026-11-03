@@ -1,0 +1,97 @@
+{
+  "number": 209,
+  "koreanName": "큰속새형",
+  "scientificName": "Equisetum telmateia",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "horsetail",
+  "height": 0.9,
+  "seed": 256121076,
+  "variantCount": 2,
+  "slug": "equisetum-telmateia",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "마디 줄기와 고리형 가지",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-equisetum-telmateia-001-v1",
+  "glb": "209-equisetum-telmateia/ew3d-nature-landscape-plus-equisetum-telmateia-001-v1.glb",
+  "preview": "209-equisetum-telmateia/ew3d-nature-landscape-plus-equisetum-telmateia-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5423,
+    "depth": 0.4859,
+    "height": 0.8125
+  },
+  "triangles": 2120,
+  "bytes": 274560,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.15413426787091986,
+        0.0003599113764813922,
+        0.014585525970451596
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.09604653641415282,
+        0.0003599113764813922,
+        0.11185647127980436
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.022722645629599095,
+        0.0003599113764813922,
+        -0.12886318523116497
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.09775057111348023,
+        0.0003599113764813922,
+        0.12886318523116494
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        -0.13166479803748002,
+        0.0003599113764813922,
+        -0.010494842996237753
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        0.010134267870919839,
+        0.0003599113764813922,
+        0.014585525970451596
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "1fe250a5a0005824351abd88622df3b2cb942446f930ba99e2c0147fafb15460",
+  "fileSHA256": "ae4f9b79553ee9c79c14e4647b749268ac63aef291bc14fe1d0585bfc4ce4229",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

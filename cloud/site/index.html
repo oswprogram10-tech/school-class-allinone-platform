@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>생각쑥쑥 — 수업의 순간을 모아, 아이의 성장을 이어갑니다</title>
+<meta name="description" content="학급 운영부터 수업·평가, 학습 게임과 성장 기록까지. 생각쑥쑥에서 한 흐름으로 이어가세요.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/public-home.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="생각쑥쑥 홈">생각쑥쑥</a>
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <a href="#features">기능 소개</a>
+      <a href="#flow">수업의 흐름</a>
+      <a href="#guide">이용 방법</a>
+      <a href="/downloads.html">설치판 다운로드</a>
+      <a href="/marketplace.html">마켓플레이스</a>
+      <a href="/guardian.html">보호자 로그인</a>
+      <a href="/notifications.html">알림 설정</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-student" href="/학생용_프로그램/essay.html">학생 로그인</a>
+      <a class="pill pill-solid header-teacher" href="/교사용_프로그램/essay.html">교사 로그인</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="menu-toggle-label">메뉴</span>
+        <span class="menu-toggle-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="모바일 메뉴">
+      <a href="#features">기능 소개</a>
+      <a href="#flow">수업의 흐름</a>
+      <a href="#guide">이용 방법</a>
+      <a href="/downloads.html">설치판 다운로드</a>
+      <a href="/marketplace.html">마켓플레이스</a>
+      <a href="/guardian.html">보호자 로그인</a>
+      <a href="/notifications.html">알림 설정</a>
+      <a href="/교사용_프로그램/essay.html">교사 로그인</a>
+      <a href="/school-admin.html">학교 관리자 로그인</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1. 첫 화면 -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-stage">
+      <div class="hero-copy">
+        <h1 class="hero-title" id="hero-title" data-reveal style="--reveal-delay:80ms">수업의 순간을 모아,<br>아이의 성장을 이어갑니다.</h1>
+        <p class="hero-sub" data-reveal style="--reveal-delay:180ms">학급 운영부터 수업·평가, 학습 게임과 성장 기록까지.<br>생각쑥쑥에서 한 흐름으로 이어가세요.</p>
+        <div class="hero-actions" data-reveal style="--reveal-delay:280ms">
+          <a class="pill pill-solid pill-lg" href="/교사용_프로그램/essay.html">교사로 시작하기</a>
+          <a class="pill pill-ghost pill-lg" href="/downloads.html">설치판 다운로드</a>
+          <a class="pill pill-ghost pill-lg" href="/marketplace.html">마켓플레이스 둘러보기</a>
+          <a class="pill pill-ghost pill-lg" href="/학생용_프로그램/essay.html">학생 로그인</a>
+          <a class="pill pill-ghost pill-lg" href="/guardian.html">보호자 포털</a>
+        </div>
+      </div>
+
+      <div class="hero-card hero-card-task" data-reveal-card style="--reveal-delay:340ms" aria-hidden="true">
+        <span class="mock-tag">예시 화면</span>
+        <p class="hero-card-title">우리 반 과제</p>
+        <ul class="task-list">
+          <li><span class="dot dot-done" aria-hidden="true"></span>읽고 생각 쓰기</li>
+          <li><span class="dot dot-now" aria-hidden="true"></span>도형 관찰하기</li>
+          <li><span class="dot dot-wait" aria-hidden="true"></span>수업 활동 정리</li>
+        </ul>
+      </div>
+
+      <div class="hero-card hero-card-submit" data-reveal-card style="--reveal-delay:420ms" aria-hidden="true">
+        <span class="mock-tag mock-tag-peach">예시 화면</span>
+        <p class="hero-card-title">제출 현황</p>
+        <div class="submit-row">
+          <svg class="donut" viewBox="0 0 72 72" role="img" aria-label="제출 24명, 전체 28명 진행 링">
+            <circle class="donut-track" cx="36" cy="36" r="30" />
+            <circle class="donut-value" cx="36" cy="36" r="30" stroke-dasharray="188.5" stroke-dashoffset="26.9" />
+          </svg>
+          <p class="submit-num"><strong>24명</strong><span>/ 전체 28명</span></p>
+        </div>
+      </div>
+
+      <div class="hero-card hero-card-growth" data-reveal-card style="--reveal-delay:500ms" aria-hidden="true">
+        <span class="mock-tag">예시 화면</span>
+        <p class="hero-card-title">성장 기록</p>
+        <svg class="spark" viewBox="0 0 180 56" role="img" aria-label="과제별 학습 기록 선 그래프 예시">
+          <polyline points="4,44 34,40 64,42 94,30 124,26 154,18 176,14" />
+        </svg>
+        <p class="hero-card-note">과제별 학습 기록을 잇는 그래프</p>
+      </div>
+
+      <div class="hero-card hero-card-activity" data-reveal-card style="--reveal-delay:580ms" aria-hidden="true">
+        <span class="mock-tag">예시 화면</span>
+        <p class="hero-card-title">오늘의 학습 활동</p>
+        <ul class="task-list">
+          <li><span class="dot dot-now" aria-hidden="true"></span>정리 퍼즐 · 진행 중</li>
+          <li><span class="dot dot-wait" aria-hidden="true"></span>도형 자르기 · 대기 중</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 대시보드 미리보기 -->
+  <section class="section section-fog" aria-labelledby="dashboard-title">
+    <div class="container">
+      <h2 class="section-title" id="dashboard-title" data-reveal>우리 반의 오늘을, 한눈에.</h2>
+      <p class="section-sub" data-reveal>과제 진행과 제출 현황, 학습 기록을 한 화면에서 확인합니다.</p>
+      <div class="dashboard" data-reveal role="img" aria-label="생각쑥쑥 대시보드 화면 예시: 과제 진행, 제출 현황, 학습 기록 패널">
+        <div class="dashboard-bar"><span class="dashboard-dot" aria-hidden="true"></span>생각쑥쑥 대시보드 · 우리 반</div>
+        <div class="dashboard-grid">
+          <div class="dashboard-panel">
+            <p class="panel-title">과제 진행</p>
+            <div class="progress-row"><span>읽고 생각 쓰기</span><span class="progress"><span class="progress-fill" style="width:86%"></span></span><span class="progress-num">86%</span></div>
+            <div class="progress-row"><span>도형 관찰하기</span><span class="progress"><span class="progress-fill" style="width:54%"></span></span><span class="progress-num">54%</span></div>
+            <div class="progress-row"><span>수업 활동 정리</span><span class="progress"><span class="progress-fill" style="width:21%"></span></span><span class="progress-num">21%</span></div>
+          </div>
+          <div class="dashboard-panel">
+            <p class="panel-title">제출 현황</p>
+            <div class="submit-row">
+              <svg class="donut" viewBox="0 0 72 72" role="img" aria-label="제출 24명, 전체 28명 진행 링">
+                <circle class="donut-track" cx="36" cy="36" r="30" />
+                <circle class="donut-value" cx="36" cy="36" r="30" stroke-dasharray="188.5" stroke-dashoffset="26.9" />
+              </svg>
+              <p class="submit-num"><strong>24명</strong><span>/ 전체 28명</span></p>
+            </div>
+            <p class="panel-note">미제출 4명 · 마감 연장 1명</p>
+          </div>
+          <div class="dashboard-panel">
+            <p class="panel-title">학습 기록</p>
+            <svg class="spark spark-lg" viewBox="0 0 220 64" role="img" aria-label="학습 기록 선 그래프 예시">
+              <polyline points="6,52 42,46 78,48 114,34 150,30 186,20 214,16" />
+            </svg>
+            <p class="panel-note">최근 과제 기준 학습 기록</p>
+          </div>
+        </div>
+      </div>
+      <p class="mock-caption" data-reveal>대시보드 화면 예시 — 실제 학급 자료가 아닌 합성 예시입니다.</p>
+    </div>
+  </section>
+
+  <!-- 3. 수업의 흐름 -->
+  <section class="section" id="flow" aria-labelledby="flow-title">
+    <div class="container">
+      <h2 class="section-title" id="flow-title" data-reveal>준비하고, 함께하고, 돌아보는 수업.</h2>
+      <p class="section-sub" data-reveal>수업 전 준비부터 수업 중 활동과 평가, 수업 후 기록까지 이어집니다.</p>
+      <div class="flow-grid">
+        <article class="flow-card" data-reveal>
+          <p class="card-tag">준비</p>
+          <h3>수업 준비</h3>
+          <p class="flow-desc">문제은행과 교육과정 자료로 수업 전에 과제를 준비합니다.</p>
+          <div class="flow-frag" role="img" aria-label="문제은행 과제 준비 화면 예시">
+            <span class="frag-line frag-strong">문제은행</span>
+            <span class="frag-line">교육과정 연결 · 문항 구성</span>
+            <span class="frag-line">과제 배포 준비 완료</span>
+          </div>
+        </article>
+        <article class="flow-card" data-reveal style="--reveal-delay:100ms">
+          <p class="card-tag">함께</p>
+          <h3>활동과 평가</h3>
+          <p class="flow-desc">학생 답안 제출과 교사 채점·피드백을 한 자리에서 진행합니다.</p>
+          <div class="flow-frag" role="img" aria-label="제출 확인과 채점 화면 예시">
+            <span class="frag-line frag-strong">제출 확인</span>
+            <span class="frag-line">교사 검토 · 피드백 작성</span>
+            <span class="frag-line">결과 공개</span>
+          </div>
+        </article>
+        <article class="flow-card" data-reveal style="--reveal-delay:200ms">
+          <p class="card-tag">돌아봄</p>
+          <h3>성장 살펴보기</h3>
+          <p class="flow-desc">한 번의 결과를 넘어 누적된 학습 기록을 함께 살펴봅니다.</p>
+          <div class="flow-frag" role="img" aria-label="성장 기록 화면 예시">
+            <span class="frag-line frag-strong">성장 기록</span>
+            <span class="frag-line">과제별 학습 기록 그래프</span>
+            <span class="frag-line">피드백 모아보기</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 기능 탭 -->
+  <section class="section section-fog" id="features" aria-labelledby="features-title">
+    <div class="container">
+      <h2 class="section-title" id="features-title" data-reveal>필요한 순간에, 필요한 기능을.</h2>
+      <p class="section-sub" data-reveal>항목을 선택하면 설명과 화면 예시가 바뀝니다.</p>
+      <div class="feature-tabs" data-reveal>
+        <div class="tab-list" role="tablist" aria-label="기능 항목">
+          <button class="tab" role="tab" id="tab-class" aria-controls="panel-class" aria-selected="true" type="button">학급·학생</button>
+          <button class="tab" role="tab" id="tab-assign" aria-controls="panel-assign" aria-selected="false" tabindex="-1" type="button">과제·평가</button>
+          <button class="tab" role="tab" id="tab-activity" aria-controls="panel-activity" aria-selected="false" tabindex="-1" type="button">활동·게임</button>
+          <button class="tab" role="tab" id="tab-growth" aria-controls="panel-growth" aria-selected="false" tabindex="-1" type="button">성장 기록</button>
+        </div>
+        <div class="tab-panels">
+          <div class="tab-panel" role="tabpanel" id="panel-class" aria-labelledby="tab-class" tabindex="0">
+            <div class="tab-copy">
+              <h3>학급·학생</h3>
+              <p>학생 접속 정보를 관리하고, 우리 반 수업을 준비하세요. 학생 ID와 6자리 숫자 접속 코드를 확인하고, 필요하면 코드를 재설정할 수 있습니다.</p>
+            </div>
+            <div class="tab-screen" role="img" aria-label="학생 접속 정보 화면 예시">
+              <span class="mock-tag">예시 화면</span>
+              <p class="frag-strong">학생 접속 정보</p>
+              <div class="screen-row"><span>학생 ID 12</span><span>코드 482 •••</span><span class="screen-chip">코드 보기</span></div>
+              <div class="screen-row"><span>학생 ID 13</span><span>코드 915 •••</span><span class="screen-chip">재설정</span></div>
+              <div class="screen-row"><span>학생 ID 14</span><span>코드 203 •••</span><span class="screen-chip">코드 보기</span></div>
+            </div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-assign" aria-labelledby="tab-assign" tabindex="0" hidden>
+            <div class="tab-copy">
+              <h3>과제·평가</h3>
+              <p>문제 준비부터 제출 확인, 피드백까지 이어가세요. 교사가 검토한 뒤 결과를 공개하고, 필요하면 재제출을 받을 수 있습니다.</p>
+            </div>
+            <div class="tab-screen" role="img" aria-label="과제와 제출 상태 화면 예시">
+              <span class="mock-tag">예시 화면</span>
+              <p class="frag-strong">과제 목록</p>
+              <div class="screen-row"><span>읽고 생각 쓰기</span><span>제출 24/28</span><span class="screen-chip">검토</span></div>
+              <div class="screen-row"><span>도형 관찰하기</span><span>제출 19/28</span><span class="screen-chip">검토</span></div>
+              <div class="screen-row"><span>수업 활동 정리</span><span>진행 중</span><span class="screen-chip">결과 공개</span></div>
+            </div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-activity" aria-labelledby="tab-activity" tabindex="0" hidden>
+            <div class="tab-copy">
+              <h3>활동·게임</h3>
+              <p>수업에 맞는 활동을 고르고 함께 참여하세요. 정리 퍼즐·도형 자르기·배움길 교통 설계·컬러풀 랩과 익명 투표·룰렛을 활용할 수 있습니다.</p>
+            </div>
+            <div class="tab-screen" role="img" aria-label="학습 게임과 활동 목록 화면 예시">
+              <span class="mock-tag">예시 화면</span>
+              <p class="frag-strong">활동 목록</p>
+              <div class="screen-row"><span>정리 퍼즐</span><span>학습 게임</span><span class="screen-chip">참여 QR</span></div>
+              <div class="screen-row"><span>도형 자르기</span><span>학습 게임</span><span class="screen-chip">참여 QR</span></div>
+              <div class="screen-row"><span>배움길 교통 설계 · 컬러풀 랩</span><span>학습 게임</span><span class="screen-chip">참여 QR</span></div>
+            </div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-growth" aria-labelledby="tab-growth" tabindex="0" hidden>
+            <div class="tab-copy">
+              <h3>성장 기록</h3>
+              <p>한 번의 결과를 넘어, 배움의 과정을 살펴보세요. 학생별 학습 기록과 교사 피드백을 모아 확인합니다.</p>
+            </div>
+            <div class="tab-screen" role="img" aria-label="학습 기록과 피드백 화면 예시">
+              <span class="mock-tag">예시 화면</span>
+              <p class="frag-strong">학습 기록</p>
+              <svg class="spark spark-lg" viewBox="0 0 220 64" role="img" aria-label="학습 기록 선 그래프 예시">
+                <polyline points="6,50 42,44 78,46 114,32 150,28 186,18 214,14" />
+              </svg>
+              <div class="screen-row"><span>교사 피드백</span><span>설명이 더 분명해졌어요.</span><span class="screen-chip">기록</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 이용 방법 -->
+  <section class="section" id="guide" aria-labelledby="guide-title">
+    <div class="container">
+      <h2 class="section-title" id="guide-title" data-reveal>우리 반에서 시작하는 방법</h2>
+      <ol class="steps" data-reveal>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3>학교 초대와 가입 승인</h3>
+          <p>운영자의 학교 초대 코드로 가입을 신청하고, 승인 후 교사 계정을 만듭니다.</p>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3>운영 설정·학급 등록</h3>
+          <p>학교 확인 사항과 개인정보 정책을 마치고 우리 반 학급을 등록합니다.</p>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3>학생 접속 정보 전달</h3>
+          <p>학생 ID와 6자리 숫자 접속 코드를 전달합니다. QR은 학생 로그인 화면만 엽니다.</p>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">4</span>
+          <h3>수업 시작</h3>
+          <p>과제와 활동을 배포하고, 제출과 기록이 수업 흐름에 쌓입니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6. 마지막 시작 -->
+  <section class="section section-fog closing" aria-labelledby="closing-title">
+    <div class="container closing-inner">
+      <h2 class="section-title" id="closing-title" data-reveal>다음 수업을, 생각쑥쑥에서 시작하세요.</h2>
+      <div class="hero-actions closing-actions" data-reveal>
+        <a class="pill pill-solid pill-lg" href="/교사용_프로그램/essay.html">교사로 시작하기</a>
+        <a class="pill pill-ghost pill-lg" href="/학생용_프로그램/essay.html">학생 로그인</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-brand">생각쑥쑥</p>
+    <nav class="footer-links" aria-label="보조 안내">
+      <a href="/downloads.html">설치판 다운로드</a>
+      <a href="/online-scope.html">이용 안내</a>
+      <a href="/online-scope.html">개인정보 안내</a>
+      <a href="/school-admin.html">학교 관리자 로그인</a>
+      <a href="https://thinkgrow-admin-schoolclassscorecheck.web.app/" rel="noopener">운영자 로그인</a>
+    </nav>
+    <p class="footer-note">이 페이지의 화면 예시는 합성 자료이며 실제 학급 자료가 아닙니다.</p>
+  </div>
+</footer>
+
+<script src="/public-home.js" defer></script>
+</body>
+</html>

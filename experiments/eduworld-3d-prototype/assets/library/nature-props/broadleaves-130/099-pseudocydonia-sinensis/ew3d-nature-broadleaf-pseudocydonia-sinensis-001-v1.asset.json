@@ -1,0 +1,79 @@
+{
+  "number": 99,
+  "koreanName": "모과나무",
+  "scientificName": "Pseudocydonia sinensis",
+  "slug": "pseudocydonia-sinensis",
+  "groupNumber": 20,
+  "group": "관상 열매 나무",
+  "architecture": "berries",
+  "leafType": "oval",
+  "signature": "얼룩 수피·큰 노란 모과",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-pseudocydonia-sinensis-001-v1",
+  "glb": "099-pseudocydonia-sinensis/ew3d-nature-broadleaf-pseudocydonia-sinensis-001-v1.glb",
+  "preview": "099-pseudocydonia-sinensis/ew3d-nature-broadleaf-pseudocydonia-sinensis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.9706,
+    "depth": 4.6559,
+    "height": 3.9872
+  },
+  "triangles": 3104,
+  "bytes": 398728,
+  "geometrySHA256": "1221802fbc08812bfcb07a8cc0fd98801dd955046e1f78397a8ee5fc231d8fc2",
+  "fileSHA256": "1dd844156fa814f28d394a3af06fcc29557baad397f7f080f01ea6bc86f885ac",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.027823823388472224,
+        0.010250000000000009,
+        0.17009735049948116
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.06021633656887617,
+        1.32225,
+        0.19008948257253477
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.03413363540679698,
+        3.20825,
+        0.1792779604568271
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.20663999999999996,
+      "height": 1.3119999999999998,
+      "center": [
+        0.027823823388472224,
+        0.6662499999999999,
+        0.17009735049948116
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

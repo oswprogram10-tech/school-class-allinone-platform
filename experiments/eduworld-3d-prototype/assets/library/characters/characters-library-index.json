@@ -1,0 +1,18 @@
+{
+  "assetCount": 276,
+  "collections": [
+    {
+      "name": "기존 인물 12개",
+      "assetCount": 12,
+      "manifest": "manifest.json"
+    },
+    {
+      "name": "인물·마스코트 132유형 × 2변형 · 264 GLB",
+      "assetCount": 264,
+      "typeCount": 132,
+      "frontAxis": "+Z",
+      "manifest": "expansion-132x2/manifest.json",
+      "gallery": "expansion-132x2/gallery.html"
+    }
+  ]
+}

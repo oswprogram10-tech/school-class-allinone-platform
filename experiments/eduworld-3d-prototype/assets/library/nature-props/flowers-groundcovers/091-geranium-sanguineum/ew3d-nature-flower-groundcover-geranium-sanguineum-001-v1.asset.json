@@ -1,0 +1,62 @@
+{
+  "number": 91,
+  "koreanName": "피빛쥐손이풀",
+  "scientificName": "Geranium sanguineum",
+  "modeledTaxon": "Geranium sanguineum",
+  "slug": "geranium-sanguineum",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "피빛쥐손이풀"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-geranium-sanguineum-001-v1",
+  "glb": "091-geranium-sanguineum/ew3d-nature-flower-groundcover-geranium-sanguineum-001-v1.glb",
+  "preview": "091-geranium-sanguineum/ew3d-nature-flower-groundcover-geranium-sanguineum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.219,
+    "depth": 0.2138,
+    "height": 0.2882
+  },
+  "triangles": 1850,
+  "bytes": 239824,
+  "habit": "clump",
+  "floralArchitecture": "star",
+  "leafType": "palmate",
+  "signature": "clump / star / palmate 잎 / 5갈래 기본 화피",
+  "petalColor": "CBB0D2",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.014347933620655944,
+        0.0009575747538442568,
+        0.005915276595056203
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.014347933620655944,
+        0.0009575747538442568,
+        0.005915276595056203
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "31e0fdbc15782a974093ba693006f55e7d3e565c10cf97324a50df11feba9b52",
+  "fileSHA256": "abeb7524caf5a205641896ad94c8760a24562ffcd0a080acec42275f208c1621",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

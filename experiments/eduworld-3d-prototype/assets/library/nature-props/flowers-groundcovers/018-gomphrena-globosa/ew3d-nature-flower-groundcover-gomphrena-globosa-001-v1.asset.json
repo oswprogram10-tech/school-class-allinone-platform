@@ -1,0 +1,62 @@
+{
+  "number": 18,
+  "koreanName": "천일홍",
+  "scientificName": "Gomphrena globosa",
+  "modeledTaxon": "Gomphrena globosa",
+  "slug": "gomphrena-globosa",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "천일홍"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-gomphrena-globosa-001-v1",
+  "glb": "018-gomphrena-globosa/ew3d-nature-flower-groundcover-gomphrena-globosa-001-v1.glb",
+  "preview": "018-gomphrena-globosa/ew3d-nature-flower-groundcover-gomphrena-globosa-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.367,
+    "depth": 0.3458,
+    "height": 0.4529
+  },
+  "triangles": 3630,
+  "bytes": 464124,
+  "habit": "clump",
+  "floralArchitecture": "pom",
+  "leafType": "oval",
+  "signature": "clump / pom / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "C19BC3",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.017810160218078644,
+        0.0017540532459104916,
+        0.015148994789820291
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.017810160218078644,
+        0.0017540532459104916,
+        0.015148994789820291
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "b0bf94c3552c153e33fac1c1dbd923afa2f7dd0deddac517b116b0abb323066f",
+  "fileSHA256": "1553ea6f4dc02a24f6b10ce508e68e9346fad9882056b603ca7c629035f5ec98",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

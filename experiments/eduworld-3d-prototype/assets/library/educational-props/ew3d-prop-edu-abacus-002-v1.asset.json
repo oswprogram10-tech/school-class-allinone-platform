@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 58,
+  "slug": "abacus",
+  "variant": 2,
+  "koreanName": "주판·수 세기 프레임",
+  "variationName": "두 줄 수 세기 프레임",
+  "assetId": "ew3d-prop-edu-abacus-002",
+  "glb": "ew3d-prop-edu-abacus-002-v1.glb",
+  "preview": "ew3d-prop-edu-abacus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.95,
+    "depth": 0.4694,
+    "height": 0.6734
+  },
+  "triangles": 1744,
+  "bytes": 225972,
+  "meshSHA256": "a2a258470ff06f618e0e7d1362282c4a1402808fa5a26b8cd3bbc13cf7da5177",
+  "features": [
+    "two-row red-white rekenrek"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "number": 296,
+  "koreanName": "왜성코토네아스터",
+  "scientificName": "Cotoneaster microphyllus",
+  "modeledTaxon": "Cotoneaster microphyllus",
+  "slug": "cotoneaster-microphyllus",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "왜성코토네아스터"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-cotoneaster-microphyllus-002-v1",
+  "glb": "296-cotoneaster-microphyllus/ew3d-nature-flower-groundcover-cotoneaster-microphyllus-002-v1.glb",
+  "preview": "296-cotoneaster-microphyllus/ew3d-nature-flower-groundcover-cotoneaster-microphyllus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7172,
+    "depth": 0.919,
+    "height": 0.1987
+  },
+  "triangles": 11296,
+  "bytes": 1431296,
+  "habit": "woody-mat",
+  "floralArchitecture": "berry",
+  "leafType": "tiny",
+  "signature": "woody-mat / berry / tiny 잎 / 5갈래 기본 화피",
+  "petalColor": "EDDACD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0084301113602481,
+        0.0032232285895662516,
+        -0.04782318574899935
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.061025467734765526,
+        0.0032232285895662516,
+        -0.03155353546122454
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.1134861218397321,
+        0.0032232285895662516,
+        0.009815952674661524
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.07743319444288692,
+        0.0032232285895662516,
+        -0.21687725368062072
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.08478992084310799,
+        0.0032232285895662516,
+        0.15873128168786113
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "a27bf614f7f6e8523eaf2801bb1e918441b8da5b56537f5412c2b294ecf581ae",
+  "fileSHA256": "8bdcbf406526c63bae3a1c0b3972ff4fe2dcaa9d0ce47aec95bf7cc33cb78ae1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

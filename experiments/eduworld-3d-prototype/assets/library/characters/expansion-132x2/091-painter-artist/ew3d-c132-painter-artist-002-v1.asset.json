@@ -1,0 +1,171 @@
+{
+  "number": 91,
+  "groupNumber": 16,
+  "group": "미술·공예",
+  "name": "화가",
+  "slug": "painter-artist",
+  "kind": "character",
+  "identifyingFeatures": "작업 앞치마·붓·휴대 화구",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "화가",
+  "scientificName": "painter artist",
+  "form": "painter-artist",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-painter-artist-002-v1",
+  "glb": "091-painter-artist/ew3d-c132-painter-artist-002-v1.glb",
+  "preview": "091-painter-artist/ew3d-c132-painter-artist-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6685,
+    "depth": 0.7087,
+    "height": 1.7677
+  },
+  "nominalBodyHeightGameUnits": 1.73,
+  "triangles": 3184,
+  "bytes": 411760,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.19434126175783353,
+        1.088311065843868,
+        0.23787765335712632
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.23061829728596253,
+        1.160865136900126,
+        0.25860738794462856
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.059556527469893907,
+        1.5906961835719848,
+        0.02852806375794109
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.023279491941765075,
+        1.5906961835719848,
+        0.02852806375794109
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.018138517764064416,
+        1.5754598286501706,
+        -0.10416296733666078
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.018138517764064416,
+        0.0,
+        -0.06788593180853184
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.15599125277095435,
+        0.0,
+        -0.12489270192416302
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11971421724282552,
+        0.0,
+        -0.010879161692900666
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.018138517764064416,
+        1.0572164639626145,
+        0.4969993357009044
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.018138517764064416,
+        0.05,
+        0.35434135530039834
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "craft 역할 의상",
+    "work 정적 자세",
+    "beret 머리 장비",
+    "toolbelt 착용 소품",
+    "brush 손 도구",
+    "palette 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "craft",
+    "headgear": "beret",
+    "primary": "palette",
+    "secondary": "toolbelt",
+    "pose": "work"
+  },
+  "visualSignature": "뒤로 묶은 머리 · craft 역할 의상 · work 정적 자세 · beret 머리 장비 · toolbelt 착용 소품 · brush 손 도구 · palette 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "81617604f872d3b5d3711c1fd6ad91da92b804a64f3f364bbbcdcb1772152050",
+  "fileSHA256": "256ab00b1e3396b88448bc80b5b2c7144052d94cfaa2574e21d995720043934a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "091-painter-artist/ew3d-c132-painter-artist-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

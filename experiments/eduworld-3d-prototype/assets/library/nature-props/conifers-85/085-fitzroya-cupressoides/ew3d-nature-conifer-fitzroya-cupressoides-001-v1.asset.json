@@ -1,0 +1,77 @@
+{
+  "number": 85,
+  "koreanName": "칠레측백",
+  "scientificName": "Fitzroya cupressoides",
+  "slug": "fitzroya-cupressoides",
+  "groupNumber": 17,
+  "group": "그 밖의 침엽수",
+  "architecture": "fitzroya",
+  "signature": "높고 가는 줄기·비늘잎 잔가지",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-fitzroya-cupressoides-001-v1",
+  "glb": "085-fitzroya-cupressoides/ew3d-nature-conifer-fitzroya-cupressoides-001-v1.glb",
+  "preview": "085-fitzroya-cupressoides/ew3d-nature-conifer-fitzroya-cupressoides-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.2597,
+    "depth": 4.4858,
+    "height": 8.1686
+  },
+  "triangles": 11510,
+  "bytes": 1457764,
+  "geometrySHA256": "f7709e96d1ed4c607890cf8427602da651034af464f7cd5475394929c4680cc9",
+  "fileSHA256": "623e0f68bcd0233e8f206b93b038fcdae52062e5398651442a2c942eea686d0e",
+  "anchors": {
+    "root": {
+      "position": [
+        0.2808818934746209,
+        0.008611753393962047,
+        0.08371718938306172
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.309089005627279,
+        1.688611753393962,
+        0.10215141741211832
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.08604229148090467,
+        7.968611753393962,
+        -0.019670486508190713
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3596,
+      "height": 1.68,
+      "center": [
+        0.2808818934746209,
+        0.848611753393962,
+        0.08371718938306172
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "number": 242,
+  "koreanName": "부처꽃",
+  "scientificName": "Lythrum salicaria",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "loosestrife",
+  "height": 0.75,
+  "seed": 2267414706,
+  "variantCount": 2,
+  "slug": "lythrum-salicaria",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "긴 보라 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-lythrum-salicaria-002-v1",
+  "glb": "242-lythrum-salicaria/ew3d-nature-landscape-plus-lythrum-salicaria-002-v1.glb",
+  "preview": "242-lythrum-salicaria/ew3d-nature-landscape-plus-lythrum-salicaria-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8472,
+    "depth": 0.8677,
+    "height": 0.7736
+  },
+  "triangles": 3728,
+  "bytes": 476076,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.06117877689447754,
+        0.0009207341547626364,
+        0.04910426223425465
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "6c169fb23c465fc4c2601874d9ae40c4a6685fc8b035b759c9b4791ebc5ffa97",
+  "fileSHA256": "300273847cbb8ce13d86b35ca24a3489ceb5e36881483574764c2443a4f811b4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

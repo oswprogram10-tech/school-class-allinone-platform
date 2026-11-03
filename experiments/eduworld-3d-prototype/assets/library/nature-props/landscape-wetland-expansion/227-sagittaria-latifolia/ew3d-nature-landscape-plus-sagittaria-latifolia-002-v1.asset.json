@@ -1,0 +1,57 @@
+{
+  "number": 227,
+  "koreanName": "브로드리프애로헤드",
+  "scientificName": "Sagittaria latifolia",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "arrowhead",
+  "height": 0.65,
+  "seed": 3565936329,
+  "variantCount": 2,
+  "slug": "sagittaria-latifolia",
+  "source": {
+    "title": "UF/IFAS aquatic plant identification cards bibliography",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/349426/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "화살촉 잎·세 장 꽃잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-sagittaria-latifolia-002-v1",
+  "glb": "227-sagittaria-latifolia/ew3d-nature-landscape-plus-sagittaria-latifolia-002-v1.glb",
+  "preview": "227-sagittaria-latifolia/ew3d-nature-landscape-plus-sagittaria-latifolia-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.817,
+    "depth": 0.8417,
+    "height": 0.6012
+  },
+  "triangles": 944,
+  "bytes": 125328,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.06175515178579627,
+        0.0007979696007942851,
+        0.0476335550322341
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "fb994ae1bf8601734a30fa4d62b8a756bffb260a8769cc5165a8dca55806ec79",
+  "fileSHA256": "4151c065bc9a10f45ee4ec4508ae38fb3b88d6cb9ca23c1eed7624aeecf199e5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

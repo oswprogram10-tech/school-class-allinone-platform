@@ -1,0 +1,64 @@
+{
+  "number": 1,
+  "slug": "desk",
+  "koreanName": "책상·작업 책상",
+  "scientificName": "original furniture design",
+  "group": "책상·작업 책상",
+  "form": "desk",
+  "placement": "floor-or-wall-anchor",
+  "kind": "furniture",
+  "variantCount": 6,
+  "designNames": [
+    "서랍형 학생 책상",
+    "2인용 공유 책상",
+    "ㄱ자 교사용 책상",
+    "기울어진 제도 책상",
+    "원형 모둠 책상",
+    "넓은 접근형 책상"
+  ],
+  "existingRule": "상판 높이0.65~0.8. 의자·학생과 같은 기준 높이를 쓰고 다리와 상판 사이에 틈이 없게 합니다.",
+  "variant": 4,
+  "variantName": "기울어진 제도 책상",
+  "assetId": "ew3d-interior-plus-desk-004-v1",
+  "glb": "001-desk/ew3d-interior-plus-desk-004-v1.glb",
+  "preview": "001-desk/ew3d-interior-plus-desk-004-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2,
+    "depth": 0.7271,
+    "height": 0.8275
+  },
+  "triangles": 144,
+  "bytes": 24304,
+  "anchors": {
+    "work-tilted": {
+      "position": [
+        0.0,
+        0.76,
+        -0.0039564608045516425
+      ],
+      "kind": "tilted-work-surface"
+    },
+    "approach": {
+      "position": [
+        0.0,
+        0.0,
+        0.7960435391954483
+      ],
+      "kind": "work-approach"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Static furniture; host supplies sitting, storage, interactive displays, wheel movement and door animations.",
+    "Open shelves, knee space and sink openings are actual geometric spaces. Surface, seating, shelf and approach anchors are embedded GLB nodes."
+  ],
+  "geometrySHA256": "f77c742270b0951ee3a8d931cf1860dd2a152ba03212db349609608dec6b6857",
+  "fileSHA256": "48508014f7242cb0f5e8eac563e4c0a24ecf45b74c9b67d71c9ec6f7b2f2a5d9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

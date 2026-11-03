@@ -1,0 +1,62 @@
+{
+  "number": 31,
+  "koreanName": "채송화",
+  "scientificName": "Portulaca grandiflora",
+  "modeledTaxon": "Portulaca grandiflora",
+  "slug": "portulaca-grandiflora",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "채송화"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-portulaca-grandiflora-001-v1",
+  "glb": "031-portulaca-grandiflora/ew3d-nature-flower-groundcover-portulaca-grandiflora-001-v1.glb",
+  "preview": "031-portulaca-grandiflora/ew3d-nature-flower-groundcover-portulaca-grandiflora-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1459,
+    "depth": 0.1257,
+    "height": 0.116
+  },
+  "triangles": 1892,
+  "bytes": 245104,
+  "habit": "clump",
+  "floralArchitecture": "poppy",
+  "leafType": "succulent",
+  "signature": "clump / poppy / succulent 잎 / 5갈래 기본 화피",
+  "petalColor": "EBB3C7",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.000756004620760177,
+        0.0004668492657402926,
+        0.002052114688753392
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.000756004620760177,
+        0.0004668492657402926,
+        0.002052114688753392
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "e4d85d0c23b4ec4b9feb1a4c8df4ef8ad92f34aeecb8c046545b86c51df9adb0",
+  "fileSHA256": "dcf4dda394b38a22a1451b3f9992836da718a0e42fca54e23d0435280d8286ee",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

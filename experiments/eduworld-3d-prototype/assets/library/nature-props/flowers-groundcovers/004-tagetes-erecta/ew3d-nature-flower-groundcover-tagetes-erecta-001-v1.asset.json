@@ -1,0 +1,62 @@
+{
+  "number": 4,
+  "koreanName": "아프리칸메리골드",
+  "scientificName": "Tagetes erecta",
+  "modeledTaxon": "Tagetes erecta",
+  "slug": "tagetes-erecta",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "아프리칸메리골드"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-tagetes-erecta-001-v1",
+  "glb": "004-tagetes-erecta/ew3d-nature-flower-groundcover-tagetes-erecta-001-v1.glb",
+  "preview": "004-tagetes-erecta/ew3d-nature-flower-groundcover-tagetes-erecta-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3429,
+    "depth": 0.3779,
+    "height": 0.4603
+  },
+  "triangles": 2630,
+  "bytes": 338088,
+  "habit": "clump",
+  "floralArchitecture": "double",
+  "leafType": "pinnate",
+  "signature": "clump / double / pinnate 잎 / 10갈래 기본 화피",
+  "petalColor": "E6B85C",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.008404042090004796,
+        0.001594614384353278,
+        0.024710463426899754
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.008404042090004796,
+        0.001594614384353278,
+        0.024710463426899754
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "dd5c4ed2e85813bf03097b9bcbf08f677ebdcc8f222fd8b384d38b57df43a7f0",
+  "fileSHA256": "48e3f6f004082feb99d9670e7267eaf4859ce35a9e78b67f579fb4daaba2eaf9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

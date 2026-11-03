@@ -1,0 +1,2430 @@
+{
+  "purpose": "local review only",
+  "models": [
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-271-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-272-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-273-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-274-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-275-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-276-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-277-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-278-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-279-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-280-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-281-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-282-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-283-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-284-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-285-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-286-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-287-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-288-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-289-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-290-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-291-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-292-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-293-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-294-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-295-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-296-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-297-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-298-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-299-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-300-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-321-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-322-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-323-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-324-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-325-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-326-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-327-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-328-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-329-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-330-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-341-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-342-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-343-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-344-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-345-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-346-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-347-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-348-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-349-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-350-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-461-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-462-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-463-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-464-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-465-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-466-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-467-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-468-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-469-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-470-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-471-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-472-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-473-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-474-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-475-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-476-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-477-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-478-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-479-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-480-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-481-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-482-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-483-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-484-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-485-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-486-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-487-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-488-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-489-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-490-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-541-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-542-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-543-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-544-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-545-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-546-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-547-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-548-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-549-v1.glb",
+    "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-550-v1.glb",
+    "assets/interiors/shared-learning-v1.glb",
+    "assets/interiors/pilot-library-v1.glb",
+    "assets/buildings/ew3d-bld-civ-library-neighborhood-001-v1.glb",
+    "assets/interiors/pilot-home-v1.glb",
+    "assets/buildings/ew3d-bld-res-cottage-001-v1.glb",
+    "assets/interiors/pilot-courtyard-v1.glb",
+    "assets/library/buildings/regional-housing-62/01-hanok/ew3d-bld-res-hanok-004-v1.glb"
+  ],
+  "lesson": {
+    "schema": 2,
+    "title": "과학·환경 · 합성 지상 전시",
+    "subject": "english",
+    "seed": 731204,
+    "generatorVersion": "0.4.0",
+    "landmarks": [
+      {
+        "id": "park",
+        "name": "공원",
+        "x": 0,
+        "z": -12
+      },
+      {
+        "id": "library",
+        "name": "도서관",
+        "x": -18,
+        "z": -14.4
+      },
+      {
+        "id": "museum",
+        "name": "박물관",
+        "x": 18,
+        "z": -14.4
+      },
+      {
+        "id": "pond",
+        "name": "연못",
+        "x": 18,
+        "z": 12
+      },
+      {
+        "id": "shelter",
+        "name": "집결지",
+        "x": 0,
+        "z": 24
+      }
+    ],
+    "assets": [
+      {
+        "id": "facility-mf-271",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-271-v1",
+        "x": -6,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-272",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-272-v1",
+        "x": 6,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-273",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-273-v1",
+        "x": -18,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-274",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-274-v1",
+        "x": 18,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-275",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-275-v1",
+        "x": -18,
+        "z": 6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-276",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-276-v1",
+        "x": 18,
+        "z": 6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-277",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-277-v1",
+        "x": -6,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-278",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-278-v1",
+        "x": 6,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-279",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-279-v1",
+        "x": -18,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-280",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-280-v1",
+        "x": 18,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-281",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-281-v1",
+        "x": -18,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-282",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-282-v1",
+        "x": 18,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-283",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-283-v1",
+        "x": -6,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-284",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-284-v1",
+        "x": 6,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-285",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-285-v1",
+        "x": -30,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-286",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-286-v1",
+        "x": 30,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-287",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-287-v1",
+        "x": -30,
+        "z": 6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-288",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-288-v1",
+        "x": 30,
+        "z": 6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-289",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-289-v1",
+        "x": -6,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-290",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-290-v1",
+        "x": 6,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-291",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-291-v1",
+        "x": -18,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-292",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-292-v1",
+        "x": 18,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-293",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-293-v1",
+        "x": -30,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-294",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-294-v1",
+        "x": 30,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-295",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-295-v1",
+        "x": -30,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-296",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-296-v1",
+        "x": 30,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-297",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-297-v1",
+        "x": -18,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-298",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-298-v1",
+        "x": 18,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-299",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-299-v1",
+        "x": -6,
+        "z": -42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-300",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-300-v1",
+        "x": 6,
+        "z": -42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-321",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-321-v1",
+        "x": -30,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-322",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-322-v1",
+        "x": 30,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-323",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-323-v1",
+        "x": -42,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-324",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-324-v1",
+        "x": 42,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-325",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-325-v1",
+        "x": -42,
+        "z": 6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-326",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-326-v1",
+        "x": 42,
+        "z": 6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-327",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-327-v1",
+        "x": -30,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-328",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-328-v1",
+        "x": 30,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-329",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-329-v1",
+        "x": -6,
+        "z": 42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-330",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-330-v1",
+        "x": 6,
+        "z": 42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-341",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-341-v1",
+        "x": -18,
+        "z": -42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-342",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-342-v1",
+        "x": 18,
+        "z": -42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-343",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-343-v1",
+        "x": -42,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-344",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-344-v1",
+        "x": 42,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-345",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-345-v1",
+        "x": -42,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-346",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-346-v1",
+        "x": 42,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-347",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-347-v1",
+        "x": -18,
+        "z": 42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-348",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-348-v1",
+        "x": 18,
+        "z": 42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-349",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-349-v1",
+        "x": -30,
+        "z": -42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-350",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-350-v1",
+        "x": 30,
+        "z": -42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-461",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-461-v1",
+        "x": -42,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-462",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-462-v1",
+        "x": 42,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-463",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-463-v1",
+        "x": -42,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-464",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-464-v1",
+        "x": 42,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-465",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-465-v1",
+        "x": -30,
+        "z": 42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-466",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-466-v1",
+        "x": 30,
+        "z": 42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-467",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-467-v1",
+        "x": -6,
+        "z": -54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-468",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-468-v1",
+        "x": 6,
+        "z": -54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-469",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-469-v1",
+        "x": -54,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-470",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-470-v1",
+        "x": 54,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-471",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-471-v1",
+        "x": -54,
+        "z": 6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-472",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-472-v1",
+        "x": 54,
+        "z": 6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-473",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-473-v1",
+        "x": -6,
+        "z": 54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-474",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-474-v1",
+        "x": 6,
+        "z": 54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-475",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-475-v1",
+        "x": -18,
+        "z": -54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-476",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-476-v1",
+        "x": 18,
+        "z": -54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-477",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-477-v1",
+        "x": -54,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-478",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-478-v1",
+        "x": 54,
+        "z": -18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-479",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-479-v1",
+        "x": -54,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-480",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-480-v1",
+        "x": 54,
+        "z": 18,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-481",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-481-v1",
+        "x": -18,
+        "z": 54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-482",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-482-v1",
+        "x": 18,
+        "z": 54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-483",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-483-v1",
+        "x": -42,
+        "z": -42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-484",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-484-v1",
+        "x": 42,
+        "z": -42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-485",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-485-v1",
+        "x": -42,
+        "z": 42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-486",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-486-v1",
+        "x": 42,
+        "z": 42,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-487",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-487-v1",
+        "x": -30,
+        "z": -54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-488",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-488-v1",
+        "x": 30,
+        "z": -54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-489",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-489-v1",
+        "x": -54,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-490",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-490-v1",
+        "x": 54,
+        "z": -30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-541",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-541-v1",
+        "x": -54,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-542",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-542-v1",
+        "x": 54,
+        "z": 30,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-543",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-543-v1",
+        "x": -30,
+        "z": 54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-544",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-544-v1",
+        "x": 30,
+        "z": 54,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-545",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-545-v1",
+        "x": -6,
+        "z": -66,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-546",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-546-v1",
+        "x": 6,
+        "z": -66,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-547",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-547-v1",
+        "x": -66,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-548",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-548-v1",
+        "x": 66,
+        "z": -6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-549",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-549-v1",
+        "x": -66,
+        "z": 6,
+        "rotation": 0,
+        "scale": 0.4
+      },
+      {
+        "id": "facility-mf-550",
+        "type": "building",
+        "assetId": "model:ew3d-fac-mf-550-v1",
+        "x": 66,
+        "z": 6,
+        "rotation": 0,
+        "scale": 0.4
+      }
+    ],
+    "closures": [],
+    "curriculum": {
+      "grades": [
+        5,
+        6
+      ],
+      "source": "https://ncic.re.kr/",
+      "standardCode": "",
+      "reviewed": false,
+      "notes": "제안 학년 5~6. 친구에게 길을 안내하고 방향 표현을 듣고 수행하는 연습 자료입니다. 실제 수업 전 해당 학년 영어 성취기준 원문과 표현 난이도를 대조하세요."
+    },
+    "map": {
+      "version": "0.4.0",
+      "width": 20,
+      "depth": 20,
+      "cellSize": 12,
+      "shape": "rectangle",
+      "terrain": "standard",
+      "relief": "flat",
+      "elevation": 0,
+      "layout": "town",
+      "roadMode": "auto",
+      "cellEdits": [],
+      "heightEdits": []
+    },
+    "seafloorVersion": 1,
+    "seafloor": {
+      "version": 1,
+      "maxDepth": 14,
+      "contourInterval": 3,
+      "spots": []
+    },
+    "featuresVersion": 1,
+    "features": [],
+    "processLessonsVersion": 1,
+    "processLessons": [
+      {
+        "id": "river_development",
+        "kind": "alluvial_fan_to_floodplain",
+        "title": "선상지에서 범람원으로 이어지는 하천 발달",
+        "focus": {
+          "x": 0,
+          "z": -12
+        },
+        "steps": [
+          {
+            "id": "step_1",
+            "title": "1단계: 원래 지형",
+            "guide": "산지 골짜기 입구와 하류 평지를 관찰하세요. 경사가 급한 골짜기를 빠져나오는 물길의 모습을 살펴봅니다.",
+            "question": "경사가 급한 산지에서 평지로 이어지는 골짜기 입구의 지형 경사는 어떻게 달라지나요?",
+            "progress": 0
+          },
+          {
+            "id": "step_2",
+            "title": "2단계: 선상지 퇴적",
+            "guide": "골짜기 입구에 부채꼴 모양으로 모래와 자갈이 쌓이고 물길이 여러 갈래로 갈라지는 모습을 관찰하세요.",
+            "question": "골짜기를 빠져나온 하천의 유속이 급격히 느려지면서 어떤 지형이 형성되나요?",
+            "progress": 0.5
+          },
+          {
+            "id": "step_3",
+            "title": "3단계: 범람원 형성",
+            "guide": "하류의 넓고 평평한 평야와 굽이치는 하천, 하천 주변에 형성된 평야를 관찰하세요.",
+            "question": "하류 평야에서 하천이 곡류하고 홍수 시 퇴적이 반복되면서 어떤 지형이 발달하나요?",
+            "progress": 1
+          }
+        ]
+      },
+      {
+        "id": "meander_oxbow",
+        "kind": "meander_oxbow",
+        "title": "곡류 절단과 우각호 형성",
+        "focus": {
+          "x": 0,
+          "z": 12
+        },
+        "steps": [
+          {
+            "id": "step_1",
+            "title": "1단계: 곡류 하천",
+            "guide": "평야를 크게 굽이쳐 흐르는 곡류 하천의 바깥쪽(공격사면)과 안쪽(포인트바)을 관찰하세요.",
+            "question": "굽이치는 하천의 바깥쪽과 안쪽에서는 각각 어떤 작용(침식/퇴적)이 활발할까요?",
+            "progress": 0
+          },
+          {
+            "id": "step_2",
+            "title": "2단계: 목 좁아짐",
+            "guide": "공격사면의 계속된 침식으로 굽이치는 물길 사이의 좁은 목(neck)이 점점 더 가까워집니다.",
+            "question": "침식이 계속되면 마주 보는 하천의 굴곡부 사이의 거리는 어떻게 변하나요?",
+            "progress": 0.5
+          },
+          {
+            "id": "step_3",
+            "title": "3단계: 절단된 하천과 우각호",
+            "guide": "홍수 등으로 물길이 직선으로 곧게 뚫리고, 남겨진 곡류 하도가 소뿔 모양의 호수로 분리됩니다.",
+            "question": "하천이 곧게 뚫린 후 원래의 물길이 분리되어 남은 호수를 무엇이라고 부를까요?",
+            "progress": 1
+          }
+        ]
+      }
+    ],
+    "interiors": {
+      "bindings": [
+        {
+          "instanceId": "facility-mf-271",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -6.6466,
+              "z": -12
+            },
+            {
+              "x": -6.6466,
+              "z": -15.852
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-272",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 4.8648,
+              "z": -12
+            },
+            {
+              "x": 4.8648,
+              "z": -15.952
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-273",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -18.7679,
+              "z": 0
+            },
+            {
+              "x": -18.7679,
+              "z": -3.852
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-274",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 17.2294,
+              "z": 0
+            },
+            {
+              "x": 17.2294,
+              "z": -3.852
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-275",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -18.9106,
+              "z": 12
+            },
+            {
+              "x": -18.9106,
+              "z": 8.148
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-276",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 17.0034,
+              "z": 12
+            },
+            {
+              "x": 17.0034,
+              "z": 8.228
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-277",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -6.9447,
+              "z": 24
+            },
+            {
+              "x": -6.9447,
+              "z": 20.148
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-278",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 4.8576,
+              "z": 24
+            },
+            {
+              "x": 4.8576,
+              "z": 20.048
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-279",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -18.7427,
+              "z": -12
+            },
+            {
+              "x": -18.7427,
+              "z": -15.852
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-280",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 16.9937,
+              "z": -12
+            },
+            {
+              "x": 16.9937,
+              "z": -15.672
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-281",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -18.7551,
+              "z": 24
+            },
+            {
+              "x": -18.7551,
+              "z": 20.148
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-282",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 17.1871,
+              "z": 24
+            },
+            {
+              "x": 17.1871,
+              "z": 20.148
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-283",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -7.0907,
+              "z": -24
+            },
+            {
+              "x": -7.0907,
+              "z": -27.5305
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-284",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 5.1979,
+              "z": -24
+            },
+            {
+              "x": 5.1979,
+              "z": -27.852
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-285",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -30.7086,
+              "z": 0
+            },
+            {
+              "x": -30.7086,
+              "z": -3.852
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-286",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 29.048,
+              "z": 0
+            },
+            {
+              "x": 29.048,
+              "z": -3.672
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-287",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -36,
+              "z": 8.148
+            },
+            {
+              "x": -36,
+              "z": 10.148
+            },
+            {
+              "x": -30.816,
+              "z": 10.148
+            },
+            {
+              "x": -30.816,
+              "z": 8.148
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-288",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 24,
+              "z": 8.188
+            },
+            {
+              "x": 24,
+              "z": 10.188
+            },
+            {
+              "x": 28.6574,
+              "z": 10.188
+            },
+            {
+              "x": 28.6574,
+              "z": 8.188
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-289",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -6.7985,
+              "z": 36
+            },
+            {
+              "x": -6.7985,
+              "z": 32.148
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-290",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 5.2026,
+              "z": 36
+            },
+            {
+              "x": 5.2026,
+              "z": 32.148
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-291",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -18.725,
+              "z": -24
+            },
+            {
+              "x": -18.725,
+              "z": -27.852
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-292",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 17.3665,
+              "z": -24
+            },
+            {
+              "x": 17.3665,
+              "z": -27.972
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-293",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -30.9385,
+              "z": -12
+            },
+            {
+              "x": -30.9385,
+              "z": -15.772
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-294",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 29.0212,
+              "z": -12
+            },
+            {
+              "x": 29.0212,
+              "z": -15.772
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-295",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -36,
+              "z": 20.3096
+            },
+            {
+              "x": -36,
+              "z": 22.3096
+            },
+            {
+              "x": -30.7649,
+              "z": 22.3096
+            },
+            {
+              "x": -30.7649,
+              "z": 20.3096
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-296",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 29.0604,
+              "z": 24
+            },
+            {
+              "x": 29.0604,
+              "z": 20.328
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-297",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -18.9385,
+              "z": 36
+            },
+            {
+              "x": -18.9385,
+              "z": 32.228
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-298",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 17.2449,
+              "z": 36
+            },
+            {
+              "x": 17.2449,
+              "z": 32.148
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-299",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -6.6513,
+              "z": -36
+            },
+            {
+              "x": -6.6513,
+              "z": -40.0135
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-300",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 4.64,
+              "z": -36
+            },
+            {
+              "x": 4.64,
+              "z": -39.5489
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-321",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -30.816,
+              "z": -24
+            },
+            {
+              "x": -30.816,
+              "z": -27.852
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-322",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 24,
+              "z": -27.6826
+            },
+            {
+              "x": 24,
+              "z": -25.6826
+            },
+            {
+              "x": 29.2568,
+              "z": -25.6826
+            },
+            {
+              "x": 29.2568,
+              "z": -27.6826
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-323",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -42.7086,
+              "z": 0
+            },
+            {
+              "x": -42.7086,
+              "z": -3.852
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-324",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 41.2558,
+              "z": 0
+            },
+            {
+              "x": 41.2558,
+              "z": -3.852
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-325",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -42.9322,
+              "z": 12
+            },
+            {
+              "x": -42.9322,
+              "z": 8.328
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-326",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 41.5606,
+              "z": 12
+            },
+            {
+              "x": 41.5606,
+              "z": 7.9942
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-327",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -30.816,
+              "z": 36
+            },
+            {
+              "x": -30.816,
+              "z": 32.148
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-328",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 29.5606,
+              "z": 36
+            },
+            {
+              "x": 29.5606,
+              "z": 31.8702
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-329",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -12,
+              "z": 43.868
+            },
+            {
+              "x": -12,
+              "z": 45.868
+            },
+            {
+              "x": -6.4777,
+              "z": 45.868
+            },
+            {
+              "x": -6.4777,
+              "z": 43.868
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-330",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 5.0833,
+              "z": 48
+            },
+            {
+              "x": 5.0833,
+              "z": 44.328
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-341",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -18.8919,
+              "z": -36
+            },
+            {
+              "x": -18.8919,
+              "z": -39.672
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-342",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 17.0988,
+              "z": -36
+            },
+            {
+              "x": 17.0988,
+              "z": -39.672
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-343",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -42.952,
+              "z": -12
+            },
+            {
+              "x": -42.952,
+              "z": -15.672
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-344",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 41.0941,
+              "z": -12
+            },
+            {
+              "x": 41.0941,
+              "z": -15.672
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-345",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -48,
+              "z": 20.328
+            },
+            {
+              "x": -48,
+              "z": 22.328
+            },
+            {
+              "x": -42.952,
+              "z": 22.328
+            },
+            {
+              "x": -42.952,
+              "z": 20.328
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-346",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 41.0534,
+              "z": 24
+            },
+            {
+              "x": 41.0534,
+              "z": 20.4695
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-347",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -19.36,
+              "z": 48
+            },
+            {
+              "x": -19.36,
+              "z": 44.1739
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-348",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 12,
+              "z": 44.188
+            },
+            {
+              "x": 12,
+              "z": 46.188
+            },
+            {
+              "x": 16.64,
+              "z": 46.188
+            },
+            {
+              "x": 16.64,
+              "z": 44.188
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-349",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -31.3426,
+              "z": -36
+            },
+            {
+              "x": -31.3426,
+              "z": -39.6531
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-350",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 29.0526,
+              "z": -36
+            },
+            {
+              "x": 29.0526,
+              "z": -39.672
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-461",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -48,
+              "z": -24
+            },
+            {
+              "x": -42.9884,
+              "z": -27.772
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-462",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 41.048,
+              "z": -24
+            },
+            {
+              "x": 41.048,
+              "z": -27.672
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-463",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -42.8934,
+              "z": 36
+            },
+            {
+              "x": -42.8934,
+              "z": 32.5202
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-464",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 41.1081,
+              "z": 36
+            },
+            {
+              "x": 41.1081,
+              "z": 32.5046
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-465",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -30.8768,
+              "z": 48
+            },
+            {
+              "x": -30.8768,
+              "z": 44.3145
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-466",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 24,
+              "z": 44.228
+            },
+            {
+              "x": 24,
+              "z": 46.228
+            },
+            {
+              "x": 29.0522,
+              "z": 46.228
+            },
+            {
+              "x": 29.0522,
+              "z": 44.228
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-467",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -6.9892,
+              "z": -48
+            },
+            {
+              "x": -6.9892,
+              "z": -51.672
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-468",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 5.1066,
+              "z": -48
+            },
+            {
+              "x": 5.1066,
+              "z": -51.5728
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-469",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -54.952,
+              "z": 0
+            },
+            {
+              "x": -54.952,
+              "z": -3.672
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-470",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 52.9937,
+              "z": 0
+            },
+            {
+              "x": 52.9937,
+              "z": -3.4971
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-471",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -54.8156,
+              "z": 12
+            },
+            {
+              "x": -54.8156,
+              "z": 8.5822
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-472",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 53.1038,
+              "z": 12
+            },
+            {
+              "x": 53.1038,
+              "z": 8.4272
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-473",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -12,
+              "z": 56.328
+            },
+            {
+              "x": -12,
+              "z": 58.328
+            },
+            {
+              "x": -6.909,
+              "z": 58.328
+            },
+            {
+              "x": -6.909,
+              "z": 56.328
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-474",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 4.6059,
+              "z": 60
+            },
+            {
+              "x": 4.6059,
+              "z": 56.188
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-475",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -18.9264,
+              "z": -48
+            },
+            {
+              "x": -18.9264,
+              "z": -51.6731
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-476",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 16.64,
+              "z": -48
+            },
+            {
+              "x": 16.64,
+              "z": -51.812
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-477",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -60,
+              "z": -12
+            },
+            {
+              "x": -54.816,
+              "z": -12
+            },
+            {
+              "x": -54.816,
+              "z": -15.7316
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-478",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 53.3336,
+              "z": -12
+            },
+            {
+              "x": 53.3336,
+              "z": -16.132
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-479",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -60,
+              "z": 20.228
+            },
+            {
+              "x": -60,
+              "z": 22.228
+            },
+            {
+              "x": -54.8952,
+              "z": 22.228
+            },
+            {
+              "x": -54.8952,
+              "z": 20.228
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-480",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 53.048,
+              "z": 24
+            },
+            {
+              "x": 53.048,
+              "z": 20.328
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-481",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -24,
+              "z": 56.148
+            },
+            {
+              "x": -24,
+              "z": 58.148
+            },
+            {
+              "x": -18.816,
+              "z": 58.148
+            },
+            {
+              "x": -18.816,
+              "z": 56.148
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-482",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 12,
+              "z": 60
+            },
+            {
+              "x": 17.184,
+              "z": 56.148
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-483",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -43.0284,
+              "z": -36
+            },
+            {
+              "x": -43.0284,
+              "z": -39.772
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-484",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 40.6524,
+              "z": -36
+            },
+            {
+              "x": 40.6524,
+              "z": -39.812
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-485",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -48,
+              "z": 48
+            },
+            {
+              "x": -43.36,
+              "z": 44.188
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-486",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 41.2558,
+              "z": 48
+            },
+            {
+              "x": 41.2558,
+              "z": 44.148
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-487",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -30.816,
+              "z": -48
+            },
+            {
+              "x": -30.816,
+              "z": -51.852
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-488",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 29.2697,
+              "z": -48
+            },
+            {
+              "x": 29.2697,
+              "z": -51.852
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-489",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -54.952,
+              "z": -24
+            },
+            {
+              "x": -54.952,
+              "z": -27.672
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-490",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 48,
+              "z": -27.852
+            },
+            {
+              "x": 48,
+              "z": -25.852
+            },
+            {
+              "x": 53.2367,
+              "z": -25.852
+            },
+            {
+              "x": 53.2367,
+              "z": -27.852
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-541",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -54.816,
+              "z": 36
+            },
+            {
+              "x": -54.816,
+              "z": 32.148
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-542",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 52.9936,
+              "z": 36
+            },
+            {
+              "x": 52.9936,
+              "z": 32.228
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-543",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -31.36,
+              "z": 60
+            },
+            {
+              "x": -31.36,
+              "z": 56.369
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-544",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 28.8576,
+              "z": 60
+            },
+            {
+              "x": 28.8576,
+              "z": 56.048
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-545",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -6.816,
+              "z": -60
+            },
+            {
+              "x": -6.816,
+              "z": -63.8556
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-546",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 5.184,
+              "z": -60
+            },
+            {
+              "x": 5.184,
+              "z": -63.852
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-547",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -67.0064,
+              "z": 0
+            },
+            {
+              "x": -67.0064,
+              "z": -3.772
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-548",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 64.9936,
+              "z": 0
+            },
+            {
+              "x": 64.9936,
+              "z": -3.772
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-549",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": -72,
+              "z": 8.148
+            },
+            {
+              "x": -72,
+              "z": 10.148
+            },
+            {
+              "x": -66.785,
+              "z": 10.148
+            },
+            {
+              "x": -66.785,
+              "z": 8.148
+            }
+          ]
+        },
+        {
+          "instanceId": "facility-mf-550",
+          "profileId": "shared-learning",
+          "approach": [
+            {
+              "x": 65.184,
+              "z": 12
+            },
+            {
+              "x": 65.184,
+              "z": 8.148
+            }
+          ]
+        }
+      ]
+    },
+    "interiorsVersion": 1
+  },
+  "productionDeployed": false,
+  "field": "science",
+  "scope": "Static fixtures at placement scale0.4; only buildings connect to shared single-floor interiors"
+}

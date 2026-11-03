@@ -1,0 +1,73 @@
+{
+  "number": 87,
+  "koreanName": "캐나다야생호밀",
+  "scientificName": "Elymus canadensis",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "awned",
+  "height": 0.75,
+  "seed": 2781766415,
+  "variantCount": 2,
+  "slug": "elymus-canadensis",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "길게 뻗은 까끄라기",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-elymus-canadensis-001-v1",
+  "glb": "087-elymus-canadensis/ew3d-nature-landscape-plus-elymus-canadensis-001-v1.glb",
+  "preview": "087-elymus-canadensis/ew3d-nature-landscape-plus-elymus-canadensis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8461,
+    "depth": 0.6579,
+    "height": 0.8674
+  },
+  "triangles": 3672,
+  "bytes": 469732,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.14865643438874304,
+        0.0006532090857138575,
+        -0.0816397251976469
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.13800907052123607,
+        0.0006532090857138575,
+        0.02981656630265314
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.016343565611256966,
+        0.0006532090857138575,
+        -0.0816397251976469
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "0c815b1dad00580044b13be532225f9fc51de83f817841704d835062ccd14534",
+  "fileSHA256": "c6609ba36b26779c27c03b71a22faeac2ba9a79ace884232cf58eb566df75e69",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

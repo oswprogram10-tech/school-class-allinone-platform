@@ -1,0 +1,82 @@
+{
+  "number": 42,
+  "typeNumber": 13,
+  "family": "walkup",
+  "typeName": "계단식 저층 아파트",
+  "groupNumber": 3,
+  "group": "저층~고층 공동주택",
+  "variant": 2,
+  "variantName": "외부 계단실",
+  "name": "계단식 저층 아파트 · 외부 계단실",
+  "features": "외부 계단실",
+  "assetId": "ew3d-bld-res-urban-walkup-002-v1",
+  "glb": "13-walkup/ew3d-bld-res-urban-walkup-002-v1.glb",
+  "dimensions": {
+    "width": 6.95,
+    "depth": 6.5854,
+    "height": 5.39
+  },
+  "entrance": {
+    "x": 1.625,
+    "y": 0.0,
+    "z": 1.0473,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 2840,
+  "bytes": 364528,
+  "geometrySHA256": "b1642cf96cf5c0e178398cec8970ea21eb2d12040b54db07dbafc22cd719b5ec",
+  "fileSHA256": "17e0900ed93b5b466b22e82d6a6659bd176a0a6e635369dea3ed7d2ab5c5812a",
+  "preview": "13-walkup/ew3d-bld-res-urban-walkup-002-v1-oblique.png",
+  "frontPreview": "13-walkup/ew3d-bld-res-urban-walkup-002-v1-front.png",
+  "sidePreview": "13-walkup/ew3d-bld-res-urban-walkup-002-v1-side.png",
+  "koreanName": "계단식 저층 아파트",
+  "englishName": "urban walkup structure 2",
+  "dimensionsGameUnits": {
+    "width": 6.95,
+    "depth": 6.5854,
+    "height": 5.39
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        -0.475,
+        2.635,
+        -1.3427
+      ],
+      "size": [
+        5.6,
+        4.949999999999999,
+        3.5
+      ],
+      "rotation": 0,
+      "floors": 3
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 13,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

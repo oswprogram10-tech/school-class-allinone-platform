@@ -1,0 +1,65 @@
+{
+  "number": 279,
+  "koreanName": "생이가래",
+  "scientificName": "Salvinia natans",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "salvinia",
+  "height": 0.035,
+  "seed": 15396257,
+  "variantCount": 2,
+  "slug": "salvinia-natans",
+  "source": {
+    "title": "NC State Extension Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "쌍으로 놓인 주름진 뜬잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-salvinia-natans-002-v1",
+  "glb": "279-salvinia-natans/ew3d-nature-landscape-plus-salvinia-natans-002-v1.glb",
+  "preview": "279-salvinia-natans/ew3d-nature-landscape-plus-salvinia-natans-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5182,
+    "depth": 0.4873,
+    "height": 0.1336
+  },
+  "triangles": 12160,
+  "bytes": 1538144,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        -0.009888053165570732,
+        0.133,
+        0.007640177307587981
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        -0.009888053165570732,
+        -0.007000000000000006,
+        0.007640177307587981
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "b679d58ca9752de52cd3c4049e4a32268d650cc504ee42cce46b70105611fbc0",
+  "fileSHA256": "08c1e175ab12b13ea8f94a5eea568bc7b2a8da3f1489cb3fd51ee57ccad307be",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

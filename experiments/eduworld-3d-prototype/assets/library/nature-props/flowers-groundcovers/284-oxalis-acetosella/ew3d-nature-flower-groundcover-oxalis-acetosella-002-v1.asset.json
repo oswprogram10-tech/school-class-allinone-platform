@@ -1,0 +1,86 @@
+{
+  "number": 284,
+  "koreanName": "괭이밥류",
+  "scientificName": "Oxalis acetosella",
+  "modeledTaxon": "Oxalis acetosella",
+  "slug": "oxalis-acetosella",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "괭이밥류"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-oxalis-acetosella-002-v1",
+  "glb": "284-oxalis-acetosella/ew3d-nature-flower-groundcover-oxalis-acetosella-002-v1.glb",
+  "preview": "284-oxalis-acetosella/ew3d-nature-flower-groundcover-oxalis-acetosella-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3075,
+    "depth": 0.3896,
+    "height": 0.1134
+  },
+  "triangles": 9544,
+  "bytes": 1210352,
+  "habit": "mat",
+  "floralArchitecture": "flat",
+  "leafType": "clover",
+  "signature": "mat / flat / clover 잎 / 5갈래 기본 화피",
+  "petalColor": "E7D7E0",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0020320690088169446,
+        0.002661414094702594,
+        -0.01447608822772424
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.02962637543765296,
+        0.002661414094702594,
+        -0.004682983754178638
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07541646188944899,
+        0.002661414094702594,
+        0.020218333248084218
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.03950259151998362,
+        0.002661414094702594,
+        -0.11623390844198245
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.04393078689888439,
+        0.002661414094702594,
+        0.10985414895055787
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "6b7c02eea0cbee551b3ec947776e5e9f65fbea6217a2ffcc29a11709cb6c091e",
+  "fileSHA256": "7827bbbd2a8b87e086e5d85dee04ce6a85fbf6750f695a5d5a3e40ecc91fa089",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "number": 311,
+  "koreanName": "포복장미",
+  "scientificName": "Rosa groundcover cultivars",
+  "modeledTaxon": "Rosa groundcover cultivars",
+  "slug": "rosa-groundcover-cultivars",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "horticultural-form",
+  "scopeNote": "지피 장미 원예형",
+  "sourceLabels": [
+    "포복장미"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-rosa-groundcover-cultivars-002-v1",
+  "glb": "311-rosa-groundcover-cultivars/ew3d-nature-flower-groundcover-rosa-groundcover-cultivars-002-v1.glb",
+  "preview": "311-rosa-groundcover-cultivars/ew3d-nature-flower-groundcover-rosa-groundcover-cultivars-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9734,
+    "depth": 1.0916,
+    "height": 0.2738
+  },
+  "triangles": 16784,
+  "bytes": 2122812,
+  "habit": "woody-mat",
+  "floralArchitecture": "rose",
+  "leafType": "pinnate",
+  "signature": "woody-mat / rose / pinnate 잎 / 8갈래 기본 화피",
+  "petalColor": "E2B5C5",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.052529023542403686,
+        0.004075363632844108,
+        -0.06888053876127562
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.1124954335233365,
+        0.004075363632844108,
+        -0.05033075439522078
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.0864733395434592,
+        0.004075363632844108,
+        -0.0031634784746449596
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.1312026452328291,
+        0.004075363632844108,
+        -0.26162693778451235
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.13959039087888675,
+        0.004075363632844108,
+        0.1666218084328812
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "df0f0d72031409e45f358a3f148e9a7941d7a1b22704d76edbfbc1cd2af155eb",
+  "fileSHA256": "f599b9dc24d79e12e153dca8c493387efc1038552eb773ebbf29e92af39aa549",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

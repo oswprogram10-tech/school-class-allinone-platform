@@ -1,0 +1,77 @@
+{
+  "number": 77,
+  "koreanName": "몽키퍼즐나무",
+  "scientificName": "Araucaria araucana",
+  "slug": "araucaria-araucana",
+  "groupNumber": 16,
+  "group": "남반구 침엽수",
+  "architecture": "monkey",
+  "signature": "굵고 뱀 같은 가지·겹쳐 붙은 삼각 잎",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-araucaria-araucana-002-v1",
+  "glb": "077-araucaria-araucana/ew3d-nature-conifer-araucaria-araucana-002-v1.glb",
+  "preview": "077-araucaria-araucana/ew3d-nature-conifer-araucaria-araucana-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.7337,
+    "depth": 5.5971,
+    "height": 6.3747
+  },
+  "triangles": 9304,
+  "bytes": 1179184,
+  "geometrySHA256": "635f544d0a6f25aba12cf7259597b79b7325c0cd5de7904e1832f37069747707",
+  "fileSHA256": "5fa3a6b2f152a1ac78f4e9d6252feaf49d2c22db0a8d903e4b42bc6b662a984c",
+  "anchors": {
+    "root": {
+      "position": [
+        0.05772668078217613,
+        0.010675911518730674,
+        0.1444982412942024
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.06805809477308443,
+        1.3034359115187306,
+        0.18421662900560776
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.23265199811565057,
+        6.13589591151873,
+        -0.07826084518109006
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.27671219999999996,
+      "height": 1.29276,
+      "center": [
+        0.05772668078217613,
+        0.6570559115187307,
+        0.1444982412942024
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

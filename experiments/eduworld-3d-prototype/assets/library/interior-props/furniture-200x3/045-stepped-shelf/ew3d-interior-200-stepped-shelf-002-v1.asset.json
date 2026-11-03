@@ -1,0 +1,111 @@
+{
+  "number": 45,
+  "localIndex": 4,
+  "groupNumber": 5,
+  "group": "책장·선반",
+  "koreanName": "계단형 선반",
+  "scientificName": "stepped shelf",
+  "slug": "stepped-shelf",
+  "form": "stepped-shelf",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "1열·2단 수납 · 보강·분할형",
+  "designFeatures": [
+    "1열·2단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-stepped-shelf-002-v1",
+  "glb": "045-stepped-shelf/ew3d-interior-200-stepped-shelf-002-v1.glb",
+  "preview": "045-stepped-shelf/ew3d-interior-200-stepped-shelf-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.6704,
+    "depth": 0.399,
+    "height": 1.31
+  },
+  "triangles": 480,
+  "bytes": 67684,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.6336,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        -0.6336,
+        0.3515000000000001,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        -0.2112,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        -0.2112,
+        0.4615000000000001,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.2112,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        0.2112,
+        0.5715,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-06": {
+      "position": [
+        0.6336,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-07": {
+      "position": [
+        0.6336,
+        0.6815,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "7fe63c0dfb14e80013a71fead019b6c62511371db79980755531ce1179b3d9d3",
+  "fileSHA256": "c5182dfdff303f1a9e844f50b4b470c1de6b2aef5372f82cb7be8cb931a7613d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

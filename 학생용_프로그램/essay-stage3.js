@@ -8,7 +8,7 @@
 // W13: Touch Drawing & Vector Shapes Component
 // -----------------------------------------------------------------------------
 function renderTouchCanvas(parent, assignmentId, onMediaAttached) {
-  const cardBox = card(parent, '🎨 그림·도형으로 생각 표현하기 (W13)');
+  const cardBox = card(parent, '그림·도형으로 생각 표현하기');
   cardBox.className = 'card touch-canvas-card';
 
   const desc = el('p', '손가락이나 펜으로 그림을 그려 내 생각을 표현할 수 있어요. 그림은 생각을 돕는 자료이며 자동 채점되지 않습니다.', { style: 'color: #555; font-size: 0.95rem; margin-bottom: 8px;' });
@@ -214,7 +214,7 @@ function renderTouchCanvas(parent, assignmentId, onMediaAttached) {
   altText.oninput = saveDraftLocal;
 
   // Upload/Attach Button
-  const uploadBtn = button('💾 그림 답안으로 등록하기', async () => {
+  const uploadBtn = button('그림 답안으로 등록하기', async () => {
     try {
       uploadBtn.disabled = true;
       uploadBtn.textContent = '업로드 중...';
@@ -242,7 +242,7 @@ function renderTouchCanvas(parent, assignmentId, onMediaAttached) {
       showError(err);
     } finally {
       uploadBtn.disabled = false;
-      uploadBtn.textContent = '💾 그림 답안으로 등록하기';
+      uploadBtn.textContent = '그림 답안으로 등록하기';
     }
   });
   cardBox.append(uploadBtn);
@@ -253,7 +253,7 @@ function renderTouchCanvas(parent, assignmentId, onMediaAttached) {
 // W14: Selective STT / Audio Recording Prototype
 // -----------------------------------------------------------------------------
 function renderVoiceInputComponent(parent, assignmentId, onTranscriptConfirmed) {
-  const box = card(parent, '🎙️ 말로 표현하기 (선택형 음성 인식 W14)');
+  const box = card(parent, '말로 표현하기');
   box.className = 'card voice-input-card';
 
   const disclaimerBox = el('div', null, { className: 'privacy-disclaimer-box', style: 'background: #fffbeb; border: 1px solid #fef3c7; border-radius: 8px; padding: 10px; margin-bottom: 12px;' });
@@ -285,13 +285,13 @@ function renderVoiceInputComponent(parent, assignmentId, onTranscriptConfirmed) 
       stoppedByTabSwitch = true;
       isListening = false;
       try { if (recognition) recognition.stop(); } catch {}
-      micBtn.textContent = '🎤 음성 인식 시작';
+      micBtn.textContent = '음성 인식 시작';
       micBtn.classList.remove('recording');
       statusText.textContent = '탭 이동으로 음성 인식을 일시 정지했습니다. 인식된 초안은 유지됩니다.';
       return true;
     };
 
-    const micBtn = button('🎤 음성 인식 시작', () => {
+    const micBtn = button('음성 인식 시작', () => {
       if (!consentCheckbox.checked) {
         notice('먼저 외부 음성 서버 전송 가능성 안내를 확인하고 동의란에 체크해 주세요.');
         return;
@@ -322,13 +322,13 @@ function renderVoiceInputComponent(parent, assignmentId, onTranscriptConfirmed) 
           recognition.onerror = (e) => {
             statusText.textContent = `음성 인식 안내: ${e.error || '마이크 확인이 필요합니다.'}`;
             isListening = false;
-            micBtn.textContent = '🎤 음성 인식 시작';
+            micBtn.textContent = '음성 인식 시작';
             micBtn.classList.remove('recording');
           };
 
           recognition.onend = () => {
             isListening = false;
-            micBtn.textContent = '🎤 음성 인식 시작';
+            micBtn.textContent = '음성 인식 시작';
             micBtn.classList.remove('recording');
             if (!stoppedByTabSwitch) {
               statusText.textContent = '음성 인식이 완료되었습니다. 문장을 확인해 보세요.';
@@ -380,7 +380,7 @@ function renderVoiceInputComponent(parent, assignmentId, onTranscriptConfirmed) 
 // W14: Worksheet Photo Attachment & OCR Guidance
 // -----------------------------------------------------------------------------
 function renderOcrPhotoComponent(parent, assignmentId, onMediaAttached) {
-  const box = card(parent, '📷 공책·학습지 사진 첨부 (W14)');
+  const box = card(parent, '공책·학습지 사진 첨부');
   box.className = 'card ocr-input-card';
 
   const desc = el('p', '공책이나 학습지에 손으로 쓴 내용을 사진으로 찍어 과제 참고 자료로 안전하게 보관할 수 있습니다.', { style: 'font-size: 0.9rem; color: #555; margin-bottom: 8px; line-height: 1.4;' });

@@ -1,0 +1,70 @@
+{
+  "number": 46,
+  "localIndex": 5,
+  "groupNumber": 5,
+  "group": "책장·선반",
+  "koreanName": "사다리형 선반",
+  "scientificName": "ladder shelf",
+  "slug": "ladder-shelf",
+  "form": "ladder-shelf",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "기본 균형형",
+  "designFeatures": [
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-ladder-shelf-001-v1",
+  "glb": "046-ladder-shelf/ew3d-interior-200-ladder-shelf-001-v1.glb",
+  "preview": "046-ladder-shelf/ew3d-interior-200-ladder-shelf-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.015,
+    "depth": 0.54,
+    "height": 1.4611
+  },
+  "triangles": 108,
+  "bytes": 20344,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.1825716541109887,
+        -0.020000000000000018
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.7825716541109887,
+        -0.020000000000000018
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        1.3825716541109885,
+        -0.020000000000000018
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "23b6dbdadc8664e4e8cf79859aca91bd04310e9efd9c7e115b5432801c85b18d",
+  "fileSHA256": "59411ca430c64b114f6e3c28cc1d9ac1293c10d42b813c5d62c8dc5759e4ded0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

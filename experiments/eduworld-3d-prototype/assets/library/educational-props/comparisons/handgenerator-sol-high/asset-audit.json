@@ -1,0 +1,47 @@
+{
+  "assetId": "ew3d-prop-edu-handgenerator-001",
+  "glb": "ew3d-prop-edu-handgenerator-001-v1.glb",
+  "preview": "ew3d-prop-edu-handgenerator-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.55,
+    "depth": 0.8887,
+    "height": 1.2941
+  },
+  "triangles": 1618,
+  "duplicateTriangles": 0,
+  "bytes": 210176,
+  "dimensionsXYZ": [
+    1.55,
+    1.2941,
+    0.8887
+  ],
+  "materials": 3,
+  "meshNodes": 1,
+  "sha256": "27cfbde00967a24926d0adef83c67f6d440fbcfa22dd8f2959dd358223ebafcc",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "transform": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "buildAndRenderSeconds": 1.15,
+  "source": "work/build_hand_generator_prop.py",
+  "generationContext": {
+    "model": "gpt-6.1-sol",
+    "effort": "high",
+    "turnId": "01a17172-b0fb-7e50-9b1d-2da6714c9129",
+    "contextTime": "2026-10-25T05:05:04.335Z"
+  },
+  "features": [
+    "hand crank connected to the horizontal rotor shaft",
+    "three-turn rotor winding between opposing magnet poles",
+    "two slip rings and brushes connected to a separate lamp",
+    "grounded instrument table with light details offset above dark surfaces"
+  ],
+  "gameIntegration": "standalone asset; not inserted into game or library index"
+}

@@ -1,0 +1,169 @@
+{
+  "number": 92,
+  "groupNumber": 16,
+  "group": "미술·공예",
+  "name": "조각가",
+  "slug": "sculptor",
+  "kind": "character",
+  "identifyingFeatures": "작업 앞치마·조각 도구·작은 모형",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "조각가",
+  "scientificName": "sculptor",
+  "form": "sculptor",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-sculptor-001-v1",
+  "glb": "092-sculptor/ew3d-c132-sculptor-001-v1.glb",
+  "preview": "092-sculptor/ew3d-c132-sculptor-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6264,
+    "depth": 0.5661,
+    "height": 1.714
+  },
+  "nominalBodyHeightGameUnits": 1.714,
+  "triangles": 2872,
+  "bytes": 372100,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.17457312324006952,
+        1.0628422503145407,
+        0.17158394405151822
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.17457312324006952,
+        1.0628422503145407,
+        0.17158394405151822
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.04103495296866575,
+        1.575984542567851,
+        -0.015291449873351487
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04103495296866575,
+        1.575984542567851,
+        -0.015291449873351487
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.5608891019112097,
+        -0.14675528068037325
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.11081375530741776
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11809358336828232,
+        0.0,
+        -0.11081375530741776
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11809358336828232,
+        0.0,
+        -0.11081375530741776
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.047438739440417,
+        0.4488471397857462
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.28304479582883507
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "craft 역할 의상",
+    "both 정적 자세",
+    "toolbelt 착용 소품",
+    "clay 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "craft",
+    "headgear": "none",
+    "primary": "clay",
+    "secondary": "toolbelt",
+    "pose": "both"
+  },
+  "visualSignature": "짧은 머리 · craft 역할 의상 · both 정적 자세 · toolbelt 착용 소품 · clay 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "18549addcff014a81fd663ab7f2116c3aa45181fceec8f886def184c93ee2025",
+  "fileSHA256": "06cb7b77515870b64cd1b1c4e5e8b503191be85a0c1bb8daffd9461c06bf9d97",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "092-sculptor/ew3d-c132-sculptor-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

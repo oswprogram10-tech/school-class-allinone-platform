@@ -1,0 +1,77 @@
+{
+  "number": 71,
+  "koreanName": "주목",
+  "scientificName": "Taxus cuspidata",
+  "slug": "taxus-cuspidata",
+  "groupNumber": 15,
+  "group": "주목·비자·나한송류",
+  "architecture": "yew",
+  "signature": "납작한 잎·넓은 수관·붉은 가종피",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-taxus-cuspidata-001-v1",
+  "glb": "071-taxus-cuspidata/ew3d-nature-conifer-taxus-cuspidata-001-v1.glb",
+  "preview": "071-taxus-cuspidata/ew3d-nature-conifer-taxus-cuspidata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.3308,
+    "depth": 3.4026,
+    "height": 4.2881
+  },
+  "triangles": 10592,
+  "bytes": 1342024,
+  "geometrySHA256": "aacc7361e11cb4df2cc29349554e90fd5479fb6857708f7dce1afcae5bdffb24",
+  "fileSHA256": "6d405b956d216b4bc1d4b0d0a0d42f22a47d3107b9162f72423de8312ccd2237",
+  "anchors": {
+    "root": {
+      "position": [
+        0.024537443053951336,
+        0.004053542253125435,
+        -0.1975425151470902
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.03496822179652903,
+        0.6340535422531255,
+        -0.19223139041687035
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.07130550869819986,
+        4.183053542253126,
+        -0.25182104498999774
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.18879,
+      "height": 0.63,
+      "center": [
+        0.024537443053951336,
+        0.31905354225312543,
+        -0.1975425151470902
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

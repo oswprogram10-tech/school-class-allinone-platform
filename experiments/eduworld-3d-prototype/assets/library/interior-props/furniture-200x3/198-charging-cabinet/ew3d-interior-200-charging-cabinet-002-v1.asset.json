@@ -1,0 +1,272 @@
+{
+  "number": 198,
+  "localIndex": 7,
+  "groupNumber": 20,
+  "group": "공간 구획·다목적 가구",
+  "koreanName": "기기 충전·보관 캐비닛",
+  "scientificName": "charging cabinet",
+  "slug": "charging-cabinet",
+  "form": "charging-cabinet",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "5열·4단 수납 · 보강·분할형",
+  "designFeatures": [
+    "5열·4단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-charging-cabinet-002-v1",
+  "glb": "198-charging-cabinet/ew3d-interior-200-charging-cabinet-002-v1.glb",
+  "preview": "198-charging-cabinet/ew3d-interior-200-charging-cabinet-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.152,
+    "depth": 0.5439,
+    "height": 1.55
+  },
+  "triangles": 716,
+  "bytes": 104444,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.4608,
+        0.049,
+        -0.03570000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        -0.2304,
+        0.049,
+        -0.03570000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        0.049,
+        -0.03570000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.23040000000000008,
+        0.049,
+        -0.03570000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.4607999999999999,
+        0.049,
+        -0.03570000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        -0.4608,
+        0.4252500000000001,
+        -0.03570000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-06": {
+      "position": [
+        -0.2304,
+        0.4252500000000001,
+        -0.03570000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-07": {
+      "position": [
+        0.0,
+        0.4252500000000001,
+        -0.03570000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-08": {
+      "position": [
+        0.23040000000000008,
+        0.4252500000000001,
+        -0.03570000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-09": {
+      "position": [
+        0.4607999999999999,
+        0.4252500000000001,
+        -0.03570000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-10": {
+      "position": [
+        -0.4608,
+        0.8015,
+        -0.03570000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-11": {
+      "position": [
+        -0.2304,
+        0.8015,
+        -0.03570000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-12": {
+      "position": [
+        0.0,
+        0.8015,
+        -0.03570000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-13": {
+      "position": [
+        0.23040000000000008,
+        0.8015,
+        -0.03570000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-14": {
+      "position": [
+        0.4607999999999999,
+        0.8015,
+        -0.03570000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-15": {
+      "position": [
+        -0.4608,
+        1.17775,
+        -0.03570000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-16": {
+      "position": [
+        -0.2304,
+        1.17775,
+        -0.03570000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-17": {
+      "position": [
+        0.0,
+        1.17775,
+        -0.03570000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-18": {
+      "position": [
+        0.23040000000000008,
+        1.17775,
+        -0.03570000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-19": {
+      "position": [
+        0.4607999999999999,
+        1.17775,
+        -0.03570000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-20": {
+      "position": [
+        -0.564,
+        0.775,
+        0.21315
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-21": {
+      "position": [
+        -0.33359999999999995,
+        0.775,
+        0.21315
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-22": {
+      "position": [
+        -0.1032,
+        0.775,
+        0.21315
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-23": {
+      "position": [
+        0.12720000000000012,
+        0.775,
+        0.21315
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-24": {
+      "position": [
+        0.35759999999999986,
+        0.775,
+        0.21315
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "8cacd659e3f0a122bd473a5eb8cd0936d876a8716bc00b755b653332ba35f6e2",
+  "fileSHA256": "0d6bbb2320b920e935f9b350018279c1f0bc10497c56466fe2dc09217c6baea4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

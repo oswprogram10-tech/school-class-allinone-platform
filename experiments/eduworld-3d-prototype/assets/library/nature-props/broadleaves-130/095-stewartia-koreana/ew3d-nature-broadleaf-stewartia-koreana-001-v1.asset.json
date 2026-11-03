@@ -1,0 +1,79 @@
+{
+  "number": 95,
+  "koreanName": "노각나무",
+  "scientificName": "Stewartia koreana",
+  "slug": "stewartia-koreana",
+  "groupNumber": 19,
+  "group": "꽃이 돋보이는 나무",
+  "architecture": "flowering",
+  "leafType": "oval",
+  "signature": "얼룩 수피·노란 중심의 흰 꽃",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-stewartia-koreana-001-v1",
+  "glb": "095-stewartia-koreana/ew3d-nature-broadleaf-stewartia-koreana-001-v1.glb",
+  "preview": "095-stewartia-koreana/ew3d-nature-broadleaf-stewartia-koreana-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.9621,
+    "depth": 5.1574,
+    "height": 4.668
+  },
+  "triangles": 3600,
+  "bytes": 461120,
+  "geometrySHA256": "c80d00c442faea5abedb84c7cc5c8af243f7d5437297f2ad00bf917cb430330e",
+  "fileSHA256": "af2910465c54fd6c92044cf5da329e3b34389635c67f0e233b9d248ae994e52f",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        0.06481014672541763,
+        0.011999999999999997,
+        0.06067126378391863
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.03363287269876512,
+        1.548,
+        0.08407668669871309
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.10010007640929071,
+        3.756,
+        0.07141929495349433
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.24191999999999997,
+      "height": 1.536,
+      "center": [
+        0.06481014672541763,
+        0.78,
+        0.06067126378391863
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

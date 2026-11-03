@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-03",
+  "revision": "projects/schoolclassscorecheck/locations/us-central1/services/thinkgrow-offline-api/revisions/thinkgrow-offline-api-00003-j8r",
+  "hosting_version": "sites/schoolclassscorecheck/versions/c7c4af54bb08592c",
+  "checks": [
+    {
+      "path": "/api/offline/v1/devices/assignments",
+      "status": 401,
+      "code": "AUTH_REQUIRED"
+    },
+    {
+      "path": "/api/offline/v1/lessons/prepare",
+      "status": 400,
+      "code": "OFFLINE_DEVICE_INVALID"
+    }
+  ],
+  "registration_assets_match_source": true,
+  "main_api_preserved": true,
+  "application_files_published": false,
+  "real_account_tested": false,
+  "production_records_modified": false
+}

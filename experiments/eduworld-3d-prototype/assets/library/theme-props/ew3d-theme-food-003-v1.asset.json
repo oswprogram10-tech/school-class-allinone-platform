@@ -1,0 +1,33 @@
+{
+  "number": 51,
+  "slug": "food",
+  "koreanName": "음식·요리 재료",
+  "variant": 3,
+  "variantName": "재료 트레이",
+  "group": "생활·문화",
+  "folder": "theme-props",
+  "assetId": "ew3d-theme-food-003",
+  "glb": "theme-props/ew3d-theme-food-003-v1.glb",
+  "preview": "theme-props/ew3d-theme-food-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5,
+    "depth": 0.32,
+    "height": 0.13
+  },
+  "triangles": 252,
+  "bytes": 36472,
+  "geometrySHA256": "4a466160d45b2dda87b77a7f52885369bc279ae4d14d85ad3278e6a752b7be5f",
+  "fileSHA256": "aeea9785e9f07b8d17906566b20fdd61ac4682e6b5e97ffec2c2dd9c8a33d2f7",
+  "anchors": {},
+  "regions": [],
+  "notes": [],
+  "rule": "폭0.15~0.5. 큰 재료 덩이와 그릇으로 알아볼 수 있게 만들고 미세한 가루·씨앗은 생략합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

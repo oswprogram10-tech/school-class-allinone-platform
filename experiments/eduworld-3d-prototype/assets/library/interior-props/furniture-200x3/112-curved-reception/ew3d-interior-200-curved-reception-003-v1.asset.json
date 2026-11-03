@@ -1,0 +1,55 @@
+{
+  "number": 112,
+  "localIndex": 1,
+  "groupNumber": 12,
+  "group": "사무·공공시설 가구",
+  "koreanName": "곡선 안내 데스크",
+  "scientificName": "curved reception",
+  "slug": "curved-reception",
+  "form": "curved-reception",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "곡선 카운터 · 다단·모듈형",
+  "designFeatures": [
+    "곡선 카운터",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-curved-reception-003-v1",
+  "glb": "112-curved-reception/ew3d-interior-200-curved-reception-003-v1.glb",
+  "preview": "112-curved-reception/ew3d-interior-200-curved-reception-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.0118,
+    "depth": 0.8001,
+    "height": 0.98
+  },
+  "triangles": 420,
+  "bytes": 58388,
+  "anchors": {
+    "display-surface-00": {
+      "position": [
+        0.0,
+        0.984,
+        0.19245119254297693
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "3e9b326cadc06d66afd6abdadf6318b3472490e1165cda85ab191a2a401e742d",
+  "fileSHA256": "ec4debcea4fd25f896b2028c913177c933bd1516c09b18a65f5eda2fc92bd596",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

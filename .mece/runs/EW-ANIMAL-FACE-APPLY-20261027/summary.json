@@ -1,0 +1,12 @@
+{
+  "revision": "2026-10-27-cute-faces-r4",
+  "allPassed": true,
+  "animalsUpdated": 172,
+  "charactersPreserved": 276,
+  "eyeReferenceNodes": 324,
+  "modelsWithoutNewEyeNodes": 13,
+  "maxEnvelopeRatio": 1.026143790849673,
+  "gameParserAndPlacementModels": 448,
+  "regressionPassed": 10,
+  "browserRenderedSamples": 35
+}

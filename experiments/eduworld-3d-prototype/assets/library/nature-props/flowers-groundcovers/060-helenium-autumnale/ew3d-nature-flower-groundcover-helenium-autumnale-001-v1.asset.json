@@ -1,0 +1,62 @@
+{
+  "number": 60,
+  "koreanName": "헬레니움",
+  "scientificName": "Helenium autumnale",
+  "modeledTaxon": "Helenium autumnale",
+  "slug": "helenium-autumnale",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "헬레니움"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-helenium-autumnale-001-v1",
+  "glb": "060-helenium-autumnale/ew3d-nature-flower-groundcover-helenium-autumnale-001-v1.glb",
+  "preview": "060-helenium-autumnale/ew3d-nature-flower-groundcover-helenium-autumnale-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4576,
+    "depth": 0.5171,
+    "height": 0.5931
+  },
+  "triangles": 2060,
+  "bytes": 266328,
+  "habit": "clump",
+  "floralArchitecture": "cone",
+  "leafType": "oval",
+  "signature": "clump / cone / oval 잎 / 11갈래 기본 화피",
+  "petalColor": "DCC27B",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.018786415690303454,
+        0.0017697779788224716,
+        0.02557814285009974
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.018786415690303454,
+        0.0017697779788224716,
+        0.02557814285009974
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "f4d6d5d041bdefa4b8ab81e8b7e568c2cfc762768551f756cc45ef1858aa8b1d",
+  "fileSHA256": "973521ba28d35009689289a833913934e14facff8fb6918cdccf0b716e7b6611",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

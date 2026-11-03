@@ -1,0 +1,79 @@
+{
+  "number": 121,
+  "koreanName": "계수나무",
+  "scientificName": "Cercidiphyllum japonicum",
+  "slug": "cercidiphyllum-japonicum",
+  "groupNumber": 25,
+  "group": "개성 있는 낙엽수",
+  "architecture": "specimen",
+  "leafType": "heart",
+  "signature": "심장형 잎·여러 개의 곧은 줄기",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-cercidiphyllum-japonicum-002-v1",
+  "glb": "121-cercidiphyllum-japonicum/ew3d-nature-broadleaf-cercidiphyllum-japonicum-002-v1.glb",
+  "preview": "121-cercidiphyllum-japonicum/ew3d-nature-broadleaf-cercidiphyllum-japonicum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.4128,
+    "depth": 7.4126,
+    "height": 6.3112
+  },
+  "triangles": 3700,
+  "bytes": 473228,
+  "geometrySHA256": "f2398baea4c6f40f493a29e57c6c112f419fb99ce62655809dbf1751f2c4932a",
+  "fileSHA256": "87eadab89422a0c0c6ae1852112b92f92212b0854a0d6c9d5594d161526cf0a2",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.02361216927822718,
+        0.010034252768550958,
+        -0.15441353704115057
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.06379772541306167,
+        2.088754252768551,
+        -0.09739792682071126
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.05256232313238681,
+        5.076914252768551,
+        -0.12823133311206414
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3273984,
+      "height": 2.07872,
+      "center": [
+        0.02361216927822718,
+        1.049394252768551,
+        -0.15441353704115057
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

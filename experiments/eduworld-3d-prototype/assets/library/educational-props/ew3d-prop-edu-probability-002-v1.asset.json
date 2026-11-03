@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 61,
+  "slug": "probability",
+  "variant": 2,
+  "koreanName": "확률 회전판·주사위대",
+  "variationName": "주사위 실험 트레이",
+  "assetId": "ew3d-prop-edu-probability-002",
+  "glb": "ew3d-prop-edu-probability-002-v1.glb",
+  "preview": "ew3d-prop-edu-probability-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0179,
+    "depth": 0.75,
+    "height": 0.5325
+  },
+  "triangles": 1024,
+  "bytes": 135296,
+  "meshSHA256": "06c20cb57fe02311a7c82637f13f6c5d28e8b2ca7145dfb4d10d1e84fd7e7470",
+  "features": [
+    "three dice and felt experiment tray"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

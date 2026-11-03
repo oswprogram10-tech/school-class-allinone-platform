@@ -5,19 +5,74 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>생각쑥쑥 3.1 · Stable 1.0 · 학생 배움터</title>
   <link rel="stylesheet" href="/학생용_프로그램/essay.css">
+  <script>
+    // B09: cache this app shell so an offline reload can still start the
+    // student app. Only this page and its own assets are cached; API calls and
+    // attachments always go to the network and stay in IndexedDB.
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
+  <script defer src="/학생용_프로그램/help-request-widget.js"></script>
   <script defer src="/학생용_프로그램/essay-app.js"></script>
+  <noscript><style>body.auth-booting #auth-boot{display:none}body.auth-booting #auth{display:grid!important}body.auth-booting .app-header,body.auth-booting footer{display:none}</style></noscript>
 </head>
-<body data-role="student" data-toolkit-scope="assessment">
-  <header><div><p class="eyebrow">생각을 쓰고, 배움을 이어가요</p><h1>생각쑥쑥</h1></div><nav><a href="inquiry.html">함께 탐구실</a><a href="game-entry.html">학급 게임 참여</a><a href="./">기존 학급·게임 화면</a><span id="identity"></span><button id="logout" hidden>로그아웃</button></nav></header>
+<body data-role="student" class="auth-booting" data-toolkit-scope="assessment">
+  <header class="app-header"><div class="header-inner">
+    <a class="brand" id="brand-home" href="#" aria-label="생각쑥쑥 학생 배움터">
+      <span class="brand-name">생각쑥쑥</span><span class="brand-context">학생 배움터</span>
+    </a>
+    <nav class="primary-nav" id="primary-nav" aria-label="주 메뉴" hidden></nav>
+    <div class="header-user"><span id="identity" class="identity"></span><button id="logout" class="logout-button" type="button" hidden>로그아웃</button></div>
+  </div></header>
   <main>
+    <div id="auth-boot" class="auth-boot" role="status" aria-live="polite">
+      <span class="auth-boot-brand">생각쑥쑥</span>
+      <span class="auth-boot-caption">학생 배움터를 준비하고 있습니다.</span>
+    </div>
     <p id="notice" role="status" aria-live="polite"></p>
-    <section id="auth" class="card narrow">
-      <h2>학생 로그인</h2>
-      <p>선생님이 알려준 학생 ID와 접속 코드를 입력하세요.</p>
-      <form id="login-form" method="post"><label>로그인 ID<input name="login" autocomplete="username" required maxlength="80"></label><label>접속 코드<input name="password" type="password" autocomplete="current-password" required maxlength="200"></label><button disabled>로그인</button></form>
-      <p>로그인 버튼이 계속 비활성 상태라면 연결을 확인하고 화면을 새로 열어 주세요.</p>
-      <noscript>로그인하려면 브라우저에서 JavaScript를 허용해 주세요.</noscript>
-      
+    <section id="auth" class="login-shell" aria-labelledby="login-title">
+      <aside class="login-story" aria-label="생각쑥쑥 학생 배움터 소개">
+        <div class="login-story-brand">
+          <span class="login-story-wordmark">생각쑥쑥</span>
+          <span class="login-story-context">학생 배움터</span>
+        </div>
+        <div class="login-story-copy">
+          <p class="login-kicker">배움의 흐름을 한곳에서</p>
+          <h1 class="login-story-title">내 배움을<br>차분히 이어가세요.</h1>
+          <p class="login-story-body">선생님이 안내한 수업과 과제를 확인하고, 답안을 작성해 제출하며, 공개된 피드백을 살펴보는 공간입니다.</p>
+        </div>
+        <div class="login-feature-list" aria-label="학생용 주요 기능">
+          <div class="login-feature"><strong>과제·안내</strong><span>배정된 과제와 안내 확인</span></div>
+          <div class="login-feature"><strong>답안 작성·제출</strong><span>답안 저장과 제출</span></div>
+          <div class="login-feature"><strong>공개 피드백</strong><span>공개된 피드백 확인</span></div>
+        </div>
+        <p class="login-story-foot">답안과 평가 결과는 본인과 담당 선생님만 확인할 수 있습니다.</p>
+      </aside>
+      <div class="login-panel">
+        <div class="login-panel-inner">
+          <p class="login-kicker">학생 계정</p>
+          <h2 id="login-title">학생 로그인</h2>
+          <p class="login-lead">선생님이 알려준 학생 ID와 접속 코드를 입력하세요.</p>
+          <form id="login-form" method="post"><label>로그인 ID<input name="login" autocomplete="username" required maxlength="80"></label><label>접속 코드<input name="password" type="password" autocomplete="current-password" required maxlength="200"></label><button disabled>로그인</button></form>
+          <p class="login-help">로그인 버튼이 계속 비활성 상태라면 연결을 확인하고 화면을 새로 열어 주세요.</p>
+          <details id="picture-login" class="picture-login" hidden>
+            <summary>그림 비밀번호로 로그인 (선택)</summary>
+            <p class="muted">학생 ID와 그림 5개를 순서대로 고르세요. 숫자 접속 코드 로그인은 그대로 사용할 수 있습니다.</p>
+            <label>학생 ID<input id="picture-login-id" autocomplete="username" maxlength="80"></label>
+            <div id="picture-catalog" class="picture-catalog" role="group" aria-label="그림 비밀번호 선택"></div>
+            <p id="picture-sequence" role="status" aria-live="polite" class="muted">그림을 5개 골라 주세요.</p>
+            <div class="actions">
+              <button id="picture-enter" type="button">그림 비밀번호로 로그인</button>
+              <button id="picture-reset" type="button" class="secondary">선택 지우기</button>
+            </div>
+          </details>
+          <p class="login-privacy">답안과 평가 결과는 본인과 담당 선생님만 확인할 수 있습니다. 개인정보 문의는 담당 선생님께 해 주세요.</p>
+          <noscript>로그인하려면 브라우저에서 JavaScript를 허용해 주세요.</noscript>
+        </div>
+      </div>
     </section>
     <div id="workspace" hidden></div>
   </main>

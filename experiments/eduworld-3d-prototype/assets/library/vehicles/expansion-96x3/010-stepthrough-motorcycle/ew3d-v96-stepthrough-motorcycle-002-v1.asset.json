@@ -1,0 +1,80 @@
+{
+  "number": 10,
+  "groupNumber": 2,
+  "group": "스쿠터·오토바이",
+  "name": "스텝스루 오토바이",
+  "slug": "stepthrough-motorcycle",
+  "identifyingStructure": "낮은 중앙 차체·넓은 다리 공간",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "스텝스루 오토바이",
+  "scientificName": "stepthrough motorcycle",
+  "form": "stepthrough-motorcycle",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "스텝스루 모터 프레임 · 차체 보강·수납 설계 2",
+  "designFeatures": [
+    "스텝스루 모터 프레임",
+    "차체 보강·수납 설계 2"
+  ],
+  "assetId": "ew3d-v96-stepthrough-motorcycle-002-v1",
+  "glb": "010-stepthrough-motorcycle/ew3d-v96-stepthrough-motorcycle-002-v1.glb",
+  "preview": "010-stepthrough-motorcycle/ew3d-v96-stepthrough-motorcycle-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.46,
+    "depth": 1.6338,
+    "height": 0.9854
+  },
+  "triangles": 1364,
+  "bytes": 179324,
+  "frontAxis": "-Z",
+  "anchors": {
+    "rider-seat": {
+      "position": [
+        -0.0,
+        0.7443982698923638,
+        0.23250000000000004
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -0.8168982698923638
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d3bc2b2440fd1e8467d7685b1069fc63f53cd586abdf289927bb07073b703bdc",
+  "fileSHA256": "eb49ba99f4585a75a3ade22532442c7b187fbac8851dceb10144f50cdd412494",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

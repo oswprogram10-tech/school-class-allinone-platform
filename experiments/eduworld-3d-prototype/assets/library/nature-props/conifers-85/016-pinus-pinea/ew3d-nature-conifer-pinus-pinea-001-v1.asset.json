@@ -1,0 +1,77 @@
+{
+  "number": 16,
+  "koreanName": "스톤파인",
+  "scientificName": "Pinus pinea",
+  "slug": "pinus-pinea",
+  "groupNumber": 4,
+  "group": "개성 있는 소나무류",
+  "architecture": "umbrella",
+  "signature": "높은 줄기 위 넓고 평평한 우산형 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-pinus-pinea-001-v1",
+  "glb": "016-pinus-pinea/ew3d-nature-conifer-pinus-pinea-001-v1.glb",
+  "preview": "016-pinus-pinea/ew3d-nature-conifer-pinus-pinea-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.7883,
+    "depth": 6.0827,
+    "height": 5.0937
+  },
+  "triangles": 4714,
+  "bytes": 601420,
+  "geometrySHA256": "f24a04064c516da80e9ca1818d22b902d6b7ba2b6b6a984359a2e82a753e7e98",
+  "fileSHA256": "7c78e8638bb7a3f54b0d6a8feedd22d2d481029a67dd05b30066386478b5034f",
+  "anchors": {
+    "root": {
+      "position": [
+        0.43293931727567014,
+        0.0010660484777597402,
+        -0.19989718031762016
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.3573143401867976,
+        3.02606604847776,
+        -0.17242113097691342
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.3533939081528538,
+        4.291066048477759,
+        -0.2167878108116744
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.24722499999999997,
+      "height": 3.0250000000000004,
+      "center": [
+        0.43293931727567014,
+        1.51356604847776,
+        -0.19989718031762016
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

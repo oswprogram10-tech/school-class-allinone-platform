@@ -1,0 +1,81 @@
+{
+  "number": 18,
+  "koreanName": "블루오트그라스",
+  "scientificName": "Helictotrichon sempervirens",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "airy",
+  "height": 0.55,
+  "seed": 369217002,
+  "variantCount": 2,
+  "slug": "helictotrichon-sempervirens",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가지 친 성긴 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-helictotrichon-sempervirens-002-v1",
+  "glb": "018-helictotrichon-sempervirens/ew3d-nature-landscape-plus-helictotrichon-sempervirens-002-v1.glb",
+  "preview": "018-helictotrichon-sempervirens/ew3d-nature-landscape-plus-helictotrichon-sempervirens-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7488,
+    "depth": 0.6771,
+    "height": 0.6402
+  },
+  "triangles": 6192,
+  "bytes": 787660,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.13796325921872526,
+        0.0005318174357722416,
+        0.03148158991069219
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.13700629309092677,
+        0.0005318174357722416,
+        0.13839046471778
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.006469064593006389,
+        0.0005318174357722416,
+        -0.12618049775915124
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.020304740781274783,
+        0.0005318174357722416,
+        0.03148158991069219
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "0ab1602974f51f29a9ee82517c3d2c3273cc4accfe538760224695371cfdd6d2",
+  "fileSHA256": "9dd732bf5ad14c3134d230a9cfc416111a2e35513a0d82519ef4e149b90e77ad",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

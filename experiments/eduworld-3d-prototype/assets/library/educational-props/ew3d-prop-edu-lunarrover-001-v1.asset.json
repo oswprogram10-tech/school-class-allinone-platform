@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 52,
+  "slug": "lunarrover",
+  "variant": 1,
+  "koreanName": "달 탐사 로버 모형",
+  "variationName": "6륜 관측 로버",
+  "assetId": "ew3d-prop-edu-lunarrover-001",
+  "glb": "ew3d-prop-edu-lunarrover-001-v1.glb",
+  "preview": "ew3d-prop-edu-lunarrover-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7138,
+    "depth": 0.7508,
+    "height": 0.8
+  },
+  "triangles": 932,
+  "bytes": 123688,
+  "meshSHA256": "5d79eca2de0b89b85e56f763327529c88dd3b440c1c435f7eb7c724ce6862d3f",
+  "features": [
+    "six-wheel survey rover and stereo camera mast"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

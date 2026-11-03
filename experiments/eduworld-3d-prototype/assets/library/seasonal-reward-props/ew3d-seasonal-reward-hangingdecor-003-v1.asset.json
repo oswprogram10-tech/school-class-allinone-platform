@@ -1,0 +1,41 @@
+{
+  "number": 61,
+  "slug": "hangingdecor",
+  "koreanName": "풍선·등 장식",
+  "variant": 3,
+  "variantName": "매단 별",
+  "group": "성취·행사·계절",
+  "folder": "seasonal-reward-props",
+  "assetId": "ew3d-seasonal-reward-hangingdecor-003",
+  "glb": "seasonal-reward-props/ew3d-seasonal-reward-hangingdecor-003-v1.glb",
+  "preview": "seasonal-reward-props/ew3d-seasonal-reward-hangingdecor-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4375,
+    "depth": 0.07,
+    "height": 0.8861
+  },
+  "triangles": 60,
+  "bytes": 12532,
+  "geometrySHA256": "a001082e5b3e547cc6b6a85107e3714baa08809aa14f0a01f7d779ae52d8d047",
+  "fileSHA256": "acb44a365ab81a9c502a28e1042379814300e75065c7970062c40d460754e430",
+  "anchors": {
+    "mount": {
+      "position": [
+        -1.3877787807814457e-17,
+        0.8860739087062379,
+        0.0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "본체 폭0.2~0.6. 줄과 고정점을 연결하고 공중 배치 높이·장착점을 기록합니다. 투명 재질 의존은 줄입니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "non-blocking decoration",
+  "animation": "static; none"
+}

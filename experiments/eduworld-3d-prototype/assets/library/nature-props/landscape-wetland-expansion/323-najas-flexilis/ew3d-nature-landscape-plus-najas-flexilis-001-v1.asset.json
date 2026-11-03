@@ -1,0 +1,65 @@
+{
+  "number": 323,
+  "koreanName": "가는잎나자스",
+  "scientificName": "Najas flexilis",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "naiad",
+  "height": 0.4,
+  "seed": 2958222943,
+  "variantCount": 2,
+  "slug": "najas-flexilis",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "가는 마주난 수중 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-najas-flexilis-001-v1",
+  "glb": "323-najas-flexilis/ew3d-nature-landscape-plus-najas-flexilis-001-v1.glb",
+  "preview": "323-najas-flexilis/ew3d-nature-landscape-plus-najas-flexilis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3266,
+    "depth": 0.3666,
+    "height": 0.3781
+  },
+  "triangles": 448,
+  "bytes": 62512,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.01245632239817053,
+        0.0004313635589959519,
+        0.010765507263904767
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.01245632239817053,
+        0.500431363558996,
+        0.010765507263904767
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "0f8cf15bde2fa5eea13e939ad5a0dce0791872aa68119604eb5e715f8eb802d2",
+  "fileSHA256": "4d248a9e1bef8bac8f56ee8e4e68fa7943f825c271da9db27ae8f6ca353cb298",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

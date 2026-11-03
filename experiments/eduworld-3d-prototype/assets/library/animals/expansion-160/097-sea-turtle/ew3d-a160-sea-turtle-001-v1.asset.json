@@ -1,0 +1,138 @@
+{
+  "number": 97,
+  "groupNumber": 13,
+  "group": "파충류",
+  "koreanName": "바다거북",
+  "slug": "sea-turtle",
+  "silhouetteCue": "납작한 등딱지·긴 앞지느러미",
+  "habitat": "육지·하천·바다·전시 구역",
+  "placement": "underwater",
+  "scaleClass": "소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "ew3d-animals-aquaticlife-002-v1.glb",
+  "existingReferenceLabel": "바다거북",
+  "existingReferenceMatch": "same-label",
+  "createdGLB": "expansion-160/097-sea-turtle/ew3d-a160-sea-turtle-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "sea turtle",
+  "form": "sea-turtle",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-sea-turtle-001-v1",
+  "glb": "097-sea-turtle/ew3d-a160-sea-turtle-001-v1.glb",
+  "preview": "097-sea-turtle/ew3d-a160-sea-turtle-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.5846,
+    "depth": 1.4656,
+    "height": 0.4863
+  },
+  "triangles": 1376,
+  "bytes": 184116,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.12588907456990223,
+        0.26731097503813334,
+        0.6617637700707169
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.12082403372779696,
+        0.26731097503813334,
+        0.6685171578601905
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "swim-centre": {
+      "position": [
+        0.0,
+        0.24315789473684213,
+        0.0
+      ],
+      "kind": "swim-centre"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.24315789473684213,
+        0.7328196026158972
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "편평한 유선형 등갑·노형 지느러미",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 97,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "limbCount": 4,
+    "shellCount": 1,
+    "bodyPlan": "turtle-flippers"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "99974c698e4c052e0b6a8a99d1785a4314e7f6c6948928b9b913a9814a28fdb4",
+  "fileSHA256": "8ef9aa9ea619ba9633dd1f819b191b3e35e59c345ad29259ef7e79a745e378ec",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "097-sea-turtle/ew3d-a160-sea-turtle-001-v1-side.png",
+  "visualSignature": "편평한 유선형 등갑·노형 지느러미 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 97,
+    "face": "작은 옆눈을 조금 또렷하게 하고 눈가를 둥글게",
+    "identity": "짧은 부리형 입과 넓은 머리, 지느러미 유지",
+    "caution": "거북 등갑 무늬가 눈처럼 보이지 않게 함"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

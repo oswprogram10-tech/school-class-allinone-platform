@@ -1,0 +1,52 @@
+{
+  "number": 850,
+  "assetId": "ew3d-bld-cct-l15-11-b-v1",
+  "candidateId": "L15-11",
+  "groupId": "L15",
+  "domain": "문화·여가",
+  "family": "경기장·야외 운동 부속",
+  "name": "카누경기장 운영동",
+  "koreanName": "카누경기장 운영동",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "office",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "관람석·선수 출입·장비 반입",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L15/ew3d-bld-cct-l15-11-b-v1.glb",
+  "preview": "L15/ew3d-bld-cct-l15-11-b-v1-preview.png",
+  "rearPreview": "L15/ew3d-bld-cct-l15-11-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.1224,
+    "depth": 4.6817,
+    "height": 5.2
+  },
+  "dimensions": {
+    "width": 6.1224,
+    "depth": 4.6817,
+    "height": 5.2
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.48085,
+    "side": "+Z"
+  },
+  "triangles": 1596,
+  "bytes": 207440,
+  "geometrySHA256": "50b414d78c5922357f7d281ff80529b3905ccb596863397175966b6ebb8d73f0",
+  "fileSHA256": "528888f10587f7b7f1a20602f48141b84a705bfc64dffe8e109054c57aac1edd",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

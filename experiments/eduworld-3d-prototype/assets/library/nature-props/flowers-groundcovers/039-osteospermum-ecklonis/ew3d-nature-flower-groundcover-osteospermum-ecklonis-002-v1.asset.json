@@ -1,0 +1,62 @@
+{
+  "number": 39,
+  "koreanName": "아프리칸데이지",
+  "scientificName": "Osteospermum ecklonis",
+  "modeledTaxon": "Osteospermum ecklonis",
+  "slug": "osteospermum-ecklonis",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "아프리칸데이지"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-osteospermum-ecklonis-002-v1",
+  "glb": "039-osteospermum-ecklonis/ew3d-nature-flower-groundcover-osteospermum-ecklonis-002-v1.glb",
+  "preview": "039-osteospermum-ecklonis/ew3d-nature-flower-groundcover-osteospermum-ecklonis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.281,
+    "depth": 0.3007,
+    "height": 0.3199
+  },
+  "triangles": 2230,
+  "bytes": 287836,
+  "habit": "clump",
+  "floralArchitecture": "daisy",
+  "leafType": "lance",
+  "signature": "clump / daisy / lance 잎 / 14갈래 기본 화피",
+  "petalColor": "EBCE82",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.01905833579753994,
+        0.001233218713583329,
+        -0.0031546745013550093
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.01905833579753994,
+        0.001233218713583329,
+        -0.0031546745013550093
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "0a46910fdac6b72fceafc2a5106ffd4ed232ea18d5a5ee655269d242f6d571d3",
+  "fileSHA256": "7f05769ff8f12b6ff8139b7e9dfd1b63b517f517da60aa6c37b6fcab681e427a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

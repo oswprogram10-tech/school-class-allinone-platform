@@ -1,0 +1,120 @@
+{
+  "number": 70,
+  "localIndex": 9,
+  "groupNumber": 7,
+  "group": "옷장·사물함",
+  "koreanName": "좌석 일체형 탈의실 사물함",
+  "scientificName": "bench lockers",
+  "slug": "bench-lockers",
+  "form": "bench-lockers",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "3열·1단 수납 · 측판 지지대 · 직선 상판 · 다단·모듈형",
+  "designFeatures": [
+    "3열·1단 수납",
+    "측판 지지대",
+    "직선 상판",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-bench-lockers-003-v1",
+  "glb": "070-bench-lockers/ew3d-interior-200-bench-lockers-003-v1.glb",
+  "preview": "070-bench-lockers/ew3d-interior-200-bench-lockers-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.59,
+    "depth": 0.8536,
+    "height": 1.7
+  },
+  "triangles": 432,
+  "bytes": 62768,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.45933333333333337,
+        0.049,
+        -0.18429999999999996
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.049,
+        -0.18429999999999996
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.45933333333333326,
+        0.049,
+        -0.18429999999999996
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-03": {
+      "position": [
+        -0.67575,
+        0.85,
+        0.06984000000000001
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-04": {
+      "position": [
+        -0.21641666666666667,
+        0.85,
+        0.06984000000000001
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-05": {
+      "position": [
+        0.2429166666666666,
+        0.85,
+        0.06984000000000001
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "work-surface-06": {
+      "position": [
+        0.0,
+        0.424,
+        0.2231
+      ],
+      "kind": "seat"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d19ee9165cd6451c9ec4e71c6b3585269443118d10fff120e57984cfd7c03085",
+  "fileSHA256": "a3026f5aa503ed8b6514eb21fee03e96f3d02d1e902db271069d7fdd38cf1a3c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

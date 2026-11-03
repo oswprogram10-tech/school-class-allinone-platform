@@ -1,0 +1,79 @@
+{
+  "number": 4,
+  "koreanName": "떡갈나무",
+  "scientificName": "Quercus dentata",
+  "slug": "quercus-dentata",
+  "groupNumber": 1,
+  "group": "국내 참나무",
+  "architecture": "oak",
+  "leafType": "oak-rounded",
+  "signature": "매우 큰 둥근 갈래 잎·굵은 가지",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-quercus-dentata-002-v1",
+  "glb": "004-quercus-dentata/ew3d-nature-broadleaf-quercus-dentata-002-v1.glb",
+  "preview": "004-quercus-dentata/ew3d-nature-broadleaf-quercus-dentata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.7129,
+    "depth": 7.6439,
+    "height": 5.8761
+  },
+  "triangles": 5716,
+  "bytes": 727904,
+  "geometrySHA256": "be84bf2ce9083c9dc30ee2482c7aaa25b85100ef7c357b07c774cc8fc0411d8b",
+  "fileSHA256": "2049ecf957cd0daa8ee136af3ba87c76de1ae42c81afd9b3bbe42fd4858d7491",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.13050771845157993,
+        0.00949859489522867,
+        -0.055675488709406196
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.07880113369724762,
+        1.5214985948952289,
+        -0.01970137459459135
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.26296049330355176,
+        4.72693859489523,
+        -0.03129895401680849
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3048192,
+      "height": 1.5120000000000002,
+      "center": [
+        -0.13050771845157993,
+        0.7654985948952288,
+        -0.055675488709406196
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

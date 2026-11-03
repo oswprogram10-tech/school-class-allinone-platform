@@ -1,0 +1,170 @@
+{
+  "number": 29,
+  "groupNumber": 5,
+  "group": "공공 안내·행정",
+  "name": "지역 행사 운영 요원",
+  "slug": "community-event-staff",
+  "kind": "character",
+  "identifyingFeatures": "행사 조끼·무전기·진행표",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "지역 행사 운영 요원",
+  "scientificName": "community event staff",
+  "form": "community-event-staff",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-community-event-staff-001-v1",
+  "glb": "029-community-event-staff/ew3d-c132-community-event-staff-001-v1.glb",
+  "preview": "029-community-event-staff/ew3d-c132-community-event-staff-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.802,
+    "depth": 0.425,
+    "height": 1.7904
+  },
+  "nominalBodyHeightGameUnits": 1.75,
+  "triangles": 3072,
+  "bytes": 398340,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2909502126894733,
+        0.9750763884728296,
+        0.1087113348377808
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.30667725121322864,
+        0.9750763884728296,
+        0.16637714275821697
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.04976034988916181,
+        1.6090857348271521,
+        0.17478586602225143
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.03403331136540652,
+        1.6090857348271521,
+        0.17478586602225143
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.007863519261877644,
+        1.593673237073872,
+        0.04056083456817443
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.007863519261877644,
+        0.0,
+        0.07725725779027018
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.12843748127733506,
+        0.0,
+        0.07725725779027018
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11271044275357978,
+        0.0,
+        0.07725725779027018
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.007863519261877644,
+        1.0694386196153616,
+        0.6486729908200466
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.007863519261877644,
+        0.05,
+        0.21250978909456586
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "vest 역할 의상",
+    "single 정적 자세",
+    "headphones 머리 장비",
+    "badge 착용 소품",
+    "radio 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "headphones",
+    "primary": "radio",
+    "secondary": "badge",
+    "pose": "single"
+  },
+  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · single 정적 자세 · headphones 머리 장비 · badge 착용 소품 · radio 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "849f410ca4e06aacd831886b2aa5fdcca759b4e47e260577a1252634b4099e8c",
+  "fileSHA256": "b2eadfc42297252f2ffcc19a43f11bf4515315b8ed4bd2f7511b621a32b9f3d3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "029-community-event-staff/ew3d-c132-community-event-staff-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

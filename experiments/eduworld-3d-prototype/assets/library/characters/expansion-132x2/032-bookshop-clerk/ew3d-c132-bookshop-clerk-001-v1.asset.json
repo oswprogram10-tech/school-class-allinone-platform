@@ -1,0 +1,169 @@
+{
+  "number": 32,
+  "groupNumber": 6,
+  "group": "소매·생활 서비스",
+  "name": "서점 점원",
+  "slug": "bookshop-clerk",
+  "kind": "character",
+  "identifyingFeatures": "책 묶음·책갈피·점포 명찰",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "서점 점원",
+  "scientificName": "bookshop clerk",
+  "form": "bookshop-clerk",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-bookshop-clerk-001-v1",
+  "glb": "032-bookshop-clerk/ew3d-c132-bookshop-clerk-001-v1.glb",
+  "preview": "032-bookshop-clerk/ew3d-c132-bookshop-clerk-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6264,
+    "depth": 0.5286,
+    "height": 1.714
+  },
+  "nominalBodyHeightGameUnits": 1.714,
+  "triangles": 2804,
+  "bytes": 363556,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.17457312324006952,
+        1.0628422503145407,
+        0.19034594384227957
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.17457312324006952,
+        1.0628422503145407,
+        0.19034594384227957
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.04103495296866575,
+        1.575984542567851,
+        0.0034705499174098597
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04103495296866575,
+        1.575984542567851,
+        0.0034705499174098597
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.5608891019112097,
+        -0.1279932808896119
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.09205175551665641
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11809358336828232,
+        0.0,
+        -0.09205175551665641
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11809358336828232,
+        0.0,
+        -0.09205175551665641
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.047438739440417,
+        0.4676091395765075
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.2642827960380737
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "apron 역할 의상",
+    "both 정적 자세",
+    "pouch 착용 소품",
+    "book 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "apron",
+    "headgear": "none",
+    "primary": "book",
+    "secondary": "pouch",
+    "pose": "both"
+  },
+  "visualSignature": "짧은 머리 · apron 역할 의상 · both 정적 자세 · pouch 착용 소품 · book 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "30cd39d790199869f9971c51c99e32f588046e98171e48390f91453178939f0b",
+  "fileSHA256": "d0d29cf8f505a5de4dd81437b030b8dfd94645cd2b72c7eca3cb2d3a85753035",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "032-bookshop-clerk/ew3d-c132-bookshop-clerk-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

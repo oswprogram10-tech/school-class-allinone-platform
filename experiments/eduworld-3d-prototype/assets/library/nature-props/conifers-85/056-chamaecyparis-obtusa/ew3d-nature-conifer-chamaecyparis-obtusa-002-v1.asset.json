@@ -1,0 +1,77 @@
+{
+  "number": 56,
+  "koreanName": "편백",
+  "scientificName": "Chamaecyparis obtusa",
+  "slug": "chamaecyparis-obtusa",
+  "groupNumber": 12,
+  "group": "편백·측백류",
+  "architecture": "fan",
+  "signature": "둥근 끝의 부채형 비늘잎 가지",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-chamaecyparis-obtusa-002-v1",
+  "glb": "056-chamaecyparis-obtusa/ew3d-nature-conifer-chamaecyparis-obtusa-002-v1.glb",
+  "preview": "056-chamaecyparis-obtusa/ew3d-nature-conifer-chamaecyparis-obtusa-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.9195,
+    "depth": 4.9109,
+    "height": 6.7643
+  },
+  "triangles": 12470,
+  "bytes": 1578816,
+  "geometrySHA256": "3a32103c31e07d42538d96f8aa43d2cda880606758eb4e9279556c891fd278fb",
+  "fileSHA256": "2669f181d72d200f801dfcdb2f1f67fd8bea5a46cfd7682bdbe9ec54313c7b5c",
+  "anchors": {
+    "root": {
+      "position": [
+        0.031148839394635086,
+        0.020106897437505628,
+        0.011059013854266997
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.017088249685270555,
+        0.8135468974375055,
+        0.026449019317938874
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.4844763851523831,
+        6.599046897437505,
+        -0.22820074569326934
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.29720939999999996,
+      "height": 0.7934399999999999,
+      "center": [
+        0.031148839394635086,
+        0.41682689743750556,
+        0.011059013854266997
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

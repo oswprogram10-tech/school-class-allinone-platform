@@ -1,0 +1,172 @@
+{
+  "number": 114,
+  "groupNumber": 19,
+  "group": "체육·스포츠",
+  "name": "등산 안내인",
+  "slug": "hiking-guide",
+  "kind": "character",
+  "identifyingFeatures": "등산 배낭·지도·트레킹 폴",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "등산 안내인",
+  "scientificName": "hiking guide",
+  "form": "hiking-guide",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-hiking-guide-002-v1",
+  "glb": "114-hiking-guide/ew3d-c132-hiking-guide-002-v1.glb",
+  "preview": "114-hiking-guide/ew3d-c132-hiking-guide-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9312,
+    "depth": 0.5378,
+    "height": 1.8229
+  },
+  "nominalBodyHeightGameUnits": 1.784,
+  "triangles": 3012,
+  "bytes": 390784,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.41081676839586245,
+        1.3039841830926848,
+        0.17571721286921096
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.36943606247107186,
+        0.9940207297345877,
+        0.17571721286921096
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        0.0060733879758349055,
+        1.640347971960937,
+        0.18428930561380388
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.09149504036334916,
+        1.640347971960937,
+        0.18428930561380388
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.04878421416959203,
+        1.6246360313941646,
+        0.04745647354861904
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.04878421416959203,
+        0.0,
+        0.08486585585045836
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.09337143857739738,
+        0.0,
+        0.026079683661853717
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.19093986691658144,
+        0.0,
+        0.143652028039063
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.04878421416959203,
+        1.0902162842250316,
+        0.6673833802648134
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.04878421416959203,
+        0.05,
+        0.26892001677550775
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "vest 역할 의상",
+    "single 정적 자세",
+    "straw 머리 장비",
+    "등에 붙은 fieldpack",
+    "fieldpack 착용 소품",
+    "trekking 손 도구",
+    "trekking 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "straw",
+    "primary": "trekking",
+    "secondary": "fieldpack",
+    "pose": "single"
+  },
+  "visualSignature": "짧은 머리 · vest 역할 의상 · single 정적 자세 · straw 머리 장비 · 등에 붙은 fieldpack · fieldpack 착용 소품 · trekking 손 도구 · trekking 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "caeb581a9f65709d2b0134aa94bd2108043fb7ae7370f69f808052e7252581cc",
+  "fileSHA256": "7701f5eb9e9dca6a8b1553d6a0f0476f58f3b6edf6fecf9706c5d8968d1b21dd",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "114-hiking-guide/ew3d-c132-hiking-guide-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

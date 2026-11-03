@@ -1,0 +1,179 @@
+{
+  "number": 70,
+  "groupNumber": 12,
+  "group": "철도 차량",
+  "name": "화물 철도 차량",
+  "slug": "freight-rail-wagon",
+  "identifyingStructure": "객실 없는 적재 차체·연결기",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "화물 철도 차량",
+  "scientificName": "freight rail wagon",
+  "form": "freight-rail-wagon",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "rail-reference",
+  "variant": 3,
+  "variantName": "다단 장비·운반형",
+  "visualSignature": "화물 전용 차체 · 차량 모듈·문 구성 3",
+  "designFeatures": [
+    "화물 전용 차체",
+    "차량 모듈·문 구성 3"
+  ],
+  "assetId": "ew3d-v96-freight-rail-wagon-003-v1",
+  "glb": "070-freight-rail-wagon/ew3d-v96-freight-rail-wagon-003-v1.glb",
+  "preview": "070-freight-rail-wagon/ew3d-v96-freight-rail-wagon-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4735,
+    "depth": 5.16,
+    "height": 1.7849
+  },
+  "triangles": 2948,
+  "bytes": 381968,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.63675,
+        0.21448414068000118,
+        1.7368000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.52425,
+        0.21448414068000118,
+        1.7368000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.63675,
+        0.21448414068000118,
+        1.2968000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.52425,
+        0.21448414068000118,
+        1.2968000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-4": {
+      "position": [
+        0.63675,
+        0.21448414068000118,
+        -1.2968000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-5": {
+      "position": [
+        -0.52425,
+        0.21448414068000118,
+        -1.2968000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-6": {
+      "position": [
+        0.63675,
+        0.21448414068000118,
+        -1.7368000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-7": {
+      "position": [
+        -0.52425,
+        0.21448414068000118,
+        -1.7368000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "rail-center": {
+      "position": [
+        0.05625000000000002,
+        0.044484140680001186,
+        -0.0
+      ],
+      "kind": "rail-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.05625000000000002,
+        0.05,
+        -2.58
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "879aaa7412c956adb2cd4d826751a1bfdbf69dd70d32b642caf4b8c984ce547d",
+  "fileSHA256": "3fee5b6e9f584b544de07cd39b7811733fa79bdc698871dc352deedc7e3c821d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

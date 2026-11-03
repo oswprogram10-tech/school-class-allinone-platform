@@ -1,0 +1,7 @@
+{
+  "kind": "local headless Edge with synthetic storage and mock API",
+  "network": "loopback only",
+  "online401ReenteredOffline": true,
+  "serviceWorkerRegistrations": 0,
+  "offlineReload": "page.reload: net::ERR_INTERNET_DISCONNECTED\nCall log:\n\u001b[2m  - waiting for navigation until \"domcontentloaded\"\u001b[22m\n"
+}

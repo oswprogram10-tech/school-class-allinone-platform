@@ -1,0 +1,78 @@
+{
+  "number": 237,
+  "koreanName": "땅채송화 비슷한 세덤",
+  "scientificName": "Sedum acre",
+  "modeledTaxon": "Sedum acre",
+  "slug": "sedum-acre",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "땅채송화 비슷한 세덤"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-sedum-acre-001-v1",
+  "glb": "237-sedum-acre/ew3d-nature-flower-groundcover-sedum-acre-001-v1.glb",
+  "preview": "237-sedum-acre/ew3d-nature-flower-groundcover-sedum-acre-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2431,
+    "depth": 0.4092,
+    "height": 0.1161
+  },
+  "triangles": 3864,
+  "bytes": 494108,
+  "habit": "succulent",
+  "floralArchitecture": "sedum-flower",
+  "leafType": "succulent",
+  "signature": "succulent / sedum-flower / succulent 잎 / 5갈래 기본 화피",
+  "petalColor": "E9D67E",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.006639915356614956,
+        0.0,
+        0.02563729010174963
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04096760963019988,
+        0.0,
+        0.02563729010174963
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.05536181034224845,
+        0.0,
+        0.0824363180441994
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.016592783513604124,
+        0.0,
+        -0.08777892104549978
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "744f0fcc109b3bdb2284e9d108a439ff3683ed6c2aed345d34b902867ec25217",
+  "fileSHA256": "8c9c68d033792dda4b5a7b6b759f212ae73ed23c8297ca9f3456c017e19e1842",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "number": 313,
+  "koreanName": "향기옻나무 그로로우",
+  "scientificName": "Rhus aromatica Gro-Low",
+  "modeledTaxon": "Rhus aromatica Gro-Low",
+  "slug": "rhus-aromatica-gro-low",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "horticultural-form",
+  "scopeNote": "",
+  "sourceLabels": [
+    "로우그로우 수마크"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-rhus-aromatica-gro-low-001-v1",
+  "glb": "313-rhus-aromatica-gro-low/ew3d-nature-flower-groundcover-rhus-aromatica-gro-low-001-v1.glb",
+  "preview": "313-rhus-aromatica-gro-low/ew3d-nature-flower-groundcover-rhus-aromatica-gro-low-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7715,
+    "depth": 0.8607,
+    "height": 0.2284
+  },
+  "triangles": 6090,
+  "bytes": 774896,
+  "habit": "woody-mat",
+  "floralArchitecture": "berry",
+  "leafType": "trifoliate",
+  "signature": "woody-mat / berry / trifoliate 잎 / 5갈래 기본 화피",
+  "petalColor": "D6AD9F",
+  "foliageColor": "B7BD94",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.00777994228341411,
+        0.0037623518179433968,
+        0.06251064985876728
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.058666387001584025,
+        0.0037623518179433968,
+        0.06251064985876728
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.08412973746557356,
+        0.0037623518179433968,
+        0.1467079912940567
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.022533804608725814,
+        0.0037623518179433968,
+        -0.10561447129537421
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "f1b49e4c1ad7dcf24dcebf12a60711beb8568a230c778d7d7df5c11ec1284e9b",
+  "fileSHA256": "28a700cf49617d57d5e864724353466586647449f279f9e19122d70c964d329a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

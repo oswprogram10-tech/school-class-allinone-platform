@@ -1,0 +1,56 @@
+{
+  "number": 34,
+  "localIndex": 3,
+  "groupNumber": 4,
+  "group": "테이블",
+  "koreanName": "상판 회전형 세미나 테이블",
+  "scientificName": "fliptop seminar table",
+  "slug": "fliptop-seminar-table",
+  "form": "fliptop-seminar-table",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "측판 지지대 · 직선 상판 · 다단·모듈형",
+  "designFeatures": [
+    "측판 지지대",
+    "직선 상판",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-fliptop-seminar-table-003-v1",
+  "glb": "034-fliptop-seminar-table/ew3d-interior-200-fliptop-seminar-table-003-v1.glb",
+  "preview": "034-fliptop-seminar-table/ew3d-interior-200-fliptop-seminar-table-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.325,
+    "depth": 0.582,
+    "height": 0.74
+  },
+  "triangles": 148,
+  "bytes": 24780,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.744,
+        0.0
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "8ac84cfac70d691c2b8f1acd63376fc3a76b9464d4bf0ea19ee3873817394e11",
+  "fileSHA256": "80f281e690054847926c09bc4d3167d4b77acfbe84eda305d1af462f39fc3c30",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "number": 120,
+  "koreanName": "블루세지",
+  "scientificName": "Carex flacca",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "sedge",
+  "height": 0.25,
+  "seed": 3972618161,
+  "variantCount": 2,
+  "slug": "carex-flacca",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "사초형 잎과 작은 갈색 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-flacca-001-v1",
+  "glb": "120-carex-flacca/ew3d-nature-landscape-plus-carex-flacca-001-v1.glb",
+  "preview": "120-carex-flacca/ew3d-nature-landscape-plus-carex-flacca-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3917,
+    "depth": 0.2651,
+    "height": 0.2685
+  },
+  "triangles": 2472,
+  "bytes": 318452,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.10539782758216067,
+        0.00021319026011305274,
+        -0.03272059987491327
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.10308617598873321,
+        0.00021319026011305274,
+        0.048338521216214014
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.01460217241783933,
+        0.00021319026011305274,
+        -0.03272059987491327
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "73f18bb95f21513ffca81362cb12d793be1e0eef50b660675f5cc728032967ea",
+  "fileSHA256": "7c0d7fef03c0b9489ed036d1cdff01507e4c2eb3d1c9298f96dddffb680d194c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

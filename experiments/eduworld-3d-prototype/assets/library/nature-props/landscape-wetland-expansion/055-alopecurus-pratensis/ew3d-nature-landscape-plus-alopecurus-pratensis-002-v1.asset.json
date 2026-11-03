@@ -1,0 +1,81 @@
+{
+  "number": 55,
+  "koreanName": "메도폭스테일",
+  "scientificName": "Alopecurus pratensis",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "cylinder-spike",
+  "height": 0.6,
+  "seed": 895551705,
+  "variantCount": 2,
+  "slug": "alopecurus-pratensis",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "긴 원통형 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-alopecurus-pratensis-002-v1",
+  "glb": "055-alopecurus-pratensis/ew3d-nature-landscape-plus-alopecurus-pratensis-002-v1.glb",
+  "preview": "055-alopecurus-pratensis/ew3d-nature-landscape-plus-alopecurus-pratensis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8102,
+    "depth": 0.7872,
+    "height": 0.7012
+  },
+  "triangles": 4752,
+  "bytes": 606192,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.14624577137878755,
+        0.0005773667572285156,
+        0.023860961638069528
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.15372101295901458,
+        0.0005773667572285156,
+        0.14048882506398347
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.011316763688556025,
+        0.0005773667572285156,
+        -0.14813404309266873
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.02641022862121245,
+        0.0005773667572285156,
+        0.023860961638069528
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "34ab96bdca99cd26715c4c7746d7e2b31c5cdf73f6f62e6d67d52c8db75f8392",
+  "fileSHA256": "d55cb8f10cd0171f47f69acee7be542d567f7906025dfce3eef78a22cf3aae4c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

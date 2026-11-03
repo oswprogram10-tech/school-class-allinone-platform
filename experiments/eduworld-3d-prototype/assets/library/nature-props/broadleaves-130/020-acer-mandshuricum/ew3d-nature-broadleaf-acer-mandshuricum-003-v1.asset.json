@@ -1,0 +1,80 @@
+{
+  "number": 20,
+  "koreanName": "복장나무",
+  "scientificName": "Acer mandshuricum",
+  "slug": "acer-mandshuricum",
+  "groupNumber": 4,
+  "group": "단풍나무 B",
+  "architecture": "maple",
+  "leafType": "trifoliate",
+  "signature": "세 장으로 나뉜 잎·가늘고 열린 가지",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-acer-mandshuricum-003-v1",
+  "glb": "020-acer-mandshuricum/ew3d-nature-broadleaf-acer-mandshuricum-003-v1.glb",
+  "preview": "020-acer-mandshuricum/ew3d-nature-broadleaf-acer-mandshuricum-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.8508,
+    "depth": 6.3127,
+    "height": 5.4321
+  },
+  "triangles": 2792,
+  "bytes": 359116,
+  "geometrySHA256": "b849cba8d04a7eeb780b1d7123382b7aa4e5bb5e52df794bf193507b8e5798ad",
+  "fileSHA256": "aa4b99e5ad785c0d7439efc8408cbdd2c8097dbc6e1c0a0b1a37eb1f532b96ce",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.017832737320358616,
+        0.013727623063191738,
+        -0.33380242619761935
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.07083207682100587,
+        1.801247623063192,
+        -0.33699686374881943
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.27505963082940754,
+        4.370807623063192,
+        -0.796690759883379
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.28153439999999996,
+      "height": 1.7875200000000002,
+      "center": [
+        -0.017832737320358616,
+        0.9074876230631919,
+        -0.33380242619761935
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

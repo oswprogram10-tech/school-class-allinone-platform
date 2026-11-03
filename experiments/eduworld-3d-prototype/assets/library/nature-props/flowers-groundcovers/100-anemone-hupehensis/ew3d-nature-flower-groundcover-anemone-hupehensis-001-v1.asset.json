@@ -1,0 +1,62 @@
+{
+  "number": 100,
+  "koreanName": "가을바람꽃",
+  "scientificName": "Anemone hupehensis",
+  "modeledTaxon": "Anemone hupehensis",
+  "slug": "anemone-hupehensis",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "가을바람꽃"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-anemone-hupehensis-001-v1",
+  "glb": "100-anemone-hupehensis/ew3d-nature-flower-groundcover-anemone-hupehensis-001-v1.glb",
+  "preview": "100-anemone-hupehensis/ew3d-nature-flower-groundcover-anemone-hupehensis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3753,
+    "depth": 0.4241,
+    "height": 0.5073
+  },
+  "triangles": 1180,
+  "bytes": 155464,
+  "habit": "clump",
+  "floralArchitecture": "star",
+  "leafType": "lobed",
+  "signature": "clump / star / lobed 잎 / 7갈래 기본 화피",
+  "petalColor": "E5D1DB",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.015405894776756468,
+        0.0012905859189478203,
+        0.020975484830609403
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.015405894776756468,
+        0.0012905859189478203,
+        0.020975484830609403
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "63fede8327d74d4bd82061cf834739838af00e51ae56198983712a7e50fbc883",
+  "fileSHA256": "803e528184f5f5195dda11a076903babd5976424904a6a02b9acd6f222ee5a7c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

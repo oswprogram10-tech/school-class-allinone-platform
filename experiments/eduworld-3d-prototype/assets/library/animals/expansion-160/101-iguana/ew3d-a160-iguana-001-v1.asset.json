@@ -1,0 +1,225 @@
+{
+  "number": 101,
+  "groupNumber": 13,
+  "group": "파충류",
+  "koreanName": "이구아나",
+  "slug": "iguana",
+  "silhouetteCue": "등의 볏·긴 꼬리·턱 아래 피부",
+  "habitat": "육지·하천·바다·전시 구역",
+  "placement": "ground",
+  "scaleClass": "소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/101-iguana/ew3d-a160-iguana-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "iguana",
+  "form": "iguana",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-iguana-001-v1",
+  "glb": "101-iguana/ew3d-a160-iguana-001-v1.glb",
+  "preview": "101-iguana/ew3d-a160-iguana-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.405,
+    "depth": 1.0141,
+    "height": 0.3091
+  },
+  "triangles": 2812,
+  "bytes": 367708,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.06711870645134957,
+        0.200830391108713,
+        0.48099457153363967
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.06421635765134956,
+        0.200830391108713,
+        0.4848643699336397
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "leg.-1.-1.root": {
+      "position": [
+        -0.064,
+        0.171,
+        0.006977365541512848
+      ],
+      "kind": "limb-root"
+    },
+    "leg.-1.-1.tip": {
+      "position": [
+        -0.18200000000000002,
+        0.018,
+        -0.03622263445848717
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.-1.contact": {
+      "position": [
+        -0.18200000000000002,
+        0.0,
+        -0.03622263445848717
+      ],
+      "kind": "ground-contact"
+    },
+    "leg.-1.1.root": {
+      "position": [
+        -0.064,
+        0.171,
+        0.30937736554151285
+      ],
+      "kind": "limb-root"
+    },
+    "leg.-1.1.tip": {
+      "position": [
+        -0.18200000000000002,
+        0.018,
+        0.35257736554151287
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.1.contact": {
+      "position": [
+        -0.18200000000000002,
+        0.0,
+        0.35257736554151287
+      ],
+      "kind": "ground-contact"
+    },
+    "leg.1.-1.root": {
+      "position": [
+        0.064,
+        0.171,
+        0.006977365541512848
+      ],
+      "kind": "limb-root"
+    },
+    "leg.1.-1.tip": {
+      "position": [
+        0.18200000000000002,
+        0.018,
+        -0.03622263445848717
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.-1.contact": {
+      "position": [
+        0.18200000000000002,
+        0.0,
+        -0.03622263445848717
+      ],
+      "kind": "ground-contact"
+    },
+    "leg.1.1.root": {
+      "position": [
+        0.064,
+        0.171,
+        0.30937736554151285
+      ],
+      "kind": "limb-root"
+    },
+    "leg.1.1.tip": {
+      "position": [
+        0.18200000000000002,
+        0.018,
+        0.35257736554151287
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.1.contact": {
+      "position": [
+        0.18200000000000002,
+        0.0,
+        0.35257736554151287
+      ],
+      "kind": "ground-contact"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.15457349512888097,
+        0.5070557327104487
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "등줄 가시·턱밑 주름·길고 가는 꼬리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 101,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "legCount": 4,
+    "bodyPlan": "sprawling-reptile"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "707ac8d3423738e9514e6592e9d1585c9637908e161da85d6eb82bc3d5161098",
+  "fileSHA256": "c239d36f4d2f31f299f021a55101bec7c7ee4f943573a75082346224bcc29344",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "101-iguana/ew3d-a160-iguana-001-v1-side.png",
+  "visualSignature": "등줄 가시·턱밑 주름·길고 가는 꼬리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 101,
+    "face": "옆눈을 작게 또렷하게, 눈가를 밝게",
+    "identity": "턱밑 주름과 등 가시·길쭉한 머리 유지",
+    "caution": "머리 위 가시가 눈을 가리지 않게 함"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

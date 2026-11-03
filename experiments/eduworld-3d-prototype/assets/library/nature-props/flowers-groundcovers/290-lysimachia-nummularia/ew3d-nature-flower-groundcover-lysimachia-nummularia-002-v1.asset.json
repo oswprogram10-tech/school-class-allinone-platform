@@ -1,0 +1,86 @@
+{
+  "number": 290,
+  "koreanName": "동전초",
+  "scientificName": "Lysimachia nummularia",
+  "modeledTaxon": "Lysimachia nummularia",
+  "slug": "lysimachia-nummularia",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "동전초"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-lysimachia-nummularia-002-v1",
+  "glb": "290-lysimachia-nummularia/ew3d-nature-flower-groundcover-lysimachia-nummularia-002-v1.glb",
+  "preview": "290-lysimachia-nummularia/ew3d-nature-flower-groundcover-lysimachia-nummularia-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2577,
+    "depth": 0.3752,
+    "height": 0.0808
+  },
+  "triangles": 6672,
+  "bytes": 848472,
+  "habit": "mat",
+  "floralArchitecture": "star",
+  "leafType": "round",
+  "signature": "mat / star / round 잎 / 5갈래 기본 화피",
+  "petalColor": "E8D17D",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.00348160664057362,
+        0.00177986916969562,
+        -0.002834380664857583
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.03566530431315388,
+        0.00177986916969562,
+        0.007121203671748354
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07112032518679591,
+        0.00177986916969562,
+        0.03243566469667319
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.045705379184180835,
+        0.00177986916969562,
+        -0.10628049050559671
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.05020704386801057,
+        0.00177986916969562,
+        0.12355865079541714
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "b242c1703a3d450da0408defb7b15987ec4302e7fd5a2499a7c21e94caccfd25",
+  "fileSHA256": "cc93cb2bc34e6c54fa26c0edb99fd9869731f3ad05fb3bd926e1b641e24348fa",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

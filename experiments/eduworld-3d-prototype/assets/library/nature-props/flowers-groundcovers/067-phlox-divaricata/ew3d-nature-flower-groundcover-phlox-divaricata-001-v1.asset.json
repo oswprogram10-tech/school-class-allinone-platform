@@ -1,0 +1,62 @@
+{
+  "number": 67,
+  "koreanName": "숲플록스",
+  "scientificName": "Phlox divaricata",
+  "modeledTaxon": "Phlox divaricata",
+  "slug": "phlox-divaricata",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "숲플록스"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-phlox-divaricata-001-v1",
+  "glb": "067-phlox-divaricata/ew3d-nature-flower-groundcover-phlox-divaricata-001-v1.glb",
+  "preview": "067-phlox-divaricata/ew3d-nature-flower-groundcover-phlox-divaricata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3612,
+    "depth": 0.3927,
+    "height": 0.2699
+  },
+  "triangles": 5132,
+  "bytes": 653400,
+  "habit": "clump",
+  "floralArchitecture": "corymb",
+  "leafType": "lance",
+  "signature": "clump / corymb / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "B5C1DE",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.01832099520745338,
+        0.0007161705245212018,
+        0.004030898469818328
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.01832099520745338,
+        0.0007161705245212018,
+        0.004030898469818328
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "2c07ed5eda5923d4fb5bda54a85b146d56a7a849d965790a93b407c1f58aeaa8",
+  "fileSHA256": "4f8d9c83de166c44b67b24a6d67de94126798fe19673035d3e6d517d7891023d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "number": 12,
+  "localIndex": 1,
+  "groupNumber": 2,
+  "group": "소파·라운지 좌석",
+  "koreanName": "2인 소파",
+  "scientificName": "two seat sofa",
+  "slug": "two-seat-sofa",
+  "form": "two-seat-sofa",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "측면·뒤 보강대 · 3개 분할 쿠션 · 보강·분할형",
+  "designFeatures": [
+    "측면·뒤 보강대",
+    "3개 분할 쿠션",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-two-seat-sofa-002-v1",
+  "glb": "012-two-seat-sofa/ew3d-interior-200-two-seat-sofa-002-v1.glb",
+  "preview": "012-two-seat-sofa/ew3d-interior-200-two-seat-sofa-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.5168,
+    "depth": 0.8452,
+    "height": 0.92
+  },
+  "triangles": 232,
+  "bytes": 36032,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        -0.49599999999999994,
+        0.464,
+        0.023625000000000018
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-01": {
+      "position": [
+        0.0,
+        0.464,
+        0.023625000000000018
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-02": {
+      "position": [
+        0.49600000000000005,
+        0.464,
+        0.023625000000000018
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "4963608834fcb449e1916a2a8158b6a0f38d70b8a1966a6cb609947b47aafef1",
+  "fileSHA256": "2aded168701287e097e4a353a591a1e8df9e4df47a86ef15ea5aec80b683c1cc",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

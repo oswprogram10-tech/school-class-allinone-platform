@@ -1,0 +1,77 @@
+{
+  "number": 71,
+  "koreanName": "주목",
+  "scientificName": "Taxus cuspidata",
+  "slug": "taxus-cuspidata",
+  "groupNumber": 15,
+  "group": "주목·비자·나한송류",
+  "architecture": "yew",
+  "signature": "납작한 잎·넓은 수관·붉은 가종피",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-taxus-cuspidata-002-v1",
+  "glb": "071-taxus-cuspidata/ew3d-nature-conifer-taxus-cuspidata-002-v1.glb",
+  "preview": "071-taxus-cuspidata/ew3d-nature-conifer-taxus-cuspidata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.4387,
+    "depth": 3.966,
+    "height": 4.8985
+  },
+  "triangles": 12480,
+  "bytes": 1580064,
+  "geometrySHA256": "893831ca985228cfe683e34436db9ca222657c69e030cc518d2adf1e450d2427",
+  "fileSHA256": "5cfc858969f982b2a7aca763e81a762cead2b9d660789cc643edd0fd8c1cb48b",
+  "anchors": {
+    "root": {
+      "position": [
+        0.04491146679947433,
+        0.014735417717957824,
+        -0.011126429929609882
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.002882646532573682,
+        0.7329354177179577,
+        0.005826680209251946
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.37497940317235845,
+        4.778795417717958,
+        -0.1843834971881707
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.21522059999999996,
+      "height": 0.7181999999999998,
+      "center": [
+        0.04491146679947433,
+        0.37383541771795775,
+        -0.011126429929609882
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "number": 157,
+  "koreanName": "칼라",
+  "scientificName": "Zantedeschia aethiopica",
+  "modeledTaxon": "Zantedeschia aethiopica",
+  "slug": "zantedeschia-aethiopica",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "칼라"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-zantedeschia-aethiopica-002-v1",
+  "glb": "157-zantedeschia-aethiopica/ew3d-nature-flower-groundcover-zantedeschia-aethiopica-002-v1.glb",
+  "preview": "157-zantedeschia-aethiopica/ew3d-nature-flower-groundcover-zantedeschia-aethiopica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6153,
+    "depth": 0.6822,
+    "height": 0.6636
+  },
+  "triangles": 716,
+  "bytes": 97024,
+  "habit": "clump",
+  "floralArchitecture": "spathe",
+  "leafType": "arrow",
+  "signature": "clump / spathe / arrow 잎 / 5갈래 기본 화피",
+  "petalColor": "F0EADB",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.002318781069091058,
+        0.0015024268228851355,
+        -0.15053749945212838
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.002318781069091058,
+        0.0015024268228851355,
+        -0.15053749945212838
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "881b439928d9c88c2cbded56a7ce3ff2864c80e18726c32a78b427dc9fde0511",
+  "fileSHA256": "9c3478590b3e258dcd3eab702e239b05b71b24f53709e9fc5681c1fec4d35ae4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

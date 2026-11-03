@@ -1,0 +1,77 @@
+{
+  "number": 121,
+  "localIndex": 0,
+  "groupNumber": 13,
+  "group": "상점·판매 가구",
+  "koreanName": "계산 카운터",
+  "scientificName": "checkout counter",
+  "slug": "checkout-counter",
+  "form": "checkout-counter",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "1열·2단 수납 · 1분할 전면 · 기본 균형형",
+  "designFeatures": [
+    "1열·2단 수납",
+    "1분할 전면",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-checkout-counter-001-v1",
+  "glb": "121-checkout-counter/ew3d-interior-200-checkout-counter-001-v1.glb",
+  "preview": "121-checkout-counter/ew3d-interior-200-checkout-counter-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.66,
+    "depth": 0.748,
+    "height": 1.085
+  },
+  "triangles": 260,
+  "bytes": 39660,
+  "anchors": {
+    "static-hinge-reference-00": {
+      "position": [
+        -0.7875000000000001,
+        0.45999999999999996,
+        0.31799999999999995
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "display-surface-01": {
+      "position": [
+        0.0,
+        0.974,
+        -0.019000000000000045
+      ],
+      "kind": "display-surface"
+    },
+    "display-surface-02": {
+      "position": [
+        0.48,
+        1.09,
+        -0.06900000000000005
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "23b47575bc3ccbeb53c4c29c997a9c15b7d903d7d97447c4c761fbba7d0a4786",
+  "fileSHA256": "c799850767053f7cf29552c64f1445faf81843a9fedcc7dc045af644bfeb28ee",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

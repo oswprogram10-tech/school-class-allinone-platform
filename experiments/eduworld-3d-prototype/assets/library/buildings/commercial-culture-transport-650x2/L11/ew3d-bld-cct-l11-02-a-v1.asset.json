@@ -1,0 +1,52 @@
+{
+  "number": 755,
+  "assetId": "ew3d-bld-cct-l11-02-a-v1",
+  "candidateId": "L11-02",
+  "groupId": "L11",
+  "domain": "문화·여가",
+  "family": "운동·개인 훈련",
+  "name": "요가스튜디오",
+  "koreanName": "요가스튜디오",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "fitness",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물/점포 유형",
+  "visualFocus": "층고·기구실·보호 바닥·환기",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L11/ew3d-bld-cct-l11-02-a-v1.glb",
+  "preview": "L11/ew3d-bld-cct-l11-02-a-v1-preview.png",
+  "rearPreview": "L11/ew3d-bld-cct-l11-02-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.38,
+    "depth": 6.795,
+    "height": 3.81
+  },
+  "dimensions": {
+    "width": 7.38,
+    "depth": 6.795,
+    "height": 3.81
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.9475,
+    "side": "+Z"
+  },
+  "triangles": 836,
+  "bytes": 111592,
+  "geometrySHA256": "1381dc0d862d33f9613cef99f4482eebb5b5bd12cdcc8db41d055cdc7975f5a8",
+  "fileSHA256": "21926eb9d78f14fcc09e1cbe4a5208f236f50932db464dcdade1062068aff43e",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

@@ -1,0 +1,56 @@
+{
+  "number": 95,
+  "localIndex": 4,
+  "groupNumber": 10,
+  "group": "과학·공작 가구",
+  "koreanName": "전기전자 작업대",
+  "scientificName": "electronics bench",
+  "slug": "electronics-bench",
+  "form": "electronics-bench",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "측면·뒤 보강대 · 직선 상판 · 보강·분할형",
+  "designFeatures": [
+    "측면·뒤 보강대",
+    "직선 상판",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-electronics-bench-002-v1",
+  "glb": "095-electronics-bench/ew3d-interior-200-electronics-bench-002-v1.glb",
+  "preview": "095-electronics-bench/ew3d-interior-200-electronics-bench-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.728,
+    "depth": 0.7875,
+    "height": 1.2425
+  },
+  "triangles": 164,
+  "bytes": 26108,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.794,
+        0.0
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "13bc50826f5148da810afa2459ddb4d047c83c4ddb2ecf1938d418856a08f4b3",
+  "fileSHA256": "abe700906c8e866211c253ac8b99d8ac281362a19a303fcb030d81f0497c33b7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -21,6 +21,72 @@
 - PR 및 메인 푸시 CI가 통과했다. 최종 Windows Python 회귀는 892건 중 794건 통과·98건 환경 조건으로 건너뜀·실패 0건이며, JavaScript 회귀 45건도 통과했다.
 - 학교·학생 자료를 만들거나 수정하는 DB 마이그레이션은 수행하지 않았다. 현재 서비스는 `limited_online_pilot`, `legacy_feature_parity=false`다. 실제 학교 Wi-Fi와 물리 기기 검증은 이번 배포에 포함되지 않는다.
 
+## 2026-10-31 PortOne 테스트 결제 경로 배포
+
+- PortOne V2 테스트 결제의 가격 등록, 서버 측 결제 검증, 구매 권한, 전액 환불·서명 웹훅 처리를 GitHub 통합 브랜치 `codex/integrate-remote-main-20261019`에 커밋 `becc38b5`로 푸시했다. 이 배포에 필요한 Cloud Run/Docker 허용 목록 보완도 포함한다. 합성 출시 검증 도구의 학교 허용 항목은 `e6b8b4e4`로 추가 푸시했다.
+- Cloud Build 불변 이미지 `sha256:c7524de3117f2c82a3549dbeebb7cb06dd71ec71372681e37572f553479d6e70`를 Cloud Run 리비전 `think-grow-api-00056-kk8`에 활성화했다. 점검 리비전 `think-grow-api-00055-w5g`에서 검증을 마친 뒤 운영 트래픽을 전환했다. `/ready`는 Hosting·직접 API 양쪽에서 HTTP 200을 반환했다.
+- Firebase Hosting 출시 `1793450792478000` (UTC `2026-10-31T12:46:32.478Z`)에 350개 파일, 12,535,477바이트를 게시했다. 마켓플레이스 화면과 스크립트는 HTTP 200이며 새 테스트 결제 UI가 포함된 것을 확인했다.
+- 운영자 승인으로 새 합성 가입·로그인·세션 복원·마켓 검색·미확정 학교 데이터 차단·Origin 검사·세션 철회 등 63개 출시 검사가 통과했다. 합성 교사·학교·초대·신청 관련 문서 14건과 합성 Auth 계정을 정리했고, 감사·멱등성·해시 TTL 기록은 보존했다. 상세 검증 영수증은 [2026-10-31 출시 검증](../docs/live-school-signup-release-2026-10-31.json)이다.
+- PortOne 환경은 현재 `off`이며 테스트 상점/API/웹훅 키도 Cloud Run에 등록되지 않았다. 따라서 게시자 가격 설정과 구매는 비활성이고 실제 결제는 발생하지 않았다. 결제 모듈은 합성 PortOne 응답 테스트로 검증했으며, PortOne 샌드박스 거래 자체는 키가 없어 미실행이다. 설정·제한은 [PortOne 테스트 결제 안내](../docs/portone-marketplace-test-payments.md)를 참고한다.
+
+## 2026-10-30 자료 이관·알림·게임 업데이트 배포
+
+- GitHub 통합 브랜치 `codex/integrate-remote-main-20261019`에 관련 변경을 커밋하고 푸시했다. API 이미지 빌드는 커밋 `a539c397`의 코드로 생성됐다. 출시 검증 도구가 합성 학교 `합성 운영검증 학교 20261030-출시검증`을 정확히 인식하도록 한 별도 도구 수정은 `e0528077`이다.
+- Cloud Run 활성 리비전은 `think-grow-api-00049-hqw`, 이미지 digest는 `sha256:1cf5f6da66622dd05b327f5ffc79dfe82748197259bf42c967f935646c4ca2b3`이며 트래픽 100%를 받는다. 직접 주소 `/ready`에서 `ready=true`, `production_ready=true`, `service_state=active`를 확인했다. 서비스 범위는 `limited_online_pilot`이다.
+- Firebase Hosting 출시 `1793319106448000` (UTC `2026-10-30T00:11:46.448Z`)에 350개 파일, 12,512,492바이트를 게시했다. 알림, 이관 연결, 게임 관제실, 마켓플레이스 페이지가 HTTP 200으로 응답한다.
+- Firestore 설정 파일에서 누락된 기존 복합 인덱스 11개를 보존하도록 먼저 보완했다. 운영에 이미 있던 38개 인덱스는 유지됐고, 자료 이관·알림에 필요한 5개 인덱스를 추가해 모두 `READY` 상태임을 확인했다. 총 43개다.
+- 새 합성 초대·운영자 승인으로 직접 Cloud Run과 Hosting 경로를 모두 검증했다. 가입·로그인·세션 복원·마켓 검색·학교 미확정 쓰기 차단·학생 자료 접근 차단·Origin 검사 등 63개 출시 검사가 통과했다. 활성 계정 세션 철회 후 재사용 요청은 `401`로 차단됐다. 합성 교사·학교·초대·신청에 해당하는 문서 14건을 정리했고, 감사·멱등성·해시 TTL 기록은 보존했다. 상세 결과는 [실운영 출시 검증 영수증](../docs/live-school-signup-release-2026-10-30.json)이다.
+- 자료 이관 v3는 별도 격리 에뮬레이터 합성 시험 14/14 통과 후 서버와 연결 화면을 배포했으며, 실제 교사 자료 이관은 수행하지 않았다. 푸시·이메일 발송 키가 운영 Cloud Run에 없어 알림 전송은 비활성이다. 교사 업로드 게임을 실행하는 격리 런타임은 검증되지 않아 계속 비활성으로 유지한다.
+
+## 2026-10-26 마켓플레이스 로그인 후 검색 오류 수정
+
+- 로그인된 교사의 마켓플레이스 요청이 503 `IDENTITY_UNAVAILABLE`로 실패했다. API의 마켓플레이스 팩토리가 `LearningExtensionsService`와 `GameService` 인스턴스 대신 생성 메서드를 전달해, 인증이 성공한 뒤 서비스 접근에서 예외가 발생하는 연결 오류였다.
+- 팩토리가 두 실제 서비스를 생성해 전달하도록 고쳤다. 예상하지 못한 마켓플레이스 처리 오류는 `MARKETPLACE_UNAVAILABLE`로 안내하고, 요청 동작 종류·예외 유형만 기록한다. 인증·권한·입력 오류의 원래 상태 코드는 유지한다.
+- 수정 전 실제 API 핸들러 연결을 사용하는 합성 회귀 4개가 실패하는 것을 확인했다. 수정 후 마켓플레이스 Python 53개와 UI 검사 3개가 통과했다. 문항·승인 게임의 검색·상세, 컬렉션, 검토 접근, 비로그인·학생 접근 거부, 일반 예외 응답을 포함한다.
+- 실운영 릴리스 검사에 로그인 후 전체·문항·게임 검색을 추가했다. Cloud Run 직접 주소와 Hosting 경유에서 점검·활성 모드를 모두 확인한 63개 검사가 통과했고, 합성 계정·학교·초대·신청 자료의 정리도 재확인했다.
+- 활성 리비전은 `think-grow-api-00041-kk8`, 이미지 digest는 `sha256:5e25d41e7988c61f7f2af787bbaa3c6d9b57ec0df34d2c2af37b429b398f5fd0`이다. 기존 교사 브라우저 세션에서도 오류가 사라지고 정상 빈 검색 결과가 표시됨을 확인했다. 이번 수정은 서버 변경으로 기존 Hosting 출시를 유지했다.
+- 수정 커밋 `1f1ec8ad`를 원격 통합 브랜치에 푸시했다. 근거: [수정 검증 보고서](../.mece/runs/marketplace-auth-fix-20261026/REPORT.md), [실운영 가입·검색·정리 검증](../docs/live-school-signup-release-2026-10-22.json).
+
+## 2026-10-26 최신 EduWorld·보호자 포털 통합 배포
+
+- GitHub 통합 브랜치 `codex/integrate-remote-main-20261019`에 통합 커밋 `15664751`과 점검 모드 트래픽 전환 보완 커밋 `61564fc6`을 푸시했다.
+- Cloud Build 성공 이미지 `us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/api@sha256:2d8c083b6167de06a496dcfcc3aa0a6e93f13ff510d73d9f8a9ccd07c7057661`를 Cloud Run 리비전 `think-grow-api-00039-nj8`에 활성화했다. `/health`, `/ready`는 200이고 `/ready`의 `production_ready`는 true다.
+- Firebase Hosting 출시 `1793008291702000` (UTC `2026-10-26T09:51:31.702Z`)에 323개 파일, 11,422,855바이트를 게시했다. 메인, 보호자, 마켓플레이스, 게임 관제실 페이지가 각각 HTTP 200으로 응답한다.
+- EduWorld 최신 에셋 카탈로그와 건물 진입 편집 흐름을 포함해 GLB 모델 4,082개를 컨테이너 빌드 소스에 포함했다. 교사 게임 카탈로그·서버 실행 경로에 `eduworld-3d`가 등록되어 있고 미인증 게임 경로는 401로 차단된다. 학급 방을 통한 실제 교사·학생 게임 플레이와 다인 플레이는 이번 가입 릴리스 검사 범위에 포함하지 않았다.
+- 보호자 포털 백엔드·교사 UI와 필요한 Firestore 인덱스를 추가했다. 관련 복합 인덱스 4개 모두 `READY`이며, 설정 파일에 없는 기존 인덱스 11개는 이번 배포에서 삭제하지 않았다.
+- Cloud Run 직접 주소와 Firebase Hosting 경유로 합성 가입·관리자 승인·로그인·세션 복원·학교 미확정 정책 차단·Origin 차단·세션 철회 등 51개 검사를 통과했다. 정확히 소유가 확인된 합성 계정·교사 프로필·가입 요청·학교·초대는 삭제를 재확인했다. 감사·멱등성·해시 TTL 기록은 보존했다.
+- 근거: [이번 가입·정리 검증](../docs/live-school-signup-release-2026-10-22.json), `cloud/deployment-state.json`, EduWorld [대량 건물 진입 보고서](../experiments/eduworld-3d-prototype/integration/BULK_BUILDING_ENTRY_REPORT.md).
+
+2026-10-22 배포 이력: Cloud Run 활성 리비전 `think-grow-api-00027-q4s`, 이미지 digest `sha256:94895ce5994e69034a582a302e9f4024172a671ea5697dfc07e57b993c4b732f`; Firebase Hosting 출시 `1792609251624000` (UTC `2026-10-21T19:00:51.624Z`, KST `2026-10-22 04:00:51`). 당시 배포 소스는 GitHub `main` 커밋 `90d3bbf`이다.
+
+## 2026-10-24 게임 입장 출처 검사 오류 수정
+
+- 실제 8번 골목 교사 입장에서 `허용되지 않은 접속 주소입니다.` 오류가 확인됐다. Hosting의 `no-referrer` 정책 때문에 다른 출처로 제출하는 게임 입장 폼의 Origin이 `null`이 되는 브라우저 동작을 합성 루프백 서버에서 재현했다.
+- `cloud-games.html`과 `game-entry.html`에 `strict-origin` 문서 정책을 적용했다. 브라우저가 출처 도메인만 전달하며 전체 경로·쿼리는 전달하지 않는다. 관제실에서 생성되는 `교사용_프로그램/game-hub.html` 별칭에도 같은 정책이 반영됐다. 나머지 웹 파일 304개는 직전 준비 묶음과 일치했다.
+- Hosting 출시 `sites/schoolclassscorecheck/releases/1792819259820000`에 반영했다. Cloud Run 활성 리비전은 `think-grow-api-00037-6dp` 그대로다. 변경된 공개 파일 3개의 해시·크기를 대조했다.
+- 기존 foundation 검사 14개 통과. 운영 서버는 null/외부 Origin을 계속 403으로 거부하며, 정상 Origin의 잘못된 입장 티켓도 401로 거부한다. 서버의 출처·티켓 검사는 변경하지 않았다.
+- 사용자가 열어 둔 기존 8번 골목 방에서 교사용 화면 진입과 `서버 연결됨` 표시를 실제 브라우저에서 확인했다. 방 다시 열기·코드 변경은 하지 않았다. 학생 입장 페이지 정책도 수정했지만 실제 학생 입장·다인 플레이는 이번 수정 검증에 포함하지 않았다.
+- 근거: [입장 오류 수정 검증](../.mece/runs/engine-origin-20261024/verification.json), [원인·재현 기록](../.mece/runs/engine-origin-20261024/REPORT.md).
+
+## 2026-10-24 EduWorld·마켓플레이스 통합 배포 완료
+
+- 사용자가 운영 검증 중 전체 사용자에게 생기는 일시 중단, 합성 신청 승인, 검증 후 활성화·배포·정리를 명시 승인했다. 승인 대기에는 기존 정상 리비전으로 트래픽을 복원했다.
+- 활성 리비전은 `think-grow-api-00037-6dp`이며 준비된 불변 이미지에 운영 트래픽 100%가 배정됐다. `/health`와 `/ready`는 200이다.
+- Hosting 출시는 `sites/schoolclassscorecheck/releases/1792818016990000`, UTC `2026-10-24T05:00:16.990Z`이다. 준비한 웹 파일 307개(10,757,016바이트) 전체의 공개 응답 크기와 SHA-256이 일치했다. Firebase 관리 파일 `__/firebase/init.js`, `__/firebase/init.json`은 별도다.
+- 합성 학교의 정상 관리자 승인 절차를 통해 운영 가입·로그인·세션 복원·Origin 차단·미확정 학교 정책 접근 차단·세션 폐기 등 51개 검사를 통과했다. Cloud Run 직접 주소와 Hosting 주소에서 점검 모드와 활성 모드를 모두 확인했다.
+- 합성 Auth 계정, 교사 프로필, 가입 요청, 학교, 초대를 정확한 ID와 소유권 확인 후 정리하고 재조회했다. 감사·멱등성·해시 TTL 기록은 유지했다. 학교 정책 승인을 합성하거나 실제 학생 자료를 사용하지 않았다.
+- `problemShares(owner_id, published_at)`, `serverGameSubmissions(marketplace_shared, marketplace_published_at)`, `classroomDiagnosticEvents(session_id, sequence)` 인덱스를 추가했고 모두 READY를 확인했다. 기존 인덱스와 문서는 변경·삭제하지 않았다.
+- EduWorld가 게임 관제실 카탈로그와 런타임 경로에 포함되며 12개 GLB가 서버 묶음에 포함됐다. 운영 게임 경로의 비인증 요청은 401이다. 실제 학급의 다인 게임 플레이와 운영 마켓플레이스 게시·다운로드 종단간 시험은 이번 검증에 포함하지 않았다. 관련 기능의 로컬 합성 회귀 결과와 운영 릴리스 검증을 구분한다.
+- 배포 소스는 EduWorld 병합 커밋 `2e876d0`에 현재 작업 폴더의 선택된 미커밋 변경을 포함한 준비 묶음 `dist/online-release/20261024-134028-26325a98`이다. 마켓플레이스 서버 파일의 배포 목록·Docker 허용 목록 누락을 보완했다. Git 커밋이나 푸시는 하지 않았다.
+- 근거: [최종 운영 검증](../.mece/runs/release-verification-20261024/final-live-verification.json), [가입·정리 검증](../docs/live-school-signup-release-2026-10-22.json), `cloud/deployment-state.json`의 `eduworld_marketplace_release`.
+
+## 2026-10-23 교사·학생 UI 변경 출시 상태
+
+- UI 변경 커밋 `62a9b63acaefdfc5fd360ce81449ea753120b191`을 원격 작업 브랜치 `codex/integrate-remote-main-20261019`에 푸시했다.
+- `python -B scripts/firebase_prepare.py`로 Hosting 산출물 302개(10,660,341바이트)를 생성했다. 이번 변경은 운영 사이트에 아직 배포하지 않았다.
+- 배포 스크립트의 `verify-app`은 실제 합성학교 1석 초대 발급과 실제 관리자 승인 후 `scripts/live_school_signup_probe.py --verify-release --activate-after` 검증을 요구한다. 그 승인 입력 없이 Hosting만 직접 출시하지 않았다.
+- 점검 결과: UI Node 테스트 36/36 통과, `test_essay_assets.py` 통과, Firebase foundation 14/14 통과(로컬 루프백 허용 후). 전체 Node 묶음은 로컬 `ws` 모듈 부재로 1건 실패했고, 전체 Python discovery는 샌드박스 루프백 차단 오류가 확인되어 완료하지 않았다.
+
 ## 1. 사용자가 직접 할 일
 
 1. 프로젝트 소유자는 [Secret Manager 초대 코드](https://console.cloud.google.com/security/secret-manager/secret/thinkgrow-signup-invite/versions?project=schoolclassscorecheck)에서 활성 버전 값을 확인한다. 이를 교사에게만 비공개로 전달한다. 키·코드를 Git이나 채팅에 올리지 않는다.
@@ -125,6 +191,6 @@ python -B scripts/firebase_deploy.py verify-active
 
 빌드 뒤 연결이 끊기면 새 빌드를 중복 생성하지 말고 `resume-build`로 기존 빌드를 재조회한다. 인증 철회 시험을 다시 할 때는 `verify-auth`를 사용한다. 이 시험 명령은 고유한 합성 교사/인증 fixture를 잠시 생성·정리하므로 읽기 전용 점검과 구분한다.
 
-장애 시 먼저 운영 상태와 직전 정상 이미지/리비전을 확인한다. 긴급 쓰기 중지는 `deploy`로 같은 이미지를 점검 모드로 되돌린다. 더 빠른 공개 차단이 필요하면 운영자가 Cloud Run의 공개 호출 권한을 회수한다(Hosting API도 멈춤). 자료/버킷/프로젝트를 삭제하거나 결제를 바로 끊지 않는다. 화면 문제는 Firebase Hosting의 이전 출시 버전으로 복구할 수 있다. 이미지 복구는 Cloud Run의 검증된 이전 리비전으로 트래픽을 전환하되 **자료 스키마 하위 호환성을 먼저 확인**한다. 이번 최신 배포 직전 활성 리비전은 `think-grow-api-00016-qfx`, 현재 활성 리비전은 `think-grow-api-00018-6g8`이다. 각 리비전의 상태·이미지를 먼저 대조한 뒤 복구한다. 직전 Hosting 출시는 `1792478295179000`이다.
+장애 시 먼저 운영 상태와 직전 정상 이미지/리비전을 확인한다. 긴급 쓰기 중지는 `deploy`로 같은 이미지를 점검 모드로 되돌린다. 더 빠른 공개 차단이 필요하면 운영자가 Cloud Run의 공개 호출 권한을 회수한다(Hosting API도 멈춤). 자료/버킷/프로젝트를 삭제하거나 결제를 바로 끊지 않는다. 화면 문제는 Firebase Hosting의 이전 출시 버전으로 복구할 수 있다. 이미지 복구는 Cloud Run의 검증된 이전 리비전으로 트래픽을 전환하되 **자료 스키마 하위 호환성을 먼저 확인**한다. 2026-10-30 배포 직전 정상 활성 리비전은 `think-grow-api-00084-vom`, 현재 활성 리비전은 `think-grow-api-00049-hqw`다. 각 리비전의 상태·이미지를 먼저 대조한 뒤 복구한다. 직전 Hosting 출시는 `1793232984689000`, 현재 출시는 `1793319106448000`이다.
 
 상태 주소에 `/healthz`를 쓰면 Google 공개 프런트엔드의 예약 경로와 충돌할 수 있어 `/health`를 사용한다. [공식 Cloud Run 제한](https://docs.cloud.google.com/run/docs/known-issues#reserved-url-paths). 비용 알림은 차단이 아니므로 [결제 예산 콘솔](https://console.cloud.google.com/billing?project=schoolclassscorecheck)과 사용량을 정기 확인한다.

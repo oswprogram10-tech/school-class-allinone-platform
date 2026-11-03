@@ -1,0 +1,46 @@
+{
+  "number": 59,
+  "localIndex": 8,
+  "groupNumber": 6,
+  "group": "수납장·장식장",
+  "koreanName": "트렁크형 수납함",
+  "scientificName": "storage trunk",
+  "slug": "storage-trunk",
+  "form": "storage-trunk",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "1열·1단 수납 · 다단·모듈형",
+  "designFeatures": [
+    "1열·1단 수납",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-storage-trunk-003-v1",
+  "glb": "059-storage-trunk/ew3d-interior-200-storage-trunk-003-v1.glb",
+  "preview": "059-storage-trunk/ew3d-interior-200-storage-trunk-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1194,
+    "depth": 0.5456,
+    "height": 0.605
+  },
+  "triangles": 300,
+  "bytes": 43624,
+  "anchors": {},
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "e6d9806950fc9c8d87698b7737d508d5e29c96043cc793d38795196952441054",
+  "fileSHA256": "3cb5941650fa7f35ec626c2c7016d1d5643e7bee15cece7afc918a82b43aab42",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

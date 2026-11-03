@@ -1,0 +1,74 @@
+{
+  "number": 15,
+  "localIndex": 4,
+  "groupNumber": 2,
+  "group": "소파·라운지 좌석",
+  "koreanName": "모듈 소파",
+  "scientificName": "modular sofa",
+  "slug": "modular-sofa",
+  "form": "modular-sofa",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · 1개 분할 쿠션 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "1개 분할 쿠션",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-modular-sofa-001-v1",
+  "glb": "015-modular-sofa/ew3d-interior-200-modular-sofa-001-v1.glb",
+  "preview": "015-modular-sofa/ew3d-interior-200-modular-sofa-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.47,
+    "depth": 0.775,
+    "height": 0.92
+  },
+  "triangles": 232,
+  "bytes": 35620,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        -0.375,
+        0.464,
+        0.022500000000000003
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-01": {
+      "position": [
+        0.375,
+        0.464,
+        0.022500000000000003
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "00497581a1e4f232032f759a698a016302234a88af835255fce9844545896386",
+  "fileSHA256": "76f0bb6cbe446d91eeecce16d6cb058df52eae2c4c2fc670a85fe43ed67a04c7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

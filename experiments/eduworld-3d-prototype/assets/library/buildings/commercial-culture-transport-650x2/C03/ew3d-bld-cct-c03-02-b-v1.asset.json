@@ -1,0 +1,52 @@
+{
+  "number": 52,
+  "assetId": "ew3d-bld-cct-c03-02-b-v1",
+  "candidateId": "C03-02",
+  "groupId": "C03",
+  "domain": "상업·생활",
+  "family": "한국 음식점",
+  "name": "한정식집",
+  "koreanName": "한정식집",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "restaurant",
+  "interiorType": "cafe",
+  "assetUnit": "점포 유형",
+  "visualFocus": "주방 배기·홀 창·포장 접수부",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C03/ew3d-bld-cct-c03-02-b-v1.glb",
+  "preview": "C03/ew3d-bld-cct-c03-02-b-v1-preview.png",
+  "rearPreview": "C03/ew3d-bld-cct-c03-02-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.2182,
+    "depth": 5.2671,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 6.2182,
+    "depth": 5.2671,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 2.20855,
+    "side": "+Z"
+  },
+  "triangles": 1038,
+  "bytes": 137116,
+  "geometrySHA256": "ae5b72e789915a39ea58c4ff4399cde1c507869ea7251baaa884c6f628661704",
+  "fileSHA256": "3b3aed9dc17ca9f17b12baaadab2c1f89188339433e6b413c204b5fd9c78732d",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

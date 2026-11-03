@@ -1,0 +1,95 @@
+{
+  "number": 168,
+  "localIndex": 7,
+  "groupNumber": 17,
+  "group": "돌봄·의료 가구",
+  "koreanName": "보호자용 소파베드",
+  "scientificName": "companion sofa bed",
+  "slug": "companion-sofa-bed",
+  "form": "companion-sofa-bed",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "측면·뒤 보강대 · 3개 분할 쿠션 · 보강·분할형",
+  "designFeatures": [
+    "측면·뒤 보강대",
+    "3개 분할 쿠션",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-companion-sofa-bed-002-v1",
+  "glb": "168-companion-sofa-bed/ew3d-interior-200-companion-sofa-bed-002-v1.glb",
+  "preview": "168-companion-sofa-bed/ew3d-interior-200-companion-sofa-bed-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.7088,
+    "depth": 1.2652,
+    "height": 0.94
+  },
+  "triangles": 232,
+  "bytes": 36416,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        -0.5599999999999999,
+        0.48400000000000004,
+        0.02362499999999999
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-01": {
+      "position": [
+        0.0,
+        0.48400000000000004,
+        0.02362499999999999
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-02": {
+      "position": [
+        0.5599999999999999,
+        0.48400000000000004,
+        0.02362499999999999
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "lie-down-03": {
+      "position": [
+        0.0,
+        0.484,
+        0.107625
+      ],
+      "kind": "lie-down"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "aacb2e7b42b6fb5a969749a10129b93ad9ac2d6128455aaa252a06497c167525",
+  "fileSHA256": "2475aa1b5fbe07af8550862439e3f8b7552f8d5c3d3ab5530476e20bd1d75e15",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

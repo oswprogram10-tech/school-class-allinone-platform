@@ -1,0 +1,65 @@
+{
+  "number": 270,
+  "koreanName": "가시연꽃",
+  "scientificName": "Euryale ferox",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "prickly-pad",
+  "height": 0.12,
+  "seed": 1322251930,
+  "variantCount": 2,
+  "slug": "euryale-ferox",
+  "source": {
+    "title": "NC State Extension Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "가시 돋은 큰 뜬잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-euryale-ferox-002-v1",
+  "glb": "270-euryale-ferox/ew3d-nature-landscape-plus-euryale-ferox-002-v1.glb",
+  "preview": "270-euryale-ferox/ew3d-nature-landscape-plus-euryale-ferox-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.4879,
+    "depth": 2.1094,
+    "height": 0.1798
+  },
+  "triangles": 1728,
+  "bytes": 224396,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        0.013969316534340859,
+        0.12463127235861422,
+        0.008681666114622844
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        0.013969316534340859,
+        -0.01536872764138579,
+        0.008681666114622844
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "28e3aab1f2a3f733aca17445c9f3c6cba0f665147a010846f41b0ebca3bf9064",
+  "fileSHA256": "cbe0dfda5643adc8bb14b7ae4754232329a72f9f71f93e66e658bdbe88ded822",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

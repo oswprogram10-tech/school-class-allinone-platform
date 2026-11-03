@@ -1,0 +1,95 @@
+{
+  "number": 42,
+  "groupNumber": 7,
+  "group": "의료·구조 차량",
+  "name": "야전 의료 트레일러",
+  "slug": "field-medical-trailer",
+  "identifyingStructure": "견인봉·지지 다리·의료실",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "야전 의료 트레일러",
+  "scientificName": "field medical trailer",
+  "form": "field-medical-trailer",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 3,
+  "variantName": "다단 장비·운반형",
+  "visualSignature": "1축 바퀴 · 4단 패널 보강 · 지지 다리·의료 트레일러 · 의료실·장비 배치 3",
+  "designFeatures": [
+    "1축 바퀴",
+    "4단 패널 보강",
+    "지지 다리·의료 트레일러",
+    "의료실·장비 배치 3"
+  ],
+  "assetId": "ew3d-v96-field-medical-trailer-003-v1",
+  "glb": "042-field-medical-trailer/ew3d-v96-field-medical-trailer-003-v1.glb",
+  "preview": "042-field-medical-trailer/ew3d-v96-field-medical-trailer-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.45,
+    "depth": 3.338,
+    "height": 1.95
+  },
+  "triangles": 1020,
+  "bytes": 136236,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.625,
+        0.26,
+        0.756
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.625,
+        0.26,
+        0.756
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.669
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "555d8d40685abe202c4dfc795cbe302a4b4477375f0fe1a371c4efd3276472a8",
+  "fileSHA256": "7427b76cb5a59081697c571b6f12b8630c1e20639950263c97af76fccd922759",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

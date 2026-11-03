@@ -1,0 +1,73 @@
+{
+  "number": 41,
+  "koreanName": "곰털풀",
+  "scientificName": "Festuca gautieri",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "tuft",
+  "height": 0.18,
+  "seed": 4131564145,
+  "variantCount": 2,
+  "slug": "festuca-gautieri",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "낮은 잎 다발",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-festuca-gautieri-001-v1",
+  "glb": "041-festuca-gautieri/ew3d-nature-landscape-plus-festuca-gautieri-001-v1.glb",
+  "preview": "041-festuca-gautieri/ew3d-nature-landscape-plus-festuca-gautieri-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3245,
+    "depth": 0.2177,
+    "height": 0.151
+  },
+  "triangles": 1272,
+  "bytes": 166592,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.09570140613061433,
+        0.00015434026586331535,
+        -0.043108383310922156
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.11278259744027955,
+        0.00015434026586331535,
+        0.03795073778020513
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.024298593869385668,
+        0.00015434026586331535,
+        -0.043108383310922156
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "9b52731fcc6019e581e3906761b2fb3e4b37891066f135acbbae3570955bcc2b",
+  "fileSHA256": "0351140ea0982aa91e9eaca29ff83cd6d9a4ff4662ca37173812447eb583a206",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

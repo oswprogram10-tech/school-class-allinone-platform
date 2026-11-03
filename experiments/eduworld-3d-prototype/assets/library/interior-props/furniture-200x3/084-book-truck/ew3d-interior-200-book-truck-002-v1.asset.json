@@ -1,0 +1,72 @@
+{
+  "number": 84,
+  "localIndex": 3,
+  "groupNumber": 9,
+  "group": "도서관 가구",
+  "koreanName": "북트럭",
+  "scientificName": "book truck",
+  "slug": "book-truck",
+  "form": "book-truck",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "1열·3단 수납 · 캐스터 네 바퀴 · 보강·분할형",
+  "designFeatures": [
+    "1열·3단 수납",
+    "캐스터 네 바퀴",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-book-truck-002-v1",
+  "glb": "084-book-truck/ew3d-interior-200-book-truck-002-v1.glb",
+  "preview": "084-book-truck/ew3d-interior-200-book-truck-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.008,
+    "depth": 0.609,
+    "height": 0.9978
+  },
+  "triangles": 404,
+  "bytes": 57552,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.1767975432332819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.451797543233282,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        0.7267975432332819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d0d6ccd7d94ce7ea7817222570c2bed4c1526d8f0768b5da4860957c9b00b757",
+  "fileSHA256": "1b79280774bba0c4b24bf904868dfb9dabe6546149236d6782d6b09dfde49f3b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

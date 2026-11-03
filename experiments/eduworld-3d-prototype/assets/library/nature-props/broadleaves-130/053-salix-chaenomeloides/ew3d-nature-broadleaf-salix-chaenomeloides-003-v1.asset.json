@@ -1,0 +1,80 @@
+{
+  "number": 53,
+  "koreanName": "왕버들",
+  "scientificName": "Salix chaenomeloides",
+  "slug": "salix-chaenomeloides",
+  "groupNumber": 11,
+  "group": "버드나무",
+  "architecture": "veteran-willow",
+  "leafType": "lance",
+  "signature": "아주 굵은 줄기·넓은 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-salix-chaenomeloides-003-v1",
+  "glb": "053-salix-chaenomeloides/ew3d-nature-broadleaf-salix-chaenomeloides-003-v1.glb",
+  "preview": "053-salix-chaenomeloides/ew3d-nature-broadleaf-salix-chaenomeloides-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 8.1959,
+    "depth": 6.8959,
+    "height": 6.3909
+  },
+  "triangles": 2488,
+  "bytes": 320772,
+  "geometrySHA256": "9dee1f0f7a8f0ea8feedad7a468af76cb61bfd39ca45501c1e7bd892d75e1a53",
+  "fileSHA256": "83c8fa2cb9a3f19c5390f713d72264287a741563842f81a5489c57743d8846bf",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.14397164896921466,
+        0.021892539455527927,
+        -0.18555402433808266
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.2618737728848035,
+        1.6633925394555278,
+        -0.11845012695515304
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        1.0537117576692645,
+        5.143372539455528,
+        -0.016284038992688793
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.4302043199999999,
+      "height": 1.6415,
+      "center": [
+        0.14397164896921466,
+        0.8426425394555279,
+        -0.18555402433808266
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "number": 46,
+  "koreanName": "방울새풀",
+  "scientificName": "Briza media",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "quaking",
+  "height": 0.45,
+  "seed": 4275250569,
+  "variantCount": 2,
+  "slug": "briza-media",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "늘어진 방울형 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-briza-media-001-v1",
+  "glb": "046-briza-media/ew3d-nature-landscape-plus-briza-media-001-v1.glb",
+  "preview": "046-briza-media/ew3d-nature-landscape-plus-briza-media-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.545,
+    "depth": 0.4091,
+    "height": 0.4771
+  },
+  "triangles": 2664,
+  "bytes": 341940,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.11140716092262279,
+        0.000398246344740017,
+        -0.0346736021005567
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.09707684264827109,
+        0.000398246344740017,
+        0.046385518990570584
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.008592839077377207,
+        0.000398246344740017,
+        -0.0346736021005567
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "ee6fde22f3964d08c62a3f6501e025780c724418a986e56e9605c1676e4be85b",
+  "fileSHA256": "2049054f857dd2f87a37e11de43e99e74bfdce4c052697bbbc95e5c9043e529c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

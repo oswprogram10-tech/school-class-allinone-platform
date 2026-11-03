@@ -1,0 +1,23 @@
+A15 input record - 2026-10-25
+Repository: C:\Users\oswtv\Documents\Codex\thinkgrow-platform-integration
+Branch: codex/integrate-remote-main-20261019
+Worktree: existing uncommitted integration worktree; nothing was reverted or cleaned.
+
+Instructions read before implementation
+- AGENTS.md
+- .mece/WAVE.md
+- .mece/SYNTHESIS.md
+- docs/research/thinkgrow-feature-gap-triage-2026-10-25.md (A15 row, E12 note)
+
+Existing implementation inspected
+- cloud/marketplace.py (search cursor, filters, row builders, detail)
+- cloud/learning_extensions.py (problem share package snapshot, learning_spec)
+- cloud/assessment_data.py (REVIEW_KEYS, learning review semantics)
+- cloud/game_service.py / cloud/server_game_service.py (approval/source evidence)
+- cloud/site/marketplace.html / marketplace.js (filters and cards)
+- tests/test_marketplace.py
+
+Synthetic fixtures only
+- In-memory MockFirestore, synthetic problem/game shares with explicit or
+  absent fit metadata.
+- No production data, real accounts, secrets, backups or live services.

@@ -1,0 +1,62 @@
+{
+  "number": 219,
+  "koreanName": "유럽불두화 원예형",
+  "scientificName": "Viburnum opulus cultivars",
+  "modeledTaxon": "Viburnum opulus Roseum",
+  "slug": "viburnum-opulus-cultivars",
+  "groupNumber": 5,
+  "group": "꽃 관목",
+  "groups": [
+    "꽃 관목"
+  ],
+  "taxonRank": "representative-group",
+  "scopeNote": "원 목록의 포괄 항목을 대표 형태로 제작",
+  "sourceLabels": [
+    "불두화·유럽불두화"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-viburnum-opulus-cultivars-002-v1",
+  "glb": "219-viburnum-opulus-cultivars/ew3d-nature-flower-groundcover-viburnum-opulus-cultivars-002-v1.glb",
+  "preview": "219-viburnum-opulus-cultivars/ew3d-nature-flower-groundcover-viburnum-opulus-cultivars-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.7883,
+    "depth": 1.7211,
+    "height": 1.17
+  },
+  "triangles": 17726,
+  "bytes": 2240420,
+  "habit": "shrub",
+  "floralArchitecture": "hydrangea",
+  "leafType": "oval",
+  "signature": "shrub / hydrangea / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "E9EADA",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.025247038761672558,
+        0.0,
+        -0.07062006838396229
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.025247038761672558,
+        0.0,
+        -0.07062006838396229
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "225749643b29fe3028d6310d9f5e39a80cf0dc7daf3a6c986ca9ea53044c7d37",
+  "fileSHA256": "2450b29256b6fa5b61b2a7bb71e9f84d04eb3165dae84ff6f9a30a7d39738e57",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

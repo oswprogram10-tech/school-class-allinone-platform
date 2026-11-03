@@ -1,0 +1,80 @@
+{
+  "number": 103,
+  "koreanName": "자귀나무",
+  "scientificName": "Albizia julibrissin",
+  "slug": "albizia-julibrissin",
+  "groupNumber": 21,
+  "group": "콩과 나무",
+  "architecture": "umbrella",
+  "leafType": "bipinnate",
+  "signature": "우산형 가지·섬세한 겹잎·분홍 꽃",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-albizia-julibrissin-003-v1",
+  "glb": "103-albizia-julibrissin/ew3d-nature-broadleaf-albizia-julibrissin-003-v1.glb",
+  "preview": "103-albizia-julibrissin/ew3d-nature-broadleaf-albizia-julibrissin-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.7782,
+    "depth": 7.8059,
+    "height": 3.759
+  },
+  "triangles": 8600,
+  "bytes": 1091636,
+  "geometrySHA256": "f292047ae6b5c3b4ae42b057c134db8f4e4d5b6a2a01bd84a7e4db6f0baed3bb",
+  "fileSHA256": "6381e90b912fcf08366e55ac657af8278c0afe5ad6162488232c980f2492778b",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.042113753542308174,
+        0.008808788409598945,
+        -0.1985730088289488
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.012688668190173755,
+        1.4827287884095988,
+        -0.2347269674286559
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.49470828461305694,
+        3.601488788409599,
+        -0.7850969937983561
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.23214239999999997,
+      "height": 1.47392,
+      "center": [
+        -0.042113753542308174,
+        0.7457687884095989,
+        -0.1985730088289488
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "base_url": "https://schoolclassscorecheck.web.app",
+  "school_id": "sch_ksCUp5TsJslkol6g",
+  "school_name": "합성 운영검증 학교 20261031_2-게임공개검증",
+  "checks": {
+    "public_preview_can_signup": true,
+    "school_is_authorized_synthetic_fixture": true,
+    "invite_belongs_to_school": true,
+    "invite_code_hash_matches": true,
+    "invite_memo_matches": true,
+    "invite_status": "active",
+    "invite_max_uses": 11,
+    "invite_reserved_uses": 0
+  },
+  "result": "blocked_before_signup_request",
+  "signup_request_created": false,
+  "teacher_auth_created": false,
+  "deployment_flags_changed": false,
+  "cloud_run_rollback_revision": "think-grow-api-00052-zws",
+  "cloud_run_rollback_verified": true,
+  "hosting_rollback_release": "sites/schoolclassscorecheck/releases/1793394780263000",
+  "hosting_rollback_verified": true,
+  "followup_check": {
+    "old_eleven_seat_invite_remains_active": false,
+    "old_eleven_seat_invite_deleted": true,
+    "old_eleven_seat_invite_cleanup_commit_time": "2026-10-30T21:30:15.122441Z",
+    "old_school_record_exists": false,
+    "old_invite_public_signup_allowed": false
+  },
+  "ready_http_status_after_rollback": 200,
+  "verified_at": "2026-10-30T21:15:25Z",
+  "reason": "The live release probe requires exactly one invite seat; the supplied invite was issued for 11 seats."
+}

@@ -1,0 +1,79 @@
+{
+  "number": 52,
+  "koreanName": "수양버들",
+  "scientificName": "Salix babylonica",
+  "slug": "salix-babylonica",
+  "groupNumber": 11,
+  "group": "버드나무",
+  "architecture": "weeping",
+  "leafType": "lance",
+  "signature": "길게 드리운 가지·넓은 커튼형 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-salix-babylonica-001-v1",
+  "glb": "052-salix-babylonica/ew3d-nature-broadleaf-salix-babylonica-001-v1.glb",
+  "preview": "052-salix-babylonica/ew3d-nature-broadleaf-salix-babylonica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.8427,
+    "depth": 6.9575,
+    "height": 5.6309
+  },
+  "triangles": 4610,
+  "bytes": 587832,
+  "geometrySHA256": "5195e727c3c0537c267cae0b5a646abaad241645cdef0fccf03be111baa9c8cd",
+  "fileSHA256": "2322e9725517173d3cd001b573f70228abaf2198250c9b24e7b331fab5987fa3",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.08966736297679478,
+        0.004892914139897376,
+        -0.10566798966076729
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.11290118774381736,
+        1.9768929141398974,
+        -0.07486033094314051
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.009704241791239077,
+        4.528892914139897,
+        -0.09268078533086331
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.29231999999999997,
+      "height": 1.972,
+      "center": [
+        0.08966736297679478,
+        0.9908929141398973,
+        -0.10566798966076729
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

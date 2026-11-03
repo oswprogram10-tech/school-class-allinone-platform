@@ -1,0 +1,193 @@
+{
+  "candidateId": "SKY-23",
+  "assetId": "ew3d-landmark-sky-23-v1",
+  "phase": 2,
+  "koreanName": "CCTV 본사",
+  "englishName": "CCTV Headquarters",
+  "group": "마천루·고층",
+  "glb": "SKY-23/ew3d-landmark-sky-23-v1.glb",
+  "preview": "SKY-23/ew3d-landmark-sky-23-v1-preview.png",
+  "sidePreview": "SKY-23/ew3d-landmark-sky-23-v1-side.png",
+  "rearPreview": "SKY-23/ew3d-landmark-sky-23-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 10.3,
+    "depth": 7.8,
+    "height": 23.0261
+  },
+  "triangles": 3183,
+  "bytes": 409984,
+  "fileSHA256": "d94f5954d3965c4871b8d80a8f09056db3ae59ad257b1fb4bd962d6b26ef3b2b",
+  "geometrySHA256": "ef2d70f52e574e5ee3f98ac378e673a4d921177de2806328e8ae141ca84a7f0f",
+  "entrance": {
+    "x": 3.25,
+    "y": 0,
+    "z": 3.20339,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "office",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "기울어진 두 매스·연결보",
+    "중앙 빈 공간을 막지 않고 고리형 몸체 구현",
+    "연결된 본사 건물 본체"
+  ],
+  "landmarkStructure": {
+    "leaningTowers": 2,
+    "overhangingLink": true,
+    "centralVoid": true
+  },
+  "openingProbes": [
+    {
+      "name": "loop-void",
+      "origin": [
+        0.0,
+        10.0,
+        8.0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "maxDistance": 16
+    }
+  ],
+  "sourceReferences": [
+    "https://www.oma.com/projects/cctv-headquarters"
+  ],
+  "sourceScope": "연결된 본사 건물 본체",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "sky-23-diagonal",
+    "description": "오른쪽 경사 탑에 붙인 대각 격자 입구",
+    "kind": "diagonal",
+    "canopy": "faceted",
+    "surround": "silver",
+    "leafMaterial": "glassdeep",
+    "leafWidth": 1.45,
+    "leafHeight": 1.9,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      3.25,
+      1.13,
+      3.083390243902439
+    ],
+    "portalBounds": {
+      "min": [
+        2.3449999999999998,
+        0.18,
+        2.708780487804878
+      ],
+      "max": [
+        4.155,
+        2.3000000000000003,
+        3.008390243902439
+      ]
+    },
+    "bodyContacts": [
+      [
+        2.699,
+        0.34,
+        2.888390243902439
+      ],
+      [
+        2.699,
+        0.65,
+        2.8778048780487806
+      ],
+      [
+        2.699,
+        1.05,
+        2.8641463414634147
+      ],
+      [
+        2.699,
+        1.5,
+        2.848780487804878
+      ],
+      [
+        2.699,
+        1.85,
+        2.8496585365853657
+      ],
+      [
+        3.25,
+        0.34,
+        2.888390243902439
+      ],
+      [
+        3.25,
+        0.65,
+        2.8778048780487806
+      ],
+      [
+        3.25,
+        1.05,
+        2.8641463414634147
+      ],
+      [
+        3.25,
+        1.5,
+        2.848780487804878
+      ],
+      [
+        3.25,
+        1.85,
+        2.8496585365853657
+      ],
+      [
+        3.801,
+        0.34,
+        2.888390243902439
+      ],
+      [
+        3.801,
+        0.65,
+        2.8778048780487806
+      ],
+      [
+        3.801,
+        1.05,
+        2.8641463414634147
+      ],
+      [
+        3.801,
+        1.5,
+        2.848780487804878
+      ],
+      [
+        3.801,
+        1.85,
+        2.8496585365853657
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 3020,
+      "matchedOriginalBodyTriangles": 3020,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.1060000000000001
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      3.9189999999999996
+    ]
+  }
+}

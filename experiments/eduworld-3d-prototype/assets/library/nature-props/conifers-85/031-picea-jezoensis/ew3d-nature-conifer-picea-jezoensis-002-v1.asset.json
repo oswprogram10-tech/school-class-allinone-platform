@@ -1,0 +1,77 @@
+{
+  "number": 31,
+  "koreanName": "가문비나무",
+  "scientificName": "Picea jezoensis",
+  "slug": "picea-jezoensis",
+  "groupNumber": 7,
+  "group": "가문비나무류 A",
+  "architecture": "spruce",
+  "signature": "원뿔형 수관·아래로 달린 구과",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-picea-jezoensis-002-v1",
+  "glb": "031-picea-jezoensis/ew3d-nature-conifer-picea-jezoensis-002-v1.glb",
+  "preview": "031-picea-jezoensis/ew3d-nature-conifer-picea-jezoensis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.1767,
+    "depth": 4.8051,
+    "height": 7.4592
+  },
+  "triangles": 15122,
+  "bytes": 1912948,
+  "geometrySHA256": "0717f0f523f81621cc76846451caf90ba73965cb215003172053df318059fb1d",
+  "fileSHA256": "c4312ce642e258fe00464bc6f82d266eb97bf35d8f7728358c2debca784893b6",
+  "anchors": {
+    "root": {
+      "position": [
+        0.011464677787504485,
+        0.017239961852176338,
+        0.03163771375255231
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.06754400950548967,
+        0.9657199618521763,
+        0.05140462373584461
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.28886977520364254,
+        7.276759961852176,
+        -0.23237305540334985
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.32795519999999995,
+      "height": 0.94848,
+      "center": [
+        0.011464677787504485,
+        0.49147996185217635,
+        0.03163771375255231
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

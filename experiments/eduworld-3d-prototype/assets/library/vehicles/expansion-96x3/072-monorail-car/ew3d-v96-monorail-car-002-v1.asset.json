@@ -1,0 +1,135 @@
+{
+  "number": 72,
+  "groupNumber": 12,
+  "group": "철도 차량",
+  "name": "모노레일 차량",
+  "slug": "monorail-car",
+  "identifyingStructure": "궤도 빔을 감싸는 하부",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "모노레일 차량",
+  "scientificName": "monorail car",
+  "form": "monorail-car",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "rail-reference",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "하부 가이드웨이 개구부 · 차량 모듈·문 구성 2",
+  "designFeatures": [
+    "하부 가이드웨이 개구부",
+    "차량 모듈·문 구성 2"
+  ],
+  "assetId": "ew3d-v96-monorail-car-002-v1",
+  "glb": "072-monorail-car/ew3d-v96-monorail-car-002-v1.glb",
+  "preview": "072-monorail-car/ew3d-v96-monorail-car-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.411,
+    "depth": 5.84,
+    "height": 1.985
+  },
+  "triangles": 1512,
+  "bytes": 199468,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.42,
+        0.20999999999999996,
+        1.626
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.42,
+        0.20999999999999996,
+        1.626
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.42,
+        0.20999999999999996,
+        -1.626
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.42,
+        0.20999999999999996,
+        -1.626
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "guideway-contact": {
+      "position": [
+        -0.0,
+        0.11999999999999997,
+        -0.0
+      ],
+      "kind": "guideway-reference"
+    },
+    "rail-center": {
+      "position": [
+        -0.0,
+        0.009999999999999967,
+        -0.0
+      ],
+      "kind": "rail-reference"
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -2.92
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "a7ec8001a3e2eed0fc414a2a8dd9acaaa6f306f0d10e570837d8a858c9bea5fb",
+  "fileSHA256": "58d26fa052cdfbf36412d5885512e3f77bd15a7cfe45debb9309ae9b3460b493",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "number": 137,
+  "localIndex": 6,
+  "groupNumber": 14,
+  "group": "카페·식당 가구",
+  "koreanName": "서빙 카트",
+  "scientificName": "serving cart",
+  "slug": "serving-cart",
+  "form": "serving-cart",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "3단 이동 트레이 · 보강·분할형",
+  "designFeatures": [
+    "3단 이동 트레이",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-serving-cart-002-v1",
+  "glb": "137-serving-cart/ew3d-interior-200-serving-cart-002-v1.glb",
+  "preview": "137-serving-cart/ew3d-interior-200-serving-cart-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9504,
+    "depth": 0.525,
+    "height": 0.8634
+  },
+  "triangles": 532,
+  "bytes": 73828,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.06719999999999995,
+        0.19879754323328191,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.06719999999999995,
+        0.5087975432332819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.06719999999999995,
+        0.8187975432332819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "a34f878e5fe257913e7056a5bce46396d660a74442382703bfb89fc592a4ce0d",
+  "fileSHA256": "ef4289bd19495d42b3636db63d5484a17cd446be1b5e288dd6e957e54d9a8ec2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

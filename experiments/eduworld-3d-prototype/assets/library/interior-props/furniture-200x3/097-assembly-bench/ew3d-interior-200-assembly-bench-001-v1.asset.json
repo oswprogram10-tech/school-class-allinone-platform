@@ -1,0 +1,56 @@
+{
+  "number": 97,
+  "localIndex": 6,
+  "groupNumber": 10,
+  "group": "과학·공작 가구",
+  "koreanName": "조립용 모듈 작업대",
+  "scientificName": "assembly bench",
+  "slug": "assembly-bench",
+  "form": "assembly-bench",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · 직선 상판 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "직선 상판",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-assembly-bench-001-v1",
+  "glb": "097-assembly-bench/ew3d-interior-200-assembly-bench-001-v1.glb",
+  "preview": "097-assembly-bench/ew3d-interior-200-assembly-bench-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.8,
+    "depth": 0.75,
+    "height": 0.79
+  },
+  "triangles": 104,
+  "bytes": 18476,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.794,
+        0.0
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "f563538b6b2d298c36490dc3fb34f156b2a7cd3f8f9c2716bf790aec3137d967",
+  "fileSHA256": "c8c36deb25069de2b2cb79059e5d2d30124c0c8e7e6dd28f27f5398b2288f7ab",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

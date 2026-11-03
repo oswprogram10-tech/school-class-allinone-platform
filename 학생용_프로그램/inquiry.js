@@ -12,6 +12,9 @@
   let pollInterval = null;
   let isEditingConclusion = false;
   let conclusionDirty = false;
+  let helpWidget = null;
+  let helpWidgetContext = '';
+  let helpPollTick = 0;
 
   function notice(message, isError = false) {
     const el = $('notice');
@@ -50,10 +53,14 @@
   async function init() {
     bindEvents();
 
-    // Check URL code parameter
     const params = new URLSearchParams(window.location.search);
+    const activityParam = (params.get('activity_id') || '').trim();
     const codeParam = params.get('code');
-    if (codeParam) {
+    if (activityParam) {
+      // Direct-open from the student home. Authorization is re-checked by the
+      // workspace API, so a tampered ID only yields the server's denial.
+      await attemptActivity(activityParam);
+    } else if (codeParam) {
       $('inputEntryCode').value = codeParam.toUpperCase();
       // Try auto joining
       await attemptJoin(codeParam.toUpperCase());
@@ -94,8 +101,11 @@
       try {
         await api('/api/essay/login', { method: 'POST', body: JSON.stringify(body) });
         notice('학생으로 로그인되었습니다.');
+        const pendingActivityId = (new URLSearchParams(window.location.search).get('activity_id') || '').trim();
         const code = $('inputEntryCode').value.trim().toUpperCase();
-        if (code) {
+        if (pendingActivityId) {
+          await attemptActivity(pendingActivityId);
+        } else if (code) {
           await attemptJoin(code);
         } else {
           window.location.reload();
@@ -210,18 +220,38 @@
     }
   }
 
+  async function attemptActivity(activityId) {
+    currentActivityId = activityId;
+    const prompt = $('studentLoginPrompt');
+    if (prompt) prompt.hidden = true;
+    try {
+      await loadWorkspace();
+      if (prompt) prompt.hidden = true;
+      $('entrySection').hidden = true;
+      $('workspaceSection').hidden = false;
+      startPolling();
+    } catch (err) {
+      currentActivityId = null;
+      if (err.status === 401) {
+        if (prompt) prompt.hidden = false;
+        notice('탐구 활동을 열려면 먼저 학생 로그인이 필요합니다.', true);
+      }
+    }
+  }
+
   // -------------------------------------------------------------
   // Workspace Loading & Polling
   // -------------------------------------------------------------
   async function loadWorkspace() {
     if (!currentActivityId) return;
     try {
-      workspaceData = await api(`/api/inquiry/workspace?activity_id=${currentActivityId}`);
+      workspaceData = await api(`/api/inquiry/workspace?activity_id=${encodeURIComponent(currentActivityId)}`);
       currentGroupId = workspaceData.group?.id;
       if (!conclusionDirty) expectedVersion = workspaceData.shared_notes?.version || 1;
       renderWorkspace();
     } catch (err) {
       notice(err.message, true);
+      throw err;
     }
   }
 
@@ -230,7 +260,7 @@
     pollInterval = setInterval(async () => {
       if (!currentActivityId) return;
       try {
-        const fresh = await api(`/api/inquiry/workspace?activity_id=${currentActivityId}`);
+        const fresh = await api(`/api/inquiry/workspace?activity_id=${encodeURIComponent(currentActivityId)}`);
         // If versions changed or cards changed
         const oldVersion = workspaceData?.shared_notes?.version;
         workspaceData = fresh;
@@ -240,6 +270,8 @@
         renderActivityStatus();
         renderIdeaCards();
         renderMission();
+        helpPollTick = (helpPollTick + 1) % 4;
+        if (helpPollTick === 0) helpWidget?.refresh?.();
 
         // Update conclusion only if user is NOT currently typing in the box
         if (!isEditingConclusion && !conclusionDirty && oldVersion !== expectedVersion) {
@@ -271,6 +303,25 @@
     renderReflection();
     renderExitTicket();
     renderGroupFiles();
+    renderStudentHelp();
+  }
+
+  function renderStudentHelp() {
+    if (!workspaceData?.activity) return;
+    const host = $('studentHelpRequest');
+    if (!host || !window.StudentHelpRequestWidget) return;
+    const act = workspaceData.activity;
+    const key = act.id + '|' + act.class_id;
+    if (helpWidget && helpWidgetContext === key) return;
+    helpWidgetContext = key;
+    host.replaceChildren();
+    helpWidget = window.StudentHelpRequestWidget.create({
+      host,
+      contextType: 'inquiry',
+      contextId: act.id,
+      classId: act.class_id,
+      title: '선생님 도움 요청'
+    });
   }
 
   function renderActivityStatus() {
@@ -1050,7 +1101,12 @@
       if (xhr.status === 200 || xhr.status === 201) {
         setUploadNotice('✅ 파일이 성공적으로 제출되었습니다.');
         notice('모둠 자료가 성공적으로 등록되었습니다.');
-        await loadWorkspace();
+        try {
+          await loadWorkspace();
+        } catch (_) {
+          // loadWorkspace already showed the server message. Swallow the
+          // rejection here so a refresh failure does not become unhandled.
+        }
       } else {
         let errMsg = '파일 업로드에 실패했습니다.';
         try {

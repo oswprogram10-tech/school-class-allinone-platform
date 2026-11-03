@@ -1,0 +1,165 @@
+{
+  "number": 89,
+  "groupNumber": 12,
+  "group": "맹금·열대·특수 조류",
+  "koreanName": "타조",
+  "slug": "ostrich",
+  "silhouetteCue": "큰 몸·긴 목·긴 두 다리·작은 날개",
+  "habitat": "숲·초원·열대·극지",
+  "placement": "ground",
+  "scaleClass": "다양",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/089-ostrich/ew3d-a160-ostrich-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "ostrich",
+  "form": "ostrich",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-ostrich-001-v1",
+  "glb": "089-ostrich/ew3d-a160-ostrich-001-v1.glb",
+  "preview": "089-ostrich/ew3d-a160-ostrich-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5937,
+    "depth": 1.379,
+    "height": 2.4654
+  },
+  "triangles": 1936,
+  "bytes": 255128,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.1579750974206307,
+        2.30983102478415,
+        0.5042073339119337
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.1487812946927548,
+        2.30983102478415,
+        0.5126903393519338
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.17991577432393796,
+        0.0,
+        0.08267603658536583
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.17708422567606208,
+        0.0,
+        0.08267603658536583
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        -0.0014157743239379406,
+        1.3529113605325687,
+        0.03017603658536583
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        -0.0014157743239379406,
+        2.2763863605325683,
+        0.38717603658536587
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        1.2326931802662844,
+        0.6894760365853659
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "두 발가락·긴 맨다리·긴 목·큰 달리기 몸통",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 89,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.12,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 2,
+    "rearToesPerFoot": 0,
+    "rearToeRepresented": false,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "ecbaa81d7552cd2365cb890db8b0a9d252c96b160053234e769272fa9d2be1fc",
+  "fileSHA256": "82a2ef177be79135d97e6a0f4811da31446838aa4b0e612192a0fadd85019324",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "089-ostrich/ew3d-a160-ostrich-001-v1-side.png",
+  "visualSignature": "두 발가락·긴 맨다리·긴 목·큰 달리기 몸통 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 89,
+    "face": "큰 옆눈을 부드럽게 표현하고 눈가를 분리",
+    "identity": "작은 머리와 넓고 짧은 부리, 긴 목 유지",
+    "caution": "머리를 몸에 비해 과도하게 키우지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

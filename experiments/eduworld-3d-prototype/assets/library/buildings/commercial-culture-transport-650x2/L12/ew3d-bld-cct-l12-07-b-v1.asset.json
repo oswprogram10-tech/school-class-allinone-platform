@@ -1,0 +1,52 @@
+{
+  "number": 790,
+  "assetId": "ew3d-bld-cct-l12-07-b-v1",
+  "candidateId": "L12-07",
+  "groupId": "L12",
+  "domain": "문화·여가",
+  "family": "실내 구기·라켓 운동",
+  "name": "스쿼시장",
+  "koreanName": "스쿼시장",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "sports",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물",
+  "visualFocus": "큰 무주공간·코트 채광·관람석",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L12/ew3d-bld-cct-l12-07-b-v1.glb",
+  "preview": "L12/ew3d-bld-cct-l12-07-b-v1-preview.png",
+  "rearPreview": "L12/ew3d-bld-cct-l12-07-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 11.8404,
+    "depth": 9.871,
+    "height": 4.8983
+  },
+  "dimensions": {
+    "width": 11.8404,
+    "depth": 9.871,
+    "height": 4.8983
+  },
+  "entrance": {
+    "x": -1.91126,
+    "y": 0.18,
+    "z": 4.4855,
+    "side": "+Z"
+  },
+  "triangles": 1076,
+  "bytes": 141908,
+  "geometrySHA256": "a0f166955cd193e197545136818278b254b7974839224cdaa3318e2b63cce6a3",
+  "fileSHA256": "6f2c5275dd0644632b8e1dfc19d394ef6c79e1cdf3f175228623ad2d5e4f507a",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

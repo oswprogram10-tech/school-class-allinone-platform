@@ -1,0 +1,79 @@
+{
+  "number": 101,
+  "koreanName": "회화나무",
+  "scientificName": "Styphnolobium japonicum",
+  "slug": "styphnolobium-japonicum",
+  "groupNumber": 21,
+  "group": "콩과 나무",
+  "architecture": "legume",
+  "leafType": "compound",
+  "signature": "깃꼴겹잎·구슬처럼 잘록한 꼬투리",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-styphnolobium-japonicum-002-v1",
+  "glb": "101-styphnolobium-japonicum/ew3d-nature-broadleaf-styphnolobium-japonicum-002-v1.glb",
+  "preview": "101-styphnolobium-japonicum/ew3d-nature-broadleaf-styphnolobium-japonicum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.8246,
+    "depth": 8.0799,
+    "height": 6.5282
+  },
+  "triangles": 5558,
+  "bytes": 708056,
+  "geometrySHA256": "c8bd55b66c68ca33b7c8d9a3ad43c465b9a2ba856b58f258199f63406d69862d",
+  "fileSHA256": "6bb5d45d29d1f63f0d0893544df04c75ca0d7e71a16b31e91f106e5d0d6954a5",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.02691757440784026,
+        0.009804912279160298,
+        -0.07680915732592153
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.01571147394370405,
+        2.1602049122791604,
+        -0.017827491580639482
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.208384164824997,
+        5.2514049122791615,
+        -0.049724118778590745
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.338688,
+      "height": 2.1504000000000003,
+      "center": [
+        0.02691757440784026,
+        1.0850049122791605,
+        -0.07680915732592153
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

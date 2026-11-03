@@ -1,0 +1,81 @@
+{
+  "number": 13,
+  "koreanName": "멕시칸페더그라스",
+  "scientificName": "Nassella tenuissima",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "hair",
+  "height": 0.5,
+  "seed": 1816213977,
+  "variantCount": 2,
+  "slug": "nassella-tenuissima",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "아주 가는 잎과 성긴 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-nassella-tenuissima-002-v1",
+  "glb": "013-nassella-tenuissima/ew3d-nature-landscape-plus-nassella-tenuissima-002-v1.glb",
+  "preview": "013-nassella-tenuissima/ew3d-nature-landscape-plus-nassella-tenuissima-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6853,
+    "depth": 0.676,
+    "height": 0.5849
+  },
+  "triangles": 6192,
+  "bytes": 787616,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.11889279779553696,
+        0.0004960049663578394,
+        0.027665381794475613
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.13128800648953567,
+        0.0004960049663578394,
+        0.12493632710382835
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.012518824445783772,
+        0.0004960049663578394,
+        -0.11578332940714092
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.025107202204463025,
+        0.0004960049663578394,
+        0.027665381794475613
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "4614dcc89938043eb7e9d95f7e1e575c1649b456a1142c39d49fa5c179ffc3ba",
+  "fileSHA256": "5e39b8f9db6f2727ef99036f45494b30125e23339e8699d7a5c4daf26d0e4da4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

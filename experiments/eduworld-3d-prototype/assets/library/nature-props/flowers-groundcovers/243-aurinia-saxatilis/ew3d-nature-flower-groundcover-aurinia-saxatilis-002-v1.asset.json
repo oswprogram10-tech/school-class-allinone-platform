@@ -1,0 +1,86 @@
+{
+  "number": 243,
+  "koreanName": "바위알리섬",
+  "scientificName": "Aurinia saxatilis",
+  "modeledTaxon": "Aurinia saxatilis",
+  "slug": "aurinia-saxatilis",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "바위알리섬"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-aurinia-saxatilis-002-v1",
+  "glb": "243-aurinia-saxatilis/ew3d-nature-flower-groundcover-aurinia-saxatilis-002-v1.glb",
+  "preview": "243-aurinia-saxatilis/ew3d-nature-flower-groundcover-aurinia-saxatilis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4735,
+    "depth": 0.5733,
+    "height": 0.1823
+  },
+  "triangles": 12872,
+  "bytes": 1629644,
+  "habit": "mat",
+  "floralArchitecture": "corymb",
+  "leafType": "lance",
+  "signature": "mat / corymb / lance 잎 / 4갈래 기본 화피",
+  "petalColor": "EBD477",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.018034679906024684,
+        0.0041952811712056,
+        0.022731778622458232
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.059462231196547935,
+        0.0041952811712056,
+        0.035546821969179
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07799453925307667,
+        0.0041952811712056,
+        0.06813214336919657
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.07238603258542718,
+        0.0041952811712056,
+        -0.11042628993855369
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.0781806726693409,
+        0.0041952811712056,
+        0.1854276206868189
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "c0cd272580c3fedf43d5e2ddc46be3eff0b510ff8ec9a4915320659a05efc10e",
+  "fileSHA256": "b9b4a692616ccd7c7fe46656a2398650b765d4b76c1dce6bdf3cec5cfb18563a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

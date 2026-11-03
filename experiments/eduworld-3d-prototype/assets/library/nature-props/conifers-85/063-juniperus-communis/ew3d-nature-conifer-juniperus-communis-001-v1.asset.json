@@ -1,0 +1,77 @@
+{
+  "number": 63,
+  "koreanName": "두송",
+  "scientificName": "Juniperus communis",
+  "slug": "juniperus-communis",
+  "groupNumber": 13,
+  "group": "향나무류",
+  "architecture": "shrubjuniper",
+  "signature": "낮은 여러 줄기·청록 잎·푸른 구과",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-juniperus-communis-001-v1",
+  "glb": "063-juniperus-communis/ew3d-nature-conifer-juniperus-communis-001-v1.glb",
+  "preview": "063-juniperus-communis/ew3d-nature-conifer-juniperus-communis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.7751,
+    "depth": 2.8521,
+    "height": 3.1284
+  },
+  "triangles": 7340,
+  "bytes": 932348,
+  "geometrySHA256": "2128e6fa46c69cd84ba6436bbf36c50276f3e0c36895cca563dca22f17e78a56",
+  "fileSHA256": "8b7a0e706b371a087a25c1d41b7979c1cf90f30e3e41c2b4e6b84fdec765a09f",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.01259881748084335,
+        0.0015610148180359208,
+        -0.09694616383206656
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.010312362115247843,
+        0.2255610148180359,
+        -0.09588425416530011
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.053867570956029044,
+        2.787561014818036,
+        -0.1331318503940049
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.13804,
+      "height": 0.22399999999999998,
+      "center": [
+        -0.01259881748084335,
+        0.1135610148180359,
+        -0.09694616383206656
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

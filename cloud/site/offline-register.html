@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>설치판 기기 등록 · 생각쑥쑥</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="/public-home.css"><link rel="stylesheet" href="/offline-register.css"><script src="/offline-register.js" defer></script></head>
+<body><a class="skip-link" href="#main">본문으로 건너뛰기</a><header class="container registration-header"><a class="brand" href="/">생각쑥쑥</a><a href="/downloads.html">설치판 다운로드</a></header>
+<main class="container registration-main" id="main"><p class="registration-eyebrow">설치판 기기 등록</p><h1>사용할 기기를<br>내 계정에 연결하세요.</h1>
+<p class="registration-lead">온라인에서 등록 코드를 받고, 설치한 앱에 입력하면 됩니다.</p>
+<p id="status" class="registration-notice" role="status" aria-live="polite">기기 등록 상태를 확인하고 있습니다.</p>
+<form id="registration-form"><label for="role">설치한 앱</label><select id="role"><option value="teacher">교사 앱</option><option value="student">학생 앱</option><option value="parent">학부모 앱</option></select>
+<fieldset id="assignments-panel" hidden><legend>이 기기에서 준비할 수업</legend><p class="registration-footnote">최대 16개를 선택하세요. 수업을 선택하지 않아도 기기 등록은 가능합니다.</p><div id="assignments-list"></div><p id="assignments-state"></p></fieldset>
+<p id="account-state">온라인 로그인 상태를 확인해 주세요.</p><div class="registration-actions"><a id="login-link" class="pill pill-ghost" href="/교사용_프로그램/essay.html">로그인 화면 열기</a><button id="issue" type="submit" class="pill pill-solid" disabled>등록 코드 받기</button></div></form>
+<section id="code-panel" hidden aria-labelledby="code-title"><h2 id="code-title">앱에 등록 코드를 입력하세요.</h2><label for="registration-code">기기 등록 코드</label><input id="registration-code" type="password" readonly autocomplete="off" spellcheck="false">
+<div class="registration-actions"><button id="copy" type="button" class="pill pill-solid">코드 복사</button><button id="reveal" type="button" class="pill pill-ghost" aria-pressed="false">코드 보기</button></div><p id="expires"></p><p>등록 코드는 본인만 사용하세요. 잠금 숫자코드는 설치한 앱에서 별도로 설정합니다.</p></section>
+<ol class="registration-steps"><li>앱 역할에 맞는 온라인 계정으로 로그인하세요.</li><li>등록 코드를 받아 설치한 앱의 ‘기기 등록 코드’에 입력하세요.</li><li>이 기기에서 사용할 잠금 숫자코드를 설정하세요.</li></ol>
+<p class="registration-footnote">등록 코드와 잠금 숫자코드는 서로 다릅니다. 이 페이지는 잠금 숫자코드나 기기 개인키를 요청하지 않습니다.</p>
+<noscript><p>등록 코드를 받으려면 JavaScript를 켜 주세요.</p></noscript></main></body></html>

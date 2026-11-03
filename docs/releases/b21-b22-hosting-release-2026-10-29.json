@@ -1,0 +1,36 @@
+{
+  "completed_at": "2026-10-29T00:16:24.689Z",
+  "hosting_site": "schoolclassscorecheck",
+  "hosting_release": "sites/schoolclassscorecheck/releases/1793232984689000",
+  "hosting_version": "sites/schoolclassscorecheck/versions/3badfdb0f5ce80b1",
+  "hosting_file_count": 343,
+  "hosting_total_bytes": 12461673,
+  "hosting_manifest_sha256": "ae169d3f3e4045a4b4ea9d0f6b12befd0ce245db91c0ea9133ab7d31ef087794",
+  "hosting_rewrites_preserved": [
+    "/api/**",
+    "/vote/api/**",
+    "/health",
+    "/ready"
+  ],
+  "hosted_checks": {
+    "apps.html": 200,
+    "apps-catalog.js": 200,
+    "health": 200,
+    "ready": 200
+  },
+  "app_urls": {
+    "b21": "https://b21-school-operations-hsadavgjkq-uc.a.run.app",
+    "b22": "https://b22-transition-support-hsadavgjkq-uc.a.run.app"
+  },
+  "teacher_e2e_checks_passed": 37,
+  "teacher_b22_sso": true,
+  "teacher_b21_denied": true,
+  "student_and_school_admin_live_e2e": "not separately performed",
+  "synthetic_cleanup_verified": true,
+  "receipt": "docs/releases/b21-b22-signup-verification-2026-10-29-GoGK7a4j.json",
+  "hosting_ui_deployed": true,
+  "catalog_advertised": true,
+  "github_pushed": true,
+  "github_branch": "codex/integrate-remote-main-20261019",
+  "github_commit": "20a04bdf"
+}

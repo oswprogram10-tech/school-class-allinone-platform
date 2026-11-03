@@ -1,0 +1,78 @@
+{
+  "number": 331,
+  "koreanName": "아디안툼",
+  "scientificName": "Adiantum pedatum",
+  "modeledTaxon": "Adiantum pedatum",
+  "slug": "adiantum-pedatum",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "아디안툼"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-adiantum-pedatum-001-v1",
+  "glb": "331-adiantum-pedatum/ew3d-nature-flower-groundcover-adiantum-pedatum-001-v1.glb",
+  "preview": "331-adiantum-pedatum/ew3d-nature-flower-groundcover-adiantum-pedatum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4961,
+    "depth": 0.595,
+    "height": 0.2594
+  },
+  "triangles": 6972,
+  "bytes": 885112,
+  "habit": "fern",
+  "floralArchitecture": "fern",
+  "leafType": "fan-fern",
+  "signature": "fern / fern / fan-fern 잎",
+  "petalColor": "C5D7AD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.01058839552163783,
+        0.0010278205723466204,
+        0.062164750081554324
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.07662412850977293,
+        0.0010278205723466204,
+        0.062164750081554324
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.1086835069377218,
+        0.0010278205723466204,
+        0.17142829144557317
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.02973459680282313,
+        0.0010278205723466204,
+        -0.1560125203216281
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "cd80498b60ce8482668c92f36fa185314abc2473b6d17b1b5a77428ca3522af9",
+  "fileSHA256": "f89548a5e38368974ce22d440152a07442f43e17f0efd550fff8cf3b1b848e3e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

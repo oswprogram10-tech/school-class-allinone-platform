@@ -1,0 +1,65 @@
+{
+  "number": 264,
+  "koreanName": "열대백수련",
+  "scientificName": "Nymphaea lotus",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "waterlily",
+  "height": 0.17,
+  "seed": 3416969027,
+  "variantCount": 2,
+  "slug": "nymphaea-lotus",
+  "source": {
+    "title": "NC State Extension Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "갈라진 뜬잎·여러 겹 꽃",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-nymphaea-lotus-002-v1",
+  "glb": "264-nymphaea-lotus/ew3d-nature-landscape-plus-nymphaea-lotus-002-v1.glb",
+  "preview": "264-nymphaea-lotus/ew3d-nature-landscape-plus-nymphaea-lotus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0649,
+    "depth": 0.9184,
+    "height": 0.2216
+  },
+  "triangles": 2664,
+  "bytes": 342352,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        0.011695940120403925,
+        0.12439284849922745,
+        0.0034793114666231695
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        0.011695940120403925,
+        -0.015607151500772562,
+        0.0034793114666231695
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "45b34c66f48bbed9ef3e3906f30c6c9752118b417270445ce2515f364b8f3458",
+  "fileSHA256": "8fc02c158ccf05094b2f7e8329bd60d13a7d18b4c8305d308d780186af10259d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

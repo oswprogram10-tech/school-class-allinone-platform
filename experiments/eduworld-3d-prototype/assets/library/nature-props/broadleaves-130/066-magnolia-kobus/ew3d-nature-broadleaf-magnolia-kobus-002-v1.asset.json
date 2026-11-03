@@ -1,0 +1,79 @@
+{
+  "number": 66,
+  "koreanName": "목련",
+  "scientificName": "Magnolia kobus",
+  "slug": "magnolia-kobus",
+  "groupNumber": 14,
+  "group": "목련",
+  "architecture": "magnolia",
+  "leafType": "large-oval",
+  "signature": "가지 끝의 흰 꽃·열린 수형",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-magnolia-kobus-002-v1",
+  "glb": "066-magnolia-kobus/ew3d-nature-broadleaf-magnolia-kobus-002-v1.glb",
+  "preview": "066-magnolia-kobus/ew3d-nature-broadleaf-magnolia-kobus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.578,
+    "depth": 5.8978,
+    "height": 4.6753
+  },
+  "triangles": 11356,
+  "bytes": 1438600,
+  "geometrySHA256": "6c3174162028181b905094db858c965049774b589a808e8c0f8a47c61e819e9c",
+  "fileSHA256": "d1fe22e7af545ba7583285401e2d625e1ee377c53700a6127ee1f7e21d1765bd",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        0.07855446648073339,
+        0.007814350490151094,
+        -0.10226311085221407
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.04261006434274505,
+        1.6922943504901515,
+        -0.05606080601840979
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.2161340178607045,
+        4.1137343504901525,
+        -0.08104649732347162
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.26530560000000003,
+      "height": 1.6844800000000004,
+      "center": [
+        0.07855446648073339,
+        0.8500543504901513,
+        -0.10226311085221407
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

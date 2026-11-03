@@ -1,0 +1,65 @@
+{
+  "number": 278,
+  "koreanName": "미국개구리밥",
+  "scientificName": "Limnobium spongia",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "frogbit",
+  "height": 0.06,
+  "seed": 537073092,
+  "variantCount": 2,
+  "slug": "limnobium-spongia",
+  "source": {
+    "title": "UF/IFAS Lake Okeechobee aquatic plant guide bibliography",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/357394/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "심장형 뜬잎·매달린 뿌리",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-limnobium-spongia-001-v1",
+  "glb": "278-limnobium-spongia/ew3d-nature-landscape-plus-limnobium-spongia-001-v1.glb",
+  "preview": "278-limnobium-spongia/ew3d-nature-landscape-plus-limnobium-spongia-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8035,
+    "depth": 1.0268,
+    "height": 0.1737
+  },
+  "triangles": 960,
+  "bytes": 127612,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        -0.022885218131066254,
+        0.133,
+        0.0047479145179227245
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        -0.022885218131066254,
+        -0.007000000000000006,
+        0.0047479145179227245
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "1188e2f412d61cefb63f2d360c04442a918016d755e627b4f1bd43cd014b9c71",
+  "fileSHA256": "8262b7616636a1ccd0106a548c018a74fb4609395cba8f0a51a0568f98c0252f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

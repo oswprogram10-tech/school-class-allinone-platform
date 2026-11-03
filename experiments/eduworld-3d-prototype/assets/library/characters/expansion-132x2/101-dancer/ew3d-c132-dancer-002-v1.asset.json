@@ -1,0 +1,168 @@
+{
+  "number": 101,
+  "groupNumber": 17,
+  "group": "음악·공연",
+  "name": "무용수",
+  "slug": "dancer",
+  "kind": "character",
+  "identifyingFeatures": "움직임이 읽히는 의상·팔과 다리 실루엣",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "무용수",
+  "scientificName": "dancer",
+  "form": "dancer",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-dancer-002-v1",
+  "glb": "101-dancer/ew3d-c132-dancer-002-v1.glb",
+  "preview": "101-dancer/ew3d-c132-dancer-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1084,
+    "depth": 0.3486,
+    "height": 1.7967
+  },
+  "nominalBodyHeightGameUnits": 1.73,
+  "triangles": 3280,
+  "bytes": 423668,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.42237719138706403,
+        1.5246719789107903,
+        0.03586244083637889
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.25258296678200914,
+        1.7568450062908154,
+        0.005182433646875567
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.10330511661622943,
+        1.5906961835719848,
+        0.09952345575459828
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        -0.020469097204570456,
+        1.5906961835719848,
+        0.09952345575459828
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.06188710691039995,
+        1.5754598286501706,
+        -0.033167575340003586
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.06188710691039995,
+        0.0,
+        0.00310946018812535
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.19973984191728988,
+        0.0,
+        -0.053897309927505826
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.07596562809648999,
+        0.0,
+        0.06011623030375653
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.06188710691039995,
+        1.0572164639626145,
+        0.5679947276975615
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.06188710691039995,
+        0.05,
+        0.17431190762068377
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "sport 역할 의상",
+    "dance 정적 자세",
+    "scarf 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "sport",
+    "headgear": "none",
+    "primary": "scarf",
+    "secondary": "none",
+    "pose": "dance"
+  },
+  "visualSignature": "둥근 곱슬 머리 · sport 역할 의상 · dance 정적 자세 · scarf 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "69345b694e343b148ebdc37e35918777bf913d04296cb4a604be8e7fd1e6a695",
+  "fileSHA256": "db17140faa346bfc4ba40a83ae12edab1c7c9e5a49c38a3e647701dcbeb2d53a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "101-dancer/ew3d-c132-dancer-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

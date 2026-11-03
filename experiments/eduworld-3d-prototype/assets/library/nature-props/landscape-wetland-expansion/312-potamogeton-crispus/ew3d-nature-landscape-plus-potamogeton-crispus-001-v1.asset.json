@@ -1,0 +1,65 @@
+{
+  "number": 312,
+  "koreanName": "말즘",
+  "scientificName": "Potamogeton crispus",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "wavy-pondweed",
+  "height": 0.55,
+  "seed": 625054632,
+  "variantCount": 2,
+  "slug": "potamogeton-crispus",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "물결 모양 잎 가장자리",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-potamogeton-crispus-001-v1",
+  "glb": "312-potamogeton-crispus/ew3d-nature-landscape-plus-potamogeton-crispus-001-v1.glb",
+  "preview": "312-potamogeton-crispus/ew3d-nature-landscape-plus-potamogeton-crispus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5549,
+    "depth": 0.614,
+    "height": 0.4532
+  },
+  "triangles": 2944,
+  "bytes": 377008,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.03061306569718819,
+        0.000582497425660458,
+        0.02146570492023525
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.03061306569718819,
+        0.6880824974256604,
+        0.02146570492023525
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "1462dbf10d14ea3baa129dab98b09743cf1700a076d4db0431b94d19f125ed95",
+  "fileSHA256": "7ec68406ae5c5c913fa04cccb073df6a327fe7499528a4ebe1b129832e0d9e2c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

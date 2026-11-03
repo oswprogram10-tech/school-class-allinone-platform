@@ -30,6 +30,8 @@ from urllib.parse import quote, unquote
 from firebase_admin import storage
 
 from .identity import IdentityError, _timestamp
+from .marketplace import search_blob_from_fields, shared_game_storage_prefix as _shared_game_storage_prefix
+from .marketplace_payments import require_marketplace_access
 from .game_package import (
     inspect_package as _inspect_game_package,
     inspect_package_signature as _inspect_package_signature,
@@ -37,6 +39,65 @@ from .game_package import (
     package_content_hash_from_files as _package_content_hash_from_files,
 )
 from .rate_limiter import check_rate_limit, record_failed_attempt, clear_failed_attempts
+from .growth_timeline import KNOWN_GAMES as _KNOWN_GAMES
+
+# Server-graded question-game results are only reported from sessions the
+# teacher has finished. A running session is still changing and is not evidence.
+VERIFIED_CONTENT_SESSION_STATUSES = frozenset({"completed", "stopped", "ended"})
+
+
+def _report_iso(value):
+    if value is None:
+        return None
+    if isinstance(value, datetime):
+        if value.tzinfo is None:
+            value = value.replace(tzinfo=timezone.utc)
+        return value.isoformat()
+    return str(value)
+
+
+def _report_sort_key(value):
+    if value is None:
+        return None
+    if isinstance(value, datetime):
+        if value.tzinfo is None:
+            value = value.replace(tzinfo=timezone.utc)
+        return value.timestamp()
+    try:
+        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.timestamp()
+
+
+def _report_later(current, candidate):
+    """True when candidate is a strictly later, comparable timestamp."""
+    candidate_key = _report_sort_key(candidate)
+    if candidate_key is None:
+        return False
+    current_key = _report_sort_key(current)
+    return current_key is None or candidate_key > current_key
+
+
+def _report_earlier(current, candidate):
+    """True when candidate is a strictly earlier, comparable timestamp."""
+    candidate_key = _report_sort_key(candidate)
+    if candidate_key is None:
+        return False
+    current_key = _report_sort_key(current)
+    return current_key is None or candidate_key < current_key
+
+
+def _game_report_label(game_id):
+    known = _KNOWN_GAMES.get(game_id)
+    if known:
+        return known[0], known[1]
+    spec = BUILTIN_GAMES.get(game_id)
+    if spec:
+        return spec.get("title") or game_id, None
+    return game_id, None
 
 
 def _safe_id(value, label):
@@ -76,14 +137,6 @@ def _module_storage_prefix(module_id, module_doc):
         # Compatibility for packages installed before content was made immutable.
         return f"game-modules/{module_id}/versions/{version}/"
     return f"game-modules/{module_id}/content/"
-
-
-def _shared_game_storage_prefix(share_id, package_hash):
-    if not re.fullmatch(r"[0-9a-f]{32}", str(share_id or "")):
-        raise IdentityError("공유 게임 ID가 올바르지 않습니다.", 500, "SHARED_GAME_STORAGE_INVALID")
-    if not re.fullmatch(r"[0-9a-f]{64}", str(package_hash or "")):
-        raise IdentityError("공유 게임 해시가 올바르지 않습니다.", 500, "SHARED_GAME_STORAGE_INVALID")
-    return f"game-shares/{share_id}/{package_hash}/"
 
 
 def _install_id(owner_id, source_module_id):
@@ -220,6 +273,8 @@ BUILTIN_GAMES = {
         "id": "edu-runner-3d", "title": "에듀런 3D", "runtime_type": "bundled-engine",
         "student_path": "/play/edu-runner-3d/", "teacher_path": "/play/edu-runner-3d/teacher.html", "is_builtin": True,
     },
+    "eduworld-3d": {"id": "eduworld-3d", "title": "EduWorld 3D", "runtime_type": "bundled-engine",
+        "student_path": "/play/eduworld-3d/student.html", "teacher_path": "/play/eduworld-3d/teacher.html", "is_builtin": True},
     "fraction_blitz": {
         "id": "fraction_blitz",
         "title": "분수 연산 스피드 챌린지",
@@ -238,6 +293,8 @@ BUILTIN_GAMES = {
     },
 }
 
+PLACEHOLDER_CATALOG_REASON = "게임 콘텐츠가 아직 구현되지 않아 설치할 수 없습니다."
+
 APPROVED_CATALOG = [
     {
         "id": "quiz-cards",
@@ -248,7 +305,8 @@ APPROVED_CATALOG = [
         "description": "다양한 교과 플래시 퀴즈를 직접 만들고 푸는 가벼운 정적 학습 게임",
         "runtime_type": "static",
         "signature_status": "static",
-        "can_install": True,
+        "can_install": False,
+        "unavailable_reason": PLACEHOLDER_CATALOG_REASON,
         "requires_operator_approval": False,
         "persists_data": False,
         "transports": ["http"],
@@ -281,7 +339,8 @@ APPROVED_CATALOG = [
         "description": "제한 시간 내 사칙연산 문제를 빠르게 맞추는 스피드 퀴즈 게임",
         "runtime_type": "static",
         "signature_status": "static",
-        "can_install": True,
+        "can_install": False,
+        "unavailable_reason": PLACEHOLDER_CATALOG_REASON,
         "requires_operator_approval": False,
         "persists_data": False,
         "transports": ["http"],
@@ -555,7 +614,7 @@ class GameService:
             "date_utc": today,
         }
 
-    def _verify_class_access(self, actor, class_id, required_role="any", action="read"):
+    def _verify_class_access(self, actor, class_id, required_role="any", action="read", roster=False):
         if not isinstance(actor, dict) or not actor.get("id"):
             raise IdentityError("로그인이 필요합니다.", 401, "AUTH_REQUIRED")
 
@@ -565,7 +624,7 @@ class GameService:
         if role == "teacher":
             uid = self._teacher_uid(actor)
             try:
-                self.identity.authorize_teacher_class(uid, class_id, action, roster=False)
+                self.identity.authorize_teacher_class(uid, class_id, action, roster=roster)
             except IdentityError:
                 raise IdentityError("해당 학급에 대한 교사 권한이 없습니다.", 403, "CLASS_ACCESS_DENIED")
             return "teacher"
@@ -604,6 +663,8 @@ class GameService:
         if class_id:
             class_id = _safe_id(class_id, "학급 ID")
             self._verify_class_access(actor, class_id, required_role="teacher", action="read")
+        engine_configured = bool(os.environ.get("THINKGROW_ENGINE_ORIGIN") and os.environ.get("THINKGROW_ENGINE_BRIDGE_SECRET"))
+        server_games_enabled = os.environ.get("THINKGROW_SERVER_GAMES_ENABLED", "0") in {"1", "true", "True"}
 
         # Combine builtins and installed modules
         games_list = []
@@ -693,12 +754,19 @@ class GameService:
                 # mark an installed copy without exposing the publisher's id.
                 "shared": bool(shared_share_id),
                 "shared_share_id": shared_share_id,
-                "engine_configured": bool(os.environ.get("THINKGROW_ENGINE_ORIGIN") and os.environ.get("THINKGROW_ENGINE_BRIDGE_SECRET")),
+                "engine_configured": engine_configured,
+                "server_games_enabled": server_games_enabled,
             })
 
         return {
             "games": games_list,
             "scopeMode": "multiple-classes-per-engine",
+            "capabilities": {
+                "bundled_engine": engine_configured,
+                "server_games": server_games_enabled,
+                "static_games": True,
+                "content_games": True,
+            },
         }
 
     def get_participation(self, actor):
@@ -758,6 +826,324 @@ class GameService:
             })
 
         return {"games": entries}
+
+    # --------------------------------------------------------------------------
+    # Class-wide game report (read-only, evidence-grounded)
+    # --------------------------------------------------------------------------
+    def _class_roster(self, class_id):
+        """Active students of one class, resolved to display names.
+
+        Mirrors the roster authority used elsewhere: a membership is the
+        enrolment record, and the student profile only supplies the name.
+        """
+        roster = {}
+        members = self.db.collection("classMemberships").where("class_id", "==", class_id).stream()
+        for member in members:
+            data = member.to_dict() or {}
+            if data.get("active") is not True:
+                continue
+            student_id = data.get("student_id")
+            if not isinstance(student_id, str) or not student_id:
+                continue
+            profile = self.db.collection("students").document(student_id).get()
+            profile_data = profile.to_dict() if profile.exists else None
+            roster[student_id] = (profile_data or {}).get("name") or "학생"
+        return roster
+
+    def get_class_game_report(self, actor, class_id):
+        """Per-game class report built only from records that actually exist.
+
+        Record sources and their trust levels are kept separate:
+        - `gameRooms` participants = participation/connection record only.
+        - `gameActivityLogs` = student self-report, never a verified result.
+        - `gameContentProgress`/`gameContentAttempts` = server-graded question-game
+          results, included only for sessions the teacher already finished.
+        Nothing is summed, ranked, or graded across games, and no per-game field is
+        invented when the underlying record does not carry it.
+        """
+        class_id = _safe_id(class_id, "학급 ID")
+        self._verify_class_access(actor, class_id, required_role="teacher", action="read", roster=True)
+
+        roster = self._class_roster(class_id)
+        games = {}
+
+        def game_entry(game_id):
+            game_id = str(game_id)
+            entry = games.get(game_id)
+            if entry is None:
+                title, subject = _game_report_label(game_id)
+                entry = {
+                    "game_id": game_id,
+                    "title": title,
+                    "subject": subject,
+                    "participation": None,
+                    "content_results": None,
+                    "server_checked_answers": None,
+                    "activity": None,
+                    "notes": [],
+                }
+                games[game_id] = entry
+            return entry
+
+        # 1. Participation / connection record (never a play or result claim).
+        rooms = self.db.collection("gameRooms").where("class_id", "==", class_id).stream()
+        for snap in rooms:
+            data = snap.to_dict() or {}
+            game_id = data.get("game_id") or str(snap.id).split("__")[0]
+            participants = data.get("participants") or {}
+            rows = []
+            for student_id, player in participants.items():
+                if student_id not in roster:
+                    continue
+                player = player if isinstance(player, dict) else {}
+                rows.append({
+                    "student_id": student_id,
+                    "name": roster[student_id],
+                    "joined_at": _report_iso(player.get("joined_at")),
+                    "last_seen_at": _report_iso(player.get("last_seen_at")),
+                })
+            rows.sort(key=lambda row: (row["name"], row["student_id"]))
+            # A room document alone is not evidence: when no active student of the
+            # selected class joined it, the room must not create a report row. If
+            # the same game has other real records (activity log or finished
+            # question results), those sections still create and populate the row.
+            if not rows:
+                continue
+            game_entry(game_id)["participation"] = {
+                "source": "gameRooms",
+                "room_status": data.get("status"),
+                "joined_count": len(rows),
+                "students": rows,
+            }
+
+        # 2. Server-validated answers for the built-in static question mini-games.
+        # Older/device-reported score events remain in the self-report section below.
+        verified_minigame = {}
+        activity = {}
+        logs = self.db.collection("gameActivityLogs").where("class_id", "==", class_id).stream()
+        for snap in logs:
+            data = snap.to_dict() or {}
+            game_id = data.get("game_id")
+            student_id = data.get("student_id")
+            if not isinstance(game_id, str) or not game_id or student_id not in roster:
+                continue
+            created = data.get("created_at")
+            event_type = data.get("event_type")
+            is_verified_minigame_answer = (
+                game_id in {"fraction_blitz", "word_match"}
+                and event_type == "minigame_answer"
+                and data.get("verification_contract") == "mini-answer-v1"
+                and data.get("score_source") == "server_answer_validation"
+                and data.get("official_grade") is False
+                and type(data.get("question_id")) is int
+                and type(data.get("answer_correct")) is bool
+            )
+            if is_verified_minigame_answer:
+                record = verified_minigame.setdefault(game_id, {
+                    "answer_count": 0, "correct_count": 0,
+                    "latest_answer_at": None, "students": {},
+                })
+                record["answer_count"] += 1
+                record["correct_count"] += int(data["answer_correct"])
+                if _report_later(record["latest_answer_at"], created):
+                    record["latest_answer_at"] = _report_iso(created)
+                student = record["students"].setdefault(student_id, {
+                    "student_id": student_id, "name": roster[student_id],
+                    "answer_count": 0, "correct_count": 0, "latest_answer_at": None,
+                })
+                student["answer_count"] += 1
+                student["correct_count"] += int(data["answer_correct"])
+                if _report_later(student["latest_answer_at"], created):
+                    student["latest_answer_at"] = _report_iso(created)
+                continue
+            record = activity.setdefault(game_id, {
+                "event_count": 0, "latest_event_at": None, "latest_event_type": None, "students": {},
+            })
+            record["event_count"] += 1
+            if _report_later(record["latest_event_at"], created):
+                record["latest_event_at"] = _report_iso(created)
+                record["latest_event_type"] = event_type
+            student = record["students"].setdefault(student_id, {
+                "student_id": student_id, "name": roster[student_id],
+                "event_count": 0, "latest_event_at": None, "latest_event_type": None,
+            })
+            student["event_count"] += 1
+            if _report_later(student["latest_event_at"], created):
+                student["latest_event_at"] = _report_iso(created)
+                student["latest_event_type"] = event_type
+        for game_id, record in activity.items():
+            record["students"] = sorted(
+                record["students"].values(), key=lambda row: (row["name"], row["student_id"]))
+            game_entry(game_id)["activity"] = {
+                "verified": False,
+                "source": "gameActivityLogs",
+                "event_count": record["event_count"],
+                "student_count": len(record["students"]),
+                "latest_event_at": record["latest_event_at"],
+                "latest_event_type": record["latest_event_type"],
+                "students": record["students"],
+            }
+        for game_id, record in verified_minigame.items():
+            record["students"] = sorted(
+                record["students"].values(), key=lambda row: (row["name"], row["student_id"]))
+            game_entry(game_id)["server_checked_answers"] = {
+                "server_checked": True,
+                "source": "gameActivityLogs:mini-answer-v1",
+                "answer_count": record["answer_count"],
+                "correct_count": record["correct_count"],
+                "latest_answer_at": record["latest_answer_at"],
+                "student_count": len(record["students"]),
+                "students": record["students"],
+            }
+
+        # 3. Server-graded question-game results, only from finished sessions.
+        sessions = {}
+        session_docs = self.db.collection("gameContentSessions").where("class_id", "==", class_id).stream()
+        for snap in session_docs:
+            data = snap.to_dict() or {}
+            if data.get("status") not in VERIFIED_CONTENT_SESSION_STATUSES:
+                continue
+            sessions[str(snap.id)] = data
+
+        if sessions:
+            progress_by_game = {}
+            for game_id in {s.get("game_id") for s in sessions.values()
+                            if isinstance(s.get("game_id"), str) and s.get("game_id")}:
+                progress_by_game[game_id] = {}
+
+            progress_docs = self.db.collection("gameContentProgress").where("class_id", "==", class_id).stream()
+            for snap in progress_docs:
+                data = snap.to_dict() or {}
+                session = sessions.get(str(data.get("session_id")))
+                student_id = data.get("student_id")
+                if session is None or student_id not in roster:
+                    continue
+                game_id = data.get("game_id") or session.get("game_id")
+                if not isinstance(game_id, str) or not game_id:
+                    continue
+                student = progress_by_game.setdefault(game_id, {}).setdefault(student_id, {
+                    "problems_attempted": 0, "problems_solved": 0,
+                    "score_total": 0, "max_score_total": 0, "attempt_count": 0,
+                    "latest_result_at": None,
+                })
+                student["problems_attempted"] += 1
+                student["problems_solved"] += int(data.get("solved") is True)
+                student["score_total"] += int(data.get("score") or 0)
+                student["max_score_total"] += int(data.get("max_score") or 0)
+                student["attempt_count"] += int(data.get("attempts") or 0)
+                if _report_later(student["latest_result_at"], data.get("updated_at")):
+                    student["latest_result_at"] = _report_iso(data.get("updated_at"))
+
+            attempts_by_game = {}
+            attempt_docs = self.db.collection("gameContentAttempts").where("class_id", "==", class_id).stream()
+            for snap in attempt_docs:
+                data = snap.to_dict() or {}
+                session = sessions.get(str(data.get("session_id")))
+                student_id = data.get("student_id")
+                if session is None or student_id not in roster:
+                    continue
+                game_id = data.get("game_id") or session.get("game_id")
+                if not isinstance(game_id, str) or not game_id:
+                    continue
+                student = attempts_by_game.setdefault(game_id, {}).setdefault(student_id, {
+                    "attempt_records": 0,
+                    "first_attempt_at": None, "first_attempt_correct": None,
+                    "latest_attempt_at": None, "latest_attempt_correct": None,
+                })
+                created = data.get("created_at")
+                student["attempt_records"] += 1
+                if _report_earlier(student["first_attempt_at"], created):
+                    student["first_attempt_at"] = _report_iso(created)
+                    student["first_attempt_correct"] = data.get("is_correct") is True
+                if _report_later(student["latest_attempt_at"], created):
+                    student["latest_attempt_at"] = _report_iso(created)
+                    student["latest_attempt_correct"] = data.get("is_correct") is True
+
+            for game_id, students in progress_by_game.items():
+                game_sessions = [s for s in sessions.values() if s.get("game_id") == game_id]
+                latest_session = None
+                for session in game_sessions:
+                    if latest_session is None or _report_later(latest_session.get("created_at"), session.get("created_at")):
+                        latest_session = session
+                attempt_students = attempts_by_game.get(game_id, {})
+                rows = []
+                for student_id, student in students.items():
+                    attempt = attempt_students.get(student_id, {})
+                    student.update({
+                        "student_id": student_id,
+                        "name": roster[student_id],
+                        "first_attempt_at": attempt.get("first_attempt_at"),
+                        "first_attempt_correct": attempt.get("first_attempt_correct"),
+                        "latest_attempt_at": attempt.get("latest_attempt_at"),
+                        "latest_attempt_correct": attempt.get("latest_attempt_correct"),
+                    })
+                    rows.append(student)
+                rows.sort(key=lambda row: (row["name"], row["student_id"]))
+                latest_result_at = None
+                for row in rows:
+                    if _report_later(latest_result_at, row.get("latest_result_at")):
+                        latest_result_at = row.get("latest_result_at")
+                game_entry(game_id)["content_results"] = {
+                    "verified": True,
+                    "source": "gameContentProgress",
+                    "session_count": len(game_sessions),
+                    "latest_session_id": str(latest_session.get("id")) if latest_session else None,
+                    "latest_result_at": latest_result_at,
+                    "student_count": len(rows),
+                    "students": rows,
+                }
+
+        # 4. Classification, provenance notes, and stable ordering.
+        for entry in games.values():
+            sources = []
+            if entry["content_results"]:
+                sources.append("content_results")
+            if entry["server_checked_answers"]:
+                sources.append("server_checked_answers")
+            if entry["activity"]:
+                sources.append("activity_log")
+            if entry["participation"] and entry["participation"]["joined_count"] > 0:
+                sources.append("participation")
+            entry["sources"] = sources
+
+            if entry["content_results"]:
+                entry["record_kind"] = "verified_results"
+            elif entry["server_checked_answers"]:
+                entry["record_kind"] = "server_checked_answers"
+            else:
+                entry["record_kind"] = "activity_log" if entry["activity"] else (
+                    "participation" if sources else "no_records")
+            if entry["content_results"]:
+                entry["notes"].append(
+                    "서버가 채점한 문항 게임 결과입니다. 완료·종료된 세션만 포함하며 "
+                    "공식 성적이나 학급 경제 점수와 연결되지 않습니다.")
+                students = entry["content_results"]["students"]
+                if students and not any(row.get("first_attempt_at") for row in students):
+                    entry["notes"].append(
+                        "이 게임은 누적 시도 수만 남아 있어 최초 시도 결과를 표시하지 않습니다.")
+            if entry["server_checked_answers"]:
+                entry["notes"].append(
+                    "학생 기기에서 보낸 답안을 서버 정답표와 대조한 연습 기록입니다. 실제로 직접 풀이했는지는 확인할 수 없으며 공식 성적이나 학습 수준 판정이 아닙니다.")
+
+            if entry["activity"]:
+                entry["notes"].append(
+                    "학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다.")
+            if entry["participation"] and not entry["content_results"] and not entry["activity"]:
+                entry["notes"].append("게임 방 참여(연결) 기록만 있고 학습 결과 자료는 없습니다.")
+
+        return {
+            "class_id": class_id,
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "games": sorted(games.values(), key=lambda entry: (entry["title"], entry["game_id"])),
+            "scope_note": (
+                "게임별 기록 출처가 다릅니다. 문항 게임 결과는 서버가 채점한 값으로 완료·종료된 세션만 "
+                "반영합니다. 분수 스피드·단어 매칭 미니게임은 학생 기기 제출값을 서버 정답표와 대조한 연습 답안으로 "
+                "별도 기록하며 직접 풀이 여부를 보증하지 않습니다. 그 밖의 미니게임 점수와 활동 로그는 학생 기기 보고로 "
+                "학습 성과가 아닙니다. 게임 간 점수 "
+                "합산·순위·등급은 만들지 않으며 점수·시간·반복 횟수만으로 학습 수준을 판단하지 않습니다. "
+                "게임 성찰 과제는 문제·과제 기록에 게임 식별자가 없어 게임 기록에 연결하지 않았습니다."
+            ),
+        }
 
     # --------------------------------------------------------------------------
     # Game Room Lifecycle (Teacher)
@@ -1099,6 +1485,7 @@ class GameService:
                 "runtime_type": item["runtime_type"],
                 "signature_status": item["signature_status"],
                 "can_install": item["can_install"],
+                "unavailable_reason": item.get("unavailable_reason"),
                 "requires_operator_approval": item["requires_operator_approval"],
                 "persists_data": item["persists_data"],
                 "transports": item["transports"],
@@ -1233,13 +1620,22 @@ class GameService:
         }
 
     @staticmethod
-    def _submission_share_binding_matches(submission_id, submission, share):
+    def _submission_share_binding_matches(submission_id, submission, share, *, allow_private_source=False):
         """Return whether a shared snapshot still matches its current approval."""
         if (not submission or not share or share.get("status") != "published"
                 or share.get("source_type") != "approved_submission"
                 or share.get("source_submission_id") != submission_id
                 or submission.get("status") != "approved"):
             return False
+        # Legacy published shares have no visibility field. Preserve those
+        # share records, while an explicitly private new submission stays
+        # inaccessible unless the owner is performing the explicit publish
+        # action that changes its visibility in the transaction below.
+        if not allow_private_source:
+            if submission.get("visibility") not in (None, "public"):
+                return False
+            if submission.get("rights_confirmed") is False:
+                return False
         approval = submission.get("approval")
         if not isinstance(approval, dict):
             return False
@@ -1326,6 +1722,7 @@ class GameService:
         if (not share or share.get("status") != "published"
                 or not self._share_submission_is_current(share)):
             raise IdentityError("공유 중인 게임을 찾을 수 없습니다.", 404, "SHARED_GAME_NOT_FOUND")
+        require_marketplace_access(self.db, actor.get("id"), "game", share_id, share)
         item = self._share_public(actor, share_id, share)
         item["package"] = {
             "manifest": share.get("manifest", {}),
@@ -1486,6 +1883,30 @@ class GameService:
         if payload.get("rights_confirmed") is not True or payload.get("privacy_reviewed") is not True:
             raise IdentityError("공유 권리와 개인정보·학생자료 없음 확인이 모두 필요합니다.",
                                 400, "SHARE_REVIEW_REQUIRED")
+        submission_id = payload.get("submission_id")
+        if submission_id:
+            snap, sub_doc = self._load_submission(submission_id)
+            if sub_doc.get("owner_id") != actor["id"]:
+                raise IdentityError("본인의 게임 제출물만 공유할 수 있습니다.", 403, "SUBMISSION_OWNER_REQUIRED")
+            if sub_doc.get("status") != "approved":
+                raise IdentityError("승인된 제출물만 마켓플레이스에 공개할 수 있습니다.", 409, "SUBMISSION_NOT_APPROVED")
+            raw = self._read_submission_archive(snap.id, sub_doc)
+            assessment = self._approved_submission_assessment(snap.id, sub_doc, raw)
+            share_record = self._publish_approved_game_share(
+                actor["id"], snap.id, sub_doc, raw, assessment, payload=payload)
+            now_iso = datetime.now(timezone.utc).isoformat()
+            snap.reference.update({
+                "visibility": "public",
+                "rights_confirmed": True,
+                "rights_confirmed_at": now_iso,
+                "marketplace_shared": True,
+                "marketplace_published_at": share_record["published_at"],
+                "marketplace_share_id": share_record["id"],
+                "withdrawn_at": None,
+                "updated_at": now_iso,
+            })
+            return {"id": share_record["id"], "status": "published", "title": share_record["title"],
+                    "version": share_record["version"], "source_type": share_record["source_type"]}
         module_id = _safe_id(payload.get("module_id"), "모듈 ID")
         if module_id in BUILTIN_GAMES:
             raise IdentityError("기본 내장 게임은 공유할 수 없습니다.", 400, "BUILTIN_CANNOT_BE_SHARED")
@@ -1540,6 +1961,15 @@ class GameService:
             raise IdentityError("설치본 ZIP 원본이 기록된 해시와 다릅니다. 다시 설치한 뒤 시도해 주세요.",
                                 409, "SHARED_GAME_SOURCE_TAMPERED")
 
+        raw_tags = payload.get("tags") if isinstance(payload, dict) else None
+        if raw_tags is None:
+            raw_tags = []
+        if (not isinstance(raw_tags, list) or len(raw_tags) > 10
+                or any(not isinstance(tag, str) or not tag.strip() or len(tag.strip()) > 30 for tag in raw_tags)):
+            raise IdentityError("태그는 30자 이하 문자열 10개까지 입력할 수 있습니다.", 400, "INVALID_REQUEST")
+        tag_fields = [_share_text(tag, 30, "") for tag in raw_tags]
+        subject_field = _share_text(payload.get("subject") if isinstance(payload, dict) else None, 100, "")
+        grade_field = _share_text(payload.get("grade_band") if isinstance(payload, dict) else None, 40, "")
         source_submission = None
         source_submission_id = None
         if module.get("source_type") == "approved_submission":
@@ -1570,6 +2000,8 @@ class GameService:
         category = _share_text(manifest.get("category"), 60, module.get("category") or "학습 게임")
         description = _share_text(manifest.get("description"), 1000,
                                   module.get("description") or "")
+        description_override = _share_text(
+            payload.get("description") if isinstance(payload, dict) else None, 1000, "") or description
         storage_meta = manifest.get("storage") if isinstance(manifest.get("storage"), dict) else {}
         permissions = manifest.get("permissions") if isinstance(manifest.get("permissions"), dict) else {}
         allowed_roles = [role for role in ("teacher", "student")
@@ -1649,7 +2081,7 @@ class GameService:
             "source_module_id": source_module_id,
             "status": "published",
             "title": name,
-            "description": description,
+            "description": description_override,
             "category": category,
             "version": version,
             "runtime_type": "static",
@@ -1686,6 +2118,11 @@ class GameService:
             "published_at": now_iso,
             "updated_at": now_iso,
             "withdrawn_at": None,
+            "subject": subject_field,
+            "grade_band": grade_field,
+            "tags": tag_fields,
+            "search_blob": search_blob_from_fields(
+                name, description_override, subject_field, grade_field, "", tag_fields, category),
         }
         audit_ref = self.db.collection("auditLogs").document(uuid.uuid4().hex)
 
@@ -1700,7 +2137,8 @@ class GameService:
                 current_submission = (current_submission_snap.to_dict()
                                       if current_submission_snap.exists else None)
                 if not self._submission_share_binding_matches(
-                        source_submission_id, current_submission, record):
+                        source_submission_id, current_submission, record,
+                        allow_private_source=True):
                     raise IdentityError("승인이 철회되었거나 변경된 제출물은 공유할 수 없습니다.",
                                         409, "SHARED_GAME_SOURCE_APPROVAL_REQUIRED")
 
@@ -1713,6 +2151,13 @@ class GameService:
                 raise IdentityError("게시된 스냅샷은 수정할 수 없습니다.", 409,
                                     "SHARED_GAME_IMMUTABLE")
             if existing and existing.get("status") == "published":
+                if source_submission_id:
+                    transaction.update(current_submission_snap.reference, {
+                        "visibility": "public", "rights_confirmed": True,
+                        "marketplace_shared": True, "marketplace_published_at": now_iso,
+                        "marketplace_share_id": share_id, "withdrawn_at": None,
+                        "updated_at": now_iso,
+                    })
                 return {"id": share_id, "status": "published",
                         "title": existing.get("title", name),
                         "version": existing.get("version", version),
@@ -1721,6 +2166,13 @@ class GameService:
             if existing and existing.get("status") != "withdrawn":
                 raise IdentityError("기존 공유 게임 상태를 확인할 수 없습니다.", 409,
                                     "SHARED_GAME_STATE_INVALID")
+            if source_submission_id:
+                transaction.update(current_submission_snap.reference, {
+                    "visibility": "public", "rights_confirmed": True,
+                    "marketplace_shared": True, "marketplace_published_at": now_iso,
+                    "marketplace_share_id": share_id, "withdrawn_at": None,
+                    "updated_at": now_iso,
+                })
             if existing:
                 transaction.update(ref, {
                     "status": "published",
@@ -1733,6 +2185,13 @@ class GameService:
                     "updated_at": now_iso,
                     "withdrawn_at": None,
                     "withdrawn_reason": None,
+                    "subject": subject_field,
+                    "grade_band": grade_field,
+                    "tags": tag_fields,
+                    "description": description_override,
+                    "search_blob": search_blob_from_fields(
+                        name, description_override, subject_field, grade_field,
+                        "", tag_fields, category),
                 })
             else:
                 transaction.create(ref, record)
@@ -1761,10 +2220,17 @@ class GameService:
 
     def withdraw_game_share(self, actor, payload):
         self._teacher_uid(actor)
-        share_id = _safe_id(payload.get("id"), "공유 게임 ID")
+        raw_id = payload.get("id") or payload.get("submission_id") or payload.get("share_id")
+        share_id = _safe_id(raw_id, "공유 게임 ID")
         ref = self.db.collection("gameShares").document(share_id)
         snap = ref.get()
         share = snap.to_dict() if snap.exists else None
+        if not share:
+            for candidate in self.db.collection("gameShares").where("source_submission_id", "==", share_id).limit(1).stream():
+                share = candidate.to_dict() or {}
+                ref = candidate.reference
+                share_id = candidate.id
+                break
         if not share or share.get("owner_id") != actor["id"]:
             raise IdentityError("본인이 게시한 공유 게임만 철회할 수 있습니다.", 404,
                                 "SHARED_GAME_NOT_FOUND")
@@ -1772,12 +2238,20 @@ class GameService:
             return {"id": share_id, "status": "withdrawn", "already_withdrawn": True}
         now_iso = datetime.now(timezone.utc).isoformat()
         ref.update({"status": "withdrawn", "withdrawn_at": now_iso, "updated_at": now_iso})
+        sub_id = share.get("source_submission_id")
+        if sub_id:
+            try:
+                self.db.collection("gameSubmissions").document(sub_id).update({
+                    "marketplace_shared": False, "withdrawn_at": now_iso, "updated_at": now_iso
+                })
+            except Exception:
+                pass
         self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
             "actor_id": actor["id"],
             "action": "game_share_withdraw",
             "target_type": "game_share",
             "target_id": share_id,
-            "details": {},
+            "details": {"source_submission_id": sub_id},
             "created_at": now_iso,
         })
         return {"id": share_id, "status": "withdrawn"}
@@ -1797,6 +2271,7 @@ class GameService:
         if share.get("status") != "published":
             raise IdentityError("철회된 공유 게임은 새로 설치할 수 없습니다.", 409,
                                 "SHARED_GAME_WITHDRAWN")
+        require_marketplace_access(self.db, actor.get("id"), "game", share_id, share)
         package_hash = str(share.get("package_hash") or "")
         version = str(share.get("version") or "")
         source_module_id = _safe_id(share.get("source_module_id"), "원본 모듈 ID")
@@ -2133,8 +2608,16 @@ class GameService:
     def _submission_view(actor, submission_id, doc, *, reviewer_view=False, detail=False):
         is_owner = doc.get("owner_id") == actor["id"]
         status = doc.get("status")
+        visibility = doc.get("visibility") or ("public" if doc.get("marketplace_shared") else "private")
         item = {
             "id": submission_id,
+            "visibility": visibility,
+            "rights_confirmed": bool(doc.get("rights_confirmed")),
+            "marketplace_shared": bool(doc.get("marketplace_shared")),
+            "marketplace_published_at": doc.get("marketplace_published_at"),
+            "marketplace_share_id": doc.get("marketplace_share_id"),
+            "withdrawn_at": None if bool(doc.get("marketplace_shared")) else doc.get("withdrawn_at"),
+            "runtime_type": "static",
             "title": doc.get("title") or doc.get("source_module_id") or submission_id,
             "version": doc.get("version", ""),
             "category": doc.get("category", ""),
@@ -2176,6 +2659,17 @@ class GameService:
         if not isinstance(payload, dict) or payload.get("privacy_confirmed") is not True:
             raise IdentityError("학생 이름·답안·성적·학급 자료가 포함되지 않았음을 확인해야 제출할 수 있습니다.",
                                 400, "SUBMISSION_PRIVACY_REQUIRED")
+        visibility = payload.get("visibility")
+        if visibility is not None:
+            visibility = str(visibility).strip().lower()
+            if visibility not in {"public", "private"}:
+                raise IdentityError("올바른 공개 범위를 선택해 주세요 (public 또는 private).", 400, "INVALID_REQUEST")
+        else:
+            visibility = "private"
+        rights_confirmed = payload.get("rights_confirmed") is True
+        if visibility == "public" and not rights_confirmed:
+            raise IdentityError("마켓플레이스 공개 제출에는 자료 공유 권리 확인이 필요합니다.",
+                                400, "SUBMISSION_RIGHTS_REQUIRED")
         migration_key = payload.get("_migration_key")
         if migration_key is not None:
             if not isinstance(migration_key, str) or not re.fullmatch(r"[0-9a-f]{64}", migration_key):
@@ -2214,11 +2708,21 @@ class GameService:
             "id": submission_id,
             "owner_id": actor["id"],
             "status": "pending_review",
+            "visibility": visibility,
+            "rights_confirmed": rights_confirmed,
+            "rights_confirmed_at": now_iso if rights_confirmed else None,
+            "marketplace_shared": False,
+            "marketplace_published_at": None,
+            "marketplace_share_id": None,
+            "withdrawn_at": None,
             "source_module_id": data["source_module_id"],
             "title": data["title"],
             "version": data["version"],
             "category": data["category"],
-            "description": data["description"],
+            "description": _share_text(payload.get("description"), 1000, data["description"]),
+            "subject": _share_text(payload.get("subject"), 100, ""),
+            "grade_band": _share_text(payload.get("grade_band"), 40, ""),
+            "tags": [_share_text(tag, 30, "") for tag in (payload.get("tags") or []) if isinstance(tag, str)][:10],
             "entry_file": data["entry_file"],
             "manifest": data["manifest_summary"],
             "files": data["files"],
@@ -2375,6 +2879,130 @@ class GameService:
     def _kind_int(value):
         return value if type(value) is int else 0
 
+    def _publish_approved_game_share(self, owner_id, submission_id, sub_doc, source_bytes,
+                                    assessment, *, payload=None):
+        if not self.bucket and not hasattr(self, "blobs"):
+            raise IdentityError("모듈 파일 스토리지가 준비되지 않았습니다.", 503, "STORAGE_UNAVAILABLE")
+        package_hash = sub_doc["package_hash"]
+        source_module_id = sub_doc["source_module_id"]
+        version = sub_doc["version"]
+        entry_file = sub_doc.get("entry_file") or "index.html"
+        files, files_truncated, entry_preview, preview_truncated = self._share_file_index(
+            source_bytes, entry_file)
+        payload = payload or {}
+        description = _share_text(
+            payload.get("description") or sub_doc.get("description"), 1000, "")
+        subject = _share_text(
+            payload.get("subject") or sub_doc.get("subject"), 100, "")
+        grade_band = _share_text(
+            payload.get("grade_band") or sub_doc.get("grade_band"), 40, "")
+        raw_tags = payload.get("tags") if "tags" in payload else sub_doc.get("tags")
+        tag_fields = [_share_text(tag, 30, "") for tag in (raw_tags or []) if isinstance(tag, str)][:10]
+        title = sub_doc.get("title") or source_module_id
+        category = sub_doc.get("category") or "학습 게임"
+
+        manifest_summary = sub_doc.get("manifest") or {
+            "schema_version": "1.0",
+            "name": title,
+            "version": version,
+            "category": category,
+            "description": description,
+            "runtime_type": "static",
+            "entry_file": entry_file,
+            "persists_data": False,
+            "allowed_roles": ["teacher", "student"],
+        }
+        verification = {
+            "zip_inspection": "passed",
+            "manifest_identity": "matched",
+            "entry_file": "present",
+            "sha256": "pinned",
+            "content_hash": assessment["content_hash"],
+            "source": assessment["source_type"],
+            "catalog_id": assessment.get("catalog_id"),
+            "signature": assessment.get("signature_status"),
+            "signature_key_id": assessment.get("signature_key_id"),
+        }
+        share_id = _shared_game_id(owner_id, source_module_id, package_hash)
+        archive_ref = f"game-shares/{share_id}/{package_hash}/"
+        archive_path = archive_ref + "package.zip"
+
+        if self.bucket is not None:
+            archive_blob = self.bucket.blob(archive_path)
+            if not archive_blob.exists():
+                try:
+                    archive_blob.upload_from_string(
+                        source_bytes, content_type="application/zip", if_generation_match=0)
+                except Exception:
+                    pass
+            legacy_blob = self.bucket.blob(archive_ref + "__package.zip")
+            if not legacy_blob.exists():
+                try:
+                    legacy_blob.upload_from_string(
+                        source_bytes, content_type="application/zip", if_generation_match=0)
+                except Exception:
+                    pass
+        elif hasattr(self, "blobs"):
+            self.blobs[archive_path] = source_bytes
+            self.blobs[archive_ref + "__package.zip"] = source_bytes
+
+        now_iso = datetime.now(timezone.utc).isoformat()
+        share_doc = {
+            "id": share_id,
+            "owner_id": owner_id,
+            "source_module_id": source_module_id,
+            "status": "published",
+            "title": title,
+            "description": description,
+            "category": category,
+            "version": version,
+            "runtime_type": "static",
+            "entry_file": entry_file,
+            "package_hash": package_hash,
+            "package_bytes": len(source_bytes),
+            "unpacked_bytes": int(sub_doc.get("unpacked_bytes") or len(source_bytes)),
+            "file_count": int(sub_doc.get("file_count") or len(files)),
+            "files": files[:SHARED_GAME_MAX_PREVIEW_FILES],
+            "files_truncated": files_truncated,
+            "entry_preview": entry_preview,
+            "entry_preview_truncated": preview_truncated,
+            "manifest": manifest_summary,
+            "verification": verification,
+            "content_hash": assessment["content_hash"],
+            "source_type": assessment["source_type"],
+            "catalog_id": assessment.get("catalog_id"),
+            "source_submission_id": submission_id,
+            "submission_package_hash": package_hash,
+            "submission_content_hash": assessment["content_hash"],
+            "signature_status": assessment.get("signature_status"),
+            "signature_key_id": assessment.get("signature_key_id"),
+            "storage_layout": "share-archive-v1",
+            "storage_prefix": archive_ref,
+            "archive_object": archive_path,
+            "rights_confirmed": True,
+            "privacy_reviewed": True,
+            "rights_confirmed_at": sub_doc.get("rights_confirmed_at") or now_iso,
+            "privacy_reviewed_at": sub_doc.get("privacy_confirmed_at") or now_iso,
+            "terms_version": SHARED_GAME_TERMS_VERSION,
+            "created_at": now_iso,
+            "published_at": now_iso,
+            "updated_at": now_iso,
+            "withdrawn_at": None,
+            "subject": subject,
+            "grade_band": grade_band,
+            "tags": tag_fields,
+            "search_blob": search_blob_from_fields(
+                title, description, subject, grade_band, "", tag_fields, category),
+        }
+        self.db.collection("gameShares").document(share_id).set(share_doc)
+        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+            "actor_id": owner_id, "action": "game_share_publish",
+            "target_type": "game_share", "target_id": share_id,
+            "details": {"source_submission_id": submission_id, "package_hash": package_hash},
+            "created_at": now_iso,
+        })
+        return share_doc
+
     def approve_submission(self, actor, submission_id):
         reviewer_uid = self._reviewer_uid(actor)
         snap, doc = self._load_submission(submission_id)
@@ -2442,6 +3070,20 @@ class GameService:
         updated = {**doc, "status": "approved", "reviewer_uid": reviewer_uid,
                    "reviewed_at": now_iso, "approval": approval, "updated_at": now_iso,
                    "rejection_reason": None}
+        if doc.get("visibility") == "public" and doc.get("rights_confirmed") is True:
+            share_record = self._publish_approved_game_share(
+                doc["owner_id"], snap.id, updated, raw, assessment
+            )
+            updated.update({
+                "marketplace_shared": True,
+                "marketplace_published_at": share_record.get("published_at"),
+                "marketplace_share_id": share_record.get("id"),
+            })
+            snap.reference.update({
+                "marketplace_shared": True,
+                "marketplace_published_at": share_record.get("published_at"),
+                "marketplace_share_id": share_record.get("id"),
+            })
         return self._submission_view(actor, snap.id, updated, reviewer_view=True, detail=True)
 
     def reject_submission(self, actor, submission_id, payload):
@@ -2513,9 +3155,15 @@ class GameService:
             if current.get("owner_id") == actor["id"]:
                 raise IdentityError("본인이 제출한 게임의 승인을 직접 철회할 수 없습니다.", 403,
                                     "SUBMISSION_SELF_REVIEW_DENIED")
-            transaction.update(snap.reference, {
+            source_updates = {
                 "status": "revoked", "revoked_at": now_iso, "revoke_reason": reason,
-                "reviewer_uid": reviewer_uid, "updated_at": now_iso,
+                "reviewer_uid": reviewer_uid, "marketplace_shared": False,
+                "updated_at": now_iso,
+            }
+            if current.get("marketplace_shared") is True:
+                source_updates["withdrawn_at"] = now_iso
+            transaction.update(snap.reference, {
+                **source_updates,
             })
 
         _mark_revoked(self.db.transaction())
@@ -2538,6 +3186,8 @@ class GameService:
         })
         updated = {**doc, "status": "revoked", "revoked_at": now_iso,
                    "revoke_reason": reason, "reviewer_uid": reviewer_uid,
+                   "marketplace_shared": False,
+                   "withdrawn_at": now_iso if doc.get("marketplace_shared") is True else doc.get("withdrawn_at"),
                    "updated_at": now_iso}
         return self._submission_view(actor, snap.id, updated, reviewer_view=True, detail=True)
 
@@ -2585,8 +3235,14 @@ class GameService:
     def install_module(self, actor, payload, *, assessment_override=None, extra_fields=None,
                        guard_ref=None, guard_ok=None):
         self._teacher_uid(actor)
+        requested_catalog = payload.get("catalog_id") if isinstance(payload, dict) else None
+        if requested_catalog and assessment_override is None:
+            for item in APPROVED_CATALOG:
+                if item["id"] == requested_catalog and item.get("can_install") is not True:
+                    raise IdentityError(
+                        item.get("unavailable_reason") or "현재 설치할 수 없는 카탈로그 항목입니다.",
+                        403, "CATALOG_GAME_UNAVAILABLE")
         if assessment_override is None:
-            requested_catalog = payload.get("catalog_id") if isinstance(payload, dict) else None
             assessment = self._assess_package_source(payload, catalog_id=requested_catalog)
         else:
             # Internal-only path used after a reviewer-approved submission has

@@ -1,0 +1,207 @@
+{
+  "candidateId": "SKY-11",
+  "assetId": "ew3d-landmark-sky-11-v1",
+  "phase": 2,
+  "koreanName": "리든홀 빌딩",
+  "englishName": "The Leadenhall Building",
+  "group": "마천루·고층",
+  "glb": "SKY-11/ew3d-landmark-sky-11-v1.glb",
+  "preview": "SKY-11/ew3d-landmark-sky-11-v1-preview.png",
+  "sidePreview": "SKY-11/ew3d-landmark-sky-11-v1-side.png",
+  "rearPreview": "SKY-11/ew3d-landmark-sky-11-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.6,
+    "depth": 6.27,
+    "height": 25.0
+  },
+  "triangles": 2395,
+  "bytes": 310884,
+  "fileSHA256": "0d116e30ab71aed5b96945179dddc6d087375bb02e433b7d53dc07d209eac9fb",
+  "geometrySHA256": "7670fd3c7a5e8400f20995f58ad4009e668fdf3be68cf9470453abb76e4cce1a",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 3.03,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "office",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "쐐기 단면·큰 프레임",
+    "삼각 측면과 큰 구조 프레임을 강조",
+    "본체 한 동"
+  ],
+  "landmarkStructure": {
+    "wedgeFacade": true,
+    "externalMegaFrame": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://rshp.com/projects/office/the-leadenhall-building/"
+  ],
+  "sourceScope": "본체 한 동",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "sky-11-sloped",
+    "description": "쐐기형 본체와 같은 경사 캐노피",
+    "kind": "sloped",
+    "canopy": "sloped",
+    "surround": "silver",
+    "leafMaterial": "blueframe",
+    "leafWidth": 1.4,
+    "leafHeight": 1.9,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.13,
+      2.91
+    ],
+    "portalBounds": {
+      "min": [
+        -0.8799999999999999,
+        0.18,
+        2.4829999999999997
+      ],
+      "max": [
+        0.8799999999999999,
+        2.68,
+        2.835
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.5319999999999999,
+        0.34,
+        2.715
+      ],
+      [
+        -0.5319999999999999,
+        0.65,
+        2.715
+      ],
+      [
+        -0.5319999999999999,
+        1.05,
+        2.715
+      ],
+      [
+        -0.5319999999999999,
+        1.5,
+        2.715
+      ],
+      [
+        -0.5319999999999999,
+        1.85,
+        2.715
+      ],
+      [
+        -0.5319999999999999,
+        2.45,
+        2.6545000000000005
+      ],
+      [
+        -0.5319999999999999,
+        2.6,
+        2.623
+      ],
+      [
+        0.0,
+        0.34,
+        2.715
+      ],
+      [
+        0.0,
+        0.65,
+        2.715
+      ],
+      [
+        0.0,
+        1.05,
+        2.715
+      ],
+      [
+        0.0,
+        1.5,
+        2.715
+      ],
+      [
+        0.0,
+        1.85,
+        2.715
+      ],
+      [
+        0.0,
+        2.45,
+        2.6545000000000005
+      ],
+      [
+        0.0,
+        2.6,
+        2.623
+      ],
+      [
+        0.5319999999999999,
+        0.34,
+        2.715
+      ],
+      [
+        0.5319999999999999,
+        0.65,
+        2.715
+      ],
+      [
+        0.5319999999999999,
+        1.05,
+        2.715
+      ],
+      [
+        0.5319999999999999,
+        1.5,
+        2.715
+      ],
+      [
+        0.5319999999999999,
+        1.85,
+        2.715
+      ],
+      [
+        0.5319999999999999,
+        2.45,
+        2.6545000000000005
+      ],
+      [
+        0.5319999999999999,
+        2.6,
+        2.623
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 2252,
+      "matchedOriginalBodyTriangles": 2252,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.1060000000000001
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.03499999999999992
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      3.1189999999999998
+    ]
+  }
+}

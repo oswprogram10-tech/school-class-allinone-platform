@@ -1,0 +1,78 @@
+{
+  "number": 350,
+  "koreanName": "노랑어리연꽃",
+  "scientificName": "Nymphoides peltata",
+  "modeledTaxon": "Nymphoides peltata",
+  "slug": "nymphoides-peltata",
+  "groupNumber": 10,
+  "group": "습지·물가",
+  "groups": [
+    "습지·물가"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "물수선화"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-nymphoides-peltata-001-v1",
+  "glb": "350-nymphoides-peltata/ew3d-nature-flower-groundcover-nymphoides-peltata-001-v1.glb",
+  "preview": "350-nymphoides-peltata/ew3d-nature-flower-groundcover-nymphoides-peltata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4243,
+    "depth": 0.4745,
+    "height": 0.0974
+  },
+  "triangles": 1300,
+  "bytes": 171244,
+  "habit": "water",
+  "floralArchitecture": "water-flower",
+  "leafType": "notched-pad",
+  "signature": "water / water-flower / notched-pad 잎 / 5갈래 기본 화피",
+  "petalColor": "E4D075",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.020665579440189555,
+        0.00202938268420093,
+        0.04254051674626183
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.011710738753706235,
+        0.00202938268420093,
+        0.04254051674626183
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07914278399108557,
+        0.00202938268420093,
+        0.09611077366805558
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        -0.01127848737905642,
+        0.00202938268420093,
+        -0.06442848942072131
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "3a28040be056a44cea4d38f3a61195caa8bec584fa354bb38580ffc20d926155",
+  "fileSHA256": "abaaefc97e07f45ba159bc177b6b7ec7c4c9151f5a8468c2f380f0281941acbe",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

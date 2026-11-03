@@ -1,0 +1,62 @@
+{
+  "number": 224,
+  "koreanName": "서향",
+  "scientificName": "Daphne odora",
+  "modeledTaxon": "Daphne odora",
+  "slug": "daphne-odora",
+  "groupNumber": 5,
+  "group": "꽃 관목",
+  "groups": [
+    "꽃 관목"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "서향"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-daphne-odora-002-v1",
+  "glb": "224-daphne-odora/ew3d-nature-flower-groundcover-daphne-odora-002-v1.glb",
+  "preview": "224-daphne-odora/ew3d-nature-flower-groundcover-daphne-odora-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0538,
+    "depth": 1.0142,
+    "height": 0.6807
+  },
+  "triangles": 9596,
+  "bytes": 1215720,
+  "habit": "shrub",
+  "floralArchitecture": "corymb",
+  "leafType": "lance",
+  "signature": "shrub / corymb / lance 잎 / 4갈래 기본 화피",
+  "petalColor": "E4BDCE",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.01487695557591806,
+        0.0,
+        -0.04161326126339346
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.01487695557591806,
+        0.0,
+        -0.04161326126339346
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "da7a6a1d6a4be847bb87402f7143ad1df3d5bb72b35ba3751049c1ddce0611f5",
+  "fileSHA256": "c06dbfd67add5f8f57bbd4c7732206db201249cee25186f4ac072630e67a0936",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

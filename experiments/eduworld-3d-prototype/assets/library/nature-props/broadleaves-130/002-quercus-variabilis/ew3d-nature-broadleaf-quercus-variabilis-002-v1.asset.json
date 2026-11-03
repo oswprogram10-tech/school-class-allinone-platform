@@ -1,0 +1,79 @@
+{
+  "number": 2,
+  "koreanName": "굴참나무",
+  "scientificName": "Quercus variabilis",
+  "slug": "quercus-variabilis",
+  "groupNumber": 1,
+  "group": "국내 참나무",
+  "architecture": "oak",
+  "leafType": "toothed",
+  "signature": "두꺼운 코르크 수피·좁은 잎·도토리",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-quercus-variabilis-002-v1",
+  "glb": "002-quercus-variabilis/ew3d-nature-broadleaf-quercus-variabilis-002-v1.glb",
+  "preview": "002-quercus-variabilis/ew3d-nature-broadleaf-quercus-variabilis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.7592,
+    "depth": 7.6717,
+    "height": 6.8468
+  },
+  "triangles": 5916,
+  "bytes": 753156,
+  "geometrySHA256": "3e53014fc9b888b6478702212439cd625eb54b59e58b135900407e666ec1c52f",
+  "fileSHA256": "aecabd11aea9629b480c5d72a8e87551a6bc38d5a0b731fe67645dac9566e3a2",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.03897299744821181,
+        0.002491682849109286,
+        -0.0347195590485454
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.06931582470695419,
+        1.7664916828491093,
+        0.007250240752071917
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.27089902947524314,
+        5.50617168284911,
+        -0.006280268573848079
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.35562239999999995,
+      "height": 1.764,
+      "center": [
+        0.03897299744821181,
+        0.8844916828491093,
+        -0.0347195590485454
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "number": 134,
+  "groupNumber": 17,
+  "group": "갑각류·연체동물",
+  "koreanName": "오징어",
+  "slug": "squid",
+  "silhouetteCue": "긴 몸통·옆 지느러미·팔과 긴 촉수",
+  "habitat": "해안·바다·민물·육상",
+  "placement": "underwater",
+  "scaleClass": "미소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/134-squid/ew3d-a160-squid-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "squid",
+  "form": "squid",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-squid-001-v1",
+  "glb": "134-squid/ew3d-a160-squid-001-v1.glb",
+  "preview": "134-squid/ew3d-a160-squid-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4769,
+    "depth": 0.4725,
+    "height": 0.7292
+  },
+  "triangles": 3728,
+  "bytes": 479716,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.10617942418876702,
+        0.44409156644681613,
+        0.07414642172665514
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.8070932356885092,
+        -0.2017733089221273,
+        0.5548765995358501
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.0993266915471251,
+        0.44409156644681613,
+        0.08411403284177069
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.8070932356885092,
+        -0.2017733089221273,
+        0.5548765995358501
+      ]
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "swim-centre": {
+      "position": [
+        0.0,
+        0.36461230692912805,
+        0.0
+      ],
+      "kind": "swim-centre"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.36461230692912805,
+        0.2362479342459807
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "긴 외투막·여덟 팔과 긴 촉수 두 개",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 134,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
+    "bodyPlan": "squid",
+    "armCount": 8,
+    "longTentacleCount": 2
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "88a9772b7c17498b50fb6c48e4a8e0b39613c147f2b283b9116b69da0bd89bb6",
+  "fileSHA256": "1d2029faeb8bbbed549d2bf9a3717c811e05da39c75d1d4112f74a481b9c3581",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "134-squid/ew3d-a160-squid-001-v1-side.png",
+  "visualSignature": "긴 외투막·여덟 팔과 긴 촉수 두 개 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 134,
+    "face": "양쪽 눈을 선명하게 하되 머리 옆 위치 유지",
+    "identity": "길쭉한 외투막과 여덟 팔·긴 촉수 두 개를 구분",
+    "caution": "문어처럼 둥근 머리와 팔만 남기지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

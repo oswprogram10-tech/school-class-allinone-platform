@@ -199,9 +199,11 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
         secure='; Secure' if classroom_tls.secure_request(self) else ''
         self.send_header('Set-Cookie', f'classroom_{role}={session_token(role)}; Path=/; HttpOnly; SameSite=Strict; Max-Age=28800{secure}')
 
-    def json_response(self, status, data):
+    def json_response(self, status, data, headers=()):
         self.send_response(status)
         self.send_header('Content-Type', 'application/json; charset=utf-8')
+        for name, value in headers:
+            self.send_header(name, value)
         encoded = json.dumps(data, ensure_ascii=False).encode('utf-8')
         self.send_header('Content-Length', str(len(encoded)))
         self.end_headers()
@@ -211,13 +213,16 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
         if not filename or not os.path.isfile(filename):
             self.send_error(404)
             return
-        if os.path.splitext(filename)[1].lower() not in {'.html', '.js', '.css', '.json', '.png', '.jpg', '.jpeg', '.svg', '.ico', '.webp', '.mp3', '.wav', '.ogg', '.woff', '.woff2', '.ttf', '.glb', '.gltf'}:
+        if os.path.splitext(filename)[1].lower() not in {'.html', '.js', '.mjs', '.css', '.json', '.png', '.jpg', '.jpeg', '.svg', '.ico', '.webp', '.mp3', '.wav', '.ogg', '.woff', '.woff2', '.ttf', '.glb', '.gltf'}:
             self.send_error(403)
             return
         self.send_response(200)
         if teacher and self.local_teacher():
             self.set_session('teacher')
-        self.send_header('Content-Type', mimetypes.guess_type(filename)[0] or 'application/octet-stream')
+        content_type = mimetypes.guess_type(filename)[0] or 'application/octet-stream'
+        if filename.lower().endswith('.mjs'):
+            content_type = 'text/javascript; charset=utf-8'
+        self.send_header('Content-Type', content_type)
         self.send_header('Content-Length', str(os.path.getsize(filename)))
         self.end_headers()
         if self.command != 'HEAD':
@@ -410,6 +415,7 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
             return
         mounts = {'/games/': os.path.join(PROJECT_ROOT, '게임_서버', 'games'),
                   '/게임_서버/games/': os.path.join(PROJECT_ROOT, '게임_서버', 'games'),
+                  '/vendor/pdfjs/': os.path.join(PROJECT_ROOT, 'cloud', 'site', 'vendor', 'pdfjs'),
                   '/학생용_프로그램/': os.path.join(PROJECT_ROOT, '학생용_프로그램'),
                   '/교사용_프로그램/': os.path.join(PROJECT_ROOT, '교사용_프로그램')}
         for prefix, base in mounts.items():

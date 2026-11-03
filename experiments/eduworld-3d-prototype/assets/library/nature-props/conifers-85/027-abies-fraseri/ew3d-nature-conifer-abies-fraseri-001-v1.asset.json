@@ -1,0 +1,77 @@
+{
+  "number": 27,
+  "koreanName": "프레이저전나무",
+  "scientificName": "Abies fraseri",
+  "slug": "abies-fraseri",
+  "groupNumber": 6,
+  "group": "해외 전나무류",
+  "architecture": "fir",
+  "signature": "위로 향하는 끝가지·밝은 잎 뒷면",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-abies-fraseri-001-v1",
+  "glb": "027-abies-fraseri/ew3d-nature-conifer-abies-fraseri-001-v1.glb",
+  "preview": "027-abies-fraseri/ew3d-nature-conifer-abies-fraseri-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.6011,
+    "depth": 3.3145,
+    "height": 5.4524
+  },
+  "triangles": 11510,
+  "bytes": 1457724,
+  "geometrySHA256": "e38a71495279c468aa9f2ec51e052f4d48918b3a40134577c9914fc75ec4b812",
+  "fileSHA256": "067967d84fa14283dddfd19a9293e176372433c2b8a89c316d5de892633b6ba5",
+  "anchors": {
+    "root": {
+      "position": [
+        0.13102287372260712,
+        0.004929201527527523,
+        -0.1168562252611478
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.11946383734674677,
+        0.6939292015275275,
+        -0.11172794445603693
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.2490645166471057,
+        5.278429201527527,
+        -0.18535056053910254
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.238235,
+      "height": 0.689,
+      "center": [
+        0.13102287372260712,
+        0.3494292015275275,
+        -0.1168562252611478
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

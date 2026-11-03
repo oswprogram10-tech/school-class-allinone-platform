@@ -1,0 +1,39 @@
+A03 input record — 2026-10-25
+Repository: C:\Users\oswtv\Documents\Codex\thinkgrow-platform-integration
+Branch: codex/integrate-remote-main-20261019
+Worktree: existing uncommitted integration worktree; nothing was reverted or cleaned.
+
+Instructions and scope read before implementation
+- AGENTS.md
+- .mece/WAVE.md
+- .mece/SYNTHESIS.md
+- docs/research/thinkgrow-feature-gap-triage-2026-10-25.md (A03 weekly calendar)
+- .mece/cells/A02-STUDENT-TODOS-20261025/REPORT.md
+- .mece/cells/A10-INQUIRY-STUDENT-ACTIVITIES-20261025/REPORT.md
+
+Existing implementation inspected
+- 학생용_프로그램/essay.js (shared teacher/student shell, navigation groups,
+  render dispatch, api(), studentHome(), studentAnswer(), assignment status labels)
+- 학생용_프로그램/essay.css (existing card, student activity, high-contrast styles)
+- 학생용_프로그램/essay-extra.js (general tasks, announcements, student utility view)
+- 서버/essay_service.py (assignments(), starts_at/due_at, computed state)
+- 서버/essay_tasks.py (get_general_tasks(), get_announcements(), student records)
+- cloud/assessment_data.py (assignments/starts_at/due_at/state)
+- cloud/tasks_announcements.py (general task and announcement contracts)
+- scripts/firebase_prepare.py (public asset inclusion, essay bundle generation)
+- tests/test_student_inquiry_home.js, tests/test_inquiry_student_entry.js,
+  tests/test_essay_browser.js, tests/test_essay_assets.py, tests/test_firebase_cloud_ui.js
+
+Constraints identified before implementation
+- No timetable, period, subject-slot, or class-meeting model exists in either
+  backend. A calendar must therefore use only stored schedule fields and must not
+  invent a weekly class timetable.
+- Inquiry activities and games store no start/deadline timestamps, so they cannot
+  be placed on a date without fabricating one.
+- Teacher general-task and announcement endpoints are class-scoped; student
+  endpoints are unscoped and derive classes from membership.
+- Do not add schema, endpoints, dependencies, or migrations for this feature.
+
+Synthetic fixtures only
+- A vm-based DOM harness with deterministic week-relative timestamps.
+- No production data, real accounts, secrets, live Firebase, network, or browser.

@@ -1,0 +1,52 @@
+{
+  "number": 604,
+  "assetId": "ew3d-bld-cct-l03-12-b-v1",
+  "candidateId": "L03-12",
+  "groupId": "L03",
+  "domain": "문화·여가",
+  "family": "과학·자연사 전시",
+  "name": "곤충박물관",
+  "koreanName": "곤충박물관",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "museum",
+  "interiorType": "culture",
+  "assetUnit": "독립 건물",
+  "visualFocus": "큰 전시 홀·돔·체험 실험실",
+  "sourceRefs": [
+    "museums",
+    "bca"
+  ],
+  "glb": "L03/ew3d-bld-cct-l03-12-b-v1.glb",
+  "preview": "L03/ew3d-bld-cct-l03-12-b-v1-preview.png",
+  "rearPreview": "L03/ew3d-bld-cct-l03-12-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 9.1224,
+    "depth": 9.4958,
+    "height": 5.35
+  },
+  "dimensions": {
+    "width": 9.1224,
+    "depth": 9.4958,
+    "height": 5.35
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.04892,
+    "side": "+Z"
+  },
+  "triangles": 619,
+  "bytes": 84300,
+  "geometrySHA256": "f6ed83ec5caf336269eee22da75cbce9133326f10b4dd7b6a4dc171e63f81411",
+  "fileSHA256": "211ba5d3ec2ad74164fa338b2188856493b76cd798adb2a815c4c222f683ee67",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

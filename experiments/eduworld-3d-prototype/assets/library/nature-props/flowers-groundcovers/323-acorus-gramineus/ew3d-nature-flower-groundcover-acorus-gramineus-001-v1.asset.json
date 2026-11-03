@@ -1,0 +1,78 @@
+{
+  "number": 323,
+  "koreanName": "석창포",
+  "scientificName": "Acorus gramineus",
+  "modeledTaxon": "Acorus gramineus",
+  "slug": "acorus-gramineus",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "창포"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-acorus-gramineus-001-v1",
+  "glb": "323-acorus-gramineus/ew3d-nature-flower-groundcover-acorus-gramineus-001-v1.glb",
+  "preview": "323-acorus-gramineus/ew3d-nature-flower-groundcover-acorus-gramineus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4342,
+    "depth": 0.5601,
+    "height": 0.2374
+  },
+  "triangles": 1644,
+  "bytes": 214496,
+  "habit": "grass",
+  "floralArchitecture": "grass",
+  "leafType": "sword",
+  "signature": "grass / grass / sword 잎",
+  "petalColor": "C6D19C",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.011662474572998474,
+        0.00012109165942665012,
+        0.051319462404839825
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.06048073605884698,
+        0.00012109165942665012,
+        0.051319462404839825
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07651171020089984,
+        0.00012109165942665012,
+        0.13209476225858546
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.02581669408887074,
+        0.00012109165942665012,
+        -0.10997253141197673
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "2db3ebe4874da6297f807772046de37efc3af5ddd0a56abadcd08633337da797",
+  "fileSHA256": "a51d321cbb7ff6a09c65a9a140708de67b1ab52a63932416881f472a79fe3c8d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

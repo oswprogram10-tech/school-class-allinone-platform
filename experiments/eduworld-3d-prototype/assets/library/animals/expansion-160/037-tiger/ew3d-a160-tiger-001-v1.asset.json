@@ -1,0 +1,317 @@
+{
+  "number": 37,
+  "groupNumber": 5,
+  "group": "육식 포유동물",
+  "koreanName": "호랑이",
+  "slug": "tiger",
+  "silhouetteCue": "큰 고양잇과 몸통·줄무늬·긴 꼬리",
+  "habitat": "숲·초원·설원",
+  "placement": "ground",
+  "scaleClass": "중형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/037-tiger/ew3d-a160-tiger-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "tiger",
+  "form": "tiger",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-tiger-001-v1",
+  "glb": "037-tiger/ew3d-a160-tiger-001-v1.glb",
+  "preview": "037-tiger/ew3d-a160-tiger-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4924,
+    "depth": 3.3414,
+    "height": 1.1008
+  },
+  "triangles": 5534,
+  "bytes": 714756,
+  "frontAxis": "+Z",
+  "anchors": {
+    "hind.left.knee": {
+      "position": [
+        -0.1394,
+        0.32976000000000005,
+        0.15671171404443668
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.left.hock": {
+      "position": [
+        -0.1562,
+        0.14748,
+        0.07085171404443674
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
+    "hind.left.root": {
+      "position": [
+        -0.125,
+        0.48600000000000004,
+        0.11540171404443672
+      ],
+      "kind": "limb-root"
+    },
+    "hind.left.tip": {
+      "position": [
+        -0.165,
+        0.052000000000000005,
+        0.10190171404443671
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.left.contact": {
+      "position": [
+        -0.165,
+        0.0,
+        0.10190171404443671
+      ],
+      "kind": "ground-contact"
+    },
+    "front.left.knee": {
+      "position": [
+        -0.1394,
+        0.32976000000000005,
+        0.8910467140444367
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.left.hock": {
+      "position": [
+        -0.1562,
+        0.14748,
+        0.8980937140444366
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
+    "front.left.root": {
+      "position": [
+        -0.125,
+        0.48600000000000004,
+        0.9048977140444365
+      ],
+      "kind": "limb-root"
+    },
+    "front.left.tip": {
+      "position": [
+        -0.165,
+        0.052000000000000005,
+        0.9048977140444365
+      ],
+      "kind": "limb-tip"
+    },
+    "front.left.contact": {
+      "position": [
+        -0.165,
+        0.0,
+        0.9048977140444365
+      ],
+      "kind": "ground-contact"
+    },
+    "hind.right.knee": {
+      "position": [
+        0.1394,
+        0.32976000000000005,
+        0.15671171404443668
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.right.hock": {
+      "position": [
+        0.1562,
+        0.14748,
+        0.07085171404443674
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
+    "hind.right.root": {
+      "position": [
+        0.125,
+        0.48600000000000004,
+        0.11540171404443672
+      ],
+      "kind": "limb-root"
+    },
+    "hind.right.tip": {
+      "position": [
+        0.165,
+        0.052000000000000005,
+        0.10190171404443671
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.right.contact": {
+      "position": [
+        0.165,
+        0.0,
+        0.10190171404443671
+      ],
+      "kind": "ground-contact"
+    },
+    "front.right.knee": {
+      "position": [
+        0.1394,
+        0.32976000000000005,
+        0.8910467140444367
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.right.hock": {
+      "position": [
+        0.1562,
+        0.14748,
+        0.8980937140444366
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
+    "front.right.root": {
+      "position": [
+        0.125,
+        0.48600000000000004,
+        0.9048977140444365
+      ],
+      "kind": "limb-root"
+    },
+    "front.right.tip": {
+      "position": [
+        0.165,
+        0.052000000000000005,
+        0.9048977140444365
+      ],
+      "kind": "limb-tip"
+    },
+    "front.right.contact": {
+      "position": [
+        0.165,
+        0.0,
+        0.9048977140444365
+      ],
+      "kind": "ground-contact"
+    },
+    "eye.left": {
+      "position": [
+        -0.13258665958336915,
+        0.9202788824345557,
+        1.4813643280312951
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.12650843470336914,
+        0.9202788824345557,
+        1.4894686278712952
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.531,
+        0.5101497140444367
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.8910000000000002,
+        1.3195657140444368
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.5503950000000002,
+        1.6706838257825227
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "몸통을 두르는 줄무늬·종별 체형",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+    "완만한 앞다리·뒷다리 관절선"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 37,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "legPosture": "digitigrade-standing",
+    "legPostureRevision": "2026-10-27-species-stance-r3",
+    "legCount": 4,
+    "bodyPlan": "quadruped",
+    "tailStyle": "long",
+    "faceEyeScaleFactor": 1.19,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "01142688682b4d3cd35fbbbf7b7022f903d9dba9da45263bad7d4ece179fe961",
+  "fileSHA256": "1114af0dc4a0013a61e4eca1a42c13690a93976989bb6e0e5e56dc8dd77f56e7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "037-tiger/ew3d-a160-tiger-001-v1-side.png",
+  "visualSignature": "몸통을 두르는 줄무늬·종별 체형 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴 · 완만한 앞다리·뒷다리 관절선",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 37,
+    "face": "눈을 조금 크게 하고 둥근 눈두덩을 가볍게",
+    "identity": "얼굴 양쪽 줄무늬·둥근 귀·넓은 코 유지",
+    "caution": "얼굴 줄무늬를 지우거나 사자 갈기를 추가하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

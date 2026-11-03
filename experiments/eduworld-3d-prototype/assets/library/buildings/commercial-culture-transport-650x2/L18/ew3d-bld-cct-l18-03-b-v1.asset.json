@@ -1,0 +1,52 @@
+{
+  "number": 906,
+  "assetId": "ew3d-bld-cct-l18-03-b-v1",
+  "candidateId": "L18-03",
+  "groupId": "L18",
+  "domain": "문화·여가",
+  "family": "동식물·환경 관람",
+  "name": "사막식물 온실",
+  "koreanName": "사막식물 온실",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "greenhouse",
+  "interiorType": "learning",
+  "assetUnit": "독립 건물/복합시설 후보",
+  "visualFocus": "온실·큰 수조·서식환경 전시",
+  "sourceRefs": [
+    "industry",
+    "museums"
+  ],
+  "glb": "L18/ew3d-bld-cct-l18-03-b-v1.glb",
+  "preview": "L18/ew3d-bld-cct-l18-03-b-v1-preview.png",
+  "rearPreview": "L18/ew3d-bld-cct-l18-03-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 8.2848,
+    "depth": 7.167,
+    "height": 4.8016
+  },
+  "dimensions": {
+    "width": 8.2848,
+    "depth": 7.167,
+    "height": 4.8016
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.3935,
+    "side": "+Z"
+  },
+  "triangles": 3092,
+  "bytes": 395944,
+  "geometrySHA256": "1d59cc9e13ec297aa0fb972c8ad23075394bb160a966f1431e8913e8259a5cca",
+  "fileSHA256": "a2c3d6e6458b9657921730bd827e7744694ed4bf9f9030e0fab0b3c7b6216dc0",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

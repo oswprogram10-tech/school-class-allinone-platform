@@ -1,0 +1,60 @@
+{
+  "number": 5,
+  "localIndex": 4,
+  "groupNumber": 1,
+  "group": "의자·스툴",
+  "koreanName": "회전 사무 의자",
+  "scientificName": "swivel office chair",
+  "slug": "swivel-office-chair",
+  "form": "swivel-office-chair",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "swivel 좌석 프레임 · 다단·모듈형",
+  "designFeatures": [
+    "swivel 좌석 프레임",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-swivel-office-chair-003-v1",
+  "glb": "005-swivel-office-chair/ew3d-interior-200-swivel-office-chair-003-v1.glb",
+  "preview": "005-swivel-office-chair/ew3d-interior-200-swivel-office-chair-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6678,
+    "depth": 0.5854,
+    "height": 0.733
+  },
+  "triangles": 624,
+  "bytes": 84772,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        0.0,
+        0.4132869780703304,
+        0.0
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "ed6d26f8c2d20f265a116cbb61b81f4b68475ac7d6a3ea2fea613678a9d37a8c",
+  "fileSHA256": "4c0afebb487e7cea364ad2b6962e4feea30b86dd3d65440483d51aa13d5b468c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

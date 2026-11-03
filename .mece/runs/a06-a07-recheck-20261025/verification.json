@@ -1,0 +1,64 @@
+{
+  "date": "2026-10-25",
+  "scope": "synthetic-only; online application code and UI recheck; no production access",
+  "results": [
+    {
+      "cell": "A06",
+      "command": "python -B -u -m unittest discover -s tests -p test_essay_stage2.py",
+      "result": "passed",
+      "tests": 27
+    },
+    {
+      "cell": "A06+A07",
+      "command": "python -B -u -m unittest discover -s tests -p test_firebase_learning_extensions.py",
+      "result": "passed",
+      "tests": 57,
+      "notes": "Includes A06 learning-analysis evidence and A07 choice-format scenarios."
+    },
+    {
+      "cell": "A07",
+      "command": "direct unittest selection from tests/test_essay_extensions.py",
+      "result": "passed",
+      "tests": 5,
+      "test_names": [
+        "test_choice_distribution_observations_without_auto_diagnosis",
+        "test_choice_distribution_separates_question_versions_and_shows_true_false",
+        "test_a07_matching_and_ordering_summaries_stay_on_one_version",
+        "test_a07_short_answer_and_fill_in_blank_summaries_require_review",
+        "test_a07_essay_summary_exposes_counts_not_text"
+      ]
+    },
+    {
+      "cell": "A07",
+      "command": "python -B -u -m unittest discover -s tests -p test_essay_extensions.py",
+      "result": "passed",
+      "tests": 28
+    },
+    {
+      "cell": "A06+A07 UI",
+      "command": "node --test tests/test_essay_browser.js",
+      "result": "passed",
+      "tests": 31
+    },
+    {
+      "cell": "A06+A07 cloud UI",
+      "command": "node tests/test_firebase_cloud_ui.js",
+      "result": "passed",
+      "checks": 18,
+      "network_requests": 0,
+      "firebase_emulators_started": 0
+    },
+    {
+      "cell": "A10 edge",
+      "result": "not deployed or live-tested",
+      "reason": "Current Firebase Hosting rewrite and publicly reachable Cloud Run origin do not enforce Cloud Armor. Safe enforcement requires a controlled API hostname, LB/serverless NEG, bypass blocking, origin routing, and an owner-approved cost/rollout decision."
+    }
+  ],
+  "operations": {
+    "cloud_resource_changes": false,
+    "production_data_access": false,
+    "deploy": false,
+    "commit": false,
+    "push": false
+  }
+}

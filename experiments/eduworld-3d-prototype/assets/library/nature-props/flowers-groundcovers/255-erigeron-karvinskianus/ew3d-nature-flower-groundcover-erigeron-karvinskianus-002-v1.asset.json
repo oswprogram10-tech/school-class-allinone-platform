@@ -1,0 +1,86 @@
+{
+  "number": 255,
+  "koreanName": "에리게론 카르빈스키아누스",
+  "scientificName": "Erigeron karvinskianus",
+  "modeledTaxon": "Erigeron karvinskianus",
+  "slug": "erigeron-karvinskianus",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "애리조나데이지"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-erigeron-karvinskianus-002-v1",
+  "glb": "255-erigeron-karvinskianus/ew3d-nature-flower-groundcover-erigeron-karvinskianus-002-v1.glb",
+  "preview": "255-erigeron-karvinskianus/ew3d-nature-flower-groundcover-erigeron-karvinskianus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4986,
+    "depth": 0.5961,
+    "height": 0.2024
+  },
+  "triangles": 11560,
+  "bytes": 1464532,
+  "habit": "mat",
+  "floralArchitecture": "daisy",
+  "leafType": "oval",
+  "signature": "mat / daisy / oval 잎 / 14갈래 기본 화피",
+  "petalColor": "E4CED8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.005758933913948688,
+        0.004853830151275928,
+        -0.035342454021628084
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.03982198814977565,
+        0.004853830151275928,
+        -0.02124262253668707
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.11141568209188372,
+        0.004853830151275928,
+        0.014609580861474479
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.054041481349903844,
+        0.004853830151275928,
+        -0.18185045066066585
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.06041707029552959,
+        0.004853830151275928,
+        0.14366466240728892
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "1c0ce767efdafaabb9b96575378b7cf0e804858a3bdf5c5a6ae1062773a5f2d1",
+  "fileSHA256": "a4dd14cbe24df53b35436bf519d0a67b191d468769f16232ce26db855a3e8cb8",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

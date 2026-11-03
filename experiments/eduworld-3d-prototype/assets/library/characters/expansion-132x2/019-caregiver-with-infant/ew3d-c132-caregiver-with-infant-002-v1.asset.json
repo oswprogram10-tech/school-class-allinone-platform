@@ -1,0 +1,170 @@
+{
+  "number": 19,
+  "groupNumber": 4,
+  "group": "주민·가족·생활 인물",
+  "name": "영유아 동반 보호자",
+  "slug": "caregiver-with-infant",
+  "kind": "character",
+  "identifyingFeatures": "아기띠 또는 작은 돌봄 가방·보호 자세",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "영유아 동반 보호자",
+  "scientificName": "caregiver with infant",
+  "form": "caregiver-with-infant",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-caregiver-with-infant-002-v1",
+  "glb": "019-caregiver-with-infant/ew3d-c132-caregiver-with-infant-002-v1.glb",
+  "preview": "019-caregiver-with-infant/ew3d-c132-caregiver-with-infant-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6519,
+    "depth": 0.7118,
+    "height": 1.784
+  },
+  "nominalBodyHeightGameUnits": 1.784,
+  "triangles": 3132,
+  "bytes": 405648,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.18170271403750526,
+        1.1757234437720927,
+        0.3185147679699849
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.18170271403750526,
+        1.1757234437720927,
+        0.3185147679699849
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.04271082619375712,
+        1.640347971960937,
+        0.0972863694318506
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04271082619375712,
+        1.640347971960937,
+        0.0972863694318506
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.6246360313941646,
+        -0.03954646263333425
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.0021370803314949283
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1421556527469894,
+        0.0,
+        -0.06092325252009957
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.1421556527469894,
+        0.0,
+        0.0566490918571097
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0902162842250316,
+        0.58038044408286
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.355922952957461
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "shirt 역할 의상",
+    "both 정적 자세",
+    "등에 붙은 pack",
+    "pack 착용 소품",
+    "babycarrier 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "shirt",
+    "headgear": "none",
+    "primary": "babycarrier",
+    "secondary": "pack",
+    "pose": "both"
+  },
+  "visualSignature": "뒤로 묶은 머리 · shirt 역할 의상 · both 정적 자세 · 등에 붙은 pack · pack 착용 소품 · babycarrier 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "011e1a63f2721a638720a69b2bdc7bbe1fdd3db75ddec4021ef96397f68a1e7c",
+  "fileSHA256": "763652376e9dcadd7bd3597673e47f3be98dfacc6d95e5bb23fe720a45b8bf00",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "019-caregiver-with-infant/ew3d-c132-caregiver-with-infant-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

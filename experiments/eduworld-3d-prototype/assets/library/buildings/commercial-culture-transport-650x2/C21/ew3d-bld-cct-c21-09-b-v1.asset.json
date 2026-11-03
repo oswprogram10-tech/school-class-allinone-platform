@@ -1,0 +1,52 @@
+{
+  "number": 470,
+  "assetId": "ew3d-bld-cct-c21-09-b-v1",
+  "candidateId": "C21-09",
+  "groupId": "C21",
+  "domain": "상업·생활",
+  "family": "제작·인쇄·업무 서비스",
+  "name": "건축설계사무소",
+  "koreanName": "건축설계사무소",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "shop",
+  "interiorType": "workshop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "작업장 전면·반입문·접수창구",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C21/ew3d-bld-cct-c21-09-b-v1.glb",
+  "preview": "C21/ew3d-bld-cct-c21-09-b-v1-preview.png",
+  "rearPreview": "C21/ew3d-bld-cct-c21-09-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.2182,
+    "depth": 5.0067,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 6.2182,
+    "depth": 5.0067,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 2.07835,
+    "side": "+Z"
+  },
+  "triangles": 1051,
+  "bytes": 138784,
+  "geometrySHA256": "56850b6a736c3cf741d5d78054598a008f57e50e0693486c7ce2b124f7b6e47b",
+  "fileSHA256": "348eb7e0e421cdac86b34b8aafb3aa69a4094c7dd1b0b0872e1f1fe49d0bfc84",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

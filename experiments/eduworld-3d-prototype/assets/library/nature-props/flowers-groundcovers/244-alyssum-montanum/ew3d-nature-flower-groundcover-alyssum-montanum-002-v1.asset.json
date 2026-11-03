@@ -1,0 +1,86 @@
+{
+  "number": 244,
+  "koreanName": "산알리섬",
+  "scientificName": "Alyssum montanum",
+  "modeledTaxon": "Alyssum montanum",
+  "slug": "alyssum-montanum",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "산알리섬"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-alyssum-montanum-002-v1",
+  "glb": "244-alyssum-montanum/ew3d-nature-flower-groundcover-alyssum-montanum-002-v1.glb",
+  "preview": "244-alyssum-montanum/ew3d-nature-flower-groundcover-alyssum-montanum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4634,
+    "depth": 0.5568,
+    "height": 0.1836
+  },
+  "triangles": 12872,
+  "bytes": 1629656,
+  "habit": "mat",
+  "floralArchitecture": "corymb",
+  "leafType": "lance",
+  "signature": "mat / corymb / lance 잎 / 4갈래 기본 화피",
+  "petalColor": "EBD477",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.015566349306599753,
+        0.004157174262174178,
+        0.019931329555906097
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.05566399628848708,
+        0.004157174262174178,
+        0.03233498529145375
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07738014668069187,
+        0.004157174262174178,
+        0.06387425501865418
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.0681729187232497,
+        0.004157174262174178,
+        -0.10895210814732115
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.07378153968282393,
+        0.004157174262174178,
+        0.1774043212557549
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "56b69cbe033f4930350da5cc6daa6d95e9192c258f8fa071e8ae0c8d8c3dd983",
+  "fileSHA256": "af1ca1c35c7870fa43bf88800dea2f728bf445f887af1a228a723549e1d35ce1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

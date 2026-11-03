@@ -1,0 +1,79 @@
+{
+  "number": 50,
+  "koreanName": "미국물푸레나무",
+  "scientificName": "Fraxinus americana",
+  "slug": "fraxinus-americana",
+  "groupNumber": 10,
+  "group": "물푸레나무",
+  "architecture": "ash",
+  "leafType": "compound",
+  "signature": "밝은 잎 뒷면·정돈된 가지",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-fraxinus-americana-002-v1",
+  "glb": "050-fraxinus-americana/ew3d-nature-broadleaf-fraxinus-americana-002-v1.glb",
+  "preview": "050-fraxinus-americana/ew3d-nature-broadleaf-fraxinus-americana-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.6358,
+    "depth": 7.5723,
+    "height": 7.5051
+  },
+  "triangles": 4628,
+  "bytes": 590208,
+  "geometrySHA256": "98e70058caeb4760eb75c2d44f86c40731111948bcb9367aeee10a29376d6a5a",
+  "fileSHA256": "b80e9c5e80edcfbb3e0e468b04c559266ad329ba9da295eb271d5088a2aba421",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.06030745747789279,
+        0.008964930087844747,
+        -0.18946975621082407
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.050363014809323606,
+        2.481924930087845,
+        -0.1216408406037497
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.03060761728292738,
+        6.036804930087846,
+        -0.15832196188139366
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3894912,
+      "height": 2.4729600000000005,
+      "center": [
+        0.06030745747789279,
+        1.245444930087845,
+        -0.18946975621082407
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

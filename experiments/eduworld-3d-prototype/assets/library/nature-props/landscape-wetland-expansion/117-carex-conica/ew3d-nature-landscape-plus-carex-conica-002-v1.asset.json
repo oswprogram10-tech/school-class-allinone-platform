@@ -1,0 +1,81 @@
+{
+  "number": 117,
+  "koreanName": "카렉스 코니카",
+  "scientificName": "Carex conica",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "sedge",
+  "height": 0.16,
+  "seed": 3966424745,
+  "variantCount": 2,
+  "slug": "carex-conica",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "사초형 잎과 작은 갈색 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-conica-002-v1",
+  "glb": "117-carex-conica/ew3d-nature-landscape-plus-carex-conica-002-v1.glb",
+  "preview": "117-carex-conica/ew3d-nature-landscape-plus-carex-conica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3813,
+    "depth": 0.3661,
+    "height": 0.1856
+  },
+  "triangles": 4656,
+  "bytes": 594028,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.12332398726120537,
+        0.00015425635365408821,
+        0.0273633049611932
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.12685681702386725,
+        0.00015425635365408821,
+        0.12463425027054593
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.008087634980115364,
+        0.00015425635365408821,
+        -0.11608540624042334
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.020676012738794616,
+        0.00015425635365408821,
+        0.0273633049611932
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "50a1c5854cbcb6734dbe43c98487fa2a1b6b9c675262a75e07c92abd82b72f83",
+  "fileSHA256": "0ed6a03461be81bf43123396cb47a517e96ad8b4bc4c026d88971c86b75dcc03",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

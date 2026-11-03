@@ -1,0 +1,11 @@
+{
+  "image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/api@sha256:307f4f715dcb6de61939b77fb07279196190a37a8f83a82b674476616ca27ec4",
+  "build_id": "e29b3af4-78d2-4a0e-aed3-113f39c7b261",
+  "passed": true,
+  "tools": {"osslsigncode": "2.5", "apksigner": "0.9", "clamav": "1.4.6"},
+  "definitions_current": true,
+  "benign_clean": true,
+  "harmless_eicar_blocked": true,
+  "fixture_location": "remote disposable build temporary directory only",
+  "publisher_trust": "APK signer allowlist remains operator configuration; absent trust blocks approval"
+}

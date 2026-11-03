@@ -1,0 +1,125 @@
+{
+  "number": 32,
+  "slug": "aquaticlife",
+  "koreanName": "수중 생물",
+  "variant": 2,
+  "variantName": "바다거북",
+  "group": "동물",
+  "folder": "animals",
+  "assetId": "ew3d-animals-aquaticlife-002",
+  "glb": "animals/ew3d-animals-aquaticlife-002-v1.glb",
+  "preview": "animals/ew3d-animals-aquaticlife-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.6132,
+    "depth": 1.4275,
+    "height": 0.4863
+  },
+  "triangles": 1376,
+  "bytes": 184300,
+  "geometrySHA256": "9c5a57280603f7f361c6cef983c52edf1e0db89286c5dcd128517b709f671786",
+  "fileSHA256": "26bca969b8f4884eb21dc5c67d9886fec3f557e1738696f6aa81f0b923eb91ad",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.12815507791216046,
+        0.26731097503813334,
+        0.6445579120488782
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.1229988663348973,
+        0.26731097503813334,
+        0.6511357117558255
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "swim-centre": {
+      "position": [
+        0.0,
+        0.24315789473684213,
+        0.0
+      ],
+      "kind": "swim-centre"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.24315789473684213,
+        0.7137662929478839
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "rule": "몸길이0.2~1.2. 지느러미·등딱지·집게의 종별 특징을 살리고 물속 기준점과 바닥 접지형을 구별합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "non-blocking decoration",
+  "animation": "static; none",
+  "sidePreview": "animals/ew3d-animals-aquaticlife-002-v1-side.png",
+  "designFeatures": [
+    "편평한 유선형 등갑·노형 지느러미",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "visualSignature": "편평한 유선형 등갑·노형 지느러미 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "frontAxis": "+Z",
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 97,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "limbCount": 4,
+    "shellCount": 1,
+    "bodyPlan": "turtle-flippers"
+  },
+  "placement": "underwater",
+  "recommendedDisplayScale": 1.0,
+  "faceDesignPlan": {
+    "number": 97,
+    "face": "작은 옆눈을 조금 또렷하게 하고 눈가를 둥글게",
+    "identity": "짧은 부리형 입과 넓은 머리, 지느러미 유지; 기존 모델의 색·크기와 개별 ID를 유지",
+    "caution": "거북 등갑 무늬가 눈처럼 보이지 않게 함; 대응 유형을 참고하되 별도 파일로 작업"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

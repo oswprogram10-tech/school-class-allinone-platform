@@ -1,0 +1,33 @@
+{
+  "number": 8,
+  "slug": "deadwood",
+  "koreanName": "그루터기·고목",
+  "variant": 3,
+  "variantName": "갈라진 고목",
+  "group": "자연물",
+  "folder": "nature-props",
+  "assetId": "ew3d-nature-deadwood-003",
+  "glb": "nature-props/ew3d-nature-deadwood-003-v1.glb",
+  "preview": "nature-props/ew3d-nature-deadwood-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1248,
+    "depth": 0.6978,
+    "height": 1.8364
+  },
+  "triangles": 68,
+  "bytes": 13352,
+  "geometrySHA256": "d3bf5949b24e24dc25b87b3bae45bae15d0c8b1f6934cb8c61c073ab9a23a817",
+  "fileSHA256": "2a69513640a2e13469f890df96ab151e75c0b885eb5969d23510cd916fb9a47f",
+  "anchors": {},
+  "regions": [],
+  "notes": [],
+  "rule": "높이0.3~2 또는 길이1~3. 단면의 넓은 나이테와 뿌리 일부로 특징을 내고, 통나무는 두 접지점 이상을 확보합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

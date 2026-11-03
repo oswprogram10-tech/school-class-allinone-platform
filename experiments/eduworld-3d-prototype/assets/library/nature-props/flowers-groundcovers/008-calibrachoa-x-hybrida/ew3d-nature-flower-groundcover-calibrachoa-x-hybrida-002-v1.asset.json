@@ -1,0 +1,62 @@
+{
+  "number": 8,
+  "koreanName": "밀리언벨·칼리브라코아",
+  "scientificName": "Calibrachoa x hybrida",
+  "modeledTaxon": "Calibrachoa x hybrida",
+  "slug": "calibrachoa-x-hybrida",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "horticultural-form",
+  "scopeNote": "",
+  "sourceLabels": [
+    "밀리언벨·칼리브라코아"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-calibrachoa-x-hybrida-002-v1",
+  "glb": "008-calibrachoa-x-hybrida/ew3d-nature-flower-groundcover-calibrachoa-x-hybrida-002-v1.glb",
+  "preview": "008-calibrachoa-x-hybrida/ew3d-nature-flower-groundcover-calibrachoa-x-hybrida-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2442,
+    "depth": 0.2515,
+    "height": 0.2491
+  },
+  "triangles": 1694,
+  "bytes": 220308,
+  "habit": "clump",
+  "floralArchitecture": "funnel",
+  "leafType": "oval",
+  "signature": "clump / funnel / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "C5B1DF",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.008695356361005234,
+        0.0007525093825140159,
+        -0.010909842922576574
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.008695356361005234,
+        0.0007525093825140159,
+        -0.010909842922576574
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "cf61d93f2fecc16c01f5df6258702733e1ba231ad9dacec5a25079c639df1a13",
+  "fileSHA256": "e0c202fed7ce6400efe503ebe81f3a2a2106df6dc96ce2e08751fd2a75eefd60",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "number": 54,
+  "koreanName": "산솔송나무",
+  "scientificName": "Tsuga mertensiana",
+  "slug": "tsuga-mertensiana",
+  "groupNumber": 11,
+  "group": "솔송·금송류",
+  "architecture": "hemlock",
+  "signature": "청록빛 잎·불규칙한 산악 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-tsuga-mertensiana-001-v1",
+  "glb": "054-tsuga-mertensiana/ew3d-nature-conifer-tsuga-mertensiana-001-v1.glb",
+  "preview": "054-tsuga-mertensiana/ew3d-nature-conifer-tsuga-mertensiana-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.1635,
+    "depth": 3.3363,
+    "height": 5.1928
+  },
+  "triangles": 11964,
+  "bytes": 1514988,
+  "geometrySHA256": "2ad2c22887df874aa96a22a202719426cf47215d6cd74a6e9b8955eb9c1f2052",
+  "fileSHA256": "db79fb1540524dc3221c823197e15543ff17c4fa1e8d3f5b6a298702ca83a2e8",
+  "anchors": {
+    "root": {
+      "position": [
+        0.13012268359228274,
+        0.0025174384987702793,
+        0.11570786398447053
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.13305750445823303,
+        0.8345174384987704,
+        0.12311265445290466
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.0558991068787799,
+        5.17651743849877,
+        0.04850587465515645
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.23374,
+      "height": 0.8320000000000001,
+      "center": [
+        0.13012268359228274,
+        0.4185174384987703,
+        0.11570786398447053
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 28,
+  "slug": "pollination",
+  "variant": 2,
+  "koreanName": "꽃가루받이 모형",
+  "variationName": "꽃 단면·씨방 확대형",
+  "assetId": "ew3d-prop-edu-pollination-002",
+  "glb": "ew3d-prop-edu-pollination-002-v1.glb",
+  "preview": "ew3d-prop-edu-pollination-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0,
+    "depth": 0.7,
+    "height": 0.832
+  },
+  "triangles": 1700,
+  "bytes": 220412,
+  "meshSHA256": "0a85d9a2c63594a5f0cd9ea2efbc535db72b5730a2030f3fbef6468d0646fe7b",
+  "features": [
+    "cutaway flower and enlarged ovary sample"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

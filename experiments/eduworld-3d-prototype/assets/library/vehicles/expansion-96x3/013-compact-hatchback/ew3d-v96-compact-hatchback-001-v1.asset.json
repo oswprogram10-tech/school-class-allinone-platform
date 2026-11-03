@@ -1,0 +1,133 @@
+{
+  "number": 13,
+  "groupNumber": 3,
+  "group": "승용차",
+  "name": "컴팩트 해치백",
+  "slug": "compact-hatchback",
+  "identifyingStructure": "짧은 후미·큰 뒷문",
+  "status": "generated",
+  "existingGLB": "ew3d-vehicle-car-001-v1.glb",
+  "existingVariationName": "컴팩트 해치백",
+  "newGLBCreated": true,
+  "koreanName": "컴팩트 해치백",
+  "scientificName": "compact hatchback",
+  "form": "compact-hatchback",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "2축 바퀴 · 짧은 해치백 후미 · 차체 길이·프레임 설계 1",
+  "designFeatures": [
+    "2축 바퀴",
+    "짧은 해치백 후미",
+    "차체 길이·프레임 설계 1"
+  ],
+  "assetId": "ew3d-v96-compact-hatchback-001-v1",
+  "glb": "013-compact-hatchback/ew3d-v96-compact-hatchback-001-v1.glb",
+  "preview": "013-compact-hatchback/ew3d-v96-compact-hatchback-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2964,
+    "depth": 2.385,
+    "height": 1.1637
+  },
+  "triangles": 1260,
+  "bytes": 167556,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.52,
+        0.2437319780454559,
+        0.72
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.52,
+        0.2437319780454559,
+        0.72
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.52,
+        0.2437319780454559,
+        -0.72
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.52,
+        0.2437319780454559,
+        -0.72
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "driver-seat": {
+      "position": [
+        0.23920000000000002,
+        0.7937319780454559,
+        -0.12
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.1925
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "c865f6e6c34d4a348de7b5966955e5674e07672c43979d50f88c44383ddde043",
+  "fileSHA256": "7057f51db761546ff6deef7d10de5dd8ca4ec357fbc2f3ceeda3b8187aea9e6f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

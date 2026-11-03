@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 56,
+  "slug": "fractions",
+  "variant": 2,
+  "koreanName": "분수 원판·막대 교구대",
+  "variationName": "등가 분수 막대판",
+  "assetId": "ew3d-prop-edu-fractions-002",
+  "glb": "ew3d-prop-edu-fractions-002-v1.glb",
+  "preview": "ew3d-prop-edu-fractions-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.4168,
+    "height": 1.0305
+  },
+  "triangles": 180,
+  "bytes": 28904,
+  "meshSHA256": "e5569a0fa19dc20a703d09b5dd1f96692b1a82133fd043a3dd01117aad3523f6",
+  "features": [
+    "one whole and equivalent fraction bars"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

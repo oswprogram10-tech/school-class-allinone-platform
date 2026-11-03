@@ -1,0 +1,80 @@
+{
+  "number": 44,
+  "koreanName": "검팽나무",
+  "scientificName": "Celtis choseniana",
+  "slug": "celtis-choseniana",
+  "groupNumber": 9,
+  "group": "느티·팽나무 계열",
+  "architecture": "shade",
+  "leafType": "toothed",
+  "signature": "굵은 가지·비대칭 타원형 잎",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-celtis-choseniana-003-v1",
+  "glb": "044-celtis-choseniana/ew3d-nature-broadleaf-celtis-choseniana-003-v1.glb",
+  "preview": "044-celtis-choseniana/ew3d-nature-broadleaf-celtis-choseniana-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.3246,
+    "depth": 6.1514,
+    "height": 5.5359
+  },
+  "triangles": 3096,
+  "bytes": 397324,
+  "geometrySHA256": "a0ddd07decdfbec2b20bd7fca8d50c66fcc92d26ae40405de0c834fccc01d3a0",
+  "fileSHA256": "d18a08f495f081fb9549d9624c0d60ed7d4897211b10491c15a730d353dc68e0",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.19100548076522528,
+        0.022383552488272212,
+        -0.13837212690906964
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.08208381563928113,
+        1.4433835524882723,
+        -0.10352146522279623
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.010576357631059408,
+        4.455903552488273,
+        -0.6309200824132666
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.37241567999999997,
+      "height": 1.421,
+      "center": [
+        0.19100548076522528,
+        0.7328835524882722,
+        -0.13837212690906964
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

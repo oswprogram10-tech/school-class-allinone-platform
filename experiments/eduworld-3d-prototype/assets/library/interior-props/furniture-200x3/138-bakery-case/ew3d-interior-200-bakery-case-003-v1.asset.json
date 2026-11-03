@@ -1,0 +1,111 @@
+{
+  "number": 138,
+  "localIndex": 7,
+  "groupNumber": 14,
+  "group": "카페·식당 가구",
+  "koreanName": "베이커리 진열장",
+  "scientificName": "bakery case",
+  "slug": "bakery-case",
+  "form": "bakery-case",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "3열·2단 수납 · 3분할 전면 · 다단·모듈형",
+  "designFeatures": [
+    "3열·2단 수납",
+    "3분할 전면",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-bakery-case-003-v1",
+  "glb": "138-bakery-case/ew3d-interior-200-bakery-case-003-v1.glb",
+  "preview": "138-bakery-case/ew3d-interior-200-bakery-case-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.6006,
+    "depth": 0.7547,
+    "height": 1.3475
+  },
+  "triangles": 528,
+  "bytes": 75400,
+  "anchors": {
+    "static-hinge-reference-00": {
+      "position": [
+        -0.75525,
+        0.27499999999999997,
+        0.32301
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-01": {
+      "position": [
+        -0.24291666666666667,
+        0.27499999999999997,
+        0.32301
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-02": {
+      "position": [
+        0.26941666666666664,
+        0.27499999999999997,
+        0.32301
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "display-surface-03": {
+      "position": [
+        0.0,
+        0.604,
+        -0.01843000000000003
+      ],
+      "kind": "display-surface"
+    },
+    "display-surface-04": {
+      "position": [
+        0.0,
+        0.797,
+        -0.01843000000000003
+      ],
+      "kind": "display-surface"
+    },
+    "display-surface-05": {
+      "position": [
+        0.0,
+        1.047,
+        -0.01843000000000003
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d8a5d707c6aa690ba916222ddd2fcde83478cfdddd904b75f66207d5092031a4",
+  "fileSHA256": "47dbbbf85806531304eea36445186e6a531fcb62e9d86a6f4b43dea1cf1dcda3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

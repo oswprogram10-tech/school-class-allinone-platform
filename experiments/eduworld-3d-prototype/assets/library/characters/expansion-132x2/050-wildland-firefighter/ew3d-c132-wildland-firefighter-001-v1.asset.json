@@ -1,0 +1,172 @@
+{
+  "number": 50,
+  "groupNumber": 9,
+  "group": "소방·구조",
+  "name": "산불 진화 대원",
+  "slug": "wildland-firefighter",
+  "kind": "character",
+  "identifyingFeatures": "가벼운 작업복·헬멧·등짐 장비",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "산불 진화 대원",
+  "scientificName": "wildland firefighter",
+  "form": "wildland-firefighter",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-wildland-firefighter-001-v1",
+  "glb": "050-wildland-firefighter/ew3d-c132-wildland-firefighter-001-v1.glb",
+  "preview": "050-wildland-firefighter/ew3d-c132-wildland-firefighter-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.769,
+    "depth": 0.4614,
+    "height": 1.7146
+  },
+  "nominalBodyHeightGameUnits": 1.678,
+  "triangles": 3164,
+  "bytes": 410052,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2789796896531065,
+        0.9349589599185191,
+        0.13220118626804864
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2940596728775987,
+        0.9349589599185191,
+        0.18749445809118687
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.047713066922293476,
+        1.5428833503085495,
+        0.19555722245521537
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.0326330836978012,
+        1.5428833503085495,
+        0.19555722245521537
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.0075399916122461386,
+        1.5281049667485471,
+        0.06685459229524893
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.0075399916122461386,
+        0.0,
+        0.10204121981906417
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.12315319633335332,
+        0.0,
+        0.10204121981906417
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.10807321310886105,
+        0.0,
+        0.10204121981906417
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.0075399916122461386,
+        1.0254388592654724,
+        0.6499472769756156
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0075399916122461386,
+        0.05,
+        0.23072374333473128
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "coverall 역할 의상",
+    "single 정적 자세",
+    "helmet 머리 장비",
+    "등에 붙은 fieldpack",
+    "fieldpack 착용 소품",
+    "shovel 손 도구",
+    "shovel 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "coverall",
+    "headgear": "helmet",
+    "primary": "shovel",
+    "secondary": "fieldpack",
+    "pose": "single"
+  },
+  "visualSignature": "턱선 길이 머리 · coverall 역할 의상 · single 정적 자세 · helmet 머리 장비 · 등에 붙은 fieldpack · fieldpack 착용 소품 · shovel 손 도구 · shovel 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "14168f0e8751d3be74147a56a7e3f995f7d3b2b00a6da688432d35f7344ef110",
+  "fileSHA256": "50e060c42c4aeb41da6b976d13ae1360a7527300de1c13f690c05e74c2eb6292",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "050-wildland-firefighter/ew3d-c132-wildland-firefighter-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

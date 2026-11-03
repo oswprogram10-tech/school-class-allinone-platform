@@ -1,0 +1,52 @@
+{
+  "number": 1143,
+  "assetId": "ew3d-bld-cct-t09-04-a-v1",
+  "candidateId": "T09-04",
+  "groupId": "T09",
+  "domain": "교통",
+  "family": "자전거·소형 이동",
+  "name": "자전거 여행자 지원센터",
+  "koreanName": "자전거 여행자 지원센터",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "mobility",
+  "interiorType": "workshop",
+  "assetUnit": "독립 건물/점포/부속동",
+  "visualFocus": "수리대·보관랙·짧은 승하차 구간",
+  "sourceRefs": [
+    "industry",
+    "transport"
+  ],
+  "glb": "T09/ew3d-bld-cct-t09-04-a-v1.glb",
+  "preview": "T09/ew3d-bld-cct-t09-04-a-v1-preview.png",
+  "rearPreview": "T09/ew3d-bld-cct-t09-04-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 4.96,
+    "depth": 4.33,
+    "height": 3.33
+  },
+  "dimensions": {
+    "width": 4.96,
+    "depth": 4.33,
+    "height": 3.33
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.935,
+    "side": "+Z"
+  },
+  "triangles": 588,
+  "bytes": 80348,
+  "geometrySHA256": "6a3e4060566f6b2d8556274859ad33c4a9b3b83cce600d083089ed7e2b6be2f1",
+  "fileSHA256": "2c934b1dfe95f32a34b21697c4cadb3b68f499d89b86b2e1e4866760022e18dc",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

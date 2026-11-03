@@ -1,0 +1,92 @@
+{
+  "number": 52,
+  "family": "terrain",
+  "group": "경사·특수 지형",
+  "name": "계단식 경사지 주택",
+  "slug": "slope-step",
+  "features": "세 단계 테라스·뒤로 물러선 지붕",
+  "assetId": "ew3d-bld-res-rural-terrain-002-v1",
+  "glb": "06-terrain/ew3d-bld-res-rural-terrain-002-v1.glb",
+  "dimensions": {
+    "width": 5.4,
+    "depth": 3.902,
+    "height": 4.1683
+  },
+  "entrance": {
+    "x": -1.65,
+    "y": 0.2,
+    "z": 1.944,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "slope",
+    "runtime": "land-display-only",
+    "needs": [
+      "terrain shaping / height-aware exterior traversal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 1532,
+  "bytes": 199252,
+  "geometrySHA256": "47d1d721148f79282ffb3b9802793095e4373c2376d36a636491766586d216dd",
+  "fileSHA256": "069f177b85ba83cd13c22967784618e537c4d5778397ecf0c94189a4b1d0166c",
+  "preview": "06-terrain/ew3d-bld-res-rural-terrain-002-v1-preview.png",
+  "rearPreview": "06-terrain/ew3d-bld-res-rural-terrain-002-v1-rear.png",
+  "koreanName": "계단식 경사지 주택",
+  "englishName": "rural terrain slope-step",
+  "dimensionsGameUnits": {
+    "width": 5.4,
+    "depth": 3.902,
+    "height": 4.1683
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        -1.65,
+        1.15,
+        0.144
+      ],
+      "size": [
+        1.7,
+        1.9,
+        3.1
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        0.0,
+        1.7,
+        -0.006
+      ],
+      "size": [
+        1.7,
+        1.9,
+        3.1
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        1.65,
+        2.25,
+        -0.156
+      ],
+      "size": [
+        1.7,
+        1.9,
+        3.1
+      ],
+      "rotation": 0
+    }
+  ]
+}

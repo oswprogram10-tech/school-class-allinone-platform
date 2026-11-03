@@ -58,10 +58,11 @@ def _parse_iso_date(value):
 class TasksAnnouncementsService:
     """Manages General Tasks (일반 과제) and Announcements (알림장) in Cloud Firestore."""
 
-    def __init__(self, identity_service, classroom_data_service):
+    def __init__(self, identity_service, classroom_data_service, notification_provider=None):
         self.identity = identity_service
         self.classroom = classroom_data_service
         self.db = identity_service.db
+        self._notification_provider = notification_provider
 
     def _teacher_check(self, actor, class_id, action="read"):
         if not isinstance(actor, dict) or actor.get("role") != "teacher" or not actor.get("id"):
@@ -137,6 +138,8 @@ class TasksAnnouncementsService:
             raise IdentityError("과제 상태를 확인해 주세요.", 400, "INVALID_REQUEST")
 
         task_id = payload.get("id")
+        previous_status = None
+        previous_due_at = None
         now_dt = _now()
         task_ref = self.db.collection("generalTasks").document(task_id if task_id else _task_uuid())
 
@@ -145,6 +148,8 @@ class TasksAnnouncementsService:
             if not snap.exists:
                 raise IdentityError("과제를 찾을 수 없습니다.", 404, "TASK_NOT_FOUND")
             existing = snap.to_dict() or {}
+            previous_status = existing.get("status")
+            previous_due_at = existing.get("due_at")
             if existing.get("class_id") != class_id:
                 raise IdentityError("학급 정보가 일치하지 않습니다.", 403, "CLASS_ACCESS_DENIED")
             doc_data = {
@@ -178,6 +183,17 @@ class TasksAnnouncementsService:
 
         if status == "published":
             self._ensure_task_records(task_id, class_id, target_type, target_student_ids)
+
+        if status == "published" and self._notification_provider and (
+                previous_status != "published" or (due_at and due_at != previous_due_at)):
+            try:
+                self._notification_provider().notify_class_event(
+                    "assignment", class_id, f"general-task:{task_id}:published:{now_dt.isoformat()}",
+                    student_ids=target_student_ids if target_type == "selected" else None,
+                    due_at=due_at, entity_type="general_task", entity_id=task_id,
+                    notify_now=previous_status != "published")
+            except Exception:
+                pass
 
         return self._format_task(task_ref.get().to_dict() or doc_data)
 
@@ -245,6 +261,7 @@ class TasksAnnouncementsService:
             raise IdentityError("과제를 찾을 수 없습니다.", 404, "TASK_NOT_FOUND")
         task = snap.to_dict() or {}
         self._teacher_check(actor, task.get("class_id"), "assign")
+        previous_status = task.get("status")
 
         now_dt = _now()
         task_ref.update({"status": status, "updated_at": now_dt})
@@ -255,6 +272,17 @@ class TasksAnnouncementsService:
             )
         self._audit(actor["id"], "set_general_task_status", "general_task", task_id, {"status": status})
         updated = task_ref.get().to_dict() or {}
+        if status == "published" and previous_status != "published" and self._notification_provider:
+            try:
+                selected_ids = (task.get("target_student_ids", [])
+                                if task.get("target_type") == "selected" else None)
+                self._notification_provider().notify_class_event(
+                    "assignment", task.get("class_id"),
+                    f"general-task:{task_id}:published:{now_dt.isoformat()}",
+                    student_ids=selected_ids, due_at=task.get("due_at"),
+                    entity_type="general_task", entity_id=task_id)
+            except Exception:
+                pass
         return self._format_task(updated)
 
     def get_general_tasks(self, actor, class_id=None, status=None):
@@ -761,6 +789,8 @@ class TasksAnnouncementsService:
 
         require_recheck = bool(payload.get("require_recheck") is True)
         announcement_id = payload.get("id")
+        was_published = False
+        previous_version = None
         now_dt = _now()
         ann_ref = self.db.collection("announcements").document(announcement_id if announcement_id else _task_uuid())
 
@@ -769,6 +799,7 @@ class TasksAnnouncementsService:
             if not snap.exists:
                 raise IdentityError("공지를 찾을 수 없습니다.", 404, "ANNOUNCEMENT_NOT_FOUND")
             existing = snap.to_dict() or {}
+            was_published = existing.get("status") == "published"
             if existing.get("class_id") != class_id:
                 raise IdentityError("학급 정보가 일치하지 않습니다.", 403, "CLASS_ACCESS_DENIED")
 
@@ -776,6 +807,7 @@ class TasksAnnouncementsService:
             if existing.get("status") == "published" or status == "published":
                 if existing.get("title") != title or existing.get("content") != content or existing.get("require_recheck") != require_recheck:
                     new_version += 1
+            previous_version = existing.get("version", 1)
 
             published_at = existing.get("published_at")
             if status == "published" and not published_at:
@@ -812,7 +844,16 @@ class TasksAnnouncementsService:
             self._audit(actor["id"], "create_announcement", "announcement", announcement_id,
                         {"version": 1, "status": status})
 
-        return self._format_announcement(ann_ref.get().to_dict() or {})
+        result = self._format_announcement(ann_ref.get().to_dict() or {})
+        if status == "published" and self._notification_provider and (
+                not was_published or result.get("version") != previous_version):
+            try:
+                self._notification_provider().notify_class_event(
+                    "notice", class_id,
+                    f"announcement:{announcement_id}:v{result.get('version', 1)}:{now_dt.isoformat()}")
+            except Exception:
+                pass
+        return result
 
     def _format_announcement(self, data):
         data = dict(data)
@@ -837,13 +878,22 @@ class TasksAnnouncementsService:
         self._teacher_check(actor, ann.get("class_id"), "publish")
 
         now_dt = _now()
+        was_published = ann.get("status") == "published"
         published_at = ann.get("published_at")
         if status == "published" and not published_at:
             published_at = now_dt
 
         ann_ref.update({"status": status, "published_at": published_at, "updated_at": now_dt})
         self._audit(actor["id"], "set_announcement_status", "announcement", announcement_id, {"status": status})
-        return self._format_announcement(ann_ref.get().to_dict() or {})
+        result = self._format_announcement(ann_ref.get().to_dict() or {})
+        if status == "published" and not was_published and self._notification_provider:
+            try:
+                self._notification_provider().notify_class_event(
+                    "notice", ann.get("class_id"),
+                    f"announcement:{announcement_id}:v{result.get('version', 1)}:{now_dt.isoformat()}")
+            except Exception:
+                pass
+        return result
 
     def get_announcements(self, actor, class_id=None):
         if not isinstance(actor, dict) or not actor.get("role"):

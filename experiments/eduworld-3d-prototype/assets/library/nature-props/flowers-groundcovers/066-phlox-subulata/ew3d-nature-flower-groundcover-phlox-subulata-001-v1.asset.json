@@ -1,0 +1,80 @@
+{
+  "number": 66,
+  "koreanName": "꽃잔디",
+  "scientificName": "Phlox subulata",
+  "modeledTaxon": "Phlox subulata",
+  "slug": "phlox-subulata",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화",
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "지면패랭이",
+    "꽃잔디"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-phlox-subulata-001-v1",
+  "glb": "066-phlox-subulata/ew3d-nature-flower-groundcover-phlox-subulata-001-v1.glb",
+  "preview": "066-phlox-subulata/ew3d-nature-flower-groundcover-phlox-subulata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.247,
+    "depth": 0.3056,
+    "height": 0.0958
+  },
+  "triangles": 3882,
+  "bytes": 496524,
+  "habit": "mat",
+  "floralArchitecture": "star",
+  "leafType": "needle",
+  "signature": "mat / star / needle 잎 / 5갈래 기본 화피",
+  "petalColor": "DAB5D8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.009789347710612115,
+        0.0020560894586601425,
+        0.018945713708899664
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04005390274977583,
+        0.0020560894586601425,
+        0.018945713708899664
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.044873649022620574,
+        0.0020560894586601425,
+        0.06902182116998345
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.018564161531024338,
+        0.0020560894586601425,
+        -0.0810461802191652
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "4d7553db5e49b56454ce49a6df1f48bf4bf367135c733f6d1b46c0d61171f82c",
+  "fileSHA256": "a837bee622e21ee6a2db06dec5d7e6f4465df6d3ee74dc66e640f55b3e8bc2b9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

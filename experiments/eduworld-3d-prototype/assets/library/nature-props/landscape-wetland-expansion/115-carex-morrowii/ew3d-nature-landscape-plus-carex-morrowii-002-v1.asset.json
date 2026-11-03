@@ -1,0 +1,81 @@
+{
+  "number": 115,
+  "koreanName": "모로우사초",
+  "scientificName": "Carex morrowii",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "sedge",
+  "height": 0.28,
+  "seed": 2483393782,
+  "variantCount": 2,
+  "slug": "carex-morrowii",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "사초형 잎과 작은 갈색 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-morrowii-002-v1",
+  "glb": "115-carex-morrowii/ew3d-nature-landscape-plus-carex-morrowii-002-v1.glb",
+  "preview": "115-carex-morrowii/ew3d-nature-landscape-plus-carex-morrowii-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4624,
+    "depth": 0.4681,
+    "height": 0.3274
+  },
+  "triangles": 4656,
+  "bytes": 594040,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.1319743879402432,
+        0.00027213033685203963,
+        0.01667166503481271
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.11820641634482944,
+        0.00027213033685203963,
+        0.11394261034416545
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.0005627656989224648,
+        0.00027213033685203963,
+        -0.12677704616680383
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.012025612059756788,
+        0.00027213033685203963,
+        0.01667166503481271
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "d11ebbc18a1083b570e12451fd266efb6e30d6e1a921e1ca1e021b8d6a1c68d1",
+  "fileSHA256": "02c3b4efc87857b7b46268ad6679e5c8bbf1292abd129d0d68f473c35cda0f38",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

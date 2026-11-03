@@ -1,0 +1,138 @@
+{
+  "number": 120,
+  "groupNumber": 15,
+  "group": "민물 어류",
+  "koreanName": "피라미",
+  "slug": "pale-chub",
+  "silhouetteCue": "작은 유선형 몸·짧은 지느러미·옆줄",
+  "habitat": "하천·연못·호수·수조",
+  "placement": "underwater",
+  "scaleClass": "미소형–중형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/120-pale-chub/ew3d-a160-pale-chub-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "pale chub",
+  "form": "pale-chub",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-pale-chub-001-v1",
+  "glb": "120-pale-chub/ew3d-a160-pale-chub-001-v1.glb",
+  "preview": "120-pale-chub/ew3d-a160-pale-chub-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0572,
+    "depth": 0.1221,
+    "height": 0.0343
+  },
+  "triangles": 912,
+  "bytes": 125116,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.0045301843925195295,
+        0.016371547908210236,
+        0.05485230888731231
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.004338694838233812,
+        0.016371547908210236,
+        0.05510762829302659
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "swim-centre": {
+      "position": [
+        -1.734723475976807e-18,
+        0.015044450746709716,
+        0.011070674696864194
+      ],
+      "kind": "swim-centre"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.017165082516212002,
+        0.06107218244599294
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "작고 가는 몸·은빛 옆면",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 120,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.17,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "bodyPlan": "fish",
+    "pectoralFinCount": 2,
+    "tailFinPlane": "vertical-YZ"
+  },
+  "recommendedDisplayScale": 2.4561100322990304,
+  "appliedScale": 1.0,
+  "geometrySHA256": "7571c505840aca1f80a054f31f510ff2cbb0d54b05612209336350087f1179aa",
+  "fileSHA256": "81726d0d509a6170d64daece0ba05e0e0a1ce3fca608405086de5b7e4f5046c5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "120-pale-chub/ew3d-a160-pale-chub-001-v1-side.png",
+  "visualSignature": "작고 가는 몸·은빛 옆면 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 120,
+    "face": "작은 옆눈과 입을 밝은 몸에서 읽히게",
+    "identity": "가늘고 작은 머리와 은빛 옆면 유지",
+    "caution": "얼굴에 큰 흰 눈을 덧씌우지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

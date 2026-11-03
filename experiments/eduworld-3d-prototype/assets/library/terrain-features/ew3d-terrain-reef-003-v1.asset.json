@@ -1,0 +1,43 @@
+{
+  "number": 11,
+  "slug": "reef",
+  "koreanName": "해안 암초·시스택",
+  "variant": 3,
+  "variantName": "층진 바위섬",
+  "group": "지형·수변",
+  "folder": "terrain-features",
+  "assetId": "ew3d-terrain-reef-003",
+  "glb": "terrain-features/ew3d-terrain-reef-003-v1.glb",
+  "preview": "terrain-features/ew3d-terrain-reef-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.1679,
+    "depth": 1.1362,
+    "height": 1.3
+  },
+  "triangles": 156,
+  "bytes": 24820,
+  "geometrySHA256": "8ca106c38d5965b8c569322548e957c966310067dc405b47bf333dd6bcab86a9",
+  "fileSHA256": "8c8eca627d4eda91ed7dd69bce0b3fe22c022bc5efe3f93adfc08646940bf821",
+  "anchors": {
+    "waterline": {
+      "position": [
+        -0.036022379192301446,
+        0.18,
+        -0.0881920836476639
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Place partly below water using the waterline anchor; no ocean plane is included."
+  ],
+  "rule": "폭1~4, 높이0.3~4. 해식아치와 구별되는 형상을 만들고 수면선과 잠기는 깊이를 사양에 기록합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

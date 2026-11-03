@@ -1,0 +1,62 @@
+{
+  "number": 205,
+  "koreanName": "수국",
+  "scientificName": "Hydrangea macrophylla",
+  "modeledTaxon": "Hydrangea macrophylla",
+  "slug": "hydrangea-macrophylla",
+  "groupNumber": 5,
+  "group": "꽃 관목",
+  "groups": [
+    "꽃 관목"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "수국"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-hydrangea-macrophylla-001-v1",
+  "glb": "205-hydrangea-macrophylla/ew3d-nature-flower-groundcover-hydrangea-macrophylla-001-v1.glb",
+  "preview": "205-hydrangea-macrophylla/ew3d-nature-flower-groundcover-hydrangea-macrophylla-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3803,
+    "depth": 1.3471,
+    "height": 0.9722
+  },
+  "triangles": 13040,
+  "bytes": 1649780,
+  "habit": "shrub",
+  "floralArchitecture": "hydrangea",
+  "leafType": "large-oval",
+  "signature": "shrub / hydrangea / large-oval 잎 / 4갈래 기본 화피",
+  "petalColor": "C1BEDD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0018324963985442144,
+        0.0,
+        -0.036587248773287895
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0018324963985442144,
+        0.0,
+        -0.036587248773287895
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "6f8c89ad851c2ba6fcb28e70e302d27a09b992290878a0f054af33173499a41c",
+  "fileSHA256": "bbfb04ec877b516de92b9e0fc5b974c7505eb53a92bb22e9ce901085b3f4f919",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

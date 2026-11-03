@@ -1,0 +1,62 @@
+{
+  "number": 190,
+  "koreanName": "하늘말나리",
+  "scientificName": "Lilium tsingtauense",
+  "modeledTaxon": "Lilium tsingtauense",
+  "slug": "lilium-tsingtauense",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "하늘말나리"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-lilium-tsingtauense-002-v1",
+  "glb": "190-lilium-tsingtauense/ew3d-nature-flower-groundcover-lilium-tsingtauense-002-v1.glb",
+  "preview": "190-lilium-tsingtauense/ew3d-nature-flower-groundcover-lilium-tsingtauense-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4376,
+    "depth": 0.4439,
+    "height": 0.6251
+  },
+  "triangles": 2756,
+  "bytes": 354108,
+  "habit": "clump",
+  "floralArchitecture": "lily",
+  "leafType": "whorled",
+  "signature": "clump / lily / whorled 잎 / 6갈래 기본 화피 / 특징적 반점",
+  "petalColor": "E3BB85",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.015560852768151986,
+        0.001838979733566742,
+        0.015447871071067917
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.015560852768151986,
+        0.001838979733566742,
+        0.015447871071067917
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "47ab50db9b24824b2be98f78c09a42ddeaf39dac7a815eab48a64c04bffcc505",
+  "fileSHA256": "da7556a3023e0d3e384076822fabcc0441f32a2ac7738feed322477e833d4f3d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

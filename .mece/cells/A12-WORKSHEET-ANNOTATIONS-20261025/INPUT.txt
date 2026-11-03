@@ -1,0 +1,49 @@
+A12 PDF/worksheet annotations — input record
+Date: 2026-10-25
+Repository: C:\Users\oswtv\Documents\Codex\thinkgrow-platform-integration
+Branch recorded in the worktree: codex/integrate-remote-main-20261019
+Cell: A12-WORKSHEET-ANNOTATIONS-20261025
+Status: implementation and synthetic verification complete; not committed or deployed.
+
+Instructions and scope read before implementation
+- AGENTS.md
+- .mece/WAVE.md
+- .mece/SYNTHESIS.md
+- docs/research/thinkgrow-feature-gap-triage-2026-10-25.md (A12 PDF·활동지 주석)
+- .mece/cells/A10-ANONYMOUS-COMPARISON-20261025/REPORT.md
+  (student-work privacy and teacher-only metadata patterns)
+- .mece/cells/A11-VIDEO-TIMESTAMP-QUESTIONS-20261025/REPORT.md
+  (student/teacher visibility and standalone student page patterns)
+
+Existing implementation inspected
+- 서버/essay_features.py (attachment authorization, class access, additive
+  schema, audit)
+- 서버/essay_api.py (attachment byte route, GET/POST action maps)
+- 서버/start_server.py (public file mounts and MIME handling)
+- cloud/evaluation_media.py and cloud/evaluation_materials_routes.py
+  (existing authorized `/api/essay/attachment` byte response)
+- cloud/learning_extensions.py (READ_ACTIONS/WRITE_ACTIONS, attachment/problem
+  authorization, annotations, audit)
+- cloud/backup_scope.py and cloud/backup_service.py
+- 학생용_프로그램/essay-extra.js and essay.js (attachment rendering and call sites)
+- cloud/site/vendor/pdfjs (existing local PDF.js assets)
+- tests/test_essay_extensions.py, tests/test_firebase_learning_extensions.py,
+  tests/test_stage6_ui_assets.js
+
+Constraints identified before implementation
+- Store only annotation metadata (attachment, optional problem/assignment,
+  normalized page and coordinates, kind, body, visibility, author). Never copy or
+  upload the PDF/image bytes into the annotation record.
+- Coordinates are normalized to 0..1 so the same mark lands in the same place at
+  different zoom levels and window sizes.
+- Students may create `text`/`drawing` notes and choose student/teacher
+  visibility. Only a teacher may create `teacher_feedback`.
+- A student must see teacher annotations marked for students plus all of their
+  own annotations, including their own `teacher`-only note. A student must never
+  see another student's annotation.
+- A teacher may read all annotations on an attachment they own or on an
+  attachment included in an assignment they can read.
+- Preserve the existing attachment download authorization and assignment
+  snapshot behavior. PDF rendering is local; no third-party viewer or upload.
+- No package install, production data, real account, commit, push, merge, deploy,
+  or schema version bump.

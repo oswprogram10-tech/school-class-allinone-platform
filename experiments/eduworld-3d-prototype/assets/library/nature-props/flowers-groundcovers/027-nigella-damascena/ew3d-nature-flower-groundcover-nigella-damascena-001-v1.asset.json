@@ -1,0 +1,62 @@
+{
+  "number": 27,
+  "koreanName": "흑종초",
+  "scientificName": "Nigella damascena",
+  "modeledTaxon": "Nigella damascena",
+  "slug": "nigella-damascena",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "흑종초"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-nigella-damascena-001-v1",
+  "glb": "027-nigella-damascena/ew3d-nature-flower-groundcover-nigella-damascena-001-v1.glb",
+  "preview": "027-nigella-damascena/ew3d-nature-flower-groundcover-nigella-damascena-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3069,
+    "depth": 0.3567,
+    "height": 0.407
+  },
+  "triangles": 6860,
+  "bytes": 871116,
+  "habit": "clump",
+  "floralArchitecture": "nigella",
+  "leafType": "thread",
+  "signature": "clump / nigella / thread 잎 / 5갈래 기본 화피",
+  "petalColor": "AFBFE0",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0111761426157366,
+        0.001152679940046295,
+        0.01388463334879797
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.0111761426157366,
+        0.001152679940046295,
+        0.01388463334879797
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "474b992390fc619dc433f2041e17527b6fd56e97833a414ccdda4974153bd99a",
+  "fileSHA256": "4b8c8b251fc28e3b8c25742e109af18a88e59dc785da68bf598d7d282ebda422",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

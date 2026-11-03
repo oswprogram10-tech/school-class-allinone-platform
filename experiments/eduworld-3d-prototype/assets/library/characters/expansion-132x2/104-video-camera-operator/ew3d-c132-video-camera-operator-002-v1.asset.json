@@ -1,0 +1,170 @@
+{
+  "number": 104,
+  "groupNumber": 18,
+  "group": "미디어·기록",
+  "name": "영상 촬영 기사",
+  "slug": "video-camera-operator",
+  "kind": "character",
+  "identifyingFeatures": "영상 카메라·배터리 가방·촬영 자세",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "영상 촬영 기사",
+  "scientificName": "video camera operator",
+  "form": "video-camera-operator",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-video-camera-operator-002-v1",
+  "glb": "104-video-camera-operator/ew3d-c132-video-camera-operator-002-v1.glb",
+  "preview": "104-video-camera-operator/ew3d-c132-video-camera-operator-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6413,
+    "depth": 0.5386,
+    "height": 1.8252
+  },
+  "nominalBodyHeightGameUnits": 1.784,
+  "triangles": 3204,
+  "bytes": 414804,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.12655059612965072,
+        1.609672278473429,
+        0.07553488706488526
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.12655059612965072,
+        1.609672278473429,
+        0.07553488706488526
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.04271082619375712,
+        1.640347971960937,
+        0.014632412677490853
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04271082619375712,
+        1.640347971960937,
+        0.014632412677490853
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.6246360313941646,
+        -0.12220041938769399
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.08479103708585467
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1421556527469894,
+        0.0,
+        -0.14357720927445933
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.1421556527469894,
+        0.0,
+        -0.02600486489725004
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0902162842250316,
+        0.49772648732850033
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.26931548738841293
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "coverall 역할 의상",
+    "camera 정적 자세",
+    "headphones 머리 장비",
+    "utility 착용 소품",
+    "videocamera 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "coverall",
+    "headgear": "headphones",
+    "primary": "videocamera",
+    "secondary": "utility",
+    "pose": "camera"
+  },
+  "visualSignature": "턱선 길이 머리 · coverall 역할 의상 · camera 정적 자세 · headphones 머리 장비 · utility 착용 소품 · videocamera 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "22046d9d6db84ad58983d97d5287bb7fcf291c662a2c540c9c9e5fd9fea052f0",
+  "fileSHA256": "ef1ec8ccc34769d040dcdd23a24f1b96a3e32531cc6e3c1e46adac20d8a71c18",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "104-video-camera-operator/ew3d-c132-video-camera-operator-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

@@ -1,0 +1,133 @@
+{
+  "number": 18,
+  "groupNumber": 3,
+  "group": "승용차",
+  "name": "컨버터블",
+  "slug": "convertible-car",
+  "identifyingStructure": "열린 지붕·낮은 객실",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "컨버터블",
+  "scientificName": "convertible car",
+  "form": "convertible-car",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "2축 바퀴 · 개방 객실·낮은 차체 · 차체 길이·프레임 설계 2",
+  "designFeatures": [
+    "2축 바퀴",
+    "개방 객실·낮은 차체",
+    "차체 길이·프레임 설계 2"
+  ],
+  "assetId": "ew3d-v96-convertible-car-002-v1",
+  "glb": "018-convertible-car/ew3d-v96-convertible-car-002-v1.glb",
+  "preview": "018-convertible-car/ew3d-v96-convertible-car-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.265,
+    "depth": 2.795,
+    "height": 1.1737
+  },
+  "triangles": 1446,
+  "bytes": 191028,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.5325,
+        0.2437319780454559,
+        0.8512
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.5325,
+        0.2437319780454559,
+        0.8512
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.5325,
+        0.2437319780454559,
+        -0.8512
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.5325,
+        0.2437319780454559,
+        -0.8512
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "driver-seat": {
+      "position": [
+        0.24495,
+        0.7937319780454559,
+        -0.12
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.3974999999999997
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "857a9999698f6c9bbf4b99d182119895656ebc7f85d9e9e04505748d375e4b3e",
+  "fileSHA256": "5ee16667cb15d9edbe7c3f6caed87df5e403b35360f88e30d59fb4b42def5d96",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "number": 135,
+  "groupNumber": 17,
+  "group": "갑각류·연체동물",
+  "koreanName": "달팽이",
+  "slug": "snail",
+  "silhouetteCue": "나선 껍데기·긴 배발·눈자루",
+  "habitat": "해안·바다·민물·육상",
+  "placement": "ground",
+  "scaleClass": "미소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/135-snail/ew3d-a160-snail-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "snail",
+  "form": "snail",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-snail-001-v1",
+  "glb": "135-snail/ew3d-a160-snail-001-v1.glb",
+  "preview": "135-snail/ew3d-a160-snail-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0672,
+    "depth": 0.1206,
+    "height": 0.0756
+  },
+  "triangles": 3052,
+  "bytes": 394468,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.014023002559195925,
+        0.03803837403980944,
+        0.04655355933312533
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.19984019174435788,
+        0.19984019174435788,
+        0.9592329203729177
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.012601992900338399,
+        0.03803837403980944,
+        0.046849603012053986
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.19984019174435788,
+        0.19984019174435788,
+        0.9592329203729177
+      ]
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "ground-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "ground-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.03780000000000001,
+        0.06031840793029272
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "나선형 껍데기·복족·눈자루 한 쌍",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 135,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
+    "bodyPlan": "snail"
+  },
+  "recommendedDisplayScale": 2.486803036534855,
+  "appliedScale": 1.0,
+  "geometrySHA256": "719670445b6be709bb4804bee7407a7b980da79f1c34a438922a07e5010ed359",
+  "fileSHA256": "34b8b35c31ed645f2e1fdcb5eabac68590038306c43464e7e9d72d7790104dc4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "135-snail/ew3d-a160-snail-001-v1-side.png",
+  "visualSignature": "나선형 껍데기·복족·눈자루 한 쌍 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 135,
+    "face": "긴 눈자루 끝을 둥글고 또렷하게",
+    "identity": "나선 껍데기와 짧은 촉각 한 쌍을 유지",
+    "caution": "짧은 촉각도 눈자루로 만들어 네 눈을 표시하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

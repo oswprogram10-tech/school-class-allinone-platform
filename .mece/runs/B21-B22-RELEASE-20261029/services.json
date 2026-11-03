@@ -1,0 +1,22 @@
+{
+  "b21": {
+    "service": "b21-school-operations",
+    "origin": "https://b21-school-operations-hsadavgjkq-uc.a.run.app",
+    "redirect_uri": "https://b21-school-operations-hsadavgjkq-uc.a.run.app/api/auth/oidc/callback",
+    "client_id": "thinkgrow-b21-v1",
+    "image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/b21@sha256:fcc5f81b0196a1e3179e27a5c7e0bff517a418eb642d2db8060aa0ed16038185",
+    "revision": "projects/schoolclassscorecheck/locations/us-central1/services/b21-school-operations/revisions/b21-school-operations-00002-5bt",
+    "private_until_verification": false,
+    "catalog_advertised": false
+  },
+  "b22": {
+    "service": "b22-transition-support",
+    "origin": "https://b22-transition-support-hsadavgjkq-uc.a.run.app",
+    "redirect_uri": "https://b22-transition-support-hsadavgjkq-uc.a.run.app/api/auth/oidc/callback",
+    "client_id": "thinkgrow-b22-v1",
+    "image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/b22@sha256:f30f305af459cc0aef2b9da0b81c56a62beea81873f828416d7233690a6420ce",
+    "revision": "projects/schoolclassscorecheck/locations/us-central1/services/b22-transition-support/revisions/b22-transition-support-00002-l5s",
+    "private_until_verification": false,
+    "catalog_advertised": false
+  }
+}

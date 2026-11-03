@@ -1,0 +1,62 @@
+{
+  "number": 92,
+  "koreanName": "게라늄 마크로리줌",
+  "scientificName": "Geranium macrorrhizum",
+  "modeledTaxon": "Geranium macrorrhizum",
+  "slug": "geranium-macrorrhizum",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "큰쥐손이풀"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-geranium-macrorrhizum-002-v1",
+  "glb": "092-geranium-macrorrhizum/ew3d-nature-flower-groundcover-geranium-macrorrhizum-002-v1.glb",
+  "preview": "092-geranium-macrorrhizum/ew3d-nature-flower-groundcover-geranium-macrorrhizum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2354,
+    "depth": 0.2018,
+    "height": 0.3012
+  },
+  "triangles": 3560,
+  "bytes": 455436,
+  "habit": "clump",
+  "floralArchitecture": "star",
+  "leafType": "palmate",
+  "signature": "clump / star / palmate 잎 / 5갈래 기본 화피",
+  "petalColor": "CBB0D2",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.010130387226878021,
+        0.0009643196476705297,
+        -0.002847393029106811
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.010130387226878021,
+        0.0009643196476705297,
+        -0.002847393029106811
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "2e53bf95107f2f4e8e74c11e78c4b4c01310bef74b567172ee578dd6cd1e33d5",
+  "fileSHA256": "09c73d7d620ab1a524d527c5e72a1f3ff99441fc93b476896d6f3d046ea92027",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

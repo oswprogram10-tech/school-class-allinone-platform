@@ -1,0 +1,128 @@
+{
+  "number": 80,
+  "groupNumber": 14,
+  "group": "항공 이동 수단",
+  "name": "제트 여객기",
+  "slug": "jet-airliner",
+  "identifyingStructure": "긴 동체·후퇴익·제트 엔진",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "제트 여객기",
+  "scientificName": "jet airliner",
+  "form": "jet-airliner",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "flight-or-landing",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "들린 주익 끝판 · 후퇴익·제트 엔진 · 익면·운반부 설계 2",
+  "designFeatures": [
+    "들린 주익 끝판",
+    "후퇴익·제트 엔진",
+    "익면·운반부 설계 2"
+  ],
+  "assetId": "ew3d-v96-jet-airliner-002-v1",
+  "glb": "080-jet-airliner/ew3d-v96-jet-airliner-002-v1.glb",
+  "preview": "080-jet-airliner/ew3d-v96-jet-airliner-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.62,
+    "depth": 6.3955,
+    "height": 2.2755
+  },
+  "triangles": 2332,
+  "bytes": 302764,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.675,
+        0.17548702419272824,
+        1.5088000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.675,
+        0.17548702419272824,
+        1.5088000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.675,
+        0.17548702419272824,
+        -1.7712000000000003
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.675,
+        0.17548702419272824,
+        -1.7712000000000003
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "flight-origin": {
+      "position": [
+        -0.0,
+        0.9954870241927283,
+        -0.0
+      ],
+      "kind": "flight-reference"
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -3.1977635519563816
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "7b35bb1cf657058aec8a40dc2f212ed9bde2e451756cac34fa936085f42b2ace",
+  "fileSHA256": "f3d3c511b3c5f1825083827a1ff93581ffd2ea9d814993e5d0e9d3f7f4891102",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "number": 190,
+  "koreanName": "줄",
+  "scientificName": "Zizania latifolia",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "rice-reed",
+  "height": 1.1,
+  "seed": 2567567625,
+  "variantCount": 2,
+  "slug": "zizania-latifolia",
+  "source": {
+    "title": "UF/IFAS aquatic plant identification cards bibliography",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/349426/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "넓은 잎과 야생벼 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-zizania-latifolia-001-v1",
+  "glb": "190-zizania-latifolia/ew3d-nature-landscape-plus-zizania-latifolia-001-v1.glb",
+  "preview": "190-zizania-latifolia/ew3d-nature-landscape-plus-zizania-latifolia-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1305,
+    "depth": 1.0029,
+    "height": 1.248
+  },
+  "triangles": 3160,
+  "bytes": 406244,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.1839378607255807,
+        0.00046369289711028545,
+        0.05345920021061057
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.12183867784506369,
+        0.00046369289711028545,
+        0.17234591114426395
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.023323655763966427,
+        0.00046369289711028545,
+        -0.12186700236914302
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.11502445357759893,
+        0.00046369289711028545,
+        0.19313189486259355
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        -0.1653721087180192,
+        0.00046369289711028545,
+        0.022805415917990252
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        0.00793786072558067,
+        0.00046369289711028545,
+        0.05345920021061057
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "556d1037e4a6e3ef94dc90450a274993067836826d245eac282ba6e92a6d144c",
+  "fileSHA256": "00dd74ac6bdd6fe9f8f815358f45dcfeadc00b27594a98b7df73ff278a6966dc",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

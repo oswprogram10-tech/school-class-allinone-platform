@@ -1,0 +1,78 @@
+{
+  "number": 297,
+  "koreanName": "수평코토네아스터",
+  "scientificName": "Cotoneaster horizontalis",
+  "modeledTaxon": "Cotoneaster horizontalis",
+  "slug": "cotoneaster-horizontalis",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "수평코토네아스터"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-cotoneaster-horizontalis-001-v1",
+  "glb": "297-cotoneaster-horizontalis/ew3d-nature-flower-groundcover-cotoneaster-horizontalis-001-v1.glb",
+  "preview": "297-cotoneaster-horizontalis/ew3d-nature-flower-groundcover-cotoneaster-horizontalis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9889,
+    "depth": 1.1605,
+    "height": 0.3116
+  },
+  "triangles": 8502,
+  "bytes": 1078836,
+  "habit": "woody-mat",
+  "floralArchitecture": "berry",
+  "leafType": "tiny",
+  "signature": "woody-mat / berry / tiny 잎 / 5갈래 기본 화피",
+  "petalColor": "EDDACD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.030317231441555265,
+        0.004831041984637076,
+        0.012244850697366805
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.09650606118314047,
+        0.004831041984637076,
+        0.012244850697366805
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.08923119011160505,
+        0.004831041984637076,
+        0.1217617078450735
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.04950782113374795,
+        0.004831041984637076,
+        -0.20643824027089255
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "9ba01a1063274fbc947c7e776d5cd628facc2f6415a66387da20d80416434205",
+  "fileSHA256": "47491f9dc60975414827dbb82fe4156e6ceeb7dd96d098840cacf49b0eddcfe4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

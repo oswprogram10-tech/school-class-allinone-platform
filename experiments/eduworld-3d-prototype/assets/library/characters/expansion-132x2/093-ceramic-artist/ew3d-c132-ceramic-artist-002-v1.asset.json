@@ -1,0 +1,169 @@
+{
+  "number": 93,
+  "groupNumber": 16,
+  "group": "미술·공예",
+  "name": "도예가",
+  "slug": "ceramic-artist",
+  "kind": "character",
+  "identifyingFeatures": "흙 묻은 앞치마 표현·점토 작품·도예 도구",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "도예가",
+  "scientificName": "ceramic artist",
+  "form": "ceramic-artist",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-ceramic-artist-002-v1",
+  "glb": "093-ceramic-artist/ew3d-c132-ceramic-artist-002-v1.glb",
+  "preview": "093-ceramic-artist/ew3d-c132-ceramic-artist-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7175,
+    "depth": 0.6363,
+    "height": 1.8008
+  },
+  "nominalBodyHeightGameUnits": 1.766,
+  "triangles": 3092,
+  "bytes": 400060,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.21593209906201358,
+        1.1109580013180758,
+        0.18213308947217982
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.21787054907171122,
+        1.1850218680726141,
+        0.20329419425919076
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.07834259573686828,
+        1.6237973758312862,
+        -0.03157290777184393
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.00621717899202754,
+        1.6237973758312862,
+        -0.03157290777184393
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.03606270837242037,
+        1.6082439638128334,
+        -0.16702513951350112
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.03606270837242037,
+        0.0,
+        -0.12999320613623194
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1767840552060433,
+        0.0,
+        -0.1881862443005121
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.10465863846120255,
+        0.0,
+        -0.07180016797195178
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.03606270837242037,
+        1.0792163441375593,
+        0.44664689930981677
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.03606270837242037,
+        0.05,
+        0.3181365887975464
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "apron 역할 의상",
+    "work 정적 자세",
+    "hairnet 머리 장비",
+    "clay 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "apron",
+    "headgear": "hairnet",
+    "primary": "clay",
+    "secondary": "none",
+    "pose": "work"
+  },
+  "visualSignature": "둥근 곱슬 머리 · apron 역할 의상 · work 정적 자세 · hairnet 머리 장비 · clay 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "e16553d772ade1e7bc56ca75c54c377efa9107b0261e7ed1cba863afd84a6f5e",
+  "fileSHA256": "614fe05d26e3904afeaac7b2bec52e74d1dc0e1cb6de93008b184466da89cff2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "093-ceramic-artist/ew3d-c132-ceramic-artist-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

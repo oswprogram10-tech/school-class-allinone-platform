@@ -1,0 +1,62 @@
+{
+  "number": 347,
+  "koreanName": "왜성부들 대표형",
+  "scientificName": "Typha dwarf cultivars",
+  "modeledTaxon": "Typha minima",
+  "slug": "typha-dwarf-cultivars",
+  "groupNumber": 10,
+  "group": "습지·물가",
+  "groups": [
+    "습지·물가"
+  ],
+  "taxonRank": "representative-group",
+  "scopeNote": "원 목록의 포괄 항목을 대표 형태로 제작",
+  "sourceLabels": [
+    "부들류"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-typha-dwarf-cultivars-001-v1",
+  "glb": "347-typha-dwarf-cultivars/ew3d-nature-flower-groundcover-typha-dwarf-cultivars-001-v1.glb",
+  "preview": "347-typha-dwarf-cultivars/ew3d-nature-flower-groundcover-typha-dwarf-cultivars-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8616,
+    "depth": 0.9926,
+    "height": 0.6612
+  },
+  "triangles": 668,
+  "bytes": 90988,
+  "habit": "wet",
+  "floralArchitecture": "cattail",
+  "leafType": "sword",
+  "signature": "wet / cattail / sword 잎",
+  "petalColor": "B89E7D",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.037544078738699,
+        0.003924993413939134,
+        0.04627236063279755
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.037544078738699,
+        0.003924993413939134,
+        0.04627236063279755
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "152341b757db8df65b2aaf87dd8aefe15a8b143a788be64ac90afdbbe3abae09",
+  "fileSHA256": "13cfd8a0eb4a40371dbab13630f00b9b5f49f1117aa7fd37363a150ab1cd6084",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

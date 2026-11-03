@@ -1,0 +1,65 @@
+{
+  "number": 288,
+  "koreanName": "부레옥잠",
+  "scientificName": "Pontederia crassipes",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "water-hyacinth",
+  "height": 0.25,
+  "seed": 1739350427,
+  "variantCount": 2,
+  "slug": "pontederia-crassipes",
+  "source": {
+    "title": "UF/IFAS Lake Okeechobee aquatic plant guide bibliography",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/357394/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "부푼 잎자루·보라색 꽃",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-pontederia-crassipes-002-v1",
+  "glb": "288-pontederia-crassipes/ew3d-nature-landscape-plus-pontederia-crassipes-002-v1.glb",
+  "preview": "288-pontederia-crassipes/ew3d-nature-landscape-plus-pontederia-crassipes-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4533,
+    "depth": 1.3054,
+    "height": 0.2167
+  },
+  "triangles": 3768,
+  "bytes": 481472,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        -0.012782105090726026,
+        0.133,
+        0.005644636264420799
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        -0.012782105090726026,
+        -0.007000000000000006,
+        0.005644636264420799
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "5b1c149b0df679b469c5b0785e199d457e9979bc807c9c8769dadf0d13f7ae58",
+  "fileSHA256": "be4959e5b34d9121d5d64983424a69202ee005b9047c2947a04fed953b8b70ea",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

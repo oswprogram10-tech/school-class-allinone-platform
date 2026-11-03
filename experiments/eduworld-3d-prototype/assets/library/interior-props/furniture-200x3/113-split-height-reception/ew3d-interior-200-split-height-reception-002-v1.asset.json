@@ -1,0 +1,92 @@
+{
+  "number": 113,
+  "localIndex": 2,
+  "groupNumber": 12,
+  "group": "사무·공공시설 가구",
+  "koreanName": "높낮이 결합 접수대",
+  "scientificName": "split height reception",
+  "slug": "split-height-reception",
+  "form": "split-height-reception",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "2열·2단 수납 · 2분할 전면 · 측면·뒤 보강대 · 직선 상판 · 보강·분할형",
+  "designFeatures": [
+    "2열·2단 수납",
+    "2분할 전면",
+    "측면·뒤 보강대",
+    "직선 상판",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-split-height-reception-002-v1",
+  "glb": "113-split-height-reception/ew3d-interior-200-split-height-reception-002-v1.glb",
+  "preview": "113-split-height-reception/ew3d-interior-200-split-height-reception-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.9872,
+    "depth": 0.7854,
+    "height": 1.02
+  },
+  "triangles": 440,
+  "bytes": 62812,
+  "anchors": {
+    "static-hinge-reference-00": {
+      "position": [
+        -0.9528,
+        0.485,
+        0.3339
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-01": {
+      "position": [
+        -0.3768000000000002,
+        0.485,
+        0.3339
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "display-surface-02": {
+      "position": [
+        -0.38880000000000003,
+        1.024,
+        -0.01995000000000005
+      ],
+      "kind": "display-surface"
+    },
+    "work-surface-03": {
+      "position": [
+        0.6,
+        0.764,
+        -0.01995000000000005
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "9a9d09eebda55ef46c8f63cea4adbe81771612ce6f3c7b8997e54e62992062fa",
+  "fileSHA256": "a4919890031f97407a1e61a7ff752c2af48308a45d9e8801430b337d5d9faa1d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

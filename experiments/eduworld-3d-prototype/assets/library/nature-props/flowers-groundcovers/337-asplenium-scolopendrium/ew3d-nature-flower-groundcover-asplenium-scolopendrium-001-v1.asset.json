@@ -1,0 +1,78 @@
+{
+  "number": 337,
+  "koreanName": "골고사리",
+  "scientificName": "Asplenium scolopendrium",
+  "modeledTaxon": "Asplenium scolopendrium",
+  "slug": "asplenium-scolopendrium",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "꼬리고사리"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-asplenium-scolopendrium-001-v1",
+  "glb": "337-asplenium-scolopendrium/ew3d-nature-flower-groundcover-asplenium-scolopendrium-001-v1.glb",
+  "preview": "337-asplenium-scolopendrium/ew3d-nature-flower-groundcover-asplenium-scolopendrium-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6057,
+    "depth": 0.6888,
+    "height": 0.2999
+  },
+  "triangles": 636,
+  "bytes": 86672,
+  "habit": "fern",
+  "floralArchitecture": "hartfern",
+  "leafType": "blade",
+  "signature": "fern / hartfern / blade 잎",
+  "petalColor": "C1D3A6",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.024441983595228534,
+        0.0,
+        0.05642498005290292
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.09225687906631476,
+        0.0,
+        0.05642498005290292
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.09804339260817244,
+        0.0,
+        0.1686323456883078
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.044104029881369494,
+        0.0,
+        -0.1676305141023164
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "f473f02bf054d9acaf20fc94294c5725744d1e52801883992b7468d72023db8e",
+  "fileSHA256": "f9a7bf4c270efc585858014a5b1244fd2c26b18bf0d86f67b5cc42c83b8285d5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

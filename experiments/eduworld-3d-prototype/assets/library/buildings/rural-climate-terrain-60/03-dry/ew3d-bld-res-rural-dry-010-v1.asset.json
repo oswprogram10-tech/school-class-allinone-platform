@@ -1,0 +1,66 @@
+{
+  "number": 30,
+  "family": "dry",
+  "group": "고온·건조",
+  "name": "흙둑 단열 주택",
+  "slug": "berm-dry",
+  "features": "측면 흙둑·노출 정면·환기 굴뚝",
+  "assetId": "ew3d-bld-res-rural-dry-010-v1",
+  "glb": "03-dry/ew3d-bld-res-rural-dry-010-v1.glb",
+  "dimensions": {
+    "width": 4.95,
+    "depth": 3.94,
+    "height": 3.05
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.67,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 716,
+  "bytes": 96308,
+  "geometrySHA256": "aa0f731d33fb5c2108fea7f16073e37f9cf43d7165f804f64ba2effddd30cbfe",
+  "fileSHA256": "9eb1cb4aa65fdc711bfcc173b96d8011d74b882335a3ed035eea922650b0a235",
+  "preview": "03-dry/ew3d-bld-res-rural-dry-010-v1-preview.png",
+  "rearPreview": "03-dry/ew3d-bld-res-rural-dry-010-v1-rear.png",
+  "koreanName": "흙둑 단열 주택",
+  "englishName": "rural dry berm-dry",
+  "dimensionsGameUnits": {
+    "width": 4.95,
+    "depth": 3.94,
+    "height": 3.05
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.18,
+        -0.07
+      ],
+      "size": [
+        4.1,
+        2,
+        3.2
+      ],
+      "rotation": 0
+    }
+  ]
+}

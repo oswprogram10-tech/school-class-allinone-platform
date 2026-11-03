@@ -1,0 +1,62 @@
+{
+  "number": 130,
+  "koreanName": "왕관패모",
+  "scientificName": "Fritillaria imperialis",
+  "modeledTaxon": "Fritillaria imperialis",
+  "slug": "fritillaria-imperialis",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "왕관패모"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-fritillaria-imperialis-002-v1",
+  "glb": "130-fritillaria-imperialis/ew3d-nature-flower-groundcover-fritillaria-imperialis-002-v1.glb",
+  "preview": "130-fritillaria-imperialis/ew3d-nature-flower-groundcover-fritillaria-imperialis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5907,
+    "depth": 0.5684,
+    "height": 0.8564
+  },
+  "triangles": 4490,
+  "bytes": 572544,
+  "habit": "clump",
+  "floralArchitecture": "crown",
+  "leafType": "whorled",
+  "signature": "clump / crown / whorled 잎 / 6갈래 기본 화피",
+  "petalColor": "DBAC7D",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.013545862844010437,
+        0.002614714515446535,
+        0.01601710845609547
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.013545862844010437,
+        0.002614714515446535,
+        0.01601710845609547
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "03f09317ed794308e48e3b6c91168d12ee98d0d4c7612b41f0bc9c35b68d2cb2",
+  "fileSHA256": "54e2447983f755d75553e3f47e759ffdf0313c1c0a62bebb0566a169ed2f2be6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

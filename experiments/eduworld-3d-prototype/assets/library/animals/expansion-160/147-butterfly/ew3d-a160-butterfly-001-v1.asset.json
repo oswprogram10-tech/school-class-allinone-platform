@@ -1,0 +1,187 @@
+{
+  "number": 147,
+  "groupNumber": 19,
+  "group": "날개·꽃 주변 관찰 곤충",
+  "koreanName": "나비",
+  "slug": "butterfly",
+  "silhouetteCue": "넓은 두 쌍 날개·곤봉형 더듬이",
+  "habitat": "풀밭·정원·숲",
+  "placement": "ground",
+  "scaleClass": "미소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/147-butterfly/ew3d-a160-butterfly-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "butterfly",
+  "form": "butterfly",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-butterfly-001-v1",
+  "glb": "147-butterfly/ew3d-a160-butterfly-001-v1.glb",
+  "preview": "147-butterfly/ew3d-a160-butterfly-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0812,
+    "depth": 0.0616,
+    "height": 0.0259
+  },
+  "triangles": 2624,
+  "bytes": 342836,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.009662113221414394,
+        0.01699372680224507,
+        0.019906321763505385
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.8575365629190411,
+        0.10088665446106367,
+        0.5044332723053183
+      ]
+    },
+    "leg.-1.0": {
+      "position": [
+        -0.020923076923076926,
+        0.00014588578140037518,
+        0.01629699584755866
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.1": {
+      "position": [
+        -0.020923076923076926,
+        0.00014588578140037518,
+        0.0025662266167894286
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.2": {
+      "position": [
+        -0.020923076923076926,
+        0.00014588578140037518,
+        -0.011164542613979802
+      ],
+      "kind": "limb-tip"
+    },
+    "eye.right": {
+      "position": [
+        0.008874437954024064,
+        0.01699372680224507,
+        0.021245369718068948
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.8575365629190411,
+        0.10088665446106367,
+        0.5044332723053183
+      ]
+    },
+    "leg.1.0": {
+      "position": [
+        0.020923076923076926,
+        0.00014588578140037518,
+        0.01629699584755866
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.1": {
+      "position": [
+        0.020923076923076926,
+        0.00014588578140037518,
+        0.0025662266167894286
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.2": {
+      "position": [
+        0.020923076923076926,
+        0.00014588578140037518,
+        -0.011164542613979802
+      ],
+      "kind": "limb-tip"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "ground-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "ground-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.012926170064915166,
+        0.030779927229364425
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "넓은 앞·뒷날개 네 장·가는 더듬이",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 147,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.1,
+    "eyeStyle": "faceted compound eye with small reflection",
+    "bodyPlan": "adult-insect",
+    "legCount": 6,
+    "antennaCount": 2,
+    "visibleBodyRegions": 3,
+    "wingCountRepresented": 4
+  },
+  "recommendedDisplayScale": 3.695498804717745,
+  "appliedScale": 1.0,
+  "geometrySHA256": "94581b88192f524e86bdb4137aefeed79be68163c4e7a4658c8c755972eb8490",
+  "fileSHA256": "06da72a9b3072aea51e0a7ef132e36e7cb2e27ce2845c3817d64cd9f3d233f3d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "147-butterfly/ew3d-a160-butterfly-001-v1-side.png",
+  "visualSignature": "넓은 앞·뒷날개 네 장·가는 더듬이 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 147,
+    "face": "옆 겹눈을 부드럽게 강조하고 가는 더듬이 구분",
+    "identity": "넓은 앞·뒷날개와 날개 무늬 유지",
+    "caution": "날개 무늬를 얼굴 눈으로 옮기지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

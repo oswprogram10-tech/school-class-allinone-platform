@@ -1,0 +1,77 @@
+{
+  "number": 55,
+  "koreanName": "금송",
+  "scientificName": "Sciadopitys verticillata",
+  "slug": "sciadopitys-verticillata",
+  "groupNumber": 11,
+  "group": "솔송·금송류",
+  "architecture": "umbrellaneedles",
+  "signature": "가지 끝에 우산살처럼 모인 굵은 잎",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-sciadopitys-verticillata-002-v1",
+  "glb": "055-sciadopitys-verticillata/ew3d-nature-conifer-sciadopitys-verticillata-002-v1.glb",
+  "preview": "055-sciadopitys-verticillata/ew3d-nature-conifer-sciadopitys-verticillata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.5556,
+    "depth": 4.4477,
+    "height": 5.7324
+  },
+  "triangles": 15278,
+  "bytes": 1932688,
+  "geometrySHA256": "a7bd8f84fbafd4101183a71ad56db35d5cb26cd906519d9aa8f0bf406111d6b9",
+  "fileSHA256": "f3bffd4e5d44df80810ad101fe9e893b9e678e7cefbfca4914f4928cc3059d0e",
+  "anchors": {
+    "root": {
+      "position": [
+        0.12301009228355975,
+        0.008702762957820367,
+        -0.021548052383564276
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.13536534840928205,
+        0.9389427629578203,
+        0.002811863209911298
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.12032114392172982,
+        5.45334276295782,
+        -0.21955612925049092
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.24596639999999995,
+      "height": 0.93024,
+      "center": [
+        0.12301009228355975,
+        0.47382276295782033,
+        -0.021548052383564276
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

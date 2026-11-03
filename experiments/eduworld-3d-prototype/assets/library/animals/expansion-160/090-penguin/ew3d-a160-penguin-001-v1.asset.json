@@ -1,0 +1,165 @@
+{
+  "number": 90,
+  "groupNumber": 12,
+  "group": "맹금·열대·특수 조류",
+  "koreanName": "펭귄",
+  "slug": "penguin",
+  "silhouetteCue": "서 있는 몸통·지느러미형 날개·짧은 다리",
+  "habitat": "숲·초원·열대·극지",
+  "placement": "ground",
+  "scaleClass": "다양",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/090-penguin/ew3d-a160-penguin-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "penguin",
+  "form": "penguin",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-penguin-001-v1",
+  "glb": "090-penguin/ew3d-a160-penguin-001-v1.glb",
+  "preview": "090-penguin/ew3d-a160-penguin-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4756,
+    "depth": 0.6873,
+    "height": 0.7247
+  },
+  "triangles": 2192,
+  "bytes": 287304,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.0825736717526472,
+        0.6434453510681047,
+        0.21580925645655943
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.0790030189526472,
+        0.6434453510681047,
+        0.22057012685655944
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.09350000000000001,
+        0.0,
+        0.060830304878048753
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.09350000000000001,
+        0.0,
+        0.060830304878048753
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.35193082476632265,
+        0.03333030487804875
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.6256558247663226,
+        0.15433030487804877
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.3623279123831613,
+        0.3436303048780488
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "곧게 선 몸·밝은 배·짧은 다리·지느러미형 날개",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 90,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 3,
+    "rearToesPerFoot": 1,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "bc780dd98d93ae8cf865e110734e962c99fe8234db78bf6628a2f8b5af7b632c",
+  "fileSHA256": "8532e1d0ac3af11be86cb5f7c65445da3de0c637afc444c5f82cba05966621fe",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "090-penguin/ew3d-a160-penguin-001-v1-side.png",
+  "visualSignature": "곧게 선 몸·밝은 배·짧은 다리·지느러미형 날개 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 90,
+    "face": "작은 옆눈을 어두운 머리와 분리",
+    "identity": "짧은 부리와 밝은 배, 지느러미형 날개 유지",
+    "caution": "부리를 둥근 포유류 코로 바꾸지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

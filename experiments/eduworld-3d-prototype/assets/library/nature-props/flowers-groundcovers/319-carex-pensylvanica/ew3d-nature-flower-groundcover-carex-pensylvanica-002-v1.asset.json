@@ -1,0 +1,86 @@
+{
+  "number": 319,
+  "koreanName": "펜실베이니아사초",
+  "scientificName": "Carex pensylvanica",
+  "modeledTaxon": "Carex pensylvanica",
+  "slug": "carex-pensylvanica",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "펜실베이니아사초"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-carex-pensylvanica-002-v1",
+  "glb": "319-carex-pensylvanica/ew3d-nature-flower-groundcover-carex-pensylvanica-002-v1.glb",
+  "preview": "319-carex-pensylvanica/ew3d-nature-flower-groundcover-carex-pensylvanica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.436,
+    "depth": 0.5768,
+    "height": 0.2195
+  },
+  "triangles": 2928,
+  "bytes": 376692,
+  "habit": "grass",
+  "floralArchitecture": "grass",
+  "leafType": "blade",
+  "signature": "grass / grass / blade 잎",
+  "petalColor": "D1C6A5",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.010245184455012879,
+        0.0003222238953570655,
+        -0.003587526921919826
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.05039222367009234,
+        0.0003222238953570655,
+        0.008831407621803327
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.08281580291393689,
+        0.0003222238953570655,
+        0.04040952738341548
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.0629165545804236,
+        0.0003222238953570655,
+        -0.1326297230882688
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.0685320842325315,
+        0.0003222238953570655,
+        0.15407943981918304
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "6ffbca87d4fee74abf3018ee00300aaa63ffec407e00a766b41b9bbf5a67641b",
+  "fileSHA256": "113e01cabdabe8d1f6ee404b08a85cdbaba5164656f3a0307bf218ad9184007d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 55,
+  "slug": "geoboard",
+  "variant": 2,
+  "koreanName": "대형 지오보드",
+  "variationName": "탁상 다각형 고무줄판",
+  "assetId": "ew3d-prop-edu-geoboard-002",
+  "glb": "ew3d-prop-edu-geoboard-002-v1.glb",
+  "preview": "ew3d-prop-edu-geoboard-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.05,
+    "depth": 0.7875,
+    "height": 0.3852
+  },
+  "triangles": 1218,
+  "bytes": 159724,
+  "meshSHA256": "949fb984d3e0d3e5e6dd88787a1210095bd588ab3449662285698494a2f8dfbd",
+  "features": [
+    "tabletop polygon and rectangle geoboard"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

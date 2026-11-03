@@ -1,0 +1,54 @@
+{
+  "number": 392,
+  "koreanName": "갈라진 쌍둥이 바위",
+  "scientificName": "designed landscape asset",
+  "group": "바위",
+  "groupNumber": 13,
+  "kind": "extra",
+  "form": "rock",
+  "designIndex": 9,
+  "variantCount": 1,
+  "seed": 11223,
+  "height": 1.0,
+  "slug": "rock-10",
+  "placement": "ground-root",
+  "sourceScope": "게임용 독자 조형",
+  "visualSignature": "갈라진 쌍둥이 바위",
+  "variant": 1,
+  "variantName": "갈라진 쌍둥이 바위",
+  "assetId": "ew3d-nature-landscape-plus-rock-10-001-v1",
+  "glb": "392-rock-10/ew3d-nature-landscape-plus-rock-10-001-v1.glb",
+  "preview": "392-rock-10/ew3d-nature-landscape-plus-rock-10-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.6554,
+    "depth": 1.2244,
+    "height": 0.85
+  },
+  "triangles": 136,
+  "bytes": 22692,
+  "anchors": {
+    "placement": {
+      "position": [
+        -0.009704842678291026,
+        0.0,
+        -0.03094631102734402
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "8315f1c7d87dca2dc9de2948b60a73be141e924ba836957a4487d6136e84de68",
+  "fileSHA256": "0f3e82ff45a81226692d617bd019e16e7551293968850cbb88db7b3a7ae80624",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

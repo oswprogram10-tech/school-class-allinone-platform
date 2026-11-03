@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 42,
+  "slug": "weatherinstruments",
+  "variant": 2,
+  "koreanName": "기상 관측 장비 세트",
+  "variationName": "탁상 관측 장비 모음",
+  "assetId": "ew3d-prop-edu-weatherinstruments-002",
+  "glb": "ew3d-prop-edu-weatherinstruments-002-v1.glb",
+  "preview": "ew3d-prop-edu-weatherinstruments-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.7333,
+    "height": 0.872
+  },
+  "triangles": 1304,
+  "bytes": 171472,
+  "meshSHA256": "24fed1abf23429ccc112bba33fd7cd25812f70f68e9f4d306a32f20a154f4ec7",
+  "features": [
+    "compact tabletop weather instruments"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

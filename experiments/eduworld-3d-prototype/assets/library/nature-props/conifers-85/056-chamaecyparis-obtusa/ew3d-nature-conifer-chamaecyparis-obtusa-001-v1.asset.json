@@ -1,0 +1,77 @@
+{
+  "number": 56,
+  "koreanName": "편백",
+  "scientificName": "Chamaecyparis obtusa",
+  "slug": "chamaecyparis-obtusa",
+  "groupNumber": 12,
+  "group": "편백·측백류",
+  "architecture": "fan",
+  "signature": "둥근 끝의 부채형 비늘잎 가지",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-chamaecyparis-obtusa-001-v1",
+  "glb": "056-chamaecyparis-obtusa/ew3d-nature-conifer-chamaecyparis-obtusa-001-v1.glb",
+  "preview": "056-chamaecyparis-obtusa/ew3d-nature-conifer-chamaecyparis-obtusa-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.9841,
+    "depth": 3.7222,
+    "height": 5.922
+  },
+  "triangles": 10586,
+  "bytes": 1341348,
+  "geometrySHA256": "3080c3bc7437f416b05983779f341adea65253f7a1071f49bcfa22da2dff62e3",
+  "fileSHA256": "cd87abf1edca0a758a3ded101b72b294d78773a6514ef365a3fee9988509d1e5",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.026908285228380624,
+        0.005994434376320412,
+        -0.08060651101533456
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.01290015952289231,
+        0.7019944343763204,
+        -0.07578508073222934
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.16501705297062083,
+        5.77699443437632,
+        -0.15556257603649254
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.26071,
+      "height": 0.696,
+      "center": [
+        -0.026908285228380624,
+        0.3539944343763204,
+        -0.08060651101533456
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

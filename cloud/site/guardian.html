@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="교사가 승인한 자녀의 주간 학습 요약과 포트폴리오를 확인합니다.">
+  <title>보호자 포털 · 생각쑥쑥</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/guardian.css">
+  <link rel="stylesheet" href="/guardian-extra.css">
+  <script defer src="/guardian.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">생각쑥쑥</a>
+    <a class="home-link" href="/notifications.html">알림 설정</a>
+    <a class="home-link" href="/">홈으로</a>
+  </header>
+  <main class="portal-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">FAMILY PORTAL</p>
+      <h1 id="page-title">아이의 배움을<br>함께 살펴보세요.</h1>
+      <p>교사가 직접 연결을 승인하고 공유한 주간 학습 기록만 보여드립니다. 성적 자동 공유와 외부 문자·메일 알림은 제공하지 않습니다.</p>
+      <div class="intro-note"><span aria-hidden="true">✓</span><span>자녀 연결은 초대 코드, 이메일 인증, 교사 승인을 거칩니다.</span></div>
+    </section>
+
+    <section class="panel" id="auth-panel" aria-labelledby="auth-title">
+      <div class="panel-heading">
+        <p class="eyebrow">보호자 계정</p>
+        <h2 id="auth-title">로그인</h2>
+        <p id="auth-description">등록한 이메일과 비밀번호로 로그인합니다.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="보호자 계정 메뉴">
+        <button class="tab is-active" type="button" role="tab" aria-selected="true" data-mode="login">로그인</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-mode="register">초대 코드로 가입</button>
+      </div>
+      <form id="login-form" class="form-stack">
+        <label>이메일<input name="email" type="email" autocomplete="username" required maxlength="254"></label>
+        <label>비밀번호<input name="password" type="password" autocomplete="current-password" required maxlength="200"></label>
+        <button class="primary" type="submit">보호자 포털 로그인</button>
+        <button class="text-button" id="reset-password" type="button">비밀번호를 잊으셨나요?</button>
+      </form>
+      <form id="register-form" class="form-stack" hidden>
+        <p class="form-help">교사가 알려준 보호자 초대 코드를 입력해 주세요. 가입 후 이메일 인증과 교사 승인을 마치면 자녀 기록을 볼 수 있습니다.</p>
+        <label>보호자 이름<input name="name" autocomplete="name" required maxlength="80"></label>
+        <label>초대 코드<input name="invite_code" autocomplete="off" required maxlength="128"></label>
+        <label>초대받은 이메일<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+        <label>비밀번호<input name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="200"><small>12자 이상으로 설정해 주세요.</small></label>
+        <button class="primary" type="submit">계정 만들기</button>
+      </form>
+      <p class="status" id="auth-status" role="status" aria-live="polite"></p>
+      <a class="verification-link" href="/email-verification.html">인증 메일 다시 보내기 / 인증 확인</a>
+    </section>
+
+    <section class="portal-content" id="portal-content" hidden aria-labelledby="welcome-title">
+      <div class="welcome-row">
+        <div><p class="eyebrow">내 보호자 포털</p><h2 id="welcome-title">자녀의 배움 기록</h2><p id="guardian-email"></p></div>
+        <button class="secondary" id="logout" type="button">로그아웃</button>
+      </div>
+      <div class="portal-tabs" role="tablist" aria-label="보호자 포털 메뉴">
+        <button class="tab is-active" type="button" role="tab" aria-selected="true" data-guardian-tab="records">주간 기록</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-guardian-tab="messages">메시지</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-guardian-tab="notices">가정통신문</button>
+      </div>
+      <div id="records-panel">
+        <form id="accept-invite-form" class="accept-invite-form">
+          <label>새 자녀 연결 초대 코드<input name="invite_code" autocomplete="off" required maxlength="128"></label>
+          <button class="secondary" type="submit">초대 코드 연결 요청</button>
+        </form>
+        <div id="children-list" class="children-list"></div>
+      </div>
+      <div id="messages-panel" class="portal-panel" hidden></div>
+      <div id="notices-panel" class="portal-panel" hidden></div>
+      <p class="status" id="portal-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer>궁금한 점이나 연결 정보 수정이 필요하면 담당 교사에게 문의해 주세요.</footer>
+</body>
+</html>

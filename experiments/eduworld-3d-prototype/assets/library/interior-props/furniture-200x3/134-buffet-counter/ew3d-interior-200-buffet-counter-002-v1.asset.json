@@ -1,0 +1,82 @@
+{
+  "number": 134,
+  "localIndex": 3,
+  "groupNumber": 14,
+  "group": "카페·식당 가구",
+  "koreanName": "뷔페 배식대",
+  "scientificName": "buffet counter",
+  "slug": "buffet-counter",
+  "form": "buffet-counter",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "2열·2단 수납 · 2분할 전면 · 보강·분할형",
+  "designFeatures": [
+    "2열·2단 수납",
+    "2분할 전면",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-buffet-counter-002-v1",
+  "glb": "134-buffet-counter/ew3d-interior-200-buffet-counter-002-v1.glb",
+  "preview": "134-buffet-counter/ew3d-interior-200-buffet-counter-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.9008,
+    "depth": 0.7959,
+    "height": 1.3275
+  },
+  "triangles": 388,
+  "bytes": 56692,
+  "anchors": {
+    "static-hinge-reference-00": {
+      "position": [
+        -0.9096,
+        0.41,
+        0.33914999999999995
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-01": {
+      "position": [
+        0.01200000000000001,
+        0.41,
+        0.33914999999999995
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "display-surface-02": {
+      "position": [
+        0.0,
+        0.874,
+        -0.01995000000000005
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "cdd9b27cad83c5d07008f1d31c02689db7876cfb764de0b93bf910c8ca6b7ab8",
+  "fileSHA256": "a2e8ac8353c4cec88839888d6574bccd9d298c7a852011b672dcfd6c62cd50ed",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

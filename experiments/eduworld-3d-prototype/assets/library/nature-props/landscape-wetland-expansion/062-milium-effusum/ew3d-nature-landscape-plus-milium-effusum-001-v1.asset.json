@@ -1,0 +1,73 @@
+{
+  "number": 62,
+  "koreanName": "밀리움 에푸숨",
+  "scientificName": "Milium effusum",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "airy",
+  "height": 0.65,
+  "seed": 451060108,
+  "variantCount": 2,
+  "slug": "milium-effusum",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가지 친 성긴 꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-milium-effusum-001-v1",
+  "glb": "062-milium-effusum/ew3d-nature-landscape-plus-milium-effusum-001-v1.glb",
+  "preview": "062-milium-effusum/ew3d-nature-landscape-plus-milium-effusum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.658,
+    "depth": 0.5875,
+    "height": 0.6854
+  },
+  "triangles": 3240,
+  "bytes": 415272,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.1200243922239658,
+        0.0005898596638500837,
+        -0.04184445545257079
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.12841904536468277,
+        0.0005898596638500837,
+        0.05475099718102258
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.022975607776034218,
+        0.0005898596638500837,
+        -0.04184445545257079
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "bbc65b3fc285516c2d0678c141f5d5ccc15c3633e06a216f0e07058085ce7eeb",
+  "fileSHA256": "a2c82357610b52b24713e2a41910a071606df7e434f4af139c835046db393f5b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

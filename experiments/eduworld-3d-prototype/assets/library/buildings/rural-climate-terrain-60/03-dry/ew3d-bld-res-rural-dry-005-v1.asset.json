@@ -1,0 +1,66 @@
+{
+  "number": 25,
+  "family": "dry",
+  "group": "고온·건조",
+  "name": "돔 거주 주택",
+  "slug": "dome",
+  "features": "둥근 돔 지붕·직사각 현관동",
+  "assetId": "ew3d-bld-res-rural-dry-005-v1",
+  "glb": "03-dry/ew3d-bld-res-rural-dry-005-v1.glb",
+  "dimensions": {
+    "width": 3.9,
+    "depth": 4.765,
+    "height": 3.1
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.0675,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 876,
+  "bytes": 116452,
+  "geometrySHA256": "7641e2dad27862dad325f22df4171a0b17c1d6a3d3d3947d5264dcbe4bce7d8c",
+  "fileSHA256": "a2c5dd2ffbbb31d833cdb65b02edd3de63b5d53d05264b361773808db5ed5341",
+  "preview": "03-dry/ew3d-bld-res-rural-dry-005-v1-preview.png",
+  "rearPreview": "03-dry/ew3d-bld-res-rural-dry-005-v1-rear.png",
+  "koreanName": "돔 거주 주택",
+  "englishName": "rural dry dome",
+  "dimensionsGameUnits": {
+    "width": 3.9,
+    "depth": 4.765,
+    "height": 3.1
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        0.98,
+        1.2675
+      ],
+      "size": [
+        1.55,
+        1.6,
+        1.35
+      ],
+      "rotation": 0
+    }
+  ]
+}

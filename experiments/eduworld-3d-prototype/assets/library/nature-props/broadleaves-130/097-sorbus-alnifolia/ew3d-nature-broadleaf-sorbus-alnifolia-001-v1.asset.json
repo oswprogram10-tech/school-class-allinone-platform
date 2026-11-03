@@ -1,0 +1,79 @@
+{
+  "number": 97,
+  "koreanName": "팥배나무",
+  "scientificName": "Sorbus alnifolia",
+  "slug": "sorbus-alnifolia",
+  "groupNumber": 20,
+  "group": "관상 열매 나무",
+  "architecture": "berries",
+  "leafType": "oval",
+  "signature": "톱니 있는 단엽·작은 붉은 열매",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-sorbus-alnifolia-001-v1",
+  "glb": "097-sorbus-alnifolia/ew3d-nature-broadleaf-sorbus-alnifolia-001-v1.glb",
+  "preview": "097-sorbus-alnifolia/ew3d-nature-broadleaf-sorbus-alnifolia-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.2546,
+    "depth": 4.9393,
+    "height": 5.2427
+  },
+  "triangles": 3104,
+  "bytes": 398784,
+  "geometrySHA256": "70450626b0335dcccd045451a356a4fcf44917fb114b4c1dc1412bfd20b590a1",
+  "fileSHA256": "93d1e857e79573f2f37759d635be1cd8e8c2df3ce9c23e07fc0a712d6069fb8e",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.007642703710944332,
+        0.004734162732400603,
+        -0.19754476221738781
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.046721465014811524,
+        1.7327341627324009,
+        -0.17121366143824404
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.013644167155594671,
+        4.2167341627324015,
+        -0.18545322715161514
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.27215999999999996,
+      "height": 1.7280000000000002,
+      "center": [
+        -0.007642703710944332,
+        0.8687341627324007,
+        -0.19754476221738781
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

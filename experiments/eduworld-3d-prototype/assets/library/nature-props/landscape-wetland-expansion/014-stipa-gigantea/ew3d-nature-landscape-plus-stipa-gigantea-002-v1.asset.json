@@ -1,0 +1,81 @@
+{
+  "number": 14,
+  "koreanName": "자이언트페더그라스",
+  "scientificName": "Stipa gigantea",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "airy",
+  "height": 1.2,
+  "seed": 2547632220,
+  "variantCount": 2,
+  "slug": "stipa-gigantea",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가지 친 성긴 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-stipa-gigantea-002-v1",
+  "glb": "014-stipa-gigantea/ew3d-nature-landscape-plus-stipa-gigantea-002-v1.glb",
+  "preview": "014-stipa-gigantea/ew3d-nature-landscape-plus-stipa-gigantea-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.5707,
+    "depth": 1.5034,
+    "height": 1.3894
+  },
+  "triangles": 6192,
+  "bytes": 787560,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.2827805400271,
+        0.0011770312226617099,
+        0.0947870781650349
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.31715302864850425,
+        0.0011770312226617099,
+        0.3280428050168628
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.032344530107587144,
+        0.0011770312226617099,
+        -0.2492029312964416
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.0625314599729,
+        0.0011770312226617099,
+        0.0947870781650349
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "ee096d94a6ef19d6b15c44cfc6a6ec35d3e3c6442db36e2ff7267d29f614c3cb",
+  "fileSHA256": "a3ee9e4e7040641bde9cc8223ca38d64117f1f5a4da3e1b82c2a5d5c4b8d5cf8",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

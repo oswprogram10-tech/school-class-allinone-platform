@@ -1,0 +1,72 @@
+{
+  "number": 39,
+  "localIndex": 8,
+  "groupNumber": 4,
+  "group": "테이블",
+  "koreanName": "중첩 테이블",
+  "scientificName": "nesting tables",
+  "slug": "nesting-tables",
+  "form": "nesting-tables",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "측면·뒤 보강대 · 직선 상판 · 보강·분할형",
+  "designFeatures": [
+    "측면·뒤 보강대",
+    "직선 상판",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-nesting-tables-002-v1",
+  "glb": "039-nesting-tables/ew3d-interior-200-nesting-tables-002-v1.glb",
+  "preview": "039-nesting-tables/ew3d-interior-200-nesting-tables-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0464,
+    "depth": 0.6825,
+    "height": 0.54
+  },
+  "triangles": 336,
+  "bytes": 48444,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.15839999999999999,
+        0.544,
+        -0.07875000000000001
+      ],
+      "kind": "work-surface"
+    },
+    "work-surface-01": {
+      "position": [
+        0.3216,
+        0.47400000000000003,
+        0.026249999999999996
+      ],
+      "kind": "work-surface"
+    },
+    "work-surface-02": {
+      "position": [
+        0.4848,
+        0.404,
+        0.13125
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "6adae61053db275fcf52fcf697d5afd4c99619fc16cbb66521990a93037fc481",
+  "fileSHA256": "656af17e6189d6b5cf1d66243d418e3baeaa0cbd692555f3566fab2b726451be",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

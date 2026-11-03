@@ -73,3 +73,18 @@ tests/device-results/
 dist/
 *.tsbuildinfo
 .firebase/
+
+# Generated local EduWorld galleries embed large preview payloads and are not
+# part of the Hosting/Cloud Run source allowlist.
+experiments/eduworld-3d-prototype/assets/library/buildings/urban-housing-134/entry-preview.html
+experiments/eduworld-3d-prototype/assets/library/buildings/urban-housing-134/gallery.html
+
+# Local release review cache (binary index, not a project artifact).
+.release-review.index
+
+# Local conversion build staging and synthetic test scratch.
+.build/
+.test-tmp/
+
+# Local cloud rollout state is operational metadata, not source.
+cloud/*deployment-state*.json

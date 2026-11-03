@@ -1,0 +1,171 @@
+{
+  "number": 51,
+  "groupNumber": 9,
+  "group": "소방·구조",
+  "name": "산악 구조 대원",
+  "slug": "mountain-rescuer",
+  "kind": "character",
+  "identifyingFeatures": "등산 헬멧·로프·구조 배낭",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "산악 구조 대원",
+  "scientificName": "mountain rescuer",
+  "form": "mountain-rescuer",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-mountain-rescuer-001-v1",
+  "glb": "051-mountain-rescuer/ew3d-c132-mountain-rescuer-001-v1.glb",
+  "preview": "051-mountain-rescuer/ew3d-c132-mountain-rescuer-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8385,
+    "depth": 0.4888,
+    "height": 1.733
+  },
+  "nominalBodyHeightGameUnits": 1.696,
+  "triangles": 4388,
+  "bytes": 564164,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.31256383766061,
+        0.9449883170570967,
+        0.14479659696842612
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2666225502130944,
+        0.9449883170570967,
+        0.2006830028158888
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.07881640491242237,
+        1.5594339464382003,
+        0.2088322569049188
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.0023916233662907224,
+        1.5594339464382003,
+        0.2088322569049188
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.03821239077306582,
+        1.5444970343298785,
+        0.07874902642142471
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.03821239077306582,
+        0.0,
+        0.11431310286981008
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.15506578481776057,
+        0.0,
+        0.11431310286981008
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.07864100327162894,
+        0.0,
+        0.11431310286981008
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.03821239077306582,
+        1.0364387993529447,
+        0.6680965789946677
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.03821239077306582,
+        0.05,
+        0.2443760110239051
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "vest 역할 의상",
+    "single 정적 자세",
+    "helmet 머리 장비",
+    "등에 붙은 fieldpack",
+    "ropeback 착용 소품",
+    "rope 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "helmet",
+    "primary": "rope",
+    "secondary": "ropeback",
+    "pose": "single"
+  },
+  "visualSignature": "둥근 곱슬 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · 등에 붙은 fieldpack · ropeback 착용 소품 · rope 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "8531d4389bcb711fd480701ba6d9657522356b36d63afbe5cbdeaa6366f62187",
+  "fileSHA256": "2cd26bfc0a1d9cbdf74aaae876bfa540a9ce8c5d6cc721c10c5e41a832c7d48b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "051-mountain-rescuer/ew3d-c132-mountain-rescuer-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

@@ -1,0 +1,52 @@
+{
+  "number": 1179,
+  "assetId": "ew3d-bld-cct-t11-04-a-v1",
+  "candidateId": "T11-04",
+  "groupId": "T11",
+  "domain": "교통",
+  "family": "항공 정비·관제·지원",
+  "name": "항공관제탑",
+  "koreanName": "항공관제탑",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "control",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "초대형 격납문·시야 확보·특수 설비",
+  "sourceRefs": [
+    "aviation",
+    "industry"
+  ],
+  "glb": "T11/ew3d-bld-cct-t11-04-a-v1.glb",
+  "preview": "T11/ew3d-bld-cct-t11-04-a-v1-preview.png",
+  "rearPreview": "T11/ew3d-bld-cct-t11-04-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 4.4,
+    "depth": 3.82,
+    "height": 8.0
+  },
+  "dimensions": {
+    "width": 4.4,
+    "depth": 3.82,
+    "height": 8.0
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.045,
+    "side": "+Z"
+  },
+  "triangles": 338,
+  "bytes": 48804,
+  "geometrySHA256": "c693d9ae33a55eeb1fe3f78b57c18316095b825cb016134415638273e4123cd1",
+  "fileSHA256": "224588a94fff297775d510ae32627ac532eb46a30c0ce3ff9c1084071036d8da",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

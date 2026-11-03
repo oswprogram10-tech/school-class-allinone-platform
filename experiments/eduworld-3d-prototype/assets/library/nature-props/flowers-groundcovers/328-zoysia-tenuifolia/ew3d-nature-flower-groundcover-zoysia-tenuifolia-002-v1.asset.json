@@ -1,0 +1,86 @@
+{
+  "number": 328,
+  "koreanName": "비단잔디",
+  "scientificName": "Zoysia tenuifolia",
+  "modeledTaxon": "Zoysia tenuifolia",
+  "slug": "zoysia-tenuifolia",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "비단잔디"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-zoysia-tenuifolia-002-v1",
+  "glb": "328-zoysia-tenuifolia/ew3d-nature-flower-groundcover-zoysia-tenuifolia-002-v1.glb",
+  "preview": "328-zoysia-tenuifolia/ew3d-nature-flower-groundcover-zoysia-tenuifolia-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2028,
+    "depth": 0.3129,
+    "height": 0.0629
+  },
+  "triangles": 2640,
+  "bytes": 339392,
+  "habit": "grass",
+  "floralArchitecture": "grass",
+  "leafType": "blade",
+  "signature": "grass / grass / blade 잎",
+  "petalColor": "C1CB9B",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.01635343612568544,
+        0.0,
+        -0.01075634853948887
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.049394125904024706,
+        0.0,
+        -0.0005356654789423869
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.0602350066147821,
+        0.0,
+        0.025452872635588826
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.05970154932502981,
+        0.0,
+        -0.11695703619185473
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.06432308498005945,
+        0.0,
+        0.11900229464403694
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "8f81351f1f38fd3afb8bad7551740415cdbf11bba8ec77769fcbe0b0de4bdbed",
+  "fileSHA256": "e299289e79c41449608d35d8aa913d14ee7d1da9aa36af498259daf53d354bd3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

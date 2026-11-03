@@ -1,0 +1,96 @@
+{
+  "number": 108,
+  "typeNumber": 32,
+  "family": "coliving",
+  "typeName": "코리빙 주거",
+  "groupNumber": 5,
+  "group": "생활 목적별 독립 주거",
+  "variant": 1,
+  "variantName": "작은 개인실",
+  "name": "코리빙 주거 · 작은 개인실",
+  "features": "작은 개인실",
+  "assetId": "ew3d-bld-res-urban-coliving-001-v1",
+  "glb": "32-coliving/ew3d-bld-res-urban-coliving-001-v1.glb",
+  "dimensions": {
+    "width": 5.4,
+    "depth": 6.62,
+    "height": 11.99
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 3.23,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 6464,
+  "bytes": 821100,
+  "geometrySHA256": "417ad538b9c3cb7508d4bf462fe1f4bf75931048d6498810ca2becd9b6e3a3d2",
+  "fileSHA256": "620bd257808b0ebb68bb9902bc72ac4bb81af0aa48697c91665f90cfc0a0b025",
+  "preview": "32-coliving/ew3d-bld-res-urban-coliving-001-v1-oblique.png",
+  "frontPreview": "32-coliving/ew3d-bld-res-urban-coliving-001-v1-front.png",
+  "sidePreview": "32-coliving/ew3d-bld-res-urban-coliving-001-v1-side.png",
+  "koreanName": "코리빙 주거",
+  "englishName": "urban coliving structure 1",
+  "dimensionsGameUnits": {
+    "width": 5.4,
+    "depth": 6.62,
+    "height": 11.99
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        5.935,
+        -0.81
+      ],
+      "size": [
+        5,
+        11.549999999999999,
+        4.6
+      ],
+      "rotation": 0,
+      "floors": 7
+    },
+    {
+      "center": [
+        0.0,
+        1.81,
+        1.69
+      ],
+      "size": [
+        3.5,
+        3.3,
+        1.8
+      ],
+      "rotation": 0,
+      "floors": 2
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 32,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

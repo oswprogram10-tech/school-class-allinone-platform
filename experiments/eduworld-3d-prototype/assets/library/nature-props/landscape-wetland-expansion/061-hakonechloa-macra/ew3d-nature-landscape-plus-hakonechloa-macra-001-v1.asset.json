@@ -1,0 +1,73 @@
+{
+  "number": 61,
+  "koreanName": "하코네풀",
+  "scientificName": "Hakonechloa macra",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "cascade",
+  "height": 0.3,
+  "seed": 4113075953,
+  "variantCount": 2,
+  "slug": "hakonechloa-macra",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "한쪽으로 흘러내리는 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-hakonechloa-macra-001-v1",
+  "glb": "061-hakonechloa-macra/ew3d-nature-landscape-plus-hakonechloa-macra-001-v1.glb",
+  "preview": "061-hakonechloa-macra/ew3d-nature-landscape-plus-hakonechloa-macra-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5279,
+    "depth": 0.4095,
+    "height": 0.2513
+  },
+  "triangles": 1272,
+  "bytes": 166608,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.10494702554251248,
+        0.00027019830603920264,
+        -0.02847129834535203
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1035369780283814,
+        0.00027019830603920264,
+        0.05258782274577525
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.015052974457487517,
+        0.00027019830603920264,
+        -0.02847129834535203
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "e6152b5a4fa207e8deccb35a4caa70cf03ed9defdc4015a6bf783d0d329b859b",
+  "fileSHA256": "86015a5a12c1c207b282ac6ffefa1a44017d59cab81d8fb7da35b5be5f48f01c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

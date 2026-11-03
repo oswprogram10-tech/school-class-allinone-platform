@@ -1,0 +1,65 @@
+{
+  "number": 298,
+  "koreanName": "누탈검정말",
+  "scientificName": "Elodea nuttallii",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "whorled",
+  "height": 0.45,
+  "seed": 1824141230,
+  "variantCount": 2,
+  "slug": "elodea-nuttallii",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "수중 줄기의 돌려나는 짧은 잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-elodea-nuttallii-002-v1",
+  "glb": "298-elodea-nuttallii/ew3d-nature-landscape-plus-elodea-nuttallii-002-v1.glb",
+  "preview": "298-elodea-nuttallii/ew3d-nature-landscape-plus-elodea-nuttallii-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.473,
+    "depth": 0.4627,
+    "height": 0.4661
+  },
+  "triangles": 5856,
+  "bytes": 743944,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0010391378919270555,
+        0.0005437088818551699,
+        0.008799037653942049
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        0.0010391378919270555,
+        0.5630437088818552,
+        0.008799037653942049
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "86eb58f4ee25b1127609c318410576068f186f52f0c6b5f2ba0be211927d0cff",
+  "fileSHA256": "f3f38161d9e788fec6b6af38cff99e3fb110b68cc2e8c72605880a43b7472764",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

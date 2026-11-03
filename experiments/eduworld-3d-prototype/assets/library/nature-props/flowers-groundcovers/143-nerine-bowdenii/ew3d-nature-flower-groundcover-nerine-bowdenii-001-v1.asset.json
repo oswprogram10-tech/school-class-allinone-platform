@@ -1,0 +1,62 @@
+{
+  "number": 143,
+  "koreanName": "네리네",
+  "scientificName": "Nerine bowdenii",
+  "modeledTaxon": "Nerine bowdenii",
+  "slug": "nerine-bowdenii",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "네리네"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-nerine-bowdenii-001-v1",
+  "glb": "143-nerine-bowdenii/ew3d-nature-flower-groundcover-nerine-bowdenii-001-v1.glb",
+  "preview": "143-nerine-bowdenii/ew3d-nature-flower-groundcover-nerine-bowdenii-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6649,
+    "depth": 0.6469,
+    "height": 0.4206
+  },
+  "triangles": 1308,
+  "bytes": 171540,
+  "habit": "clump",
+  "floralArchitecture": "spider",
+  "leafType": "blade",
+  "signature": "clump / spider / blade 잎 / 6갈래 기본 화피",
+  "petalColor": "E0B7D0",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.009273640452699072,
+        0.0011542428730528388,
+        0.0349810278381259
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.009273640452699072,
+        0.0011542428730528388,
+        0.0349810278381259
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "146365bc19cef72963f88022cb966546b40e08c8b32def4e8219fbf1da97183f",
+  "fileSHA256": "cd9fa0e680ca2dc81d912a8654a98ebd8bfea31df51c73d23becdbc2b603376f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "number": 343,
+  "koreanName": "아포노게톤 울바세우스",
+  "scientificName": "Aponogeton ulvaceus",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "wavy-rosette",
+  "height": 0.5,
+  "seed": 4106945113,
+  "variantCount": 2,
+  "slug": "aponogeton-ulvaceus",
+  "source": {
+    "title": "Tropica aquatic plant profiles",
+    "url": "https://tropica.com/en/plants/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "큰 물결 모양 잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-aponogeton-ulvaceus-002-v1",
+  "glb": "343-aponogeton-ulvaceus/ew3d-nature-landscape-plus-aponogeton-ulvaceus-002-v1.glb",
+  "preview": "343-aponogeton-ulvaceus/ew3d-nature-landscape-plus-aponogeton-ulvaceus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7884,
+    "depth": 0.4673,
+    "height": 0.4925
+  },
+  "triangles": 1512,
+  "bytes": 196640,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.1291223465550783,
+        0.011405651061942456,
+        0.026946593738771937
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.1291223465550783,
+        0.6364056510619425,
+        0.026946593738771937
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "86449482b3222a4da5004e27563e93790c9709a04af0577a962c869a69f183bd",
+  "fileSHA256": "e1baaf0a9f40600962758cf5373548449082762a858a1a069e9bed83c77bf589",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

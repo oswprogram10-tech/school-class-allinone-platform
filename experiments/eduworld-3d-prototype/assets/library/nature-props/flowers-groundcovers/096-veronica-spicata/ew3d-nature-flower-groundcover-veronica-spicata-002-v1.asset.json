@@ -1,0 +1,62 @@
+{
+  "number": 96,
+  "koreanName": "꼬리풀",
+  "scientificName": "Veronica spicata",
+  "modeledTaxon": "Veronica spicata",
+  "slug": "veronica-spicata",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "꼬리풀"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-veronica-spicata-002-v1",
+  "glb": "096-veronica-spicata/ew3d-nature-flower-groundcover-veronica-spicata-002-v1.glb",
+  "preview": "096-veronica-spicata/ew3d-nature-flower-groundcover-veronica-spicata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4038,
+    "depth": 0.3837,
+    "height": 0.7215
+  },
+  "triangles": 8576,
+  "bytes": 1087356,
+  "habit": "clump",
+  "floralArchitecture": "spike",
+  "leafType": "lance",
+  "signature": "clump / spike / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "A4B5D9",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.016085744805964766,
+        0.001526239412406203,
+        -0.013120749538178988
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.016085744805964766,
+        0.001526239412406203,
+        -0.013120749538178988
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "9687688052d363d8aaeae37895c24757c278fc65117ccfff9e7dcb6812e2ba91",
+  "fileSHA256": "5ea75c64121833ff232932dfabf41afaac769925a96667d3833aa225e82678f1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

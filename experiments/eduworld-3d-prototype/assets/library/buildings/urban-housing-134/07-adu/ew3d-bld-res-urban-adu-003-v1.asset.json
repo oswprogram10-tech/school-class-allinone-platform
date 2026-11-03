@@ -1,0 +1,96 @@
+{
+  "number": 22,
+  "typeNumber": 7,
+  "family": "adu",
+  "typeName": "부속 주거동 ADU",
+  "groupNumber": 1,
+  "group": "독립·소규모 주거",
+  "variant": 3,
+  "variantName": "차고 위 주거",
+  "name": "부속 주거동 ADU · 차고 위 주거",
+  "features": "차고 위 주거",
+  "assetId": "ew3d-bld-res-urban-adu-003-v1",
+  "glb": "07-adu/ew3d-bld-res-urban-adu-003-v1.glb",
+  "dimensions": {
+    "width": 4.905,
+    "depth": 4.7599,
+    "height": 4.1283
+  },
+  "entrance": {
+    "x": 0.9775,
+    "y": 0.0,
+    "z": 1.66503,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 932,
+  "bytes": 124104,
+  "geometrySHA256": "e070de7ac685d37fdbf2a03165bc86774e16867e692b9a9f483b0fca60a24a32",
+  "fileSHA256": "568427333d2ba8c45c1aa9a13a69352b4786f93809672ee5ff6e0cdd1ac9af23",
+  "preview": "07-adu/ew3d-bld-res-urban-adu-003-v1-oblique.png",
+  "frontPreview": "07-adu/ew3d-bld-res-urban-adu-003-v1-front.png",
+  "sidePreview": "07-adu/ew3d-bld-res-urban-adu-003-v1-side.png",
+  "koreanName": "부속 주거동 ADU",
+  "englishName": "urban adu structure 3",
+  "dimensionsGameUnits": {
+    "width": 4.905,
+    "depth": 4.7599,
+    "height": 4.1283
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        -0.3725,
+        0.985,
+        -0.535
+      ],
+      "size": [
+        3.8,
+        1.65,
+        3.1
+      ],
+      "rotation": 0,
+      "floors": 1
+    },
+    {
+      "center": [
+        -0.5725,
+        2.635,
+        -0.735
+      ],
+      "size": [
+        3.4,
+        1.65,
+        2.9
+      ],
+      "rotation": 0,
+      "floors": 1
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 7,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

@@ -1,0 +1,53 @@
+{
+  "number": 1258,
+  "assetId": "ew3d-bld-cct-t14-09-b-v1",
+  "candidateId": "T14-09",
+  "groupId": "T14",
+  "domain": "교통",
+  "family": "화물·물류·환적",
+  "name": "냉장물류창고",
+  "koreanName": "냉장물류창고",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "warehouse",
+  "interiorType": "workshop",
+  "assetUnit": "독립 건물/복합시설 후보",
+  "visualFocus": "하역 도크·트럭 회차·크로스도킹",
+  "sourceRefs": [
+    "industry",
+    "transport",
+    "port"
+  ],
+  "glb": "T14/ew3d-bld-cct-t14-09-b-v1.glb",
+  "preview": "T14/ew3d-bld-cct-t14-09-b-v1-preview.png",
+  "rearPreview": "T14/ew3d-bld-cct-t14-09-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 10.46,
+    "depth": 8.2015,
+    "height": 5.33
+  },
+  "dimensions": {
+    "width": 10.46,
+    "depth": 8.2015,
+    "height": 5.33
+  },
+  "entrance": {
+    "x": -4.3688,
+    "y": 0.18,
+    "z": 3.43075,
+    "side": "+Z"
+  },
+  "triangles": 668,
+  "bytes": 89800,
+  "geometrySHA256": "c3085cf46ffac85d7a51dab14da06b4d20b1c3e07808d1b01c51febe1337a797",
+  "fileSHA256": "a4c2ae71618886592b2a67e641e203d467de90ff5e2f2408477b2a94e25c523e",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

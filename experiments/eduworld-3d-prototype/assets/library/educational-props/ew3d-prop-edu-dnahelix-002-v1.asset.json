@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 22,
+  "slug": "dnahelix",
+  "variant": 2,
+  "koreanName": "DNA 이중 나선 조형물",
+  "variationName": "휘어진 나선 구조",
+  "assetId": "ew3d-prop-edu-dnahelix-002",
+  "glb": "ew3d-prop-edu-dnahelix-002-v1.glb",
+  "preview": "ew3d-prop-edu-dnahelix-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7,
+    "depth": 0.56,
+    "height": 1.4484
+  },
+  "triangles": 4484,
+  "bytes": 571176,
+  "meshSHA256": "bc0effdd8d4921e3471db58026c820ad5bb49c1c8ecb0fe9495fe876b4424031",
+  "features": [
+    "bowed helix on central support"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

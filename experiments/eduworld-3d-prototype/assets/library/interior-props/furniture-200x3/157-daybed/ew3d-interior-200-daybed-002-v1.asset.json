@@ -1,0 +1,61 @@
+{
+  "number": 157,
+  "localIndex": 6,
+  "groupNumber": 16,
+  "group": "침실 가구",
+  "koreanName": "데이베드",
+  "scientificName": "daybed",
+  "slug": "daybed",
+  "form": "daybed",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "측면·뒤 보강대 · legs 침상 하부 · 보강·분할형",
+  "designFeatures": [
+    "측면·뒤 보강대",
+    "legs 침상 하부",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-daybed-002-v1",
+  "glb": "157-daybed/ew3d-interior-200-daybed-002-v1.glb",
+  "preview": "157-daybed/ew3d-interior-200-daybed-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8064,
+    "depth": 1.9425,
+    "height": 0.94
+  },
+  "triangles": 204,
+  "bytes": 31828,
+  "anchors": {
+    "lie-down-00": {
+      "position": [
+        0.009600000000000025,
+        0.525,
+        0.0
+      ],
+      "kind": "lie-down",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "ee1cc62546e3ba21afa917ad23164d9dafc2fce351db1f1995b8e5ff506f9055",
+  "fileSHA256": "77ee8efaf4bf44f97a719c473ae96107133174966428d466339e6e8775bcca81",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

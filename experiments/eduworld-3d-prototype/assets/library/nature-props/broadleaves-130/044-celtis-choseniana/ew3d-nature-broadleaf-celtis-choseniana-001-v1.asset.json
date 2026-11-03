@@ -1,0 +1,79 @@
+{
+  "number": 44,
+  "koreanName": "검팽나무",
+  "scientificName": "Celtis choseniana",
+  "slug": "celtis-choseniana",
+  "groupNumber": 9,
+  "group": "느티·팽나무 계열",
+  "architecture": "shade",
+  "leafType": "toothed",
+  "signature": "굵은 가지·비대칭 타원형 잎",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-celtis-choseniana-001-v1",
+  "glb": "044-celtis-choseniana/ew3d-nature-broadleaf-celtis-choseniana-001-v1.glb",
+  "preview": "044-celtis-choseniana/ew3d-nature-broadleaf-celtis-choseniana-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.0427,
+    "depth": 6.4317,
+    "height": 5.6305
+  },
+  "triangles": 2592,
+  "bytes": 333496,
+  "geometrySHA256": "f13ac4f96de6217bb770327a6da85d1e85f47b24d02c2afc31c5b099b6fc07ce",
+  "fileSHA256": "b4fcf35c565714ff8279b1f1182231e804341b9fe41e266df5c0fb619695fb16",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.1481763180311717,
+        0.004548165175850799,
+        0.09378658102772497
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.15786870983751336,
+        1.4545481651758507,
+        0.11295268385932458
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.04027809047124255,
+        4.528548165175851,
+        0.10677378535762895
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.380016,
+      "height": 1.45,
+      "center": [
+        0.1481763180311717,
+        0.7295481651758507,
+        0.09378658102772497
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

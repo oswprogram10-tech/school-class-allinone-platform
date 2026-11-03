@@ -1,0 +1,171 @@
+{
+  "number": 41,
+  "groupNumber": 7,
+  "group": "식음료·조리",
+  "name": "시장 먹거리 판매원",
+  "slug": "market-food-vendor",
+  "kind": "character",
+  "identifyingFeatures": "판매 앞치마·집게·음식 용기",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "시장 먹거리 판매원",
+  "scientificName": "market food vendor",
+  "form": "market-food-vendor",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-market-food-vendor-001-v1",
+  "glb": "041-market-food-vendor/ew3d-c132-market-food-vendor-001-v1.glb",
+  "preview": "041-market-food-vendor/ew3d-c132-market-food-vendor-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7773,
+    "depth": 0.437,
+    "height": 1.733
+  },
+  "nominalBodyHeightGameUnits": 1.696,
+  "triangles": 3000,
+  "bytes": 388608,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2819723204121982,
+        0.9449883170570967,
+        0.09280777524457046
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2972140674615062,
+        0.9449883170570967,
+        0.14869418109203314
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.048224887664010556,
+        1.5594339464382003,
+        0.15684343518106317
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.032983140614702526,
+        1.5594339464382003,
+        0.15684343518106317
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.007620873524654015,
+        1.5444970343298785,
+        0.026760204697569068
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.007620873524654015,
+        0.0,
+        0.06232428114595443
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.12447426756934878,
+        0.0,
+        0.06232428114595443
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.10923252052004075,
+        0.0,
+        0.06232428114595443
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.007620873524654015,
+        1.0364387993529447,
+        0.616107757270812
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.007620873524654015,
+        0.05,
+        0.21850138257786386
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "apron 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "pouch 착용 소품",
+    "tongs 손 도구",
+    "tongs 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "apron",
+    "headgear": "cap",
+    "primary": "tongs",
+    "secondary": "pouch",
+    "pose": "single"
+  },
+  "visualSignature": "뒤로 묶은 머리 · apron 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · tongs 손 도구 · tongs 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "1a4dad70a88a3a5012775f66df29318a010e39e38f10c578641fc5f9ee51c175",
+  "fileSHA256": "abae53ac8efc049c8abff423d063f118d6e353a88a11e28bf5260b0feff589f4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "041-market-food-vendor/ew3d-c132-market-food-vendor-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

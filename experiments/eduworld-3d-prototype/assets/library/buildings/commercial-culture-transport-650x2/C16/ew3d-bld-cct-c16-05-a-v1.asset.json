@@ -1,0 +1,52 @@
+{
+  "number": 353,
+  "assetId": "ew3d-bld-cct-c16-05-a-v1",
+  "candidateId": "C16-05",
+  "groupId": "C16",
+  "domain": "상업·생활",
+  "family": "돌봄·반려·생활 지원",
+  "name": "가족상담센터",
+  "koreanName": "가족상담센터",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "care",
+  "interiorType": "learning",
+  "assetUnit": "독립 건물/점포 유형",
+  "visualFocus": "차량 승하차부·안전 출입·돌봄 공간",
+  "sourceRefs": [
+    "industry",
+    "bca"
+  ],
+  "glb": "C16/ew3d-bld-cct-c16-05-a-v1.glb",
+  "preview": "C16/ew3d-bld-cct-c16-05-a-v1-preview.png",
+  "rearPreview": "C16/ew3d-bld-cct-c16-05-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.0,
+    "depth": 5.51,
+    "height": 3.33
+  },
+  "dimensions": {
+    "width": 6.0,
+    "depth": 5.51,
+    "height": 3.33
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.855,
+    "side": "+Z"
+  },
+  "triangles": 716,
+  "bytes": 96456,
+  "geometrySHA256": "2a9589a939bb0ad2b04af11830217c2bb3e31c2e46f5d452d20ae7fbe4a79813",
+  "fileSHA256": "07ae3e54c2fdea49a0653fab8f0dbfc3cd4db5ee26718373d62b7d1ac0f9ea68",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

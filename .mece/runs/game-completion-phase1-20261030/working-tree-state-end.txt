@@ -1,0 +1,183 @@
+﻿branch=codex/integrate-remote-main-20261019
+head=688f2ef5dd868820b6c62bd6890084a16228a440
+generated=2026-10-30T03:04:21.1955118+09:00
+start_entries=119 (modified 42, untracked 77)
+end_entries=126
+
+--- git status --porcelain ---
+ M .mece/SYNTHESIS.md
+ M .mece/WAVE.md
+ M README.md
+ M cloud/api_server.py
+ M cloud/assessment_data.py
+ M cloud/backup_scope.py
+ M cloud/backup_service.py
+ M cloud/class_showcase.py
+ M cloud/classroom_data.py
+ M cloud/evaluation_growth.py
+ M cloud/evaluation_media.py
+ M cloud/firestore.indexes.json
+ M cloud/game_content.py
+ M cloud/game_service.py
+ M cloud/games_runtime.js
+ M cloud/growth_timeline.py
+ M cloud/guardian_engagement.py
+ M cloud/requirements.txt
+ M cloud/server_game_gateway.js
+ M cloud/server_game_service.py
+ M cloud/service_container.py
+ M cloud/site/cloud-games.css
+ M cloud/site/cloud-games.js
+ M cloud/site/game-content-student.html
+ M cloud/site/game-entry.js
+ M cloud/site/game-server-entry.html
+ M cloud/site/game-server-entry.js
+ M cloud/site/guardian.html
+ M cloud/site/index.html
+ M cloud/tasks_announcements.py
+ M docs/local-online-migration-v2.md
+ M scripts/firebase_deploy.py
+ M scripts/firebase_prepare.py
+ M tests/test_cloud_eduworld_registration.js
+ M tests/test_cloud_games_runtime.js
+ M tests/test_external_links.py
+ M tests/test_firebase_backup.py
+ M tests/test_firebase_stage5.py
+ M tests/test_game_content.py
+ M tests/test_game_report.py
+ M tests/test_server_game_gateway.js
+ M tests/test_server_game_pipeline.py
+ M "\352\262\214\354\236\204_\354\204\234\353\262\204/source_games/drawer-sort/src/components/game/CanvasViewport.tsx"
+ M "\354\204\234\353\262\204/essay_api.py"
+ M "\354\204\234\353\262\204/essay_service.py"
+ M "\354\204\234\353\262\204/installed_modules/drawer-sort/assets/index-wU9_0S8S.js"
+ M "\355\225\231\354\203\235\354\232\251_\355\224\204\353\241\234\352\267\270\353\236\250/essay.js"
+?? .mece/cells/APP-SSO-FIRESTORE-20261028/
+?? .mece/cells/EW-ANIMAL-FACE-APPLY-20261027/
+?? .mece/cells/EW-ANIMAL-FACE-PLAN-20261027/
+?? .mece/cells/EW-ANIMAL-STANCE-20261027/
+?? .mece/cells/EW-BUILDING-TAXONOMY-20261026/
+?? .mece/cells/EW-BUILDINGS-650X2-20261026/
+?? .mece/cells/EW-CITY-EDITOR-20261028/
+?? .mece/cells/EW-CITY-WORKSPACE-20261029/
+?? .mece/cells/EW-CITY-WORLD-ANTIGRAVITY-20261028/
+?? .mece/cells/EW-FACILITY-PRODUCTION-20261027/
+?? .mece/cells/EW-LANDMARK-DOORS-20261028/
+?? .mece/cells/EW-LANDMARK-ENTRANCES-20261027/
+?? .mece/cells/EW-LANDMARK-PHASE2-20261027/
+?? .mece/cells/EW-LANDMARK-PHASE3-20261027/
+?? .mece/cells/EW-LANDMARK-PHASE4-20261028/
+?? .mece/cells/EW-LANDMARK-PILOT-20261027/
+?? .mece/cells/EW-LANDMARK-PLAN-20261027/
+?? .mece/cells/EW-LANDMARK-REFERENCES-20261026/
+?? .mece/cells/EW-MISSING-FACILITIES-20261027/
+?? .mece/cells/EW-PEOPLE-ANIMALS-20261027/
+?? .mece/cells/EW-PREVIEW-WALK-FIX-20261029/
+?? .mece/cells/EW-RURAL-HOUSING-20261026/
+?? .mece/cells/EW-URBAN-HOUSING-134-20261027/
+?? .mece/runs/APP-SSO-FIRESTORE-20261028.md
+?? .mece/runs/B08-B10-REVIEW-20261027/
+?? .mece/runs/B09-OFFLINE-SW-20261027/
+?? .mece/runs/B21-B22-RELEASE-20261029/
+?? .mece/runs/DIRECT-MIGRATION-V3-20261029/
+?? .mece/runs/EW-ANIMAL-FACE-APPLY-20261027/
+?? .mece/runs/EW-ANIMAL-STANCE-20261027/
+?? .mece/runs/EW-BUILDING-TAXONOMY-20261026/
+?? .mece/runs/EW-BUILDINGS-650X2-20261026/
+?? .mece/runs/EW-CITY-WORLD-ANTIGRAVITY-20261028/
+?? .mece/runs/EW-FACILITY-PRODUCTION-20261027/
+?? .mece/runs/EW-LANDMARK-DOORS-20261028/
+?? .mece/runs/EW-LANDMARK-ENTRANCES-20261027/
+?? .mece/runs/EW-LANDMARK-PHASE2-20261027/
+?? .mece/runs/EW-LANDMARK-PHASE3-20261027/
+?? .mece/runs/EW-LANDMARK-PHASE4-20261028/
+?? .mece/runs/EW-LANDMARK-PILOT-20261027/
+?? .mece/runs/EW-MISSING-FACILITIES-20261027/
+?? .mece/runs/EW-PEOPLE-ANIMALS-20261027/
+?? .mece/runs/EW-RELEASE-20261029/
+?? .mece/runs/EW-RURAL-HOUSING-20261026/
+?? .mece/runs/EW-URBAN-HOUSING-134-20261027/
+?? .mece/runs/game-completion-phase1-20261030/
+?? .mece/runs/game-execution-live-20261030/
+?? .release-review.index
+?? cloud/direct_migration.py
+?? cloud/direct_migration_routes.py
+?? cloud/notifications.py
+?? cloud/notifications_routes.py
+?? cloud/site/migration-connect.html
+?? cloud/site/migration-connect.js
+?? cloud/site/notifications.css
+?? cloud/site/notifications.html
+?? cloud/site/notifications.js
+?? cloud/site/push-sw.js
+?? docs/game-modules/online-game-execution-completion-plan-2026-10-30.md
+?? docs/game-modules/online-game-execution-coverage-2026-10-29.md
+?? docs/game-modules/online-game-execution-work-report-2026-10-29.md
+?? docs/game-modules/phase1-completion-opencode-prompt-2026-10-30.md
+?? docs/game-modules/phase1-completion-report-2026-10-30.md
+?? docs/local-online-direct-migration-v3.md
+?? docs/research/b23-notification-implementation-2026-10-29.md
+?? experiments/eduworld-3d-prototype/assets/library/animals/research/face-deformation-plan-2026-10-27/face-plan.tsv
+?? experiments/eduworld-3d-prototype/assets/library/buildings/urban-housing-134/entry-preview.html
+?? experiments/eduworld-3d-prototype/assets/library/buildings/urban-housing-134/gallery.html
+?? scripts/start_demo_emulators.ps1
+?? scripts/test_direct_migration_local.py
+?? tests/local_demo_api_server.py
+?? tests/run_game_execution_browser.js
+?? tests/run_game_execution_live.js
+?? tests/test_direct_migration.py
+?? tests/test_direct_migration_ui.js
+?? tests/test_game_execution_handoff.js
+?? tests/test_game_execution_status.py
+?? "\354\204\234\353\262\204/direct_migration.py"
+?? "\355\225\231\354\203\235\354\232\251_\355\224\204\353\241\234\352\267\270\353\236\250/direct-migration-ui.js"
+
+--- diff --stat (tracked) ---
+ .mece/SYNTHESIS.md                                 | 99 ++++++++++++++++++++++
+ .mece/WAVE.md                                      | 89 ++++++++++++++++++-
+ README.md                                          |  4 +-
+ cloud/api_server.py                                | 38 +++++++++
+ cloud/assessment_data.py                           | 61 +++++++++++--
+ cloud/backup_scope.py                              | 43 ++++++++++
+ cloud/backup_service.py                            | 10 ++-
+ cloud/class_showcase.py                            |  2 +
+ cloud/classroom_data.py                            | 28 ++++--
+ cloud/evaluation_growth.py                         | 14 ++-
+ cloud/evaluation_media.py                          | 35 +++++---
+ cloud/firestore.indexes.json                       | 16 +++-
+ cloud/game_content.py                              | 15 +++-
+ cloud/game_service.py                              | 28 +++++-
+ cloud/games_runtime.js                             |  8 +-
+ cloud/growth_timeline.py                           |  2 +
+ cloud/guardian_engagement.py                       | 30 +++++--
+ cloud/requirements.txt                             |  1 +
+ cloud/server_game_gateway.js                       |  7 +-
+ cloud/server_game_service.py                       |  3 +-
+ cloud/service_container.py                         | 23 ++++-
+ cloud/site/cloud-games.css                         |  2 +
+ cloud/site/cloud-games.js                          | 22 +++--
+ cloud/site/game-content-student.html               |  2 +-
+ cloud/site/game-entry.js                           |  6 +-
+ cloud/site/game-server-entry.html                  |  3 +-
+ cloud/site/game-server-entry.js                    | 15 +++-
+ cloud/site/guardian.html                           |  1 +
+ cloud/site/index.html                              |  2 +
+ cloud/tasks_announcements.py                       | 56 +++++++++++-
+ docs/local-online-migration-v2.md                  |  2 +
+ scripts/firebase_deploy.py                         |  2 +-
+ scripts/firebase_prepare.py                        | 24 +++++-
+ tests/test_cloud_eduworld_registration.js          | 24 +++++-
+ tests/test_cloud_games_runtime.js                  | 11 ++-
+ tests/test_external_links.py                       | 65 ++++++++++++--
+ tests/test_firebase_backup.py                      | 54 ++++++++++++
+ tests/test_firebase_stage5.py                      | 26 ++++--
+ tests/test_game_content.py                         | 31 +++++++
+ tests/test_game_report.py                          |  7 +-
+ tests/test_server_game_gateway.js                  | 15 +++-
+ tests/test_server_game_pipeline.py                 |  2 +
+ .../src/components/game/CanvasViewport.tsx"        |  5 ++
+ "\354\204\234\353\262\204/essay_api.py"            |  3 +
+ "\354\204\234\353\262\204/essay_service.py"        | 27 +++---
+ .../drawer-sort/assets/index-wU9_0S8S.js"          |  2 +-
+ .../essay.js"                                      | 14 ++-
+ 47 files changed, 873 insertions(+), 106 deletions(-)

@@ -1,0 +1,86 @@
+{
+  "number": 274,
+  "koreanName": "노랑꽃무늬광대나물",
+  "scientificName": "Lamiastrum galeobdolon",
+  "modeledTaxon": "Lamiastrum galeobdolon",
+  "slug": "lamiastrum-galeobdolon",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "노랑꽃무늬광대나물"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-lamiastrum-galeobdolon-002-v1",
+  "glb": "274-lamiastrum-galeobdolon/ew3d-nature-flower-groundcover-lamiastrum-galeobdolon-002-v1.glb",
+  "preview": "274-lamiastrum-galeobdolon/ew3d-nature-flower-groundcover-lamiastrum-galeobdolon-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4702,
+    "depth": 0.6349,
+    "height": 0.2164
+  },
+  "triangles": 10256,
+  "bytes": 1300192,
+  "habit": "mat",
+  "floralArchitecture": "snap",
+  "leafType": "heart",
+  "signature": "mat / snap / heart 잎 / 5갈래 기본 화피 / 특징적 반점",
+  "petalColor": "E6D596",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0039025644439267537,
+        0.004516698992143748,
+        0.006998000615524358
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04829844150979508,
+        0.004516698992143748,
+        0.02073125472520995
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.09900724498750933,
+        0.004516698992143748,
+        0.05565134722312009
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.06214824628489973,
+        0.004516698992143748,
+        -0.13570097767324246
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.0683580781671243,
+        0.004516698992143748,
+        0.18135116362927908
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "576c1abbeda1cf5c0d999e2f8f3fcde0190578454cd2e0f3946b68dc05ce8129",
+  "fileSHA256": "172b8a91756a777124f95b7a7981a380ba596dc98bcba8dc8cd71a283f2794fa",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

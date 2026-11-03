@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 62,
+  "slug": "teachingclock",
+  "variant": 2,
+  "koreanName": "톱니 시계 단면 모형",
+  "variationName": "진자 시계 관찰형",
+  "assetId": "ew3d-prop-edu-teachingclock-002",
+  "glb": "ew3d-prop-edu-teachingclock-002-v1.glb",
+  "preview": "ew3d-prop-edu-teachingclock-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8667,
+    "depth": 0.65,
+    "height": 1.1917
+  },
+  "triangles": 1558,
+  "bytes": 202612,
+  "meshSHA256": "4449867d9e07a3b48f9c0468e8caa2f62d4bb6bfffddb96647b3458d2dcbc043",
+  "features": [
+    "rectangular pendulum teaching clock cutaway"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

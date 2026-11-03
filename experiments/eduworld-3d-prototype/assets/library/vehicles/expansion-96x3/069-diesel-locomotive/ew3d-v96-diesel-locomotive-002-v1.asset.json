@@ -1,0 +1,192 @@
+{
+  "number": 69,
+  "groupNumber": 12,
+  "group": "철도 차량",
+  "name": "디젤 기관차",
+  "slug": "diesel-locomotive",
+  "identifyingStructure": "엔진 보닛·옆 보행 통로",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "디젤 기관차",
+  "scientificName": "diesel locomotive",
+  "form": "diesel-locomotive",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "rail-reference",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "기관실·옆 통로 · 차량 모듈·문 구성 2",
+  "designFeatures": [
+    "기관실·옆 통로",
+    "차량 모듈·문 구성 2"
+  ],
+  "assetId": "ew3d-v96-diesel-locomotive-002-v1",
+  "glb": "069-diesel-locomotive/ew3d-v96-diesel-locomotive-002-v1.glb",
+  "preview": "069-diesel-locomotive/ew3d-v96-diesel-locomotive-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4602,
+    "depth": 4.94,
+    "height": 1.7945
+  },
+  "triangles": 2948,
+  "bytes": 382064,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.5805,
+        0.21448414068000118,
+        1.6663999999999999
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.5805,
+        0.21448414068000118,
+        1.6663999999999999
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.5805,
+        0.21448414068000118,
+        1.2264
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.5805,
+        0.21448414068000118,
+        1.2264
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-4": {
+      "position": [
+        0.5805,
+        0.21448414068000118,
+        -1.2264
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-5": {
+      "position": [
+        -0.5805,
+        0.21448414068000118,
+        -1.2264
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-6": {
+      "position": [
+        0.5805,
+        0.21448414068000118,
+        -1.6663999999999999
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-7": {
+      "position": [
+        -0.5805,
+        0.21448414068000118,
+        -1.6663999999999999
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-8": {
+      "position": [
+        -0.0,
+        0.9844841406800011,
+        -1.2204
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "rail-center": {
+      "position": [
+        -0.0,
+        0.044484140680001186,
+        -0.0
+      ],
+      "kind": "rail-reference"
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -2.4699999999999998
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "e1fc2ca0aef249bbc4309679abce9f3d4938184d4765e6b8f45f8ef6f0f5425a",
+  "fileSHA256": "4d87273da793686bce0d8c5a224c02c5c6cc74aa9bfa188f412ae60c8b247674",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

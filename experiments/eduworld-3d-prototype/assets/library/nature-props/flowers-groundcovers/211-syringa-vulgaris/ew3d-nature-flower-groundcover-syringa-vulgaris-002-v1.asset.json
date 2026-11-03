@@ -1,0 +1,62 @@
+{
+  "number": 211,
+  "koreanName": "라일락",
+  "scientificName": "Syringa vulgaris",
+  "modeledTaxon": "Syringa vulgaris",
+  "slug": "syringa-vulgaris",
+  "groupNumber": 5,
+  "group": "꽃 관목",
+  "groups": [
+    "꽃 관목"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "라일락"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-syringa-vulgaris-002-v1",
+  "glb": "211-syringa-vulgaris/ew3d-nature-flower-groundcover-syringa-vulgaris-002-v1.glb",
+  "preview": "211-syringa-vulgaris/ew3d-nature-flower-groundcover-syringa-vulgaris-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.7888,
+    "depth": 1.7216,
+    "height": 1.2292
+  },
+  "triangles": 8288,
+  "bytes": 1050952,
+  "habit": "shrub",
+  "floralArchitecture": "panicle",
+  "leafType": "oval",
+  "signature": "shrub / panicle / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "C7B8D5",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.02525484719448895,
+        0.0,
+        -0.07064190983890195
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.02525484719448895,
+        0.0,
+        -0.07064190983890195
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "16e5af7f629e755fe6a09bd8a371d9550f623c081c67c65859558b91c756b7d4",
+  "fileSHA256": "0b457897e4b9c977b2ffd0543a1b20b8ad14094ed1ccff6e0ae48e97c2005e13",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

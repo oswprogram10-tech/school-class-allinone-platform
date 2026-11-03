@@ -1,0 +1,78 @@
+{
+  "number": 318,
+  "koreanName": "카렉스 코니카",
+  "scientificName": "Carex conica",
+  "modeledTaxon": "Carex conica",
+  "slug": "carex-conica",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "원추리사초"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-carex-conica-001-v1",
+  "glb": "318-carex-conica/ew3d-nature-flower-groundcover-carex-conica-001-v1.glb",
+  "preview": "318-carex-conica/ew3d-nature-flower-groundcover-carex-conica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3243,
+    "depth": 0.3621,
+    "height": 0.1722
+  },
+  "triangles": 1500,
+  "bytes": 195400,
+  "habit": "grass",
+  "floralArchitecture": "grass",
+  "leafType": "blade",
+  "signature": "grass / grass / blade 잎",
+  "petalColor": "D1C6A5",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.007901730675236335,
+        0.0,
+        0.029932288031817342
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04246498333984392,
+        0.0,
+        0.029932288031817342
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.05452545403144315,
+        0.0,
+        0.08712107380440692
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.017922895921754323,
+        0.0,
+        -0.08426219094783614
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "29368a7834f4e5714e36c04b0d6b4a39d50d753f4c5910ab8c5fce5a527578a2",
+  "fileSHA256": "5424158da3c725df489ac7e68b2e5ed9fb35f55487c8dab83c5e4992a345169a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "number": 1093,
+  "assetId": "ew3d-bld-cct-t07-01-a-v1",
+  "candidateId": "T07-01",
+  "groupId": "T07",
+  "domain": "교통",
+  "family": "도로 운영·유지",
+  "name": "고속도로 휴게소 본관",
+  "koreanName": "고속도로 휴게소 본관",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "rest-stop",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "관제창·차고·설비실·도로 접속",
+  "sourceRefs": [
+    "transport",
+    "industry"
+  ],
+  "glb": "T07/ew3d-bld-cct-t07-01-a-v1.glb",
+  "preview": "T07/ew3d-bld-cct-t07-01-a-v1-preview.png",
+  "rearPreview": "T07/ew3d-bld-cct-t07-01-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 9.18,
+    "depth": 6.35,
+    "height": 3.48
+  },
+  "dimensions": {
+    "width": 9.18,
+    "depth": 6.35,
+    "height": 3.48
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.375,
+    "side": "+Z"
+  },
+  "triangles": 1132,
+  "bytes": 148900,
+  "geometrySHA256": "9c2a0cbdddeebab2eb9869c33377636294d9f8f762dd295290f827c49ad52b22",
+  "fileSHA256": "4fb4e2643db11cc76800615c64a12de7fc6f51c9369a89d172f66d6754e07a21",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

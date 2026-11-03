@@ -1,0 +1,193 @@
+{
+  "candidateId": "INF-04",
+  "assetId": "ew3d-landmark-inf-04-v1",
+  "phase": 3,
+  "koreanName": "주얼 창이",
+  "englishName": "Jewel Changi Airport",
+  "group": "교통·인프라",
+  "glb": "INF-04/ew3d-landmark-inf-04-v1.glb",
+  "preview": "INF-04/ew3d-landmark-inf-04-v1-preview.png",
+  "sidePreview": "INF-04/ew3d-landmark-inf-04-v1-side.png",
+  "rearPreview": "INF-04/ew3d-landmark-inf-04-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 14.4,
+    "depth": 14.5953,
+    "height": 5.0812
+  },
+  "triangles": 18344,
+  "bytes": 2320436,
+  "fileSHA256": "654ca4b4f09f1cf7bb5138cc565940d39b2401903e22ad0585f84f1af3f9fc44",
+  "geometrySHA256": "78fbc1423556dd0fe952df966da889f5d69495d0a1f47ab02a13a9f0c46f3837",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 7.03884,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "transport",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "외관 돔·중앙 개구부",
+    "외관 돔과 중앙 개구부를 우선; 폭포 실내 별도",
+    "주얼 건물 본체; 공항 전체 제외"
+  ],
+  "landmarkStructure": {
+    "glazedDome": true,
+    "openCentralOculus": true,
+    "interior": "generic transport, no waterfall simulation"
+  },
+  "openingProbes": [
+    {
+      "name": "dome-oculus",
+      "origin": [
+        0.0,
+        9.0,
+        -0.09764147337499773
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "maxDistance": 8
+    }
+  ],
+  "sourceReferences": [
+    "https://www.safdiearchitects.com/projects/jewel-changi-airport"
+  ],
+  "sourceScope": "주얼 건물 본체; 공항 전체 제외",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "inf-04-dome",
+    "description": "돔의 격자와 이어지는 곡선 유리 전실",
+    "kind": "dome",
+    "canopy": "round",
+    "surround": "silver",
+    "leafMaterial": "blueframe",
+    "leafWidth": 1.65,
+    "leafHeight": 1.9,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.13,
+      6.9188430474692435
+    ],
+    "portalBounds": {
+      "min": [
+        -1.005,
+        0.18,
+        6.096246195657736
+      ],
+      "max": [
+        1.005,
+        2.3000000000000003,
+        6.843843047469244
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.627,
+        0.34,
+        6.647647310536334
+      ],
+      [
+        -0.627,
+        0.65,
+        6.624198454313614
+      ],
+      [
+        -0.627,
+        1.05,
+        6.539221965050341
+      ],
+      [
+        -0.627,
+        1.5,
+        6.3916665466025755
+      ],
+      [
+        -0.627,
+        1.85,
+        6.236246195657735
+      ],
+      [
+        0.0,
+        0.34,
+        6.723843047469243
+      ],
+      [
+        0.0,
+        0.65,
+        6.7003941912465255
+      ],
+      [
+        0.0,
+        1.05,
+        6.616221664975253
+      ],
+      [
+        0.0,
+        1.5,
+        6.4702975934534805
+      ],
+      [
+        0.0,
+        1.85,
+        6.317390893684443
+      ],
+      [
+        0.627,
+        0.34,
+        6.647647310536334
+      ],
+      [
+        0.627,
+        0.65,
+        6.624198454313614
+      ],
+      [
+        0.627,
+        1.05,
+        6.539221965050341
+      ],
+      [
+        0.627,
+        1.5,
+        6.3916665466025755
+      ],
+      [
+        0.627,
+        1.85,
+        6.236246195657735
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 17772,
+      "matchedOriginalBodyTriangles": 17772,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.10600000000000032
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.09764147337499773
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      7.218999999999999
+    ]
+  }
+}

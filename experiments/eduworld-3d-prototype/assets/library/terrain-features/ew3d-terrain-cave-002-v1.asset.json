@@ -1,0 +1,93 @@
+{
+  "number": 16,
+  "slug": "cave",
+  "koreanName": "동굴 입구",
+  "variant": 2,
+  "variantName": "층리 동굴",
+  "group": "지형·수변",
+  "folder": "terrain-features",
+  "assetId": "ew3d-terrain-cave-002",
+  "glb": "terrain-features/ew3d-terrain-cave-002-v1.glb",
+  "preview": "terrain-features/ew3d-terrain-cave-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.2,
+    "depth": 1.1425,
+    "height": 2.92
+  },
+  "triangles": 264,
+  "bytes": 39048,
+  "geometrySHA256": "7af505826db6b891e01197e69665b543807de469b9f13e80a4999cb9856c02f8",
+  "fileSHA256": "e7938a11f4f51e0bae8a5b995e1cac83861fb794db3625d1712b365cbd774f2b",
+  "anchors": {
+    "entry": {
+      "position": [
+        0.0,
+        0.04,
+        0.6287500000000001
+      ]
+    },
+    "exit": {
+      "position": [
+        0.0,
+        0.04,
+        -0.6712499999999999
+      ]
+    }
+  },
+  "regions": [
+    {
+      "name": "left-pillar",
+      "kind": "collision-box",
+      "min": [
+        -2.1,
+        0.0,
+        -0.57125
+      ],
+      "max": [
+        -1.22,
+        2.0,
+        0.52875
+      ]
+    },
+    {
+      "name": "right-pillar",
+      "kind": "collision-box",
+      "min": [
+        1.22,
+        0.0,
+        -0.57125
+      ],
+      "max": [
+        2.1,
+        2.0,
+        0.52875
+      ]
+    },
+    {
+      "name": "roof",
+      "kind": "collision-box",
+      "min": [
+        -1.22,
+        2.35,
+        -0.57125
+      ],
+      "max": [
+        1.22,
+        2.92,
+        0.52875
+      ]
+    }
+  ],
+  "notes": [
+    "Collision must keep the central opening clear; use side pillars and roof, not the whole bounds."
+  ],
+  "rule": "개구 폭2~3, 높이2~2.5. 입구와 내부 장면 이동용 접속점을 기록하고 통로 전체를 막는 박스 충돌을 제안하지 않습니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "use named regions and preserve openings",
+  "animation": "static; none"
+}

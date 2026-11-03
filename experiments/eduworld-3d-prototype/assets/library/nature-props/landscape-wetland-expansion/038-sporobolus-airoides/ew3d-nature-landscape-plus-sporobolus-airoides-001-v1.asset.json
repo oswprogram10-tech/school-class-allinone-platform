@@ -1,0 +1,73 @@
+{
+  "number": 38,
+  "koreanName": "알칼리사카톤",
+  "scientificName": "Sporobolus airoides",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "airy",
+  "height": 0.85,
+  "seed": 1292446499,
+  "variantCount": 2,
+  "slug": "sporobolus-airoides",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가지 친 성긴 꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-sporobolus-airoides-001-v1",
+  "glb": "038-sporobolus-airoides/ew3d-nature-landscape-plus-sporobolus-airoides-001-v1.glb",
+  "preview": "038-sporobolus-airoides/ew3d-nature-landscape-plus-sporobolus-airoides-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8982,
+    "depth": 0.7488,
+    "height": 0.9034
+  },
+  "triangles": 3240,
+  "bytes": 415280,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.19476999489521288,
+        0.0007338106703307602,
+        -0.06513605816655532
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.13011757733609675,
+        0.0007338106703307602,
+        0.06118107220045138
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        0.007769994895212878,
+        0.0007338106703307602,
+        -0.06513605816655532
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "c699374a975c7f1177743e82e168fbd70cf8f07779775d54ed22078ea8e1a146",
+  "fileSHA256": "a6cfbeb5411bc56ad4baac519d031fc4e549c2216db83c24379222f9171c7329",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

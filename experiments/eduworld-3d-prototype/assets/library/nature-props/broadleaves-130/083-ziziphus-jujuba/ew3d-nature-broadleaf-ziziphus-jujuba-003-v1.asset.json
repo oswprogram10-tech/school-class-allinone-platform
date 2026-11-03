@@ -1,0 +1,80 @@
+{
+  "number": 83,
+  "koreanName": "대추나무",
+  "scientificName": "Ziziphus jujuba",
+  "slug": "ziziphus-jujuba",
+  "groupNumber": 17,
+  "group": "과수 B",
+  "architecture": "orchard",
+  "leafType": "oval",
+  "signature": "작은 잎·성긴 가지·붉은 대추",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-ziziphus-jujuba-003-v1",
+  "glb": "083-ziziphus-jujuba/ew3d-nature-broadleaf-ziziphus-jujuba-003-v1.glb",
+  "preview": "083-ziziphus-jujuba/ew3d-nature-broadleaf-ziziphus-jujuba-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.664,
+    "depth": 4.6903,
+    "height": 3.5227
+  },
+  "triangles": 3768,
+  "bytes": 482704,
+  "geometrySHA256": "52f4d2ae164522aed79a0a893d93cba0c571f8d3898f6e5c2414e909a5fc4d1f",
+  "fileSHA256": "728c9ac7c4ebc118bb6941d94938934ca5a01d6bd63ca9b123cb34f46a9b78e1",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.07211707792782485,
+        0.005518527167071035,
+        -0.05492448133853345
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.02741569118900071,
+        1.165838527167071,
+        -0.060257052925805944
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.392080241920152,
+        2.833798527167071,
+        -0.3753119016636116
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.18275039999999998,
+      "height": 1.16032,
+      "center": [
+        -0.07211707792782485,
+        0.585678527167071,
+        -0.05492448133853345
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

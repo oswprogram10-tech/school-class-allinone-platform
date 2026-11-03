@@ -1,0 +1,77 @@
+{
+  "number": 77,
+  "koreanName": "몽키퍼즐나무",
+  "scientificName": "Araucaria araucana",
+  "slug": "araucaria-araucana",
+  "groupNumber": 16,
+  "group": "남반구 침엽수",
+  "architecture": "monkey",
+  "signature": "굵고 뱀 같은 가지·겹쳐 붙은 삼각 잎",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-araucaria-araucana-001-v1",
+  "glb": "077-araucaria-araucana/ew3d-nature-conifer-araucaria-araucana-001-v1.glb",
+  "preview": "077-araucaria-araucana/ew3d-nature-conifer-araucaria-araucana-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.0881,
+    "depth": 4.4317,
+    "height": 5.5872
+  },
+  "triangles": 7988,
+  "bytes": 1013336,
+  "geometrySHA256": "97d21f8f16bd04ebb33143886fd7521d2e2737749cbe30b63f5a4d15013b9d84",
+  "fileSHA256": "b47f9d642ff0385861939b783af31c7fe7f8d3949646a386352892c5d7ad2b7c",
+  "anchors": {
+    "root": {
+      "position": [
+        0.23879200937999912,
+        0.004690973434218366,
+        -0.1217660340101403
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.24973158439854798,
+        1.1386909734342185,
+        -0.1093229300905271
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.12393029961634992,
+        5.377690973434219,
+        -0.19155271523673567
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.24273000000000003,
+      "height": 1.1340000000000001,
+      "center": [
+        0.23879200937999912,
+        0.5716909734342184,
+        -0.1217660340101403
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

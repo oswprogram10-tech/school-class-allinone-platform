@@ -1,0 +1,62 @@
+{
+  "number": 55,
+  "koreanName": "루드베키아",
+  "scientificName": "Rudbeckia hirta",
+  "modeledTaxon": "Rudbeckia hirta",
+  "slug": "rudbeckia-hirta",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "루드베키아"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-rudbeckia-hirta-001-v1",
+  "glb": "055-rudbeckia-hirta/ew3d-nature-flower-groundcover-rudbeckia-hirta-001-v1.glb",
+  "preview": "055-rudbeckia-hirta/ew3d-nature-flower-groundcover-rudbeckia-hirta-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3338,
+    "depth": 0.3756,
+    "height": 0.3908
+  },
+  "triangles": 1610,
+  "bytes": 209528,
+  "habit": "clump",
+  "floralArchitecture": "cone",
+  "leafType": "lance",
+  "signature": "clump / cone / lance 잎 / 12갈래 기본 화피",
+  "petalColor": "E5CA72",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0018976128364397021,
+        0.001545058790396342,
+        0.03655931982264707
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.0018976128364397021,
+        0.001545058790396342,
+        0.03655931982264707
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "17844442aadf5fb67d634163f651a3b303c262433f2b0b2fe178f2515687344e",
+  "fileSHA256": "e6848af814bc598ef92c54b97759106e488fe641cec97b0da269875c122d690f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

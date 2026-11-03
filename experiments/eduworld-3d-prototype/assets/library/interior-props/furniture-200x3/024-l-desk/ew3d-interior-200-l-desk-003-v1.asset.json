@@ -1,0 +1,64 @@
+{
+  "number": 24,
+  "localIndex": 3,
+  "groupNumber": 3,
+  "group": "책상",
+  "koreanName": "ㄱ자 책상",
+  "scientificName": "l desk",
+  "slug": "l-desk",
+  "form": "l-desk",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "측판 지지대 · ㄱ자 상판 · 다단·모듈형",
+  "designFeatures": [
+    "측판 지지대",
+    "ㄱ자 상판",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-l-desk-003-v1",
+  "glb": "024-l-desk/ew3d-interior-200-l-desk-003-v1.glb",
+  "preview": "024-l-desk/ew3d-interior-200-l-desk-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.908,
+    "depth": 1.2125,
+    "height": 0.74
+  },
+  "triangles": 56,
+  "bytes": 12628,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.744,
+        -0.375875
+      ],
+      "kind": "work-surface"
+    },
+    "approach-01": {
+      "position": [
+        0.0,
+        0.0,
+        0.8245
+      ],
+      "kind": "approach"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "ad58e80755a46c512961c721e594701ec78e1272c132670cbc940b7ffdbbc077",
+  "fileSHA256": "43216c5021e85827615e1368bbe6d1a53b0cf60f49081a4a910643e7dedb5f65",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

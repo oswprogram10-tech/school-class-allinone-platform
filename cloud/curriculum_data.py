@@ -69,10 +69,15 @@ class CurriculumDataService:
             raise IdentityError('검수한 원본 파일의 SHA-256을 입력해 주세요.', 400, 'INVALID_REQUEST')
         clean['source_file_sha256'] = clean['source_file_sha256'].lower()
 
-        # Extra metadata status fields with defaults
-        clean['review_status'] = release.get('review_status', 'reviewed')
-        if clean['review_status'] not in {'official_approved', 'reviewed', 'unverified'}:
-            clean['review_status'] = 'reviewed'
+        # Extra metadata status fields with defaults. The app cannot authenticate
+        # an official designation from a client-supplied file, so any official
+        # claim is stored as ordinary teacher-reviewed material instead.
+        review_status = release.get('review_status', 'reviewed')
+        if review_status == 'official_approved':
+            review_status = 'reviewed'
+        if review_status not in {'reviewed', 'unverified'}:
+            review_status = 'reviewed'
+        clean['review_status'] = review_status
         clean['license_status'] = release.get('license_status', 'unverified')
         if clean['license_status'] not in {'verified', 'unverified', 'custom'}:
             clean['license_status'] = 'unverified'

@@ -1,0 +1,81 @@
+{
+  "number": 59,
+  "koreanName": "키큰개보리",
+  "scientificName": "Arrhenatherum elatius",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "grain-panicle",
+  "height": 0.75,
+  "seed": 2785929885,
+  "variantCount": 2,
+  "slug": "arrhenatherum-elatius",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "분지된 낟알 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-arrhenatherum-elatius-002-v1",
+  "glb": "059-arrhenatherum-elatius/ew3d-nature-landscape-plus-arrhenatherum-elatius-002-v1.glb",
+  "preview": "059-arrhenatherum-elatius/ew3d-nature-landscape-plus-arrhenatherum-elatius-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9374,
+    "depth": 0.9773,
+    "height": 0.8747
+  },
+  "triangles": 6192,
+  "bytes": 787660,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.15882833848222006,
+        0.000717395633730565,
+        0.02135222900156311
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.21613014194003266,
+        0.000717395633730565,
+        0.16713705828395556
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.038124830351959446,
+        0.000717395633730565,
+        -0.19364152691185973
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.056991661517779985,
+        0.000717395633730565,
+        0.02135222900156311
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "076217e1a542deabf230116c9fc1547f5124bb8e0ffb6c513c806bed00097554",
+  "fileSHA256": "b147c9508052b3560e00e422554db8dd3308d87ebdb16dde315fef32c34ca1bb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

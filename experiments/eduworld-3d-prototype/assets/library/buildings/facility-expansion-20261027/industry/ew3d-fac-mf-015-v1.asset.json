@@ -1,0 +1,72 @@
+{
+  "number": 5,
+  "researchId": "MF-015",
+  "assetId": "ew3d-fac-mf-015-v1",
+  "name": "금속 분말 제조동",
+  "field": "산업·제작",
+  "family": "industry",
+  "group": "building.facility.industry",
+  "features": "밀폐 분급탑·분말 용기",
+  "drawnFunctionalFeatures": [
+    "powder"
+  ],
+  "assetUnit": "독립 건물+부속 설비",
+  "catalogueCategory": "building",
+  "glb": "industry/ew3d-fac-mf-015-v1.glb",
+  "gamePath": "assets/library/buildings/facility-expansion-20261027/industry/ew3d-fac-mf-015-v1.glb",
+  "dimensions": {
+    "width": 4.7483,
+    "depth": 4.74,
+    "height": 3.9
+  },
+  "entrance": {
+    "x": -1.41185,
+    "y": 0.0,
+    "z": 2.445,
+    "side": "+Z"
+  },
+  "interiorType": "workshop",
+  "triangles": 1036,
+  "bytes": 135992,
+  "geometrySHA256": "b01220775f7ad8eda97aed25560f3a35d055c728e2696fd6fd0167f57a599f14",
+  "fileSHA256": "c4b7321a39c8320743f0daec4dbcd0904c11f7d1f0d4612fbf829dc5d1aabe32",
+  "preview": "industry/ew3d-fac-mf-015-v1-oblique.png",
+  "frontPreview": "industry/ew3d-fac-mf-015-v1-front.png",
+  "sidePreview": "industry/ew3d-fac-mf-015-v1-side.png",
+  "sourceRefs": [
+    "epa",
+    "doeindustry"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": false,
+  "koreanName": "금속 분말 제조동",
+  "dimensionsGameUnits": {
+    "width": 4.7483,
+    "depth": 4.74,
+    "height": 3.9
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": true,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "단일 주동과 최소 부속설비. 캠퍼스·대규모 단지 확장은 별도 계획.",
+  "comparison": {
+    "name": "대장간 공방",
+    "id": "model:ew3d-bld-ind-blacksmith-001",
+    "assetId": "ew3d-bld-ind-blacksmith-001",
+    "path": "assets/library/ew3d-bld-ind-blacksmith-001-v1.glb"
+  },
+  "differences": "보유 명세의 ‘대장간 공방’와 비교해 밀폐 분급탑·분말 용기의 전용 구성은 명시되지 않았다. 별도 공정·장치와 배치 단위를 가진 후보로 분류했다. 메시를 직접 대조하면 일부가 이미 표현되어 있을 수 있다."
+}

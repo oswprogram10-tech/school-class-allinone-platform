@@ -1,0 +1,170 @@
+{
+  "number": 107,
+  "groupNumber": 18,
+  "group": "미디어·기록",
+  "name": "무대 조명 기술자",
+  "slug": "stage-lighting-technician",
+  "kind": "character",
+  "identifyingFeatures": "작업 조끼·도구 벨트·조명 제어기",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "무대 조명 기술자",
+  "scientificName": "stage lighting technician",
+  "form": "stage-lighting-technician",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-stage-lighting-technician-002-v1",
+  "glb": "107-stage-lighting-technician/ew3d-c132-stage-lighting-technician-002-v1.glb",
+  "preview": "107-stage-lighting-technician/ew3d-c132-stage-lighting-technician-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6388,
+    "depth": 0.6884,
+    "height": 1.7861
+  },
+  "nominalBodyHeightGameUnits": 1.748,
+  "triangles": 3232,
+  "bytes": 417664,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.17803606734168115,
+        1.1519980827991132,
+        0.2593941150604995
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.17803606734168115,
+        1.1519980827991132,
+        0.2593941150604995
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.0418489485351387,
+        1.6072467797016357,
+        0.04262996671708083
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.0418489485351387,
+        1.6072467797016357,
+        0.04262996671708083
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.591851896231502,
+        -0.0914416647010487
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.05478718024834963
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.13928704092025643,
+        0.0,
+        -0.1123870843883053
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.13928704092025643,
+        0.0,
+        0.002812723891606028
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.068216404050087,
+        0.5159755062293929
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.34422306479388876
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "coverall 역할 의상",
+    "both 정적 자세",
+    "helmet 머리 장비",
+    "toolbelt 착용 소품",
+    "lightcontroller 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "coverall",
+    "headgear": "helmet",
+    "primary": "lightcontroller",
+    "secondary": "toolbelt",
+    "pose": "both"
+  },
+  "visualSignature": "뒤로 묶은 머리 · coverall 역할 의상 · both 정적 자세 · helmet 머리 장비 · toolbelt 착용 소품 · lightcontroller 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "8d0a39da77601af6cb507939ac83f5188e4617e03097beb0130d17d8271447bd",
+  "fileSHA256": "8d1f10d76e7aeb4ebc7dad9783080e504401f0bb6379c57855a0116f2a0e9bc3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "107-stage-lighting-technician/ew3d-c132-stage-lighting-technician-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

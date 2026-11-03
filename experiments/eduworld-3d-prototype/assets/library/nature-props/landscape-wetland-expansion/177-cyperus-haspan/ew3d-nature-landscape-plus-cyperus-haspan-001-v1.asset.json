@@ -1,0 +1,73 @@
+{
+  "number": 177,
+  "koreanName": "드워프파피루스",
+  "scientificName": "Cyperus haspan",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "papyrus",
+  "height": 0.4,
+  "seed": 3585561358,
+  "variantCount": 2,
+  "slug": "cyperus-haspan",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "방사형의 가는 꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-cyperus-haspan-001-v1",
+  "glb": "177-cyperus-haspan/ew3d-nature-landscape-plus-cyperus-haspan-001-v1.glb",
+  "preview": "177-cyperus-haspan/ew3d-nature-landscape-plus-cyperus-haspan-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4833,
+    "depth": 0.3757,
+    "height": 0.3429
+  },
+  "triangles": 1948,
+  "bytes": 252484,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.09643768477756676,
+        0.0003608930179343561,
+        -0.04361523716930149
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.11204631879332712,
+        0.0003608930179343561,
+        0.037443883921825794
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.02356231522243324,
+        0.0003608930179343561,
+        -0.04361523716930149
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "241e9a9aefe88619426bcfa28d83b04482744a665e979192f91bbd4945bca903",
+  "fileSHA256": "f20dd385e1512de6afe290d386549f46ffe630bbae8eb7b4420b725aebb40890",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

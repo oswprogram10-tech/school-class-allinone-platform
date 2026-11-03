@@ -411,7 +411,8 @@ class FirebaseStage5Tests(unittest.TestCase):
             self.assertEqual(sorted(reply[1]["duplicate"] for reply in replies), [False, True])
             self.assertEqual(send({**payload, "score": 5})[0], 409)
             # A wrong answer at zero is still a score event, not a new start.
-            self.assertEqual(send({**payload, "sequence": 2, "event_type": "score", "details": {"lastAnswer": "1/2"}})[0], 200)
+            self.assertEqual(send({**payload, "sequence": 2, "event_type": "score", "details": {"lastAnswer": "1/2"}})[0], 400)
+            self.assertEqual(send({**payload, "sequence": 2, "event_type": "score"})[0], 200)
             self.assertEqual(send({**payload, "sequence": 3, "event_type": "score", "score": 42})[0], 200)
             self.assertEqual(self.call(base + "/sync", "POST", {"class_id": cls["id"], "participant_state": {"mini_progress": "spoof"}}, cookie=student["cookie"])[0], 200)
             self.assertEqual(self.call(base + "/join", "POST", {"class_id": cls["id"], "room_code": room["room_code"]}, cookie=student["cookie"])[0], 200)
@@ -449,6 +450,88 @@ class FirebaseStage5Tests(unittest.TestCase):
                 log = admin.db.collection("gameActivityLogs").document(event_id).get().to_dict()
                 self.assertEqual(log["details"]["official_grade"], False)
                 self.assertEqual(log["details"]["score_source"], "student_device_report")
+            self.assertEqual(self.call(base + "/release", "POST", {"class_id": cls["id"]}, cookie=teacher["cookie"])[0], 200)
+
+    def test_minigame_answers_are_server_checked_and_separated_from_device_scores(self):
+        from cloud.identity import IdentityService
+        teacher = self.register_teacher("mini-verified")
+        cls = self.create_class(teacher)
+        student = self.create_student(teacher, cls["id"])
+        admin = IdentityService(self.settings)
+
+        answer_cases = {
+            "fraction_blitz": (0, "1/6", "2/5"),
+            "word_match": (1,
+                {"pair_id": 1, "first_type": "term", "second_type": "def"},
+                {"pair_id": 2, "first_type": "term", "second_type": "def"}),
+        }
+        for game, (question_id, correct_answer, wrong_answer) in answer_cases.items():
+            base = "/api/games/" + game
+            self.created_scopes.append(f"{game}__{cls['id']}")
+            self.created_rooms.append(game + "__" + cls["id"])
+            code, room, _ = self.call(base + "/start", "POST", {"class_id": cls["id"]}, cookie=teacher["cookie"])
+            self.assertEqual(code, 200, room)
+            code, joined, _ = self.call(base + "/join", "POST",
+                {"class_id": cls["id"], "room_code": room["room_code"]}, cookie=student["cookie"])
+            self.assertEqual(code, 200, joined)
+            session = self.call(base + "/mini-session?class_id=" + cls["id"], cookie=student["cookie"])[1]
+            common = {"class_id": cls["id"], "run_id": session["run_id"], "score": 0, "details": {}}
+
+            def send(payload):
+                result = self.call(base + "/mini-score", "POST", payload, cookie=student["cookie"])
+                if result[0] == 200 and result[1].get("event_id"):
+                    self.minigame_events.append(result[1]["event_id"])
+                return result
+
+            self.assertEqual(send({**common, "sequence": 1, "event_type": "start"})[0], 200)
+            verified = {**common, "sequence": 2, "event_type": "answer",
+                        "question_id": question_id, "answer": correct_answer}
+            self.assertEqual(send({**verified, "verification_contract": "mini-answer-v1"})[0], 400)
+            code, result, _ = send(verified)
+            self.assertEqual(code, 200, result)
+            self.assertTrue(result["verified"])
+            self.assertTrue(result["is_correct"])
+            code, duplicate, _ = send(verified)
+            self.assertEqual(code, 200, duplicate)
+            self.assertTrue(duplicate["duplicate"])
+            self.assertTrue(duplicate["verified"])
+            self.assertTrue(duplicate["is_correct"])
+
+            code, wrong, _ = send({**common, "sequence": 3, "event_type": "answer",
+                                   "question_id": question_id, "answer": wrong_answer})
+            self.assertEqual(code, 200, wrong)
+            self.assertTrue(wrong["verified"])
+            self.assertFalse(wrong["is_correct"])
+            self.assertEqual(send({**common, "sequence": 4, "event_type": "answer",
+                                   "question_id": 999, "answer": correct_answer})[0], 400)
+            if game == "word_match":
+                same_type = {"pair_id": 1, "first_type": "term", "second_type": "term"}
+                code, result, _ = send({**common, "sequence": 4, "event_type": "answer",
+                                        "question_id": 1, "answer": same_type})
+                self.assertEqual(code, 200, result)
+                self.assertFalse(result["is_correct"])
+                self.assertEqual(send({**common, "sequence": 5, "event_type": "finish"})[0], 200)
+            else:
+                self.assertEqual(send({**common, "sequence": 4, "event_type": "finish"})[0], 200)
+
+            answer_logs = [snap.to_dict() for snap in admin.db.collection("gameActivityLogs")
+                .where("class_id", "==", cls["id"]).stream()
+                if (snap.to_dict() or {}).get("game_id") == game
+                and (snap.to_dict() or {}).get("event_type") == "minigame_answer"]
+            expected_answer_count = 3 if game == "word_match" else 2
+            self.assertEqual(len(answer_logs), expected_answer_count)
+            self.assertEqual({row["answer_correct"] for row in answer_logs}, {True, False})
+            for row in answer_logs:
+                self.assertEqual(row["verification_contract"], "mini-answer-v1")
+                self.assertEqual(row["score_source"], "server_answer_validation")
+                self.assertFalse(row["official_grade"])
+                self.assertNotIn("answer", row, "raw student response is not persisted")
+
+            score_logs = [snap.to_dict() for snap in admin.db.collection("gameActivityLogs")
+                .where("class_id", "==", cls["id"]).stream()
+                if (snap.to_dict() or {}).get("game_id") == game
+                and (snap.to_dict() or {}).get("event_type") == "minigame_start"]
+            self.assertEqual(score_logs[0]["details"]["score_source"], "student_device_report")
             self.assertEqual(self.call(base + "/release", "POST", {"class_id": cls["id"]}, cookie=teacher["cookie"])[0], 200)
 
     def test_independent_poll_creation_options_and_status_controls(self):
@@ -1066,11 +1149,15 @@ class FirebaseStage5Tests(unittest.TestCase):
         t1 = self.register_teacher("module-t")
         source_module_id = "quiz-cards"
 
-        # 1. Get Catalog
+        # 1. Get Catalog. quiz-cards is an intentionally unimplemented
+        # placeholder: it stays visible with a reason but cannot be installed.
         status, cat_res, _ = self.call("/api/games/catalog", cookie=t1["cookie"])
         self.assertEqual(status, 200, cat_res)
         catalog = cat_res["catalog"]
-        self.assertTrue(any(c["id"] == source_module_id for c in catalog))
+        entry = next((c for c in catalog if c["id"] == source_module_id), None)
+        self.assertIsNotNone(entry)
+        self.assertFalse(entry["can_install"])
+        self.assertTrue(entry["unavailable_reason"])
 
         # 2. Inspect valid package from catalog
         status, insp_ok, _ = self.call("/api/games/inspect", "POST", {"catalog_id": source_module_id}, cookie=t1["cookie"])
@@ -1090,9 +1177,19 @@ class FirebaseStage5Tests(unittest.TestCase):
         self.assertEqual(status, 400, insp_bad)
         self.assertEqual(insp_bad.get("code"), "ZIP_SLIP_DETECTED")
 
-        # 4. Install module from catalog (v1.0.0). The installation id is
+        # 4. Catalog installation is rejected for the placeholder, while the
+        # same package installed from a trusted signature still exercises the
+        # immutable install/upgrade/rollback path. The installation id is
         # deliberately different from the catalog/source game id.
-        status, inst_res, _ = self.call("/api/games/install", "POST", {"catalog_id": source_module_id},
+        status, blocked, _ = self.call("/api/games/install", "POST", {"catalog_id": source_module_id},
+                                       cookie=t1["cookie"])
+        self.assertEqual(status, 403, blocked)
+        self.assertEqual(blocked.get("code"), "CATALOG_GAME_UNAVAILABLE")
+
+        from cloud.game_service import APPROVED_CATALOG
+        catalog_item = next(item for item in APPROVED_CATALOG if item["id"] == source_module_id)
+        pkg_b64_v1 = _signed_zip(catalog_item["package_files"])
+        status, inst_res, _ = self.call("/api/games/install", "POST", {"package_base64": pkg_b64_v1},
                                         cookie=t1["cookie"])
         self.assertEqual(status, 200, inst_res)
         self.assertTrue(inst_res["success"])
@@ -1112,9 +1209,9 @@ class FirebaseStage5Tests(unittest.TestCase):
         self.assertEqual(first_module_doc["install_id"], install_id)
         self.assertRegex(first_module_doc["package_hash"], r"^[0-9a-f]{64}$")
         self.assertRegex(first_module_doc["content_hash"], r"^[0-9a-f]{64}$")
-        self.assertEqual(first_module_doc["source_type"], "approved_catalog")
+        self.assertEqual(first_module_doc["source_type"], "trusted_signature")
 
-        status, repeat, _ = self.call("/api/games/install", "POST", {"catalog_id": source_module_id},
+        status, repeat, _ = self.call("/api/games/install", "POST", {"package_base64": pkg_b64_v1},
                                       cookie=t1["cookie"])
         self.assertEqual(status, 200, repeat)
         self.assertTrue(repeat["already_installed"])

@@ -1,0 +1,66 @@
+{
+  "candidateId": "TWR-01",
+  "assetId": "ew3d-landmark-twr-01-v1",
+  "koreanName": "에펠탑",
+  "englishName": "Eiffel Tower",
+  "group": "전망·기념탑",
+  "glb": "TWR-01/ew3d-landmark-twr-01-v1.glb",
+  "preview": "TWR-01/ew3d-landmark-twr-01-v1-preview.png",
+  "sidePreview": "TWR-01/ew3d-landmark-twr-01-v1-side.png",
+  "rearPreview": "TWR-01/ew3d-landmark-twr-01-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 9.65,
+    "depth": 9.65,
+    "height": 23.635
+  },
+  "triangles": 8996,
+  "bytes": 1139240,
+  "geometrySHA256": "17710827244693d28f97d68e6a5ab7e56c8eb000b4c2bed6069253ccbe1a1211",
+  "fileSHA256": "b12ff38b6fffb656ea12d39491384ea9a29377b7f95b1ae87191a9df35aa1747",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 0.0,
+    "side": "+Z",
+    "source": "authored ground portal"
+  },
+  "interiorType": "none",
+  "collisionRecommendation": "non-blocking decorative open structure; no elevated walking or indoor portal",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "벌어진 네 다리",
+    "개방 격자",
+    "세 전망층"
+  ],
+  "landmarkStructure": {
+    "splayedLegs": 4,
+    "observationDecks": 3
+  },
+  "openingProbes": [
+    {
+      "name": "under-tower",
+      "origin": [
+        0.0,
+        1.0349905317623231,
+        8.0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "maxDistance": 16
+    }
+  ],
+  "sourceReferences": [
+    "https://www.toureiffel.paris/en/explore/parvis"
+  ],
+  "sourceScope": "탑 구조물",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "pilot awaiting user visual review"
+}

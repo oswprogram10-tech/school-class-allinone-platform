@@ -1,0 +1,86 @@
+{
+  "number": 334,
+  "koreanName": "타조고사리",
+  "scientificName": "Matteuccia struthiopteris",
+  "modeledTaxon": "Matteuccia struthiopteris",
+  "slug": "matteuccia-struthiopteris",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "관중"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-matteuccia-struthiopteris-002-v1",
+  "glb": "334-matteuccia-struthiopteris/ew3d-nature-flower-groundcover-matteuccia-struthiopteris-002-v1.glb",
+  "preview": "334-matteuccia-struthiopteris/ew3d-nature-flower-groundcover-matteuccia-struthiopteris-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2984,
+    "depth": 1.7795,
+    "height": 0.5878
+  },
+  "triangles": 13392,
+  "bytes": 1694540,
+  "habit": "fern",
+  "floralArchitecture": "fern",
+  "leafType": "fern",
+  "signature": "fern / fern / fern 잎",
+  "petalColor": "C5D7AD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.06733243553997709,
+        0.0023295561639846965,
+        -0.06792420640557267
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.22047784633599993,
+        0.0023295561639846965,
+        -0.020550779385005866
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.2876592006638758,
+        0.0023295561639846965,
+        0.09990752134173
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.26825331968865446,
+        0.0023295561639846965,
+        -0.5601702232548966
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.28967439113559434,
+        0.0023295561639846965,
+        0.533514227476737
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "ac858eb7c35806d1a3a0a791642b1fe1c2122857b87f3123df1ee8dd12f0126e",
+  "fileSHA256": "b30b6ba4604731c52d3b469cdb98d0727c710973d530f994e7160f8620b6584e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

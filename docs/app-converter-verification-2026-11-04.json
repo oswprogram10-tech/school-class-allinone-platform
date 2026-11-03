@@ -1,0 +1,41 @@
+{
+  "date_kst": "2026-11-04",
+  "local_validation": "passed",
+  "physical_devices_tested": false,
+  "cloud_configuration": "provisioned",
+  "production_marketplace_deployed": true,
+  "source_parent": "088bdec4031a18fc91e18a3130ca10cf97bde198",
+  "checks": {
+    "converter_and_security_python_tests": 14,
+    "class_materials_python_tests": 15,
+    "marketplace_materials_python_tests": 8,
+    "marketplace_python_tests": 54,
+    "offline_api_device_lessons_roles_python_tests": 40,
+    "firebase_build_source_tests": 4,
+    "marketplace_node_tests": 4,
+    "converter_browser_checks": 9,
+    "converter_cloud_regression_tests": 3
+  },
+  "source_sha256": {
+    "cloud/app_converter.py": "db4602acb557141b5fda73e27e6df162bcb84e0d30ef58ae48afa13dd7641a67",
+    "cloud/converter_cloud.py": "50cce2502e493ba5598467dacddc6ab1cfe7097bba4980d9f80eb4bbb8d21383",
+    "cloud/conversion_worker.py": "da457fc254b239e82644a8c8f93bb80af9e43b36d21d3fca85a6d45f5e458794",
+    "cloud/converter_runtime/runner.py": "0fd342ea1c7d969a6531f2d3e9128ce3f05b9024eca563f4af83854077232342",
+    "cloud/installer_security.py": "681547f75bbf102727355749c518020cb458f89ebda6065d12a8a198479aa43b",
+    "cloud/class_materials.py": "1eadd78f46a2f5d7d245b02bdac899043762b3fbfe24b0068f4d42c60040efc9",
+    "cloud/class_materials_routes.py": "699e75ce942b54ea84df1cf2157fb806c19d60065b6d98a30eda39a4db3af0b2",
+    "cloud/offline_roles.py": "7719514240dedb62f69ec608bea95ae91fc11aaf4880f4edce2b9d6f108c5b81",
+    "cloud/site/app-converter.js": "e4d2427a0e81338070f6d1fc146ff9acf19b4cc3abfd6ee4a5c9535a7f9ae0cb",
+    "cloud/site/marketplace.html": "1037f5b47be315644353c1a68b1418dc3544e75cae7c2db4804ec2f0aa9f042d",
+    "cloud/site/marketplace.css": "03d177167775f2142d9cde3d25252776335cc80b77127b307b4b4c90e255621b",
+    "scripts/provision_app_converter.ps1": "11797193ea625ad2cb927977f8fe6ba1d9710556c721a9adf7db9a8cb6ef9558"
+  },
+  "production_signup_release": "docs/live-school-signup-release-2026-11-04.json",
+  "hosting_release": "docs/app-converter-hosting-release-2026-11-04.json",
+  "installer_toolchain": "docs/installer-toolchain-verification-2026-11-04.json",
+  "live_conversion": {
+    "static_zip": "passed",
+    "public_git": "passed",
+    "next_platform_hosting": "in_progress"
+  }
+}

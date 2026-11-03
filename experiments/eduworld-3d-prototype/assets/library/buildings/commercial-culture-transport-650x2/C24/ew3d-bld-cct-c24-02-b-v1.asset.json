@@ -1,0 +1,52 @@
+{
+  "number": 516,
+  "assetId": "ew3d-bld-cct-c24-02-b-v1",
+  "candidateId": "C24-02",
+  "groupId": "C24",
+  "domain": "상업·생활",
+  "family": "생활 공공·위생·지역 지원",
+  "name": "행정복지센터",
+  "koreanName": "행정복지센터",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "civic",
+  "interiorType": "office",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "안내 입구·대기·위생 구역 분리",
+  "sourceRefs": [
+    "bca",
+    "industry"
+  ],
+  "glb": "C24/ew3d-bld-cct-c24-02-b-v1.glb",
+  "preview": "C24/ew3d-bld-cct-c24-02-b-v1-preview.png",
+  "rearPreview": "C24/ew3d-bld-cct-c24-02-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 8.3016,
+    "depth": 6.2921,
+    "height": 5.17
+  },
+  "dimensions": {
+    "width": 8.3016,
+    "depth": 6.2921,
+    "height": 5.17
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.34605,
+    "side": "+Z"
+  },
+  "triangles": 562,
+  "bytes": 77136,
+  "geometrySHA256": "1047c4387a3d41c6e3498c111d4cb2b174b5e695ba900528a4c77daca95dd3c2",
+  "fileSHA256": "1ba562c4915a7d5604f94093ac65e2020594fd28b962c0bf242d68662dd11927",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

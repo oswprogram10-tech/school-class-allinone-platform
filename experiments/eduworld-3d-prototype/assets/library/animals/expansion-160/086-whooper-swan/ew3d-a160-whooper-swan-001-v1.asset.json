@@ -1,0 +1,165 @@
+{
+  "number": 86,
+  "groupNumber": 11,
+  "group": "물가·바다 조류",
+  "koreanName": "큰고니",
+  "slug": "whooper-swan",
+  "silhouetteCue": "큰 몸통·아주 긴 목·넓은 발",
+  "habitat": "습지·하천·해안",
+  "placement": "ground",
+  "scaleClass": "소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/086-whooper-swan/ew3d-a160-whooper-swan-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "whooper swan",
+  "form": "whooper-swan",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-whooper-swan-001-v1",
+  "glb": "086-whooper-swan/ew3d-a160-whooper-swan-001-v1.glb",
+  "preview": "086-whooper-swan/ew3d-a160-whooper-swan-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5435,
+    "depth": 1.3191,
+    "height": 1.5164
+  },
+  "triangles": 2128,
+  "bytes": 279136,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.13568474668380043,
+        1.3815480189899245,
+        0.48633835605700915
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.13017079314780045,
+        1.3815480189899245,
+        0.4936902941050092
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.1547,
+        0.0,
+        0.12101123170731706
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.1547,
+        0.0,
+        0.12101123170731706
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.6428576433052204,
+        0.07551123170731705
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.3525626433052205,
+        0.38491123170731706
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.7581813216526102,
+        0.659571231707317
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "굽은 긴 목·큰 흰 몸·물갈퀴",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 86,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.12,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 3,
+    "rearToesPerFoot": 1,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "d5c60f86c2495081780c3bf95245c646c2a651a6de6fd5d31b6f4f0824ede594",
+  "fileSHA256": "cfa679ac52e09e3e94665f9cbcd7002dacd4c05e7aabaea3ea512546f3624e16",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "086-whooper-swan/ew3d-a160-whooper-swan-001-v1-side.png",
+  "visualSignature": "굽은 긴 목·큰 흰 몸·물갈퀴 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 86,
+    "face": "눈을 작고 둥글게 유지하며 검은 얼굴 경계 정리",
+    "identity": "긴 목과 긴 부리의 현재 대표형 유지",
+    "caution": "큰 오리 눈과 둥근 짧은 부리로 단순화하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

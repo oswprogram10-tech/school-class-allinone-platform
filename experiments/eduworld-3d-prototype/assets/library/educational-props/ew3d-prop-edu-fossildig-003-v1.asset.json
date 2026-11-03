@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 35,
+  "slug": "fossildig",
+  "variant": 3,
+  "koreanName": "화석 발굴 모래 상자",
+  "variationName": "발자국 화석 관찰형",
+  "assetId": "ew3d-prop-edu-fossildig-003",
+  "glb": "ew3d-prop-edu-fossildig-003-v1.glb",
+  "preview": "ew3d-prop-edu-fossildig-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4,
+    "depth": 0.9496,
+    "height": 0.4778
+  },
+  "triangles": 780,
+  "bytes": 104520,
+  "meshSHA256": "8a8fc8b7c685ee1d22dd554a19addcce3cb3bfc61bcb2c186f4c2d73a11a0a94",
+  "features": [
+    "three-toed fossil trackway and brush"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

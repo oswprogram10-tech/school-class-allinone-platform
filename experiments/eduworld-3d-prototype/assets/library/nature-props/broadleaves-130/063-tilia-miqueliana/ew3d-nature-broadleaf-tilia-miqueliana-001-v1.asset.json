@@ -1,0 +1,79 @@
+{
+  "number": 63,
+  "koreanName": "보리자나무",
+  "scientificName": "Tilia miqueliana",
+  "slug": "tilia-miqueliana",
+  "groupNumber": 13,
+  "group": "피나무",
+  "architecture": "linden",
+  "leafType": "heart",
+  "signature": "심장형 잎·늘어진 꽃과 포엽",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-tilia-miqueliana-001-v1",
+  "glb": "063-tilia-miqueliana/ew3d-nature-broadleaf-tilia-miqueliana-001-v1.glb",
+  "preview": "063-tilia-miqueliana/ew3d-nature-broadleaf-tilia-miqueliana-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.2807,
+    "depth": 4.9265,
+    "height": 5.5334
+  },
+  "triangles": 2208,
+  "bytes": 285132,
+  "geometrySHA256": "2aeb0123352021a8156df548807a25dab473588122fa2c026e97aea29d2a519d",
+  "fileSHA256": "b4abf3cd0a11fda40737c96788777920f5251552e871e51f83e3b8151d614ed2",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.02901073651766639,
+        0.004352903602065415,
+        0.004970374874601724
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.07433616980401661,
+        1.8283529036020654,
+        0.03276431458592015
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.043089236973314196,
+        4.450352903602066,
+        0.017733661888472883
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.28728,
+      "height": 1.824,
+      "center": [
+        0.02901073651766639,
+        0.9163529036020654,
+        0.004970374874601724
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

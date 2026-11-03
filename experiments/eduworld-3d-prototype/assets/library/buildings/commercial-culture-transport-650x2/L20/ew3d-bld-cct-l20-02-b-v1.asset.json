@@ -1,0 +1,52 @@
+{
+  "number": 948,
+  "assetId": "ew3d-bld-cct-l20-02-b-v1",
+  "candidateId": "L20-02",
+  "groupId": "L20",
+  "domain": "문화·여가",
+  "family": "행사·관광·기억 공간",
+  "name": "박람회 전시장",
+  "koreanName": "박람회 전시장",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "convention",
+  "interiorType": "culture",
+  "assetUnit": "독립 건물/복합시설 후보",
+  "visualFocus": "집회 홀·전시·안내·서비스 동선",
+  "sourceRefs": [
+    "commercial",
+    "culture"
+  ],
+  "glb": "L20/ew3d-bld-cct-l20-02-b-v1.glb",
+  "preview": "L20/ew3d-bld-cct-l20-02-b-v1-preview.png",
+  "rearPreview": "L20/ew3d-bld-cct-l20-02-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 8.8402,
+    "depth": 8.9421,
+    "height": 5.48
+  },
+  "dimensions": {
+    "width": 8.8402,
+    "depth": 8.9421,
+    "height": 5.48
+  },
+  "entrance": {
+    "x": -1.38173,
+    "y": 0.18,
+    "z": 4.02105,
+    "side": "+Z"
+  },
+  "triangles": 889,
+  "bytes": 118364,
+  "geometrySHA256": "eebfcf4c75d3029cc59abbb9bbb1ab513477dade79e089df90134772158b347b",
+  "fileSHA256": "6a72dec8b65922bc3966e74bde20d7020ff443bbb2ac73329b4df6f8ed521f86",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

@@ -1,0 +1,86 @@
+{
+  "number": 304,
+  "koreanName": "포복세아노서스",
+  "scientificName": "Ceanothus thyrsiflorus var repens",
+  "modeledTaxon": "Ceanothus thyrsiflorus var repens",
+  "slug": "ceanothus-thyrsiflorus-var-repens",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "포복세아노서스"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-ceanothus-thyrsiflorus-var-repens-002-v1",
+  "glb": "304-ceanothus-thyrsiflorus-var-repens/ew3d-nature-flower-groundcover-ceanothus-thyrsiflorus-var-repens-002-v1.glb",
+  "preview": "304-ceanothus-thyrsiflorus-var-repens/ew3d-nature-flower-groundcover-ceanothus-thyrsiflorus-var-repens-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9649,
+    "depth": 0.9149,
+    "height": 0.2455
+  },
+  "triangles": 15512,
+  "bytes": 1962572,
+  "habit": "woody-mat",
+  "floralArchitecture": "corymb",
+  "leafType": "tiny",
+  "signature": "woody-mat / corymb / tiny 잎 / 5갈래 기본 화피",
+  "petalColor": "A9BCD8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.028744494730437636,
+        0.003820710537544524,
+        0.04597640662895769
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.08769725813466625,
+        0.003820710537544524,
+        0.06421263336454522
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.10790823179154593,
+        0.003820710537544524,
+        0.11058261380279091
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.10608825112913094,
+        0.003820710537544524,
+        -0.14351188960633346
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.11433421390602741,
+        0.003820710537544524,
+        0.27749792275260243
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "826eb8c08ef7b7c879e0f2ae36f58a2d0d3c022a42efb2da3a9d2134187c141c",
+  "fileSHA256": "b7d4113bfa478ca309dbff1a11bfd468e1046827b8fe70aa70df2e36bc297aca",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

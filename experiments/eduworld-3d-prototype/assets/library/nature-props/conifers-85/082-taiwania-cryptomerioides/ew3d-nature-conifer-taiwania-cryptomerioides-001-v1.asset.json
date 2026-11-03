@@ -1,0 +1,77 @@
+{
+  "number": 82,
+  "koreanName": "대만삼",
+  "scientificName": "Taiwania cryptomerioides",
+  "slug": "taiwania-cryptomerioides",
+  "groupNumber": 17,
+  "group": "그 밖의 침엽수",
+  "architecture": "taiwania",
+  "signature": "높은 첨탑·늘어진 잔가지·붉은 줄기",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-taiwania-cryptomerioides-001-v1",
+  "glb": "082-taiwania-cryptomerioides/ew3d-nature-conifer-taiwania-cryptomerioides-001-v1.glb",
+  "preview": "082-taiwania-cryptomerioides/ew3d-nature-conifer-taiwania-cryptomerioides-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.6288,
+    "depth": 4.4777,
+    "height": 8.3686
+  },
+  "triangles": 16834,
+  "bytes": 2128640,
+  "geometrySHA256": "ddfa29600b221f91f0f7ade8ae55ec4795e7f029807117cee6e3e9d9ce090f24",
+  "fileSHA256": "8ac1a717d624bf6abb3d0543ed393abef883ab94e79a119938beb24afa377a05",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.1347126362021298,
+        0.004593339129338412,
+        0.004807647995689335
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.16490163228555527,
+        1.5625933391293383,
+        0.020702442879470567
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.07031004135652069,
+        8.163593339129337,
+        -0.10116471979284439
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.36859,
+      "height": 1.5579999999999998,
+      "center": [
+        -0.1347126362021298,
+        0.7835933391293384,
+        0.004807647995689335
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

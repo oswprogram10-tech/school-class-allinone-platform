@@ -1,0 +1,25 @@
+{
+  "assetId": "ew3d-prop-edu-seismograph-001",
+  "koreanName": "지진 기록계 — 진자·기록 드럼형",
+  "englishName": "Seismograph, pendulum and recording drum",
+  "glb": "ew3d-prop-edu-seismograph-001-v1.glb",
+  "preview": "ew3d-prop-edu-seismograph-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3986,
+    "depth": 0.8688,
+    "height": 1.78
+  },
+  "triangles": 2320,
+  "bytes": 298564,
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "features": [
+    "vertical recording drum with pale chart and red seismic waveform",
+    "suspended pendulum mass connected to a fine recording stylus",
+    "rigid portal frame on a compact four-foot instrument table"
+  ]
+}

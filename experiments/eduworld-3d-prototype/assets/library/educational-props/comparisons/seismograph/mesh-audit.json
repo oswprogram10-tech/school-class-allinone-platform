@@ -1,0 +1,51 @@
+{
+  "luna": {
+    "triangles": 2320,
+    "duplicateTriangles": 0,
+    "bytes": 298564,
+    "dimensionsXYZ": [
+      1.3986,
+      1.78,
+      0.8688
+    ],
+    "materials": 3,
+    "meshNodes": 1,
+    "sha256": "09970f3b88598a5ae346f57a31b3c8b10bad3127dffcdb7df8c9e36df7381ee0",
+    "validation": {
+      "glbStructure": "pass",
+      "boundsAndGrounding": "pass",
+      "normalsAndIndices": "pass",
+      "unitMetadata": "pass"
+    },
+    "transform": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "sol": {
+    "triangles": 2366,
+    "duplicateTriangles": 0,
+    "bytes": 304460,
+    "dimensionsXYZ": [
+      1.4007,
+      1.78,
+      0.8701
+    ],
+    "materials": 3,
+    "meshNodes": 1,
+    "sha256": "15c7d0877272f2e90f7d8e4c713fe02c6f710eca725d032cf786a90908972e5b",
+    "validation": {
+      "glbStructure": "pass",
+      "boundsAndGrounding": "pass",
+      "normalsAndIndices": "pass",
+      "unitMetadata": "pass"
+    },
+    "transform": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "originalPreserved": true
+}

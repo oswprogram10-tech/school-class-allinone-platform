@@ -1,0 +1,179 @@
+{
+  "candidateId": "SKY-08",
+  "assetId": "ew3d-landmark-sky-08-v1",
+  "phase": 3,
+  "koreanName": "페트로나스 트윈 타워",
+  "englishName": "Petronas Twin Towers",
+  "group": "마천루·고층",
+  "glb": "SKY-08/ew3d-landmark-sky-08-v1.glb",
+  "preview": "SKY-08/ew3d-landmark-sky-08-v1-preview.png",
+  "sidePreview": "SKY-08/ew3d-landmark-sky-08-v1-side.png",
+  "rearPreview": "SKY-08/ew3d-landmark-sky-08-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 13.8,
+    "depth": 7.4,
+    "height": 30.2
+  },
+  "triangles": 10131,
+  "bytes": 1285352,
+  "fileSHA256": "20bfb1c0c9abe7d376e598400e142b52b2a8b9ff422a950bd3c336bc5ea2aaa6",
+  "geometrySHA256": "fc1d1aaf290250fcae4f3a07c415b52eada7aa9fe8bc3c04e79bddb5837d4080",
+  "entrance": {
+    "x": 3.5,
+    "y": 0,
+    "z": 2.937,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "office",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "별형 단면 두 동·연결교",
+    "쌍둥이 비례와 연결 다리를 핵심으로 설계",
+    "연결된 두 타워; 제작 범위 계획"
+  ],
+  "landmarkStructure": {
+    "towers": 2,
+    "eightLobedStarPlan": true,
+    "skybridge": 1,
+    "scope": "two towers and connecting bridge only"
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.malaysia.travel/index.php/explore/petronas-twin-tower"
+  ],
+  "sourceScope": "연결된 두 타워; 제작 범위 계획",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "sky-08-star",
+    "description": "오른쪽 별형 탑의 기하학 유리 전실",
+    "kind": "star",
+    "canopy": "faceted",
+    "surround": "silver",
+    "leafMaterial": "blueframe",
+    "leafWidth": 1.45,
+    "leafHeight": 1.95,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      3.5,
+      1.155,
+      2.817
+    ],
+    "portalBounds": {
+      "min": [
+        2.5949999999999998,
+        0.18,
+        1.8642231488818894
+      ],
+      "max": [
+        4.405,
+        2.35,
+        2.742
+      ]
+    },
+    "bodyContacts": [
+      [
+        2.949,
+        0.34,
+        2.004223148881891
+      ],
+      [
+        2.949,
+        0.65,
+        2.004223148881891
+      ],
+      [
+        2.949,
+        1.05,
+        2.0042231488818905
+      ],
+      [
+        2.949,
+        1.5,
+        2.0042231488818905
+      ],
+      [
+        2.949,
+        1.85,
+        2.0042231488818905
+      ],
+      [
+        3.5,
+        0.34,
+        2.622
+      ],
+      [
+        3.5,
+        0.65,
+        2.622
+      ],
+      [
+        3.5,
+        1.05,
+        2.622
+      ],
+      [
+        3.5,
+        1.5,
+        2.622
+      ],
+      [
+        3.5,
+        1.85,
+        2.622
+      ],
+      [
+        4.051,
+        0.34,
+        2.0042231488818896
+      ],
+      [
+        4.051,
+        0.65,
+        2.00422314888189
+      ],
+      [
+        4.051,
+        1.05,
+        2.00422314888189
+      ],
+      [
+        4.051,
+        1.5,
+        2.00422314888189
+      ],
+      [
+        4.051,
+        1.85,
+        2.00422314888189
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 9968,
+      "matchedOriginalBodyTriangles": 9968,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.1060000000000001
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      3.7190000000000003
+    ]
+  }
+}

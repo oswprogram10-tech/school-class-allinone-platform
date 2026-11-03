@@ -1,0 +1,62 @@
+{
+  "number": 108,
+  "koreanName": "베르게니아",
+  "scientificName": "Bergenia cordifolia",
+  "modeledTaxon": "Bergenia cordifolia",
+  "slug": "bergenia-cordifolia",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "돌단풍 비슷한 잎을 가진 바위취"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-bergenia-cordifolia-002-v1",
+  "glb": "108-bergenia-cordifolia/ew3d-nature-flower-groundcover-bergenia-cordifolia-002-v1.glb",
+  "preview": "108-bergenia-cordifolia/ew3d-nature-flower-groundcover-bergenia-cordifolia-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3566,
+    "depth": 0.3942,
+    "height": 0.3616
+  },
+  "triangles": 5004,
+  "bytes": 637424,
+  "habit": "clump",
+  "floralArchitecture": "corymb",
+  "leafType": "large-oval",
+  "signature": "clump / corymb / large-oval 잎 / 5갈래 기본 화피",
+  "petalColor": "DEAFC3",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0014904651925032458,
+        0.0010508621232579946,
+        -0.008652311412606653
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0014904651925032458,
+        0.0010508621232579946,
+        -0.008652311412606653
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "00780db9ed657c53f92cee86c6df382e5e49ffedc7c7dc3f77f629dcd7ec3ef4",
+  "fileSHA256": "99ed9df8572fd447a6ec0ec7c474c922f8e93e7f28e4d241deaca505178f4143",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

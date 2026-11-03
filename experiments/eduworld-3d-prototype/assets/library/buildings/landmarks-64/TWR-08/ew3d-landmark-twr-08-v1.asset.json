@@ -1,0 +1,52 @@
+{
+  "candidateId": "TWR-08",
+  "assetId": "ew3d-landmark-twr-08-v1",
+  "phase": 2,
+  "koreanName": "스페이스 니들",
+  "englishName": "Space Needle",
+  "group": "전망·기념탑",
+  "glb": "TWR-08/ew3d-landmark-twr-08-v1.glb",
+  "preview": "TWR-08/ew3d-landmark-twr-08-v1-preview.png",
+  "sidePreview": "TWR-08/ew3d-landmark-twr-08-v1-side.png",
+  "rearPreview": "TWR-08/ew3d-landmark-twr-08-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.4,
+    "depth": 7.4,
+    "height": 19.1344
+  },
+  "triangles": 828,
+  "bytes": 110448,
+  "fileSHA256": "a7bdbe604188eaac789f007c226d8c6cbcf2b1339e6ca2d83fe2bcfadacfd84a",
+  "geometrySHA256": "6fcaf6cacfeff5d2876825231bd8e8577b3e0b8184304610dced7ca91a781e8c",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 0.0,
+    "side": "+Z",
+    "source": "authored ground approach"
+  },
+  "interiorType": "none",
+  "collisionRecommendation": "non-blocking decorative open structure; no indoor portal",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "벌어진 지지대·원반",
+    "원반과 다리의 음영·비례로 구분",
+    "탑 구조물"
+  ],
+  "landmarkStructure": {
+    "splayedLegs": 3,
+    "saucerHead": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.spaceneedle.com/history"
+  ],
+  "sourceScope": "탑 구조물",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "phase 2 ready for user review"
+}

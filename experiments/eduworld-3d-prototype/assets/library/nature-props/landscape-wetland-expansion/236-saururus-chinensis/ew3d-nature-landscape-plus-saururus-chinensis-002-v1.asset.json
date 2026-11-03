@@ -1,0 +1,57 @@
+{
+  "number": 236,
+  "koreanName": "삼백초",
+  "scientificName": "Saururus chinensis",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "lizard-tail",
+  "height": 0.45,
+  "seed": 2171935642,
+  "variantCount": 2,
+  "slug": "saururus-chinensis",
+  "source": {
+    "title": "NC State Extension Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "고개 숙인 흰 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-saururus-chinensis-002-v1",
+  "glb": "236-saururus-chinensis/ew3d-nature-landscape-plus-saururus-chinensis-002-v1.glb",
+  "preview": "236-saururus-chinensis/ew3d-nature-landscape-plus-saururus-chinensis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5074,
+    "depth": 0.5206,
+    "height": 0.4642
+  },
+  "triangles": 3776,
+  "bytes": 482084,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.037171656049515,
+        0.000552440492857582,
+        0.029462557340552795
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "6cd0b8de3264f14680f0707fea1b4323d7aa742fb58dba1b6cdfca0239a95ad3",
+  "fileSHA256": "d65ecabebf051fe090720a1405ee8eb0d0211ea47a09dcc726e0369f616c38c5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,192 @@
+{
+  "number": 62,
+  "localIndex": 1,
+  "groupNumber": 7,
+  "group": "옷장·사물함",
+  "koreanName": "다인용 격자 사물함",
+  "scientificName": "grid lockers",
+  "slug": "grid-lockers",
+  "form": "grid-lockers",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "5열·2단 수납 · 다단·모듈형",
+  "designFeatures": [
+    "5열·2단 수납",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-grid-lockers-003-v1",
+  "glb": "062-grid-lockers/ew3d-interior-200-grid-lockers-003-v1.glb",
+  "preview": "062-grid-lockers/ew3d-interior-200-grid-lockers-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.325,
+    "depth": 0.4734,
+    "height": 1.65
+  },
+  "triangles": 588,
+  "bytes": 84984,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.53,
+        0.049,
+        -0.03298000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        -0.265,
+        0.049,
+        -0.03298000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        0.049,
+        -0.03298000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.265,
+        0.049,
+        -0.03298000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.53,
+        0.049,
+        -0.03298000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        -0.53,
+        0.8514999999999999,
+        -0.03298000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-06": {
+      "position": [
+        -0.265,
+        0.8514999999999999,
+        -0.03298000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-07": {
+      "position": [
+        0.0,
+        0.8514999999999999,
+        -0.03298000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-08": {
+      "position": [
+        0.265,
+        0.8514999999999999,
+        -0.03298000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-09": {
+      "position": [
+        0.53,
+        0.8514999999999999,
+        -0.03298000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-10": {
+      "position": [
+        -0.6492500000000001,
+        0.825,
+        0.18236
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-11": {
+      "position": [
+        -0.38425,
+        0.825,
+        0.18236
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-12": {
+      "position": [
+        -0.11925000000000001,
+        0.825,
+        0.18236
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-13": {
+      "position": [
+        0.14575000000000002,
+        0.825,
+        0.18236
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-14": {
+      "position": [
+        0.41075000000000006,
+        0.825,
+        0.18236
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "70012d3fe0c5bdef342424933d8ac1a0790f849313cc028f65dd48b367ea01ac",
+  "fileSHA256": "bc28b5a34de2b39ec1edc4659ab5e710af70e54a6fa60d166e8e435cc0b8fdb9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

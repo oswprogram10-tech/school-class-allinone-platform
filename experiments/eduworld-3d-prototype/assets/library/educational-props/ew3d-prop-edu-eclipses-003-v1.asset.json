@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 49,
+  "slug": "eclipses",
+  "variant": 3,
+  "koreanName": "일식·월식 정렬 모형",
+  "variationName": "달 궤도 경사 비교",
+  "assetId": "ew3d-prop-edu-eclipses-003",
+  "glb": "ew3d-prop-edu-eclipses-003-v1.glb",
+  "preview": "ew3d-prop-edu-eclipses-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.15,
+    "depth": 0.65,
+    "height": 0.696
+  },
+  "triangles": 1482,
+  "bytes": 192964,
+  "meshSHA256": "0b6d67d42a160631f26ff6b384abe40dc131bccdff2d49dc91c086595357db2d",
+  "features": [
+    "inclined lunar orbit and alignment nodes"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

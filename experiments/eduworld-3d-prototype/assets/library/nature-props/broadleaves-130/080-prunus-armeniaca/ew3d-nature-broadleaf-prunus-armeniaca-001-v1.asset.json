@@ -1,0 +1,79 @@
+{
+  "number": 80,
+  "koreanName": "살구나무",
+  "scientificName": "Prunus armeniaca",
+  "slug": "prunus-armeniaca",
+  "groupNumber": 16,
+  "group": "과수 A",
+  "architecture": "orchard",
+  "leafType": "heart",
+  "signature": "둥근 잎·주황색 살구",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-prunus-armeniaca-001-v1",
+  "glb": "080-prunus-armeniaca/ew3d-nature-broadleaf-prunus-armeniaca-001-v1.glb",
+  "preview": "080-prunus-armeniaca/ew3d-nature-broadleaf-prunus-armeniaca-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.8493,
+    "depth": 4.5828,
+    "height": 3.4951
+  },
+  "triangles": 2800,
+  "bytes": 360428,
+  "geometrySHA256": "8ac319b8574ef322a355faf30a2104066dff20a61966b01ccb6763234cae13f7",
+  "fileSHA256": "94d94004262fa808cbfdec280fb57d52e13b8bacde00328cddc80422520263aa",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.09609779922811201,
+        0.0031228237521495283,
+        -0.010387915230135825
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.11318583597717231,
+        1.1551228237521496,
+        0.007166151955960022
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.05093791953650521,
+        2.8111228237521497,
+        -0.002326891852954042
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.18144,
+      "height": 1.1520000000000001,
+      "center": [
+        -0.09609779922811201,
+        0.5791228237521496,
+        -0.010387915230135825
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

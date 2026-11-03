@@ -1,0 +1,86 @@
+{
+  "number": 330,
+  "koreanName": "사사 베이치이",
+  "scientificName": "Sasa veitchii",
+  "modeledTaxon": "Sasa veitchii",
+  "slug": "sasa-veitchii",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "구갑죽"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-sasa-veitchii-002-v1",
+  "glb": "330-sasa-veitchii/ew3d-nature-flower-groundcover-sasa-veitchii-002-v1.glb",
+  "preview": "330-sasa-veitchii/ew3d-nature-flower-groundcover-sasa-veitchii-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9279,
+    "depth": 1.3317,
+    "height": 0.5704
+  },
+  "triangles": 9936,
+  "bytes": 1259064,
+  "habit": "bamboo",
+  "floralArchitecture": "bamboo",
+  "leafType": "lance",
+  "signature": "bamboo / bamboo / lance 잎 / 특징적 반점",
+  "petalColor": "C5D1AE",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.004045276773286061,
+        0.0014956802654983684,
+        0.009996554261107016
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.11820031124793771,
+        0.0014956802654983684,
+        0.045308844499553004
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.2605665209843274,
+        0.0014956802654983684,
+        0.13509881209142288
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.15381228799126379,
+        0.0014956802654983684,
+        -0.35692505789407647
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.16977961692916035,
+        0.0014956802654983684,
+        0.45831051154750185
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "e381b32787bef89b47fbd0a929e20a7768d14064b6973e9051c0bbc814f9dc83",
+  "fileSHA256": "e3f16d5ddb55472125c46fdeda3269abb3111845b197b6dffdd27ef0c6f13fb4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

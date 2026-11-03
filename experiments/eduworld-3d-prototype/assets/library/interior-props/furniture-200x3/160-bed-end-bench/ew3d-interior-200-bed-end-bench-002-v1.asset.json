@@ -1,0 +1,87 @@
+{
+  "number": 160,
+  "localIndex": 9,
+  "groupNumber": 16,
+  "group": "침실 가구",
+  "koreanName": "침대 발치 벤치",
+  "scientificName": "bed end bench",
+  "slug": "bed-end-bench",
+  "form": "bed-end-bench",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "측면·뒤 보강대 · 3개 분할 쿠션 · 보강·분할형",
+  "designFeatures": [
+    "측면·뒤 보강대",
+    "3개 분할 쿠션",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-bed-end-bench-002-v1",
+  "glb": "160-bed-end-bench/ew3d-interior-200-bed-end-bench-002-v1.glb",
+  "preview": "160-bed-end-bench/ew3d-interior-200-bed-end-bench-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2,
+    "depth": 0.42,
+    "height": 0.45
+  },
+  "triangles": 196,
+  "bytes": 31336,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        -0.39999999999999997,
+        0.454,
+        0.021
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-01": {
+      "position": [
+        0.0,
+        0.454,
+        0.021
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-02": {
+      "position": [
+        0.4000000000000001,
+        0.454,
+        0.021
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "efd7416d864571e85660399a71726319a6ee95951c89f81fde9adbbd7f14d936",
+  "fileSHA256": "366f44c751edc953472a604979b3e311e6b3029643a72f929c42153fef306de6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

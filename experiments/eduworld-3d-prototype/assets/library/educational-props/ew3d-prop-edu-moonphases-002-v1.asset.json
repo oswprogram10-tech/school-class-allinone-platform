@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 48,
+  "slug": "moonphases",
+  "variant": 2,
+  "koreanName": "달의 위상 회전 모형",
+  "variationName": "여덟 위상 비교 선반",
+  "assetId": "ew3d-prop-edu-moonphases-002",
+  "glb": "ew3d-prop-edu-moonphases-002-v1.glb",
+  "preview": "ew3d-prop-edu-moonphases-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.25,
+    "depth": 0.6,
+    "height": 0.543
+  },
+  "triangles": 2756,
+  "bytes": 353492,
+  "meshSHA256": "604aacee5d04badac3d1eaceea791e5c26d0bcd4e0921c8616a9d2956888cf9e",
+  "features": [
+    "eight-phase chronological comparison row"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

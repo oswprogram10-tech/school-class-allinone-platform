@@ -1,0 +1,52 @@
+{
+  "number": 1077,
+  "assetId": "ew3d-bld-cct-t06-03-a-v1",
+  "candidateId": "T06-03",
+  "groupId": "T06",
+  "domain": "교통",
+  "family": "주차·보관",
+  "name": "지하주차장 출입동",
+  "koreanName": "지하주차장 출입동",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "parking-entrance",
+  "interiorType": "none",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "차량 경사로·층간 통풍·출입 차로",
+  "sourceRefs": [
+    "transport",
+    "industry"
+  ],
+  "glb": "T06/ew3d-bld-cct-t06-03-a-v1.glb",
+  "preview": "T06/ew3d-bld-cct-t06-03-a-v1-preview.png",
+  "rearPreview": "T06/ew3d-bld-cct-t06-03-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.98,
+    "depth": 4.41,
+    "height": 2.95
+  },
+  "dimensions": {
+    "width": 6.98,
+    "depth": 4.41,
+    "height": 2.95
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 2.145,
+    "side": "+Z"
+  },
+  "triangles": 170,
+  "bytes": 27556,
+  "geometrySHA256": "46f79da62b082fdb406109048894678cd7615ebfb42e0eeb8ace1d332526ec47",
+  "fileSHA256": "b84c83f4d8da8d7191637b93820f70c2f10caf8d6fb9c3c8df0e9c911e1a6502",
+  "collisionRecommendation": "non-blocking decorative open structure; no indoor portal",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

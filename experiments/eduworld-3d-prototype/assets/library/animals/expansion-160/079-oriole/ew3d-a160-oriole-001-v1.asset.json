@@ -1,0 +1,165 @@
+{
+  "number": 79,
+  "groupNumber": 10,
+  "group": "숲·도심의 작은 조류",
+  "koreanName": "꾀꼬리",
+  "slug": "oriole",
+  "silhouetteCue": "노란 몸 색면·검은 날개·긴 부리",
+  "habitat": "숲·정원·도시 녹지",
+  "placement": "ground",
+  "scaleClass": "소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/079-oriole/ew3d-a160-oriole-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "oriole",
+  "form": "oriole",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-oriole-001-v1",
+  "glb": "079-oriole/ew3d-a160-oriole-001-v1.glb",
+  "preview": "079-oriole/ew3d-a160-oriole-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1439,
+    "depth": 0.356,
+    "height": 0.281
+  },
+  "triangles": 2032,
+  "bytes": 267020,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.0360321476738824,
+        0.24554680400136997,
+        0.12460444716330578
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.03447404463388241,
+        0.24554680400136997,
+        0.1266819178833058
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.0408,
+        0.0,
+        0.02817726829268293
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.0408,
+        0.0,
+        0.02817726829268293
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.16566410161513778,
+        0.016177268292682928
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.23778410161513777,
+        0.09777726829268293
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.14049205080756888,
+        0.1780172682926829
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "노란 몸·어두운 날개·긴 부리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 79,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 3,
+    "rearToesPerFoot": 1,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "36db6cb533612509676512d09f5c0362b70f0490e0967c21b9e6ae3f974f6e98",
+  "fileSHA256": "2e5091342ec718e54947d2ee56b8f102a8875dcda5f024763c06aa1d4d0262f6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "079-oriole/ew3d-a160-oriole-001-v1-side.png",
+  "visualSignature": "노란 몸·어두운 날개·긴 부리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 79,
+    "face": "옆눈을 어두운 점으로 선명하게",
+    "identity": "노란 얼굴과 비교적 긴 부리, 어두운 날개 유지",
+    "caution": "눈과 노란 머리의 대비를 잃지 않게 함"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

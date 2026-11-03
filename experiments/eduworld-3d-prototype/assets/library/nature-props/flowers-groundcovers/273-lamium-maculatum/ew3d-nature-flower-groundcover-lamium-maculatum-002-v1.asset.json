@@ -1,0 +1,86 @@
+{
+  "number": 273,
+  "koreanName": "라미움",
+  "scientificName": "Lamium maculatum",
+  "modeledTaxon": "Lamium maculatum",
+  "slug": "lamium-maculatum",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "라미움"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-lamium-maculatum-002-v1",
+  "glb": "273-lamium-maculatum/ew3d-nature-flower-groundcover-lamium-maculatum-002-v1.glb",
+  "preview": "273-lamium-maculatum/ew3d-nature-flower-groundcover-lamium-maculatum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4375,
+    "depth": 0.5828,
+    "height": 0.204
+  },
+  "triangles": 10256,
+  "bytes": 1300068,
+  "habit": "mat",
+  "floralArchitecture": "snap",
+  "leafType": "heart",
+  "signature": "mat / snap / heart 잎 / 5갈래 기본 화피 / 특징적 반점",
+  "petalColor": "D9B4D0",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.00296324670304271,
+        0.004175737800991023,
+        0.0004968567705811722
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.03312681031331137,
+        0.004175737800991023,
+        0.01166081965621761
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.08662013413005135,
+        0.004175737800991023,
+        0.04004787297191464
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.044385518937477234,
+        0.004175737800991023,
+        -0.11550522727375932
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.04943358198979517,
+        0.004175737800991023,
+        0.14223108999256004
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "a78faaf35da2bff955be9dec2c66e4539f4fad62ec683ae7763c79ff2bbd2670",
+  "fileSHA256": "2f5a5a4bb9bb835c4990ef53f6863e5b9e36d130af5631b13817048efbb96d71",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

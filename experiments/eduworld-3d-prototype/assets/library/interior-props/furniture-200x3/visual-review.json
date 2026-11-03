@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-26",
+  "review": "representative human-facing rendered contact-sheet inspection",
+  "coverage": "All 200 types in one representative variant; additional three-way comparisons for 12 types",
+  "additionalThreeVariantTypes": [
+    11,
+    39,
+    65,
+    124,
+    129,
+    151,
+    166,
+    168,
+    177,
+    178,
+    188,
+    200
+  ],
+  "corrections": [
+    "Distinct locker vents, coat hooks and noticeboard pins",
+    "Split exposed lower drawers from upper wardrobe doors",
+    "Move surface anchors away from central poles, dividers and cushion seams",
+    "Align shelf anchors with exported shelf levels",
+    "Attach folding stand, therapy bench and ironing rest reinforcement to frames"
+  ],
+  "limits": "Automated GLB and surface checks cover all 600 assets; visual inspection is representative, not every view of every variant."
+}

@@ -1,0 +1,86 @@
+{
+  "number": 301,
+  "koreanName": "미크로비오타",
+  "scientificName": "Microbiota decussata",
+  "modeledTaxon": "Microbiota decussata",
+  "slug": "microbiota-decussata",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "미크로비오타"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-microbiota-decussata-002-v1",
+  "glb": "301-microbiota-decussata/ew3d-nature-flower-groundcover-microbiota-decussata-002-v1.glb",
+  "preview": "301-microbiota-decussata/ew3d-nature-flower-groundcover-microbiota-decussata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0224,
+    "depth": 1.1951,
+    "height": 0.3022
+  },
+  "triangles": 10960,
+  "bytes": 1388164,
+  "habit": "conifer-mat",
+  "floralArchitecture": "foliage",
+  "leafType": "scale",
+  "signature": "conifer-mat / foliage / scale 잎",
+  "petalColor": "97B7A6",
+  "foliageColor": "9AB8A3",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.026142321063922808,
+        0.0072213044378811025,
+        -0.0002705647699181579
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.08346182338401457,
+        0.0072213044378811025,
+        0.017460435107269127
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.10672450014367912,
+        0.0072213044378811025,
+        0.06254575507925852
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.10134330178710156,
+        0.0072213044378811025,
+        -0.18450916884034133
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.10936081369372413,
+        0.0072213044378811025,
+        0.22483674681793064
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "56719ed808d6871f31765049a542a143aad9864bee300382aff6bf6571f2fcd1",
+  "fileSHA256": "7f9417921f5d0b0bbe0b53897596e35ff8237e8c32cd72109046c668b99cb1dc",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

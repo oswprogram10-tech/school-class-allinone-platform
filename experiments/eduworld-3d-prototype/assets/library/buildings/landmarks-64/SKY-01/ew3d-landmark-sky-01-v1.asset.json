@@ -1,0 +1,182 @@
+{
+  "candidateId": "SKY-01",
+  "assetId": "ew3d-landmark-sky-01-v1",
+  "koreanName": "부르즈 할리파",
+  "englishName": "Burj Khalifa",
+  "group": "마천루·고층",
+  "glb": "SKY-01/ew3d-landmark-sky-01-v1.glb",
+  "preview": "SKY-01/ew3d-landmark-sky-01-v1-preview.png",
+  "sidePreview": "SKY-01/ew3d-landmark-sky-01-v1-side.png",
+  "rearPreview": "SKY-01/ew3d-landmark-sky-01-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.3,
+    "depth": 7.764,
+    "height": 40.0
+  },
+  "triangles": 6848,
+  "bytes": 871748,
+  "geometrySHA256": "6eafe0e45dd59266a82067ef623cc1c6b941151062e50ff7bdb094465230adbe",
+  "fileSHA256": "da64aa4a4d5eafdca4a14780cd94d684da3b78beba430628f3555723ee1dcec8",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 3.742,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "office",
+  "collisionRecommendation": "blocking box footprint; authored ground entrance; shared single-floor educational interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "세 갈래 날개",
+    "순차 후퇴층",
+    "긴 첨탑"
+  ],
+  "landmarkStructure": {
+    "wings": 3,
+    "setbackTiers": [
+      12,
+      11,
+      10
+    ],
+    "spire": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.burjkhalifa.ae/the-tower/architecture-design/"
+  ],
+  "sourceScope": "본체 한 동",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "phase": 1,
+  "entryDesign": {
+    "styleId": "sky-01-trefoil",
+    "description": "세 갈래 날개에 연결되는 금색 세로살 유리 로비",
+    "kind": "trefoil",
+    "canopy": "trefoil",
+    "surround": "silver",
+    "leafMaterial": "glassdeep",
+    "leafWidth": 1.35,
+    "leafHeight": 1.95,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.155,
+      3.622
+    ],
+    "portalBounds": {
+      "min": [
+        -0.855,
+        0.18,
+        2.997275496308507
+      ],
+      "max": [
+        0.855,
+        2.35,
+        3.5469999999999997
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.513,
+        0.34,
+        3.137275496308507
+      ],
+      [
+        -0.513,
+        0.65,
+        3.137275496308507
+      ],
+      [
+        -0.513,
+        1.05,
+        3.137275496308507
+      ],
+      [
+        -0.513,
+        1.5,
+        3.137275496308507
+      ],
+      [
+        -0.513,
+        1.85,
+        3.137275496308507
+      ],
+      [
+        0.0,
+        0.34,
+        3.4269999999999996
+      ],
+      [
+        0.0,
+        0.65,
+        3.4269999999999996
+      ],
+      [
+        0.0,
+        1.05,
+        3.4269999999999996
+      ],
+      [
+        0.0,
+        1.5,
+        3.4269999999999996
+      ],
+      [
+        0.0,
+        1.85,
+        3.4269999999999996
+      ],
+      [
+        0.513,
+        0.34,
+        3.137275496308507
+      ],
+      [
+        0.513,
+        0.65,
+        3.137275496308507
+      ],
+      [
+        0.513,
+        1.05,
+        3.137275496308507
+      ],
+      [
+        0.513,
+        1.5,
+        3.137275496308507
+      ],
+      [
+        0.513,
+        1.85,
+        3.1372754963085074
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 6380,
+      "matchedOriginalBodyTriangles": 6380,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.1385000000000003
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.3320000000000003
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      3.6014999999999997
+    ]
+  }
+}

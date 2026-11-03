@@ -1,0 +1,20 @@
+{
+  "source_version": "sites/schoolclassscorecheck/versions/cf9edba214b9d463",
+  "paths": [
+    "/downloads.css",
+    "/downloads.html",
+    "/downloads.js",
+    "/downloads/catalog.json",
+    "/index.html",
+    "/public-home.css"
+  ],
+  "files_published": false,
+  "version": "sites/schoolclassscorecheck/versions/5add2a2a9b5e0cff",
+  "release": "sites/schoolclassscorecheck/releases/1793651303887000",
+  "verified": true,
+  "mismatches": [],
+  "config_preserved": true,
+  "unrelated_files_preserved": true,
+  "before_count": 300,
+  "after_count": 305
+}

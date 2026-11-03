@@ -1,0 +1,48 @@
+{
+  "number": 43,
+  "slug": "collectible",
+  "koreanName": "수집·전달 아이템",
+  "variant": 2,
+  "variantName": "지도 꾸러미",
+  "group": "미션 소품",
+  "folder": "mission-props",
+  "assetId": "ew3d-mission-collectible-002",
+  "glb": "mission-props/ew3d-mission-collectible-002-v1.glb",
+  "preview": "mission-props/ew3d-mission-collectible-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.49,
+    "depth": 0.29,
+    "height": 0.1073
+  },
+  "triangles": 104,
+  "bytes": 18908,
+  "geometrySHA256": "87f7efb74ade89d9ff522c1af7c5bb467b8d4580dc10e3dd5772ecbe52cf925d",
+  "fileSHA256": "66980dda72c9115492c6690b01fbc5fdd923f3a91a5f0379a8167803f3f073df",
+  "anchors": {
+    "grip": {
+      "position": [
+        0.0,
+        0.09279754323328192,
+        0.0
+      ]
+    },
+    "pickup": {
+      "position": [
+        0.0,
+        0.1927975432332819,
+        0.0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "폭0.15~0.5. 가방·손·지면에서 같은 형태로 읽히게 만들고 획득 중심점과 손잡이점을 기록합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

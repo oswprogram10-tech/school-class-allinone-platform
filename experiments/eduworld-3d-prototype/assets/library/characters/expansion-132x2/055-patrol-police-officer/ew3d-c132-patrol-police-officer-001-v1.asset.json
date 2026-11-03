@@ -1,0 +1,170 @@
+{
+  "number": 55,
+  "groupNumber": 10,
+  "group": "치안·교통·안전",
+  "name": "순찰 경찰관",
+  "slug": "patrol-police-officer",
+  "kind": "character",
+  "identifyingFeatures": "일반화한 제복·모자·무전기",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "순찰 경찰관",
+  "scientificName": "patrol police officer",
+  "form": "patrol-police-officer",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-patrol-police-officer-001-v1",
+  "glb": "055-patrol-police-officer/ew3d-c132-patrol-police-officer-001-v1.glb",
+  "preview": "055-patrol-police-officer/ew3d-c132-patrol-police-officer-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.769,
+    "depth": 0.3385,
+    "height": 1.7146
+  },
+  "nominalBodyHeightGameUnits": 1.678,
+  "triangles": 3056,
+  "bytes": 396308,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2789796896531065,
+        0.9349589599185191,
+        0.04488808339823856
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2940596728775987,
+        0.9349589599185191,
+        0.10018135522137678
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.047713066922293476,
+        1.5428833503085495,
+        0.1082441195854053
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.0326330836978012,
+        1.5428833503085495,
+        0.1082441195854053
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.0075399916122461386,
+        1.5281049667485471,
+        -0.020458510574561148
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.0075399916122461386,
+        0.0,
+        0.014728116949254084
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.12315319633335332,
+        0.0,
+        0.014728116949254084
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.10807321310886105,
+        0.0,
+        0.014728116949254084
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.0075399916122461386,
+        1.0254388592654724,
+        0.5626341741058055
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0075399916122461386,
+        0.05,
+        0.16924767838955124
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "suit 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "badge 착용 소품",
+    "radio 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "suit",
+    "headgear": "cap",
+    "primary": "radio",
+    "secondary": "badge",
+    "pose": "single"
+  },
+  "visualSignature": "둥근 곱슬 머리 · suit 역할 의상 · single 정적 자세 · cap 머리 장비 · badge 착용 소품 · radio 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "255b1c960a63cb6517487596501f0cf3794f2b085558646ce20fbb3738a065f2",
+  "fileSHA256": "6ac00555d2b8d33f63c2f080135efeb4c14c8fcde36c66209b53adc6614c0dd8",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "055-patrol-police-officer/ew3d-c132-patrol-police-officer-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

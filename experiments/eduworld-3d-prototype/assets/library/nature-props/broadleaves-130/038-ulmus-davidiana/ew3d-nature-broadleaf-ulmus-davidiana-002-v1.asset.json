@@ -1,0 +1,79 @@
+{
+  "number": 38,
+  "koreanName": "당느릅나무",
+  "scientificName": "Ulmus davidiana",
+  "slug": "ulmus-davidiana",
+  "groupNumber": 8,
+  "group": "느릅나무",
+  "architecture": "vase",
+  "leafType": "toothed",
+  "signature": "넓은 타원형 잎·잔가지가 많은 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-ulmus-davidiana-002-v1",
+  "glb": "038-ulmus-davidiana/ew3d-nature-broadleaf-ulmus-davidiana-002-v1.glb",
+  "preview": "038-ulmus-davidiana/ew3d-nature-broadleaf-ulmus-davidiana-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.8701,
+    "depth": 6.699,
+    "height": 6.3074
+  },
+  "triangles": 4396,
+  "bytes": 560888,
+  "geometrySHA256": "d723fb66492885417cadb7ccbbfb0ba1d72b105eb2df71df68030b9fc3d0430d",
+  "fileSHA256": "40016767d9ad12715b49c41e7609a87d7e6a949bcdd6de1e549913cd6e3d2c9d",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.07385547499255174,
+        0.006279083872817416,
+        -0.06771194380915069
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.06108223922356497,
+        1.6302790838728176,
+        -0.029073080500645852
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.29688045599751745,
+        5.0731590838728176,
+        -0.041529739880064254
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.3273984,
+      "height": 1.624,
+      "center": [
+        -0.07385547499255174,
+        0.8182790838728174,
+        -0.06771194380915069
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

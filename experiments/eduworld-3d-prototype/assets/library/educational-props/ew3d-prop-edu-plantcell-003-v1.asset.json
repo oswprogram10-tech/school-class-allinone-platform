@@ -1,0 +1,28 @@
+{
+  "ideaNumber": 20,
+  "slug": "plantcell",
+  "variant": 3,
+  "koreanName": "식물 세포 단면 모형",
+  "variationName": "분리 표본 비교형",
+  "assetId": "ew3d-prop-edu-plantcell-003",
+  "glb": "ew3d-prop-edu-plantcell-003-v1.glb",
+  "preview": "ew3d-prop-edu-plantcell-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.05,
+    "depth": 0.75,
+    "height": 0.596
+  },
+  "triangles": 2016,
+  "bytes": 260328,
+  "meshSHA256": "207c505700919842d0fc328219758c6207d6a2295bc008a867f55becf3ff232b",
+  "features": [
+    "rectangular cell wall, vacuole and chloroplasts",
+    "detached organelle samples on holders"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

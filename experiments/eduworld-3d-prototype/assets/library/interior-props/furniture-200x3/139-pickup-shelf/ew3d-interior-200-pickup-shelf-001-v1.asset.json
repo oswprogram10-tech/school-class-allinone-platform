@@ -1,0 +1,95 @@
+{
+  "number": 139,
+  "localIndex": 8,
+  "groupNumber": 14,
+  "group": "카페·식당 가구",
+  "koreanName": "셀프 픽업 선반",
+  "scientificName": "pickup shelf",
+  "slug": "pickup-shelf",
+  "form": "pickup-shelf",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "2열·3단 수납 · 기본 균형형",
+  "designFeatures": [
+    "2열·3단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-pickup-shelf-001-v1",
+  "glb": "139-pickup-shelf/ew3d-interior-200-pickup-shelf-001-v1.glb",
+  "preview": "139-pickup-shelf/ew3d-interior-200-pickup-shelf-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.38,
+    "height": 1.55
+  },
+  "triangles": 160,
+  "bytes": 26884,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.275,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.275,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        -0.275,
+        0.5506666666666666,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.275,
+        0.5506666666666666,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        -0.275,
+        1.0523333333333333,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        0.275,
+        1.0523333333333333,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "3251a1a7ff55c938d76d7a1a66d28d3490b73cdf48cd90cbc22e22e219574bbb",
+  "fileSHA256": "6fe1323958c120149e225668c73dfddf86fbc85dd49f2b703d9b8f7d80af5c40",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

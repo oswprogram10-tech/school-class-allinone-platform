@@ -1,0 +1,72 @@
+{
+  "number": 75,
+  "localIndex": 4,
+  "groupNumber": 8,
+  "group": "교실·학습 가구",
+  "koreanName": "코르크 게시판",
+  "scientificName": "cork noticeboard",
+  "slug": "cork-noticeboard",
+  "form": "cork-noticeboard",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "보강·분할형",
+  "designFeatures": [
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-cork-noticeboard-002-v1",
+  "glb": "075-cork-noticeboard/ew3d-interior-200-cork-noticeboard-002-v1.glb",
+  "preview": "075-cork-noticeboard/ew3d-interior-200-cork-noticeboard-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.7568,
+    "depth": 0.1706,
+    "height": 1.0825
+  },
+  "triangles": 216,
+  "bytes": 33652,
+  "anchors": {
+    "blank-display-00": {
+      "position": [
+        0.0,
+        0.5425,
+        -0.011287500000000013
+      ],
+      "kind": "blank-display",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "wall-mount-01": {
+      "position": [
+        0.0,
+        0.5425,
+        -0.0879375
+      ],
+      "kind": "wall-mount",
+      "normal": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "9af66bbfbe2de75ea22d29a667cd1e1dc6e4789fa49d7250a8496389d865b43f",
+  "fileSHA256": "0d4a00bb9ec4c1106637d38a482c070d0572662d396cc5b6922445a2c1ae8740",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

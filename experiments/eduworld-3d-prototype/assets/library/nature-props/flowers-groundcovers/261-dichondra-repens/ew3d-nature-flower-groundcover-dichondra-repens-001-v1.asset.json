@@ -1,0 +1,78 @@
+{
+  "number": 261,
+  "koreanName": "디콘드라",
+  "scientificName": "Dichondra repens",
+  "modeledTaxon": "Dichondra repens",
+  "slug": "dichondra-repens",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "디콘드라"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-dichondra-repens-001-v1",
+  "glb": "261-dichondra-repens/ew3d-nature-flower-groundcover-dichondra-repens-001-v1.glb",
+  "preview": "261-dichondra-repens/ew3d-nature-flower-groundcover-dichondra-repens-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2018,
+    "depth": 0.2668,
+    "height": 0.0473
+  },
+  "triangles": 3894,
+  "bytes": 497288,
+  "habit": "mat",
+  "floralArchitecture": "foliage",
+  "leafType": "kidney",
+  "signature": "mat / foliage / kidney 잎",
+  "petalColor": "D0D9AD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.011651520325017171,
+        0.0012668481662422534,
+        0.02086914012448765
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04378725790634855,
+        0.0012668481662422534,
+        0.02086914012448765
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.046391154221334926,
+        0.0012668481662422534,
+        0.07404132938620052
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.020968859168852987,
+        0.0012668481662422534,
+        -0.08530500515451746
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "b5142b3ea04bb18ac214930949fde6862c84dc917e90572ecd74a22978156991",
+  "fileSHA256": "efd7f924049b946478984bb51887a261567b937e72292ea535be2f6c3e369a0a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

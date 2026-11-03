@@ -1,0 +1,82 @@
+{
+  "number": 21,
+  "typeNumber": 7,
+  "family": "adu",
+  "typeName": "부속 주거동 ADU",
+  "groupNumber": 1,
+  "group": "독립·소규모 주거",
+  "variant": 2,
+  "variantName": "골목집",
+  "name": "부속 주거동 ADU · 골목집",
+  "features": "골목집",
+  "assetId": "ew3d-bld-res-urban-adu-002-v1",
+  "glb": "07-adu/ew3d-bld-res-urban-adu-002-v1.glb",
+  "dimensions": {
+    "width": 2.75,
+    "depth": 5.32,
+    "height": 3.74
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 2.58,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 1220,
+  "bytes": 160296,
+  "geometrySHA256": "4bfd2d6887cf72a69478eaeb1536831e647d13df7538034045dc65bb37a913fb",
+  "fileSHA256": "6f4471e82307ec7a68f66aa52bd51cf36b299d5625eba63b6ba0110bdc251231",
+  "preview": "07-adu/ew3d-bld-res-urban-adu-002-v1-oblique.png",
+  "frontPreview": "07-adu/ew3d-bld-res-urban-adu-002-v1-front.png",
+  "sidePreview": "07-adu/ew3d-bld-res-urban-adu-002-v1-side.png",
+  "koreanName": "부속 주거동 ADU",
+  "englishName": "urban adu structure 2",
+  "dimensionsGameUnits": {
+    "width": 2.75,
+    "depth": 5.32,
+    "height": 3.74
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.81,
+        -0.26
+      ],
+      "size": [
+        2.35,
+        3.3,
+        4.4
+      ],
+      "rotation": 0,
+      "floors": 2
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 7,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

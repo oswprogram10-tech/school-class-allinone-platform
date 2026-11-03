@@ -1,0 +1,86 @@
+{
+  "number": 331,
+  "koreanName": "아디안툼",
+  "scientificName": "Adiantum pedatum",
+  "modeledTaxon": "Adiantum pedatum",
+  "slug": "adiantum-pedatum",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "아디안툼"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-adiantum-pedatum-002-v1",
+  "glb": "331-adiantum-pedatum/ew3d-nature-flower-groundcover-adiantum-pedatum-002-v1.glb",
+  "preview": "331-adiantum-pedatum/ew3d-nature-flower-groundcover-adiantum-pedatum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6346,
+    "depth": 0.8901,
+    "height": 0.2699
+  },
+  "triangles": 13904,
+  "bytes": 1759024,
+  "habit": "fern",
+  "floralArchitecture": "fern",
+  "leafType": "fan-fern",
+  "signature": "fern / fern / fan-fern 잎",
+  "petalColor": "C5D7AD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.036250125680727135,
+        0.0010695231269432092,
+        -0.023980822258491075
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.11137239497716363,
+        0.0010695231269432092,
+        -0.0007427812121672608
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.13788357610161192,
+        0.0010695231269432092,
+        0.05834551179739374
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.13480765141944184,
+        0.0010695231269432092,
+        -0.26544178178476546
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.1453153087464939,
+        0.0010695231269432092,
+        0.27104218731449475
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "628f6bd5c2640e99747db8f62fd12a004e940c938fca1ac6106ce9da8b4c3d08",
+  "fileSHA256": "5dae5a3d8ab14301b327ab3775f0f6b3e396f004cc72ca6712d175236cd4f787",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "number": 523,
+  "assetId": "ew3d-bld-cct-c24-06-a-v1",
+  "candidateId": "C24-06",
+  "groupId": "C24",
+  "domain": "상업·생활",
+  "family": "생활 공공·위생·지역 지원",
+  "name": "공중목욕탕",
+  "koreanName": "공중목욕탕",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "civic",
+  "interiorType": "office",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "안내 입구·대기·위생 구역 분리",
+  "sourceRefs": [
+    "bca",
+    "industry"
+  ],
+  "glb": "C24/ew3d-bld-cct-c24-06-a-v1.glb",
+  "preview": "C24/ew3d-bld-cct-c24-06-a-v1-preview.png",
+  "rearPreview": "C24/ew3d-bld-cct-c24-06-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.8,
+    "depth": 6.5,
+    "height": 4.28
+  },
+  "dimensions": {
+    "width": 6.8,
+    "depth": 6.5,
+    "height": 4.28
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.45,
+    "side": "+Z"
+  },
+  "triangles": 479,
+  "bytes": 66588,
+  "geometrySHA256": "9e6403c199d6087223af7113229a5854ebba412be7810fb099e3ea2b2c815172",
+  "fileSHA256": "97be24f81254f84dce82bd96f6a32062a23998edb10041fe2022e7c766cfde72",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

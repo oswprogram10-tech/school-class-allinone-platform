@@ -1,0 +1,62 @@
+{
+  "number": 188,
+  "koreanName": "술패랭이꽃",
+  "scientificName": "Dianthus superbus var longicalycinus",
+  "modeledTaxon": "Dianthus superbus var longicalycinus",
+  "slug": "dianthus-superbus-var-longicalycinus",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "술패랭이꽃"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-dianthus-superbus-var-longicalycinus-001-v1",
+  "glb": "188-dianthus-superbus-var-longicalycinus/ew3d-nature-flower-groundcover-dianthus-superbus-var-longicalycinus-001-v1.glb",
+  "preview": "188-dianthus-superbus-var-longicalycinus/ew3d-nature-flower-groundcover-dianthus-superbus-var-longicalycinus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.295,
+    "depth": 0.2818,
+    "height": 0.3644
+  },
+  "triangles": 1810,
+  "bytes": 234944,
+  "habit": "clump",
+  "floralArchitecture": "fringed",
+  "leafType": "lance",
+  "signature": "clump / fringed / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "DDB0CA",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.01524449692951109,
+        0.00141709487178778,
+        0.010497372109516512
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.01524449692951109,
+        0.00141709487178778,
+        0.010497372109516512
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "dc0206e68d98578f700412497619b18de99dec6286047677feec8a3dfe5edde3",
+  "fileSHA256": "667dbbc95207ff953b8d1655a83009eec9367a300b7c3448f44d4464c9fb310d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

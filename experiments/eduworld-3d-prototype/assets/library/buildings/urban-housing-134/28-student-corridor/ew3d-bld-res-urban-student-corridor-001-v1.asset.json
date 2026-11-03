@@ -1,0 +1,96 @@
+{
+  "number": 96,
+  "typeNumber": 28,
+  "family": "student-corridor",
+  "typeName": "복도식 학생 기숙사",
+  "groupNumber": 5,
+  "group": "생활 목적별 독립 주거",
+  "variant": 1,
+  "variantName": "식당 일체형",
+  "name": "복도식 학생 기숙사 · 식당 일체형",
+  "features": "식당 일체형",
+  "assetId": "ew3d-bld-res-urban-student-corridor-001-v1",
+  "glb": "28-student-corridor/ew3d-bld-res-urban-student-corridor-001-v1.glb",
+  "dimensions": {
+    "width": 7.9,
+    "depth": 6.02,
+    "height": 7.04
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 2.93,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 4436,
+  "bytes": 565648,
+  "geometrySHA256": "34116c199bf06cf242e90348ccf6bd13e30aa7854b914340279e345373348ecd",
+  "fileSHA256": "6a28f1906b3d3b58b79ad3f1c03f62e112517dad7eca622bbfeb4f9431a6a05a",
+  "preview": "28-student-corridor/ew3d-bld-res-urban-student-corridor-001-v1-oblique.png",
+  "frontPreview": "28-student-corridor/ew3d-bld-res-urban-student-corridor-001-v1-front.png",
+  "sidePreview": "28-student-corridor/ew3d-bld-res-urban-student-corridor-001-v1-side.png",
+  "koreanName": "복도식 학생 기숙사",
+  "englishName": "urban student-corridor structure 1",
+  "dimensionsGameUnits": {
+    "width": 7.9,
+    "depth": 6.02,
+    "height": 7.04
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        3.46,
+        -1.11
+      ],
+      "size": [
+        7.5,
+        6.6,
+        3.4
+      ],
+      "rotation": 0,
+      "floors": 4
+    },
+    {
+      "center": [
+        0.0,
+        0.985,
+        0.89
+      ],
+      "size": [
+        4.5,
+        1.65,
+        2.8
+      ],
+      "rotation": 0,
+      "floors": 1
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 28,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

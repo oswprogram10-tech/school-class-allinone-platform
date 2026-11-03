@@ -1,0 +1,66 @@
+{
+  "number": 43,
+  "family": "water",
+  "group": "수변·홍수",
+  "name": "강변 높은 베란다집",
+  "slug": "river-veranda",
+  "features": "넓은 높은 마루·측면 계단",
+  "assetId": "ew3d-bld-res-rural-water-003-v1",
+  "glb": "05-water/ew3d-bld-res-rural-water-003-v1.glb",
+  "dimensions": {
+    "width": 4.9,
+    "depth": 5.695,
+    "height": 4.2183
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 2.90751,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground-raised",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 1136,
+  "bytes": 149308,
+  "geometrySHA256": "3ee46793e67809c3134ac7ac3da160903baeca9c8bef44218e5cc4fc0e80cfe8",
+  "fileSHA256": "afde0612a8865e2c720d2a859871309d628aaa3fe223299c38c7862e5749ce6d",
+  "preview": "05-water/ew3d-bld-res-rural-water-003-v1-preview.png",
+  "rearPreview": "05-water/ew3d-bld-res-rural-water-003-v1-rear.png",
+  "koreanName": "강변 높은 베란다집",
+  "englishName": "rural water river-veranda",
+  "dimensionsGameUnits": {
+    "width": 4.9,
+    "depth": 5.695,
+    "height": 4.2183
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        2.4,
+        -1.2025
+      ],
+      "size": [
+        4.5,
+        1.8,
+        2.8
+      ],
+      "rotation": 0
+    }
+  ]
+}

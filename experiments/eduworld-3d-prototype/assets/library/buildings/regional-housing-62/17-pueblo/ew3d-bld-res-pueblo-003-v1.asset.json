@@ -1,0 +1,142 @@
+{
+  "number": 61,
+  "family": "pueblo",
+  "group": "푸에블로 어도비 주택",
+  "region": "북미 남서부",
+  "variant": 3,
+  "slug": "court",
+  "name": "중정 어도비 주택",
+  "features": "ㄷ자 흙벽 몸체·안뜰",
+  "assetId": "glb:regional-pueblo-003",
+  "glb": "17-pueblo/ew3d-bld-res-pueblo-003-v1.glb",
+  "preview": "17-pueblo/ew3d-bld-res-pueblo-003-v1-preview.png",
+  "rearPreview": "17-pueblo/ew3d-bld-res-pueblo-003-v1-rear.png",
+  "dimensions": {
+    "width": 6.5,
+    "depth": 5.5,
+    "height": 2.43
+  },
+  "bounds": {
+    "min": [
+      -3.25,
+      0.0,
+      -2.75
+    ],
+    "max": [
+      3.25,
+      2.43,
+      2.75
+    ]
+  },
+  "triangles": 860,
+  "bytes": 113348,
+  "geometrySHA256": "85bc51c34f1dd85e2141b73d7de13e06d4681670ee488dbbc544da298d9e790e",
+  "fileSHA256": "4c851b984227635b8d54956f57ffa6c07e3dad4314d4b5f4e1656b7a1b4a2fd1",
+  "entrance": {
+    "x": 0.0,
+    "y": 0.15,
+    "z": 2.7
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": false,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.15,
+        -1.8
+      ],
+      "size": [
+        6,
+        2,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -2.3,
+        1.15,
+        0.7
+      ],
+      "size": [
+        1.4,
+        2,
+        3.6
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        2.3,
+        1.15,
+        0.7
+      ],
+      "size": [
+        1.4,
+        2,
+        3.6
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-pueblo-003",
+    "name": "중정 어도비 주택",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 6.5,
+      "depth": 5.5,
+      "height": 2.43
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 6.5,
+      "depth": 5.5,
+      "height": 2.43
+    },
+    "entrance": {
+      "x": 0.0,
+      "z": 2.7
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/17-pueblo/ew3d-bld-res-pueblo-003-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/17-pueblo/ew3d-bld-res-pueblo-003-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "number": 47,
+  "koreanName": "들메나무",
+  "scientificName": "Fraxinus mandshurica",
+  "slug": "fraxinus-mandshurica",
+  "groupNumber": 10,
+  "group": "물푸레나무",
+  "architecture": "ash",
+  "leafType": "compound",
+  "signature": "많은 작은 잎·곧고 큰 줄기",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-fraxinus-mandshurica-001-v1",
+  "glb": "047-fraxinus-mandshurica/ew3d-nature-broadleaf-fraxinus-mandshurica-001-v1.glb",
+  "preview": "047-fraxinus-mandshurica/ew3d-nature-broadleaf-fraxinus-mandshurica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.165,
+    "depth": 5.9041,
+    "height": 6.696
+  },
+  "triangles": 2720,
+  "bytes": 349668,
+  "geometrySHA256": "e9c6bc71e36b9f296834f0524a5855d6e72dc65d269f1d5208956524ff94c61c",
+  "fileSHA256": "d6101aa6f34183056662ff2c34eee0bc99d5ad6daa07ee1a8a6ca2745ed32f86",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.037889333379397705,
+        0.0030111243237070867,
+        0.07627445883840478
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.047783508577441715,
+        2.2110111243237074,
+        0.10991975427842182
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.1722240228647897,
+        5.385011124323707,
+        0.09172475364466987
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.34775999999999996,
+      "height": 2.208,
+      "center": [
+        0.037889333379397705,
+        1.107011124323707,
+        0.07627445883840478
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

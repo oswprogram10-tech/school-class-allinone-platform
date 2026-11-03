@@ -1,0 +1,299 @@
+{
+  "id": "shared-cafe",
+  "name": "식당·카페 실내",
+  "assetId": null,
+  "version": 1,
+  "width": 9,
+  "depth": 8,
+  "height": 3,
+  "spawn": {
+    "x": 0,
+    "y": 0,
+    "z": 3.1
+  },
+  "exit": {
+    "x": 0,
+    "z": 3.52
+  },
+  "exitRadius": 0.95,
+  "glb": "assets/interiors/shared-cafe-v1.glb",
+  "courtyard": false,
+  "boxes": [
+    {
+      "name": "floor",
+      "x": 0,
+      "y": -0.12,
+      "z": 0,
+      "width": 9,
+      "height": 0.12,
+      "depth": 8,
+      "color": "#D7C5A2",
+      "solid": false
+    },
+    {
+      "name": "wall-north",
+      "x": 0,
+      "y": 0,
+      "z": -4,
+      "width": 9,
+      "height": 3,
+      "depth": 0.15,
+      "color": "#EEE4CF",
+      "solid": true
+    },
+    {
+      "name": "wall-west",
+      "x": -4.5,
+      "y": 0,
+      "z": 0,
+      "width": 0.15,
+      "height": 3,
+      "depth": 8,
+      "color": "#EEE4CF",
+      "solid": true
+    },
+    {
+      "name": "wall-east",
+      "x": 4.5,
+      "y": 0,
+      "z": 0,
+      "width": 0.15,
+      "height": 3,
+      "depth": 8,
+      "color": "#EEE4CF",
+      "solid": true
+    },
+    {
+      "name": "wall-south-left",
+      "x": -2.55,
+      "y": 0,
+      "z": 4,
+      "width": 3.9,
+      "height": 3,
+      "depth": 0.15,
+      "color": "#EEE4CF",
+      "solid": true
+    },
+    {
+      "name": "wall-south-right",
+      "x": 2.55,
+      "y": 0,
+      "z": 4,
+      "width": 3.9,
+      "height": 3,
+      "depth": 0.15,
+      "color": "#EEE4CF",
+      "solid": true
+    },
+    {
+      "name": "door-lintel",
+      "x": 0,
+      "y": 2.7,
+      "z": 4,
+      "width": 1.2,
+      "height": 0.3,
+      "depth": 0.15,
+      "color": "#CCB894",
+      "solid": false
+    },
+    {
+      "name": "table-left-top",
+      "y": 0.72,
+      "height": 0.12,
+      "color": "#C6AA7D",
+      "solid": true,
+      "x": -2.6,
+      "z": 0.4,
+      "width": 1.5,
+      "depth": 0.9
+    },
+    {
+      "name": "table-left-leg--1--1",
+      "y": 0,
+      "height": 0.72,
+      "color": "#967E5F",
+      "solid": false,
+      "x": -3.23,
+      "z": 0.07,
+      "width": 0.12,
+      "depth": 0.12
+    },
+    {
+      "name": "table-left-leg--1-1",
+      "y": 0,
+      "height": 0.72,
+      "color": "#967E5F",
+      "solid": false,
+      "x": -3.23,
+      "z": 0.73,
+      "width": 0.12,
+      "depth": 0.12
+    },
+    {
+      "name": "table-left-leg-1--1",
+      "y": 0,
+      "height": 0.72,
+      "color": "#967E5F",
+      "solid": false,
+      "x": -1.9700000000000002,
+      "z": 0.07,
+      "width": 0.12,
+      "depth": 0.12
+    },
+    {
+      "name": "table-left-leg-1-1",
+      "y": 0,
+      "height": 0.72,
+      "color": "#967E5F",
+      "solid": false,
+      "x": -1.9700000000000002,
+      "z": 0.73,
+      "width": 0.12,
+      "depth": 0.12
+    },
+    {
+      "name": "table-right-top",
+      "y": 0.72,
+      "height": 0.12,
+      "color": "#C6AA7D",
+      "solid": true,
+      "x": 2.6,
+      "z": 0.4,
+      "width": 1.5,
+      "depth": 0.9
+    },
+    {
+      "name": "table-right-leg--1--1",
+      "y": 0,
+      "height": 0.72,
+      "color": "#967E5F",
+      "solid": false,
+      "x": 1.9700000000000002,
+      "z": 0.07,
+      "width": 0.12,
+      "depth": 0.12
+    },
+    {
+      "name": "table-right-leg--1-1",
+      "y": 0,
+      "height": 0.72,
+      "color": "#967E5F",
+      "solid": false,
+      "x": 1.9700000000000002,
+      "z": 0.73,
+      "width": 0.12,
+      "depth": 0.12
+    },
+    {
+      "name": "table-right-leg-1--1",
+      "y": 0,
+      "height": 0.72,
+      "color": "#967E5F",
+      "solid": false,
+      "x": 3.23,
+      "z": 0.07,
+      "width": 0.12,
+      "depth": 0.12
+    },
+    {
+      "name": "table-right-leg-1-1",
+      "y": 0,
+      "height": 0.72,
+      "color": "#967E5F",
+      "solid": false,
+      "x": 3.23,
+      "z": 0.73,
+      "width": 0.12,
+      "depth": 0.12
+    },
+    {
+      "name": "seat-left-seat",
+      "y": 0.38,
+      "height": 0.15,
+      "color": "#A4B7A4",
+      "solid": true,
+      "x": -2.6,
+      "z": -0.6,
+      "width": 1.7,
+      "depth": 0.55
+    },
+    {
+      "name": "seat-left-back",
+      "y": 0.5,
+      "height": 0.45,
+      "color": "#8CA590",
+      "solid": true,
+      "x": -2.6,
+      "z": -0.83,
+      "width": 1.7,
+      "depth": 0.1
+    },
+    {
+      "name": "seat-left-base",
+      "y": 0,
+      "height": 0.38,
+      "color": "#9D8C72",
+      "solid": false,
+      "x": -2.6,
+      "z": -0.6,
+      "width": 1.45,
+      "depth": 0.4
+    },
+    {
+      "name": "seat-right-seat",
+      "y": 0.38,
+      "height": 0.15,
+      "color": "#A4B7A4",
+      "solid": true,
+      "x": 2.6,
+      "z": -0.6,
+      "width": 1.7,
+      "depth": 0.55
+    },
+    {
+      "name": "seat-right-back",
+      "y": 0.5,
+      "height": 0.45,
+      "color": "#8CA590",
+      "solid": true,
+      "x": 2.6,
+      "z": -0.83,
+      "width": 1.7,
+      "depth": 0.1
+    },
+    {
+      "name": "seat-right-base",
+      "y": 0,
+      "height": 0.38,
+      "color": "#9D8C72",
+      "solid": false,
+      "x": 2.6,
+      "z": -0.6,
+      "width": 1.45,
+      "depth": 0.4
+    },
+    {
+      "name": "kitchen-counter",
+      "y": 0,
+      "height": 0.9,
+      "color": "#B3C2B3",
+      "solid": true,
+      "x": 0,
+      "z": -3.2,
+      "width": 5,
+      "depth": 0.65
+    },
+    {
+      "name": "service-cabinet",
+      "y": 0,
+      "height": 1.35,
+      "color": "#C6AB87",
+      "solid": true,
+      "x": -3.5,
+      "z": 2.1,
+      "width": 0.6,
+      "depth": 1.4
+    }
+  ],
+  "templateType": "cafe"
+}

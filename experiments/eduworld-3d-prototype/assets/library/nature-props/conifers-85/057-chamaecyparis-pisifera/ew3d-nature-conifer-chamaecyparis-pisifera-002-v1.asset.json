@@ -1,0 +1,77 @@
+{
+  "number": 57,
+  "koreanName": "화백",
+  "scientificName": "Chamaecyparis pisifera",
+  "slug": "chamaecyparis-pisifera",
+  "groupNumber": 12,
+  "group": "편백·측백류",
+  "architecture": "fan",
+  "signature": "가느다란 부채형 잔가지·처진 끝",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-chamaecyparis-pisifera-002-v1",
+  "glb": "057-chamaecyparis-pisifera/ew3d-nature-conifer-chamaecyparis-pisifera-002-v1.glb",
+  "preview": "057-chamaecyparis-pisifera/ew3d-nature-conifer-chamaecyparis-pisifera-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.4702,
+    "depth": 4.2774,
+    "height": 6.9836
+  },
+  "triangles": 12470,
+  "bytes": 1578740,
+  "geometrySHA256": "d18369aaa2c40eee644762981933b3a2c5e9045d4301ec75ce57c29f218a3275",
+  "fileSHA256": "1aa84a90deb4a91f9e9a2a3336abbb269b9bda672a7348266ebb163c9bf23441",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.09719636024675693,
+        0.006786755147535898,
+        0.020647228175975307
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.09636082357471262,
+        1.0327867551475358,
+        0.04486595694577792
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.30408474945430386,
+        6.812586755147535,
+        -0.22686286790768306
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.307458,
+      "height": 1.026,
+      "center": [
+        -0.09719636024675693,
+        0.5197867551475359,
+        0.020647228175975307
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

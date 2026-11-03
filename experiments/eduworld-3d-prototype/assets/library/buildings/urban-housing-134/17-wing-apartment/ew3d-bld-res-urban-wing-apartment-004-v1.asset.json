@@ -1,0 +1,110 @@
+{
+  "number": 59,
+  "typeNumber": 17,
+  "family": "wing-apartment",
+  "typeName": "꺾인 동·날개형 아파트",
+  "groupNumber": 3,
+  "group": "저층~고층 공동주택",
+  "variant": 4,
+  "variantName": "다중 날개형",
+  "name": "꺾인 동·날개형 아파트 · 다중 날개형",
+  "features": "다중 날개형",
+  "assetId": "ew3d-bld-res-urban-wing-apartment-004-v1",
+  "glb": "17-wing-apartment/ew3d-bld-res-urban-wing-apartment-004-v1.glb",
+  "dimensions": {
+    "width": 8.8,
+    "depth": 9.16,
+    "height": 15.29
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 4.5,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 17432,
+  "bytes": 2203160,
+  "geometrySHA256": "3d7aaf5a487fd2913598be58a1619b3a3acd5aaba046f15c211a393ad0cf36e6",
+  "fileSHA256": "0020980a38452c389859e13670c297c9c329230441887ec81011207d211b72ca",
+  "preview": "17-wing-apartment/ew3d-bld-res-urban-wing-apartment-004-v1-oblique.png",
+  "frontPreview": "17-wing-apartment/ew3d-bld-res-urban-wing-apartment-004-v1-front.png",
+  "sidePreview": "17-wing-apartment/ew3d-bld-res-urban-wing-apartment-004-v1-side.png",
+  "koreanName": "꺾인 동·날개형 아파트",
+  "englishName": "urban wing-apartment structure 4",
+  "dimensionsGameUnits": {
+    "width": 8.8,
+    "depth": 9.16,
+    "height": 15.29
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        7.585,
+        -0.68
+      ],
+      "size": [
+        2.8,
+        14.85,
+        7.4
+      ],
+      "rotation": 0,
+      "floors": 9
+    },
+    {
+      "center": [
+        0.0,
+        7.585,
+        -0.68
+      ],
+      "size": [
+        8.4,
+        14.85,
+        2.7
+      ],
+      "rotation": 0,
+      "floors": 9
+    },
+    {
+      "center": [
+        0.0,
+        7.585,
+        3.22
+      ],
+      "size": [
+        1.25,
+        14.85,
+        1.25
+      ],
+      "rotation": 0,
+      "floors": 9
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 17,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

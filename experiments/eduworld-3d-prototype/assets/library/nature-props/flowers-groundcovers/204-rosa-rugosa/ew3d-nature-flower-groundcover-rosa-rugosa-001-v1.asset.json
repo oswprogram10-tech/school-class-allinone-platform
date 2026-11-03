@@ -1,0 +1,62 @@
+{
+  "number": 204,
+  "koreanName": "해당화",
+  "scientificName": "Rosa rugosa",
+  "modeledTaxon": "Rosa rugosa",
+  "slug": "rosa-rugosa",
+  "groupNumber": 5,
+  "group": "꽃 관목",
+  "groups": [
+    "꽃 관목"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "해당화"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-rosa-rugosa-001-v1",
+  "glb": "204-rosa-rugosa/ew3d-nature-flower-groundcover-rosa-rugosa-001-v1.glb",
+  "preview": "204-rosa-rugosa/ew3d-nature-flower-groundcover-rosa-rugosa-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0616,
+    "depth": 1.0544,
+    "height": 0.7047
+  },
+  "triangles": 6506,
+  "bytes": 826312,
+  "habit": "shrub",
+  "floralArchitecture": "flat",
+  "leafType": "pinnate",
+  "signature": "shrub / flat / pinnate 잎 / 5갈래 기본 화피",
+  "petalColor": "DFAFC6",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.012709024399730595,
+        0.0,
+        -0.04771363503001441
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.012709024399730595,
+        0.0,
+        -0.04771363503001441
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "b6814a527b3a7904899cb8dc8ddeee84933d370da6793ec2e722880cc9bdc507",
+  "fileSHA256": "1175aef348d4242295740b0acd623960a17364783e591d074aed350e29df6267",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

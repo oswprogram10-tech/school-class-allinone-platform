@@ -1,0 +1,80 @@
+{
+  "number": 107,
+  "koreanName": "참가시나무",
+  "scientificName": "Quercus salicina",
+  "slug": "quercus-salicina",
+  "groupNumber": 22,
+  "group": "상록 참나무·밤나무 계열",
+  "architecture": "evergreen",
+  "leafType": "lance",
+  "signature": "긴 상록 잎·높은 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-quercus-salicina-003-v1",
+  "glb": "107-quercus-salicina/ew3d-nature-broadleaf-quercus-salicina-003-v1.glb",
+  "preview": "107-quercus-salicina/ew3d-nature-broadleaf-quercus-salicina-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.3647,
+    "depth": 5.9017,
+    "height": 5.7141
+  },
+  "triangles": 3368,
+  "bytes": 432260,
+  "geometrySHA256": "70ae088dcc40d66a22dcc14eb24e32660a92bf2480aee074ac2ef7be6c28e3aa",
+  "fileSHA256": "691f424ab376c6b53bb596a256235e80af2ff7e2d73228ed8c2b741717bd220d",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.12610701267804791,
+        0.010499059710875785,
+        -0.05437769146287774
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.15462255239701028,
+        1.8920990597108758,
+        -0.0496189661976265
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.7092291163708424,
+        4.596899059710876,
+        -0.4919984566963812
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.29635199999999995,
+      "height": 1.8816,
+      "center": [
+        0.12610701267804791,
+        0.9512990597108758,
+        -0.05437769146287774
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

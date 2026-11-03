@@ -1,0 +1,52 @@
+{
+  "number": 362,
+  "assetId": "ew3d-bld-cct-c16-09-b-v1",
+  "candidateId": "C16-09",
+  "groupId": "C16",
+  "domain": "상업·생활",
+  "family": "돌봄·반려·생활 지원",
+  "name": "반려견 유치원",
+  "koreanName": "반려견 유치원",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "care",
+  "interiorType": "learning",
+  "assetUnit": "독립 건물/점포 유형",
+  "visualFocus": "차량 승하차부·안전 출입·돌봄 공간",
+  "sourceRefs": [
+    "industry",
+    "bca"
+  ],
+  "glb": "C16/ew3d-bld-cct-c16-09-b-v1.glb",
+  "preview": "C16/ew3d-bld-cct-c16-09-b-v1-preview.png",
+  "rearPreview": "C16/ew3d-bld-cct-c16-09-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.5766,
+    "depth": 5.0515,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 6.5766,
+    "depth": 5.0515,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 2.62575,
+    "side": "+Z"
+  },
+  "triangles": 1022,
+  "bytes": 135120,
+  "geometrySHA256": "83f4f7a19787722ccaef2a2ba92cd9355f361a13195154f53ab6c186011ecb77",
+  "fileSHA256": "0dfb7e4cd54c76921b98363895e4ffe57a0e48802460a8d8562504f063485076",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

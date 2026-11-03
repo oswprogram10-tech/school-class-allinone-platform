@@ -114,6 +114,11 @@ class EvaluationGrowthMixin:
         history_items = []
         for asgn_snap in self.db.collection("assignments").where("class_id", "==", class_id).stream():
             asgn = asgn_snap.to_dict()
+            if asgn.get("migration_job_id"):
+                job = self.db.collection("migrationV3Jobs").document(asgn["migration_job_id"]).get()
+                if (not asgn.get("migration_reviewed") or not job.exists
+                        or (job.to_dict() or {}).get("status") != "completed"):
+                    continue
             aid = asgn_snap.id
             prob_title = asgn.get("snapshot", {}).get("title", "")
             subject = asgn.get("snapshot", {}).get("subject", "")
@@ -133,7 +138,7 @@ class EvaluationGrowthMixin:
 
                 # Get latest confirmed and public grading result
                 g_list = [g.to_dict() for g in self.db.collection("gradingResults").where("answer_version_id", "==", vid).stream()]
-                g_list.sort(key=lambda x: str(x.get("created_at") or ""), reverse=True)
+                g_list.sort(key=lambda x: (str(x.get("created_at") or ""), x.get("migration_order", 0)), reverse=True)
                 latest_g = g_list[0] if g_list else None
 
                 is_pub = bool(latest_g and latest_g.get("confirmed") is True and latest_g.get("public") is True)
@@ -221,6 +226,11 @@ class EvaluationGrowthMixin:
         # Find published evaluations for this subject
         for asgn_snap in self.db.collection("assignments").where("class_id", "==", class_id).stream():
             asgn = asgn_snap.to_dict()
+            if asgn.get("migration_job_id"):
+                job = self.db.collection("migrationV3Jobs").document(asgn["migration_job_id"]).get()
+                if (not asgn.get("migration_reviewed") or not job.exists
+                        or (job.to_dict() or {}).get("status") != "completed"):
+                    continue
             prob = asgn.get("snapshot", {})
             if prob.get("subject") != subject:
                 continue
@@ -236,7 +246,7 @@ class EvaluationGrowthMixin:
             for v in versions:
                 vid = v["id"]
                 g_list = [g.to_dict() for g in self.db.collection("gradingResults").where("answer_version_id", "==", vid).stream()]
-                g_list.sort(key=lambda x: str(x.get("created_at") or ""), reverse=True)
+                g_list.sort(key=lambda x: (str(x.get("created_at") or ""), x.get("migration_order", 0)), reverse=True)
                 latest_g = g_list[0] if g_list else None
                 if not latest_g or latest_g.get("confirmed") is not True:
                     continue

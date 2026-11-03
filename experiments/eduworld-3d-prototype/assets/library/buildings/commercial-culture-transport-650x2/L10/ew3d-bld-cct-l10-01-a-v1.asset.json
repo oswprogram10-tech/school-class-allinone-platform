@@ -1,0 +1,52 @@
+{
+  "number": 729,
+  "assetId": "ew3d-bld-cct-l10-01-a-v1",
+  "candidateId": "L10-01",
+  "groupId": "L10",
+  "domain": "문화·여가",
+  "family": "공예·체험 작업장",
+  "name": "도예공방",
+  "koreanName": "도예공방",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "workshop",
+  "interiorType": "workshop",
+  "assetUnit": "독립 건물/점포 유형",
+  "visualFocus": "밝은 작업창·재료실·세척·건조부",
+  "sourceRefs": [
+    "industry",
+    "museums"
+  ],
+  "glb": "L10/ew3d-bld-cct-l10-01-a-v1.glb",
+  "preview": "L10/ew3d-bld-cct-l10-01-a-v1-preview.png",
+  "rearPreview": "L10/ew3d-bld-cct-l10-01-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.68,
+    "depth": 5.652,
+    "height": 4.83
+  },
+  "dimensions": {
+    "width": 7.68,
+    "depth": 5.652,
+    "height": 4.83
+  },
+  "entrance": {
+    "x": -3.19,
+    "y": 0.18,
+    "z": 2.779,
+    "side": "+Z"
+  },
+  "triangles": 435,
+  "bytes": 61048,
+  "geometrySHA256": "53a2d2f3fd51f8e99821f3e4ad7666d59780e078d4ad0820e230e22abf8715c2",
+  "fileSHA256": "d96831156a4536a390be8560d7a4545bb0a9ead990e555f349df39aaa4c36115",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

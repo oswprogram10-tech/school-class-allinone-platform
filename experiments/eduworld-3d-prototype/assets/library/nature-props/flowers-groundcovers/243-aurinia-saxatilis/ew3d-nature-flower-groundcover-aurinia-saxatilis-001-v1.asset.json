@@ -1,0 +1,78 @@
+{
+  "number": 243,
+  "koreanName": "바위알리섬",
+  "scientificName": "Aurinia saxatilis",
+  "modeledTaxon": "Aurinia saxatilis",
+  "slug": "aurinia-saxatilis",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "바위알리섬"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-aurinia-saxatilis-001-v1",
+  "glb": "243-aurinia-saxatilis/ew3d-nature-flower-groundcover-aurinia-saxatilis-001-v1.glb",
+  "preview": "243-aurinia-saxatilis/ew3d-nature-flower-groundcover-aurinia-saxatilis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3995,
+    "depth": 0.4126,
+    "height": 0.1681
+  },
+  "triangles": 6456,
+  "bytes": 820876,
+  "habit": "mat",
+  "floralArchitecture": "corymb",
+  "leafType": "lance",
+  "signature": "mat / corymb / lance 잎 / 4갈래 기본 화피",
+  "petalColor": "EBD477",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.02458341360344099,
+        0.0037222830537909065,
+        -0.010733223949690576
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.06100002802410035,
+        0.0037222830537909065,
+        -0.010733223949690576
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.04119126150861391,
+        0.0037222830537909065,
+        0.04952215713018876
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.03514193696839758,
+        0.0037222830537909065,
+        -0.13105107569598964
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "aa184ee1ad2bbe1df97cbbb6b0b95d0cc152758e267440a14fb1fbcd391689a2",
+  "fileSHA256": "09ba9fde7461dd65d6849daa72f4c1c5408ff9937e95c3c29b5c74180418e72f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

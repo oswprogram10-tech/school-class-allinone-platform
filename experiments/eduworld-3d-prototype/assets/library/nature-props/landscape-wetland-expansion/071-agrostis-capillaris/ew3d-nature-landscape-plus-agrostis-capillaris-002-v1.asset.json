@@ -1,0 +1,97 @@
+{
+  "number": 71,
+  "koreanName": "콜로니얼벤트그래스",
+  "scientificName": "Agrostis capillaris",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "lawn-panicle",
+  "height": 0.12,
+  "seed": 2523106508,
+  "variantCount": 2,
+  "slug": "agrostis-capillaris",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "낮은 잔디와 작은 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-agrostis-capillaris-002-v1",
+  "glb": "071-agrostis-capillaris/ew3d-nature-landscape-plus-agrostis-capillaris-002-v1.glb",
+  "preview": "071-agrostis-capillaris/ew3d-nature-landscape-plus-agrostis-capillaris-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3765,
+    "depth": 0.3475,
+    "height": 0.1405
+  },
+  "triangles": 10320,
+  "bytes": 1308496,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.1388464452808218,
+        0.00011888121854289403,
+        0.01719670052125087
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.11133435900425083,
+        0.00011888121854289403,
+        0.1144676458306036
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.007434823039501073,
+        0.00011888121854289403,
+        -0.12625201068036568
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.0824627485233822,
+        0.00011888121854289403,
+        0.1314743597819642
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        -0.14695262062757802,
+        0.00011888121854289403,
+        -0.007883668445438478
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.00515355471917818,
+        0.00011888121854289403,
+        0.01719670052125087
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "aceceec09966be3d16f3682a110afeaa698a95b87887a95f4e04c02d852c07f6",
+  "fileSHA256": "f6ff376e3021580608f5e75291a4a76eb7287b21e9e52b5f7988b695c896e411",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

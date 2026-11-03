@@ -1,0 +1,65 @@
+{
+  "number": 349,
+  "koreanName": "바코파 카롤리니아나",
+  "scientificName": "Bacopa caroliniana",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "opposite-stem",
+  "height": 0.35,
+  "seed": 4043516547,
+  "variantCount": 2,
+  "slug": "bacopa-caroliniana",
+  "source": {
+    "title": "Tropica aquatic plant profiles",
+    "url": "https://tropica.com/en/plants/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "넓은 잎의 마주나기",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-bacopa-caroliniana-002-v1",
+  "glb": "349-bacopa-caroliniana/ew3d-nature-landscape-plus-bacopa-caroliniana-002-v1.glb",
+  "preview": "349-bacopa-caroliniana/ew3d-nature-landscape-plus-bacopa-caroliniana-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3369,
+    "depth": 0.3529,
+    "height": 0.3654
+  },
+  "triangles": 2400,
+  "bytes": 308572,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0006977266755663208,
+        0.00034085741324667025,
+        0.010361800741508331
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.0006977266755663208,
+        0.4378408574132467,
+        0.010361800741508331
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "9c2e8c3682b51589c62a4247f230165a8864a02d5ad757ea6b56137645ff155e",
+  "fileSHA256": "f872aeb80fb0003fe0e3c98c81e9f7fab7c642f538bc6444eb5678de8291db47",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

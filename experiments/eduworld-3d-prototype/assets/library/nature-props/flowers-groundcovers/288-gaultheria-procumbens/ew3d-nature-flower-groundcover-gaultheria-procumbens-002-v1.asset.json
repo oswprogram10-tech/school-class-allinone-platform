@@ -1,0 +1,86 @@
+{
+  "number": 288,
+  "koreanName": "윈터그린",
+  "scientificName": "Gaultheria procumbens",
+  "modeledTaxon": "Gaultheria procumbens",
+  "slug": "gaultheria-procumbens",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "윈터그린"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-gaultheria-procumbens-002-v1",
+  "glb": "288-gaultheria-procumbens/ew3d-nature-flower-groundcover-gaultheria-procumbens-002-v1.glb",
+  "preview": "288-gaultheria-procumbens/ew3d-nature-flower-groundcover-gaultheria-procumbens-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3782,
+    "depth": 0.4128,
+    "height": 0.1423
+  },
+  "triangles": 6968,
+  "bytes": 885820,
+  "habit": "mat",
+  "floralArchitecture": "berry",
+  "leafType": "oval",
+  "signature": "mat / berry / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "F0E7D9",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.01103381115272585,
+        0.0034281071552409326,
+        -0.023784728840168953
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.02081814764020576,
+        0.0034281071552409326,
+        -0.013931763364443227
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.08486677101373487,
+        0.0034281071552409326,
+        0.011121764593537198
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.030754732749950844,
+        0.0034281071552409326,
+        -0.12616455049576225
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.035209995767509654,
+        0.0034281071552409326,
+        0.10130548517884726
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "e0fb8dfb6cf24db75003370d0d923bd5e228627b1dca4df01f70d6e2532374f6",
+  "fileSHA256": "9b958aa19a8ee5d62abfda12c8fbafd5c51f06831cd4f7fb8d8f80b43d44dabd",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

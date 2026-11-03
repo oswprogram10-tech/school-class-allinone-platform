@@ -1,0 +1,62 @@
+{
+  "number": 43,
+  "koreanName": "라바테라",
+  "scientificName": "Lavatera trimestris",
+  "modeledTaxon": "Lavatera trimestris",
+  "slug": "lavatera-trimestris",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "라바테라"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-lavatera-trimestris-001-v1",
+  "glb": "043-lavatera-trimestris/ew3d-nature-flower-groundcover-lavatera-trimestris-001-v1.glb",
+  "preview": "043-lavatera-trimestris/ew3d-nature-flower-groundcover-lavatera-trimestris-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5115,
+    "depth": 0.584,
+    "height": 0.7508
+  },
+  "triangles": 1082,
+  "bytes": 143100,
+  "habit": "clump",
+  "floralArchitecture": "hibiscus",
+  "leafType": "lobed",
+  "signature": "clump / hibiscus / lobed 잎 / 5갈래 기본 화피",
+  "petalColor": "DAB3CE",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.02356184091728536,
+        0.00193287759949766,
+        0.03358127211783557
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.02356184091728536,
+        0.00193287759949766,
+        0.03358127211783557
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "531a1bacc446c27ceba0fbf7e941f7f4c32f5a8b11af8f1606abaa0446c52c0f",
+  "fileSHA256": "df2a08fb74fcde8af2211af6a4c4652ab6c9ebe9974c300bb61bc51d98ce084a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

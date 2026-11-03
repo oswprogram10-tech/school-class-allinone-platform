@@ -1,0 +1,170 @@
+{
+  "number": 115,
+  "groupNumber": 20,
+  "group": "여행·교통",
+  "name": "버스 운전기사",
+  "slug": "bus-driver",
+  "kind": "character",
+  "identifyingFeatures": "일반화한 운전 제복·명찰·운행 기록판",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "버스 운전기사",
+  "scientificName": "bus driver",
+  "form": "bus-driver",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-bus-driver-002-v1",
+  "glb": "115-bus-driver/ew3d-c132-bus-driver-002-v1.glb",
+  "preview": "115-bus-driver/ew3d-c132-bus-driver-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7334,
+    "depth": 0.6707,
+    "height": 1.7493
+  },
+  "nominalBodyHeightGameUnits": 1.712,
+  "triangles": 2976,
+  "bytes": 385476,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.22822905757593914,
+        1.076987598106764,
+        0.2507183691227576
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.19230895692289254,
+        1.1487867713138817,
+        0.27123241861050545
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.09484670780660237,
+        1.574145587442334,
+        0.04354698334599165
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        -0.012872566053561803,
+        1.574145587442334,
+        0.04354698334599165
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.05385963693008208,
+        1.5590677610688395,
+        -0.08776344742508256
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.05385963693008208,
+        0.0,
+        -0.051863860821523756
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.19027806602360553,
+        0.0,
+        -0.10827749691283045
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.08255879216344136,
+        0.0,
+        0.004549775269782924
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.05385963693008208,
+        1.0462165238751422,
+        0.5071439877196061
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.05385963693008208,
+        0.05,
+        0.33533882325971764
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "suit 역할 의상",
+    "work 정적 자세",
+    "cap 머리 장비",
+    "badge 착용 소품",
+    "tickets 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "suit",
+    "headgear": "cap",
+    "primary": "tickets",
+    "secondary": "badge",
+    "pose": "work"
+  },
+  "visualSignature": "뒤로 묶은 머리 · suit 역할 의상 · work 정적 자세 · cap 머리 장비 · badge 착용 소품 · tickets 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "b05f751ef31aba5087a0c0224ddd901948b0d93dcbf0c8c24480e42116bb1952",
+  "fileSHA256": "b5263d2cd1b98a341d20c80ddfc4c78b4f515720230806e295c5eb1e6c86b4c3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "115-bus-driver/ew3d-c132-bus-driver-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

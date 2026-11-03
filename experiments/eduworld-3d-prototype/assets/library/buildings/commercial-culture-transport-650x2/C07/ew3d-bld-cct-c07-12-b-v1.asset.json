@@ -1,0 +1,52 @@
+{
+  "number": 168,
+  "assetId": "ew3d-bld-cct-c07-12-b-v1",
+  "candidateId": "C07-12",
+  "groupId": "C07",
+  "domain": "상업·생활",
+  "family": "의류·패션·잡화",
+  "name": "보석·귀금속점",
+  "koreanName": "보석·귀금속점",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "shop",
+  "interiorType": "shop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "유리 전면·마네킹 진열·넓은 간판부",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C07/ew3d-bld-cct-c07-12-b-v1.glb",
+  "preview": "C07/ew3d-bld-cct-c07-12-b-v1-preview.png",
+  "rearPreview": "C07/ew3d-bld-cct-c07-12-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.935,
+    "depth": 4.9416,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 6.935,
+    "depth": 4.9416,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 2.0458,
+    "side": "+Z"
+  },
+  "triangles": 948,
+  "bytes": 125768,
+  "geometrySHA256": "7c3117b5f3d912d6685929d6d04454f05f53c300bf989c35f08713fbb3f56503",
+  "fileSHA256": "d4b8515ae6769dad518608a87b1185d331fb226861467796a638612773434682",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

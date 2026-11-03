@@ -1,0 +1,62 @@
+{
+  "number": 87,
+  "koreanName": "붉은바위취·휴케라",
+  "scientificName": "Heuchera sanguinea",
+  "modeledTaxon": "Heuchera sanguinea",
+  "slug": "heuchera-sanguinea",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "붉은바위취·휴케라"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-heuchera-sanguinea-002-v1",
+  "glb": "087-heuchera-sanguinea/ew3d-nature-flower-groundcover-heuchera-sanguinea-002-v1.glb",
+  "preview": "087-heuchera-sanguinea/ew3d-nature-flower-groundcover-heuchera-sanguinea-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3787,
+    "depth": 0.41,
+    "height": 0.5267
+  },
+  "triangles": 6470,
+  "bytes": 822068,
+  "habit": "clump",
+  "floralArchitecture": "airy",
+  "leafType": "lobed",
+  "signature": "clump / airy / lobed 잎 / 5갈래 기본 화피",
+  "petalColor": "DFA5B5",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.008279262543457497,
+        0.001882433834192043,
+        -0.014372915931831778
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.008279262543457497,
+        0.001882433834192043,
+        -0.014372915931831778
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "62c67730520dd66952428b4a1dbe51e9ce6acf99c44a4d2cdd9962e72b8418e3",
+  "fileSHA256": "e277c4452ce1ef7179d86250c5edd30cae32f7dea9aef5af136c5e6f5498eb85",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

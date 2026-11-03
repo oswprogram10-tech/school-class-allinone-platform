@@ -1,0 +1,317 @@
+{
+  "number": 1,
+  "groupNumber": 1,
+  "group": "농장 가축",
+  "koreanName": "양",
+  "slug": "sheep",
+  "silhouetteCue": "둥근 털 몸통·작은 발굽·짧은 꼬리",
+  "habitat": "농장·목장",
+  "placement": "ground",
+  "scaleClass": "중형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "ew3d-animals-farmanimal-001-v1.glb",
+  "existingReferenceLabel": "양",
+  "existingReferenceMatch": "same-label",
+  "createdGLB": "expansion-160/001-sheep/ew3d-a160-sheep-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "sheep",
+  "form": "sheep",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-sheep-001-v1",
+  "glb": "001-sheep/ew3d-a160-sheep-001-v1.glb",
+  "preview": "001-sheep/ew3d-a160-sheep-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5515,
+    "depth": 1.4777,
+    "height": 1.1423
+  },
+  "triangles": 4880,
+  "bytes": 632808,
+  "frontAxis": "+Z",
+  "anchors": {
+    "hind.left.knee": {
+      "position": [
+        -0.15612800000000002,
+        0.412788,
+        -0.32162227912521707
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.left.hock": {
+      "position": [
+        -0.17494400000000002,
+        0.17687399999999998,
+        -0.349297279125217
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
+    "hind.left.root": {
+      "position": [
+        -0.14,
+        0.615,
+        -0.33699727912521704
+      ],
+      "kind": "limb-root"
+    },
+    "hind.left.tip": {
+      "position": [
+        -0.18480000000000002,
+        0.05330000000000001,
+        -0.33699727912521704
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.left.contact": {
+      "position": [
+        -0.18480000000000002,
+        0.0,
+        -0.33699727912521704
+      ],
+      "kind": "ground-contact"
+    },
+    "front.left.knee": {
+      "position": [
+        -0.15612800000000002,
+        0.412788,
+        0.2053302208747828
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.left.hock": {
+      "position": [
+        -0.17494400000000002,
+        0.17687399999999998,
+        0.2074827208747828
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
+    "front.left.root": {
+      "position": [
+        -0.14,
+        0.615,
+        0.20994272087478283
+      ],
+      "kind": "limb-root"
+    },
+    "front.left.tip": {
+      "position": [
+        -0.18480000000000002,
+        0.05330000000000001,
+        0.20994272087478283
+      ],
+      "kind": "limb-tip"
+    },
+    "front.left.contact": {
+      "position": [
+        -0.18480000000000002,
+        0.0,
+        0.20994272087478283
+      ],
+      "kind": "ground-contact"
+    },
+    "hind.right.knee": {
+      "position": [
+        0.15612800000000002,
+        0.412788,
+        -0.32162227912521707
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.right.hock": {
+      "position": [
+        0.17494400000000002,
+        0.17687399999999998,
+        -0.349297279125217
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
+    "hind.right.root": {
+      "position": [
+        0.14,
+        0.615,
+        -0.33699727912521704
+      ],
+      "kind": "limb-root"
+    },
+    "hind.right.tip": {
+      "position": [
+        0.18480000000000002,
+        0.05330000000000001,
+        -0.33699727912521704
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.right.contact": {
+      "position": [
+        0.18480000000000002,
+        0.0,
+        -0.33699727912521704
+      ],
+      "kind": "ground-contact"
+    },
+    "front.right.knee": {
+      "position": [
+        0.15612800000000002,
+        0.412788,
+        0.2053302208747828
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.right.hock": {
+      "position": [
+        0.17494400000000002,
+        0.17687399999999998,
+        0.2074827208747828
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
+    "front.right.root": {
+      "position": [
+        0.14,
+        0.615,
+        0.20994272087478283
+      ],
+      "kind": "limb-root"
+    },
+    "front.right.tip": {
+      "position": [
+        0.18480000000000002,
+        0.05330000000000001,
+        0.20994272087478283
+      ],
+      "kind": "limb-tip"
+    },
+    "front.right.contact": {
+      "position": [
+        0.18480000000000002,
+        0.0,
+        0.20994272087478283
+      ],
+      "kind": "ground-contact"
+    },
+    "eye.left": {
+      "position": [
+        -0.14780550010129076,
+        0.9792650772761534,
+        0.6111371923188245
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.14162604307729074,
+        0.9792650772761534,
+        0.6193764683508245
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.5985999999999999,
+        -0.0635272791252171
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.9512,
+        0.4972127208747828
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.571171,
+        0.7388528542321751
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "겹친 양털 덩어리·짧은 꼬리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+    "발굽동물의 곧은 서 있는 지지축"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 1,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "legPosture": "ungulate-standing",
+    "legPostureRevision": "2026-10-27-species-stance-r3",
+    "legCount": 4,
+    "bodyPlan": "quadruped",
+    "tailStyle": "short",
+    "faceEyeScaleFactor": 1.28,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "9faee84c3b6b863a84eb232b1581684bb0cd8939810cdf6ccc0ca2cd4aea60a1",
+  "fileSHA256": "8216fd06255fbbb149a219e55e9b23655e97be1cd9e5c932d801dc81f2230748",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "001-sheep/ew3d-a160-sheep-001-v1-side.png",
+  "visualSignature": "겹친 양털 덩어리·짧은 꼬리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴 · 발굽동물의 곧은 서 있는 지지축",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 1,
+    "face": "작은 옆눈을 조금 키우고 둥근 눈두덩을 밝게 정리",
+    "identity": "입 주변을 둥글게 하고 귀와 이마의 양털 경계를 살림",
+    "caution": "털이 눈을 덮지 않게; 흰 털 위 흰 눈동자는 피함"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

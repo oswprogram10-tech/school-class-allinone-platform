@@ -1,0 +1,78 @@
+{
+  "number": 295,
+  "koreanName": "크리핑코토네아스터",
+  "scientificName": "Cotoneaster dammeri",
+  "modeledTaxon": "Cotoneaster dammeri",
+  "slug": "cotoneaster-dammeri",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "크리핑코토네아스터"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-cotoneaster-dammeri-001-v1",
+  "glb": "295-cotoneaster-dammeri/ew3d-nature-flower-groundcover-cotoneaster-dammeri-001-v1.glb",
+  "preview": "295-cotoneaster-dammeri/ew3d-nature-flower-groundcover-cotoneaster-dammeri-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8903,
+    "depth": 0.9956,
+    "height": 0.2604
+  },
+  "triangles": 6804,
+  "bytes": 864808,
+  "habit": "woody-mat",
+  "floralArchitecture": "berry",
+  "leafType": "tiny",
+  "signature": "woody-mat / berry / tiny 잎 / 5갈래 기본 화피",
+  "petalColor": "EDDACD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.006730626564925207,
+        0.0040439181223105945,
+        0.010652861839178907
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.06891706975202971,
+        0.0040439181223105945,
+        0.010652861839178907
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.10558879582173165,
+        0.0040439181223105945,
+        0.11354732064190368
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.02476077636935341,
+        0.0040439181223105945,
+        -0.19480663435635506
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "0f5e07ab95d9ebf694778f0b9d8265113408030a5a5e99a9b4d6e4e4f08961d5",
+  "fileSHA256": "fe8be2756139b8726a35d49cf0660138c61368f353ddef83c95ccf93971b229a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

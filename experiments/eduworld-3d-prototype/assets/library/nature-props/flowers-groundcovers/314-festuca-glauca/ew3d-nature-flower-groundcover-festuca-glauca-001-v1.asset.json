@@ -1,0 +1,78 @@
+{
+  "number": 314,
+  "koreanName": "블루페스큐",
+  "scientificName": "Festuca glauca",
+  "modeledTaxon": "Festuca glauca",
+  "slug": "festuca-glauca",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "블루페스큐"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-festuca-glauca-001-v1",
+  "glb": "314-festuca-glauca/ew3d-nature-flower-groundcover-festuca-glauca-001-v1.glb",
+  "preview": "314-festuca-glauca/ew3d-nature-flower-groundcover-festuca-glauca-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4564,
+    "depth": 0.5491,
+    "height": 0.2741
+  },
+  "triangles": 1644,
+  "bytes": 214460,
+  "habit": "grass",
+  "floralArchitecture": "grass",
+  "leafType": "blade",
+  "signature": "grass / grass / blade 잎",
+  "petalColor": "C4C8B6",
+  "foliageColor": "A4BECA",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.005195318897104492,
+        0.00013532949908595963,
+        0.03230339298134184
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04117501460500778,
+        0.00013532949908595963,
+        0.03230339298134184
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.08894812429816863,
+        0.00013532949908595963,
+        0.10902832088638571
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.00824915576128461,
+        0.00013532949908595963,
+        -0.12090082439281603
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "360c6db1d5697417f7de0e91e19fcf59e34f19933066f44924139035eef114fc",
+  "fileSHA256": "70c0bc592e51394e77c58ceb327b3d089ee060dc0bff60c0bbd3723a8856e58f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

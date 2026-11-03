@@ -1,0 +1,133 @@
+{
+  "number": 17,
+  "groupNumber": 3,
+  "group": "승용차",
+  "name": "다인승 미니밴",
+  "slug": "passenger-minivan",
+  "identifyingStructure": "높은 객실·옆 미닫이문",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "다인승 미니밴",
+  "scientificName": "passenger minivan",
+  "form": "passenger-minivan",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 3,
+  "variantName": "다단 장비·운반형",
+  "visualSignature": "2축 바퀴 · 긴 다인승 객실 · 차체 길이·프레임 설계 3",
+  "designFeatures": [
+    "2축 바퀴",
+    "긴 다인승 객실",
+    "차체 길이·프레임 설계 3"
+  ],
+  "assetId": "ew3d-v96-passenger-minivan-003-v1",
+  "glb": "017-passenger-minivan/ew3d-v96-passenger-minivan-003-v1.glb",
+  "preview": "017-passenger-minivan/ew3d-v96-passenger-minivan-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3419,
+    "depth": 3.255,
+    "height": 1.3537
+  },
+  "triangles": 1592,
+  "bytes": 209560,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.545,
+        0.2437319780454559,
+        0.9984000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.545,
+        0.2437319780454559,
+        0.9984000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.545,
+        0.2437319780454559,
+        -0.9984000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.545,
+        0.2437319780454559,
+        -0.9984000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "driver-seat": {
+      "position": [
+        0.25070000000000003,
+        0.7937319780454559,
+        -0.12
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.6275
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "562c518201270dc481bf2847056fd50d89d9b484dc324bfd9def95ae43d36862",
+  "fileSHA256": "66cb540e5522c1ac88d9c63763db911d592f6afdb61c92ae0562360d104b7877",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "number": 96,
+  "groupNumber": 16,
+  "group": "산업·시설 내 운반 수단",
+  "name": "컨테이너 운반차",
+  "slug": "container-straddle-carrier",
+  "identifyingStructure": "컨테이너를 감싸는 높은 다리 프레임",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "컨테이너 운반차",
+  "scientificName": "container straddle carrier",
+  "form": "container-straddle-carrier",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "컨테이너 통로를 비운 높은 프레임 · 운반·지지 구조 2",
+  "designFeatures": [
+    "컨테이너 통로를 비운 높은 프레임",
+    "운반·지지 구조 2"
+  ],
+  "assetId": "ew3d-v96-container-straddle-carrier-002-v1",
+  "glb": "096-container-straddle-carrier/ew3d-v96-container-straddle-carrier-002-v1.glb",
+  "preview": "096-container-straddle-carrier/ew3d-v96-container-straddle-carrier-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.59,
+    "depth": 3.66,
+    "height": 3.2415
+  },
+  "triangles": 1964,
+  "bytes": 256420,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        1.175,
+        0.33147549014182004,
+        1.2444000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        1.175,
+        0.33147549014182004,
+        -1.2444000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        -1.175,
+        0.33147549014182004,
+        1.2444000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -1.175,
+        0.33147549014182004,
+        -1.2444000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-4": {
+      "position": [
+        -0.0,
+        2.53147549014182,
+        -0.8052
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.83
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "71b7ae939c443f77121c2ae7b2ac1f814184f021f9c0e3dc54b4c2257a086099",
+  "fileSHA256": "e9aff371b3b2c210586168ecff269ddd5d092f4808e1bc211edf98765efc0813",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

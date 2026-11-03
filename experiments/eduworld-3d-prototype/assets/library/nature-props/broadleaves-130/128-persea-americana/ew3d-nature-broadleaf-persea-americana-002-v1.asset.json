@@ -1,0 +1,79 @@
+{
+  "number": 128,
+  "koreanName": "아보카도나무",
+  "scientificName": "Persea americana",
+  "slug": "persea-americana",
+  "groupNumber": 26,
+  "group": "열대·아열대 나무",
+  "architecture": "avocado",
+  "leafType": "large-oval",
+  "signature": "큰 타원형 잎·녹색 배 모양 열매",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-persea-americana-002-v1",
+  "glb": "128-persea-americana/ew3d-nature-broadleaf-persea-americana-002-v1.glb",
+  "preview": "128-persea-americana/ew3d-nature-broadleaf-persea-americana-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.7824,
+    "depth": 6.8571,
+    "height": 5.438
+  },
+  "triangles": 4938,
+  "bytes": 629912,
+  "geometrySHA256": "14ed19ff8add8f06394b29ff98c38b88ac6b86b054604cffb9c98e01bc7ddf3b",
+  "fileSHA256": "3d3fce35858c67ffcecbc76dc7bd18ae1779cd810efbd834996a62ee07e6d58b",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.036033783281630205,
+        0.005981450154479698,
+        -0.1299350249135902
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.04033785767100009,
+        1.79798145015448,
+        -0.08078363679252185
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.15230763302369368,
+        4.37398145015448,
+        -0.10736415945748122
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.28224,
+      "height": 1.7920000000000003,
+      "center": [
+        0.036033783281630205,
+        0.9019814501544798,
+        -0.1299350249135902
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

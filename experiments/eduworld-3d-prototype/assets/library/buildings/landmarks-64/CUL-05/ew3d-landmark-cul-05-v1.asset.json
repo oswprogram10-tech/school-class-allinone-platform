@@ -1,0 +1,138 @@
+{
+  "candidateId": "CUL-05",
+  "assetId": "ew3d-landmark-cul-05-v1",
+  "phase": 3,
+  "koreanName": "로터스 템플",
+  "englishName": "Lotus Temple",
+  "group": "현대 문화건축",
+  "glb": "CUL-05/ew3d-landmark-cul-05-v1.glb",
+  "preview": "CUL-05/ew3d-landmark-cul-05-v1-preview.png",
+  "sidePreview": "CUL-05/ew3d-landmark-cul-05-v1-side.png",
+  "rearPreview": "CUL-05/ew3d-landmark-cul-05-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 14.4,
+    "depth": 14.4,
+    "height": 7.16
+  },
+  "triangles": 1719,
+  "bytes": 224996,
+  "fileSHA256": "4d1d33e826486ff079ed01af50937e13aec8f2aec6cebaa967da5d886e9b33c8",
+  "geometrySHA256": "67a6956294c90d9da85684d48ff296c2518f38b101c259ff4309088aca3fb264",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 6.115,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "culture",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "꽃잎 공통 모듈 회전 배치",
+    "꽃잎을 몇 개의 공통 모듈로 구성",
+    "예배당 본체; 부속동은 별도"
+  ],
+  "landmarkStructure": {
+    "petals": 27,
+    "ninefoldPetalRings": 3,
+    "scope": "main sanctuary and base only"
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://bahaihouseofworship.in/architecture/"
+  ],
+  "sourceScope": "예배당 본체; 부속동은 별도",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "cul-05-petal",
+    "description": "꽃잎과 닮은 뾰족한 흰 석재 입구",
+    "kind": "petal",
+    "canopy": "petal",
+    "surround": "white",
+    "leafMaterial": "bronze",
+    "leafWidth": 1.5,
+    "leafHeight": 1.95,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.155,
+      5.995
+    ],
+    "portalBounds": {
+      "min": [
+        -0.9299999999999999,
+        0.18,
+        4.166154744429467
+      ],
+      "max": [
+        0.9299999999999999,
+        2.35,
+        5.92
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.5700000000000001,
+        0.34,
+        5.750131461790223
+      ],
+      [
+        -0.5700000000000001,
+        1.05,
+        5.240651882656661
+      ],
+      [
+        0.0,
+        0.34,
+        5.8
+      ],
+      [
+        0.0,
+        0.65,
+        5.681610496193702
+      ],
+      [
+        0.0,
+        1.05,
+        5.22184311975939
+      ],
+      [
+        0.5700000000000001,
+        0.34,
+        5.750131461790223
+      ],
+      [
+        0.5700000000000001,
+        1.05,
+        5.24075357609612
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 1020,
+      "matchedOriginalBodyTriangles": 1020,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.10600000000000032
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      7.218999999999999
+    ]
+  }
+}

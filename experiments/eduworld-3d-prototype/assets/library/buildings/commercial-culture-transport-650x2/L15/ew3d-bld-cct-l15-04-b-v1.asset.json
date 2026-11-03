@@ -1,0 +1,52 @@
+{
+  "number": 836,
+  "assetId": "ew3d-bld-cct-l15-04-b-v1",
+  "candidateId": "L15-04",
+  "groupId": "L15",
+  "domain": "문화·여가",
+  "family": "경기장·야외 운동 부속",
+  "name": "육상경기장 운영동",
+  "koreanName": "육상경기장 운영동",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "office",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "관람석·선수 출입·장비 반입",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L15/ew3d-bld-cct-l15-04-b-v1.glb",
+  "preview": "L15/ew3d-bld-cct-l15-04-b-v1-preview.png",
+  "rearPreview": "L15/ew3d-bld-cct-l15-04-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.7496,
+    "depth": 4.9421,
+    "height": 5.2
+  },
+  "dimensions": {
+    "width": 6.7496,
+    "depth": 4.9421,
+    "height": 5.2
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.61105,
+    "side": "+Z"
+  },
+  "triangles": 1584,
+  "bytes": 205924,
+  "geometrySHA256": "5c793e90631839eadeb3ddf5bb3aa87a773a089152929b2a6698bfa763e2ab86",
+  "fileSHA256": "7b8a13ff45d215016c0faa61961ae6995a17f444fc87df57cb0bdd2d3be496e3",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

@@ -1,0 +1,166 @@
+{
+  "number": 69,
+  "groupNumber": 9,
+  "group": "농장·생활권 조류",
+  "koreanName": "공작",
+  "slug": "peafowl",
+  "silhouetteCue": "긴 꼬리 덮깃·작은 머리 볏",
+  "habitat": "농장·주거·도시",
+  "placement": "ground",
+  "scaleClass": "소형–중형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/069-peafowl/ew3d-a160-peafowl-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "peafowl",
+  "form": "peafowl",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-peafowl-001-v1",
+  "glb": "069-peafowl/ew3d-a160-peafowl-001-v1.glb",
+  "preview": "069-peafowl/ew3d-a160-peafowl-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.8836,
+    "depth": 0.908,
+    "height": 1.5732
+  },
+  "triangles": 5360,
+  "bytes": 686580,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.09758706661676478,
+        0.9396588021470538,
+        0.3647363939941156
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.09336720421676489,
+        0.9396588021470538,
+        0.37036287719411565
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.11049999999999996,
+        0.0,
+        0.10357945121951215
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.11050000000000007,
+        0.0,
+        0.10357945121951215
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        5.551115123125783e-17,
+        0.544559816517675,
+        0.07107945121951215
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        5.551115123125783e-17,
+        0.9186348165176751,
+        0.2920794512195122
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.7866049082588377,
+        0.45397945121951216
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "눈 무늬 부채 꼬리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 69,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "sexRepresentation": "adult-male-display",
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 3,
+    "rearToesPerFoot": 1,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "18a0277f6c3c4b036ff2a581b96fb5d668c409f81dee22331a7ccff27c4ad9c3",
+  "fileSHA256": "bcb188ef165c86492318f3336b74ff3072f604fda2189973322f997c800866d9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "069-peafowl/ew3d-a160-peafowl-001-v1-side.png",
+  "visualSignature": "눈 무늬 부채 꼬리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 69,
+    "face": "작은 옆눈을 또렷하게, 얼굴의 대비를 조절",
+    "identity": "짧은 부리와 머리 장식, 눈무늬 꼬리 유지",
+    "caution": "꼬리의 눈무늬를 실제 얼굴 눈으로 혼동하지 않게"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

@@ -1,0 +1,61 @@
+{
+  "number": 11,
+  "localIndex": 0,
+  "groupNumber": 2,
+  "group": "소파·라운지 좌석",
+  "koreanName": "1인 라운지 체어",
+  "scientificName": "lounge chair",
+  "slug": "lounge-chair",
+  "form": "lounge-chair",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · 1개 분할 쿠션 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "1개 분할 쿠션",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-lounge-chair-001-v1",
+  "glb": "011-lounge-chair/ew3d-interior-200-lounge-chair-001-v1.glb",
+  "preview": "011-lounge-chair/ew3d-interior-200-lounge-chair-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.83,
+    "depth": 0.805,
+    "height": 0.92
+  },
+  "triangles": 140,
+  "bytes": 23736,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        0.0,
+        0.464,
+        0.022500000000000003
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "5e6e9076b56c40e1e4bc7f4932752ffb38a2243f986d3fc81b9b8927db639e27",
+  "fileSHA256": "6c678dc75f007cb9d83f55d109973c5fb0cdd09e7ee4d7378725b5654f4f5895",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

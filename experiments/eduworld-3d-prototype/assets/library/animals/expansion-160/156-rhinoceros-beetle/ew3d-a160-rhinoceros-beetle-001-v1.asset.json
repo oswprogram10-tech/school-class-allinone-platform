@@ -1,0 +1,187 @@
+{
+  "number": 156,
+  "groupNumber": 20,
+  "group": "지상·습지의 소형 관찰 생물",
+  "koreanName": "장수풍뎅이",
+  "slug": "rhinoceros-beetle",
+  "silhouetteCue": "머리 뿔·둥근 딱지날개·굵은 다리",
+  "habitat": "흙·낙엽·풀밭·습지",
+  "placement": "ground",
+  "scaleClass": "미소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/156-rhinoceros-beetle/ew3d-a160-rhinoceros-beetle-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "rhinoceros beetle",
+  "form": "rhinoceros-beetle",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-rhinoceros-beetle-001-v1",
+  "glb": "156-rhinoceros-beetle/ew3d-a160-rhinoceros-beetle-001-v1.glb",
+  "preview": "156-rhinoceros-beetle/ew3d-a160-rhinoceros-beetle-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0543,
+    "depth": 0.0839,
+    "height": 0.0485
+  },
+  "triangles": 2448,
+  "bytes": 320736,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.012314458027292852,
+        0.021658671414626067,
+        0.02262527788472292
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.8575365629190411,
+        0.10088665446106367,
+        0.5044332723053183
+      ]
+    },
+    "leg.-1.0": {
+      "position": [
+        -0.026666666666666665,
+        0.00018593285864753695,
+        0.018025156619300625
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.1": {
+      "position": [
+        -0.026666666666666665,
+        0.00018593285864753695,
+        0.0005251566193006244
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.-1.2": {
+      "position": [
+        -0.026666666666666665,
+        0.00018593285864753695,
+        -0.01697484338069937
+      ],
+      "kind": "limb-tip"
+    },
+    "eye.right": {
+      "position": [
+        0.011310558176697336,
+        0.021658671414626067,
+        0.024331907630735304
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.8575365629190411,
+        0.10088665446106367,
+        0.5044332723053183
+      ]
+    },
+    "leg.1.0": {
+      "position": [
+        0.026666666666666665,
+        0.00018593285864753695,
+        0.018025156619300625
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.1": {
+      "position": [
+        0.026666666666666665,
+        0.00018593285864753695,
+        0.0005251566193006244
+      ],
+      "kind": "limb-tip"
+    },
+    "leg.1.2": {
+      "position": [
+        0.026666666666666665,
+        0.00018593285864753695,
+        -0.01697484338069937
+      ],
+      "kind": "limb-tip"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "ground-contact": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "ground-contact"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.024251034905836036,
+        0.04197484338069937
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "수컷 대표형 머리뿔·가슴뿔·둥근 딱지날개",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 156,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.1,
+    "eyeStyle": "faceted compound eye with small reflection",
+    "bodyPlan": "adult-insect",
+    "legCount": 6,
+    "antennaCount": 2,
+    "visibleBodyRegions": 3,
+    "wingCountRepresented": 0
+  },
+  "recommendedDisplayScale": 3.573569021795853,
+  "appliedScale": 1.0,
+  "geometrySHA256": "0bf7c04bb8836ffa190760a3c34082d06a0be46fe4efa0eaa5f380c07045c594",
+  "fileSHA256": "3b4bf89daad6101ffb21f9ac7287f2d3a980b4a633fd268f148ac6f4ba4f528a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "156-rhinoceros-beetle/ew3d-a160-rhinoceros-beetle-001-v1-side.png",
+  "visualSignature": "수컷 대표형 머리뿔·가슴뿔·둥근 딱지날개 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 156,
+    "face": "겹눈을 머리뿔과 분리해 작은 반사점 추가",
+    "identity": "수컷 대표형 머리뿔과 가슴뿔·딱지날개 유지",
+    "caution": "뿔이 눈을 완전히 가리지 않게 함"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

@@ -1,0 +1,65 @@
+{
+  "number": 299,
+  "koreanName": "아나카리스",
+  "scientificName": "Egeria densa",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "whorled",
+  "height": 0.65,
+  "seed": 2352941039,
+  "variantCount": 2,
+  "slug": "egeria-densa",
+  "source": {
+    "title": "UF/IFAS indexed submerged-plant research",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/342922/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "수중 줄기의 돌려나는 짧은 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-egeria-densa-001-v1",
+  "glb": "299-egeria-densa/ew3d-nature-landscape-plus-egeria-densa-001-v1.glb",
+  "preview": "299-egeria-densa/ew3d-nature-landscape-plus-egeria-densa-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5784,
+    "depth": 0.6076,
+    "height": 0.5599
+  },
+  "triangles": 3904,
+  "bytes": 497992,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.019995831796343455,
+        0.0006337188801161687,
+        0.011554291868812794
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.019995831796343455,
+        0.8131337188801162,
+        0.011554291868812794
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "784428cc8b6570b05c733d9b97d82ada4dc02069d95810f3ee04d9ee39cc9ffe",
+  "fileSHA256": "01b6e6f9295124764640bcd7691973f85a11361ace1b040b0a19f3d624621121",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

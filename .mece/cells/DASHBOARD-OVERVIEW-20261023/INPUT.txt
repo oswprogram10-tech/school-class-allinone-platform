@@ -1,0 +1,29 @@
+User request (2026-10-23): improve the ThinkGrow teacher dashboard into a program-state overview.
+
+Repository: C:\Users\oswtv\Documents\Codex\thinkgrow-platform-integration
+Branch: codex/integrate-remote-main-20261019
+Existing cell: .mece/cells/UI-NAV-REFRESH-20261023 (preserve; uncommitted changes)
+New cell: .mece/cells/DASHBOARD-OVERVIEW-20261023
+
+Focus:
+- Clear `프로그램 전체 현황` title and data scope.
+- All accessible classes if existing API/permission scope supports it; otherwise selected-class scope must be explicit.
+- Core summary, assignment progress chart, confirmed learning-results chart, readiness status, and feature-area summary.
+- Distinguish loading, error, empty, and real zero.
+- No fabricated usage counts; no student names or individual scores in overview graphs.
+- Desktop-first, tablet-responsive; no external libraries.
+
+Read before implementation:
+- AGENTS.md
+- .mece/WAVE.md
+- .mece/cells/UI-NAV-REFRESH-20261023/TASK.md and REPORT.md
+- Existing dashboard in 학생용_프로그램/essay.js
+- essay-extra statistics view and server statistics/classes/assignments/students/submissions access logic
+- essay-setup teacher setup contract and essay-setup.js summary
+- tests/test_essay_browser.js and tests/run_browser_35.js
+
+Constraints:
+- Do not modify server API, DB, auth, or student submission/grading flow.
+- Do not commit, push, deploy, install packages, or touch production data.
+- Preserve the existing uncommitted navigation work.
+- Use synthetic/local verification only.

@@ -1,0 +1,75 @@
+{
+  "number": 359,
+  "researchId": "MF-480",
+  "assetId": "ew3d-fac-mf-480-v1",
+  "name": "미세중력 낙하탑",
+  "field": "과학·환경",
+  "family": "science",
+  "group": "building.facility.science",
+  "features": "매우 높은 수직 탑·낙하 캡슐 기단",
+  "drawnFunctionalFeatures": [
+    "고유 기능 조형 미세중력 낙하탑",
+    "매우 높은 수직 탑·낙하 캡슐 기단"
+  ],
+  "assetUnit": "독립 건물+부속 설비",
+  "catalogueCategory": "building",
+  "glb": "science/ew3d-fac-mf-480-v1.glb",
+  "gamePath": "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-480-v1.glb",
+  "dimensions": {
+    "width": 7.18,
+    "depth": 6.24,
+    "height": 8.711
+  },
+  "entrance": {
+    "x": -2.38,
+    "y": 0.0,
+    "z": 3.195,
+    "side": "+Z"
+  },
+  "interiorType": "learning",
+  "triangles": 632,
+  "bytes": 85052,
+  "geometrySHA256": "dee5777511914910e6a19de5986ca9e01d5928c9705b0f6cfc89c949ceb04486",
+  "fileSHA256": "11f1ea3582dc875f2e789c33756b985c32c943fc09cd5204c618eab17e9cea03",
+  "preview": "science/ew3d-fac-mf-480-v1-oblique.png",
+  "frontPreview": "science/ew3d-fac-mf-480-v1-front.png",
+  "sidePreview": "science/ew3d-fac-mf-480-v1-side.png",
+  "sourceRefs": [
+    "nasaenv",
+    "jaxaenv",
+    "nist",
+    "energy"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": true,
+  "koreanName": "미세중력 낙하탑",
+  "dimensionsGameUnits": {
+    "width": 7.18,
+    "depth": 6.24,
+    "height": 8.711
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": true,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "하나의 시설/설비/실내 모듈. 캠퍼스 배치 세트는 포함하지 않는다.",
+  "comparison": {
+    "name": "시민천문대 · A · 기본형",
+    "id": "model:ew3d-bld-cct-l03-11-a-v1",
+    "assetId": "ew3d-bld-cct-l03-11-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/L03/ew3d-bld-cct-l03-11-a-v1.glb"
+  },
+  "differences": "기존 보유 시설의 일반 기능과 구분되는 전용 장치/공간을 제작한다. 이름의 차이만으로 신규를 확정하지 않고 실제 형상을 비교한다."
+}

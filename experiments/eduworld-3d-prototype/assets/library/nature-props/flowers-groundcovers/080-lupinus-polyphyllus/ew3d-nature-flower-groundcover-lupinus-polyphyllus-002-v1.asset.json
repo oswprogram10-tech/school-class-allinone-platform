@@ -1,0 +1,62 @@
+{
+  "number": 80,
+  "koreanName": "루핀",
+  "scientificName": "Lupinus polyphyllus",
+  "modeledTaxon": "Lupinus polyphyllus",
+  "slug": "lupinus-polyphyllus",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "루핀"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-lupinus-polyphyllus-002-v1",
+  "glb": "080-lupinus-polyphyllus/ew3d-nature-flower-groundcover-lupinus-polyphyllus-002-v1.glb",
+  "preview": "080-lupinus-polyphyllus/ew3d-nature-flower-groundcover-lupinus-polyphyllus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4881,
+    "depth": 0.5247,
+    "height": 1.0486
+  },
+  "triangles": 5852,
+  "bytes": 744176,
+  "habit": "clump",
+  "floralArchitecture": "pea-spike",
+  "leafType": "palmate",
+  "signature": "clump / pea-spike / palmate 잎 / 5갈래 기본 화피",
+  "petalColor": "A9B8D9",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.002979552142024125,
+        0.002100802202413232,
+        -0.0017399629752594958
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.002979552142024125,
+        0.002100802202413232,
+        -0.0017399629752594958
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "358650af176ce21443a4c8ab05d494ea9005e2de64cf13165003760f8d2923fb",
+  "fileSHA256": "72efafa2bc519a7a3d865f622af442cb94193a7aaecc34c313ee454f3d3bf0e0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

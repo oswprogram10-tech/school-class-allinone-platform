@@ -1,0 +1,54 @@
+{
+  "number": 374,
+  "koreanName": "층층 잎 남천",
+  "scientificName": "designed landscape asset",
+  "group": "관목",
+  "groupNumber": 11,
+  "kind": "extra",
+  "form": "shrub",
+  "designIndex": 3,
+  "variantCount": 1,
+  "seed": 10163,
+  "height": 1.0,
+  "slug": "shrub-04",
+  "placement": "ground-root",
+  "sourceScope": "게임용 독자 조형",
+  "visualSignature": "층층 잎 남천",
+  "variant": 1,
+  "variantName": "층층 잎 남천",
+  "assetId": "ew3d-nature-landscape-plus-shrub-04-001-v1",
+  "glb": "374-shrub-04/ew3d-nature-landscape-plus-shrub-04-001-v1.glb",
+  "preview": "374-shrub-04/ew3d-nature-landscape-plus-shrub-04-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.8311,
+    "depth": 1.8442,
+    "height": 1.0374
+  },
+  "triangles": 5544,
+  "bytes": 704160,
+  "anchors": {
+    "placement": {
+      "position": [
+        0.010115890695193974,
+        0.02090533961718487,
+        -0.0030407489486795614
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "599a9c42fe8e697ca49f1284c6746acf59585314375c51b4f9903decd767642f",
+  "fileSHA256": "2efc67358b1b111585564e202e31661f347dfcf37c10e8f09ee57da39a59eac8",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

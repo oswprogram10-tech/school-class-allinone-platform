@@ -1,0 +1,138 @@
+{
+  "number": 55,
+  "groupNumber": 7,
+  "group": "특징적 몸 구조의 포유동물",
+  "koreanName": "박쥐",
+  "slug": "bat",
+  "silhouetteCue": "손가락 뼈를 따라 펼친 날개막·작은 몸통",
+  "habitat": "숲·초원·특수 전시 구역",
+  "placement": "flight",
+  "scaleClass": "다양",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/055-bat/ew3d-a160-bat-001-v1.glb",
+  "actualPlacement": "flight",
+  "scientificName": "bat",
+  "form": "bat",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-bat-001-v1",
+  "glb": "055-bat/ew3d-a160-bat-001-v1.glb",
+  "preview": "055-bat/ew3d-a160-bat-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0474,
+    "depth": 0.3453,
+    "height": 0.5127
+  },
+  "triangles": 1352,
+  "bytes": 180432,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.03724581938667315,
+        0.3718805553856072,
+        0.1637620458117683
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.4000062001441537,
+        0.08000124002883074,
+        0.9130141518290309
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.032620814191291994,
+        0.3718805553856072,
+        0.16578833505399443
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.4000062001441537,
+        0.08000124002883074,
+        0.9130141518290309
+      ]
+    },
+    "flight-centre": {
+      "position": [
+        0.0,
+        0.20245848597672966,
+        0.014170036380318926
+      ],
+      "kind": "flight-centre"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.2563631235404646,
+        0.17265694938256493
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "손가락 지지 막날개·큰 귀·두 뒷다리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 55,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.19,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "wingCount": 2,
+    "hindLegCount": 2,
+    "bodyPlan": "bat-membrane-wings"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "9563e1612bf5b3756f3fa1d2edc26ffbc64b4416f77621f9384df1a83446d50a",
+  "fileSHA256": "d144e99d963d51b2faa6ccb108db857d229ff33cddb649322bf1d96af87c7d48",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "055-bat/ew3d-a160-bat-001-v1-side.png",
+  "visualSignature": "손가락 지지 막날개·큰 귀·두 뒷다리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 55,
+    "face": "머리의 눈을 약간 키우고 얼굴과 분리",
+    "identity": "큰 귀와 작은 코, 날개막 연결 유지",
+    "caution": "날개를 새 깃털처럼 바꾸지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

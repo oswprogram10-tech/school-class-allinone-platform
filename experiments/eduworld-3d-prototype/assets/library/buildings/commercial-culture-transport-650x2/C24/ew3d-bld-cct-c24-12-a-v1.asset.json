@@ -1,0 +1,52 @@
+{
+  "number": 535,
+  "assetId": "ew3d-bld-cct-c24-12-a-v1",
+  "candidateId": "C24-12",
+  "groupId": "C24",
+  "domain": "상업·생활",
+  "family": "생활 공공·위생·지역 지원",
+  "name": "무료급식소",
+  "koreanName": "무료급식소",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "civic",
+  "interiorType": "office",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "안내 입구·대기·위생 구역 분리",
+  "sourceRefs": [
+    "bca",
+    "industry"
+  ],
+  "glb": "C24/ew3d-bld-cct-c24-12-a-v1.glb",
+  "preview": "C24/ew3d-bld-cct-c24-12-a-v1-preview.png",
+  "rearPreview": "C24/ew3d-bld-cct-c24-12-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.6,
+    "depth": 6.15,
+    "height": 4.28
+  },
+  "dimensions": {
+    "width": 7.6,
+    "depth": 6.15,
+    "height": 4.28
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.275,
+    "side": "+Z"
+  },
+  "triangles": 479,
+  "bytes": 66596,
+  "geometrySHA256": "086cc1020d12b8eb0a4dfd504928425e42c6f837972029ec05fab181d35960d6",
+  "fileSHA256": "1c14685bbca778e7a154984fec600ce698b791535793f5f0a187192e1bb2705f",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

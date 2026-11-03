@@ -1,0 +1,86 @@
+{
+  "number": 299,
+  "koreanName": "왜성향나무",
+  "scientificName": "Juniperus procumbens Nana",
+  "modeledTaxon": "Juniperus procumbens Nana",
+  "slug": "juniperus-procumbens-nana",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "horticultural-form",
+  "scopeNote": "",
+  "sourceLabels": [
+    "왜성향나무"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-juniperus-procumbens-nana-002-v1",
+  "glb": "299-juniperus-procumbens-nana/ew3d-nature-flower-groundcover-juniperus-procumbens-nana-002-v1.glb",
+  "preview": "299-juniperus-procumbens-nana/ew3d-nature-flower-groundcover-juniperus-procumbens-nana-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9997,
+    "depth": 1.1924,
+    "height": 0.2902
+  },
+  "triangles": 10960,
+  "bytes": 1388144,
+  "habit": "conifer-mat",
+  "floralArchitecture": "foliage",
+  "leafType": "scale",
+  "signature": "conifer-mat / foliage / scale 잎",
+  "petalColor": "97B7A6",
+  "foliageColor": "9AB8A3",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.01046413947218891,
+        0.0070917805156717,
+        0.019603107912214313
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.07528259916673838,
+        0.0070917805156717,
+        0.03965380713959877
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.1397852930349925,
+        0.0070917805156717,
+        0.09063751908986649
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.09550346362360189,
+        0.0070917805156717,
+        -0.1887389405834304
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.10456988519627886,
+        0.0070917805156717,
+        0.27416060775971135
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "813d57fe5708bfdf483e3c42eb5bb86ad28d60c391d7877c29b3b3a749a3f7ee",
+  "fileSHA256": "cb5bb05dde4b772f5a35de6529b8123e44c1c31bf99217d43fc3c37fa599b702",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

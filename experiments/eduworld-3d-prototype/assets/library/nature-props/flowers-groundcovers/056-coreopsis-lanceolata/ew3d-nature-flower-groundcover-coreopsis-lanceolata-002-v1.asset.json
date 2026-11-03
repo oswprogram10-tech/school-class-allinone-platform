@@ -1,0 +1,62 @@
+{
+  "number": 56,
+  "koreanName": "큰금계국",
+  "scientificName": "Coreopsis lanceolata",
+  "modeledTaxon": "Coreopsis lanceolata",
+  "slug": "coreopsis-lanceolata",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "큰금계국"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-coreopsis-lanceolata-002-v1",
+  "glb": "056-coreopsis-lanceolata/ew3d-nature-flower-groundcover-coreopsis-lanceolata-002-v1.glb",
+  "preview": "056-coreopsis-lanceolata/ew3d-nature-flower-groundcover-coreopsis-lanceolata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4725,
+    "depth": 0.449,
+    "height": 0.5386
+  },
+  "triangles": 1952,
+  "bytes": 252760,
+  "habit": "clump",
+  "floralArchitecture": "daisy",
+  "leafType": "lance",
+  "signature": "clump / daisy / lance 잎 / 8갈래 기본 화피",
+  "petalColor": "EBD271",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.018821627277206432,
+        0.001970766806646994,
+        -0.015352342113099424
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.018821627277206432,
+        0.001970766806646994,
+        -0.015352342113099424
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "7b1737d5dbe09422aadf0725f05cd5ba739e7409f2aab431280caffde96957b6",
+  "fileSHA256": "1424552aa7488c7893ba2f789fa3d6de2b4f445142128a3454aa67ea4635bcf7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

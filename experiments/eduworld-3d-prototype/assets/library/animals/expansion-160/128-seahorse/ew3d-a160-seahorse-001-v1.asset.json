@@ -1,0 +1,136 @@
+{
+  "number": 128,
+  "groupNumber": 16,
+  "group": "바다 어류",
+  "koreanName": "해마",
+  "slug": "seahorse",
+  "silhouetteCue": "말 모양 머리·세운 몸통·말린 꼬리",
+  "habitat": "바다·해양 관찰 수조",
+  "placement": "underwater",
+  "scaleClass": "소형–초대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/128-seahorse/ew3d-a160-seahorse-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "seahorse",
+  "form": "seahorse",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-seahorse-001-v1",
+  "glb": "128-seahorse/ew3d-a160-seahorse-001-v1.glb",
+  "preview": "128-seahorse/ew3d-a160-seahorse-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0403,
+    "depth": 0.1154,
+    "height": 0.1601
+  },
+  "triangles": 2908,
+  "bytes": 377264,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.015028936724918718,
+        0.14477676988807758,
+        0.021403997130119316
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.014438321129148477,
+        0.14477676988807758,
+        0.022252307561187273
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "swim-centre": {
+      "position": [
+        2.2808613765364083e-05,
+        0.08243910956267478,
+        -0.007862846048651027
+      ],
+      "kind": "swim-centre"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.08005450623764807,
+        0.057716298092571665
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "곧게 선 몸·말 모양 머리·가는 주둥이·말린 꼬리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 128,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.17,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "bodyPlan": "seahorse"
+  },
+  "recommendedDisplayScale": 1.873723379852138,
+  "appliedScale": 1.0,
+  "geometrySHA256": "4eaadfef0673d0823b661280df1b9812dc4ad0b32400ebd4d8cf49b38ebfa9c7",
+  "fileSHA256": "33ddd29f2a47ef636e7ff5c1f68ad5d20d26130d57ba273f7739e91a408ecb14",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "128-seahorse/ew3d-a160-seahorse-001-v1-side.png",
+  "visualSignature": "곧게 선 몸·말 모양 머리·가는 주둥이·말린 꼬리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 128,
+    "face": "작은 옆눈을 부드럽게 키우고 둥근 머리 유지",
+    "identity": "길고 가는 주둥이와 말린 꼬리 유지",
+    "caution": "주둥이를 둥근 돌고래 입으로 바꾸지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

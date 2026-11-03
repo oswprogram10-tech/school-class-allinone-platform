@@ -1,0 +1,81 @@
+{
+  "number": 2,
+  "koreanName": "물억새",
+  "scientificName": "Miscanthus sacchariflorus",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "plume",
+  "height": 1.3,
+  "seed": 3316357159,
+  "variantCount": 2,
+  "slug": "miscanthus-sacchariflorus",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가는 잎 위의 깃털 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-miscanthus-sacchariflorus-002-v1",
+  "glb": "002-miscanthus-sacchariflorus/ew3d-nature-landscape-plus-miscanthus-sacchariflorus-002-v1.glb",
+  "preview": "002-miscanthus-sacchariflorus/ew3d-nature-landscape-plus-miscanthus-sacchariflorus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.6683,
+    "depth": 1.7252,
+    "height": 1.6037
+  },
+  "triangles": 11520,
+  "bytes": 1458976,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.3098692783922241,
+        0.001291580310922814,
+        0.0648331460017263
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.34005875433968064,
+        0.001291580310922814,
+        0.31752685009120657
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.031516214253687044,
+        0.001291580310922814,
+        -0.30782269758154
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.06421872160777597,
+        0.001291580310922814,
+        0.0648331460017263
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "4f1038c48a9ffb69ba3a211c0bf6922c32faf00172a18f098749b6d08d617844",
+  "fileSHA256": "8db34f1f3e051c5bc4d3882888ccee8926a09c23497239005e9e8f3c618465fa",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

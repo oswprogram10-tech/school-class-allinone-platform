@@ -1,0 +1,26 @@
+✔ class and lesson ownership are enforced across two teachers (432.9699ms)
+✔ student login derives identity from private roster code and fences duplicate tabs (176.783ms)
+✔ same-tab recovery restores a lost lease and cannot replace a newer tab (174.0792ms)
+✔ draft conflict, immutable published revision, and immutable active lesson (222.3098ms)
+✔ world validation rejects a disconnected destination and invalid imported assets (6.3509ms)
+✔ private objectives are delivered only to the assigned navigator (176.0842ms)
+✔ English checkpoint, server arrival, role swap, and both-role completion (182.5558ms)
+✔ untrusted movement cannot set absolute pose, exceed speed, or cross a closed road (216.954ms)
+✔ math construction is checked on the server and completion retries are idempotent (175.8169ms)
+✔ science rejects reversed food relations, then completes two different rounds (196.0555ms)
+✔ safety program rejects blocked routes and cannot claim completion by moving (182.0405ms)
+✔ social mission validates a facility function before server arrival (173.2446ms)
+✔ freeze, help, gather, restart and backup recovery preserve class progress (399.9768ms)
+✔ platform signatures enforce game, class, role, path and expiry (2.5596ms)
+✔ a failed durable write rolls state back instead of acknowledging uncommitted progress (38.1425ms)
+✔ private task variants and generators do not enter student shared state (211.2123ms)
+✔ odd-sized classes can assign a waiting student after another pair completes without deleting results (211.373ms)
+✔ server derives elevation from terrain, ignores client height, and preserves immutable terrain snapshots (209.031ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4139.6055

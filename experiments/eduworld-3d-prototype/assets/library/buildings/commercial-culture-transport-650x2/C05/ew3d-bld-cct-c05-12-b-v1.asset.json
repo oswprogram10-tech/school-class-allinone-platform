@@ -1,0 +1,52 @@
+{
+  "number": 120,
+  "assetId": "ew3d-bld-cct-c05-12-b-v1",
+  "candidateId": "C05-12",
+  "groupId": "C05",
+  "domain": "상업·생활",
+  "family": "카페·베이커리·디저트",
+  "name": "과일주스바",
+  "koreanName": "과일주스바",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "restaurant",
+  "interiorType": "cafe",
+  "assetUnit": "점포 유형",
+  "visualFocus": "큰 쇼윈도·진열대·정원 좌석",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C05/ew3d-bld-cct-c05-12-b-v1.glb",
+  "preview": "C05/ew3d-bld-cct-c05-12-b-v1-preview.png",
+  "rearPreview": "C05/ew3d-bld-cct-c05-12-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.7558,
+    "depth": 5.3322,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 6.7558,
+    "depth": 5.3322,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 2.2411,
+    "side": "+Z"
+  },
+  "triangles": 1014,
+  "bytes": 134120,
+  "geometrySHA256": "30628239cc38e9ad0a3396be4c4c0137b6aaddc7cf4178a39e2906683d6078fb",
+  "fileSHA256": "a4fb5578262d926b4d8c43898c4187c1d95683063293bed3eec81be2f793d424",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

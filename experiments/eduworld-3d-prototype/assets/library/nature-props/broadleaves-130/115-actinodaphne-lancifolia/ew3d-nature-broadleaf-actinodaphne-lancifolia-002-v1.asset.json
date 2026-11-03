@@ -1,0 +1,79 @@
+{
+  "number": 115,
+  "koreanName": "육박나무",
+  "scientificName": "Actinodaphne lancifolia",
+  "slug": "actinodaphne-lancifolia",
+  "groupNumber": 23,
+  "group": "녹나무 계열",
+  "architecture": "laurel",
+  "leafType": "oval",
+  "signature": "긴 잎·얼룩 수피·상록 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-actinodaphne-lancifolia-002-v1",
+  "glb": "115-actinodaphne-lancifolia/ew3d-nature-broadleaf-actinodaphne-lancifolia-002-v1.glb",
+  "preview": "115-actinodaphne-lancifolia/ew3d-nature-broadleaf-actinodaphne-lancifolia-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.8208,
+    "depth": 6.7653,
+    "height": 5.9906
+  },
+  "triangles": 3708,
+  "bytes": 474232,
+  "geometrySHA256": "5830c79699f64ec739903e7f8477b04c269c0eee4d5cb2dcc3fe12ce812f58f5",
+  "fileSHA256": "b64a47f7d605fbb6a968128509deec76f5916e44e794177588a95b1c2def0785",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.15566363353837454,
+        0.015400000000000025,
+        0.13832254012694079
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.10023786381217727,
+        1.9866000000000001,
+        0.192389067060116
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.040130053550763406,
+        4.8202,
+        0.16315049212866067
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.31046399999999996,
+      "height": 1.9712,
+      "center": [
+        0.15566363353837454,
+        1.0010000000000001,
+        0.13832254012694079
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

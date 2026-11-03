@@ -1,0 +1,80 @@
+{
+  "number": 26,
+  "koreanName": "서어나무",
+  "scientificName": "Carpinus laxiflora",
+  "slug": "carpinus-laxiflora",
+  "groupNumber": 6,
+  "group": "서어나무",
+  "architecture": "hornbeam",
+  "leafType": "toothed",
+  "signature": "근육처럼 굴곡진 줄기·촘촘한 잎",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-carpinus-laxiflora-003-v1",
+  "glb": "026-carpinus-laxiflora/ew3d-nature-broadleaf-carpinus-laxiflora-003-v1.glb",
+  "preview": "026-carpinus-laxiflora/ew3d-nature-broadleaf-carpinus-laxiflora-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.93,
+    "depth": 6.1931,
+    "height": 5.5247
+  },
+  "triangles": 3336,
+  "bytes": 427564,
+  "geometrySHA256": "2084944b6d724a1d3cbd853121825b39c42d2b78d4ceb9d37df308fc794b60ab",
+  "fileSHA256": "4c5fd8ff0e477560980ac40e0297d6b04740082b3e26df6733886cb6c6811777",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.09913111756958903,
+        0.011255453465790884,
+        -0.14531519831535622
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.07820234245149932,
+        1.830135453465791,
+        -0.04935614213385793
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.719154462580303,
+        4.444775453465791,
+        -0.010043879147015211
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.2864736,
+      "height": 1.81888,
+      "center": [
+        0.09913111756958903,
+        0.920695453465791,
+        -0.14531519831535622
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

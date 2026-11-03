@@ -1,0 +1,62 @@
+{
+  "number": 46,
+  "koreanName": "토레니아",
+  "scientificName": "Torenia fournieri",
+  "modeledTaxon": "Torenia fournieri",
+  "slug": "torenia-fournieri",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "토레니아"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-torenia-fournieri-001-v1",
+  "glb": "046-torenia-fournieri/ew3d-nature-flower-groundcover-torenia-fournieri-001-v1.glb",
+  "preview": "046-torenia-fournieri/ew3d-nature-flower-groundcover-torenia-fournieri-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2609,
+    "depth": 0.2441,
+    "height": 0.3136
+  },
+  "triangles": 1664,
+  "bytes": 216348,
+  "habit": "clump",
+  "floralArchitecture": "snap",
+  "leafType": "oval",
+  "signature": "clump / snap / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "C2B2DC",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0030287812766177646,
+        0.0009967140289121675,
+        -0.007050650915874507
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0030287812766177646,
+        0.0009967140289121675,
+        -0.007050650915874507
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "2e9c5f9c00b116352e95248be5c29c70e37855dda463fc42e77d9fddae5352b6",
+  "fileSHA256": "eac58bca0f838b07d7ebff54933ff7cb94119d49b3d50e89caf642269e8584f9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

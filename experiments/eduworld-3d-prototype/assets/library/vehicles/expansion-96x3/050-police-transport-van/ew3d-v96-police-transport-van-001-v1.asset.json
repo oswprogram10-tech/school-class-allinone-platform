@@ -1,0 +1,135 @@
+{
+  "number": 50,
+  "groupNumber": 9,
+  "group": "공공·생활 서비스 차량",
+  "name": "경찰 수송 밴",
+  "slug": "police-transport-van",
+  "identifyingStructure": "긴 승객칸·분할 창문",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "경찰 수송 밴",
+  "scientificName": "police transport van",
+  "form": "police-transport-van",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "2축 바퀴 · 2단 패널 보강 · 운전석·높은 화물 객실 · 다인승 경찰 수송차 · 서비스 장비 구성 1",
+  "designFeatures": [
+    "2축 바퀴",
+    "2단 패널 보강",
+    "운전석·높은 화물 객실",
+    "다인승 경찰 수송차",
+    "서비스 장비 구성 1"
+  ],
+  "assetId": "ew3d-v96-police-transport-van-001-v1",
+  "glb": "050-police-transport-van/ew3d-v96-police-transport-van-001-v1.glb",
+  "preview": "050-police-transport-van/ew3d-v96-police-transport-van-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.351,
+    "depth": 3.135,
+    "height": 1.9239
+  },
+  "triangles": 1504,
+  "bytes": 198388,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.55,
+        0.2388573384845468,
+        0.96
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.55,
+        0.2388573384845468,
+        0.96
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.55,
+        0.2388573384845468,
+        -0.96
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.55,
+        0.2388573384845468,
+        -0.96
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-4": {
+      "position": [
+        -0.0,
+        0.9338573384845468,
+        -0.8999999999999999
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.5675
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "decdfb329dfdc37af6c24eb52eb2e8b357b0aeca62a9d605d41f6f3fae5d405c",
+  "fileSHA256": "7a0e92e022ec4f30b129c1c345d8549a311995a0166843bf60d73ff8b279e9fd",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

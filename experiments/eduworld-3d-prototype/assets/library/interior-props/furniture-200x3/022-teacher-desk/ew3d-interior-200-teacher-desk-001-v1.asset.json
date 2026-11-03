@@ -1,0 +1,78 @@
+{
+  "number": 22,
+  "localIndex": 1,
+  "groupNumber": 3,
+  "group": "책상",
+  "koreanName": "교사용 책상",
+  "scientificName": "teacher desk",
+  "slug": "teacher-desk",
+  "form": "teacher-desk",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · 직선 상판 · 1열·1단 수납 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "직선 상판",
+    "1열·1단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-teacher-desk-001-v1",
+  "glb": "022-teacher-desk/ew3d-interior-200-teacher-desk-001-v1.glb",
+  "preview": "022-teacher-desk/ew3d-interior-200-teacher-desk-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.5,
+    "depth": 0.75,
+    "height": 0.74
+  },
+  "triangles": 264,
+  "bytes": 39948,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.744,
+        0.0
+      ],
+      "kind": "work-surface"
+    },
+    "static-hinge-reference-01": {
+      "position": [
+        0.41250000000000003,
+        0.4,
+        0.20700000000000002
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "approach-02": {
+      "position": [
+        0.0,
+        0.0,
+        0.85
+      ],
+      "kind": "approach"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "9be9070999b88481ec3e29c79226b718705ea2640fb1863feac1eda132a86f00",
+  "fileSHA256": "c9c47298c907df6410575a3be4fb39c0a76cfc1ff3a2c382d13aec0ad81b1bc7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

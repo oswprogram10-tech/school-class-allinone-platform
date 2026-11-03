@@ -1,0 +1,55 @@
+{
+  "number": 163,
+  "localIndex": 2,
+  "groupNumber": 17,
+  "group": "돌봄·의료 가구",
+  "koreanName": "옆 난간 요양 침대",
+  "scientificName": "guardrail care bed",
+  "slug": "guardrail-care-bed",
+  "form": "guardrail-care-bed",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "네 다리 · 다단·모듈형",
+  "designFeatures": [
+    "네 다리",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-guardrail-care-bed-003-v1",
+  "glb": "163-guardrail-care-bed/ew3d-interior-200-guardrail-care-bed-003-v1.glb",
+  "preview": "163-guardrail-care-bed/ew3d-interior-200-guardrail-care-bed-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9116,
+    "depth": 2.0729,
+    "height": 1.147
+  },
+  "triangles": 476,
+  "bytes": 66744,
+  "anchors": {
+    "lie-down-00": {
+      "position": [
+        0.0,
+        0.57,
+        0.24880500000000005
+      ],
+      "kind": "lie-down"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "364edbd71af4fe8b022b616b5250b69f23a16371750a0921d0d77100bf947e89",
+  "fileSHA256": "02317077542b379a6080825133b3bdab18a2bf04a9f7e6e48bf9cc4f906e4167",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

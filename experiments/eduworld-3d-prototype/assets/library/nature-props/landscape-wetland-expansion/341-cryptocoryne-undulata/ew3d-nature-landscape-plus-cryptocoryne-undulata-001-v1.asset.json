@@ -1,0 +1,65 @@
+{
+  "number": 341,
+  "koreanName": "크립토코리네 운둘라타",
+  "scientificName": "Cryptocoryne undulata",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "crinkled-rosette",
+  "height": 0.25,
+  "seed": 2258364177,
+  "variantCount": 2,
+  "slug": "cryptocoryne-undulata",
+  "source": {
+    "title": "Tropica aquatic plant profiles",
+    "url": "https://tropica.com/en/plants/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "주름진 수중 로제트 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-cryptocoryne-undulata-001-v1",
+  "glb": "341-cryptocoryne-undulata/ew3d-nature-landscape-plus-cryptocoryne-undulata-001-v1.glb",
+  "preview": "341-cryptocoryne-undulata/ew3d-nature-landscape-plus-cryptocoryne-undulata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2618,
+    "depth": 0.1891,
+    "height": 0.2241
+  },
+  "triangles": 888,
+  "bytes": 118032,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0277528146843722,
+        0.005184386846337479,
+        -0.0031854703207542384
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.0277528146843722,
+        0.3176843868463375,
+        -0.0031854703207542384
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "23c27aa44d4d056fc13683cabcdacacf892290c3a4538ab7a7d0413bc461212b",
+  "fileSHA256": "73ef2267c7e9766b8b0cf255b022e2fcf3e3578b73db388b330f9da4d7ab26f9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,170 @@
+{
+  "number": 49,
+  "groupNumber": 9,
+  "group": "소방·구조",
+  "name": "진압 소방관",
+  "slug": "structural-firefighter",
+  "kind": "character",
+  "identifyingFeatures": "방화복 실루엣·소방 헬멧·장갑",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "진압 소방관",
+  "scientificName": "structural firefighter",
+  "form": "structural-firefighter",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-structural-firefighter-002-v1",
+  "glb": "049-structural-firefighter/ew3d-c132-structural-firefighter-002-v1.glb",
+  "preview": "049-structural-firefighter/ew3d-c132-structural-firefighter-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1124,
+    "depth": 0.5025,
+    "height": 1.8229
+  },
+  "nominalBodyHeightGameUnits": 1.784,
+  "triangles": 3456,
+  "bytes": 446688,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.5014108334329026,
+        1.3039841830926848,
+        0.1655762104776838
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2788419974340317,
+        0.9940207297345877,
+        0.1655762104776838
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.08452067706120528,
+        1.640347971960937,
+        0.17414830322227673
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.0009009753263089712,
+        1.640347971960937,
+        0.17414830322227673
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.04180985086744815,
+        1.6246360313941646,
+        0.037315471157091884
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.04180985086744815,
+        0.0,
+        0.0747248534589312
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.18396550361443756,
+        0.0,
+        0.015938681270326563
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.10034580187954126,
+        0.0,
+        0.13351102564753584
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.04180985086744815,
+        1.0902162842250316,
+        0.6572423778732862
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.04180985086744815,
+        0.05,
+        0.25127119231424
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "fire 역할 의상",
+    "single 정적 자세",
+    "fire 머리 장비",
+    "oxygen 착용 소품",
+    "firehose 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "fire",
+    "headgear": "fire",
+    "primary": "firehose",
+    "secondary": "oxygen",
+    "pose": "single"
+  },
+  "visualSignature": "둥근 곱슬 머리 · fire 역할 의상 · single 정적 자세 · fire 머리 장비 · oxygen 착용 소품 · firehose 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "ac6538615684abebb24ecf1967b717e51fe805f9fac35d1c6ee459e72c23ded3",
+  "fileSHA256": "fcc53735f03ec0f6a621b090d269a2df528d3bf443923622400196b2bcfee03c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "049-structural-firefighter/ew3d-c132-structural-firefighter-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 41,
+  "slug": "erosiontray",
+  "variant": 2,
+  "koreanName": "침식·빙하 지형 실험 트레이",
+  "variationName": "빙하·U자 계곡",
+  "assetId": "ew3d-prop-edu-erosiontray-002",
+  "glb": "ew3d-prop-edu-erosiontray-002-v1.glb",
+  "preview": "ew3d-prop-edu-erosiontray-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4,
+    "depth": 0.9154,
+    "height": 0.657
+  },
+  "triangles": 1482,
+  "bytes": 192304,
+  "meshSHA256": "fb2e4a25f3eb35cc96e1831804704a3daddeb043a0296c841fee0dbced65b060",
+  "features": [
+    "U-shaped glacial valley and ice tongue"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

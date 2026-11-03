@@ -1,0 +1,169 @@
+{
+  "number": 85,
+  "groupNumber": 15,
+  "group": "과학·디지털",
+  "name": "실험실 연구원",
+  "slug": "laboratory-researcher",
+  "kind": "character",
+  "identifyingFeatures": "실험 가운·시료 랙·기록판",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "실험실 연구원",
+  "scientificName": "laboratory researcher",
+  "form": "laboratory-researcher",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-laboratory-researcher-001-v1",
+  "glb": "085-laboratory-researcher/ew3d-c132-laboratory-researcher-001-v1.glb",
+  "preview": "085-laboratory-researcher/ew3d-c132-laboratory-researcher-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6886,
+    "depth": 0.7202,
+    "height": 1.678
+  },
+  "nominalBodyHeightGameUnits": 1.678,
+  "triangles": 3516,
+  "bytes": 454040,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.24630639266670662,
+        1.0254388592654724,
+        0.19421587315821104
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.24630639266670662,
+        1.0254388592654724,
+        0.19421587315821104
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.04017307531004734,
+        1.5428833503085495,
+        0.011265516678671178
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04017307531004734,
+        1.5428833503085495,
+        0.011265516678671178
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.5281049667485471,
+        -0.11743711348129526
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.08225048595748002
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11561320472110719,
+        0.0,
+        -0.08225048595748002
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11561320472110719,
+        0.0,
+        -0.08225048595748002
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0254388592654724,
+        0.4656555711990714
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.3600956886276257
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "coat 역할 의상",
+    "tray 정적 자세",
+    "goggles 착용 소품",
+    "testrack 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "coat",
+    "headgear": "none",
+    "primary": "testrack",
+    "secondary": "goggles",
+    "pose": "tray"
+  },
+  "visualSignature": "뒤로 묶은 머리 · coat 역할 의상 · tray 정적 자세 · goggles 착용 소품 · testrack 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "e5ce5c30f45e6a8e17722a85bd08b12c335e3727c7a5163993cd1519dd163e76",
+  "fileSHA256": "039732472454bed783dfe0b7f09532405232ae79605d8576a1bbc7ab9b8de0e4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "085-laboratory-researcher/ew3d-c132-laboratory-researcher-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

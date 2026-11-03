@@ -1,0 +1,79 @@
+{
+  "number": 20,
+  "family": "cold",
+  "group": "한랭·적설",
+  "name": "한랭지 모임지붕 주택",
+  "slug": "compact-hip",
+  "features": "작은 개구부·모임지붕·방풍 출입실",
+  "assetId": "ew3d-bld-res-rural-cold-010-v1",
+  "glb": "02-cold/ew3d-bld-res-rural-cold-010-v1.glb",
+  "dimensions": {
+    "width": 4.1,
+    "depth": 4.79,
+    "height": 3.7
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.095,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 1282,
+  "bytes": 167672,
+  "geometrySHA256": "66a2d3dfd46040629d19a83b8fa33deb5e8ffea9494a0dc3fa883c014f7144ea",
+  "fileSHA256": "b5f4cfa68b136978596795f6f99f3cc3f9b03d20795e964e907031ad8df038a7",
+  "preview": "02-cold/ew3d-bld-res-rural-cold-010-v1-preview.png",
+  "rearPreview": "02-cold/ew3d-bld-res-rural-cold-010-v1-rear.png",
+  "koreanName": "한랭지 모임지붕 주택",
+  "englishName": "rural cold compact-hip",
+  "dimensionsGameUnits": {
+    "width": 4.1,
+    "depth": 4.79,
+    "height": 3.7
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.28,
+        -0.595
+      ],
+      "size": [
+        3.6,
+        2.2,
+        3.0999999999999996
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        0.0,
+        1.005,
+        1.405
+      ],
+      "size": [
+        1.25,
+        1.65,
+        1.1
+      ],
+      "rotation": 0
+    }
+  ]
+}

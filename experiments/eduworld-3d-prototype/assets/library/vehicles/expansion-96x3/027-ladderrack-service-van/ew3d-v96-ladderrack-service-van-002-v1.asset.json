@@ -1,0 +1,136 @@
+{
+  "number": 27,
+  "groupNumber": 5,
+  "group": "배송·서비스 밴",
+  "name": "사다리랙 작업 밴",
+  "slug": "ladderrack-service-van",
+  "identifyingStructure": "지붕 사다리·공구 수납",
+  "status": "generated",
+  "existingGLB": "ew3d-vehicle-delivery-van-003-v1.glb",
+  "existingVariationName": "사다리랙 작업 밴",
+  "newGLBCreated": true,
+  "koreanName": "사다리랙 작업 밴",
+  "scientificName": "ladderrack service van",
+  "form": "ladderrack-service-van",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "2축 바퀴 · 3단 패널 보강 · 운전석·높은 화물 객실 · 4줄 적재대 · 지붕 작업 사다리 · 화물칸·부속 설계 2",
+  "designFeatures": [
+    "2축 바퀴",
+    "3단 패널 보강",
+    "운전석·높은 화물 객실",
+    "4줄 적재대",
+    "지붕 작업 사다리",
+    "화물칸·부속 설계 2"
+  ],
+  "assetId": "ew3d-v96-ladderrack-service-van-002-v1",
+  "glb": "027-ladderrack-service-van/ew3d-v96-ladderrack-service-van-002-v1.glb",
+  "preview": "027-ladderrack-service-van/ew3d-v96-ladderrack-service-van-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3146,
+    "depth": 3.125,
+    "height": 1.8619
+  },
+  "triangles": 2292,
+  "bytes": 297868,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.53,
+        0.2388573384845468,
+        0.9568000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.53,
+        0.2388573384845468,
+        0.9568000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.53,
+        0.2388573384845468,
+        -0.9568000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.53,
+        0.2388573384845468,
+        -0.9568000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-4": {
+      "position": [
+        -0.0,
+        0.9338573384845468,
+        -0.897
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.5625
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "18d847761a332222cbbb181316db615d275a3490024df6d5c9874b402153222c",
+  "fileSHA256": "1e4f2b62c1659c04b59f52cbd31d2e457fdb813fbc5912263c0709b850b1f0b6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

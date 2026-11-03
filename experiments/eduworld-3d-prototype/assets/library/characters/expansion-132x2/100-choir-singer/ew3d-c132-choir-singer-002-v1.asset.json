@@ -1,0 +1,169 @@
+{
+  "number": 100,
+  "groupNumber": 17,
+  "group": "음악·공연",
+  "name": "합창단원",
+  "slug": "choir-singer",
+  "kind": "character",
+  "identifyingFeatures": "합창 복장·악보철·노래 자세",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "합창단원",
+  "scientificName": "choir singer",
+  "form": "choir-singer",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-choir-singer-002-v1",
+  "glb": "100-choir-singer/ew3d-c132-choir-singer-002-v1.glb",
+  "preview": "100-choir-singer/ew3d-c132-choir-singer-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6256,
+    "depth": 0.5586,
+    "height": 1.712
+  },
+  "nominalBodyHeightGameUnits": 1.712,
+  "triangles": 2928,
+  "bytes": 379168,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.17436942064585706,
+        1.1282727218261337,
+        0.20546871966928282
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.17436942064585706,
+        1.1282727218261337,
+        0.20546871966928282
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.04098707087652028,
+        1.574145587442334,
+        -0.00683117847942008
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04098707087652028,
+        1.574145587442334,
+        -0.00683117847942008
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.5590677610688395,
+        -0.1381416092504943
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.1022420226469355
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.13641842909352345,
+        0.0,
+        -0.15865565873824217
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.13641842909352345,
+        0.0,
+        -0.045828386555628806
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0462165238751422,
+        0.4567658258941944
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.27931929782517523
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "suit 역할 의상",
+    "both 정적 자세",
+    "scarf 착용 소품",
+    "score 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "suit",
+    "headgear": "none",
+    "primary": "score",
+    "secondary": "scarf",
+    "pose": "both"
+  },
+  "visualSignature": "턱선 길이 머리 · suit 역할 의상 · both 정적 자세 · scarf 착용 소품 · score 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "14d7fd968a0373e8a1ce5c1eb3aec1902e2616edabfb804db9fa870e4af8bc81",
+  "fileSHA256": "cf86f289b76bbdaa63a0dafc3d64def2fe8123e408a7368e6715f2b73b2e47b9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "100-choir-singer/ew3d-c132-choir-singer-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

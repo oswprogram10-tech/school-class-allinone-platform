@@ -1,0 +1,95 @@
+{
+  "number": 125,
+  "localIndex": 4,
+  "groupNumber": 13,
+  "group": "상점·판매 가구",
+  "koreanName": "곤돌라 진열대",
+  "scientificName": "gondola shelf",
+  "slug": "gondola-shelf",
+  "form": "gondola-shelf",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "1열·3단 수납 · 기본 균형형",
+  "designFeatures": [
+    "1열·3단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-gondola-shelf-001-v1",
+  "glb": "125-gondola-shelf/ew3d-interior-200-gondola-shelf-001-v1.glb",
+  "preview": "125-gondola-shelf/ew3d-interior-200-gondola-shelf-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4,
+    "depth": 0.7,
+    "height": 1.55
+  },
+  "triangles": 148,
+  "bytes": 25328,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.049,
+        -0.2
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.049,
+        0.2
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        0.5506666666666666,
+        -0.2
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.0,
+        0.5506666666666666,
+        0.2
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.0,
+        1.0523333333333333,
+        -0.2
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        0.0,
+        1.0523333333333333,
+        0.2
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "7cdaf51abf2a56eec0d29bf26d0446aab0173a49e805540cb92220988822be37",
+  "fileSHA256": "66bbe8e44be91d613ffd242427ab031995e209cc5401afe96bc71bd2b1d2febe",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "number": 188,
+  "localIndex": 7,
+  "groupNumber": 19,
+  "group": "현관·욕실·생활 가구",
+  "koreanName": "다리미판",
+  "scientificName": "ironing board",
+  "slug": "ironing-board",
+  "form": "ironing-board",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "보강·분할형",
+  "designFeatures": [
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-ironing-board-002-v1",
+  "glb": "188-ironing-board/ew3d-interior-200-ironing-board-002-v1.glb",
+  "preview": "188-ironing-board/ew3d-interior-200-ironing-board-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2739,
+    "depth": 0.399,
+    "height": 0.7928
+  },
+  "triangles": 212,
+  "bytes": 32796,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        -0.08496000000000004,
+        0.796341595088163,
+        0.0
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "7dac913898eca37120f66e27cc3120f0a9902dc10d1183e08b49fba8d54cea51",
+  "fileSHA256": "cfb1cca20d33fab8971de4468024e6914298130144d25d76ba4bb1d634602b70",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

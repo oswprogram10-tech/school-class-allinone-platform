@@ -7,7 +7,7 @@
  const activityId=getParam('activity_id');
  let groupName=getParam('group');
  history.replaceState(null,'',location.pathname+location.search);
- const engines=new Set(['alley8','donut','pico','edu-runner-3d']);
+ const engines=new Set(['alley8','donut','pico','edu-runner-3d','eduworld-3d']);
  const note=text=>document.getElementById('notice').textContent=text;
  const loginHelp=document.getElementById('qr-help'),join=document.getElementById('join');
  async function api(path,data){const response=await fetch('/api/'+path,data===undefined?{cache:'no-store'}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});let value;try{value=await response.json();}catch{value={};}if(!response.ok)throw Error(value.error||'입장하지 못했습니다.');return value;}
@@ -41,9 +41,9 @@
   if(selected?.runtime_type==='server'){
    const ticketRes=await api('games/server-sessions/ticket',{game_id:id,class_id:classId,room_code:code,version:selected.version});
    if(!ticketRes?.ticket)throw Error('게임 입장 티켓을 발급받지 못했습니다.');
-   const target=new URL('/game-server-entry.html',location.origin);
-   target.hash=new URLSearchParams({ticket:ticketRes.ticket,game_id:id,class_id:classId,room_code:code}).toString();
-   location.replace(target.pathname+target.hash);
+   try{sessionStorage.setItem('thinkgrow.serverGameTicket',JSON.stringify({ticket:ticketRes.ticket,game_id:id,class_id:classId}));}
+   catch(error){throw Error('브라우저 저장소를 사용할 수 없어 게임 입장 티켓을 전달하지 못했습니다.');}
+   location.replace('/game-server-entry.html');
    return;
   }
   const target=new URL(localModulePath(selected),location.origin);
@@ -68,7 +68,7 @@
    join.elements.room_code.value=roomCode;
   }
   let user;try{user=await api('essay/session');}catch{}
-  if(user?.role!=='student'){note(user?.role==='teacher'?'교사는 게임 관제실에서 게임을 열어 주세요.':'학생은 선생님이 나눠 준 개인 입장 QR로 먼저 로그인해 주세요.');loginHelp.hidden=false;return;}
+  if(user?.role!=='student'){note(user?.role==='teacher'?'교사는 게임 관제실에서 게임을 열어 주세요.':'학생용 프로그램에서 학생 ID와 숫자 접속 코드로 로그인한 뒤 게임 QR을 다시 열어 주세요.');loginHelp.hidden=false;return;}
   const data=await api('games/participation');
   selected=(data.games||[]).find(game=>game.id===id&&game.class_id===classId);
   if(!selected){note('이 학급에서 현재 참여할 수 있는 게임이 아닙니다. 선생님에게 새 QR을 요청해 주세요.');return;}

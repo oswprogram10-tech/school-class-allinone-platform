@@ -1,0 +1,56 @@
+{
+  "number": 20,
+  "localIndex": 9,
+  "groupNumber": 2,
+  "group": "소파·라운지 좌석",
+  "koreanName": "등받이 없는 실내 벤치",
+  "scientificName": "indoor bench",
+  "slug": "indoor-bench",
+  "form": "indoor-bench",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "측면·뒤 보강대 · 직선 상판 · 보강·분할형",
+  "designFeatures": [
+    "측면·뒤 보강대",
+    "직선 상판",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-indoor-bench-002-v1",
+  "glb": "020-indoor-bench/ew3d-interior-200-indoor-bench-002-v1.glb",
+  "preview": "020-indoor-bench/ew3d-interior-200-indoor-bench-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.5168,
+    "depth": 0.4725,
+    "height": 0.43
+  },
+  "triangles": 112,
+  "bytes": 19520,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.434,
+        0.0
+      ],
+      "kind": "seat"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "6c0c6e51649837cee033fafee5a4bcd7ff4d3d16938228da612e494e68988b3a",
+  "fileSHA256": "20b22da49aa05ac2e1cac8bfc348eacccc6dea2741b32405f9ec5b730a6c4d3d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "allPassed": true,
+  "galleryModels": 8,
+  "search": true,
+  "modalModels": 8,
+  "actualGameRenders": [
+    {
+      "candidateId": "SKY-01",
+      "triangles": 6472,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "candidateId": "SKY-04",
+      "triangles": 16496,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "candidateId": "SKY-13",
+      "triangles": 4636,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "candidateId": "SKY-15",
+      "triangles": 4964,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "candidateId": "TWR-01",
+      "triangles": 8996,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "candidateId": "CUL-03",
+      "triangles": 1568,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "candidateId": "HER-09",
+      "triangles": 9800,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "candidateId": "HER-10",
+      "triangles": 15000,
+      "drawCalls": 2,
+      "opaque": true
+    }
+  ],
+  "performance": {
+    "load8Ms": 343.2999999523163,
+    "memory": {
+      "geometries": 21,
+      "textures": 0
+    },
+    "scenarios": [
+      {
+        "models": 0,
+        "completedRenderMedianMs": 0.19999992847442627,
+        "completedRenderP95Ms": 0.30000007152557373,
+        "triangles": 0,
+        "drawCalls": 0
+      },
+      {
+        "models": 1,
+        "completedRenderMedianMs": 0.3999999761581421,
+        "completedRenderP95Ms": 0.6000000238418579,
+        "triangles": 6472,
+        "drawCalls": 3
+      },
+      {
+        "models": 8,
+        "completedRenderMedianMs": 0.8999999761581421,
+        "completedRenderP95Ms": 1.7999999523162842,
+        "triangles": 67932,
+        "drawCalls": 21
+      },
+      {
+        "models": 16,
+        "completedRenderMedianMs": 0.9000000953674316,
+        "completedRenderP95Ms": 1.1999999284744263,
+        "triangles": 135864,
+        "drawCalls": 42
+      }
+    ],
+    "viewport": "1280x720",
+    "geometrySharing": true,
+    "environment": "headless Chrome / SwiftShader synthetic scene; completed render timings, not classroom FPS or memory-in-bytes"
+  },
+  "exhibit": {
+    "models": 8,
+    "bindings": 5,
+    "catalogueLoaded": true,
+    "profiles": [
+      {
+        "id": "landmark-0",
+        "profile": "shared-office"
+      },
+      {
+        "id": "landmark-1",
+        "profile": "shared-office"
+      },
+      {
+        "id": "landmark-2",
+        "profile": "shared-office"
+      },
+      {
+        "id": "landmark-3",
+        "profile": "shared-office"
+      },
+      {
+        "id": "landmark-4",
+        "profile": null
+      },
+      {
+        "id": "landmark-5",
+        "profile": "shared-culture"
+      },
+      {
+        "id": "landmark-6",
+        "profile": null
+      },
+      {
+        "id": "landmark-7",
+        "profile": null
+      }
+    ]
+  },
+  "entryChecks": [
+    {
+      "instanceId": "landmark-0",
+      "profileId": "shared-office",
+      "entered": true,
+      "loadedInterior": true,
+      "exited": true
+    },
+    {
+      "instanceId": "landmark-1",
+      "profileId": "shared-office",
+      "entered": true,
+      "loadedInterior": true,
+      "exited": true
+    },
+    {
+      "instanceId": "landmark-2",
+      "profileId": "shared-office",
+      "entered": true,
+      "loadedInterior": true,
+      "exited": true
+    },
+    {
+      "instanceId": "landmark-3",
+      "profileId": "shared-office",
+      "entered": true,
+      "loadedInterior": true,
+      "exited": true
+    },
+    {
+      "instanceId": "landmark-5",
+      "profileId": "shared-culture",
+      "entered": true,
+      "loadedInterior": true,
+      "exited": true
+    }
+  ],
+  "limitations": "Synthetic local browser and static assets; real classroom hardware and upper-floor movement not tested."
+}

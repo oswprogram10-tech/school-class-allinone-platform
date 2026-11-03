@@ -1,0 +1,169 @@
+{
+  "number": 118,
+  "groupNumber": 20,
+  "group": "여행·교통",
+  "name": "객실 승무원",
+  "slug": "cabin-attendant",
+  "kind": "character",
+  "identifyingFeatures": "일반화한 승무원 복장·소형 여행 가방",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "객실 승무원",
+  "scientificName": "cabin attendant",
+  "form": "cabin-attendant",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-cabin-attendant-001-v1",
+  "glb": "118-cabin-attendant/ew3d-c132-cabin-attendant-001-v1.glb",
+  "preview": "118-cabin-attendant/ew3d-c132-cabin-attendant-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8457,
+    "depth": 0.3659,
+    "height": 1.732
+  },
+  "nominalBodyHeightGameUnits": 1.732,
+  "triangles": 3020,
+  "bytes": 391700,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.3139100832784135,
+        0.965047031334252,
+        0.027311868671739264
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.27757035528128926,
+        0.965047031334252,
+        0.08438454256785093
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.07520103049547659,
+        1.5925351386975013,
+        0.09270677610688395
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.007730753100473317,
+        1.5925351386975013,
+        0.09270677610688395
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.03373513869750164,
+        1.5772811694925406,
+        -0.04013765502366544
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.03373513869750164,
+        0.0,
+        -0.0038186807261398267
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1530689113893715,
+        0.0,
+        -0.0038186807261398267
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.08559863399436822,
+        0.0,
+        -0.0038186807261398267
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.03373513869750164,
+        1.058438679527889,
+        0.5617196333353304
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.03373513869750164,
+        0.05,
+        0.1829646156611347
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "suit 역할 의상",
+    "single 정적 자세",
+    "scarf 착용 소품",
+    "cabinbag 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "suit",
+    "headgear": "none",
+    "primary": "cabinbag",
+    "secondary": "scarf",
+    "pose": "single"
+  },
+  "visualSignature": "턱선 길이 머리 · suit 역할 의상 · single 정적 자세 · scarf 착용 소품 · cabinbag 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "49e1ce5172d8534af2a782c13581c69982aae9f930806c83c54f8cb2db8e32e1",
+  "fileSHA256": "af8ef5631b1391540389db923748afcdf917dec22737207ca960dd8b6d9e6b68",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "118-cabin-attendant/ew3d-c132-cabin-attendant-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

@@ -49,10 +49,12 @@ for (let i = 1; i <= sessionState.totalGroups; i++) {
     members: [],
     currentStage: 1,
     stageStartTime: null,
+    stageElapsedSeconds: 0,
     isStarted: false,
+    isClosed: false,
     clearedStages: [], // [{ stageId: 1, clearTimeStr: '01:25', rawSeconds: 85.0 }]
     totalSeconds: 0,
-    status: 'WAITING' // WAITING, IN_PROGRESS, CLEARED, STUCK
+    status: 'WAITING' // WAITING, IN_PROGRESS, PAUSED, CLEARED, CLOSED, STUCK
   };
 }
 
@@ -164,7 +166,7 @@ function broadcastToTeacher(payload) {
 function broadcastToRoom(groupId, payload, excludeWs = null) {
   const msg = JSON.stringify(payload);
   for (const [ws, info] of studentClients.entries()) {
-    if (info.groupId === groupId && ws !== excludeWs && ws.readyState === ws.OPEN) {
+    if (Number(info.groupId) === Number(groupId) && ws !== excludeWs && ws.readyState === ws.OPEN) {
       ws.send(msg);
     }
   }
@@ -210,7 +212,10 @@ wss.on('connection', (ws, req) => {
 
 function handleMessage(ws, data) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) return;
-  const teacherEvents = new Set(['REGISTER_TEACHER_DASHBOARD', 'CONFIG_SUBJECT_ROOM', 'START_STAGE_COMMAND', 'TEACHER_INTERVENE']);
+  const teacherEvents = new Set([
+    'REGISTER_TEACHER_DASHBOARD', 'CONFIG_SUBJECT_ROOM', 'START_STAGE_COMMAND',
+    'PAUSE_STAGE_COMMAND', 'END_GROUP_SESSION', 'TEACHER_INTERVENE'
+  ]);
   if (teacherEvents.has(data.event) && !ws.isTeacher) {
     ws.send(JSON.stringify({ event: 'ERROR', message: '교사 권한이 필요합니다.' }));
     return;
@@ -248,14 +253,18 @@ function handleMessage(ws, data) {
       
       const startGroup = (gid) => {
         const g = sessionState.groups[gid];
-        if (g) {
+        if (g && !g.isClosed) {
+          const resume = g.status === 'PAUSED';
+          if (!resume) g.stageElapsedSeconds = 0;
           g.isStarted = true;
           g.status = 'IN_PROGRESS';
           g.stageStartTime = now;
           broadcastToRoom(gid, {
             event: 'STAGE_START_SIGNAL',
             stageId: g.currentStage,
-            startTimestamp: now
+            startTimestamp: now,
+            resume,
+            elapsedSeconds: g.stageElapsedSeconds
           });
         }
       };
@@ -270,6 +279,64 @@ function handleMessage(ws, data) {
         event: 'DASHBOARD_UPDATE_GROUPS',
         groups: sessionState.groups
       });
+      break;
+    }
+
+    // [교사] 일시 정지: 현재 단계의 진행 시간과 게임 상태를 유지한다.
+    case 'PAUSE_STAGE_COMMAND': {
+      const targetGroup = Number(data.groupId);
+      const pauseGroup = (gid) => {
+        const g = sessionState.groups[gid];
+        if (!g || g.isClosed || !g.isStarted) return;
+        const now = Date.now();
+        g.stageElapsedSeconds += Math.max(0, (now - g.stageStartTime) / 1000);
+        g.stageStartTime = null;
+        g.isStarted = false;
+        g.status = 'PAUSED';
+        broadcastToRoom(gid, {
+          event: 'STAGE_PAUSE_SIGNAL',
+          stageId: g.currentStage,
+          elapsedSeconds: g.stageElapsedSeconds
+        });
+      };
+      if (targetGroup === 0) {
+        for (const gid of Object.keys(sessionState.groups)) pauseGroup(gid);
+      } else {
+        pauseGroup(targetGroup);
+      }
+      broadcastToTeacher({ event: 'DASHBOARD_UPDATE_GROUPS', groups: sessionState.groups });
+      break;
+    }
+
+    // [교사] 세션 종료: 종료된 모둠은 같은 접속 코드로 다시 입장할 수 없다.
+    case 'END_GROUP_SESSION': {
+      const targetGroup = Number(data.groupId);
+      const closeGroup = (gid) => {
+        const g = sessionState.groups[gid];
+        if (!g || g.isClosed) return;
+        g.isClosed = true;
+        g.isStarted = false;
+        g.stageStartTime = null;
+        g.stageElapsedSeconds = 0;
+        g.status = 'CLOSED';
+        const endedMessage = JSON.stringify({ event: 'STAGE_END_SIGNAL', message: '선생님이 이 모둠의 게임을 종료했습니다.' });
+        for (const [client, info] of [...studentClients.entries()]) {
+          if (Number(info.groupId) !== Number(gid)) continue;
+          studentClients.delete(client);
+          if (client.readyState === client.OPEN) {
+            client.send(endedMessage, () => client.close(1000, 'teacher ended session'));
+          } else {
+            try { client.terminate(); } catch {}
+          }
+        }
+        g.members = [];
+      };
+      if (targetGroup === 0) {
+        for (const gid of Object.keys(sessionState.groups)) closeGroup(gid);
+      } else {
+        closeGroup(targetGroup);
+      }
+      broadcastToTeacher({ event: 'DASHBOARD_UPDATE_GROUPS', groups: sessionState.groups });
       break;
     }
 
@@ -291,6 +358,10 @@ function handleMessage(ws, data) {
       const grp = sessionState.groups[gid];
       if (!grp || !/^\d{4}$/.test(suppliedCode) || suppliedCode !== joinCodes[gid]) {
         ws.send(JSON.stringify({ event: 'JOIN_GROUP_REJECTED', message: '모둠 코드가 맞지 않습니다. 선생님이 안내한 QR 코드나 4자리 숫자를 확인해 주세요.' }));
+        return;
+      }
+      if (grp.isClosed) {
+        ws.send(JSON.stringify({ event: 'JOIN_GROUP_REJECTED', code: 'SESSION_CLOSED', message: '선생님이 이 모둠의 게임을 종료했습니다. 새 접속 안내를 받아 주세요.' }));
         return;
       }
       if(process.env.THINKGROW_CLOUD_RUNTIME==='1'&&ws.centralActor?.role!=='student'){ws.send(JSON.stringify({event:'ERROR',message:'학생 계정이 필요합니다.'}));return;}
@@ -345,7 +416,7 @@ function handleMessage(ws, data) {
       if (info) {
         const grp = sessionState.groups[info.groupId];
         if (grp && grp.isStarted) {
-          const rawSec = parseFloat(data.elapsedSeconds) || 0.0;
+          const rawSec = Math.max(0, grp.stageElapsedSeconds + Math.max(0, (Date.now() - grp.stageStartTime) / 1000));
           const mins = Math.floor(rawSec / 60);
           const secs = Math.floor(rawSec % 60);
           const clearStr = `${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
@@ -358,6 +429,8 @@ function handleMessage(ws, data) {
           grp.totalSeconds += rawSec;
           grp.currentStage += 1;
           grp.isStarted = false;
+          grp.stageStartTime = null;
+          grp.stageElapsedSeconds = 0;
           grp.status = 'CLEARED';
 
           // 교사 대시보드에 실시간 기록 로그 브로드캐스트

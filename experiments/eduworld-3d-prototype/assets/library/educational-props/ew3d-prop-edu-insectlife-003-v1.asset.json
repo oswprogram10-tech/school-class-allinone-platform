@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 27,
+  "slug": "insectlife",
+  "variant": 3,
+  "koreanName": "곤충 한살이 전시대",
+  "variationName": "메뚜기 불완전 변태",
+  "assetId": "ew3d-prop-edu-insectlife-003",
+  "glb": "ew3d-prop-edu-insectlife-003-v1.glb",
+  "preview": "ew3d-prop-edu-insectlife-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.7,
+    "height": 0.7213
+  },
+  "triangles": 934,
+  "bytes": 123912,
+  "meshSHA256": "69c4c7fa1530075499d2228a1dcc1a9fcae43b43455a4b196c3232d0a5fae02d",
+  "features": [
+    "grasshopper egg-nymph-adult stepped display"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

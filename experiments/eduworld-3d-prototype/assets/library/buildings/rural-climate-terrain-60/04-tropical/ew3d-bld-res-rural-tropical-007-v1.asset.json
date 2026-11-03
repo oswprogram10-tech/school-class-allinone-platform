@@ -1,0 +1,66 @@
+{
+  "number": 37,
+  "family": "tropical",
+  "group": "열대·다우",
+  "name": "우기 집수 주택",
+  "slug": "rain-catch",
+  "features": "긴 비막이 처마·빗물받이·저수통",
+  "assetId": "ew3d-bld-res-rural-tropical-007-v1",
+  "glb": "04-tropical/ew3d-bld-res-rural-tropical-007-v1.glb",
+  "dimensions": {
+    "width": 5.33,
+    "depth": 4.475,
+    "height": 3.28
+  },
+  "entrance": {
+    "x": 0.265,
+    "y": 0.18,
+    "z": 0.9525,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 934,
+  "bytes": 123852,
+  "geometrySHA256": "d6df0ac439fcc47c8f50dd817e11b7d0060b5fb2f2c412f3a1aba22c738b2846",
+  "fileSHA256": "cdf35a5fdf984a970dda4a62253c40dc074fa30d32c8cc75899143b1eff17ae9",
+  "preview": "04-tropical/ew3d-bld-res-rural-tropical-007-v1-preview.png",
+  "rearPreview": "04-tropical/ew3d-bld-res-rural-tropical-007-v1-rear.png",
+  "koreanName": "우기 집수 주택",
+  "englishName": "rural tropical rain-catch",
+  "dimensionsGameUnits": {
+    "width": 5.33,
+    "depth": 4.475,
+    "height": 3.28
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.265,
+        1.205,
+        -0.5875
+      ],
+      "size": [
+        3.6,
+        2.05,
+        2.8
+      ],
+      "rotation": 0
+    }
+  ]
+}

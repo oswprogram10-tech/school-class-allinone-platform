@@ -1,0 +1,91 @@
+{
+  "number": 22,
+  "localIndex": 1,
+  "groupNumber": 3,
+  "group": "책상",
+  "koreanName": "교사용 책상",
+  "scientificName": "teacher desk",
+  "slug": "teacher-desk",
+  "form": "teacher-desk",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "측면·뒤 보강대 · 직선 상판 · 1열·2단 수납 · 보강·분할형",
+  "designFeatures": [
+    "측면·뒤 보강대",
+    "직선 상판",
+    "1열·2단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-teacher-desk-002-v1",
+  "glb": "022-teacher-desk/ew3d-interior-200-teacher-desk-002-v1.glb",
+  "preview": "022-teacher-desk/ew3d-interior-200-teacher-desk-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.5264,
+    "depth": 0.7875,
+    "height": 0.74
+  },
+  "triangles": 412,
+  "bytes": 59096,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.744,
+        0.0
+      ],
+      "kind": "work-surface"
+    },
+    "static-hinge-reference-01": {
+      "position": [
+        0.43920000000000003,
+        0.29,
+        0.21735000000000002
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-02": {
+      "position": [
+        0.43920000000000003,
+        0.51,
+        0.21735000000000002
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "approach-03": {
+      "position": [
+        0.0,
+        0.0,
+        0.8925
+      ],
+      "kind": "approach"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "406df6dce5752cc1fe1dd87cc2596a0b4d19fe12b5e26da0db6310325470a3d8",
+  "fileSHA256": "131470bfad503dc01e24dbea34cb27b8c5cb23ed5824878ebb890af8b4e5c456",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

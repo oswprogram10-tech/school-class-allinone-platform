@@ -1,0 +1,80 @@
+{
+  "number": 51,
+  "koreanName": "버드나무",
+  "scientificName": "Salix koreensis",
+  "slug": "salix-koreensis",
+  "groupNumber": 11,
+  "group": "버드나무",
+  "architecture": "willow",
+  "leafType": "lance",
+  "signature": "좁은 잎·물가의 열린 가지",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-salix-koreensis-003-v1",
+  "glb": "051-salix-koreensis/ew3d-nature-broadleaf-salix-koreensis-003-v1.glb",
+  "preview": "051-salix-koreensis/ew3d-nature-broadleaf-salix-koreensis-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.5952,
+    "depth": 6.0461,
+    "height": 5.2376
+  },
+  "triangles": 2488,
+  "bytes": 320736,
+  "geometrySHA256": "aaa761f1bcaf4b56115fee0df4bcec3477e33f5d00bc63069240153bf5119404",
+  "fileSHA256": "2dfc2a0b1949ba8cd6ce1a8dcf88e2bfa21e9b068156edb67149798b0a9a2e39",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.11564964877721651,
+        0.009322694663546547,
+        -0.011246247797591202
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.041194526075044924,
+        1.7341226946635464,
+        0.09224700548923212
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.6876033616044332,
+        4.2135226946635465,
+        0.193402480218238
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.27165599999999995,
+      "height": 1.7247999999999999,
+      "center": [
+        0.11564964877721651,
+        0.8717226946635465,
+        -0.011246247797591202
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

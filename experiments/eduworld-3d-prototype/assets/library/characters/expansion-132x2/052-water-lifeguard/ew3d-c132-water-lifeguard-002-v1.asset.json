@@ -1,0 +1,170 @@
+{
+  "number": 52,
+  "groupNumber": 9,
+  "group": "소방·구조",
+  "name": "수상 인명구조원",
+  "slug": "water-lifeguard",
+  "kind": "character",
+  "identifyingFeatures": "구명 조끼·구조 튜브·호루라기",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "수상 인명구조원",
+  "scientificName": "water lifeguard",
+  "form": "water-lifeguard",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-water-lifeguard-002-v1",
+  "glb": "052-water-lifeguard/ew3d-c132-water-lifeguard-002-v1.glb",
+  "preview": "052-water-lifeguard/ew3d-c132-water-lifeguard-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.038,
+    "depth": 0.3851,
+    "height": 1.7861
+  },
+  "nominalBodyHeightGameUnits": 1.748,
+  "triangles": 3560,
+  "bytes": 459808,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.465295139100001,
+        1.2776706009226528,
+        0.10856234855083954
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.29921267948486513,
+        0.9739620154574322,
+        0.10856234855083954
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.056817564359122656,
+        1.6072467797016357,
+        0.11696146184542944
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.026880332711154746,
+        1.6072467797016357,
+        0.11696146184542944
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.014968615823983955,
+        1.591851896231502,
+        -0.01711016957270009
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.014968615823983955,
+        0.0,
+        0.019544314879998977
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.15425565674424038,
+        0.0,
+        -0.038055589259956696
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.12431842509627247,
+        0.0,
+        0.07714421901995464
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.014968615823983955,
+        1.068216404050087,
+        0.5903070013577415
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.014968615823983955,
+        0.05,
+        0.19252805945347418
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "sport 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "lifevest 착용 소품",
+    "rescuering 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "sport",
+    "headgear": "cap",
+    "primary": "rescuering",
+    "secondary": "lifevest",
+    "pose": "single"
+  },
+  "visualSignature": "턱선 길이 머리 · sport 역할 의상 · single 정적 자세 · cap 머리 장비 · lifevest 착용 소품 · rescuering 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "1d8d4a3e59b24fbce85b9d0cbb6cd23498dc42233e0b3ea3e0053ced0ac3f1f7",
+  "fileSHA256": "a95e9e3755cfaeebc13be5eec28bae00b78c79dc829d818c9186dbd81498da59",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "052-water-lifeguard/ew3d-c132-water-lifeguard-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

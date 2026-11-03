@@ -1,0 +1,46 @@
+{
+  "number": 85,
+  "localIndex": 4,
+  "groupNumber": 9,
+  "group": "도서관 가구",
+  "koreanName": "도서 반납함",
+  "scientificName": "book return",
+  "slug": "book-return",
+  "form": "book-return",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "1열·1단 수납 · 보강·분할형",
+  "designFeatures": [
+    "1열·1단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-book-return-002-v1",
+  "glb": "085-book-return/ew3d-interior-200-book-return-002-v1.glb",
+  "preview": "085-book-return/ew3d-interior-200-book-return-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8352,
+    "depth": 0.672,
+    "height": 1.11
+  },
+  "triangles": 156,
+  "bytes": 24780,
+  "anchors": {},
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "abc3689d29e200cf9f610cc5dd59a0e24857509d4704231b7a01e18a6dae9cfe",
+  "fileSHA256": "0efdd813e1c52133452bbea6fc419f494cd0c063639af63df35fbf792f917ae1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

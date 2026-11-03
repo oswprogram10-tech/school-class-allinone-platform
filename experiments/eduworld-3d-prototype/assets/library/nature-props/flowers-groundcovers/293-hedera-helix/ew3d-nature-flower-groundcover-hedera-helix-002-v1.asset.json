@@ -1,0 +1,86 @@
+{
+  "number": 293,
+  "koreanName": "서양송악·잉글리시아이비",
+  "scientificName": "Hedera helix",
+  "modeledTaxon": "Hedera helix",
+  "slug": "hedera-helix",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "담쟁이덩굴"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-hedera-helix-002-v1",
+  "glb": "293-hedera-helix/ew3d-nature-flower-groundcover-hedera-helix-002-v1.glb",
+  "preview": "293-hedera-helix/ew3d-nature-flower-groundcover-hedera-helix-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5303,
+    "depth": 0.6632,
+    "height": 0.1401
+  },
+  "triangles": 6176,
+  "bytes": 785232,
+  "habit": "woody-mat",
+  "floralArchitecture": "foliage",
+  "leafType": "ivy",
+  "signature": "woody-mat / foliage / ivy 잎",
+  "petalColor": "B7C99D",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.01304122641461647,
+        0.002317714207688452,
+        -0.02926732369817661
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04957415483530149,
+        0.002317714207688452,
+        -0.01796636463326509
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07164223858748345,
+        0.002317714207688452,
+        0.01076903432680272
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.06097102229077865,
+        0.002317714207688452,
+        -0.1466929024696868
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.06608103156756827,
+        0.002317714207688452,
+        0.11420617080788234
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "a117903bf3d01f7c00ced4444fd9752721b5e81d74bc993e4cf26d0e514879e0",
+  "fileSHA256": "872d7a6f030d5e004be0bf8cecfbd80024dc38b9e9a1baeedbaf0f7b3507ca49",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

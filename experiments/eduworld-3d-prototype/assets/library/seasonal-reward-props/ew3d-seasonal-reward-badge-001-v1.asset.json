@@ -1,0 +1,41 @@
+{
+  "number": 58,
+  "slug": "badge",
+  "koreanName": "메달·배지",
+  "variant": 1,
+  "variantName": "책",
+  "group": "성취·행사·계절",
+  "folder": "seasonal-reward-props",
+  "assetId": "ew3d-seasonal-reward-badge-001",
+  "glb": "seasonal-reward-props/ew3d-seasonal-reward-badge-001-v1.glb",
+  "preview": "seasonal-reward-props/ew3d-seasonal-reward-badge-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.28,
+    "depth": 0.07,
+    "height": 0.4857
+  },
+  "triangles": 216,
+  "bytes": 33380,
+  "geometrySHA256": "a614751b3a98460a7bfdab21e1caf0ac681e3579ad7f61319eba19e7ced16ad2",
+  "fileSHA256": "e599f15611f4fb6e627e980a75564c70d34f195abff90babfd7eedccdb9aa51b",
+  "anchors": {
+    "mount": {
+      "position": [
+        0.0,
+        0.47787308542170914,
+        -0.017
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "폭0.1~0.3. 작은 크기에서도 테두리·중앙 심볼이 읽히게 하고 금·은 색만으로 의미를 구분하지 않습니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "non-blocking decoration",
+  "animation": "static; none"
+}

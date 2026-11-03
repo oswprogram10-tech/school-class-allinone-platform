@@ -1,0 +1,56 @@
+{
+  "number": 80,
+  "localIndex": 9,
+  "groupNumber": 8,
+  "group": "교실·학습 가구",
+  "koreanName": "가림판 결합 학습 책상",
+  "scientificName": "partition study desk",
+  "slug": "partition-study-desk",
+  "form": "partition-study-desk",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "측면·뒤 보강대 · 직선 상판 · 보강·분할형",
+  "designFeatures": [
+    "측면·뒤 보강대",
+    "직선 상판",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-partition-study-desk-002-v1",
+  "glb": "080-partition-study-desk/ew3d-interior-200-partition-study-desk-002-v1.glb",
+  "preview": "080-partition-study-desk/ew3d-interior-200-partition-study-desk-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.056,
+    "depth": 0.714,
+    "height": 1.12
+  },
+  "triangles": 148,
+  "bytes": 24104,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.724,
+        0.0
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "098aab5cc8b768f2cf6d0aa48456a72ffe7af2d86e4e149776cfb487189b91de",
+  "fileSHA256": "365e019054a6ce186c663c17ccf7d0f39e48c4bdfdee3bd272ba56162ad11355",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

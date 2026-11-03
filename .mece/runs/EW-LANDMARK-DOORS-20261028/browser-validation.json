@@ -1,0 +1,469 @@
+{
+  "allPassed": true,
+  "galleryModels": 64,
+  "newModelFilter": 10,
+  "skyPhase4Filter": 2,
+  "modalModels": 64,
+  "renders": [
+    {
+      "id": "SKY-01",
+      "triangles": 6848,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "SKY-04",
+      "triangles": 16547,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "SKY-13",
+      "triangles": 4664,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "SKY-15",
+      "triangles": 5015,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "TWR-01",
+      "triangles": 8996,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "id": "CUL-03",
+      "triangles": 2380,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "HER-09",
+      "triangles": 10304,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "HER-10",
+      "triangles": 15000,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "id": "SKY-03",
+      "triangles": 3640,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "SKY-05",
+      "triangles": 3997,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "SKY-06",
+      "triangles": 2684,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "SKY-07",
+      "triangles": 1762,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "SKY-09",
+      "triangles": 3879,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "SKY-10",
+      "triangles": 10168,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "SKY-11",
+      "triangles": 2395,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "SKY-12",
+      "triangles": 2671,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "SKY-18",
+      "triangles": 9744,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "SKY-20",
+      "triangles": 9223,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "SKY-21",
+      "triangles": 840,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "SKY-23",
+      "triangles": 3183,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "TWR-02",
+      "triangles": 1244,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "TWR-05",
+      "triangles": 951,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "TWR-06",
+      "triangles": 2256,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "TWR-08",
+      "triangles": 828,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "CUL-08",
+      "triangles": 10892,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "CUL-09",
+      "triangles": 6244,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "HER-01",
+      "triangles": 3913,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "HER-02",
+      "triangles": 10870,
+      "drawCalls": 1,
+      "opaque": true
+    },
+    {
+      "id": "HER-03",
+      "triangles": 2516,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "HER-11",
+      "triangles": 1020,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "HER-12",
+      "triangles": 1608,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "id": "SKY-02",
+      "triangles": 16265,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "SKY-08",
+      "triangles": 10131,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "SKY-14",
+      "triangles": 5336,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "SKY-16",
+      "triangles": 5412,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "SKY-22",
+      "triangles": 5256,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "SKY-24",
+      "triangles": 4000,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "TWR-03",
+      "triangles": 13295,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "TWR-04",
+      "triangles": 1628,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "CUL-01",
+      "triangles": 14268,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "CUL-05",
+      "triangles": 1719,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "CUL-06",
+      "triangles": 5320,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "CUL-07",
+      "triangles": 14944,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "CUL-10",
+      "triangles": 880,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "HER-04",
+      "triangles": 2900,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "id": "HER-05",
+      "triangles": 2470,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "HER-06",
+      "triangles": 9553,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "HER-07",
+      "triangles": 3533,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "INF-01",
+      "triangles": 6960,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "id": "INF-02",
+      "triangles": 2604,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "INF-03",
+      "triangles": 1764,
+      "drawCalls": 2,
+      "opaque": true
+    },
+    {
+      "id": "INF-04",
+      "triangles": 18344,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "INF-05",
+      "triangles": 3444,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "INF-06",
+      "triangles": 18576,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "SKY-17",
+      "triangles": 5964,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "SKY-19",
+      "triangles": 16391,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "TWR-07",
+      "triangles": 17120,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "CUL-02",
+      "triangles": 10868,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "CUL-04",
+      "triangles": 11312,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "CUL-11",
+      "triangles": 14304,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "CUL-12",
+      "triangles": 2076,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "HER-08",
+      "triangles": 5601,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "HER-13",
+      "triangles": 13101,
+      "drawCalls": 3,
+      "opaque": true
+    },
+    {
+      "id": "HER-14",
+      "triangles": 10028,
+      "drawCalls": 3,
+      "opaque": true
+    }
+  ],
+  "exhibits": [
+    {
+      "models": 31,
+      "interiors": 24
+    },
+    {
+      "models": 23,
+      "interiors": 18
+    },
+    {
+      "models": 10,
+      "interiors": 10
+    }
+  ],
+  "doorReviewModels": 52,
+  "entryChecks": [
+    "phase2-entry-preview.html:landmark-0",
+    "phase2-entry-preview.html:landmark-1",
+    "phase2-entry-preview.html:landmark-2",
+    "phase2-entry-preview.html:landmark-3",
+    "phase2-entry-preview.html:landmark-5",
+    "phase2-entry-preview.html:landmark-8",
+    "phase2-entry-preview.html:landmark-9",
+    "phase2-entry-preview.html:landmark-10",
+    "phase2-entry-preview.html:landmark-11",
+    "phase2-entry-preview.html:landmark-12",
+    "phase2-entry-preview.html:landmark-13",
+    "phase2-entry-preview.html:landmark-14",
+    "phase2-entry-preview.html:landmark-15",
+    "phase2-entry-preview.html:landmark-16",
+    "phase2-entry-preview.html:landmark-17",
+    "phase2-entry-preview.html:landmark-18",
+    "phase2-entry-preview.html:landmark-19",
+    "phase2-entry-preview.html:landmark-20",
+    "phase2-entry-preview.html:landmark-21",
+    "phase2-entry-preview.html:landmark-22",
+    "phase2-entry-preview.html:landmark-24",
+    "phase2-entry-preview.html:landmark-25",
+    "phase2-entry-preview.html:landmark-26",
+    "phase2-entry-preview.html:landmark-28",
+    "phase3-entry-preview.html:landmark3-0",
+    "phase3-entry-preview.html:landmark3-1",
+    "phase3-entry-preview.html:landmark3-2",
+    "phase3-entry-preview.html:landmark3-3",
+    "phase3-entry-preview.html:landmark3-4",
+    "phase3-entry-preview.html:landmark3-5",
+    "phase3-entry-preview.html:landmark3-6",
+    "phase3-entry-preview.html:landmark3-8",
+    "phase3-entry-preview.html:landmark3-9",
+    "phase3-entry-preview.html:landmark3-10",
+    "phase3-entry-preview.html:landmark3-11",
+    "phase3-entry-preview.html:landmark3-12",
+    "phase3-entry-preview.html:landmark3-14",
+    "phase3-entry-preview.html:landmark3-15",
+    "phase3-entry-preview.html:landmark3-16",
+    "phase3-entry-preview.html:landmark3-20",
+    "phase3-entry-preview.html:landmark3-21",
+    "phase3-entry-preview.html:landmark3-22",
+    "phase4-entry-preview.html:landmark4-0",
+    "phase4-entry-preview.html:landmark4-1",
+    "phase4-entry-preview.html:landmark4-2",
+    "phase4-entry-preview.html:landmark4-3",
+    "phase4-entry-preview.html:landmark4-4",
+    "phase4-entry-preview.html:landmark4-5",
+    "phase4-entry-preview.html:landmark4-6",
+    "phase4-entry-preview.html:landmark4-7",
+    "phase4-entry-preview.html:landmark4-8",
+    "phase4-entry-preview.html:landmark4-9"
+  ],
+  "priorPavilionStairs": {
+    "ascended": true,
+    "descended": true,
+    "deckY": 4.26,
+    "roofRestored": true
+  },
+  "limitations": "Synthetic local browser; not a physical classroom/device or full upper-floor simulation test"
+}

@@ -1,0 +1,5 @@
+{
+  "error": "page.waitForFunction: Timeout 30000ms exceeded.\n    at room (C:\\Users\\oswtv\\Documents\\Codex\\thinkgrow-platform-integration\\experiments\\eduworld-3d-prototype\\tests\\building_entry_browser.cjs:44:581)\n    at async main (C:\\Users\\oswtv\\Documents\\Codex\\thinkgrow-platform-integration\\experiments\\eduworld-3d-prototype\\tests\\building_entry_browser.cjs:45:88)",
+  "checks": [],
+  "errors": []
+}

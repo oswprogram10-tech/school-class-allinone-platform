@@ -1,0 +1,80 @@
+{
+  "number": 95,
+  "koreanName": "노각나무",
+  "scientificName": "Stewartia koreana",
+  "slug": "stewartia-koreana",
+  "groupNumber": 19,
+  "group": "꽃이 돋보이는 나무",
+  "architecture": "flowering",
+  "leafType": "oval",
+  "signature": "얼룩 수피·노란 중심의 흰 꽃",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-stewartia-koreana-003-v1",
+  "glb": "095-stewartia-koreana/ew3d-nature-broadleaf-stewartia-koreana-003-v1.glb",
+  "preview": "095-stewartia-koreana/ew3d-nature-broadleaf-stewartia-koreana-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.4665,
+    "depth": 5.2679,
+    "height": 4.5708
+  },
+  "triangles": 4296,
+  "bytes": 549276,
+  "geometrySHA256": "8cb4ac7568f95ea6015e588f98332dfd1c18672ec6b2678cf8471056668ff321",
+  "fileSHA256": "fb8e768606049eede358e32a984859a4d88c2d093416a8c51ae267327a156d0d",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        0.005655442553564205,
+        0.00792616512252166,
+        0.11435555997928026
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.1400831475155262,
+        1.5132061651225217,
+        0.15436909772895985
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.7064824339866729,
+        3.6770461651225217,
+        -0.014478756145153288
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.23708159999999995,
+      "height": 1.50528,
+      "center": [
+        0.005655442553564205,
+        0.7605661651225216,
+        0.11435555997928026
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

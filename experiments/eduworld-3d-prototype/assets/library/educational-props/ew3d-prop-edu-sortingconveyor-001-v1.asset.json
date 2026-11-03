@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 64,
+  "slug": "sortingconveyor",
+  "variant": 1,
+  "koreanName": "분류 알고리즘 컨베이어",
+  "variationName": "색·높이 분류 벨트",
+  "assetId": "ew3d-prop-edu-sortingconveyor-001",
+  "glb": "ew3d-prop-edu-sortingconveyor-001-v1.glb",
+  "preview": "ew3d-prop-edu-sortingconveyor-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3476,
+    "depth": 0.85,
+    "height": 0.5338
+  },
+  "triangles": 716,
+  "bytes": 96552,
+  "meshSHA256": "f517ec5ba2045e86025cbbeb47cd0676129d6b030de7c623d402ecfb87d12acc",
+  "features": [
+    "unsorted color-height blocks on a straight conveyor"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

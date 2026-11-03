@@ -1,0 +1,81 @@
+{
+  "number": 40,
+  "koreanName": "블루페스큐",
+  "scientificName": "Festuca glauca",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "tuft",
+  "height": 0.25,
+  "seed": 3677870377,
+  "variantCount": 2,
+  "slug": "festuca-glauca",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "낮은 잎 다발",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-festuca-glauca-002-v1",
+  "glb": "040-festuca-glauca/ew3d-nature-landscape-plus-festuca-glauca-002-v1.glb",
+  "preview": "040-festuca-glauca/ew3d-nature-landscape-plus-festuca-glauca-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.452,
+    "depth": 0.4609,
+    "height": 0.2348
+  },
+  "triangles": 2256,
+  "bytes": 290940,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.11389180939046177,
+        0.00024678403452378894,
+        0.024266688720883944
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.13628899489461088,
+        0.00024678403452378894,
+        0.12153763403023668
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.017519812850858966,
+        0.00024678403452378894,
+        -0.11918202248073259
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.03010819060953822,
+        0.00024678403452378894,
+        0.024266688720883944
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "34306104ac2d26a22492100e93b678e0e61fd3f4dd5d7c947db8c53916081f3e",
+  "fileSHA256": "cd64fb9d60231ee038484938c7f4f8de06f7979161c2333bb7174071670cb38d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

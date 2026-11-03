@@ -1,0 +1,54 @@
+{
+  "number": 126,
+  "localIndex": 5,
+  "groupNumber": 13,
+  "group": "상점·판매 가구",
+  "koreanName": "슬랫월 진열벽",
+  "scientificName": "slatwall display",
+  "slug": "slatwall-display",
+  "form": "slatwall-display",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "기본 균형형",
+  "designFeatures": [
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-slatwall-display-001-v1",
+  "glb": "126-slatwall-display/ew3d-interior-200-slatwall-display-001-v1.glb",
+  "preview": "126-slatwall-display/ew3d-interior-200-slatwall-display-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.305,
+    "depth": 0.65,
+    "height": 1.55
+  },
+  "triangles": 264,
+  "bytes": 39256,
+  "anchors": {
+    "wall-mount-00": {
+      "position": [
+        0.0,
+        0.75,
+        -0.07
+      ],
+      "kind": "wall-mount"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "419fda5aa8ee002e0b8404fd4418d6e2cedae997c79d1dac034e139fe958e46f",
+  "fileSHA256": "b485d1d29737626a0d6935928bed83166ffb2d45ed69e3d7a0a8f4577290730e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

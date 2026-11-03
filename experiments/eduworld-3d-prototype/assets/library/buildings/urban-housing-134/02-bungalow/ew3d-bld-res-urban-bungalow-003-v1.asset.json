@@ -1,0 +1,82 @@
+{
+  "number": 7,
+  "typeNumber": 2,
+  "family": "bungalow",
+  "typeName": "단층 방갈로",
+  "groupNumber": 1,
+  "group": "독립·소규모 주거",
+  "variant": 3,
+  "variantName": "넓은 전면 포치",
+  "name": "단층 방갈로 · 넓은 전면 포치",
+  "features": "넓은 전면 포치",
+  "assetId": "ew3d-bld-res-urban-bungalow-003-v1",
+  "glb": "02-bungalow/ew3d-bld-res-urban-bungalow-003-v1.glb",
+  "dimensions": {
+    "width": 5.0,
+    "depth": 4.425,
+    "height": 2.46
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 1.6375,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 902,
+  "bytes": 120300,
+  "geometrySHA256": "2aece8b327229284eb810768581203825c9af9c9a846401b3e32fa18d595a4d5",
+  "fileSHA256": "2a468b8502dfe46d95f8820a2d7abbb82d997f7e924e6dd50c0703ccec2233e1",
+  "preview": "02-bungalow/ew3d-bld-res-urban-bungalow-003-v1-oblique.png",
+  "frontPreview": "02-bungalow/ew3d-bld-res-urban-bungalow-003-v1-front.png",
+  "sidePreview": "02-bungalow/ew3d-bld-res-urban-bungalow-003-v1-side.png",
+  "koreanName": "단층 방갈로",
+  "englishName": "urban bungalow structure 3",
+  "dimensionsGameUnits": {
+    "width": 5.0,
+    "depth": 4.425,
+    "height": 2.46
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        0.985,
+        -0.5125
+      ],
+      "size": [
+        4.6,
+        1.65,
+        3
+      ],
+      "rotation": 0,
+      "floors": 1
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 2,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

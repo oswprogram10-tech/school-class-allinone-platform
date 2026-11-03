@@ -1,0 +1,183 @@
+{
+  "candidateId": "CUL-06",
+  "assetId": "ew3d-landmark-cul-06-v1",
+  "phase": 3,
+  "koreanName": "미래박물관",
+  "englishName": "Museum of the Future",
+  "group": "현대 문화건축",
+  "glb": "CUL-06/ew3d-landmark-cul-06-v1.glb",
+  "preview": "CUL-06/ew3d-landmark-cul-06-v1-preview.png",
+  "sidePreview": "CUL-06/ew3d-landmark-cul-06-v1-side.png",
+  "rearPreview": "CUL-06/ew3d-landmark-cul-06-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 15.4,
+    "depth": 4.5,
+    "height": 10.75
+  },
+  "triangles": 5320,
+  "bytes": 679444,
+  "fileSHA256": "6d8f761d1e82d69754bd50aa19befd9db31ca892f39b2b4ec26d4b7d45290057",
+  "geometrySHA256": "816352106e4a917b8de07c9d448920b1bc97952486e2fc8c50e0c8121683e342",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 1.44872,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "culture",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 0.9,
+  "designFeatures": [
+    "타원 고리 메시·관통부",
+    "고리의 관통부 보존; 세밀한 문자는 간소한 패턴으로",
+    "박물관 본체; 녹지 마운드 별도"
+  ],
+  "landmarkStructure": {
+    "ellipticalTorus": true,
+    "actualCentralVoid": true,
+    "patterns": "abstract nonliteral strokes"
+  },
+  "openingProbes": [
+    {
+      "name": "central-hole",
+      "origin": [
+        0.0,
+        5.5,
+        8.0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "maxDistance": 16
+    }
+  ],
+  "sourceReferences": [
+    "https://museumofthefuture.ae/en/the-building"
+  ],
+  "sourceScope": "박물관 본체; 녹지 마운드 별도",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "cul-06-ellipse",
+    "description": "토러스 아래쪽 외피에 맞춘 타원 문틀",
+    "kind": "ellipse",
+    "canopy": "ellipse",
+    "surround": "silver",
+    "leafMaterial": "glassdeep",
+    "leafWidth": 1.5,
+    "leafHeight": 1.8,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.08,
+      1.3287164245311367
+    ],
+    "portalBounds": {
+      "min": [
+        -0.9299999999999999,
+        0.18,
+        0.30376978601428706
+      ],
+      "max": [
+        0.9299999999999999,
+        2.2,
+        1.2537164245311367
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.5700000000000001,
+        0.65,
+        0.8424598671780822
+      ],
+      [
+        -0.5700000000000001,
+        1.05,
+        1.0766323783353138
+      ],
+      [
+        -0.5700000000000001,
+        1.5,
+        1.1337164245311366
+      ],
+      [
+        -0.5700000000000001,
+        1.85,
+        1.063971009607565
+      ],
+      [
+        0.0,
+        0.34,
+        0.44376978601428707
+      ],
+      [
+        0.0,
+        0.65,
+        0.8553835127292915
+      ],
+      [
+        0.0,
+        1.05,
+        1.0803806714171196
+      ],
+      [
+        0.0,
+        1.5,
+        1.1301087632620341
+      ],
+      [
+        0.0,
+        1.85,
+        1.0558371041050811
+      ],
+      [
+        0.5700000000000001,
+        0.65,
+        0.842503549271906
+      ],
+      [
+        0.5700000000000001,
+        1.05,
+        1.0766510481990141
+      ],
+      [
+        0.5700000000000001,
+        1.5,
+        1.1337062886587939
+      ],
+      [
+        0.5700000000000001,
+        1.85,
+        1.0639696963208778
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 5132,
+      "matchedOriginalBodyTriangles": 5132,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.1060000000000001
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      2.269
+    ]
+  }
+}

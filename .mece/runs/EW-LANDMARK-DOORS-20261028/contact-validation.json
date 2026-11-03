@@ -1,0 +1,369 @@
+{
+  "allPassed": true,
+  "models": 51,
+  "individualStyleIDs": 51,
+  "contacts": 726,
+  "unblockedDoorFaceSamples": 2499,
+  "unchangedBodyTriangles": 352488,
+  "maxExportedContactError": 4.584425985498797e-07,
+  "method": "each actual old-GLB surface contact lies inside the new solid portal volume; source body triangles also matched original exported geometry exactly; 7x7 door-face rays are not blocked by original body",
+  "checks": [
+    {
+      "candidateId": "SKY-01",
+      "contacts": 15,
+      "maxError": 8.773803727990526e-08,
+      "unchangedBodyTriangles": 6380,
+      "style": "sky-01-trefoil"
+    },
+    {
+      "candidateId": "SKY-04",
+      "contacts": 15,
+      "maxError": 3.744997600918509e-08,
+      "unchangedBodyTriangles": 16404,
+      "style": "sky-04-chevron"
+    },
+    {
+      "candidateId": "SKY-13",
+      "contacts": 15,
+      "maxError": 3.788566571572005e-08,
+      "unchangedBodyTriangles": 4544,
+      "style": "sky-13-rect"
+    },
+    {
+      "candidateId": "SKY-15",
+      "contacts": 15,
+      "maxError": 2.5377938417392443e-08,
+      "unchangedBodyTriangles": 4872,
+      "style": "sky-15-asym"
+    },
+    {
+      "candidateId": "SKY-03",
+      "contacts": 15,
+      "maxError": 8.964538533717814e-08,
+      "unchangedBodyTriangles": 3448,
+      "style": "sky-03-tiered"
+    },
+    {
+      "candidateId": "SKY-05",
+      "contacts": 15,
+      "maxError": 5.340576159085231e-08,
+      "unchangedBodyTriangles": 3834,
+      "style": "sky-05-faceted"
+    },
+    {
+      "candidateId": "SKY-06",
+      "contacts": 15,
+      "maxError": 3.623962374632583e-08,
+      "unchangedBodyTriangles": 2492,
+      "style": "sky-06-deco"
+    },
+    {
+      "candidateId": "SKY-07",
+      "contacts": 15,
+      "maxError": 1.0681152318170462e-07,
+      "unchangedBodyTriangles": 1382,
+      "style": "sky-07-fan"
+    },
+    {
+      "candidateId": "SKY-09",
+      "contacts": 15,
+      "maxError": 9.539212442177814e-08,
+      "unchangedBodyTriangles": 3736,
+      "style": "sky-09-pointed"
+    },
+    {
+      "candidateId": "SKY-10",
+      "contacts": 15,
+      "maxError": 4.0426806569016094e-08,
+      "unchangedBodyTriangles": 9416,
+      "style": "sky-10-hex"
+    },
+    {
+      "candidateId": "SKY-11",
+      "contacts": 21,
+      "maxError": 1.2051531728118903e-07,
+      "unchangedBodyTriangles": 2252,
+      "style": "sky-11-sloped"
+    },
+    {
+      "candidateId": "SKY-12",
+      "contacts": 15,
+      "maxError": 1.0108947723352912e-07,
+      "unchangedBodyTriangles": 2508,
+      "style": "sky-12-diagonal"
+    },
+    {
+      "candidateId": "SKY-18",
+      "contacts": 15,
+      "maxError": 5.340576159085231e-08,
+      "unchangedBodyTriangles": 9600,
+      "style": "sky-18-pixel"
+    },
+    {
+      "candidateId": "SKY-20",
+      "contacts": 15,
+      "maxError": 6.497305671260278e-08,
+      "unchangedBodyTriangles": 9080,
+      "style": "sky-20-flare"
+    },
+    {
+      "candidateId": "SKY-21",
+      "contacts": 15,
+      "maxError": 8.964538533717814e-08,
+      "unchangedBodyTriangles": 696,
+      "style": "sky-21-offset"
+    },
+    {
+      "candidateId": "SKY-23",
+      "contacts": 15,
+      "maxError": 1.03889650659994e-07,
+      "unchangedBodyTriangles": 3020,
+      "style": "sky-23-diagonal"
+    },
+    {
+      "candidateId": "TWR-02",
+      "contacts": 15,
+      "maxError": 1.7642974858844696e-08,
+      "unchangedBodyTriangles": 672,
+      "style": "twr-02-round"
+    },
+    {
+      "candidateId": "TWR-05",
+      "contacts": 15,
+      "maxError": 4.196166991654593e-08,
+      "unchangedBodyTriangles": 808,
+      "style": "twr-05-taper"
+    },
+    {
+      "candidateId": "TWR-06",
+      "contacts": 15,
+      "maxError": 5.340576203494152e-08,
+      "unchangedBodyTriangles": 1684,
+      "style": "twr-06-radial"
+    },
+    {
+      "candidateId": "CUL-08",
+      "contacts": 15,
+      "maxError": 9.680535750788977e-08,
+      "unchangedBodyTriangles": 10524,
+      "style": "cul-08-bubble"
+    },
+    {
+      "candidateId": "CUL-09",
+      "contacts": 15,
+      "maxError": 4.1961669250412115e-08,
+      "unchangedBodyTriangles": 6056,
+      "style": "cul-09-brickarch"
+    },
+    {
+      "candidateId": "HER-01",
+      "contacts": 15,
+      "maxError": 4.7683715642676816e-08,
+      "unchangedBodyTriangles": 3168,
+      "style": "her-01-persian"
+    },
+    {
+      "candidateId": "HER-03",
+      "contacts": 10,
+      "maxError": 1.3232235751559074e-08,
+      "unchangedBodyTriangles": 2352,
+      "style": "her-03-classical"
+    },
+    {
+      "candidateId": "SKY-02",
+      "contacts": 15,
+      "maxError": 1.1572227398559676e-07,
+      "unchangedBodyTriangles": 16122,
+      "style": "sky-02-twist"
+    },
+    {
+      "candidateId": "SKY-08",
+      "contacts": 15,
+      "maxError": 6.211637160191685e-08,
+      "unchangedBodyTriangles": 9968,
+      "style": "sky-08-star"
+    },
+    {
+      "candidateId": "SKY-14",
+      "contacts": 15,
+      "maxError": 8.964538533717814e-08,
+      "unchangedBodyTriangles": 5144,
+      "style": "sky-14-tiered"
+    },
+    {
+      "candidateId": "SKY-16",
+      "contacts": 15,
+      "maxError": 4.7225524379967965e-08,
+      "unchangedBodyTriangles": 4944,
+      "style": "sky-16-twist"
+    },
+    {
+      "candidateId": "SKY-22",
+      "contacts": 15,
+      "maxError": 4.501923456246004e-08,
+      "unchangedBodyTriangles": 4788,
+      "style": "sky-22-boat"
+    },
+    {
+      "candidateId": "SKY-24",
+      "contacts": 15,
+      "maxError": 8.964538533717814e-08,
+      "unchangedBodyTriangles": 3512,
+      "style": "sky-24-bow"
+    },
+    {
+      "candidateId": "TWR-03",
+      "contacts": 7,
+      "maxError": 9.690240476700751e-08,
+      "unchangedBodyTriangles": 13132,
+      "style": "twr-03-lattice"
+    },
+    {
+      "candidateId": "CUL-01",
+      "contacts": 13,
+      "maxError": 1.1409797195938154e-07,
+      "unchangedBodyTriangles": 12144,
+      "style": "cul-01-shell"
+    },
+    {
+      "candidateId": "CUL-05",
+      "contacts": 7,
+      "maxError": 2.326965322652086e-07,
+      "unchangedBodyTriangles": 1020,
+      "style": "cul-05-petal"
+    },
+    {
+      "candidateId": "CUL-06",
+      "contacts": 13,
+      "maxError": 5.19169718327106e-08,
+      "unchangedBodyTriangles": 5132,
+      "style": "cul-06-ellipse"
+    },
+    {
+      "candidateId": "CUL-07",
+      "contacts": 15,
+      "maxError": 2.326965322652086e-07,
+      "unchangedBodyTriangles": 14764,
+      "style": "cul-07-weave"
+    },
+    {
+      "candidateId": "CUL-10",
+      "contacts": 15,
+      "maxError": 1.106262201844288e-07,
+      "unchangedBodyTriangles": 688,
+      "style": "cul-10-timber"
+    },
+    {
+      "candidateId": "HER-05",
+      "contacts": 15,
+      "maxError": 5.340576159085231e-08,
+      "unchangedBodyTriangles": 2234,
+      "style": "her-05-byzantine"
+    },
+    {
+      "candidateId": "HER-06",
+      "contacts": 15,
+      "maxError": 1.3732910097985496e-07,
+      "unchangedBodyTriangles": 8808,
+      "style": "her-06-onion"
+    },
+    {
+      "candidateId": "HER-07",
+      "contacts": 15,
+      "maxError": 3.240792134651116e-08,
+      "unchangedBodyTriangles": 2788,
+      "style": "her-07-gothic"
+    },
+    {
+      "candidateId": "INF-04",
+      "contacts": 15,
+      "maxError": 1.5765025995762016e-07,
+      "unchangedBodyTriangles": 17772,
+      "style": "inf-04-dome"
+    },
+    {
+      "candidateId": "INF-05",
+      "contacts": 15,
+      "maxError": 4.1961669694501325e-08,
+      "unchangedBodyTriangles": 1320,
+      "style": "inf-05-wing"
+    },
+    {
+      "candidateId": "INF-06",
+      "contacts": 7,
+      "maxError": 4.584425985498797e-07,
+      "unchangedBodyTriangles": 17208,
+      "style": "inf-06-ribs"
+    },
+    {
+      "candidateId": "SKY-17",
+      "contacts": 15,
+      "maxError": 2.6157422450268086e-08,
+      "unchangedBodyTriangles": 5496,
+      "style": "sky-17-wave"
+    },
+    {
+      "candidateId": "SKY-19",
+      "contacts": 15,
+      "maxError": 6.625325843501173e-08,
+      "unchangedBodyTriangles": 16248,
+      "style": "sky-19-blade"
+    },
+    {
+      "candidateId": "TWR-07",
+      "contacts": 14,
+      "maxError": 2.0503997499865534e-08,
+      "unchangedBodyTriangles": 16632,
+      "style": "twr-07-lattice"
+    },
+    {
+      "candidateId": "CUL-02",
+      "contacts": 15,
+      "maxError": 1.79890693452478e-07,
+      "unchangedBodyTriangles": 10400,
+      "style": "cul-02-ribbon"
+    },
+    {
+      "candidateId": "CUL-04",
+      "contacts": 15,
+      "maxError": 1.4877319287620594e-07,
+      "unchangedBodyTriangles": 10844,
+      "style": "cul-04-flow"
+    },
+    {
+      "candidateId": "CUL-11",
+      "contacts": 15,
+      "maxError": 2.326965322652086e-07,
+      "unchangedBodyTriangles": 13836,
+      "style": "cul-11-flow"
+    },
+    {
+      "candidateId": "CUL-12",
+      "contacts": 12,
+      "maxError": 1.4121655578236414e-07,
+      "unchangedBodyTriangles": 1584,
+      "style": "cul-12-discs"
+    },
+    {
+      "candidateId": "HER-08",
+      "contacts": 16,
+      "maxError": 1.6784668055436214e-07,
+      "unchangedBodyTriangles": 4856,
+      "style": "her-08-gothic"
+    },
+    {
+      "candidateId": "HER-13",
+      "contacts": 15,
+      "maxError": 2.326965322652086e-07,
+      "unchangedBodyTriangles": 12364,
+      "style": "her-13-organic"
+    },
+    {
+      "candidateId": "HER-14",
+      "contacts": 6,
+      "maxError": 2.1362304813976607e-07,
+      "unchangedBodyTriangles": 9812,
+      "style": "her-14-khmer"
+    }
+  ]
+}

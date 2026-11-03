@@ -1,0 +1,80 @@
+{
+  "number": 11,
+  "groupNumber": 2,
+  "group": "스쿠터·오토바이",
+  "name": "투어링 오토바이",
+  "slug": "touring-motorcycle",
+  "identifyingStructure": "큰 앞 유리·양옆 수납함",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "투어링 오토바이",
+  "scientificName": "touring motorcycle",
+  "form": "touring-motorcycle",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "윈드실드·사이드 케이스 · 차체 보강·수납 설계 2",
+  "designFeatures": [
+    "윈드실드·사이드 케이스",
+    "차체 보강·수납 설계 2"
+  ],
+  "assetId": "ew3d-v96-touring-motorcycle-002-v1",
+  "glb": "011-touring-motorcycle/ew3d-v96-touring-motorcycle-002-v1.glb",
+  "preview": "011-touring-motorcycle/ew3d-v96-touring-motorcycle-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8,
+    "depth": 1.6338,
+    "height": 1.1494
+  },
+  "triangles": 1316,
+  "bytes": 173256,
+  "frontAxis": "-Z",
+  "anchors": {
+    "rider-seat": {
+      "position": [
+        -0.0,
+        0.7443982698923638,
+        0.23250000000000004
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -0.8168982698923638
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "1316782705564784408798c15e2716f34c0db62c378318ac72933283200de3cd",
+  "fileSHA256": "f54842343b47161ff9f4f50d95cfa446e2ebd1dcd5685b117d19ccc78b718bdd",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "number": 231,
+  "koreanName": "아르메리아 마리티마",
+  "scientificName": "Armeria maritima",
+  "modeledTaxon": "Armeria maritima",
+  "slug": "armeria-maritima",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "갯패랭이꽃"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-armeria-maritima-002-v1",
+  "glb": "231-armeria-maritima/ew3d-nature-flower-groundcover-armeria-maritima-002-v1.glb",
+  "preview": "231-armeria-maritima/ew3d-nature-flower-groundcover-armeria-maritima-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6423,
+    "depth": 0.7866,
+    "height": 0.2516
+  },
+  "triangles": 19848,
+  "bytes": 2508732,
+  "habit": "mat",
+  "floralArchitecture": "pom",
+  "leafType": "blade",
+  "signature": "mat / pom / blade 잎 / 5갈래 기본 화피",
+  "petalColor": "E1B7CB",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.004787658585078153,
+        0.005701899742853099,
+        -0.047187012683012786
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.06112613531829783,
+        0.005701899742853099,
+        -0.029759479581639593
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.12580514163533654,
+        0.005701899742853099,
+        0.014554203326269208
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.07870157149954961,
+        0.005701899742853099,
+        -0.22827236563702968
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.08658186336752766,
+        0.005701899742853099,
+        0.17406757821604768
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "7a09067fcd2fe88a92a7689493432595cf9550b282549eda4f1689f580630cab",
+  "fileSHA256": "fe1f691772f6d027ea5c5cb9ce5cd6c235ff1e0f793591bd6a6610b481f3394e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

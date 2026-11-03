@@ -1,0 +1,170 @@
+{
+  "number": 82,
+  "groupNumber": 14,
+  "group": "제조·정비·물류",
+  "name": "물류 분류 작업자",
+  "slug": "parcel-sorting-worker",
+  "kind": "character",
+  "identifyingFeatures": "작업 조끼·휴대 스캐너·소형 상자",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "물류 분류 작업자",
+  "scientificName": "parcel sorting worker",
+  "form": "parcel-sorting-worker",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-parcel-sorting-worker-001-v1",
+  "glb": "082-parcel-sorting-worker/ew3d-c132-parcel-sorting-worker-001-v1.glb",
+  "preview": "082-parcel-sorting-worker/ew3d-c132-parcel-sorting-worker-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7855,
+    "depth": 0.3779,
+    "height": 1.7514
+  },
+  "nominalBodyHeightGameUnits": 1.714,
+  "triangles": 2988,
+  "bytes": 387092,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.28496495117128995,
+        0.9550176741956744,
+        0.029780121023305975
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.3003684620454137,
+        0.9550176741956744,
+        0.08625966089509315
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.04873670840572764,
+        1.575984542567851,
+        0.09449540470912468
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.03333319753160386,
+        1.575984542567851,
+        0.09449540470912468
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.007701755437061891,
+        1.5608891019112097,
+        -0.03696842609789708
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.007701755437061891,
+        0.0,
+        -0.0010269007249415901
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.12579533880534421,
+        0.0,
+        -0.0010269007249415901
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11039182793122043,
+        0.0,
+        -0.0010269007249415901
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.007701755437061891,
+        1.047438739440417,
+        0.5586339943682224
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.007701755437061891,
+        0.05,
+        0.1889497333892517
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "vest 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "pouch 착용 소품",
+    "scanner 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "cap",
+    "primary": "scanner",
+    "secondary": "pouch",
+    "pose": "single"
+  },
+  "visualSignature": "턱선 길이 머리 · vest 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · scanner 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "f0111365a78a97cf04710fae8dc9561c5e7e61b981fd448527cbd178b5c64abb",
+  "fileSHA256": "5337cf6f7d7193321266a3630c69560f969c21183d1611521db174da047aee33",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "082-parcel-sorting-worker/ew3d-c132-parcel-sorting-worker-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

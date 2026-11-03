@@ -1,0 +1,87 @@
+{
+  "number": 155,
+  "localIndex": 4,
+  "groupNumber": 16,
+  "group": "침실 가구",
+  "koreanName": "수납 침대",
+  "scientificName": "storage bed",
+  "slug": "storage-bed",
+  "form": "storage-bed",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "2열·1단 수납 · cabinet 침상 하부 · 기본 균형형",
+  "designFeatures": [
+    "2열·1단 수납",
+    "cabinet 침상 하부",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-storage-bed-001-v1",
+  "glb": "155-storage-bed/ew3d-interior-200-storage-bed-001-v1.glb",
+  "preview": "155-storage-bed/ew3d-interior-200-storage-bed-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.85,
+    "depth": 2.018,
+    "height": 0.955
+  },
+  "triangles": 368,
+  "bytes": 54016,
+  "anchors": {
+    "static-hinge-reference-00": {
+      "position": [
+        -0.4125,
+        0.2,
+        0.9530000000000001
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-01": {
+      "position": [
+        0.012499999999999983,
+        0.2,
+        0.9530000000000001
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "lie-down-02": {
+      "position": [
+        0.0,
+        0.5750000000000001,
+        -0.033999999999999864
+      ],
+      "kind": "lie-down",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "b9e7b48918a2ca1618d8b40caeb3020ed51b905291929b8b5c6b19515f15e2bf",
+  "fileSHA256": "6b520d110b5b5a8afe598031cf627684b219938260e1de83e3a9729ece976fb5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

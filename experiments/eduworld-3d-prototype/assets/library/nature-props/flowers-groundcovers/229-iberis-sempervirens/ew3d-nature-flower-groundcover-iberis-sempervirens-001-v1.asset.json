@@ -1,0 +1,78 @@
+{
+  "number": 229,
+  "koreanName": "이베리스",
+  "scientificName": "Iberis sempervirens",
+  "modeledTaxon": "Iberis sempervirens",
+  "slug": "iberis-sempervirens",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "이베리스"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-iberis-sempervirens-001-v1",
+  "glb": "229-iberis-sempervirens/ew3d-nature-flower-groundcover-iberis-sempervirens-001-v1.glb",
+  "preview": "229-iberis-sempervirens/ew3d-nature-flower-groundcover-iberis-sempervirens-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4371,
+    "depth": 0.4359,
+    "height": 0.2221
+  },
+  "triangles": 6456,
+  "bytes": 820880,
+  "habit": "mat",
+  "floralArchitecture": "candytuft",
+  "leafType": "oval",
+  "signature": "mat / candytuft / oval 잎 / 4갈래 기본 화피",
+  "petalColor": "F2EDDF",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.01943111490920818,
+        0.004020899503626618,
+        -0.012203441188191319
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.05764114844171135,
+        0.004020899503626618,
+        -0.012203441188191319
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.04958278387308325,
+        0.004020899503626618,
+        0.05101935335774549
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.030509616803108423,
+        0.004020899503626618,
+        -0.13844661955396298
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "2dd24a823acec4069810c6aa20bf01e41b5be950ba1127a76590b6d9b685278a",
+  "fileSHA256": "5710754992d606c25b8226232ba0009849430899381251ffcbbe0bbdfb2f890d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

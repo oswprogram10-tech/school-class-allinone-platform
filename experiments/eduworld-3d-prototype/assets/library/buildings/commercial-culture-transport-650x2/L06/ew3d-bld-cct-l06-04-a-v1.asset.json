@@ -1,0 +1,52 @@
+{
+  "number": 655,
+  "assetId": "ew3d-bld-cct-l06-04-a-v1",
+  "candidateId": "L06-04",
+  "groupId": "L06",
+  "domain": "문화·여가",
+  "family": "공연·음악·무대",
+  "name": "오페라극장",
+  "koreanName": "오페라극장",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "theatre",
+  "interiorType": "culture",
+  "assetUnit": "독립 건물",
+  "visualFocus": "객석 덩어리·무대탑·하역문·로비",
+  "sourceRefs": [
+    "bca",
+    "industry"
+  ],
+  "glb": "L06/ew3d-bld-cct-l06-04-a-v1.glb",
+  "preview": "L06/ew3d-bld-cct-l06-04-a-v1-preview.png",
+  "rearPreview": "L06/ew3d-bld-cct-l06-04-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 8.95,
+    "depth": 8.71,
+    "height": 6.48
+  },
+  "dimensions": {
+    "width": 8.95,
+    "depth": 8.71,
+    "height": 6.48
+  },
+  "entrance": {
+    "x": -0.06,
+    "y": 0.18,
+    "z": 3.905,
+    "side": "+Z"
+  },
+  "triangles": 1176,
+  "bytes": 154444,
+  "geometrySHA256": "9bcefc83e595370f0eb05816c5cdcde113709178d930d20ce3d3efc927c9ce35",
+  "fileSHA256": "d27acec85f027e1e7018f8b8f0f3924a9778ca5ef257e772d9e909a8366145d5",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

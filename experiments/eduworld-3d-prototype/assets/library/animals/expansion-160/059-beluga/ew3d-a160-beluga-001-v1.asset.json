@@ -1,0 +1,146 @@
+{
+  "number": 59,
+  "groupNumber": 8,
+  "group": "해양 포유동물",
+  "koreanName": "흰고래",
+  "slug": "beluga",
+  "silhouetteCue": "둥근 이마·짧은 주둥이·매끈한 등",
+  "habitat": "바다·해안",
+  "placement": "underwater",
+  "scaleClass": "대형–초대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/059-beluga/ew3d-a160-beluga-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "beluga",
+  "form": "beluga",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-beluga-001-v1",
+  "glb": "059-beluga/ew3d-a160-beluga-001-v1.glb",
+  "preview": "059-beluga/ew3d-a160-beluga-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.6627,
+    "depth": 3.5267,
+    "height": 1.0344
+  },
+  "triangles": 1176,
+  "bytes": 158784,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.33315340845287506,
+        0.6218363494640728,
+        1.4657985681694288
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.9488147219339523,
+        0.09987523388778446,
+        0.2996257016633534
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.3284265194871007,
+        0.6218363494640728,
+        1.48076704989438
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.9488147219339523,
+        0.09987523388778446,
+        0.2996257016633534
+      ]
+    },
+    "swim-centre": {
+      "position": [
+        -1.1102230246251565e-16,
+        0.5458184792870767,
+        0.3129770992366411
+      ],
+      "kind": "swim-centre"
+    },
+    "blowhole": {
+      "position": [
+        -1.1102230246251565e-16,
+        0.8816963418824965,
+        1.1526717557251906
+      ],
+      "kind": "anatomical-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.5171840488038437,
+        1.7633587786259537
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "수평 꼬리지느러미·한 쌍 가슴지느러미·종별 머리와 등지느러미",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 59,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.19,
+    "eyeStyle": "small rounded eye; species position retained",
+    "pectoralFinCount": 2,
+    "tailFlukePlane": "horizontal-XZ",
+    "dorsalFinCount": 0,
+    "blowholeCountRepresented": 1
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "7e0e2b117671691334d28ea1ec35adb76f8dc0b84aa27ad78fbf934e34ada97d",
+  "fileSHA256": "5bb6a118cb9774df357ea5222b75620c6f4cfc9556c066c32f5de784c95cb99a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "059-beluga/ew3d-a160-beluga-001-v1-side.png",
+  "visualSignature": "수평 꼬리지느러미·한 쌍 가슴지느러미·종별 머리와 등지느러미 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 59,
+    "face": "작은 옆눈을 밝은 몸에서 선명하게",
+    "identity": "둥근 이마와 짧은 입선을 부드럽게",
+    "caution": "돌고래처럼 길고 뾰족한 주둥이를 추가하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

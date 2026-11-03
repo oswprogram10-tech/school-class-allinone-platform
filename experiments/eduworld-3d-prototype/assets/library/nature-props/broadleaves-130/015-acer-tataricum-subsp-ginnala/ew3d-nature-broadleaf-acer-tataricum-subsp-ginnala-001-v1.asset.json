@@ -1,0 +1,79 @@
+{
+  "number": 15,
+  "koreanName": "신나무",
+  "scientificName": "Acer tataricum subsp. ginnala",
+  "slug": "acer-tataricum-subsp-ginnala",
+  "groupNumber": 3,
+  "group": "단풍나무 A",
+  "architecture": "maple",
+  "leafType": "trident",
+  "signature": "세 갈래 잎·낮게 갈라지는 수형",
+  "deciduous": true,
+  "taxonRank": "subspecies",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-acer-tataricum-subsp-ginnala-001-v1",
+  "glb": "015-acer-tataricum-subsp-ginnala/ew3d-nature-broadleaf-acer-tataricum-subsp-ginnala-001-v1.glb",
+  "preview": "015-acer-tataricum-subsp-ginnala/ew3d-nature-broadleaf-acer-tataricum-subsp-ginnala-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.3494,
+    "depth": 4.8214,
+    "height": 3.9783
+  },
+  "triangles": 2080,
+  "bytes": 269220,
+  "geometrySHA256": "d6488dd4e5cd4cf13998e3ccf479eee24b21a8ac96a36b4cef4bc51529fd8e89",
+  "fileSHA256": "9d28d2a6d62b9c933f9e9dcde22e810895759a2403b368d877c5961da2b25160",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.16852892838533795,
+        0.0012533870009440963,
+        -0.08626024313687863
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.18134712494510635,
+        1.313253387000944,
+        -0.06626811106382503
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.2473969754601816,
+        3.199253387000944,
+        -0.07707963317953272
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.20663999999999996,
+      "height": 1.3119999999999998,
+      "center": [
+        -0.16852892838533795,
+        0.657253387000944,
+        -0.08626024313687863
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

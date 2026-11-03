@@ -1,0 +1,73 @@
+{
+  "number": 15,
+  "researchId": "MF-025",
+  "assetId": "ew3d-fac-mf-025-v1",
+  "name": "기와 제조 공장",
+  "field": "산업·제작",
+  "family": "industry",
+  "group": "building.facility.industry",
+  "features": "성형동·기와 건조 랙",
+  "drawnFunctionalFeatures": [
+    "rack"
+  ],
+  "assetUnit": "독립 건물+부속 설비",
+  "catalogueCategory": "building",
+  "glb": "industry/ew3d-fac-mf-025-v1.glb",
+  "gamePath": "assets/library/buildings/facility-expansion-20261027/industry/ew3d-fac-mf-025-v1.glb",
+  "dimensions": {
+    "width": 8.9204,
+    "depth": 5.14,
+    "height": 3.05
+  },
+  "entrance": {
+    "x": -2.96183,
+    "y": 0.0,
+    "z": 2.645,
+    "side": "+Z"
+  },
+  "interiorType": "workshop",
+  "triangles": 554,
+  "bytes": 75248,
+  "geometrySHA256": "8c4d0897afae4eb66ba53d5b9348808b61c15efcd3e98e1e29d44beefdde5260",
+  "fileSHA256": "bae51715f28a88cd1b644fca04f57ab6ffda458038c6a31cd472ffbc44de39e7",
+  "preview": "industry/ew3d-fac-mf-025-v1-oblique.png",
+  "frontPreview": "industry/ew3d-fac-mf-025-v1-front.png",
+  "sidePreview": "industry/ew3d-fac-mf-025-v1-side.png",
+  "sourceRefs": [
+    "minerals",
+    "epa"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": false,
+  "koreanName": "기와 제조 공장",
+  "dimensionsGameUnits": {
+    "width": 8.9204,
+    "depth": 5.14,
+    "height": 3.05
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": true,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "단일 주동과 최소 부속설비. 캠퍼스·대규모 단지 확장은 별도 계획.",
+  "comparison": {
+    "name": "한지 & 전통 수제 종이 공방",
+    "id": "model:ew3d-bld-ind-papermill-001",
+    "assetId": "ew3d-bld-ind-papermill-001",
+    "path": "assets/library/ew3d-bld-ind-papermill-001-v1.glb"
+  },
+  "differences": "보유 명세의 ‘한지 & 전통 수제 종이 공방’와 비교해 성형동·기와 건조 랙의 전용 구성은 명시되지 않았다. 별도 공정·장치와 배치 단위를 가진 후보로 분류했다. 메시를 직접 대조하면 일부가 이미 표현되어 있을 수 있다.",
+  "comparisonCorrection": "이전 부분문자열 자동매칭을 실제 산업용 GLB 비교물로 정정. 대표 비교물이며 유일한 최근접 형태라는 뜻은 아니다."
+}

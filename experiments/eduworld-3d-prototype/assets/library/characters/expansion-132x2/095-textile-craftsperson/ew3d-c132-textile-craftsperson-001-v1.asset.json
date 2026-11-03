@@ -1,0 +1,169 @@
+{
+  "number": 95,
+  "groupNumber": 16,
+  "group": "미술·공예",
+  "name": "섬유 공예가",
+  "slug": "textile-craftsperson",
+  "kind": "character",
+  "identifyingFeatures": "실 타래·뜨개 도구 또는 작은 직조틀",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "섬유 공예가",
+  "scientificName": "textile craftsperson",
+  "form": "textile-craftsperson",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-textile-craftsperson-001-v1",
+  "glb": "095-textile-craftsperson/ew3d-c132-textile-craftsperson-001-v1.glb",
+  "preview": "095-textile-craftsperson/ew3d-c132-textile-craftsperson-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8688,
+    "depth": 0.3244,
+    "height": 1.678
+  },
+  "nominalBodyHeightGameUnits": 1.678,
+  "triangles": 3240,
+  "bytes": 419428,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2635181492270663,
+        0.9349589599185191,
+        0.03655351266977834
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.3095212133036389,
+        0.9349589599185191,
+        0.09184678449291656
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.03225152649625328,
+        1.5428833503085495,
+        0.09990954885694507
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.0480946241238414,
+        1.5428833503085495,
+        0.09990954885694507
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.00792154881379406,
+        1.5281049667485471,
+        -0.02879308130302137
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.00792154881379406,
+        0.0,
+        0.006393546220793862
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.10769165590731312,
+        0.0,
+        0.006393546220793862
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.12353475353490125,
+        0.0,
+        0.006393546220793862
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.00792154881379406,
+        1.0254388592654724,
+        0.5542996033773453
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.00792154881379406,
+        0.05,
+        0.16222003954054703
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "apron 역할 의상",
+    "single 정적 자세",
+    "pouch 착용 소품",
+    "knitting 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "apron",
+    "headgear": "none",
+    "primary": "knitting",
+    "secondary": "pouch",
+    "pose": "single"
+  },
+  "visualSignature": "둥근 곱슬 머리 · apron 역할 의상 · single 정적 자세 · pouch 착용 소품 · knitting 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "2ef5ede627b474bc053e39863dbf758a59e03388e9685f116fe50fa593fbbee2",
+  "fileSHA256": "87204d13c162c02485816a5dd0720dbc4f5944e3d1fdd1d133f7074530ea6d38",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "095-textile-craftsperson/ew3d-c132-textile-craftsperson-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

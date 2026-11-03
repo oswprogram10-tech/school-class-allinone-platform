@@ -1,0 +1,111 @@
+{
+  "number": 103,
+  "localIndex": 2,
+  "groupNumber": 11,
+  "group": "미술·음악 가구",
+  "koreanName": "작품 건조 선반",
+  "scientificName": "drying rack",
+  "slug": "drying-rack",
+  "form": "drying-rack",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "1열·8단 수납 · 기본 균형형",
+  "designFeatures": [
+    "1열·8단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-drying-rack-001-v1",
+  "glb": "103-drying-rack/ew3d-interior-200-drying-rack-001-v1.glb",
+  "preview": "103-drying-rack/ew3d-interior-200-drying-rack-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0,
+    "depth": 0.6,
+    "height": 1.45
+  },
+  "triangles": 276,
+  "bytes": 41868,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.224625,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        0.40025000000000005,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.0,
+        0.5758749999999999,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.0,
+        0.7515,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        0.0,
+        0.927125,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-06": {
+      "position": [
+        0.0,
+        1.10275,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-07": {
+      "position": [
+        0.0,
+        1.278375,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "bdd1a54853d3d9aa039fbf8756a7310172c06e0f5204fe10fe50e912964f043f",
+  "fileSHA256": "1c6d8b7d228260ec438d98a0e97e7dd9fbd6dc1a6ac452591f9f1aeca6705547",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

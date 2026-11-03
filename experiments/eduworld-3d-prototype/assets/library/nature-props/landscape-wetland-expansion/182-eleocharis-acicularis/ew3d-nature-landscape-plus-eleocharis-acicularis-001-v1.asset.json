@@ -1,0 +1,89 @@
+{
+  "number": 182,
+  "koreanName": "쇠털골형",
+  "scientificName": "Eleocharis acicularis",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "hairgrass",
+  "height": 0.12,
+  "seed": 4152628985,
+  "variantCount": 2,
+  "slug": "eleocharis-acicularis",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "짧고 가는 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-eleocharis-acicularis-001-v1",
+  "glb": "182-eleocharis-acicularis/ew3d-nature-landscape-plus-eleocharis-acicularis-001-v1.glb",
+  "preview": "182-eleocharis-acicularis/ew3d-nature-landscape-plus-eleocharis-acicularis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3024,
+    "depth": 0.301,
+    "height": 0.0993
+  },
+  "triangles": 2304,
+  "bytes": 297112,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.10656604552832892,
+        0.0,
+        0.01182389532065653
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.10191795804256495,
+        0.0,
+        0.09288301641178381
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.0029436396727716974,
+        0.0,
+        -0.10771669734735727
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.05957963156379592,
+        0.0,
+        0.10705527803791764
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.013433954471671075,
+        0.0,
+        0.01182389532065653
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "b6726294df9494be97b714cd0b3d63d39e831b20cbb1683528ae7a8843f0c1d4",
+  "fileSHA256": "0f905974b8b1461eebd817d9394e07141f8c41546de6b7bcb53032866ad88b94",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

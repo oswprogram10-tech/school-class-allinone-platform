@@ -1,0 +1,52 @@
+{
+  "number": 242,
+  "assetId": "ew3d-bld-cct-c11-05-b-v1",
+  "candidateId": "C11-05",
+  "groupId": "C11",
+  "domain": "상업·생활",
+  "family": "취미·서적·문구",
+  "name": "화방",
+  "koreanName": "화방",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "shop",
+  "interiorType": "shop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "테마 진열·체험 테이블·작은 쇼윈도",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C11/ew3d-bld-cct-c11-05-b-v1.glb",
+  "preview": "C11/ew3d-bld-cct-c11-05-b-v1-preview.png",
+  "rearPreview": "C11/ew3d-bld-cct-c11-05-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.2182,
+    "depth": 5.3322,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 6.2182,
+    "depth": 5.3322,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 2.2411,
+    "side": "+Z"
+  },
+  "triangles": 992,
+  "bytes": 131280,
+  "geometrySHA256": "21456cdd1b37b9df9582140b7537afa457c2fa200191aa0c292b7aa945a31b8e",
+  "fileSHA256": "f37b0f8fb04cba1e48dae273e9a33451f80a2317ec5c18baba6b5c5f5dce9764",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

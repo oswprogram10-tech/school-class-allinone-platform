@@ -558,7 +558,7 @@ class _EssayCore(EssayStore):
                     if (clean := self._migration_record_value(item)) is not None]
         return str(value)
 
-    def _export_migration_records(self, db, *, class_id, students, problems, assignments):
+    def _export_migration_records(self, db, *, class_id, students, problems, assignments, record_limit=3000):
         tables = {row[0] for row in db.execute(
             "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").fetchall()}
         scopes = {
@@ -586,12 +586,13 @@ class _EssayCore(EssayStore):
             columns = {row[1] for row in db.execute(f'PRAGMA table_info("{table}")').fetchall()}
             if field not in columns:
                 continue
+            ordering = " ORDER BY rowid" if table == "grading_results" else ""
             rows = db.execute(
-                f'SELECT * FROM "{table}" WHERE "{field}" IN ({",".join("?" for _ in requested)}) LIMIT 3001',
+                f'SELECT * FROM "{table}" WHERE "{field}" IN ({",".join("?" for _ in requested)}){ordering} LIMIT {record_limit + 1}',
                 requested,
             ).fetchall()
-            if len(rows) > 3000:
-                raise EssayError('이관 자료가 3,000건을 넘습니다. 범위를 나누어 진행해 주세요.', 413)
+            if len(rows) > record_limit:
+                raise EssayError('이관 자료가 허용 건수를 넘습니다. 범위를 나누어 진행해 주세요.', 413)
             clean_rows = []
             for raw in rows:
                 item = {}
@@ -641,8 +642,8 @@ class _EssayCore(EssayStore):
             if clean_rows:
                 output[table] = clean_rows
                 total_rows += len(clean_rows)
-                if total_rows > 3000:
-                    raise EssayError('이관 자료가 3,000건을 넘습니다. 범위를 나누어 진행해 주세요.', 413)
+                if total_rows > record_limit:
+                    raise EssayError('이관 자료가 허용 건수를 넘습니다. 범위를 나누어 진행해 주세요.', 413)
 
         # Preserve the original assignment-level resubmission policy as an
         # archival record. Online assignments are imported as drafts and do
@@ -655,19 +656,19 @@ class _EssayCore(EssayStore):
         if resubmission_rows:
             output["assignment_resubmission_policies"] = resubmission_rows
             total_rows += len(resubmission_rows)
-            if total_rows > 3000:
-                raise EssayError('이관 자료가 3,000건을 넘습니다. 범위를 나누어 진행해 주세요.', 413)
+            if total_rows > record_limit:
+                raise EssayError('이관 자료가 허용 건수를 넘습니다. 범위를 나누어 진행해 주세요.', 413)
 
         # Historical audit events are kept as imported history, never replayed as
         # trusted online audit entries. Authentication/session events are excluded.
         if "audit_logs" in tables and ids:
             targets = sorted(ids)
             rows = db.execute(
-                f'SELECT * FROM audit_logs WHERE target_id IN ({",".join("?" for _ in targets)}) LIMIT 3001',
+                f'SELECT * FROM audit_logs WHERE target_id IN ({",".join("?" for _ in targets)}) LIMIT {record_limit + 1}',
                 targets,
             ).fetchall()
-            if len(rows) > 3000:
-                raise EssayError('보안 감사 기록이 3,000건을 넘습니다. 범위를 나누어 진행해 주세요.', 413)
+            if len(rows) > record_limit:
+                raise EssayError('보안 감사 기록이 허용 건수를 넘습니다. 범위를 나누어 진행해 주세요.', 413)
             audit_rows = []
             for raw in rows:
                 item = {}
@@ -721,8 +722,8 @@ class _EssayCore(EssayStore):
                     if vote_rows:
                         output["votes"] = vote_rows
                         total_rows += len(vote_rows)
-        if total_rows > 3000:
-            raise EssayError('이관 자료가 3,000건을 넘습니다. 범위를 나누어 진행해 주세요.', 413)
+        if total_rows > record_limit:
+            raise EssayError('이관 자료가 허용 건수를 넘습니다. 범위를 나누어 진행해 주세요.', 413)
         return output, total_rows
 
     def _export_migration_game_packages(self):

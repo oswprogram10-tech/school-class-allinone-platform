@@ -1,0 +1,66 @@
+{
+  "number": 19,
+  "family": "cold",
+  "group": "한랭·적설",
+  "name": "석조 산악 주택",
+  "slug": "alpine-stone",
+  "features": "두꺼운 돌기단·넓은 목재 발코니",
+  "assetId": "ew3d-bld-res-rural-cold-009-v1",
+  "glb": "02-cold/ew3d-bld-res-rural-cold-009-v1.glb",
+  "dimensions": {
+    "width": 5.0,
+    "depth": 4.6775,
+    "height": 4.8183
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.3,
+    "z": 1.64625,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 1340,
+  "bytes": 174996,
+  "geometrySHA256": "be229fa53c2b7f1c9aeca8cc771488b56854945ad4968de998870d2e99bc1999",
+  "fileSHA256": "e0c376a8f58106be4c22dfff3aab8a5172518b748cf77e3ec63db1a38ca9b8a2",
+  "preview": "02-cold/ew3d-bld-res-rural-cold-009-v1-preview.png",
+  "rearPreview": "02-cold/ew3d-bld-res-rural-cold-009-v1-rear.png",
+  "koreanName": "석조 산악 주택",
+  "englishName": "rural cold alpine-stone",
+  "dimensionsGameUnits": {
+    "width": 5.0,
+    "depth": 4.6775,
+    "height": 4.8183
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.8,
+        -0.2938
+      ],
+      "size": [
+        4.6,
+        3,
+        3.6
+      ],
+      "rotation": 0
+    }
+  ]
+}

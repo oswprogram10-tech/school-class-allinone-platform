@@ -1,0 +1,79 @@
+{
+  "number": 40,
+  "koreanName": "미국느릅나무",
+  "scientificName": "Ulmus americana",
+  "slug": "ulmus-americana",
+  "groupNumber": 8,
+  "group": "느릅나무",
+  "architecture": "vase",
+  "leafType": "toothed",
+  "signature": "꽃병처럼 위로 벌어지는 굵은 가지",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-ulmus-americana-002-v1",
+  "glb": "040-ulmus-americana/ew3d-nature-broadleaf-ulmus-americana-002-v1.glb",
+  "preview": "040-ulmus-americana/ew3d-nature-broadleaf-ulmus-americana-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 8.8419,
+    "depth": 8.8565,
+    "height": 7.7175
+  },
+  "triangles": 4396,
+  "bytes": 560868,
+  "geometrySHA256": "f9251166b93d6fda79e53e9e61ae293952f9445c99c58a4bdfc5adc416f180f8",
+  "fileSHA256": "b2272ad5928a75e295b5789dc49ae9919d4518824aa30a4aa4dbd647e84390a0",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.3281384959451592,
+        0.00407417175693587,
+        0.017512090546977
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.2708238610516072,
+        1.992074171756936,
+        0.0648113887349743
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.10791006769947262,
+        6.206634171756936,
+        0.04956271949465176
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.40078079999999994,
+      "height": 1.988,
+      "center": [
+        -0.3281384959451592,
+        0.9980741717569359,
+        0.017512090546977
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "number": 1222,
+  "assetId": "ew3d-bld-cct-t13-03-b-v1",
+  "candidateId": "T13-03",
+  "groupId": "T13",
+  "domain": "교통",
+  "family": "항만 운영·정비",
+  "name": "도선사 대기동",
+  "koreanName": "도선사 대기동",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "office",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "해상 시야·작업동·장비 반입",
+  "sourceRefs": [
+    "port",
+    "industry"
+  ],
+  "glb": "T13/ew3d-bld-cct-t13-03-b-v1.glb",
+  "preview": "T13/ew3d-bld-cct-t13-03-b-v1-preview.png",
+  "rearPreview": "T13/ew3d-bld-cct-t13-03-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.5704,
+    "depth": 4.4864,
+    "height": 5.2
+  },
+  "dimensions": {
+    "width": 6.5704,
+    "depth": 4.4864,
+    "height": 5.2
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.3832,
+    "side": "+Z"
+  },
+  "triangles": 1510,
+  "bytes": 196556,
+  "geometrySHA256": "bdd25b93dce09ea96f526ccaba3448716d91dd73c71e9779d6d5dff2568da12a",
+  "fileSHA256": "ac230edb17ad532af98ae6b4cc2b92b0d387cd26cf3b41ec96cb8fdbf27063a0",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

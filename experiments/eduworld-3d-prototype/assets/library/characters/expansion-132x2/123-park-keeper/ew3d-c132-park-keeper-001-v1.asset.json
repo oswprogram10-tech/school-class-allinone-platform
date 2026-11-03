@@ -1,0 +1,171 @@
+{
+  "number": 123,
+  "groupNumber": 21,
+  "group": "환경·공공 관리",
+  "name": "공원 관리원",
+  "slug": "park-keeper",
+  "kind": "character",
+  "identifyingFeatures": "야외 조끼·쓰레기 집게·관리 가방",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "공원 관리원",
+  "scientificName": "park keeper",
+  "form": "park-keeper",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-park-keeper-001-v1",
+  "glb": "123-park-keeper/ew3d-c132-park-keeper-001-v1.glb",
+  "preview": "123-park-keeper/ew3d-c132-park-keeper-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8042,
+    "depth": 0.3494,
+    "height": 1.7698
+  },
+  "nominalBodyHeightGameUnits": 1.732,
+  "triangles": 3312,
+  "bytes": 428556,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.29315638367982744,
+        0.965047031334252,
+        0.04633263435384338
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.29832405487987534,
+        0.965047031334252,
+        0.10340530824995504
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.054447330896890536,
+        1.5925351386975013,
+        0.11172754178898807
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.028484452699059373,
+        1.5925351386975013,
+        0.11172754178898807
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.012981439098915581,
+        1.5772811694925406,
+        -0.02111688934156132
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.012981439098915581,
+        0.0,
+        0.015202084955964291
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.13231521179078543,
+        0.0,
+        0.015202084955964291
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.10635233359295428,
+        0.0,
+        0.015202084955964291
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.012981439098915581,
+        1.058438679527889,
+        0.5807403990174345
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.012981439098915581,
+        0.05,
+        0.1746942663710982
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "vest 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "keys 착용 소품",
+    "picker 손 도구",
+    "picker 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "cap",
+    "primary": "picker",
+    "secondary": "keys",
+    "pose": "single"
+  },
+  "visualSignature": "둥근 곱슬 머리 · vest 역할 의상 · single 정적 자세 · cap 머리 장비 · keys 착용 소품 · picker 손 도구 · picker 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "e906f0934ced07ed6297f52227403316cbe80bff78d3218691d52a2823f1c333",
+  "fileSHA256": "c04c329a8ebc05c943bd6c8d4013ff5a4eacb0179a1d336a9160a280d26a1dcf",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "123-park-keeper/ew3d-c132-park-keeper-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

@@ -1,0 +1,52 @@
+{
+  "number": 376,
+  "assetId": "ew3d-bld-cct-c17-06-b-v1",
+  "candidateId": "C17-06",
+  "groupId": "C17",
+  "domain": "상업·생활",
+  "family": "숙박·방문객 체류",
+  "name": "여관",
+  "koreanName": "여관",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "hotel",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물",
+  "visualFocus": "객실 반복·로비·차양·서비스 출입",
+  "sourceRefs": [
+    "hotel",
+    "industry"
+  ],
+  "glb": "C17/ew3d-bld-cct-c17-06-b-v1.glb",
+  "preview": "C17/ew3d-bld-cct-c17-06-b-v1-preview.png",
+  "rearPreview": "C17/ew3d-bld-cct-c17-06-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.2224,
+    "depth": 5.2163,
+    "height": 5.7483
+  },
+  "dimensions": {
+    "width": 7.2224,
+    "depth": 5.2163,
+    "height": 5.7483
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.80815,
+    "side": "+Z"
+  },
+  "triangles": 1520,
+  "bytes": 197824,
+  "geometrySHA256": "00e2d885f2e4a7b602e147bca15c42d70f68d6390a65f3e16bc8fe4cc2b47419",
+  "fileSHA256": "c31866be2ac0622cc336e91f75a445914750ebbabe8cef510c07b703740c0e0f",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

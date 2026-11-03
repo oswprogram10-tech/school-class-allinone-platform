@@ -1,0 +1,86 @@
+{
+  "number": 295,
+  "koreanName": "크리핑코토네아스터",
+  "scientificName": "Cotoneaster dammeri",
+  "modeledTaxon": "Cotoneaster dammeri",
+  "slug": "cotoneaster-dammeri",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "크리핑코토네아스터"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-cotoneaster-dammeri-002-v1",
+  "glb": "295-cotoneaster-dammeri/ew3d-nature-flower-groundcover-cotoneaster-dammeri-002-v1.glb",
+  "preview": "295-cotoneaster-dammeri/ew3d-nature-flower-groundcover-cotoneaster-dammeri-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.131,
+    "depth": 1.3097,
+    "height": 0.3056
+  },
+  "triangles": 11912,
+  "bytes": 1508868,
+  "habit": "woody-mat",
+  "floralArchitecture": "berry",
+  "leafType": "tiny",
+  "signature": "woody-mat / berry / tiny 잎 / 5갈래 기본 화피",
+  "petalColor": "EDDACD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.04692210063207514,
+        0.005012777690584339,
+        -0.07924887948526343
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.11766541671714947,
+        0.005012777690584339,
+        -0.05736540740255841
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.11706117119430512,
+        0.005012777690584339,
+        -0.001721430876663571
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.1397346083105071,
+        0.005012777690584339,
+        -0.3066348349676128
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.14962976364278285,
+        0.005012777690584339,
+        0.19857693986311026
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "3fa723be04bcf4614a682f51fa7226a545704101b732d2f48bb5ebd972462548",
+  "fileSHA256": "ede5841d73c0387157ab783caea3481eb4243cf12b741b0401651293e49c4545",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

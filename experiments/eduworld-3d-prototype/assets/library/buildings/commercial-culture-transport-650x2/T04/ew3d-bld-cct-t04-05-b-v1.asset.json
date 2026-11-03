@@ -1,0 +1,52 @@
+{
+  "number": 1042,
+  "assetId": "ew3d-bld-cct-t04-05-b-v1",
+  "candidateId": "T04-05",
+  "groupId": "T04",
+  "domain": "교통",
+  "family": "도시철도·노면전차",
+  "name": "트램 정류장 구조물",
+  "koreanName": "트램 정류장 구조물",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "shelter",
+  "interiorType": "none",
+  "assetUnit": "독립 건물/승하차 구조물",
+  "visualFocus": "지상·고가·지하 전환·수직 출입",
+  "sourceRefs": [
+    "rail",
+    "transport"
+  ],
+  "glb": "T04/ew3d-bld-cct-t04-05-b-v1.glb",
+  "preview": "T04/ew3d-bld-cct-t04-05-b-v1-preview.png",
+  "rearPreview": "T04/ew3d-bld-cct-t04-05-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.2563,
+    "depth": 2.4709,
+    "height": 2.9783
+  },
+  "dimensions": {
+    "width": 5.2563,
+    "depth": 2.4709,
+    "height": 2.9783
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 1.13045,
+    "side": "+Z"
+  },
+  "triangles": 344,
+  "bytes": 49556,
+  "geometrySHA256": "3151eee78ae329e5f643648630761df9f493b82fc4878f38bb9f5bbbadc9e009",
+  "fileSHA256": "b8e7c4c9a908a7a8245d1fa540b08f3a67c979e81b61ca2f00969cd9433dca1c",
+  "collisionRecommendation": "non-blocking decorative open structure; no indoor portal",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

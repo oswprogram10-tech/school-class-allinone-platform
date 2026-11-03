@@ -1,0 +1,77 @@
+{
+  "number": 69,
+  "koreanName": "세쿼이아",
+  "scientificName": "Sequoia sempervirens",
+  "slug": "sequoia-sempervirens",
+  "groupNumber": 14,
+  "group": "거대목·습지 침엽수",
+  "architecture": "redwood",
+  "signature": "키 큰 붉은 줄기·높은 수관·두꺼운 수피",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-sequoia-sempervirens-002-v1",
+  "glb": "069-sequoia-sempervirens/ew3d-nature-conifer-sequoia-sempervirens-002-v1.glb",
+  "preview": "069-sequoia-sempervirens/ew3d-nature-conifer-sequoia-sempervirens-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.8615,
+    "depth": 5.74,
+    "height": 11.6333
+  },
+  "triangles": 19926,
+  "bytes": 2518320,
+  "geometrySHA256": "116ba572bbe29c3d8d7e68e66890f50057163391a39ccebcbcfc69412e468312",
+  "fileSHA256": "eabf47881ac60bbdf00bdccd591df844602748d1b2388b418c57cc2832ba482c",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.405192601365745,
+        0.005319430386458674,
+        -0.04883124604468159
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.35227292083470246,
+        2.969319430386458,
+        -0.01974552188542808
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.4826636068519893,
+        11.348319430386457,
+        -0.16433595755038882
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.5124299999999999,
+      "height": 2.9639999999999995,
+      "center": [
+        -0.405192601365745,
+        1.4873194303864585,
+        -0.04883124604468159
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

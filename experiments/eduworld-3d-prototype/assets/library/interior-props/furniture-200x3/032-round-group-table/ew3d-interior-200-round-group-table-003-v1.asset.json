@@ -1,0 +1,55 @@
+{
+  "number": 32,
+  "localIndex": 1,
+  "groupNumber": 4,
+  "group": "테이블",
+  "koreanName": "원형 모둠 테이블",
+  "scientificName": "round group table",
+  "slug": "round-group-table",
+  "form": "round-group-table",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "원형 상판 · 다단·모듈형",
+  "designFeatures": [
+    "원형 상판",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-round-group-table-003-v1",
+  "glb": "032-round-group-table/ew3d-interior-200-round-group-table-003-v1.glb",
+  "preview": "032-round-group-table/ew3d-interior-200-round-group-table-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.378,
+    "depth": 1.261,
+    "height": 0.74
+  },
+  "triangles": 328,
+  "bytes": 47380,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.744,
+        0.0
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "029bf61316a96d35a8b496b58db01d075bc0067a9350e92201064fb543a08303",
+  "fileSHA256": "915a93dc4f8fce1c47c3398de71ab2f1843ea8e00d30067d17ea48feb80b0d93",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

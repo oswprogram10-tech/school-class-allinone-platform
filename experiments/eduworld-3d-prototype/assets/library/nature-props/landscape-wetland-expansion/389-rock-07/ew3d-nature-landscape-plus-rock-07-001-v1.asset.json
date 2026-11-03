@@ -1,0 +1,54 @@
+{
+  "number": 389,
+  "koreanName": "매끈한 강바위",
+  "scientificName": "designed landscape asset",
+  "group": "바위",
+  "groupNumber": 13,
+  "kind": "extra",
+  "form": "rock",
+  "designIndex": 6,
+  "variantCount": 1,
+  "seed": 11004,
+  "height": 1.0,
+  "slug": "rock-07",
+  "placement": "ground-root",
+  "sourceScope": "게임용 독자 조형",
+  "visualSignature": "매끈한 강바위",
+  "variant": 1,
+  "variantName": "매끈한 강바위",
+  "assetId": "ew3d-nature-landscape-plus-rock-07-001-v1",
+  "glb": "389-rock-07/ew3d-nature-landscape-plus-rock-07-001-v1.glb",
+  "preview": "389-rock-07/ew3d-nature-landscape-plus-rock-07-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.5985,
+    "depth": 1.3232,
+    "height": 0.45
+  },
+  "triangles": 92,
+  "bytes": 17116,
+  "anchors": {
+    "placement": {
+      "position": [
+        0.038452832579245866,
+        0.0,
+        0.004905249373229337
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "bed3c771993106bb77af35f48738deb5df67f65d58203c8ed6b2ef6106adf0ce",
+  "fileSHA256": "c853c591523b4821f630ba63503888998954639dca702d3e4c3a73ffb4ecb22a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

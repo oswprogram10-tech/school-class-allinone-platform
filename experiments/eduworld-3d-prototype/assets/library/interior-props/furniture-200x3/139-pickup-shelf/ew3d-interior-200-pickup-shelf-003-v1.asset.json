@@ -1,0 +1,143 @@
+{
+  "number": 139,
+  "localIndex": 8,
+  "groupNumber": 14,
+  "group": "카페·식당 가구",
+  "koreanName": "셀프 픽업 선반",
+  "scientificName": "pickup shelf",
+  "slug": "pickup-shelf",
+  "form": "pickup-shelf",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "4열·3단 수납 · 다단·모듈형",
+  "designFeatures": [
+    "4열·3단 수납",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-pickup-shelf-003-v1",
+  "glb": "139-pickup-shelf/ew3d-interior-200-pickup-shelf-003-v1.glb",
+  "preview": "139-pickup-shelf/ew3d-interior-200-pickup-shelf-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.166,
+    "depth": 0.3686,
+    "height": 1.55
+  },
+  "triangles": 184,
+  "bytes": 32052,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.4372500000000001,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        -0.14575000000000002,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.14574999999999996,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.43725000000000014,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        -0.4372500000000001,
+        0.5506666666666666,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        -0.14575000000000002,
+        0.5506666666666666,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-06": {
+      "position": [
+        0.14574999999999996,
+        0.5506666666666666,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-07": {
+      "position": [
+        0.43725000000000014,
+        0.5506666666666666,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-08": {
+      "position": [
+        -0.4372500000000001,
+        1.0523333333333333,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-09": {
+      "position": [
+        -0.14575000000000002,
+        1.0523333333333333,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-10": {
+      "position": [
+        0.14574999999999996,
+        1.0523333333333333,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-11": {
+      "position": [
+        0.43725000000000014,
+        1.0523333333333333,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "98f8d247b45a67049701f7c59a52d131e05534729b5b6ff02eb0d30425ccc520",
+  "fileSHA256": "e1cb66351548fb4a44668ac695d0d2e54154400a6d5e75b9ba10c684c85520f1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

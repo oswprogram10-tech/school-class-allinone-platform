@@ -1,0 +1,159 @@
+{
+  "number": 26,
+  "slug": "teacher",
+  "koreanName": "교사·안내 성인",
+  "variant": 2,
+  "variantName": "지도 들기",
+  "group": "인물",
+  "folder": "characters",
+  "assetId": "ew3d-characters-teacher-002",
+  "glb": "characters/ew3d-characters-teacher-002-v1.glb",
+  "preview": "characters/ew3d-characters-teacher-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6548,
+    "depth": 0.6896,
+    "height": 1.7183
+  },
+  "triangles": 2932,
+  "bytes": 380016,
+  "geometrySHA256": "c278875de02c92b7aaf979839d789c6829885485be2621e2f620ad254bc165d9",
+  "fileSHA256": "5018d3675847d8859384aa2d3ed01a48267b8afa149b9edc574a022abd199870",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.18248696902522316,
+        1.1324141153915284,
+        0.2739298636293012
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.18248696902522316,
+        1.1324141153915284,
+        0.2739298636293012
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.04289517224851717,
+        1.5799235844467079,
+        0.05174661157729712
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04289517224851717,
+        1.5799235844467079,
+        0.05174661157729712
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.5647904139955664,
+        -0.08567681062628564
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.048105964062269094
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.14276921694326283,
+        0.0,
+        -0.10714586580572365
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.14276921694326283,
+        0.0,
+        0.01093393768118545
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0500567251812356,
+        0.5369257895774169
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.04915,
+        0.34477774572144665
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "rule": "높이1.6~1.8 제안. 학생과 같은 스타일로 만들고 얼굴보다 자세·휴대 소품이 먼 거리에서 읽히게 합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none",
+  "sidePreview": "characters/ew3d-characters-teacher-002-v1-side.png",
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "suit 역할 의상",
+    "both 정적 자세",
+    "badge 착용 소품",
+    "map 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "visualSignature": "뒤로 묶은 머리 · suit 역할 의상 · both 정적 자세 · badge 착용 소품 · map 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "frontAxis": "+Z",
+  "nominalBodyHeightGameUnits": 1.748,
+  "roleConfiguration": {
+    "wear": "suit",
+    "headgear": "none",
+    "primary": "map",
+    "secondary": "badge",
+    "pose": "both"
+  }
+}

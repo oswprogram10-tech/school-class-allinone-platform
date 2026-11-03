@@ -1,0 +1,52 @@
+{
+  "number": 868,
+  "assetId": "ew3d-bld-cct-l16-08-b-v1",
+  "candidateId": "L16-08",
+  "groupId": "L16",
+  "domain": "문화·여가",
+  "family": "실내 놀이·가족 여가",
+  "name": "실내놀이터",
+  "koreanName": "실내놀이터",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "leisure",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물/점포 유형",
+  "visualFocus": "큰 입구·테마 실내·대기·보호 구역",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L16/ew3d-bld-cct-l16-08-b-v1.glb",
+  "preview": "L16/ew3d-bld-cct-l16-08-b-v1-preview.png",
+  "rearPreview": "L16/ew3d-bld-cct-l16-08-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.886,
+    "depth": 6.5267,
+    "height": 4.8983
+  },
+  "dimensions": {
+    "width": 6.886,
+    "depth": 6.5267,
+    "height": 4.8983
+  },
+  "entrance": {
+    "x": -1.11856,
+    "y": 0.18,
+    "z": 2.81335,
+    "side": "+Z"
+  },
+  "triangles": 1184,
+  "bytes": 155520,
+  "geometrySHA256": "9241d145488968f5c23c45fddc9b0fd3dddc2e339adb9daacc73ac28c299185d",
+  "fileSHA256": "e041e7f79a5a5c63a8ac641200094bdb200222b4dc5053827013479e9f91c13d",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

@@ -1,0 +1,73 @@
+{
+  "number": 49,
+  "koreanName": "멜리카 우니플로라",
+  "scientificName": "Melica uniflora",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "sparse-grains",
+  "height": 0.4,
+  "seed": 3003038868,
+  "variantCount": 2,
+  "slug": "melica-uniflora",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가지 끝의 드문 낟알",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-melica-uniflora-001-v1",
+  "glb": "049-melica-uniflora/ew3d-nature-landscape-plus-melica-uniflora-001-v1.glb",
+  "preview": "049-melica-uniflora/ew3d-nature-landscape-plus-melica-uniflora-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4836,
+    "depth": 0.3906,
+    "height": 0.419
+  },
+  "triangles": 3240,
+  "bytes": 415296,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.12783831918998492,
+        0.0003537768567838099,
+        -0.03354030976152669
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.08064568438090895,
+        0.0003537768567838099,
+        0.04751881132960059
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        0.007838319189984927,
+        0.0003537768567838099,
+        -0.03354030976152669
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "86cff2319440cdd48310bae90f293a6210b773d9cde5b3ea2392fb70710a27cd",
+  "fileSHA256": "7198a1415658f6d246e685d36aa9a1537d53255d55a391ac03ce1f180d82b22f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

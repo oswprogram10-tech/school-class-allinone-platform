@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 62,
+  "slug": "teachingclock",
+  "variant": 1,
+  "koreanName": "톱니 시계 단면 모형",
+  "variationName": "기어 노출 원형 시계",
+  "assetId": "ew3d-prop-edu-teachingclock-001",
+  "glb": "ew3d-prop-edu-teachingclock-001-v1.glb",
+  "preview": "ew3d-prop-edu-teachingclock-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8667,
+    "depth": 0.65,
+    "height": 1.0508
+  },
+  "triangles": 1994,
+  "bytes": 257560,
+  "meshSHA256": "e968e34d63d8d8386b99b9ca69002142dec040da255d33d741aad6acefa8f8e3",
+  "features": [
+    "teaching clock with exposed pair of gears"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

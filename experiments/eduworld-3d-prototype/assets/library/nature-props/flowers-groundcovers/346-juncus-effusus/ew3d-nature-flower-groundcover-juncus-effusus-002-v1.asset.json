@@ -1,0 +1,86 @@
+{
+  "number": 346,
+  "koreanName": "골풀",
+  "scientificName": "Juncus effusus",
+  "modeledTaxon": "Juncus effusus",
+  "slug": "juncus-effusus",
+  "groupNumber": 10,
+  "group": "습지·물가",
+  "groups": [
+    "습지·물가"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "골풀"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-juncus-effusus-002-v1",
+  "glb": "346-juncus-effusus/ew3d-nature-flower-groundcover-juncus-effusus-002-v1.glb",
+  "preview": "346-juncus-effusus/ew3d-nature-flower-groundcover-juncus-effusus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5324,
+    "depth": 0.8469,
+    "height": 0.4695
+  },
+  "triangles": 1968,
+  "bytes": 255624,
+  "habit": "grass",
+  "floralArchitecture": "rush",
+  "leafType": "needle",
+  "signature": "grass / rush / needle 잎",
+  "petalColor": "BDAE87",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.01790525785315311,
+        0.001117087179192,
+        -0.03543659353054876
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.1041288001582765,
+        0.001117087179192,
+        -0.008764526325825205
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.18196123637014475,
+        0.001117087179192,
+        0.05905560184340046
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.13102722647322868,
+        0.001117087179192,
+        -0.3125797024080784
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.1430876640046304,
+        0.001117087179192,
+        0.30318375413921794
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "afa6b5be577fe5ea608ff9ae4f91be38b9f25d949feb2635ee9017bb677c5ace",
+  "fileSHA256": "6f480b372e5a4705256df3869752952019f793a968017099d8a3ef244c06e717",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

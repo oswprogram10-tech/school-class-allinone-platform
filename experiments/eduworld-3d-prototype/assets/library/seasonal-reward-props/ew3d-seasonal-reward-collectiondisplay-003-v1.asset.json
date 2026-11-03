@@ -1,0 +1,55 @@
+{
+  "number": 59,
+  "slug": "collectiondisplay",
+  "koreanName": "수집 전시대",
+  "variant": 3,
+  "variantName": "학급 공동 전시",
+  "group": "성취·행사·계절",
+  "folder": "seasonal-reward-props",
+  "assetId": "ew3d-seasonal-reward-collectiondisplay-003",
+  "glb": "seasonal-reward-props/ew3d-seasonal-reward-collectiondisplay-003-v1.glb",
+  "preview": "seasonal-reward-props/ew3d-seasonal-reward-collectiondisplay-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.97,
+    "depth": 0.57,
+    "height": 1.02
+  },
+  "triangles": 72,
+  "bytes": 14380,
+  "geometrySHA256": "669d3d61680fcb7bbfae43b7235ae2239b47785ea002694196d90d4b4f995e7e",
+  "fileSHA256": "8c7204a0c6cdf7ef822b4fad40d0eba6dde275a7e03103b77f7ab00b97492468",
+  "anchors": {
+    "slot.0": {
+      "position": [
+        -0.7,
+        0.72,
+        0.0
+      ]
+    },
+    "slot.1": {
+      "position": [
+        0.0,
+        1.02,
+        0.0
+      ]
+    },
+    "slot.2": {
+      "position": [
+        0.7,
+        0.8200000000000001,
+        0.0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "폭1~2.5. 전시물과 빈 받침을 분리하고 각 슬롯의 위치·방향을 기록해 교체 가능하게 만듭니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

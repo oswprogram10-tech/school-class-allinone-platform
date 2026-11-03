@@ -1,0 +1,79 @@
+{
+  "number": 53,
+  "koreanName": "왕버들",
+  "scientificName": "Salix chaenomeloides",
+  "slug": "salix-chaenomeloides",
+  "groupNumber": 11,
+  "group": "버드나무",
+  "architecture": "veteran-willow",
+  "leafType": "lance",
+  "signature": "아주 굵은 줄기·넓은 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-salix-chaenomeloides-002-v1",
+  "glb": "053-salix-chaenomeloides/ew3d-nature-broadleaf-salix-chaenomeloides-002-v1.glb",
+  "preview": "053-salix-chaenomeloides/ew3d-nature-broadleaf-salix-chaenomeloides-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 8.4261,
+    "depth": 8.6543,
+    "height": 7.2856
+  },
+  "triangles": 3468,
+  "bytes": 444036,
+  "geometrySHA256": "48a8aeca7258892fbaf7b4ac188a14bc733764f02875973aa3ad9873b97545ba",
+  "fileSHA256": "b4dade088a9efed666c31f8c5a08ed161685d1673190c215b4656edfb7ecd081",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.10278490143948327,
+        0.0066987636834000925,
+        -0.04073930194936004
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.09666925707177587,
+        1.8826987636834005,
+        0.0038952470449472656
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.16040818000605178,
+        5.859818763683402,
+        -0.010494342238173991
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.4916620800000001,
+      "height": 1.8760000000000003,
+      "center": [
+        0.10278490143948327,
+        0.9446987636834002,
+        -0.04073930194936004
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

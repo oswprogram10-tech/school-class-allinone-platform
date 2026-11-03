@@ -1,0 +1,42 @@
+ENTRY_SYNTHETIC_MOVEMENT {"actors":30,"indoor":20,"outdoor":10,"movementCommands":360,"elapsedMs":109,"physicalDevices":0}
+✔ entry data is optional, versioned, deterministic and copied without altering legacy lessons (250.5376ms)
+✔ all rotations and scales share Three Y-axis transforms, including non-square buildings (74.2647ms)
+✔ authored access corridors connect roads and reject off-road, water, blocked and mismatched routes (41.9436ms)
+✔ all actors may explore; entry is prepared then committed and does not finish a lesson round (224.8729ms)
+✔ remote entry, wrong token, stale epoch, expired load and cancelled load never enter (215.141ms)
+✔ duplicate commits are idempotent and delayed outdoor movement cannot move an indoor actor (208.003ms)
+✔ 30 actors share one building with valid spawns; other building instances stay distinct (392.2711ms)
+✔ indoor walls and furniture stop repeated movement; exits return to the same safe outside point (227.5754ms)
+✔ two copies of the same house have separate shared interiors (220.0655ms)
+✔ failed durable entry commit rolls back location and receipt together, then retries safely (318.5528ms)
+✔ freeze invalidates pending entry; gather, individual return, end and reconnect retain consistent locations (268.554ms)
+✔ pilot GLBs parse through the actual loader and have a genuinely open doorway (105.084ms)
+✔ interior cache stays bounded, releases resources, aborts loads, and frames portrait rooms (101.2943ms)
+✔ HTTP entry state is authoritative and new runtime/assets are served by the existing server (6724.2405ms)
+BULK_ENTRY_CATALOG {"buildings":1518,"templates":12,"elapsedMs":12882}
+✔ every building maps to a room and library-folder names cannot misclassify unrelated buildings (70.9637ms)
+✔ explicit open structures opt out of interior inference and bulk binding (2.1162ms)
+✔ 62 authored housing entrances survive compact catalog registration and display scale (67.8999ms)
+✔ shared rooms have 30 unique reachable spawns and an open route to their exit (400.1362ms)
+✔ every catalogue building can bind to its authored or inferred entrance on a synthetic map (12885.9754ms)
+✔ batch connection preserves the input, reports an inaccessible door, and is idempotent (38.2918ms)
+✔ manual side entrances persist with safe world clearance and reject faraway coordinates or wrong room types (22.0322ms)
+✔ different building models share a template while authoritative entry and exit isolate their instances (307.1838ms)
+✔ teacher registration submits once, enters studio and displays actual library titles (21.3229ms)
+✔ teacher optimistic conflict preserves unsaved fields and uses local-compatible POST update (83.2723ms)
+✔ student entry submits private codes and redirects with only a public actor selector (6.1697ms)
+✔ Stage 2: Asset registry tracks built-in and blockout assets with metadata (3.5876ms)
+✔ Stage 2: Lessons accept registered blockout models and reject unknown assets (64.7217ms)
+✔ Stage 1: Versioned manual road graph creation, validation and normalization (1.6824ms)
+✔ Stage 1: Server rejects invalid manual road placement (off land, steep slope, disconnected) (14.1988ms)
+✔ Stage 1: Teacher manual road connects landmarks and supports straight and curved segments (7.6238ms)
+✔ Stage 1: Reverting from manual road mode back to auto restores seed generation (33.566ms)
+✔ Stage 1 & 2: Integration packaging, manifests and runtime files are consistent (1378.6574ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14772.6308

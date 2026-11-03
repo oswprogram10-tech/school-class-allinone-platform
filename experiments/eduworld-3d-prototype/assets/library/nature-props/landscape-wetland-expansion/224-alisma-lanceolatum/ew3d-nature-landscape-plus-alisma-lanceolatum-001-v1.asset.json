@@ -1,0 +1,57 @@
+{
+  "number": 224,
+  "koreanName": "피침형택사",
+  "scientificName": "Alisma lanceolatum",
+  "group": "습지·물가 초화",
+  "groupNumber": 5,
+  "kind": "plant",
+  "form": "water-plantain",
+  "height": 0.55,
+  "seed": 3391409739,
+  "variantCount": 2,
+  "slug": "alisma-lanceolatum",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "뿌리 잎과 성긴 분지 꽃대",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-alisma-lanceolatum-001-v1",
+  "glb": "224-alisma-lanceolatum/ew3d-nature-landscape-plus-alisma-lanceolatum-001-v1.glb",
+  "preview": "224-alisma-lanceolatum/ew3d-nature-landscape-plus-alisma-lanceolatum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5958,
+    "depth": 0.4523,
+    "height": 0.4985
+  },
+  "triangles": 3132,
+  "bytes": 400948,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.01739857046739146,
+        0.000613787779615506,
+        -0.03922270549380104
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "35cdf8986aabe412dd20cbc94a0dbcf2f6d670062707db9ada827245eb486db6",
+  "fileSHA256": "2f6f695b1a83a02ac1a90f66e338d5507e84376c6586d52a5455215ebd3e9a99",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

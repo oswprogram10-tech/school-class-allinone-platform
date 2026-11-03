@@ -1,0 +1,138 @@
+{
+  "number": 117,
+  "groupNumber": 15,
+  "group": "민물 어류",
+  "koreanName": "미꾸라지",
+  "slug": "loach",
+  "silhouetteCue": "가늘고 긴 몸·작은 지느러미·입가 수염",
+  "habitat": "하천·연못·호수·수조",
+  "placement": "underwater",
+  "scaleClass": "미소형–중형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/117-loach/ew3d-a160-loach-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "loach",
+  "form": "loach",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-loach-001-v1",
+  "glb": "117-loach/ew3d-a160-loach-001-v1.glb",
+  "preview": "117-loach/ew3d-a160-loach-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0702,
+    "depth": 0.1597,
+    "height": 0.0318
+  },
+  "triangles": 912,
+  "bytes": 125096,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.00444306546189415,
+        0.02070252235120365,
+        0.07168343485908545
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.004255258399037013,
+        0.02070252235120365,
+        0.07193384427622831
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "swim-centre": {
+      "position": [
+        3.469446951953614e-18,
+        0.01967290936862639,
+        0.01447703614205318
+      ],
+      "kind": "swim-centre"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.015907883255741766,
+        0.07986362319860615
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "가늘고 긴 몸·낮은 등지느러미",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 117,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.17,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "bodyPlan": "fish",
+    "pectoralFinCount": 2,
+    "tailFinPlane": "vertical-YZ"
+  },
+  "recommendedDisplayScale": 1.8782017894051408,
+  "appliedScale": 1.0,
+  "geometrySHA256": "bfddafa823aa435408e202c598e2ace8ed642e54677c79c0996d728adadced3d",
+  "fileSHA256": "86b7b0c8f5a03758cd91ea7083eb73f4c119d9f045d1dd736e9c408ad835c110",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "117-loach/ew3d-a160-loach-001-v1-side.png",
+  "visualSignature": "가늘고 긴 몸·낮은 등지느러미 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 117,
+    "face": "작은 옆눈과 입 주변 대비를 조금 높임",
+    "identity": "가늘고 긴 머리와 작은 입 유지",
+    "caution": "얼굴을 둥근 금붕어처럼 바꾸지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

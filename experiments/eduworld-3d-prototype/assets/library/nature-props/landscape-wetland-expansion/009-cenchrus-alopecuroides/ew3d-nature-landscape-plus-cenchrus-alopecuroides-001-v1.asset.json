@@ -1,0 +1,73 @@
+{
+  "number": 9,
+  "koreanName": "수크령",
+  "scientificName": "Cenchrus alopecuroides",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "bottlebrush",
+  "height": 0.65,
+  "seed": 490020343,
+  "variantCount": 2,
+  "slug": "cenchrus-alopecuroides",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "병솔형 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-cenchrus-alopecuroides-001-v1",
+  "glb": "009-cenchrus-alopecuroides/ew3d-nature-landscape-plus-cenchrus-alopecuroides-001-v1.glb",
+  "preview": "009-cenchrus-alopecuroides/ew3d-nature-landscape-plus-cenchrus-alopecuroides-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7459,
+    "depth": 0.5998,
+    "height": 0.7057
+  },
+  "triangles": 3672,
+  "bytes": 469748,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.12325455735801177,
+        0.000582014374018197,
+        -0.05706609048120398
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1251888802306368,
+        0.000582014374018197,
+        0.03952936215238939
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.019745442641988242,
+        0.000582014374018197,
+        -0.05706609048120398
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "3d505e4649e84e5b602a502f9ef73685b0e6c563232930114f914ca9a36f2268",
+  "fileSHA256": "60e3dde4b45d066b04fa1de79946083568096ecb56e03cd414d86a64cfd40fe9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

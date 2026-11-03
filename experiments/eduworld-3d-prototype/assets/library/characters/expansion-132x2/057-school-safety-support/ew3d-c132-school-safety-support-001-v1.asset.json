@@ -1,0 +1,170 @@
+{
+  "number": 57,
+  "groupNumber": 10,
+  "group": "치안·교통·안전",
+  "name": "학교 안전 지원 인력",
+  "slug": "school-safety-support",
+  "kind": "character",
+  "identifyingFeatures": "안전 조끼·정지 안내판·횡단 안내 손짓",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "학교 안전 지원 인력",
+  "scientificName": "school safety support",
+  "form": "school-safety-support",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-school-safety-support-001-v1",
+  "glb": "057-school-safety-support/ew3d-c132-school-safety-support-001-v1.glb",
+  "preview": "057-school-safety-support/ew3d-c132-school-safety-support-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8369,
+    "depth": 0.4416,
+    "height": 1.7514
+  },
+  "nominalBodyHeightGameUnits": 1.714,
+  "triangles": 3000,
+  "bytes": 388556,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.31064773830207904,
+        0.9550176741956744,
+        0.09379276342523217
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.27468567491462464,
+        0.9550176741956744,
+        0.15027230329701935
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.0744194955365167,
+        1.575984542567851,
+        0.15850804711105088
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.007650410400814801,
+        1.575984542567851,
+        0.15850804711105088
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.03338454256785095,
+        1.5608891019112097,
+        0.027044216304029117
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.03338454256785095,
+        0.0,
+        0.0629857416769846
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.15147812593613327,
+        0.0,
+        0.0629857416769846
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.08470904080043137,
+        0.0,
+        0.0629857416769846
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.03338454256785095,
+        1.047438739440417,
+        0.6226466367701485
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.03338454256785095,
+        0.05,
+        0.22082038310050628
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "vest 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "badge 착용 소품",
+    "stop 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "cap",
+    "primary": "stop",
+    "secondary": "badge",
+    "pose": "single"
+  },
+  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · single 정적 자세 · cap 머리 장비 · badge 착용 소품 · stop 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "6cb2228127fcfd92bf8df81f74f0da32e86a5e4e7090c7414480c94ba4c1020e",
+  "fileSHA256": "5e4b3242e0a568b4df12ffc071f4661654193ad0d8295410c86b5bc1ac743566",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "057-school-safety-support/ew3d-c132-school-safety-support-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

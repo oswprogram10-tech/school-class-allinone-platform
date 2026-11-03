@@ -1,0 +1,84 @@
+{
+  "number": 73,
+  "groupNumber": 13,
+  "group": "수상 이동 수단",
+  "name": "노 젓는 보트",
+  "slug": "rowing-boat",
+  "identifyingStructure": "열린 선체·좌판·노",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "노 젓는 보트",
+  "scientificName": "rowing boat",
+  "form": "rowing-boat",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "water-surface",
+  "variant": 3,
+  "variantName": "다단 장비·운반형",
+  "visualSignature": "내부를 비운 이중 선체 · 열린 좌석·양쪽 노 · 좌석·갑판 구성 3",
+  "designFeatures": [
+    "내부를 비운 이중 선체",
+    "열린 좌석·양쪽 노",
+    "좌석·갑판 구성 3"
+  ],
+  "assetId": "ew3d-v96-rowing-boat-003-v1",
+  "glb": "073-rowing-boat/ew3d-v96-rowing-boat-003-v1.glb",
+  "preview": "073-rowing-boat/ew3d-v96-rowing-boat-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.4,
+    "depth": 2.7,
+    "height": 0.6085
+  },
+  "triangles": 232,
+  "bytes": 36080,
+  "frontAxis": "-Z",
+  "anchors": {
+    "waterline": {
+      "position": [
+        -0.0,
+        0.24,
+        -0.0
+      ],
+      "kind": "water-surface"
+    },
+    "boarding": {
+      "position": [
+        -0.53,
+        0.24,
+        0.2
+      ],
+      "kind": "boarding-reference"
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.3499999999999999
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "f929511cb2d8767401aa6670f52f0e12eca5be895250d2dc5aa561579f538e58",
+  "fileSHA256": "b765dc86fb7b85bcdc7349f2f31a6f6389b018a8d3c69b5e9563ddd2a245cbf5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

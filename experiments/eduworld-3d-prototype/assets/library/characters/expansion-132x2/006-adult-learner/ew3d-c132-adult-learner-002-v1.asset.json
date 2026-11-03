@@ -1,0 +1,173 @@
+{
+  "number": 6,
+  "groupNumber": 1,
+  "group": "학생·학습자",
+  "name": "성인 학습자",
+  "slug": "adult-learner",
+  "kind": "character",
+  "identifyingFeatures": "성인 비율·학습 가방·자료철",
+  "existingReferences": [
+    "ew3d-characters-student-001-v1.glb",
+    "ew3d-characters-student-002-v1.glb",
+    "ew3d-characters-student-003-v1.glb"
+  ],
+  "referenceNotes": "공통 신체·포즈 참고이며 해당 세부 유형의 제작 완료를 뜻하지 않음",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "성인 학습자",
+  "scientificName": "adult learner",
+  "form": "adult-learner",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-adult-learner-002-v1",
+  "glb": "006-adult-learner/ew3d-c132-adult-learner-002-v1.glb",
+  "preview": "006-adult-learner/ew3d-c132-adult-learner-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.645,
+    "depth": 0.6251,
+    "height": 1.765
+  },
+  "nominalBodyHeightGameUnits": 1.765,
+  "triangles": 3048,
+  "bytes": 394980,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.17976753939248696,
+        1.1632017254807978,
+        0.18567645898989052
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.17976753939248696,
+        1.1632017254807978,
+        0.18567645898989052
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.04225594631837517,
+        1.6228778982685277,
+        -0.03319580750103274
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04225594631837517,
+        1.6228778982685277,
+        -0.03319580750103274
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.607333293391648,
+        -0.16857133922471615
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.1315603752321453
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.1406416631717692,
+        0.0,
+        -0.18972046150618518
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.1406416631717692,
+        0.0,
+        -0.07340028895810541
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0786052363549217,
+        0.44475320693788634
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.3125711926787048
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "shirt 역할 의상",
+    "both 정적 자세",
+    "glasses 착용 소품",
+    "laptop 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "shirt",
+    "headgear": "none",
+    "primary": "laptop",
+    "secondary": "glasses",
+    "pose": "both"
+  },
+  "visualSignature": "짧은 머리 · shirt 역할 의상 · both 정적 자세 · glasses 착용 소품 · laptop 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "17626f3678e9446b7b5ec5e4ddf4d993d112640277ad3a9ed4a4b7f8e1ef73df",
+  "fileSHA256": "d66ec0dca7a750f4d81ca28cc2790a7c27f206af436744bc734b2202df216035",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "006-adult-learner/ew3d-c132-adult-learner-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

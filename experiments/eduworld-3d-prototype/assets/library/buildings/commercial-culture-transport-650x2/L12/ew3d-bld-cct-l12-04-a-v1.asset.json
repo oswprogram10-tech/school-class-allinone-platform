@@ -1,0 +1,52 @@
+{
+  "number": 783,
+  "assetId": "ew3d-bld-cct-l12-04-a-v1",
+  "candidateId": "L12-04",
+  "groupId": "L12",
+  "domain": "문화·여가",
+  "family": "실내 구기·라켓 운동",
+  "name": "배드민턴 전용관",
+  "koreanName": "배드민턴 전용관",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "sports",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물",
+  "visualFocus": "큰 무주공간·코트 채광·관람석",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L12/ew3d-bld-cct-l12-04-a-v1.glb",
+  "preview": "L12/ew3d-bld-cct-l12-04-a-v1-preview.png",
+  "rearPreview": "L12/ew3d-bld-cct-l12-04-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 10.385,
+    "depth": 10.265,
+    "height": 4.68
+  },
+  "dimensions": {
+    "width": 10.385,
+    "depth": 10.265,
+    "height": 4.68
+  },
+  "entrance": {
+    "x": -0.0225,
+    "y": 0.18,
+    "z": 4.6825,
+    "side": "+Z"
+  },
+  "triangles": 828,
+  "bytes": 110632,
+  "geometrySHA256": "e35ce7ce3b90413113b14dd995455f106dba3659bbb341d7759d5f95e0ff2b02",
+  "fileSHA256": "31b476ffd150d7e45168320abcfd9bc2b230f49237f6211808eecd32f2fc68cc",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

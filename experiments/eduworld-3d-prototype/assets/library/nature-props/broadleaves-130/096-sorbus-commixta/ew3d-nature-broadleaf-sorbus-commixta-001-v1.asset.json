@@ -1,0 +1,79 @@
+{
+  "number": 96,
+  "koreanName": "마가목",
+  "scientificName": "Sorbus commixta",
+  "slug": "sorbus-commixta",
+  "groupNumber": 20,
+  "group": "관상 열매 나무",
+  "architecture": "berries",
+  "leafType": "compound",
+  "signature": "깃꼴겹잎·붉은 열매송이",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-sorbus-commixta-001-v1",
+  "glb": "096-sorbus-commixta/ew3d-nature-broadleaf-sorbus-commixta-001-v1.glb",
+  "preview": "096-sorbus-commixta/ew3d-nature-broadleaf-sorbus-commixta-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.5855,
+    "depth": 4.1622,
+    "height": 4.3687
+  },
+  "triangles": 3744,
+  "bytes": 479388,
+  "geometrySHA256": "ec4ef28a1b9b53d6687bcb52e87c18238869e5ab1b2ab9024b9ba6dff557530e",
+  "fileSHA256": "77a3ce2c44a392885ad2f68e9461a3ae461a53c8b5985943421efedd6474afe7",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.02079969716205543,
+        0.0037419492785570087,
+        -0.04746640021086379
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.03843585321502251,
+        1.443741949278557,
+        -0.025523816228243984
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.043479906066349897,
+        3.513741949278557,
+        -0.037390120989386565
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.22679999999999995,
+      "height": 1.44,
+      "center": [
+        -0.02079969716205543,
+        0.723741949278557,
+        -0.04746640021086379
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

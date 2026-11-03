@@ -1,0 +1,96 @@
+{
+  "number": 159,
+  "localIndex": 8,
+  "groupNumber": 16,
+  "group": "침실 가구",
+  "koreanName": "화장대",
+  "scientificName": "dressing table",
+  "slug": "dressing-table",
+  "form": "dressing-table",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "네 다리 · 직선 상판 · 1열·1단 수납 · 기본 균형형",
+  "designFeatures": [
+    "네 다리",
+    "직선 상판",
+    "1열·1단 수납",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-dressing-table-001-v1",
+  "glb": "159-dressing-table/ew3d-interior-200-dressing-table-001-v1.glb",
+  "preview": "159-dressing-table/ew3d-interior-200-dressing-table-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.55,
+    "height": 1.465
+  },
+  "triangles": 516,
+  "bytes": 72240,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.734,
+        0.0
+      ],
+      "kind": "work-surface"
+    },
+    "static-hinge-reference-01": {
+      "position": [
+        -0.5025000000000001,
+        0.475,
+        0.21200000000000002
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-02": {
+      "position": [
+        0.2775,
+        0.475,
+        0.21200000000000002
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "blank-display-03": {
+      "position": [
+        0.0,
+        1.1,
+        -0.15700000000000003
+      ],
+      "kind": "blank-display",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "1775f9a257d4d01b90879706b3667d398a68c2117c72f951ec45f6ac68d73f8a",
+  "fileSHA256": "71856a0a197cb063c49b174257e658972dc6e643941f903ae1e2cbbb9355e7c8",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

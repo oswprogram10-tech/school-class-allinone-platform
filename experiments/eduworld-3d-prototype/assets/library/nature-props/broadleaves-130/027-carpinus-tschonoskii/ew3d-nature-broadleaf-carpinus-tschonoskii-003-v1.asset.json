@@ -1,0 +1,80 @@
+{
+  "number": 27,
+  "koreanName": "개서어나무",
+  "scientificName": "Carpinus tschonoskii",
+  "slug": "carpinus-tschonoskii",
+  "groupNumber": 6,
+  "group": "서어나무",
+  "architecture": "hornbeam",
+  "leafType": "toothed",
+  "signature": "회색 굴곡 줄기·정돈된 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-carpinus-tschonoskii-003-v1",
+  "glb": "027-carpinus-tschonoskii/ew3d-nature-broadleaf-carpinus-tschonoskii-003-v1.glb",
+  "preview": "027-carpinus-tschonoskii/ew3d-nature-broadleaf-carpinus-tschonoskii-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.7084,
+    "depth": 6.453,
+    "height": 5.7155
+  },
+  "triangles": 3336,
+  "bytes": 427632,
+  "geometrySHA256": "2d7624b13ccfdde38493b0428cd92934d94098403fd922b747013435bb6f5df3",
+  "fileSHA256": "6b95f280a62bcc1e89ca0cf16edc8c29838eddcd5f462da7eca2f3d6a31e347c",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.08004428107793249,
+        0.011940333694389337,
+        -0.22443651557330635
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.07874684498425386,
+        1.8935403336943892,
+        -0.22146766513833563
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.5710034093459332,
+        4.59834033369439,
+        -0.6729954047696354
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.29635199999999995,
+      "height": 1.8816,
+      "center": [
+        0.08004428107793249,
+        0.9527403336943893,
+        -0.22443651557330635
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

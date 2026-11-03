@@ -1,0 +1,52 @@
+{
+  "number": 842,
+  "assetId": "ew3d-bld-cct-l15-07-b-v1",
+  "candidateId": "L15-07",
+  "groupId": "L15",
+  "domain": "문화·여가",
+  "family": "경기장·야외 운동 부속",
+  "name": "골프연습장 건물",
+  "koreanName": "골프연습장 건물",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "grandstand",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "관람석·선수 출입·장비 반입",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L15/ew3d-bld-cct-l15-07-b-v1.glb",
+  "preview": "L15/ew3d-bld-cct-l15-07-b-v1-preview.png",
+  "rearPreview": "L15/ew3d-bld-cct-l15-07-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 11.76,
+    "depth": 5.464,
+    "height": 5.2683
+  },
+  "dimensions": {
+    "width": 11.76,
+    "depth": 5.464,
+    "height": 5.2683
+  },
+  "entrance": {
+    "x": -4.464,
+    "y": 0.18,
+    "z": 2.09176,
+    "side": "+Z"
+  },
+  "triangles": 1652,
+  "bytes": 214504,
+  "geometrySHA256": "ba38d05297844e9b9f9c963c723bdaf6cb599d6b13a3d374f93c97c2a2597646",
+  "fileSHA256": "839f590ed58515ed35ff98eddf5c9ad18e0774026c7317ace3b792777c30b4cb",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

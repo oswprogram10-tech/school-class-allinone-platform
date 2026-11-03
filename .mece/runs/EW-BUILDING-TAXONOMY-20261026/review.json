@@ -1,0 +1,13 @@
+{
+  "total": 650,
+  "groups": 60,
+  "counts": {
+    "상업·생활": 268,
+    "문화·여가": 216,
+    "교통": 166
+  },
+  "uniqueNames": true,
+  "uniqueIds": true,
+  "filters": "pass",
+  "uncaughtBrowserErrors": []
+}

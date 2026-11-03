@@ -1,0 +1,66 @@
+{
+  "candidateId": "HER-10",
+  "assetId": "ew3d-landmark-her-10-v1",
+  "koreanName": "숭례문",
+  "englishName": "Sungnyemun Gate",
+  "group": "역사·문화유산",
+  "glb": "HER-10/ew3d-landmark-her-10-v1.glb",
+  "preview": "HER-10/ew3d-landmark-her-10-v1-preview.png",
+  "sidePreview": "HER-10/ew3d-landmark-her-10-v1-side.png",
+  "rearPreview": "HER-10/ew3d-landmark-her-10-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 12.0,
+    "depth": 6.15,
+    "height": 9.1855
+  },
+  "triangles": 15000,
+  "bytes": 1895884,
+  "geometrySHA256": "5bab7f7c684ec7fa793559d0f34425723748dd2880118b8acb5f04184152b418",
+  "fileSHA256": "478cacdfa77e36e94cd5a61b2f6be975179db7859261f43850b2f7994f884726",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 0.0,
+    "side": "+Z",
+    "source": "authored ground portal"
+  },
+  "interiorType": "none",
+  "collisionRecommendation": "non-blocking decorative open structure; no elevated walking or indoor portal",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "관통 홍예문",
+    "석조 기단",
+    "목조 2층 겹지붕"
+  ],
+  "landmarkStructure": {
+    "roofStoreys": 2,
+    "throughArch": true
+  },
+  "openingProbes": [
+    {
+      "name": "gate-tunnel",
+      "origin": [
+        0.0,
+        1.0,
+        8.0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "maxDistance": 16
+    }
+  ],
+  "sourceReferences": [
+    "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?VdkVgwKey=11%2C00010000%2C11&pageNo=1_1_1_0"
+  ],
+  "sourceScope": "성문 본체; 성곽 별도",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "pilot awaiting user visual review"
+}

@@ -1,0 +1,57 @@
+{
+  "number": 212,
+  "koreanName": "창포",
+  "scientificName": "Acorus calamus",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "sweetflag",
+  "height": 0.65,
+  "seed": 4085789892,
+  "variantCount": 2,
+  "slug": "acorus-calamus",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "납작하고 긴 칼날형 잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-acorus-calamus-002-v1",
+  "glb": "212-acorus-calamus/ew3d-nature-landscape-plus-acorus-calamus-002-v1.glb",
+  "preview": "212-acorus-calamus/ew3d-nature-landscape-plus-acorus-calamus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4147,
+    "depth": 0.3816,
+    "height": 0.6225
+  },
+  "triangles": 480,
+  "bytes": 66064,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.012964976579353887,
+        0.0,
+        -0.004173992615973496
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "4e26def243ebcc24fca9f1bc2d3f0b59e699d87418ce44f0d93ce3a32851801d",
+  "fileSHA256": "ef80095ee29c2076dfe7108f6036ec782691d7865367765bd079e082d4857964",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

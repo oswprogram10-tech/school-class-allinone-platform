@@ -1,0 +1,33 @@
+{
+  "allPassed": true,
+  "models": 64,
+  "redesignedIndividualDoors": 51,
+  "retainedLouvreVestibule": 1,
+  "openLandmarksPreserved": 12,
+  "contacts": 726,
+  "unblockedDoorFaceSamples": 2499,
+  "preservedNonEntryBodyTriangles": 352488,
+  "contactErrorMax": 4.584425985498797e-07,
+  "placementCases": 512,
+  "UIEntryReturnExitChecks": 52,
+  "actualGLBRenders": 64,
+  "actualDoorRenders": 51,
+  "regressionsPassed": 50,
+  "unrelatedGLBsPreserved": 6006,
+  "protectedLandmarkGLBsPreserved": 13,
+  "catalogueIDsPreserved": 6031,
+  "catalogueCount": 6031,
+  "selectableAssets": 6049,
+  "totalTriangles": 441649,
+  "totalBytes": 56179876,
+  "pavilionStairs": {
+    "ascended": true,
+    "descended": true,
+    "deckY": 4.26,
+    "roofRestored": true
+  },
+  "productionDeployment": false,
+  "userVisualReview": "pending",
+  "priorSyntheticMapReconnectChecks": 4,
+  "priorMapLimitation": "Previously saved landmark-entry paths require explicit reconnection; personal saved data was not read or modified."
+}

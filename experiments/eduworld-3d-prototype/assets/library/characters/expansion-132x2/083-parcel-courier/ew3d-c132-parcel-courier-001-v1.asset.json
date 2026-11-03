@@ -1,0 +1,170 @@
+{
+  "number": 83,
+  "groupNumber": 14,
+  "group": "제조·정비·물류",
+  "name": "택배 배송원",
+  "slug": "parcel-courier",
+  "kind": "character",
+  "identifyingFeatures": "배송 가방·소포·휴대 단말기",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "택배 배송원",
+  "scientificName": "parcel courier",
+  "form": "parcel-courier",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-parcel-courier-001-v1",
+  "glb": "083-parcel-courier/ew3d-c132-parcel-courier-001-v1.glb",
+  "preview": "083-parcel-courier/ew3d-c132-parcel-courier-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6589,
+    "depth": 0.6091,
+    "height": 1.7698
+  },
+  "nominalBodyHeightGameUnits": 1.732,
+  "triangles": 3084,
+  "bytes": 399816,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.16342500748906597,
+        1.0740039542268287,
+        0.17069917919837038
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.18938788568689713,
+        1.0740039542268287,
+        0.17069917919837038
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.028484452699059373,
+        1.5925351386975013,
+        -0.018138733449164196
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.054447330896890536,
+        1.5925351386975013,
+        -0.018138733449164196
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.012981439098915581,
+        1.5772811694925406,
+        -0.15098316457971359
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.012981439098915581,
+        0.0,
+        -0.11466419028218797
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.10635233359295428,
+        0.0,
+        -0.11466419028218797
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.13231521179078543,
+        0.0,
+        -0.11466419028218797
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.012981439098915581,
+        1.058438679527889,
+        0.45087412377928215
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.012981439098915581,
+        0.05,
+        0.3045605416092505
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "vest 역할 의상",
+    "both 정적 자세",
+    "cap 머리 장비",
+    "mailbag 착용 소품",
+    "parcel 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "cap",
+    "primary": "parcel",
+    "secondary": "mailbag",
+    "pose": "both"
+  },
+  "visualSignature": "둥근 곱슬 머리 · vest 역할 의상 · both 정적 자세 · cap 머리 장비 · mailbag 착용 소품 · parcel 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "c7dd50538b384a3cdcaff0a8d74838fab2e78b39bd8e326cad904c4a3d3f1c03",
+  "fileSHA256": "9b050c07d1689af9afbfaed1c49e23cbadce77798beb6a4c946cab3a85213407",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "083-parcel-courier/ew3d-c132-parcel-courier-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

@@ -1,0 +1,78 @@
+{
+  "number": 244,
+  "koreanName": "산알리섬",
+  "scientificName": "Alyssum montanum",
+  "modeledTaxon": "Alyssum montanum",
+  "slug": "alyssum-montanum",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "산알리섬"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-alyssum-montanum-001-v1",
+  "glb": "244-alyssum-montanum/ew3d-nature-flower-groundcover-alyssum-montanum-001-v1.glb",
+  "preview": "244-alyssum-montanum/ew3d-nature-flower-groundcover-alyssum-montanum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.402,
+    "depth": 0.406,
+    "height": 0.1599
+  },
+  "triangles": 6456,
+  "bytes": 820848,
+  "habit": "mat",
+  "floralArchitecture": "corymb",
+  "leafType": "lance",
+  "signature": "mat / corymb / lance 잎 / 4갈래 기본 화피",
+  "petalColor": "EBD477",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.020390502323527862,
+        0.0036851952493168268,
+        -0.01130280932732132
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.055638073174985335,
+        0.0036851952493168268,
+        -0.01130280932732132
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.043272678840520995,
+        0.0036851952493168268,
+        0.04701825778949832
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.030610076721469336,
+        0.0036851952493168268,
+        -0.12775822594389008
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "79aaed6310ce40458e5434cb0cf808b8e9a8f73761c3ddf0573250ed799be7fa",
+  "fileSHA256": "e39435d27732b21a23cce5fe8af4a8354da054840546ad6d1e32c670cb4c6776",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

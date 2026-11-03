@@ -1,0 +1,80 @@
+{
+  "number": 42,
+  "koreanName": "팽나무",
+  "scientificName": "Celtis sinensis",
+  "slug": "celtis-sinensis",
+  "groupNumber": 9,
+  "group": "느티·팽나무 계열",
+  "architecture": "shade",
+  "leafType": "toothed",
+  "signature": "넓게 퍼지는 수관·회색 줄기",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-celtis-sinensis-003-v1",
+  "glb": "042-celtis-sinensis/ew3d-nature-broadleaf-celtis-sinensis-003-v1.glb",
+  "preview": "042-celtis-sinensis/ew3d-nature-broadleaf-celtis-sinensis-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.9328,
+    "depth": 7.1801,
+    "height": 5.9152
+  },
+  "triangles": 3096,
+  "bytes": 397336,
+  "geometrySHA256": "7f551cd330bcbb3a7d0734398033eccf79801cd7e77669285c7846a897253efc",
+  "fileSHA256": "4964d48a98e08b252f8feb73f8343d6fdfe41352ccc2f8fa9e3a06666ca3599f",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.01694301949000354,
+        0.02147164650426783,
+        0.035022590186411406
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.1347180773891146,
+        1.5404716465042678,
+        0.08524832669182394
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.8543446980193375,
+        4.760751646504268,
+        -0.13477571481743933
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.39809951999999993,
+      "height": 1.519,
+      "center": [
+        -0.01694301949000354,
+        0.7809716465042678,
+        0.035022590186411406
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

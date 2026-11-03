@@ -1,0 +1,80 @@
+{
+  "number": 96,
+  "koreanName": "마가목",
+  "scientificName": "Sorbus commixta",
+  "slug": "sorbus-commixta",
+  "groupNumber": 20,
+  "group": "관상 열매 나무",
+  "architecture": "berries",
+  "leafType": "compound",
+  "signature": "깃꼴겹잎·붉은 열매송이",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-sorbus-commixta-003-v1",
+  "glb": "096-sorbus-commixta/ew3d-nature-broadleaf-sorbus-commixta-003-v1.glb",
+  "preview": "096-sorbus-commixta/ew3d-nature-broadleaf-sorbus-commixta-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.8775,
+    "depth": 5.3186,
+    "height": 4.2883
+  },
+  "triangles": 4528,
+  "bytes": 578416,
+  "geometrySHA256": "2bf68e0dfe6b44590002f7fe2ba494ab525307af3f3d04996d3b3af2b1cca602",
+  "fileSHA256": "fbbc45d54dbf63edb15ffb13b74e980285904ca62d55a56d107d42f0047dd050",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.13203020563132428,
+        0.010559451732980684,
+        -0.08848286277580275
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.16569036499266732,
+        1.4217594517329808,
+        0.047196645123636666
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.13302989334171617,
+        3.450359451732981,
+        0.39064328744102034
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.22226399999999996,
+      "height": 1.4112,
+      "center": [
+        0.13203020563132428,
+        0.7161594517329807,
+        -0.08848286277580275
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

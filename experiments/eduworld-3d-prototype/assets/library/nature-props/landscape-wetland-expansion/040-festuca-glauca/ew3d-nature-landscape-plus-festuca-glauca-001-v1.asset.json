@@ -1,0 +1,73 @@
+{
+  "number": 40,
+  "koreanName": "블루페스큐",
+  "scientificName": "Festuca glauca",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "tuft",
+  "height": 0.25,
+  "seed": 3677870377,
+  "variantCount": 2,
+  "slug": "festuca-glauca",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "낮은 잎 다발",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-festuca-glauca-001-v1",
+  "glb": "040-festuca-glauca/ew3d-nature-landscape-plus-festuca-glauca-001-v1.glb",
+  "preview": "040-festuca-glauca/ew3d-nature-landscape-plus-festuca-glauca-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4058,
+    "depth": 0.2684,
+    "height": 0.2113
+  },
+  "triangles": 1272,
+  "bytes": 166588,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.10047259139330666,
+        0.00021997337333696778,
+        -0.037685193520528674
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.10801141217758721,
+        0.00021997337333696778,
+        0.04337392757059861
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.01952740860669333,
+        0.00021997337333696778,
+        -0.037685193520528674
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "7eee0a7836a067bc630d388437f557a646564e3112e3cb6af5c51dcc00d35f2b",
+  "fileSHA256": "692ba8e3c2ab6f055c4f81178a54f0c2bd0ec5d71c9ce010aa808add8548ded2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

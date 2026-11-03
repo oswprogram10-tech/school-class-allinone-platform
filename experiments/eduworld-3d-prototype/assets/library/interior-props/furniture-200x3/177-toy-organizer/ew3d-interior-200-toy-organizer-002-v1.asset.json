@@ -1,0 +1,112 @@
+{
+  "number": 177,
+  "localIndex": 6,
+  "groupNumber": 18,
+  "group": "유아·놀이 가구",
+  "koreanName": "장난감 정리함",
+  "scientificName": "toy organizer",
+  "slug": "toy-organizer",
+  "form": "toy-organizer",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "4열·3단 수납 · 손잡이 달린 장난감 분류함 · 보강·분할형",
+  "designFeatures": [
+    "4열·3단 수납",
+    "손잡이 달린 장난감 분류함",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-toy-organizer-002-v1",
+  "glb": "177-toy-organizer/ew3d-interior-200-toy-organizer-002-v1.glb",
+  "preview": "177-toy-organizer/ew3d-interior-200-toy-organizer-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.056,
+    "depth": 0.4326,
+    "height": 0.9
+  },
+  "triangles": 520,
+  "bytes": 74104,
+  "anchors": {
+    "shelf-surface-04": {
+      "position": [
+        -0.396,
+        0.3340000000000001,
+        -0.016799999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        -0.132,
+        0.3340000000000001,
+        -0.016799999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-06": {
+      "position": [
+        0.13199999999999995,
+        0.3340000000000001,
+        -0.016799999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-07": {
+      "position": [
+        0.3960000000000001,
+        0.3340000000000001,
+        -0.016799999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-08": {
+      "position": [
+        -0.396,
+        0.619,
+        -0.016799999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-09": {
+      "position": [
+        -0.132,
+        0.619,
+        -0.016799999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-10": {
+      "position": [
+        0.13199999999999995,
+        0.619,
+        -0.016799999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-11": {
+      "position": [
+        0.3960000000000001,
+        0.619,
+        -0.016799999999999995
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "ac52a4e60ffdf841b3c21fa7e23e352d116da8153d76f79521d720f64e3cec16",
+  "fileSHA256": "beda9516e00765fd75dd53b6e10ac6ee091171b036a6086e7f072a0468228a0f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

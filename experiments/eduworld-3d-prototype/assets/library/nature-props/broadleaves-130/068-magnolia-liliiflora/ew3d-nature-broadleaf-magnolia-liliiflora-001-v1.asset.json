@@ -1,0 +1,80 @@
+{
+  "number": 68,
+  "koreanName": "자목련",
+  "scientificName": "Magnolia liliiflora",
+  "slug": "magnolia-liliiflora",
+  "groupNumber": 14,
+  "group": "목련",
+  "architecture": "shrub",
+  "leafType": "large-oval",
+  "signature": "보라색 잔 모양 꽃·낮은 여러 줄기",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-magnolia-liliiflora-001-v1",
+  "glb": "068-magnolia-liliiflora/ew3d-nature-broadleaf-magnolia-liliiflora-001-v1.glb",
+  "preview": "068-magnolia-liliiflora/ew3d-nature-broadleaf-magnolia-liliiflora-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.0497,
+    "depth": 4.2818,
+    "height": 2.7505
+  },
+  "triangles": 7752,
+  "bytes": 984656,
+  "geometrySHA256": "a2c0872a6a3517f5a67459b713bd68ada89bd38e352e878b202af4bd28da7844",
+  "fileSHA256": "44e591fd2c94a639a9154f6b24ed0cb0a80f62d91d09878df79dc98661eefc6b",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        0.1721928056668991,
+        0.0018032561044526469,
+        -0.055156547300732495
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.1698058723058835,
+        0.6218032561044528,
+        -0.029615947345514253
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.08420300734903002,
+        2.4198032561044527,
+        0.32997912287611697
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.13454,
+      "height": 0.6200000000000001,
+      "center": [
+        0.1721928056668991,
+        0.3118032561044527,
+        -0.055156547300732495
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

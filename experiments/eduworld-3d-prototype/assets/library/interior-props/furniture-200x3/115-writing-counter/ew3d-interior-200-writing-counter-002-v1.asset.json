@@ -1,0 +1,56 @@
+{
+  "number": 115,
+  "localIndex": 4,
+  "groupNumber": 12,
+  "group": "사무·공공시설 가구",
+  "koreanName": "민원 작성대",
+  "scientificName": "writing counter",
+  "slug": "writing-counter",
+  "form": "writing-counter",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "측면·뒤 보강대 · 직선 상판 · 보강·분할형",
+  "designFeatures": [
+    "측면·뒤 보강대",
+    "직선 상판",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-writing-counter-002-v1",
+  "glb": "115-writing-counter/ew3d-interior-200-writing-counter-002-v1.glb",
+  "preview": "115-writing-counter/ew3d-interior-200-writing-counter-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.632,
+    "depth": 0.525,
+    "height": 1.11
+  },
+  "triangles": 148,
+  "bytes": 24060,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.944,
+        0.0
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "40a402e04bb896a0e5be25a2bbda29301e91562858c336e202f42525528e4a5c",
+  "fileSHA256": "e3b1c26cab7c49408d69f04e7e94599e634e6e6a17ea4cea453d80d3e168aa09",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

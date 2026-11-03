@@ -1,0 +1,62 @@
+{
+  "number": 115,
+  "koreanName": "에린지움",
+  "scientificName": "Eryngium planum",
+  "modeledTaxon": "Eryngium planum",
+  "slug": "eryngium-planum",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "에린지움"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-eryngium-planum-001-v1",
+  "glb": "115-eryngium-planum/ew3d-nature-flower-groundcover-eryngium-planum-001-v1.glb",
+  "preview": "115-eryngium-planum/ew3d-nature-flower-groundcover-eryngium-planum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3479,
+    "depth": 0.3973,
+    "height": 0.4564
+  },
+  "triangles": 1226,
+  "bytes": 161232,
+  "habit": "clump",
+  "floralArchitecture": "eryngium",
+  "leafType": "lobed",
+  "signature": "clump / eryngium / lobed 잎 / 5갈래 기본 화피",
+  "petalColor": "ABC2D4",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.01602792948376873,
+        0.0016540247486456776,
+        0.022843642114782986
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.01602792948376873,
+        0.0016540247486456776,
+        0.022843642114782986
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "7d7e02f1738ea5035088536d0cbb0069473e3a3b074eb4ea576bdc6615cd1258",
+  "fileSHA256": "f21a6c9094f6c1a546ae026ebd8b1eb4acbf5dd1972b3d5ecf5756b9bc8e25e9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

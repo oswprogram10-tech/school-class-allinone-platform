@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 38,
+  "slug": "watercycle",
+  "variant": 2,
+  "koreanName": "물의 순환 전시 모형",
+  "variationName": "투명 테라리움형",
+  "assetId": "ew3d-prop-edu-watercycle-002",
+  "glb": "ew3d-prop-edu-watercycle-002-v1.glb",
+  "preview": "ew3d-prop-edu-watercycle-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1979,
+    "depth": 0.75,
+    "height": 1.0781
+  },
+  "triangles": 1266,
+  "bytes": 166612,
+  "meshSHA256": "0563f2f8dded677bb86cc5e9017406a4d96d0ee59b094c75f0ad2d1b0f3fd6ec",
+  "features": [
+    "enclosed terrarium cycle demonstrator"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

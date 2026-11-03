@@ -1,0 +1,78 @@
+{
+  "number": 269,
+  "koreanName": "좀맥문동",
+  "scientificName": "Liriope spicata",
+  "modeledTaxon": "Liriope spicata",
+  "slug": "liriope-spicata",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "좀맥문동"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-liriope-spicata-001-v1",
+  "glb": "269-liriope-spicata/ew3d-nature-flower-groundcover-liriope-spicata-001-v1.glb",
+  "preview": "269-liriope-spicata/ew3d-nature-flower-groundcover-liriope-spicata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4924,
+    "depth": 0.6194,
+    "height": 0.3834
+  },
+  "triangles": 1788,
+  "bytes": 232472,
+  "habit": "grass",
+  "floralArchitecture": "grass-flower",
+  "leafType": "blade",
+  "signature": "grass / grass-flower / blade 잎 / 5갈래 기본 화피",
+  "petalColor": "CDBFD8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.017893696019187208,
+        0.0,
+        0.04058836700355212
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.06918110842496449,
+        0.0,
+        0.04058836700355212
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07474020040404035,
+        0.0,
+        0.12544915453897637
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.032763813706661114,
+        0.0,
+        -0.12886152229721942
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "aea9d1cc990b0ed12bc31607472b22b0c4111a681d1738b3a4e30a047fbc09ba",
+  "fileSHA256": "745b4506f3a7ec05e929eddbf7e934fa70530eba50095736851ec35767597b67",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

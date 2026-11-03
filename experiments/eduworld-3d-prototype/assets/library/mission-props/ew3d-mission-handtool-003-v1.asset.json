@@ -1,0 +1,41 @@
+{
+  "number": 44,
+  "slug": "handtool",
+  "koreanName": "손에 드는 탐구 도구",
+  "variant": 3,
+  "variantName": "채집망",
+  "group": "미션 소품",
+  "folder": "mission-props",
+  "assetId": "ew3d-mission-handtool-003",
+  "glb": "mission-props/ew3d-mission-handtool-003-v1.glb",
+  "preview": "mission-props/ew3d-mission-handtool-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.431,
+    "depth": 0.036,
+    "height": 0.9556
+  },
+  "triangles": 444,
+  "bytes": 62220,
+  "geometrySHA256": "ed7a0b7ff1867385856c1ed9afa8aa2c64c6e59de22f8a602a3aa468d06fe13e",
+  "fileSHA256": "0b1ebe62d0f2aeb3e233738f28cad888992a4bf49786e0598d82088373be84a1",
+  "anchors": {
+    "grip": {
+      "position": [
+        9.595988826616164e-05,
+        0.18,
+        0.0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "길이0.3~0.8. 잡는 부분과 기능 부분의 굵기를 구별하고 손 그립 축과 회전 방향을 기록합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

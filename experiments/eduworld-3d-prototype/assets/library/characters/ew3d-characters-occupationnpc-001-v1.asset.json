@@ -1,0 +1,159 @@
+{
+  "number": 27,
+  "slug": "occupationnpc",
+  "koreanName": "직업 NPC",
+  "variant": 1,
+  "variantName": "사서",
+  "group": "인물",
+  "folder": "characters",
+  "assetId": "ew3d-characters-occupationnpc-001",
+  "glb": "characters/ew3d-characters-occupationnpc-001-v1.glb",
+  "preview": "characters/ew3d-characters-occupationnpc-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6285,
+    "depth": 0.5304,
+    "height": 1.6344
+  },
+  "triangles": 3336,
+  "bytes": 431616,
+  "geometrySHA256": "c565a4b7a0a00e64bc006951ddbdee7a45c3c99cfea47374600adc6266c94fb8",
+  "fileSHA256": "6874fba64019b22a648f38980e5de675bf4f12a46f88acf2671651d2b08fd2c7",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.17517913845785155,
+        1.0134653525852255,
+        0.19100671301722794
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.17517913845785155,
+        1.0134653525852255,
+        0.19100671301722794
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.041177402192798515,
+        1.5027683832005272,
+        0.0034825976256995903
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.041177402192798515,
+        1.5027683832005272,
+        0.0034825976256995903
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.4883742376130848,
+        -0.128437598288266
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.09237130507635538
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11850353483913485,
+        0.0,
+        -0.09237130507635538
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11850353483913485,
+        0.0,
+        -0.09237130507635538
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        0.9987774489245701,
+        0.46923240350910983
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.0487,
+        0.2652002304817298
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "rule": "높이1.6~1.8. 공통 신체를 재사용하고 직업 도구·모자·가방으로 역할을 표현합니다. 공공 시설의 입구를 가리지 않게 둡니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none",
+  "sidePreview": "characters/ew3d-characters-occupationnpc-001-v1-side.png",
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "apron 역할 의상",
+    "both 정적 자세",
+    "glasses 착용 소품",
+    "book 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "visualSignature": "둥근 곱슬 머리 · apron 역할 의상 · both 정적 자세 · glasses 착용 소품 · book 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "frontAxis": "+Z",
+  "nominalBodyHeightGameUnits": 1.678,
+  "roleConfiguration": {
+    "wear": "apron",
+    "headgear": "none",
+    "primary": "book",
+    "secondary": "glasses",
+    "pose": "both"
+  }
+}

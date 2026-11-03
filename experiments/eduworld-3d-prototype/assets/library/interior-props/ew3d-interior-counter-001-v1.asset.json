@@ -1,0 +1,55 @@
+{
+  "number": 39,
+  "slug": "counter",
+  "koreanName": "카운터·진열대",
+  "variant": 1,
+  "variantName": "안내 카운터",
+  "group": "실내 가구",
+  "folder": "interior-props",
+  "assetId": "ew3d-interior-counter-001",
+  "glb": "interior-props/ew3d-interior-counter-001-v1.glb",
+  "preview": "interior-props/ew3d-interior-counter-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.73,
+    "depth": 0.72,
+    "height": 1.165
+  },
+  "triangles": 48,
+  "bytes": 11856,
+  "geometrySHA256": "d19e1ae3ec9f6d030bfa4d95f9e66dfa15a0436d0581df33a7024dd024d5007c",
+  "fileSHA256": "7ab4ccab237520787557fcc3d04102e53d32bd9a35d9e0fd7945718e2b434e0d",
+  "anchors": {
+    "customer": {
+      "position": [
+        0.0,
+        0.0,
+        0.7
+      ]
+    },
+    "worker": {
+      "position": [
+        0.0,
+        0.0,
+        -0.65
+      ]
+    },
+    "display": {
+      "position": [
+        0.0,
+        0.925,
+        0.0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "높이0.75~1.1. 응대 방향과 작업자 공간을 기록하고 물건을 올리는 평평한 상판을 둡니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

@@ -1,0 +1,57 @@
+{
+  "number": 213,
+  "koreanName": "노랑꽃창포",
+  "scientificName": "Iris pseudacorus",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "water-iris",
+  "height": 0.75,
+  "seed": 654907463,
+  "variantCount": 2,
+  "slug": "iris-pseudacorus",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "칼날 잎과 처진 세 갈래 꽃",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-iris-pseudacorus-002-v1",
+  "glb": "213-iris-pseudacorus/ew3d-nature-landscape-plus-iris-pseudacorus-002-v1.glb",
+  "preview": "213-iris-pseudacorus/ew3d-nature-landscape-plus-iris-pseudacorus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5034,
+    "depth": 0.4937,
+    "height": 0.7929
+  },
+  "triangles": 1136,
+  "bytes": 149484,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.02943187991219408,
+        0.0013453456872794492,
+        0.0006985888769326376
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "13caca791a46edf37dfb602247792c5de355bf4d6179446aaa960b5ebdd193ce",
+  "fileSHA256": "f5abec96d5365e7e05c27dc830f1fc2276d6ee9dfc4e2f15ed2f16da4949674a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

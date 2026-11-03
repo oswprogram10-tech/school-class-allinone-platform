@@ -19,6 +19,24 @@ STORAGE_SHIM = ('<script>(function(){const values=new Map();const storage={'
     'Object.defineProperty(storage,"length",{get:()=>values.size});'
     'Object.defineProperty(window,"localStorage",{configurable:true,value:storage});'
     '})();</script>')
+GAME_EXIT = ('<a id="thinkgrow-game-exit" href="/학생용_프로그램/essay.html" '
+    'style="position:fixed;z-index:2147483647;bottom:12px;left:12px;display:inline-flex;'
+    'align-items:center;min-height:42px;padding:0 15px;border:1px solid rgba(255,255,255,.25);'
+    'border-radius:12px;background:#172033;color:#fff;font:600 14px/1.2 system-ui,sans-serif;'
+    'text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.24)" '
+    'aria-label="게임을 나가고 학생 배움터로 돌아가기">← 학생 배움터</a>'
+    '<script>(function(){var params;try{params=new URLSearchParams(location.search);}catch(error){return;}'
+    'if(params.get("return")!=="console")return;'
+    'var link=document.getElementById("thinkgrow-game-exit");if(!link)return;'
+    'var classId=params.get("class_id");link.href="/cloud-games.html"+(classId?"?class_id="+encodeURIComponent(classId):"");'
+    'link.textContent="← 게임 관제실";link.setAttribute("aria-label","게임 관제실로 돌아가기");})();</script>')
+
+
+def inject_game_exit(data):
+    if b'id="thinkgrow-game-exit"' in data:
+        return data
+    return re.sub(rb"<body(?:\s[^>]*)?>", lambda match: match.group(0) + GAME_EXIT.encode("utf-8"),
+                  data, count=1, flags=re.I)
 
 
 def web_files(directory):
@@ -48,7 +66,7 @@ def essay_bundle(root, teacher):
             if module["path"].endswith("/essay.js"):
                 module["source"] = module["source"].replace(
                     "$('workspace').hidden=false; await refresh();",
-                    "$('workspace').hidden=false; ['cloud-game-link','cloud-vote-link'].forEach(id=>{const link=$(id);if(link)link.hidden=false;});"
+                    "$('workspace').hidden=false;window.THINK_GROW_CLOUD_GAME_LINKS=true;"
                     "teacherSetup=await api('teacher-setup');"
                     "if(teacherSetup.cloud.data_access_allowed){await refresh();}"
                     "else{classes=[];problems=[];assignments=[];currentView='setup';}")
@@ -56,6 +74,13 @@ def essay_bundle(root, teacher):
                     "async function render(view=currentView) {",
                     "async function render(view=currentView) {\n"
                     "if(teacherSetup?.cloud&&!teacherSetup.cloud.data_access_allowed)view='setup';")
+                module["source"] += (
+                    "\nwindow.addEventListener('thinkgrow:teacher-registration-complete',async event=>{"
+                    "try{const detail=event.detail||{};const oldForm=$('register-form');if(oldForm)oldForm.reset();"
+                    "$('created-account').hidden=false;$('created-recovery').textContent='복구 코드: '+detail.registration.recovery_code;"
+                    "user=await api('login',{login:detail.credentials.login,password:detail.credentials.password});"
+                    "currentView='setup';await start({animateLogin:true,focusAfter:true});notice('가입을 완료했습니다. 복구 코드를 보관한 뒤 개인 운영 설정을 진행해 주세요.');"
+                    "}catch(error){showError(error);}});\n")
             elif module["path"].endswith("/essay-setup.js"):
                 module["source"] = module["source"].replace("학교 표시 이름 (선택)", "학교 표시 이름 (학생 자료 이용 시 필수)")
                 module["source"] = module["source"].replace(
@@ -71,11 +96,27 @@ def essay_bundle(root, teacher):
         modules.append({"path": "/cloud-account-setup.js", "source": (root / "cloud/site/cloud-account-setup.js").read_text(encoding="utf-8")})
         modules.append({"path": "/cloud-backup-ui.js", "source": (root / "cloud/site/cloud-backup-ui.js").read_text(encoding="utf-8")})
         modules.append({"path": "/cloud-network-diagnostics-ui.js", "source": (root / "cloud/site/cloud-network-diagnostics-ui.js").read_text(encoding="utf-8")})
+        modules.append({"path": "/cloud-email-verification-ui.js", "source": (root / "cloud/site/cloud-email-verification-ui.js").read_text(encoding="utf-8")})
+        modules.append({"path": "/cloud-signup-ui.js", "source": (root / "cloud/site/cloud-signup-ui.js").read_text(encoding="utf-8")})
+        modules.append({"path": "/cloud-guardian-teacher-ui.js", "source": (root / "cloud/site/cloud-guardian-teacher-ui.js").read_text(encoding="utf-8")})
+        modules.append({"path": "/cloud-attendance-teacher-ui.js", "source": (root / "cloud/site/cloud-attendance-teacher-ui.js").read_text(encoding="utf-8")})
     for module in modules:
         module["source"] = module["source"].replace("/api/media-download", "/api/essay/media-download")
         if module["path"].endswith("/essay-stage4.js"):
             module["source"] = module["source"].replace("window.classId", "classId").replace("window.assignments", "assignments")
     modules.append({"path": "/cloud-learning-ui.js", "source": (root / "cloud/site/cloud-learning-ui.js").read_text(encoding="utf-8")})
+    modules.append({"path": "/cloud-class-points-ui.js", "source": (root / "cloud/site/cloud-class-points-ui.js").read_text(encoding="utf-8")})
+    modules.append({"path": "/cloud-external-links-ui.js", "source": (root / "cloud/site/cloud-external-links-ui.js").read_text(encoding="utf-8")})
+    modules.append({"path": "/cloud-app-launcher-ui.js", "source": (root / "cloud/site/cloud-app-launcher-ui.js").read_text(encoding="utf-8")})
+    if teacher:
+        modules.append({"path": "/cloud-class-academic-ui.js", "source": (root / "cloud/site/cloud-class-academic-ui.js").read_text(encoding="utf-8")})
+    modules.append({"path": "/cloud-seating-ui.js", "source": (root / "cloud/site/cloud-seating-ui.js").read_text(encoding="utf-8")})
+    modules.append({"path": "/cloud-wellbeing-ui.js", "source": (root / "cloud/site/cloud-wellbeing-ui.js").read_text(encoding="utf-8")})
+    modules.append({"path": "/cloud-adaptive-diagnostics-ui.js", "source": (root / "cloud/site/cloud-adaptive-diagnostics-ui.js").read_text(encoding="utf-8")})
+    modules.append({"path": "/cloud-ai-tutoring-ui.js", "source": (root / "cloud/site/cloud-ai-tutoring-ui.js").read_text(encoding="utf-8")})
+    modules.append({"path": "/cloud-interactive-materials-ui.js", "source": (root / "cloud/site/cloud-interactive-materials-ui.js").read_text(encoding="utf-8")})
+    modules.append({"path": "/cloud-class-showcase-ui.js", "source": (root / "cloud/site/cloud-class-showcase-ui.js").read_text(encoding="utf-8")})
+    modules.append({"path": "/cloud-class-focus-ui.js", "source": (root / "cloud/site/cloud-class-focus-ui.js").read_text(encoding="utf-8")})
     modules.append({"path": "/cloud-classroom-diagnostics-ui.js", "source": (root / "cloud/site/cloud-classroom-diagnostics-ui.js").read_text(encoding="utf-8")})
     modules.append({"path": "/cloud-ui-scope.js", "source": (root / "cloud/site/cloud-ui-scope.js").read_text(encoding="utf-8")})
     # Keep separate classic-script execution, as the existing LAN bundler does.
@@ -88,36 +129,35 @@ def essay_bundle(root, teacher):
 def cloud_teacher_page(data):
     """Adapt only the generated cloud copy; the local teacher app remains unchanged."""
     page = data.decode("utf-8-sig")
-    page = page.replace("처음 사용한다면 교사 PC의 localhost에서 계정을 만들어 주세요. 생성 후 기기·학교망·로그인 목표·개인정보 처리 설정을 안내합니다.",
-                        "교사 이메일과 비밀번호로 로그인합니다. 신규 가입은 운영자에게 받은 초대 코드가 필요합니다. 첫 로그인에서 학교 확인 사항·개인정보 정책·기기 환경을 설정합니다.")
+    page = re.sub(
+        r'<p class="login-context">.*?</p>',
+        '<p class="login-context">교사 이메일과 비밀번호로 로그인합니다. 신규 교사는 학교 초대 코드로 가입 승인을 요청하고, 승인 후 계정을 만들 수 있습니다. 첫 로그인에서 학교 확인 사항·개인정보 정책·기기 환경을 설정합니다. '
+        '<a href="/online-scope.html">온라인 제공 기능과 주의 사항</a></p>',
+        page, count=1, flags=re.S)
     page = page.replace('로그인 ID<input name="login" autocomplete="username" required maxlength="80">',
                         '이메일<input name="login" type="email" autocomplete="username" required maxlength="254">')
     page = page.replace('로그인 ID<input name="login" required autocomplete="username" maxlength="80">',
                         '이메일<input name="login" type="email" required autocomplete="username" maxlength="254">')
-    page = page.replace('<label>비밀번호 (12자 이상)<input name="password"',
-                        '<label>학교 초대 코드<input name="signup_invite" type="password" autocomplete="off" maxlength="200"></label>'
-                        '<label>비밀번호 (12자 이상)<input name="password"')
+    page = re.sub(r'<details><summary>교사 계정 만들기</summary><form id="register-form".*?</details>',
+                  '<details><summary>학교 코드로 가입 신청</summary><div id="cloud-signup-ui"></div></details>',
+                  page, count=1, flags=re.S)
     page = page.replace('로그인 ID<input name="login" autocomplete="username" required>',
                         '이메일<input name="login" type="email" autocomplete="username" required maxlength="254">')
-    page = page.replace('<a href="./">기존 학급 화면</a>', '<a href="/">온라인 배움터 홈</a>')
-    page = page.replace('<a href="game-hub.html">통합 게임 관제실</a>',
-                        '<a id="cloud-game-link" href="/cloud-games.html" hidden>통합 게임 관제실</a>')
-    page = page.replace('<a href="vote.html">익명 투표·룰렛</a>',
-                        '<a id="cloud-vote-link" href="vote.html" hidden>익명 투표·룰렛</a>')
     return page.encode("utf-8")
 
 
 def cloud_student_page(data):
-    """Make online student access start from a teacher-issued, one-use QR card."""
+    """Keep online student credentials available from the public login page."""
     page = data.decode("utf-8-sig")
     page = page.replace(
-        '<p>선생님이 알려준 학생 ID와 접속 코드를 입력하세요.</p>',
-        '<p>학생은 선생님이 나눠 준 개인 입장 QR을 먼저 스캔해야 로그인할 수 있습니다.</p>')
-    page = page.replace('<form id="login-form" method="post">',
-                        '<form id="login-form" method="post" hidden>')
+        '선생님이 알려준 학생 ID와 접속 코드를 입력하세요.',
+        '선생님이 알려준 학생 ID와 숫자 접속 코드를 입력하세요.')
     page = page.replace(
         '<p>로그인 버튼이 계속 비활성 상태라면 연결을 확인하고 화면을 새로 열어 주세요.</p>',
-        '<p>입장 QR이 없거나 만료되었다면 담당 선생님께 새 카드를 요청하세요.</p>')
+        '<p>로그인 정보가 맞지 않으면 담당 선생님께 학생 ID와 접속 코드를 확인해 주세요.</p>')
+    page = page.replace(
+        '<label>접속 코드<input name="password" type="password" autocomplete="current-password" required maxlength="200"></label>',
+        '<label>6자리 숫자 접속 코드<input name="password" type="password" inputmode="numeric" pattern="[0-9]{6}" autocomplete="current-password" required maxlength="6"></label>')
     return page.encode("utf-8")
 
 
@@ -196,7 +236,10 @@ def prepare(root, output):
                 data = canonical_cloud_page(data)
             add(folder + "/" + relative.as_posix(), data)
     for path, relative in web_files(root / "게임_서버" / "games"):
-        add("games/" + relative.as_posix(), path.read_bytes())
+        data = path.read_bytes()
+        if path.suffix == ".html":
+            data = inject_game_exit(data)
+        add("games/" + relative.as_posix(), data)
     for module_id in STATIC_MODULES:
         directory = root / "서버" / "installed_modules" / module_id
         manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8-sig"))
@@ -206,11 +249,23 @@ def prepare(root, output):
             data = path.read_bytes()
             if path.suffix == ".html":
                 data = re.sub(b"<head\\s*>", lambda match: match.group(0) + STORAGE_SHIM.encode("utf-8"), data, count=1, flags=re.I)
+                data = inject_game_exit(data)
             add("play/" + module_id + "/" + relative.as_posix(), data)
     for path, relative in web_files(root / "cloud" / "site"):
-        if relative.as_posix() in {"index.html", "game-sdk-cloud.js"}:
-            continue  # The site root is the teacher app itself, not a separate landing screen.
+        if relative.as_posix() == "game-sdk-cloud.js":
+            continue  # Added explicitly below as game_sdk.js.
+        # cloud/site/index.html is the public home page and becomes the Hosting root.
         add(relative.as_posix(), canonical_cloud_page(path.read_bytes()) if path.suffix == ".html" else path.read_bytes())
+    # The download catalog is public metadata; other arbitrary JSON remains excluded.
+    catalog_path = root / "cloud/site/downloads/catalog.json"
+    if catalog_path.exists():
+        if catalog_path.is_symlink() or not catalog_path.resolve().is_relative_to((root / "cloud/site").resolve()):
+            raise ValueError("Linked download catalog refused")
+        catalog_data = catalog_path.read_bytes()
+        catalog = json.loads(catalog_data)
+        if catalog.get("schema_version") != 1 or catalog.get("channel") != "stable" or not isinstance(catalog.get("releases"), list):
+            raise ValueError("Invalid public download catalog")
+        add("downloads/catalog.json", catalog_data)
     pdf_vendor = root / "cloud/site/vendor/pdfjs"
     for pdf_license in sorted(pdf_vendor.rglob("LICENSE*.txt")):
         if pdf_license.is_symlink() or not pdf_license.resolve().is_relative_to(pdf_vendor.resolve()):
@@ -218,7 +273,6 @@ def prepare(root, output):
         add("vendor/pdfjs/" + pdf_license.relative_to(pdf_vendor).as_posix(), pdf_license.read_bytes())
     if teacher_entry_page is None:
         raise ValueError("Teacher entry page is missing from the Hosting build")
-    add("index.html", canonical_cloud_page(teacher_entry_page))
     add("game-gateway.js", (root / "게임_서버" / "game_gateway.js").read_bytes())
     add("game_sdk.js", (root / "cloud/site/game-sdk-cloud.js").read_bytes())
     for teacher, folder in ((True, "교사용_프로그램"), (False, "학생용_프로그램")):

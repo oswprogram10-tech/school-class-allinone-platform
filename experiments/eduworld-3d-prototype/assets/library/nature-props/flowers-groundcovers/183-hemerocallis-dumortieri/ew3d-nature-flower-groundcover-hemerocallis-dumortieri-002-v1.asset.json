@@ -1,0 +1,62 @@
+{
+  "number": 183,
+  "koreanName": "골잎원추리",
+  "scientificName": "Hemerocallis dumortieri",
+  "modeledTaxon": "Hemerocallis dumortieri",
+  "slug": "hemerocallis-dumortieri",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "골잎원추리"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-hemerocallis-dumortieri-002-v1",
+  "glb": "183-hemerocallis-dumortieri/ew3d-nature-flower-groundcover-hemerocallis-dumortieri-002-v1.glb",
+  "preview": "183-hemerocallis-dumortieri/ew3d-nature-flower-groundcover-hemerocallis-dumortieri-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.0074,
+    "depth": 1.004,
+    "height": 0.6537
+  },
+  "triangles": 1508,
+  "bytes": 196852,
+  "habit": "clump",
+  "floralArchitecture": "lily",
+  "leafType": "blade",
+  "signature": "clump / lily / blade 잎 / 6갈래 기본 화피",
+  "petalColor": "E6C17D",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.010371607831864249,
+        0.0020233870043428652,
+        -0.040425849545642156
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.010371607831864249,
+        0.0020233870043428652,
+        -0.040425849545642156
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "329afe91ae0cf8c34ce68982f5fe7c6268a36d920c0d1628d4ac8d671ad7701e",
+  "fileSHA256": "d8e6afcfde57778e6a237bdfcb0938a54628beb51b1d7cec737d422950db4ba9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

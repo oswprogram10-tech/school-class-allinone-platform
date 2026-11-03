@@ -1,0 +1,170 @@
+{
+  "number": 28,
+  "groupNumber": 5,
+  "group": "공공 안내·행정",
+  "name": "우편 집배원",
+  "slug": "postal-carrier",
+  "kind": "character",
+  "identifyingFeatures": "우편 가방·편지 묶음·우편용 복장",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "우편 집배원",
+  "scientificName": "postal carrier",
+  "form": "postal-carrier",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-postal-carrier-002-v1",
+  "glb": "028-postal-carrier/ew3d-c132-postal-carrier-002-v1.glb",
+  "preview": "028-postal-carrier/ew3d-c132-postal-carrier-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9747,
+    "depth": 0.3851,
+    "height": 1.8045
+  },
+  "nominalBodyHeightGameUnits": 1.766,
+  "triangles": 3088,
+  "bytes": 400260,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.43313371769484166,
+        1.2908273920076687,
+        0.09099275058414714
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.3392466070310586,
+        0.9839913725960099,
+        0.09099275058414714
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.020449852138553833,
+        1.6237973758312862,
+        0.09947835360373854
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.06410992259034198,
+        1.6237973758312862,
+        0.09947835360373854
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.02183003522589408,
+        1.6082439638128334,
+        -0.03597387813791865
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.02183003522589408,
+        0.0,
+        0.0010580552393505416
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11889131160772884,
+        0.0,
+        -0.057134982924929606
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.162551382059517,
+        0.0,
+        0.05925109340363069
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.02183003522589408,
+        1.0792163441375593,
+        0.5776981606853993
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.02183003522589408,
+        0.05,
+        0.1925660535617998
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "vest 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "mailbag 착용 소품",
+    "bag 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "cap",
+    "primary": "bag",
+    "secondary": "mailbag",
+    "pose": "single"
+  },
+  "visualSignature": "턱선 길이 머리 · vest 역할 의상 · single 정적 자세 · cap 머리 장비 · mailbag 착용 소품 · bag 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "7cfba5cc7649292d067b4d74335ec8af4b57305933ec5498f9c90bf79fba6de9",
+  "fileSHA256": "22b9581872c3de0132cfd90057b9098154cf323de03a3774997f8ba871d1ea40",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "028-postal-carrier/ew3d-c132-postal-carrier-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

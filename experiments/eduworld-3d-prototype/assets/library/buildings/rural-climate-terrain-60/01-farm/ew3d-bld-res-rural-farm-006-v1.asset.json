@@ -1,0 +1,79 @@
+{
+  "number": 6,
+  "family": "farm",
+  "group": "농촌 생활",
+  "name": "축사 연결 농가",
+  "slug": "dairy",
+  "features": "높은 거주동·낮은 연결 작업동·환기탑",
+  "assetId": "ew3d-bld-res-rural-farm-006-v1",
+  "glb": "01-farm/ew3d-bld-res-rural-farm-006-v1.glb",
+  "dimensions": {
+    "width": 5.6,
+    "depth": 3.79,
+    "height": 3.9483
+  },
+  "entrance": {
+    "x": -0.95,
+    "y": 0.18,
+    "z": 1.49,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 1748,
+  "bytes": 226384,
+  "geometrySHA256": "3bbdc7ddb01839e38cf1deb776df9332d17e498404ef8f192d9ac596cd83b861",
+  "fileSHA256": "98e97e27f064b5f31c21ed00d5104fd337403aaf7f40bd99dcc102849288bad2",
+  "preview": "01-farm/ew3d-bld-res-rural-farm-006-v1-preview.png",
+  "rearPreview": "01-farm/ew3d-bld-res-rural-farm-006-v1-rear.png",
+  "koreanName": "축사 연결 농가",
+  "englishName": "rural farm dairy",
+  "dimensionsGameUnits": {
+    "width": 5.6,
+    "depth": 3.79,
+    "height": 3.9483
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        -0.95,
+        1.53,
+        -0.15
+      ],
+      "size": [
+        3.3,
+        2.7,
+        3
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        1.45,
+        0.955,
+        0.05
+      ],
+      "size": [
+        2.3,
+        1.55,
+        3.2
+      ],
+      "rotation": 0
+    }
+  ]
+}

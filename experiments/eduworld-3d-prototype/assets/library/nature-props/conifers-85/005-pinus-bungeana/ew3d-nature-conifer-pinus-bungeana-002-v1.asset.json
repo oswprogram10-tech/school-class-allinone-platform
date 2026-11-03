@@ -1,0 +1,77 @@
+{
+  "number": 5,
+  "koreanName": "백송",
+  "scientificName": "Pinus bungeana",
+  "slug": "pinus-bungeana",
+  "groupNumber": 1,
+  "group": "익숙한 소나무류",
+  "architecture": "pine",
+  "signature": "밝은 얼룩 수피·3엽 다발·갈라지는 줄기",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-pinus-bungeana-002-v1",
+  "glb": "005-pinus-bungeana/ew3d-nature-conifer-pinus-bungeana-002-v1.glb",
+  "preview": "005-pinus-bungeana/ew3d-nature-conifer-pinus-bungeana-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.7093,
+    "depth": 4.5275,
+    "height": 6.3034
+  },
+  "triangles": 10598,
+  "bytes": 1342936,
+  "geometrySHA256": "77303963c4cf555dfd0158a05ffa7f3876b98a8e5cd95f413471b85b0b7c015d",
+  "fileSHA256": "af7866039d679b5a68ebb0e1f2797eca1413421281941fe3dc1e79d8adeab2a4",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.11568443084296054,
+        0.029481756408265905,
+        -0.0944150694240149
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.2614416383469048,
+        1.7964817564082656,
+        0.012113002957448618
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.5060042190649873,
+        5.700981756408265,
+        -0.4244285308688926
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.25621499999999997,
+      "height": 1.7669999999999997,
+      "center": [
+        -0.11568443084296054,
+        0.9129817564082657,
+        -0.0944150694240149
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

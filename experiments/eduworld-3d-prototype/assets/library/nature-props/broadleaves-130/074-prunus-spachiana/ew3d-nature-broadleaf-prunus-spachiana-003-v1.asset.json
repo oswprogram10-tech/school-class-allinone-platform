@@ -1,0 +1,80 @@
+{
+  "number": 74,
+  "koreanName": "올벚나무",
+  "scientificName": "Prunus spachiana",
+  "slug": "prunus-spachiana",
+  "groupNumber": 15,
+  "group": "벚나무",
+  "architecture": "cherry",
+  "leafType": "toothed",
+  "signature": "작은 옅은 꽃·섬세한 가지",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-prunus-spachiana-003-v1",
+  "glb": "074-prunus-spachiana/ew3d-nature-broadleaf-prunus-spachiana-003-v1.glb",
+  "preview": "074-prunus-spachiana/ew3d-nature-broadleaf-prunus-spachiana-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.6951,
+    "depth": 5.175,
+    "height": 4.4814
+  },
+  "triangles": 6136,
+  "bytes": 781116,
+  "geometrySHA256": "c5fd36ad3f4baa12399c351fc833126a6c3481be93c9bf3f5e2f4eaf75f33ee3",
+  "fileSHA256": "da51ecdba4806a4285092c5d00a493ce488413010cd4eaa02f8d9bc9efa4c111",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.08243420455950079,
+        0.013602339203168116,
+        -0.11924147518168215
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.09596135061757655,
+        1.487522339203168,
+        -0.00833430451852063
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.44061546759694836,
+        3.6062823392031684,
+        0.19294144089977466
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.23214239999999997,
+      "height": 1.47392,
+      "center": [
+        -0.08243420455950079,
+        0.7505623392031681,
+        -0.11924147518168215
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

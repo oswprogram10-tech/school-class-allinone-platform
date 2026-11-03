@@ -1,0 +1,82 @@
+{
+  "number": 131,
+  "localIndex": 0,
+  "groupNumber": 14,
+  "group": "카페·식당 가구",
+  "koreanName": "바 카운터",
+  "scientificName": "bar counter",
+  "slug": "bar-counter",
+  "form": "bar-counter",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "2열·2단 수납 · 2분할 전면 · 보강·분할형",
+  "designFeatures": [
+    "2열·2단 수납",
+    "2분할 전면",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-bar-counter-002-v1",
+  "glb": "131-bar-counter/ew3d-interior-200-bar-counter-002-v1.glb",
+  "preview": "131-bar-counter/ew3d-interior-200-bar-counter-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.9008,
+    "depth": 0.7959,
+    "height": 1.08
+  },
+  "triangles": 328,
+  "bytes": 48280,
+  "anchors": {
+    "static-hinge-reference-00": {
+      "position": [
+        -0.9096,
+        0.515,
+        0.33914999999999995
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-01": {
+      "position": [
+        0.01200000000000001,
+        0.515,
+        0.33914999999999995
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "display-surface-02": {
+      "position": [
+        0.0,
+        1.084,
+        -0.01995000000000005
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "4d5f8ad799b2a56663ec18089a34216c53efccba5e78bab61b625699ab65aa01",
+  "fileSHA256": "95a8ad4bc5438019609c056c1204c1254562448911a9a0381440b47fafec1a6a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

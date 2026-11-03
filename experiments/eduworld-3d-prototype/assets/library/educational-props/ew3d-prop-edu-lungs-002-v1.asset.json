@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 25,
+  "slug": "lungs",
+  "variant": 2,
+  "koreanName": "폐·호흡 작동 모형",
+  "variationName": "기관지 분지 관찰형",
+  "assetId": "ew3d-prop-edu-lungs-002",
+  "glb": "ew3d-prop-edu-lungs-002-v1.glb",
+  "preview": "ew3d-prop-edu-lungs-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9,
+    "depth": 0.65,
+    "height": 0.935
+  },
+  "triangles": 616,
+  "bytes": 83788,
+  "meshSHA256": "d80d9b24f6f53de72e31403ac313060987c8ae14e3cfd8afd17607c16cbcb7c2",
+  "features": [
+    "bronchial branching on anatomical board"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "number": 131,
+  "koreanName": "터석사초",
+  "scientificName": "Carex stricta",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "sedge",
+  "height": 0.55,
+  "seed": 1625333746,
+  "variantCount": 2,
+  "slug": "carex-stricta",
+  "source": {
+    "title": "Wisconsin DNR wetland ecology",
+    "url": "https://dnr.wisconsin.gov/topic/wetlands/ecology"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "사초형 잎과 작은 갈색 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-stricta-002-v1",
+  "glb": "131-carex-stricta/ew3d-nature-landscape-plus-carex-stricta-002-v1.glb",
+  "preview": "131-carex-stricta/ew3d-nature-landscape-plus-carex-stricta-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7463,
+    "depth": 0.7406,
+    "height": 0.6428
+  },
+  "triangles": 4656,
+  "bytes": 594020,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.13500130608556654,
+        0.0005396499548559297,
+        0.031460785453633816
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1399682462240855,
+        0.0005396499548559297,
+        0.13836966026072162
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.009431017726165112,
+        0.0005396499548559297,
+        -0.12620130221620962
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.023266693914433506,
+        0.0005396499548559297,
+        0.031460785453633816
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "c7a24122d10076649b3cccab34737811c92cf6f8f3abb68a306fbed92a52ade3",
+  "fileSHA256": "6ecdfc112c22b99c78a7347b885eb5d47e2cd89fc7c88d68aef0dbe2e61dcc7d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

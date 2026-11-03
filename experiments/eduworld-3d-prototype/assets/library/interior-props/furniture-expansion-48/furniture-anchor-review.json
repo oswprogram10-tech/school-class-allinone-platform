@@ -1,0 +1,568 @@
+{
+  "allPassed": true,
+  "checkedSurfaceAnchors": 80,
+  "checks": [
+    {
+      "number": 1,
+      "variant": 1,
+      "anchor": "work-0",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.000999990463256828
+    },
+    {
+      "number": 1,
+      "variant": 2,
+      "anchor": "work-0",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.000999990463256828
+    },
+    {
+      "number": 1,
+      "variant": 3,
+      "anchor": "work-0",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.000999990463256828
+    },
+    {
+      "number": 1,
+      "variant": 3,
+      "anchor": "work-1",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.000999990463256828
+    },
+    {
+      "number": 1,
+      "variant": 4,
+      "anchor": "work-tilted",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.00789171313660213
+    },
+    {
+      "number": 1,
+      "variant": 5,
+      "anchor": "work-round",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0009999890933095612
+    },
+    {
+      "number": 1,
+      "variant": 6,
+      "anchor": "work-0",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0010000000000000009
+    },
+    {
+      "number": 2,
+      "variant": 1,
+      "anchor": "sit",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.01600000357627868
+    },
+    {
+      "number": 2,
+      "variant": 2,
+      "anchor": "sit",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.015999999285369104
+    },
+    {
+      "number": 2,
+      "variant": 3,
+      "anchor": "sit",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.01600000357627868
+    },
+    {
+      "number": 2,
+      "variant": 4,
+      "anchor": "sit",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.01600000486822645
+    },
+    {
+      "number": 2,
+      "variant": 5,
+      "anchor": "sit",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.01600001168567239
+    },
+    {
+      "number": 2,
+      "variant": 6,
+      "anchor": "sit",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.015999988023544076
+    },
+    {
+      "number": 3,
+      "variant": 1,
+      "anchor": "slot-0",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0034999973177909927
+    },
+    {
+      "number": 3,
+      "variant": 1,
+      "anchor": "slot-1",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.005999992847442681
+    },
+    {
+      "number": 3,
+      "variant": 1,
+      "anchor": "slot-2",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0034999973177909927
+    },
+    {
+      "number": 3,
+      "variant": 1,
+      "anchor": "slot-3",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.005999992847442681
+    },
+    {
+      "number": 3,
+      "variant": 2,
+      "anchor": "slot-0",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0034999973177909927
+    },
+    {
+      "number": 3,
+      "variant": 2,
+      "anchor": "slot-1",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0035000033378600475
+    },
+    {
+      "number": 3,
+      "variant": 2,
+      "anchor": "slot-2",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0035000019073486714
+    },
+    {
+      "number": 3,
+      "variant": 2,
+      "anchor": "slot-3",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.003499940872192298
+    },
+    {
+      "number": 3,
+      "variant": 2,
+      "anchor": "slot-4",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.003499999046325586
+    },
+    {
+      "number": 3,
+      "variant": 3,
+      "anchor": "slot-0",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0034999973177909927
+    },
+    {
+      "number": 3,
+      "variant": 3,
+      "anchor": "slot-1",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0035000047683715345
+    },
+    {
+      "number": 3,
+      "variant": 3,
+      "anchor": "slot-2",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0034999973177909927
+    },
+    {
+      "number": 3,
+      "variant": 3,
+      "anchor": "slot-3",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.003500016689300667
+    },
+    {
+      "number": 3,
+      "variant": 3,
+      "anchor": "slot-4",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0034999973177909927
+    },
+    {
+      "number": 3,
+      "variant": 3,
+      "anchor": "slot-5",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0035000286102295775
+    },
+    {
+      "number": 3,
+      "variant": 4,
+      "anchor": "slot-0",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0034999973177909922
+    },
+    {
+      "number": 3,
+      "variant": 4,
+      "anchor": "slot-1",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.003500008742014504
+    },
+    {
+      "number": 3,
+      "variant": 4,
+      "anchor": "slot-2",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0035000127156575855
+    },
+    {
+      "number": 3,
+      "variant": 5,
+      "anchor": "slot-0",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.003499994462377365
+    },
+    {
+      "number": 3,
+      "variant": 5,
+      "anchor": "slot-1",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.003499994462377365
+    },
+    {
+      "number": 3,
+      "variant": 5,
+      "anchor": "slot-2",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.003500022277878378
+    },
+    {
+      "number": 3,
+      "variant": 5,
+      "anchor": "slot-3",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.003500022277878378
+    },
+    {
+      "number": 3,
+      "variant": 5,
+      "anchor": "slot-4",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0034999904887346167
+    },
+    {
+      "number": 3,
+      "variant": 5,
+      "anchor": "slot-5",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0034999904887346167
+    },
+    {
+      "number": 3,
+      "variant": 6,
+      "anchor": "slot-0",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0034999973177909927
+    },
+    {
+      "number": 3,
+      "variant": 6,
+      "anchor": "slot-1",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0034999868869781676
+    },
+    {
+      "number": 3,
+      "variant": 6,
+      "anchor": "slot-2",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.003500028610229577
+    },
+    {
+      "number": 3,
+      "variant": 6,
+      "anchor": "slot-3",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0034999809265137127
+    },
+    {
+      "number": 3,
+      "variant": 6,
+      "anchor": "slot-4",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0034999973177909927
+    },
+    {
+      "number": 3,
+      "variant": 6,
+      "anchor": "slot-5",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0034999868869781685
+    },
+    {
+      "number": 3,
+      "variant": 6,
+      "anchor": "slot-6",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.003500028610229578
+    },
+    {
+      "number": 3,
+      "variant": 6,
+      "anchor": "slot-7",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0034999809265137123
+    },
+    {
+      "number": 4,
+      "variant": 1,
+      "anchor": "slot-0",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.00350000655651092
+    },
+    {
+      "number": 4,
+      "variant": 1,
+      "anchor": "slot-1",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.003500028610229466
+    },
+    {
+      "number": 4,
+      "variant": 2,
+      "anchor": "slot-0",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0035000065565109206
+    },
+    {
+      "number": 4,
+      "variant": 2,
+      "anchor": "slot-1",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0035000214576721427
+    },
+    {
+      "number": 4,
+      "variant": 3,
+      "anchor": "slot-0",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0035000065565109206
+    },
+    {
+      "number": 4,
+      "variant": 3,
+      "anchor": "slot-1",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0034999833106994505
+    },
+    {
+      "number": 4,
+      "variant": 4,
+      "anchor": "slot-0",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.00350000655651092
+    },
+    {
+      "number": 4,
+      "variant": 4,
+      "anchor": "slot-1",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.003500028610229466
+    },
+    {
+      "number": 4,
+      "variant": 5,
+      "anchor": "slot-0",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.00350000655651092
+    },
+    {
+      "number": 4,
+      "variant": 5,
+      "anchor": "slot-1",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.003499995231628361
+    },
+    {
+      "number": 4,
+      "variant": 5,
+      "anchor": "open-display",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.005999995231628418
+    },
+    {
+      "number": 4,
+      "variant": 6,
+      "anchor": "slot-0",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0035000065565109206
+    },
+    {
+      "number": 4,
+      "variant": 6,
+      "anchor": "slot-1",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0034999833106994505
+    },
+    {
+      "number": 6,
+      "variant": 1,
+      "anchor": "work",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0009999880790710902
+    },
+    {
+      "number": 6,
+      "variant": 2,
+      "anchor": "work-0",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0009999880790710902
+    },
+    {
+      "number": 6,
+      "variant": 3,
+      "anchor": "work-0",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0009999880790710902
+    },
+    {
+      "number": 6,
+      "variant": 4,
+      "anchor": "work-0",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0010000000000000009
+    },
+    {
+      "number": 6,
+      "variant": 5,
+      "anchor": "work-0",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0009999880790710902
+    },
+    {
+      "number": 6,
+      "variant": 6,
+      "anchor": "work-0",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0010000017943719852
+    },
+    {
+      "number": 7,
+      "variant": 1,
+      "anchor": "display",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.005999990463256832
+    },
+    {
+      "number": 7,
+      "variant": 2,
+      "anchor": "raised-checkout",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.0010000524520872298
+    },
+    {
+      "number": 7,
+      "variant": 2,
+      "anchor": "display",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.005999990463256832
+    },
+    {
+      "number": 7,
+      "variant": 3,
+      "anchor": "display",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.005999978542327922
+    },
+    {
+      "number": 7,
+      "variant": 4,
+      "anchor": "display",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.00600005722045882
+    },
+    {
+      "number": 7,
+      "variant": 5,
+      "anchor": "display",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.016000009536742965
+    },
+    {
+      "number": 7,
+      "variant": 6,
+      "anchor": "display",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.00600005722045882
+    },
+    {
+      "number": 8,
+      "variant": 1,
+      "anchor": "lie",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.005999980926513659
+    },
+    {
+      "number": 8,
+      "variant": 2,
+      "anchor": "sit-0",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.005999973773956335
+    },
+    {
+      "number": 8,
+      "variant": 2,
+      "anchor": "sit-1",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.005999973773956335
+    },
+    {
+      "number": 8,
+      "variant": 3,
+      "anchor": "sit-0",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.005999973773956336
+    },
+    {
+      "number": 8,
+      "variant": 3,
+      "anchor": "sit-1",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.005999973773956336
+    },
+    {
+      "number": 8,
+      "variant": 4,
+      "anchor": "lie",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.005999980926513659
+    },
+    {
+      "number": 8,
+      "variant": 5,
+      "anchor": "recline",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.031000009536743197
+    },
+    {
+      "number": 8,
+      "variant": 6,
+      "anchor": "sit-0",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.005999973773956335
+    },
+    {
+      "number": 8,
+      "variant": 6,
+      "anchor": "sit-1",
+      "clearOfSolid": true,
+      "downwardSupportDistance": 0.005999973773956335
+    }
+  ],
+  "issues": [],
+  "method": "ray intersections against exported GLB triangles: free space at reference point and physical supporting surface within .055 game units; seated/work heights checked by role"
+}

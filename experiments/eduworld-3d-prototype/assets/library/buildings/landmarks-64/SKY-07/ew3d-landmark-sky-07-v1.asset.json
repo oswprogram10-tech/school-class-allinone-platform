@@ -1,0 +1,178 @@
+{
+  "candidateId": "SKY-07",
+  "assetId": "ew3d-landmark-sky-07-v1",
+  "phase": 2,
+  "koreanName": "크라이슬러 빌딩",
+  "englishName": "Chrysler Building",
+  "group": "마천루·고층",
+  "glb": "SKY-07/ew3d-landmark-sky-07-v1.glb",
+  "preview": "SKY-07/ew3d-landmark-sky-07-v1-preview.png",
+  "sidePreview": "SKY-07/ew3d-landmark-sky-07-v1-side.png",
+  "rearPreview": "SKY-07/ew3d-landmark-sky-07-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.8,
+    "depth": 7.036,
+    "height": 31.8
+  },
+  "triangles": 1762,
+  "bytes": 230620,
+  "fileSHA256": "ece0a2d38b5b523722b93c793023ca096e08213928fc0b93f718211383c02736",
+  "geometrySHA256": "bd3d6f61425a6b8d8549a7df7ecf54bd0797ed1a42898e7fa09ddd1c076210dd",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 3.341,
+    "side": "+Z",
+    "source": "individual facade-attached portal"
+  },
+  "interiorType": "office",
+  "collisionRecommendation": "blocking box footprint; authored ground portal; shared single-floor interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "다단 아치 크라운",
+    "크라운을 별도 조형으로 만들고 아래 매스는 단순화",
+    "본체 한 동"
+  ],
+  "landmarkStructure": {
+    "archedCrownGroups": 5,
+    "triangularCrownWindows": true,
+    "cornerOrnaments": true
+  },
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://s-media.nyc.gov/agencies/lpc/lp/0992.pdf"
+  ],
+  "sourceScope": "본체 한 동",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "individual attached doorway ready for user review",
+  "entryDesign": {
+    "styleId": "sky-07-fan",
+    "description": "은색 방사형 상인방과 금속 양개문",
+    "kind": "fan",
+    "canopy": "fan",
+    "surround": "silver",
+    "leafMaterial": "glassdeep",
+    "leafWidth": 1.35,
+    "leafHeight": 2.05,
+    "separationBefore": null,
+    "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+    "doorCentre": [
+      0.0,
+      1.2049999999999998,
+      3.221
+    ],
+    "portalBounds": {
+      "min": [
+        -0.855,
+        0.18,
+        2.8419999999999996
+      ],
+      "max": [
+        0.855,
+        2.45,
+        3.146
+      ]
+    },
+    "bodyContacts": [
+      [
+        -0.513,
+        0.34,
+        2.9819999999999998
+      ],
+      [
+        -0.513,
+        0.65,
+        2.9819999999999998
+      ],
+      [
+        -0.513,
+        1.05,
+        2.9819999999999998
+      ],
+      [
+        -0.513,
+        1.5,
+        2.9819999999999998
+      ],
+      [
+        -0.513,
+        1.85,
+        2.9819999999999998
+      ],
+      [
+        0.0,
+        0.34,
+        3.026
+      ],
+      [
+        0.0,
+        0.65,
+        3.026
+      ],
+      [
+        0.0,
+        1.05,
+        3.026
+      ],
+      [
+        0.0,
+        1.5,
+        3.026
+      ],
+      [
+        0.0,
+        1.85,
+        3.026
+      ],
+      [
+        0.513,
+        0.34,
+        3.026
+      ],
+      [
+        0.513,
+        0.65,
+        3.026
+      ],
+      [
+        0.513,
+        1.05,
+        3.026
+      ],
+      [
+        0.513,
+        1.5,
+        3.026
+      ],
+      [
+        0.513,
+        1.85,
+        3.026
+      ]
+    ],
+    "bodyProof": {
+      "unchangedSourceBodyTriangles": 1382,
+      "matchedOriginalBodyTriangles": 1382,
+      "sourceToPreviousOffset": [
+        0.0,
+        0.0,
+        0.1060000000000001
+      ],
+      "sourceToCurrentOffset": [
+        0.0,
+        0.0,
+        0.11800000000000033
+      ]
+    },
+    "previousDoorCentre": [
+      0.0,
+      0.86,
+      3.4189999999999996
+    ]
+  }
+}

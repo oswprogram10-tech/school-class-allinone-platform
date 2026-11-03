@@ -1,0 +1,66 @@
+{
+  "number": 39,
+  "family": "tropical",
+  "group": "열대·다우",
+  "name": "깊은 박공 처마 주택",
+  "slug": "deep-eave",
+  "features": "길게 뻗은 지붕·열린 현관·통풍 격자",
+  "assetId": "ew3d-bld-res-rural-tropical-009-v1",
+  "glb": "04-tropical/ew3d-bld-res-rural-tropical-009-v1.glb",
+  "dimensions": {
+    "width": 5.0,
+    "depth": 4.995,
+    "height": 3.6683
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 2.5475,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 794,
+  "bytes": 106220,
+  "geometrySHA256": "809f8f42969a4be038b6b05da514fe86689dc5a2ab149387a7928f3b6c6c37c6",
+  "fileSHA256": "78d4b28e0094358e0f6f8f8d5df22937e805301e502fc1260ae582fc5e9abee2",
+  "preview": "04-tropical/ew3d-bld-res-rural-tropical-009-v1-preview.png",
+  "rearPreview": "04-tropical/ew3d-bld-res-rural-tropical-009-v1-rear.png",
+  "koreanName": "깊은 박공 처마 주택",
+  "englishName": "rural tropical deep-eave",
+  "dimensionsGameUnits": {
+    "width": 5.0,
+    "depth": 4.995,
+    "height": 3.6683
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.205,
+        -0.5025
+      ],
+      "size": [
+        4.1,
+        2.05,
+        2.8
+      ],
+      "rotation": 0
+    }
+  ]
+}

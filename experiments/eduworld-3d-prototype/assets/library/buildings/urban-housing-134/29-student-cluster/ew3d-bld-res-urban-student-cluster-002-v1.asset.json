@@ -1,0 +1,96 @@
+{
+  "number": 100,
+  "typeNumber": 29,
+  "family": "student-cluster",
+  "typeName": "아파트형 학생 기숙사",
+  "groupNumber": 5,
+  "group": "생활 목적별 독립 주거",
+  "variant": 2,
+  "variantName": "공동 허브",
+  "name": "아파트형 학생 기숙사 · 공동 허브",
+  "features": "공동 허브",
+  "assetId": "ew3d-bld-res-urban-student-cluster-002-v1",
+  "glb": "29-student-cluster/ew3d-bld-res-urban-student-cluster-002-v1.glb",
+  "dimensions": {
+    "width": 7.1,
+    "depth": 5.97,
+    "height": 8.69
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 2.905,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 5204,
+  "bytes": 662420,
+  "geometrySHA256": "6ce00a51a07f68bcd40c3e74147eb668465c2c94ca218d8e0ad2a47fecd53980",
+  "fileSHA256": "3138a0b056bbe42726408b7b3b14ecce231bc5bd5129801e0c49152054326435",
+  "preview": "29-student-cluster/ew3d-bld-res-urban-student-cluster-002-v1-oblique.png",
+  "frontPreview": "29-student-cluster/ew3d-bld-res-urban-student-cluster-002-v1-front.png",
+  "sidePreview": "29-student-cluster/ew3d-bld-res-urban-student-cluster-002-v1-side.png",
+  "koreanName": "아파트형 학생 기숙사",
+  "englishName": "urban student-cluster structure 2",
+  "dimensionsGameUnits": {
+    "width": 7.1,
+    "depth": 5.97,
+    "height": 8.69
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        4.285,
+        -1.135
+      ],
+      "size": [
+        6.7,
+        8.25,
+        3.3
+      ],
+      "rotation": 0,
+      "floors": 5
+    },
+    {
+      "center": [
+        0.0,
+        2.635,
+        1.165
+      ],
+      "size": [
+        3,
+        4.949999999999999,
+        2.2
+      ],
+      "rotation": 0,
+      "floors": 3
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 29,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

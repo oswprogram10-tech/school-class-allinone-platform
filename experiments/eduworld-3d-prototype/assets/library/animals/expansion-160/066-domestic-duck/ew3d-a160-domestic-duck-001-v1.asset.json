@@ -1,0 +1,165 @@
+{
+  "number": 66,
+  "groupNumber": 9,
+  "group": "농장·생활권 조류",
+  "koreanName": "집오리",
+  "slug": "domestic-duck",
+  "silhouetteCue": "넓은 납작 부리·물갈퀴·둥근 몸통",
+  "habitat": "농장·주거·도시",
+  "placement": "ground",
+  "scaleClass": "소형–중형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "ew3d-animals-bird-002-v1.glb",
+  "existingReferenceLabel": "오리",
+  "existingReferenceMatch": "partial-category",
+  "createdGLB": "expansion-160/066-domestic-duck/ew3d-a160-domestic-duck-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "domestic duck",
+  "form": "domestic-duck",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-domestic-duck-001-v1",
+  "glb": "066-domestic-duck/ew3d-a160-domestic-duck-001-v1.glb",
+  "preview": "066-domestic-duck/ew3d-a160-domestic-duck-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2807,
+    "depth": 0.7187,
+    "height": 0.5029
+  },
+  "triangles": 2048,
+  "bytes": 269080,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.07056295586135304,
+        0.4335056081485449,
+        0.23265982691431933
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.06751167074135304,
+        0.4335056081485449,
+        0.23672820707431932
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.0799,
+        0.0,
+        0.04382326829268294
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.0799,
+        0.0,
+        0.04382326829268294
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.2958186493088402,
+        0.02032326829268294
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.41830364930884023,
+        0.18012326829268294
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.2514518246544201,
+        0.3593432682926829
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "종별 목·부리·접은 날개·발 비율",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 66,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 3,
+    "rearToesPerFoot": 1,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "bdf8db29dc9b941a4d805b8d9e31adfb979be1ac3b70d98fd80ac444c97095ee",
+  "fileSHA256": "dd24b863a4fbec9445d6730f37ca657a37742f31302ca7b9c6657bd6e5cc50cb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "066-domestic-duck/ew3d-a160-domestic-duck-001-v1-side.png",
+  "visualSignature": "종별 목·부리·접은 날개·발 비율 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 66,
+    "face": "옆눈을 둥글게 정리하고 작은 반사점 추가",
+    "identity": "넓고 납작한 부리와 밝은 얼굴 유지",
+    "caution": "부리를 뾰족한 삼각형으로 축소하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

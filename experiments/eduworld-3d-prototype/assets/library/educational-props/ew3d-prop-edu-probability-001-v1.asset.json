@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 61,
+  "slug": "probability",
+  "variant": 1,
+  "koreanName": "확률 회전판·주사위대",
+  "variationName": "동일 넓이 확률 회전판",
+  "assetId": "ew3d-prop-edu-probability-001",
+  "glb": "ew3d-prop-edu-probability-001-v1.glb",
+  "preview": "ew3d-prop-edu-probability-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7919,
+    "depth": 0.6701,
+    "height": 1.2
+  },
+  "triangles": 592,
+  "bytes": 80868,
+  "meshSHA256": "1b3d4a9fb6019e5737e841a3623182bd6d81b4034d0cf452639fd9754ca0d310",
+  "features": [
+    "eight equal outcomes on a large spinner"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

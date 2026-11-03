@@ -1,0 +1,79 @@
+{
+  "number": 64,
+  "koreanName": "염주나무",
+  "scientificName": "Tilia megaphylla",
+  "slug": "tilia-megaphylla",
+  "groupNumber": 13,
+  "group": "피나무",
+  "architecture": "linden",
+  "leafType": "heart",
+  "signature": "크고 넓은 잎·높은 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-tilia-megaphylla-001-v1",
+  "glb": "064-tilia-megaphylla/ew3d-nature-broadleaf-tilia-megaphylla-001-v1.glb",
+  "preview": "064-tilia-megaphylla/ew3d-nature-broadleaf-tilia-megaphylla-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.8085,
+    "depth": 5.9238,
+    "height": 5.7282
+  },
+  "triangles": 2208,
+  "bytes": 285136,
+  "geometrySHA256": "77d09b6537f4ad3cba2ead7f6c59fc08f17f4b4de6283d790b43127883c05bbf",
+  "fileSHA256": "66816bf2b313c796797adbe1c8a15e79096d2c25f511dbc6a2c6eee8931f6864",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.07376592995409292,
+        0.005159107152513851,
+        -0.08397643634397367
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.04459739499149072,
+        1.893159107152514,
+        -0.05520727067787214
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.1450147379885102,
+        4.607159107152514,
+        -0.07076531469803686
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.29736,
+      "height": 1.8880000000000001,
+      "center": [
+        -0.07376592995409292,
+        0.949159107152514,
+        -0.08397643634397367
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

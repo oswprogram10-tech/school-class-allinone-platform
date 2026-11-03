@@ -1,0 +1,48 @@
+{
+  "number": 4,
+  "slug": "shrub",
+  "koreanName": "관목·생울타리",
+  "variant": 2,
+  "variantName": "긴 울타리",
+  "group": "자연물",
+  "folder": "nature-props",
+  "assetId": "ew3d-nature-shrub-002",
+  "glb": "nature-props/ew3d-nature-shrub-002-v1.glb",
+  "preview": "nature-props/ew3d-nature-shrub-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.0,
+    "depth": 0.6164,
+    "height": 0.7951
+  },
+  "triangles": 240,
+  "bytes": 35376,
+  "geometrySHA256": "a9f13468af37b85eab849c4eb26954d61f4bd9888811de8128f1b2f6b66c909b",
+  "fileSHA256": "1e96b6ae18b022c87032d4ab8bbacd2e03a4a191acfa23d2355ac6a9b74e094c",
+  "anchors": {
+    "snap.left": {
+      "position": [
+        -0.8991893901924995,
+        0.0,
+        0.0
+      ]
+    },
+    "snap.right": {
+      "position": [
+        0.8991893901924995,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "높이0.4~1.2. 독립 덤불과 이어 붙이는 모듈을 구별하고 연결형 끝면의 폭·높이를 맞춥니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

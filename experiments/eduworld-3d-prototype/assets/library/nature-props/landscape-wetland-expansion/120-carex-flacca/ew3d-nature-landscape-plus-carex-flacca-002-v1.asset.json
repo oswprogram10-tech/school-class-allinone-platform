@@ -1,0 +1,81 @@
+{
+  "number": 120,
+  "koreanName": "블루세지",
+  "scientificName": "Carex flacca",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "sedge",
+  "height": 0.25,
+  "seed": 3972618161,
+  "variantCount": 2,
+  "slug": "carex-flacca",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "사초형 잎과 작은 갈색 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-flacca-002-v1",
+  "glb": "120-carex-flacca/ew3d-nature-landscape-plus-carex-flacca-002-v1.glb",
+  "preview": "120-carex-flacca/ew3d-nature-landscape-plus-carex-flacca-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.432,
+    "depth": 0.4191,
+    "height": 0.2877
+  },
+  "triangles": 4656,
+  "bytes": 594016,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.12465472423732742,
+        0.00024360348377379382,
+        0.024699386068415624
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.12552608004774524,
+        0.00024360348377379382,
+        0.12197033137776836
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.00675689800399332,
+        0.00024360348377379382,
+        -0.11874932513320091
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.019345275762672573,
+        0.00024360348377379382,
+        0.024699386068415624
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "a7d3795633113f7e6e969e1c89291218ddc338202dc7050f2e80f641ba5e76b1",
+  "fileSHA256": "3ec97dbc35a2b3c0a40bd4a7fafcfdec3053f470860f62fc2785071e812ea8cd",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

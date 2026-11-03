@@ -7,6 +7,7 @@
 교사 PC 버전과 독립된 클라우드 경로다. Firebase 인증, 학급·학생 명부, 교사별 문제은행, 교육과정 연결, 과제·답안·채점·공개 등 서술형 평가 핵심 API와 함께, 문제 첨부, 답안 미디어/음성, OCR 전사 초안, AI 계정 암호화·가상 협의·비용 관측성, 성장 포트폴리오, 학교생활기록 초안, 교육청 CSV, 2인 승인 보존 정책 등 4단계 평가 자료 API, 그리고 독립 익명 투표·룰렛 및 실시간 게임 룸·상태 동기화/복구·모듈 설치 등 5단계 기능을 구현했다. 최신 합성 데이터 검사 결과는 [검증 결과](VALIDATION.md)에 기록한다. 2026-10-20 현재 서비스는 Firebase에 온라인 시범 운영으로 배포되어 있으며 `/ready`에서 `production_ready: true`로 확인됐다. 다만 `release_scope: limited_online_pilot`, `legacy_feature_parity: false`이므로 모든 기능의 실사용 검증이나 로컬판과의 완전한 동등성을 뜻하지 않는다. 실제 배포와 미검증 범위는 [배포 보고서](DEPLOYMENT_REPORT.md)를 기준으로 한다.
 
 기능별 보존·이전 목록은 [기준선](BASELINE.md), 실행한 검사와 미확인 범위는 [검증 결과](VALIDATION.md)에 기록했다.
+마켓플레이스의 PortOne **테스트 결제** 연동, 키 설정, 환불·검증 제한은 [테스트 결제 안내](../docs/portone-marketplace-test-payments.md)에 기록했다. 기본은 비활성이며 실제 결제·정산은 포함하지 않는다.
 기존 온라인 Firebase 프로젝트의 읽기 전용 점검과 사용자가 나중에 직접 해야 할 설정은 [프로젝트 점검 기록](PROJECT-INSPECTION.md)에 정리했다.
 6단계 운영 출시 준비 및 사전 점검 내역은 [운영 준비 점검표](PHASE6_OPERATIONS.md)에 정리했다.
 7단계 운영 배포 게이트 및 사전 검증 명세는 [배포 게이트](PHASE7_DEPLOYMENT_GATE.md)에 정리했다.
@@ -40,9 +41,9 @@ python -B scripts/firebase_local.py start
 | `/readyz` | 503: 전체 운영 기능이 준비되지 않음 |
 | `/api/cloud/status` | 200: Phase 5 게임/투표 및 평가 단계 완료, 전체 운영 준비는 false |
 | `GET /api/essay/session` | Firebase `__session` 쿠키를 검증. 로그인하지 않았으면 401 |
-| `POST /api/essay/register`, `/login`, `/recover`, `/logout`, `/lesson-login` | 교사 Firebase Auth·학생 코드/QR 인증 경로. 쓰기는 설정한 정확한 Origin만 허용 |
+| `POST /api/essay/register`, `/login`, `/recover`, `/logout`, `/lesson-login` | 교사 Firebase Auth·학생 ID/6자리 숫자 코드 인증 경로. 학생 로그인 QR은 공개 로그인 화면만 열며, 레거시 `/lesson-login` 경로는 호환용으로 남음. 쓰기는 설정한 정확한 Origin만 허용 |
 | `GET /api/essay/classes`, `POST /api/essay/class` | 로그인한 교사의 소유·허가 학급 목록 및 학급 생성 |
-| `GET /api/essay/students?class_id=…`, `POST /api/essay/student` | 서버 권한 확인 후 학생 명부 조회·등록·수정. 신규 접속 코드는 생성 시 한 번만 반환 |
+| `GET /api/essay/students?class_id=…`, `POST /api/essay/student`, `POST /api/essay/account` | 서버 권한 확인 후 학생 명부 조회·등록·수정. 학생 ID는 명부에 표시하며, 학급 담당 교사는 `view-code`/`reissue` 작업으로 숫자 코드를 열람·재설정. 새 코드는 해시와 함께 AES-GCM 암호화 저장; 과거 hash-only 계정은 코드 재설정 후 조회 가능 |
 | `GET /api/essay/problems`, `POST /api/essay/problem` | 교사 본인 문제 조회·저장. 편집은 이전 버전을 보관하는 새 버전 생성 방식 |
 | `GET /api/essay/curriculum`, `POST /api/essay/curriculum-preview`, `/curriculum-import`, `/curriculum-archive` | 교사 소유 교육과정 검색·미리보기·해시 확인 가져오기·보관/해제. 가져오기와 보관은 관련 기준·감사 기록을 단일 트랜잭션으로 반영 |
 | 교육과정 검수 데이터를 포함한 문제 저장 | 본인이 검수한 활성 기준과 교과를 확인하고 문제 버전에 학습 기준·학생용 평가 기준·비계를 보존. 잘못된 입력 400, 다른 교사의 기준 403, 기존 연결을 누락한 개정 409 |
@@ -50,6 +51,7 @@ python -B scripts/firebase_local.py start
 | 첨부·답안미디어·OCR·AI·포트폴리오·CSV·보존정책 API (Phase 4) | 2MB 첨부/5MB 미디어(SVG 차단, sandbox 헤더, SHA-256 중복제거), OCR kor 점검 및 초안, AES-GCM-256 AI 키 암호화 및 동의 검증, 가상협의 인용구 확인, 포트폴리오 '미평가' 표기, 생활기록 초안 기재요령 경고, 수식 인젝션 방어 UTF-8-SIG CSV, 2인 승인 비밀번호 재인증 보존정책 |
 | 독립 투표·룰렛 API (`/api/vote/*`, `/vote/api/*`) | 독립 투표 생성, 6자리 코드 검증, 기기 토큰 SHA-256 해시 트랜잭션 중복 방지(1인 1표), 비공개 결과 마스킹, 확률 룰렛 스핀, 보존 정책 게이트 및 만료 해시 자동 정리 |
 | 실시간 게임 룸 및 모듈 API (`/api/games/*`) | 단일 학급 엔진 바인딩(`gameScopes`), 룸 시작/종료/해제, 4자리 PIN 학생 입장, 진행 상태 동기화 및 재접속 복구, 승인 카탈로그 패키지 검사(ZipSlip 방어) 및 설치/롤백 |
+| 마켓플레이스 테스트 결제 (`/api/marketplace/payments/*`) | PortOne TEST 채널만 허용, 서버 금액·주문·상태 검증 뒤 권한 부여, 환불 확인 웹훅. 기본 비활성, 실결제·정산 미지원 |
 
 `firestore.rules`, `storage.rules`는 로그인 여부와 관계없이 클라이언트 자료 접근을 차단한다. Admin SDK는 규칙을 우회하므로 각 서버 경로가 요청마다 소유자·공동 교사 범위를 검사한다. 현재 서버는 기존 SQLite를 불러오지 않으며 학급·명부·교사용 문제은행·교육과정 연결 기능, 서술형 평가 핵심 워크플로, 평가 자료/미디어/AI/포트폴리오/CSV/보존 기능, 독립 투표·룰렛 및 실시간 게임 룸·모듈 기능을 제공한다. 온라인 서비스는 배포됐지만 제한 시범판이며 전체 운영 완료나 로컬판과의 완전한 기능 동등성을 의미하지 않는다. `ready`와 `/ready`의 현재 운영 상태는 이 섹션의 오래된 준비 단계 기록이 아니라 [배포 보고서](DEPLOYMENT_REPORT.md)와 `deployment-state.json`에서 확인한다. Firebase를 설정하지 않은 상태에서 실제 운영 로그인이 성공한다고 표시하지 않는다.
 
@@ -82,7 +84,7 @@ Windows DPAPI는 실행 계정에 의존한다. 이 스냅샷은 비밀 키 파�
 docker build -f cloud/Dockerfile -t think-grow-foundation .
 ```
 
-`.dockerignore`는 필요한 API 모듈·고정된 Firebase Admin 의존성·버전 파일만 컨테이너로 보내도록 제한한다. 일반 사용자 계정으로 실행하며 `$PORT`를 따른다. 실제 배포에는 `THINKGROW_ENV=cloud`, 실제 `GCLOUD_PROJECT`, HTTPS `THINKGROW_PUBLIC_ORIGIN`, 공개 웹 앱 설정의 `FIREBASE_WEB_API_KEY`, 교사 AI 키 암호화 마스터 키(`THINKGROW_SECRET_MASTER_KEY`), `THINKGROW_RETENTION_BACKUP_BUCKET`, 초대 코드 Secret Manager 연동, Cloud Run 서비스 계정의 최소 Auth/Firestore 권한이 필요하다. 클라우드 설정에 에뮬레이터 주소나 로컬 평가 DB 경로가 섞이면 시작을 거부한다.
+`.dockerignore`는 필요한 API 모듈·고정된 Firebase Admin 의존성·버전 파일만 컨테이너로 보내도록 제한한다. 일반 사용자 계정으로 실행하며 `$PORT`를 따른다. 실제 배포에는 `THINKGROW_ENV=cloud`, 실제 `GCLOUD_PROJECT`, HTTPS `THINKGROW_PUBLIC_ORIGIN`, 공개 웹 앱 설정의 `FIREBASE_WEB_API_KEY`, 교사 AI 키 암호화 마스터 키(`THINKGROW_SECRET_MASTER_KEY`), `THINKGROW_RETENTION_BACKUP_BUCKET`, 초대 코드 Secret Manager 연동, Cloud Run 서비스 계정의 최소 Auth/Firestore 권한이 필요하다. 테스트 결제를 별도로 연결할 때만 `THINKGROW_MARKETPLACE_PAYMENT_MODE=test`와 PortOne 테스트 상점·채널/API/웹훅 Secret을 Secret Manager에 추가한다. 운영 결제 모드는 허용되지 않는다. 클라우드 설정에 에뮬레이터 주소나 로컬 평가 DB 경로가 섞이면 시작을 거부한다.
 
 ### 삭제 전 백업의 보존 잠금
 

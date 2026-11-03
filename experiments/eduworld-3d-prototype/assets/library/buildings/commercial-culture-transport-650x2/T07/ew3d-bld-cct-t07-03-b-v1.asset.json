@@ -1,0 +1,52 @@
+{
+  "number": 1098,
+  "assetId": "ew3d-bld-cct-t07-03-b-v1",
+  "candidateId": "T07-03",
+  "groupId": "T07",
+  "domain": "교통",
+  "family": "도로 운영·유지",
+  "name": "요금소 영업동",
+  "koreanName": "요금소 영업동",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "toll",
+  "interiorType": "none",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "관제창·차고·설비실·도로 접속",
+  "sourceRefs": [
+    "transport",
+    "industry"
+  ],
+  "glb": "T07/ew3d-bld-cct-t07-03-b-v1.glb",
+  "preview": "T07/ew3d-bld-cct-t07-03-b-v1-preview.png",
+  "rearPreview": "T07/ew3d-bld-cct-t07-03-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 8.2016,
+    "depth": 2.4244,
+    "height": 3.5283
+  },
+  "dimensions": {
+    "width": 8.2016,
+    "depth": 2.4244,
+    "height": 3.5283
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 1.1072,
+    "side": "+Z"
+  },
+  "triangles": 416,
+  "bytes": 58580,
+  "geometrySHA256": "380dd739176a6bb8bb2312afeb756c3ce303cdeffe890b8794a27818d5a5a445",
+  "fileSHA256": "c408d845cec501af820caac2f2ee63e61e2424fb49887700d6c4e01c494bb422",
+  "collisionRecommendation": "non-blocking decorative open structure; no indoor portal",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

@@ -1,0 +1,851 @@
+{
+  "assetCount": 24,
+  "assets": [
+    {
+      "number": 49,
+      "slug": "crops",
+      "koreanName": "작물·텃밭 단위",
+      "variant": 1,
+      "variantName": "어린 싹",
+      "group": "생활·문화",
+      "folder": "theme-props",
+      "assetId": "ew3d-theme-crops-001",
+      "glb": "theme-props/ew3d-theme-crops-001-v1.glb",
+      "preview": "theme-props/ew3d-theme-crops-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.8,
+        "depth": 0.65,
+        "height": 0.18
+      },
+      "triangles": 228,
+      "bytes": 33428,
+      "geometrySHA256": "73005a92e59cdbef90e84fc3624a9da7c13cdbd3f312e7b143821d063cae4e9d",
+      "fileSHA256": "d747a9d3ac81037b8a529f1eb52c0813d96f6ef804fc28c7fd0951bece44b1d5",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "높이0.2~1.2. 작물과 작은 두둑을 구분하고 성장 단계가 잎 수·실루엣으로 다르게 보이게 합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 49,
+      "slug": "crops",
+      "koreanName": "작물·텃밭 단위",
+      "variant": 2,
+      "variantName": "잎채소",
+      "group": "생활·문화",
+      "folder": "theme-props",
+      "assetId": "ew3d-theme-crops-002",
+      "glb": "theme-props/ew3d-theme-crops-002-v1.glb",
+      "preview": "theme-props/ew3d-theme-crops-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.8,
+        "depth": 0.65,
+        "height": 0.35
+      },
+      "triangles": 372,
+      "bytes": 51576,
+      "geometrySHA256": "e9ee6a9e0c88be48dc76d4304a750ffe6bd7b43f5b977e2cd08a344e17770901",
+      "fileSHA256": "397cc874da4626b87738aac0efa077becd29759c8e1ce82065e541b7d197f70b",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "높이0.2~1.2. 작물과 작은 두둑을 구분하고 성장 단계가 잎 수·실루엣으로 다르게 보이게 합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 49,
+      "slug": "crops",
+      "koreanName": "작물·텃밭 단위",
+      "variant": 3,
+      "variantName": "이삭 작물",
+      "group": "생활·문화",
+      "folder": "theme-props",
+      "assetId": "ew3d-theme-crops-003",
+      "glb": "theme-props/ew3d-theme-crops-003-v1.glb",
+      "preview": "theme-props/ew3d-theme-crops-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.81,
+        "depth": 0.65,
+        "height": 0.78
+      },
+      "triangles": 468,
+      "bytes": 63700,
+      "geometrySHA256": "8d3898b3a7837b93fb6a8bbaf592195f3a928335d5ddc3a409bec40d06dbcc21",
+      "fileSHA256": "1ef1a0c5852f9ee83914a5ecd28eda734db4b06d7f716c1340569474ce5522dc",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "높이0.2~1.2. 작물과 작은 두둑을 구분하고 성장 단계가 잎 수·실루엣으로 다르게 보이게 합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 50,
+      "slug": "harvest",
+      "koreanName": "과일·수확물",
+      "variant": 1,
+      "variantName": "사과 묶음",
+      "group": "생활·문화",
+      "folder": "theme-props",
+      "assetId": "ew3d-theme-harvest-001",
+      "glb": "theme-props/ew3d-theme-harvest-001-v1.glb",
+      "preview": "theme-props/ew3d-theme-harvest-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.3512,
+        "depth": 0.2847,
+        "height": 0.213
+      },
+      "triangles": 324,
+      "bytes": 45588,
+      "geometrySHA256": "d8b01f007eb30097ff38979cbfe44d721afbfaf990f0220b2c7f1d6b01698c8c",
+      "fileSHA256": "44affdeb38cfad163db97aa4d67b3afb8b4afb0f22576c0770a453cdd0165cb9",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.1~0.5. 색뿐 아니라 껍질 윤곽·꼭지·잎으로 종류를 구별하고 여러 개 묶음은 별도 에셋으로 둡니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 50,
+      "slug": "harvest",
+      "koreanName": "과일·수확물",
+      "variant": 2,
+      "variantName": "호박",
+      "group": "생활·문화",
+      "folder": "theme-props",
+      "assetId": "ew3d-theme-harvest-002",
+      "glb": "theme-props/ew3d-theme-harvest-002-v1.glb",
+      "preview": "theme-props/ew3d-theme-harvest-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.3783,
+        "depth": 0.3671,
+        "height": 0.3657
+      },
+      "triangles": 668,
+      "bytes": 88920,
+      "geometrySHA256": "e034664f7b0372625e849b267fbc00892bce404ce790c72cbc3eaae7492fe129",
+      "fileSHA256": "88a61b790da827ee7f7d4f4c77e53713a2469480792dbe9146df2a2d3bbe8294",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.1~0.5. 색뿐 아니라 껍질 윤곽·꼭지·잎으로 종류를 구별하고 여러 개 묶음은 별도 에셋으로 둡니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 50,
+      "slug": "harvest",
+      "koreanName": "과일·수확물",
+      "variant": 3,
+      "variantName": "뿌리채소",
+      "group": "생활·문화",
+      "folder": "theme-props",
+      "assetId": "ew3d-theme-harvest-003",
+      "glb": "theme-props/ew3d-theme-harvest-003-v1.glb",
+      "preview": "theme-props/ew3d-theme-harvest-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.2936,
+        "depth": 0.2433,
+        "height": 0.39
+      },
+      "triangles": 156,
+      "bytes": 24408,
+      "geometrySHA256": "959cf43e243c1d83d5a2f3570ab6221d023d90b010b0d2c3dd33ac0f4ee5f664",
+      "fileSHA256": "0578bf3594f4301c34f1b0fb8e81d1c95e86988692f1367060d24aa4c695fd23",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.1~0.5. 색뿐 아니라 껍질 윤곽·꼭지·잎으로 종류를 구별하고 여러 개 묶음은 별도 에셋으로 둡니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 51,
+      "slug": "food",
+      "koreanName": "음식·요리 재료",
+      "variant": 1,
+      "variantName": "빵",
+      "group": "생활·문화",
+      "folder": "theme-props",
+      "assetId": "ew3d-theme-food-001",
+      "glb": "theme-props/ew3d-theme-food-001-v1.glb",
+      "preview": "theme-props/ew3d-theme-food-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.4755,
+        "depth": 0.2352,
+        "height": 0.26
+      },
+      "triangles": 116,
+      "bytes": 19976,
+      "geometrySHA256": "f383c95b3a5764a8679be9882f1b511a88e76e2627eea90950eb6ee153564016",
+      "fileSHA256": "2ae1faaf6a5dd9fac54689cc085c7a93d4198a63077ff0072316e0bfc4321b25",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.15~0.5. 큰 재료 덩이와 그릇으로 알아볼 수 있게 만들고 미세한 가루·씨앗은 생략합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 51,
+      "slug": "food",
+      "koreanName": "음식·요리 재료",
+      "variant": 2,
+      "variantName": "도시락",
+      "group": "생활·문화",
+      "folder": "theme-props",
+      "assetId": "ew3d-theme-food-002",
+      "glb": "theme-props/ew3d-theme-food-002-v1.glb",
+      "preview": "theme-props/ew3d-theme-food-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.49,
+        "depth": 0.36,
+        "height": 0.125
+      },
+      "triangles": 312,
+      "bytes": 44020,
+      "geometrySHA256": "ddd4fbd0348665ea3f0cec871f96dd64d38d8e5310fbf70905d6489ae5033707",
+      "fileSHA256": "2ec4d71b9b7b1946f0653cc05d262c32776bc60cf229551486cfd54e89c2455c",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.15~0.5. 큰 재료 덩이와 그릇으로 알아볼 수 있게 만들고 미세한 가루·씨앗은 생략합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 51,
+      "slug": "food",
+      "koreanName": "음식·요리 재료",
+      "variant": 3,
+      "variantName": "재료 트레이",
+      "group": "생활·문화",
+      "folder": "theme-props",
+      "assetId": "ew3d-theme-food-003",
+      "glb": "theme-props/ew3d-theme-food-003-v1.glb",
+      "preview": "theme-props/ew3d-theme-food-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.5,
+        "depth": 0.32,
+        "height": 0.13
+      },
+      "triangles": 252,
+      "bytes": 36472,
+      "geometrySHA256": "4a466160d45b2dda87b77a7f52885369bc279ae4d14d85ad3278e6a752b7be5f",
+      "fileSHA256": "aeea9785e9f07b8d17906566b20fdd61ac4682e6b5e97ffec2c2dd9c8a33d2f7",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.15~0.5. 큰 재료 덩이와 그릇으로 알아볼 수 있게 만들고 미세한 가루·씨앗은 생략합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 52,
+      "slug": "tableware",
+      "koreanName": "식기·생활 도구",
+      "variant": 1,
+      "variantName": "컵·접시",
+      "group": "생활·문화",
+      "folder": "theme-props",
+      "assetId": "ew3d-theme-tableware-001",
+      "glb": "theme-props/ew3d-theme-tableware-001-v1.glb",
+      "preview": "theme-props/ew3d-theme-tableware-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.3721,
+        "depth": 0.36,
+        "height": 0.21
+      },
+      "triangles": 240,
+      "bytes": 35164,
+      "geometrySHA256": "a1d8ad30c4f23397a04076c98c0273ca1c39a5abdba13af8d754289233b014ee",
+      "fileSHA256": "8f463f873cbd36ae06f7a9e0d22d1080d9d1a88e8a28e7fb8741e7bea3b0aa3f",
+      "anchors": {
+        "grip": {
+          "position": [
+            0.15121217236062884,
+            0.12,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.15~0.5. 손잡이·주둥이·바닥을 연결하고 빈 용기는 입구와 두께가 보이게 합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 52,
+      "slug": "tableware",
+      "koreanName": "식기·생활 도구",
+      "variant": 2,
+      "variantName": "냄비",
+      "group": "생활·문화",
+      "folder": "theme-props",
+      "assetId": "ew3d-theme-tableware-002",
+      "glb": "theme-props/ew3d-theme-tableware-002-v1.glb",
+      "preview": "theme-props/ew3d-theme-tableware-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.5926,
+        "depth": 0.3,
+        "height": 0.13
+      },
+      "triangles": 264,
+      "bytes": 38832,
+      "geometrySHA256": "6e93e4a4895623046e63ff0fd13b54b782392ad95e84f1de7eab59b4b973d3d4",
+      "fileSHA256": "28741e98c4dbb127e9ca75672954c2908efada46f9e6c8bfffd407b8b1f0ef75",
+      "anchors": {
+        "grip": {
+          "position": [
+            0.013695773934819383,
+            0.12,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.15~0.5. 손잡이·주둥이·바닥을 연결하고 빈 용기는 입구와 두께가 보이게 합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 52,
+      "slug": "tableware",
+      "koreanName": "식기·생활 도구",
+      "variant": 3,
+      "variantName": "주전자",
+      "group": "생활·문화",
+      "folder": "theme-props",
+      "assetId": "ew3d-theme-tableware-003",
+      "glb": "theme-props/ew3d-theme-tableware-003-v1.glb",
+      "preview": "theme-props/ew3d-theme-tableware-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.5449,
+        "depth": 0.29,
+        "height": 0.265
+      },
+      "triangles": 288,
+      "bytes": 41220,
+      "geometrySHA256": "21657def70ca5e86810e47fe2a326c53fde6cee80638b6a1673d8884b22c4738",
+      "fileSHA256": "112fa9e3510bb5a17bf2d4e389f98aaa9c04bb621aafb705d669c3adc8ad6c2f",
+      "anchors": {
+        "grip": {
+          "position": [
+            0.14973806412926818,
+            0.12,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.15~0.5. 손잡이·주둥이·바닥을 연결하고 빈 용기는 입구와 두께가 보이게 합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 53,
+      "slug": "craftmaterial",
+      "koreanName": "공예·제작 재료",
+      "variant": 1,
+      "variantName": "나무 블록",
+      "group": "생활·문화",
+      "folder": "theme-props",
+      "assetId": "ew3d-theme-craftmaterial-001",
+      "glb": "theme-props/ew3d-theme-craftmaterial-001-v1.glb",
+      "preview": "theme-props/ew3d-theme-craftmaterial-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.425,
+        "depth": 0.21,
+        "height": 0.24
+      },
+      "triangles": 36,
+      "bytes": 9312,
+      "geometrySHA256": "95bd5c14b2e5db8a4578c3e6f944ba980be29bb8d1f9f085ad4c6fd375fb85e2",
+      "fileSHA256": "fe814014557d19bde2ecd1c4d147f81c16d58acb651fe12a17c40bfa17a8aec6",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.2~0.8. 재료 차이를 형태와 큰 색면으로 표현하고 자르기·조립용이면 분리된 파트를 제공합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 53,
+      "slug": "craftmaterial",
+      "koreanName": "공예·제작 재료",
+      "variant": 2,
+      "variantName": "점토",
+      "group": "생활·문화",
+      "folder": "theme-props",
+      "assetId": "ew3d-theme-craftmaterial-002",
+      "glb": "theme-props/ew3d-theme-craftmaterial-002-v1.glb",
+      "preview": "theme-props/ew3d-theme-craftmaterial-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.4931,
+        "depth": 0.22,
+        "height": 0.21
+      },
+      "triangles": 200,
+      "bytes": 29952,
+      "geometrySHA256": "cecf683449b71a0613ba497bcfe45d8bdf62a1bb4d8be19b025af67ccc262d59",
+      "fileSHA256": "efa12027d566b1b183878baa27ceec59f62814ba192f6cfc75a153209b9ea81e",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.2~0.8. 재료 차이를 형태와 큰 색면으로 표현하고 자르기·조립용이면 분리된 파트를 제공합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 53,
+      "slug": "craftmaterial",
+      "koreanName": "공예·제작 재료",
+      "variant": 3,
+      "variantName": "천·실 묶음",
+      "group": "생활·문화",
+      "folder": "theme-props",
+      "assetId": "ew3d-theme-craftmaterial-003",
+      "glb": "theme-props/ew3d-theme-craftmaterial-003-v1.glb",
+      "preview": "theme-props/ew3d-theme-craftmaterial-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.525,
+        "depth": 0.24,
+        "height": 0.22
+      },
+      "triangles": 180,
+      "bytes": 27464,
+      "geometrySHA256": "2e2edb23701fb7ace5a2750505500dcb3e980f9ce4eb637c8247962ccf023349",
+      "fileSHA256": "0a72cfc48dc8ec08b7a9ecfb5160cb534df52af056554af288ee2e1acfa04b68",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.2~0.8. 재료 차이를 형태와 큰 색면으로 표현하고 자르기·조립용이면 분리된 파트를 제공합니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 54,
+      "slug": "merchandise",
+      "koreanName": "상점 상품·포장",
+      "variant": 1,
+      "variantName": "종이 상자",
+      "group": "생활·문화",
+      "folder": "theme-props",
+      "assetId": "ew3d-theme-merchandise-001",
+      "glb": "theme-props/ew3d-theme-merchandise-001-v1.glb",
+      "preview": "theme-props/ew3d-theme-merchandise-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.28,
+        "depth": 0.2525,
+        "height": 0.307
+      },
+      "triangles": 76,
+      "bytes": 14996,
+      "geometrySHA256": "35f99a10e6d03b0935bcd4aefe139072c622db5aa7b98dce62869f997b793866",
+      "fileSHA256": "d38d06991ae545315241e99674b233dd94c7e45f61bce3ea87c7f0652d937b8d",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.15~0.6. 실존 상표 대신 단순 심볼을 쓰고 품목·개수 판단에 필요한 큰 구분점을 만듭니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 54,
+      "slug": "merchandise",
+      "koreanName": "상점 상품·포장",
+      "variant": 2,
+      "variantName": "병 상품",
+      "group": "생활·문화",
+      "folder": "theme-props",
+      "assetId": "ew3d-theme-merchandise-002",
+      "glb": "theme-props/ew3d-theme-merchandise-002-v1.glb",
+      "preview": "theme-props/ew3d-theme-merchandise-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.15,
+        "depth": 0.156,
+        "height": 0.32
+      },
+      "triangles": 140,
+      "bytes": 23044,
+      "geometrySHA256": "c32bb55c1759b9af65fff41d10a87c0c9ae7defc60360f43e5f3bc7751f747ef",
+      "fileSHA256": "d2ef84bd5eb7587709f4e3602036a253f710152b818111a45dba48937b5eede8",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.15~0.6. 실존 상표 대신 단순 심볼을 쓰고 품목·개수 판단에 필요한 큰 구분점을 만듭니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 54,
+      "slug": "merchandise",
+      "koreanName": "상점 상품·포장",
+      "variant": 3,
+      "variantName": "천 포장",
+      "group": "생활·문화",
+      "folder": "theme-props",
+      "assetId": "ew3d-theme-merchandise-003",
+      "glb": "theme-props/ew3d-theme-merchandise-003-v1.glb",
+      "preview": "theme-props/ew3d-theme-merchandise-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.4037,
+        "depth": 0.3259,
+        "height": 0.325
+      },
+      "triangles": 648,
+      "bytes": 87108,
+      "geometrySHA256": "64206f49f589be058b828b6c8a4b895903c6680a4b0dacedac591ba17fd50fab",
+      "fileSHA256": "853467a0b34fafea9d598a260704e8cea661a18b48d0b3b000a6c9460fc47206",
+      "anchors": {},
+      "regions": [],
+      "notes": [],
+      "rule": "폭0.15~0.6. 실존 상표 대신 단순 심볼을 쓰고 품목·개수 판단에 필요한 큰 구분점을 만듭니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 55,
+      "slug": "culturalreplica",
+      "koreanName": "문화·역사 유물",
+      "variant": 1,
+      "variantName": "토기",
+      "group": "생활·문화",
+      "folder": "theme-props",
+      "assetId": "ew3d-theme-culturalreplica-001",
+      "glb": "theme-props/ew3d-theme-culturalreplica-001-v1.glb",
+      "preview": "theme-props/ew3d-theme-culturalreplica-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.4199,
+        "depth": 0.4136,
+        "height": 0.35
+      },
+      "triangles": 804,
+      "bytes": 107052,
+      "geometrySHA256": "b902bd097a55f4e5eb5c83a846bae5009068ec75cd3f781baacf89307961bad7",
+      "fileSHA256": "c058811c8c3857d3434382293ce172c152dae86eb22ac2d06a08539d80ec1b21",
+      "anchors": {},
+      "regions": [],
+      "notes": [
+        "Generic teaching replica inspired by vessel/tool construction, not an authenticated historical artifact. No specific period or culture is claimed."
+      ],
+      "rule": "실제 도구 비례 또는 전시용 확대 비율 명시. 시대·용도·원형 자료와 단순화한 부분을 사양에 기록하고 서로 다른 시대 요소를 임의 혼합하지 않습니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 55,
+      "slug": "culturalreplica",
+      "koreanName": "문화·역사 유물",
+      "variant": 2,
+      "variantName": "청동 도구",
+      "group": "생활·문화",
+      "folder": "theme-props",
+      "assetId": "ew3d-theme-culturalreplica-002",
+      "glb": "theme-props/ew3d-theme-culturalreplica-002-v1.glb",
+      "preview": "theme-props/ew3d-theme-culturalreplica-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.31,
+        "depth": 0.07,
+        "height": 0.62
+      },
+      "triangles": 88,
+      "bytes": 16812,
+      "geometrySHA256": "8ad135e25600ebafc2308ec15b476b1bd6a5ea193da0ba23be1db24fbf4c04c0",
+      "fileSHA256": "4f5f58885ee96e5d726fccc5261cca86d78ee5579bc26ea39432222217be7c36",
+      "anchors": {},
+      "regions": [],
+      "notes": [
+        "Generic teaching replica inspired by vessel/tool construction, not an authenticated historical artifact. No specific period or culture is claimed."
+      ],
+      "rule": "실제 도구 비례 또는 전시용 확대 비율 명시. 시대·용도·원형 자료와 단순화한 부분을 사양에 기록하고 서로 다른 시대 요소를 임의 혼합하지 않습니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 55,
+      "slug": "culturalreplica",
+      "koreanName": "문화·역사 유물",
+      "variant": 3,
+      "variantName": "옛 생활용품",
+      "group": "생활·문화",
+      "folder": "theme-props",
+      "assetId": "ew3d-theme-culturalreplica-003",
+      "glb": "theme-props/ew3d-theme-culturalreplica-003-v1.glb",
+      "preview": "theme-props/ew3d-theme-culturalreplica-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.4151,
+        "depth": 0.41,
+        "height": 0.485
+      },
+      "triangles": 584,
+      "bytes": 79368,
+      "geometrySHA256": "e24e4c90f729e5669ba12c4edfd8de5a616d0727b0f828cf8128e8f2aa877c7f",
+      "fileSHA256": "d0c8043646b5acb62a5bfe22ea8665b9a984921e2bd8eb01ddfffa86a535fb65",
+      "anchors": {},
+      "regions": [],
+      "notes": [
+        "Generic teaching replica inspired by vessel/tool construction, not an authenticated historical artifact. No specific period or culture is claimed."
+      ],
+      "rule": "실제 도구 비례 또는 전시용 확대 비율 명시. 시대·용도·원형 자료와 단순화한 부분을 사양에 기록하고 서로 다른 시대 요소를 임의 혼합하지 않습니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 56,
+      "slug": "instrument",
+      "koreanName": "악기",
+      "variant": 1,
+      "variantName": "작은 북",
+      "group": "생활·문화",
+      "folder": "theme-props",
+      "assetId": "ew3d-theme-instrument-001",
+      "glb": "theme-props/ew3d-theme-instrument-001-v1.glb",
+      "preview": "theme-props/ew3d-theme-instrument-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.4771,
+        "depth": 0.4763,
+        "height": 0.315
+      },
+      "triangles": 328,
+      "bytes": 46928,
+      "geometrySHA256": "b16ffde853b0674e27d5bdf7b03bf5ddf0e5f959dc0e0e700ac9fac1e75a9b17",
+      "fileSHA256": "82952db37116f98296718a642895ad09b1f98c279ffe5d67650e36855acf9d4c",
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.15,
+            0.0008323616858504079
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "높이·길이0.4~1.5. 소리 내는 구조와 잡는 위치를 알아볼 수 있게 만들고 실제 연주 소리·음정은 별도 기능으로 둡니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 56,
+      "slug": "instrument",
+      "koreanName": "악기",
+      "variant": 2,
+      "variantName": "현악기",
+      "group": "생활·문화",
+      "folder": "theme-props",
+      "assetId": "ew3d-theme-instrument-002",
+      "glb": "theme-props/ew3d-theme-instrument-002-v1.glb",
+      "preview": "theme-props/ew3d-theme-instrument-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.4185,
+        "depth": 0.1343,
+        "height": 1.115
+      },
+      "triangles": 280,
+      "bytes": 40872,
+      "geometrySHA256": "58f37bbfcb00e3bd1784606b312c3a6cd2cbdc8a6460f3d68b7dde0fee23f48b",
+      "fileSHA256": "15107df69dd0349adf5020a187b1a47c7b00a7d62b602d518094b17b255076cb",
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.16,
+            -0.008352510351935571
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "높이·길이0.4~1.5. 소리 내는 구조와 잡는 위치를 알아볼 수 있게 만들고 실제 연주 소리·음정은 별도 기능으로 둡니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    },
+    {
+      "number": 56,
+      "slug": "instrument",
+      "koreanName": "악기",
+      "variant": 3,
+      "variantName": "건반 악기",
+      "group": "생활·문화",
+      "folder": "theme-props",
+      "assetId": "ew3d-theme-instrument-003",
+      "glb": "theme-props/ew3d-theme-instrument-003-v1.glb",
+      "preview": "theme-props/ew3d-theme-instrument-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.8,
+        "depth": 0.3,
+        "height": 0.2175
+      },
+      "triangles": 252,
+      "bytes": 37256,
+      "geometrySHA256": "cc9d9a4a23e8cb1d8b1b3418d39f7720a0815c69ab748c4b93ed2bdb608c7a00",
+      "fileSHA256": "9a572a0af31eec3036e2e4e7a77d3b55adc4ede494f3ee5a442b5a251475fb22",
+      "anchors": {
+        "grip": {
+          "position": [
+            0.0,
+            0.15,
+            0.0
+          ]
+        }
+      },
+      "regions": [],
+      "notes": [],
+      "rule": "높이·길이0.4~1.5. 소리 내는 구조와 잡는 위치를 알아볼 수 있게 만들고 실제 연주 소리·음정은 별도 기능으로 둡니다.",
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      },
+      "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+      "animation": "static; none"
+    }
+  ]
+}

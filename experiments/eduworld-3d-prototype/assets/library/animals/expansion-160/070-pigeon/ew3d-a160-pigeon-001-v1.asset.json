@@ -1,0 +1,165 @@
+{
+  "number": 70,
+  "groupNumber": 9,
+  "group": "농장·생활권 조류",
+  "koreanName": "비둘기",
+  "slug": "pigeon",
+  "silhouetteCue": "둥근 가슴·작은 머리·짧은 부리",
+  "habitat": "농장·주거·도시",
+  "placement": "ground",
+  "scaleClass": "소형–중형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/070-pigeon/ew3d-a160-pigeon-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "pigeon",
+  "form": "pigeon",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-pigeon-001-v1",
+  "glb": "070-pigeon/ew3d-a160-pigeon-001-v1.glb",
+  "preview": "070-pigeon/ew3d-a160-pigeon-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1911,
+    "depth": 0.4528,
+    "height": 0.3806
+  },
+  "triangles": 2032,
+  "bytes": 267124,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.048042863565176536,
+        0.33333723313535285,
+        0.17686284012018003
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.045965392845176534,
+        0.33333723313535285,
+        0.17963280108018
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.054400000000000004,
+        0.0,
+        0.04829326829268292
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.054400000000000004,
+        0.0,
+        0.04829326829268292
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.21682696328704332,
+        0.03229326829268292
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.3229869632870433,
+        0.14109326829268293
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.19029348164352164,
+        0.22641326829268293
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "종별 목·부리·접은 날개·발 비율",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 70,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 3,
+    "rearToesPerFoot": 1,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "fe401c57d21f99d18e42969b4f379a930c239102a99eea22a37b175f0c554271",
+  "fileSHA256": "556bb4703384ea46532bb94cd75c81903787d7e15e495085747bbbe78828be54",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "070-pigeon/ew3d-a160-pigeon-001-v1-side.png",
+  "visualSignature": "종별 목·부리·접은 날개·발 비율 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 70,
+    "face": "작고 둥근 옆눈과 짧은 부리의 경계를 정리",
+    "identity": "둥근 머리와 짧은 부리 형태 유지",
+    "caution": "입이나 눈을 사람 얼굴처럼 정면에 모으지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

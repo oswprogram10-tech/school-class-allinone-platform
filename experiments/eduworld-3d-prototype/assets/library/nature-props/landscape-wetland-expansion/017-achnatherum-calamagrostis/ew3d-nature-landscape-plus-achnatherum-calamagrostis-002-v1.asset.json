@@ -1,0 +1,81 @@
+{
+  "number": 17,
+  "koreanName": "아크나테룸 칼라마그로스티스",
+  "scientificName": "Achnatherum calamagrostis",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "plume",
+  "height": 0.7,
+  "seed": 2974679405,
+  "variantCount": 2,
+  "slug": "achnatherum-calamagrostis",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가는 잎 위의 깃털 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-achnatherum-calamagrostis-002-v1",
+  "glb": "017-achnatherum-calamagrostis/ew3d-nature-landscape-plus-achnatherum-calamagrostis-002-v1.glb",
+  "preview": "017-achnatherum-calamagrostis/ew3d-nature-landscape-plus-achnatherum-calamagrostis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8907,
+    "depth": 0.848,
+    "height": 0.8604
+  },
+  "triangles": 11520,
+  "bytes": 1459060,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.17405458467627058,
+        0.0006952683720384538,
+        0.053566807354409884
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1759066637178319,
+        0.0006952683720384538,
+        0.18963264801797616
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.009768372902296926,
+        0.0006952683720384538,
+        -0.14709403149811806
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.02737741532372942,
+        0.0006952683720384538,
+        0.053566807354409884
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "26e19d7e657c9aeb23a188067ef043302cd2f4fcbd6175472a8666ac8b0c1c40",
+  "fileSHA256": "3629f6466fb0189b247935058c08c01405e5b4cec56c87988daf2c2fda0466a1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

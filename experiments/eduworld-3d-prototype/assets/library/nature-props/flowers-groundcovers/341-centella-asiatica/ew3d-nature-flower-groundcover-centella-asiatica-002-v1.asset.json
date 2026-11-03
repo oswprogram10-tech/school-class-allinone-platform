@@ -1,0 +1,86 @@
+{
+  "number": 341,
+  "koreanName": "병풀",
+  "scientificName": "Centella asiatica",
+  "modeledTaxon": "Centella asiatica",
+  "slug": "centella-asiatica",
+  "groupNumber": 10,
+  "group": "습지·물가",
+  "groups": [
+    "습지·물가"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "병풀"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-centella-asiatica-002-v1",
+  "glb": "341-centella-asiatica/ew3d-nature-flower-groundcover-centella-asiatica-002-v1.glb",
+  "preview": "341-centella-asiatica/ew3d-nature-flower-groundcover-centella-asiatica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2755,
+    "depth": 0.3917,
+    "height": 0.0669
+  },
+  "triangles": 5192,
+  "bytes": 661244,
+  "habit": "mat",
+  "floralArchitecture": "foliage",
+  "leafType": "kidney",
+  "signature": "mat / foliage / kidney 잎",
+  "petalColor": "C4D1A7",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.013371184648555745,
+        0.0017884351099697582,
+        -0.011842111245208772
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04715828690610447,
+        0.0017884351099697582,
+        -0.0013905357476818158
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.06494744501622296,
+        0.0017884351099697582,
+        0.025185101767474315
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.057698562289993774,
+        0.0017884351099697582,
+        -0.12044194731415275
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.062424501694132994,
+        0.0017884351099697582,
+        0.12084787118114866
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "cfa8a12684d86db547f76319ad230f27bc84d522e42c1df94757640419aaae2b",
+  "fileSHA256": "db01e0e13a1fc2d2ad47dba4dd271cc3ddb549b01da9f70d34ada411679eb28f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

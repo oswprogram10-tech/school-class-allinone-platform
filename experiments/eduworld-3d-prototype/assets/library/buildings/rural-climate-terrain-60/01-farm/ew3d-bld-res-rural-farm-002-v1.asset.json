@@ -1,0 +1,79 @@
+{
+  "number": 2,
+  "family": "farm",
+  "group": "농촌 생활",
+  "name": "ㄱ자 작업마당 농가",
+  "slug": "l-farm",
+  "features": "연결된 직각 날개·열린 작업마당",
+  "assetId": "ew3d-bld-res-rural-farm-002-v1",
+  "glb": "01-farm/ew3d-bld-res-rural-farm-002-v1.glb",
+  "dimensions": {
+    "width": 6.1,
+    "depth": 4.89,
+    "height": 3.2483
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 0.34,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 1172,
+  "bytes": 153800,
+  "geometrySHA256": "b22954e357bca4fb52125d925dc6c86c2fef2dd4bbcb91fb5950546ebaead7e5",
+  "fileSHA256": "00f8efbd16ebd38bb55ee0cb22f7ada2ae422d779151c768b6be887826ea328a",
+  "preview": "01-farm/ew3d-bld-res-rural-farm-002-v1-preview.png",
+  "rearPreview": "01-farm/ew3d-bld-res-rural-farm-002-v1-rear.png",
+  "koreanName": "ㄱ자 작업마당 농가",
+  "englishName": "rural farm l-farm",
+  "dimensionsGameUnits": {
+    "width": 6.1,
+    "depth": 4.89,
+    "height": 3.2483
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.18,
+        -1.0
+      ],
+      "size": [
+        5.7,
+        2,
+        2.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -2.0,
+        1.08,
+        0.6
+      ],
+      "size": [
+        1.7,
+        1.8,
+        3.2
+      ],
+      "rotation": 0
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "number": 95,
+  "koreanName": "캄파눌라",
+  "scientificName": "Campanula lactiflora",
+  "modeledTaxon": "Campanula lactiflora",
+  "slug": "campanula-lactiflora",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "캄파눌라"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-campanula-lactiflora-001-v1",
+  "glb": "095-campanula-lactiflora/ew3d-nature-flower-groundcover-campanula-lactiflora-001-v1.glb",
+  "preview": "095-campanula-lactiflora/ew3d-nature-flower-groundcover-campanula-lactiflora-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4289,
+    "depth": 0.4678,
+    "height": 0.8161
+  },
+  "triangles": 5132,
+  "bytes": 653408,
+  "habit": "clump",
+  "floralArchitecture": "panicle",
+  "leafType": "lance",
+  "signature": "clump / panicle / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "B9B6DC",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.02795351646795352,
+        0.001510799031646156,
+        0.018773430626913945
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.02795351646795352,
+        0.001510799031646156,
+        0.018773430626913945
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "9fbabfe3d0d196e4f210880ab2de601e4c176c60ca2c5853e8842d2a53a49690",
+  "fileSHA256": "d2fbdf483a601c607c8da119c3723de8f265ccf5b7213720f20b23e3b65b2dfb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -30,6 +30,18 @@ class RuntimeConfigTests(unittest.TestCase):
         env = {r["name"]: r for r in merge_environment(None, {}, "demo-think-grow")}
         for name, value in DEFAULTS.items():
             self.assertEqual(env[name]["value"], value)
+        self.assertEqual(env["THINKGROW_TEACHER_SIGNUP_MODE"]["value"], "school_approval")
+        self.assertEqual(env["THINKGROW_ADMIN_API_URL"]["value"],
+                         "https://thinkgrow-admin-api-hsadavgjkq-uc.a.run.app")
+
+    def test_shared_signup_secret_is_removed_from_generated_runtime_environment(self):
+        existing = self.existing()
+        existing["template"]["containers"][0]["env"].append({
+            "name": "THINKGROW_TEACHER_SIGNUP_INVITE", "valueSource": {
+                "secretKeyRef": {"secret": "thinkgrow-signup-invite", "version": "latest"}}})
+        env = {row["name"]: row for row in merge_environment(existing, {}, "demo-think-grow")}
+        self.assertNotIn("THINKGROW_TEACHER_SIGNUP_INVITE", env)
+        self.assertEqual(env["THINKGROW_TEACHER_SIGNUP_MODE"]["value"], "school_approval")
 
     def test_activation_keeps_policy_and_explicit_changes_require_reverification(self):
         env = {r["name"]: r for r in merge_environment(self.existing(), {}, "demo-think-grow", True)}
@@ -77,10 +89,12 @@ class RuntimeConfigTests(unittest.TestCase):
                 self.candidate = f"projects/{firebase_deploy.PROJECT}/locations/{firebase_deploy.REGION}/services/{firebase_deploy.SERVICE}/revisions/synthetic-revision"
                 self.old_revision = f"projects/{firebase_deploy.PROJECT}/locations/{firebase_deploy.REGION}/services/{firebase_deploy.SERVICE}/revisions/previous-revision"
                 self.existing["latestReadyRevision"] = self.old_revision
+                self.existing["trafficStatuses"] = [{"revision":self.old_revision,"percent":100}]
                 self.service = {"uri": "https://synthetic.invalid", "latestReadyRevision": self.old_revision,
                                 "latestCreatedRevision": self.old_revision,
-                                "traffic": [{"revision": "previous-revision", "percent": 100}]}
-                self.revision = {"containers": [{"image": "synthetic-image"}],
+                                "traffic": [{"revision": "previous-revision", "percent": 100}],
+                                "trafficStatuses":[{"revision":self.old_revision,"percent":100}]}
+                self.revision = {"containers": [{"image": "registry.example/runtime@sha256:"+"a"*64}],
                                  "conditions": [{"type": "Ready", "state": "CONDITION_SUCCEEDED"}]}
             def optional(self, *args): return self.existing
             def wait(self, *args): pass
@@ -90,14 +104,17 @@ class RuntimeConfigTests(unittest.TestCase):
                     if "updateMask=traffic" in path:
                         self.service["traffic"] = body["traffic"]
                         self.service["latestReadyRevision"] = self.candidate
+                        self.service["trafficStatuses"] = [{"revision":self.candidate,"percent":100}]
                     else:
                         self.service["latestCreatedRevision"] = self.candidate
+                        self.revision["containers"] = copy.deepcopy(body["template"]["containers"])
                     return {"name": "synthetic-operation"}
                 if path == self.base: return self.service
                 if path == "/v2/" + self.candidate: return self.revision
                 raise AssertionError("Unexpected Cloud Run read: " + path)
-        state = {"image": "synthetic-image", "live_auth_revocation_verified": True, "live_hosting_verified": True,
-                 "verified_image": "synthetic-image", "hosting_verified_image": "synthetic-image"}
+        image="registry.example/runtime@sha256:"+"a"*64
+        state = {"image": image, "live_auth_revocation_verified": True, "live_hosting_verified": True,
+                 "verified_image": image, "hosting_verified_image": image}
         for activate in (False, True):
             client = Client(self.existing())
             with patch.object(firebase_deploy, "load_state", side_effect=lambda: dict(state)), \

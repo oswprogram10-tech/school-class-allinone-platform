@@ -1,0 +1,81 @@
+{
+  "number": 174,
+  "koreanName": "파피루스",
+  "scientificName": "Cyperus papyrus",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "papyrus",
+  "height": 1.1,
+  "seed": 3827661871,
+  "variantCount": 2,
+  "slug": "cyperus-papyrus",
+  "source": {
+    "title": "NC State Extension Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "방사형의 가는 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-cyperus-papyrus-002-v1",
+  "glb": "174-cyperus-papyrus/ew3d-nature-landscape-plus-cyperus-papyrus-002-v1.glb",
+  "preview": "174-cyperus-papyrus/ew3d-nature-landscape-plus-cyperus-papyrus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4322,
+    "depth": 1.3691,
+    "height": 1.0313
+  },
+  "triangles": 4056,
+  "bytes": 518424,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.28087602241768606,
+        0.0010607740589558398,
+        0.0674790214206864
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.269063082201618,
+        0.0010607740589558398,
+        0.28129677103486206
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.007988625205777252,
+        0.0010607740589558398,
+        -0.24784515391900047
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.03565997758231404,
+        0.0010607740589558398,
+        0.0674790214206864
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "8a1d11f2086c17fa3196168539532ef4e7781bce2653c2c8ff20cf7bbe46280a",
+  "fileSHA256": "2250011d6e69a42519ef5c87a5b8c161483ddd190c399a818f9c8c612fb3ca31",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

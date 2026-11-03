@@ -1,0 +1,108 @@
+{
+  "number": 168,
+  "localIndex": 7,
+  "groupNumber": 17,
+  "group": "돌봄·의료 가구",
+  "koreanName": "보호자용 소파베드",
+  "scientificName": "companion sofa bed",
+  "slug": "companion-sofa-bed",
+  "form": "companion-sofa-bed",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "측판 지지대 · 4개 분할 쿠션 · 다단·모듈형",
+  "designFeatures": [
+    "측판 지지대",
+    "4개 분할 쿠션",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-companion-sofa-bed-003-v1",
+  "glb": "168-companion-sofa-bed/ew3d-interior-200-companion-sofa-bed-003-v1.glb",
+  "preview": "168-companion-sofa-bed/ew3d-interior-200-companion-sofa-bed-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.8868,
+    "depth": 1.1688,
+    "height": 0.94
+  },
+  "triangles": 212,
+  "bytes": 34240,
+  "anchors": {
+    "seat-00": {
+      "position": [
+        -0.695625,
+        0.48400000000000004,
+        0.02182500000000001
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-01": {
+      "position": [
+        -0.231875,
+        0.48400000000000004,
+        0.02182500000000001
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-02": {
+      "position": [
+        0.231875,
+        0.48400000000000004,
+        0.02182500000000001
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat-03": {
+      "position": [
+        0.695625,
+        0.48400000000000004,
+        0.02182500000000001
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "lie-down-04": {
+      "position": [
+        -0.231875,
+        0.484,
+        0.09942500000000001
+      ],
+      "kind": "lie-down"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "5963aa018694105d3dd6cb700e5b8ccf82af9e5b5f04a13c5899596e1b4fbff6",
+  "fileSHA256": "ed5b10777d9002780efa354740bbdbc1e4adc7804adfcfa6cd7c4b2bdcc6458e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

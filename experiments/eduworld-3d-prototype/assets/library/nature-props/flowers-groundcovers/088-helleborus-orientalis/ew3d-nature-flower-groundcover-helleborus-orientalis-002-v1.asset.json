@@ -1,0 +1,62 @@
+{
+  "number": 88,
+  "koreanName": "헬레보루스",
+  "scientificName": "Helleborus orientalis",
+  "modeledTaxon": "Helleborus orientalis",
+  "slug": "helleborus-orientalis",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "헬레보루스"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-helleborus-orientalis-002-v1",
+  "glb": "088-helleborus-orientalis/ew3d-nature-flower-groundcover-helleborus-orientalis-002-v1.glb",
+  "preview": "088-helleborus-orientalis/ew3d-nature-flower-groundcover-helleborus-orientalis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3031,
+    "depth": 0.3222,
+    "height": 0.3019
+  },
+  "triangles": 2580,
+  "bytes": 331912,
+  "habit": "clump",
+  "floralArchitecture": "cup",
+  "leafType": "palmate",
+  "signature": "clump / cup / palmate 잎 / 5갈래 기본 화피",
+  "petalColor": "DED1BD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.02055078124181571,
+        0.0011756731820178822,
+        -0.016442860351893865
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.02055078124181571,
+        0.0011756731820178822,
+        -0.016442860351893865
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "70cde80009b417bb7f8c9c94dfe67c6403f927e76dda751d08bea6e498b35489",
+  "fileSHA256": "f08e224d2ae22e1798eebf3811d52e5bf4314a898e7d5b2d69a443944bdde32e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

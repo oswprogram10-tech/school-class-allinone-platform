@@ -1,0 +1,62 @@
+{
+  "number": 131,
+  "koreanName": "그물무늬붓꽃",
+  "scientificName": "Iris reticulata",
+  "modeledTaxon": "Iris reticulata",
+  "slug": "iris-reticulata",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "그물무늬붓꽃"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-iris-reticulata-002-v1",
+  "glb": "131-iris-reticulata/ew3d-nature-flower-groundcover-iris-reticulata-002-v1.glb",
+  "preview": "131-iris-reticulata/ew3d-nature-flower-groundcover-iris-reticulata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2607,
+    "depth": 0.3489,
+    "height": 0.2205
+  },
+  "triangles": 972,
+  "bytes": 129208,
+  "habit": "clump",
+  "floralArchitecture": "iris",
+  "leafType": "sword",
+  "signature": "clump / iris / sword 잎 / 6갈래 기본 화피",
+  "petalColor": "B2B6DA",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.005343846016985426,
+        0.0008847011860696403,
+        -0.0007950316216886466
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.005343846016985426,
+        0.0008847011860696403,
+        -0.0007950316216886466
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "11b702f8ee7fa71834e88820c9b6f2c57e0d8fd3edca86249aa6d8845e8ec01c",
+  "fileSHA256": "cb44ec22d05fe16dfeb18a297d5e306a1e8de03237bf25fb43d1125bcb29ce13",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "number": 128,
+  "koreanName": "터석세지",
+  "scientificName": "Carex elata",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "sedge",
+  "height": 0.6,
+  "seed": 2263837416,
+  "variantCount": 2,
+  "slug": "carex-elata",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "사초형 잎과 작은 갈색 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-elata-002-v1",
+  "glb": "128-carex-elata/ew3d-nature-landscape-plus-carex-elata-002-v1.glb",
+  "preview": "128-carex-elata/ew3d-nature-landscape-plus-carex-elata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7578,
+    "depth": 0.7244,
+    "height": 0.6936
+  },
+  "triangles": 4656,
+  "bytes": 594008,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.15670950005660228,
+        0.0005865499749051231,
+        0.038522392545388195
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.14325728428119985,
+        0.0005865499749051231,
+        0.15515025597130216
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.0008530350107412987,
+        0.0005865499749051231,
+        -0.13347261218535006
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.015946499943397724,
+        0.0005865499749051231,
+        0.038522392545388195
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "84277c3c62c3d78c457c63356a12813938f6b843da0e7358fb3ac664740680da",
+  "fileSHA256": "74c1ffd964ee6f8406462e4b4acbc0a424fa934df9f91fd4c567893a77405205",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

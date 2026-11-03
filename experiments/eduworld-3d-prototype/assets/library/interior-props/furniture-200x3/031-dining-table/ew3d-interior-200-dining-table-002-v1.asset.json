@@ -1,0 +1,56 @@
+{
+  "number": 31,
+  "localIndex": 0,
+  "groupNumber": 4,
+  "group": "테이블",
+  "koreanName": "식탁",
+  "scientificName": "dining table",
+  "slug": "dining-table",
+  "form": "dining-table",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "측면·뒤 보강대 · 직선 상판 · 보강·분할형",
+  "designFeatures": [
+    "측면·뒤 보강대",
+    "직선 상판",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-dining-table-002-v1",
+  "glb": "031-dining-table/ew3d-interior-200-dining-table-002-v1.glb",
+  "preview": "031-dining-table/ew3d-interior-200-dining-table-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.5168,
+    "depth": 0.84,
+    "height": 0.74
+  },
+  "triangles": 112,
+  "bytes": 19480,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.744,
+        0.0
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "99d9ea284b373d764861cec31f16ccd543966425ca0260324ed1ecc61cd3ce3b",
+  "fileSHA256": "2612a643299d3e42033b51533815e350b9183323498ce1cc89b758a06da6ca89",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "number": 133,
+  "koreanName": "라넌큘러스",
+  "scientificName": "Ranunculus asiaticus",
+  "modeledTaxon": "Ranunculus asiaticus",
+  "slug": "ranunculus-asiaticus",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "라넌큘러스"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-ranunculus-asiaticus-001-v1",
+  "glb": "133-ranunculus-asiaticus/ew3d-nature-flower-groundcover-ranunculus-asiaticus-001-v1.glb",
+  "preview": "133-ranunculus-asiaticus/ew3d-nature-flower-groundcover-ranunculus-asiaticus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2593,
+    "depth": 0.3046,
+    "height": 0.261
+  },
+  "triangles": 2780,
+  "bytes": 357012,
+  "habit": "clump",
+  "floralArchitecture": "double",
+  "leafType": "lobed",
+  "signature": "clump / double / lobed 잎 / 10갈래 기본 화피",
+  "petalColor": "E9C6B3",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.006214170189987045,
+        0.0009501942625202962,
+        0.006429142747628208
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.006214170189987045,
+        0.0009501942625202962,
+        0.006429142747628208
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "8ac73b0a7aea29850ec8bb161967adc5d08a9d97306a5018470d738a2da0fb37",
+  "fileSHA256": "20959e943ec301f7c83dc178cde3d84052d99094f02caca3c08c9cc332707c0d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

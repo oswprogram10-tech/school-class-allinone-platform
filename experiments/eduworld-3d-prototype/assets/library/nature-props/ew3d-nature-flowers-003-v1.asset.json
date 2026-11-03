@@ -1,0 +1,33 @@
+{
+  "number": 5,
+  "slug": "flowers",
+  "koreanName": "꽃·지피식물 군락",
+  "variant": 3,
+  "variantName": "낮은 덩굴",
+  "group": "자연물",
+  "folder": "nature-props",
+  "assetId": "ew3d-nature-flowers-003",
+  "glb": "nature-props/ew3d-nature-flowers-003-v1.glb",
+  "preview": "nature-props/ew3d-nature-flowers-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.195,
+    "depth": 0.502,
+    "height": 0.1191
+  },
+  "triangles": 80,
+  "bytes": 14780,
+  "geometrySHA256": "9c89a14e4bfda6c3a0a048dce7c42278e4283bcbc16ef1f7f5ad7541c9e763a2",
+  "fileSHA256": "f7119c9b576bb9c5e8a8b61997aeb81fa1741cdd25bc93730397d8fa636c3f32",
+  "anchors": {},
+  "regions": [],
+  "notes": [],
+  "rule": "높이0.15~0.6. 밑판 없이3~7포기로 군락을 구성하고 꽃 중심은 게임 거리에서 구별되는 큰 색면으로 만듭니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "non-blocking decoration",
+  "animation": "static; none"
+}

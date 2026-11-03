@@ -1,0 +1,77 @@
+{
+  "number": 22,
+  "koreanName": "분비나무",
+  "scientificName": "Abies nephrolepis",
+  "slug": "abies-nephrolepis",
+  "groupNumber": 5,
+  "group": "동아시아 전나무류",
+  "architecture": "fir",
+  "signature": "좁은 원뿔 수관·잎 뒷면의 밝은 띠",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-abies-nephrolepis-001-v1",
+  "glb": "022-abies-nephrolepis/ew3d-nature-conifer-abies-nephrolepis-001-v1.glb",
+  "preview": "022-abies-nephrolepis/ew3d-nature-conifer-abies-nephrolepis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.6417,
+    "depth": 3.5275,
+    "height": 5.9226
+  },
+  "triangles": 11510,
+  "bytes": 1457716,
+  "geometrySHA256": "fcd4d73d85dfd349b0d54f47ec8602953547477f0f197381e3183994f651c11a",
+  "fileSHA256": "136f5414984e1b3d326358a4461f58c8d4fb7382778c16d557e248d04287d7f6",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.12372845523559661,
+        0.006595310584778888,
+        0.01916472239107969
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.10200367679476348,
+        0.8765953105847789,
+        0.026499132732811893
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.2572009712565406,
+        5.777595310584779,
+        -0.0557913426300783
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.26071,
+      "height": 0.87,
+      "center": [
+        -0.12372845523559661,
+        0.4415953105847789,
+        0.01916472239107969
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

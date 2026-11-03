@@ -1,0 +1,168 @@
+{
+  "number": 30,
+  "family": "patio",
+  "group": "이베리아 파티오 주택",
+  "region": "스페인",
+  "variant": 4,
+  "slug": "narrow",
+  "name": "도심 좁은 파티오집",
+  "features": "좁은 전면·깊은 안뜰",
+  "assetId": "glb:regional-patio-004",
+  "glb": "08-patio/ew3d-bld-res-patio-004-v1.glb",
+  "preview": "08-patio/ew3d-bld-res-patio-004-v1-preview.png",
+  "rearPreview": "08-patio/ew3d-bld-res-patio-004-v1-rear.png",
+  "dimensions": {
+    "width": 4.5,
+    "depth": 6.99,
+    "height": 4.6683
+  },
+  "bounds": {
+    "min": [
+      -2.25,
+      0.0,
+      -3.495
+    ],
+    "max": [
+      2.25,
+      4.6683,
+      3.495
+    ]
+  },
+  "triangles": 5384,
+  "bytes": 684084,
+  "geometrySHA256": "772e2df1f36daf98a73aabfd875b9f72526f59e6c349682d883f1b84406c767d",
+  "fileSHA256": "ec6b71db835624525b13ce258fecf54100158dca861fb7fdb783843d9ce91ebb",
+  "entrance": {
+    "x": 0.0,
+    "y": 0.15,
+    "z": 3.39
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": true,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        2.05,
+        -2.66
+      ],
+      "size": [
+        4.1,
+        3.8,
+        1.18
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -1.46,
+        2.05,
+        0.59
+      ],
+      "size": [
+        1.18,
+        3.8,
+        5.32
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        1.46,
+        2.05,
+        0.59
+      ],
+      "size": [
+        1.18,
+        3.8,
+        5.32
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -1.295,
+        2.05,
+        2.66
+      ],
+      "size": [
+        1.5099999999999998,
+        3.8,
+        1.18
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        1.295,
+        2.05,
+        2.66
+      ],
+      "size": [
+        1.5099999999999998,
+        3.8,
+        1.18
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-patio-004",
+    "name": "도심 좁은 파티오집",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 4.5,
+      "depth": 6.99,
+      "height": 4.6683
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 4.5,
+      "depth": 6.99,
+      "height": 4.6683
+    },
+    "entrance": {
+      "x": 0.0,
+      "z": 3.39
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/08-patio/ew3d-bld-res-patio-004-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/08-patio/ew3d-bld-res-patio-004-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

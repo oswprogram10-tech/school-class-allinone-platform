@@ -1,0 +1,78 @@
+{
+  "number": 242,
+  "koreanName": "노랑송엽국",
+  "scientificName": "Delosperma nubigenum",
+  "modeledTaxon": "Delosperma nubigenum",
+  "slug": "delosperma-nubigenum",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "노랑송엽국"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-delosperma-nubigenum-001-v1",
+  "glb": "242-delosperma-nubigenum/ew3d-nature-flower-groundcover-delosperma-nubigenum-001-v1.glb",
+  "preview": "242-delosperma-nubigenum/ew3d-nature-flower-groundcover-delosperma-nubigenum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2833,
+    "depth": 0.4886,
+    "height": 0.1005
+  },
+  "triangles": 1356,
+  "bytes": 178128,
+  "habit": "succulent",
+  "floralArchitecture": "iceplant",
+  "leafType": "succulent",
+  "signature": "succulent / iceplant / succulent 잎 / 14갈래 기본 화피",
+  "petalColor": "E4D379",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0026518896335138015,
+        0.0,
+        0.019100953292128464
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.03574994966510283,
+        0.0,
+        0.019100953292128464
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.057128904931013996,
+        0.0,
+        0.07386541319416486
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.012248241346538893,
+        0.0,
+        -0.09025263553878878
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "40d0df1004531e20cce5351eb4fa63a3fe83fbb57ca53f365a230e6df852aabe",
+  "fileSHA256": "dfc775ea2c22af92a3cfabd963265a9c4c3caac672611db8b6f1bc8f4db8d6a0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

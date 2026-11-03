@@ -1,0 +1,1104 @@
+{
+  "started_at": "2026-10-30T02:03:37.961Z",
+  "kind": "eduworld-assets-perf",
+  "environment": {
+    "host": "LUDICERDEVICE",
+    "platform": "win32",
+    "node": "v24.16.0",
+    "scope": "loopback gateway + real eduworld-3d child + isolated Chrome profiles",
+    "transport": "http://127.0.0.1 only",
+    "cpu": "AMD Ryzen 5 5625U with Radeon Graphics         ",
+    "logical_cpus": 12,
+    "total_memory_bytes": 23460241408,
+    "production_cloud_calls": false,
+    "real_accounts": false,
+    "docker_or_cloud_build_started": false
+  },
+  "inventory": {
+    "total_files": 24679,
+    "total_bytes": 3393700349,
+    "by_extension": {
+      ".json": {
+        "files": 5918,
+        "bytes": 48472140
+      },
+      ".glb": {
+        "files": 6070,
+        "bytes": 1975664804
+      },
+      ".png": {
+        "files": 11030,
+        "bytes": 468069589
+      },
+      ".md": {
+        "files": 657,
+        "bytes": 2433933
+      },
+      ".py": {
+        "files": 139,
+        "bytes": 2846817
+      },
+      ".csv": {
+        "files": 28,
+        "bytes": 3459784
+      },
+      ".html": {
+        "files": 110,
+        "bytes": 780471094
+      },
+      ".jpg": {
+        "files": 658,
+        "bytes": 110513042
+      },
+      ".pyc": {
+        "files": 41,
+        "bytes": 1576377
+      },
+      ".cjs": {
+        "files": 27,
+        "bytes": 165594
+      },
+      ".tsv": {
+        "files": 1,
+        "bytes": 27175
+      }
+    },
+    "catalog_entries": 6031,
+    "by_catalog_category": {
+      "prop": {
+        "files": 1967,
+        "bytes": 329369712
+      },
+      "building": {
+        "files": 1971,
+        "bytes": 373995556
+      },
+      "nature": {
+        "files": 2068,
+        "bytes": 1265497424
+      },
+      "terrain": {
+        "files": 25,
+        "bytes": 1338276
+      }
+    },
+    "by_catalog_library_group": {
+      "거리 시설물": {
+        "files": 156,
+        "bytes": 8167548
+      },
+      "건물": {
+        "files": 1971,
+        "bytes": 373995556
+      },
+      "계절 보상 소품": {
+        "files": 24,
+        "bytes": 1383084
+      },
+      "교육용 소품": {
+        "files": 203,
+        "bytes": 39109616
+      },
+      "길 모듈": {
+        "files": 24,
+        "bytes": 612464
+      },
+      "동물": {
+        "files": 172,
+        "bytes": 65628084
+      },
+      "실내 가구·소품": {
+        "files": 752,
+        "bytes": 36507368
+      },
+      "이동 수단": {
+        "files": 312,
+        "bytes": 66791656
+      },
+      "인물": {
+        "files": 276,
+        "bytes": 109276664
+      },
+      "임무 소품": {
+        "files": 24,
+        "bytes": 849760
+      },
+      "자연물": {
+        "files": 2068,
+        "bytes": 1265497424
+      },
+      "지형 요소": {
+        "files": 25,
+        "bytes": 1338276
+      },
+      "테마 소품": {
+        "files": 24,
+        "bytes": 1043468
+      }
+    },
+    "disk_files_not_in_catalog": 18648,
+    "disk_bytes_not_in_catalog": 1423499381,
+    "catalog_entries_without_file": 0
+  },
+  "inclusion": {
+    "method": "scripts.firebase_deploy.build_source_files() filtered to experiments/eduworld-3d-prototype/",
+    "measured_in_ms": 10405,
+    "file_count": 6108,
+    "total_bytes": 1980166809,
+    "by_extension": {
+      ".json": {
+        "files": 1,
+        "bytes": 3252661
+      },
+      ".glb": {
+        "files": 6070,
+        "bytes": 1975664804
+      },
+      ".css": {
+        "files": 2,
+        "bytes": 44890
+      },
+      ".html": {
+        "files": 7,
+        "bytes": 25406
+      },
+      ".cjs": {
+        "files": 6,
+        "bytes": 56733
+      },
+      ".js": {
+        "files": 21,
+        "bytes": 1121216
+      },
+      ".txt": {
+        "files": 1,
+        "bytes": 1099
+      }
+    },
+    "included_asset_glb_files": 6070,
+    "included_asset_glb_bytes": 1975664804,
+    "included_asset_catalog_bytes": 3252661,
+    "included_runtime_files": 37,
+    "included_runtime_bytes": 1249344,
+    "excluded_from_assets_tree": "all non-.glb asset files (HTML/PNG/JPG/JSON/CSV/MD/PY/CJS) and asset-catalog.json is included alone",
+    "container_image_bytes": null,
+    "container_image_note": "unmeasured: Cloud Build/Run and Docker were not started"
+  },
+  "samples": {
+    "cold": [
+      {
+        "label": "cold-1",
+        "navigation_started_at": "2026-10-30T02:05:29.931Z",
+        "total_wall_ms": 2378,
+        "document": {
+          "domContentLoaded": 103.80000000074506,
+          "load": 104.60000000149012,
+          "responseEnd": 31.600000001490116,
+          "duration": 104.60000000149012
+        },
+        "paint": {
+          "first-paint": 296,
+          "first-contentful-paint": 296
+        },
+        "usable_first_screen_ms": 539.3000000007451,
+        "first_3d_frame_ms": 515,
+        "renderer_first_frame_ms": 244.19999999925494,
+        "memory_at_screen": {
+          "usedJSHeapSize": 32591758,
+          "totalJSHeapSize": 64454094,
+          "jsHeapSizeLimit": 4395630592
+        },
+        "network": {
+          "t0_document": "http://127.0.0.1:58137/play/eduworld-3d/class/synthetic-class-a/room.html?class=synthetic-class-a",
+          "request_count_before_screen": 24,
+          "request_count_total": 25,
+          "transfer_bytes_before_screen": 5375787,
+          "decoded_bytes_before_screen": 0,
+          "decoded_bytes_known_count": 0,
+          "transfer_bytes_total": 5375787,
+          "cache_hits": 0,
+          "failed_requests": [],
+          "failed_count": 0,
+          "glb_count": 4,
+          "glb_finished_count": 4,
+          "glb_cache_hits": 0,
+          "glb_transfer_bytes": 1156855,
+          "first_glb_start_ms": 334.9080000007234,
+          "first_glb_end_ms": 356.46300000007614,
+          "first_glb_duration_ms": 21.55499999935273,
+          "first_glb_url": "http://127.0.0.1:58137/play/eduworld-3d/class/synthetic-class-a/assets/library/educational-props/ew3d-prop-edu-pollination-003-v1.glb",
+          "confirmed_glb_count": 4,
+          "selected_glb_url": "http://127.0.0.1:58137/play/eduworld-3d/class/synthetic-class-a/assets/library/educational-props/ew3d-prop-edu-pollination-003-v1.glb",
+          "selected_glb_bytes": 500225,
+          "selected_glb_duration_ms": 21.55499999935273,
+          "catalog_status": 200,
+          "catalog_duration_ms": 20.225000000209548,
+          "catalog_bytes": 3253865,
+          "room_url": "http://127.0.0.1:58137/play/eduworld-3d/class/synthetic-class-a/room.html?class=synthetic-class-a"
+        },
+        "view_at_screen": {
+          "sampleFrames": 2,
+          "rendererFirstFrameMs": 244.19999999925494,
+          "pageFirstFrameMs": 515,
+          "fps": 8,
+          "frameP95Ms": 233.3,
+          "drawCalls": 28,
+          "triangles": 40526,
+          "geometries": 13,
+          "textures": 5,
+          "heapBytes": 32591758,
+          "loadedGlbModels": 0,
+          "pendingGlbModels": 4,
+          "failedGlbModels": 0,
+          "glbLoadedBytes": 0,
+          "glbLoadP95Ms": null,
+          "physicalDeviceVerified": false,
+          "schoolNetworkVerified": false
+        },
+        "view_settled": {
+          "sampleFrames": 4,
+          "rendererFirstFrameMs": 244.19999999925494,
+          "pageFirstFrameMs": 515,
+          "fps": 3.000075001875047,
+          "frameP95Ms": 600,
+          "drawCalls": 37,
+          "triangles": 49532,
+          "geometries": 22,
+          "textures": 5,
+          "heapBytes": 71346456,
+          "loadedGlbModels": 4,
+          "pendingGlbModels": 0,
+          "failedGlbModels": 0,
+          "glbLoadedBytes": 1154696,
+          "glbLoadP95Ms": 316.80000000074506,
+          "physicalDeviceVerified": false,
+          "schoolNetworkVerified": false
+        },
+        "heap_settled": {
+          "usedJSHeapSize": 71346456,
+          "totalJSHeapSize": 115441920,
+          "jsHeapSizeLimit": 4395630592
+        },
+        "canvas": {
+          "width": 1280,
+          "height": 800
+        },
+        "views": 1,
+        "hook_error": null,
+        "metric_error": null,
+        "settled_after_ms": 1200
+      },
+      {
+        "label": "cold-2",
+        "navigation_started_at": "2026-10-30T02:05:33.777Z",
+        "total_wall_ms": 3531,
+        "document": {
+          "domContentLoaded": 81.90000000223517,
+          "load": 93.70000000298023,
+          "responseEnd": 12.900000002235174,
+          "duration": 93.70000000298023
+        },
+        "paint": {},
+        "usable_first_screen_ms": 2185.800000000745,
+        "first_3d_frame_ms": 661.9000000022352,
+        "renderer_first_frame_ms": 370.5,
+        "memory_at_screen": {
+          "usedJSHeapSize": 77266947,
+          "totalJSHeapSize": 118011311,
+          "jsHeapSizeLimit": 4395630592
+        },
+        "network": {
+          "t0_document": "http://127.0.0.1:58137/play/eduworld-3d/class/synthetic-class-a/room.html?class=synthetic-class-a",
+          "request_count_before_screen": 24,
+          "request_count_total": 25,
+          "transfer_bytes_before_screen": 5375749,
+          "decoded_bytes_before_screen": 0,
+          "decoded_bytes_known_count": 0,
+          "transfer_bytes_total": 5375749,
+          "cache_hits": 0,
+          "failed_requests": [],
+          "failed_count": 0,
+          "glb_count": 4,
+          "glb_finished_count": 4,
+          "glb_cache_hits": 0,
+          "glb_transfer_bytes": 1156848,
+          "first_glb_start_ms": 527.6610000000801,
+          "first_glb_end_ms": 546.2169999991602,
+          "first_glb_duration_ms": 18.555999999080086,
+          "first_glb_url": "http://127.0.0.1:58137/play/eduworld-3d/class/synthetic-class-a/assets/library/educational-props/ew3d-prop-edu-pollination-003-v1.glb",
+          "confirmed_glb_count": 4,
+          "selected_glb_url": "http://127.0.0.1:58137/play/eduworld-3d/class/synthetic-class-a/assets/library/educational-props/ew3d-prop-edu-pollination-003-v1.glb",
+          "selected_glb_bytes": 500223,
+          "selected_glb_duration_ms": 18.555999999080086,
+          "catalog_status": 200,
+          "catalog_duration_ms": 26.4549999992596,
+          "catalog_bytes": 3253834,
+          "room_url": "http://127.0.0.1:58137/play/eduworld-3d/class/synthetic-class-a/room.html?class=synthetic-class-a"
+        },
+        "view_at_screen": {
+          "sampleFrames": 4,
+          "rendererFirstFrameMs": 370.5,
+          "pageFirstFrameMs": 661.9000000022352,
+          "fps": 2.5697031992804833,
+          "frameP95Ms": 699.9999999999999,
+          "drawCalls": 37,
+          "triangles": 49532,
+          "geometries": 22,
+          "textures": 5,
+          "heapBytes": 77266947,
+          "loadedGlbModels": 4,
+          "pendingGlbModels": 0,
+          "failedGlbModels": 0,
+          "glbLoadedBytes": 1154696,
+          "glbLoadP95Ms": 875.5999999977648,
+          "physicalDeviceVerified": false,
+          "schoolNetworkVerified": false
+        },
+        "view_settled": {
+          "sampleFrames": 11,
+          "rendererFirstFrameMs": 370.5,
+          "pageFirstFrameMs": 661.9000000022352,
+          "fps": 3.7628707282865257,
+          "frameP95Ms": 699.9999999999999,
+          "drawCalls": 37,
+          "triangles": 49532,
+          "geometries": 22,
+          "textures": 5,
+          "heapBytes": 27853405,
+          "loadedGlbModels": 4,
+          "pendingGlbModels": 0,
+          "failedGlbModels": 0,
+          "glbLoadedBytes": 1154696,
+          "glbLoadP95Ms": 875.5999999977648,
+          "physicalDeviceVerified": false,
+          "schoolNetworkVerified": false
+        },
+        "heap_settled": {
+          "usedJSHeapSize": 27853405,
+          "totalJSHeapSize": 103808789,
+          "jsHeapSizeLimit": 4395630592
+        },
+        "canvas": {
+          "width": 1280,
+          "height": 800
+        },
+        "views": 1,
+        "hook_error": null,
+        "metric_error": null,
+        "settled_after_ms": 1200
+      },
+      {
+        "label": "cold-3",
+        "navigation_started_at": "2026-10-30T02:05:38.548Z",
+        "total_wall_ms": 2357,
+        "document": {
+          "domContentLoaded": 271.5,
+          "load": 286,
+          "responseEnd": 10.800000000745058,
+          "duration": 286
+        },
+        "paint": {
+          "first-paint": 516,
+          "first-contentful-paint": 516
+        },
+        "usable_first_screen_ms": 744.8000000007451,
+        "first_3d_frame_ms": 726.5,
+        "renderer_first_frame_ms": 265.80000000074506,
+        "memory_at_screen": {
+          "usedJSHeapSize": 32915166,
+          "totalJSHeapSize": 64454094,
+          "jsHeapSizeLimit": 4395630592
+        },
+        "network": {
+          "t0_document": "http://127.0.0.1:58137/play/eduworld-3d/class/synthetic-class-a/room.html?class=synthetic-class-a",
+          "request_count_before_screen": 24,
+          "request_count_total": 25,
+          "transfer_bytes_before_screen": 5375764,
+          "decoded_bytes_before_screen": 0,
+          "decoded_bytes_known_count": 0,
+          "transfer_bytes_total": 5375764,
+          "cache_hits": 0,
+          "failed_requests": [],
+          "failed_count": 0,
+          "glb_count": 4,
+          "glb_finished_count": 4,
+          "glb_cache_hits": 0,
+          "glb_transfer_bytes": 1156859,
+          "first_glb_start_ms": 591.4330000014161,
+          "first_glb_end_ms": 608.1850000009581,
+          "first_glb_duration_ms": 16.751999999542022,
+          "first_glb_url": "http://127.0.0.1:58137/play/eduworld-3d/class/synthetic-class-a/assets/library/educational-props/ew3d-prop-edu-pollination-003-v1.glb",
+          "confirmed_glb_count": 4,
+          "selected_glb_url": "http://127.0.0.1:58137/play/eduworld-3d/class/synthetic-class-a/assets/library/educational-props/ew3d-prop-edu-pollination-003-v1.glb",
+          "selected_glb_bytes": 500231,
+          "selected_glb_duration_ms": 16.751999999542022,
+          "catalog_status": 200,
+          "catalog_duration_ms": 25.8399999984249,
+          "catalog_bytes": 3253838,
+          "room_url": "http://127.0.0.1:58137/play/eduworld-3d/class/synthetic-class-a/room.html?class=synthetic-class-a"
+        },
+        "view_at_screen": {
+          "sampleFrames": 1,
+          "rendererFirstFrameMs": 265.80000000074506,
+          "pageFirstFrameMs": 726.5,
+          "fps": 3.530998637034526,
+          "frameP95Ms": 283.206,
+          "drawCalls": 28,
+          "triangles": 40526,
+          "geometries": 13,
+          "textures": 5,
+          "heapBytes": 32915166,
+          "loadedGlbModels": 0,
+          "pendingGlbModels": 4,
+          "failedGlbModels": 0,
+          "glbLoadedBytes": 0,
+          "glbLoadP95Ms": null,
+          "physicalDeviceVerified": false,
+          "schoolNetworkVerified": false
+        },
+        "view_settled": {
+          "sampleFrames": 4,
+          "rendererFirstFrameMs": 265.80000000074506,
+          "pageFirstFrameMs": 726.5,
+          "fps": 2.758799535969918,
+          "frameP95Ms": 700,
+          "drawCalls": 37,
+          "triangles": 49532,
+          "geometries": 22,
+          "textures": 5,
+          "heapBytes": 81112768,
+          "loadedGlbModels": 4,
+          "pendingGlbModels": 0,
+          "failedGlbModels": 0,
+          "glbLoadedBytes": 1154696,
+          "glbLoadP95Ms": 864.4000000022352,
+          "physicalDeviceVerified": false,
+          "schoolNetworkVerified": false
+        },
+        "heap_settled": {
+          "usedJSHeapSize": 81112768,
+          "totalJSHeapSize": 116717220,
+          "jsHeapSizeLimit": 4395630592
+        },
+        "canvas": {
+          "width": 1280,
+          "height": 800
+        },
+        "views": 1,
+        "hook_error": null,
+        "metric_error": null,
+        "settled_after_ms": 1200
+      }
+    ],
+    "warm": [
+      {
+        "label": "warm-1",
+        "navigation_started_at": "2026-10-30T02:05:40.905Z",
+        "total_wall_ms": 2287,
+        "document": {
+          "domContentLoaded": 675.1000000014901,
+          "load": 675.3999999985099,
+          "responseEnd": 26.5,
+          "duration": 675.3999999985099
+        },
+        "paint": {
+          "first-paint": 688,
+          "first-contentful-paint": 688
+        },
+        "usable_first_screen_ms": 1067.6000000014901,
+        "first_3d_frame_ms": 1058,
+        "renderer_first_frame_ms": 239.09999999776483,
+        "memory_at_screen": {
+          "usedJSHeapSize": 35712597,
+          "totalJSHeapSize": 100699505,
+          "jsHeapSizeLimit": 4395630592
+        },
+        "network": {
+          "t0_document": "http://127.0.0.1:58137/play/eduworld-3d/class/synthetic-class-a/room.html?class=synthetic-class-a",
+          "request_count_before_screen": 24,
+          "request_count_total": 25,
+          "transfer_bytes_before_screen": 4218932,
+          "decoded_bytes_before_screen": 0,
+          "decoded_bytes_known_count": 0,
+          "transfer_bytes_total": 4218932,
+          "cache_hits": 4,
+          "failed_requests": [],
+          "failed_count": 0,
+          "glb_count": 4,
+          "glb_finished_count": 4,
+          "glb_cache_hits": 4,
+          "glb_transfer_bytes": 0,
+          "first_glb_start_ms": 879.0780000017548,
+          "first_glb_end_ms": 884.7329999989597,
+          "first_glb_duration_ms": 5.654999997204868,
+          "first_glb_url": "http://127.0.0.1:58137/play/eduworld-3d/class/synthetic-class-a/assets/library/educational-props/ew3d-prop-edu-pollination-003-v1.glb",
+          "confirmed_glb_count": 4,
+          "selected_glb_url": "http://127.0.0.1:58137/play/eduworld-3d/class/synthetic-class-a/assets/library/educational-props/ew3d-prop-edu-pollination-003-v1.glb",
+          "selected_glb_bytes": 0,
+          "selected_glb_duration_ms": 5.654999997204868,
+          "catalog_status": 200,
+          "catalog_duration_ms": 22.88100000077975,
+          "catalog_bytes": 3253865,
+          "room_url": "http://127.0.0.1:58137/play/eduworld-3d/class/synthetic-class-a/room.html?class=synthetic-class-a"
+        },
+        "view_at_screen": {
+          "sampleFrames": 1,
+          "rendererFirstFrameMs": 239.09999999776483,
+          "pageFirstFrameMs": 1058,
+          "fps": 4.286841112521007,
+          "frameP95Ms": 233.27199999999993,
+          "drawCalls": 28,
+          "triangles": 40526,
+          "geometries": 13,
+          "textures": 5,
+          "heapBytes": 35712597,
+          "loadedGlbModels": 0,
+          "pendingGlbModels": 4,
+          "failedGlbModels": 0,
+          "glbLoadedBytes": 0,
+          "glbLoadP95Ms": null,
+          "physicalDeviceVerified": false,
+          "schoolNetworkVerified": false
+        },
+        "view_settled": {
+          "sampleFrames": 5,
+          "rendererFirstFrameMs": 239.09999999776483,
+          "pageFirstFrameMs": 1058,
+          "fps": 3.8462366881748227,
+          "frameP95Ms": 566.5999999999999,
+          "drawCalls": 37,
+          "triangles": 49532,
+          "geometries": 22,
+          "textures": 5,
+          "heapBytes": 36122699,
+          "loadedGlbModels": 4,
+          "pendingGlbModels": 0,
+          "failedGlbModels": 0,
+          "glbLoadedBytes": 1154696,
+          "glbLoadP95Ms": 763.1999999992549,
+          "physicalDeviceVerified": false,
+          "schoolNetworkVerified": false
+        },
+        "heap_settled": {
+          "usedJSHeapSize": 36122699,
+          "totalJSHeapSize": 115690119,
+          "jsHeapSizeLimit": 4395630592
+        },
+        "canvas": {
+          "width": 1280,
+          "height": 800
+        },
+        "views": 1,
+        "hook_error": null,
+        "metric_error": null,
+        "settled_after_ms": 1200,
+        "warm_up_reload": true
+      },
+      {
+        "label": "warm-2",
+        "navigation_started_at": "2026-10-30T02:05:43.192Z",
+        "total_wall_ms": 2396,
+        "document": {
+          "domContentLoaded": 721.3000000007451,
+          "load": 721.8999999985099,
+          "responseEnd": 6,
+          "duration": 721.8999999985099
+        },
+        "paint": {
+          "first-paint": 692,
+          "first-contentful-paint": 692
+        },
+        "usable_first_screen_ms": 1180.800000000745,
+        "first_3d_frame_ms": 1172.5999999977648,
+        "renderer_first_frame_ms": 213,
+        "memory_at_screen": {
+          "usedJSHeapSize": 59540657,
+          "totalJSHeapSize": 127971309,
+          "jsHeapSizeLimit": 4395630592
+        },
+        "network": {
+          "t0_document": "http://127.0.0.1:58137/play/eduworld-3d/class/synthetic-class-a/room.html?class=synthetic-class-a",
+          "request_count_before_screen": 24,
+          "request_count_total": 25,
+          "transfer_bytes_before_screen": 4218932,
+          "decoded_bytes_before_screen": 0,
+          "decoded_bytes_known_count": 0,
+          "transfer_bytes_total": 4218932,
+          "cache_hits": 4,
+          "failed_requests": [],
+          "failed_count": 0,
+          "glb_count": 4,
+          "glb_finished_count": 4,
+          "glb_cache_hits": 4,
+          "glb_transfer_bytes": 0,
+          "first_glb_start_ms": 1033.714000001055,
+          "first_glb_end_ms": 1038.3829999991576,
+          "first_glb_duration_ms": 4.668999998102663,
+          "first_glb_url": "http://127.0.0.1:58137/play/eduworld-3d/class/synthetic-class-a/assets/library/educational-props/ew3d-prop-edu-pollination-003-v1.glb",
+          "confirmed_glb_count": 4,
+          "selected_glb_url": "http://127.0.0.1:58137/play/eduworld-3d/class/synthetic-class-a/assets/library/educational-props/ew3d-prop-edu-pollination-003-v1.glb",
+          "selected_glb_bytes": 0,
+          "selected_glb_duration_ms": 4.668999998102663,
+          "catalog_status": 200,
+          "catalog_duration_ms": 39.35800000181189,
+          "catalog_bytes": 3253865,
+          "room_url": "http://127.0.0.1:58137/play/eduworld-3d/class/synthetic-class-a/room.html?class=synthetic-class-a"
+        },
+        "view_at_screen": {
+          "sampleFrames": 1,
+          "rendererFirstFrameMs": 213,
+          "pageFirstFrameMs": 1172.5999999977648,
+          "fps": 4.615910118998162,
+          "frameP95Ms": 216.64200000000005,
+          "drawCalls": 28,
+          "triangles": 40526,
+          "geometries": 13,
+          "textures": 5,
+          "heapBytes": 59540657,
+          "loadedGlbModels": 0,
+          "pendingGlbModels": 4,
+          "failedGlbModels": 0,
+          "glbLoadedBytes": 0,
+          "glbLoadP95Ms": null,
+          "physicalDeviceVerified": false,
+          "schoolNetworkVerified": false
+        },
+        "view_settled": {
+          "sampleFrames": 5,
+          "rendererFirstFrameMs": 213,
+          "pageFirstFrameMs": 1172.5999999977648,
+          "fps": 3.6586026186814107,
+          "frameP95Ms": 650,
+          "drawCalls": 37,
+          "triangles": 49532,
+          "geometries": 22,
+          "textures": 5,
+          "heapBytes": 97945278,
+          "loadedGlbModels": 4,
+          "pendingGlbModels": 0,
+          "failedGlbModels": 0,
+          "glbLoadedBytes": 1154696,
+          "glbLoadP95Ms": 812.6999999992549,
+          "physicalDeviceVerified": false,
+          "schoolNetworkVerified": false
+        },
+        "heap_settled": {
+          "usedJSHeapSize": 97945278,
+          "totalJSHeapSize": 144758286,
+          "jsHeapSizeLimit": 4395630592
+        },
+        "canvas": {
+          "width": 1280,
+          "height": 800
+        },
+        "views": 1,
+        "hook_error": null,
+        "metric_error": null,
+        "settled_after_ms": 1200,
+        "warm_up_reload": false
+      },
+      {
+        "label": "warm-3",
+        "navigation_started_at": "2026-10-30T02:05:45.589Z",
+        "total_wall_ms": 2340,
+        "document": {
+          "domContentLoaded": 735.6000000014901,
+          "load": 735.8000000007451,
+          "responseEnd": 5.100000001490116,
+          "duration": 735.8000000007451
+        },
+        "paint": {
+          "first-paint": 736,
+          "first-contentful-paint": 736
+        },
+        "usable_first_screen_ms": 1123.1000000014901,
+        "first_3d_frame_ms": 1110.800000000745,
+        "renderer_first_frame_ms": 239,
+        "memory_at_screen": {
+          "usedJSHeapSize": 43479549,
+          "totalJSHeapSize": 110349681,
+          "jsHeapSizeLimit": 4395630592
+        },
+        "network": {
+          "t0_document": "http://127.0.0.1:58137/play/eduworld-3d/class/synthetic-class-a/room.html?class=synthetic-class-a",
+          "request_count_before_screen": 24,
+          "request_count_total": 25,
+          "transfer_bytes_before_screen": 4218900,
+          "decoded_bytes_before_screen": 0,
+          "decoded_bytes_known_count": 0,
+          "transfer_bytes_total": 4218900,
+          "cache_hits": 4,
+          "failed_requests": [],
+          "failed_count": 0,
+          "glb_count": 4,
+          "glb_finished_count": 4,
+          "glb_cache_hits": 4,
+          "glb_transfer_bytes": 0,
+          "first_glb_start_ms": 931.0140000015963,
+          "first_glb_end_ms": 935.365000001184,
+          "first_glb_duration_ms": 4.350999999587657,
+          "first_glb_url": "http://127.0.0.1:58137/play/eduworld-3d/class/synthetic-class-a/assets/library/educational-props/ew3d-prop-edu-pollination-003-v1.glb",
+          "confirmed_glb_count": 4,
+          "selected_glb_url": "http://127.0.0.1:58137/play/eduworld-3d/class/synthetic-class-a/assets/library/educational-props/ew3d-prop-edu-pollination-003-v1.glb",
+          "selected_glb_bytes": 0,
+          "selected_glb_duration_ms": 4.350999999587657,
+          "catalog_status": 200,
+          "catalog_duration_ms": 18.045000000711298,
+          "catalog_bytes": 3253833,
+          "room_url": "http://127.0.0.1:58137/play/eduworld-3d/class/synthetic-class-a/room.html?class=synthetic-class-a"
+        },
+        "view_at_screen": {
+          "sampleFrames": 1,
+          "rendererFirstFrameMs": 239,
+          "pageFirstFrameMs": 1110.800000000745,
+          "fps": 4.284490145672665,
+          "frameP95Ms": 233.39999999999998,
+          "drawCalls": 28,
+          "triangles": 40526,
+          "geometries": 13,
+          "textures": 5,
+          "heapBytes": 43479549,
+          "loadedGlbModels": 0,
+          "pendingGlbModels": 4,
+          "failedGlbModels": 0,
+          "glbLoadedBytes": 0,
+          "glbLoadP95Ms": null,
+          "physicalDeviceVerified": false,
+          "schoolNetworkVerified": false
+        },
+        "view_settled": {
+          "sampleFrames": 6,
+          "rendererFirstFrameMs": 239,
+          "pageFirstFrameMs": 1110.800000000745,
+          "fps": 4.285714285714286,
+          "frameP95Ms": 450.0999999999999,
+          "drawCalls": 37,
+          "triangles": 49532,
+          "geometries": 22,
+          "textures": 5,
+          "heapBytes": 38095411,
+          "loadedGlbModels": 4,
+          "pendingGlbModels": 0,
+          "failedGlbModels": 0,
+          "glbLoadedBytes": 1154696,
+          "glbLoadP95Ms": 333.19999999925494,
+          "physicalDeviceVerified": false,
+          "schoolNetworkVerified": false
+        },
+        "heap_settled": {
+          "usedJSHeapSize": 38095411,
+          "totalJSHeapSize": 119187451,
+          "jsHeapSizeLimit": 4395630592
+        },
+        "canvas": {
+          "width": 1280,
+          "height": 800
+        },
+        "views": 1,
+        "hook_error": null,
+        "metric_error": null,
+        "settled_after_ms": 1200,
+        "warm_up_reload": false
+      }
+    ]
+  },
+  "limitations": [
+    "Loopback HTTP has no school Wi-Fi, CDN, TLS, or real device latency.",
+    "Chrome uses SwiftShader; physical GPU and tablet performance are not represented.",
+    "Cold and warm student samples were collected with only the measured browser resident. The teacher studio and the two seed students were closed after the run started so their local SwiftShader scenes would not contend for CPU; teacher setup is reported separately.",
+    "Each group has three samples, so p95 is the maximum observed value and is not a stable percentile.",
+    "Container image size and Cloud Build/Run cold start are unmeasured because Cloud Build/Run is forbidden."
+  ],
+  "lesson": {
+    "subject": "english",
+    "assets": [
+      {
+        "id": "perf-pollination",
+        "assetId": "model:ew3d-prop-edu-pollination-003",
+        "x": 6,
+        "z": -6,
+        "rotation": 0,
+        "scale": 1,
+        "path": "assets/library/educational-props/ew3d-prop-edu-pollination-003-v1.glb",
+        "bytes": 499644
+      },
+      {
+        "id": "perf-rhododendron",
+        "assetId": "model:ew3d-nature-flower-groundcover-rhododendron-simsii-001-v1",
+        "x": -6,
+        "z": 6,
+        "rotation": 0,
+        "scale": 1,
+        "path": "assets/library/nature-props/flowers-groundcovers/210-rhododendron-simsii/ew3d-nature-flower-groundcover-rhododendron-simsii-001-v1.glb",
+        "bytes": 344876
+      },
+      {
+        "id": "perf-galanthus",
+        "assetId": "model:ew3d-nature-flower-groundcover-galanthus-nivalis-002-v1",
+        "x": 6,
+        "z": 6,
+        "rotation": 0,
+        "scale": 1,
+        "path": "assets/library/nature-props/flowers-groundcovers/127-galanthus-nivalis/ew3d-nature-flower-groundcover-galanthus-nivalis-002-v1.glb",
+        "bytes": 199520
+      },
+      {
+        "id": "perf-epilobium",
+        "assetId": "model:ew3d-nature-landscape-plus-epilobium-hirsutum-001-v1",
+        "x": -6,
+        "z": -6,
+        "rotation": 0,
+        "scale": 1,
+        "path": "assets/library/nature-props/landscape-wetland-expansion/241-epilobium-hirsutum/ew3d-nature-landscape-plus-epilobium-hirsutum-001-v1.glb",
+        "bytes": 110656
+      }
+    ],
+    "note": "Synthetic lesson created through the real teacher API; four catalog GLBs placed off-road at the default lesson seed. No catalog change."
+  },
+  "teacher_setup": {
+    "total_wall_ms": 11621,
+    "href": "http://127.0.0.1:58137/play/eduworld-3d/class/synthetic-class-a/teacher.html",
+    "run_summary": {
+      "lesson_id": "8b4e224f-7d62-47ca-bd7e-d2192bd60bf7",
+      "version": 2,
+      "revision_number": 1,
+      "class_id": "synthetic-class-a",
+      "run_id": "3f60a88c-d939-46ac-9344-b02b2012dbf0",
+      "assets": 4
+    },
+    "seed_students": 2,
+    "note": "single teacher setup load plus run start; not included in cold/warm student statistics"
+  },
+  "statistics": {
+    "cold": {
+      "usable_first_screen_ms": {
+        "n": 3,
+        "median": 744.8000000007451,
+        "p95": 2185.800000000745,
+        "min": 539.3000000007451,
+        "max": 2185.800000000745,
+        "mean": 1156.6333333340783
+      },
+      "first_3d_frame_ms": {
+        "n": 3,
+        "median": 661.9000000022352,
+        "p95": 726.5,
+        "min": 515,
+        "max": 726.5,
+        "mean": 634.4666666674117
+      },
+      "first_glb_end_ms": {
+        "n": 3,
+        "median": 546.2169999991602,
+        "p95": 608.1850000009581,
+        "min": 356.46300000007614,
+        "max": 608.1850000009581,
+        "mean": 503.62166666673147
+      },
+      "first_glb_duration_ms": {
+        "n": 3,
+        "median": 18.555999999080086,
+        "p95": 21.55499999935273,
+        "min": 16.751999999542022,
+        "max": 21.55499999935273,
+        "mean": 18.95433333265828
+      },
+      "selected_glb_duration_ms": {
+        "n": 3,
+        "median": 18.555999999080086,
+        "p95": 21.55499999935273,
+        "min": 16.751999999542022,
+        "max": 21.55499999935273,
+        "mean": 18.95433333265828
+      },
+      "selected_glb_bytes": {
+        "n": 3,
+        "median": 500225,
+        "p95": 500231,
+        "min": 500223,
+        "max": 500231,
+        "mean": 500226.3333333333
+      },
+      "catalog_duration_ms": {
+        "n": 3,
+        "median": 25.8399999984249,
+        "p95": 26.4549999992596,
+        "min": 20.225000000209548,
+        "max": 26.4549999992596,
+        "mean": 24.173333332631348
+      },
+      "catalog_bytes": {
+        "n": 3,
+        "median": 3253838,
+        "p95": 3253865,
+        "min": 3253834,
+        "max": 3253865,
+        "mean": 3253845.6666666665
+      },
+      "glb_count": {
+        "n": 3,
+        "median": 4,
+        "p95": 4,
+        "min": 4,
+        "max": 4,
+        "mean": 4
+      },
+      "transfer_bytes_before_screen": {
+        "n": 3,
+        "median": 5375764,
+        "p95": 5375787,
+        "min": 5375749,
+        "max": 5375787,
+        "mean": 5375766.666666667
+      },
+      "transfer_bytes_total": {
+        "n": 3,
+        "median": 5375764,
+        "p95": 5375787,
+        "min": 5375749,
+        "max": 5375787,
+        "mean": 5375766.666666667
+      },
+      "glb_transfer_bytes": {
+        "n": 3,
+        "median": 1156855,
+        "p95": 1156859,
+        "min": 1156848,
+        "max": 1156859,
+        "mean": 1156854
+      },
+      "failed_count": {
+        "n": 3,
+        "median": 0,
+        "p95": 0,
+        "min": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "cache_hits": {
+        "n": 3,
+        "median": 0,
+        "p95": 0,
+        "min": 0,
+        "max": 0,
+        "mean": 0
+      }
+    },
+    "warm": {
+      "usable_first_screen_ms": {
+        "n": 3,
+        "median": 1123.1000000014901,
+        "p95": 1180.800000000745,
+        "min": 1067.6000000014901,
+        "max": 1180.800000000745,
+        "mean": 1123.8333333345752
+      },
+      "first_3d_frame_ms": {
+        "n": 3,
+        "median": 1110.800000000745,
+        "p95": 1172.5999999977648,
+        "min": 1058,
+        "max": 1172.5999999977648,
+        "mean": 1113.7999999995034
+      },
+      "first_glb_end_ms": {
+        "n": 3,
+        "median": 935.365000001184,
+        "p95": 1038.3829999991576,
+        "min": 884.7329999989597,
+        "max": 1038.3829999991576,
+        "mean": 952.826999999767
+      },
+      "first_glb_duration_ms": {
+        "n": 3,
+        "median": 4.668999998102663,
+        "p95": 5.654999997204868,
+        "min": 4.350999999587657,
+        "max": 5.654999997204868,
+        "mean": 4.891666664965062
+      },
+      "selected_glb_duration_ms": {
+        "n": 3,
+        "median": 4.668999998102663,
+        "p95": 5.654999997204868,
+        "min": 4.350999999587657,
+        "max": 5.654999997204868,
+        "mean": 4.891666664965062
+      },
+      "selected_glb_bytes": {
+        "n": 3,
+        "median": 0,
+        "p95": 0,
+        "min": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "catalog_duration_ms": {
+        "n": 3,
+        "median": 22.88100000077975,
+        "p95": 39.35800000181189,
+        "min": 18.045000000711298,
+        "max": 39.35800000181189,
+        "mean": 26.761333334434312
+      },
+      "catalog_bytes": {
+        "n": 3,
+        "median": 3253865,
+        "p95": 3253865,
+        "min": 3253833,
+        "max": 3253865,
+        "mean": 3253854.3333333335
+      },
+      "glb_count": {
+        "n": 3,
+        "median": 4,
+        "p95": 4,
+        "min": 4,
+        "max": 4,
+        "mean": 4
+      },
+      "transfer_bytes_before_screen": {
+        "n": 3,
+        "median": 4218932,
+        "p95": 4218932,
+        "min": 4218900,
+        "max": 4218932,
+        "mean": 4218921.333333333
+      },
+      "transfer_bytes_total": {
+        "n": 3,
+        "median": 4218932,
+        "p95": 4218932,
+        "min": 4218900,
+        "max": 4218932,
+        "mean": 4218921.333333333
+      },
+      "glb_transfer_bytes": {
+        "n": 3,
+        "median": 0,
+        "p95": 0,
+        "min": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "failed_count": {
+        "n": 3,
+        "median": 0,
+        "p95": 0,
+        "min": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "cache_hits": {
+        "n": 3,
+        "median": 4,
+        "p95": 4,
+        "min": 4,
+        "max": 4,
+        "mean": 4
+      }
+    }
+  },
+  "cache_finding": "cold median 5375764 B before screen (1156855 B GLB), warm median 4218932 B (0 B GLB); cache hits (all requests) cold=0 warm=12, GLB cache hits cold=0 warm=12. Warm reloads reused the four public lesson GLBs from the same-profile HTTP cache (0 B transferred), so the measured GLB byte volume falls by the cold median 1156855 B. The non-GLB response volume did not fall: warm 4218932 B versus cold 4218909 B, because the 3.25 MB catalog plus HTML/module/API responses stay no-store. Usable first screen was 744.8000000007451 ms cold vs 1123.1000000014901 ms warm; this run shows no warm speedup, and the three-sample groups are too small to attribute the difference. See eduworld-cache-result.md for the direct GLB header check.",
+  "finished_at": "2026-10-30T02:05:57.138Z"
+}

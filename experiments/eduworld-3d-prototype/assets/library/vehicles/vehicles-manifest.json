@@ -1,0 +1,665 @@
+{
+  "collection": "EduWorld Vehicles 8 x 3",
+  "newPropCount": 24,
+  "variantsPerFamily": 3,
+  "units": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "axes": {
+    "up": "+Y",
+    "front": "+Z",
+    "origin": "bottom center"
+  },
+  "static": true,
+  "source": "work/build_vehicles.py",
+  "assets": [
+    {
+      "family": "bicycle",
+      "variant": 1,
+      "koreanName": "자전거",
+      "variationName": "바구니 시티 자전거",
+      "glb": "ew3d-vehicle-bicycle-001-v1.glb",
+      "preview": "ew3d-vehicle-bicycle-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.5197,
+        "depth": 1.85,
+        "height": 1.1276
+      },
+      "triangles": 1668,
+      "bytes": 215428,
+      "meshSHA256": "7a1a4c8b76481d3769e626dddd2cdcc60ac37b7a21c6ad4540b88858ab470955",
+      "features": [
+        "diamond frame",
+        "slatted front basket",
+        "rear luggage rack"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "family": "bicycle",
+      "variant": 2,
+      "koreanName": "자전거",
+      "variationName": "롱테일 화물 자전거",
+      "glb": "ew3d-vehicle-bicycle-002-v1.glb",
+      "preview": "ew3d-vehicle-bicycle-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.4677,
+        "depth": 1.85,
+        "height": 1.0147
+      },
+      "triangles": 1632,
+      "bytes": 210888,
+      "meshSHA256": "b69f32bb92e47e8dbcee90a2ea4f663658b7df39e2ce83100ed9b529f146413b",
+      "features": [
+        "longtail frame",
+        "rear cargo box",
+        "load-support struts"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "family": "bicycle",
+      "variant": 3,
+      "koreanName": "자전거",
+      "variationName": "보조바퀴 어린이 자전거",
+      "glb": "ew3d-vehicle-bicycle-003-v1.glb",
+      "preview": "ew3d-vehicle-bicycle-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.4203,
+        "depth": 1.4,
+        "height": 0.8843
+      },
+      "triangles": 1704,
+      "bytes": 219972,
+      "meshSHA256": "30d1ba4e9006bbfb1b57ac62f48c8e02c3e30a3810eefaaa479c591e9b018192",
+      "features": [
+        "compact child frame",
+        "small wheels",
+        "two stabilizer wheels"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "family": "scooter",
+      "variant": 1,
+      "koreanName": "스쿠터",
+      "variationName": "스탠딩 킥스쿠터",
+      "glb": "ew3d-vehicle-scooter-001-v1.glb",
+      "preview": "ew3d-vehicle-scooter-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.6166,
+        "depth": 1.5839,
+        "height": 1.2
+      },
+      "triangles": 464,
+      "bytes": 64344,
+      "meshSHA256": "cb4821960a66edd2c5840dcd8a9ee0a021b9b95bd7fa9e12d7df1cb7985cb132",
+      "features": [
+        "standing deck",
+        "straight steering stem",
+        "rear fender"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "family": "scooter",
+      "variant": 2,
+      "koreanName": "스쿠터",
+      "variationName": "좌석형 전동 스쿠터",
+      "glb": "ew3d-vehicle-scooter-002-v1.glb",
+      "preview": "ew3d-vehicle-scooter-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.5885,
+        "depth": 1.65,
+        "height": 1.1452
+      },
+      "triangles": 476,
+      "bytes": 65872,
+      "meshSHA256": "d448f72e71c127b51f51d7052bf16e4cd3f86e88e9733b1bead0586e757b382a",
+      "features": [
+        "step-through motor body",
+        "padded saddle",
+        "front apron"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "family": "scooter",
+      "variant": 3,
+      "koreanName": "스쿠터",
+      "variationName": "배달 박스 스쿠터",
+      "glb": "ew3d-vehicle-scooter-003-v1.glb",
+      "preview": "ew3d-vehicle-scooter-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.536,
+        "depth": 1.65,
+        "height": 1.0431
+      },
+      "triangles": 524,
+      "bytes": 71912,
+      "meshSHA256": "39a5e06d78b8704767f6ae286bec8f56139067f91c07ed3a71b0c6239096b12d",
+      "features": [
+        "motor body",
+        "reinforced luggage rack",
+        "lidded delivery box"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "family": "car",
+      "variant": 1,
+      "koreanName": "승용차",
+      "variationName": "컴팩트 해치백",
+      "glb": "ew3d-vehicle-car-001-v1.glb",
+      "preview": "ew3d-vehicle-car-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.25,
+        "depth": 2.3723,
+        "height": 1.2174
+      },
+      "triangles": 1368,
+      "bytes": 178256,
+      "meshSHA256": "9e83db47135cae08bf6bee38f1b6f30c0eccb9044cd5624cf3ba43536677dfd5",
+      "features": [
+        "compact hatchback",
+        "short rear overhang",
+        "two side panes"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "family": "car",
+      "variant": 2,
+      "koreanName": "승용차",
+      "variationName": "3박스 세단",
+      "glb": "ew3d-vehicle-car-002-v1.glb",
+      "preview": "ew3d-vehicle-car-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.2292,
+        "depth": 2.6,
+        "height": 1.1971
+      },
+      "triangles": 1368,
+      "bytes": 178224,
+      "meshSHA256": "d0218ba5ed7f58792d83618de7669b38ffb5f0797b73b5bea679d36f6d9c9af6",
+      "features": [
+        "three-box sedan",
+        "separate boot and hood",
+        "sloped cabin"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "family": "car",
+      "variant": 3,
+      "koreanName": "승용차",
+      "variationName": "루프랙 왜건",
+      "glb": "ew3d-vehicle-car-003-v1.glb",
+      "preview": "ew3d-vehicle-car-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.19,
+        "depth": 2.6,
+        "height": 1.2702
+      },
+      "triangles": 1420,
+      "bytes": 184752,
+      "meshSHA256": "3d1ff27ad787eb77a79a509a0ae85b7622de8840f08daa411617b72f75939e31",
+      "features": [
+        "long estate roof",
+        "three side panes",
+        "roof rails"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "family": "bus",
+      "variant": 1,
+      "koreanName": "버스",
+      "variationName": "보닛형 스쿨버스",
+      "glb": "ew3d-vehicle-bus-001-v1.glb",
+      "preview": "ew3d-vehicle-bus-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.4,
+        "depth": 3.6437,
+        "height": 1.7585
+      },
+      "triangles": 1456,
+      "bytes": 189328,
+      "meshSHA256": "c7f630d6f345940a5f57a57ee56c9b1a2312f7ca580055b04ba5021b6ef4d2a6",
+      "features": [
+        "school bus bonnet",
+        "five window bays",
+        "warning-light fascia"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "family": "bus",
+      "variant": 2,
+      "koreanName": "버스",
+      "variationName": "플랫프런트 시내버스",
+      "glb": "ew3d-vehicle-bus-002-v1.glb",
+      "preview": "ew3d-vehicle-bus-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.3174,
+        "depth": 3.8,
+        "height": 1.7077
+      },
+      "triangles": 1504,
+      "bytes": 195408,
+      "meshSHA256": "e3f9333dd56a33ab98f1bada4a63df2a186f9739c4a4530fd809035b787501d4",
+      "features": [
+        "flat-front city body",
+        "twin passenger doors",
+        "seven window bays"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "family": "bus",
+      "variant": 3,
+      "koreanName": "버스",
+      "variationName": "수하물함 관광버스",
+      "glb": "ew3d-vehicle-bus-003-v1.glb",
+      "preview": "ew3d-vehicle-bus-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.3552,
+        "depth": 3.8,
+        "height": 1.8223
+      },
+      "triangles": 1636,
+      "bytes": 212032,
+      "meshSHA256": "63d49139b5843ba0ce3c007be026c5a00f0f4ca64c63b5175194fe87c5f49f15",
+      "features": [
+        "excursion coach",
+        "rooftop air conditioning",
+        "side luggage lockers"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "family": "delivery-van",
+      "variant": 1,
+      "koreanName": "배송 밴",
+      "variationName": "소형 택배 밴",
+      "glb": "ew3d-vehicle-delivery-van-001-v1.glb",
+      "preview": "ew3d-vehicle-delivery-van-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.3,
+        "depth": 2.7869,
+        "height": 1.3311
+      },
+      "triangles": 1392,
+      "bytes": 181332,
+      "meshSHA256": "f2da6bdd2c3f9316ae72bd97fd1c85c7a76096f2937b91f44ca5c620dffd4869",
+      "features": [
+        "compact parcel van",
+        "integrated low cargo roof",
+        "parcel side panels"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "family": "delivery-van",
+      "variant": 2,
+      "koreanName": "배송 밴",
+      "variationName": "하이루프 냉장 밴",
+      "glb": "ew3d-vehicle-delivery-van-002-v1.glb",
+      "preview": "ew3d-vehicle-delivery-van-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.2814,
+        "depth": 2.9,
+        "height": 1.6946
+      },
+      "triangles": 1416,
+      "bytes": 184384,
+      "meshSHA256": "908d8f23aa27ca6bcbf85f503ffff04162a4222cf2611fc402aaa871d86782ee",
+      "features": [
+        "tall refrigerated van",
+        "rooftop refrigeration unit",
+        "high rear doors"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "family": "delivery-van",
+      "variant": 3,
+      "koreanName": "배송 밴",
+      "variationName": "사다리랙 작업 밴",
+      "glb": "ew3d-vehicle-delivery-van-003-v1.glb",
+      "preview": "ew3d-vehicle-delivery-van-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.2348,
+        "depth": 2.9,
+        "height": 1.4197
+      },
+      "triangles": 1536,
+      "bytes": 199492,
+      "meshSHA256": "7b5dd129ac4530f75977323ff3a71e6bb10b1244d63ef16bd21ea1cbc109cb8c",
+      "features": [
+        "tradesperson van",
+        "roof ladder rack",
+        "parcel/tool side lockers"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "family": "truck",
+      "variant": 1,
+      "koreanName": "소형 화물차",
+      "variationName": "적재함 상자 화물차",
+      "glb": "ew3d-vehicle-truck-001-v1.glb",
+      "preview": "ew3d-vehicle-truck-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.4,
+        "depth": 3.1633,
+        "height": 1.4742
+      },
+      "triangles": 1476,
+      "bytes": 191888,
+      "meshSHA256": "73e96713b81df468a719a66a3d35908d72c56fd1eef9cf2d6f78ad62d302d263",
+      "features": [
+        "short flatbed",
+        "drop-side rails",
+        "strapped wooden crates"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "family": "truck",
+      "variant": 2,
+      "koreanName": "소형 화물차",
+      "variationName": "밀폐 박스 화물차",
+      "glb": "ew3d-vehicle-truck-002-v1.glb",
+      "preview": "ew3d-vehicle-truck-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.4,
+        "depth": 3.3648,
+        "height": 1.7394
+      },
+      "triangles": 1428,
+      "bytes": 185844,
+      "meshSHA256": "a6a6d960b61c8787772a96f607ffd883dcb088fc4e2b7f4a2b623e4c7c832464",
+      "features": [
+        "tall enclosed box body",
+        "rear split doors",
+        "cab-over proportions"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "family": "truck",
+      "variant": 3,
+      "koreanName": "소형 화물차",
+      "variationName": "보강 리브 덤프트럭",
+      "glb": "ew3d-vehicle-truck-003-v1.glb",
+      "preview": "ew3d-vehicle-truck-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.3884,
+        "depth": 3.4,
+        "height": 1.462
+      },
+      "triangles": 1536,
+      "bytes": 199456,
+      "meshSHA256": "58eec5b900b2b6e245d9416547119144d0bb000f2571ae6150d68edf0aa95ef1",
+      "features": [
+        "ribbed tipper bed",
+        "raised sidewalls",
+        "attached hydraulic ram"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "family": "ambulance",
+      "variant": 1,
+      "koreanName": "구급차",
+      "variationName": "통합형 구급 밴",
+      "glb": "ew3d-vehicle-ambulance-001-v1.glb",
+      "preview": "ew3d-vehicle-ambulance-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.4207,
+        "depth": 3.2,
+        "height": 1.8601
+      },
+      "triangles": 1440,
+      "bytes": 187372,
+      "meshSHA256": "476f1c6d5de2be84e600f9e26c7b5d84337f654500e5bc7db55543ad1410bf49",
+      "features": [
+        "integrated ambulance van",
+        "tall medical cabin",
+        "rear observation windows"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "family": "ambulance",
+      "variant": 2,
+      "koreanName": "구급차",
+      "variationName": "박스형 구급차",
+      "glb": "ew3d-vehicle-ambulance-002-v1.glb",
+      "preview": "ew3d-vehicle-ambulance-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.4081,
+        "depth": 3.2,
+        "height": 1.8422
+      },
+      "triangles": 1632,
+      "bytes": 211552,
+      "meshSHA256": "be8d443f21720e6efcc9ecd0a9029e118a2f0766376addc9a5b212e912913a64",
+      "features": [
+        "separate box ambulance",
+        "wide medical module",
+        "cab-mounted beacons"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "family": "ambulance",
+      "variant": 3,
+      "koreanName": "구급차",
+      "variationName": "산악 구조 트럭",
+      "glb": "ew3d-vehicle-ambulance-003-v1.glb",
+      "preview": "ew3d-vehicle-ambulance-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.45,
+        "depth": 3.0772,
+        "height": 1.7771
+      },
+      "triangles": 1752,
+      "bytes": 226704,
+      "meshSHA256": "8f3b4a4faf5c7814cf1812dbe447711a4aad6e1d25ceed6def035b8f052a13cc",
+      "features": [
+        "compact rescue truck",
+        "roof rescue stretcher",
+        "side equipment locker"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "family": "fire-engine",
+      "variant": 1,
+      "koreanName": "소방차",
+      "variationName": "호스릴 펌프차",
+      "glb": "ew3d-vehicle-fire-engine-001-v1.glb",
+      "preview": "ew3d-vehicle-fire-engine-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.5,
+        "depth": 3.4634,
+        "height": 1.7357
+      },
+      "triangles": 2328,
+      "bytes": 299288,
+      "meshSHA256": "f835c581aa552b9b9f2abd0ed3bda49a44f804a7bfb5a61733f18344915b9938",
+      "features": [
+        "pumper equipment bays",
+        "paired roof hose reels",
+        "stowed side-frame ladder"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "family": "fire-engine",
+      "variant": 2,
+      "koreanName": "소방차",
+      "variationName": "3축 사다리차",
+      "glb": "ew3d-vehicle-fire-engine-002-v1.glb",
+      "preview": "ew3d-vehicle-fire-engine-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.485,
+        "depth": 3.8,
+        "height": 1.713
+      },
+      "triangles": 2640,
+      "bytes": 338576,
+      "meshSHA256": "aa0d546a4a567c31aad2838192410782279d741c2f6104a28ca5447cc1b83655",
+      "features": [
+        "three axles",
+        "turntable-supported telescoping ladder",
+        "stowed stabilizers"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "family": "fire-engine",
+      "variant": 3,
+      "koreanName": "소방차",
+      "variationName": "물탱크 소방차",
+      "glb": "ew3d-vehicle-fire-engine-003-v1.glb",
+      "preview": "ew3d-vehicle-fire-engine-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.5,
+        "depth": 3.5336,
+        "height": 1.6607
+      },
+      "triangles": 1980,
+      "bytes": 255408,
+      "meshSHA256": "d04c202106fd9917e84090c309ef20318be370baf49bd35092e1fd38dcb9bfb4",
+      "features": [
+        "faceted water tank",
+        "retaining straps",
+        "rear hose outlet"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    }
+  ],
+  "overview": "vehicles-overview-all.jpg"
+}

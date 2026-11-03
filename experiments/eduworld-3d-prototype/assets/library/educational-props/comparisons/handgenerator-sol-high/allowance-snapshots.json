@@ -1,0 +1,51 @@
+{
+  "before": {
+    "limitId": "codex",
+    "limitName": null,
+    "normalModelSlug": null,
+    "primary": {
+      "usedPercent": 49,
+      "windowDurationMins": 300,
+      "resetsAt": 1792919269
+    },
+    "secondary": {
+      "usedPercent": 41,
+      "windowDurationMins": 10080,
+      "resetsAt": 1793382111
+    },
+    "credits": {
+      "hasCredits": false,
+      "unlimited": false,
+      "balance": "0"
+    },
+    "individualLimit": null,
+    "spendControlReached": false,
+    "planType": "plus",
+    "rateLimitReachedType": null
+  },
+  "after": {
+    "limitId": "codex",
+    "limitName": null,
+    "normalModelSlug": null,
+    "primary": {
+      "usedPercent": 51,
+      "windowDurationMins": 300,
+      "resetsAt": 1792919269
+    },
+    "secondary": {
+      "usedPercent": 41,
+      "windowDurationMins": 10080,
+      "resetsAt": 1793382110
+    },
+    "credits": {
+      "hasCredits": false,
+      "unlimited": false,
+      "balance": "0"
+    },
+    "individualLimit": null,
+    "spendControlReached": false,
+    "planType": "plus",
+    "rateLimitReachedType": null
+  },
+  "note": "Account-wide rounded percentages; baseline was captured after initial setup, not before the first model call. Other activity and delayed accounting can affect the delta."
+}

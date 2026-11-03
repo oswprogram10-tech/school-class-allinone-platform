@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-03",
+  "service": "thinkgrow-offline-api",
+  "revision": "projects/schoolclassscorecheck/locations/us-central1/services/thinkgrow-offline-api/revisions/thinkgrow-offline-api-00001-892",
+  "hosting_version": "sites/schoolclassscorecheck/versions/96bc4ec4f59ac907",
+  "main_preserved": true,
+  "public_fingerprint": "ee1f8243e341ae5ef183dd4ca82664dba5c848c7d9ada5bced8bf5fe08f1e97c",
+  "checks": [
+    {
+      "name": "capabilities",
+      "status": 200,
+      "code": null
+    },
+    {
+      "name": "code-requires-session",
+      "status": 401,
+      "code": "AUTH_REQUIRED"
+    },
+    {
+      "name": "foreign-origin",
+      "status": 403,
+      "code": "ORIGIN_REJECTED"
+    },
+    {
+      "name": "malformed-native-redemption",
+      "status": 400,
+      "code": "OFFLINE_DEVICE_INVALID"
+    },
+    {
+      "name": "nonexistent-code",
+      "status": 403,
+      "code": "OFFLINE_CODE_REJECTED"
+    },
+    {
+      "name": "binary-publication-still-disabled",
+      "status": 200,
+      "code": null
+    }
+  ],
+  "real_account_registration_tested": false,
+  "production_records_modified": false,
+  "application_files_published": false
+}

@@ -1,0 +1,73 @@
+{
+  "number": 31,
+  "koreanName": "핑크뮬리",
+  "scientificName": "Muhlenbergia capillaris",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "pink-cloud",
+  "height": 0.7,
+  "seed": 2869142323,
+  "variantCount": 2,
+  "slug": "muhlenbergia-capillaris",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "분홍빛 가는 꽃차례 구름",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-muhlenbergia-capillaris-001-v1",
+  "glb": "031-muhlenbergia-capillaris/ew3d-nature-landscape-plus-muhlenbergia-capillaris-001-v1.glb",
+  "preview": "031-muhlenbergia-capillaris/ew3d-nature-landscape-plus-muhlenbergia-capillaris-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8212,
+    "depth": 0.6377,
+    "height": 0.7976
+  },
+  "triangles": 7032,
+  "bytes": 893136,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.14142897777066196,
+        0.0006185109968105019,
+        -0.05254918625761981
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.12612549347865185,
+        0.0006185109968105019,
+        0.05147668580932688
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.012571022229338036,
+        0.0006185109968105019,
+        -0.05254918625761981
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "a36775376bf7c22ef2e912c08a228e5d776c550c1c7f447d3c62aed346874e4c",
+  "fileSHA256": "d78762cf6f26c6aa0fbc0e5c17b5d05d3d8a95651d4114ca729a9776bbc7d233",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

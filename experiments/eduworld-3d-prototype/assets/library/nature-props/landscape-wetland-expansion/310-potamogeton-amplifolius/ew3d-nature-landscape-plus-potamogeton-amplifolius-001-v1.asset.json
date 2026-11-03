@@ -1,0 +1,65 @@
+{
+  "number": 310,
+  "koreanName": "넓은잎가래",
+  "scientificName": "Potamogeton amplifolius",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "pondweed",
+  "height": 0.65,
+  "seed": 4006609553,
+  "variantCount": 2,
+  "slug": "potamogeton-amplifolius",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "수중 줄기의 타원 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-potamogeton-amplifolius-001-v1",
+  "glb": "310-potamogeton-amplifolius/ew3d-nature-landscape-plus-potamogeton-amplifolius-001-v1.glb",
+  "preview": "310-potamogeton-amplifolius/ew3d-nature-landscape-plus-potamogeton-amplifolius-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.645,
+    "depth": 0.7203,
+    "height": 0.5968
+  },
+  "triangles": 1600,
+  "bytes": 207756,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.020241523897027103,
+        0.0005885729395858466,
+        0.017493949303845263
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.020241523897027103,
+        0.8130885729395858,
+        0.017493949303845263
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "b23dd306ab6ab930b512220abd3502d9243209a3119de8217fa9da904add75cd",
+  "fileSHA256": "3c88641304906aa7680e433f472f92784d679cc377f82fcf8fdfbeae2b5d3f26",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,77 @@
+{
+  "number": 75,
+  "koreanName": "나한송",
+  "scientificName": "Podocarpus macrophyllus",
+  "slug": "podocarpus-macrophyllus",
+  "groupNumber": 15,
+  "group": "주목·비자·나한송류",
+  "architecture": "podocarp",
+  "signature": "긴 띠 모양 잎·불규칙한 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-podocarpus-macrophyllus-002-v1",
+  "glb": "075-podocarpus-macrophyllus/ew3d-nature-conifer-podocarpus-macrophyllus-002-v1.glb",
+  "preview": "075-podocarpus-macrophyllus/ew3d-nature-conifer-podocarpus-macrophyllus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.9446,
+    "depth": 3.8173,
+    "height": 5.0118
+  },
+  "triangles": 16084,
+  "bytes": 2034216,
+  "geometrySHA256": "cf373fbb9d8865099ba69d821feae330c791e757bd54725000eb6ff4fb194dfb",
+  "fileSHA256": "ce376b11872bb8339d727f304ea9c9215c4a479c1b6641aac34e8d19547239f1",
+  "anchors": {
+    "root": {
+      "position": [
+        0.14630928599297732,
+        0.011782053411111257,
+        0.050237058894574194
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.07332617193010876,
+        1.0902220534111111,
+        0.08443925334691935
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.3531333398454579,
+        4.88927205341111,
+        -0.12714517663204758
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.22034489999999998,
+      "height": 1.0784399999999998,
+      "center": [
+        0.14630928599297732,
+        0.5510020534111112,
+        0.050237058894574194
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

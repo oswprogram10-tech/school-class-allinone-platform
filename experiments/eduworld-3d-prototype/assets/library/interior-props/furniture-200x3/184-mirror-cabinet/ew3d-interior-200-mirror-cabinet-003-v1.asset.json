@@ -1,0 +1,100 @@
+{
+  "number": 184,
+  "localIndex": 3,
+  "groupNumber": 19,
+  "group": "현관·욕실·생활 가구",
+  "koreanName": "전신거울 수납장",
+  "scientificName": "mirror cabinet",
+  "slug": "mirror-cabinet",
+  "form": "mirror-cabinet",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "1열·5단 수납 · 다단·모듈형",
+  "designFeatures": [
+    "1열·5단 수납",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-mirror-cabinet-003-v1",
+  "glb": "184-mirror-cabinet/ew3d-interior-200-mirror-cabinet-003-v1.glb",
+  "preview": "184-mirror-cabinet/ew3d-interior-200-mirror-cabinet-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6784,
+    "depth": 0.3279,
+    "height": 1.75
+  },
+  "triangles": 336,
+  "bytes": 50052,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.049,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.39000000000000007,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        0.731,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.0,
+        1.072,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.0,
+        1.413,
+        -0.032979999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-05": {
+      "position": [
+        -0.32595,
+        0.875,
+        0.10961000000000003
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "9a21e096d0269cc1e9fd96c749f43b5ab8351201570699e6d277458a6d769d34",
+  "fileSHA256": "a5ddf2d5b1a94c3d8eec17bfa15cf47138063ec243de695a2df8b97c09af01a4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

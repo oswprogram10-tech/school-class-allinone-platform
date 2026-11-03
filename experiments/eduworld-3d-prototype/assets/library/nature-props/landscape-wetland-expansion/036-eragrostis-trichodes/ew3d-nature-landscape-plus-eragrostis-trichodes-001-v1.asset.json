@@ -1,0 +1,73 @@
+{
+  "number": 36,
+  "koreanName": "샌드러브그라스",
+  "scientificName": "Eragrostis trichodes",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "airy",
+  "height": 0.7,
+  "seed": 3555803220,
+  "variantCount": 2,
+  "slug": "eragrostis-trichodes",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가지 친 성긴 꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-eragrostis-trichodes-001-v1",
+  "glb": "036-eragrostis-trichodes/ew3d-nature-landscape-plus-eragrostis-trichodes-001-v1.glb",
+  "preview": "036-eragrostis-trichodes/ew3d-nature-landscape-plus-eragrostis-trichodes-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8101,
+    "depth": 0.6337,
+    "height": 0.7489
+  },
+  "triangles": 3240,
+  "bytes": 415324,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.12888495073398795,
+        0.0006330108410364954,
+        -0.05626843139586363
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.13866952051532586,
+        0.0006330108410364954,
+        0.04775744067108306
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.025115049266012046,
+        0.0006330108410364954,
+        -0.05626843139586363
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "4bb30c7876b6b845e095826e9e61db9b2f51cb1a612516438114704462755950",
+  "fileSHA256": "3632f7f3603d172c52f41eb4c8594d57e4f240a193fd67e35fcdaf2b10e143ed",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

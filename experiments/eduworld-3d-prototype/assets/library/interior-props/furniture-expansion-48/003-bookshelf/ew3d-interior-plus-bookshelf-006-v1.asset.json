@@ -1,0 +1,120 @@
+{
+  "number": 3,
+  "slug": "bookshelf",
+  "koreanName": "책장·전시 선반",
+  "scientificName": "original furniture design",
+  "group": "책장·전시 선반",
+  "form": "bookshelf",
+  "placement": "floor-or-wall-anchor",
+  "kind": "furniture",
+  "variantCount": 6,
+  "designNames": [
+    "낮은 어린이 책장",
+    "높은 도서관 책장",
+    "계단형 전시 선반",
+    "아홉 칸 큐브 선반",
+    "양면 이동식 선반",
+    "ㄱ자 모서리 책장"
+  ],
+  "existingRule": "높이1~2. 진열 공간을 실제로 비우고 책·상자를 분리 배치할 수 있는 기본 빈 선반도 제공합니다.",
+  "variant": 6,
+  "variantName": "ㄱ자 모서리 책장",
+  "assetId": "ew3d-interior-plus-bookshelf-006-v1",
+  "glb": "003-bookshelf/ew3d-interior-plus-bookshelf-006-v1.glb",
+  "preview": "003-bookshelf/ew3d-interior-plus-bookshelf-006-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.24,
+    "depth": 1.0375,
+    "height": 1.5
+  },
+  "triangles": 192,
+  "bytes": 31832,
+  "anchors": {
+    "slot-0": {
+      "position": [
+        -0.16750000000000004,
+        0.07,
+        0.34874999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "slot-1": {
+      "position": [
+        -0.16750000000000004,
+        0.42625,
+        0.34874999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "slot-2": {
+      "position": [
+        -0.16750000000000004,
+        0.7825000000000001,
+        0.34874999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "slot-3": {
+      "position": [
+        -0.16750000000000004,
+        1.1387500000000002,
+        0.34874999999999995
+      ],
+      "kind": "shelf-surface"
+    },
+    "slot-4": {
+      "position": [
+        0.4225,
+        0.07,
+        -0.08125000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "slot-5": {
+      "position": [
+        0.4225,
+        0.42625,
+        -0.08125000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "slot-6": {
+      "position": [
+        0.4225,
+        0.7825000000000001,
+        -0.08125000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "slot-7": {
+      "position": [
+        0.4225,
+        1.1387500000000002,
+        -0.08125000000000004
+      ],
+      "kind": "shelf-surface"
+    },
+    "approach": {
+      "position": [
+        0.2825,
+        0.0,
+        0.99875
+      ],
+      "kind": "shelf-approach"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Static furniture; host supplies sitting, storage, interactive displays, wheel movement and door animations.",
+    "Open shelves, knee space and sink openings are actual geometric spaces. Surface, seating, shelf and approach anchors are embedded GLB nodes."
+  ],
+  "geometrySHA256": "97c61646d8645f149750fd1dddbd597e7759da48db3d637eff08ca2d75138c82",
+  "fileSHA256": "e8362cdc5012d9a56dbd47e8649e14fbb5d163ee7c3cf9e8ae3d521f2f1fed89",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

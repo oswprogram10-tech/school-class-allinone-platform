@@ -1,0 +1,62 @@
+{
+  "number": 123,
+  "koreanName": "히아신스",
+  "scientificName": "Hyacinthus orientalis",
+  "modeledTaxon": "Hyacinthus orientalis",
+  "slug": "hyacinthus-orientalis",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "히아신스"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-hyacinthus-orientalis-002-v1",
+  "glb": "123-hyacinthus-orientalis/ew3d-nature-flower-groundcover-hyacinthus-orientalis-002-v1.glb",
+  "preview": "123-hyacinthus-orientalis/ew3d-nature-flower-groundcover-hyacinthus-orientalis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4174,
+    "depth": 0.4032,
+    "height": 0.59
+  },
+  "triangles": 5282,
+  "bytes": 672380,
+  "habit": "clump",
+  "floralArchitecture": "hyacinth",
+  "leafType": "blade",
+  "signature": "clump / hyacinth / blade 잎 / 5갈래 기본 화피",
+  "petalColor": "B9B4D8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.011647617246937053,
+        0.0008661095337412909,
+        -0.0032700842644327877
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.011647617246937053,
+        0.0008661095337412909,
+        -0.0032700842644327877
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "25a101a6581958498a47317766a4fc351a5266b97399b44e60c9f4419a42ab46",
+  "fileSHA256": "6170a9127353c26636602f6db2efad28072cb852dbbfddd3255d379173ede2fe",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "number": 180,
+  "localIndex": 9,
+  "groupNumber": 18,
+  "group": "유아·놀이 가구",
+  "koreanName": "역할놀이 가게 카운터",
+  "scientificName": "play shop counter",
+  "slug": "play-shop-counter",
+  "form": "play-shop-counter",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "1열·2단 수납 · 1분할 전면 · 기본 균형형",
+  "designFeatures": [
+    "1열·2단 수납",
+    "1분할 전면",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-play-shop-counter-001-v1",
+  "glb": "180-play-shop-counter/ew3d-interior-200-play-shop-counter-001-v1.glb",
+  "preview": "180-play-shop-counter/ew3d-interior-200-play-shop-counter-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.06,
+    "depth": 0.673,
+    "height": 1.2975
+  },
+  "triangles": 284,
+  "bytes": 42388,
+  "anchors": {
+    "static-hinge-reference-00": {
+      "position": [
+        -0.4875,
+        0.26499999999999996,
+        0.28049999999999997
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "display-surface-01": {
+      "position": [
+        0.0,
+        0.584,
+        0.01849999999999999
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d50c8ee137e22e9584bf643186af1ebce0036f4bfeff73fa9281104b5d300430",
+  "fileSHA256": "e24c869f2c1e3da6d4a4e4426ea932f1fe26626e9d2cd8ba79d078aa1895cf29",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

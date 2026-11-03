@@ -1,0 +1,171 @@
+{
+  "number": 73,
+  "groupNumber": 13,
+  "group": "건설·설비",
+  "name": "건축 현장 기술자",
+  "slug": "construction-site-technician",
+  "kind": "character",
+  "identifyingFeatures": "안전모·설계도·작업 조끼",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "건축 현장 기술자",
+  "scientificName": "construction site technician",
+  "form": "construction-site-technician",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-construction-site-technician-001-v1",
+  "glb": "073-construction-site-technician/ew3d-c132-construction-site-technician-001-v1.glb",
+  "preview": "073-construction-site-technician/ew3d-c132-construction-site-technician-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6329,
+    "depth": 0.6406,
+    "height": 1.7698
+  },
+  "nominalBodyHeightGameUnits": 1.732,
+  "triangles": 3076,
+  "bytes": 398052,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.17640644658798155,
+        1.0740039542268287,
+        0.25183137331819394
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.17640644658798155,
+        1.0740039542268287,
+        0.25183137331819394
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.041465891797974955,
+        1.5925351386975013,
+        0.06299346067065933
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.041465891797974955,
+        1.5925351386975013,
+        0.06299346067065933
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.5772811694925406,
+        -0.06985097045989005
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.03353199616236444
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11933377269186986,
+        0.0,
+        -0.03353199616236444
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11933377269186986,
+        0.0,
+        -0.03353199616236444
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.058438679527889,
+        0.5320063178991057
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.3203185819935279
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "vest 역할 의상",
+    "both 정적 자세",
+    "helmet 머리 장비",
+    "toolbelt 착용 소품",
+    "넓은 정보 도판",
+    "plans 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "helmet",
+    "primary": "plans",
+    "secondary": "toolbelt",
+    "pose": "both"
+  },
+  "visualSignature": "뒤로 묶은 머리 · vest 역할 의상 · both 정적 자세 · helmet 머리 장비 · toolbelt 착용 소품 · 넓은 정보 도판 · plans 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "714c5cfdf1d82b2b1425c887411cfa5b1cbd114c10b3b07c6f912a6d76c69266",
+  "fileSHA256": "8e3c90f94f0ebb47fe57936c63bfee674be58048d382e45f0edf10842acbc96e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "073-construction-site-technician/ew3d-c132-construction-site-technician-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

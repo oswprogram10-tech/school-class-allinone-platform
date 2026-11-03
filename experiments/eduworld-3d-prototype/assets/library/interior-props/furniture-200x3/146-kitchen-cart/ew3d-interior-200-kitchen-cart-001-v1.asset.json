@@ -1,0 +1,63 @@
+{
+  "number": 146,
+  "localIndex": 5,
+  "groupNumber": 15,
+  "group": "주방 가구",
+  "koreanName": "조리 보조 카트",
+  "scientificName": "kitchen cart",
+  "slug": "kitchen-cart",
+  "form": "kitchen-cart",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "2단 이동 트레이 · 기본 균형형",
+  "designFeatures": [
+    "2단 이동 트레이",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-kitchen-cart-001-v1",
+  "glb": "146-kitchen-cart/ew3d-interior-200-kitchen-cart-001-v1.glb",
+  "preview": "146-kitchen-cart/ew3d-interior-200-kitchen-cart-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.09,
+    "depth": 0.6,
+    "height": 0.8634
+  },
+  "triangles": 480,
+  "bytes": 66836,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.07,
+        0.19879754323328191,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.07,
+        0.8187975432332819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "4deeb480d05be26bccc652b7ea4c68d1d23fe24e3ce3c947da9e82dc5f31cddc",
+  "fileSHA256": "b3693a81581d870924e843c1d9c61867eafccec12908e18b37c7163f23c8ec07",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

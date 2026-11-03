@@ -1,0 +1,78 @@
+{
+  "number": 250,
+  "koreanName": "안테나리아",
+  "scientificName": "Antennaria dioica",
+  "modeledTaxon": "Antennaria dioica",
+  "slug": "antennaria-dioica",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "안테나리아"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-antennaria-dioica-001-v1",
+  "glb": "250-antennaria-dioica/ew3d-nature-flower-groundcover-antennaria-dioica-001-v1.glb",
+  "preview": "250-antennaria-dioica/ew3d-nature-flower-groundcover-antennaria-dioica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.347,
+    "depth": 0.4105,
+    "height": 0.1644
+  },
+  "triangles": 3966,
+  "bytes": 507140,
+  "habit": "mat",
+  "floralArchitecture": "cotton",
+  "leafType": "lance",
+  "signature": "mat / cotton / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "E5D5D6",
+  "foliageColor": "BFCBB8",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.014895098705933627,
+        0.0037970687572739343,
+        -0.0013786793236862938
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.046778105138712486,
+        0.0037970687572739343,
+        -0.0013786793236862938
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.0426910998760491,
+        0.0037970687572739343,
+        0.05137533785066888
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.024139161442709632,
+        0.0037970687572739343,
+        -0.10671781922542155
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "3088751f2c9da1d269705d834dcacf8532f068537512d66b844b5e7ef4951cba",
+  "fileSHA256": "56debd0bd55fd40c6e16aaef00041085dbc6dd84e0fc9d528855f692d5bb0e06",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

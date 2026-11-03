@@ -1,0 +1,81 @@
+{
+  "number": 111,
+  "koreanName": "돌피",
+  "scientificName": "Echinochloa crus-galli",
+  "group": "잔디·사구·곡류 벼과",
+  "groupNumber": 2,
+  "kind": "plant",
+  "form": "cluster-panicle",
+  "height": 0.65,
+  "seed": 2065554264,
+  "variantCount": 2,
+  "slug": "echinochloa-crus-galli",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "작은 덩어리가 모인 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-echinochloa-crus-galli-002-v1",
+  "glb": "111-echinochloa-crus-galli/ew3d-nature-landscape-plus-echinochloa-crus-galli-002-v1.glb",
+  "preview": "111-echinochloa-crus-galli/ew3d-nature-landscape-plus-echinochloa-crus-galli-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8438,
+    "depth": 0.8449,
+    "height": 0.8053
+  },
+  "triangles": 11520,
+  "bytes": 1459008,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.13491764477457743,
+        0.0006336914074035954,
+        0.047069247722436675
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.19004637159137494,
+        0.0006336914074035954,
+        0.1734160997671768
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.035775101548378145,
+        0.0006336914074035954,
+        -0.13925867406919648
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.05212635522542261,
+        0.0006336914074035954,
+        0.047069247722436675
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "5b63a0ee57a1191a94dc06ab9c4fb9c98a72a501306093ab87576021b8a297f6",
+  "fileSHA256": "9834e0107fd3247e8452e9632f0ef2904cb9c1b885b7cd4a1b1a22b78221cd6d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

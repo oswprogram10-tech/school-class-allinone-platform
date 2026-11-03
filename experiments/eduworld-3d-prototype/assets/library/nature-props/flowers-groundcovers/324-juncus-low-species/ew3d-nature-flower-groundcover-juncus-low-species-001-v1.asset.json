@@ -1,0 +1,78 @@
+{
+  "number": 324,
+  "koreanName": "골풀류 저성 대표형",
+  "scientificName": "Juncus low species",
+  "modeledTaxon": "Juncus tenuis",
+  "slug": "juncus-low-species",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "representative-group",
+  "scopeNote": "원 목록의 포괄 항목을 대표 형태로 제작",
+  "sourceLabels": [
+    "왜성골풀"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-juncus-low-species-001-v1",
+  "glb": "324-juncus-low-species/ew3d-nature-flower-groundcover-juncus-low-species-001-v1.glb",
+  "preview": "324-juncus-low-species/ew3d-nature-flower-groundcover-juncus-low-species-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2023,
+    "depth": 0.2912,
+    "height": 0.2156
+  },
+  "triangles": 1008,
+  "bytes": 134456,
+  "habit": "grass",
+  "floralArchitecture": "rush",
+  "leafType": "needle",
+  "signature": "grass / rush / needle 잎",
+  "petalColor": "BDAE87",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.023373756189193233,
+        0.0005131621487085697,
+        0.030200802848936496
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0624498799269283,
+        0.0005131621487085697,
+        0.030200802848936496
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.04720445060945632,
+        0.0005131621487085697,
+        0.09485664097116447
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.034703369665363824,
+        0.0005131621487085697,
+        -0.09890387471355608
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "c16d4f6856a4838d5e160d3abe0af1471ce8a28d1d72fcef608580edb973f8cc",
+  "fileSHA256": "f1e34dd9eb1ae96020685ab97f743c9105a6972d6d6ba0a6b5d77e2673aba560",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

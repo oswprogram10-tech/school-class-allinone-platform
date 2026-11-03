@@ -1,0 +1,129 @@
+{
+  "number": 41,
+  "family": "nordic",
+  "group": "북유럽 목조주택",
+  "region": "북유럽",
+  "variant": 2,
+  "slug": "snow",
+  "name": "설원 목조주택",
+  "features": "급경사 지붕·지붕창·덮인 현관",
+  "assetId": "glb:regional-nordic-002",
+  "glb": "11-nordic/ew3d-bld-res-nordic-002-v1.glb",
+  "preview": "11-nordic/ew3d-bld-res-nordic-002-v1-preview.png",
+  "rearPreview": "11-nordic/ew3d-bld-res-nordic-002-v1-rear.png",
+  "dimensions": {
+    "width": 4.0,
+    "depth": 4.445,
+    "height": 5.2483
+  },
+  "bounds": {
+    "min": [
+      -2.0,
+      0.0,
+      -2.2225
+    ],
+    "max": [
+      2.0,
+      5.2483,
+      2.2225
+    ]
+  },
+  "triangles": 1996,
+  "bytes": 257204,
+  "geometrySHA256": "fd9f895d9fa50c1c2172bc29bcbd61c6981d548e6e6c5771c6335936144b76e4",
+  "fileSHA256": "0f54da4b6511aefdaa2338d90542d0399730836ee48c4ad4e5c0438dc5bed900",
+  "entrance": {
+    "x": 0.0,
+    "y": 0.15,
+    "z": 2.3225
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": false,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.73,
+        -0.3775
+      ],
+      "size": [
+        3.6,
+        3.1,
+        3.2
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        0.6,
+        3.55,
+        -0.3275
+      ],
+      "size": [
+        1.1,
+        0.9,
+        1.4
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-nordic-002",
+    "name": "설원 목조주택",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 4.0,
+      "depth": 4.445,
+      "height": 5.2483
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 4.0,
+      "depth": 4.445,
+      "height": 5.2483
+    },
+    "entrance": {
+      "x": 0.0,
+      "z": 2.3225
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/11-nordic/ew3d-bld-res-nordic-002-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/11-nordic/ew3d-bld-res-nordic-002-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

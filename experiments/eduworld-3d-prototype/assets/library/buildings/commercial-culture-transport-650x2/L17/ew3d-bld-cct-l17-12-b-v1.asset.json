@@ -1,0 +1,52 @@
+{
+  "number": 900,
+  "assetId": "ew3d-bld-cct-l17-12-b-v1",
+  "candidateId": "L17-12",
+  "groupId": "L17",
+  "domain": "문화·여가",
+  "family": "자연·공원 방문객 시설",
+  "name": "동굴방문자센터",
+  "koreanName": "동굴방문자센터",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "visitor",
+  "interiorType": "learning",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "지형 순응·관찰창·그늘·탐방 입구",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L17/ew3d-bld-cct-l17-12-b-v1.glb",
+  "preview": "L17/ew3d-bld-cct-l17-12-b-v1-preview.png",
+  "rearPreview": "L17/ew3d-bld-cct-l17-12-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.9744,
+    "depth": 6.2067,
+    "height": 4.43
+  },
+  "dimensions": {
+    "width": 6.9744,
+    "depth": 6.2067,
+    "height": 4.43
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.87835,
+    "side": "+Z"
+  },
+  "triangles": 1694,
+  "bytes": 219808,
+  "geometrySHA256": "a369b0d8cf45ac4a4b6c7122ce5df0921cd11b9443ba5c242320021af8f95c35",
+  "fileSHA256": "3be1bbfea8e0a7b4d517906553b2d5d9fc9a9360a5381f23a05a0d78808f4218",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

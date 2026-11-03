@@ -1,0 +1,52 @@
+{
+  "number": 1064,
+  "assetId": "ew3d-bld-cct-t05-08-b-v1",
+  "candidateId": "T05-08",
+  "groupId": "T05",
+  "domain": "교통",
+  "family": "철도 정비·운영",
+  "name": "철도 승무원 승무동",
+  "koreanName": "철도 승무원 승무동",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "utility",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "다중 선로문·긴 정비베이·작업 피트",
+  "sourceRefs": [
+    "rail",
+    "transport"
+  ],
+  "glb": "T05/ew3d-bld-cct-t05-08-b-v1.glb",
+  "preview": "T05/ew3d-bld-cct-t05-08-b-v1-preview.png",
+  "rearPreview": "T05/ew3d-bld-cct-t05-08-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.389,
+    "depth": 4.2519,
+    "height": 3.9
+  },
+  "dimensions": {
+    "width": 6.389,
+    "depth": 4.2519,
+    "height": 3.9
+  },
+  "entrance": {
+    "x": -0.26768,
+    "y": 0.18,
+    "z": 1.82595,
+    "side": "+Z"
+  },
+  "triangles": 482,
+  "bytes": 67044,
+  "geometrySHA256": "dc5da273d0923a483df280b0bc7c9f0bb2b80a205ae93da47d2b44eea3c70572",
+  "fileSHA256": "db55ff0581982491995bef241a32c96b92059c1e19cac5ff9000c41110bc3c2b",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

@@ -1,0 +1,62 @@
+{
+  "number": 124,
+  "koreanName": "크로커스",
+  "scientificName": "Crocus vernus",
+  "modeledTaxon": "Crocus vernus",
+  "slug": "crocus-vernus",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "크로커스"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-crocus-vernus-001-v1",
+  "glb": "124-crocus-vernus/ew3d-nature-flower-groundcover-crocus-vernus-001-v1.glb",
+  "preview": "124-crocus-vernus/ew3d-nature-flower-groundcover-crocus-vernus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2826,
+    "depth": 0.2747,
+    "height": 0.2138
+  },
+  "triangles": 1640,
+  "bytes": 213292,
+  "habit": "clump",
+  "floralArchitecture": "crocus",
+  "leafType": "needle",
+  "signature": "clump / crocus / needle 잎 / 6갈래 기본 화피",
+  "petalColor": "BEB6DB",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.022384876306003727,
+        0.0008205904773336271,
+        -0.015231350014780244
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.022384876306003727,
+        0.0008205904773336271,
+        -0.015231350014780244
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "27dc7d31a8a1b170a61a7b93272c2c6c0c3fcf9672548f7adc1a1ebdf1650e0c",
+  "fileSHA256": "7ff0d0fc70b08848cdf609b03eec2798f4367eef7d964a779cb5ca89b11e5eab",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

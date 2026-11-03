@@ -1,0 +1,52 @@
+{
+  "number": 929,
+  "assetId": "ew3d-bld-cct-l19-03-a-v1",
+  "candidateId": "L19-03",
+  "groupId": "L19",
+  "domain": "문화·여가",
+  "family": "휴양·치유·야외 레저",
+  "name": "명상센터",
+  "koreanName": "명상센터",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "lodge",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "접수·탈의·장비대여·지형 연결",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L19/ew3d-bld-cct-l19-03-a-v1.glb",
+  "preview": "L19/ew3d-bld-cct-l19-03-a-v1-preview.png",
+  "rearPreview": "L19/ew3d-bld-cct-l19-03-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.09,
+    "depth": 5.71,
+    "height": 3.8983
+  },
+  "dimensions": {
+    "width": 7.09,
+    "depth": 5.71,
+    "height": 3.8983
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.03,
+    "side": "+Z"
+  },
+  "triangles": 1232,
+  "bytes": 161496,
+  "geometrySHA256": "d87f62d0c641b151813bff8c5c568b9bba7bab74bbb296da2bc9686265c9798b",
+  "fileSHA256": "90ec468fbde375517433de33f412ad51100a3935539f0d51d3acd72c550767fe",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

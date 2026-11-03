@@ -149,6 +149,7 @@
           quizList = msg.quizData;
           if (window._game) window._game.updateQuizDisplays();
         }
+        if (msg.progress && window._game) window._game.restoreProgress(msg.progress);
         if (typeof onOk === 'function') onOk();
       } else if (msg.type === 'join_error') {
         if (typeof onFail === 'function') onFail(msg.reason || '룸 코드가 올바르지 않습니다.');
@@ -181,6 +182,7 @@
 
   function wsReport(stage, status, wrongQuestion) {
     if (!wsClient || wsClient.readyState !== WebSocket.OPEN) return;
+    if (window._game) window._game.sessionStatus = status || window._game.sessionStatus;
     const data = { type: 'progress_update', stage: stage, status: status, attempts: attemptsForServer };
     if (wrongQuestion !== undefined && wrongQuestion !== null) data.wrongQuestion = wrongQuestion;
     try { wsClient.send(JSON.stringify(data)); } catch(e) {}
@@ -724,6 +726,7 @@
     constructor() {
       this.currentStage = 0; // 0번 = 튜토리얼
       this.attemptsCount = 0;
+      this.sessionStatus = 'playing';
       this.startTime = Date.now();
       this.isLocked = false;
       this.isTransitioning = false;
@@ -1085,6 +1088,33 @@
 
     updateQuizDisplays() {
       this.loadStage(this.currentStage);
+    }
+
+    restoreProgress(progress) {
+      if (!progress || typeof progress !== 'object') return false;
+      const stage = Number(progress.stage);
+      const attempts = Number(progress.attempts);
+      const validStatuses = ['playing', 'wrong', 'finished'];
+      if (!Number.isInteger(stage) || stage < 0 || stage > 8) return false;
+
+      this.sessionStatus = validStatuses.includes(progress.status) ? progress.status : 'playing';
+      this.currentStage = stage;
+      this.attemptsCount = Number.isInteger(attempts) && attempts >= 0 ? attempts : 0;
+      attemptsForServer = this.attemptsCount;
+      this.playerPos.set(0, 1.6, -10);
+      this.playerVel.set(0, 0, 0);
+      this.yaw = Math.PI;
+      this.pitch = 0;
+      this.isTransitioning = false;
+      this.loadStage(stage);
+
+      if (this.sessionStatus === 'finished') {
+        const stats = document.getElementById('victory-stats');
+        const victory = document.getElementById('victory-screen');
+        if (stats) stats.innerText = `총 재도전 횟수: ${this.attemptsCount}회 | 이전 완료 기록`;
+        if (victory) victory.style.display = 'flex';
+      }
+      return true;
     }
 
     setupControls() {

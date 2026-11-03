@@ -1,0 +1,52 @@
+{
+  "number": 698,
+  "assetId": "ew3d-bld-cct-l08-05-b-v1",
+  "candidateId": "L08-05",
+  "groupId": "L08",
+  "domain": "문화·여가",
+  "family": "방송·음악·콘텐츠 제작",
+  "name": "영화촬영 스튜디오",
+  "koreanName": "영화촬영 스튜디오",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "studio",
+  "interiorType": "culture",
+  "assetUnit": "독립 건물/시설 내 공간",
+  "visualFocus": "차음 외피·촬영 높이·설비 반입",
+  "sourceRefs": [
+    "industry",
+    "bca"
+  ],
+  "glb": "L08/ew3d-bld-cct-l08-05-b-v1.glb",
+  "preview": "L08/ew3d-bld-cct-l08-05-b-v1-preview.png",
+  "rearPreview": "L08/ew3d-bld-cct-l08-05-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 9.8258,
+    "depth": 8.6166,
+    "height": 6.3
+  },
+  "dimensions": {
+    "width": 9.8258,
+    "depth": 8.6166,
+    "height": 6.3
+  },
+  "entrance": {
+    "x": -1.53943,
+    "y": 0.18,
+    "z": 3.8583,
+    "side": "+Z"
+  },
+  "triangles": 1060,
+  "bytes": 139920,
+  "geometrySHA256": "74ef2e59fb12519a902a39dfc833c39e5a6d4a0f73cf25c8e517941ece306d7f",
+  "fileSHA256": "43d33d832e15b7061708c2a9f3e787a8159cca11c9812ac5483fde2b5e97fbb3",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

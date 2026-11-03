@@ -1,0 +1,77 @@
+{
+  "number": 40,
+  "koreanName": "동양가문비나무",
+  "scientificName": "Picea orientalis",
+  "slug": "picea-orientalis",
+  "groupNumber": 8,
+  "group": "가문비나무류 B",
+  "architecture": "spruce",
+  "signature": "매우 짧은 잎·치밀한 가지층",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-picea-orientalis-001-v1",
+  "glb": "040-picea-orientalis/ew3d-nature-conifer-picea-orientalis-001-v1.glb",
+  "preview": "040-picea-orientalis/ew3d-nature-conifer-picea-orientalis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.4858,
+    "depth": 3.4891,
+    "height": 6.2251
+  },
+  "triangles": 12830,
+  "bytes": 1624104,
+  "geometrySHA256": "04aeb7b565bfd5be94be1b2bc2ce55dc0a1b4fc01de5e8603fe29bf3025041c6",
+  "fileSHA256": "c4b68524074ed5386ce131c5459ecae4c1250f3efadd79e3e85609d6a53688e8",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.032776458142666165,
+        0.0031493452258072917,
+        -0.12117290613293519
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.022140122869886994,
+        0.7351493452258073,
+        -0.11610209152484176
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.0745108930794092,
+        6.072649345225807,
+        -0.20000600900001514
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.27419499999999997,
+      "height": 0.732,
+      "center": [
+        -0.032776458142666165,
+        0.3691493452258073,
+        -0.12117290613293519
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

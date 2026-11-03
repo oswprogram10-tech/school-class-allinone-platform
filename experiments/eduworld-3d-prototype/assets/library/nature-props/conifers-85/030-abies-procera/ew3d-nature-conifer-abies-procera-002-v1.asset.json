@@ -1,0 +1,77 @@
+{
+  "number": 30,
+  "koreanName": "노블전나무",
+  "scientificName": "Abies procera",
+  "slug": "abies-procera",
+  "groupNumber": 6,
+  "group": "해외 전나무류",
+  "architecture": "fir",
+  "signature": "층이 뚜렷한 가지·청록 잎·큰 직립 구과",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-abies-procera-002-v1",
+  "glb": "030-abies-procera/ew3d-nature-conifer-abies-procera-002-v1.glb",
+  "preview": "030-abies-procera/ew3d-nature-conifer-abies-procera-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.5135,
+    "depth": 4.8329,
+    "height": 7.975
+  },
+  "triangles": 13562,
+  "bytes": 1716400,
+  "geometrySHA256": "1a020bea000c102833984339cbea2ba804484b03d7bb658ef186729af16a86c5",
+  "fileSHA256": "24c9647a7c6e56307edc4468ee49e62686ccc8183a73cc10662af5b969f0269f",
+  "anchors": {
+    "root": {
+      "position": [
+        0.031292794287364645,
+        0.016469804290747625,
+        -0.19785119503328663
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.10991534005151818,
+        1.3149298042907478,
+        -0.16384881285072697
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.24385024520129878,
+        7.616279804290747,
+        -0.47423746899337177
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.34332809999999997,
+      "height": 1.2984600000000002,
+      "center": [
+        0.031292794287364645,
+        0.6656998042907477,
+        -0.19785119503328663
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

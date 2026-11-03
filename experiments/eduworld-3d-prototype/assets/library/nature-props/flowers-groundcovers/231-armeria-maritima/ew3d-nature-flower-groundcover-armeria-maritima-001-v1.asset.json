@@ -1,0 +1,78 @@
+{
+  "number": 231,
+  "koreanName": "아르메리아 마리티마",
+  "scientificName": "Armeria maritima",
+  "modeledTaxon": "Armeria maritima",
+  "slug": "armeria-maritima",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "갯패랭이꽃"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-armeria-maritima-001-v1",
+  "glb": "231-armeria-maritima/ew3d-nature-flower-groundcover-armeria-maritima-001-v1.glb",
+  "preview": "231-armeria-maritima/ew3d-nature-flower-groundcover-armeria-maritima-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5083,
+    "depth": 0.5635,
+    "height": 0.2255
+  },
+  "triangles": 12768,
+  "bytes": 1616224,
+  "habit": "mat",
+  "floralArchitecture": "pom",
+  "leafType": "blade",
+  "signature": "mat / pom / blade 잎 / 5갈래 기본 화피",
+  "petalColor": "E1B7CB",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.01547934963703819,
+        0.00497757193369898,
+        0.05929432722812368
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.06500331425307564,
+        0.00497757193369898,
+        0.05929432722812368
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07396945648352228,
+        0.00497757193369898,
+        0.14123729221810657
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.02983817859031592,
+        0.00497757193369898,
+        -0.10432925852676174
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "13626304d11ef918c3246cf79739050dbb1d12b536b25acc3dcc49bac37afae9",
+  "fileSHA256": "c6855934f5f0a6f0257ba5ca84616779c84f875069ffbe34569646dbf18101cb",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

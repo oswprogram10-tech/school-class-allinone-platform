@@ -1,0 +1,136 @@
+{
+  "number": 48,
+  "groupNumber": 8,
+  "group": "소방 차량",
+  "name": "산불 진화 소형차",
+  "slug": "wildland-fire-vehicle",
+  "identifyingStructure": "짧은 험로 차체·소형 탱크",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "산불 진화 소형차",
+  "scientificName": "wildland fire vehicle",
+  "form": "wildland-fire-vehicle",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 3,
+  "variantName": "다단 장비·운반형",
+  "visualSignature": "2축 바퀴 · 분리 운전석 · 4단 패널 보강 · 5줄 적재대 · 산불 장비·낮은 적재실 · 소방 장비 설계 3",
+  "designFeatures": [
+    "2축 바퀴",
+    "분리 운전석",
+    "4단 패널 보강",
+    "5줄 적재대",
+    "산불 장비·낮은 적재실",
+    "소방 장비 설계 3"
+  ],
+  "assetId": "ew3d-v96-wildland-fire-vehicle-003-v1",
+  "glb": "048-wildland-fire-vehicle/ew3d-v96-wildland-fire-vehicle-003-v1.glb",
+  "preview": "048-wildland-fire-vehicle/ew3d-v96-wildland-fire-vehicle-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4784,
+    "depth": 3.755,
+    "height": 1.8527
+  },
+  "triangles": 2424,
+  "bytes": 314504,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.62,
+        0.2827290945327288,
+        1.1583999999999999
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.62,
+        0.2827290945327288,
+        1.1583999999999999
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.62,
+        0.2827290945327288,
+        -1.1583999999999999
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.62,
+        0.2827290945327288,
+        -1.1583999999999999
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-4": {
+      "position": [
+        -0.0,
+        0.9112290945327287,
+        -1.267
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.8774999999999997
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "b71fd990b279e34372b6148b3b8028de94d88f92beea46b67c4f9edddc1a5480",
+  "fileSHA256": "56c0c5c7fb8a23731c48c2b9c9e2df6311c4f7251e410197544f5161861e7d67",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

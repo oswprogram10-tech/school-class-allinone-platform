@@ -1,0 +1,55 @@
+{
+  "number": 104,
+  "localIndex": 3,
+  "groupNumber": 11,
+  "group": "미술·음악 가구",
+  "koreanName": "조각용 회전 작업대",
+  "scientificName": "sculpture turntable",
+  "slug": "sculpture-turntable",
+  "form": "sculpture-turntable",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "3갈래 지지 · 기본 균형형",
+  "designFeatures": [
+    "3갈래 지지",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-sculpture-turntable-001-v1",
+  "glb": "104-sculpture-turntable/ew3d-interior-200-sculpture-turntable-001-v1.glb",
+  "preview": "104-sculpture-turntable/ew3d-interior-200-sculpture-turntable-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7485,
+    "depth": 0.76,
+    "height": 0.82
+  },
+  "triangles": 260,
+  "bytes": 38880,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        -2.7755575615628914e-17,
+        0.824,
+        0.0
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "c7f2fb421d4152a3a8f5ae16a2c280b6ed2e72df9349f34cbfd9c0e3738278ed",
+  "fileSHA256": "1b2c53c4ea9efdbdc444a56caeef77aa0b0a643d9b006e6e6612239d1a86b0be",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

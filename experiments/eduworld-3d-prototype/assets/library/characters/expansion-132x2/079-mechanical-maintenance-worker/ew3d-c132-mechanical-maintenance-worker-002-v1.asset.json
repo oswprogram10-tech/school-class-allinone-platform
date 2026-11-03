@@ -1,0 +1,173 @@
+{
+  "number": 79,
+  "groupNumber": 14,
+  "group": "제조·정비·물류",
+  "name": "기계 정비사",
+  "slug": "mechanical-maintenance-worker",
+  "kind": "character",
+  "identifyingFeatures": "정비 작업복·스패너·공구 벨트",
+  "existingReferences": [
+    "ew3d-characters-occupationnpc-003-v1.glb"
+  ],
+  "referenceNotes": "기존 단순형을 기본 실루엣 참고로 연결",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "기계 정비사",
+  "scientificName": "mechanical maintenance worker",
+  "form": "mechanical-maintenance-worker",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-mechanical-maintenance-worker-002-v1",
+  "glb": "079-mechanical-maintenance-worker/ew3d-c132-mechanical-maintenance-worker-002-v1.glb",
+  "preview": "079-mechanical-maintenance-worker/ew3d-c132-mechanical-maintenance-worker-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6894,
+    "depth": 0.6695,
+    "height": 1.8229
+  },
+  "nominalBodyHeightGameUnits": 1.784,
+  "triangles": 3028,
+  "bytes": 392176,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.20040740518842487,
+        1.1222814690551794,
+        0.2759597413042157
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.23781678749026425,
+        1.1971002336588583,
+        0.297336531190981
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.06141551734467673,
+        1.640347971960937,
+        0.0600755402377727
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.024006135042837516,
+        1.640347971960937,
+        0.0600755402377727
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.018704691150919606,
+        1.6246360313941646,
+        -0.07675729182741214
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.018704691150919606,
+        0.0,
+        -0.03934790952557282
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.16086034389790901,
+        0.0,
+        -0.09813408171417747
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.1234509615960698,
+        0.0,
+        0.019438262663031808
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.018704691150919606,
+        1.0902162842250316,
+        0.5431696148887821
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.018704691150919606,
+        0.05,
+        0.33474471617845714
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "coverall 역할 의상",
+    "work 정적 자세",
+    "cap 머리 장비",
+    "toolbelt 착용 소품",
+    "wrench 손 도구",
+    "wrench 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "coverall",
+    "headgear": "cap",
+    "primary": "wrench",
+    "secondary": "toolbelt",
+    "pose": "work"
+  },
+  "visualSignature": "뒤로 묶은 머리 · coverall 역할 의상 · work 정적 자세 · cap 머리 장비 · toolbelt 착용 소품 · wrench 손 도구 · wrench 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "be7d63e7ddb4f68a877e5e620be3a0b49901569305ce744dddcb1ce44e6836e0",
+  "fileSHA256": "3e18c0c88dfd178168a1000ffcd085addabe220b2f90c4a61e7f08f599ff5efe",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "079-mechanical-maintenance-worker/ew3d-c132-mechanical-maintenance-worker-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

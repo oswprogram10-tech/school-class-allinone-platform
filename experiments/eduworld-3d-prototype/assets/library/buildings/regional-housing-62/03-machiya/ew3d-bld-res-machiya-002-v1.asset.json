@@ -1,0 +1,129 @@
+{
+  "number": 11,
+  "family": "machiya",
+  "group": "교토 마치야",
+  "region": "일본",
+  "variant": 2,
+  "slug": "corner",
+  "name": "모퉁이 마치야",
+  "features": "두 방향 입면·돌출 처마",
+  "assetId": "glb:regional-machiya-002",
+  "glb": "03-machiya/ew3d-bld-res-machiya-002-v1.glb",
+  "preview": "03-machiya/ew3d-bld-res-machiya-002-v1-preview.png",
+  "rearPreview": "03-machiya/ew3d-bld-res-machiya-002-v1-rear.png",
+  "dimensions": {
+    "width": 4.15,
+    "depth": 4.915,
+    "height": 4.4483
+  },
+  "bounds": {
+    "min": [
+      -2.075,
+      0.0,
+      -2.4575
+    ],
+    "max": [
+      2.075,
+      4.4483,
+      2.4575
+    ]
+  },
+  "triangles": 4804,
+  "bytes": 611028,
+  "geometrySHA256": "0f83b455a1abcb6a6803c7fe3d677d76e8b48bee33cc447dc491a22be094e1bd",
+  "fileSHA256": "727aaaf440802ffb26781e1e83906fb502901c747292ac99bcac2c3973d778ae",
+  "entrance": {
+    "x": -0.475,
+    "y": 0.15,
+    "z": 2.5575
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": false,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        -0.475,
+        1.93,
+        -0.2125
+      ],
+      "size": [
+        2.8,
+        3.5,
+        4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        1.125,
+        1.68,
+        0.7375
+      ],
+      "size": [
+        1.5,
+        3,
+        2.2
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-machiya-002",
+    "name": "모퉁이 마치야",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 4.15,
+      "depth": 4.915,
+      "height": 4.4483
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 4.15,
+      "depth": 4.915,
+      "height": 4.4483
+    },
+    "entrance": {
+      "x": -0.475,
+      "z": 2.5575
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/03-machiya/ew3d-bld-res-machiya-002-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/03-machiya/ew3d-bld-res-machiya-002-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "number": 2,
+  "slug": "conifer",
+  "koreanName": "침엽수",
+  "variant": 3,
+  "variantName": "비대칭 소나무",
+  "group": "자연물",
+  "folder": "nature-props",
+  "assetId": "ew3d-nature-conifer-003",
+  "glb": "nature-props/ew3d-nature-conifer-003-v1.glb",
+  "preview": "nature-props/ew3d-nature-conifer-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.5331,
+    "depth": 2.4983,
+    "height": 4.4165
+  },
+  "triangles": 176,
+  "bytes": 26944,
+  "geometrySHA256": "322ed274384b5e1a2b03dfc060dfc52a5a64cb24699ce12215a19dc6268c2c6b",
+  "fileSHA256": "710db22fbfc8a7dc487c08e434655ba7dc0893e45ed16190a1d8562b1786a0a0",
+  "anchors": {},
+  "regions": [],
+  "notes": [],
+  "rule": "높이3~6. 잎 덩이2~4층으로 실루엣을 나누고 원뿔 하나에 색만 바꿔 채우지 않습니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

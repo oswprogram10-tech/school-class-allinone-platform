@@ -1,0 +1,666 @@
+{
+  "collection": "EduWorld Street Furniture Batch 3",
+  "newCount": 24,
+  "families": 8,
+  "variantsPerFamily": 3,
+  "units": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom center",
+  "source": "work/build_street_furniture_batch3.py",
+  "overviews": [
+    "street-furniture-batch3-overview-1.jpg",
+    "street-furniture-batch3-overview-2.jpg"
+  ],
+  "assets": [
+    {
+      "slug": "planter",
+      "variant": 1,
+      "koreanName": "화단·플랜터",
+      "variationName": "목재 긴 화단",
+      "assetId": "ew3d-prop-street-planter-001",
+      "glb": "ew3d-prop-street-planter-001-v1.glb",
+      "preview": "ew3d-prop-street-planter-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.5,
+        "depth": 0.6241,
+        "height": 0.8654
+      },
+      "triangles": 1232,
+      "bytes": 160380,
+      "meshSHA256": "a4d6431a1a0e0ede18b276b29ad02f21628a856e3ce8649348dc959e99cab317",
+      "features": [
+        "long open timber trough",
+        "five flowers and slatted sides"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "slug": "planter",
+      "variant": 2,
+      "koreanName": "화단·플랜터",
+      "variationName": "테라코타 원형 화분",
+      "assetId": "ew3d-prop-street-planter-002",
+      "glb": "ew3d-prop-street-planter-002-v1.glb",
+      "preview": "ew3d-prop-street-planter-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.0,
+        "depth": 1.0,
+        "height": 1.1467
+      },
+      "triangles": 1760,
+      "bytes": 226912,
+      "meshSHA256": "29f2d26cf4af43007cdd077b8c0e48ba4f94edcb594000b2ca156d9faf50312f",
+      "features": [
+        "faceted terracotta pot",
+        "ivory open rim and radial flowers"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "slug": "planter",
+      "variant": 3,
+      "koreanName": "화단·플랜터",
+      "variationName": "단차형 육각 화단",
+      "assetId": "ew3d-prop-street-planter-003",
+      "glb": "ew3d-prop-street-planter-003-v1.glb",
+      "preview": "ew3d-prop-street-planter-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.3333,
+        "depth": 1.0,
+        "height": 0.9167
+      },
+      "triangles": 2088,
+      "bytes": 268272,
+      "meshSHA256": "3a394bfad4de1ba0d6fd33a05063ea5cadf44a334fcf5a88837d5d28d19f5136",
+      "features": [
+        "three connected hexagonal pots",
+        "stepped soil and flower levels"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "slug": "bollard",
+      "variant": 1,
+      "koreanName": "볼라드",
+      "variationName": "클래식 구형 마감",
+      "assetId": "ew3d-prop-street-bollard-001",
+      "glb": "ew3d-prop-street-bollard-001-v1.glb",
+      "preview": "ew3d-prop-street-bollard-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.3184,
+        "depth": 0.3184,
+        "height": 0.95
+      },
+      "triangles": 384,
+      "bytes": 53560,
+      "meshSHA256": "649831a845d3b58ff2e8a70270295d4e4078cef315daf6c8fe8652af6a2412af",
+      "features": [
+        "single heritage cast-iron post",
+        "ball finial and ivory reflector"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "slug": "bollard",
+      "variant": 2,
+      "koreanName": "볼라드",
+      "variationName": "사각 반사 띠 기둥",
+      "assetId": "ew3d-prop-street-bollard-002",
+      "glb": "ew3d-prop-street-bollard-002-v1.glb",
+      "preview": "ew3d-prop-street-bollard-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.304,
+        "depth": 0.2806,
+        "height": 0.95
+      },
+      "triangles": 84,
+      "bytes": 16364,
+      "meshSHA256": "459d1c2442f1351b2c69bf139f11e0cfc8240779d3110f5e95500b3aef34d23b",
+      "features": [
+        "square modern post",
+        "paired raised reflector panels"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "slug": "bollard",
+      "variant": 3,
+      "koreanName": "볼라드",
+      "variationName": "연결형 트윈 볼라드",
+      "assetId": "ew3d-prop-street-bollard-003",
+      "glb": "ew3d-prop-street-bollard-003-v1.glb",
+      "preview": "ew3d-prop-street-bollard-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.1,
+        "depth": 0.24,
+        "height": 0.785
+      },
+      "triangles": 1298,
+      "bytes": 168684,
+      "meshSHA256": "e7c78bc672af5d320e287ae77da63eb142e04acd71a4270e931c9c06e9419c4a",
+      "features": [
+        "linked twin posts",
+        "sagging metal connection and ring details"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "slug": "bikerack",
+      "variant": 1,
+      "koreanName": "자전거 거치대",
+      "variationName": "3열 역 U형",
+      "assetId": "ew3d-prop-street-bikerack-001",
+      "glb": "ew3d-prop-street-bikerack-001-v1.glb",
+      "preview": "ew3d-prop-street-bikerack-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.4692,
+        "depth": 0.7289,
+        "height": 1.0
+      },
+      "triangles": 792,
+      "bytes": 104256,
+      "meshSHA256": "f24c3017755e22200673bcb8c5b09317d2052eaec1ba2126e96f03fd67622abf",
+      "features": [
+        "three inverted U stands",
+        "six small fixing plates"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "slug": "bikerack",
+      "variant": 2,
+      "koreanName": "자전거 거치대",
+      "variationName": "물결형 연속 레일",
+      "assetId": "ew3d-prop-street-bikerack-002",
+      "glb": "ew3d-prop-street-bikerack-002-v1.glb",
+      "preview": "ew3d-prop-street-bikerack-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.8,
+        "depth": 0.3517,
+        "height": 0.7758
+      },
+      "triangles": 1316,
+      "bytes": 170328,
+      "meshSHA256": "c38e4e5efb377db78371f203c8439346df85896fd7055717d5610cc5124ca2b5",
+      "features": [
+        "continuous three-wave rail",
+        "open wheel spaces and two feet"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "slug": "bikerack",
+      "variant": 3,
+      "koreanName": "자전거 거치대",
+      "variationName": "삼각 바퀴 슬롯형",
+      "assetId": "ew3d-prop-street-bikerack-003",
+      "glb": "ew3d-prop-street-bikerack-003-v1.glb",
+      "preview": "ew3d-prop-street-bikerack-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.7614,
+        "depth": 0.75,
+        "height": 0.7341
+      },
+      "triangles": 312,
+      "bytes": 43840,
+      "meshSHA256": "7cdf6c4de0fee6d183fcd1501029d40e1bfdb2332a5aa1d8afe692f479164ec9",
+      "features": [
+        "three paired triangular wheel slots",
+        "two narrow anchoring rails"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "slug": "drinkingfountain",
+      "variant": 1,
+      "koreanName": "식수대",
+      "variationName": "원기둥 공원 식수대",
+      "assetId": "ew3d-prop-street-drinkingfountain-001",
+      "glb": "ew3d-prop-street-drinkingfountain-001-v1.glb",
+      "preview": "ew3d-prop-street-drinkingfountain-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.6827,
+        "depth": 0.6827,
+        "height": 1.45
+      },
+      "triangles": 584,
+      "bytes": 79488,
+      "meshSHA256": "8a9e76121eb87e60dee7b907279b49a3f20172ba92b203703af6c4ba1728a04a",
+      "features": [
+        "cylindrical pedestal",
+        "open basin and drinking spout"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "slug": "drinkingfountain",
+      "variant": 2,
+      "koreanName": "식수대",
+      "variationName": "높낮이 다른 2구 식수대",
+      "assetId": "ew3d-prop-street-drinkingfountain-002",
+      "glb": "ew3d-prop-street-drinkingfountain-002-v1.glb",
+      "preview": "ew3d-prop-street-drinkingfountain-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.0,
+        "depth": 0.3604,
+        "height": 0.898
+      },
+      "triangles": 784,
+      "bytes": 104668,
+      "meshSHA256": "66fed227b442a223539c9679b462a4e09ce3381b5cb6b5a78ac4392bb7e0d617",
+      "features": [
+        "dual-height accessible arms",
+        "two open basins"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "slug": "drinkingfountain",
+      "variant": 3,
+      "koreanName": "식수대",
+      "variationName": "물병 리필·반려동물 겸용",
+      "assetId": "ew3d-prop-street-drinkingfountain-003",
+      "glb": "ew3d-prop-street-drinkingfountain-003-v1.glb",
+      "preview": "ew3d-prop-street-drinkingfountain-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.4535,
+        "depth": 0.7698,
+        "height": 1.45
+      },
+      "triangles": 572,
+      "bytes": 78028,
+      "meshSHA256": "e5773e61391a2b4fce623f8fe1af8b27c1f64b9ef1b666f74e4a60225acabf4e",
+      "features": [
+        "bottle-filling alcove",
+        "ground-level pet bowl and raised drain tray"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "slug": "mailbox",
+      "variant": 1,
+      "koreanName": "우편함",
+      "variationName": "둥근 지붕 기둥 우체통",
+      "assetId": "ew3d-prop-street-mailbox-001",
+      "glb": "ew3d-prop-street-mailbox-001-v1.glb",
+      "preview": "ew3d-prop-street-mailbox-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.4725,
+        "depth": 0.4808,
+        "height": 1.5
+      },
+      "triangles": 234,
+      "bytes": 35328,
+      "meshSHA256": "c761de389a8950fcd4812e27aa120971e79f78652c607ba1be25b40fcb6231d5",
+      "features": [
+        "round-top postbox",
+        "hooded slot and raised envelope sign"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "slug": "mailbox",
+      "variant": 2,
+      "koreanName": "우편함",
+      "variationName": "2구 독립 우편함",
+      "assetId": "ew3d-prop-street-mailbox-002",
+      "glb": "ew3d-prop-street-mailbox-002-v1.glb",
+      "preview": "ew3d-prop-street-mailbox-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.0,
+        "depth": 0.5,
+        "height": 1.3588
+      },
+      "triangles": 304,
+      "bytes": 44076,
+      "meshSHA256": "881ef71821f108ce15567d1a53ef5d3f02d7aec019752751e0e77cda77347af9",
+      "features": [
+        "two independent letter boxes",
+        "open twin-post support frame"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "slug": "mailbox",
+      "variant": 3,
+      "koreanName": "우편함",
+      "variationName": "6칸 소형 택배 보관함",
+      "assetId": "ew3d-prop-street-mailbox-003",
+      "glb": "ew3d-prop-street-mailbox-003-v1.glb",
+      "preview": "ew3d-prop-street-mailbox-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.9928,
+        "depth": 0.518,
+        "height": 1.5
+      },
+      "triangles": 234,
+      "bytes": 35312,
+      "meshSHA256": "59a6fdd77ea3b66063da302f6ced9fe8501876e9b3ad89a3438b14c69947d473",
+      "features": [
+        "six-door compact parcel locker",
+        "separate handles and canopy"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "slug": "infokiosk",
+      "variant": 1,
+      "koreanName": "안내 키오스크",
+      "variationName": "양기둥 지도 안내판",
+      "assetId": "ew3d-prop-street-infokiosk-001",
+      "glb": "ew3d-prop-street-infokiosk-001-v1.glb",
+      "preview": "ew3d-prop-street-infokiosk-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.0473,
+        "depth": 0.4373,
+        "height": 2.1
+      },
+      "triangles": 360,
+      "bytes": 51236,
+      "meshSHA256": "4e9e96f8d30faf2ba4005a45266a2775483a03890292ba1defe24c15b2504e94",
+      "features": [
+        "twin-post map board",
+        "ivory rain roof and information symbol"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "slug": "infokiosk",
+      "variant": 2,
+      "koreanName": "안내 키오스크",
+      "variationName": "버튼형 정보 토템",
+      "assetId": "ew3d-prop-street-infokiosk-002",
+      "glb": "ew3d-prop-street-infokiosk-002-v1.glb",
+      "preview": "ew3d-prop-street-infokiosk-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.8495,
+        "depth": 0.4656,
+        "height": 2.1
+      },
+      "triangles": 428,
+      "bytes": 59796,
+      "meshSHA256": "52e00fb7298196b686c1af25f866741349e2b615bc4452dc1833838bdff6e083",
+      "features": [
+        "interactive information totem",
+        "button shelf and small canopy"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "slug": "infokiosk",
+      "variant": 3,
+      "koreanName": "안내 키오스크",
+      "variationName": "낮은 경사 해설대",
+      "assetId": "ew3d-prop-street-infokiosk-003",
+      "glb": "ew3d-prop-street-infokiosk-003-v1.glb",
+      "preview": "ew3d-prop-street-infokiosk-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.1,
+        "depth": 0.595,
+        "height": 1.0166
+      },
+      "triangles": 276,
+      "bytes": 40624,
+      "meshSHA256": "039e37878bd6a6c4f0e54cda805e9ef4cef7f44edc2d9bd366e0edda024ef78f",
+      "features": [
+        "low angled interpretation desk",
+        "open braced timber supports"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "slug": "treeguard",
+      "variant": 1,
+      "koreanName": "수목 보호대",
+      "variationName": "원형 철제 보호망",
+      "assetId": "ew3d-prop-street-treeguard-001",
+      "glb": "ew3d-prop-street-treeguard-001-v1.glb",
+      "preview": "ew3d-prop-street-treeguard-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.0519,
+        "depth": 1.1,
+        "height": 2.4517
+      },
+      "triangles": 1642,
+      "bytes": 212112,
+      "meshSHA256": "02bcb45be618cc0856f4f42751c947e0f91740f9ace146d321d73dff7b2fe41c",
+      "features": [
+        "cylindrical iron sapling cage",
+        "three rings and open-center ground grate"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "slug": "treeguard",
+      "variant": 2,
+      "koreanName": "수목 보호대",
+      "variationName": "사각 목재 보호대",
+      "assetId": "ew3d-prop-street-treeguard-002",
+      "glb": "ew3d-prop-street-treeguard-002-v1.glb",
+      "preview": "ew3d-prop-street-treeguard-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.0178,
+        "depth": 1.1,
+        "height": 2.4517
+      },
+      "triangles": 518,
+      "bytes": 70452,
+      "meshSHA256": "700261570c59110920eb72f6861f5e0435cd193d4ead4c1abdc47e0bb1fe738a",
+      "features": [
+        "square timber sapling guard",
+        "three levels of slatted rails"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "slug": "treeguard",
+      "variant": 3,
+      "koreanName": "수목 보호대",
+      "variationName": "삼각 벌림 지지대",
+      "assetId": "ew3d-prop-street-treeguard-003",
+      "glb": "ew3d-prop-street-treeguard-003-v1.glb",
+      "preview": "ew3d-prop-street-treeguard-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.0178,
+        "depth": 1.1,
+        "height": 2.4546
+      },
+      "triangles": 818,
+      "bytes": 108280,
+      "meshSHA256": "1a1c332a1c685a5d521e85f53390e728ad755fdd9e93ef4c2af9dab4cd0471a2",
+      "features": [
+        "splayed triangular sapling guard",
+        "flexible ties and open white rails"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "slug": "draincover",
+      "variant": 1,
+      "koreanName": "배수구·맨홀",
+      "variationName": "원형 맨홀",
+      "assetId": "ew3d-prop-street-draincover-001",
+      "glb": "ew3d-prop-street-draincover-001-v1.glb",
+      "preview": "ew3d-prop-street-draincover-001-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.9,
+        "depth": 0.9,
+        "height": 0.0484
+      },
+      "triangles": 492,
+      "bytes": 66476,
+      "meshSHA256": "3b0eade2bc2913d4c04c5a69bbb7d838c88596361cf2f9f8fce289103b572fb7",
+      "features": [
+        "round manhole frame",
+        "raised crossed grip bars and recessed gaps"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "slug": "draincover",
+      "variant": 2,
+      "koreanName": "배수구·맨홀",
+      "variationName": "긴 우수 배수구",
+      "assetId": "ew3d-prop-street-draincover-002",
+      "glb": "ew3d-prop-street-draincover-002-v1.glb",
+      "preview": "ew3d-prop-street-draincover-002-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 1.4,
+        "depth": 0.4253,
+        "height": 0.0742
+      },
+      "triangles": 252,
+      "bytes": 36276,
+      "meshSHA256": "4bcb8441bafb95ac3974132b76492c91a7c082069bd9d6ec89fe2c924ca9e8e6",
+      "features": [
+        "long storm-water grate",
+        "sixteen raised bars and recessed channel"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    },
+    {
+      "slug": "draincover",
+      "variant": 3,
+      "koreanName": "배수구·맨홀",
+      "variationName": "2분할 사각 배수구",
+      "assetId": "ew3d-prop-street-draincover-003",
+      "glb": "ew3d-prop-street-draincover-003-v1.glb",
+      "preview": "ew3d-prop-street-draincover-003-v1-preview.png",
+      "dimensionsGameUnits": {
+        "width": 0.9,
+        "depth": 0.9,
+        "height": 0.0849
+      },
+      "triangles": 312,
+      "bytes": 43840,
+      "meshSHA256": "8ce207f549938871ae0f26fc760947e7dc058eca1f0e8e269d9c2b349c7a67bf",
+      "features": [
+        "two square access grates",
+        "paired lift pockets and split center rail"
+      ],
+      "validation": {
+        "glbStructure": "pass",
+        "boundsAndGrounding": "pass",
+        "normalsAndIndices": "pass",
+        "unitMetadata": "pass"
+      }
+    }
+  ]
+}

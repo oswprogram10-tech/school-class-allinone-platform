@@ -1,0 +1,169 @@
+{
+  "number": 16,
+  "groupNumber": 3,
+  "group": "학교 운영·지원",
+  "name": "학교 상담사",
+  "slug": "school-counsellor",
+  "kind": "character",
+  "identifyingFeatures": "기록 수첩·대화 카드·경청 자세",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "학교 상담사",
+  "scientificName": "school counsellor",
+  "form": "school-counsellor",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-school-counsellor-001-v1",
+  "glb": "016-school-counsellor/ew3d-c132-school-counsellor-001-v1.glb",
+  "preview": "016-school-counsellor/ew3d-c132-school-counsellor-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6198,
+    "depth": 0.5149,
+    "height": 1.696
+  },
+  "nominalBodyHeightGameUnits": 1.696,
+  "triangles": 3096,
+  "bytes": 401084,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.17273979989215746,
+        1.0516805464022527,
+        0.1924114441508226
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.17273979989215746,
+        1.0516805464022527,
+        0.1924114441508226
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.04060401413935654,
+        1.5594339464382003,
+        0.007498568948617779
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04060401413935654,
+        1.5594339464382003,
+        0.007498568948617779
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.5444970343298785,
+        -0.12258466153487632
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.08702058508649096
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11685339404469476,
+        0.0,
+        -0.08702058508649096
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.11685339404469476,
+        0.0,
+        -0.08702058508649096
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0364387993529447,
+        0.46676289103836666
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.25744289822787003
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "shirt 역할 의상",
+    "both 정적 자세",
+    "glasses 착용 소품",
+    "schedule 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "shirt",
+    "headgear": "none",
+    "primary": "schedule",
+    "secondary": "glasses",
+    "pose": "both"
+  },
+  "visualSignature": "짧은 머리 · shirt 역할 의상 · both 정적 자세 · glasses 착용 소품 · schedule 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "2b2c8231ae2e85a2110b45ce73d910ae6685f126de154b86d8b8fea41a910c5e",
+  "fileSHA256": "26fd696029626bd09ef0d01924269f0f4899e23191027be31fe17f63752c68d9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "016-school-counsellor/ew3d-c132-school-counsellor-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

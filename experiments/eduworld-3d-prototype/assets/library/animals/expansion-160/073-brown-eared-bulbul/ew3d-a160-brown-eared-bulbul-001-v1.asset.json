@@ -1,0 +1,165 @@
+{
+  "number": 73,
+  "groupNumber": 10,
+  "group": "숲·도심의 작은 조류",
+  "koreanName": "직박구리",
+  "slug": "brown-eared-bulbul",
+  "silhouetteCue": "긴 꼬리·머리깃·갈색 귀 주변 면",
+  "habitat": "숲·정원·도시 녹지",
+  "placement": "ground",
+  "scaleClass": "소형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/073-brown-eared-bulbul/ew3d-a160-brown-eared-bulbul-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "brown eared bulbul",
+  "form": "brown-eared-bulbul",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-brown-eared-bulbul-001-v1",
+  "glb": "073-brown-eared-bulbul/ew3d-a160-brown-eared-bulbul-001-v1.glb",
+  "preview": "073-brown-eared-bulbul/ew3d-a160-brown-eared-bulbul-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1553,
+    "depth": 0.3815,
+    "height": 0.3145
+  },
+  "triangles": 2288,
+  "bytes": 299368,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.039034826646705933,
+        0.2573036958668893,
+        0.13704404540252432
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.03734688168670593,
+        0.2573036958668893,
+        0.1392946386825243
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.0442,
+        0.0,
+        0.032581268292682916
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.0442,
+        0.0,
+        0.032581268292682916
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.17326410161513778,
+        0.01958126829268292
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.2488941016151378,
+        0.10798126829268292
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.15723799441889907,
+        0.19074126829268293
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "짧은 볏·길쭉한 몸·뺨의 갈색 패치",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 73,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 3,
+    "rearToesPerFoot": 1,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "def35c591ebab375f0e51c99d1614ee1f18e053592edc438e473a99a89782569",
+  "fileSHA256": "8d31116416cb7eb2608264fa21eb1a4c98807323295a5d85383016ba5f539469",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "073-brown-eared-bulbul/ew3d-a160-brown-eared-bulbul-001-v1-side.png",
+  "visualSignature": "짧은 볏·길쭉한 몸·뺨의 갈색 패치 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 73,
+    "face": "눈을 밝은 눈가와 분리하고 뺨 무늬를 부드럽게",
+    "identity": "짧은 볏과 갈색 뺨 패치 유지",
+    "caution": "볏을 뿔처럼 뾰족하게 키우지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

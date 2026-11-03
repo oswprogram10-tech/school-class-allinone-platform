@@ -1,0 +1,86 @@
+{
+  "number": 123,
+  "localIndex": 2,
+  "groupNumber": 13,
+  "group": "상점·판매 가구",
+  "koreanName": "계단 상품 진열대",
+  "scientificName": "stepped merchandise display",
+  "slug": "stepped-merchandise-display",
+  "form": "stepped-merchandise-display",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "다단·모듈형",
+  "designFeatures": [
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-stepped-merchandise-display-003-v1",
+  "glb": "123-stepped-merchandise-display/ew3d-interior-200-stepped-merchandise-display-003-v1.glb",
+  "preview": "123-stepped-merchandise-display/ew3d-interior-200-stepped-merchandise-display-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.5158,
+    "depth": 1.5035,
+    "height": 1.12
+  },
+  "triangles": 200,
+  "bytes": 31776,
+  "anchors": {
+    "display-surface-00": {
+      "position": [
+        0.0,
+        0.324,
+        0.582
+      ],
+      "kind": "display-surface"
+    },
+    "display-surface-01": {
+      "position": [
+        0.0,
+        0.524,
+        0.291
+      ],
+      "kind": "display-surface"
+    },
+    "display-surface-02": {
+      "position": [
+        0.0,
+        0.7240000000000001,
+        0.0
+      ],
+      "kind": "display-surface"
+    },
+    "display-surface-03": {
+      "position": [
+        0.0,
+        0.9240000000000002,
+        -0.2909999999999999
+      ],
+      "kind": "display-surface"
+    },
+    "display-surface-04": {
+      "position": [
+        0.0,
+        1.124,
+        -0.582
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "da4f8fa81b465dfad51dc8d85cda7f0a610338ff1be873450374987713294061",
+  "fileSHA256": "91d1daf40d35cb52082e23cc79a8345613fb71228deb6724006a48b7bb8d8a57",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

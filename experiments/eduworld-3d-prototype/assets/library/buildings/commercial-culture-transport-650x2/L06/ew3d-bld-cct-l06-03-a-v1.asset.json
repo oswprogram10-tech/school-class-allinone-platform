@@ -1,0 +1,52 @@
+{
+  "number": 653,
+  "assetId": "ew3d-bld-cct-l06-03-a-v1",
+  "candidateId": "L06-03",
+  "groupId": "L06",
+  "domain": "문화·여가",
+  "family": "공연·음악·무대",
+  "name": "콘서트홀",
+  "koreanName": "콘서트홀",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "theatre",
+  "interiorType": "culture",
+  "assetUnit": "독립 건물",
+  "visualFocus": "객석 덩어리·무대탑·하역문·로비",
+  "sourceRefs": [
+    "bca",
+    "industry"
+  ],
+  "glb": "L06/ew3d-bld-cct-l06-03-a-v1.glb",
+  "preview": "L06/ew3d-bld-cct-l06-03-a-v1-preview.png",
+  "rearPreview": "L06/ew3d-bld-cct-l06-03-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 9.35,
+    "depth": 8.22,
+    "height": 6.48
+  },
+  "dimensions": {
+    "width": 9.35,
+    "depth": 8.22,
+    "height": 6.48
+  },
+  "entrance": {
+    "x": -0.06,
+    "y": 0.18,
+    "z": 3.66,
+    "side": "+Z"
+  },
+  "triangles": 1164,
+  "bytes": 152912,
+  "geometrySHA256": "84f931934d88c912c93212d24802316705973e812f6170e6f1f1767598b239d0",
+  "fileSHA256": "3b4acfb06aa1386bd7b0656729e0cb4b46360b9bd991156d43e2194ab1b3ae1b",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

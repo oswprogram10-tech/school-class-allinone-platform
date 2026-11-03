@@ -1,0 +1,89 @@
+{
+  "number": 183,
+  "koreanName": "드워프헤어그라스",
+  "scientificName": "Eleocharis parvula",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "hairgrass",
+  "height": 0.07,
+  "seed": 237337395,
+  "variantCount": 2,
+  "slug": "eleocharis-parvula",
+  "source": {
+    "title": "Tropica aquatic plant profiles",
+    "url": "https://tropica.com/en/plants/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "짧고 가는 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-eleocharis-parvula-001-v1",
+  "glb": "183-eleocharis-parvula/ew3d-nature-landscape-plus-eleocharis-parvula-001-v1.glb",
+  "preview": "183-eleocharis-parvula/ew3d-nature-landscape-plus-eleocharis-parvula-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2613,
+    "depth": 0.2629,
+    "height": 0.0578
+  },
+  "triangles": 2304,
+  "bytes": 297120,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.10311284380071545,
+        0.0,
+        0.012940692647513914
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.10537115977017843,
+        0.0,
+        0.09399981373864119
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.00639684140038517,
+        0.0,
+        -0.10659990002049988
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.05612642983618245,
+        0.0,
+        0.10817207536477502
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.016887156199284548,
+        0.0,
+        0.012940692647513914
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "7c336c642b8f56e84e40ca51649cb828af1a50f68a1179a2566e29eea5478fb9",
+  "fileSHA256": "7a7364747b4d2cce980d679c7daf6698f2f047b065660dbfdb86158c96446cff",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

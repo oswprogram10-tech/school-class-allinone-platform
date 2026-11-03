@@ -1,0 +1,65 @@
+{
+  "number": 273,
+  "koreanName": "바나나플랜트",
+  "scientificName": "Nymphoides aquatica",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "banana-plant",
+  "height": 0.08,
+  "seed": 3507505266,
+  "variantCount": 2,
+  "slug": "nymphoides-aquatica",
+  "source": {
+    "title": "UF/IFAS Lake Okeechobee aquatic plant guide bibliography",
+    "url": "https://apirs.plants.ifas.ufl.edu/entries/357394/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "바나나형 저장기관과 뜬잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-nymphoides-aquatica-001-v1",
+  "glb": "273-nymphoides-aquatica/ew3d-nature-landscape-plus-nymphoides-aquatica-001-v1.glb",
+  "preview": "273-nymphoides-aquatica/ew3d-nature-landscape-plus-nymphoides-aquatica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8155,
+    "depth": 1.0268,
+    "height": 0.1731
+  },
+  "triangles": 1024,
+  "bytes": 135064,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        -0.028897875494522496,
+        0.15770106994455932,
+        0.0047479145179227245
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        -0.028897875494522496,
+        0.0177010699445593,
+        0.0047479145179227245
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "86acb0965aebe498c601ab64564af24fa443ffb5a8b7fd87a15b46b8c6bc574e",
+  "fileSHA256": "a361ef9c783afceece64283845f7b5897a5b126e693afca0321a95c3474d2321",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

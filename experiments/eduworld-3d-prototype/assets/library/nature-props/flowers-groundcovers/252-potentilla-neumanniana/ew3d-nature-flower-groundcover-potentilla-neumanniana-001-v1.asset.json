@@ -1,0 +1,78 @@
+{
+  "number": 252,
+  "koreanName": "크리핑포텐틸라",
+  "scientificName": "Potentilla neumanniana",
+  "modeledTaxon": "Potentilla neumanniana",
+  "slug": "potentilla-neumanniana",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "크리핑포텐틸라"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-potentilla-neumanniana-001-v1",
+  "glb": "252-potentilla-neumanniana/ew3d-nature-flower-groundcover-potentilla-neumanniana-001-v1.glb",
+  "preview": "252-potentilla-neumanniana/ew3d-nature-flower-groundcover-potentilla-neumanniana-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.32,
+    "depth": 0.3422,
+    "height": 0.1221
+  },
+  "triangles": 5496,
+  "bytes": 699988,
+  "habit": "mat",
+  "floralArchitecture": "flat",
+  "leafType": "trifoliate",
+  "signature": "mat / flat / trifoliate 잎 / 5갈래 기본 화피",
+  "petalColor": "E6D181",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.012486435551093786,
+        0.0028054245287800253,
+        0.029600364901517837
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04467563549077281,
+        0.0028054245287800253,
+        0.029600364901517837
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.045652801218490295,
+        0.0028054245287800253,
+        0.08286101364324867
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.02181927510988456,
+        0.0028054245287800253,
+        -0.07675041613037127
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "606c88dbd2159f0f20d45dbc90196de7cc67a38771e24c03c438e373a1cd269d",
+  "fileSHA256": "875e54a97d3a49eb5877bddd0b62aa95fcf2732040d1a35dab8949fa4c159c06",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "number": 20,
+  "koreanName": "복장나무",
+  "scientificName": "Acer mandshuricum",
+  "slug": "acer-mandshuricum",
+  "groupNumber": 4,
+  "group": "단풍나무 B",
+  "architecture": "maple",
+  "leafType": "trifoliate",
+  "signature": "세 장으로 나뉜 잎·가늘고 열린 가지",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-acer-mandshuricum-001-v1",
+  "glb": "020-acer-mandshuricum/ew3d-nature-broadleaf-acer-mandshuricum-001-v1.glb",
+  "preview": "020-acer-mandshuricum/ew3d-nature-broadleaf-acer-mandshuricum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.4879,
+    "depth": 5.3486,
+    "height": 5.5325
+  },
+  "triangles": 2336,
+  "bytes": 301352,
+  "geometrySHA256": "9e2e947f1073be804869714cd0a756242270638d4c0f5e222b113c5097e9eb27",
+  "fileSHA256": "293068c7f74db066f7459947bc97a656bf934293bd4ea690c880071ee14e08a9",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.034397417443218226,
+        0.0035326947074155774,
+        -0.1734383557425394
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.03862180593402498,
+        1.8275326947074158,
+        -0.14564441603122097
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.07077068662133293,
+        4.4495326947074165,
+        -0.16067506872866824
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.28728,
+      "height": 1.824,
+      "center": [
+        -0.034397417443218226,
+        0.9155326947074156,
+        -0.1734383557425394
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

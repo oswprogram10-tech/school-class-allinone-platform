@@ -1,0 +1,57 @@
+{
+  "number": 217,
+  "koreanName": "부토무스",
+  "scientificName": "Butomus umbellatus",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "flowering-rush",
+  "height": 0.65,
+  "seed": 4021083793,
+  "variantCount": 2,
+  "slug": "butomus-umbellatus",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "분홍 산형 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-butomus-umbellatus-002-v1",
+  "glb": "217-butomus-umbellatus/ew3d-nature-landscape-plus-butomus-umbellatus-002-v1.glb",
+  "preview": "217-butomus-umbellatus/ew3d-nature-landscape-plus-butomus-umbellatus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4921,
+    "depth": 0.4844,
+    "height": 0.6314
+  },
+  "triangles": 3024,
+  "bytes": 387384,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.009608762060148851,
+        0.001165966262308856,
+        -0.01678023618832089
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "7617f33273c080a446114030727fc6feae533cee4865df74661b12a81c08d344",
+  "fileSHA256": "a7d4bd47368cece898a4be269052394561e0c6b35087546e30643be7879c0523",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,86 @@
+{
+  "number": 292,
+  "koreanName": "큰빈카",
+  "scientificName": "Vinca major",
+  "modeledTaxon": "Vinca major",
+  "slug": "vinca-major",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "큰빈카"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-vinca-major-002-v1",
+  "glb": "292-vinca-major/ew3d-nature-flower-groundcover-vinca-major-002-v1.glb",
+  "preview": "292-vinca-major/ew3d-nature-flower-groundcover-vinca-major-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3774,
+    "depth": 0.4644,
+    "height": 0.1317
+  },
+  "triangles": 5848,
+  "bytes": 744560,
+  "habit": "mat",
+  "floralArchitecture": "pinwheel",
+  "leafType": "oval",
+  "signature": "mat / pinwheel / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "AEB9DC",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0008247311920312056,
+        0.003120952467122391,
+        -0.02373815444174711
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.03500809415668419,
+        0.003120952467122391,
+        -0.012653762635458848
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.08388535464936643,
+        0.003120952467122391,
+        0.015530962125854461
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.04618655640181165,
+        0.003120952467122391,
+        -0.13891343431909042
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.05119863941462162,
+        0.003120952467122391,
+        0.11698586887237104
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "e32ada2707e39e4972b73ebdd0c0990c3c037da9c710301086c5f70e2793eaa7",
+  "fileSHA256": "3ee35a52fb2bb5bbc948cd95c91ef39191a2551589614ffe747134b154449ae9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

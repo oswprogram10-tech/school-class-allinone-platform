@@ -1,0 +1,62 @@
+{
+  "number": 1,
+  "koreanName": "백일홍",
+  "scientificName": "Zinnia elegans",
+  "modeledTaxon": "Zinnia elegans",
+  "slug": "zinnia-elegans",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "백일홍"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-zinnia-elegans-002-v1",
+  "glb": "001-zinnia-elegans/ew3d-nature-flower-groundcover-zinnia-elegans-002-v1.glb",
+  "preview": "001-zinnia-elegans/ew3d-nature-flower-groundcover-zinnia-elegans-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4088,
+    "depth": 0.4454,
+    "height": 0.5371
+  },
+  "triangles": 3212,
+  "bytes": 411448,
+  "habit": "clump",
+  "floralArchitecture": "double",
+  "leafType": "oval",
+  "signature": "clump / double / oval 잎 / 12갈래 기본 화피",
+  "petalColor": "E9A6BD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.009119434840409696,
+        0.001489138718080526,
+        -0.01611591660088761
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.009119434840409696,
+        0.001489138718080526,
+        -0.01611591660088761
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "9b7bee6ba9c097098aa6eebf6ca0098f9c0cb19040b814d13642c80f2f56a3dc",
+  "fileSHA256": "7bb0c16d67aad5de9ec9f94e2fa0b62b542a97e18e630cac6e25dc68c6eb10d7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

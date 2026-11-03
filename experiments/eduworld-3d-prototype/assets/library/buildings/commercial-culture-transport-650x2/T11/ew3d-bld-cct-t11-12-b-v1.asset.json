@@ -1,0 +1,52 @@
+{
+  "number": 1196,
+  "assetId": "ew3d-bld-cct-t11-12-b-v1",
+  "candidateId": "T11-12",
+  "groupId": "T11",
+  "domain": "교통",
+  "family": "항공 정비·관제·지원",
+  "name": "공항 기상관측동",
+  "koreanName": "공항 기상관측동",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "weather",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "초대형 격납문·시야 확보·특수 설비",
+  "sourceRefs": [
+    "aviation",
+    "industry"
+  ],
+  "glb": "T11/ew3d-bld-cct-t11-12-b-v1.glb",
+  "preview": "T11/ew3d-bld-cct-t11-12-b-v1-preview.png",
+  "rearPreview": "T11/ew3d-bld-cct-t11-12-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.3746,
+    "depth": 4.2519,
+    "height": 4.75
+  },
+  "dimensions": {
+    "width": 7.3746,
+    "depth": 4.2519,
+    "height": 4.75
+  },
+  "entrance": {
+    "x": -0.31248,
+    "y": 0.18,
+    "z": 1.82595,
+    "side": "+Z"
+  },
+  "triangles": 678,
+  "bytes": 91764,
+  "geometrySHA256": "8e423bf6ead8abe2878ec6efcc72e53c81c0ec375423132c70daea046ab86bfb",
+  "fileSHA256": "04c9a9f84f5796255c4be313688a944acc1b431d217a356f89b84732a516b7d9",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

@@ -1,0 +1,81 @@
+{
+  "number": 159,
+  "koreanName": "스노이우드러시",
+  "scientificName": "Luzula nivea",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "white-woodrush",
+  "height": 0.4,
+  "seed": 3441319612,
+  "variantCount": 2,
+  "slug": "luzula-nivea",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "작은 흰 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-luzula-nivea-002-v1",
+  "glb": "159-luzula-nivea/ew3d-nature-landscape-plus-luzula-nivea-002-v1.glb",
+  "preview": "159-luzula-nivea/ew3d-nature-landscape-plus-luzula-nivea-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5785,
+    "depth": 0.5292,
+    "height": 0.3938
+  },
+  "triangles": 3720,
+  "bytes": 476144,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.12373217020576466,
+        0.00038556422977070926,
+        0.01731453593730986
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.12644863407930798,
+        0.00038556422977070926,
+        0.1145854812466626
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.007679452035556079,
+        0.00038556422977070926,
+        -0.12613417526430667
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.02026782979423533,
+        0.00038556422977070926,
+        0.01731453593730986
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "04adbbb15699255e06f02c60f33192debb0e28b36a71ee83caa4f95f39317346",
+  "fileSHA256": "f9dd6d249787b49d832a696f5a82dc780c0e4ad62640d1ec240d0e899049c785",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

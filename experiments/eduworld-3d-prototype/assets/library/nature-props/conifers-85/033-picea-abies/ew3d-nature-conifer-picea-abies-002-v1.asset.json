@@ -1,0 +1,77 @@
+{
+  "number": 33,
+  "koreanName": "독일가문비나무",
+  "scientificName": "Picea abies",
+  "slug": "picea-abies",
+  "groupNumber": 7,
+  "group": "가문비나무류 A",
+  "architecture": "weepspruce",
+  "signature": "아래로 늘어진 잔가지·긴 매달린 구과",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-picea-abies-002-v1",
+  "glb": "033-picea-abies/ew3d-nature-conifer-picea-abies-002-v1.glb",
+  "preview": "033-picea-abies/ew3d-nature-conifer-picea-abies-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.2835,
+    "depth": 6.0394,
+    "height": 8.0449
+  },
+  "triangles": 15122,
+  "bytes": 1912976,
+  "geometrySHA256": "877904e69cd12625dab55f2e61c36c5eb77b316d9090e7cccb76e0240b2d1058",
+  "fileSHA256": "af4c2459c689f5b738c3d7b3306b5da41a5af57d67e94a0cba72ca2c195f1d94",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.025908117481497905,
+        0.021532860250414572,
+        -0.029604291645529468
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.07520033476965549,
+        0.9654528602504144,
+        -0.011295492042195685
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.4814100575803454,
+        7.848202860250415,
+        -0.3142409021417365
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.35357669999999997,
+      "height": 0.9439199999999999,
+      "center": [
+        -0.025908117481497905,
+        0.4934928602504145,
+        -0.029604291645529468
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

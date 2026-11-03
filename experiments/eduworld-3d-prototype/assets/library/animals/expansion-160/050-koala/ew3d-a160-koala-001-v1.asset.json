@@ -1,0 +1,178 @@
+{
+  "number": 50,
+  "groupNumber": 7,
+  "group": "특징적 몸 구조의 포유동물",
+  "koreanName": "코알라",
+  "slug": "koala",
+  "silhouetteCue": "큰 둥근 귀·큰 코·나뭇가지 잡는 앞발",
+  "habitat": "숲·초원·특수 전시 구역",
+  "placement": "ground",
+  "scaleClass": "다양",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/050-koala/ew3d-a160-koala-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "koala",
+  "form": "koala",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-koala-001-v1",
+  "glb": "050-koala/ew3d-a160-koala-001-v1.glb",
+  "preview": "050-koala/ew3d-a160-koala-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6236,
+    "depth": 0.585,
+    "height": 1.004
+  },
+  "triangles": 1960,
+  "bytes": 258240,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.09410631128971371,
+        0.8141265544436046,
+        0.2571192365484987
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.4000062001441537,
+        0.08000124002883074,
+        0.9130141518290309
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.08166932252902491,
+        0.8141265544436046,
+        0.26256808156961103
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.4000062001441537,
+        0.08000124002883074,
+        0.9130141518290309
+      ]
+    },
+    "hind.-1.root": {
+      "position": [
+        -0.175,
+        0.24,
+        -0.0725
+      ],
+      "kind": "limb-root"
+    },
+    "hind.-1.tip": {
+      "position": [
+        -0.19,
+        0.045500000000000006,
+        0.14750000000000002
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.-1.contact": {
+      "position": [
+        -0.19,
+        0.0,
+        0.14750000000000002
+      ],
+      "kind": "ground-contact"
+    },
+    "hind.1.root": {
+      "position": [
+        0.175,
+        0.24,
+        -0.0725
+      ],
+      "kind": "limb-root"
+    },
+    "hind.1.tip": {
+      "position": [
+        0.19,
+        0.045500000000000006,
+        0.14750000000000002
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.1.contact": {
+      "position": [
+        0.19,
+        0.0,
+        0.14750000000000002
+      ],
+      "kind": "ground-contact"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.502,
+        0.2925
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "둥근 털 귀·큰 코·앉은 자세",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 50,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.28,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "forelimbCount": 2,
+    "hindLegCount": 2,
+    "bodyPlan": "seated-biped"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "eadbd17578b93be8e4b3906e0bca15df750c5c976f2f3df11bb550068fba8fa8",
+  "fileSHA256": "ec1f6e7eb810de02b5592f90b35f8309688ba95e6af92e812c8faff657f78450",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "050-koala/ew3d-a160-koala-001-v1-side.png",
+  "visualSignature": "둥근 털 귀·큰 코·앉은 자세 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 50,
+    "face": "작은 눈을 얼굴 털과 분리해 선명하게",
+    "identity": "큰 검은 코와 둥근 털 귀를 부드럽게 강조",
+    "caution": "코와 눈의 색이 합쳐져 하나의 덩어리가 되지 않게"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

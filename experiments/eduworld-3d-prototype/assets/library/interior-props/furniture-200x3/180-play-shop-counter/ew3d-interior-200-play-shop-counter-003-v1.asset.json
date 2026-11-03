@@ -1,0 +1,95 @@
+{
+  "number": 180,
+  "localIndex": 9,
+  "groupNumber": 18,
+  "group": "유아·놀이 가구",
+  "koreanName": "역할놀이 가게 카운터",
+  "scientificName": "play shop counter",
+  "slug": "play-shop-counter",
+  "form": "play-shop-counter",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "3열·2단 수납 · 3분할 전면 · 다단·모듈형",
+  "designFeatures": [
+    "3열·2단 수납",
+    "3분할 전면",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-play-shop-counter-003-v1",
+  "glb": "180-play-shop-counter/ew3d-interior-200-play-shop-counter-003-v1.glb",
+  "preview": "180-play-shop-counter/ew3d-interior-200-play-shop-counter-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1236,
+    "depth": 0.6528,
+    "height": 1.2975
+  },
+  "triangles": 476,
+  "bytes": 67564,
+  "anchors": {
+    "static-hinge-reference-00": {
+      "position": [
+        -0.51675,
+        0.26499999999999996,
+        0.27208499999999997
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-01": {
+      "position": [
+        -0.16341666666666665,
+        0.26499999999999996,
+        0.27208499999999997
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-02": {
+      "position": [
+        0.18991666666666673,
+        0.26499999999999996,
+        0.27208499999999997
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "display-surface-03": {
+      "position": [
+        0.0,
+        0.584,
+        0.01794499999999999
+      ],
+      "kind": "display-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "0f0c754d03853ca8b4dc31c206407d4d61c9f2cbac8c5845fc2d4bf0de17d3d5",
+  "fileSHA256": "0838113398e2d71f1428dcf528138df8276ec3a3b1ca559c8a98a3436784f4e5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

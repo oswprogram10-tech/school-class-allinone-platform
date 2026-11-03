@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 59,
+  "slug": "algebrabalance",
+  "variant": 1,
+  "koreanName": "방정식 저울",
+  "variationName": "미지수·단위 블록 평형",
+  "assetId": "ew3d-prop-edu-algebrabalance-001",
+  "glb": "ew3d-prop-edu-algebrabalance-001-v1.glb",
+  "preview": "ew3d-prop-edu-algebrabalance-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.681,
+    "height": 0.7386
+  },
+  "triangles": 536,
+  "bytes": 73816,
+  "meshSHA256": "8420052646a6f84a89f831eccac3a8b2eb9ff4fc5439a5c7ce922944bc71e058",
+  "features": [
+    "two variable blocks balanced by four units"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

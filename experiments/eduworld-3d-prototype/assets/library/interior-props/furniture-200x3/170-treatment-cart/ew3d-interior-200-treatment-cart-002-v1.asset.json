@@ -1,0 +1,79 @@
+{
+  "number": 170,
+  "localIndex": 9,
+  "groupNumber": 17,
+  "group": "돌봄·의료 가구",
+  "koreanName": "이동식 처치 카트",
+  "scientificName": "treatment cart",
+  "slug": "treatment-cart",
+  "form": "treatment-cart",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "4단 이동 트레이 · 보강·분할형",
+  "designFeatures": [
+    "4단 이동 트레이",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-treatment-cart-002-v1",
+  "glb": "170-treatment-cart/ew3d-interior-200-treatment-cart-002-v1.glb",
+  "preview": "170-treatment-cart/ew3d-interior-200-treatment-cart-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8544,
+    "depth": 0.504,
+    "height": 0.9134
+  },
+  "triangles": 584,
+  "bytes": 80728,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.06720000000000001,
+        0.19879754323328191,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.06720000000000001,
+        0.42213087656661524,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.06720000000000001,
+        0.6454642098999486,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.06720000000000001,
+        0.868797543233282,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "11a5d2fb81f1a25db2e149ba75f068013928fed925a197891a4fca44a7fa05d5",
+  "fileSHA256": "ecda3aff2652e372818c0c0cb3cb2453b4c2c69790e5a17028ba0b2b9d382980",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

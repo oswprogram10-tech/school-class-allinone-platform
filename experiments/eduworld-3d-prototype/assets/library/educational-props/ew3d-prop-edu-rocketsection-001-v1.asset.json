@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 53,
+  "slug": "rocketsection",
+  "variant": 1,
+  "koreanName": "로켓 단면 전시물",
+  "variationName": "탱크·엔진 절개형",
+  "assetId": "ew3d-prop-edu-rocketsection-001",
+  "glb": "ew3d-prop-edu-rocketsection-001-v1.glb",
+  "preview": "ew3d-prop-edu-rocketsection-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8167,
+    "depth": 0.7,
+    "height": 1.645
+  },
+  "triangles": 514,
+  "bytes": 71028,
+  "meshSHA256": "ea92edd5efc258a625292241fea71a913804006339485387c8dadce2c53711ce",
+  "features": [
+    "single launch vehicle with cutaway tanks and fins"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

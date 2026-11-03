@@ -1,0 +1,52 @@
+{
+  "number": 763,
+  "assetId": "ew3d-bld-cct-l11-06-a-v1",
+  "candidateId": "L11-06",
+  "groupId": "L11",
+  "domain": "문화·여가",
+  "family": "운동·개인 훈련",
+  "name": "태권도장",
+  "koreanName": "태권도장",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "fitness",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물/점포 유형",
+  "visualFocus": "층고·기구실·보호 바닥·환기",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L11/ew3d-bld-cct-l11-06-a-v1.glb",
+  "preview": "L11/ew3d-bld-cct-l11-06-a-v1-preview.png",
+  "rearPreview": "L11/ew3d-bld-cct-l11-06-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.82,
+    "depth": 6.795,
+    "height": 3.81
+  },
+  "dimensions": {
+    "width": 6.82,
+    "depth": 6.795,
+    "height": 3.81
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.9475,
+    "side": "+Z"
+  },
+  "triangles": 812,
+  "bytes": 108556,
+  "geometrySHA256": "cd0de84788035f00ea5f38d1e33fa56f9408ba60a1afa0ea9897be3d51a928ad",
+  "fileSHA256": "907ae7454c1f8dcf40428d638ae9d4f101bd9d28dc7dae5fa6aa18c94fd17b73",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

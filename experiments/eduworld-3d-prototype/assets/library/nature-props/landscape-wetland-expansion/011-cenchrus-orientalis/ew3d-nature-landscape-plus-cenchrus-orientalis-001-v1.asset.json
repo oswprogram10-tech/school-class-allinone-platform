@@ -1,0 +1,73 @@
+{
+  "number": 11,
+  "koreanName": "오리엔탈파운틴그라스",
+  "scientificName": "Cenchrus orientalis",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "bottlebrush",
+  "height": 0.65,
+  "seed": 642691156,
+  "variantCount": 2,
+  "slug": "cenchrus-orientalis",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "병솔형 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-cenchrus-orientalis-001-v1",
+  "glb": "011-cenchrus-orientalis/ew3d-nature-landscape-plus-cenchrus-orientalis-001-v1.glb",
+  "preview": "011-cenchrus-orientalis/ew3d-nature-landscape-plus-cenchrus-orientalis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7064,
+    "depth": 0.5506,
+    "height": 0.6953
+  },
+  "triangles": 3672,
+  "bytes": 469780,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.12934974537344365,
+        0.0005828045631449215,
+        -0.05222209927826399
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.11909369221520491,
+        0.0005828045631449215,
+        0.04437335335532938
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.013650254626556363,
+        0.0005828045631449215,
+        -0.05222209927826399
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "268ae66cc682984013cac4788b16d80b294f70f02e24ce1c35a37b3b7fab4ca1",
+  "fileSHA256": "44a76048684ab2ece5545bcdc2616ff5754a72fa055620ad0d305a9c8780c72b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,133 @@
+{
+  "id": "pilot-courtyard",
+  "name": "중정 주택 체험 실내",
+  "assetId": "glb:regional-hanok-004",
+  "version": 1,
+  "width": 4.9,
+  "depth": 5,
+  "height": 3,
+  "spawn": {
+    "x": 0,
+    "y": 0,
+    "z": 1.6
+  },
+  "exit": {
+    "x": 0,
+    "z": 2.02
+  },
+  "exitRadius": 0.95,
+  "glb": "assets/interiors/pilot-courtyard-v1.glb",
+  "courtyard": true,
+  "boxes": [
+    {
+      "name": "floor",
+      "x": 0,
+      "y": -0.12,
+      "z": 0,
+      "width": 4.9,
+      "height": 0.12,
+      "depth": 5,
+      "color": "#D7C5A2",
+      "solid": false
+    },
+    {
+      "name": "wall-north",
+      "x": 0,
+      "y": 0,
+      "z": -2.5,
+      "width": 4.9,
+      "height": 3,
+      "depth": 0.15,
+      "color": "#EEE4CF",
+      "solid": true
+    },
+    {
+      "name": "wall-west",
+      "x": -2.45,
+      "y": 0,
+      "z": 0,
+      "width": 0.15,
+      "height": 3,
+      "depth": 5,
+      "color": "#EEE4CF",
+      "solid": true
+    },
+    {
+      "name": "wall-east",
+      "x": 2.45,
+      "y": 0,
+      "z": 0,
+      "width": 0.15,
+      "height": 3,
+      "depth": 5,
+      "color": "#EEE4CF",
+      "solid": true
+    },
+    {
+      "name": "wall-south-left",
+      "x": -1.5250000000000001,
+      "y": 0,
+      "z": 2.5,
+      "width": 1.85,
+      "height": 3,
+      "depth": 0.15,
+      "color": "#EEE4CF",
+      "solid": true
+    },
+    {
+      "name": "wall-south-right",
+      "x": 1.5250000000000001,
+      "y": 0,
+      "z": 2.5,
+      "width": 1.85,
+      "height": 3,
+      "depth": 0.15,
+      "color": "#EEE4CF",
+      "solid": true
+    },
+    {
+      "name": "door-lintel",
+      "x": 0,
+      "y": 2.7,
+      "z": 2.5,
+      "width": 1.2,
+      "height": 0.3,
+      "depth": 0.15,
+      "color": "#CCB894",
+      "solid": false
+    },
+    {
+      "name": "garden",
+      "y": 0,
+      "height": 0.35,
+      "color": "#9CA977",
+      "solid": true,
+      "x": 0,
+      "z": -0.15,
+      "width": 1.15,
+      "depth": 1.2
+    },
+    {
+      "name": "bench",
+      "y": 0,
+      "height": 0.5,
+      "color": "#BDA06F",
+      "solid": true,
+      "x": -1.8,
+      "z": -1.2,
+      "width": 0.4,
+      "depth": 1.3
+    },
+    {
+      "name": "cabinet",
+      "y": 0,
+      "height": 1.4,
+      "color": "#BD9F74",
+      "solid": true,
+      "x": 1.7,
+      "z": -1.8,
+      "width": 0.9,
+      "depth": 0.45
+    }
+  ]
+}

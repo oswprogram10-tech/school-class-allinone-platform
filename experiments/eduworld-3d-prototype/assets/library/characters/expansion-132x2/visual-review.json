@@ -1,0 +1,11 @@
+{
+  "coverage": "Isometric rendered overview inspection across all 132 types and both variants; additional same-scale view of young learners, adults and all six mascots",
+  "corrections": [
+    "Separated art teacher and painter accessory structures",
+    "Adjusted young-learner leg/head proportions",
+    "Connected hand props, straps, garment equipment and mascot limbs",
+    "Checked pupils against unwanted hair, headwear and prop occlusion"
+  ],
+  "allModelChecks": "264 unique geometry hashes; 528 hand references; ground and +Z facing references; 0 unexpected face occlusions",
+  "limits": "Representative static views; no rig, animation, NPC AI or gameplay checks"
+}

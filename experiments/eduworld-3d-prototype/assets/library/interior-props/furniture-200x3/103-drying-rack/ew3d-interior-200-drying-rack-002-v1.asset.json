@@ -1,0 +1,127 @@
+{
+  "number": 103,
+  "localIndex": 2,
+  "groupNumber": 11,
+  "group": "미술·음악 가구",
+  "koreanName": "작품 건조 선반",
+  "scientificName": "drying rack",
+  "slug": "drying-rack",
+  "form": "drying-rack",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 2,
+  "variantName": "보강·분할형",
+  "visualSignature": "1열·10단 수납 · 보강·분할형",
+  "designFeatures": [
+    "1열·10단 수납",
+    "보강·분할형"
+  ],
+  "assetId": "ew3d-interior-200-drying-rack-002-v1",
+  "glb": "103-drying-rack/ew3d-interior-200-drying-rack-002-v1.glb",
+  "preview": "103-drying-rack/ew3d-interior-200-drying-rack-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.96,
+    "depth": 0.63,
+    "height": 1.45
+  },
+  "triangles": 332,
+  "bytes": 49476,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.049,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.1895,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.0,
+        0.33000000000000007,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.0,
+        0.4705000000000001,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        0.0,
+        0.611,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        0.0,
+        0.7515000000000001,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-06": {
+      "position": [
+        0.0,
+        0.892,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-07": {
+      "position": [
+        0.0,
+        1.0325,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-08": {
+      "position": [
+        0.0,
+        1.173,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-09": {
+      "position": [
+        0.0,
+        1.3135000000000001,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "2af8f5cb99a042a6b8512aa4bf8509938dc438cf15de6d0b4b56cd6747661d19",
+  "fileSHA256": "2f956581bab91cdfea9b781d617d02208f63253957387f7de81dac331754b7d8",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "number": 96,
+  "groupNumber": 12,
+  "group": "맹금·열대·특수 조류",
+  "koreanName": "홍학",
+  "slug": "flamingo",
+  "silhouetteCue": "아주 긴 다리·굽은 부리·긴 목",
+  "habitat": "숲·초원·열대·극지",
+  "placement": "ground",
+  "scaleClass": "다양",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/096-flamingo/ew3d-a160-flamingo-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "flamingo",
+  "form": "flamingo",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-flamingo-001-v1",
+  "glb": "096-flamingo/ew3d-a160-flamingo-001-v1.glb",
+  "preview": "096-flamingo/ew3d-a160-flamingo-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3464,
+    "depth": 0.8887,
+    "height": 1.6744
+  },
+  "triangles": 2364,
+  "bytes": 309084,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.08648038799626837,
+        1.5884839827994712,
+        0.2860129082561158
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.08296600002826837,
+        1.5884839827994712,
+        0.29069875888011576
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.09860000000000001,
+        0.0,
+        0.05316704878048775
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.09860000000000001,
+        0.0,
+        0.05316704878048775
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.8682197873081212,
+        0.024167048780487754
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.5700097873081211,
+        0.22136704878048777
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.8372048936540606,
+        0.44434704878048775
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "긴 정강이·종별 길이의 목·물가 관찰 부리",
+    "아래로 꺾인 부리·분홍 깃·긴 목과 다리",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 96,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.12,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 3,
+    "rearToesPerFoot": 1,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "752488f636692a2f061011fc0b93c09414de52e9d9c8c95f7073a26162813778",
+  "fileSHA256": "18f29248cb1360e2db42948d999682a218b91e318dddcafd51bc2cc93833d28f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "096-flamingo/ew3d-a160-flamingo-001-v1-side.png",
+  "visualSignature": "긴 정강이·종별 길이의 목·물가 관찰 부리 · 아래로 꺾인 부리·분홍 깃·긴 목과 다리 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 96,
+    "face": "작은 옆눈에 부드러운 눈가를 둠",
+    "identity": "아래로 꺾인 부리와 분홍 머리·긴 목 유지",
+    "caution": "부리를 곧은 황새 부리로 바꾸지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

@@ -1,0 +1,57 @@
+{
+  "number": 220,
+  "koreanName": "폰테데리아",
+  "scientificName": "Pontederia cordata",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "pickerel",
+  "height": 0.65,
+  "seed": 380749246,
+  "variantCount": 2,
+  "slug": "pontederia-cordata",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "세운 넓은 잎과 보라색 꽃대",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-pontederia-cordata-001-v1",
+  "glb": "220-pontederia-cordata/ew3d-nature-landscape-plus-pontederia-cordata-001-v1.glb",
+  "preview": "220-pontederia-cordata/ew3d-nature-landscape-plus-pontederia-cordata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8161,
+    "depth": 0.8126,
+    "height": 0.6095
+  },
+  "triangles": 2832,
+  "bytes": 363168,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.05935649955263664,
+        0.0007228677975954241,
+        0.0593110089120735
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "d96914854307246364d96839210e3e8952fa81167410358552eab7248ea4fc99",
+  "fileSHA256": "ee6868ed544017f184c177ed7b7c38db9313af5c16948eea605f9d9741101f57",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

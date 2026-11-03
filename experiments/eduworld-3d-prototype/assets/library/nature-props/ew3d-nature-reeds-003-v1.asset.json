@@ -1,0 +1,33 @@
+{
+  "number": 6,
+  "slug": "reeds",
+  "koreanName": "풀·갈대·수생식물",
+  "variant": 3,
+  "variantName": "부들",
+  "group": "자연물",
+  "folder": "nature-props",
+  "assetId": "ew3d-nature-reeds-003",
+  "glb": "nature-props/ew3d-nature-reeds-003-v1.glb",
+  "preview": "nature-props/ew3d-nature-reeds-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5895,
+    "depth": 0.481,
+    "height": 1.44
+  },
+  "triangles": 490,
+  "bytes": 66408,
+  "geometrySHA256": "218e2598d52c8065aa519098348e9088935ccf3d2fe9d193a0c22059b9c26456",
+  "fileSHA256": "00aedcc941ea4d0b323d830b81c1788f1fa2bd2517ebd6086f4591305fbd127d",
+  "anchors": {},
+  "regions": [],
+  "notes": [],
+  "rule": "높이0.15~1.6. 줄기 수를 제한하고0.5~1.5폭의 작은 군락을 반복 배치합니다. 수변용은 지면·수면 기준을 함께 기록합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "non-blocking decoration",
+  "animation": "static; none"
+}

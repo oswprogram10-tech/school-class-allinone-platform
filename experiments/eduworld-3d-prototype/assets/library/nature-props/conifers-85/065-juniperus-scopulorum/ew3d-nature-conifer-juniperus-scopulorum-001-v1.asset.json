@@ -1,0 +1,77 @@
+{
+  "number": 65,
+  "koreanName": "록키산향나무",
+  "scientificName": "Juniperus scopulorum",
+  "slug": "juniperus-scopulorum",
+  "groupNumber": 13,
+  "group": "향나무류",
+  "architecture": "columnjuniper",
+  "signature": "회청색 수관·조밀한 기둥형",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-juniperus-scopulorum-001-v1",
+  "glb": "065-juniperus-scopulorum/ew3d-nature-conifer-juniperus-scopulorum-001-v1.glb",
+  "preview": "065-juniperus-scopulorum/ew3d-nature-conifer-juniperus-scopulorum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.6568,
+    "depth": 2.5276,
+    "height": 5.1548
+  },
+  "triangles": 11988,
+  "bytes": 1517988,
+  "geometrySHA256": "e9ebd61cd4954785910d841be0cae02bdb8f290efcc3ccac299923a29f5d5ae4",
+  "fileSHA256": "1c798b1187ac5dfd528c184cacb7c4660c6d5e5a2ce48bfa4925ddb08a1499bb",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.09060514571980072,
+        0.001031323257184888,
+        0.042348292776644536
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.08697705767685968,
+        0.6010313232571849,
+        0.046504698193114556
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.07852286253604601,
+        4.9760313232571844,
+        -0.02226900465538824
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.22475,
+      "height": 0.6,
+      "center": [
+        -0.09060514571980072,
+        0.3010313232571849,
+        0.042348292776644536
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

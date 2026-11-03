@@ -1,0 +1,113 @@
+{
+  "number": 203,
+  "koreanName": "흑삼릉",
+  "scientificName": "Sparganium erectum",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "bur-reed",
+  "height": 0.8,
+  "seed": 1547206666,
+  "variantCount": 2,
+  "slug": "sparganium-erectum",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "여러 층의 가시 열매",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-sparganium-erectum-002-v1",
+  "glb": "203-sparganium-erectum/ew3d-nature-landscape-plus-sparganium-erectum-002-v1.glb",
+  "preview": "203-sparganium-erectum/ew3d-nature-landscape-plus-sparganium-erectum-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9042,
+    "depth": 0.8735,
+    "height": 0.9311
+  },
+  "triangles": 3976,
+  "bytes": 509856,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.14707071760571708,
+        0.00039618070170214023,
+        0.007096644794907625
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.09755051325079843,
+        0.00039618070170214023,
+        0.10220601354183033
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.018579353636425676,
+        0.00039618070170214023,
+        -0.13316431726889524
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.09193999188733169,
+        0.00039618070170214023,
+        0.118834800516494
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        -0.1323772579491628,
+        0.00039618070170214023,
+        -0.01742638263918863
+      ],
+      "kind": "planting-point"
+    },
+    "root-05": {
+      "position": [
+        0.12507024272568912,
+        0.00039618070170214023,
+        -0.06847658347588373
+      ],
+      "kind": "planting-point"
+    },
+    "root-06": {
+      "position": [
+        -0.03027893358833813,
+        0.00039618070170214023,
+        0.1430700355652819
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        0.006270717605717069,
+        0.00039618070170214023,
+        0.007096644794907625
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "064c3d0b94a5543183d7838c6b17368a6cff17f6ffe137efefa943ceea4176d7",
+  "fileSHA256": "05c61bbedf0a693de8aca6f35f4694a8d067eff21e80341dbeb26546b216ca3e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

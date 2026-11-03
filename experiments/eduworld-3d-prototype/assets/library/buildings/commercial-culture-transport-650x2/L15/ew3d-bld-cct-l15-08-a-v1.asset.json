@@ -1,0 +1,52 @@
+{
+  "number": 843,
+  "assetId": "ew3d-bld-cct-l15-08-a-v1",
+  "candidateId": "L15-08",
+  "groupId": "L15",
+  "domain": "문화·여가",
+  "family": "경기장·야외 운동 부속",
+  "name": "승마장 실내마장",
+  "koreanName": "승마장 실내마장",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "sports",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "관람석·선수 출입·장비 반입",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L15/ew3d-bld-cct-l15-08-a-v1.glb",
+  "preview": "L15/ew3d-bld-cct-l15-08-a-v1-preview.png",
+  "rearPreview": "L15/ew3d-bld-cct-l15-08-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 10.945,
+    "depth": 10.475,
+    "height": 4.68
+  },
+  "dimensions": {
+    "width": 10.945,
+    "depth": 10.475,
+    "height": 4.68
+  },
+  "entrance": {
+    "x": -0.0225,
+    "y": 0.18,
+    "z": 4.7875,
+    "side": "+Z"
+  },
+  "triangles": 840,
+  "bytes": 112148,
+  "geometrySHA256": "315ddb2fefb15ba7c40d23d99762274f32eac887819443bfd5e82f40732babc9",
+  "fileSHA256": "6bef4690538b110f2e22556e95cfe6d8ea1fbf40dfb6624c4ef3ccd14da41208",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

@@ -1,0 +1,78 @@
+{
+  "number": 307,
+  "koreanName": "향기옻나무 저성형",
+  "scientificName": "Rhus aromatica low cultivars",
+  "modeledTaxon": "Rhus aromatica low cultivars",
+  "slug": "rhus-aromatica-low-cultivars",
+  "groupNumber": 8,
+  "group": "목질성 지피",
+  "groups": [
+    "목질성 지피"
+  ],
+  "taxonRank": "horticultural-form",
+  "scopeNote": "저성 원예형; Gro-Low 항목과 별도로 보존",
+  "sourceLabels": [
+    "낮게 퍼지는 붉은병꽃나무류"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-rhus-aromatica-low-cultivars-001-v1",
+  "glb": "307-rhus-aromatica-low-cultivars/ew3d-nature-flower-groundcover-rhus-aromatica-low-cultivars-001-v1.glb",
+  "preview": "307-rhus-aromatica-low-cultivars/ew3d-nature-flower-groundcover-rhus-aromatica-low-cultivars-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1314,
+    "depth": 1.2168,
+    "height": 0.2816
+  },
+  "triangles": 6954,
+  "bytes": 883972,
+  "habit": "woody-mat",
+  "floralArchitecture": "berry",
+  "leafType": "trifoliate",
+  "signature": "woody-mat / berry / trifoliate 잎 / 5갈래 기본 화피",
+  "petalColor": "D6AD9F",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.006969240125484777,
+        0.0053236162609968255,
+        0.07320962774958234
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.08247105068408367,
+        0.0053236162609968255,
+        0.07320962774958234
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.12940002810188939,
+        0.0053236162609968255,
+        0.19813585825738972
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.028860007390967963,
+        0.0053236162609968255,
+        -0.17624287611121395
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "f19b30942025741238af7f6ee1562c6b32b3cd80e310cbff8c1e34a8ed90d7c7",
+  "fileSHA256": "8a669d4be68d2c016504f694db0acc0ff3e6c27e3ff38a3bbb5e1c70e79ded28",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

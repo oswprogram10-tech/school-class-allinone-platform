@@ -1,0 +1,86 @@
+{
+  "number": 256,
+  "koreanName": "포복꼬리풀",
+  "scientificName": "Veronica prostrata",
+  "modeledTaxon": "Veronica prostrata",
+  "slug": "veronica-prostrata",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "포복꼬리풀"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-veronica-prostrata-002-v1",
+  "glb": "256-veronica-prostrata/ew3d-nature-flower-groundcover-veronica-prostrata-002-v1.glb",
+  "preview": "256-veronica-prostrata/ew3d-nature-flower-groundcover-veronica-prostrata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.246,
+    "depth": 0.3348,
+    "height": 0.2541
+  },
+  "triangles": 16808,
+  "bytes": 2125652,
+  "habit": "mat",
+  "floralArchitecture": "spike",
+  "leafType": "lance",
+  "signature": "mat / spike / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "A4B5D9",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.017496259125524088,
+        0.002451488343302038,
+        0.016063625531055056
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04634045772480463,
+        0.002451488343302038,
+        0.024986181748751647
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.04936470133371937,
+        0.002451488343302038,
+        0.04767392100932675
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.05533873742770769,
+        0.002451488343302038,
+        -0.07664853473483668
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.05937329279448827,
+        0.002451488343302038,
+        0.12934165026565017
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 0.890879628002449,
+  "geometrySHA256": "498c101473d1112cd98959e751a626daf149d35c273845187a42a3ef64b03c7a",
+  "fileSHA256": "d346a3609608cf0482b5ad0e99e210fb2fc92d55bb0ba9fae66da266e0b7bd5e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "number": 153,
+  "koreanName": "샤프플라워러시",
+  "scientificName": "Juncus acutiflorus",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "rush",
+  "height": 0.55,
+  "seed": 325476712,
+  "variantCount": 2,
+  "slug": "juncus-acutiflorus",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "원통 줄기와 옆 꽃차례",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-juncus-acutiflorus-001-v1",
+  "glb": "153-juncus-acutiflorus/ew3d-nature-landscape-plus-juncus-acutiflorus-001-v1.glb",
+  "preview": "153-juncus-acutiflorus/ew3d-nature-landscape-plus-juncus-acutiflorus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.378,
+    "depth": 0.2465,
+    "height": 0.4925
+  },
+  "triangles": 1572,
+  "bytes": 205092,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.09550949346033524,
+        0.0004985974882578524,
+        -0.03048302760419376
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.11471187680698278,
+        0.0004985974882578524,
+        0.05125158616269293
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.025490506539664767,
+        0.0004985974882578524,
+        -0.03048302760419376
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "2e716efbc5f3962c478fd5f4f889ac915f9f802c56a7148a344a754eb07f54e3",
+  "fileSHA256": "1b784df8c9708383de1e642ed0feddd403d3cc7d230c2eb479f9b0a18c63d9ac",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

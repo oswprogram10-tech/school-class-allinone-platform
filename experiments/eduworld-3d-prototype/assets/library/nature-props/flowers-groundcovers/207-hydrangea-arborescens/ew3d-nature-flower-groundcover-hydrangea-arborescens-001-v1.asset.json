@@ -1,0 +1,62 @@
+{
+  "number": 207,
+  "koreanName": "미국수국",
+  "scientificName": "Hydrangea arborescens",
+  "modeledTaxon": "Hydrangea arborescens",
+  "slug": "hydrangea-arborescens",
+  "groupNumber": 5,
+  "group": "꽃 관목",
+  "groups": [
+    "꽃 관목"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "미국수국"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-hydrangea-arborescens-001-v1",
+  "glb": "207-hydrangea-arborescens/ew3d-nature-flower-groundcover-hydrangea-arborescens-001-v1.glb",
+  "preview": "207-hydrangea-arborescens/ew3d-nature-flower-groundcover-hydrangea-arborescens-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3053,
+    "depth": 1.2739,
+    "height": 0.8289
+  },
+  "triangles": 13040,
+  "bytes": 1649792,
+  "habit": "shrub",
+  "floralArchitecture": "hydrangea",
+  "leafType": "large-oval",
+  "signature": "shrub / hydrangea / large-oval 잎 / 4갈래 기본 화피",
+  "petalColor": "E5E7D6",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0017328847674958348,
+        0.0,
+        -0.03459842329522683
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0017328847674958348,
+        0.0,
+        -0.03459842329522683
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "9a2ce78a792e1b6abfb421b89ca4fbc48acc32087d4c5f5e189111f5d297fae9",
+  "fileSHA256": "da50df8ef0a4e336ff2903f82b5b1fe1a1fc909bbdd43095ab9b1a86dab55c00",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "number": 7,
+  "family": "farm",
+  "group": "농촌 생활",
+  "name": "포도밭 테라스 주택",
+  "slug": "vineyard",
+  "features": "돌기단·그늘 퍼걸러·긴 테라스",
+  "assetId": "ew3d-bld-res-rural-farm-007-v1",
+  "glb": "01-farm/ew3d-bld-res-rural-farm-007-v1.glb",
+  "dimensions": {
+    "width": 4.9,
+    "depth": 5.135,
+    "height": 3.5183
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 2.5775,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 836,
+  "bytes": 111476,
+  "geometrySHA256": "9fa4d2d18e270545555488d615e6528b3f06de7a219a7ff5af1258a2b2ed15b1",
+  "fileSHA256": "af08b66cbd0127a5d02f9bcddfc6f0ca2ecfc1c0c66ef7df3a8da01bc498ec9c",
+  "preview": "01-farm/ew3d-bld-res-rural-farm-007-v1-preview.png",
+  "rearPreview": "01-farm/ew3d-bld-res-rural-farm-007-v1-rear.png",
+  "koreanName": "포도밭 테라스 주택",
+  "englishName": "rural farm vineyard",
+  "dimensionsGameUnits": {
+    "width": 4.9,
+    "depth": 5.135,
+    "height": 3.5183
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.45,
+        -0.7225
+      ],
+      "size": [
+        4.5,
+        2,
+        3.2
+      ],
+      "rotation": 0
+    }
+  ]
+}

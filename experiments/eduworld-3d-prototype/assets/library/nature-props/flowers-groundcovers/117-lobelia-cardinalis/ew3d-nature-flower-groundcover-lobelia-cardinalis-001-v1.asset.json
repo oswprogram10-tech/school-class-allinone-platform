@@ -1,0 +1,62 @@
+{
+  "number": 117,
+  "koreanName": "붉은로벨리아",
+  "scientificName": "Lobelia cardinalis",
+  "modeledTaxon": "Lobelia cardinalis",
+  "slug": "lobelia-cardinalis",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "붉은로벨리아"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-lobelia-cardinalis-001-v1",
+  "glb": "117-lobelia-cardinalis/ew3d-nature-flower-groundcover-lobelia-cardinalis-001-v1.glb",
+  "preview": "117-lobelia-cardinalis/ew3d-nature-flower-groundcover-lobelia-cardinalis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4788,
+    "depth": 0.5467,
+    "height": 0.9278
+  },
+  "triangles": 5378,
+  "bytes": 684472,
+  "habit": "clump",
+  "floralArchitecture": "lobelia-spike",
+  "leafType": "lance",
+  "signature": "clump / lobelia-spike / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "D7A49D",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.022058555191748652,
+        0.0020436926968623566,
+        0.03143872955516712
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.022058555191748652,
+        0.0020436926968623566,
+        0.03143872955516712
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "70761eb7cbb19eefbcaf9ef5bb1beacc20c9e5c10cab3a85dd7a0ba8372db59a",
+  "fileSHA256": "3d201acda5f646c25f3d859e541ccd47b896975ec6122838309b5511320ebd05",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

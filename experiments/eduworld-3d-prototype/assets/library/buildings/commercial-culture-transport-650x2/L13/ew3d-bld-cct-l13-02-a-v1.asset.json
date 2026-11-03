@@ -1,0 +1,52 @@
+{
+  "number": 799,
+  "assetId": "ew3d-bld-cct-l13-02-a-v1",
+  "candidateId": "L13-02",
+  "groupId": "L13",
+  "domain": "문화·여가",
+  "family": "빙상·설상·등반",
+  "name": "아이스하키 전용관",
+  "koreanName": "아이스하키 전용관",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "sports",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물",
+  "visualFocus": "단열 외피·특수층고·설비실",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L13/ew3d-bld-cct-l13-02-a-v1.glb",
+  "preview": "L13/ew3d-bld-cct-l13-02-a-v1-preview.png",
+  "rearPreview": "L13/ew3d-bld-cct-l13-02-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 11.345,
+    "depth": 10.615,
+    "height": 4.68
+  },
+  "dimensions": {
+    "width": 11.345,
+    "depth": 10.615,
+    "height": 4.68
+  },
+  "entrance": {
+    "x": -0.0225,
+    "y": 0.18,
+    "z": 4.8575,
+    "side": "+Z"
+  },
+  "triangles": 840,
+  "bytes": 112140,
+  "geometrySHA256": "5a089c62c24824ccd7fb944876758917d23956b2adbf4c2b0ea396e5523be898",
+  "fileSHA256": "29da8f1203d914c6f6450d4f9b771f50f225d0b488e8e36606094388aacf5671",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

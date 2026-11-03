@@ -1,0 +1,80 @@
+{
+  "number": 93,
+  "koreanName": "때죽나무",
+  "scientificName": "Styrax japonicus",
+  "slug": "styrax-japonicus",
+  "groupNumber": 19,
+  "group": "꽃이 돋보이는 나무",
+  "architecture": "flowering",
+  "leafType": "oval",
+  "signature": "가지 아래로 달린 흰 종 모양 꽃",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-styrax-japonicus-003-v1",
+  "glb": "093-styrax-japonicus/ew3d-nature-broadleaf-styrax-japonicus-003-v1.glb",
+  "preview": "093-styrax-japonicus/ew3d-nature-broadleaf-styrax-japonicus-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.8901,
+    "depth": 5.6579,
+    "height": 4.0988
+  },
+  "triangles": 6440,
+  "bytes": 819432,
+  "geometrySHA256": "3a97fc34e8ed0ebe34a504d225e82ab970296214f8efdcf04db94bde7e8c5262",
+  "fileSHA256": "8db45be4b1636ee5dc1a51261c618bae768220f9dc51b435fad924d31b0e5d39",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.027939586058899124,
+        0.011250754898604134,
+        -0.13209014050113277
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.1417842651015364,
+        1.359730754898604,
+        -0.05108608602627791
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.5928408182516026,
+        3.298170754898604,
+        0.028464967590230345
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.21238559999999995,
+      "height": 1.34848,
+      "center": [
+        -0.027939586058899124,
+        0.6854907548986041,
+        -0.13209014050113277
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

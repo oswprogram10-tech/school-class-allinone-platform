@@ -1,0 +1,160 @@
+{
+  "number": 60,
+  "groupNumber": 10,
+  "group": "건설 장비",
+  "name": "이동식 크레인",
+  "slug": "mobile-crane",
+  "identifyingStructure": "긴 신축 붐·아웃리거",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "이동식 크레인",
+  "scientificName": "mobile crane",
+  "form": "mobile-crane",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "3축 바퀴 · 분리 운전석 · 크레인·아웃리거·매단 후크 · 붐 길이·보강부 설계 2",
+  "designFeatures": [
+    "3축 바퀴",
+    "분리 운전석",
+    "크레인·아웃리거·매단 후크",
+    "붐 길이·보강부 설계 2"
+  ],
+  "assetId": "ew3d-v96-mobile-crane-002-v1",
+  "glb": "060-mobile-crane/ew3d-v96-mobile-crane-002-v1.glb",
+  "preview": "060-mobile-crane/ew3d-v96-mobile-crane-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.16,
+    "depth": 4.015,
+    "height": 2.5994
+  },
+  "triangles": 2472,
+  "bytes": 320912,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.6,
+        0.29,
+        1.3192000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.6,
+        0.29,
+        1.3192000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.6,
+        0.29,
+        0.6596000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.6,
+        0.29,
+        0.6596000000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-4": {
+      "position": [
+        0.6,
+        0.29,
+        -1.2804000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-5": {
+      "position": [
+        -0.6,
+        0.29,
+        -1.2804000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-6": {
+      "position": [
+        -0.0,
+        0.9184999999999999,
+        -1.358
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -2.0075000000000003
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "097b6495b6b814874e139fa64c05de46d83d3fa53cd036ba1d2d034558b15bfa",
+  "fileSHA256": "9ca0d114ba33cd4b3279d24b71d584cb904bcfa7b45ec3bfefce14df84d5bd72",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

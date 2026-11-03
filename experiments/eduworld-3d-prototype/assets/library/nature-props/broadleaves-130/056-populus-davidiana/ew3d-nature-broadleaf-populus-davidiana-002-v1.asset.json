@@ -1,0 +1,79 @@
+{
+  "number": 56,
+  "koreanName": "사시나무",
+  "scientificName": "Populus davidiana",
+  "slug": "populus-davidiana",
+  "groupNumber": 12,
+  "group": "포플러·사시나무",
+  "architecture": "poplar",
+  "leafType": "triangle",
+  "signature": "둥근 잎·밝은 줄기·높은 수관",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-populus-davidiana-002-v1",
+  "glb": "056-populus-davidiana/ew3d-nature-broadleaf-populus-davidiana-002-v1.glb",
+  "preview": "056-populus-davidiana/ew3d-nature-broadleaf-populus-davidiana-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.5714,
+    "depth": 6.4943,
+    "height": 7.0694
+  },
+  "triangles": 3236,
+  "bytes": 414752,
+  "geometrySHA256": "5e1058389981d73cac08f42fd409700c1e0e2bc89407311c9e9e65d660d9ebb2",
+  "fileSHA256": "8d7338a6d3e451b148e95fe503dab9bb1076d8c395650f62b2e6194b8443b934",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.16768219433791942,
+        0.0077636598534174045,
+        -0.0898998552175243
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.17313297922256152,
+        2.337363659853418,
+        -0.02600305066013542
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.07726234573470384,
+        5.686163659853418,
+        -0.06055773012458261
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.366912,
+      "height": 2.3296000000000006,
+      "center": [
+        0.16768219433791942,
+        1.1725636598534177,
+        -0.0898998552175243
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

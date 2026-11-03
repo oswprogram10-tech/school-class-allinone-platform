@@ -1,0 +1,79 @@
+{
+  "number": 21,
+  "koreanName": "자작나무",
+  "scientificName": "Betula platyphylla",
+  "slug": "betula-platyphylla",
+  "groupNumber": 5,
+  "group": "자작나무",
+  "architecture": "birch",
+  "leafType": "toothed",
+  "signature": "흰 수피·가는 잔가지·삼각형 잎",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-betula-platyphylla-002-v1",
+  "glb": "021-betula-platyphylla/ew3d-nature-broadleaf-betula-platyphylla-002-v1.glb",
+  "preview": "021-betula-platyphylla/ew3d-nature-broadleaf-betula-platyphylla-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.7444,
+    "depth": 5.5045,
+    "height": 6.745
+  },
+  "triangles": 4636,
+  "bytes": 591232,
+  "geometrySHA256": "1e768e6fb4d074b0b6a674c1f16efbcc737b4125235a6c4345d6e5216859ad50",
+  "fileSHA256": "af461ce220bc7a9b982238285b6e61ff1c7b3efc102dc5068428824c205d9e3a",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        0.03961214031321503,
+        0.009363955874211068,
+        -0.11231416197616517
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.11840847914079093,
+        2.2314439558742114,
+        -0.051366440706040385
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.06120067438098531,
+        5.425683955874212,
+        -0.08432628881059002
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.29164799999999996,
+      "height": 2.2220800000000005,
+      "center": [
+        0.03961214031321503,
+        1.1204039558742114,
+        -0.11231416197616517
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

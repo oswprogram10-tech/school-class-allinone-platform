@@ -1,0 +1,62 @@
+{
+  "number": 222,
+  "koreanName": "동백나무",
+  "scientificName": "Camellia japonica",
+  "modeledTaxon": "Camellia japonica",
+  "slug": "camellia-japonica",
+  "groupNumber": 5,
+  "group": "꽃 관목",
+  "groups": [
+    "꽃 관목"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "동백나무"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-camellia-japonica-002-v1",
+  "glb": "222-camellia-japonica/ew3d-nature-flower-groundcover-camellia-japonica-002-v1.glb",
+  "preview": "222-camellia-japonica/ew3d-nature-flower-groundcover-camellia-japonica-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.5411,
+    "depth": 1.4832,
+    "height": 1.0472
+  },
+  "triangles": 5042,
+  "bytes": 641960,
+  "habit": "shrub",
+  "floralArchitecture": "rose",
+  "leafType": "oval",
+  "signature": "shrub / rose / oval 잎 / 9갈래 기본 화피",
+  "petalColor": "D9A9B5",
+  "foliageColor": "82A784",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.021756933874906514,
+        0.0,
+        -0.0608576781053532
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.021756933874906514,
+        0.0,
+        -0.0608576781053532
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "81395d1ae571a1b41beda36285d044b46ba6f9645c1d3a82733a150bd6459e17",
+  "fileSHA256": "2a82437f30fdb318af7113c94f04f445408c40b86d652d8ef95d51c3093150f9",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

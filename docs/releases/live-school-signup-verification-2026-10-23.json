@@ -1,0 +1,14 @@
+{
+  "site": "schoolclassscorecheck",
+  "status": "verified",
+  "verification_started_at": "2026-10-23T07:58:46.889120+00:00",
+  "verification_finished_at": "2026-10-23T08:04:02.604756+00:00",
+  "image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/api@sha256:1dd21d608be9d2a0945a6cdc9053d872fa6d2861866062466bd277a17bb7a6e1",
+  "active_revision": "think-grow-api-00033-t8n",
+  "checks_passed": 51,
+  "cleanup_verified": true,
+  "synthetic_documents_removed": 14,
+  "audit_and_idempotency_records_retained": 62,
+  "credentials_persisted": false,
+  "temporary_deployment_flags_changed": true
+}

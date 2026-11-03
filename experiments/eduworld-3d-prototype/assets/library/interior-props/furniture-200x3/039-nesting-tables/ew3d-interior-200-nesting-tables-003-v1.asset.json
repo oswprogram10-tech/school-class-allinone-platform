@@ -1,0 +1,80 @@
+{
+  "number": 39,
+  "localIndex": 8,
+  "groupNumber": 4,
+  "group": "테이블",
+  "koreanName": "중첩 테이블",
+  "scientificName": "nesting tables",
+  "slug": "nesting-tables",
+  "form": "nesting-tables",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "측판 지지대 · 직선 상판 · 다단·모듈형",
+  "designFeatures": [
+    "측판 지지대",
+    "직선 상판",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-nesting-tables-003-v1",
+  "glb": "039-nesting-tables/ew3d-interior-200-nesting-tables-003-v1.glb",
+  "preview": "039-nesting-tables/ew3d-interior-200-nesting-tables-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3356,
+    "depth": 0.7032,
+    "height": 0.54
+  },
+  "triangles": 256,
+  "bytes": 38676,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.08480000000000004,
+        0.544,
+        -0.109125
+      ],
+      "kind": "work-surface"
+    },
+    "work-surface-01": {
+      "position": [
+        0.265,
+        0.47400000000000003,
+        -0.012124999999999997
+      ],
+      "kind": "work-surface"
+    },
+    "work-surface-02": {
+      "position": [
+        0.44520000000000015,
+        0.404,
+        0.084875
+      ],
+      "kind": "work-surface"
+    },
+    "work-surface-03": {
+      "position": [
+        0.6254000000000001,
+        0.334,
+        0.18187500000000004
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "5bada5bd6214e234ca14432a060d068992330711e531855c3af24f3e9be31aae",
+  "fileSHA256": "4f8e88f643fc2008f96addb73d96367063ec6bfbd38d5d5ae6385368e535b83f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

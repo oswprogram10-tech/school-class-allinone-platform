@@ -1,0 +1,62 @@
+{
+  "number": 201,
+  "koreanName": "왜솜다리",
+  "scientificName": "Leontopodium japonicum",
+  "modeledTaxon": "Leontopodium japonicum",
+  "slug": "leontopodium-japonicum",
+  "groupNumber": 4,
+  "group": "한국 야생화",
+  "groups": [
+    "한국 야생화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "솜다리"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-leontopodium-japonicum-001-v1",
+  "glb": "201-leontopodium-japonicum/ew3d-nature-flower-groundcover-leontopodium-japonicum-001-v1.glb",
+  "preview": "201-leontopodium-japonicum/ew3d-nature-flower-groundcover-leontopodium-japonicum-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2068,
+    "depth": 0.2413,
+    "height": 0.1545
+  },
+  "triangles": 1548,
+  "bytes": 201780,
+  "habit": "clump",
+  "floralArchitecture": "edelweiss",
+  "leafType": "lance",
+  "signature": "clump / edelweiss / lance 잎 / 7갈래 기본 화피",
+  "petalColor": "EAE9D9",
+  "foliageColor": "B8C5B1",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.005960949107924003,
+        0.0007520903655850681,
+        0.00831375516029357
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.005960949107924003,
+        0.0007520903655850681,
+        0.00831375516029357
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "03909fec47079955fde2aa8e488714d7c28ef26844ce0073440e606a002cfde3",
+  "fileSHA256": "310f4aff5a8f3a300f1b454936d52703c0018719a3565819bcb1b42c07649b6e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

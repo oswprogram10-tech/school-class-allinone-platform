@@ -1,0 +1,170 @@
+{
+  "number": 30,
+  "groupNumber": 5,
+  "group": "공공 안내·행정",
+  "name": "재난 대피 안내 요원",
+  "slug": "evacuation-guide",
+  "kind": "character",
+  "identifyingFeatures": "눈에 띄는 조끼·대피 방향판·무전기",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "재난 대피 안내 요원",
+  "scientificName": "evacuation guide",
+  "form": "evacuation-guide",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-evacuation-guide-002-v1",
+  "glb": "030-evacuation-guide/ew3d-c132-evacuation-guide-002-v1.glb",
+  "preview": "030-evacuation-guide/ew3d-c132-evacuation-guide-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9449,
+    "depth": 0.3837,
+    "height": 1.7493
+  },
+  "nominalBodyHeightGameUnits": 1.712,
+  "triangles": 2944,
+  "bytes": 382152,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.41988953833157916,
+        1.251357018752621,
+        0.10960875862687104
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.32887326797121874,
+        0.9539033011802768,
+        0.10960875862687104
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.019824545221519878,
+        1.574145587442334,
+        0.11783489247145794
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.06214959653152068,
+        1.574145587442334,
+        0.11783489247145794
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.021162525655000403,
+        1.5590677610688395,
+        -0.013475538299616271
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.021162525655000403,
+        0.0,
+        0.022424048303942533
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.11525590343852304,
+        0.0,
+        -0.033989587787364155
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.15758095474852385,
+        0.0,
+        0.07883768439524921
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.021162525655000403,
+        1.0462165238751422,
+        0.5814318968450725
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.021162525655000403,
+        0.05,
+        0.19184519859558413
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "vest 역할 의상",
+    "single 정적 자세",
+    "helmet 머리 장비",
+    "radio 착용 소품",
+    "sign 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "helmet",
+    "primary": "sign",
+    "secondary": "radio",
+    "pose": "single"
+  },
+  "visualSignature": "짧은 머리 · vest 역할 의상 · single 정적 자세 · helmet 머리 장비 · radio 착용 소품 · sign 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "b033a490641fc61e61ee14c23ad7085b6526d38c78d320a4c719cef26db076dd",
+  "fileSHA256": "95c405105867ec442480ef98afdfeec13b1018191035f512e99c1117326b140c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "030-evacuation-guide/ew3d-c132-evacuation-guide-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

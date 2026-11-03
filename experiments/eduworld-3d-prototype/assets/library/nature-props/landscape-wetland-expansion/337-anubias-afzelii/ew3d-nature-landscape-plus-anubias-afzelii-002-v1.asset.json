@@ -1,0 +1,65 @@
+{
+  "number": 337,
+  "koreanName": "아누비아스 아프젤리",
+  "scientificName": "Anubias afzelii",
+  "group": "침수·수중식물",
+  "groupNumber": 7,
+  "kind": "plant",
+  "form": "anubias",
+  "height": 0.35,
+  "seed": 3566743328,
+  "variantCount": 2,
+  "slug": "anubias-afzelii",
+  "source": {
+    "title": "Tropica aquatic plant profiles",
+    "url": "https://tropica.com/en/plants/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "underwater-root",
+  "visualSignature": "굵은 뿌리줄기·두꺼운 타원 잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-anubias-afzelii-002-v1",
+  "glb": "337-anubias-afzelii/ew3d-nature-landscape-plus-anubias-afzelii-002-v1.glb",
+  "preview": "337-anubias-afzelii/ew3d-nature-landscape-plus-anubias-afzelii-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.534,
+    "depth": 0.3283,
+    "height": 0.307
+  },
+  "triangles": 1320,
+  "bytes": 172428,
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.06803251581288138,
+        0.007983955743359718,
+        0.0066204728643870225
+      ],
+      "kind": "placement-reference"
+    },
+    "submersion-reference": {
+      "position": [
+        -0.06803251581288138,
+        0.4454839557433597,
+        0.0066204728643870225
+      ],
+      "kind": "suggested-waterline-above-plant"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "7d553120d7bf73ccb8af472637bd24b6a6c21a1b5eb5133e456ee39e25de1122",
+  "fileSHA256": "0a0ebc85b5448401fe46cdb5b9b2beaa3beb899d693b424da875af102db1df45",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

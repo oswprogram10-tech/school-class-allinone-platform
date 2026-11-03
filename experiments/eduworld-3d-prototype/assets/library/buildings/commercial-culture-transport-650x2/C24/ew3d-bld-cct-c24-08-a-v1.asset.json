@@ -1,0 +1,52 @@
+{
+  "number": 527,
+  "assetId": "ew3d-bld-cct-c24-08-a-v1",
+  "candidateId": "C24-08",
+  "groupId": "C24",
+  "domain": "상업·생활",
+  "family": "생활 공공·위생·지역 지원",
+  "name": "공동세탁장",
+  "koreanName": "공동세탁장",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "civic",
+  "interiorType": "office",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "안내 입구·대기·위생 구역 분리",
+  "sourceRefs": [
+    "bca",
+    "industry"
+  ],
+  "glb": "C24/ew3d-bld-cct-c24-08-a-v1.glb",
+  "preview": "C24/ew3d-bld-cct-c24-08-a-v1-preview.png",
+  "rearPreview": "C24/ew3d-bld-cct-c24-08-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.011,
+    "depth": 4.7372,
+    "height": 3.1
+  },
+  "dimensions": {
+    "width": 5.011,
+    "depth": 4.7372,
+    "height": 3.1
+  },
+  "entrance": {
+    "x": -1.041,
+    "y": 0.18,
+    "z": 2.1286,
+    "side": "+Z"
+  },
+  "triangles": 468,
+  "bytes": 64588,
+  "geometrySHA256": "d924e0694d04aa4013adb310e39a52f7657bcb7a4c4a93926dad3b62a0ebaf42",
+  "fileSHA256": "035db07ad249f36cd761aedea7558082a6ae303fcb934461eb55065ab4e924cc",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

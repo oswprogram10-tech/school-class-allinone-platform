@@ -1,0 +1,171 @@
+{
+  "number": 87,
+  "groupNumber": 15,
+  "group": "과학·디지털",
+  "name": "천문 관측 연구원",
+  "slug": "astronomy-observer",
+  "kind": "character",
+  "identifyingFeatures": "야외 관측복·별자리 도표·관측 장비 소품",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "천문 관측 연구원",
+  "scientificName": "astronomy observer",
+  "form": "astronomy-observer",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-astronomy-observer-002-v1",
+  "glb": "087-astronomy-observer/ew3d-c132-astronomy-observer-002-v1.glb",
+  "preview": "087-astronomy-observer/ew3d-c132-astronomy-observer-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6388,
+    "depth": 0.6727,
+    "height": 1.7861
+  },
+  "nominalBodyHeightGameUnits": 1.748,
+  "triangles": 3352,
+  "bytes": 433408,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.17803606734168115,
+        1.1519980827991132,
+        0.26724864744322074
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.17803606734168115,
+        1.1519980827991132,
+        0.26724864744322074
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.0418489485351387,
+        1.6072467797016357,
+        0.05048449909980207
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.0418489485351387,
+        1.6072467797016357,
+        0.05048449909980207
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.591851896231502,
+        -0.08358713231832746
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.04693264786562839
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.13928704092025643,
+        0.0,
+        -0.10453255200558406
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.13928704092025643,
+        0.0,
+        0.01066725627432727
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.068216404050087,
+        0.5238300386121141
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.3363685324111675
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "rain 역할 의상",
+    "both 정적 자세",
+    "cap 머리 장비",
+    "glasses 착용 소품",
+    "넓은 정보 도판",
+    "chart 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "rain",
+    "headgear": "cap",
+    "primary": "chart",
+    "secondary": "glasses",
+    "pose": "both"
+  },
+  "visualSignature": "뒤로 묶은 머리 · rain 역할 의상 · both 정적 자세 · cap 머리 장비 · glasses 착용 소품 · 넓은 정보 도판 · chart 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "cad67c6860fdfac5ebbf9752645a83179c5e1f0c9479298d6340d26b41e4e6f2",
+  "fileSHA256": "261928d8d6d0fcfd82105aa62666b9c0b3a990328cd1414df757835de10c9fa5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "087-astronomy-observer/ew3d-c132-astronomy-observer-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

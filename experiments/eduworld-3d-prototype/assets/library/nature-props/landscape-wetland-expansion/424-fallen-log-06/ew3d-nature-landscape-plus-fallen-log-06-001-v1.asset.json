@@ -1,0 +1,62 @@
+{
+  "number": 424,
+  "koreanName": "긴 가지 고목",
+  "scientificName": "designed landscape asset",
+  "group": "쓰러진 고목",
+  "groupNumber": 16,
+  "kind": "extra",
+  "form": "fallen-log",
+  "designIndex": 5,
+  "variantCount": 1,
+  "seed": 11864,
+  "height": 1.0,
+  "slug": "fallen-log-06",
+  "placement": "ground-root",
+  "sourceScope": "게임용 독자 조형",
+  "visualSignature": "긴 가지 고목",
+  "variant": 1,
+  "variantName": "긴 가지 고목",
+  "assetId": "ew3d-nature-landscape-plus-fallen-log-06-001-v1",
+  "glb": "424-fallen-log-06/ew3d-nature-landscape-plus-fallen-log-06-001-v1.glb",
+  "preview": "424-fallen-log-06/ew3d-nature-landscape-plus-fallen-log-06-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.0439,
+    "depth": 0.7862,
+    "height": 1.0743
+  },
+  "triangles": 2256,
+  "bytes": 290956,
+  "anchors": {
+    "interaction": {
+      "position": [
+        -0.01645381825473269,
+        0.3032012275719839,
+        0.31360577995721534
+      ],
+      "kind": "optional-inspect-trigger"
+    },
+    "placement": {
+      "position": [
+        -0.01645381825473269,
+        0.0032012275719839126,
+        -0.18639422004278466
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "8e86f9f1e75cb3e2f014c5a9a32d5096db753e357f72db4a330077042b78fb07",
+  "fileSHA256": "5015460c512d1741ad0f5d3e3392732e87fb6f70e3ce4fef75fbf30bc0490fae",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

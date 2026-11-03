@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 25,
+  "slug": "lungs",
+  "variant": 3,
+  "koreanName": "폐·호흡 작동 모형",
+  "variationName": "쌍둥이 병 호흡 실험",
+  "assetId": "ew3d-prop-edu-lungs-003",
+  "glb": "ew3d-prop-edu-lungs-003-v1.glb",
+  "preview": "ew3d-prop-edu-lungs-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9,
+    "depth": 0.65,
+    "height": 0.895
+  },
+  "triangles": 684,
+  "bytes": 93172,
+  "meshSHA256": "f01976fb31b9e50b1873f5780ab7b2df981054b492ce916111988f4c1882c242",
+  "features": [
+    "paired bottle lung experiment"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

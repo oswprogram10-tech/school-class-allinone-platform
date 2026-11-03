@@ -1,0 +1,62 @@
+{
+  "number": 132,
+  "koreanName": "아네모네",
+  "scientificName": "Anemone blanda",
+  "modeledTaxon": "Anemone blanda",
+  "slug": "anemone-blanda",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "아네모네"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-anemone-blanda-001-v1",
+  "glb": "132-anemone-blanda/ew3d-nature-flower-groundcover-anemone-blanda-001-v1.glb",
+  "preview": "132-anemone-blanda/ew3d-nature-flower-groundcover-anemone-blanda-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2723,
+    "depth": 0.3201,
+    "height": 0.1495
+  },
+  "triangles": 1228,
+  "bytes": 161368,
+  "habit": "clump",
+  "floralArchitecture": "star",
+  "leafType": "lobed",
+  "signature": "clump / star / lobed 잎 / 10갈래 기본 화피",
+  "petalColor": "B9BDE0",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.006755830784513167,
+        0.000912959060451721,
+        0.008633497530415868
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.006755830784513167,
+        0.000912959060451721,
+        0.008633497530415868
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "448551ce42ddb413054a8807b8834195e2fa21801b6d57e1eb13b82d65838f59",
+  "fileSHA256": "d4ebbf653ece9a7ec2e1688ccf78d38eeebb8dffc9fd7dcb26edc40428379e2e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

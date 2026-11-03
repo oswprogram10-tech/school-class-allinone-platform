@@ -1,0 +1,170 @@
+{
+  "number": 80,
+  "groupNumber": 14,
+  "group": "제조·정비·물류",
+  "name": "자동차 정비사",
+  "slug": "vehicle-mechanic",
+  "kind": "character",
+  "identifyingFeatures": "작업복·휴대 공구함·점검판",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "자동차 정비사",
+  "scientificName": "vehicle mechanic",
+  "form": "vehicle-mechanic",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 역할·휴대형",
+  "assetId": "ew3d-c132-vehicle-mechanic-001-v1",
+  "glb": "080-vehicle-mechanic/ew3d-c132-vehicle-mechanic-001-v1.glb",
+  "preview": "080-vehicle-mechanic/ew3d-c132-vehicle-mechanic-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8193,
+    "depth": 0.3659,
+    "height": 1.7146
+  },
+  "nominalBodyHeightGameUnits": 1.678,
+  "triangles": 2900,
+  "bytes": 376648,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.30412304834940995,
+        0.9349589599185191,
+        0.031165298663950625
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.26891631418129525,
+        0.9349589599185191,
+        0.08645857048708884
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.07285642561859688,
+        1.5428833503085495,
+        0.09452133485111736
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.007489725001497791,
+        1.5428833503085495,
+        0.09452133485111736
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.03268335030854955,
+        1.5281049667485471,
+        -0.034181295308849086
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.03268335030854955,
+        0.0,
+        0.0010053322149661467
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.14829655502965672,
+        0.0,
+        0.0010053322149661467
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.08292985441255764,
+        0.0,
+        0.0010053322149661467
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.03268335030854955,
+        1.0254388592654724,
+        0.5489113893715176
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.03268335030854955,
+        0.05,
+        0.1829704631238392
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "coverall 역할 의상",
+    "single 정적 자세",
+    "cap 머리 장비",
+    "pouch 착용 소품",
+    "toolcase 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "coverall",
+    "headgear": "cap",
+    "primary": "toolcase",
+    "secondary": "pouch",
+    "pose": "single"
+  },
+  "visualSignature": "짧은 머리 · coverall 역할 의상 · single 정적 자세 · cap 머리 장비 · pouch 착용 소품 · toolcase 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "7815ca861c3a1197372208f3d23ab0ad9b93aacfeb85325179051213598f8914",
+  "fileSHA256": "498bbbfd87ed710ea5c353af86c07377cd228edfb1d4c6616e3a529697f7189d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "080-vehicle-mechanic/ew3d-c132-vehicle-mechanic-001-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

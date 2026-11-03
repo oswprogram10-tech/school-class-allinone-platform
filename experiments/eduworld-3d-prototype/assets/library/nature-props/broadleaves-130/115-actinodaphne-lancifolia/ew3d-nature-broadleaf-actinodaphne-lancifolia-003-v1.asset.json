@@ -1,0 +1,80 @@
+{
+  "number": 115,
+  "koreanName": "육박나무",
+  "scientificName": "Actinodaphne lancifolia",
+  "slug": "actinodaphne-lancifolia",
+  "groupNumber": 23,
+  "group": "녹나무 계열",
+  "architecture": "laurel",
+  "leafType": "oval",
+  "signature": "긴 잎·얼룩 수피·상록 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-actinodaphne-lancifolia-003-v1",
+  "glb": "115-actinodaphne-lancifolia/ew3d-nature-broadleaf-actinodaphne-lancifolia-003-v1.glb",
+  "preview": "115-actinodaphne-lancifolia/ew3d-nature-broadleaf-actinodaphne-lancifolia-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.9487,
+    "depth": 6.1979,
+    "height": 5.2432
+  },
+  "triangles": 2776,
+  "bytes": 357128,
+  "geometrySHA256": "68627e40693996f7af1f3c9f8d8d8376a1017284aea331f2aff1d8ecb7d2440d",
+  "fileSHA256": "07d2fe791abed8fc2b9bfaf38e98c51ee523b92bf7c6c5cb337a752cdae7b1d1",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.11123462721956012,
+        0.014903400300350587,
+        -0.03724866835266094
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.01600008281508701,
+        1.7397034003003504,
+        0.12392286662281604
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.2157978577230727,
+        4.219103400300351,
+        0.5198784477604963
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.27165599999999995,
+      "height": 1.7247999999999999,
+      "center": [
+        -0.11123462721956012,
+        0.8773034003003505,
+        -0.03724866835266094
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

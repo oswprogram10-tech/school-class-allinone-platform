@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 46,
+  "slug": "marinedebris",
+  "variant": 2,
+  "koreanName": "해양 쓰레기 분류 전시대",
+  "variationName": "해변·부유 쓰레기",
+  "assetId": "ew3d-prop-edu-marinedebris-002",
+  "glb": "ew3d-prop-edu-marinedebris-002-v1.glb",
+  "preview": "ew3d-prop-edu-marinedebris-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.75,
+    "height": 0.605
+  },
+  "triangles": 734,
+  "bytes": 98732,
+  "meshSHA256": "33dd105f1af86295e5b59f75ff93c53357dc5fc2ee8ee95ca81da7fac7accb6c",
+  "features": [
+    "shoreline and floating litter demonstration"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "number": 8,
+  "typeNumber": 3,
+  "family": "narrow",
+  "typeName": "도시 협소주택",
+  "groupNumber": 1,
+  "group": "독립·소규모 주거",
+  "variant": 1,
+  "variantName": "좁고 깊은 형",
+  "name": "도시 협소주택 · 좁고 깊은 형",
+  "features": "좁고 깊은 형",
+  "assetId": "ew3d-bld-res-urban-narrow-001-v1",
+  "glb": "03-narrow/ew3d-bld-res-urban-narrow-001-v1.glb",
+  "dimensions": {
+    "width": 2.86,
+    "depth": 6.015,
+    "height": 5.8783
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 2.9275,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 1952,
+  "bytes": 252612,
+  "geometrySHA256": "f8e03134f8cf5954cd9aab485e1f8f30e5b814876083f8868913a5355b3763f6",
+  "fileSHA256": "6cae705eb35f1bd99a34aa01d9c4aa147ea7777f50497c278014c45960215c82",
+  "preview": "03-narrow/ew3d-bld-res-urban-narrow-001-v1-oblique.png",
+  "frontPreview": "03-narrow/ew3d-bld-res-urban-narrow-001-v1-front.png",
+  "sidePreview": "03-narrow/ew3d-bld-res-urban-narrow-001-v1-side.png",
+  "koreanName": "도시 협소주택",
+  "englishName": "urban narrow structure 1",
+  "dimensionsGameUnits": {
+    "width": 2.86,
+    "depth": 6.015,
+    "height": 5.8783
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        2.635,
+        -0.2625
+      ],
+      "size": [
+        2.5,
+        4.949999999999999,
+        5.1
+      ],
+      "rotation": 0,
+      "floors": 3
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 3,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

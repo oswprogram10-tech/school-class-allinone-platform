@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 43,
+  "slug": "cloudtypes",
+  "variant": 3,
+  "koreanName": "구름 종류 회전 전시판",
+  "variationName": "고도 차이 비교형",
+  "assetId": "ew3d-prop-edu-cloudtypes-003",
+  "glb": "ew3d-prop-edu-cloudtypes-003-v1.glb",
+  "preview": "ew3d-prop-edu-cloudtypes-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.1,
+    "depth": 0.6,
+    "height": 0.8987
+  },
+  "triangles": 1370,
+  "bytes": 178824,
+  "meshSHA256": "82b60e67d66f7dc2a2024ff2ea1276cafcba18b45a5390178367c1aa1abaebc1",
+  "features": [
+    "cloud heights on graduated columns"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

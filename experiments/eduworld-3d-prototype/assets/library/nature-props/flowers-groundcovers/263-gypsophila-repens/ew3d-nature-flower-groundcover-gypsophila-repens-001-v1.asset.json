@@ -1,0 +1,78 @@
+{
+  "number": 263,
+  "koreanName": "포복안개초",
+  "scientificName": "Gypsophila repens",
+  "modeledTaxon": "Gypsophila repens",
+  "slug": "gypsophila-repens",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "포복안개초"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-gypsophila-repens-001-v1",
+  "glb": "263-gypsophila-repens/ew3d-nature-flower-groundcover-gypsophila-repens-001-v1.glb",
+  "preview": "263-gypsophila-repens/ew3d-nature-flower-groundcover-gypsophila-repens-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2729,
+    "depth": 0.3062,
+    "height": 0.1219
+  },
+  "triangles": 7536,
+  "bytes": 956936,
+  "habit": "mat",
+  "floralArchitecture": "airy",
+  "leafType": "lance",
+  "signature": "mat / airy / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "F2EBDD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0165859739969057,
+        0.002127388575336851,
+        0.0045701317552468285
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.049363259878408845,
+        0.002127388575336851,
+        0.0045701317552468285
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.0426154472282302,
+        0.002127388575336851,
+        0.05880383477717538
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.026089321420201032,
+        0.002127388575336851,
+        -0.10372364255836637
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "46534b0ce00a4a7de928797f977f71d5b8cb53f72471f31c8de1ef5b29e96618",
+  "fileSHA256": "a0dbc8700d023f9ae51ef44af54181aaf21fef04e64039376f0c1e1b437b7ab8",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "number": 213,
+  "koreanName": "조팝나무",
+  "scientificName": "Spiraea prunifolia",
+  "modeledTaxon": "Spiraea prunifolia",
+  "slug": "spiraea-prunifolia",
+  "groupNumber": 5,
+  "group": "꽃 관목",
+  "groups": [
+    "꽃 관목"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "조팝나무"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-spiraea-prunifolia-001-v1",
+  "glb": "213-spiraea-prunifolia/ew3d-nature-flower-groundcover-spiraea-prunifolia-001-v1.glb",
+  "preview": "213-spiraea-prunifolia/ew3d-nature-flower-groundcover-spiraea-prunifolia-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9875,
+    "depth": 1.0204,
+    "height": 0.6826
+  },
+  "triangles": 11036,
+  "bytes": 1397216,
+  "habit": "shrub",
+  "floralArchitecture": "corymb",
+  "leafType": "oval",
+  "signature": "shrub / corymb / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "EDE8DD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.001194382512980069,
+        0.0,
+        -0.0436119954555369
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.001194382512980069,
+        0.0,
+        -0.0436119954555369
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "49b6798c950523608de2b64a010c93e4df2b616db9ba1ba12a8725a273454c26",
+  "fileSHA256": "faea2e71463d71641a0111251b59e7318fcf58127d951148acfd6c20a987552c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

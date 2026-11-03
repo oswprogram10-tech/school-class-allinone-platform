@@ -1,0 +1,86 @@
+{
+  "number": 22,
+  "koreanName": "로벨리아",
+  "scientificName": "Lobelia erinus",
+  "modeledTaxon": "Lobelia erinus",
+  "slug": "lobelia-erinus",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "로벨리아"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-lobelia-erinus-002-v1",
+  "glb": "022-lobelia-erinus/ew3d-nature-flower-groundcover-lobelia-erinus-002-v1.glb",
+  "preview": "022-lobelia-erinus/ew3d-nature-flower-groundcover-lobelia-erinus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3814,
+    "depth": 0.4813,
+    "height": 0.1917
+  },
+  "triangles": 7824,
+  "bytes": 993628,
+  "habit": "mat",
+  "floralArchitecture": "lobelia",
+  "leafType": "lance",
+  "signature": "mat / lobelia / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "A1B8DB",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.0005265859971605447,
+        0.0033569739290880305,
+        -0.011313766851141396
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.028339722878933226,
+        0.0033569739290880305,
+        -0.0023843711233375708
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.0674387981609249,
+        0.0033569739290880305,
+        0.020320759232143187
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.03734490013714153,
+        0.0033569739290880305,
+        -0.10409699484042215
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.04138254815826197,
+        0.0033569739290880305,
+        0.10205109019654839
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "0d5726ceb86f29f5fdc9c4bbef6f8fbd320c35b161f1aaaf684454d6be5bbdec",
+  "fileSHA256": "20b5e588ed1272427b54409edeba74c501cc086a1b0c24bcd886ac69c833b51b",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

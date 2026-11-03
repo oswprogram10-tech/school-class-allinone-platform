@@ -1,0 +1,56 @@
+{
+  "number": 33,
+  "localIndex": 2,
+  "groupNumber": 4,
+  "group": "테이블",
+  "koreanName": "긴 회의 테이블",
+  "scientificName": "conference table",
+  "slug": "conference-table",
+  "form": "conference-table",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "측판 지지대 · 직선 상판 · 다단·모듈형",
+  "designFeatures": [
+    "측판 지지대",
+    "직선 상판",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-conference-table-003-v1",
+  "glb": "033-conference-table/ew3d-interior-200-conference-table-003-v1.glb",
+  "preview": "033-conference-table/ew3d-interior-200-conference-table-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.65,
+    "depth": 0.97,
+    "height": 0.74
+  },
+  "triangles": 64,
+  "bytes": 13460,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.744,
+        0.0
+      ],
+      "kind": "work-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "b56263793e918cabe05da2e9e6f5eb413a779f89f7f52ddaf03434a5dc5d8ad3",
+  "fileSHA256": "7041b29b862073c8f4ad1672f4824b600c63b258754d029afc295bec64e55fd6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

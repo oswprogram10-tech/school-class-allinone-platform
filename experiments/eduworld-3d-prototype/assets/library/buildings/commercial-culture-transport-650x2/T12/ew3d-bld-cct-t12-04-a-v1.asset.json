@@ -1,0 +1,52 @@
+{
+  "number": 1203,
+  "assetId": "ew3d-bld-cct-t12-04-a-v1",
+  "candidateId": "T12-04",
+  "groupId": "T12",
+  "domain": "교통",
+  "family": "항만·수상 여객",
+  "name": "도선장 대합실",
+  "koreanName": "도선장 대합실",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "ferry",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/승하차 구조물",
+  "visualFocus": "수변 높이·대합실·갱웨이·검표",
+  "sourceRefs": [
+    "port",
+    "industry"
+  ],
+  "glb": "T12/ew3d-bld-cct-t12-04-a-v1.glb",
+  "preview": "T12/ew3d-bld-cct-t12-04-a-v1-preview.png",
+  "rearPreview": "T12/ew3d-bld-cct-t12-04-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 10.58,
+    "depth": 7.53,
+    "height": 3.23
+  },
+  "dimensions": {
+    "width": 10.58,
+    "depth": 7.53,
+    "height": 3.23
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.885,
+    "side": "+Z"
+  },
+  "triangles": 972,
+  "bytes": 128716,
+  "geometrySHA256": "a26122e8e3c934543e908751c8d9d345b45acb678631e8a7f17da53179360453",
+  "fileSHA256": "e129ba194f5fe966311094714342a72d196ab0722931c055057305898358a40e",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

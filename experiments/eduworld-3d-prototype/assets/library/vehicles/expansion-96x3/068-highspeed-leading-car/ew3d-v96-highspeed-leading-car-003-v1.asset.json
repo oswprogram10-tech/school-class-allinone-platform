@@ -1,0 +1,179 @@
+{
+  "number": 68,
+  "groupNumber": 12,
+  "group": "철도 차량",
+  "name": "고속열차 선두차",
+  "slug": "highspeed-leading-car",
+  "identifyingStructure": "긴 유선형 코·객실",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "고속열차 선두차",
+  "scientificName": "highspeed leading car",
+  "form": "highspeed-leading-car",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "rail-reference",
+  "variant": 3,
+  "variantName": "다단 장비·운반형",
+  "visualSignature": "유선형 선두부 · 차량 모듈·문 구성 3",
+  "designFeatures": [
+    "유선형 선두부",
+    "차량 모듈·문 구성 3"
+  ],
+  "assetId": "ew3d-v96-highspeed-leading-car-003-v1",
+  "glb": "068-highspeed-leading-car/ew3d-v96-highspeed-leading-car-003-v1.glb",
+  "preview": "068-highspeed-leading-car/ew3d-v96-highspeed-leading-car-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.411,
+    "depth": 6.06,
+    "height": 2.0195
+  },
+  "triangles": 3008,
+  "bytes": 389464,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.5805,
+        0.21448414068000118,
+        2.0248000000000004
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.5805,
+        0.21448414068000118,
+        2.0248000000000004
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.5805,
+        0.21448414068000118,
+        1.5848000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.5805,
+        0.21448414068000118,
+        1.5848000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-4": {
+      "position": [
+        0.5805,
+        0.21448414068000118,
+        -1.5848000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-5": {
+      "position": [
+        -0.5805,
+        0.21448414068000118,
+        -1.5848000000000002
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-6": {
+      "position": [
+        0.5805,
+        0.21448414068000118,
+        -2.0248000000000004
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-7": {
+      "position": [
+        -0.5805,
+        0.21448414068000118,
+        -2.0248000000000004
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "rail-center": {
+      "position": [
+        -0.0,
+        0.044484140680001186,
+        -0.0
+      ],
+      "kind": "rail-reference"
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -3.0300000000000002
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "34b435b4ce892e48e3142e84063bd67809560f0492765b05f6a9752379561ad5",
+  "fileSHA256": "9a85a2b396a9aac141548c7351b799524ff6df1c4946fbde867fbb80fb7d93a8",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "number": 56,
+  "researchId": "MF-076",
+  "assetId": "ew3d-fac-mf-076-v1",
+  "name": "산업용 종이 코팅 공장",
+  "field": "산업·제작",
+  "family": "industry",
+  "group": "building.facility.industry",
+  "features": "장대 코팅동·롤 보관",
+  "drawnFunctionalFeatures": [
+    "rack"
+  ],
+  "assetUnit": "독립 건물+부속 설비",
+  "catalogueCategory": "building",
+  "glb": "industry/ew3d-fac-mf-076-v1.glb",
+  "gamePath": "assets/library/buildings/facility-expansion-20261027/industry/ew3d-fac-mf-076-v1.glb",
+  "dimensions": {
+    "width": 10.98,
+    "depth": 5.34,
+    "height": 3.54
+  },
+  "entrance": {
+    "x": -3.672,
+    "y": 0.0,
+    "z": 2.745,
+    "side": "+Z"
+  },
+  "interiorType": "workshop",
+  "triangles": 548,
+  "bytes": 74480,
+  "geometrySHA256": "eb7b0fc8c4db61c8089d76b95940330adb7a123ec3e0e2ec02c604207358e62f",
+  "fileSHA256": "caea4270cfd66b5281f2d1f85caa545629bc63538024356392a12bd55c7b141f",
+  "preview": "industry/ew3d-fac-mf-076-v1-oblique.png",
+  "frontPreview": "industry/ew3d-fac-mf-076-v1-front.png",
+  "sidePreview": "industry/ew3d-fac-mf-076-v1-side.png",
+  "sourceRefs": [
+    "epa"
+  ],
+  "status": "기존 모델의 세분화·보강 후보",
+  "supplement": false,
+  "koreanName": "산업용 종이 코팅 공장",
+  "dimensionsGameUnits": {
+    "width": 10.98,
+    "depth": 5.34,
+    "height": 3.54
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": true,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "단일 주동과 최소 부속설비. 캠퍼스·대규모 단지 확장은 별도 계획.",
+  "comparison": {
+    "name": "직조 방적 방앗간 (베틀 하우스)",
+    "id": "model:ew3d-bld-ind-weavingmill-001",
+    "assetId": "ew3d-bld-ind-weavingmill-001",
+    "path": "assets/library/ew3d-bld-ind-weavingmill-001-v1.glb"
+  },
+  "differences": "보유 명세의 ‘직조 방적 방앗간 (베틀 하우스)’와 비교해 장대 코팅동·롤 보관의 전용 구성은 명시되지 않았다. 동일 기능군의 전용 구역·설비를 분리하는 보강안이며 완전히 새로운 건물 유형으로 합산하면 안 된다."
+}

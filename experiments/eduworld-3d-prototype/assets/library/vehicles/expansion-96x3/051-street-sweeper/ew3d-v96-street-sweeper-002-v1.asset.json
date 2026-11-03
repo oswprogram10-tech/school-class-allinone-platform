@@ -1,0 +1,135 @@
+{
+  "number": 51,
+  "groupNumber": 9,
+  "group": "공공·생활 서비스 차량",
+  "name": "도로 청소차",
+  "slug": "street-sweeper",
+  "identifyingStructure": "하부 회전 브러시·집진함",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "도로 청소차",
+  "scientificName": "street sweeper",
+  "form": "street-sweeper",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "2축 바퀴 · 분리 운전석 · 3단 패널 보강 · 하부 브러시·집진함 · 서비스 장비 구성 2",
+  "designFeatures": [
+    "2축 바퀴",
+    "분리 운전석",
+    "3단 패널 보강",
+    "하부 브러시·집진함",
+    "서비스 장비 구성 2"
+  ],
+  "assetId": "ew3d-v96-street-sweeper-002-v1",
+  "glb": "051-street-sweeper/ew3d-v96-street-sweeper-002-v1.glb",
+  "preview": "051-street-sweeper/ew3d-v96-street-sweeper-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.7958,
+    "depth": 3.705,
+    "height": 1.3937
+  },
+  "triangles": 2688,
+  "bytes": 347604,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.585,
+        0.2632305362890924,
+        1.1424
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.585,
+        0.2632305362890924,
+        1.1424
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.585,
+        0.2632305362890924,
+        -1.1424
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.585,
+        0.2632305362890924,
+        -1.1424
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-4": {
+      "position": [
+        -0.0,
+        0.8787305362890923,
+        -1.2494999999999998
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.8524999999999998
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "a18dcf9ffe426bb298b78a120a7ebe40a0c88fcf49376e279c8887105cde9664",
+  "fileSHA256": "9059b01d940129541197259ef6db7a96844c6e200820ab48a3dc7d0ecabed358",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

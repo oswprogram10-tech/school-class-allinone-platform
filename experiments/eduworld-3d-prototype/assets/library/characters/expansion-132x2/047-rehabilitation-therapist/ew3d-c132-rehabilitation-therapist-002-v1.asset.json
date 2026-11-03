@@ -1,0 +1,169 @@
+{
+  "number": 47,
+  "groupNumber": 8,
+  "group": "의료·돌봄",
+  "name": "재활 치료사",
+  "slug": "rehabilitation-therapist",
+  "kind": "character",
+  "identifyingFeatures": "활동복·운동 밴드·관찰판",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "재활 치료사",
+  "scientificName": "rehabilitation therapist",
+  "form": "rehabilitation-therapist",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-rehabilitation-therapist-002-v1",
+  "glb": "047-rehabilitation-therapist/ew3d-c132-rehabilitation-therapist-002-v1.glb",
+  "preview": "047-rehabilitation-therapist/ew3d-c132-rehabilitation-therapist-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6754,
+    "depth": 0.656,
+    "height": 1.748
+  },
+  "nominalBodyHeightGameUnits": 1.748,
+  "triangles": 3210,
+  "bytes": 414956,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.19636330956803064,
+        1.0996345335809719,
+        0.2703910469729647
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.23301779402072978,
+        1.1729435024863701,
+        0.2913364666602213
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.06017619076148819,
+        1.6072467797016357,
+        0.05886325355136024
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.023521706308789213,
+        1.6072467797016357,
+        0.05886325355136024
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.01832724222634949,
+        1.591851896231502,
+        -0.07520837786676929
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.01832724222634949,
+        0.0,
+        -0.03855389341407022
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.15761428314660592,
+        0.0,
+        -0.0961537975540259
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.12095979869390694,
+        0.0,
+        0.019046010725885437
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.01832724222634949,
+        1.068216404050087,
+        0.5322087930636723
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.01832724222634949,
+        0.05,
+        0.3279897779596094
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "뒤로 묶은 머리",
+    "sport 역할 의상",
+    "work 정적 자세",
+    "pouch 착용 소품",
+    "band 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "sport",
+    "headgear": "none",
+    "primary": "band",
+    "secondary": "pouch",
+    "pose": "work"
+  },
+  "visualSignature": "뒤로 묶은 머리 · sport 역할 의상 · work 정적 자세 · pouch 착용 소품 · band 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "8bf3356235643c867170c46eb25b83570d67925e0ee119def1b1de822ec3023c",
+  "fileSHA256": "daaadaf1b52e94ebbc159892422977ffa2d2da6e5da735167e3732a2efbb65b1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "047-rehabilitation-therapist/ew3d-c132-rehabilitation-therapist-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

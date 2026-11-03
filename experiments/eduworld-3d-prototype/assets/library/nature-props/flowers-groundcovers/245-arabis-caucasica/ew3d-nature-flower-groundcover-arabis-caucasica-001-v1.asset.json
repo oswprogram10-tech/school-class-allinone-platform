@@ -1,0 +1,78 @@
+{
+  "number": 245,
+  "koreanName": "아라비스 카우카시카",
+  "scientificName": "Arabis caucasica",
+  "modeledTaxon": "Arabis caucasica",
+  "slug": "arabis-caucasica",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "바위취"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-arabis-caucasica-001-v1",
+  "glb": "245-arabis-caucasica/ew3d-nature-flower-groundcover-arabis-caucasica-001-v1.glb",
+  "preview": "245-arabis-caucasica/ew3d-nature-flower-groundcover-arabis-caucasica-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.291,
+    "depth": 0.361,
+    "height": 0.1273
+  },
+  "triangles": 3966,
+  "bytes": 507108,
+  "habit": "mat",
+  "floralArchitecture": "flat",
+  "leafType": "tiny",
+  "signature": "mat / flat / tiny 잎 / 4갈래 기본 화피",
+  "petalColor": "F0EADF",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.01549435054405561,
+        0.0027968804895413687,
+        0.009355572828996406
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.0445025401620496,
+        0.0027968804895413687,
+        0.009355572828996406
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.03689943394322546,
+        0.0027968804895413687,
+        0.0573528825096578
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.02390489756302628,
+        0.0027968804895413687,
+        -0.08648538090629426
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "7aa570d3ab07734f23ea458bd18294ba54aae2fb012582090bf29395c02b8bb5",
+  "fileSHA256": "1b18937dc8e5af3e066db612f1cf893c9fc9697dc9165fdadfe75fee446e0ed2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

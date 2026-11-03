@@ -1,0 +1,169 @@
+{
+  "number": 112,
+  "groupNumber": 19,
+  "group": "체육·스포츠",
+  "name": "육상 선수",
+  "slug": "athletics-runner",
+  "kind": "character",
+  "identifyingFeatures": "경기 번호표·러닝화·준비 자세",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "육상 선수",
+  "scientificName": "athletics runner",
+  "form": "athletics-runner",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-athletics-runner-002-v1",
+  "glb": "112-athletics-runner/ew3d-c132-athletics-runner-002-v1.glb",
+  "preview": "112-athletics-runner/ew3d-c132-athletics-runner-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9124,
+    "depth": 0.3538,
+    "height": 1.748
+  },
+  "nominalBodyHeightGameUnits": 1.748,
+  "triangles": 3232,
+  "bytes": 417692,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.40252674392150645,
+        1.2776706009226528,
+        0.09292659275430247
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.36198107466335966,
+        0.9739620154574322,
+        0.09292659275430247
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        0.005950830819371873,
+        1.6072467797016357,
+        0.10132570604889236
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.08964872788964928,
+        1.6072467797016357,
+        0.10132570604889236
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.047799779354510574,
+        1.591851896231502,
+        -0.032745925369237164
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.047799779354510574,
+        0.0,
+        0.003908559083461903
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.09148726156574585,
+        0.0,
+        -0.05369134505649377
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.187086820274767,
+        0.0,
+        0.06150846322341756
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.047799779354510574,
+        1.068216404050087,
+        0.5746712455612044
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.047799779354510574,
+        0.05,
+        0.1768923036569371
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "턱선 길이 머리",
+    "sport 역할 의상",
+    "single 정적 자세",
+    "baton 손 도구",
+    "baton 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "sport",
+    "headgear": "none",
+    "primary": "baton",
+    "secondary": "none",
+    "pose": "single"
+  },
+  "visualSignature": "턱선 길이 머리 · sport 역할 의상 · single 정적 자세 · baton 손 도구 · baton 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "d4bc07c1e85d7abd60c5ac7bb19aa11a0462bf8f3373821c75cdb703915b42fd",
+  "fileSHA256": "401c02a231b6d72ada51b83a0f19f31f8ffd15bfe408c4fde0047e990fba3446",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "112-athletics-runner/ew3d-c132-athletics-runner-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

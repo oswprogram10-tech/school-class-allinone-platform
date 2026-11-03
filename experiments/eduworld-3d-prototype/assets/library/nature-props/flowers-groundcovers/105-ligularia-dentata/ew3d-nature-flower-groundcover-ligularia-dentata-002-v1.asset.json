@@ -1,0 +1,62 @@
+{
+  "number": 105,
+  "koreanName": "리구라리아",
+  "scientificName": "Ligularia dentata",
+  "modeledTaxon": "Ligularia dentata",
+  "slug": "ligularia-dentata",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "리구라리아"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-ligularia-dentata-002-v1",
+  "glb": "105-ligularia-dentata/ew3d-nature-flower-groundcover-ligularia-dentata-002-v1.glb",
+  "preview": "105-ligularia-dentata/ew3d-nature-flower-groundcover-ligularia-dentata-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5217,
+    "depth": 0.5573,
+    "height": 0.7523
+  },
+  "triangles": 1250,
+  "bytes": 164304,
+  "habit": "clump",
+  "floralArchitecture": "daisy",
+  "leafType": "round",
+  "signature": "clump / daisy / round 잎 / 5갈래 기본 화피",
+  "petalColor": "E5CA73",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.012120637868485135,
+        0.0029406709596421048,
+        -0.011549651106791847
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.012120637868485135,
+        0.0029406709596421048,
+        -0.011549651106791847
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "024255d00f899f7cfda3f39f2cedc98a3337f5ac1ca8875198037959c543e07d",
+  "fileSHA256": "e3122e7128f180bffe3a89fe3f69dabd30d600af1929c10eac80471f256daf87",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

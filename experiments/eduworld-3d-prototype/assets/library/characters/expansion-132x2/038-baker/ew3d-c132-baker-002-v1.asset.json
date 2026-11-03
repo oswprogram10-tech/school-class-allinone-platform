@@ -1,0 +1,169 @@
+{
+  "number": 38,
+  "groupNumber": 7,
+  "group": "식음료·조리",
+  "name": "제빵사",
+  "slug": "baker",
+  "kind": "character",
+  "identifyingFeatures": "제빵 모자·빵 쟁반·앞치마",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "제빵사",
+  "scientificName": "baker",
+  "form": "baker",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-baker-002-v1",
+  "glb": "038-baker/ew3d-c132-baker-002-v1.glb",
+  "preview": "038-baker/ew3d-c132-baker-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7247,
+    "depth": 0.6818,
+    "height": 1.9193
+  },
+  "nominalBodyHeightGameUnits": 1.766,
+  "triangles": 3380,
+  "bytes": 436084,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.2592235336408843,
+        1.1479899346953448,
+        0.16631474141019592
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.2592235336408843,
+        1.1479899346953448,
+        0.16631474141019592
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.04227988736444791,
+        1.6237973758312862,
+        -0.0526815320305806
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.04227988736444791,
+        1.6237973758312862,
+        -0.0526815320305806
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.6082439638128334,
+        -0.18813376377223778
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.0,
+        0.0,
+        -0.1511018303949686
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.14072134683362292,
+        0.0,
+        -0.20929486855924875
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.14072134683362292,
+        0.0,
+        -0.09290879223068844
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.0,
+        1.0792163441375593,
+        0.4255382750510801
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.05,
+        0.34089385590303634
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "chef 역할 의상",
+    "tray 정적 자세",
+    "chef 머리 장비",
+    "breadtray 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "chef",
+    "headgear": "chef",
+    "primary": "breadtray",
+    "secondary": "none",
+    "pose": "tray"
+  },
+  "visualSignature": "짧은 머리 · chef 역할 의상 · tray 정적 자세 · chef 머리 장비 · breadtray 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "c0ec937171de4da43df47e4b5af3f2819d40ccd4cce059f34cbd2dd0814669c9",
+  "fileSHA256": "5e1dbb9c8752468817676ea13041ef47c172c1e02a35f0f87d24fc662ed02ca3",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "038-baker/ew3d-c132-baker-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

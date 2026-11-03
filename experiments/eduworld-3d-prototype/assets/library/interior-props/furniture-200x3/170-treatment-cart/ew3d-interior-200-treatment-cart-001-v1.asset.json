@@ -1,0 +1,71 @@
+{
+  "number": 170,
+  "localIndex": 9,
+  "groupNumber": 17,
+  "group": "돌봄·의료 가구",
+  "koreanName": "이동식 처치 카트",
+  "scientificName": "treatment cart",
+  "slug": "treatment-cart",
+  "form": "treatment-cart",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "3단 이동 트레이 · 기본 균형형",
+  "designFeatures": [
+    "3단 이동 트레이",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-treatment-cart-001-v1",
+  "glb": "170-treatment-cart/ew3d-interior-200-treatment-cart-001-v1.glb",
+  "preview": "170-treatment-cart/ew3d-interior-200-treatment-cart-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.89,
+    "depth": 0.48,
+    "height": 0.9134
+  },
+  "triangles": 532,
+  "bytes": 73688,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.07,
+        0.19879754323328191,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.07,
+        0.5337975432332819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.07,
+        0.868797543233282,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "7b9f2eced7aff65752e3342e092798713bf8b2881c7e1174e6bcebf515357db0",
+  "fileSHA256": "a1a9ed5e96137bc6834b37cfb9910899d936b1b4b356187bb3e90919f8fcdb88",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "number": 45,
+  "family": "water",
+  "group": "수변·홍수",
+  "name": "폰툰 수상 주택",
+  "slug": "pontoon",
+  "features": "두 부력체·둘레 데크·접근 경사판",
+  "assetId": "ew3d-bld-res-rural-water-005-v1",
+  "glb": "05-water/ew3d-bld-res-rural-water-005-v1.glb",
+  "dimensions": {
+    "width": 4.1,
+    "depth": 5.0797,
+    "height": 3.25
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 2.57015,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "water",
+    "runtime": "land-display-only",
+    "needs": [
+      "water-level anchoring",
+      "shore connection",
+      "walkable deck"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 998,
+  "bytes": 131960,
+  "geometrySHA256": "d713e66411b6d9b535144215fa9b3e0efb46c38ea45ff8cf4c761d559462dc4c",
+  "fileSHA256": "26a95375ec0fd529970cab6f336a836cc6e35f94dc6e2fb3ecfdcde1c35a012a",
+  "preview": "05-water/ew3d-bld-res-rural-water-005-v1-preview.png",
+  "rearPreview": "05-water/ew3d-bld-res-rural-water-005-v1-rear.png",
+  "koreanName": "폰툰 수상 주택",
+  "englishName": "rural water pontoon",
+  "dimensionsGameUnits": {
+    "width": 4.1,
+    "depth": 5.0797,
+    "height": 3.25
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.55,
+        -0.3899
+      ],
+      "size": [
+        3.2,
+        1.8,
+        2.9
+      ],
+      "rotation": 0
+    }
+  ]
+}

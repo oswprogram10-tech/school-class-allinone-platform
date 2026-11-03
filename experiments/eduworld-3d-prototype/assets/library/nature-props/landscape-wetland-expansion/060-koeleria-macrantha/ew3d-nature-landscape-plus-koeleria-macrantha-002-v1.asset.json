@@ -1,0 +1,81 @@
+{
+  "number": 60,
+  "koreanName": "코엘레리아 마크란타",
+  "scientificName": "Koeleria macrantha",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "compact-spike",
+  "height": 0.45,
+  "seed": 1333492415,
+  "variantCount": 2,
+  "slug": "koeleria-macrantha",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "짧고 조밀한 이삭",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-koeleria-macrantha-002-v1",
+  "glb": "060-koeleria-macrantha/ew3d-nature-landscape-plus-koeleria-macrantha-002-v1.glb",
+  "preview": "060-koeleria-macrantha/ew3d-nature-landscape-plus-koeleria-macrantha-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6087,
+    "depth": 0.6357,
+    "height": 0.5265
+  },
+  "triangles": 4752,
+  "bytes": 606184,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.11621520780017608,
+        0.0004429412145143283,
+        0.02369915247649526
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.13396559648489656,
+        0.0004429412145143283,
+        0.120970097785848
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.015196414441144657,
+        0.0004429412145143283,
+        -0.11974955872512127
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.02778479219982391,
+        0.0004429412145143283,
+        0.02369915247649526
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "8ebc98d9561f73469ad2fccad71a2e0ce3204a06c42407f45a1a2c596a738249",
+  "fileSHA256": "9fa1ca6d3a5f3b5371c359e793dd7501e86ba49b728f605a07ad8f18f3d6552d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

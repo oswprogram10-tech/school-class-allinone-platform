@@ -1,0 +1,161 @@
+{
+  "number": 27,
+  "slug": "occupationnpc",
+  "koreanName": "직업 NPC",
+  "variant": 2,
+  "variantName": "정원사",
+  "group": "인물",
+  "folder": "characters",
+  "assetId": "ew3d-characters-occupationnpc-002",
+  "glb": "characters/ew3d-characters-occupationnpc-002-v1.glb",
+  "preview": "characters/ew3d-characters-occupationnpc-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9363,
+    "depth": 0.456,
+    "height": 1.7377
+  },
+  "triangles": 3032,
+  "bytes": 393556,
+  "geometrySHA256": "18dddfdf3993ec2e357ea987ba7a6abaecf0454e5576f030055084471aa1fc24",
+  "fileSHA256": "2f06e141a5d3e188cb6d39332d41e024a3afaff7d9c6b9ca0a9258fb4f132c90",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.41366389345346016,
+        1.243017075070397,
+        0.13534961955544902
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.36188730180146755,
+        0.947545803127434,
+        0.13534961955544902
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        0.0007141725701453305,
+        1.563654348451261,
+        0.14387005871427713
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.08562109246709577,
+        1.563654348451261,
+        0.14387005871427713
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.043167632518620554,
+        1.5486770115631177,
+        0.007861751842310251
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.043167632518620554,
+        0.0,
+        0.04504571325864241
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.09813142086344162,
+        0.0,
+        -0.013386226109879548
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.18446668590068271,
+        0.0,
+        0.10347765262716435
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.043167632518620554,
+        1.03924378407525,
+        0.6240531124558145
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.043167632518620554,
+        0.04915,
+        0.22799080342699657
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "rule": "높이1.6~1.8. 공통 신체를 재사용하고 직업 도구·모자·가방으로 역할을 표현합니다. 공공 시설의 입구를 가리지 않게 둡니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none",
+  "sidePreview": "characters/ew3d-characters-occupationnpc-002-v1-side.png",
+  "designFeatures": [
+    "짧은 머리",
+    "apron 역할 의상",
+    "single 정적 자세",
+    "straw 머리 장비",
+    "pouch 착용 소품",
+    "rake 손 도구",
+    "rake 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "visualSignature": "짧은 머리 · apron 역할 의상 · single 정적 자세 · straw 머리 장비 · pouch 착용 소품 · rake 손 도구 · rake 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "frontAxis": "+Z",
+  "nominalBodyHeightGameUnits": 1.73,
+  "roleConfiguration": {
+    "wear": "apron",
+    "headgear": "straw",
+    "primary": "rake",
+    "secondary": "pouch",
+    "pose": "single"
+  }
+}

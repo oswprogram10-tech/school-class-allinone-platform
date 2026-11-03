@@ -1,0 +1,86 @@
+{
+  "number": 260,
+  "koreanName": "디몬디아",
+  "scientificName": "Dymondia margaretae",
+  "modeledTaxon": "Dymondia margaretae",
+  "slug": "dymondia-margaretae",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "디몬디아"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-dymondia-margaretae-002-v1",
+  "glb": "260-dymondia-margaretae/ew3d-nature-flower-groundcover-dymondia-margaretae-002-v1.glb",
+  "preview": "260-dymondia-margaretae/ew3d-nature-flower-groundcover-dymondia-margaretae-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2561,
+    "depth": 0.3495,
+    "height": 0.0682
+  },
+  "triangles": 10440,
+  "bytes": 1323276,
+  "habit": "mat",
+  "floralArchitecture": "daisy",
+  "leafType": "lance",
+  "signature": "mat / daisy / lance 잎 / 12갈래 기본 화피",
+  "petalColor": "E4D17F",
+  "foliageColor": "B6C6B4",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.007846504211646142,
+        0.0015362756593722822,
+        -0.017671840654563647
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04174418609574443,
+        0.0015362756593722822,
+        -0.007186058870076617
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.07072844944191942,
+        0.0015362756593722822,
+        0.019476556334060993
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.05231895806672768,
+        0.0015362756593722822,
+        -0.12662710611855627
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.05706036469295722,
+        0.0015362756593722822,
+        0.11545241425221331
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "a50ede13ada2e784e27d7be546719ede1cbfa7681dc63c533d0b74832f378621",
+  "fileSHA256": "bde2d7a64f29c7926207e158abdeadb6838990f86a915d2c2895356989e94a04",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

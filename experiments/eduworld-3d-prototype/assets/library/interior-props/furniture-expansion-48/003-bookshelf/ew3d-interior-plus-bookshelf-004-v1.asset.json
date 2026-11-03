@@ -1,0 +1,80 @@
+{
+  "number": 3,
+  "slug": "bookshelf",
+  "koreanName": "책장·전시 선반",
+  "scientificName": "original furniture design",
+  "group": "책장·전시 선반",
+  "form": "bookshelf",
+  "placement": "floor-or-wall-anchor",
+  "kind": "furniture",
+  "variantCount": 6,
+  "designNames": [
+    "낮은 어린이 책장",
+    "높은 도서관 책장",
+    "계단형 전시 선반",
+    "아홉 칸 큐브 선반",
+    "양면 이동식 선반",
+    "ㄱ자 모서리 책장"
+  ],
+  "existingRule": "높이1~2. 진열 공간을 실제로 비우고 책·상자를 분리 배치할 수 있는 기본 빈 선반도 제공합니다.",
+  "variant": 4,
+  "variantName": "아홉 칸 큐브 선반",
+  "assetId": "ew3d-interior-plus-bookshelf-004-v1",
+  "glb": "003-bookshelf/ew3d-interior-plus-bookshelf-004-v1.glb",
+  "preview": "003-bookshelf/ew3d-interior-plus-bookshelf-004-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.455,
+    "depth": 0.3925,
+    "height": 1.4
+  },
+  "triangles": 108,
+  "bytes": 19660,
+  "anchors": {
+    "slot-0": {
+      "position": [
+        0.0,
+        0.07,
+        0.0062500000000000056
+      ],
+      "kind": "shelf-surface"
+    },
+    "slot-1": {
+      "position": [
+        0.0,
+        0.5116666666666666,
+        0.0062500000000000056
+      ],
+      "kind": "shelf-surface"
+    },
+    "slot-2": {
+      "position": [
+        0.0,
+        0.9533333333333334,
+        0.0062500000000000056
+      ],
+      "kind": "shelf-surface"
+    },
+    "approach": {
+      "position": [
+        0.0,
+        0.0,
+        0.65625
+      ],
+      "kind": "shelf-approach"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Static furniture; host supplies sitting, storage, interactive displays, wheel movement and door animations.",
+    "Open shelves, knee space and sink openings are actual geometric spaces. Surface, seating, shelf and approach anchors are embedded GLB nodes."
+  ],
+  "geometrySHA256": "75ec0deb9f2130d8b236c76fadd9dbafa2035c68e4d6bce2f4fc63e29515bb8b",
+  "fileSHA256": "51a6b9e716a9a45b042d15b049a77b13c9922a45840451d7284a26a6f293e1a0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

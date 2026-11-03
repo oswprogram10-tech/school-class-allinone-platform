@@ -1,0 +1,165 @@
+{
+  "number": 71,
+  "groupNumber": 9,
+  "group": "농장·생활권 조류",
+  "koreanName": "참새",
+  "slug": "sparrow",
+  "silhouetteCue": "작은 둥근 몸·짧고 두꺼운 부리",
+  "habitat": "농장·주거·도시",
+  "placement": "ground",
+  "scaleClass": "소형–중형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "ew3d-animals-bird-001-v1.glb",
+  "existingReferenceLabel": "참새",
+  "existingReferenceMatch": "same-label",
+  "createdGLB": "expansion-160/071-sparrow/ew3d-a160-sparrow-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "sparrow",
+  "form": "sparrow",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-sparrow-001-v1",
+  "glb": "071-sparrow/ew3d-a160-sparrow-001-v1.glb",
+  "preview": "071-sparrow/ew3d-a160-sparrow-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0868,
+    "depth": 0.2138,
+    "height": 0.1524
+  },
+  "triangles": 2504,
+  "bytes": 326656,
+  "frontAxis": "+Z",
+  "anchors": {
+    "eye.left": {
+      "position": [
+        -0.022220543565464497,
+        0.13197265805602065,
+        0.07080779903398773
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.021311650125464494,
+        0.13197265805602065,
+        0.07201965695398774
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "foot.-1": {
+      "position": [
+        -0.023800000000000005,
+        0.0,
+        0.013657268292682908
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.1": {
+      "position": [
+        0.023800000000000005,
+        0.0,
+        0.013657268292682908
+      ],
+      "kind": "ground-contact"
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.09266410161513776,
+        0.006657268292682907
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        0.1272341016151378,
+        0.05425726829268292
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.07621705080756888,
+        0.10689726829268292
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "짧고 굵은 씨앗 부리·뺨 반점·작은 몸",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 71,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "faceEyeScaleFactor": 1.2,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2,
+    "legCount": 2,
+    "wingCount": 2,
+    "frontToesPerFoot": 3,
+    "rearToesPerFoot": 1,
+    "rearToeRepresented": true,
+    "bodyPlan": "bird"
+  },
+  "recommendedDisplayScale": 1.4032164001544223,
+  "appliedScale": 1.0,
+  "geometrySHA256": "8db0b99337bd0ffee36dd38759a73e4637eb8684b33f68dda6415faf80c9fa89",
+  "fileSHA256": "254143b95521c93401cccf9570f41f753bd5ea3ed68525bc531b750f5099e5b2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "071-sparrow/ew3d-a160-sparrow-001-v1-side.png",
+  "visualSignature": "짧고 굵은 씨앗 부리·뺨 반점·작은 몸 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 71,
+    "face": "옆눈을 살짝 키우고 하얀 뺨 패치를 살림",
+    "identity": "짧고 굵은 부리와 밤색 머리, 뺨 무늬 구분",
+    "caution": "검은 뺨 무늬를 실제 눈으로 대체하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

@@ -1,0 +1,78 @@
+{
+  "number": 279,
+  "koreanName": "티아렐라",
+  "scientificName": "Tiarella cordifolia",
+  "modeledTaxon": "Tiarella cordifolia",
+  "slug": "tiarella-cordifolia",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "티아렐라"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-tiarella-cordifolia-001-v1",
+  "glb": "279-tiarella-cordifolia/ew3d-nature-flower-groundcover-tiarella-cordifolia-001-v1.glb",
+  "preview": "279-tiarella-cordifolia/ew3d-nature-flower-groundcover-tiarella-cordifolia-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5431,
+    "depth": 0.5931,
+    "height": 0.3094
+  },
+  "triangles": 7800,
+  "bytes": 990300,
+  "habit": "mat",
+  "floralArchitecture": "airy",
+  "leafType": "lobed",
+  "signature": "mat / airy / lobed 잎 / 5갈래 기본 화피",
+  "petalColor": "EDE6DF",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.047534223781347834,
+        0.006753779400516757,
+        -0.0054977270427557234
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.10866859255902925,
+        0.006753779400516757,
+        -0.0054977270427557234
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.06288497109722267,
+        0.006753779400516757,
+        0.09565595641682748
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.06525933830420783,
+        0.006753779400516757,
+        -0.2074812457254753
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "f1ca969c907ad2f89a1c34c9a9a6836a07676f8f75f1cd321a339ff68d329fdf",
+  "fileSHA256": "983a078819b0bab18eefc4808be48e83784ba54bb6c9e33a76369b7e71aa1809",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

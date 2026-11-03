@@ -1,0 +1,62 @@
+{
+  "number": 134,
+  "koreanName": "참나리",
+  "scientificName": "Lilium lancifolium",
+  "modeledTaxon": "Lilium lancifolium",
+  "slug": "lilium-lancifolium",
+  "groupNumber": 3,
+  "group": "구근·덩이뿌리",
+  "groups": [
+    "구근·덩이뿌리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "참나리"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-lilium-lancifolium-002-v1",
+  "glb": "134-lilium-lancifolium/ew3d-nature-flower-groundcover-lilium-lancifolium-002-v1.glb",
+  "preview": "134-lilium-lancifolium/ew3d-nature-flower-groundcover-lilium-lancifolium-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6219,
+    "depth": 0.6019,
+    "height": 0.7569
+  },
+  "triangles": 2756,
+  "bytes": 354056,
+  "habit": "clump",
+  "floralArchitecture": "lily",
+  "leafType": "whorled",
+  "signature": "clump / lily / whorled 잎 / 6갈래 기본 화피 / 아래로 향한 꽃 / 특징적 반점",
+  "petalColor": "DDB384",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.02200684714603579,
+        0.0028669234750211604,
+        0.00723706720040726
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.02200684714603579,
+        0.0028669234750211604,
+        0.00723706720040726
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "787179603061c667c14ef2086d057d82f16a1aed26ddd5e1d781437be97d401d",
+  "fileSHA256": "457cdb96b7173862811e1c0da4ad7659d021cd99933383f9e31e83b1f334480d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

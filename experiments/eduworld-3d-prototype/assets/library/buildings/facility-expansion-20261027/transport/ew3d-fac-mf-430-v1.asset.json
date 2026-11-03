@@ -1,0 +1,74 @@
+{
+  "number": 309,
+  "researchId": "MF-430",
+  "assetId": "ew3d-fac-mf-430-v1",
+  "name": "산악철도 제동시험 지원동",
+  "field": "교통",
+  "family": "transport",
+  "group": "building.facility.transport",
+  "features": "시험선·제동 계측실",
+  "drawnFunctionalFeatures": [
+    "table",
+    "machine",
+    "power"
+  ],
+  "assetUnit": "독립 건물+부속 설비",
+  "catalogueCategory": "building",
+  "glb": "transport/ew3d-fac-mf-430-v1.glb",
+  "gamePath": "assets/library/buildings/facility-expansion-20261027/transport/ew3d-fac-mf-430-v1.glb",
+  "dimensions": {
+    "width": 7.5309,
+    "depth": 6.2507,
+    "height": 3.84
+  },
+  "entrance": {
+    "x": -2.37255,
+    "y": 0.0,
+    "z": 2.28964,
+    "side": "+Z"
+  },
+  "interiorType": "transport",
+  "triangles": 988,
+  "bytes": 130012,
+  "geometrySHA256": "c43aa1c8096bf62daf8794e51eedf5779bf94f18b32c8ca01f64a388c7abdb94",
+  "fileSHA256": "bebf080bf471da38ab66c8b5f5ad65977f9f125c0afef8632fd24d895804e673",
+  "preview": "transport/ew3d-fac-mf-430-v1-oblique.png",
+  "frontPreview": "transport/ew3d-fac-mf-430-v1-front.png",
+  "sidePreview": "transport/ew3d-fac-mf-430-v1-side.png",
+  "sourceRefs": [
+    "rail",
+    "depots"
+  ],
+  "status": "기존 모델의 세분화·보강 후보",
+  "supplement": false,
+  "koreanName": "산악철도 제동시험 지원동",
+  "dimensionsGameUnits": {
+    "width": 7.5309,
+    "depth": 6.2507,
+    "height": 3.84
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": true,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "단일 주동과 최소 부속설비. 캠퍼스·대규모 단지 확장은 별도 계획.",
+  "comparison": {
+    "name": "공공자전거 운영센터 · A · 기본형",
+    "id": "model:ew3d-bld-cct-t09-02-a-v1",
+    "assetId": "ew3d-bld-cct-t09-02-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/T09/ew3d-bld-cct-t09-02-a-v1.glb"
+  },
+  "differences": "보유 명세의 ‘공공자전거 운영센터’와 비교해 시험선·제동 계측실의 전용 구성은 명시되지 않았다. 동일 기능군의 전용 구역·설비를 분리하는 보강안이며 완전히 새로운 건물 유형으로 합산하면 안 된다."
+}

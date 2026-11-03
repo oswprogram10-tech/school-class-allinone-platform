@@ -1,7 +1,7 @@
 import type { Question } from './types';
 
 export function gameBasePath(): string {
-  return location.pathname.match(/^\/play\/[a-z0-9][a-z0-9_-]*/)?.[0] || '';
+  return location.pathname.match(/^\/play\/[a-z0-9][a-z0-9_-]*(?:\/class\/[A-Za-z0-9_-]{1,200})?/)?.[0] || '';
 }
 
 export function gamePath(path = ''): string {

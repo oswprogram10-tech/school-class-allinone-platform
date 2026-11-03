@@ -1,0 +1,66 @@
+{
+  "number": 8,
+  "family": "farm",
+  "group": "농촌 생활",
+  "name": "온실 연결 농가",
+  "slug": "greenhouse",
+  "features": "주거동 옆 투명색 온실·반복 프레임",
+  "assetId": "ew3d-bld-res-rural-farm-008-v1",
+  "glb": "01-farm/ew3d-bld-res-rural-farm-008-v1.glb",
+  "dimensions": {
+    "width": 5.15,
+    "depth": 4.085,
+    "height": 3.2483
+  },
+  "entrance": {
+    "x": -0.725,
+    "y": 0.18,
+    "z": 1.7425,
+    "side": "+Z"
+  },
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "needs": [
+      "ground entrance portal"
+    ],
+    "simulation": false
+  },
+  "interiorType": "home",
+  "triangles": 920,
+  "bytes": 122076,
+  "geometrySHA256": "69618bbba0b9a760984766b0729c15764e19fd1e4430d2dd8b62d97301787486",
+  "fileSHA256": "d0e95145266990f8cb2d2b3ecae72bb5624e315d16c70a8b428a66264f56a2ec",
+  "preview": "01-farm/ew3d-bld-res-rural-farm-008-v1-preview.png",
+  "rearPreview": "01-farm/ew3d-bld-res-rural-farm-008-v1-rear.png",
+  "koreanName": "온실 연결 농가",
+  "englishName": "rural farm greenhouse",
+  "dimensionsGameUnits": {
+    "width": 5.15,
+    "depth": 4.085,
+    "height": 3.2483
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "recommendedDisplayScale": 1,
+  "interiorEntry": "shared single-floor room through ground entrance portal; exterior stairs/decks are visual geometry",
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "license": "internal project asset; not assigned for public redistribution",
+  "structuralBoxes": [
+    {
+      "center": [
+        -0.725,
+        1.18,
+        -0.0975
+      ],
+      "size": [
+        3.3,
+        2,
+        3.4
+      ],
+      "rotation": 0
+    }
+  ]
+}

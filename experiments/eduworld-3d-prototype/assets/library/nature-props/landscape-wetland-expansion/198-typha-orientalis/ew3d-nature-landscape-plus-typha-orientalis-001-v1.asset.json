@@ -1,0 +1,97 @@
+{
+  "number": 198,
+  "koreanName": "부들",
+  "scientificName": "Typha orientalis",
+  "group": "갈대·정수식물",
+  "groupNumber": 4,
+  "kind": "plant",
+  "form": "cattail",
+  "height": 1.0,
+  "seed": 1554314339,
+  "variantCount": 2,
+  "slug": "typha-orientalis",
+  "source": {
+    "title": "NC State Extension Plant Toolbox",
+    "url": "https://plants.ces.ncsu.edu/"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "갈색 부들 이삭과 긴 잎",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-typha-orientalis-001-v1",
+  "glb": "198-typha-orientalis/ew3d-nature-landscape-plus-typha-orientalis-001-v1.glb",
+  "preview": "198-typha-orientalis/ew3d-nature-landscape-plus-typha-orientalis-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8212,
+    "depth": 0.7274,
+    "height": 1.1332
+  },
+  "triangles": 1760,
+  "bytes": 229844,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.146370484782109,
+        0.00039354707633065713,
+        0.03056121231005396
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1316081866457495,
+        0.00039354707633065713,
+        0.13864004043155703
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.00035757118064151314,
+        0.00039354707633065713,
+        -0.1288262445806311
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.08372193282939834,
+        0.00039354707633065713,
+        0.15753638926640212
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        -0.17118403289389084,
+        0.00039354707633065713,
+        0.002694135680399126
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.013629515217890992,
+        0.00039354707633065713,
+        0.03056121231005396
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "f0a28afb4a552064403a54ef834f519b8ed27d26709a6c67568caf4ef3394bc4",
+  "fileSHA256": "06871e6d3ef90e7754e9f8af0680bb638eaffef063b4433e86997469aca7744c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

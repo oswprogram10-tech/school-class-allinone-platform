@@ -20,7 +20,9 @@ class EvaluationExportsMixin:
     def preview_education_office_csv(self, actor, class_id):
         self._teacher(actor)
         uid = self._teacher_uid(actor)
-        self.identity.authorize_teacher_class(uid, class_id, action="read")
+        # Preview is part of the export path, so require the export permission
+        # (not merely read) and re-check the class scope on the server.
+        self.identity.authorize_teacher_class(uid, class_id, action="export", roster=True)
 
         preview_items = []
         seen = set()

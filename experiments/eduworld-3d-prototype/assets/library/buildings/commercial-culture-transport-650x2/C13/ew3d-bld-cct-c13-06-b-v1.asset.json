@@ -1,0 +1,52 @@
+{
+  "number": 288,
+  "assetId": "ew3d-bld-cct-c13-06-b-v1",
+  "candidateId": "C13-06",
+  "groupId": "C13",
+  "domain": "상업·생활",
+  "family": "수선·세탁·생활 수리",
+  "name": "휴대전화 수리점",
+  "koreanName": "휴대전화 수리점",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "shop",
+  "interiorType": "workshop",
+  "assetUnit": "점포 유형",
+  "visualFocus": "작업창·수리대·픽업 선반",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C13/ew3d-bld-cct-c13-06-b-v1.glb",
+  "preview": "C13/ew3d-bld-cct-c13-06-b-v1-preview.png",
+  "rearPreview": "C13/ew3d-bld-cct-c13-06-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 6.2182,
+    "depth": 5.1369,
+    "height": 5.7183
+  },
+  "dimensions": {
+    "width": 6.2182,
+    "depth": 5.1369,
+    "height": 5.7183
+  },
+  "entrance": {
+    "x": -0.1375,
+    "y": 0.18,
+    "z": 2.14345,
+    "side": "+Z"
+  },
+  "triangles": 906,
+  "bytes": 120504,
+  "geometrySHA256": "44299c7b7b9faef340d80a1c8333a3a9f945bc84aae0d02c0ab9ee3d72349961",
+  "fileSHA256": "fc531b5e61451927607b0be21d511d1b4fcd4c54a2d6162e7770914dfa9aa4cb",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

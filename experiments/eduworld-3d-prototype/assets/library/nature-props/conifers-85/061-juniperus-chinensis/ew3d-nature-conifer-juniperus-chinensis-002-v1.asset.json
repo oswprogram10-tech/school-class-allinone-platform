@@ -1,0 +1,77 @@
+{
+  "number": 61,
+  "koreanName": "향나무",
+  "scientificName": "Juniperus chinensis",
+  "slug": "juniperus-chinensis",
+  "groupNumber": 13,
+  "group": "향나무류",
+  "architecture": "juniper",
+  "signature": "비틀린 줄기·불규칙한 비늘잎 덩어리",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-juniperus-chinensis-002-v1",
+  "glb": "061-juniperus-chinensis/ew3d-nature-conifer-juniperus-chinensis-002-v1.glb",
+  "preview": "061-juniperus-chinensis/ew3d-nature-conifer-juniperus-chinensis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.5954,
+    "depth": 4.3702,
+    "height": 5.5058
+  },
+  "triangles": 12340,
+  "bytes": 1562424,
+  "geometrySHA256": "230f93b081b83d07b365d0c25f5935417a829b2d31b4ee1ce07767a70ce0cc80",
+  "fileSHA256": "03310da167f13012e9bca7b82ab57dc48243d8812d70217c4842f13616b85744",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.17053532644228708,
+        0.02352509226705553,
+        -0.1265441548809383
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.08310542262973762,
+        0.8078450922670555,
+        -0.09527178809523382
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.631415420473332,
+        4.901015092267055,
+        -0.4103557317235331
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.22034489999999998,
+      "height": 0.7843199999999999,
+      "center": [
+        -0.17053532644228708,
+        0.41568509226705547,
+        -0.1265441548809383
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

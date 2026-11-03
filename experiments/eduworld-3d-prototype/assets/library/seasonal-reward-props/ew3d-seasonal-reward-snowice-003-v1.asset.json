@@ -1,0 +1,33 @@
+{
+  "number": 62,
+  "slug": "snowice",
+  "koreanName": "눈·얼음 덩어리",
+  "variant": 3,
+  "variantName": "얼음 조각",
+  "group": "성취·행사·계절",
+  "folder": "seasonal-reward-props",
+  "assetId": "ew3d-seasonal-reward-snowice-003",
+  "glb": "seasonal-reward-props/ew3d-seasonal-reward-snowice-003-v1.glb",
+  "preview": "seasonal-reward-props/ew3d-seasonal-reward-snowice-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6853,
+    "depth": 0.4914,
+    "height": 0.9
+  },
+  "triangles": 60,
+  "bytes": 12352,
+  "geometrySHA256": "71e423a80a7cea44d773910c58d3c4336a94ce94815c3e75daa152caea610702",
+  "fileSHA256": "7228ffe5b25fd5986651fc7a0cbc40973f5b2316bb666bae5cee27b9a167a9d2",
+  "anchors": {},
+  "regions": [],
+  "notes": [],
+  "rule": "폭0.3~2. 지붕·지면·벽 장착형을 구별하고 기존 통로와 난간을 덮지 않습니다. 불투명 옅은 파랑으로 읽히게 합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

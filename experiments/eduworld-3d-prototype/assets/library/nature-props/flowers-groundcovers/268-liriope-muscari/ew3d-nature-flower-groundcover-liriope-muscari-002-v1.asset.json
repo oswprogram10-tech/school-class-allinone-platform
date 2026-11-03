@@ -1,0 +1,86 @@
+{
+  "number": 268,
+  "koreanName": "맥문동",
+  "scientificName": "Liriope muscari",
+  "modeledTaxon": "Liriope muscari",
+  "slug": "liriope-muscari",
+  "groupNumber": 7,
+  "group": "그늘 지피",
+  "groups": [
+    "그늘 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "맥문동"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-liriope-muscari-002-v1",
+  "glb": "268-liriope-muscari/ew3d-nature-flower-groundcover-liriope-muscari-002-v1.glb",
+  "preview": "268-liriope-muscari/ew3d-nature-flower-groundcover-liriope-muscari-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8337,
+    "depth": 1.0957,
+    "height": 0.4503
+  },
+  "triangles": 3024,
+  "bytes": 388608,
+  "habit": "grass",
+  "floralArchitecture": "grass-flower",
+  "leafType": "blade",
+  "signature": "grass / grass-flower / blade 잎 / 5갈래 기본 화피",
+  "petalColor": "BDB1D0",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.011686398913953122,
+        0.0,
+        -0.02433863489815774
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.09565890862128283,
+        0.0,
+        0.0016371063250153126
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.18296219331094066,
+        0.0,
+        0.0676866586722082
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.12185509941162577,
+        0.0,
+        -0.29424638605714787
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.13360067585867574,
+        0.0,
+        0.30544137264520266
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "3e2f8ef555d18130cbf7cf8d7abde3d6399deb5c8349ddc4b383dd5ed6b3f54c",
+  "fileSHA256": "7251e9809488608e5efcbf78e954e3353703d592637a3951aab476a9a391fa80",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

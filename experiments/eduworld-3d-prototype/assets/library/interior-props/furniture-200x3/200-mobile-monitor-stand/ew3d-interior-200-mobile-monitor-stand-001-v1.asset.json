@@ -1,0 +1,59 @@
+{
+  "number": 200,
+  "localIndex": 9,
+  "groupNumber": 20,
+  "group": "공간 구획·다목적 가구",
+  "koreanName": "이동식 모니터 스탠드",
+  "scientificName": "mobile monitor stand",
+  "slug": "mobile-monitor-stand",
+  "form": "mobile-monitor-stand",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "기본 균형형",
+  "designFeatures": [
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-mobile-monitor-stand-001-v1",
+  "glb": "200-mobile-monitor-stand/ew3d-interior-200-mobile-monitor-stand-001-v1.glb",
+  "preview": "200-mobile-monitor-stand/ew3d-interior-200-mobile-monitor-stand-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.006,
+    "depth": 0.57,
+    "height": 1.4733
+  },
+  "triangles": 460,
+  "bytes": 64096,
+  "anchors": {
+    "screen-mount-00": {
+      "position": [
+        0.0,
+        1.2432869780703304,
+        0.025
+      ],
+      "kind": "screen-mount",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "c4c4e33d433b0eac1a649c0c89d8ea1ed227fb4426cad368476056845b1afe11",
+  "fileSHA256": "79711e83f26efc24be976ef09f33093902e3c4d1f3146d055b0eda73a46196f7",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

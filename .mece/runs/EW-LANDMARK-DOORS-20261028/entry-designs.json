@@ -1,0 +1,6398 @@
+{
+  "redesigned": 51,
+  "retainedAttachedVestibule": [
+    "CUL-03"
+  ],
+  "openStructuresPreserved": 12,
+  "assets": [
+    {
+      "candidateId": "SKY-01",
+      "name": "부르즈 할리파",
+      "entryDesign": {
+        "styleId": "sky-01-trefoil",
+        "description": "세 갈래 날개에 연결되는 금색 세로살 유리 로비",
+        "kind": "trefoil",
+        "canopy": "trefoil",
+        "surround": "silver",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.35,
+        "leafHeight": 1.95,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.155,
+          3.622
+        ],
+        "portalBounds": {
+          "min": [
+            -0.855,
+            0.18,
+            2.997275496308507
+          ],
+          "max": [
+            0.855,
+            2.35,
+            3.5469999999999997
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.513,
+            0.34,
+            3.137275496308507
+          ],
+          [
+            -0.513,
+            0.65,
+            3.137275496308507
+          ],
+          [
+            -0.513,
+            1.05,
+            3.137275496308507
+          ],
+          [
+            -0.513,
+            1.5,
+            3.137275496308507
+          ],
+          [
+            -0.513,
+            1.85,
+            3.137275496308507
+          ],
+          [
+            0.0,
+            0.34,
+            3.4269999999999996
+          ],
+          [
+            0.0,
+            0.65,
+            3.4269999999999996
+          ],
+          [
+            0.0,
+            1.05,
+            3.4269999999999996
+          ],
+          [
+            0.0,
+            1.5,
+            3.4269999999999996
+          ],
+          [
+            0.0,
+            1.85,
+            3.4269999999999996
+          ],
+          [
+            0.513,
+            0.34,
+            3.137275496308507
+          ],
+          [
+            0.513,
+            0.65,
+            3.137275496308507
+          ],
+          [
+            0.513,
+            1.05,
+            3.137275496308507
+          ],
+          [
+            0.513,
+            1.5,
+            3.137275496308507
+          ],
+          [
+            0.513,
+            1.85,
+            3.1372754963085074
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 6380,
+          "matchedOriginalBodyTriangles": 6380,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1385000000000003
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.3320000000000003
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.6014999999999997
+        ]
+      }
+    },
+    {
+      "candidateId": "SKY-04",
+      "name": "롯데월드타워",
+      "entryDesign": {
+        "styleId": "sky-04-chevron",
+        "description": "테이퍼와 세로선을 잇는 긴 V형 유리문",
+        "kind": "chevron",
+        "canopy": "chevron",
+        "surround": "silver",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.2,
+        "leafHeight": 2.1,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.23,
+          2.1124674021225447
+        ],
+        "portalBounds": {
+          "min": [
+            -0.78,
+            0.18,
+            1.699008327516966
+          ],
+          "max": [
+            0.78,
+            2.5000000000000004,
+            2.0374674021225445
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.45599999999999996,
+            0.34,
+            1.865201106068938
+          ],
+          [
+            -0.45599999999999996,
+            0.65,
+            1.860144537514456
+          ],
+          [
+            -0.45599999999999996,
+            1.05,
+            1.8536199329280274
+          ],
+          [
+            -0.45599999999999996,
+            1.5,
+            1.8716766906817084
+          ],
+          [
+            -0.45599999999999996,
+            1.85,
+            1.8390083275200224
+          ],
+          [
+            0.0,
+            0.34,
+            1.9174674021225444
+          ],
+          [
+            0.0,
+            0.65,
+            1.912410833567892
+          ],
+          [
+            0.0,
+            1.05,
+            1.9058862289812437
+          ],
+          [
+            0.0,
+            1.5,
+            1.898546048821264
+          ],
+          [
+            0.0,
+            1.85,
+            1.8912769947028705
+          ],
+          [
+            0.45599999999999996,
+            0.34,
+            1.8652011060657867
+          ],
+          [
+            0.45599999999999996,
+            0.65,
+            1.860144537511323
+          ],
+          [
+            0.45599999999999996,
+            1.05,
+            1.8536199329249181
+          ],
+          [
+            0.45599999999999996,
+            1.5,
+            1.8716766906785787
+          ],
+          [
+            0.45599999999999996,
+            1.85,
+            1.8390083275169662
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 16404,
+          "matchedOriginalBodyTriangles": 16404,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          2.2
+        ]
+      }
+    },
+    {
+      "candidateId": "SKY-13",
+      "name": "상하이 세계금융센터",
+      "entryDesign": {
+        "styleId": "sky-13-rect",
+        "description": "판형 저층부에 밀착한 넓은 금속 양개문",
+        "kind": "rect",
+        "canopy": "flat",
+        "surround": "silver",
+        "leafMaterial": "blueframe",
+        "leafWidth": 1.5,
+        "leafHeight": 1.85,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.105,
+          1.5867833333333332
+        ],
+        "portalBounds": {
+          "min": [
+            -0.9299999999999999,
+            0.18,
+            1.2152916666666664
+          ],
+          "max": [
+            0.9299999999999999,
+            2.2500000000000004,
+            1.5117833333333333
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.5700000000000001,
+            0.34,
+            1.3917833333333332
+          ],
+          [
+            -0.5700000000000001,
+            0.65,
+            1.3842916666666665
+          ],
+          [
+            -0.5700000000000001,
+            1.05,
+            1.374625
+          ],
+          [
+            -0.5700000000000001,
+            1.5,
+            1.36375
+          ],
+          [
+            -0.5700000000000001,
+            1.85,
+            1.3552916666666666
+          ],
+          [
+            0.0,
+            0.34,
+            1.3917833333333332
+          ],
+          [
+            0.0,
+            0.65,
+            1.3842916666666665
+          ],
+          [
+            0.0,
+            1.05,
+            1.374625
+          ],
+          [
+            0.0,
+            1.5,
+            1.36375
+          ],
+          [
+            0.0,
+            1.85,
+            1.3552916666666666
+          ],
+          [
+            0.5700000000000001,
+            0.34,
+            1.3917833333333332
+          ],
+          [
+            0.5700000000000001,
+            0.65,
+            1.3842916666666665
+          ],
+          [
+            0.5700000000000001,
+            1.05,
+            1.374625
+          ],
+          [
+            0.5700000000000001,
+            1.5,
+            1.36375
+          ],
+          [
+            0.5700000000000001,
+            1.85,
+            1.3552916666666666
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 4544,
+          "matchedOriginalBodyTriangles": 4544,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          1.53
+        ]
+      }
+    },
+    {
+      "candidateId": "SKY-15",
+      "name": "터닝 토르소",
+      "entryDesign": {
+        "styleId": "sky-15-asym",
+        "description": "회전 모서리와 이어지는 비대칭 흰 현관",
+        "kind": "asym",
+        "canopy": "sloped",
+        "surround": "white",
+        "leafMaterial": "blueframe",
+        "leafWidth": 1.25,
+        "leafHeight": 1.9,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.13,
+          1.7239000538366283
+        ],
+        "portalBounds": {
+          "min": [
+            -0.8049999999999999,
+            0.18,
+            1.2008336334651046
+          ],
+          "max": [
+            0.8049999999999999,
+            2.3000000000000003,
+            1.6489000538366283
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.475,
+            0.34,
+            1.4404339200231009
+          ],
+          [
+            -0.475,
+            0.65,
+            1.3792284399339898
+          ],
+          [
+            -0.475,
+            1.05,
+            1.3408336334651048
+          ],
+          [
+            -0.475,
+            1.5,
+            1.3741847034283545
+          ],
+          [
+            -0.475,
+            1.85,
+            1.48921754233547
+          ],
+          [
+            0.0,
+            0.34,
+            1.4846669869298645
+          ],
+          [
+            0.0,
+            0.65,
+            1.4310466217521718
+          ],
+          [
+            0.0,
+            1.05,
+            1.3926518152832865
+          ],
+          [
+            0.0,
+            1.5,
+            1.349457658005791
+          ],
+          [
+            0.0,
+            1.85,
+            1.4882741566159072
+          ],
+          [
+            0.475,
+            0.34,
+            1.5289000538366284
+          ],
+          [
+            0.475,
+            0.65,
+            1.4828648035703536
+          ],
+          [
+            0.475,
+            1.05,
+            1.4444699971014683
+          ],
+          [
+            0.475,
+            1.5,
+            1.4012758398239729
+          ],
+          [
+            0.475,
+            1.85,
+            1.4873307708963441
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 4872,
+          "matchedOriginalBodyTriangles": 4872,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          1.82
+        ]
+      }
+    },
+    {
+      "candidateId": "CUL-03",
+      "name": "루브르 피라미드",
+      "entryDesign": null
+    },
+    {
+      "candidateId": "SKY-03",
+      "name": "타이베이 101",
+      "entryDesign": {
+        "styleId": "sky-03-tiered",
+        "description": "옥색 수평 처마와 층단 문틀",
+        "kind": "tiered",
+        "canopy": "stepped",
+        "surround": "jade",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.45,
+        "leafHeight": 1.9,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.13,
+          3.095
+        ],
+        "portalBounds": {
+          "min": [
+            -0.905,
+            0.18,
+            2.76
+          ],
+          "max": [
+            0.905,
+            2.3000000000000003,
+            3.02
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.5509999999999999,
+            0.34,
+            2.9
+          ],
+          [
+            -0.5509999999999999,
+            0.65,
+            2.9
+          ],
+          [
+            -0.5509999999999999,
+            1.05,
+            2.9
+          ],
+          [
+            -0.5509999999999999,
+            1.5,
+            2.9
+          ],
+          [
+            -0.5509999999999999,
+            1.85,
+            2.9
+          ],
+          [
+            0.0,
+            0.34,
+            2.9
+          ],
+          [
+            0.0,
+            0.65,
+            2.9
+          ],
+          [
+            0.0,
+            1.05,
+            2.9
+          ],
+          [
+            0.0,
+            1.5,
+            2.9
+          ],
+          [
+            0.0,
+            1.85,
+            2.9
+          ],
+          [
+            0.5509999999999999,
+            0.34,
+            2.9
+          ],
+          [
+            0.5509999999999999,
+            0.65,
+            2.9
+          ],
+          [
+            0.5509999999999999,
+            1.05,
+            2.9
+          ],
+          [
+            0.5509999999999999,
+            1.5,
+            2.9
+          ],
+          [
+            0.5509999999999999,
+            1.85,
+            2.9
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 3448,
+          "matchedOriginalBodyTriangles": 3448,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.4189999999999996
+        ]
+      }
+    },
+    {
+      "candidateId": "SKY-05",
+      "name": "원 월드 트레이드 센터",
+      "entryDesign": {
+        "styleId": "sky-05-faceted",
+        "description": "석조 기단에 붙는 다면 스테인리스 로비",
+        "kind": "faceted",
+        "canopy": "faceted",
+        "surround": "silver",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.6,
+        "leafHeight": 1.95,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.155,
+          3.1950000000000003
+        ],
+        "portalBounds": {
+          "min": [
+            -0.98,
+            0.18,
+            2.86
+          ],
+          "max": [
+            0.98,
+            2.35,
+            3.12
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.6080000000000001,
+            0.34,
+            3.0
+          ],
+          [
+            -0.6080000000000001,
+            0.65,
+            3.0
+          ],
+          [
+            -0.6080000000000001,
+            1.05,
+            3.0
+          ],
+          [
+            -0.6080000000000001,
+            1.5,
+            3.0
+          ],
+          [
+            -0.6080000000000001,
+            1.85,
+            3.0
+          ],
+          [
+            0.0,
+            0.34,
+            3.0
+          ],
+          [
+            0.0,
+            0.65,
+            3.0
+          ],
+          [
+            0.0,
+            1.05,
+            3.0
+          ],
+          [
+            0.0,
+            1.5,
+            3.0
+          ],
+          [
+            0.0,
+            1.85,
+            3.0
+          ],
+          [
+            0.6080000000000001,
+            0.34,
+            3.0
+          ],
+          [
+            0.6080000000000001,
+            0.65,
+            3.0
+          ],
+          [
+            0.6080000000000001,
+            1.05,
+            3.0
+          ],
+          [
+            0.6080000000000001,
+            1.5,
+            3.0
+          ],
+          [
+            0.6080000000000001,
+            1.85,
+            3.0
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 3834,
+          "matchedOriginalBodyTriangles": 3834,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.6780156019412074
+        ]
+      }
+    },
+    {
+      "candidateId": "SKY-06",
+      "name": "엠파이어 스테이트 빌딩",
+      "entryDesign": {
+        "styleId": "sky-06-deco",
+        "description": "석재 층단과 청동 세로살의 아르데코 입구",
+        "kind": "deco",
+        "canopy": "stepped",
+        "surround": "cream",
+        "leafMaterial": "bronze",
+        "leafWidth": 1.5,
+        "leafHeight": 2.0,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.18,
+          3.212
+        ],
+        "portalBounds": {
+          "min": [
+            -0.9299999999999999,
+            0.18,
+            2.877
+          ],
+          "max": [
+            0.9299999999999999,
+            2.4000000000000004,
+            3.137
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.5700000000000001,
+            0.34,
+            3.017
+          ],
+          [
+            -0.5700000000000001,
+            0.65,
+            3.017
+          ],
+          [
+            -0.5700000000000001,
+            1.05,
+            3.017
+          ],
+          [
+            -0.5700000000000001,
+            1.5,
+            3.017
+          ],
+          [
+            -0.5700000000000001,
+            1.85,
+            3.017
+          ],
+          [
+            0.0,
+            0.34,
+            3.017
+          ],
+          [
+            0.0,
+            0.65,
+            3.017
+          ],
+          [
+            0.0,
+            1.05,
+            3.017
+          ],
+          [
+            0.0,
+            1.5,
+            3.017
+          ],
+          [
+            0.0,
+            1.85,
+            3.017
+          ],
+          [
+            0.5700000000000001,
+            0.34,
+            3.017
+          ],
+          [
+            0.5700000000000001,
+            0.65,
+            3.017
+          ],
+          [
+            0.5700000000000001,
+            1.05,
+            3.017
+          ],
+          [
+            0.5700000000000001,
+            1.5,
+            3.017
+          ],
+          [
+            0.5700000000000001,
+            1.85,
+            3.017
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 2492,
+          "matchedOriginalBodyTriangles": 2492,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.027000000000000135
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.319
+        ]
+      }
+    },
+    {
+      "candidateId": "SKY-07",
+      "name": "크라이슬러 빌딩",
+      "entryDesign": {
+        "styleId": "sky-07-fan",
+        "description": "은색 방사형 상인방과 금속 양개문",
+        "kind": "fan",
+        "canopy": "fan",
+        "surround": "silver",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.35,
+        "leafHeight": 2.05,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.2049999999999998,
+          3.221
+        ],
+        "portalBounds": {
+          "min": [
+            -0.855,
+            0.18,
+            2.8419999999999996
+          ],
+          "max": [
+            0.855,
+            2.45,
+            3.146
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.513,
+            0.34,
+            2.9819999999999998
+          ],
+          [
+            -0.513,
+            0.65,
+            2.9819999999999998
+          ],
+          [
+            -0.513,
+            1.05,
+            2.9819999999999998
+          ],
+          [
+            -0.513,
+            1.5,
+            2.9819999999999998
+          ],
+          [
+            -0.513,
+            1.85,
+            2.9819999999999998
+          ],
+          [
+            0.0,
+            0.34,
+            3.026
+          ],
+          [
+            0.0,
+            0.65,
+            3.026
+          ],
+          [
+            0.0,
+            1.05,
+            3.026
+          ],
+          [
+            0.0,
+            1.5,
+            3.026
+          ],
+          [
+            0.0,
+            1.85,
+            3.026
+          ],
+          [
+            0.513,
+            0.34,
+            3.026
+          ],
+          [
+            0.513,
+            0.65,
+            3.026
+          ],
+          [
+            0.513,
+            1.05,
+            3.026
+          ],
+          [
+            0.513,
+            1.5,
+            3.026
+          ],
+          [
+            0.513,
+            1.85,
+            3.026
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 1382,
+          "matchedOriginalBodyTriangles": 1382,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.11800000000000033
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.4189999999999996
+        ]
+      }
+    },
+    {
+      "candidateId": "SKY-09",
+      "name": "더 샤드",
+      "entryDesign": {
+        "styleId": "sky-09-pointed",
+        "description": "뾰족한 유리 단면과 삼각 상부 프레임",
+        "kind": "pointed",
+        "canopy": "chevron",
+        "surround": "silver",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.25,
+        "leafHeight": 2.05,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.2049999999999998,
+          2.3246929618691814
+        ],
+        "portalBounds": {
+          "min": [
+            -0.8049999999999999,
+            0.18,
+            1.8548469087939727
+          ],
+          "max": [
+            0.8049999999999999,
+            2.45,
+            2.249692961869181
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.475,
+            0.34,
+            2.0850297967362437
+          ],
+          [
+            -0.475,
+            0.65,
+            2.066515894958847
+          ],
+          [
+            -0.475,
+            1.05,
+            2.042626989439625
+          ],
+          [
+            -0.475,
+            1.5,
+            2.0437344557123334
+          ],
+          [
+            -0.475,
+            1.85,
+            1.9948491784011815
+          ],
+          [
+            0.0,
+            0.34,
+            2.129692961869181
+          ],
+          [
+            0.0,
+            0.65,
+            2.1111790858686357
+          ],
+          [
+            0.0,
+            1.05,
+            2.0872902136098674
+          ],
+          [
+            0.0,
+            1.5,
+            2.0755795167001625
+          ],
+          [
+            0.0,
+            1.85,
+            2.0395124690923314
+          ],
+          [
+            0.475,
+            0.34,
+            2.0850274015708226
+          ],
+          [
+            0.475,
+            0.65,
+            2.066513525570277
+          ],
+          [
+            0.475,
+            1.05,
+            2.042624653311509
+          ],
+          [
+            0.475,
+            1.5,
+            2.0437321356103397
+          ],
+          [
+            0.475,
+            1.85,
+            1.9948469087939726
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 3736,
+          "matchedOriginalBodyTriangles": 3736,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          2.7190000000000003
+        ]
+      }
+    },
+    {
+      "candidateId": "SKY-10",
+      "name": "거킨",
+      "entryDesign": {
+        "styleId": "sky-10-hex",
+        "description": "둥근 외피에 끼워지는 육각 유리 현관",
+        "kind": "hex",
+        "canopy": "round",
+        "surround": "silver",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.35,
+        "leafHeight": 1.9,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.13,
+          2.2863901515089364
+        ],
+        "portalBounds": {
+          "min": [
+            -0.855,
+            0.18,
+            1.43194394842524
+          ],
+          "max": [
+            0.855,
+            2.3000000000000003,
+            2.2113901515089363
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.513,
+            0.34,
+            1.5719439484252404
+          ],
+          [
+            -0.513,
+            0.65,
+            1.6722429328765878
+          ],
+          [
+            -0.513,
+            1.05,
+            1.8016609773299395
+          ],
+          [
+            -0.513,
+            1.5,
+            1.9309488470251748
+          ],
+          [
+            -0.513,
+            1.85,
+            2.0238524202466017
+          ],
+          [
+            0.0,
+            0.34,
+            1.6628291751131135
+          ],
+          [
+            0.0,
+            0.65,
+            1.7562929495260104
+          ],
+          [
+            0.0,
+            1.05,
+            1.8768913681232968
+          ],
+          [
+            0.0,
+            1.5,
+            1.9984865782875092
+          ],
+          [
+            0.0,
+            1.85,
+            2.091390151508936
+          ],
+          [
+            0.513,
+            0.34,
+            1.5719439484252402
+          ],
+          [
+            0.513,
+            0.65,
+            1.6722429328765878
+          ],
+          [
+            0.513,
+            1.05,
+            1.801660977329939
+          ],
+          [
+            0.513,
+            1.5,
+            1.9309488470251752
+          ],
+          [
+            0.513,
+            1.85,
+            2.023852420246602
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 9416,
+          "matchedOriginalBodyTriangles": 9416,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.4189999999999996
+        ]
+      }
+    },
+    {
+      "candidateId": "SKY-11",
+      "name": "리든홀 빌딩",
+      "entryDesign": {
+        "styleId": "sky-11-sloped",
+        "description": "쐐기형 본체와 같은 경사 캐노피",
+        "kind": "sloped",
+        "canopy": "sloped",
+        "surround": "silver",
+        "leafMaterial": "blueframe",
+        "leafWidth": 1.4,
+        "leafHeight": 1.9,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.13,
+          2.91
+        ],
+        "portalBounds": {
+          "min": [
+            -0.8799999999999999,
+            0.18,
+            2.4829999999999997
+          ],
+          "max": [
+            0.8799999999999999,
+            2.68,
+            2.835
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.5319999999999999,
+            0.34,
+            2.715
+          ],
+          [
+            -0.5319999999999999,
+            0.65,
+            2.715
+          ],
+          [
+            -0.5319999999999999,
+            1.05,
+            2.715
+          ],
+          [
+            -0.5319999999999999,
+            1.5,
+            2.715
+          ],
+          [
+            -0.5319999999999999,
+            1.85,
+            2.715
+          ],
+          [
+            -0.5319999999999999,
+            2.45,
+            2.6545000000000005
+          ],
+          [
+            -0.5319999999999999,
+            2.6,
+            2.623
+          ],
+          [
+            0.0,
+            0.34,
+            2.715
+          ],
+          [
+            0.0,
+            0.65,
+            2.715
+          ],
+          [
+            0.0,
+            1.05,
+            2.715
+          ],
+          [
+            0.0,
+            1.5,
+            2.715
+          ],
+          [
+            0.0,
+            1.85,
+            2.715
+          ],
+          [
+            0.0,
+            2.45,
+            2.6545000000000005
+          ],
+          [
+            0.0,
+            2.6,
+            2.623
+          ],
+          [
+            0.5319999999999999,
+            0.34,
+            2.715
+          ],
+          [
+            0.5319999999999999,
+            0.65,
+            2.715
+          ],
+          [
+            0.5319999999999999,
+            1.05,
+            2.715
+          ],
+          [
+            0.5319999999999999,
+            1.5,
+            2.715
+          ],
+          [
+            0.5319999999999999,
+            1.85,
+            2.715
+          ],
+          [
+            0.5319999999999999,
+            2.45,
+            2.6545000000000005
+          ],
+          [
+            0.5319999999999999,
+            2.6,
+            2.623
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 2252,
+          "matchedOriginalBodyTriangles": 2252,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.03499999999999992
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.1189999999999998
+        ]
+      }
+    },
+    {
+      "candidateId": "SKY-12",
+      "name": "홍콩 중국은행 타워",
+      "entryDesign": {
+        "styleId": "sky-12-diagonal",
+        "description": "중국은행 대각 프레임을 잇는 X형 문살",
+        "kind": "diagonal",
+        "canopy": "faceted",
+        "surround": "white",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.35,
+        "leafHeight": 1.95,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.155,
+          2.8600000000000003
+        ],
+        "portalBounds": {
+          "min": [
+            -0.855,
+            0.18,
+            2.525
+          ],
+          "max": [
+            0.855,
+            2.35,
+            2.785
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.513,
+            0.34,
+            2.665
+          ],
+          [
+            -0.513,
+            0.65,
+            2.665
+          ],
+          [
+            -0.513,
+            1.05,
+            2.665
+          ],
+          [
+            -0.513,
+            1.5,
+            2.665
+          ],
+          [
+            -0.513,
+            1.85,
+            2.665
+          ],
+          [
+            0.0,
+            0.34,
+            2.665
+          ],
+          [
+            0.0,
+            0.65,
+            2.665
+          ],
+          [
+            0.0,
+            1.05,
+            2.665
+          ],
+          [
+            0.0,
+            1.5,
+            2.665
+          ],
+          [
+            0.0,
+            1.85,
+            2.665
+          ],
+          [
+            0.513,
+            0.34,
+            2.665
+          ],
+          [
+            0.513,
+            0.65,
+            2.665
+          ],
+          [
+            0.513,
+            1.05,
+            2.665
+          ],
+          [
+            0.513,
+            1.5,
+            2.665
+          ],
+          [
+            0.513,
+            1.85,
+            2.665
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 2508,
+          "matchedOriginalBodyTriangles": 2508,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.03500000000000014
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.069
+        ]
+      }
+    },
+    {
+      "candidateId": "SKY-18",
+      "name": "킹 파워 마하나콘",
+      "entryDesign": {
+        "styleId": "sky-18-pixel",
+        "description": "픽셀 홈과 같은 사각 층단 입구",
+        "kind": "pixel",
+        "canopy": "pixel",
+        "surround": "silver",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.35,
+        "leafHeight": 1.85,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.105,
+          2.9450000000000003
+        ],
+        "portalBounds": {
+          "min": [
+            -0.855,
+            0.18,
+            2.61
+          ],
+          "max": [
+            0.855,
+            2.2500000000000004,
+            2.87
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.513,
+            0.34,
+            2.75
+          ],
+          [
+            -0.513,
+            0.65,
+            2.75
+          ],
+          [
+            -0.513,
+            1.05,
+            2.75
+          ],
+          [
+            -0.513,
+            1.5,
+            2.75
+          ],
+          [
+            -0.513,
+            1.85,
+            2.75
+          ],
+          [
+            0.0,
+            0.34,
+            2.75
+          ],
+          [
+            0.0,
+            0.65,
+            2.75
+          ],
+          [
+            0.0,
+            1.05,
+            2.75
+          ],
+          [
+            0.0,
+            1.5,
+            2.75
+          ],
+          [
+            0.0,
+            1.85,
+            2.75
+          ],
+          [
+            0.513,
+            0.34,
+            2.75
+          ],
+          [
+            0.513,
+            0.65,
+            2.75
+          ],
+          [
+            0.513,
+            1.05,
+            2.75
+          ],
+          [
+            0.513,
+            1.5,
+            2.75
+          ],
+          [
+            0.513,
+            1.85,
+            2.75
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 9600,
+          "matchedOriginalBodyTriangles": 9600,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.3689999999999998
+        ]
+      }
+    },
+    {
+      "candidateId": "SKY-20",
+      "name": "중국존",
+      "entryDesign": {
+        "styleId": "sky-20-flare",
+        "description": "아래로 벌어진 기둥과 유리 양개문",
+        "kind": "flare",
+        "canopy": "flare",
+        "surround": "silver",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.4,
+        "leafHeight": 1.95,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.155,
+          3.128578716867041
+        ],
+        "portalBounds": {
+          "min": [
+            -0.8799999999999999,
+            0.18,
+            2.603807061281515
+          ],
+          "max": [
+            0.8799999999999999,
+            2.35,
+            3.0535787168670407
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.5319999999999999,
+            0.34,
+            2.893498966970405
+          ],
+          [
+            -0.5319999999999999,
+            0.65,
+            2.862539749178454
+          ],
+          [
+            -0.5319999999999999,
+            1.05,
+            2.8225923713823873
+          ],
+          [
+            -0.5319999999999999,
+            1.5,
+            2.7776515713618126
+          ],
+          [
+            -0.5319999999999999,
+            1.85,
+            2.7438070629018734
+          ],
+          [
+            0.0,
+            0.34,
+            2.9335787168670406
+          ],
+          [
+            0.0,
+            0.65,
+            2.9026194995109553
+          ],
+          [
+            0.0,
+            1.05,
+            2.862672122277297
+          ],
+          [
+            0.0,
+            1.5,
+            2.817731322889432
+          ],
+          [
+            0.0,
+            1.85,
+            2.783863455344792
+          ],
+          [
+            0.5319999999999999,
+            0.34,
+            2.8934989652129826
+          ],
+          [
+            0.5319999999999999,
+            0.65,
+            2.862539747449379
+          ],
+          [
+            0.5319999999999999,
+            1.05,
+            2.82259236968989
+          ],
+          [
+            0.5319999999999999,
+            1.5,
+            2.7776515697104647
+          ],
+          [
+            0.5319999999999999,
+            1.85,
+            2.7438070612815153
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 9080,
+          "matchedOriginalBodyTriangles": 9080,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.05357871686704074
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.319
+        ]
+      }
+    },
+    {
+      "candidateId": "SKY-21",
+      "name": "56 레너드 스트리트",
+      "entryDesign": {
+        "styleId": "sky-21-offset",
+        "description": "엇갈린 두 장의 층판 캐노피",
+        "kind": "offset",
+        "canopy": "offset",
+        "surround": "white",
+        "leafMaterial": "blueframe",
+        "leafWidth": 1.4,
+        "leafHeight": 1.85,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.105,
+          2.745
+        ],
+        "portalBounds": {
+          "min": [
+            -0.8799999999999999,
+            0.18,
+            2.26
+          ],
+          "max": [
+            0.8799999999999999,
+            2.2500000000000004,
+            2.67
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.5319999999999999,
+            0.34,
+            2.4
+          ],
+          [
+            -0.5319999999999999,
+            0.65,
+            2.4
+          ],
+          [
+            -0.5319999999999999,
+            1.05,
+            2.4
+          ],
+          [
+            -0.5319999999999999,
+            1.5,
+            2.4
+          ],
+          [
+            -0.5319999999999999,
+            1.85,
+            2.55
+          ],
+          [
+            0.0,
+            0.34,
+            2.4
+          ],
+          [
+            0.0,
+            0.65,
+            2.4
+          ],
+          [
+            0.0,
+            1.05,
+            2.4
+          ],
+          [
+            0.0,
+            1.5,
+            2.4
+          ],
+          [
+            0.0,
+            1.85,
+            2.55
+          ],
+          [
+            0.5319999999999999,
+            0.34,
+            2.4
+          ],
+          [
+            0.5319999999999999,
+            0.65,
+            2.4
+          ],
+          [
+            0.5319999999999999,
+            1.05,
+            2.4
+          ],
+          [
+            0.5319999999999999,
+            1.5,
+            2.4
+          ],
+          [
+            0.5319999999999999,
+            1.85,
+            2.55
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 696,
+          "matchedOriginalBodyTriangles": 696,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.7190000000000003
+        ]
+      }
+    },
+    {
+      "candidateId": "SKY-23",
+      "name": "CCTV 본사",
+      "entryDesign": {
+        "styleId": "sky-23-diagonal",
+        "description": "오른쪽 경사 탑에 붙인 대각 격자 입구",
+        "kind": "diagonal",
+        "canopy": "faceted",
+        "surround": "silver",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.45,
+        "leafHeight": 1.9,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          3.25,
+          1.13,
+          3.083390243902439
+        ],
+        "portalBounds": {
+          "min": [
+            2.3449999999999998,
+            0.18,
+            2.708780487804878
+          ],
+          "max": [
+            4.155,
+            2.3000000000000003,
+            3.008390243902439
+          ]
+        },
+        "bodyContacts": [
+          [
+            2.699,
+            0.34,
+            2.888390243902439
+          ],
+          [
+            2.699,
+            0.65,
+            2.8778048780487806
+          ],
+          [
+            2.699,
+            1.05,
+            2.8641463414634147
+          ],
+          [
+            2.699,
+            1.5,
+            2.848780487804878
+          ],
+          [
+            2.699,
+            1.85,
+            2.8496585365853657
+          ],
+          [
+            3.25,
+            0.34,
+            2.888390243902439
+          ],
+          [
+            3.25,
+            0.65,
+            2.8778048780487806
+          ],
+          [
+            3.25,
+            1.05,
+            2.8641463414634147
+          ],
+          [
+            3.25,
+            1.5,
+            2.848780487804878
+          ],
+          [
+            3.25,
+            1.85,
+            2.8496585365853657
+          ],
+          [
+            3.801,
+            0.34,
+            2.888390243902439
+          ],
+          [
+            3.801,
+            0.65,
+            2.8778048780487806
+          ],
+          [
+            3.801,
+            1.05,
+            2.8641463414634147
+          ],
+          [
+            3.801,
+            1.5,
+            2.848780487804878
+          ],
+          [
+            3.801,
+            1.85,
+            2.8496585365853657
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 3020,
+          "matchedOriginalBodyTriangles": 3020,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.9189999999999996
+        ]
+      }
+    },
+    {
+      "candidateId": "TWR-02",
+      "name": "N서울타워",
+      "entryDesign": {
+        "styleId": "twr-02-round",
+        "description": "기존 원형 탑 기단에 붙는 흰 로비",
+        "kind": "round",
+        "canopy": "round",
+        "surround": "white",
+        "leafMaterial": "blueframe",
+        "leafWidth": 1.3,
+        "leafHeight": 1.85,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.105,
+          1.2950000000000002
+        ],
+        "portalBounds": {
+          "min": [
+            -0.8300000000000001,
+            0.18,
+            0.9600000000000001
+          ],
+          "max": [
+            0.8300000000000001,
+            2.2500000000000004,
+            1.2200000000000002
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.49400000000000005,
+            0.34,
+            1.1
+          ],
+          [
+            -0.49400000000000005,
+            0.65,
+            1.1
+          ],
+          [
+            -0.49400000000000005,
+            1.05,
+            1.1
+          ],
+          [
+            -0.49400000000000005,
+            1.5,
+            1.1
+          ],
+          [
+            -0.49400000000000005,
+            1.85,
+            1.1
+          ],
+          [
+            0.0,
+            0.34,
+            1.1
+          ],
+          [
+            0.0,
+            0.65,
+            1.1
+          ],
+          [
+            0.0,
+            1.05,
+            1.1
+          ],
+          [
+            0.0,
+            1.5,
+            1.1
+          ],
+          [
+            0.0,
+            1.85,
+            1.1
+          ],
+          [
+            0.49400000000000005,
+            0.34,
+            1.1
+          ],
+          [
+            0.49400000000000005,
+            0.65,
+            1.1
+          ],
+          [
+            0.49400000000000005,
+            1.05,
+            1.1
+          ],
+          [
+            0.49400000000000005,
+            1.5,
+            1.1
+          ],
+          [
+            0.49400000000000005,
+            1.85,
+            1.1
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 672,
+          "matchedOriginalBodyTriangles": 672,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          2.9189999999999996
+        ]
+      }
+    },
+    {
+      "candidateId": "TWR-05",
+      "name": "CN 타워",
+      "entryDesign": {
+        "styleId": "twr-05-taper",
+        "description": "콘크리트 축의 테이퍼를 잇는 로비 문틀",
+        "kind": "taper",
+        "canopy": "flare",
+        "surround": "white",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.35,
+        "leafHeight": 1.9,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.13,
+          1.5450000000000002
+        ],
+        "portalBounds": {
+          "min": [
+            -0.855,
+            0.18,
+            1.21
+          ],
+          "max": [
+            0.855,
+            2.3000000000000003,
+            1.4700000000000002
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.513,
+            0.34,
+            1.35
+          ],
+          [
+            -0.513,
+            0.65,
+            1.35
+          ],
+          [
+            -0.513,
+            1.05,
+            1.35
+          ],
+          [
+            -0.513,
+            1.5,
+            1.35
+          ],
+          [
+            -0.513,
+            1.85,
+            1.35
+          ],
+          [
+            0.0,
+            0.34,
+            1.35
+          ],
+          [
+            0.0,
+            0.65,
+            1.35
+          ],
+          [
+            0.0,
+            1.05,
+            1.35
+          ],
+          [
+            0.0,
+            1.5,
+            1.35
+          ],
+          [
+            0.0,
+            1.85,
+            1.35
+          ],
+          [
+            0.513,
+            0.34,
+            1.35
+          ],
+          [
+            0.513,
+            0.65,
+            1.35
+          ],
+          [
+            0.513,
+            1.05,
+            1.35
+          ],
+          [
+            0.513,
+            1.5,
+            1.35
+          ],
+          [
+            0.513,
+            1.85,
+            1.35
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 808,
+          "matchedOriginalBodyTriangles": 808,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.1189999999999998
+        ]
+      }
+    },
+    {
+      "candidateId": "TWR-06",
+      "name": "동방명주",
+      "entryDesign": {
+        "styleId": "twr-06-radial",
+        "description": "구체의 색과 방사선으로 꾸민 기단 현관",
+        "kind": "radial",
+        "canopy": "round",
+        "surround": "pearl",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.5,
+        "leafHeight": 1.85,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.105,
+          1.445
+        ],
+        "portalBounds": {
+          "min": [
+            -0.9299999999999999,
+            0.18,
+            1.1099999999999999
+          ],
+          "max": [
+            0.9299999999999999,
+            2.2500000000000004,
+            1.37
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.5700000000000001,
+            0.34,
+            1.25
+          ],
+          [
+            -0.5700000000000001,
+            0.65,
+            1.25
+          ],
+          [
+            -0.5700000000000001,
+            1.05,
+            1.25
+          ],
+          [
+            -0.5700000000000001,
+            1.5,
+            1.25
+          ],
+          [
+            -0.5700000000000001,
+            1.85,
+            1.25
+          ],
+          [
+            0.0,
+            0.34,
+            1.25
+          ],
+          [
+            0.0,
+            0.65,
+            1.25
+          ],
+          [
+            0.0,
+            1.05,
+            1.25
+          ],
+          [
+            0.0,
+            1.5,
+            1.25
+          ],
+          [
+            0.0,
+            1.85,
+            1.25
+          ],
+          [
+            0.5700000000000001,
+            0.34,
+            1.25
+          ],
+          [
+            0.5700000000000001,
+            0.65,
+            1.25
+          ],
+          [
+            0.5700000000000001,
+            1.05,
+            1.25
+          ],
+          [
+            0.5700000000000001,
+            1.5,
+            1.25
+          ],
+          [
+            0.5700000000000001,
+            1.85,
+            1.25
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 1684,
+          "matchedOriginalBodyTriangles": 1684,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10600000000000032
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          4.468999999999999
+        ]
+      }
+    },
+    {
+      "candidateId": "CUL-08",
+      "name": "워터 큐브",
+      "entryDesign": {
+        "styleId": "cul-08-bubble",
+        "description": "다각형 거품 패널로 둘러싼 유리 양개문",
+        "kind": "bubble",
+        "canopy": "bubble",
+        "surround": "white",
+        "leafMaterial": "blueframe",
+        "leafWidth": 1.65,
+        "leafHeight": 1.85,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.105,
+          6.15699304296124
+        ],
+        "portalBounds": {
+          "min": [
+            -1.005,
+            0.18,
+            5.714020871116283
+          ],
+          "max": [
+            1.005,
+            2.2500000000000004,
+            6.081993042961239
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.627,
+            0.34,
+            5.854020871116283
+          ],
+          [
+            -0.627,
+            0.65,
+            5.899369542052526
+          ],
+          [
+            -0.627,
+            1.05,
+            5.9116205175276075
+          ],
+          [
+            -0.627,
+            1.5,
+            5.854020871116283
+          ],
+          [
+            -0.627,
+            1.85,
+            5.854020871116283
+          ],
+          [
+            0.0,
+            0.34,
+            5.890003546176327
+          ],
+          [
+            0.0,
+            0.65,
+            5.929447155012296
+          ],
+          [
+            0.0,
+            1.05,
+            5.9619930429612396
+          ],
+          [
+            0.0,
+            1.5,
+            5.8983163056698285
+          ],
+          [
+            0.0,
+            1.85,
+            5.894071189850402
+          ],
+          [
+            0.627,
+            0.34,
+            5.854020871116283
+          ],
+          [
+            0.627,
+            0.65,
+            5.897962925312058
+          ],
+          [
+            0.627,
+            1.05,
+            5.9124472080777295
+          ],
+          [
+            0.627,
+            1.5,
+            5.854020871116283
+          ],
+          [
+            0.627,
+            1.85,
+            5.854020871116283
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 10524,
+          "matchedOriginalBodyTriangles": 10524,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10600000000000032
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.1459791288837171
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          6.218999999999999
+        ]
+      }
+    },
+    {
+      "candidateId": "CUL-09",
+      "name": "엘프필하모니",
+      "entryDesign": {
+        "styleId": "cul-09-brickarch",
+        "description": "벽돌 기단의 둥근 아치와 청동색 문",
+        "kind": "brickarch",
+        "canopy": "arch",
+        "surround": "brick",
+        "leafMaterial": "bronze",
+        "leafWidth": 1.65,
+        "leafHeight": 1.9,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.13,
+          4.295
+        ],
+        "portalBounds": {
+          "min": [
+            -1.005,
+            0.18,
+            3.9599999999999995
+          ],
+          "max": [
+            1.005,
+            2.3000000000000003,
+            4.22
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.627,
+            0.34,
+            4.1
+          ],
+          [
+            -0.627,
+            0.65,
+            4.1
+          ],
+          [
+            -0.627,
+            1.05,
+            4.1
+          ],
+          [
+            -0.627,
+            1.5,
+            4.1
+          ],
+          [
+            -0.627,
+            1.85,
+            4.1
+          ],
+          [
+            0.0,
+            0.34,
+            4.1
+          ],
+          [
+            0.0,
+            0.65,
+            4.1
+          ],
+          [
+            0.0,
+            1.05,
+            4.1
+          ],
+          [
+            0.0,
+            1.5,
+            4.1
+          ],
+          [
+            0.0,
+            1.85,
+            4.1
+          ],
+          [
+            0.627,
+            0.34,
+            4.1
+          ],
+          [
+            0.627,
+            0.65,
+            4.1
+          ],
+          [
+            0.627,
+            1.05,
+            4.1
+          ],
+          [
+            0.627,
+            1.5,
+            4.1
+          ],
+          [
+            0.627,
+            1.85,
+            4.1
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 6056,
+          "matchedOriginalBodyTriangles": 6056,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10600000000000032
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          4.519
+        ]
+      }
+    },
+    {
+      "candidateId": "HER-01",
+      "name": "타지마할",
+      "entryDesign": {
+        "styleId": "her-01-persian",
+        "description": "대칭 대리석 첨두 아치와 짙은 목재 양개문",
+        "kind": "persian",
+        "canopy": "pointed",
+        "surround": "marble",
+        "leafMaterial": "bronze",
+        "leafWidth": 1.65,
+        "leafHeight": 2.15,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.255,
+          3.745
+        ],
+        "portalBounds": {
+          "min": [
+            -1.005,
+            0.18,
+            3.4099999999999997
+          ],
+          "max": [
+            1.005,
+            2.5500000000000003,
+            3.67
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.627,
+            0.34,
+            3.55
+          ],
+          [
+            -0.627,
+            0.65,
+            3.55
+          ],
+          [
+            -0.627,
+            1.05,
+            3.55
+          ],
+          [
+            -0.627,
+            1.5,
+            3.55
+          ],
+          [
+            -0.627,
+            1.85,
+            3.55
+          ],
+          [
+            0.0,
+            0.34,
+            3.55
+          ],
+          [
+            0.0,
+            0.65,
+            3.55
+          ],
+          [
+            0.0,
+            1.05,
+            3.55
+          ],
+          [
+            0.0,
+            1.5,
+            3.55
+          ],
+          [
+            0.0,
+            1.85,
+            3.55
+          ],
+          [
+            0.627,
+            0.34,
+            3.55
+          ],
+          [
+            0.627,
+            0.65,
+            3.55
+          ],
+          [
+            0.627,
+            1.05,
+            3.55
+          ],
+          [
+            0.627,
+            1.5,
+            3.55
+          ],
+          [
+            0.627,
+            1.85,
+            3.55
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 3168,
+          "matchedOriginalBodyTriangles": 3168,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.71
+        ]
+      }
+    },
+    {
+      "candidateId": "HER-03",
+      "name": "판테온",
+      "entryDesign": {
+        "styleId": "her-03-classical",
+        "description": "주랑 안쪽 본당 외벽의 청동문과 고전식 문틀",
+        "kind": "classical",
+        "canopy": "pediment",
+        "surround": "cream",
+        "leafMaterial": "bronze",
+        "leafWidth": 1.5,
+        "leafHeight": 2.0,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.18,
+          6.476961524227067
+        ],
+        "portalBounds": {
+          "min": [
+            -0.9299999999999999,
+            0.18,
+            6.141961524227066
+          ],
+          "max": [
+            0.9299999999999999,
+            2.4000000000000004,
+            6.401961524227067
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.5700000000000001,
+            0.34,
+            6.281961524227066
+          ],
+          [
+            -0.5700000000000001,
+            0.65,
+            6.281961524227066
+          ],
+          [
+            -0.5700000000000001,
+            1.05,
+            6.281961524227066
+          ],
+          [
+            -0.5700000000000001,
+            1.5,
+            6.281961524227066
+          ],
+          [
+            -0.5700000000000001,
+            1.85,
+            6.281961524227066
+          ],
+          [
+            0.5700000000000001,
+            0.34,
+            6.281961524227066
+          ],
+          [
+            0.5700000000000001,
+            0.65,
+            6.281961524227067
+          ],
+          [
+            0.5700000000000001,
+            1.05,
+            6.281961524227067
+          ],
+          [
+            0.5700000000000001,
+            1.5,
+            6.281961524227066
+          ],
+          [
+            0.5700000000000001,
+            1.85,
+            6.281961524227067
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 2352,
+          "matchedOriginalBodyTriangles": 2352,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.35
+        ]
+      }
+    },
+    {
+      "candidateId": "SKY-02",
+      "name": "상하이 타워",
+      "entryDesign": {
+        "styleId": "sky-02-twist",
+        "description": "회전 외피에 맞춘 비대칭 은색 유리 전실",
+        "kind": "twist",
+        "canopy": "sloped",
+        "surround": "silver",
+        "leafMaterial": "blueframe",
+        "leafWidth": 1.3,
+        "leafHeight": 1.9,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.13,
+          3.60666121144559
+        ],
+        "portalBounds": {
+          "min": [
+            -0.8300000000000001,
+            0.18,
+            2.970283673233232
+          ],
+          "max": [
+            0.8300000000000001,
+            2.3000000000000003,
+            3.5316612114455896
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.49400000000000005,
+            0.34,
+            3.4069310559404133
+          ],
+          [
+            -0.49400000000000005,
+            0.65,
+            3.3998654436969655
+          ],
+          [
+            -0.49400000000000005,
+            1.05,
+            3.4071254089589296
+          ],
+          [
+            -0.49400000000000005,
+            1.5,
+            3.399996420250055
+          ],
+          [
+            -0.49400000000000005,
+            1.85,
+            3.4116612114455895
+          ],
+          [
+            0.0,
+            0.34,
+            3.2950428283546414
+          ],
+          [
+            0.0,
+            0.65,
+            3.298806526021834
+          ],
+          [
+            0.0,
+            1.05,
+            3.3199305934287056
+          ],
+          [
+            0.0,
+            1.5,
+            3.332951522256181
+          ],
+          [
+            0.0,
+            1.85,
+            3.351469921773691
+          ],
+          [
+            0.49400000000000005,
+            0.34,
+            3.1102836732332326
+          ],
+          [
+            0.49400000000000005,
+            0.65,
+            3.123323667704696
+          ],
+          [
+            0.49400000000000005,
+            1.05,
+            3.1368725624514013
+          ],
+          [
+            0.49400000000000005,
+            1.5,
+            3.1347366878716
+          ],
+          [
+            0.49400000000000005,
+            1.85,
+            3.1331725549230987
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 16122,
+          "matchedOriginalBodyTriangles": 16122,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10599999999999987
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.03166121144558942
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.819
+        ]
+      }
+    },
+    {
+      "candidateId": "SKY-08",
+      "name": "페트로나스 트윈 타워",
+      "entryDesign": {
+        "styleId": "sky-08-star",
+        "description": "오른쪽 별형 탑의 기하학 유리 전실",
+        "kind": "star",
+        "canopy": "faceted",
+        "surround": "silver",
+        "leafMaterial": "blueframe",
+        "leafWidth": 1.45,
+        "leafHeight": 1.95,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          3.5,
+          1.155,
+          2.817
+        ],
+        "portalBounds": {
+          "min": [
+            2.5949999999999998,
+            0.18,
+            1.8642231488818894
+          ],
+          "max": [
+            4.405,
+            2.35,
+            2.742
+          ]
+        },
+        "bodyContacts": [
+          [
+            2.949,
+            0.34,
+            2.004223148881891
+          ],
+          [
+            2.949,
+            0.65,
+            2.004223148881891
+          ],
+          [
+            2.949,
+            1.05,
+            2.0042231488818905
+          ],
+          [
+            2.949,
+            1.5,
+            2.0042231488818905
+          ],
+          [
+            2.949,
+            1.85,
+            2.0042231488818905
+          ],
+          [
+            3.5,
+            0.34,
+            2.622
+          ],
+          [
+            3.5,
+            0.65,
+            2.622
+          ],
+          [
+            3.5,
+            1.05,
+            2.622
+          ],
+          [
+            3.5,
+            1.5,
+            2.622
+          ],
+          [
+            3.5,
+            1.85,
+            2.622
+          ],
+          [
+            4.051,
+            0.34,
+            2.0042231488818896
+          ],
+          [
+            4.051,
+            0.65,
+            2.00422314888189
+          ],
+          [
+            4.051,
+            1.05,
+            2.00422314888189
+          ],
+          [
+            4.051,
+            1.5,
+            2.00422314888189
+          ],
+          [
+            4.051,
+            1.85,
+            2.00422314888189
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 9968,
+          "matchedOriginalBodyTriangles": 9968,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.7190000000000003
+        ]
+      }
+    },
+    {
+      "candidateId": "SKY-14",
+      "name": "진마오 타워",
+      "entryDesign": {
+        "styleId": "sky-14-tiered",
+        "description": "후퇴층을 축약한 삼단 금속 처마",
+        "kind": "tiered",
+        "canopy": "stepped",
+        "surround": "silver",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.4,
+        "leafHeight": 1.9,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.13,
+          3.345
+        ],
+        "portalBounds": {
+          "min": [
+            -0.8799999999999999,
+            0.18,
+            3.01
+          ],
+          "max": [
+            0.8799999999999999,
+            2.3000000000000003,
+            3.27
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.5319999999999999,
+            0.34,
+            3.15
+          ],
+          [
+            -0.5319999999999999,
+            0.65,
+            3.15
+          ],
+          [
+            -0.5319999999999999,
+            1.05,
+            3.15
+          ],
+          [
+            -0.5319999999999999,
+            1.5,
+            3.15
+          ],
+          [
+            -0.5319999999999999,
+            1.85,
+            3.15
+          ],
+          [
+            0.0,
+            0.34,
+            3.15
+          ],
+          [
+            0.0,
+            0.65,
+            3.15
+          ],
+          [
+            0.0,
+            1.05,
+            3.15
+          ],
+          [
+            0.0,
+            1.5,
+            3.15
+          ],
+          [
+            0.0,
+            1.85,
+            3.15
+          ],
+          [
+            0.5319999999999999,
+            0.34,
+            3.15
+          ],
+          [
+            0.5319999999999999,
+            0.65,
+            3.15
+          ],
+          [
+            0.5319999999999999,
+            1.05,
+            3.15
+          ],
+          [
+            0.5319999999999999,
+            1.5,
+            3.15
+          ],
+          [
+            0.5319999999999999,
+            1.85,
+            3.15
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 5144,
+          "matchedOriginalBodyTriangles": 5144,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.769
+        ]
+      }
+    },
+    {
+      "candidateId": "SKY-16",
+      "name": "카얀 타워",
+      "entryDesign": {
+        "styleId": "sky-16-twist",
+        "description": "비틀린 층판을 따르는 휜 흰 캐노피",
+        "kind": "twist",
+        "canopy": "wave",
+        "surround": "white",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.3,
+        "leafHeight": 1.85,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.105,
+          3.088380348366156
+        ],
+        "portalBounds": {
+          "min": [
+            -0.8300000000000001,
+            0.18,
+            2.6428724552736664
+          ],
+          "max": [
+            0.8300000000000001,
+            2.2500000000000004,
+            3.0133803483661556
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.49400000000000005,
+            0.34,
+            2.8237303345264735
+          ],
+          [
+            -0.49400000000000005,
+            0.65,
+            2.8353313619865346
+          ],
+          [
+            -0.49400000000000005,
+            1.05,
+            2.8616327085839015
+          ],
+          [
+            -0.49400000000000005,
+            1.5,
+            2.880181961790545
+          ],
+          [
+            -0.49400000000000005,
+            1.85,
+            2.8933803483661555
+          ],
+          [
+            0.0,
+            0.34,
+            2.8237303345264735
+          ],
+          [
+            0.0,
+            0.65,
+            2.811062698200418
+          ],
+          [
+            0.0,
+            1.05,
+            2.8373640447977846
+          ],
+          [
+            0.0,
+            1.5,
+            2.8315272085321053
+          ],
+          [
+            0.0,
+            1.85,
+            2.8447255951077164
+          ],
+          [
+            0.49400000000000005,
+            0.34,
+            2.8237303345264735
+          ],
+          [
+            0.49400000000000005,
+            0.65,
+            2.7867940344143007
+          ],
+          [
+            0.49400000000000005,
+            1.05,
+            2.8130953810116677
+          ],
+          [
+            0.49400000000000005,
+            1.5,
+            2.7828724552736666
+          ],
+          [
+            0.49400000000000005,
+            1.85,
+            2.7960708418492772
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 4944,
+          "matchedOriginalBodyTriangles": 4944,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.7190000000000003
+        ]
+      }
+    },
+    {
+      "candidateId": "SKY-22",
+      "name": "마리나 베이 샌즈",
+      "entryDesign": {
+        "styleId": "sky-22-boat",
+        "description": "중앙 호텔 탑에 붙는 밝은 곡선 로비",
+        "kind": "boat",
+        "canopy": "boat",
+        "surround": "cream",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.65,
+        "leafHeight": 1.9,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.13,
+          2.0768443410454402
+        ],
+        "portalBounds": {
+          "min": [
+            -1.005,
+            0.18,
+            1.5904923382126692
+          ],
+          "max": [
+            1.005,
+            2.3000000000000003,
+            2.00184434104544
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.627,
+            0.34,
+            1.88184434104544
+          ],
+          [
+            -0.627,
+            0.65,
+            1.850576261734809
+          ],
+          [
+            -0.627,
+            1.05,
+            1.8103358800639577
+          ],
+          [
+            -0.627,
+            1.5,
+            1.765256786578197
+          ],
+          [
+            -0.627,
+            1.85,
+            1.7304923382126693
+          ],
+          [
+            0.0,
+            0.34,
+            1.88184434104544
+          ],
+          [
+            0.0,
+            0.65,
+            1.850576261734809
+          ],
+          [
+            0.0,
+            1.05,
+            1.8103358800639577
+          ],
+          [
+            0.0,
+            1.5,
+            1.765256786578197
+          ],
+          [
+            0.0,
+            1.85,
+            1.7304923382126693
+          ],
+          [
+            0.627,
+            0.34,
+            1.88184434104544
+          ],
+          [
+            0.627,
+            0.65,
+            1.850576261734809
+          ],
+          [
+            0.627,
+            1.05,
+            1.8103358800639577
+          ],
+          [
+            0.627,
+            1.5,
+            1.7652567865781972
+          ],
+          [
+            0.627,
+            1.85,
+            1.7304923382126693
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 4788,
+          "matchedOriginalBodyTriangles": 4788,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.6189999999999998
+        ]
+      }
+    },
+    {
+      "candidateId": "SKY-24",
+      "name": "더 보우",
+      "entryDesign": {
+        "styleId": "sky-24-bow",
+        "description": "활형 평면을 잇는 삼각 격자 곡면 현관",
+        "kind": "bow",
+        "canopy": "bow",
+        "surround": "silver",
+        "leafMaterial": "blueframe",
+        "leafWidth": 1.5,
+        "leafHeight": 1.95,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.155,
+          2.437468794293528
+        ],
+        "portalBounds": {
+          "min": [
+            -0.9299999999999999,
+            0.18,
+            1.9796452376114395
+          ],
+          "max": [
+            0.9299999999999999,
+            2.35,
+            2.3624687942935276
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.5700000000000001,
+            0.34,
+            2.1196452376114396
+          ],
+          [
+            -0.5700000000000001,
+            0.65,
+            2.11964523761144
+          ],
+          [
+            -0.5700000000000001,
+            1.05,
+            2.148986864830704
+          ],
+          [
+            -0.5700000000000001,
+            1.5,
+            2.1196452376114396
+          ],
+          [
+            -0.5700000000000001,
+            1.85,
+            2.11964523761144
+          ],
+          [
+            0.0,
+            0.34,
+            2.2424687942935275
+          ],
+          [
+            0.0,
+            0.65,
+            2.15
+          ],
+          [
+            0.0,
+            1.05,
+            2.15
+          ],
+          [
+            0.0,
+            1.5,
+            2.15
+          ],
+          [
+            0.0,
+            1.85,
+            2.15
+          ],
+          [
+            0.5700000000000001,
+            0.34,
+            2.11964523761144
+          ],
+          [
+            0.5700000000000001,
+            0.65,
+            2.11964523761144
+          ],
+          [
+            0.5700000000000001,
+            1.05,
+            2.1508027558634537
+          ],
+          [
+            0.5700000000000001,
+            1.5,
+            2.11964523761144
+          ],
+          [
+            0.5700000000000001,
+            1.85,
+            2.11964523761144
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 3512,
+          "matchedOriginalBodyTriangles": 3512,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.7190000000000003
+        ]
+      }
+    },
+    {
+      "candidateId": "TWR-03",
+      "name": "도쿄 스카이트리",
+      "entryDesign": {
+        "styleId": "twr-03-lattice",
+        "description": "삼각 격자 다리에 연결하는 유리 전실",
+        "kind": "lattice",
+        "canopy": "faceted",
+        "surround": "white",
+        "leafMaterial": "blueframe",
+        "leafWidth": 1.45,
+        "leafHeight": 1.95,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          -0.11054949415112869,
+          1.155,
+          3.5287570955247882
+        ],
+        "portalBounds": {
+          "min": [
+            -1.0155494941511287,
+            0.18,
+            2.7169700721808105
+          ],
+          "max": [
+            0.7944505058488713,
+            2.35,
+            3.453757095524788
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.6615494941511286,
+            1.05,
+            3.2501338996766953
+          ],
+          [
+            -0.11054949415112869,
+            0.34,
+            3.333757095524788
+          ],
+          [
+            -0.11054949415112869,
+            0.65,
+            3.300819595524788
+          ],
+          [
+            -0.11054949415112869,
+            1.05,
+            3.258319595524788
+          ],
+          [
+            -0.11054949415112869,
+            1.5,
+            3.210507095524788
+          ],
+          [
+            -0.11054949415112869,
+            1.85,
+            3.173319595524788
+          ],
+          [
+            0.44045050584887124,
+            0.65,
+            2.8569700721808107
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 13132,
+          "matchedOriginalBodyTriangles": 13132,
+          "sourceToPreviousOffset": [
+            0.11054949415112869,
+            0.0,
+            0.10599999999999987
+          ],
+          "sourceToCurrentOffset": [
+            0.11054949415112869,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          -0.11054949415112869,
+          0.86,
+          3.819
+        ]
+      }
+    },
+    {
+      "candidateId": "CUL-01",
+      "name": "시드니 오페라하우스",
+      "entryDesign": {
+        "styleId": "cul-01-shell",
+        "description": "공연장 기단에 붙는 작은 돛형 캐노피",
+        "kind": "shell",
+        "canopy": "shell",
+        "surround": "white",
+        "leafMaterial": "blueframe",
+        "leafWidth": 1.75,
+        "leafHeight": 1.85,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          -3.2,
+          1.105,
+          5.4213355846348215
+        ],
+        "portalBounds": {
+          "min": [
+            -4.255,
+            0.18,
+            4.479555005344011
+          ],
+          "max": [
+            -2.1450000000000005,
+            2.2500000000000004,
+            5.346335584634821
+          ]
+        },
+        "bodyContacts": [
+          [
+            -3.865,
+            0.34,
+            5.226335584634821
+          ],
+          [
+            -3.865,
+            0.65,
+            5.226335584634821
+          ],
+          [
+            -3.865,
+            1.05,
+            4.844350666092341
+          ],
+          [
+            -3.865,
+            1.5,
+            4.645747452228144
+          ],
+          [
+            -3.2,
+            0.34,
+            5.226335584634821
+          ],
+          [
+            -3.2,
+            0.65,
+            5.226335584634821
+          ],
+          [
+            -3.2,
+            1.05,
+            5.219141633395734
+          ],
+          [
+            -3.2,
+            1.5,
+            4.884459103382689
+          ],
+          [
+            -3.2,
+            1.85,
+            4.619555005344011
+          ],
+          [
+            -2.535,
+            0.34,
+            5.226335584634821
+          ],
+          [
+            -2.535,
+            0.65,
+            5.226335584634821
+          ],
+          [
+            -2.535,
+            1.05,
+            4.842255481657572
+          ],
+          [
+            -2.535,
+            1.5,
+            4.644854200972127
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 12144,
+          "matchedOriginalBodyTriangles": 12144,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.07966441536517932
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            -0.026335584634820997
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          6.04533558463482
+        ]
+      }
+    },
+    {
+      "candidateId": "CUL-05",
+      "name": "로터스 템플",
+      "entryDesign": {
+        "styleId": "cul-05-petal",
+        "description": "꽃잎과 닮은 뾰족한 흰 석재 입구",
+        "kind": "petal",
+        "canopy": "petal",
+        "surround": "white",
+        "leafMaterial": "bronze",
+        "leafWidth": 1.5,
+        "leafHeight": 1.95,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.155,
+          5.995
+        ],
+        "portalBounds": {
+          "min": [
+            -0.9299999999999999,
+            0.18,
+            4.166154744429467
+          ],
+          "max": [
+            0.9299999999999999,
+            2.35,
+            5.92
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.5700000000000001,
+            0.34,
+            5.750131461790223
+          ],
+          [
+            -0.5700000000000001,
+            1.05,
+            5.240651882656661
+          ],
+          [
+            0.0,
+            0.34,
+            5.8
+          ],
+          [
+            0.0,
+            0.65,
+            5.681610496193702
+          ],
+          [
+            0.0,
+            1.05,
+            5.22184311975939
+          ],
+          [
+            0.5700000000000001,
+            0.34,
+            5.750131461790223
+          ],
+          [
+            0.5700000000000001,
+            1.05,
+            5.24075357609612
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 1020,
+          "matchedOriginalBodyTriangles": 1020,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10600000000000032
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          7.218999999999999
+        ]
+      }
+    },
+    {
+      "candidateId": "CUL-06",
+      "name": "미래박물관",
+      "entryDesign": {
+        "styleId": "cul-06-ellipse",
+        "description": "토러스 아래쪽 외피에 맞춘 타원 문틀",
+        "kind": "ellipse",
+        "canopy": "ellipse",
+        "surround": "silver",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.5,
+        "leafHeight": 1.8,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.08,
+          1.3287164245311367
+        ],
+        "portalBounds": {
+          "min": [
+            -0.9299999999999999,
+            0.18,
+            0.30376978601428706
+          ],
+          "max": [
+            0.9299999999999999,
+            2.2,
+            1.2537164245311367
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.5700000000000001,
+            0.65,
+            0.8424598671780822
+          ],
+          [
+            -0.5700000000000001,
+            1.05,
+            1.0766323783353138
+          ],
+          [
+            -0.5700000000000001,
+            1.5,
+            1.1337164245311366
+          ],
+          [
+            -0.5700000000000001,
+            1.85,
+            1.063971009607565
+          ],
+          [
+            0.0,
+            0.34,
+            0.44376978601428707
+          ],
+          [
+            0.0,
+            0.65,
+            0.8553835127292915
+          ],
+          [
+            0.0,
+            1.05,
+            1.0803806714171196
+          ],
+          [
+            0.0,
+            1.5,
+            1.1301087632620341
+          ],
+          [
+            0.0,
+            1.85,
+            1.0558371041050811
+          ],
+          [
+            0.5700000000000001,
+            0.65,
+            0.842503549271906
+          ],
+          [
+            0.5700000000000001,
+            1.05,
+            1.0766510481990141
+          ],
+          [
+            0.5700000000000001,
+            1.5,
+            1.1337062886587939
+          ],
+          [
+            0.5700000000000001,
+            1.85,
+            1.0639696963208778
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 5132,
+          "matchedOriginalBodyTriangles": 5132,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          2.269
+        ]
+      }
+    },
+    {
+      "candidateId": "CUL-07",
+      "name": "베이징 국가체육장",
+      "entryDesign": {
+        "styleId": "cul-07-weave",
+        "description": "경기장 외벽 격자와 겹쳐 연결한 넓은 게이트",
+        "kind": "weave",
+        "canopy": "weave",
+        "surround": "silver",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.85,
+        "leafHeight": 1.9,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.13,
+          6.70486086573731
+        ],
+        "portalBounds": {
+          "min": [
+            -1.105,
+            0.18,
+            6.125025850305733
+          ],
+          "max": [
+            1.105,
+            2.3000000000000003,
+            6.62986086573731
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.7030000000000001,
+            0.34,
+            6.265025850305733
+          ],
+          [
+            -0.7030000000000001,
+            0.65,
+            6.265025850305733
+          ],
+          [
+            -0.7030000000000001,
+            1.05,
+            6.502617104439361
+          ],
+          [
+            -0.7030000000000001,
+            1.5,
+            6.265025850305733
+          ],
+          [
+            -0.7030000000000001,
+            1.85,
+            6.265025850305733
+          ],
+          [
+            0.0,
+            0.34,
+            6.50986086573731
+          ],
+          [
+            0.0,
+            0.65,
+            6.3
+          ],
+          [
+            0.0,
+            1.05,
+            6.3
+          ],
+          [
+            0.0,
+            1.5,
+            6.493081847630496
+          ],
+          [
+            0.0,
+            1.85,
+            6.3
+          ],
+          [
+            0.7030000000000001,
+            0.34,
+            6.502532757739874
+          ],
+          [
+            0.7030000000000001,
+            0.65,
+            6.265025850305733
+          ],
+          [
+            0.7030000000000001,
+            1.05,
+            6.265025850305733
+          ],
+          [
+            0.7030000000000001,
+            1.5,
+            6.265025850305733
+          ],
+          [
+            0.7030000000000001,
+            1.85,
+            6.265025850305733
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 14764,
+          "matchedOriginalBodyTriangles": 14764,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10600000000000032
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          7.019
+        ]
+      }
+    },
+    {
+      "candidateId": "CUL-10",
+      "name": "오디 도서관",
+      "entryDesign": {
+        "styleId": "cul-10-timber",
+        "description": "목재 세로살과 얇은 처마를 잇는 입구",
+        "kind": "timber",
+        "canopy": "flat",
+        "surround": "lightwood",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.75,
+        "leafHeight": 1.9,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.13,
+          3.8100000000000005
+        ],
+        "portalBounds": {
+          "min": [
+            -1.055,
+            0.18,
+            3.285
+          ],
+          "max": [
+            1.055,
+            2.3000000000000003,
+            3.7350000000000003
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.665,
+            0.34,
+            3.425
+          ],
+          [
+            -0.665,
+            0.65,
+            3.425
+          ],
+          [
+            -0.665,
+            1.05,
+            3.425
+          ],
+          [
+            -0.665,
+            1.5,
+            3.425
+          ],
+          [
+            -0.665,
+            1.85,
+            3.425
+          ],
+          [
+            0.0,
+            0.34,
+            3.615
+          ],
+          [
+            0.0,
+            0.65,
+            3.615
+          ],
+          [
+            0.0,
+            1.05,
+            3.615
+          ],
+          [
+            0.0,
+            1.5,
+            3.615
+          ],
+          [
+            0.0,
+            1.85,
+            3.615
+          ],
+          [
+            0.665,
+            0.34,
+            3.425
+          ],
+          [
+            0.665,
+            0.65,
+            3.425
+          ],
+          [
+            0.665,
+            1.05,
+            3.425
+          ],
+          [
+            0.665,
+            1.5,
+            3.425
+          ],
+          [
+            0.665,
+            1.85,
+            3.425
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 688,
+          "matchedOriginalBodyTriangles": 688,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.07499999999999996
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.9189999999999996
+        ]
+      }
+    },
+    {
+      "candidateId": "HER-05",
+      "name": "아야 소피아",
+      "entryDesign": {
+        "styleId": "her-05-byzantine",
+        "description": "벽돌과 밝은 석재 띠의 깊은 둥근 아치",
+        "kind": "byzantine",
+        "canopy": "arch",
+        "surround": "brick",
+        "leafMaterial": "walnut",
+        "leafWidth": 1.65,
+        "leafHeight": 2.1,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.23,
+          5.695
+        ],
+        "portalBounds": {
+          "min": [
+            -1.005,
+            0.18,
+            5.36
+          ],
+          "max": [
+            1.005,
+            2.5000000000000004,
+            5.62
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.627,
+            0.34,
+            5.5
+          ],
+          [
+            -0.627,
+            0.65,
+            5.5
+          ],
+          [
+            -0.627,
+            1.05,
+            5.5
+          ],
+          [
+            -0.627,
+            1.5,
+            5.5
+          ],
+          [
+            -0.627,
+            1.85,
+            5.5
+          ],
+          [
+            0.0,
+            0.34,
+            5.5
+          ],
+          [
+            0.0,
+            0.65,
+            5.5
+          ],
+          [
+            0.0,
+            1.05,
+            5.5
+          ],
+          [
+            0.0,
+            1.5,
+            5.5
+          ],
+          [
+            0.0,
+            1.85,
+            5.5
+          ],
+          [
+            0.627,
+            0.34,
+            5.5
+          ],
+          [
+            0.627,
+            0.65,
+            5.5
+          ],
+          [
+            0.627,
+            1.05,
+            5.5
+          ],
+          [
+            0.627,
+            1.5,
+            5.5
+          ],
+          [
+            0.627,
+            1.85,
+            5.5
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 2234,
+          "matchedOriginalBodyTriangles": 2234,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10600000000000032
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          6.9190000000000005
+        ]
+      }
+    },
+    {
+      "candidateId": "HER-06",
+      "name": "성 바실리 대성당",
+      "entryDesign": {
+        "styleId": "her-06-onion",
+        "description": "붉은 벽돌과 흰 아치 띠의 성당 문",
+        "kind": "onion",
+        "canopy": "pointed",
+        "surround": "brick",
+        "leafMaterial": "walnut",
+        "leafWidth": 1.45,
+        "leafHeight": 2.05,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.2049999999999998,
+          5.3950000000000005
+        ],
+        "portalBounds": {
+          "min": [
+            -0.905,
+            0.18,
+            4.467768327132425
+          ],
+          "max": [
+            0.905,
+            2.45,
+            5.32
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.5509999999999999,
+            0.34,
+            5.2
+          ],
+          [
+            -0.5509999999999999,
+            0.65,
+            5.2
+          ],
+          [
+            -0.5509999999999999,
+            1.05,
+            5.2
+          ],
+          [
+            -0.5509999999999999,
+            1.5,
+            4.607768327132424
+          ],
+          [
+            -0.5509999999999999,
+            1.85,
+            4.607768327132424
+          ],
+          [
+            0.0,
+            0.34,
+            5.2
+          ],
+          [
+            0.0,
+            0.65,
+            5.2
+          ],
+          [
+            0.0,
+            1.05,
+            5.2
+          ],
+          [
+            0.0,
+            1.5,
+            4.836
+          ],
+          [
+            0.0,
+            1.85,
+            4.836
+          ],
+          [
+            0.5509999999999999,
+            0.34,
+            5.2
+          ],
+          [
+            0.5509999999999999,
+            0.65,
+            5.2
+          ],
+          [
+            0.5509999999999999,
+            1.05,
+            5.2
+          ],
+          [
+            0.5509999999999999,
+            1.5,
+            4.607768327132424
+          ],
+          [
+            0.5509999999999999,
+            1.85,
+            4.607768327132424
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 8808,
+          "matchedOriginalBodyTriangles": 8808,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10600000000000032
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          6.718999999999999
+        ]
+      }
+    },
+    {
+      "candidateId": "HER-07",
+      "name": "노이슈반슈타인성",
+      "entryDesign": {
+        "styleId": "her-07-gothic",
+        "description": "오른쪽 성채 본관 석벽에 붙는 첨두 아치 목재문",
+        "kind": "gothic",
+        "canopy": "pointed",
+        "surround": "cream",
+        "leafMaterial": "walnut",
+        "leafWidth": 1.55,
+        "leafHeight": 2.15,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          3.8,
+          1.255,
+          1.0116678011539209
+        ],
+        "portalBounds": {
+          "min": [
+            2.8449999999999998,
+            0.18,
+            0.060000000000000164
+          ],
+          "max": [
+            4.755,
+            2.5500000000000003,
+            0.9366678011539208
+          ]
+        },
+        "bodyContacts": [
+          [
+            3.211,
+            0.34,
+            0.20000000000000018
+          ],
+          [
+            3.211,
+            0.65,
+            0.20000000000000018
+          ],
+          [
+            3.211,
+            1.05,
+            0.20000000000000018
+          ],
+          [
+            3.211,
+            1.5,
+            0.20000000000000018
+          ],
+          [
+            3.211,
+            1.85,
+            0.20000000000000018
+          ],
+          [
+            3.8,
+            0.34,
+            0.20000000000000018
+          ],
+          [
+            3.8,
+            0.65,
+            0.20000000000000018
+          ],
+          [
+            3.8,
+            1.05,
+            0.20000000000000018
+          ],
+          [
+            3.8,
+            1.5,
+            0.20000000000000018
+          ],
+          [
+            3.8,
+            1.85,
+            0.20000000000000018
+          ],
+          [
+            4.389,
+            0.34,
+            0.8166678011539208
+          ],
+          [
+            4.389,
+            0.65,
+            0.8166678011539208
+          ],
+          [
+            4.389,
+            1.05,
+            0.8166678011539208
+          ],
+          [
+            4.389,
+            1.5,
+            0.8166678011539208
+          ],
+          [
+            4.389,
+            1.85,
+            0.8166678011539208
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 2788,
+          "matchedOriginalBodyTriangles": 2788,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10600000000000032
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          6.9190000000000005
+        ]
+      }
+    },
+    {
+      "candidateId": "INF-04",
+      "name": "주얼 창이",
+      "entryDesign": {
+        "styleId": "inf-04-dome",
+        "description": "돔의 격자와 이어지는 곡선 유리 전실",
+        "kind": "dome",
+        "canopy": "round",
+        "surround": "silver",
+        "leafMaterial": "blueframe",
+        "leafWidth": 1.65,
+        "leafHeight": 1.9,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.13,
+          6.9188430474692435
+        ],
+        "portalBounds": {
+          "min": [
+            -1.005,
+            0.18,
+            6.096246195657736
+          ],
+          "max": [
+            1.005,
+            2.3000000000000003,
+            6.843843047469244
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.627,
+            0.34,
+            6.647647310536334
+          ],
+          [
+            -0.627,
+            0.65,
+            6.624198454313614
+          ],
+          [
+            -0.627,
+            1.05,
+            6.539221965050341
+          ],
+          [
+            -0.627,
+            1.5,
+            6.3916665466025755
+          ],
+          [
+            -0.627,
+            1.85,
+            6.236246195657735
+          ],
+          [
+            0.0,
+            0.34,
+            6.723843047469243
+          ],
+          [
+            0.0,
+            0.65,
+            6.7003941912465255
+          ],
+          [
+            0.0,
+            1.05,
+            6.616221664975253
+          ],
+          [
+            0.0,
+            1.5,
+            6.4702975934534805
+          ],
+          [
+            0.0,
+            1.85,
+            6.317390893684443
+          ],
+          [
+            0.627,
+            0.34,
+            6.647647310536334
+          ],
+          [
+            0.627,
+            0.65,
+            6.624198454313614
+          ],
+          [
+            0.627,
+            1.05,
+            6.539221965050341
+          ],
+          [
+            0.627,
+            1.5,
+            6.3916665466025755
+          ],
+          [
+            0.627,
+            1.85,
+            6.236246195657735
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 17772,
+          "matchedOriginalBodyTriangles": 17772,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10600000000000032
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.09764147337499773
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          7.218999999999999
+        ]
+      }
+    },
+    {
+      "candidateId": "INF-05",
+      "name": "TWA 플라이트 센터",
+      "entryDesign": {
+        "styleId": "inf-05-wing",
+        "description": "나비형 지붕을 축약한 날개 캐노피",
+        "kind": "wing",
+        "canopy": "shell",
+        "surround": "white",
+        "leafMaterial": "blueframe",
+        "leafWidth": 1.75,
+        "leafHeight": 1.85,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.105,
+          3.7950000000000004
+        ],
+        "portalBounds": {
+          "min": [
+            -1.055,
+            0.18,
+            3.46
+          ],
+          "max": [
+            1.055,
+            2.2500000000000004,
+            3.72
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.665,
+            0.34,
+            3.6
+          ],
+          [
+            -0.665,
+            0.65,
+            3.6
+          ],
+          [
+            -0.665,
+            1.05,
+            3.6
+          ],
+          [
+            -0.665,
+            1.5,
+            3.6
+          ],
+          [
+            -0.665,
+            1.85,
+            3.6
+          ],
+          [
+            0.0,
+            0.34,
+            3.6
+          ],
+          [
+            0.0,
+            0.65,
+            3.6
+          ],
+          [
+            0.0,
+            1.05,
+            3.6
+          ],
+          [
+            0.0,
+            1.5,
+            3.6
+          ],
+          [
+            0.0,
+            1.85,
+            3.6
+          ],
+          [
+            0.665,
+            0.34,
+            3.6
+          ],
+          [
+            0.665,
+            0.65,
+            3.6
+          ],
+          [
+            0.665,
+            1.05,
+            3.6
+          ],
+          [
+            0.665,
+            1.5,
+            3.6
+          ],
+          [
+            0.665,
+            1.85,
+            3.6
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 1320,
+          "matchedOriginalBodyTriangles": 1320,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10600000000000032
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          5.318999999999999
+        ]
+      }
+    },
+    {
+      "candidateId": "INF-06",
+      "name": "리에주 기유맹역",
+      "entryDesign": {
+        "styleId": "inf-06-ribs",
+        "description": "역사 지붕과 이어지는 반복 흰 리브 현관",
+        "kind": "ribs",
+        "canopy": "ribs",
+        "surround": "white",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.85,
+        "leafHeight": 2.05,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.2049999999999998,
+          6.125
+        ],
+        "portalBounds": {
+          "min": [
+            -1.105,
+            0.18,
+            5.279609475540811
+          ],
+          "max": [
+            1.105,
+            5.4799999999999995,
+            6.050000000000001
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.7030000000000001,
+            0.34,
+            5.93
+          ],
+          [
+            -0.7030000000000001,
+            5.35,
+            5.7906762745781215
+          ],
+          [
+            0.0,
+            0.34,
+            5.93
+          ],
+          [
+            0.0,
+            5.35,
+            5.7906762745781215
+          ],
+          [
+            0.0,
+            5.4,
+            5.4196094755408115
+          ],
+          [
+            0.7030000000000001,
+            0.34,
+            5.93
+          ],
+          [
+            0.7030000000000001,
+            5.35,
+            5.7906762745781215
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 17208,
+          "matchedOriginalBodyTriangles": 17208,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10600000000000032
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.06999999999999984
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          6.4190000000000005
+        ]
+      }
+    },
+    {
+      "candidateId": "SKY-17",
+      "name": "아쿠아 타워",
+      "entryDesign": {
+        "styleId": "sky-17-wave",
+        "description": "물결 발코니와 이어지는 얇은 곡선 문두",
+        "kind": "wave",
+        "canopy": "wave",
+        "surround": "white",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.4,
+        "leafHeight": 1.85,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.105,
+          2.519234056402777
+        ],
+        "portalBounds": {
+          "min": [
+            -0.8799999999999999,
+            0.18,
+            1.56
+          ],
+          "max": [
+            0.8799999999999999,
+            2.2500000000000004,
+            2.444234056402777
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.5319999999999999,
+            0.34,
+            1.7
+          ],
+          [
+            -0.5319999999999999,
+            0.65,
+            1.7
+          ],
+          [
+            -0.5319999999999999,
+            1.05,
+            2.324234056402777
+          ],
+          [
+            -0.5319999999999999,
+            1.5,
+            1.7
+          ],
+          [
+            -0.5319999999999999,
+            1.85,
+            1.7
+          ],
+          [
+            0.0,
+            0.34,
+            1.7
+          ],
+          [
+            0.0,
+            0.65,
+            1.7
+          ],
+          [
+            0.0,
+            1.05,
+            2.3083348754051447
+          ],
+          [
+            0.0,
+            1.5,
+            1.7
+          ],
+          [
+            0.0,
+            1.85,
+            1.7
+          ],
+          [
+            0.5319999999999999,
+            0.34,
+            1.7
+          ],
+          [
+            0.5319999999999999,
+            0.65,
+            1.7
+          ],
+          [
+            0.5319999999999999,
+            1.05,
+            2.264666039569737
+          ],
+          [
+            0.5319999999999999,
+            1.5,
+            1.7
+          ],
+          [
+            0.5319999999999999,
+            1.85,
+            1.7
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 5496,
+          "matchedOriginalBodyTriangles": 5496,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.1060000000000001
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          3.519
+        ]
+      }
+    },
+    {
+      "candidateId": "SKY-19",
+      "name": "알 함라 타워",
+      "entryDesign": {
+        "styleId": "sky-19-blade",
+        "description": "큰 석재 절삭면을 잇는 두꺼운 곡선 문틀",
+        "kind": "blade",
+        "canopy": "sloped",
+        "surround": "cream",
+        "leafMaterial": "blueframe",
+        "leafWidth": 1.3,
+        "leafHeight": 2.0,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.18,
+          3.484676145112824
+        ],
+        "portalBounds": {
+          "min": [
+            -0.8300000000000001,
+            0.18,
+            3.093738149222345
+          ],
+          "max": [
+            0.8300000000000001,
+            2.4000000000000004,
+            3.4096761451128237
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.49400000000000005,
+            0.34,
+            3.2533036194525504
+          ],
+          [
+            -0.49400000000000005,
+            0.65,
+            3.2475602589298838
+          ],
+          [
+            -0.49400000000000005,
+            1.05,
+            3.240149471158701
+          ],
+          [
+            -0.49400000000000005,
+            1.5,
+            3.2362999378959945
+          ],
+          [
+            -0.49400000000000005,
+            1.85,
+            3.233738149222345
+          ],
+          [
+            0.0,
+            0.34,
+            3.2896761451128236
+          ],
+          [
+            0.0,
+            0.65,
+            3.2840630981259973
+          ],
+          [
+            0.0,
+            1.05,
+            3.278401104897398
+          ],
+          [
+            0.0,
+            1.5,
+            3.275192464458416
+          ],
+          [
+            0.0,
+            1.85,
+            3.272696855228096
+          ],
+          [
+            0.49400000000000005,
+            0.34,
+            3.252683900542567
+          ],
+          [
+            0.49400000000000005,
+            0.65,
+            3.247096268007118
+          ],
+          [
+            0.49400000000000005,
+            1.05,
+            3.243624075984967
+          ],
+          [
+            0.49400000000000005,
+            1.5,
+            3.240439388383297
+          ],
+          [
+            0.49400000000000005,
+            1.85,
+            3.237962409137553
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 16248,
+          "matchedOriginalBodyTriangles": 16248,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10600000000000032
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          4.119
+        ]
+      }
+    },
+    {
+      "candidateId": "TWR-07",
+      "name": "광저우타워",
+      "entryDesign": {
+        "styleId": "twr-07-lattice",
+        "description": "비틀린 격자와 이어지는 곡선 유리 전실",
+        "kind": "lattice",
+        "canopy": "wave",
+        "surround": "white",
+        "leafMaterial": "blueframe",
+        "leafWidth": 1.45,
+        "leafHeight": 1.9,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.13,
+          3.630401484834419
+        ],
+        "portalBounds": {
+          "min": [
+            -0.905,
+            0.18,
+            0.18325625842204074
+          ],
+          "max": [
+            0.905,
+            2.3000000000000003,
+            3.5554014848344186
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.5509999999999999,
+            0.34,
+            0.32325625842204075
+          ],
+          [
+            -0.5509999999999999,
+            0.65,
+            0.32325625842204075
+          ],
+          [
+            -0.5509999999999999,
+            1.05,
+            0.32325625842204075
+          ],
+          [
+            -0.5509999999999999,
+            1.5,
+            0.32325625842204075
+          ],
+          [
+            -0.5509999999999999,
+            1.85,
+            0.32325625842204075
+          ],
+          [
+            0.0,
+            0.65,
+            0.64
+          ],
+          [
+            0.0,
+            1.05,
+            0.64
+          ],
+          [
+            0.0,
+            1.5,
+            0.64
+          ],
+          [
+            0.0,
+            1.85,
+            0.64
+          ],
+          [
+            0.5509999999999999,
+            0.34,
+            0.32325625842204075
+          ],
+          [
+            0.5509999999999999,
+            0.65,
+            0.32325625842204075
+          ],
+          [
+            0.5509999999999999,
+            1.05,
+            0.32325625842204075
+          ],
+          [
+            0.5509999999999999,
+            1.5,
+            0.32325625842204075
+          ],
+          [
+            0.5509999999999999,
+            1.85,
+            0.3232562584220408
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 16632,
+          "matchedOriginalBodyTriangles": 16632,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10600000000000032
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          4.019
+        ]
+      }
+    },
+    {
+      "candidateId": "CUL-02",
+      "name": "빌바오 구겐하임 미술관",
+      "entryDesign": {
+        "styleId": "cul-02-ribbon",
+        "description": "금속 곡면 매스를 잇는 리본형 유리 입구",
+        "kind": "ribbon",
+        "canopy": "wave",
+        "surround": "silver",
+        "leafMaterial": "glassdeep",
+        "leafWidth": 1.65,
+        "leafHeight": 1.9,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.13,
+          5.249843465246439
+        ],
+        "portalBounds": {
+          "min": [
+            -1.005,
+            0.18,
+            4.352475134522622
+          ],
+          "max": [
+            1.005,
+            2.3000000000000003,
+            5.174843465246439
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.627,
+            0.34,
+            5.054843465246439
+          ],
+          [
+            -0.627,
+            0.65,
+            5.054386371031917
+          ],
+          [
+            -0.627,
+            1.05,
+            5.052650170085854
+          ],
+          [
+            -0.627,
+            1.5,
+            5.049678473583423
+          ],
+          [
+            -0.627,
+            1.85,
+            5.04658846220402
+          ],
+          [
+            0.0,
+            0.34,
+            4.920764543245489
+          ],
+          [
+            0.0,
+            0.65,
+            4.921979970027731
+          ],
+          [
+            0.0,
+            1.05,
+            4.926666959980259
+          ],
+          [
+            0.0,
+            1.5,
+            4.934705325727526
+          ],
+          [
+            0.0,
+            1.85,
+            4.943137670868481
+          ],
+          [
+            0.627,
+            0.34,
+            4.492475134522621
+          ],
+          [
+            0.627,
+            0.65,
+            4.498008929117506
+          ],
+          [
+            0.627,
+            1.05,
+            4.518203976545249
+          ],
+          [
+            0.627,
+            1.5,
+            4.5534918091161485
+          ],
+          [
+            0.627,
+            1.85,
+            4.589826987979858
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 10400,
+          "matchedOriginalBodyTriangles": 10400,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10600000000000032
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          6.318999999999999
+        ]
+      }
+    },
+    {
+      "candidateId": "CUL-04",
+      "name": "헤이다르 알리예프 센터",
+      "entryDesign": {
+        "styleId": "cul-04-flow",
+        "description": "흰 지붕의 흐름을 이어받은 부드러운 문두",
+        "kind": "flow",
+        "canopy": "wave",
+        "surround": "white",
+        "leafMaterial": "blueframe",
+        "leafWidth": 1.75,
+        "leafHeight": 1.9,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.13,
+          5.4675
+        ],
+        "portalBounds": {
+          "min": [
+            -1.055,
+            0.18,
+            5.1325
+          ],
+          "max": [
+            1.055,
+            2.3000000000000003,
+            5.3925
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.665,
+            0.34,
+            5.2725
+          ],
+          [
+            -0.665,
+            0.65,
+            5.2725
+          ],
+          [
+            -0.665,
+            1.05,
+            5.2725
+          ],
+          [
+            -0.665,
+            1.5,
+            5.2725
+          ],
+          [
+            -0.665,
+            1.85,
+            5.2725
+          ],
+          [
+            0.0,
+            0.34,
+            5.2725
+          ],
+          [
+            0.0,
+            0.65,
+            5.2725
+          ],
+          [
+            0.0,
+            1.05,
+            5.2725
+          ],
+          [
+            0.0,
+            1.5,
+            5.2725
+          ],
+          [
+            0.0,
+            1.85,
+            5.2725
+          ],
+          [
+            0.665,
+            0.34,
+            5.2725
+          ],
+          [
+            0.665,
+            0.65,
+            5.2725
+          ],
+          [
+            0.665,
+            1.05,
+            5.2725
+          ],
+          [
+            0.665,
+            1.5,
+            5.2725
+          ],
+          [
+            0.665,
+            1.85,
+            5.2725
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 10844,
+          "matchedOriginalBodyTriangles": 10844,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10600000000000032
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.1275000000000004
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          5.619
+        ]
+      }
+    },
+    {
+      "candidateId": "CUL-11",
+      "name": "동대문디자인플라자",
+      "entryDesign": {
+        "styleId": "cul-11-flow",
+        "description": "은빛 곡면에 매립하는 둥근 테두리 현관",
+        "kind": "flow",
+        "canopy": "wave",
+        "surround": "silver",
+        "leafMaterial": "blueframe",
+        "leafWidth": 1.75,
+        "leafHeight": 1.85,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.105,
+          6.172386197294411
+        ],
+        "portalBounds": {
+          "min": [
+            -1.055,
+            0.18,
+            5.785
+          ],
+          "max": [
+            1.055,
+            2.2500000000000004,
+            6.097386197294411
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.665,
+            0.34,
+            5.925
+          ],
+          [
+            -0.665,
+            0.65,
+            5.925
+          ],
+          [
+            -0.665,
+            1.05,
+            5.925
+          ],
+          [
+            -0.665,
+            1.5,
+            5.925
+          ],
+          [
+            -0.665,
+            1.85,
+            5.925
+          ],
+          [
+            0.0,
+            0.34,
+            5.977386197294411
+          ],
+          [
+            0.0,
+            0.65,
+            5.938890025448925
+          ],
+          [
+            0.0,
+            1.05,
+            5.925
+          ],
+          [
+            0.0,
+            1.5,
+            5.925
+          ],
+          [
+            0.0,
+            1.85,
+            5.925
+          ],
+          [
+            0.665,
+            0.34,
+            5.972363110164457
+          ],
+          [
+            0.665,
+            0.65,
+            5.950848146111617
+          ],
+          [
+            0.665,
+            1.05,
+            5.925
+          ],
+          [
+            0.665,
+            1.5,
+            5.925
+          ],
+          [
+            0.665,
+            1.85,
+            5.925
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 13836,
+          "matchedOriginalBodyTriangles": 13836,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10600000000000032
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          6.619
+        ]
+      }
+    },
+    {
+      "candidateId": "CUL-12",
+      "name": "카타르 국립박물관",
+      "entryDesign": {
+        "styleId": "cul-12-discs",
+        "description": "사막장미 원반 세 장이 교차하는 입구",
+        "kind": "discs",
+        "canopy": "discs",
+        "surround": "sand",
+        "leafMaterial": "walnut",
+        "leafWidth": 1.7,
+        "leafHeight": 1.9,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.4414493576088958,
+          5.959040581997588
+        ],
+        "portalBounds": {
+          "min": [
+            -1.03,
+            0.4914493576088959,
+            3.56
+          ],
+          "max": [
+            1.03,
+            2.611449357608896,
+            5.884040581997588
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.646,
+            0.651449357608896,
+            3.7
+          ],
+          [
+            -0.646,
+            0.9614493576088959,
+            3.816383887821934
+          ],
+          [
+            -0.646,
+            1.361449357608896,
+            3.75142162928381
+          ],
+          [
+            -0.646,
+            2.161449357608896,
+            4.022181766082932
+          ],
+          [
+            0.0,
+            0.651449357608896,
+            3.865073675692814
+          ],
+          [
+            0.0,
+            0.9614493576088959,
+            3.704963922934591
+          ],
+          [
+            0.0,
+            1.361449357608896,
+            3.7
+          ],
+          [
+            0.0,
+            2.161449357608896,
+            4.399993449055746
+          ],
+          [
+            0.646,
+            0.651449357608896,
+            3.7536537108054713
+          ],
+          [
+            0.646,
+            0.9614493576088959,
+            3.7
+          ],
+          [
+            0.646,
+            1.361449357608896,
+            3.7
+          ],
+          [
+            0.646,
+            1.811449357608896,
+            3.7
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 1584,
+          "matchedOriginalBodyTriangles": 1584,
+          "sourceToPreviousOffset": [
+            0.0,
+            -0.3114493576088959,
+            0.10600000000000032
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            -0.3114493576088959,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          1.1714493576088958,
+          6.318999999999999
+        ]
+      }
+    },
+    {
+      "candidateId": "HER-08",
+      "name": "몽생미셸 수도원",
+      "entryDesign": {
+        "styleId": "her-08-gothic",
+        "description": "수도원 석재 부벽과 이어지는 고딕 문틀",
+        "kind": "gothic",
+        "canopy": "pointed",
+        "surround": "stone",
+        "leafMaterial": "walnut",
+        "leafWidth": 1.5,
+        "leafHeight": 2.1,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.23,
+          6.575
+        ],
+        "portalBounds": {
+          "min": [
+            -0.9299999999999999,
+            0.18,
+            5.86
+          ],
+          "max": [
+            0.9299999999999999,
+            2.5000000000000004,
+            6.5
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.5700000000000001,
+            0.34,
+            6.0
+          ],
+          [
+            -0.5700000000000001,
+            0.65,
+            6.0
+          ],
+          [
+            -0.5700000000000001,
+            1.05,
+            6.0
+          ],
+          [
+            -0.5700000000000001,
+            1.5,
+            6.0
+          ],
+          [
+            -0.5700000000000001,
+            1.85,
+            6.0
+          ],
+          [
+            0.0,
+            0.34,
+            6.0
+          ],
+          [
+            0.0,
+            0.65,
+            6.0
+          ],
+          [
+            0.0,
+            1.05,
+            6.0
+          ],
+          [
+            0.0,
+            1.5,
+            6.0
+          ],
+          [
+            0.0,
+            1.85,
+            6.0
+          ],
+          [
+            0.0,
+            2.22,
+            6.38
+          ],
+          [
+            0.5700000000000001,
+            0.34,
+            6.0
+          ],
+          [
+            0.5700000000000001,
+            0.65,
+            6.0
+          ],
+          [
+            0.5700000000000001,
+            1.05,
+            6.0
+          ],
+          [
+            0.5700000000000001,
+            1.5,
+            6.0
+          ],
+          [
+            0.5700000000000001,
+            1.85,
+            6.0
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 4856,
+          "matchedOriginalBodyTriangles": 4856,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10600000000000032
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          6.9190000000000005
+        ]
+      }
+    },
+    {
+      "candidateId": "HER-13",
+      "name": "사그라다 파밀리아",
+      "entryDesign": {
+        "styleId": "her-13-organic",
+        "description": "가지처럼 갈라지는 돌기둥과 유기적 문두",
+        "kind": "organic",
+        "canopy": "branch",
+        "surround": "sand",
+        "leafMaterial": "walnut",
+        "leafWidth": 1.65,
+        "leafHeight": 2.1,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.23,
+          6.183991869381245
+        ],
+        "portalBounds": {
+          "min": [
+            -1.005,
+            0.18,
+            5.66
+          ],
+          "max": [
+            1.005,
+            2.5000000000000004,
+            6.108991869381245
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.627,
+            0.34,
+            5.8
+          ],
+          [
+            -0.627,
+            0.65,
+            5.8
+          ],
+          [
+            -0.627,
+            1.05,
+            5.8
+          ],
+          [
+            -0.627,
+            1.5,
+            5.8
+          ],
+          [
+            -0.627,
+            1.85,
+            5.8
+          ],
+          [
+            0.0,
+            0.34,
+            5.988991869381245
+          ],
+          [
+            0.0,
+            0.65,
+            5.988991869381245
+          ],
+          [
+            0.0,
+            1.05,
+            5.988991869381245
+          ],
+          [
+            0.0,
+            1.5,
+            5.988991869381245
+          ],
+          [
+            0.0,
+            1.85,
+            5.988991869381245
+          ],
+          [
+            0.627,
+            0.34,
+            5.8
+          ],
+          [
+            0.627,
+            0.65,
+            5.8
+          ],
+          [
+            0.627,
+            1.05,
+            5.8
+          ],
+          [
+            0.627,
+            1.5,
+            5.8
+          ],
+          [
+            0.627,
+            1.85,
+            5.8
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 12364,
+          "matchedOriginalBodyTriangles": 12364,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10600000000000032
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          7.218999999999999
+        ]
+      }
+    },
+    {
+      "candidateId": "HER-14",
+      "name": "앙코르와트",
+      "entryDesign": {
+        "styleId": "her-14-khmer",
+        "description": "층단 기단에 맞춘 돌 상인방과 격자 목재문",
+        "kind": "khmer",
+        "canopy": "stepped",
+        "surround": "stone",
+        "leafMaterial": "walnut",
+        "leafWidth": 1.55,
+        "leafHeight": 1.95,
+        "separationBefore": null,
+        "attachmentMethod": "above-foundation body triangle intersection inside overlapping structural portal volume; no bounding-slab door placement",
+        "doorCentre": [
+          0.0,
+          1.155,
+          7.115
+        ],
+        "portalBounds": {
+          "min": [
+            -0.9550000000000001,
+            0.18,
+            5.135000000000002
+          ],
+          "max": [
+            0.9550000000000001,
+            2.35,
+            7.040000000000001
+          ]
+        },
+        "bodyContacts": [
+          [
+            -0.5890000000000001,
+            0.34,
+            6.875000000000002
+          ],
+          [
+            -0.5890000000000001,
+            0.65,
+            6.92
+          ],
+          [
+            0.0,
+            0.34,
+            6.875000000000002
+          ],
+          [
+            0.0,
+            0.65,
+            6.92
+          ],
+          [
+            0.5890000000000001,
+            0.34,
+            6.875000000000002
+          ],
+          [
+            0.5890000000000001,
+            0.65,
+            6.92
+          ]
+        ],
+        "bodyProof": {
+          "unchangedSourceBodyTriangles": 9812,
+          "matchedOriginalBodyTriangles": 9812,
+          "sourceToPreviousOffset": [
+            0.0,
+            0.0,
+            0.10600000000000032
+          ],
+          "sourceToCurrentOffset": [
+            0.0,
+            0.0,
+            0.029999999999999805
+          ]
+        },
+        "previousDoorCentre": [
+          0.0,
+          0.86,
+          7.218999999999999
+        ]
+      }
+    }
+  ]
+}

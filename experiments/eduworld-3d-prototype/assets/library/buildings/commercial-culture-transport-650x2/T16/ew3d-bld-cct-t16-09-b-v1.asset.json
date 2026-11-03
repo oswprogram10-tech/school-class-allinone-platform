@@ -1,0 +1,53 @@
+{
+  "number": 1298,
+  "assetId": "ew3d-bld-cct-t16-09-b-v1",
+  "candidateId": "T16-09",
+  "groupId": "T16",
+  "domain": "교통",
+  "family": "통합환승·교통 지원",
+  "name": "보행교 승강기 출입동",
+  "koreanName": "보행교 승강기 출입동",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "lift-entrance",
+  "interiorType": "none",
+  "assetUnit": "독립 건물/복합시설 후보",
+  "visualFocus": "보행 환승·대기·종합 안내·관제",
+  "sourceRefs": [
+    "rail",
+    "transport",
+    "industry"
+  ],
+  "glb": "T16/ew3d-bld-cct-t16-09-b-v1.glb",
+  "preview": "T16/ew3d-bld-cct-t16-09-b-v1-preview.png",
+  "rearPreview": "T16/ew3d-bld-cct-t16-09-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 2.9528,
+    "depth": 2.5058,
+    "height": 6.66
+  },
+  "dimensions": {
+    "width": 2.9528,
+    "depth": 2.5058,
+    "height": 6.66
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 1.06291,
+    "side": "+Z"
+  },
+  "triangles": 316,
+  "bytes": 45384,
+  "geometrySHA256": "e4bfaed42c6b44f575e6bd5cabdd57dff69499f41df35749aaa283a0f05a54f7",
+  "fileSHA256": "f9f5c99397c8dabd1024e3176a360ed947b4cbe6a7df0c3748764e41cf3b53fa",
+  "collisionRecommendation": "non-blocking decorative open structure; no indoor portal",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

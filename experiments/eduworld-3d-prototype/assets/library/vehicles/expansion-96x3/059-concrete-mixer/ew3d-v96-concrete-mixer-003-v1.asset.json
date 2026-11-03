@@ -1,0 +1,160 @@
+{
+  "number": 59,
+  "groupNumber": 10,
+  "group": "건설 장비",
+  "name": "콘크리트 믹서차",
+  "slug": "concrete-mixer",
+  "identifyingStructure": "경사진 회전 드럼",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "콘크리트 믹서차",
+  "scientificName": "concrete mixer",
+  "form": "concrete-mixer",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 3,
+  "variantName": "다단 장비·운반형",
+  "visualSignature": "3축 바퀴 · 분리 운전석 · 경사진 이중 원추 드럼 · 붐 길이·보강부 설계 3",
+  "designFeatures": [
+    "3축 바퀴",
+    "분리 운전석",
+    "경사진 이중 원추 드럼",
+    "붐 길이·보강부 설계 3"
+  ],
+  "assetId": "ew3d-v96-concrete-mixer-003-v1",
+  "glb": "059-concrete-mixer/ew3d-v96-concrete-mixer-003-v1.glb",
+  "preview": "059-concrete-mixer/ew3d-v96-concrete-mixer-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.442,
+    "depth": 4.3213,
+    "height": 1.8455
+  },
+  "triangles": 2732,
+  "bytes": 353952,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.6,
+        0.2827290945327288,
+        1.3172500000000005
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.6,
+        0.2827290945327288,
+        1.3172500000000005
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-2": {
+      "position": [
+        0.6,
+        0.2827290945327288,
+        0.6270500000000003
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-3": {
+      "position": [
+        -0.6,
+        0.2827290945327288,
+        0.6270500000000003
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-4": {
+      "position": [
+        0.6,
+        0.2827290945327288,
+        -1.4029500000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-5": {
+      "position": [
+        -0.6,
+        0.2827290945327288,
+        -1.4029500000000001
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "cab-6": {
+      "position": [
+        -0.0,
+        0.9112290945327287,
+        -1.48415
+      ],
+      "kind": "driver-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -2.1606500000000004
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "5da5091aef818da64d736c0d414f883b691c27b80523b4ef18c108ec1ed9056a",
+  "fileSHA256": "8eb4ae475502336624a8c62354b45dcac63867d9b09c6d705d4b5e4a3d5d2d98",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

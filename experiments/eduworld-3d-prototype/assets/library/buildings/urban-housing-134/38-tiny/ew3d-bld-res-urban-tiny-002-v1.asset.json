@@ -1,0 +1,82 @@
+{
+  "number": 127,
+  "typeNumber": 38,
+  "family": "tiny",
+  "typeName": "소형 주택",
+  "groupNumber": 6,
+  "group": "소형·모듈·이동식 주거",
+  "variant": 2,
+  "variantName": "다락형",
+  "name": "소형 주택 · 다락형",
+  "features": "다락형",
+  "assetId": "ew3d-bld-res-urban-tiny-002-v1",
+  "glb": "38-tiny/ew3d-bld-res-urban-tiny-002-v1.glb",
+  "dimensions": {
+    "width": 2.86,
+    "depth": 4.415,
+    "height": 3.1783
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 2.1275,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 680,
+  "bytes": 92264,
+  "geometrySHA256": "e1e00c6dd96cbbd331df51f97f060e3d4f0df696178052a28f0ffe63dffbc211",
+  "fileSHA256": "146dbf170dbc7d0980efca05539779ec251ef861f4cdd05ddea2c7503cfe34c8",
+  "preview": "38-tiny/ew3d-bld-res-urban-tiny-002-v1-oblique.png",
+  "frontPreview": "38-tiny/ew3d-bld-res-urban-tiny-002-v1-front.png",
+  "sidePreview": "38-tiny/ew3d-bld-res-urban-tiny-002-v1-side.png",
+  "koreanName": "소형 주택",
+  "englishName": "urban tiny structure 2",
+  "dimensionsGameUnits": {
+    "width": 2.86,
+    "depth": 4.415,
+    "height": 3.1783
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        0.985,
+        -0.2625
+      ],
+      "size": [
+        2.5,
+        1.65,
+        3.5
+      ],
+      "rotation": 0,
+      "floors": 1
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 38,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

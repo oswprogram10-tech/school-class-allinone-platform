@@ -1,0 +1,62 @@
+{
+  "number": 427,
+  "koreanName": "이끼 덮인 쓰러진 나무",
+  "scientificName": "designed landscape asset",
+  "group": "쓰러진 고목",
+  "groupNumber": 16,
+  "kind": "extra",
+  "form": "fallen-log",
+  "designIndex": 8,
+  "variantCount": 1,
+  "seed": 12083,
+  "height": 1.0,
+  "slug": "fallen-log-09",
+  "placement": "ground-root",
+  "sourceScope": "게임용 독자 조형",
+  "visualSignature": "이끼 덮인 쓰러진 나무",
+  "variant": 1,
+  "variantName": "이끼 덮인 쓰러진 나무",
+  "assetId": "ew3d-nature-landscape-plus-fallen-log-09-001-v1",
+  "glb": "427-fallen-log-09/ew3d-nature-landscape-plus-fallen-log-09-001-v1.glb",
+  "preview": "427-fallen-log-09/ew3d-nature-landscape-plus-fallen-log-09-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.211,
+    "depth": 0.4791,
+    "height": 0.4881
+  },
+  "triangles": 1368,
+  "bytes": 179016,
+  "anchors": {
+    "interaction": {
+      "position": [
+        0.0,
+        0.31953808489263735,
+        0.49994602963515283
+      ],
+      "kind": "optional-inspect-trigger"
+    },
+    "placement": {
+      "position": [
+        0.0,
+        0.019538084892637336,
+        -5.397036484718065e-05
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "5cb2aa51d451373cfb0ea59c642ef3c50c9a549527f51ca47f4e25f5ceb805b5",
+  "fileSHA256": "a35ea0e7a8d2a3758ac93c487f3abf6a7c2c5e745e6c8978c83ef7b7b174be3e",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

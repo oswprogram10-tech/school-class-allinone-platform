@@ -1,0 +1,77 @@
+{
+  "number": 85,
+  "koreanName": "칠레측백",
+  "scientificName": "Fitzroya cupressoides",
+  "slug": "fitzroya-cupressoides",
+  "groupNumber": 17,
+  "group": "그 밖의 침엽수",
+  "architecture": "fitzroya",
+  "signature": "높고 가는 줄기·비늘잎 잔가지",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-fitzroya-cupressoides-002-v1",
+  "glb": "085-fitzroya-cupressoides/ew3d-nature-conifer-fitzroya-cupressoides-002-v1.glb",
+  "preview": "085-fitzroya-cupressoides/ew3d-nature-conifer-fitzroya-cupressoides-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.1253,
+    "depth": 4.9162,
+    "height": 9.3232
+  },
+  "triangles": 13562,
+  "bytes": 1716436,
+  "geometrySHA256": "66678fff6ba0a086b4e8c870876ceb63265273df229c88eef5fdf8bad2d591e2",
+  "fileSHA256": "cf972907188c3c2c4e85c36aab9224d5709edb0c463f221fa28732610b974048",
+  "anchors": {
+    "root": {
+      "position": [
+        0.02680265506289814,
+        0.020776671277629777,
+        -0.2543372357642413
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.016456792380776623,
+        1.9359766712776296,
+        -0.19549517989549262
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.5464847245617893,
+        9.09517667127763,
+        -0.584350697209119
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.4099439999999999,
+      "height": 1.9151999999999998,
+      "center": [
+        0.02680265506289814,
+        0.9783766712776296,
+        -0.2543372357642413
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

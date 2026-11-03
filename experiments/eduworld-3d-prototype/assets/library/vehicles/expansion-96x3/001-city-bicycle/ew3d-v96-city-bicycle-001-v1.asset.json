@@ -1,0 +1,80 @@
+{
+  "number": 1,
+  "groupNumber": 1,
+  "group": "자전거",
+  "name": "바구니 시티 자전거",
+  "slug": "city-bicycle",
+  "identifyingStructure": "낮은 프레임·앞바구니",
+  "status": "generated",
+  "existingGLB": "ew3d-vehicle-bicycle-001-v1.glb",
+  "existingVariationName": "바구니 시티 자전거",
+  "newGLBCreated": true,
+  "koreanName": "바구니 시티 자전거",
+  "scientificName": "city bicycle",
+  "form": "city-bicycle",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 1,
+  "variantName": "기본 차체·장비형",
+  "visualSignature": "앞 바구니 · 프레임·운반부 구성 1",
+  "designFeatures": [
+    "앞 바구니",
+    "프레임·운반부 구성 1"
+  ],
+  "assetId": "ew3d-v96-city-bicycle-001-v1",
+  "glb": "001-city-bicycle/ew3d-v96-city-bicycle-001-v1.glb",
+  "preview": "001-city-bicycle/ew3d-v96-city-bicycle-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.44,
+    "depth": 1.8388,
+    "height": 1.0484
+  },
+  "triangles": 1640,
+  "bytes": 213308,
+  "frontAxis": "-Z",
+  "anchors": {
+    "rider-seat": {
+      "position": [
+        -0.0,
+        1.0173982698923638,
+        0.24
+      ],
+      "kind": "seat",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -0.9193982698923638
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "8732ff3436f712874995aa02a15dde1f2f11e27c6b8584592dd88e86dd528a8f",
+  "fileSHA256": "ac98141467ae67be39d1f23e5ed5405560d2bf974fc1840fae8a977d5d58ee39",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

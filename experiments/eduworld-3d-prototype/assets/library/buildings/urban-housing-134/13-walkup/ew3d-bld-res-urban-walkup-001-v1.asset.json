@@ -1,0 +1,96 @@
+{
+  "number": 41,
+  "typeNumber": 13,
+  "family": "walkup",
+  "typeName": "계단식 저층 아파트",
+  "groupNumber": 3,
+  "group": "저층~고층 공동주택",
+  "variant": 1,
+  "variantName": "중앙 계단실",
+  "name": "계단식 저층 아파트 · 중앙 계단실",
+  "features": "중앙 계단실",
+  "assetId": "ew3d-bld-res-urban-walkup-001-v1",
+  "glb": "13-walkup/ew3d-bld-res-urban-walkup-001-v1.glb",
+  "dimensions": {
+    "width": 6.0,
+    "depth": 4.97,
+    "height": 5.39
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 2.405,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 2728,
+  "bytes": 350368,
+  "geometrySHA256": "cb8b390e8ab2236af73c93fc00a52e6fcbe4489c4cbd3bc809aea964729572db",
+  "fileSHA256": "c00c28103e3698f98cac333f397b1bbec0553794b17bf5f989eb64bc3ffff5e1",
+  "preview": "13-walkup/ew3d-bld-res-urban-walkup-001-v1-oblique.png",
+  "frontPreview": "13-walkup/ew3d-bld-res-urban-walkup-001-v1-front.png",
+  "sidePreview": "13-walkup/ew3d-bld-res-urban-walkup-001-v1-side.png",
+  "koreanName": "계단식 저층 아파트",
+  "englishName": "urban walkup structure 1",
+  "dimensionsGameUnits": {
+    "width": 6.0,
+    "depth": 4.97,
+    "height": 5.39
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        2.635,
+        -0.535
+      ],
+      "size": [
+        5.6,
+        4.949999999999999,
+        3.5
+      ],
+      "rotation": 0,
+      "floors": 3
+    },
+    {
+      "center": [
+        0.0,
+        2.635,
+        1.215
+      ],
+      "size": [
+        1.05,
+        4.949999999999999,
+        1.1
+      ],
+      "rotation": 0,
+      "floors": 3
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 13,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

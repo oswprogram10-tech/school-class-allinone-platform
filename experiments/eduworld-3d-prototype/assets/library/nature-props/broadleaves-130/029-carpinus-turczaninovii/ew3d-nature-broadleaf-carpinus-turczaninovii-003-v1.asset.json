@@ -1,0 +1,80 @@
+{
+  "number": 29,
+  "koreanName": "소사나무",
+  "scientificName": "Carpinus turczaninovii",
+  "slug": "carpinus-turczaninovii",
+  "groupNumber": 6,
+  "group": "서어나무",
+  "architecture": "hornbeam",
+  "leafType": "toothed",
+  "signature": "작은 잎·낮게 갈라지는 섬 수형",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 3,
+  "variantName": "갈라진 줄기·비대칭 수형",
+  "assetId": "ew3d-nature-broadleaf-carpinus-turczaninovii-003-v1",
+  "glb": "029-carpinus-turczaninovii/ew3d-nature-broadleaf-carpinus-turczaninovii-003-v1.glb",
+  "preview": "029-carpinus-turczaninovii/ew3d-nature-broadleaf-carpinus-turczaninovii-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.0545,
+    "depth": 4.7822,
+    "height": 3.7189
+  },
+  "triangles": 3336,
+  "bytes": 427596,
+  "geometrySHA256": "c2582a607d94a885b64d0e7100ee8c7993e71b6e135716e091f8c075b9115068",
+  "fileSHA256": "bae6daf80c1f4b4e89e27854f637765a988ca8a1cba4cc32adbbd9b3825c7bdd",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.20986578488501695,
+        0.011558044574900362,
+        -0.03724209456103966
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.064562089175978,
+        1.2345980445749005,
+        0.06446022017290537
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.179734419174153,
+        2.9927180445749,
+        0.2809158393854326
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.1926288,
+      "height": 1.2230400000000001,
+      "center": [
+        -0.20986578488501695,
+        0.6230780445749005,
+        -0.03724209456103966
+      ]
+    }
+  ],
+  "notes": [
+    "Forked/multiple stems share a connected base; use a host collision hull for the lower stem group if required.",
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "number": 131,
+  "koreanName": "터석사초",
+  "scientificName": "Carex stricta",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "sedge",
+  "height": 0.55,
+  "seed": 1625333746,
+  "variantCount": 2,
+  "slug": "carex-stricta",
+  "source": {
+    "title": "Wisconsin DNR wetland ecology",
+    "url": "https://dnr.wisconsin.gov/topic/wetlands/ecology"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "사초형 잎과 작은 갈색 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-stricta-001-v1",
+  "glb": "131-carex-stricta/ew3d-nature-landscape-plus-carex-stricta-001-v1.glb",
+  "preview": "131-carex-stricta/ew3d-nature-landscape-plus-carex-stricta-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.605,
+    "depth": 0.5203,
+    "height": 0.588
+  },
+  "triangles": 2472,
+  "bytes": 318460,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.11091918224236051,
+        0.00048497612428758746,
+        -0.038745121596650084
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.09930218802495751,
+        0.00048497612428758746,
+        0.04298949217023661
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.010080817757639499,
+        0.00048497612428758746,
+        -0.038745121596650084
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "28c204b4aef20714f7fdb9a581bbec7c48c8eac99c57353c9d87237d9fb379cd",
+  "fileSHA256": "7f05a20150e4e61f9b2074e4a2ed177644c52780809b657f7838f08e04e96678",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

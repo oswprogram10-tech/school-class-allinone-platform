@@ -1,0 +1,53 @@
+ cloud/IDENTITY_SCHEMA.md                           |  8 +-
+ cloud/README.md                                    |  4 +-
+ cloud/classroom_data.py                            |  9 +--
+ cloud/deployment-state.json                        | 24 +++---
+ cloud/identity.py                                  | 87 ++++++++++++++++++++--
+ cloud/identity_routes.py                           |  5 --
+ cloud/learning_extensions.py                       | 36 +++++----
+ cloud/site/cloud-game-content-student.js           |  2 +-
+ cloud/site/cloud-games.js                          |  2 +-
+ cloud/site/cloud-learning-ui.js                    | 51 +++++++------
+ cloud/site/game-content-teacher.html               |  2 +-
+ cloud/site/game-entry.html                         |  2 +-
+ cloud/site/game-entry.js                           |  2 +-
+ cloud/site/game-sdk-cloud.js                       |  2 +-
+ cloud/site/online-scope.html                       |  6 +-
+ cloud/site/student-entry.html                      |  4 +-
+ cloud/site/student-entry.js                        | 16 +---
+ docs/live-school-signup-release-2026-10-22.json    | 42 +++++------
+ scripts/firebase_prepare.py                        | 13 ++--
+ tests/run_online_stage2_browser.js                 |  7 +-
+ tests/test_firebase_account_setup.py               | 59 +++++++++++++--
+ tests/test_firebase_cloud_ui.js                    | 22 +++---
+ .../essay.css"                                     | 32 ++++++++
+ .../essay.js"                                      | 77 +++++++++++++++++--
+ 24 files changed, 370 insertions(+), 144 deletions(-)
+ M cloud/IDENTITY_SCHEMA.md
+ M cloud/README.md
+ M cloud/classroom_data.py
+ M cloud/deployment-state.json
+ M cloud/identity.py
+ M cloud/identity_routes.py
+ M cloud/learning_extensions.py
+ M cloud/site/cloud-game-content-student.js
+ M cloud/site/cloud-games.js
+ M cloud/site/cloud-learning-ui.js
+ M cloud/site/game-content-teacher.html
+ M cloud/site/game-entry.html
+ M cloud/site/game-entry.js
+ M cloud/site/game-sdk-cloud.js
+ M cloud/site/online-scope.html
+ M cloud/site/student-entry.html
+ M cloud/site/student-entry.js
+ M docs/live-school-signup-release-2026-10-22.json
+ M scripts/firebase_prepare.py
+ M tests/run_online_stage2_browser.js
+ M tests/test_firebase_account_setup.py
+ M tests/test_firebase_cloud_ui.js
+ M "\355\225\231\354\203\235\354\232\251_\355\224\204\353\241\234\352\267\270\353\236\250/essay.css"
+ M "\355\225\231\354\203\235\354\232\251_\355\224\204\353\241\234\352\267\270\353\236\250/essay.js"
+?? .mece/runs/codex-nav-fixes-review-20261023/fixture/
+?? .mece/runs/codex-nav-review-20261023/fixture/
+?? .mece/runs/public-home-20261024/
+?? .mece/runs/site-preview-20261023/

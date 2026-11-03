@@ -1,0 +1,77 @@
+{
+  "number": 49,
+  "koreanName": "키프로스시다",
+  "scientificName": "Cedrus brevifolia",
+  "slug": "cedrus-brevifolia",
+  "groupNumber": 10,
+  "group": "시다·미송류",
+  "architecture": "flatcedar",
+  "signature": "짧은 잎 다발·넓게 퍼지는 가지",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-cedrus-brevifolia-002-v1",
+  "glb": "049-cedrus-brevifolia/ew3d-nature-conifer-cedrus-brevifolia-002-v1.glb",
+  "preview": "049-cedrus-brevifolia/ew3d-nature-conifer-cedrus-brevifolia-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 6.1882,
+    "depth": 5.591,
+    "height": 4.6617
+  },
+  "triangles": 7918,
+  "bytes": 1005220,
+  "geometrySHA256": "35b6084e78b9325a4786a8546d5cad662a538021521b864b735b54dc006eb607",
+  "fileSHA256": "dcb99510dea51c8cfb902fd3f0a4205474ccefcf53de2f1da925c6fc58866b9d",
+  "anchors": {
+    "root": {
+      "position": [
+        0.2642594939013807,
+        0.013097199047555122,
+        -0.1625770342330135
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.2768648360663317,
+        1.6090971990475549,
+        -0.1046239080184353
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.04586664068303481,
+        4.459097199047555,
+        -0.2115905729030327
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.25621499999999997,
+      "height": 1.5959999999999999,
+      "center": [
+        0.2642594939013807,
+        0.8110971990475551,
+        -0.1625770342330135
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

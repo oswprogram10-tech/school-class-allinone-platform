@@ -1,0 +1,171 @@
+{
+  "number": 122,
+  "groupNumber": 21,
+  "group": "환경·공공 관리",
+  "name": "재활용 선별 작업자",
+  "slug": "recycling-sorter",
+  "kind": "character",
+  "identifyingFeatures": "작업복·장갑·분류 집게와 상자",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "재활용 선별 작업자",
+  "scientificName": "recycling sorter",
+  "form": "recycling-sorter",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-recycling-sorter-002-v1",
+  "glb": "122-recycling-sorter/ew3d-c132-recycling-sorter-002-v1.glb",
+  "preview": "122-recycling-sorter/ew3d-c132-recycling-sorter-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9124,
+    "depth": 0.3592,
+    "height": 1.7825
+  },
+  "nominalBodyHeightGameUnits": 1.748,
+  "triangles": 2860,
+  "bytes": 370936,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.40252674392150645,
+        1.2776706009226528,
+        0.0956390246038022
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.36198107466335966,
+        0.9739620154574322,
+        0.0956390246038022
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        0.005950830819371873,
+        1.6072467797016357,
+        0.1040381378983921
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.08964872788964928,
+        1.6072467797016357,
+        0.1040381378983921
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        0.047799779354510574,
+        1.591851896231502,
+        -0.030033493519737428
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        0.047799779354510574,
+        0.0,
+        0.006620990932961639
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.09148726156574585,
+        0.0,
+        -0.050978913206994034
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.187086820274767,
+        0.0,
+        0.0642208950729173
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        0.047799779354510574,
+        1.068216404050087,
+        0.5773836774107042
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        0.047799779354510574,
+        0.05,
+        0.17960473550643685
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "짧은 머리",
+    "coverall 역할 의상",
+    "single 정적 자세",
+    "hairnet 머리 장비",
+    "pouch 착용 소품",
+    "tongs 손 도구",
+    "tongs 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "coverall",
+    "headgear": "hairnet",
+    "primary": "tongs",
+    "secondary": "pouch",
+    "pose": "single"
+  },
+  "visualSignature": "짧은 머리 · coverall 역할 의상 · single 정적 자세 · hairnet 머리 장비 · pouch 착용 소품 · tongs 손 도구 · tongs 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "61e2d9d04fd1615a2a71b096f681962e1ba9519cd2a5750e9f9fb17fb591f8ac",
+  "fileSHA256": "f1fa63794c561f01df5d664f553ceb48e81f4b6d72eac1f4b704cea17a3b97cf",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "122-recycling-sorter/ew3d-c132-recycling-sorter-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

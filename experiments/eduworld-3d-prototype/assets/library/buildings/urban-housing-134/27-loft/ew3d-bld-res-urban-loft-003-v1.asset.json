@@ -1,0 +1,96 @@
+{
+  "number": 95,
+  "typeNumber": 27,
+  "family": "loft",
+  "typeName": "창고 전환 로프트 주거",
+  "groupNumber": 4,
+  "group": "상업·작업·전환 주거",
+  "variant": 3,
+  "variantName": "보존벽과 새 주거층",
+  "name": "창고 전환 로프트 주거 · 보존벽과 새 주거층",
+  "features": "보존벽과 새 주거층",
+  "assetId": "ew3d-bld-res-urban-loft-003-v1",
+  "glb": "27-loft/ew3d-bld-res-urban-loft-003-v1.glb",
+  "dimensions": {
+    "width": 6.7,
+    "depth": 5.32,
+    "height": 7.04
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 2.58,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 3812,
+  "bytes": 486984,
+  "geometrySHA256": "233d509a24ee80d9d96e79f57bb9c2fecbec7c56a54b1d3075ea35b3699807e7",
+  "fileSHA256": "2bab56cfa079a54ca92ecd91e47a4aa68d1f889614a890bcad4812c29e55aef8",
+  "preview": "27-loft/ew3d-bld-res-urban-loft-003-v1-oblique.png",
+  "frontPreview": "27-loft/ew3d-bld-res-urban-loft-003-v1-front.png",
+  "sidePreview": "27-loft/ew3d-bld-res-urban-loft-003-v1-side.png",
+  "koreanName": "창고 전환 로프트 주거",
+  "englishName": "urban loft structure 3",
+  "dimensionsGameUnits": {
+    "width": 6.7,
+    "depth": 5.32,
+    "height": 7.04
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.81,
+        -0.26
+      ],
+      "size": [
+        6.3,
+        3.3,
+        4.4
+      ],
+      "rotation": 0,
+      "floors": 2
+    },
+    {
+      "center": [
+        -0.65,
+        5.11,
+        -0.66
+      ],
+      "size": [
+        4.9,
+        3.3,
+        3.6
+      ],
+      "rotation": 0,
+      "floors": 2
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 27,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

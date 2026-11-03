@@ -1,0 +1,77 @@
+{
+  "number": 2,
+  "koreanName": "곰솔",
+  "scientificName": "Pinus thunbergii",
+  "slug": "pinus-thunbergii",
+  "groupNumber": 1,
+  "group": "익숙한 소나무류",
+  "architecture": "pine",
+  "signature": "검은 수피·굵은 가지·단단한 2엽 다발",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-pinus-thunbergii-001-v1",
+  "glb": "002-pinus-thunbergii/ew3d-nature-conifer-pinus-thunbergii-001-v1.glb",
+  "preview": "002-pinus-thunbergii/ew3d-nature-conifer-pinus-thunbergii-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.0582,
+    "depth": 4.4901,
+    "height": 5.755
+  },
+  "triangles": 6194,
+  "bytes": 787900,
+  "geometrySHA256": "39d57542c22d511a3078f47d8047e991b1ea2f0d4827b15e6c2d830a4171b58e",
+  "fileSHA256": "7bcdbe17308c1b84d69043f358f41e5f1f87c5bd2fc930336fd6021be382eddf",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.1467902346781469,
+        0.00718941456642053,
+        -0.20591999744444323
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.08762486012313184,
+        1.4911894145664206,
+        -0.17512786020762472
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.2721193690119031,
+        5.28068941456642,
+        -0.31551093388917084
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.238235,
+      "height": 1.484,
+      "center": [
+        -0.1467902346781469,
+        0.7491894145664205,
+        -0.20591999744444323
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

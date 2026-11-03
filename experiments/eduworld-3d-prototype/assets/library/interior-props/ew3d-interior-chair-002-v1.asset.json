@@ -1,0 +1,46 @@
+{
+  "number": 34,
+  "slug": "chair",
+  "koreanName": "의자·스툴",
+  "variant": 2,
+  "variantName": "등받이 의자",
+  "group": "실내 가구",
+  "folder": "interior-props",
+  "assetId": "ew3d-interior-chair-002",
+  "glb": "interior-props/ew3d-interior-chair-002-v1.glb",
+  "preview": "interior-props/ew3d-interior-chair-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.55,
+    "depth": 0.43,
+    "height": 0.85
+  },
+  "triangles": 168,
+  "bytes": 26736,
+  "geometrySHA256": "e5a36ba7cc43c458c6c8c91b9fe4a6bc4125e70155faf9aac03c4ab58c8a7c68",
+  "fileSHA256": "5f526f02bc2f999df958a035b8c364169c51551dd1ece1e868af100d7a306431",
+  "anchors": {
+    "sit": {
+      "position": [
+        0.0,
+        0.433,
+        0.0
+      ],
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "좌면 높이0.35~0.45. 네 발·등받이·좌면을 연결하고 앉기 접속점의 높이·정면을 기록합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

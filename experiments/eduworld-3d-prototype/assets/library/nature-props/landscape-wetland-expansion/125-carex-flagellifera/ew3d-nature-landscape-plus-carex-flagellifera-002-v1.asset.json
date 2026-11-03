@@ -1,0 +1,81 @@
+{
+  "number": 125,
+  "koreanName": "위핑브라운세지",
+  "scientificName": "Carex flagellifera",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "hair-sedge",
+  "height": 0.35,
+  "seed": 3017584038,
+  "variantCount": 2,
+  "slug": "carex-flagellifera",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가는 갈색·녹색 사초 잎",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-carex-flagellifera-002-v1",
+  "glb": "125-carex-flagellifera/ew3d-nature-landscape-plus-carex-flagellifera-002-v1.glb",
+  "preview": "125-carex-flagellifera/ew3d-nature-landscape-plus-carex-flagellifera-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6392,
+    "depth": 0.6544,
+    "height": 0.4083
+  },
+  "triangles": 6096,
+  "bytes": 775564,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.12608550835879034,
+        0.00034066765208736664,
+        0.036390440629203546
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1240952959262823,
+        0.00034066765208736664,
+        0.13366138593855628
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.005326113882530393,
+        0.00034066765208736664,
+        -0.10705827057241299
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.017914491641209646,
+        0.00034066765208736664,
+        0.036390440629203546
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "1976cc5abe28cfec05d302cfb63ed838b2693452b72549bd7adaa2946db2dcbd",
+  "fileSHA256": "7ee640abd484fb2bc512ee522e68333698cfd7ce1119d4c40407ba53fd5363b6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,116 @@
+{
+  "number": 3,
+  "family": "hanok",
+  "group": "한옥",
+  "region": "한국",
+  "variant": 3,
+  "slug": "neowa",
+  "name": "너와 산촌집",
+  "features": "나무판 지붕·목재 벽체·돌기단",
+  "assetId": "glb:regional-hanok-003",
+  "glb": "01-hanok/ew3d-bld-res-hanok-003-v1.glb",
+  "preview": "01-hanok/ew3d-bld-res-hanok-003-v1-preview.png",
+  "rearPreview": "01-hanok/ew3d-bld-res-hanok-003-v1-rear.png",
+  "dimensions": {
+    "width": 4.14,
+    "depth": 3.77,
+    "height": 3.1483
+  },
+  "bounds": {
+    "min": [
+      -2.07,
+      0.0,
+      -1.885
+    ],
+    "max": [
+      2.07,
+      3.1483,
+      1.885
+    ]
+  },
+  "triangles": 2036,
+  "bytes": 262212,
+  "geometrySHA256": "178026284a726e4e4aa2c87820310bdbef73f091a80ff8d76e409c0d1ef589e8",
+  "fileSHA256": "295ec3f19e75f54d187c9fc554d1d0e3be9606f556f1574ee38c77ec2d72ecba",
+  "entrance": {
+    "x": 0.17,
+    "y": 0.15,
+    "z": 1.985
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": false,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.17,
+        1.08,
+        -0.465
+      ],
+      "size": [
+        3.2,
+        1.8,
+        2.35
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-hanok-003",
+    "name": "너와 산촌집",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 4.14,
+      "depth": 3.77,
+      "height": 3.1483
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 4.14,
+      "depth": 3.77,
+      "height": 3.1483
+    },
+    "entrance": {
+      "x": 0.17,
+      "z": 1.985
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/01-hanok/ew3d-bld-res-hanok-003-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/01-hanok/ew3d-bld-res-hanok-003-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

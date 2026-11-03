@@ -1,0 +1,55 @@
+{
+  "candidateId": "CUL-03",
+  "assetId": "ew3d-landmark-cul-03-v1",
+  "koreanName": "루브르 피라미드",
+  "englishName": "Louvre Pyramid",
+  "group": "현대 문화건축",
+  "glb": "CUL-03/ew3d-landmark-cul-03-v1.glb",
+  "preview": "CUL-03/ew3d-landmark-cul-03-v1-preview.png",
+  "sidePreview": "CUL-03/ew3d-landmark-cul-03-v1-side.png",
+  "rearPreview": "CUL-03/ew3d-landmark-cul-03-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 12.3,
+    "depth": 13.825,
+    "height": 7.3298
+  },
+  "triangles": 2380,
+  "bytes": 306592,
+  "geometrySHA256": "203da65d9310461f13a5565a885d44a6106b15d5546c3272d42b015670c48a18",
+  "fileSHA256": "c39ff38710f3c541320cd802a50bf5299b9cee00272f9faa78e19e6eb1a72c09",
+  "entrance": {
+    "x": 0.0,
+    "y": 0,
+    "z": 7.0325,
+    "side": "+Z",
+    "source": "authored ground portal"
+  },
+  "interiorType": "culture",
+  "collisionRecommendation": "blocking box footprint; authored ground entrance; shared single-floor educational interior",
+  "recommendedDisplayScale": 1,
+  "designFeatures": [
+    "단일 사각뿔",
+    "대각 유리 격자",
+    "유리 전실·양개문 입구"
+  ],
+  "landmarkStructure": {
+    "mainPyramids": 1,
+    "opaqueStylizedGlass": true,
+    "groundDoorway": true,
+    "glazedVestibule": true,
+    "doorLeaves": 2
+  },
+  "walkSurface": null,
+  "openingProbes": [],
+  "sourceReferences": [
+    "https://www.louvre.fr/en/explore/the-palace/a-pyramid-for-a-symbol"
+  ],
+  "sourceScope": "피라미드 출입 구조물; 궁전은 별도",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "unitSystem": "EduWorld game units; raw numbers preserved",
+  "license": "internal project asset; not assigned for public redistribution",
+  "reviewStatus": "pilot awaiting user visual review"
+}

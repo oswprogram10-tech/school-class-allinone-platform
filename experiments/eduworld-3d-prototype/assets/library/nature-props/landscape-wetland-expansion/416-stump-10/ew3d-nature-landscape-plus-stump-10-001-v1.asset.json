@@ -1,0 +1,62 @@
+{
+  "number": 416,
+  "koreanName": "이끼 낀 밑동",
+  "scientificName": "designed landscape asset",
+  "group": "그루터기",
+  "groupNumber": 15,
+  "kind": "extra",
+  "form": "stump",
+  "designIndex": 9,
+  "variantCount": 1,
+  "seed": 11845,
+  "height": 1.0,
+  "slug": "stump-10",
+  "placement": "ground-root",
+  "sourceScope": "게임용 독자 조형",
+  "visualSignature": "이끼 낀 밑동",
+  "variant": 1,
+  "variantName": "이끼 낀 밑동",
+  "assetId": "ew3d-nature-landscape-plus-stump-10-001-v1",
+  "glb": "416-stump-10/ew3d-nature-landscape-plus-stump-10-001-v1.glb",
+  "preview": "416-stump-10/ew3d-nature-landscape-plus-stump-10-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.4054,
+    "depth": 1.4054,
+    "height": 0.61
+  },
+  "triangles": 1272,
+  "bytes": 166640,
+  "anchors": {
+    "interaction": {
+      "position": [
+        0.0,
+        0.31,
+        0.5
+      ],
+      "kind": "optional-inspect-trigger"
+    },
+    "placement": {
+      "position": [
+        0.0,
+        0.01,
+        0.0
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "51e6af0f4ca5038860be99971627b64799f239e8f94878ce695ed711f1e029ea",
+  "fileSHA256": "e24d75b2216f58382cd40f6286dbc575db51bd03630ef2fc5f4113366868bac0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

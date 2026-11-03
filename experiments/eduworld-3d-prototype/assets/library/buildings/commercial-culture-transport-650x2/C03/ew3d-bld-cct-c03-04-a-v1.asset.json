@@ -1,0 +1,52 @@
+{
+  "number": 55,
+  "assetId": "ew3d-bld-cct-c03-04-a-v1",
+  "candidateId": "C03-04",
+  "groupId": "C03",
+  "domain": "상업·생활",
+  "family": "한국 음식점",
+  "name": "설렁탕집",
+  "koreanName": "설렁탕집",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "restaurant",
+  "interiorType": "cafe",
+  "assetUnit": "점포 유형",
+  "visualFocus": "주방 배기·홀 창·포장 접수부",
+  "sourceRefs": [
+    "industry",
+    "commercial"
+  ],
+  "glb": "C03/ew3d-bld-cct-c03-04-a-v1.glb",
+  "preview": "C03/ew3d-bld-cct-c03-04-a-v1-preview.png",
+  "rearPreview": "C03/ew3d-bld-cct-c03-04-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 5.04,
+    "depth": 5.12,
+    "height": 3.53
+  },
+  "dimensions": {
+    "width": 5.04,
+    "depth": 5.12,
+    "height": 3.53
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 2.31,
+    "side": "+Z"
+  },
+  "triangles": 696,
+  "bytes": 93916,
+  "geometrySHA256": "04be1bdf53bcf3fba83d96bc205e9a2180dcce79bf3a0a420e4f3e467b6b1382",
+  "fileSHA256": "96033a604fd4b6e24ecd758ab309bae16537f5cf26bcb96f0afe62a4440c8a01",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

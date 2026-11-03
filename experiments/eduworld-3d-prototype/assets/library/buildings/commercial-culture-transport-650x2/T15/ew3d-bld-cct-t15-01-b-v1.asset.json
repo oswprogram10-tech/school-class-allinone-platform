@@ -1,0 +1,52 @@
+{
+  "number": 1266,
+  "assetId": "ew3d-bld-cct-t15-01-b-v1",
+  "candidateId": "T15-01",
+  "groupId": "T15",
+  "domain": "교통",
+  "family": "관광·산악 교통",
+  "name": "케이블카 하부역사",
+  "koreanName": "케이블카 하부역사",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "cable-station",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/승하차 구조물",
+  "visualFocus": "경사 대응·케이블실·승하차 데크",
+  "sourceRefs": [
+    "industry",
+    "transport"
+  ],
+  "glb": "T15/ew3d-bld-cct-t15-01-b-v1.glb",
+  "preview": "T15/ew3d-bld-cct-t15-01-b-v1-preview.png",
+  "rearPreview": "T15/ew3d-bld-cct-t15-01-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 8.8308,
+    "depth": 8.377,
+    "height": 5.15
+  },
+  "dimensions": {
+    "width": 8.8308,
+    "depth": 8.377,
+    "height": 5.15
+  },
+  "entrance": {
+    "x": 0.075,
+    "y": 0.18,
+    "z": 4.3385,
+    "side": "+Z"
+  },
+  "triangles": 988,
+  "bytes": 130832,
+  "geometrySHA256": "a9349bc8e85f6054e150fdb13d3418edf78e1d62e6de40569e255cea46d8d70e",
+  "fileSHA256": "5e35ed1b6c06f279555e52739c6435ad4d5ae804b02b18aca444a0817055b279",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

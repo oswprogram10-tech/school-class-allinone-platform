@@ -1,0 +1,78 @@
+{
+  "number": 45,
+  "koreanName": "미국잎갈나무",
+  "scientificName": "Larix laricina",
+  "slug": "larix-laricina",
+  "groupNumber": 9,
+  "group": "잎갈나무류",
+  "architecture": "larch",
+  "signature": "가늘고 성긴 가지·작은 구과",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-conifer-larix-laricina-001-v1",
+  "glb": "045-larix-laricina/ew3d-nature-conifer-larix-laricina-001-v1.glb",
+  "preview": "045-larix-laricina/ew3d-nature-conifer-larix-laricina-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.1367,
+    "depth": 3.2288,
+    "height": 5.5092
+  },
+  "triangles": 14150,
+  "bytes": 1790492,
+  "geometrySHA256": "7042ed4641e90bc9c4489c61d3aad9048ab1f31c8274a54a27280a91c3457658",
+  "fileSHA256": "381327fb9edccea81cc71a7bbb608fe82df094b8af6d44afc2a5d87566be4c1c",
+  "anchors": {
+    "root": {
+      "position": [
+        0.07844436741001226,
+        0.0012139014934821446,
+        0.006633784941767917
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.07142845710429363,
+        1.0272139014934822,
+        0.017101088889623854
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.04022218662446309,
+        5.374213901493483,
+        -0.06315289628482747
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.24273000000000003,
+      "height": 1.026,
+      "center": [
+        0.07844436741001226,
+        0.5142139014934821,
+        0.006633784941767917
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation.",
+    "Deciduous conifer: both variants depict leaf-on growing season."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

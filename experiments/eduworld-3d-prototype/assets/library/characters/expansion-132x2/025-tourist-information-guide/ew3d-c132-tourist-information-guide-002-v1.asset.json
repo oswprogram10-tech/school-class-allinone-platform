@@ -1,0 +1,170 @@
+{
+  "number": 25,
+  "groupNumber": 5,
+  "group": "공공 안내·행정",
+  "name": "관광 안내원",
+  "slug": "tourist-information-guide",
+  "kind": "character",
+  "identifyingFeatures": "안내 표식·접힌 지도·안내 손짓",
+  "existingReferences": [],
+  "referenceNotes": "",
+  "status": "generated",
+  "newGLBCreated": true,
+  "koreanName": "관광 안내원",
+  "scientificName": "tourist information guide",
+  "form": "tourist-information-guide",
+  "variantCount": 2,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "활동·안내형",
+  "assetId": "ew3d-c132-tourist-information-guide-002-v1",
+  "glb": "025-tourist-information-guide/ew3d-c132-tourist-information-guide-002-v1.glb",
+  "preview": "025-tourist-information-guide/ew3d-c132-tourist-information-guide-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7334,
+    "depth": 0.5785,
+    "height": 1.7493
+  },
+  "nominalBodyHeightGameUnits": 1.712,
+  "triangles": 3116,
+  "bytes": 403184,
+  "frontAxis": "+Z",
+  "anchors": {
+    "grip.left": {
+      "position": [
+        -0.22822905757593914,
+        1.076987598106764,
+        0.2010376849799293
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "grip.right": {
+      "position": [
+        0.19230895692289254,
+        1.1487867713138817,
+        0.22155173446767717
+      ],
+      "kind": "hand-grip-reference"
+    },
+    "eye.left": {
+      "position": [
+        -0.09484670780660237,
+        1.574145587442334,
+        -0.006133700796836644
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "eye.right": {
+      "position": [
+        -0.012872566053561803,
+        1.574145587442334,
+        -0.006133700796836644
+      ],
+      "kind": "face-reference",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "head": {
+      "position": [
+        -0.05385963693008208,
+        1.5590677610688395,
+        -0.13744413156791085
+      ],
+      "kind": "head-reference"
+    },
+    "feet": {
+      "position": [
+        -0.05385963693008208,
+        0.0,
+        -0.10154454496435206
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.left": {
+      "position": [
+        -0.19027806602360553,
+        0.0,
+        -0.15795818105565873
+      ],
+      "kind": "ground-contact"
+    },
+    "foot.right": {
+      "position": [
+        0.08255879216344136,
+        0.0,
+        -0.04513090887304537
+      ],
+      "kind": "ground-contact"
+    },
+    "interaction": {
+      "position": [
+        -0.05385963693008208,
+        1.0462165238751422,
+        0.45746330357677784
+      ],
+      "kind": "interaction-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.05385963693008208,
+        0.05,
+        0.28924809777724525
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "designFeatures": [
+    "둥근 곱슬 머리",
+    "vest 역할 의상",
+    "work 정적 자세",
+    "cap 머리 장비",
+    "badge 착용 소품",
+    "map 역할 소품",
+    "연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발"
+  ],
+  "roleConfiguration": {
+    "wear": "vest",
+    "headgear": "cap",
+    "primary": "map",
+    "secondary": "badge",
+    "pose": "work"
+  },
+  "visualSignature": "둥근 곱슬 머리 · vest 역할 의상 · work 정적 자세 · cap 머리 장비 · badge 착용 소품 · map 역할 소품 · 연령별 머리 비율·둥근 어깨·가늘어지는 팔다리·다섯 손가락과 둥근 신발",
+  "notes": [
+    "Original static low-poly character. +Y up, +Z front. Raw EduWorld game units; no meter conversion.",
+    "No skeleton, skinning, animation, speech, NPC AI, player controls or runtime equipment switching.",
+    "Grounded bounding-box centre pivot. Use feet and individual foot nodes for actual ground contact, not the centre of an overhanging prop.",
+    "Headwear, hair, equipment and a posed limb can extend beyond the nominal body height. Preview images auto-fit each model."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "87c4aa9f060a9bd51a79b6702b140a829b2194069a4e5269c3cdd4d14e11e1cc",
+  "fileSHA256": "b0d39d773acc69a6d03ec5d8f4e5d844fc6aa3588562fca846b92bb421abf727",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "characterKind": "human-role",
+  "sidePreview": "025-tourist-information-guide/ew3d-c132-tourist-information-guide-002-v1-side.png",
+  "refinementRevision": "2026-10-27-anatomy-r2"
+}

@@ -1,0 +1,78 @@
+{
+  "number": 326,
+  "koreanName": "잔디형 벤트그래스",
+  "scientificName": "Agrostis stolonifera",
+  "modeledTaxon": "Agrostis stolonifera",
+  "slug": "agrostis-stolonifera",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "잔디형 벤트그래스"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-agrostis-stolonifera-001-v1",
+  "glb": "326-agrostis-stolonifera/ew3d-nature-flower-groundcover-agrostis-stolonifera-001-v1.glb",
+  "preview": "326-agrostis-stolonifera/ew3d-nature-flower-groundcover-agrostis-stolonifera-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.1695,
+    "depth": 0.2473,
+    "height": 0.0741
+  },
+  "triangles": 1500,
+  "bytes": 195504,
+  "habit": "grass",
+  "floralArchitecture": "grass",
+  "leafType": "blade",
+  "signature": "grass / grass / blade 잎",
+  "petalColor": "C1CB9B",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.0069436753955376615,
+        0.0,
+        0.023575304991054168
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.03819728406413285,
+        0.0,
+        0.023575304991054168
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.0495057224674867,
+        0.0,
+        0.07528791283247047
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.016005252442616642,
+        0.0,
+        -0.07968435036536481
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "cc15d95f4254a2ce67f96e508e7bde381069f6c06a3b37f4e8547013617d98a1",
+  "fileSHA256": "12262305887f102259cd923222de84f5d1a2d73951ea4ab851a71a50005a573a",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

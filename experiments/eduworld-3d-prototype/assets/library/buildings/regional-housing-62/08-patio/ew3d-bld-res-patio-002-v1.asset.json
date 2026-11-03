@@ -1,0 +1,168 @@
+{
+  "number": 28,
+  "family": "patio",
+  "group": "이베리아 파티오 주택",
+  "region": "스페인",
+  "variant": 2,
+  "slug": "shared",
+  "name": "공동 파티오 주택",
+  "features": "여러 현관·공유 마당",
+  "assetId": "glb:regional-patio-002",
+  "glb": "08-patio/ew3d-bld-res-patio-002-v1.glb",
+  "preview": "08-patio/ew3d-bld-res-patio-002-v1-preview.png",
+  "rearPreview": "08-patio/ew3d-bld-res-patio-002-v1-rear.png",
+  "dimensions": {
+    "width": 6.7,
+    "depth": 6.49,
+    "height": 4.6683
+  },
+  "bounds": {
+    "min": [
+      -3.35,
+      0.0,
+      -3.245
+    ],
+    "max": [
+      3.35,
+      4.6683,
+      3.245
+    ]
+  },
+  "triangles": 5632,
+  "bytes": 715324,
+  "geometrySHA256": "4b658d3390c1dc376a463dc673da1bca162c00e989122bfbd86485fe2423c138",
+  "fileSHA256": "b9c5b2dc9378cca0693858b2c3b2bb5f374e069a98fff07af23a39c8c4e3bbc6",
+  "entrance": {
+    "x": 0.0,
+    "y": 0.15,
+    "z": 3.14
+  },
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "placement": "ground",
+  "requiresPlacementSupport": true,
+  "interiorEntry": "deferred; exterior display asset, not a navigable furnished interior",
+  "designStatus": "stylized regional interpretation; not a measured reconstruction",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        2.05,
+        -2.3
+      ],
+      "size": [
+        6.3,
+        3.8,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -2.45,
+        2.05,
+        0.7
+      ],
+      "size": [
+        1.4,
+        3.8,
+        4.6
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        2.45,
+        2.05,
+        0.7
+      ],
+      "size": [
+        1.4,
+        3.8,
+        4.6
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        -1.845,
+        2.05,
+        2.3
+      ],
+      "size": [
+        2.61,
+        3.8,
+        1.4
+      ],
+      "rotation": 0
+    },
+    {
+      "center": [
+        1.845,
+        2.05,
+        2.3
+      ],
+      "size": [
+        2.61,
+        3.8,
+        1.4
+      ],
+      "rotation": 0
+    }
+  ],
+  "registrySpec": {
+    "id": "glb:regional-patio-002",
+    "name": "공동 파티오 주택",
+    "version": 1,
+    "category": "building",
+    "legacyType": "building",
+    "dimensions": {
+      "width": 6.7,
+      "depth": 6.49,
+      "height": 4.6683
+    },
+    "anchor": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotationAxis": "y",
+    "collision": {
+      "type": "box",
+      "width": 6.7,
+      "depth": 6.49,
+      "height": 4.6683
+    },
+    "entrance": {
+      "x": 0.0,
+      "z": 3.14
+    },
+    "materials": {
+      "source": "linear-vertex-colors-pbr",
+      "textures": []
+    },
+    "package": {
+      "path": "assets/library/buildings/regional-housing-62/08-patio/ew3d-bld-res-patio-002-v1.glb",
+      "format": "glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    },
+    "license": {
+      "author": "EduWorld Project",
+      "license": "Internal project use",
+      "notes": "Original procedural mesh; no external mesh or image texture."
+    },
+    "preview": {
+      "color": "#DBC7A3",
+      "icon": "building"
+    },
+    "glb": {
+      "url": "assets/library/buildings/regional-housing-62/08-patio/ew3d-bld-res-patio-002-v1.glb",
+      "unitSystem": "EduWorld game units",
+      "metersPerGameUnit": null
+    }
+  }
+}

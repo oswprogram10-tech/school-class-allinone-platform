@@ -1,0 +1,317 @@
+{
+  "number": 27,
+  "groupNumber": 4,
+  "group": "숲·초원의 발굽동물",
+  "koreanName": "고라니",
+  "slug": "water-deer",
+  "silhouetteCue": "뿔 없는 작은 사슴형 체격·긴 귀",
+  "habitat": "숲·초원·산지",
+  "placement": "ground",
+  "scaleClass": "중형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/027-water-deer/ew3d-a160-water-deer-001-v1.glb",
+  "actualPlacement": "ground",
+  "scientificName": "water deer",
+  "form": "water-deer",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-water-deer-001-v1",
+  "glb": "027-water-deer/ew3d-a160-water-deer-001-v1.glb",
+  "preview": "027-water-deer/ew3d-a160-water-deer-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3841,
+    "depth": 1.1705,
+    "height": 1.2403
+  },
+  "triangles": 3308,
+  "bytes": 434416,
+  "frontAxis": "+Z",
+  "anchors": {
+    "hind.left.knee": {
+      "position": [
+        -0.108732,
+        0.4418016,
+        -0.3803636693528174
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.left.hock": {
+      "position": [
+        -0.12183600000000001,
+        0.1784868,
+        -0.41040116935281734
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
+    "hind.left.root": {
+      "position": [
+        -0.0975,
+        0.6675,
+        -0.39705116935281737
+      ],
+      "kind": "limb-root"
+    },
+    "hind.left.tip": {
+      "position": [
+        -0.1287,
+        0.040560000000000006,
+        -0.39705116935281737
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.left.contact": {
+      "position": [
+        -0.1287,
+        0.0,
+        -0.39705116935281737
+      ],
+      "kind": "ground-contact"
+    },
+    "front.left.knee": {
+      "position": [
+        -0.108732,
+        0.4418016,
+        0.09732258064718255
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.left.hock": {
+      "position": [
+        -0.12183600000000001,
+        0.1784868,
+        0.09965883064718253
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
+    "front.left.root": {
+      "position": [
+        -0.0975,
+        0.6675,
+        0.10232883064718254
+      ],
+      "kind": "limb-root"
+    },
+    "front.left.tip": {
+      "position": [
+        -0.1287,
+        0.040560000000000006,
+        0.10232883064718254
+      ],
+      "kind": "limb-tip"
+    },
+    "front.left.contact": {
+      "position": [
+        -0.1287,
+        0.0,
+        0.10232883064718254
+      ],
+      "kind": "ground-contact"
+    },
+    "hind.right.knee": {
+      "position": [
+        0.108732,
+        0.4418016,
+        -0.3803636693528174
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "stifle"
+    },
+    "hind.right.hock": {
+      "position": [
+        0.12183600000000001,
+        0.1784868,
+        -0.41040116935281734
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "hock"
+    },
+    "hind.right.root": {
+      "position": [
+        0.0975,
+        0.6675,
+        -0.39705116935281737
+      ],
+      "kind": "limb-root"
+    },
+    "hind.right.tip": {
+      "position": [
+        0.1287,
+        0.040560000000000006,
+        -0.39705116935281737
+      ],
+      "kind": "limb-tip"
+    },
+    "hind.right.contact": {
+      "position": [
+        0.1287,
+        0.0,
+        -0.39705116935281737
+      ],
+      "kind": "ground-contact"
+    },
+    "front.right.knee": {
+      "position": [
+        0.108732,
+        0.4418016,
+        0.09732258064718255
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "elbow"
+    },
+    "front.right.hock": {
+      "position": [
+        0.12183600000000001,
+        0.1784868,
+        0.09965883064718253
+      ],
+      "kind": "joint-reference",
+      "anatomicalJoint": "carpus"
+    },
+    "front.right.root": {
+      "position": [
+        0.0975,
+        0.6675,
+        0.10232883064718254
+      ],
+      "kind": "limb-root"
+    },
+    "front.right.tip": {
+      "position": [
+        0.1287,
+        0.040560000000000006,
+        0.10232883064718254
+      ],
+      "kind": "limb-tip"
+    },
+    "front.right.contact": {
+      "position": [
+        0.1287,
+        0.0,
+        0.10232883064718254
+      ],
+      "kind": "ground-contact"
+    },
+    "eye.left": {
+      "position": [
+        -0.10323888651000904,
+        1.0602706648123863,
+        0.46773697847792384
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        -0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "eye.right": {
+      "position": [
+        0.09880803099000904,
+        1.0602706648123863,
+        0.4736447858379239
+      ],
+      "kind": "eye-reference",
+      "normal": [
+        0.7922733973394641,
+        0.13864784453440623,
+        0.5942050480045981
+      ]
+    },
+    "body-centre": {
+      "position": [
+        0.0,
+        0.6496999999999999,
+        -0.14736116935281743
+      ],
+      "kind": "body-reference"
+    },
+    "head": {
+      "position": [
+        0.0,
+        1.0324000000000002,
+        0.3646188306471826
+      ],
+      "kind": "head-reference"
+    },
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.6201493411130287,
+        0.5852467784952363
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "뿔 없는 머리·짧은 꼬리·수컷 대표형의 작은 송곳니",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴",
+    "발굽동물의 곧은 서 있는 지지축"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 27,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 2,
+    "legPosture": "ungulate-standing",
+    "legPostureRevision": "2026-10-27-species-stance-r3",
+    "legCount": 4,
+    "bodyPlan": "quadruped",
+    "tailStyle": "none",
+    "faceEyeScaleFactor": 1.19,
+    "eyeStyle": "small rounded eye; species position retained",
+    "eyeCountRepresented": 2
+  },
+  "recommendedDisplayScale": 1.0,
+  "appliedScale": 1.0,
+  "geometrySHA256": "0ba348a023cc0b6ce3251c73416fd7d56b6153c2bc9c9fe881f2108d9de3d5f0",
+  "fileSHA256": "000256de9fde341c6e41046d416f809e837691aa60885337e956be7beca4469c",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "027-water-deer/ew3d-a160-water-deer-001-v1-side.png",
+  "visualSignature": "뿔 없는 머리·짧은 꼬리·수컷 대표형의 작은 송곳니 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 종별 눈 위치·겹눈을 살린 작은 반사점과 부드러운 얼굴 · 발굽동물의 곧은 서 있는 지지축",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 27,
+    "face": "부드러운 옆눈과 작은 검은 코를 강조",
+    "identity": "뿔 없는 머리와 작은 송곳니 대표형을 유지",
+    "caution": "사슴처럼 분지된 뿔을 추가하지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

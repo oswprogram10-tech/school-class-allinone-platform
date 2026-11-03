@@ -1,0 +1,33 @@
+{
+  "number": 51,
+  "slug": "food",
+  "koreanName": "음식·요리 재료",
+  "variant": 1,
+  "variantName": "빵",
+  "group": "생활·문화",
+  "folder": "theme-props",
+  "assetId": "ew3d-theme-food-001",
+  "glb": "theme-props/ew3d-theme-food-001-v1.glb",
+  "preview": "theme-props/ew3d-theme-food-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4755,
+    "depth": 0.2352,
+    "height": 0.26
+  },
+  "triangles": 116,
+  "bytes": 19976,
+  "geometrySHA256": "f383c95b3a5764a8679be9882f1b511a88e76e2627eea90950eb6ee153564016",
+  "fileSHA256": "2ae1faaf6a5dd9fac54689cc085c7a93d4198a63077ff0072316e0bfc4321b25",
+  "anchors": {},
+  "regions": [],
+  "notes": [],
+  "rule": "폭0.15~0.5. 큰 재료 덩이와 그릇으로 알아볼 수 있게 만들고 미세한 가루·씨앗은 생략합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

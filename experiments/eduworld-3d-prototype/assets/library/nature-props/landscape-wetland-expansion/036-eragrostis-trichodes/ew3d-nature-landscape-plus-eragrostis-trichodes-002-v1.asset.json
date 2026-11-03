@@ -1,0 +1,81 @@
+{
+  "number": 36,
+  "koreanName": "샌드러브그라스",
+  "scientificName": "Eragrostis trichodes",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "airy",
+  "height": 0.7,
+  "seed": 3555803220,
+  "variantCount": 2,
+  "slug": "eragrostis-trichodes",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가지 친 성긴 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-eragrostis-trichodes-002-v1",
+  "glb": "036-eragrostis-trichodes/ew3d-nature-landscape-plus-eragrostis-trichodes-002-v1.glb",
+  "preview": "036-eragrostis-trichodes/ew3d-nature-landscape-plus-eragrostis-trichodes-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9535,
+    "depth": 0.8498,
+    "height": 0.8052
+  },
+  "triangles": 6192,
+  "bytes": 787656,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.18563720572335696,
+        0.0006950066504801795,
+        0.01794227843695509
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.16432404267074552,
+        0.0006950066504801795,
+        0.15400811910052137
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        0.0018142481447894522,
+        0.0006950066504801795,
+        -0.18271856041557286
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.015794794276643043,
+        0.0006950066504801795,
+        0.01794227843695509
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "d3f2dba3f676d161152c3d2058101830aaeadc59a9b9f6368a9281283ae2397e",
+  "fileSHA256": "2e82ca9836db06f4dab88e312355dac71af47832b9450c83c2f36309dc4dd5f0",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

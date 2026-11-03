@@ -1,0 +1,54 @@
+{
+  "number": 127,
+  "localIndex": 6,
+  "groupNumber": 13,
+  "group": "상점·판매 가구",
+  "koreanName": "페그보드 진열벽",
+  "scientificName": "pegboard display",
+  "slug": "pegboard-display",
+  "form": "pegboard-display",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "기본 균형형",
+  "designFeatures": [
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-pegboard-display-001-v1",
+  "glb": "127-pegboard-display/ew3d-interior-200-pegboard-display-001-v1.glb",
+  "preview": "127-pegboard-display/ew3d-interior-200-pegboard-display-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.305,
+    "depth": 0.65,
+    "height": 1.578
+  },
+  "triangles": 384,
+  "bytes": 54392,
+  "anchors": {
+    "wall-mount-00": {
+      "position": [
+        0.0,
+        0.764,
+        -0.07
+      ],
+      "kind": "wall-mount"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "c5c6043c0a7782f43d3ebce1a1ec4f7b2c596e565b03bd7b1b0c04708d373376",
+  "fileSHA256": "7bc5d540e0b23cc39f02fe677c4dbe65bf86e169f3b42e76e02a9ddb96e107f6",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

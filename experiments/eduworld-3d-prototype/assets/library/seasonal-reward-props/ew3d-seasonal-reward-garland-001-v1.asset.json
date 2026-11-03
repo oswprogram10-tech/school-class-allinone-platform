@@ -1,0 +1,50 @@
+{
+  "number": 60,
+  "slug": "garland",
+  "koreanName": "축제 가랜드·현수 장식",
+  "variant": 1,
+  "variantName": "삼각 깃발",
+  "group": "성취·행사·계절",
+  "folder": "seasonal-reward-props",
+  "assetId": "ew3d-seasonal-reward-garland-001",
+  "glb": "seasonal-reward-props/ew3d-seasonal-reward-garland-001-v1.glb",
+  "preview": "seasonal-reward-props/ew3d-seasonal-reward-garland-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 3.0139,
+    "depth": 0.03,
+    "height": 0.7433
+  },
+  "triangles": 360,
+  "bytes": 50704,
+  "geometrySHA256": "5f14b5fa98297b9400949992c1085fafe174f34ce9652dae1835d612396345d1",
+  "fileSHA256": "8c78e2c07847aef1a9fed0dce08d66f0629282be2286bfc8200fa20eed3edbc6",
+  "anchors": {
+    "mount.left": {
+      "position": [
+        -1.5,
+        0.7323356009070294,
+        0.0
+      ]
+    },
+    "mount.right": {
+      "position": [
+        1.5,
+        0.7323356009070294,
+        0.0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Hanging asset: use the mount anchors, not the root ground plane, to attach above the walking clearance."
+  ],
+  "rule": "길이2~6. 양 끝 부착점과 처짐을 명시하고 통행 높이를 확보합니다. 읽어야 할 글은 모델에 굽지 않고 교체 면으로 둡니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "non-blocking decoration",
+  "animation": "static; none"
+}

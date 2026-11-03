@@ -1,0 +1,52 @@
+{
+  "number": 679,
+  "assetId": "ew3d-bld-cct-l07-04-a-v1",
+  "candidateId": "L07-04",
+  "groupId": "L07",
+  "domain": "문화·여가",
+  "family": "영화·영상 관람",
+  "name": "시네마테크",
+  "koreanName": "시네마테크",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "cinema",
+  "interiorType": "culture",
+  "assetUnit": "독립 건물/시설 내 공간",
+  "visualFocus": "차광 홀·스크린 공간·대기 로비",
+  "sourceRefs": [
+    "bca",
+    "industry"
+  ],
+  "glb": "L07/ew3d-bld-cct-l07-04-a-v1.glb",
+  "preview": "L07/ew3d-bld-cct-l07-04-a-v1-preview.png",
+  "rearPreview": "L07/ew3d-bld-cct-l07-04-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 8.79,
+    "depth": 8.71,
+    "height": 4.2983
+  },
+  "dimensions": {
+    "width": 8.79,
+    "depth": 8.71,
+    "height": 4.2983
+  },
+  "entrance": {
+    "x": -0.06,
+    "y": 0.18,
+    "z": 3.905,
+    "side": "+Z"
+  },
+  "triangles": 1244,
+  "bytes": 163024,
+  "geometrySHA256": "38b5aaf8cefb4abe533f2bf2614bce796b9bb9235bebca0b3332207ad5b75254",
+  "fileSHA256": "ba490955f7960a8ea28398ed716ca4460d7412d542e8d32e8b04fa63ffe5048b",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

@@ -1,0 +1,72 @@
+{
+  "number": 73,
+  "localIndex": 2,
+  "groupNumber": 8,
+  "group": "교실·학습 가구",
+  "koreanName": "세 폭 접이식 칠판",
+  "scientificName": "triptych blackboard",
+  "slug": "triptych-blackboard",
+  "form": "triptych-blackboard",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "기본 균형형",
+  "designFeatures": [
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-triptych-blackboard-001-v1",
+  "glb": "073-triptych-blackboard/ew3d-interior-200-triptych-blackboard-001-v1.glb",
+  "preview": "073-triptych-blackboard/ew3d-interior-200-triptych-blackboard-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.3467,
+    "depth": 0.2615,
+    "height": 1.0825
+  },
+  "triangles": 88,
+  "bytes": 16908,
+  "anchors": {
+    "blank-display-00": {
+      "position": [
+        0.0,
+        0.5425,
+        -0.060228209377382255
+      ],
+      "kind": "blank-display",
+      "normal": [
+        0,
+        0,
+        1
+      ]
+    },
+    "wall-mount-01": {
+      "position": [
+        0.0,
+        0.5425,
+        -0.13322820937738225
+      ],
+      "kind": "wall-mount",
+      "normal": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "5e6f81f5fa02863f5ff4b9b32c03f0836244fcbf0f364a10d7b080ed9398137c",
+  "fileSHA256": "dcbb129605b35e3ac7ee3022694db50c918b207deb351466cb934393e54b054d",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

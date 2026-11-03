@@ -1,0 +1,81 @@
+{
+  "number": 4,
+  "koreanName": "네팔억새",
+  "scientificName": "Miscanthus nepalensis",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "droop-panicle",
+  "height": 1.0,
+  "seed": 630133889,
+  "variantCount": 2,
+  "slug": "miscanthus-nepalensis",
+  "source": {
+    "title": "RHS ornamental grasses selection",
+    "url": "https://www.rhs.org.uk/plants/types/grasses/ornamental/selection"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "고개 숙인 원추꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-miscanthus-nepalensis-002-v1",
+  "glb": "004-miscanthus-nepalensis/ew3d-nature-landscape-plus-miscanthus-nepalensis-002-v1.glb",
+  "preview": "004-miscanthus-nepalensis/ew3d-nature-landscape-plus-miscanthus-nepalensis-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3045,
+    "depth": 1.238,
+    "height": 1.1645
+  },
+  "triangles": 6192,
+  "bytes": 787616,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.2549554631530611,
+        0.0009725698428211683,
+        0.037712367037682215
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.24498917740994244,
+        0.0009725698428211683,
+        0.23209213941420548
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.007648761959178192,
+        0.0009725698428211683,
+        -0.24894597418021486
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.0328045368469389,
+        0.0009725698428211683,
+        0.037712367037682215
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "9d7e8c8a41c34f576d78b3576fa9c13329c5990a9acd9f7102eaff7588ccbbd8",
+  "fileSHA256": "d5c4b91d10f225cd3b5167e92371392f1abfb01ff9b6af36f89af39f4d5b5b57",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

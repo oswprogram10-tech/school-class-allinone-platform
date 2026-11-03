@@ -1,0 +1,62 @@
+{
+  "number": 342,
+  "koreanName": "습지아이리스",
+  "scientificName": "Iris laevigata",
+  "modeledTaxon": "Iris laevigata",
+  "slug": "iris-laevigata",
+  "groupNumber": 10,
+  "group": "습지·물가",
+  "groups": [
+    "습지·물가"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "습지아이리스"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-iris-laevigata-001-v1",
+  "glb": "342-iris-laevigata/ew3d-nature-flower-groundcover-iris-laevigata-001-v1.glb",
+  "preview": "342-iris-laevigata/ew3d-nature-flower-groundcover-iris-laevigata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.7794,
+    "depth": 0.7199,
+    "height": 0.5526
+  },
+  "triangles": 734,
+  "bytes": 99148,
+  "habit": "clump",
+  "floralArchitecture": "iris",
+  "leafType": "sword",
+  "signature": "clump / iris / sword 잎 / 6갈래 기본 화피",
+  "petalColor": "ADB9DC",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.014458772365822492,
+        0.001956774886717931,
+        0.07122431647471286
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.014458772365822492,
+        0.001956774886717931,
+        0.07122431647471286
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "f211b7b7faaebc59cb7e39e70e9b8546103a6bd4b42a645f09006e097024b0c1",
+  "fileSHA256": "1f182303c90ff3fb8b356871608b04b8920f344fd2c77ff32ff373b012a3f7fc",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

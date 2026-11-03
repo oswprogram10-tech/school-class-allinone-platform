@@ -1,0 +1,79 @@
+{
+  "number": 112,
+  "koreanName": "생달나무",
+  "scientificName": "Cinnamomum yabunikkei",
+  "slug": "cinnamomum-yabunikkei",
+  "groupNumber": 23,
+  "group": "녹나무 계열",
+  "architecture": "laurel",
+  "leafType": "oval",
+  "signature": "윤기 있는 타원형 잎·높은 수관",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-cinnamomum-yabunikkei-002-v1",
+  "glb": "112-cinnamomum-yabunikkei/ew3d-nature-broadleaf-cinnamomum-yabunikkei-002-v1.glb",
+  "preview": "112-cinnamomum-yabunikkei/ew3d-nature-broadleaf-cinnamomum-yabunikkei-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 7.1518,
+    "depth": 6.495,
+    "height": 6.1949
+  },
+  "triangles": 3468,
+  "bytes": 444076,
+  "geometrySHA256": "9cb53d87e43a4a16db72b011ab6b040275482419bc82b2387006411575db3ac5",
+  "fileSHA256": "f008bcc67962d6b3854a3ee6f23bc03435abe08bc06f1986174a9b53ce654b2d",
+  "presentationPhase": "leafy",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.08798638042318485,
+        0.002431409754209775,
+        -0.3254850732709902
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.039760739637061865,
+        2.04531140975421,
+        -0.26945249081297223
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.12503592431803123,
+        4.981951409754211,
+        -0.29975428665102594
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.32175360000000003,
+      "height": 2.0428800000000003,
+      "center": [
+        -0.08798638042318485,
+        1.0238714097542099,
+        -0.3254850732709902
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

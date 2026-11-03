@@ -1,0 +1,86 @@
+{
+  "number": 320,
+  "koreanName": "퍼지는사초",
+  "scientificName": "Carex divulsa",
+  "modeledTaxon": "Carex divulsa",
+  "slug": "carex-divulsa",
+  "groupNumber": 9,
+  "group": "잔디·사초·고사리",
+  "groups": [
+    "잔디·사초·고사리"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "퍼지는사초"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-carex-divulsa-002-v1",
+  "glb": "320-carex-divulsa/ew3d-nature-flower-groundcover-carex-divulsa-002-v1.glb",
+  "preview": "320-carex-divulsa/ew3d-nature-flower-groundcover-carex-divulsa-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.6363,
+    "depth": 0.8225,
+    "height": 0.341
+  },
+  "triangles": 2928,
+  "bytes": 376680,
+  "habit": "grass",
+  "floralArchitecture": "grass",
+  "leafType": "blade",
+  "signature": "grass / grass / blade 잎",
+  "petalColor": "D1C6A5",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.028579001001413862,
+        0.0004918393927423122,
+        -0.01474028420139517
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.08807821206017483,
+        0.0004918393927423122,
+        0.003664978602253368
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.10934039323182465,
+        0.0004918393927423122,
+        0.05046477378688248
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.10663967568919548,
+        0.0004918393927423122,
+        -0.20598499403055154
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.11496207232192156,
+        0.0004918393927423122,
+        0.21892726176298927
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "f53a0922d905d530f9f102d76d4b9b69e6cdc4130e1611245be591f8cdb0825e",
+  "fileSHA256": "8e1b39eb55b03d6b771a969b5f8ab345e9a2cdce32d19f03f79f28beac853946",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -30,8 +30,13 @@ class AccountSetupValidationTests(unittest.TestCase):
     def test_maintenance_blocks_writes_and_readiness_requires_verification(self):
         env = {"THINKGROW_ENV": "cloud", "GCLOUD_PROJECT": "synthetic-project",
                "THINKGROW_PUBLIC_ORIGIN": "https://example.invalid", "FIREBASE_WEB_API_KEY": "synthetic",
+               "THINKGROW_ADMIN_API_URL": "https://admin.example.invalid",
+               "THINKGROW_ADMIN_SERVICE_ACCOUNT_EMAIL": "admin@synthetic-project.iam.gserviceaccount.com",
+               "THINKGROW_SERVICE_URL": "https://api.example.invalid",
                "THINKGROW_TEACHER_SIGNUP_INVITE": "synthetic"}
         settings = Settings.load(env)
+        self.assertEqual(settings.teacher_signup_mode, "school_approval")
+        self.assertTrue(settings.status()["features"]["teacher_signup_approval"])
         self.assertFalse(settings.status()["ready"])
         self.assertTrue(maintenance_write_blocked(settings, "/api/essay/answer", "POST"))
         self.assertFalse(maintenance_write_blocked(settings, "/api/essay/backup-preview", "POST"))
@@ -58,20 +63,43 @@ class AccountSetupValidationTests(unittest.TestCase):
         self.assertTrue(Settings.load({**env, "THINKGROW_SERVICE_STATE": "active",
                                       "THINKGROW_PRODUCTION_VERIFIED": "1"}).status()["ready"])
 
-    def test_cloud_student_password_login_requires_teacher_qr(self):
+    def test_cloud_signup_refuses_the_legacy_shared_invite_mode(self):
+        env = {"THINKGROW_ENV": "cloud", "GCLOUD_PROJECT": "synthetic-project",
+               "THINKGROW_PUBLIC_ORIGIN": "https://example.invalid",
+               "THINKGROW_ADMIN_API_URL": "https://admin.example.invalid",
+               "THINKGROW_TEACHER_SIGNUP_MODE": "legacy_invite",
+               "THINKGROW_TEACHER_SIGNUP_INVITE": "synthetic-shared-code"}
+        with self.assertRaisesRegex(ValueError, "school_approval"):
+            Settings.load(env)
+
+    def test_cloud_student_password_login_is_not_gated_by_teacher_qr(self):
         settings = Settings.load({"THINKGROW_ENV": "cloud", "GCLOUD_PROJECT": "synthetic-project",
-                                  "THINKGROW_PUBLIC_ORIGIN": "https://example.invalid"})
-        with ThreadingHTTPServer(("127.0.0.1", 0), handler_for(settings)) as server:
+                                  "THINKGROW_PUBLIC_ORIGIN": "https://example.invalid",
+                                  "THINKGROW_ADMIN_API_URL": "https://admin.example.invalid",
+                                  "THINKGROW_ADMIN_SERVICE_ACCOUNT_EMAIL": "admin@synthetic-project.iam.gserviceaccount.com",
+                                  "THINKGROW_SERVICE_URL": "https://api.example.invalid"})
+
+        class LoginService:
+            def login(self, payload, remote_addr):
+                if payload != {"login": "synthetic-student", "password": "123456"}:
+                    raise AssertionError("Student login credentials were not forwarded")
+                return {"id": "synthetic-student", "role": "student"}, "synthetic-session"
+
+            def cookie_header(self, session, secure):
+                return "__session=" + session + "; Path=/"
+
+        with ThreadingHTTPServer(("127.0.0.1", 0), handler_for(settings, identity_service=LoginService())) as server:
             worker = threading.Thread(target=server.serve_forever, daemon=True)
             worker.start()
             try:
                 conn = HTTPConnection("127.0.0.1", server.server_port, timeout=3)
-                payload = json.dumps({"login": "synthetic-student", "password": "synthetic-code"})
+                payload = json.dumps({"login": "synthetic-student", "password": "123456"})
                 conn.request("POST", "/api/essay/login", payload,
                              {"Origin": settings.public_origin, "Content-Type": "application/json"})
                 response = conn.getresponse(); result = json.loads(response.read())
-                self.assertEqual(response.status, 403)
-                self.assertEqual(result["code"], "STUDENT_QR_REQUIRED")
+                self.assertEqual(response.status, 200)
+                self.assertEqual(result["role"], "student")
+                self.assertIn("__session=synthetic-session", response.getheader("Set-Cookie", ""))
                 conn.close()
             finally:
                 server.shutdown()
@@ -167,6 +195,44 @@ class FirebaseAccountSetupTests(unittest.TestCase):
         self.assertEqual(status, 200, row); self.assertFalse(row["cloud"]["data_access_allowed"])
         self.assertEqual(self.call("/api/essay/classes", cookie=cookie)[0], 409)
         self.assertTrue(self.identity.db.collection("classes").document(room["id"]).get().exists)
+
+    def test_class_owner_can_view_and_reset_student_access_code(self):
+        owner, cookie = self.teacher()
+        self.assertEqual(self.call("/api/essay/teacher-setup-save", self.approved_payload(), cookie)[0], 200)
+        status, room, _ = self.call("/api/essay/class", {"name": "합성 접속 코드 학급", "grade": "4"}, cookie)
+        self.assertEqual(status, 200, room); self.classes.append(room["id"])
+        status, student, _ = self.call("/api/essay/student", {
+            "class_id": room["id"], "name": "합성 접속 코드 학생", "number": "1"}, cookie)
+        self.assertEqual(status, 200, student); self.students.append(student)
+        self.assertRegex(student["code"], r"^[0-9]{6}$")
+
+        stored = self.identity.db.collection("students").document(student["id"]).get().to_dict()
+        self.assertNotIn("code", stored)
+        self.assertTrue(stored.get("code_hash")); self.assertTrue(stored.get("code_ciphertext"))
+        self.assertTrue(stored.get("code_nonce")); self.assertEqual(stored.get("code_encryption_version"), 1)
+
+        access = {"action": "view-code", "class_id": room["id"], "student_id": student["id"]}
+        status, viewed, _ = self.call("/api/essay/account", access, cookie)
+        self.assertEqual(status, 200, viewed)
+        self.assertEqual(viewed, {"login": student["login"], "code": student["code"], "reset_required": False})
+
+        status, reset, _ = self.call("/api/essay/account", {**access, "action": "reissue"}, cookie)
+        self.assertEqual(status, 200, reset); self.assertEqual(reset["login"], student["login"])
+        self.assertRegex(reset["code"], r"^[0-9]{6}$"); self.assertTrue(reset["saved"])
+        renewed = self.identity.db.collection("students").document(student["id"]).get().to_dict()
+        self.assertNotEqual(renewed["code_hash"], stored["code_hash"])
+        self.assertNotEqual(renewed["code_nonce"], stored["code_nonce"])
+        status, _, _ = self.call("/api/essay/login", {"login": student["login"], "password": reset["code"]})
+        self.assertEqual(status, 200)
+        if reset["code"] != student["code"]:
+            status, result, _ = self.call("/api/essay/login", {
+                "login": student["login"], "password": student["code"]})
+            self.assertEqual((status, result.get("code")), (401, "INVALID_CREDENTIALS"))
+
+        actions = {row.to_dict()["action"] for row in self.identity.db.collection("auditLogs")
+                   .where("actor_id", "==", owner).stream()}
+        self.assertIn("view_student_access_code", actions)
+        self.assertIn("reset_student_access_code", actions)
 
     def test_cloud_lesson_qr_requires_matching_student_credentials(self):
         owner, cookie = self.teacher()

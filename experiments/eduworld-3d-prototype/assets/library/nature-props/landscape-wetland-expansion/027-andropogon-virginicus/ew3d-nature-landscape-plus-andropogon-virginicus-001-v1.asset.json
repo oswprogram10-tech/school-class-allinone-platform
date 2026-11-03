@@ -1,0 +1,73 @@
+{
+  "number": 27,
+  "koreanName": "브룸세지",
+  "scientificName": "Andropogon virginicus",
+  "group": "관상·초원 벼과",
+  "groupNumber": 1,
+  "kind": "plant",
+  "form": "raceme",
+  "height": 0.75,
+  "seed": 3009801385,
+  "variantCount": 2,
+  "slug": "andropogon-virginicus",
+  "source": {
+    "title": "Missouri Botanical Garden Plant Finder",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderListResults.aspx?basic=0"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "가는 줄기 위의 작은 이삭",
+  "variant": 1,
+  "variantName": "기본 군락",
+  "assetId": "ew3d-nature-landscape-plus-andropogon-virginicus-001-v1",
+  "glb": "027-andropogon-virginicus/ew3d-nature-landscape-plus-andropogon-virginicus-001-v1.glb",
+  "preview": "027-andropogon-virginicus/ew3d-nature-landscape-plus-andropogon-virginicus-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.8245,
+    "depth": 0.5778,
+    "height": 0.7995
+  },
+  "triangles": 3240,
+  "bytes": 415320,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.15677447760422683,
+        0.0006597156615135352,
+        -0.03343989245399992
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.12989102730575225,
+        0.0006597156615135352,
+        0.07801639904630012
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.008225522395773177,
+        0.0006597156615135352,
+        -0.03343989245399992
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "2a242db1ccd082d67cb4aed275d099ce8653486ef6cac975ce7cdc786b597024",
+  "fileSHA256": "44be5e7b6eda5b9d13bd967e86335c021cdda5e552049f6606abaa73e2b48ab2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

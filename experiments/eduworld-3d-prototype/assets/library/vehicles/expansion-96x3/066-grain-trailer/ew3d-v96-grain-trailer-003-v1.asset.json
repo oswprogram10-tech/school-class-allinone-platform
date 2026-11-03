@@ -1,0 +1,94 @@
+{
+  "number": 66,
+  "groupNumber": 11,
+  "group": "농업·농촌 이동 수단",
+  "name": "곡물 운반 트레일러",
+  "slug": "grain-trailer",
+  "identifyingStructure": "견인봉·높은 곡물 적재함",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "곡물 운반 트레일러",
+  "scientificName": "grain trailer",
+  "form": "grain-trailer",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 3,
+  "variantName": "다단 장비·운반형",
+  "visualSignature": "1축 바퀴 · 견인봉·높은 곡물함 · 농작업 부속 구성 3",
+  "designFeatures": [
+    "1축 바퀴",
+    "견인봉·높은 곡물함",
+    "농작업 부속 구성 3"
+  ],
+  "assetId": "ew3d-v96-grain-trailer-003-v1",
+  "glb": "066-grain-trailer/ew3d-v96-grain-trailer-003-v1.glb",
+  "preview": "066-grain-trailer/ew3d-v96-grain-trailer-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.42,
+    "depth": 3.421,
+    "height": 1.67
+  },
+  "triangles": 824,
+  "bytes": 111556,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.61,
+        0.32,
+        0.7705101299584448
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.61,
+        0.32,
+        0.7705101299584448
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -1.7105101299584446
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "f171ad507821545111509f9df955c357d7ec889b34af612786a1420904d8b5ff",
+  "fileSHA256": "2406b4a05f550a469d87774ad20ce36e5370ae4fcd76e13409bbea71cf7b47f5",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

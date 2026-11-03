@@ -1,0 +1,65 @@
+{
+  "number": 289,
+  "koreanName": "워터솔저",
+  "scientificName": "Stratiotes aloides",
+  "group": "부엽·부유식물",
+  "groupNumber": 6,
+  "kind": "plant",
+  "form": "water-soldier",
+  "height": 0.16,
+  "seed": 108301948,
+  "variantCount": 2,
+  "slug": "stratiotes-aloides",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "water-surface",
+  "visualSignature": "칼날형 잎의 수면 로제트",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-stratiotes-aloides-002-v1",
+  "glb": "289-stratiotes-aloides/ew3d-nature-landscape-plus-stratiotes-aloides-002-v1.glb",
+  "preview": "289-stratiotes-aloides/ew3d-nature-landscape-plus-stratiotes-aloides-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.2875,
+    "depth": 1.1353,
+    "height": 0.3854
+  },
+  "triangles": 1104,
+  "bytes": 145136,
+  "anchors": {
+    "water-surface": {
+      "position": [
+        -0.008463262016642936,
+        0.11737427640760434,
+        0.00564463626442091
+      ],
+      "kind": "waterline-reference"
+    },
+    "planting-origin": {
+      "position": [
+        -0.008463262016642936,
+        -0.022625723592395675,
+        0.00564463626442091
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "3ceed81e4847c7c5802d3f93e76294b4817c0616bbc098045b93e8297a34a866",
+  "fileSHA256": "34fc976288aff5d9152b18cb73384a6940acac7b01dbe202f2e38958d3e6bd52",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

@@ -1,0 +1,338 @@
+[
+  {
+    "index": 0,
+    "path": "assets/library/ew3d-bld-ind-blacksmith-001-v1.glb",
+    "name": "대장간 공방",
+    "id": "ew3d-bld-ind-blacksmith-001",
+    "image": "prior-00.png",
+    "rendered": true
+  },
+  {
+    "index": 1,
+    "path": "assets/library/ew3d-bld-ind-papermill-001-v1.glb",
+    "name": "한지 & 전통 수제 종이 공방",
+    "id": "ew3d-bld-ind-papermill-001",
+    "image": "prior-01.png",
+    "rendered": true
+  },
+  {
+    "index": 2,
+    "path": "assets/library/ew3d-bld-sci-ecolab-001-v1.glb",
+    "name": "친환경 에너지 연구소",
+    "id": "ew3d-bld-sci-ecolab-001",
+    "image": "prior-02.png",
+    "rendered": true
+  },
+  {
+    "index": 3,
+    "path": "assets/library/ew3d-bld-sci-robotics-001-v1.glb",
+    "name": "로봇·AI 메이커스페이스",
+    "id": "ew3d-bld-sci-robotics-001",
+    "image": "prior-03.png",
+    "rendered": true
+  },
+  {
+    "index": 4,
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/T08/ew3d-bld-cct-t08-05-a-v1.glb",
+    "name": "자동차 정비공장 · A · 기본형",
+    "id": "ew3d-bld-cct-t08-05-a-v1",
+    "image": "prior-04.png",
+    "rendered": true
+  },
+  {
+    "index": 5,
+    "path": "assets/library/ew3d-bld-ind-dairy-001-v1.glb",
+    "name": "유제품 치즈 공방 & 우유 사일로",
+    "id": "ew3d-bld-ind-dairy-001",
+    "image": "prior-05.png",
+    "rendered": true
+  },
+  {
+    "index": 6,
+    "path": "assets/library/ew3d-bld-ind-weavingmill-001-v1.glb",
+    "name": "직조 방적 방앗간 (베틀 하우스)",
+    "id": "ew3d-bld-ind-weavingmill-001",
+    "image": "prior-06.png",
+    "rendered": true
+  },
+  {
+    "index": 7,
+    "path": "assets/library/ew3d-bld-ind-recycling-001-v1.glb",
+    "name": "자원순환 리사이클링 센터",
+    "id": "ew3d-bld-ind-recycling-001",
+    "image": "prior-07.png",
+    "rendered": true
+  },
+  {
+    "index": 8,
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/L10/ew3d-bld-cct-l10-04-a-v1.glb",
+    "name": "금속공예 공방 · A · 기본형",
+    "id": "ew3d-bld-cct-l10-04-a-v1",
+    "image": "prior-08.png",
+    "rendered": true
+  },
+  {
+    "index": 9,
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/T14/ew3d-bld-cct-t14-07-a-v1.glb",
+    "name": "컨테이너화물 집하장 건물 · A · 기본형",
+    "id": "ew3d-bld-cct-t14-07-a-v1",
+    "image": "prior-09.png",
+    "rendered": true
+  },
+  {
+    "index": 10,
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/T14/ew3d-bld-cct-t14-06-a-v1.glb",
+    "name": "항만 화물검사창고 · A · 기본형",
+    "id": "ew3d-bld-cct-t14-06-a-v1",
+    "image": "prior-10.png",
+    "rendered": true
+  },
+  {
+    "index": 11,
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/T13/ew3d-bld-cct-t13-02-a-v1.glb",
+    "name": "항만운영사무동 · A · 기본형",
+    "id": "ew3d-bld-cct-t13-02-a-v1",
+    "image": "prior-11.png",
+    "rendered": true
+  },
+  {
+    "index": 12,
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/T13/ew3d-bld-cct-t13-05-a-v1.glb",
+    "name": "선박 수리작업동 · A · 기본형",
+    "id": "ew3d-bld-cct-t13-05-a-v1",
+    "image": "prior-12.png",
+    "rendered": true
+  },
+  {
+    "index": 13,
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/C19/ew3d-bld-cct-c19-04-a-v1.glb",
+    "name": "수산물 위판장 · A · 기본형",
+    "id": "ew3d-bld-cct-c19-04-a-v1",
+    "image": "prior-13.png",
+    "rendered": true
+  },
+  {
+    "index": 14,
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/T13/ew3d-bld-cct-t13-09-a-v1.glb",
+    "name": "항만 검역동 · A · 기본형",
+    "id": "ew3d-bld-cct-t13-09-a-v1",
+    "image": "prior-14.png",
+    "rendered": true
+  },
+  {
+    "index": 15,
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/T13/ew3d-bld-cct-t13-12-a-v1.glb",
+    "name": "등대 관리동 · A · 기본형",
+    "id": "ew3d-bld-cct-t13-12-a-v1",
+    "image": "prior-15.png",
+    "rendered": true
+  },
+  {
+    "index": 16,
+    "path": "assets/library/ew3d-bld-sci-deepsea-001-v1.glb",
+    "name": "해양심해 탐사 연구소",
+    "id": "ew3d-bld-sci-deepsea-001",
+    "image": "prior-16.png",
+    "rendered": true
+  },
+  {
+    "index": 17,
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/C15/ew3d-bld-cct-c15-02-a-v1.glb",
+    "name": "내과 의원 · A · 기본형",
+    "id": "ew3d-bld-cct-c15-02-a-v1",
+    "image": "prior-17.png",
+    "rendered": true
+  },
+  {
+    "index": 18,
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/C15/ew3d-bld-cct-c15-12-a-v1.glb",
+    "name": "건강검진센터 · A · 기본형",
+    "id": "ew3d-bld-cct-c15-12-a-v1",
+    "image": "prior-18.png",
+    "rendered": true
+  },
+  {
+    "index": 19,
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/C15/ew3d-bld-cct-c15-03-a-v1.glb",
+    "name": "소아청소년과 의원 · A · 기본형",
+    "id": "ew3d-bld-cct-c15-03-a-v1",
+    "image": "prior-19.png",
+    "rendered": true
+  },
+  {
+    "index": 20,
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/C16/ew3d-bld-cct-c16-05-a-v1.glb",
+    "name": "가족상담센터 · A · 기본형",
+    "id": "ew3d-bld-cct-c16-05-a-v1",
+    "image": "prior-20.png",
+    "rendered": true
+  },
+  {
+    "index": 21,
+    "path": "assets/library/buildings/urban-housing-134/36-supported-home/ew3d-bld-res-urban-supported-home-002-v1.glb",
+    "name": "접근성·지원생활 주거 · 독립 세대부",
+    "id": "ew3d-bld-res-urban-supported-home-002-v1",
+    "image": "prior-21.png",
+    "rendered": true
+  },
+  {
+    "index": 22,
+    "path": "assets/library/buildings/urban-housing-134/35-senior-care/ew3d-bld-res-urban-senior-care-001-v1.glb",
+    "name": "돌봄 결합 고령자 주거 · 돌봄 공용부",
+    "id": "ew3d-bld-res-urban-senior-care-001-v1",
+    "image": "prior-22.png",
+    "rendered": true
+  },
+  {
+    "index": 23,
+    "path": "assets/library/buildings/urban-housing-134/35-senior-care/ew3d-bld-res-urban-senior-care-002-v1.glb",
+    "name": "돌봄 결합 고령자 주거 · 안전한 중정",
+    "id": "ew3d-bld-res-urban-senior-care-002-v1",
+    "image": "prior-23.png",
+    "rendered": true
+  },
+  {
+    "index": 24,
+    "path": "assets/library/buildings/urban-housing-134/36-supported-home/ew3d-bld-res-urban-supported-home-001-v1.glb",
+    "name": "접근성·지원생활 주거 · 넓은 순환동선",
+    "id": "ew3d-bld-res-urban-supported-home-001-v1",
+    "image": "prior-24.png",
+    "rendered": true
+  },
+  {
+    "index": 25,
+    "path": "assets/library/buildings/urban-housing-134/36-supported-home/ew3d-bld-res-urban-supported-home-003-v1.glb",
+    "name": "접근성·지원생활 주거 · 공용 지원공간",
+    "id": "ew3d-bld-res-urban-supported-home-003-v1",
+    "image": "prior-25.png",
+    "rendered": true
+  },
+  {
+    "index": 26,
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/C16/ew3d-bld-cct-c16-03-a-v1.glb",
+    "name": "노인주간보호센터 · A · 기본형",
+    "id": "ew3d-bld-cct-c16-03-a-v1",
+    "image": "prior-26.png",
+    "rendered": true
+  },
+  {
+    "index": 27,
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/C15/ew3d-bld-cct-c15-11-a-v1.glb",
+    "name": "재활치료센터 · A · 기본형",
+    "id": "ew3d-bld-cct-c15-11-a-v1",
+    "image": "prior-27.png",
+    "rendered": true
+  },
+  {
+    "index": 28,
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/C15/ew3d-bld-cct-c15-10-a-v1.glb",
+    "name": "약국 · A · 기본형",
+    "id": "ew3d-bld-cct-c15-10-a-v1",
+    "image": "prior-28.png",
+    "rendered": true
+  },
+  {
+    "index": 29,
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/L03/ew3d-bld-cct-l03-11-a-v1.glb",
+    "name": "시민천문대 · A · 기본형",
+    "id": "ew3d-bld-cct-l03-11-a-v1",
+    "image": "prior-29.png",
+    "rendered": true
+  },
+  {
+    "index": 30,
+    "path": "assets/library/ew3d-bld-sci-datacenter-001-v1.glb",
+    "name": "양자 컴퓨팅 & 사이버 데이터 센터",
+    "id": "ew3d-bld-sci-datacenter-001",
+    "image": "prior-30.png",
+    "rendered": true
+  },
+  {
+    "index": 31,
+    "path": "assets/library/ew3d-bld-sci-seedvault-001-v1.glb",
+    "name": "식물 종자 보존소 & 크라이오 뱅크 (Argon v2)",
+    "id": "ew3d-bld-sci-seedvault-001",
+    "image": "prior-31.png",
+    "rendered": true
+  },
+  {
+    "index": 32,
+    "path": "assets/library/ew3d-bld-sci-seismology-001-v1.glb",
+    "name": "지진 관측소 & 지열 발전 연구소",
+    "id": "ew3d-bld-sci-seismology-001",
+    "image": "prior-32.png",
+    "rendered": true
+  },
+  {
+    "index": 33,
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/L17/ew3d-bld-cct-l17-02-a-v1.glb",
+    "name": "생태탐방센터 · A · 기본형",
+    "id": "ew3d-bld-cct-l17-02-a-v1",
+    "image": "prior-33.png",
+    "rendered": true
+  },
+  {
+    "index": 34,
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/T05/ew3d-bld-cct-t05-01-a-v1.glb",
+    "name": "철도 차량정비고 · A · 기본형",
+    "id": "ew3d-bld-cct-t05-01-a-v1",
+    "image": "prior-34.png",
+    "rendered": true
+  },
+  {
+    "index": 35,
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/T14/ew3d-bld-cct-t14-03-a-v1.glb",
+    "name": "철도 화물역사 · A · 기본형",
+    "id": "ew3d-bld-cct-t14-03-a-v1",
+    "image": "prior-35.png",
+    "rendered": true
+  },
+  {
+    "index": 36,
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/T07/ew3d-bld-cct-t07-08-a-v1.glb",
+    "name": "도로 유지보수 차고동 · A · 기본형",
+    "id": "ew3d-bld-cct-t07-08-a-v1",
+    "image": "prior-36.png",
+    "rendered": true
+  },
+  {
+    "index": 37,
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/T08/ew3d-bld-cct-t08-11-a-v1.glb",
+    "name": "배터리 교환소 · A · 기본형",
+    "id": "ew3d-bld-cct-t08-11-a-v1",
+    "image": "prior-37.png",
+    "rendered": true
+  },
+  {
+    "index": 38,
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/T11/ew3d-bld-cct-t11-04-a-v1.glb",
+    "name": "항공관제탑 · A · 기본형",
+    "id": "ew3d-bld-cct-t11-04-a-v1",
+    "image": "prior-38.png",
+    "rendered": true
+  },
+  {
+    "index": 39,
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/T11/ew3d-bld-cct-t11-07-a-v1.glb",
+    "name": "공항 지상장비 정비동 · A · 기본형",
+    "id": "ew3d-bld-cct-t11-07-a-v1",
+    "image": "prior-39.png",
+    "rendered": true
+  },
+  {
+    "index": 40,
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/T14/ew3d-bld-cct-t14-02-a-v1.glb",
+    "name": "대형 택배 허브 · A · 기본형",
+    "id": "ew3d-bld-cct-t14-02-a-v1",
+    "image": "prior-40.png",
+    "rendered": true
+  },
+  {
+    "index": 41,
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/T09/ew3d-bld-cct-t09-02-a-v1.glb",
+    "name": "공공자전거 운영센터 · A · 기본형",
+    "id": "ew3d-bld-cct-t09-02-a-v1",
+    "image": "prior-41.png",
+    "rendered": true
+  }
+]

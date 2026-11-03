@@ -1,0 +1,46 @@
+{
+  "number": 34,
+  "slug": "chair",
+  "koreanName": "의자·스툴",
+  "variant": 3,
+  "variantName": "실험 스툴",
+  "group": "실내 가구",
+  "folder": "interior-props",
+  "assetId": "ew3d-interior-chair-003",
+  "glb": "interior-props/ew3d-interior-chair-003-v1.glb",
+  "preview": "interior-props/ew3d-interior-chair-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.42,
+    "depth": 0.43,
+    "height": 0.4325
+  },
+  "triangles": 344,
+  "bytes": 48900,
+  "geometrySHA256": "7170aea14abe2b7797146d9119fb8b9ec31350be8dad0e70af013949a53cbdbc",
+  "fileSHA256": "2ab974b39f211f129939f96f0c1e615a83631e703ee31461dc15eb25e61177df",
+  "anchors": {
+    "sit": {
+      "position": [
+        0.0,
+        0.433,
+        0.0
+      ],
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [],
+  "rule": "좌면 높이0.35~0.45. 네 발·등받이·좌면을 연결하고 앉기 접속점의 높이·정면을 기록합니다.",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "collisionRecommendation": "approximate hull or simple part boxes; validate in host game",
+  "animation": "static; none"
+}

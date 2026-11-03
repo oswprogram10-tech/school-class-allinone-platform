@@ -1,0 +1,64 @@
+{
+  "number": 84,
+  "localIndex": 3,
+  "groupNumber": 9,
+  "group": "도서관 가구",
+  "koreanName": "북트럭",
+  "scientificName": "book truck",
+  "slug": "book-truck",
+  "form": "book-truck",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 1,
+  "variantName": "기본 균형형",
+  "visualSignature": "1열·2단 수납 · 캐스터 네 바퀴 · 기본 균형형",
+  "designFeatures": [
+    "1열·2단 수납",
+    "캐스터 네 바퀴",
+    "기본 균형형"
+  ],
+  "assetId": "ew3d-interior-200-book-truck-001-v1",
+  "glb": "084-book-truck/ew3d-interior-200-book-truck-001-v1.glb",
+  "preview": "084-book-truck/ew3d-interior-200-book-truck-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.05,
+    "depth": 0.58,
+    "height": 0.9978
+  },
+  "triangles": 376,
+  "bytes": 53720,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        0.0,
+        0.1767975432332819,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        0.0,
+        0.589297543233282,
+        0.0
+      ],
+      "kind": "shelf-surface"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "2e46ffb39fcfbdeb48dc12cc4d13bf49397a066c01da62cf9b5fef24b32047e5",
+  "fileSHA256": "5f0a0b8f0c7d2a664adcd80c4ca3a2f2f38779f930543d06ad61f4d98b6408c1",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

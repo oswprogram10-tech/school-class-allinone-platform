@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 23,
+  "slug": "skeleton",
+  "variant": 2,
+  "koreanName": "인체 골격 모형",
+  "variationName": "팔 올림 관절 자세",
+  "assetId": "ew3d-prop-edu-skeleton-002",
+  "glb": "ew3d-prop-edu-skeleton-002-v1.glb",
+  "preview": "ew3d-prop-edu-skeleton-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.95,
+    "depth": 0.5269,
+    "height": 1.4744
+  },
+  "triangles": 4386,
+  "bytes": 558860,
+  "meshSHA256": "81dee582105ac02ede0f95010c8d5c330026cefbb908964df64cb762cf9816ac",
+  "features": [
+    "raised arms and spread stance"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

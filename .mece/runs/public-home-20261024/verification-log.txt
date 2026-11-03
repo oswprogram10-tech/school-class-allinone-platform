@@ -1,0 +1,45 @@
+PASS - hero 1440x900 :: {"title":"수업의 순간을 모아,아이의 성장을 이어갑니다.","buttons":["교사로 시작하기","학생 로그인"],"revealed":true,"opacity":"1"}
+PASS - no-horizontal-scroll 1440x900 :: scrollWidth=1440 innerWidth=1440
+saved home-1440x900-hero.png
+saved home-1440x900-full.png
+PASS - hero 1280x800 :: {"title":"수업의 순간을 모아,아이의 성장을 이어갑니다.","buttons":["교사로 시작하기","학생 로그인"],"revealed":true,"opacity":"1"}
+PASS - no-horizontal-scroll 1280x800 :: scrollWidth=1280 innerWidth=1280
+saved home-1280x800-hero.png
+saved home-1280x800-full.png
+PASS - hero 1024x768 :: {"title":"수업의 순간을 모아,아이의 성장을 이어갑니다.","buttons":["교사로 시작하기","학생 로그인"],"revealed":true,"opacity":"1"}
+PASS - no-horizontal-scroll 1024x768 :: scrollWidth=1024 innerWidth=1024
+saved home-1024x768-hero.png
+saved home-1024x768-full.png
+PASS - tablet hero cards 2x2 (768) :: [{"x":32,"y":422,"w":344},{"x":392,"y":435,"w":344},{"x":32,"y":646,"w":344},{"x":392,"y":680,"w":344}]
+PASS - no-horizontal-scroll 768x1024 :: scrollWidth=768 innerWidth=768
+saved home-768x1024-full.png
+PASS - no-horizontal-scroll 390x844 :: scrollWidth=390 innerWidth=390
+PASS - phone header student link visible :: href=/학생용_프로그램/essay.html
+PASS - phone hero buttons stacked
+saved home-390x844-hero.png
+saved home-390x844-full.png
+PASS - phone menu opens with teacher link
+saved home-390x844-menu-open.png
+PASS - phone menu Escape closes + focus returns
+saved home-1440x900-features.png
+PASS - tab click switches panel :: {"assign":true,"classPanel":true,"heading":"과제·평가"}
+saved home-1440x900-tab-assign.png
+PASS - tab keyboard ArrowRight :: {"selected":"tab-activity","activityVisible":true}
+PASS - tab keyboard End selects 성장 기록
+saved home-1440x900-tab-growth.png
+PASS - anchor navigation to #guide
+PASS - hero links :: /교사용_프로그램/essay.html , /학생용_프로그램/essay.html , /교사용_프로그램/essay.html , /학생용_프로그램/essay.html
+PASS - reduced-motion shows content immediately :: {"opacity":"1","transform":"none"}
+saved home-1440x900-reduced-motion.png
+PASS - no-JS content visible :: {"opacity":"1"}
+PASS - 200%-zoom header controls reachable
+PASS - no-horizontal-scroll 640x400 :: scrollWidth=640 innerWidth=640
+saved home-640x400-zoom200.png
+PASS - teacher login screen renders :: {"authVisible":true,"loginForm":true,"emailField":true,"signupUi":true}
+saved teacher-login-1440x900.png
+PASS - student login screen renders
+saved student-login-1440x900.png
+PASS - student relogin popup after synthetic 401 :: {"dialogOpen":true,"dialogTitle":"로그인이 필요합니다","dialogMessage":"로그인 상태가 만료되었습니다. 다시 로그인해 주세요.","authVisible":true,"loginFormVisible":true}
+saved student-relogin-popup-1440x900.png
+
+== summary: 25/25 passed ==

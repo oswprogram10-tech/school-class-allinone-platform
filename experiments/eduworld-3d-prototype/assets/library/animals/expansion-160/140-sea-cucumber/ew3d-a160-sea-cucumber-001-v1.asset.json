@@ -1,0 +1,107 @@
+{
+  "number": 140,
+  "groupNumber": 18,
+  "group": "그 밖의 수중 무척추동물",
+  "koreanName": "해삼",
+  "slug": "sea-cucumber",
+  "silhouetteCue": "길쭉한 주머니형 몸·표면 돌기",
+  "habitat": "바다·갯벌·해양 관찰 수조",
+  "placement": "underwater",
+  "scaleClass": "미소형–대형",
+  "defaultRepresentation": "single-adult-static",
+  "status": "generated",
+  "newGLBCreated": true,
+  "existingReference": "",
+  "existingReferenceLabel": "",
+  "existingReferenceMatch": "none",
+  "createdGLB": "expansion-160/140-sea-cucumber/ew3d-a160-sea-cucumber-001-v1.glb",
+  "actualPlacement": "underwater",
+  "scientificName": "sea cucumber",
+  "form": "sea-cucumber",
+  "kind": "animal",
+  "variantCount": 1,
+  "variant": 1,
+  "variantName": "단일 대표형",
+  "assetId": "ew3d-a160-sea-cucumber-001-v1",
+  "glb": "140-sea-cucumber/ew3d-a160-sea-cucumber-001-v1.glb",
+  "preview": "140-sea-cucumber/ew3d-a160-sea-cucumber-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.0887,
+    "depth": 0.2823,
+    "height": 0.0863
+  },
+  "triangles": 2168,
+  "bytes": 281192,
+  "frontAxis": "+Z",
+  "anchors": {
+    "bounds-bottom": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kind": "bounds-pivot-reference"
+    },
+    "swim-centre": {
+      "position": [
+        0.0,
+        0.04315490975887298,
+        0.0
+      ],
+      "kind": "swim-centre"
+    },
+    "front-direction": {
+      "position": [
+        0.0,
+        0.04315490975887298,
+        0.1411469384417547
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized low-poly animal; +Y up, +Z front (conventional for radial/attached forms). Raw EduWorld game units, not converted to meters.",
+    "One static adult representative or one attached colony form. Common-name production types; not specimen-certified distinct species.",
+    "No skeleton, skin weights, animation, gait, animal AI, swimming, flying or runtime collision. Reference nodes are not a rig.",
+    "Bounding-box bottom pivot; use ground, waterline, swim, flight or hanging references for placement. Gallery previews auto-fit each model.",
+    "Natural relative scale referenced to approximately 1.8-unit adult characters; stylized approximate proportions. Tiny animals remain tiny; recommendedDisplayScale is optional for observation."
+  ],
+  "designFeatures": [
+    "길고 두꺼운 원통 몸·등쪽 돌기·머리 눈 없음",
+    "연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강",
+    "사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리"
+  ],
+  "anatomy": {
+    "faceStyleRevision": "2026-10-27-cute-faces-r4",
+    "facePlanNumber": 140,
+    "humanFaceAdded": false,
+    "faceEyeCountRepresented": 0,
+    "bodyPlan": "sea-cucumber"
+  },
+  "recommendedDisplayScale": 1.0627223066683702,
+  "appliedScale": 1.0,
+  "geometrySHA256": "bcbd2dd508e0de7b011580288506203c1b2208642a57804f14e5a9b916f3a04d",
+  "fileSHA256": "5cf5bd08c3b40c289db013e86d8e955518cca7de969870fb26f642dd681854c4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "sidePreview": "140-sea-cucumber/ew3d-a160-sea-cucumber-001-v1-side.png",
+  "visualSignature": "길고 두꺼운 원통 몸·등쪽 돌기·머리 눈 없음 · 연속 곡면 목·꼬리·분절 연결과 작은 눈·분류별 몸 비율 보강 · 사람 얼굴 추가 없이 표면·윤곽을 부드럽게 정리",
+  "refinementRevision": "2026-10-27-anatomy-r2",
+  "faceDesignPlan": {
+    "number": 140,
+    "face": "둥근 몸의 돌기를 부드럽게 정리",
+    "identity": "길고 낮은 몸과 표면 돌기 유지",
+    "caution": "몸의 한쪽에 사람 얼굴을 임의로 만들지 않음"
+  },
+  "faceStyleRevision": "2026-10-27-cute-faces-r4"
+}

@@ -1,0 +1,104 @@
+{
+  "number": 21,
+  "localIndex": 0,
+  "groupNumber": 3,
+  "group": "책상",
+  "koreanName": "학생 책상",
+  "scientificName": "student desk",
+  "slug": "student-desk",
+  "form": "student-desk",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "측판 지지대 · 직선 상판 · 1열·3단 수납 · 다단·모듈형",
+  "designFeatures": [
+    "측판 지지대",
+    "직선 상판",
+    "1열·3단 수납",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-student-desk-003-v1",
+  "glb": "021-student-desk/ew3d-interior-200-student-desk-003-v1.glb",
+  "preview": "021-student-desk/ew3d-interior-200-student-desk-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.3356,
+    "depth": 0.6305,
+    "height": 0.74
+  },
+  "triangles": 464,
+  "bytes": 66140,
+  "anchors": {
+    "work-surface-00": {
+      "position": [
+        0.0,
+        0.744,
+        0.0
+      ],
+      "kind": "work-surface"
+    },
+    "static-hinge-reference-01": {
+      "position": [
+        0.31005000000000005,
+        0.2533333333333333,
+        0.20079000000000002
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-02": {
+      "position": [
+        0.31005000000000005,
+        0.4,
+        0.20079000000000002
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-03": {
+      "position": [
+        0.31005000000000005,
+        0.5466666666666666,
+        0.20079000000000002
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "approach-04": {
+      "position": [
+        0.0,
+        0.0,
+        0.8245
+      ],
+      "kind": "approach"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "cc9e94b39d896315323bc0092b4237a23d839aea0a541572df87bbb3b0e92ae8",
+  "fileSHA256": "d9a0c5838699c2a7ddbdd3ac8b7ece8d9ce88a30adce83a0738101e35aa31bae",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

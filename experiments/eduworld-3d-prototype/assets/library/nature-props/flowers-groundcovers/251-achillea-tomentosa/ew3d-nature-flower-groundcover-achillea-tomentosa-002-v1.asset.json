@@ -1,0 +1,86 @@
+{
+  "number": 251,
+  "koreanName": "양털톱풀",
+  "scientificName": "Achillea tomentosa",
+  "modeledTaxon": "Achillea tomentosa",
+  "slug": "achillea-tomentosa",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "양털톱풀"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-achillea-tomentosa-002-v1",
+  "glb": "251-achillea-tomentosa/ew3d-nature-flower-groundcover-achillea-tomentosa-002-v1.glb",
+  "preview": "251-achillea-tomentosa/ew3d-nature-flower-groundcover-achillea-tomentosa-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4061,
+    "depth": 0.4999,
+    "height": 0.1385
+  },
+  "triangles": 17912,
+  "bytes": 2264728,
+  "habit": "mat",
+  "floralArchitecture": "umbel",
+  "leafType": "pinnate",
+  "signature": "mat / umbel / pinnate 잎 / 5갈래 기본 화피",
+  "petalColor": "E6D17A",
+  "foliageColor": "B8C6AE",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.012138679180340534,
+        0.0031597345701665034,
+        0.01971904912074232
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.04534523839850413,
+        0.0031597345701665034,
+        0.02999104161172891
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.06483424954330726,
+        0.0031597345701665034,
+        0.05611004625973233
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.055704406700150165,
+        0.0031597345701665034,
+        -0.08701478262419646
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.06034914318831527,
+        0.0031597345701665034,
+        0.1501291010248974
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "e827ff55832693c48915b121dffc6381697e64fc86d7e3cc1ff1e651b1ab1ca0",
+  "fileSHA256": "d30536089c454c040b5946ca292b75730ba74eb2f4d7273e0be693642caaaae2",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

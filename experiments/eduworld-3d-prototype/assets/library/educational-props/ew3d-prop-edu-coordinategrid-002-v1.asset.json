@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 60,
+  "slug": "coordinategrid",
+  "variant": 2,
+  "koreanName": "좌표 평면 바닥 보드",
+  "variationName": "양의 좌표 탐색 지도",
+  "assetId": "ew3d-prop-edu-coordinategrid-002",
+  "glb": "ew3d-prop-edu-coordinategrid-002-v1.glb",
+  "preview": "ew3d-prop-edu-coordinategrid-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.5,
+    "depth": 0.9828,
+    "height": 0.1443
+  },
+  "triangles": 512,
+  "bytes": 70780,
+  "meshSHA256": "3fd0063b4d8fe7a7d1d2b9261dcf2c5953f041475dc25bc3671c8e6937f87994",
+  "features": [
+    "positive coordinate navigation map"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

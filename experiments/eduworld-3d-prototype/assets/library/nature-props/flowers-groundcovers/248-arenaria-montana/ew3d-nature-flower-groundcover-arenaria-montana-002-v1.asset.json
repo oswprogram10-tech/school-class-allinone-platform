@@ -1,0 +1,86 @@
+{
+  "number": 248,
+  "koreanName": "산벼랑꽃",
+  "scientificName": "Arenaria montana",
+  "modeledTaxon": "Arenaria montana",
+  "slug": "arenaria-montana",
+  "groupNumber": 6,
+  "group": "양지·암석 지피",
+  "groups": [
+    "양지·암석 지피"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "산벼랑꽃"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-arenaria-montana-002-v1",
+  "glb": "248-arenaria-montana/ew3d-nature-flower-groundcover-arenaria-montana-002-v1.glb",
+  "preview": "248-arenaria-montana/ew3d-nature-flower-groundcover-arenaria-montana-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3056,
+    "depth": 0.426,
+    "height": 0.1217
+  },
+  "triangles": 6672,
+  "bytes": 848436,
+  "habit": "mat",
+  "floralArchitecture": "flat",
+  "leafType": "tiny",
+  "signature": "mat / flat / tiny 잎 / 5갈래 기본 화피",
+  "petalColor": "F0EBDD",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.004316903266440866,
+        0.002641943555436792,
+        0.005692413385535444
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.035560674113349955,
+        0.002641943555436792,
+        0.015357244282980784
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.06810627465624054,
+        0.002641943555436792,
+        0.03993239495156313
+      ],
+      "kind": "planting-point"
+    },
+    "root-03": {
+      "position": [
+        0.0453075279940783,
+        0.002641943555436792,
+        -0.0947325465972905
+      ],
+      "kind": "planting-point"
+    },
+    "root-04": {
+      "position": [
+        0.0496777212901404,
+        0.002641943555436792,
+        0.12839412876224443
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "03b648117d626444b33d4f6f56244a51e25e1d308d8277fde95d0cc45282377d",
+  "fileSHA256": "6c4382a8fb1a500806f2a4f7bff2bcd20d9cb53fff3b2b0e7ab4b6da9ad0dbe4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

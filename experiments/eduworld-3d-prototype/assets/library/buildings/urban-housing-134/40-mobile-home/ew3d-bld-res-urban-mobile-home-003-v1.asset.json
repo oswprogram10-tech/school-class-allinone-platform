@@ -1,0 +1,82 @@
+{
+  "number": 134,
+  "typeNumber": 40,
+  "family": "mobile-home",
+  "typeName": "이동식 제조 주택",
+  "groupNumber": 6,
+  "group": "소형·모듈·이동식 주거",
+  "variant": 3,
+  "variantName": "현관 연결형",
+  "name": "이동식 제조 주택 · 현관 연결형",
+  "features": "현관 연결형",
+  "assetId": "ew3d-bld-res-urban-mobile-home-003-v1",
+  "glb": "40-mobile-home/ew3d-bld-res-urban-mobile-home-003-v1.glb",
+  "dimensions": {
+    "width": 6.2,
+    "depth": 4.095,
+    "height": 2.49
+  },
+  "entrance": {
+    "x": -0.6,
+    "y": 0.0,
+    "z": 1.3025,
+    "side": "+Z"
+  },
+  "interiorType": "home",
+  "placement": {
+    "mode": "ground",
+    "runtime": "ground-supported",
+    "simulation": false
+  },
+  "triangles": 1106,
+  "bytes": 146040,
+  "geometrySHA256": "d506d2671c5d43f038f5ca93be38a23b16d0158dd87923eb62ebd75236692640",
+  "fileSHA256": "e49bc9663934bb6a098d647f8392986e849304b9545b2eee56c7f44968c8c178",
+  "preview": "40-mobile-home/ew3d-bld-res-urban-mobile-home-003-v1-oblique.png",
+  "frontPreview": "40-mobile-home/ew3d-bld-res-urban-mobile-home-003-v1-front.png",
+  "sidePreview": "40-mobile-home/ew3d-bld-res-urban-mobile-home-003-v1-side.png",
+  "koreanName": "이동식 제조 주택",
+  "englishName": "urban mobile-home structure 3",
+  "dimensionsGameUnits": {
+    "width": 6.2,
+    "depth": 4.095,
+    "height": 2.49
+  },
+  "recommendedDisplayScale": 1,
+  "unitSystem": "EduWorld game units",
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "structuralBoxes": [
+    {
+      "center": [
+        0.0,
+        1.285,
+        -0.5975
+      ],
+      "size": [
+        5.8,
+        1.65,
+        2.5
+      ],
+      "rotation": 0,
+      "floors": 1
+    }
+  ],
+  "interiorEntry": "existing shared single-floor home/courtyard template via ground portal; not a reconstruction of facade floors",
+  "unsupported": [
+    "facade stairs/decks/balconies height-aware walking",
+    "interior floor travel",
+    "water anchoring",
+    "adaptive steep-slope foundations"
+  ],
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "author": "EduWorld Project",
+  "originalPlanType": 40,
+  "independentCompleteBuilding": true,
+  "isPlacementSet": false,
+  "collisionRecommendation": "conservative blocking bounding box; internal courtyard is reached via existing shared courtyard portal, not outdoor walking"
+}

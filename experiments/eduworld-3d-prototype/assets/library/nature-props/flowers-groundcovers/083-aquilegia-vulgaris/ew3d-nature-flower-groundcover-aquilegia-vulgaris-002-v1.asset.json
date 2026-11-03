@@ -1,0 +1,62 @@
+{
+  "number": 83,
+  "koreanName": "매발톱",
+  "scientificName": "Aquilegia vulgaris",
+  "modeledTaxon": "Aquilegia vulgaris",
+  "slug": "aquilegia-vulgaris",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "매발톱"
+  ],
+  "variant": 2,
+  "variantName": "넓게 퍼진 비대칭 군락",
+  "assetId": "ew3d-nature-flower-groundcover-aquilegia-vulgaris-002-v1",
+  "glb": "083-aquilegia-vulgaris/ew3d-nature-flower-groundcover-aquilegia-vulgaris-002-v1.glb",
+  "preview": "083-aquilegia-vulgaris/ew3d-nature-flower-groundcover-aquilegia-vulgaris-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.3342,
+    "depth": 0.3302,
+    "height": 0.4256
+  },
+  "triangles": 3210,
+  "bytes": 411284,
+  "habit": "clump",
+  "floralArchitecture": "columbine",
+  "leafType": "trifoliate",
+  "signature": "clump / columbine / trifoliate 잎 / 5갈래 기본 화피",
+  "petalColor": "C2B0DA",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        0.006148965144445906,
+        0.0016997139460858909,
+        0.0019766472182562445
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        0.006148965144445906,
+        0.0016997139460858909,
+        0.0019766472182562445
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "4cc362e5644f0684bdc7871195503d94b3123c93195fb59678d3060ba0d9aa45",
+  "fileSHA256": "7b74666d7df3f1b5627fb0905b5cb76d52bf20d8e16b4739dcdc3e52b91e89b4",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

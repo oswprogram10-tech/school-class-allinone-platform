@@ -1,0 +1,68 @@
+{
+  "number": 272,
+  "researchId": "MF-393",
+  "assetId": "ew3d-fac-mf-393-v1",
+  "name": "ILS 로컬라이저 안테나장",
+  "field": "교통",
+  "family": "transport",
+  "group": "equipment.facility.transport",
+  "features": "활주로 끝 선형 안테나",
+  "drawnFunctionalFeatures": [
+    "antenna"
+  ],
+  "assetUnit": "옥외 고정 설비",
+  "catalogueCategory": "outdoor-equipment",
+  "glb": "../../street-furniture/facility-expansion-20261027/transport/ew3d-fac-mf-393-v1.glb",
+  "gamePath": "assets/library/street-furniture/facility-expansion-20261027/transport/ew3d-fac-mf-393-v1.glb",
+  "dimensions": {
+    "width": 5.0,
+    "depth": 3.0,
+    "height": 2.8085
+  },
+  "entrance": null,
+  "interiorType": null,
+  "triangles": 100,
+  "bytes": 17276,
+  "geometrySHA256": "a2bfed700a9d3451b965b2a65fd71d05a8f4beb29029d5f35112b4241db6b4e5",
+  "fileSHA256": "e96bba8a01a8412fb174fba3f0a9d54317f1407c3a58a2fefe9092159adc0f9d",
+  "preview": "../../street-furniture/facility-expansion-20261027/transport/ew3d-fac-mf-393-v1-oblique.png",
+  "frontPreview": "../../street-furniture/facility-expansion-20261027/transport/ew3d-fac-mf-393-v1-front.png",
+  "sidePreview": "../../street-furniture/facility-expansion-20261027/transport/ew3d-fac-mf-393-v1-side.png",
+  "sourceRefs": [
+    "faa",
+    "faalights"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": false,
+  "koreanName": "ILS 로컬라이저 안테나장",
+  "dimensionsGameUnits": {
+    "width": 5.0,
+    "depth": 3.0,
+    "height": 2.8085
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": false,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "정해진 부지 경계와 고정 설비만. 차량·선박·크레인 애니메이션·실제 운영 기능은 별도 작업.",
+  "comparison": {
+    "name": "항공관제탑 · A · 기본형",
+    "id": "model:ew3d-bld-cct-t11-04-a-v1",
+    "assetId": "ew3d-bld-cct-t11-04-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/T11/ew3d-bld-cct-t11-04-a-v1.glb"
+  },
+  "differences": "보유 명세의 ‘항공관제탑’와 비교해 활주로 끝 선형 안테나의 전용 구성은 명시되지 않았다. 별도 공정·장치와 배치 단위를 가진 후보로 분류했다. 메시를 직접 대조하면 일부가 이미 표현되어 있을 수 있다.",
+  "collisionRecommendation": "blocking conservative equipment footprint; no runtime operation"
+}

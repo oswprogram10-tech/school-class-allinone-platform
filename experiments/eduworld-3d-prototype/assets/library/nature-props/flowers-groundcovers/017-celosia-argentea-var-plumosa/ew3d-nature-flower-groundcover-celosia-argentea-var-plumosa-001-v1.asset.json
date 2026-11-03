@@ -1,0 +1,62 @@
+{
+  "number": 17,
+  "koreanName": "깃털맨드라미",
+  "scientificName": "Celosia argentea var plumosa",
+  "modeledTaxon": "Celosia argentea var plumosa",
+  "slug": "celosia-argentea-var-plumosa",
+  "groupNumber": 1,
+  "group": "화단 초화",
+  "groups": [
+    "화단 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "촛불맨드라미"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-celosia-argentea-var-plumosa-001-v1",
+  "glb": "017-celosia-argentea-var-plumosa/ew3d-nature-flower-groundcover-celosia-argentea-var-plumosa-001-v1.glb",
+  "preview": "017-celosia-argentea-var-plumosa/ew3d-nature-flower-groundcover-celosia-argentea-var-plumosa-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.5007,
+    "depth": 0.5403,
+    "height": 1.0677
+  },
+  "triangles": 2750,
+  "bytes": 353388,
+  "habit": "clump",
+  "floralArchitecture": "plume",
+  "leafType": "lance",
+  "signature": "clump / plume / lance 잎 / 5갈래 기본 화피",
+  "petalColor": "E3BC9A",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.01228842227392049,
+        0.0015924087191854055,
+        0.029681482017031732
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.01228842227392049,
+        0.0015924087191854055,
+        0.029681482017031732
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "bc9bb75ed9292f3cb1d2be9519eb38df9d2e1a09a0900a0f1a1768bfe02375bf",
+  "fileSHA256": "ced1888157604c794b3a3b7d70c20b716b66832998f6c011ffd02d06a5d4edba",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "number": 55,
+  "localIndex": 4,
+  "groupNumber": 6,
+  "group": "수납장·장식장",
+  "koreanName": "낮은 사이드보드",
+  "scientificName": "sideboard",
+  "slug": "sideboard",
+  "form": "sideboard",
+  "kind": "furniture",
+  "variantCount": 3,
+  "placement": "floor-or-mount-anchor",
+  "variant": 3,
+  "variantName": "다단·모듈형",
+  "visualSignature": "4열·2단 수납 · 다단·모듈형",
+  "designFeatures": [
+    "4열·2단 수납",
+    "다단·모듈형"
+  ],
+  "assetId": "ew3d-interior-200-sideboard-003-v1",
+  "glb": "055-sideboard/ew3d-interior-200-sideboard-003-v1.glb",
+  "preview": "055-sideboard/ew3d-interior-200-sideboard-003-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 1.696,
+    "depth": 0.5025,
+    "height": 0.85
+  },
+  "triangles": 492,
+  "bytes": 72228,
+  "anchors": {
+    "shelf-surface-00": {
+      "position": [
+        -0.6360000000000001,
+        0.049,
+        -0.03298000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-01": {
+      "position": [
+        -0.21199999999999997,
+        0.049,
+        -0.03298000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-02": {
+      "position": [
+        0.21199999999999997,
+        0.049,
+        -0.03298000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-03": {
+      "position": [
+        0.6360000000000001,
+        0.049,
+        -0.03298000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-04": {
+      "position": [
+        -0.6360000000000001,
+        0.45150000000000007,
+        -0.03298000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-05": {
+      "position": [
+        -0.21199999999999997,
+        0.45150000000000007,
+        -0.03298000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-06": {
+      "position": [
+        0.21199999999999997,
+        0.45150000000000007,
+        -0.03298000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "shelf-surface-07": {
+      "position": [
+        0.6360000000000001,
+        0.45150000000000007,
+        -0.03298000000000001
+      ],
+      "kind": "shelf-surface"
+    },
+    "static-hinge-reference-08": {
+      "position": [
+        -0.8347500000000001,
+        0.425,
+        0.19691
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-09": {
+      "position": [
+        -0.41074999999999995,
+        0.425,
+        0.19691
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-10": {
+      "position": [
+        0.013249999999999953,
+        0.425,
+        0.19691
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "static-hinge-reference-11": {
+      "position": [
+        0.43725000000000014,
+        0.425,
+        0.19691
+      ],
+      "kind": "static-hinge-reference",
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static furniture. Doors, drawers, adjustment, folding and wheels are shown in a fixed pose; host supplies interactions.",
+    "Raw EduWorld game-unit coordinates; no conversion to meters. +Y up, +Z front, grounded bounding-box center pivot.",
+    "Wall/ceiling fixtures use their embedded mounting nodes. Preview auto-fit is not a scale comparison."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "c3fb2b1c9dfbf6d822c0ed06e11ab134299fa1066e56a7ab7de7d9801353bf23",
+  "fileSHA256": "164c312b0328c3c49b6716289d4dc7666b33dcbc7b09b3de69eca1a557065339",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

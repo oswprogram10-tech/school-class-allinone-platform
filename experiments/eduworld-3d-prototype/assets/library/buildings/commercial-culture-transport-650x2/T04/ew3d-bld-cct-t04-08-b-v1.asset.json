@@ -1,0 +1,52 @@
+{
+  "number": 1048,
+  "assetId": "ew3d-bld-cct-t04-08-b-v1",
+  "candidateId": "T04-08",
+  "groupId": "T04",
+  "domain": "교통",
+  "family": "도시철도·노면전차",
+  "name": "모노레일역사",
+  "koreanName": "모노레일역사",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "station",
+  "interiorType": "transport",
+  "assetUnit": "독립 건물/승하차 구조물",
+  "visualFocus": "지상·고가·지하 전환·수직 출입",
+  "sourceRefs": [
+    "rail",
+    "transport"
+  ],
+  "glb": "T04/ew3d-bld-cct-t04-08-b-v1.glb",
+  "preview": "T04/ew3d-bld-cct-t04-08-b-v1-preview.png",
+  "rearPreview": "T04/ew3d-bld-cct-t04-08-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 10.5932,
+    "depth": 7.4515,
+    "height": 5.95
+  },
+  "dimensions": {
+    "width": 10.5932,
+    "depth": 7.4515,
+    "height": 5.95
+  },
+  "entrance": {
+    "x": 0.075,
+    "y": 0.18,
+    "z": 3.87575,
+    "side": "+Z"
+  },
+  "triangles": 1030,
+  "bytes": 136104,
+  "geometrySHA256": "3a8fb5eb75d7d29b2758ef5982e4d56f01792a7280135ec055f37e4947d6e678",
+  "fileSHA256": "18d76409fc1407fcf699c761ed950b6cc915b2226035b224a083235e55294805",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

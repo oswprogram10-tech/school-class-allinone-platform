@@ -1,0 +1,77 @@
+{
+  "number": 21,
+  "koreanName": "전나무",
+  "scientificName": "Abies holophylla",
+  "slug": "abies-holophylla",
+  "groupNumber": 5,
+  "group": "동아시아 전나무류",
+  "architecture": "fir",
+  "signature": "곧은 줄기·규칙적인 층·직립 구과",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-abies-holophylla-002-v1",
+  "glb": "021-abies-holophylla/ew3d-nature-conifer-abies-holophylla-002-v1.glb",
+  "preview": "021-abies-holophylla/ew3d-nature-conifer-abies-holophylla-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 4.951,
+    "depth": 4.4877,
+    "height": 7.9743
+  },
+  "triangles": 13562,
+  "bytes": 1716384,
+  "geometrySHA256": "46e8f74d6ebfc7304c415f13fed43ee0d66c3bdeac51cc42cafbcc1bf8d25d89",
+  "fileSHA256": "5cf5349ffba8bfe9d5fa2ed20b15efcd887bdf22f9798117c8d59c8fc601d427",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.2682270600547705,
+        0.013532565447467677,
+        0.022834606517267764
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.21970031043372118,
+        1.0212925654474676,
+        0.043836948374515836
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.4710018472792935,
+        7.726772565447467,
+        -0.25767683571087835
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.34845239999999994,
+      "height": 1.00776,
+      "center": [
+        -0.2682270600547705,
+        0.5174125654474677,
+        0.022834606517267764
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

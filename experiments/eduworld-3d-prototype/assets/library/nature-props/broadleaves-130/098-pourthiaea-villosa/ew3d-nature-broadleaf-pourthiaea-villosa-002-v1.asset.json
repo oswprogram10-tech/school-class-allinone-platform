@@ -1,0 +1,79 @@
+{
+  "number": 98,
+  "koreanName": "윤노리나무",
+  "scientificName": "Pourthiaea villosa",
+  "slug": "pourthiaea-villosa",
+  "groupNumber": 20,
+  "group": "관상 열매 나무",
+  "architecture": "berries",
+  "leafType": "oval",
+  "signature": "작은 타원형 잎·붉은 열매송이",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "넓어진 성장 수형",
+  "assetId": "ew3d-nature-broadleaf-pourthiaea-villosa-002-v1",
+  "glb": "098-pourthiaea-villosa/ew3d-nature-broadleaf-pourthiaea-villosa-002-v1.glb",
+  "preview": "098-pourthiaea-villosa/ew3d-nature-broadleaf-pourthiaea-villosa-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.2538,
+    "depth": 5.2284,
+    "height": 3.5903
+  },
+  "triangles": 5388,
+  "bytes": 686608,
+  "geometrySHA256": "48ff74011b21a43e3ff48414032082923a29e695c04ab11a1a5eebf60e2e905a",
+  "fileSHA256": "c38b03003c7b56668559765bde11d60f3f1b1230b5e34fad1f0eb6d4aef51b2b",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.13677801747703522,
+        0.005192848646728459,
+        0.16657009644722454
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.08413283613507433,
+        1.1879128486467285,
+        0.19901001260712964
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.12519758921061472,
+        2.8880728486467286,
+        0.18146686764825648
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.1862784,
+      "height": 1.18272,
+      "center": [
+        -0.13677801747703522,
+        0.5965528486467284,
+        0.16657009644722454
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

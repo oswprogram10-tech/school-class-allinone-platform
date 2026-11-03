@@ -118,6 +118,8 @@
     }
     .group-card.in-progress { border-color: var(--blue); }
     .group-card.cleared { border-color: var(--accent); }
+    .group-card.paused { border-color: var(--warning); }
+    .group-card.closed { border-color: var(--danger); opacity: .8; }
     .group-card.stuck { border-color: var(--warning); }
 
     .card-header {
@@ -156,10 +158,15 @@
 
     .card-actions {
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
       margin-top: auto;
     }
     .btn-sm { padding: 4px 8px; font-size: 11px; flex: 1; justify-content: center; }
+    .btn-danger { background: #7f1d1d; border-color: #991b1b; color: #fff; }
+    .btn-danger:hover { background: #991b1b; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    button:disabled:hover { background: #21262d; }
 
     /* 우측 실시간 피드 */
     .sidebar {
@@ -236,7 +243,8 @@
 
     <div style="display: flex; gap: 8px;">
       <button class="btn-green" onclick="startAllStages()">▶ 전체 일괄 시작</button>
-      <button onclick="pauseAllStages()">⏸ 일괄 정지</button>
+      <button onclick="pauseAllStages()">⏸ 전체 일시 정지</button>
+      <button class="btn-danger" onclick="endAllSessions()">■ 전체 종료</button>
     </div>
   </div>
 
@@ -322,8 +330,16 @@ function escapeHtml(value) {
 
       for (const gid of Object.keys(sessionData.groups)) {
         const g = sessionData.groups[gid];
+        const isClosed = Boolean(g.isClosed || g.status === 'CLOSED');
+        const statusLabels = {
+          WAITING: '대기', IN_PROGRESS: '진행 중', PAUSED: '일시 정지',
+          CLEARED: '다음 단계 대기', STUCK: '도움 필요', CLOSED: '종료됨'
+        };
+        const statusColor = g.status === 'IN_PROGRESS' ? 'var(--accent)'
+          : g.status === 'PAUSED' ? 'var(--warning)'
+          : isClosed ? 'var(--danger)' : 'var(--muted)';
         const card = document.createElement('div');
-        card.className = `group-card ${g.status.toLowerCase()}`;
+        card.className = `group-card ${String(g.status || 'WAITING').toLowerCase()}`;
 
         const membersHtml = g.members.length > 0 
           ? g.members.map(m => `<span class="tag">${escapeHtml(m.name)}</span>`).join('')
@@ -344,8 +360,8 @@ function escapeHtml(value) {
               <span>${g.groupId}모둠</span>
               <span class="member-count">(${g.members.length}명)</span>
             </div>
-            <span class="tag" style="background: ${g.isStarted ? 'rgba(46, 160, 67, 0.2)' : '#21262d'}; color: ${g.isStarted ? 'var(--accent)' : 'var(--muted)'};">
-              ${g.isStarted ? '진행 중' : '대기'}
+            <span class="tag" style="background: #21262d; color: ${statusColor};">
+              ${statusLabels[g.status] || '대기'}
             </span>
           </div>
 
@@ -358,7 +374,7 @@ function escapeHtml(value) {
 
           <div style="display:flex;align-items:center;gap:12px;padding:10px;background:#0d1117;border:1px solid var(--border);border-radius:8px;">
             <div id="picoJoinQr_${g.groupId}" aria-label="${g.groupId}모둠 학생 입장 QR 코드"></div>
-            <div><strong>${g.groupId}모둠 입장 코드</strong><div style="font:700 24px monospace;letter-spacing:4px;color:var(--accent);" id="picoJoinCode_${g.groupId}">----</div><small style="color:var(--muted);">QR을 찍거나 숫자 코드를 입력하세요.</small></div>
+            <div><strong>${g.groupId}모둠 입장 코드</strong><div style="font:700 24px monospace;letter-spacing:4px;color:var(--accent);" id="picoJoinCode_${g.groupId}">----</div><small style="color:var(--muted);">${isClosed ? '종료된 방은 다시 입장할 수 없습니다.' : 'QR을 찍거나 숫자 코드를 입력하세요.'}</small></div>
           </div>
 
           <div class="clear-history">
@@ -367,17 +383,19 @@ function escapeHtml(value) {
           </div>
 
           <div class="card-actions">
-            <button class="btn-sm" onclick="sendHint(${g.groupId})">💡 힌트</button>
-            <button class="btn-sm" onclick="forcePass(${g.groupId})">🚪 문 열기</button>
-            <button class="btn-sm btn-green" onclick="startSingleGroup(${g.groupId})">▶ 시작</button>
+            <button class="btn-sm" ${isClosed ? 'disabled' : ''} onclick="sendHint(${g.groupId})">💡 힌트</button>
+            <button class="btn-sm" ${isClosed ? 'disabled' : ''} onclick="forcePass(${g.groupId})">🚪 문 열기</button>
+            <button class="btn-sm" ${isClosed ? 'disabled' : ''} onclick="pauseSingleGroup(${g.groupId})" ${g.isStarted ? '' : 'disabled'}>⏸ 정지</button>
+            <button class="btn-sm btn-green" ${isClosed ? 'disabled' : ''} onclick="startSingleGroup(${g.groupId})">${g.status === 'PAUSED' ? '▶ 계속' : '▶ 시작'}</button>
+            <button class="btn-sm btn-danger" ${isClosed ? 'disabled' : ''} onclick="endSingleGroup(${g.groupId})">■ 종료</button>
           </div>
         `;
         container.appendChild(card);
         const joinCode = sessionData.joinCodes && sessionData.joinCodes[g.groupId];
         const codeLabel = document.getElementById(`picoJoinCode_${g.groupId}`);
         const qrBox = document.getElementById(`picoJoinQr_${g.groupId}`);
-        if (codeLabel) codeLabel.textContent = joinCode || '----';
-        if (qrBox && joinCode && typeof QRCode !== 'undefined') {
+        if (codeLabel) codeLabel.textContent = isClosed ? '종료' : (joinCode || '----');
+        if (qrBox && joinCode && !isClosed && typeof QRCode !== 'undefined') {
           const studentUrl = window.ClassroomGameURL
             ? ClassroomGameURL(`/student.html?group=${g.groupId}&code=${encodeURIComponent(joinCode)}`)
             : new URL(`/student.html?group=${g.groupId}&code=${encodeURIComponent(joinCode)}`, location.origin).href;
@@ -399,6 +417,36 @@ function escapeHtml(value) {
       if (ws && ws.readyState === WebSocket.OPEN) {
         ws.send(JSON.stringify({ event: 'START_STAGE_COMMAND', groupId: 0 }));
         addFeedLog('전체 모둠의 스테이지를 일괄 시작했습니다.');
+      }
+    }
+
+    function pauseAllStages() {
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ event: 'PAUSE_STAGE_COMMAND', groupId: 0 }));
+        addFeedLog('진행 중인 모든 모둠을 일시 정지했습니다.');
+      }
+    }
+
+    function pauseSingleGroup(gid) {
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ event: 'PAUSE_STAGE_COMMAND', groupId: gid }));
+        addFeedLog(`[${gid}모둠] 게임을 일시 정지했습니다.`);
+      }
+    }
+
+    function endAllSessions() {
+      if (!confirm('모든 모둠의 게임을 종료할까요? 종료한 방은 현재 접속 코드로 다시 들어갈 수 없습니다.')) return;
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ event: 'END_GROUP_SESSION', groupId: 0 }));
+        addFeedLog('모든 모둠의 게임을 종료했습니다.');
+      }
+    }
+
+    function endSingleGroup(gid) {
+      if (!confirm(`[${gid}모둠] 게임을 종료할까요? 종료한 방은 현재 접속 코드로 다시 들어갈 수 없습니다.`)) return;
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ event: 'END_GROUP_SESSION', groupId: gid }));
+        addFeedLog(`[${gid}모둠] 게임을 종료했습니다.`);
       }
     }
 

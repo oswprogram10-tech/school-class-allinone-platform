@@ -1,0 +1,75 @@
+{
+  "number": 355,
+  "researchId": "MF-476",
+  "assetId": "ew3d-fac-mf-476-v1",
+  "name": "빙해 선박 시험수조동",
+  "field": "과학·환경",
+  "family": "science",
+  "group": "building.facility.science",
+  "features": "긴 냉각 수조·얼음 모형",
+  "drawnFunctionalFeatures": [
+    "고유 기능 조형 빙해 선박 시험수조동",
+    "긴 냉각 수조·얼음 모형"
+  ],
+  "assetUnit": "독립 건물+부속 설비",
+  "catalogueCategory": "building",
+  "glb": "science/ew3d-fac-mf-476-v1.glb",
+  "gamePath": "assets/library/buildings/facility-expansion-20261027/science/ew3d-fac-mf-476-v1.glb",
+  "dimensions": {
+    "width": 10.18,
+    "depth": 5.54,
+    "height": 2.18
+  },
+  "entrance": {
+    "x": -3.4,
+    "y": 0.0,
+    "z": 2.845,
+    "side": "+Z"
+  },
+  "interiorType": "learning",
+  "triangles": 476,
+  "bytes": 65400,
+  "geometrySHA256": "e97edd4944d71ba99580d5ec211064c0b188aa5d9e57444d2a1977da4883600d",
+  "fileSHA256": "e4afd272a65c1c3bef7a46223a1eebe939e7bebc1181ca33e1983ada59db6866",
+  "preview": "science/ew3d-fac-mf-476-v1-oblique.png",
+  "frontPreview": "science/ew3d-fac-mf-476-v1-front.png",
+  "sidePreview": "science/ew3d-fac-mf-476-v1-side.png",
+  "sourceRefs": [
+    "nasaenv",
+    "jaxaenv",
+    "nist",
+    "energy"
+  ],
+  "status": "이름·명세 대조상 미보유 후보",
+  "supplement": true,
+  "koreanName": "빙해 선박 시험수조동",
+  "dimensionsGameUnits": {
+    "width": 10.18,
+    "depth": 5.54,
+    "height": 2.18
+  },
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "origin": "bottom-center",
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "rotationAxis": "+Y",
+  "isPlacementSet": false,
+  "independentCompleteBuilding": true,
+  "walkSurface": null,
+  "license": "internal project asset; not assigned for public redistribution",
+  "unsupported": [
+    "production/medical/cargo simulation",
+    "moving machinery",
+    "bridge traffic",
+    "multi-floor interiors"
+  ],
+  "designScope": "하나의 시설/설비/실내 모듈. 캠퍼스 배치 세트는 포함하지 않는다.",
+  "comparison": {
+    "name": "시민천문대 · A · 기본형",
+    "id": "model:ew3d-bld-cct-l03-11-a-v1",
+    "assetId": "ew3d-bld-cct-l03-11-a-v1",
+    "path": "assets/library/buildings/commercial-culture-transport-650x2/L03/ew3d-bld-cct-l03-11-a-v1.glb"
+  },
+  "differences": "기존 보유 시설의 일반 기능과 구분되는 전용 장치/공간을 제작한다. 이름의 차이만으로 신규를 확정하지 않고 실제 형상을 비교한다."
+}

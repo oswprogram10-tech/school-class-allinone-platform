@@ -1,0 +1,52 @@
+{
+  "number": 854,
+  "assetId": "ew3d-bld-cct-l16-01-b-v1",
+  "candidateId": "L16-01",
+  "groupId": "L16",
+  "domain": "문화·여가",
+  "family": "실내 놀이·가족 여가",
+  "name": "볼링장",
+  "koreanName": "볼링장",
+  "variant": "B",
+  "variantName": "B · 확장·구조변형",
+  "archetype": "leisure",
+  "interiorType": "hall",
+  "assetUnit": "독립 건물/점포 유형",
+  "visualFocus": "큰 입구·테마 실내·대기·보호 구역",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L16/ew3d-bld-cct-l16-01-b-v1.glb",
+  "preview": "L16/ew3d-bld-cct-l16-01-b-v1-preview.png",
+  "rearPreview": "L16/ew3d-bld-cct-l16-01-b-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 8.3196,
+    "depth": 6.071,
+    "height": 4.8983
+  },
+  "dimensions": {
+    "width": 8.3196,
+    "depth": 6.071,
+    "height": 4.8983
+  },
+  "entrance": {
+    "x": -1.34794,
+    "y": 0.18,
+    "z": 2.5855,
+    "side": "+Z"
+  },
+  "triangles": 1172,
+  "bytes": 154000,
+  "geometrySHA256": "33a348deb35dc3810b42f9af5d39d4f516dd741ab6b08044f23d72783bfc5719",
+  "fileSHA256": "5cf07dcfce36f15b3b5a9d2a36abbdec7600e043a42ae160f7886299f95680c8",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

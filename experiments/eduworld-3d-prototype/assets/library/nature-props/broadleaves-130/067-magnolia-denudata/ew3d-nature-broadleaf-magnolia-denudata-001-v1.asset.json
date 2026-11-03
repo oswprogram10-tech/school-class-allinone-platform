@@ -1,0 +1,79 @@
+{
+  "number": 67,
+  "koreanName": "백목련",
+  "scientificName": "Magnolia denudata",
+  "slug": "magnolia-denudata",
+  "groupNumber": 14,
+  "group": "목련",
+  "architecture": "magnolia",
+  "leafType": "large-oval",
+  "signature": "큰 흰 잔 모양 꽃·굵은 가지",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-magnolia-denudata-001-v1",
+  "glb": "067-magnolia-denudata/ew3d-nature-broadleaf-magnolia-denudata-001-v1.glb",
+  "preview": "067-magnolia-denudata/ew3d-nature-broadleaf-magnolia-denudata-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.0704,
+    "depth": 4.7532,
+    "height": 4.2586
+  },
+  "triangles": 6432,
+  "bytes": 818076,
+  "geometrySHA256": "9141ca8eaae698f162d16c3f2297896bcb1781b6e7870ff448dd819078d6dbe5",
+  "fileSHA256": "6f0a6d6b61d0d82ab2cd1701150041e15f505abeab68c19fd33c5d9c5a97f065",
+  "presentationPhase": "flowering",
+  "anchors": {
+    "root": {
+      "position": [
+        0.06514991797367742,
+        0.0024785871836712384,
+        0.17376507224066007
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.0630070215279531,
+        1.5384785871836713,
+        0.19717049515545454
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.026921676417084053,
+        3.746478587183671,
+        0.18451310341023577
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.24191999999999997,
+      "height": 1.536,
+      "center": [
+        0.06514991797367742,
+        0.7704785871836712,
+        0.17376507224066007
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

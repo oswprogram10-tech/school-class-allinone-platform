@@ -1,0 +1,81 @@
+{
+  "number": 147,
+  "koreanName": "골풀",
+  "scientificName": "Juncus effusus",
+  "group": "사초·골풀·방동사니",
+  "groupNumber": 3,
+  "kind": "plant",
+  "form": "rush",
+  "height": 0.5,
+  "seed": 507242156,
+  "variantCount": 2,
+  "slug": "juncus-effusus",
+  "source": {
+    "title": "RHS pond plant types",
+    "url": "https://www.rhs.org.uk/ponds/pond-plants"
+  },
+  "sourceScope": "분류·생육형 참고 자료; 개별 실측·재배 적합성 검증을 뜻하지 않음",
+  "placement": "ground-root",
+  "visualSignature": "원통 줄기와 옆 꽃차례",
+  "variant": 2,
+  "variantName": "넓게 퍼진 군락",
+  "assetId": "ew3d-nature-landscape-plus-juncus-effusus-002-v1",
+  "glb": "147-juncus-effusus/ew3d-nature-landscape-plus-juncus-effusus-002-v1.glb",
+  "preview": "147-juncus-effusus/ew3d-nature-landscape-plus-juncus-effusus-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.4165,
+    "depth": 0.4075,
+    "height": 0.4908
+  },
+  "triangles": 2964,
+  "bytes": 380796,
+  "anchors": {
+    "root-00": {
+      "position": [
+        0.11557649402987913,
+        0.0004904775632373981,
+        0.03164183921250714
+      ],
+      "kind": "planting-point"
+    },
+    "root-01": {
+      "position": [
+        -0.1346043102551935,
+        0.0004904775632373981,
+        0.1289127845218599
+      ],
+      "kind": "planting-point"
+    },
+    "root-02": {
+      "position": [
+        -0.015835128211441608,
+        0.0004904775632373981,
+        -0.1118068719891094
+      ],
+      "kind": "planting-point"
+    },
+    "planting-origin": {
+      "position": [
+        -0.02842350597012086,
+        0.0004904775632373981,
+        0.03164183921250714
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "23c60488311dfe21a696a7f9c83cadf19badddc19af4d95fa83a781cafabcf8b",
+  "fileSHA256": "95e446d371e9af3a1fa7d4473c28ce038f597b03183f98d838d4230948bb3c6f",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

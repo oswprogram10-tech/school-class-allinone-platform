@@ -1,0 +1,79 @@
+{
+  "number": 125,
+  "koreanName": "미국풍나무",
+  "scientificName": "Liquidambar styraciflua",
+  "slug": "liquidambar-styraciflua",
+  "groupNumber": 25,
+  "group": "개성 있는 낙엽수",
+  "architecture": "specimen",
+  "leafType": "star",
+  "signature": "별 모양 잎·뾰족한 둥근 열매",
+  "deciduous": true,
+  "taxonRank": "species",
+  "variant": 1,
+  "variantName": "기본 수형",
+  "assetId": "ew3d-nature-broadleaf-liquidambar-styraciflua-001-v1",
+  "glb": "125-liquidambar-styraciflua/ew3d-nature-broadleaf-liquidambar-styraciflua-001-v1.glb",
+  "preview": "125-liquidambar-styraciflua/ew3d-nature-broadleaf-liquidambar-styraciflua-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.1856,
+    "depth": 5.413,
+    "height": 6.2105
+  },
+  "triangles": 4208,
+  "bytes": 537900,
+  "geometrySHA256": "7561e9a995638c415a716ad36ea681c808ffaa995abbbc8c47527fc191269e75",
+  "fileSHA256": "c481e9ebac45241ef095c1fc0bf02a675a85234a65f32ac7de4cdd67595c6663",
+  "presentationPhase": "fruiting",
+  "anchors": {
+    "root": {
+      "position": [
+        0.15802519516007263,
+        0.0025002423513163273,
+        -0.05868851771660366
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        0.11301312654140519,
+        2.0505002423513163,
+        -0.027481287163544373
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        0.07447173747011188,
+        4.994500242351317,
+        -0.04435780949050271
+      ],
+      "kind": "stem-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.32255999999999996,
+      "height": 2.048,
+      "center": [
+        0.15802519516007263,
+        1.0265002423513163,
+        -0.05868851771660366
+      ]
+    }
+  ],
+  "notes": [
+    "Stylized game proportions; no meter conversion or real mature-height claim.",
+    "Static mesh; host engine supplies wind, growth, seasonal changes, interactions and collision.",
+    "Leaf silhouettes and selected flowers/fruit are simplified identification cues, not a botanical specimen.",
+    "Flowering entries depict a selected blossom stage; other entries show leafy or fruiting presentation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

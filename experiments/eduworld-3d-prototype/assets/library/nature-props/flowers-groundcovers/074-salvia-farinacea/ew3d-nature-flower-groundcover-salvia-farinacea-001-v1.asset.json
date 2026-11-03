@@ -1,0 +1,62 @@
+{
+  "number": 74,
+  "koreanName": "블루샐비어",
+  "scientificName": "Salvia farinacea",
+  "modeledTaxon": "Salvia farinacea",
+  "slug": "salvia-farinacea",
+  "groupNumber": 2,
+  "group": "숙근 초화",
+  "groups": [
+    "숙근 초화"
+  ],
+  "taxonRank": "listed-taxon",
+  "scopeNote": "",
+  "sourceLabels": [
+    "블루샐비어"
+  ],
+  "variant": 1,
+  "variantName": "기본 개화·군락",
+  "assetId": "ew3d-nature-flower-groundcover-salvia-farinacea-001-v1",
+  "glb": "074-salvia-farinacea/ew3d-nature-flower-groundcover-salvia-farinacea-001-v1.glb",
+  "preview": "074-salvia-farinacea/ew3d-nature-flower-groundcover-salvia-farinacea-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.2908,
+    "depth": 0.335,
+    "height": 0.6601
+  },
+  "triangles": 7164,
+  "bytes": 909468,
+  "habit": "clump",
+  "floralArchitecture": "tube-spike",
+  "leafType": "oval",
+  "signature": "clump / tube-spike / oval 잎 / 5갈래 기본 화피",
+  "petalColor": "AAB7D8",
+  "foliageColor": "9FBC98",
+  "anchors": {
+    "planting-origin": {
+      "position": [
+        -0.005293440951758335,
+        0.0009349110870888035,
+        0.0020345653539780018
+      ],
+      "kind": "placement-reference"
+    },
+    "root-01": {
+      "position": [
+        -0.005293440951758335,
+        0.0009349110870888035,
+        0.0020345653539780018
+      ],
+      "kind": "planting-point"
+    }
+  },
+  "appliedScale": 1.0,
+  "geometrySHA256": "3654acbcb2476a9b24d695ff759ef183ceb3a94e0a1cd17aad38b0daac6da668",
+  "fileSHA256": "a5b4833ad662e65e5386c5eeffe2b07f1d8b91bc05548d433ae46db51d953209",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

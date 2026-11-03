@@ -1,0 +1,27 @@
+{
+  "ideaNumber": 55,
+  "slug": "geoboard",
+  "variant": 1,
+  "koreanName": "대형 지오보드",
+  "variationName": "수직 사각 핀 격자",
+  "assetId": "ew3d-prop-edu-geoboard-001",
+  "glb": "ew3d-prop-edu-geoboard-001-v1.glb",
+  "preview": "ew3d-prop-edu-geoboard-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.9596,
+    "depth": 0.4213,
+    "height": 1.1
+  },
+  "triangles": 1386,
+  "bytes": 180872,
+  "meshSHA256": "602431b3be85d2ef7531479a49b2776a609c95cd81aea60fda8340f4cf562714",
+  "features": [
+    "upright square peg grid with area shapes"
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

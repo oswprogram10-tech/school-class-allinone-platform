@@ -1,0 +1,52 @@
+{
+  "number": 879,
+  "assetId": "ew3d-bld-cct-l17-02-a-v1",
+  "candidateId": "L17-02",
+  "groupId": "L17",
+  "domain": "문화·여가",
+  "family": "자연·공원 방문객 시설",
+  "name": "생태탐방센터",
+  "koreanName": "생태탐방센터",
+  "variant": "A",
+  "variantName": "A · 기본형",
+  "archetype": "visitor",
+  "interiorType": "learning",
+  "assetUnit": "독립 건물/부속동",
+  "visualFocus": "지형 순응·관찰창·그늘·탐방 입구",
+  "sourceRefs": [
+    "sports",
+    "industry"
+  ],
+  "glb": "L17/ew3d-bld-cct-l17-02-a-v1.glb",
+  "preview": "L17/ew3d-bld-cct-l17-02-a-v1-preview.png",
+  "rearPreview": "L17/ew3d-bld-cct-l17-02-a-v1-rear.png",
+  "dimensionsGameUnits": {
+    "width": 7.09,
+    "depth": 5.99,
+    "height": 3.8983
+  },
+  "dimensions": {
+    "width": 7.09,
+    "depth": 5.99,
+    "height": 3.8983
+  },
+  "entrance": {
+    "x": 0.0,
+    "y": 0.18,
+    "z": 3.17,
+    "side": "+Z"
+  },
+  "triangles": 1256,
+  "bytes": 164552,
+  "geometrySHA256": "b0c192293999940e962d532c23e6225f5e0a992b6a6946016319e762451b1171",
+  "fileSHA256": "831dc42930b8d8f686d1cb8d4aa5895b9a796cf77910b19f35f51c39c09adba5",
+  "collisionRecommendation": "blocking box footprint; interior portal at authored ground entrance",
+  "recommendedDisplayScale": 1,
+  "metersPerGameUnit": null,
+  "upAxis": "+Y",
+  "frontAxis": "+Z",
+  "origin": "bottom-center",
+  "license": "internal project asset; not assigned for public redistribution",
+  "scope": "single completed building/component interpretation; not a multi-building district or airport set",
+  "placementStatus": "ground display supported; rail/water/upper-level navigation and service gameplay require separate implementation"
+}

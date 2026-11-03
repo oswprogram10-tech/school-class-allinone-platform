@@ -1,0 +1,101 @@
+{
+  "number": 85,
+  "groupNumber": 15,
+  "group": "접근성·돌봄 이동 수단",
+  "name": "수동 휠체어",
+  "slug": "manual-wheelchair",
+  "identifyingStructure": "큰 구동 바퀴·작은 앞 캐스터",
+  "status": "generated",
+  "existingGLB": "",
+  "existingVariationName": "",
+  "newGLBCreated": true,
+  "koreanName": "수동 휠체어",
+  "scientificName": "manual wheelchair",
+  "form": "manual-wheelchair",
+  "kind": "vehicle",
+  "variantCount": 3,
+  "placement": "ground",
+  "variant": 2,
+  "variantName": "보강 프레임·확장형",
+  "visualSignature": "열린 대형 수동 바퀴 · 좌석·보조 구조 2",
+  "designFeatures": [
+    "열린 대형 수동 바퀴",
+    "좌석·보조 구조 2"
+  ],
+  "assetId": "ew3d-v96-manual-wheelchair-002-v1",
+  "glb": "085-manual-wheelchair/ew3d-v96-manual-wheelchair-002-v1.glb",
+  "preview": "085-manual-wheelchair/ew3d-v96-manual-wheelchair-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 0.74,
+    "depth": 0.9794,
+    "height": 1.2294
+  },
+  "triangles": 2088,
+  "bytes": 271188,
+  "frontAxis": "-Z",
+  "anchors": {
+    "wheel-0": {
+      "position": [
+        0.24,
+        0.08939826989236374,
+        -0.2596991349461818
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "wheel-1": {
+      "position": [
+        -0.24,
+        0.08939826989236374,
+        -0.2596991349461818
+      ],
+      "kind": "static-wheel-reference",
+      "axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "seat": {
+      "position": [
+        -0.0,
+        0.5143982698923638,
+        0.04030086505381816
+      ],
+      "kind": "seat"
+    },
+    "front-direction": {
+      "position": [
+        -0.0,
+        0.05,
+        -0.4896991349461819
+      ],
+      "kind": "orientation-reference",
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static transport. +Y up, -Z front. Raw EduWorld game units, no meter conversion.",
+    "Wheels, steering, doors, lights, rotors, booms, suspension, buoyancy and flight are static geometry; host supplies runtime behaviour.",
+    "Grounded bounding-box centre pivot. Watercraft additionally provide waterline; rail/air types provide separate placement references.",
+    "Opaque pale window colours; no external images, logos, CDN or downloaded mesh."
+  ],
+  "appliedScale": 1.0,
+  "geometrySHA256": "a647b1b8b41250ce639aff502f64f24d8c620bd71e2037bb6ec17636329393e6",
+  "fileSHA256": "cb2e7a604ca0db5d85580d9a2c27cfea7d329f8ee5546306c191041b3bc903fd",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}

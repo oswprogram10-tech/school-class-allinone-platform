@@ -1,0 +1,54 @@
+{
+  "number": 362,
+  "koreanName": "털줄기 종려나무",
+  "scientificName": "designed landscape asset",
+  "group": "야자수",
+  "groupNumber": 9,
+  "kind": "extra",
+  "form": "palm",
+  "designIndex": 3,
+  "variantCount": 1,
+  "seed": 9541,
+  "height": 1.0,
+  "slug": "palm-04",
+  "placement": "ground-root",
+  "sourceScope": "게임용 독자 조형",
+  "visualSignature": "털줄기 종려나무",
+  "variant": 1,
+  "variantName": "털줄기 종려나무",
+  "assetId": "ew3d-nature-landscape-plus-palm-04-001-v1",
+  "glb": "362-palm-04/ew3d-nature-landscape-plus-palm-04-001-v1.glb",
+  "preview": "362-palm-04/ew3d-nature-landscape-plus-palm-04-001-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 2.4934,
+    "depth": 2.5071,
+    "height": 3.9483
+  },
+  "triangles": 2328,
+  "bytes": 298944,
+  "anchors": {
+    "placement": {
+      "position": [
+        -0.1087912408231686,
+        0.009692763986071443,
+        -0.02159581388711007
+      ],
+      "kind": "placement-reference"
+    }
+  },
+  "regions": [],
+  "notes": [
+    "Original stylized static geometry; same raw game units and opaque pastel style as the established assets.",
+    "Two plant variants alter clump count, stem/leaf layout and dimensions; botanical species details are simplified.",
+    "For floating plants, align the water-surface anchor with the game water plane. The bottom-center pivot includes hanging roots."
+  ],
+  "geometrySHA256": "18fdd4c29097f84362eb2e6325a0d78af81646f9888fc5e0039e3a108d89ba71",
+  "fileSHA256": "87369e6c7cbcb4a2a2a55073422e7597fe2067c0f0eaadef0e4ca7f257443514",
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  },
+  "appliedScale": 1.0
+}

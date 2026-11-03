@@ -1,0 +1,77 @@
+{
+  "number": 7,
+  "koreanName": "테다소나무",
+  "scientificName": "Pinus taeda",
+  "slug": "pinus-taeda",
+  "groupNumber": 2,
+  "group": "도입 소나무류",
+  "architecture": "longpine",
+  "signature": "긴 3엽 다발·곧고 높은 줄기",
+  "deciduous": false,
+  "taxonRank": "species",
+  "variant": 2,
+  "variantName": "성장·가지 확장 수형",
+  "assetId": "ew3d-nature-conifer-pinus-taeda-002-v1",
+  "glb": "007-pinus-taeda/ew3d-nature-conifer-pinus-taeda-002-v1.glb",
+  "preview": "007-pinus-taeda/ew3d-nature-conifer-pinus-taeda-002-v1-preview.png",
+  "dimensionsGameUnits": {
+    "width": 5.8797,
+    "depth": 5.7986,
+    "height": 8.4874
+  },
+  "triangles": 10526,
+  "bytes": 1333748,
+  "geometrySHA256": "8f9baa93337c4f3917bdf20859d656a90a503b467aafd8b7edb3c1640e741a83",
+  "fileSHA256": "ae986f879fe7f534e42c56f589524dc27dd3ce169156e20b98f34702da0412c7",
+  "anchors": {
+    "root": {
+      "position": [
+        -0.2901714107547271,
+        0.011882011362795406,
+        -0.3055765995234063
+      ],
+      "kind": "planting-point"
+    },
+    "canopy-base": {
+      "position": [
+        -0.06587148487704181,
+        3.2198420113627955,
+        -0.18678506525925248
+      ],
+      "kind": "canopy-reference"
+    },
+    "leader": {
+      "position": [
+        -0.4560397225277327,
+        7.611692011362795,
+        -0.5819628734834914
+      ],
+      "kind": "top-reference"
+    }
+  },
+  "regions": [
+    {
+      "name": "trunk",
+      "kind": "suggested-collision-cylinder",
+      "radius": 0.34332809999999997,
+      "height": 3.20796,
+      "center": [
+        -0.2901714107547271,
+        1.6158620113627953,
+        -0.3055765995234063
+      ]
+    }
+  ],
+  "notes": [
+    "Game proportions are deliberately compressed; not a meter-scale botanical specimen.",
+    "Static warm-season foliage; no rig, wind animation or engine collision component.",
+    "Use trunk-only collision to preserve walkable ground below crowns.",
+    "Cones and seeds are selective stylized mature features, not a reproductive-state simulation."
+  ],
+  "validation": {
+    "glbStructure": "pass",
+    "boundsAndGrounding": "pass",
+    "normalsAndIndices": "pass",
+    "unitMetadata": "pass"
+  }
+}
