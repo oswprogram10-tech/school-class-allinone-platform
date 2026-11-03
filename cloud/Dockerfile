@@ -20,6 +20,7 @@ ENV THINKGROW_OSSLSIGNCODE=/usr/bin/osslsigncode THINKGROW_APKSIGNER=/usr/bin/ap
     THINKGROW_CODE_SIGNING_CA=/etc/ssl/certs/ca-certificates.crt \
     THINKGROW_CLAMSCAN=/usr/bin/clamscan THINKGROW_CLAMAV_DATABASE=/var/lib/clamav
 COPY cloud/ /app/cloud/
+RUN sed -i 's/\r$//' /app/cloud/security-entrypoint.sh
 RUN pip install --no-cache-dir --disable-pip-version-check -r /app/cloud/requirements.txt
 COPY version.json /app/version.json
 COPY ["experiments/eduworld-3d-prototype/", "/app/experiments/eduworld-3d-prototype/"]
@@ -33,6 +34,13 @@ COPY ["학생용_프로그램/pico/", "/app/학생용_프로그램/pico/"]
 COPY ["서버/classroom_security.js", "/app/서버/classroom_security.js"]
 COPY ["게임_서버/game_gateway.js", "/app/게임_서버/game_gateway.js"]
 COPY ["교사용_프로그램/qrcode.min.js", "/app/교사용_프로그램/qrcode.min.js"]
+RUN mkdir -p /tmp/tg-entry-check \
+    && printf '#!/bin/sh\nexit 0\n' > /tmp/tg-entry-check/freshclam \
+    && chmod +x /tmp/tg-entry-check/freshclam \
+    && PATH="/tmp/tg-entry-check:$PATH" /bin/sh /app/cloud/security-entrypoint.sh \
+       /usr/local/bin/python -c "import sys; assert sys.argv[1] == 'sentinel'" sentinel \
+    && rm -r /tmp/tg-entry-check \
+    && node --check /app/cloud/games_runtime.js
 USER app
 ENTRYPOINT ["/bin/sh", "/app/cloud/security-entrypoint.sh"]
 EXPOSE 8080

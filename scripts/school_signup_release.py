@@ -50,7 +50,18 @@ def route(client, revision):
         raise RuntimeError("Traffic target is outside the teacher service")
     op = client.request("run.googleapis.com", SERVICE_PATH + "?updateMask=traffic", "PATCH", {
         "traffic": [{"type": "TRAFFIC_TARGET_ALLOCATION_TYPE_REVISION", "revision": revision.rsplit("/", 1)[-1], "percent": 100}]})
-    client.wait("run.googleapis.com", op["name"], "v2")
+    try:
+        client.wait("run.googleapis.com", op["name"], "v2")
+    except deploy.CloudError:
+        # A failed latest revision can make a traffic-only rollback operation
+        # report that failure even after traffic has returned to a healthy one.
+        service=client.request("run.googleapis.com",SERVICE_PATH)
+        rows=[row for row in service.get('trafficStatuses',[]) if row.get('percent',0)]
+        target=client.request('run.googleapis.com','/v2/'+revision)
+        healthy=any(row.get('type')=='Ready' and row.get('state')=='CONDITION_SUCCEEDED' for row in target.get('conditions',[]))
+        if (service.get('reconciling') or len(rows)!=1 or rows[0].get('percent')!=100 or
+                rows[0].get('revision') not in {revision,revision.rsplit('/',1)[-1]} or not healthy):
+            raise
 
 
 def mark_prechecks(image, revision):

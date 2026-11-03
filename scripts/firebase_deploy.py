@@ -540,12 +540,18 @@ def deploy(client, activate=False, runtime_policy=None):
     else:
         op = client.request("run.googleapis.com", f"/v2/projects/{PROJECT}/locations/{REGION}/services?serviceId={SERVICE}", "POST", body)
     state["deploy_operation"] = op["name"]; save_state(state)
-    client.wait("run.googleapis.com", op["name"], "v2")
-    bind(client, "run.googleapis.com", base, "roles/run.invoker", "allUsers", "GET")
-    deployed = route_to_ready_revision(client, base, state["image"])
-    if not activate:
-        from scripts.school_signup_release import checked_runtime
-        checked_runtime(client, state["image"])
+    try:
+        client.wait("run.googleapis.com", op["name"], "v2")
+        bind(client, "run.googleapis.com", base, "roles/run.invoker", "allUsers", "GET")
+        deployed = route_to_ready_revision(client, base, state["image"])
+        if not activate:
+            from scripts.school_signup_release import checked_runtime
+            checked_runtime(client, state["image"])
+    except Exception:
+        if not activate and existing:
+            from scripts.school_signup_release import route
+            route(client,state['previous_ready_revision'])
+        raise
     deployed_image = state["image"]
     state = load_state()
     state.update(cloud_run_url=deployed["uri"], ready_revision=deployed.get("latestReadyRevision"), deployed_image=deployed_image,
