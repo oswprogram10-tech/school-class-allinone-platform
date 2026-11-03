@@ -358,6 +358,11 @@ COLLECTION_RULES = (
 # --- Deliberately excluded collections ------------------------------------
 
 EXCLUDED_RULES = (
+    CollectionRule("offlineDeviceCodes", (), note="one-time device enrollment capability; never restore"),
+    CollectionRule("offlineDeviceIssuance", (), note="device code issuance rate ledger; never restore"),
+    CollectionRule("offlineDevices", (), note="live device epoch and revocation authority; never restore from teacher backup"),
+    CollectionRule("offlineGradingOperations", (), note="atomic delivery deduplication ledger; never replay on restore"),
+    CollectionRule("offlineGameAssignments", (), note="live game distribution authorization; reissue after restore"),
     CollectionRule("engineLeases", (), note="ephemeral fenced runtime leases; never replay"),
     CollectionRule("engineSessions", (), note="ephemeral runtime credentials; never replay"),
     CollectionRule("engineEntryTokens", (), note="one-time runtime entry capabilities; never replay"),
@@ -470,6 +475,7 @@ EXTERNAL_DEPENDENCIES = ({
 # Every collection this cloud package currently touches. A rule (included or
 # excluded) must exist for each name or validate_coverage() fails.
 KNOWN_COLLECTIONS = (
+    "offlineDeviceCodes", "offlineDeviceIssuance", "offlineDevices", "offlineGradingOperations", "offlineGameAssignments",
     "engineStates", "engineLeases", "engineSessions", "engineEntryTokens", "schoolDecisions",
     "schools", "schoolMemberships", "schoolAdminMemberships",
     "oidcAuthorizationCodes", "oidcAccessTokens",

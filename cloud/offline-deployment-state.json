@@ -1,0 +1,63 @@
+{
+  "source_sha256": "76cb9104e7dbc2a1735e4d1403587b0fa78442ba0104f8b0b788ad02af7fcfc6",
+  "secret_version": "1",
+  "previous_releases": [
+    {
+      "source_sha256": "7e989020ae5ceedc75ff4521225153da596fb6f8884904b24f4104d6a2c14b88",
+      "build_id": "0781feb7-5587-4e3f-abd8-dbac564ebd12",
+      "image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/offline-api@sha256:aae41febe4dd8b67a0084870123d1a42eb384ca468be8f6fa2c0da72e1e00f16",
+      "revision": "projects/schoolclassscorecheck/locations/us-central1/services/thinkgrow-offline-api/revisions/thinkgrow-offline-api-00001-892",
+      "hosting_version": "sites/schoolclassscorecheck/versions/96bc4ec4f59ac907",
+      "hosting_release": "sites/schoolclassscorecheck/releases/1793657937896000",
+      "verified": true
+    },
+    {
+      "source_sha256": "95152a1d578129c5eb920e39b3c09cbce96c6406deb6f5dcb32338b8a6bc614e",
+      "build_id": "b106ab61-0e87-43b7-896f-c6fa6a1fac2a",
+      "image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/offline-api@sha256:d846a2ee059593ce28f410574d40c79ebcb228226c226172a5a734ab1fb4fa22",
+      "revision": "projects/schoolclassscorecheck/locations/us-central1/services/thinkgrow-offline-api/revisions/thinkgrow-offline-api-00002-9ng",
+      "hosting_version": "sites/schoolclassscorecheck/versions/72e52b580ed7a18c",
+      "hosting_release": "sites/schoolclassscorecheck/releases/1793658922543000",
+      "verified": true
+    },
+    {
+      "source_sha256": "3cf3e010449546feb6fc9f6802005d211918cdd15197d79ea4bc64f6802e0a91",
+      "build_id": "28ea93eb-c9d9-4754-ae0e-0e8076e920d9",
+      "image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/offline-api@sha256:f5bd0baa4e964504e1d47ae35ca7a02aa3132b8b6d26774ea6ab50b178c8fea0",
+      "revision": "projects/schoolclassscorecheck/locations/us-central1/services/thinkgrow-offline-api/revisions/thinkgrow-offline-api-00003-j8r",
+      "hosting_version": "sites/schoolclassscorecheck/versions/c7c4af54bb08592c",
+      "hosting_release": "sites/schoolclassscorecheck/releases/1793659268970000",
+      "verified": true
+    }
+  ],
+  "update": true,
+  "project": "schoolclassscorecheck",
+  "service": "thinkgrow-offline-api",
+  "region": "us-central1",
+  "main_api_revision_preserved": "projects/schoolclassscorecheck/locations/us-central1/services/think-grow-api/revisions/think-grow-api-00058-976",
+  "source_files": 112,
+  "source_bytes": 595117,
+  "credential_key_id": "offline-credential-20261103",
+  "public_fingerprint": "ee1f8243e341ae5ef183dd4ca82664dba5c848c7d9ada5bced8bf5fe08f1e97c",
+  "secret": "projects/schoolclassscorecheck/secrets/thinkgrow-offline-credential-20261103",
+  "hosting_files": [
+    "offline-register.html",
+    "offline-register.css",
+    "offline-register.js"
+  ],
+  "hosting_rewrite": "/api/offline/**",
+  "max_instances": 1,
+  "min_instances": 0,
+  "application_files_published": false,
+  "main_config_sha256": "345d548dec1b5652432e21def0c1a14f51989cf6bbcbf52340ac0fd23448defa",
+  "build_id": "2a48327e-f007-4669-927a-b01cd78874cb",
+  "build_operation": "operations/build/schoolclassscorecheck/MmE0ODMyN2UtZjAwNy00NjY5LTkyN2EtYjAxY2Q3ODg3NGNi",
+  "image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/offline-api@sha256:5952165dc072912cdb053e921474b6bd9ecfc30ede5efded03de273a9150cdad",
+  "deploy_operation": "projects/schoolclassscorecheck/locations/us-central1/operations/1abc3409-a521-481d-8b47-630bb4138fd8",
+  "uri": "https://thinkgrow-offline-api-hsadavgjkq-uc.a.run.app",
+  "revision": "projects/schoolclassscorecheck/locations/us-central1/services/thinkgrow-offline-api/revisions/thinkgrow-offline-api-00004-2s6",
+  "hosting_version": "sites/schoolclassscorecheck/versions/9724477542d92928",
+  "hosting_release": "sites/schoolclassscorecheck/releases/1793675372623000",
+  "previous_hosting_version": "sites/schoolclassscorecheck/versions/c7c4af54bb08592c",
+  "verified": true
+}

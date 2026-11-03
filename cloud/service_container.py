@@ -13,6 +13,8 @@ class CloudServices:
     def __init__(self, settings, identity_service=None, inquiry_service=None):
         self.settings = settings
         self._lock = threading.RLock()
+        self._offline_devices = None
+        self._offline_roles = None
         self._identity = identity_service
         self._account_setup = None
         self._teacher_tools = None
@@ -58,6 +60,20 @@ class CloudServices:
             from .identity import IdentityService
             return IdentityService(self.settings)
         return self._get("_identity", create)
+
+    def offline_devices(self):
+        def create():
+            from .offline_devices import OfflineDeviceService
+            return OfflineDeviceService(self.identity(), self.assessment_data, self.guardian_portal, self.account_setup)
+        return self._get("_offline_devices", create)
+
+    def offline_roles(self):
+        def create():
+            from .offline_roles import OfflineRoleService
+            from .marketplace import MarketplaceService
+            return OfflineRoleService(self.offline_devices(), self.guardian_engagement, self.game,
+                    lambda: MarketplaceService(self.learning(), self.game(), self.server_game))
+        return self._get("_offline_roles", create)
 
     def account_setup(self):
         def create():

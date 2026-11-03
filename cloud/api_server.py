@@ -30,6 +30,7 @@ from .classroom_diagnostic_routes import dispatch_classroom_diagnostic_route
 from .growth_timeline_routes import dispatch_growth_timeline_route
 from .ai_authoring_routes import dispatch_ai_authoring_route
 from .identity_routes import dispatch_identity_route
+from .offline_device_routes import dispatch_offline_device_route
 from .oidc_provider import dispatch_oidc_route
 from .admin_directory_routes import dispatch_admin_directory_route
 from .school_admin_routes import dispatch_school_admin_route
@@ -421,6 +422,9 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
             if self.guardian_route(path):
                 return
             if self.notifications_route(path):
+                return
+            if dispatch_offline_device_route(self, path, settings=settings, identity_provider=identity,
+                                             guardian_provider=services.guardian_portal, service_provider=services.offline_devices, role_provider=services.offline_roles):
                 return
             if self.school_admin_route(path):
                 return
