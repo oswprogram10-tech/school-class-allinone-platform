@@ -3,6 +3,7 @@ from unittest.mock import patch
 import base64
 import copy
 import hashlib
+import io
 import json
 import threading
 import time
@@ -110,17 +111,21 @@ class MarketplaceMaterialsTests(unittest.TestCase):
         self.db = EnhancedDatabase()
         self.blobs = {}
 
-        def blob_factory(path):
+        def blob_factory(path,**options):
             class FakeBlob:
                 def __init__(self, p, storage):
                     self.path = p
                     self.storage = storage
                 def upload_from_string(self, data, content_type=None):
                     self.storage[self.path] = data if isinstance(data, bytes) else data.encode("utf-8")
-                def download_as_bytes(self):
+                def reload(self):
+                    self.size=len(self.storage[self.path]);self.generation=options.get('generation',1)
+                def open(self,*args,**kwargs):return io.BytesIO(self.storage[self.path])
+                def download_as_bytes(self,start=None,end=None,**kwargs):
                     if self.path not in self.storage:
                         raise FileNotFoundError(self.path)
-                    return self.storage[self.path]
+                    data=self.storage[self.path]
+                    return data if start is None else data[start:end+1]
                 def delete(self):
                     self.storage.pop(self.path, None)
                 def exists(self):
@@ -241,17 +246,21 @@ class RoleMaterialsTests(unittest.TestCase):
         self.grant = json.loads(self.credential["payload"])
 
         self.blobs = {}
-        def blob_factory(path):
+        def blob_factory(path,**options):
             class FakeBlob:
                 def __init__(self, p, storage):
                     self.path = p
                     self.storage = storage
                 def upload_from_string(self, data, content_type=None):
                     self.storage[self.path] = data if isinstance(data, bytes) else data.encode("utf-8")
-                def download_as_bytes(self):
+                def reload(self):
+                    self.size=len(self.storage[self.path]);self.generation=options.get('generation',1)
+                def open(self,*args,**kwargs):return io.BytesIO(self.storage[self.path])
+                def download_as_bytes(self,start=None,end=None,**kwargs):
                     if self.path not in self.storage:
                         raise FileNotFoundError(self.path)
-                    return self.storage[self.path]
+                    data=self.storage[self.path]
+                    return data if start is None else data[start:end+1]
                 def delete(self):
                     self.storage.pop(self.path, None)
                 def exists(self):

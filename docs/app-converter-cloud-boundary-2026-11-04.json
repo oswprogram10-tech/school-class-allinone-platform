@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "verified_slots": [
+    "tg-app-slot-01",
+    "tg-app-slot-02",
+    "tg-app-slot-03",
+    "tg-app-slot-04",
+    "tg-app-slot-05",
+    "tg-app-slot-06",
+    "tg-app-slot-07",
+    "tg-app-slot-08",
+    "tg-app-slot-09",
+    "tg-app-slot-10",
+    "tg-app-slot-11",
+    "tg-app-slot-12",
+    "tg-app-slot-13",
+    "tg-app-slot-14",
+    "tg-app-slot-15",
+    "tg-app-slot-16",
+    "tg-app-slot-17",
+    "tg-app-slot-18",
+    "tg-app-slot-19",
+    "tg-app-slot-20"
+  ],
+  "operator_project_service_update_grant": false,
+  "operator_project_service_create_grant": false,
+  "runtime_project_roles": {
+    "tg-app-runtime": [],
+    "tg-app-builder": []
+  },
+  "synthetic_slots_restored_private": true
+}

@@ -22,7 +22,7 @@ import urllib.error
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from scripts.firebase_deploy import Client,CloudError,PROJECT,NUMBER,REGION,RUNTIME,BUILDER,bind
+from scripts.firebase_deploy import Client,CloudError,PROJECT,NUMBER,REGION,RUNTIME,BUILDER,bind,current_traffic_revision
 from scripts.firebase_prepare import SECRET_PATTERN
 from scripts.publish_download_page import active,files,wait,read_live,SITE,HOST
 
@@ -80,6 +80,14 @@ def source_environment(main):
     return selected
 
 
+def rollout_environment(client,main,update=False):
+    if not update:return source_environment(main)
+    dedicated=client.request('run.googleapis.com',BASE+SERVICE)
+    if dedicated.get('labels',{}).get('managed-by')!='thinkgrow-offline-device':
+        raise RuntimeError('Dedicated service ownership mismatch')
+    return source_environment(dedicated)
+
+
 def public_get(url):
     with urllib.request.urlopen(urllib.request.Request(url,headers={'Cache-Control':'no-cache'}),timeout=30) as r:
         return json.loads(r.read(262144))
@@ -103,7 +111,7 @@ def main_fingerprint(service):
 
 def checked_update_anchor(state,service,expected_revision=None):
     current=main_fingerprint(service)
-    if expected_revision is not None and service.get('latestReadyRevision')!=expected_revision:
+    if expected_revision is not None and current_traffic_revision(service)!=expected_revision:
         raise RuntimeError('Main API differs from the explicitly pinned revision')
     if state.get('main_config_sha256')!=current and not expected_revision:
         raise RuntimeError('Main API changed since bootstrap; pin the reviewed current revision for an update')
@@ -168,7 +176,7 @@ def main():
         record=issuer.load(args.issuer_store);metadata=issuer.public(record)
     if policy['credential_keys'].get(metadata['key_id'])!=metadata['public_key']:raise RuntimeError('Pinned native issuer mismatch')
     secret='thinkgrow-'+metadata['key_id'];secret_name=f'projects/{PROJECT}/secrets/{secret}'
-    client=Client();main_service=client.request('run.googleapis.com',BASE+'think-grow-api');env=source_environment(main_service)
+    client=Client();main_service=client.request('run.googleapis.com',BASE+'think-grow-api');env=rollout_environment(client,main_service,args.update)
     content,count=archive_source();source_hash=hashlib.sha256(content).hexdigest()
     plan={'project':PROJECT,'service':SERVICE,'region':REGION,'main_api_revision_preserved':main_service.get('latestReadyRevision'),
           'source_sha256':source_hash,'source_files':count,'source_bytes':len(content),'credential_key_id':metadata['key_id'],

@@ -373,7 +373,7 @@ class OfflineRoleService:
             if not getattr(mp, "class_materials", None):
                 raise IdentityError("수업 자료 서비스를 사용할 수 없습니다.", 503, "SERVICE_UNAVAILABLE")
             range_header = f"bytes={offset}-{offset + length - 1}"
-            dl = mp.class_materials.download(owner, material_id, range_header=range_header)
+            dl = mp.class_materials.download(owner, material_id, range_header=range_header,bounded_range=True)
             chunk_bytes = dl["data"]
             result = {
                 "material_id": material_id,

@@ -15,6 +15,7 @@ import uuid
 import zipfile
 from datetime import datetime, timezone
 import struct
+import threading
 
 
 from .identity import IdentityError
@@ -331,6 +332,8 @@ class ClassMaterialsService:
         self.bucket = bucket
         self.identity = identity
         self.blobs = {}  # In-memory storage fallback for testing/emulator
+        self._range_verified = {}
+        self._range_lock = threading.Lock()
 
     def _teacher(self, actor):
         if not actor or actor.get("role") != "teacher" or not actor.get("id"):
@@ -762,7 +765,41 @@ class ClassMaterialsService:
     # Download API
     # -------------------------------------------------------------------------
 
-    def download(self, actor, material_id, expected_version="", range_header=""):
+    def _verified_storage_range(self,item,path,range_header):
+        blob=self.bucket.blob(path);blob.reload()
+        size=int(blob.size);generation=int(blob.generation)
+        if size!=int(item.get('size',0)) or not 0<size<=max(SUBTYPE_LIMITS.values()):
+            raise IdentityError('게시된 자료의 크기가 변경됐습니다.',409,'MATERIAL_FILE_TAMPERED')
+        try:
+            bounds=range_header.removeprefix('bytes=').split('-')
+            start=int(bounds[0]);end=min(int(bounds[1]) if bounds[1] else size-1,size-1)
+            if len(bounds)!=2 or not 0<=start<=end<size:raise ValueError()
+        except (ValueError,IndexError):
+            raise IdentityError('다운로드 범위를 확인해 주세요.',416,'MATERIAL_RANGE_INVALID')
+        if end-start+1>524288:
+            raise IdentityError('자료를 작은 조각으로 요청해 주세요.',413,'MATERIAL_CHUNK_TOO_LARGE')
+        pinned=self.bucket.blob(path,generation=generation)
+        key=(path,generation,item['sha256'])
+        # Verify each immutable generation once without buffering the whole
+        # file. Other requests then fetch only their bounded byte range.
+        with self._range_lock:
+            if key not in self._range_verified:
+                digest=hashlib.sha256();count=0
+                with pinned.open('rb',chunk_size=4*1024*1024,if_generation_match=generation,raw_download=True) as reader:
+                    while block:=reader.read(4*1024*1024):
+                        count+=len(block)
+                        if count>size:raise IdentityError('원본 크기가 변경됐습니다.',409,'MATERIAL_FILE_TAMPERED')
+                        digest.update(block)
+                if count!=size or digest.hexdigest()!=item['sha256']:
+                    raise IdentityError('원본 무결성을 확인하지 못했습니다.',409,'MATERIAL_FILE_TAMPERED')
+                if len(self._range_verified)>=128:self._range_verified.pop(next(iter(self._range_verified)))
+                self._range_verified[key]=True
+        chunk=pinned.download_as_bytes(start=start,end=end,if_generation_match=generation,raw_download=True)
+        if len(chunk)!=end-start+1:raise IdentityError('다운로드 조각이 불완전합니다.',409,'MATERIAL_FILE_TAMPERED')
+        return {'data':chunk,'filename':item['filename'],'content_type':item['mime_type'],'sha256':item['sha256'],
+                'size':size,'range':(start,end,size),'is_partial':True}
+
+    def download(self, actor, material_id, expected_version="", range_header="", *, bounded_range=False):
         teacher_id = self._teacher(actor)
         snap = self.db.collection("classMaterials").document(material_id).get()
         if not snap.exists:
@@ -775,6 +812,8 @@ class ClassMaterialsService:
             raise IdentityError("요청한 버전과 현재 게시된 버전이 다릅니다.", 409, "VERSION_MISMATCH")
 
         path = self._storage_path(material_id, item["version"], item["sha256"])
+        if bounded_range and self.bucket is not None and range_header.startswith('bytes='):
+            return self._verified_storage_range(item,path,range_header)
         content = self._read_bytes(path)
         if content is None:
             raise IdentityError("보관소에서 원본 파일을 찾을 수 없습니다.", 404, "MATERIAL_FILE_UNAVAILABLE")
