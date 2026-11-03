@@ -1,0 +1,21 @@
+{
+  "cleanup_verified": true,
+  "synthetic_auth_removed": true,
+  "school_id": "sch_BO8WOO3BqQ5Lh7RK",
+  "request_id": "req_kyuT7eZTU3sjIDJ4rI2Td7lq",
+  "removed_documents": [
+    "(default)/schoolMemberships/656a319fe979227769c2b5c3d2cfda93",
+    "thinkgrow-school-registry/schoolMemberships/656a319fe979227769c2b5c3d2cfda93",
+    "(default)/teachers/656a319fe979227769c2b5c3d2cfda93",
+    "(default)/uidMappings/y9LrmqdXdPDbgG4h6p6ZiDSarNiBsYH7",
+    "(default)/teacherRecovery/y9LrmqdXdPDbgG4h6p6ZiDSarNiBsYH7",
+    "(default)/teacherEmails/f75dd11312cf5ab1ddd6188f97bc850436eff1e3c90154ef4c984f838e722d30",
+    "thinkgrow-school-registry/schoolSignupRequests/signup_43de20db45ede9d6a29e878add035fb8c9a3e4ec",
+    "thinkgrow-school-registry/teacherJoinRequestEmailIndex/f75dd11312cf5ab1ddd6188f97bc850436eff1e3c90154ef4c984f838e722d30",
+    "thinkgrow-school-registry/teacherJoinRequests/req_kyuT7eZTU3sjIDJ4rI2Td7lq",
+    "(default)/schools/sch_BO8WOO3BqQ5Lh7RK",
+    "thinkgrow-school-registry/schoolInvites/inv_inIRGjyZzCUEAVU0",
+    "thinkgrow-school-registry/schools/sch_BO8WOO3BqQ5Lh7RK"
+  ],
+  "audit_logs_retained": true
+}

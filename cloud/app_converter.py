@@ -1,8 +1,8 @@
 """Immutable conversion jobs. API processes never execute teacher-supplied code.
 
 Static packages convert directly. Source builds and managed hosting are performed
-by the separate restricted worker. Every result remains private until previewed
-and approved by a different teacher.
+by the separate restricted worker. Results stay outside the marketplace until
+previewed and approved by a different teacher. Hosted previews have public URLs.
 """
 import base64
 import hashlib

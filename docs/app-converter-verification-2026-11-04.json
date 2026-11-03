@@ -2,33 +2,37 @@
   "date_kst": "2026-11-04",
   "local_validation": "passed",
   "physical_devices_tested": false,
-  "cloud_configuration": "provisioned",
+  "cloud_configuration": "provisioned_20_service_scoped_slots",
   "production_marketplace_deployed": true,
   "source_parent": "088bdec4031a18fc91e18a3130ca10cf97bde198",
   "checks": {
-    "converter_and_security_python_tests": 14,
+    "converter_and_security_python_tests": 15,
     "class_materials_python_tests": 15,
     "marketplace_materials_python_tests": 8,
     "marketplace_python_tests": 54,
-    "offline_api_device_lessons_roles_python_tests": 40,
-    "firebase_build_source_tests": 4,
+    "offline_api_device_lessons_roles_python_tests": 42,
+    "firebase_build_source_tests": 5,
     "marketplace_node_tests": 4,
     "converter_browser_checks": 9,
-    "converter_cloud_regression_tests": 3
+    "converter_cloud_regression_tests": 3,
+    "school_signup_release_tests": 17,
+    "rollback_regression_tests": 2,
+    "material_range_memory_tests": 3,
+    "signup_probe_refresh_tests": 2
   },
   "source_sha256": {
-    "cloud/app_converter.py": "db4602acb557141b5fda73e27e6df162bcb84e0d30ef58ae48afa13dd7641a67",
-    "cloud/converter_cloud.py": "50cce2502e493ba5598467dacddc6ab1cfe7097bba4980d9f80eb4bbb8d21383",
+    "cloud/app_converter.py": "f673e5fffb1e738f286097d5438db3ef09d35ab789359e80cb761adb6fe70343",
+    "cloud/converter_cloud.py": "bce639ee72a86792957fa7daa5d22f9be8da5fab5ee091c74ed2235787a0a3b6",
     "cloud/conversion_worker.py": "da457fc254b239e82644a8c8f93bb80af9e43b36d21d3fca85a6d45f5e458794",
     "cloud/converter_runtime/runner.py": "0fd342ea1c7d969a6531f2d3e9128ce3f05b9024eca563f4af83854077232342",
-    "cloud/installer_security.py": "681547f75bbf102727355749c518020cb458f89ebda6065d12a8a198479aa43b",
-    "cloud/class_materials.py": "1eadd78f46a2f5d7d245b02bdac899043762b3fbfe24b0068f4d42c60040efc9",
-    "cloud/class_materials_routes.py": "699e75ce942b54ea84df1cf2157fb806c19d60065b6d98a30eda39a4db3af0b2",
-    "cloud/offline_roles.py": "7719514240dedb62f69ec608bea95ae91fc11aaf4880f4edce2b9d6f108c5b81",
+    "cloud/installer_security.py": "d2aea1fa718354e243996da15d0481e1d279d7e177415adb096bcf0d7c8fd65f",
+    "cloud/class_materials.py": "aa762d4543cc29897aff1082308d91a3daa84a238af357a7e9e7b49cc2e35ff2",
+    "cloud/class_materials_routes.py": "abb51b9953a35b383141c6f70bc864a6eb108980744fe13afa313665bf21b646",
+    "cloud/offline_roles.py": "1c636c9e93e1e0ead45867239d7f7745ea8a101d8c779593457b06e1586fac86",
     "cloud/site/app-converter.js": "e4d2427a0e81338070f6d1fc146ff9acf19b4cc3abfd6ee4a5c9535a7f9ae0cb",
-    "cloud/site/marketplace.html": "1037f5b47be315644353c1a68b1418dc3544e75cae7c2db4804ec2f0aa9f042d",
-    "cloud/site/marketplace.css": "03d177167775f2142d9cde3d25252776335cc80b77127b307b4b4c90e255621b",
-    "scripts/provision_app_converter.ps1": "11797193ea625ad2cb927977f8fe6ba1d9710556c721a9adf7db9a8cb6ef9558"
+    "cloud/site/marketplace.html": "aa2fdd0889d95c25350806881aeebdb4a1ca9de27e4b482d8fc2ba729dc7bf9d",
+    "cloud/site/marketplace.css": "59f108d97ef9fde6f10e1d005963115451cbd86b81ffec90b9d6d4f45d2dfde9",
+    "scripts/provision_app_converter.ps1": "f4493579d227eee41312b0e01ac4d1f50ad3f0b051d88456b5c43f712ff0204f"
   },
   "production_signup_release": "docs/live-school-signup-release-2026-11-04.json",
   "hosting_release": "docs/app-converter-hosting-release-2026-11-04.json",
@@ -36,6 +40,48 @@
   "live_conversion": {
     "static_zip": "passed",
     "public_git": "passed",
-    "next_platform_hosting": "in_progress"
-  }
+    "next_platform_hosting_and_https_ssr": "passed",
+    "static_url_copy": "passed",
+    "external_url_link": "passed",
+    "independent_preview_and_approval": "passed",
+    "synthetic_cleanup": "passed"
+  },
+  "live_conversion_receipt": "docs/app-converter-live-verification-2026-11-04.json",
+  "hosting_capacity": {
+    "platform_server_apps": 20,
+    "static_or_external_apps_use_slots": false,
+    "automatic_address_reuse": false
+  },
+  "publisher_trust_configuration": "APK publishers require operator-approved certificate SHA256 fingerprints",
+  "deployment": {
+    "api": {
+      "image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/api@sha256:9d9cd99c1798a93a913ee9ad56fd79a93978fcb387e138991d3cb34e99c57c00",
+      "revision": "projects/schoolclassscorecheck/locations/us-central1/services/think-grow-api/revisions/think-grow-api-00063-bct",
+      "build_id": "ec3f0c20-1fb2-4822-b700-19a991ec7271",
+      "live_checks": 63
+    },
+    "offline": {
+      "image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrowing/offline-api@sha256:c873a2010fa1db534c98a7c64d3f0d9298e549ed2036df54501248994e52744e",
+      "revision": "projects/schoolclassscorecheck/locations/us-central1/services/thinkgrow-offline-api/revisions/thinkgrow-offline-api-00006-f5x",
+      "build_id": "12389a0b-a52d-40ae-b0d6-9f46e68a6e62",
+      "issuer_preserved": true
+    },
+    "hosting": {
+      "version": "sites/schoolclassscorecheck/versions/f0045f1aca9fe7f4",
+      "all_published_bytes_verified": true
+    },
+    "converter": {
+      "controller_image": "us-central1-docker.pkg.dev/schoolclassscorecheck/thinkgrow-apps/converter-controller@sha256:2849fa8dba29d12266deaa6a510aa664c8328cb38fe7fc2a5f153f41a68a72f9",
+      "service_scoped_hosting_slots": 20
+    }
+  },
+  "native_windows_build_receipt": "https://github.com/oswprogram10-tech/thinkgrow-offline-app/blob/main/docs/build-evidence/converter-windows-release-2026-11-04.json",
+  "known_limits": [
+    "Public GitHub HTTPS sources only; no private Git credentials collected",
+    "Unsupported builds and complex page-copy origin inference require attention or external hosting",
+    "Managed previews have public URLs; no student data or secrets are provided automatically",
+    "20 server app slots; further capacity requires operator provisioning",
+    "APK publisher trust fingerprints are operator configuration",
+    "Physical-device checks and public native installer releases are excluded"
+  ]
 }

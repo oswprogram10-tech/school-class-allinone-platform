@@ -1,6 +1,6 @@
 # 생각쑥쑥 온라인 시범 운영 배포 결과
 
-확인일: 2026-11-01 (한국 시간)
+확인일: 2026-11-04 (한국 시간)
 최신 전체 소스 배포·실사이트 검증: 2026-11-01 (한국 시간)
 프로젝트: `thinkgrowing` / `schoolclassscorecheck` / `633953503766`  
 접속: **https://schoolclassscorecheck.web.app**  
@@ -10,6 +10,15 @@
 운영 자료 복원 검증: [합성 교사 백업의 실제 복원](../docs/backup-restore-live-verification-2026-10-21.md). 누락된 합성 문항 1건을 덮어쓰기 없이 복구했고 시험 계정·학급·문항·정책을 정리했다. 백업 객체 68개는 2026-10-22 04:27:18.993 KST 보존 만료 전까지 유지한다.
 
 2026-10-22 이전 배포 기록: Cloud Run 활성 리비전 `think-grow-api-00027-q4s`, 이미지 digest `sha256:94895ce5994e69034a582a302e9f4024172a671ea5697dfc07e57b993c4b732f`; Firebase Hosting 출시 `1792609251624000` (UTC `2026-10-21T19:00:51.624Z`, KST `2026-10-22 04:00:51`). 배포 소스는 GitHub `main` 커밋 `90d3bbf`이다. 서버형 게임은 계속 비활성 상태다.
+
+## 2026-11-04 수업 자료·앱 변환·설치판 연결 배포
+
+- API `think-grow-api-00063-bct`, 이미지 `sha256:9d9cd99c1798a93a913ee9ad56fd79a93978fcb387e138991d3cb34e99c57c00`를 활성화했다. 정상 관리자 화면의 합성 가입 승인과 직접/Hosting 경로의 로그인·검색·접근 차단·세션 철회 등 63개 검사를 통과하고 합성 Auth·학교·초대·신청 자료를 정리했다. [실운영 검증](../docs/live-school-signup-release-2026-11-04.json).
+- 기기 연결 전용 API `thinkgrow-offline-api-00006-f5x`는 기존 발급 키를 유지하며 자료 조각 전송에 파일 판본 고정·최초 스트림 무결성 검사·최대 512 KiB 응답을 적용했다. [실제 보관소 검사](../docs/material-range-live-verification-2026-11-04.json).
+- 마켓플레이스 네 파일을 Hosting 버전 `f0045f1aca9fe7f4`에 게시하고 실제 바이트를 확인했다. 다른 파일·연결·보안 헤더는 보존했다. [게시 근거](../docs/app-converter-hosting-release-2026-11-04.json).
+- ZIP·공개 GitHub·정적 웹 복사·외부 연결·Next.js 관리 호스팅의 실제 변환과 독립 미리보기/승인을 합성 자료로 확인했다. 관리 호스팅은 개별 서비스 권한을 부여한 20개 전용 공간을 사용한다. 제어기의 프로젝트 전체 서비스 생성·수정 권한 및 업로드 코드 실행 계정의 프로젝트 역할은 없다. [변환 검증](../docs/app-converter-live-verification-2026-11-04.json), [권한 확인](../docs/app-converter-cloud-boundary-2026-11-04.json).
+- 배포 이미지의 서명 검증 도구·최신 백신 정의·일반 파일 통과·무해한 EICAR 차단을 확인했다. APK 발급자 지문은 실제 게시자에 맞게 운영자가 등록해야 한다. [도구 검증](../docs/installer-toolchain-verification-2026-11-04.json).
+- 교사·학생·학부모 Windows 실행 파일 3개는 최신 설치판 메인 소스로 release 빌드했다. 실기기 실행은 사용자 요청에 따라 생략했고 개발 실행 파일은 비공개다. [전체 근거와 제한](../docs/app-converter-verification-2026-11-04.json), [운영 방법](../docs/app-converter-operations.md).
 
 ## 2026-11-01 검토 수정분 배포
 

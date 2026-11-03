@@ -16,6 +16,7 @@ import secrets
 import subprocess
 import sys
 import time
+from urllib.parse import urlsplit
 
 import requests
 
@@ -25,6 +26,21 @@ if str(ROOT) not in sys.path:
 PROJECT = "schoolclassscorecheck"
 REGISTRY = "thinkgrow-school-registry"
 GCLOUD = r"C:\Users\oswtv\AppData\Local\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd"
+
+
+class OperatorRequests:
+    """Refresh the operator's existing CLI login after long approval waits."""
+    def __init__(self,client=None,session=None):
+        from scripts.school_signup_release import GcloudClient
+        self.client=client or GcloudClient();self.session=session or requests.Session()
+    def request(self,method,url,**kwargs):
+        if urlsplit(url).hostname not in {'firestore.googleapis.com','identitytoolkit.googleapis.com'}:
+            raise RuntimeError('Operator credential destination refused')
+        for attempt in range(2):
+            response=self.session.request(method,url,headers={
+                'Authorization':'Bearer '+self.client.access_token(),'x-goog-user-project':PROJECT},timeout=25,**kwargs)
+            if response.status_code!=401 or attempt:return response
+            self.client.token=None;self.client.token_expires_at=0
 
 
 def field_values(doc):
@@ -82,12 +98,7 @@ def _run_probe(args):
     base = args.base_url.rstrip("/")
     if base not in {"https://schoolclassscorecheck.web.app", "https://signupcheck---think-grow-api-hsadavgjkq-uc.a.run.app"}:
         raise RuntimeError("Probe target is not an approved teacher endpoint")
-    token_result = subprocess.run([GCLOUD, "auth", "print-access-token", "--account=oswprogram10@gmail.com"],
-                                  capture_output=True, text=True, timeout=45)
-    if token_result.returncode or not token_result.stdout.strip():
-        raise RuntimeError("Cloud authentication unavailable")
-    headers = {"Authorization": "Bearer " + token_result.stdout.strip(), "x-goog-user-project": PROJECT}
-    del token_result
+    operator = OperatorRequests()
     account_api = "https://identitytoolkit.googleapis.com/v1/projects/" + PROJECT + "/accounts:"
     db_api = "https://firestore.googleapis.com/v1/projects/" + PROJECT + "/databases/"
     email = "thinkgrow-signup-probe-" + secrets.token_hex(10) + "@example.invalid"
@@ -116,12 +127,12 @@ def _run_probe(args):
         receipt.update(image=image, maintenance_revision=verified_revision)
 
     def account(action, data):
-        response = requests.post(account_api + action, headers=headers, json=data, timeout=25)
+        response = operator.request('POST',account_api + action,json=data)
         response.raise_for_status()
         return response.json() if response.content else {}
 
     def document(database, collection, doc_id):
-        response = requests.get(db_api + database + "/documents/" + collection + "/" + doc_id, headers=headers, timeout=25)
+        response = operator.request('GET',db_api + database + "/documents/" + collection + "/" + doc_id)
         if response.status_code == 404:
             return None
         response.raise_for_status()
@@ -133,8 +144,8 @@ def _run_probe(args):
             return
         if not predicate(field_values(doc)):
             raise RuntimeError("Cleanup ownership check failed: " + database + "/" + collection + "/" + doc_id)
-        response = requests.post(db_api + database + "/documents:commit", headers=headers,
-            json={"writes": [{"delete": doc["name"], "currentDocument": {"updateTime": doc["updateTime"]}}]}, timeout=25)
+        response = operator.request('POST',db_api + database + "/documents:commit",
+            json={"writes": [{"delete": doc["name"], "currentDocument": {"updateTime": doc["updateTime"]}}]})
         response.raise_for_status()
         if document(database, collection, doc_id) is not None:
             raise RuntimeError("Cleanup read-back failed")
