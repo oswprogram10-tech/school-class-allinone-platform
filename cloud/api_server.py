@@ -498,7 +498,7 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                     self.send_json(405, {"error": "Method not allowed"})
                 return
             if path in {"/health", "/healthz"}:
-                self.send_json(200, {"status": "ok", "stage": "evaluation-materials"})
+                self.send_json(200, {"status": "ok"})
             elif path in {"/ready", "/readyz"}:
                 state = settings.status()
                 self.send_json(200 if state["ready"] else 503, state)
