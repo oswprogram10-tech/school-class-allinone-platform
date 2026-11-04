@@ -1,0 +1,23 @@
+{
+  "source_version": "sites/schoolclassscorecheck/versions/e4bd5135177c85b3",
+  "paths": [
+    "/apps-catalog.js",
+    "/apps.css",
+    "/apps.html",
+    "/apps.js"
+  ],
+  "files_published": true,
+  "paths_already_present": [],
+  "version": "sites/schoolclassscorecheck/versions/68f83cb5e0c7163e",
+  "release": "sites/schoolclassscorecheck/releases/1793777677561000",
+  "verified": true,
+  "mismatches": [],
+  "config_preserved": true,
+  "unrelated_files_preserved": true,
+  "sha256": {
+    "/apps.html": "91eb571322056688602f5994477ea4d6cf4201a37875c4f416d9e27cafb05330",
+    "/apps.css": "01a6c521c550d2a2a5381666435fde303fb44ad55d8d0c6a3c80a210eb8a469d",
+    "/apps.js": "d21159e839dc7739977cc07a0da93681705fd99922e5801dfb47763b2e7626ad",
+    "/apps-catalog.js": "b1dbec7195bef246d674c054af69ac2ddbeaa1f171b145c56efde5e5626ce53b"
+  }
+}
