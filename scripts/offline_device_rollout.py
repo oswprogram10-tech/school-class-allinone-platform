@@ -32,23 +32,18 @@ STATE=ROOT/'cloud/offline-deployment-state.json'
 ASSETS=('offline-register.html','offline-register.css','offline-register.js')
 SAFE_ENV={'THINKGROW_ENV','GCLOUD_PROJECT','THINKGROW_PUBLIC_ORIGIN','FIREBASE_WEB_API_KEY',
           'THINKGROW_PRODUCTION_VERIFIED','THINKGROW_TEACHER_SIGNUP_MODE','THINKGROW_ADMIN_API_URL',
-          'THINKGROW_ADMIN_SERVICE_ACCOUNT_EMAIL','THINKGROW_SERVICE_URL','THINKGROW_OFFLINE_RECEIPT_KEY_ID'}
+          'THINKGROW_ADMIN_SERVICE_ACCOUNT_EMAIL','THINKGROW_SERVICE_URL'}
 
 
-def receipt_reference(secret, version):
-    """Resolve a receipt Secret name/version without creating or registering it."""
-    if not isinstance(secret, str) or not secret or not re.fullmatch(r'\d+', str(version)):
-        raise RuntimeError('Receipt secret name and numeric version are required')
+def receipt_reference(secret, version, key_id):
+    """Resolve an explicitly supplied receipt Secret name/version/key id."""
+    if (not isinstance(secret, str) or not secret or not re.fullmatch(r'\d+', str(version))
+            or not isinstance(key_id, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', key_id)):
+        raise RuntimeError('Receipt secret name, numeric version and key id are required')
     name=secret.rstrip('/').split('/')[-1]
     expected=f'projects/{PROJECT}/secrets/{name}'
     if secret.startswith('projects/') and secret!=expected:
         raise RuntimeError('Receipt secret must belong to the offline project')
-    if name.startswith('thinkgrow-'):
-        key_id=name[len('thinkgrow-'):]
-    else:
-        key_id=name
-    if not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', key_id):
-        raise RuntimeError('Invalid receipt key id')
     return expected, key_id, str(version)
 
 
@@ -93,9 +88,6 @@ def source_environment(main):
     for item in env:
         if item['name']=='THINKGROW_SECRET_MASTER_KEY':
             if not item.get('valueSource',{}).get('secretKeyRef'):raise RuntimeError('Master key must remain a secret reference')
-            selected.append(copy.deepcopy(item))
-        if item['name']=='THINKGROW_OFFLINE_RECEIPT_KEY':
-            if not item.get('valueSource',{}).get('secretKeyRef'):raise RuntimeError('Receipt key must remain a secret reference')
             selected.append(copy.deepcopy(item))
     return selected
 
@@ -187,12 +179,15 @@ def main():
     p.add_argument('--expected-main-revision',help='Exact reviewed active main revision when updating after an independently verified main deployment')
     p.add_argument('--receipt-secret',help='Secret Manager secret name for the online receipt signing seed; never created by this script')
     p.add_argument('--receipt-secret-version',help='Enabled Secret Manager version for the online receipt signing seed')
+    p.add_argument('--receipt-key-id',help='Receipt signing key id pinned in the app policy; never inferred from the secret name')
     args=p.parse_args()
-    if bool(args.receipt_secret)!=bool(args.receipt_secret_version):
-        p.error('Receipt secret name and version must be provided together')
+    if any([args.receipt_secret,args.receipt_secret_version,args.receipt_key_id]) and not all(
+            [args.receipt_secret,args.receipt_secret_version,args.receipt_key_id]):
+        p.error('Receipt secret name, version, and key id must be provided together')
     receipt_secret=receipt_key_id=receipt_version=None
     if args.receipt_secret:
-        receipt_secret,receipt_key_id,receipt_version=receipt_reference(args.receipt_secret,args.receipt_secret_version)
+        receipt_secret,receipt_key_id,receipt_version=receipt_reference(
+            args.receipt_secret,args.receipt_secret_version,args.receipt_key_id)
     policy=json.loads(args.native_policy.read_text(encoding='utf-8'))
     if args.reuse_configured_issuer:
         if not args.update or args.issuer_tool or args.issuer_store:p.error('Issuer reuse requires --update and no private issuer files')

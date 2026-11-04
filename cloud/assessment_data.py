@@ -1061,13 +1061,26 @@ class AssessmentDataService:
         ex = ex_snap.to_dict() if ex_snap.exists else None
 
         if assignment.get("status") == "closed":
-            ex_due_dt = None
-            if ex and ex.get("due_at"):
-                ex_due_dt = datetime.fromisoformat(ex["due_at"]) if isinstance(ex["due_at"], str) else ex["due_at"]
-                if ex_due_dt.tzinfo is None:
-                    ex_due_dt = ex_due_dt.replace(tzinfo=timezone.utc)
-            if not (ex_due_dt and judge < ex_due_dt):
-                raise IdentityError("마감된 과제입니다.", 409, "DEADLINE_EXCEEDED")
+            if offline is not None:
+                # A closed assignment still accepts a device-frozen submission
+                # made before its deadline, whether or not a student exception
+                # exists. The web path below keeps its original behavior.
+                closed_due = ex.get("due_at") if ex and ex.get("due_at") else assignment.get("due_at")
+                closed_dt = None
+                if closed_due:
+                    closed_dt = datetime.fromisoformat(closed_due) if isinstance(closed_due, str) else closed_due
+                    if closed_dt.tzinfo is None:
+                        closed_dt = closed_dt.replace(tzinfo=timezone.utc)
+                if not (closed_dt and judge < closed_dt):
+                    raise IdentityError("마감된 과제입니다.", 409, "DEADLINE_EXCEEDED")
+            else:
+                ex_due_dt = None
+                if ex and ex.get("due_at"):
+                    ex_due_dt = datetime.fromisoformat(ex["due_at"]) if isinstance(ex["due_at"], str) else ex["due_at"]
+                    if ex_due_dt.tzinfo is None:
+                        ex_due_dt = ex_due_dt.replace(tzinfo=timezone.utc)
+                if not (ex_due_dt and judge < ex_due_dt):
+                    raise IdentityError("마감된 과제입니다.", 409, "DEADLINE_EXCEEDED")
 
         due = ex.get("due_at") if ex and ex.get("due_at") else assignment.get("due_at")
         d_dt = None

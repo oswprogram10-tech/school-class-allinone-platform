@@ -416,6 +416,73 @@ class OfflineSubmissionTests(unittest.TestCase):
         self.assertEqual(caught.exception.code, "DEADLINE_EXCEEDED")
         self.assertEqual(self.versions(), [])
 
+    def test_retry_returns_receipt_after_assignment_closed(self):
+        operation = self.operation()
+        first = self.submit(operation)
+        self.set_assignment(status="closed")
+        self.assertEqual(self.submit(operation), first)
+        self.assertEqual(len(self.versions()), 1)
+
+    def test_retry_returns_receipt_after_late_grace_expires(self):
+        now = int(time.time() * 1000)
+        due = now + 60_000
+        self.set_assignment(due_at=datetime.fromtimestamp(due / 1000, tz=timezone.utc).isoformat())
+        operation = self.operation(created_ms=now)
+        first = self.submit(operation)
+        later = (due + OFFLINE_LATE_GRACE_MS + 3_600_000) / 1000
+        with patch("cloud.offline_submissions.time.time", return_value=later):
+            self.assertEqual(self.submit(operation), first)
+        self.assertEqual(len(self.versions()), 1)
+
+    def test_retry_returns_receipt_after_package_revision_changes(self):
+        operation = self.operation()
+        first = self.submit(operation)
+        self.set_assignment(snapshot={**self.problem, "prompt": "Changed question"})
+        self.assertEqual(self.submit(operation), first)
+        self.assertEqual(len(self.versions()), 1)
+
+    def test_closed_assignment_accepts_frozen_submission_before_due(self):
+        now = int(time.time() * 1000)
+        due = now - 30_000
+        created = now - 60_000
+        issued = created - 60_000
+        self.set_assignment(status="closed",
+                            due_at=datetime.fromtimestamp(due / 1000, tz=timezone.utc).isoformat())
+        credential = self.make_credential(issued, issued + WEEK)
+        self.submit(self.operation(created_ms=created), credential=credential)
+        self.assertEqual(len(self.versions()), 1)
+        self.assertTrue(self.answers()["offline_arrived_late"])
+
+    def test_closed_assignment_rejects_frozen_submission_after_due(self):
+        now = int(time.time() * 1000)
+        due = now - 60_000
+        created = now - 30_000
+        issued = created - 60_000
+        self.set_assignment(status="closed",
+                            due_at=datetime.fromtimestamp(due / 1000, tz=timezone.utc).isoformat())
+        credential = self.make_credential(issued, issued + WEEK)
+        with self.assertRaises(IdentityError) as caught:
+            self.submit(self.operation(created_ms=created), credential=credential)
+        self.assertEqual(caught.exception.code, "DEADLINE_EXCEEDED")
+        self.assertEqual(self.versions(), [])
+
+    def test_device_registration_time_is_the_clock_lower_bound(self):
+        now = int(time.time() * 1000)
+        registration = now - 2 * 86_400_000
+        self.identity.db.rows[("offlineDevices", self.grant["device_id"])]["created_ms"] = registration
+
+        issued = registration - 86_400_000
+        credential = self.make_credential(issued, issued + WEEK)
+        with self.assertRaises(IdentityError) as caught:
+            self.submit(self.operation(created_ms=registration - 600_000), credential=credential)
+        self.assertEqual(caught.exception.code, "OFFLINE_CLOCK_REJECTED")
+        self.assertEqual(self.versions(), [])
+
+        issued = registration + 86_400_000
+        credential = self.make_credential(issued, issued + WEEK)
+        self.submit(self.operation(created_ms=registration + 3_600_000), credential=credential)
+        self.assertEqual(len(self.versions()), 1)
+
     def test_existing_web_submission_conflicts(self):
         self.assessment.save_answer(self.actor, {
             "assignment_id": "assignment-a", "body": "web answer",

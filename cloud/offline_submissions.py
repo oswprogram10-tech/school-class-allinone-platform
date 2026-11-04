@@ -274,6 +274,19 @@ def receive(devices, payload):
             "public_key": grant["device_public_key"], "epoch": grant["epoch"]}.items())):
         raise _revoked()
 
+    # Answer the retry before anything that can change later: the package
+    # revision, assignment authorization and deadline. A device that lost the
+    # first response must still get the stored receipt even after the teacher
+    # edits the lesson or closes the assignment. The save_answer transaction
+    # checks the same ledger again for concurrent first deliveries.
+    ledger_snap = devices.db.collection("offlineSubmissionOperations").document(
+        f"{grant['device_id']}__{operation['operation_id']}").get()
+    ledger = ledger_snap.to_dict() if ledger_snap.exists else None
+    if ledger:
+        if ledger.get("payload_hash") == operation["payload_hash"]:
+            return {"receipt": ledger["receipt"]}
+        raise _conflict("OFFLINE_CONFLICT", "같은 제출 ID로 다른 내용이 도착했습니다.")
+
     actor = devices.current("student", grant["subject_id"])
     answer = operation["answer"]
     assignment_id = answer["assignment_id"]
@@ -293,7 +306,13 @@ def receive(devices, payload):
     decoded = _decode_body(answer["body"])
     created_ms = operation.get("created_ms")
     if operation["protocol"] == 2:
-        if not (grant["issued_ms"] - CLOCK_SKEW_MS <= created_ms <= now + CLOCK_SKEW_MS):
+        # The lower bound is the device enrollment time, not the current
+        # credential issue time: a submission frozen offline before a later
+        # re-login is still valid. Older device rows fall back to the grant.
+        lower_ms = device.get("created_ms")
+        if type(lower_ms) is not int:
+            lower_ms = grant["issued_ms"]
+        if not (lower_ms - CLOCK_SKEW_MS <= created_ms <= now + CLOCK_SKEW_MS):
             raise _clock()
     exception = devices.db.collection("assignmentExceptions").document(
         f"{assignment_id}__{actor['id']}").get()
