@@ -1,3 +1,4 @@
+import dataclasses
 import json
 import threading
 import unittest
@@ -8,9 +9,13 @@ from unittest import mock
 from cloud import api_server
 from cloud.api_server import handler_for
 from cloud.config import Settings
+from cloud.identity import IdentityError
+from cloud.service_container import CloudServices
 
 
 class WriteRouteDispatchTests(unittest.TestCase):
+    onboarding_required = False
+
     def setUp(self):
         self.calls = {"class_materials": [], "marketplace": []}
         self.patches = [
@@ -21,7 +26,8 @@ class WriteRouteDispatchTests(unittest.TestCase):
         ]
         for patch in self.patches:
             patch.start()
-        self.server = ThreadingHTTPServer(("127.0.0.1", 0), handler_for(Settings.load({})))
+        settings = dataclasses.replace(Settings.load({}), onboarding_required=self.onboarding_required)
+        self.server = ThreadingHTTPServer(("127.0.0.1", 0), handler_for(settings, identity_service=FakeIdentity()))
         self.worker = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.worker.start()
 
@@ -82,6 +88,53 @@ class WriteRouteDispatchTests(unittest.TestCase):
         status, body = self.request("POST", "/api/nonexistent-write")
         self.assertEqual(status, 503)
         self.assertEqual(body["code"], "CLOUD_MIGRATION_PENDING")
+
+
+class FakeIdentity:
+    def session(self, cookie):
+        return {"role": "teacher", "id": "synthetic-teacher"}
+
+
+class SetupIncompleteAccounts:
+    def __init__(self):
+        self.checked = []
+
+    def require_access(self, actor):
+        self.checked.append(actor["id"])
+        raise IdentityError("교사의 최초 운영 설정과 학교 확인 사항을 완료해 주세요.", 409, "ACCOUNT_SETUP_REQUIRED")
+
+
+class OnboardingGateTests(WriteRouteDispatchTests):
+    onboarding_required = True
+
+    def setUp(self):
+        self.accounts = SetupIncompleteAccounts()
+        self.setup_patch = mock.patch.object(CloudServices, "account_setup", lambda services: self.accounts)
+        self.setup_patch.start()
+        super().setUp()
+
+    def tearDown(self):
+        super().tearDown()
+        self.setup_patch.stop()
+
+    def test_class_materials_writes_are_routed(self):
+        for method, path in [("POST", "/api/class-materials/converter/create"),
+                             ("PUT", "/api/class-materials/upload/chunk"),
+                             ("GET", "/api/class-materials/search")]:
+            with self.subTest(path=path):
+                status, body = self.request(method, path)
+                self.assertEqual((status, body.get("code")), (409, "ACCOUNT_SETUP_REQUIRED"))
+        self.assertEqual(self.calls["class_materials"], [])
+        self.assertEqual(len(self.accounts.checked), 3)
+
+    def test_get_routes_still_work(self):
+        status, body = self.request("GET", "/api/marketplace/search")
+        self.assertEqual((status, body["routed"]), (200, "marketplace"))
+
+    def test_marketplace_is_not_gated(self):
+        status, body = self.request("POST", "/api/marketplace/collections")
+        self.assertEqual((status, body["routed"]), (200, "marketplace"))
+        self.assertEqual(self.accounts.checked, [])
 
 
 if __name__ == "__main__":

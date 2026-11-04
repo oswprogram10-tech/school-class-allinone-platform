@@ -438,7 +438,7 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
             anonymous_vote = (not self.cookie_value() and path in {"/api/vote/verify-code", "/api/vote/submit",
                                "/vote/api/verify-code", "/vote/api/submit"})
             anonymous_inquiry = (not self.cookie_value() and path in {"/api/inquiry/code-info", "/api/inquiry/join"})
-            if settings.onboarding_required and not anonymous_vote and not anonymous_inquiry and path.startswith(("/api/essay/", "/api/vote/", "/vote/api/", "/api/games", "/api/inquiry/")) and path not in identity_paths | setup_paths and not path.startswith("/api/essay/school-admin/"):
+            if settings.onboarding_required and not anonymous_vote and not anonymous_inquiry and path.startswith(("/api/essay/", "/api/vote/", "/vote/api/", "/api/games", "/api/inquiry/", "/api/class-materials/")) and path not in identity_paths | setup_paths and not path.startswith("/api/essay/school-admin/"):
                 try:
                     account_setup().require_access(identity().session(self.cookie_value()))
                 except Exception as error:
