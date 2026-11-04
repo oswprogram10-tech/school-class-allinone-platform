@@ -55,6 +55,7 @@ def field_values(doc):
 def _authorized_synthetic_school(name):
     return isinstance(name, str) and (
         name.startswith("합성 운영검증 학교 20261022-")
+        or name.startswith("합성 운영검증 학교 20261105-")
         or name in {
             "합성 운영검증 학교 20261030-출시검증",
             "합성 운영검증 학교 20261031-PortOne-배포",
@@ -214,9 +215,21 @@ def _run_probe(args):
         expect("unapproved signup blocked", status, 409)
         expect("unapproved signup creates no Auth user", len(account("lookup", {"email": [email]}).get("users", [])), 0)
         print(json.dumps({"awaiting_admin_approval": True, "request_id": request_id, "synthetic_email": email}), flush=True)
-        if input("Approve this exact synthetic request in the administrator UI, then enter CONTINUE: ").strip() != "CONTINUE":
-            raise RuntimeError("Probe cancelled before approval completion")
-        status, approval = call("join-requests/status", credentials)
+        while True:
+            answer = input("Approve this exact synthetic request in the administrator UI, then enter CONTINUE (or CANCEL): ")
+            word = "".join(ch for ch in answer if ch.isascii() and ch.isalpha()).upper()
+            if word.endswith("CANCEL"):
+                raise RuntimeError("Probe cancelled before approval completion")
+            if not word.endswith("CONTINUE"):
+                print(f"Unrecognized input {answer!r}; type CONTINUE in English after approving, or CANCEL.", flush=True)
+                continue
+            status, approval = call("join-requests/status", credentials)
+            if (status, approval.get("status")) != (200, "pending"):
+                break
+            stored = field_values(document(REGISTRY, "teacherJoinRequests", request_id) or {"fields": {}})
+            print(json.dumps({"still_pending": True, "request_id": request_id,
+                              "registry_status": stored.get("status"), "registry_revision": stored.get("revision"),
+                              "school_id": stored.get("school_id")}), flush=True)
         expect("administrator approval visible", (status, approval.get("status")), (200, "approved"))
         registration = {**credentials, "email": email, "password": password, "approval_revision": approval["approval_revision"]}
         status, registered = call("register", registration)
