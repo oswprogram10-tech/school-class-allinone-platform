@@ -91,6 +91,15 @@ def run_job(converter,job):
         if current.exists and current.to_dict().get('worker')==token:claim.delete()
 
 
+def run_next_job(converter,job_id=None):
+    jobs=[s.to_dict() for s in converter.db.collection('appConversions').where('status','in',['queued','awaiting_build']).stream()]
+    jobs.sort(key=lambda j:j.get('created_at',''))
+    for job in jobs:
+        if not job_id or job['id']==job_id:
+            run_job(converter,job)
+            return job
+
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--job');args=parser.parse_args()
     import firebase_admin
@@ -109,11 +118,7 @@ def main():
         transaction.set(slot,{'worker':token,'lease_until':time.time()+3600});return True
     if not reserve(converter.db.transaction()):return
     try:
-        jobs=[s.to_dict() for s in converter.db.collection('appConversions').stream()]
-        jobs.sort(key=lambda j:j.get('created_at',''))
-        for job in jobs:
-            if job['status'] in {'queued','awaiting_build'} and (not args.job or job['id']==args.job):
-                run_job(converter,job);break
+        run_next_job(converter,args.job)
     finally:
         current=slot.get()
         if current.exists and current.to_dict().get('worker')==token:slot.delete()

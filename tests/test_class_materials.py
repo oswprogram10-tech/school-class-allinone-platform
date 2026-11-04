@@ -56,14 +56,19 @@ class MockFirestoreRef:
 class MockFirestoreCollection:
     def __init__(self):
         self.store = {}
+        self.query_calls = []
 
     def document(self, doc_id):
         return MockFirestoreRef(self, doc_id)
 
     def where(self, field, op, val):
+        self.query_calls.append((field, op, val))
         filtered = MockFirestoreCollection()
+        filtered.query_calls = self.query_calls
         for k, v in self.store.items():
             if op == "==" and v.get(field) == val:
+                filtered.store[k] = v
+            elif op == "in" and v.get(field) in val:
                 filtered.store[k] = v
         return filtered
 

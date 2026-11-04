@@ -49,8 +49,12 @@ def dispatch_class_materials_route(handler, path, *, settings, identity_provider
             converter = AppConverter(service)
             service._teacher(actor)
             if action in {"converter/mine", "converter/pending"}:
-                jobs = [s.to_dict() for s in service.db.collection("appConversions").stream()]
-                jobs = [j for j in jobs if (j.get("owner_id") == actor["id"] if action.endswith("mine") else j.get("status") == "ready" and j.get("owner_id") != actor["id"])]
+                collection = service.db.collection("appConversions")
+                if action == "converter/mine":
+                    jobs = [s.to_dict() for s in collection.where("owner_id", "==", actor["id"]).stream()]
+                else:
+                    jobs = [s.to_dict() for s in collection.where("status", "==", "ready").stream()]
+                    jobs = [j for j in jobs if j.get("owner_id") != actor["id"]]
                 handler.send_json(200, {"jobs": jobs})
             elif action == "converter/job":
                 handler.send_json(200, converter.get(actor, query.get("id", [""])[0], review=True))
