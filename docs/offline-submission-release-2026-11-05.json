@@ -1,0 +1,29 @@
+{
+  "release": "offline student submission receiver (PLT-SUB-01)",
+  "date": "2026-11-05",
+  "source_commit": "e3b3d04e",
+  "service": "thinkgrow-offline-api",
+  "revision": "projects/schoolclassscorecheck/locations/us-central1/services/thinkgrow-offline-api/revisions/thinkgrow-offline-api-00007-4rl",
+  "previous_revision": "projects/schoolclassscorecheck/locations/us-central1/services/thinkgrow-offline-api/revisions/thinkgrow-offline-api-00006-f5x",
+  "hosting_version": "sites/schoolclassscorecheck/versions/f038cb2aee40c8f1",
+  "previous_hosting_version": "sites/schoolclassscorecheck/versions/dd8a4e5388aa0f76",
+  "source_sha256": "f6ee31754aebe61f4ebc5b8d45836d3c8cf46f0f0d136a9eb5a2519de83b0f44",
+  "main_api_revision_preserved": "projects/schoolclassscorecheck/locations/us-central1/services/think-grow-api/revisions/think-grow-api-00065-vtl",
+  "credential_key_id": "offline-credential-20261103",
+  "receipt_key": {
+    "key_id": "offline-receipt-20261105",
+    "secret": "projects/schoolclassscorecheck/secrets/thinkgrow-offline-receipt-20261105",
+    "secret_version": "1",
+    "public_key": "qYeeh7ub/vK5is0Bo7mcjmFUugzMWpq5UMROhuGxd+E=",
+    "public_fingerprint": "881e2d3182d253b0069b650e16933fb44ad9c458ab8ba90d429024f37c5919d4",
+    "created_with": "scripts/create_offline_receipt_key.py (seed generated in memory, stored only in Secret Manager)"
+  },
+  "rollout_command": "python scripts/offline_device_rollout.py --update --reuse-configured-issuer --apply --native-policy ../thinkgrow-offline-app/release/native-policy.json --receipt-secret thinkgrow-offline-receipt-20261105 --receipt-secret-version 1 --receipt-key-id offline-receipt-20261105 --expected-main-revision <think-grow-api-00065-vtl>",
+  "future_updates_note": "Every later offline rollout must pass the three --receipt-* arguments again; the environment is rebuilt on each deploy and the receiver returns 503 OFFLINE_NOT_CONFIGURED without them.",
+  "verification": {
+    "capabilities_online_receipt_keys": "GET /api/offline/v1/devices/capabilities lists offline-receipt-20261105 with the public key above",
+    "submissions_empty_post": "POST /api/offline/v1/submissions {} -> 400 INVALID_REQUEST",
+    "submissions_get": "GET /api/offline/v1/submissions -> 405",
+    "application_files_published": false
+  }
+}
