@@ -940,6 +940,8 @@ class AssessmentDataService:
                 "submission_status": answer.get("submission_status") if answer else None,
                 "grading_status": answer.get("grading_status") if answer else None,
                 "submitted_at": _iso(answer.get("submitted_at")) if answer else None,
+                "offline_submitted_at": answer.get("offline_submitted_at") if answer else None,
+                "offline_arrived_late": bool(answer.get("offline_arrived_late")) if answer else False,
                 "version": None,
                 "grade": None,
             }
@@ -1208,6 +1210,11 @@ class AssessmentDataService:
                               if created_ms is not None else None)
                 a_doc["offline_submitted_at"] = created_dt.isoformat() if created_dt is not None else None
                 a_doc["offline_arrived_late"] = bool(created_dt is not None and d_dt is not None and created_dt <= d_dt < now)
+            elif existing and ("offline_submitted_at" in existing or "offline_arrived_late" in existing):
+                # A later web version replaces the device submission, so its
+                # offline markers must not linger on the teacher roster.
+                a_doc["offline_submitted_at"] = None
+                a_doc["offline_arrived_late"] = False
 
             if submit:
                 if q_type != "essay":

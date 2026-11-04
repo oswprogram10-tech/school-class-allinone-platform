@@ -5,7 +5,7 @@ import json
 import tarfile
 import unittest
 from unittest.mock import Mock
-from scripts.offline_device_rollout import archive_source, source_environment, rollout_environment, main_fingerprint, reuse_issuer, checked_update_anchor, RUNTIME
+from scripts.offline_device_rollout import existing_receipt, archive_source, source_environment, rollout_environment, main_fingerprint, reuse_issuer, checked_update_anchor, RUNTIME
 
 class RolloutBoundaryTests(unittest.TestCase):
     def test_reviewed_main_update_requires_exact_pinned_revision(self):
@@ -60,4 +60,14 @@ class RolloutBoundaryTests(unittest.TestCase):
         before=self.main();fingerprint=main_fingerprint(before)
         before["traffic"]=[{"percent":100,"revision":"changed"}]
         self.assertNotEqual(fingerprint,main_fingerprint(before))
+    def test_update_carries_deployed_receipt_key_or_refuses_partial_config(self):
+        service={'template':{'containers':[{'env':[]}]}}
+        self.assertIsNone(existing_receipt(service))
+        env=service['template']['containers'][0]['env']
+        env.append({'name':'THINKGROW_OFFLINE_RECEIPT_KEY_ID','value':'offline-receipt-test'})
+        with self.assertRaises(RuntimeError):existing_receipt(service)
+        env.append({'name':'THINKGROW_OFFLINE_RECEIPT_KEY','valueSource':{'secretKeyRef':{'secret':'thinkgrow-offline-receipt-test','version':'3'}}})
+        self.assertEqual(existing_receipt(service),('projects/schoolclassscorecheck/secrets/thinkgrow-offline-receipt-test','offline-receipt-test','3'))
+        env[1]={'name':'THINKGROW_OFFLINE_RECEIPT_KEY','value':'plaintext'}
+        with self.assertRaises(RuntimeError):existing_receipt(service)
 if __name__=="__main__":unittest.main()

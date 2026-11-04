@@ -453,6 +453,40 @@ class OfflineSubmissionTests(unittest.TestCase):
         self.assertEqual(len(self.versions()), 1)
         self.assertTrue(self.answers()["offline_arrived_late"])
 
+    def test_teacher_roster_shows_offline_markers(self):
+        now = int(time.time() * 1000)
+        due = now - 30_000
+        created = now - 60_000
+        issued = created - 60_000
+        self.set_assignment(due_at=datetime.fromtimestamp(due / 1000, tz=timezone.utc).isoformat())
+        credential = self.make_credential(issued, issued + WEEK)
+        self.submit(self.operation(created_ms=created), credential=credential)
+        self.identity.db.rows[("classMemberships", "m-a")] = {
+            "class_id": "class-a", "active": True, "student_id": "student-a", "number": 1}
+        self.identity.db.rows[("students", "student-a")] = {"name": "Synthetic"}
+        teacher = {"role": "teacher", "id": "teacher-a"}
+        with patch.object(self.assessment, "_authorize_teacher_assignment",
+                          return_value=(copy.deepcopy(self.assignment), copy.deepcopy(self.problem))):
+            report = self.assessment.submissions(teacher, "assignment-a")
+        row = next(s for s in report["students"] if s["student_id"] == "student-a")
+        self.assertEqual(row["version"]["input_mode"], "student_offline")
+        self.assertTrue(row["offline_arrived_late"])
+        self.assertEqual(
+            row["offline_submitted_at"],
+            datetime.fromtimestamp(created / 1000, tz=timezone.utc).isoformat())
+
+    def test_later_web_version_clears_offline_markers(self):
+        self.submit(self.operation())
+        self.identity.db.rows[("answers", "assignment-a__student-a")]["submission_status"] = "revision_allowed"
+        self.assessment.save_answer(self.actor, {
+            "assignment_id": "assignment-a", "body": "web rewrite", "structured_answer": None,
+            "submit": True, "expected_version": 1,
+        })
+        answer = self.answers()
+        self.assertIsNone(answer["offline_submitted_at"])
+        self.assertFalse(answer["offline_arrived_late"])
+        self.assertEqual(answer["current_version"], 2)
+
     def test_closed_assignment_rejects_frozen_submission_after_due(self):
         now = int(time.time() * 1000)
         due = now - 60_000

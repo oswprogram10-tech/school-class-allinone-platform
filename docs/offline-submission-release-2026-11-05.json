@@ -19,7 +19,7 @@
     "created_with": "scripts/create_offline_receipt_key.py (seed generated in memory, stored only in Secret Manager)"
   },
   "rollout_command": "python scripts/offline_device_rollout.py --update --reuse-configured-issuer --apply --native-policy ../thinkgrow-offline-app/release/native-policy.json --receipt-secret thinkgrow-offline-receipt-20261105 --receipt-secret-version 1 --receipt-key-id offline-receipt-20261105 --expected-main-revision <think-grow-api-00065-vtl>",
-  "future_updates_note": "Every later offline rollout must pass the three --receipt-* arguments again; the environment is rebuilt on each deploy and the receiver returns 503 OFFLINE_NOT_CONFIGURED without them.",
+  "future_updates_note": "Later --update rollouts carry the deployed receipt key from the running service automatically (receipt_carried_from_service in the plan); pass the three --receipt-* arguments only to rotate the key. A partial or plaintext receipt configuration stops the rollout.",
   "verification": {
     "capabilities_online_receipt_keys": "GET /api/offline/v1/devices/capabilities lists offline-receipt-20261105 with the public key above",
     "submissions_empty_post": "POST /api/offline/v1/submissions {} -> 400 INVALID_REQUEST",

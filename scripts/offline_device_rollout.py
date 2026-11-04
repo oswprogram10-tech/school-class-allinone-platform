@@ -47,6 +47,21 @@ def receipt_reference(secret, version, key_id):
     return expected, key_id, str(version)
 
 
+def existing_receipt(service):
+    """Return the deployed receipt (secret, key_id, version), or None if not configured.
+
+    A half-configured or literal-valued receipt key is refused rather than carried.
+    """
+    env={e['name']:e for e in service['template']['containers'][0].get('env',[])}
+    key=env.get('THINKGROW_OFFLINE_RECEIPT_KEY');key_id=env.get('THINKGROW_OFFLINE_RECEIPT_KEY_ID')
+    if not key and not key_id:return None
+    ref=(key or {}).get('valueSource',{}).get('secretKeyRef') or {}
+    if not key_id or not ref.get('secret') or not ref.get('version'):
+        raise RuntimeError('Deployed receipt key is incomplete; pass --receipt-* explicitly')
+    secret=ref['secret'] if ref['secret'].startswith('projects/') else f"projects/{PROJECT}/secrets/{ref['secret']}"
+    return receipt_reference(secret,ref['version'],key_id.get('value'))
+
+
 def reuse_issuer(policy, state):
     key_id=state.get('credential_key_id','')
     if (not state.get('verified') or not state.get('secret_version')
@@ -200,13 +215,19 @@ def main():
     if policy['credential_keys'].get(metadata['key_id'])!=metadata['public_key']:raise RuntimeError('Pinned native issuer mismatch')
     secret='thinkgrow-'+metadata['key_id'];secret_name=f'projects/{PROJECT}/secrets/{secret}'
     client=Client();main_service=client.request('run.googleapis.com',BASE+'think-grow-api');env=rollout_environment(client,main_service,args.update)
+    receipt_carried=False
+    if args.update and not receipt_secret:
+        # Each rollout rebuilds the environment; keep the deployed receipt key
+        # instead of silently dropping it and breaking submission receipts.
+        carried=existing_receipt(client.request('run.googleapis.com',BASE+SERVICE))
+        if carried:receipt_secret,receipt_key_id,receipt_version=carried;receipt_carried=True
     content,count=archive_source();source_hash=hashlib.sha256(content).hexdigest()
     plan={'project':PROJECT,'service':SERVICE,'region':REGION,'main_api_revision_preserved':main_service.get('latestReadyRevision'),
           'source_sha256':source_hash,'source_files':count,'source_bytes':len(content),'credential_key_id':metadata['key_id'],
           'public_fingerprint':metadata['fingerprint'],'secret':secret_name,'hosting_files':list(ASSETS),'hosting_rewrite':'/api/offline/**',
           'max_instances':1,'min_instances':0,'application_files_published':False}
     if receipt_secret:
-        plan.update(receipt_key_id=receipt_key_id,receipt_secret=receipt_secret,receipt_secret_version=receipt_version)
+        plan.update(receipt_key_id=receipt_key_id,receipt_secret=receipt_secret,receipt_secret_version=receipt_version,receipt_carried_from_service=receipt_carried)
     if not args.apply:print(json.dumps(plan));return
     state=json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
     if args.update and state.get('hosting_release') and state.get('verified'):
