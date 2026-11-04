@@ -19,17 +19,16 @@ from scripts.publish_download_page import Client,HOST,SITE,active,files,wait,rea
 ASSETS=('school-admin.html','school-admin.css','school-admin.js')
 REPORT=ROOT/'docs/school-admin-pages-hosting-release-2026-11-04.json'
 
-def main():
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--publish',action='store_true');args=parser.parse_args()
+def publish_pages(names,report_path,message,publish,entry_page,entry_refs):
+    """Clone the live teacher Hosting version and add only the named cloud/site files."""
     client=Client();before=active(client)
-    assets={'/'+name:(ROOT/'cloud/site'/name).read_bytes() for name in ASSETS}
-    page=assets['/school-admin.html']
-    if b'/school-admin.js' not in page or b'/school-admin.css' not in page:raise RuntimeError('Missing page entry')
+    assets={'/'+name:(ROOT/'cloud/site'/name).read_bytes() for name in names}
+    page=assets[entry_page]
+    if any(ref not in page for ref in entry_refs):raise RuntimeError('Missing page entry')
     source_files=files(client,before['name'])
     report={'source_version':before['name'],'paths':sorted(assets),'files_published':False,
             'paths_already_present':sorted(path for path in assets if path in source_files)}
-    if not args.publish:print(json.dumps(report));return
+    if not publish:print(json.dumps(report));return
     version=wait(client,client.request(HOST,'/v1beta1/'+SITE+'/versions:clone','POST',
         {'sourceVersion':before['name'],'finalize':False}))
     name=version.get('name') or version.get('version',{}).get('name')
@@ -51,7 +50,7 @@ def main():
     client.request(HOST,'/v1beta1/'+name+'?updateMask=status','PATCH',{'status':'FINALIZED'})
     if active(client)['name']!=before['name']:raise RuntimeError('Concurrent release; publication cancelled')
     release=client.request(HOST,'/v1beta1/'+SITE+'/releases?'+urllib.parse.urlencode({'versionName':name}),
-                           'POST',{'message':'School administrator login and dashboard pages'})
+                           'POST',{'message':message})
     mismatches=[]
     for path,data in assets.items():
         for attempt in range(5):
@@ -61,8 +60,14 @@ def main():
     report.update(version=name,release=release['name'],files_published=True,verified=not mismatches,
                   mismatches=mismatches,config_preserved=True,unrelated_files_preserved=True,
                   sha256={path:hashlib.sha256(data).hexdigest() for path,data in assets.items()})
-    REPORT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    report_path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report))
     if mismatches:raise RuntimeError('Published bytes differ from verified source')
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--publish',action='store_true');args=parser.parse_args()
+    publish_pages(ASSETS,REPORT,'School administrator login and dashboard pages',args.publish,
+                  '/school-admin.html',(b'/school-admin.js',b'/school-admin.css'))
 
 if __name__=='__main__':main()
