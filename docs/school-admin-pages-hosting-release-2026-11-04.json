@@ -1,0 +1,21 @@
+{
+  "source_version": "sites/schoolclassscorecheck/versions/f0045f1aca9fe7f4",
+  "paths": [
+    "/school-admin.css",
+    "/school-admin.html",
+    "/school-admin.js"
+  ],
+  "files_published": true,
+  "paths_already_present": [],
+  "version": "sites/schoolclassscorecheck/versions/e4bd5135177c85b3",
+  "release": "sites/schoolclassscorecheck/releases/1793775442482000",
+  "verified": true,
+  "mismatches": [],
+  "config_preserved": true,
+  "unrelated_files_preserved": true,
+  "sha256": {
+    "/school-admin.html": "25ab66620df78091df7e57cf1c9ae6d13b08b26934d7646174cd804901da6d72",
+    "/school-admin.css": "5bbd62035eb36218074d911b5a45cbf6709d5ea9ea109a1a9edc9559ffd99bb5",
+    "/school-admin.js": "53f441336976c0a40421b14494a0c3b8695231b3d8987d1ed3cc33ab15ae8b3f"
+  }
+}

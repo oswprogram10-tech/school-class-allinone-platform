@@ -1,0 +1,68 @@
+"""Publish only the three school-admin pages, preserving all other Hosting content.
+
+The home page link to these pages is not published here: the branch home page is a
+separate redesign. School administrators open /school-admin.html directly.
+"""
+import argparse
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import sys
+import time
+import urllib.parse
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from scripts.publish_download_page import Client,HOST,SITE,active,files,wait,read_live
+
+ASSETS=('school-admin.html','school-admin.css','school-admin.js')
+REPORT=ROOT/'docs/school-admin-pages-hosting-release-2026-11-04.json'
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--publish',action='store_true');args=parser.parse_args()
+    client=Client();before=active(client)
+    assets={'/'+name:(ROOT/'cloud/site'/name).read_bytes() for name in ASSETS}
+    page=assets['/school-admin.html']
+    if b'/school-admin.js' not in page or b'/school-admin.css' not in page:raise RuntimeError('Missing page entry')
+    source_files=files(client,before['name'])
+    report={'source_version':before['name'],'paths':sorted(assets),'files_published':False,
+            'paths_already_present':sorted(path for path in assets if path in source_files)}
+    if not args.publish:print(json.dumps(report));return
+    version=wait(client,client.request(HOST,'/v1beta1/'+SITE+'/versions:clone','POST',
+        {'sourceVersion':before['name'],'finalize':False}))
+    name=version.get('name') or version.get('version',{}).get('name')
+    if not name or not name.startswith(SITE+'/versions/'):raise RuntimeError('Unexpected cloned version')
+    if client.request(HOST,'/v1beta1/'+name).get('config')!=before.get('config'):
+        raise RuntimeError('Hosting configuration changed')
+    zipped={path:gzip.compress(data,mtime=0) for path,data in assets.items()}
+    hashes={path:hashlib.sha256(data).hexdigest() for path,data in zipped.items()}
+    populated=client.request(HOST,'/v1beta1/'+name+':populateFiles','POST',{'files':hashes})
+    upload=urllib.parse.urlsplit(populated.get('uploadUrl',''))
+    if upload.scheme!='https' or upload.hostname!='upload-firebasehosting.googleapis.com':
+        raise RuntimeError('Unexpected upload destination')
+    by_hash={hashes[path]:data for path,data in zipped.items()}
+    for digest in populated.get('uploadRequiredHashes',[]):
+        if digest not in by_hash:raise RuntimeError('Unexpected upload hash')
+        client.request(upload.hostname,upload.path.rstrip('/')+'/'+digest,'POST',
+                       raw=by_hash[digest],content_type='application/octet-stream')
+    if files(client,name)!={**source_files,**hashes}:raise RuntimeError('Unrelated Hosting file changed')
+    client.request(HOST,'/v1beta1/'+name+'?updateMask=status','PATCH',{'status':'FINALIZED'})
+    if active(client)['name']!=before['name']:raise RuntimeError('Concurrent release; publication cancelled')
+    release=client.request(HOST,'/v1beta1/'+SITE+'/releases?'+urllib.parse.urlencode({'versionName':name}),
+                           'POST',{'message':'School administrator login and dashboard pages'})
+    mismatches=[]
+    for path,data in assets.items():
+        for attempt in range(5):
+            if read_live(path)==data:break
+            time.sleep(2)
+        else:mismatches.append(path)
+    report.update(version=name,release=release['name'],files_published=True,verified=not mismatches,
+                  mismatches=mismatches,config_preserved=True,unrelated_files_preserved=True,
+                  sha256={path:hashlib.sha256(data).hexdigest() for path,data in assets.items()})
+    REPORT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps(report))
+    if mismatches:raise RuntimeError('Published bytes differ from verified source')
+
+if __name__=='__main__':main()
