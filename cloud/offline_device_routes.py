@@ -1,8 +1,37 @@
 """Cookie-authenticated code issuance; native redemption carries only a one-time code."""
+import logging
 from .identity import IdentityError
+from .offline_submissions import receive
+
+
+def _submission_error(handler, error):
+    if error.code == "CONCURRENT_MODIFICATION":
+        body = {"error": str(error), "code": error.code}
+        try:
+            handler.send_json(503, body, headers=(("Retry-After", "2"),))
+        except TypeError:
+            handler.send_json(503, body)
+        return
+    snapshot = getattr(error, "remote_snapshot", None)
+    if snapshot is not None:
+        handler.send_json(error.status, {"error": str(error), "code": error.code, "remote_snapshot": snapshot})
+    else:
+        handler.identity_error(error)
 
 
 def dispatch_offline_device_route(handler, path, *, settings, identity_provider, guardian_provider, service_provider, role_provider=None):
+    if path == "/api/offline/v1/submissions":
+        if handler.command != "POST": handler.send_json(405, {"code":"METHOD_REJECTED"});return True
+        if handler.headers.get("Origin", "") not in {"", settings.public_origin}:
+            handler.send_json(403, {"code":"ORIGIN_REJECTED"});return True
+        payload = handler.read_json(2621440)
+        if payload is not None:
+            try: handler.send_json(200, receive(service_provider(), payload))
+            except IdentityError as error: _submission_error(handler, error)
+            except Exception as error:
+                logging.getLogger(__name__).warning("offline submission failed: %s", type(error).__name__)
+                handler.send_json(503, {"code":"OFFLINE_SUBMISSION_UNAVAILABLE"})
+        return True
     if path == "/api/offline/v1/roles/exchange":
         if handler.command != "POST": handler.send_json(405, {"code":"METHOD_REJECTED"});return True
         if handler.headers.get("Origin", "") not in {"", settings.public_origin}:

@@ -40,6 +40,15 @@ def _iso(value):
     return value.isoformat() if isinstance(value, datetime) else value
 
 
+def _offline_conflict(message, code, version=None):
+    error = IdentityError(message, 409, code)
+    snapshot = {"code": code, "status": 409}
+    if version is not None:
+        snapshot["version"] = version
+    error.remote_snapshot = json.dumps(snapshot, ensure_ascii=False, separators=(",", ":"))
+    return error
+
+
 def _date(value, label):
     if value is None or value == "":
         return None
@@ -995,7 +1004,7 @@ class AssessmentDataService:
         p_clean["updated_at"] = _iso(p_clean.get("updated_at"))
         return {"assignment": a_clean, "problem": p_clean, "students": students}
 
-    def save_answer(self, actor, payload):
+    def save_answer(self, actor, payload, *, offline=None):
         student_id = self._student(actor)
         assignment_id = _text(payload.get("assignment_id"), "과제 ID", 128)
         assignment, problem = self._authorize_student_assignment(actor, assignment_id)
@@ -1036,6 +1045,7 @@ class AssessmentDataService:
             raise IdentityError("문제에 설정된 글자 수 제한을 초과했습니다.", 400, "INVALID_REQUEST")
 
         now = datetime.now(timezone.utc)
+        judge = offline["effective_at"] if offline is not None else now
         if assignment.get("status") not in {"published", "active", "closed"}:
             raise IdentityError("마감되었거나 비활성 상태인 과제입니다.", 403, "ASSIGNMENT_NOT_ACTIVE")
 
@@ -1044,21 +1054,41 @@ class AssessmentDataService:
             s_dt = datetime.fromisoformat(starts_at) if isinstance(starts_at, str) else starts_at
             if s_dt.tzinfo is None:
                 s_dt = s_dt.replace(tzinfo=timezone.utc)
-            if now < s_dt:
+            if judge < s_dt:
                 raise IdentityError("아직 제출 기간이 아닙니다.", 409, "NOT_STARTED")
 
         ex_snap = self.db.collection("assignmentExceptions").document(f"{assignment_id}__{student_id}").get()
         ex = ex_snap.to_dict() if ex_snap.exists else None
 
-        if assignment.get("status") == "closed" and not (ex and ex.get("due_at") and now < datetime.fromisoformat(ex["due_at"])):
-            raise IdentityError("마감된 과제입니다.", 409, "DEADLINE_EXCEEDED")
+        if assignment.get("status") == "closed":
+            if offline is not None:
+                # A closed assignment still accepts a device-frozen submission
+                # made before its deadline, whether or not a student exception
+                # exists. The web path below keeps its original behavior.
+                closed_due = ex.get("due_at") if ex and ex.get("due_at") else assignment.get("due_at")
+                closed_dt = None
+                if closed_due:
+                    closed_dt = datetime.fromisoformat(closed_due) if isinstance(closed_due, str) else closed_due
+                    if closed_dt.tzinfo is None:
+                        closed_dt = closed_dt.replace(tzinfo=timezone.utc)
+                if not (closed_dt and judge < closed_dt):
+                    raise IdentityError("마감된 과제입니다.", 409, "DEADLINE_EXCEEDED")
+            else:
+                ex_due_dt = None
+                if ex and ex.get("due_at"):
+                    ex_due_dt = datetime.fromisoformat(ex["due_at"]) if isinstance(ex["due_at"], str) else ex["due_at"]
+                    if ex_due_dt.tzinfo is None:
+                        ex_due_dt = ex_due_dt.replace(tzinfo=timezone.utc)
+                if not (ex_due_dt and judge < ex_due_dt):
+                    raise IdentityError("마감된 과제입니다.", 409, "DEADLINE_EXCEEDED")
 
         due = ex.get("due_at") if ex and ex.get("due_at") else assignment.get("due_at")
+        d_dt = None
         if due:
             d_dt = datetime.fromisoformat(due) if isinstance(due, str) else due
             if d_dt.tzinfo is None:
                 d_dt = d_dt.replace(tzinfo=timezone.utc)
-            if now > d_dt and not assignment.get("allow_late") and not (ex and ex.get("allow_resubmission")):
+            if judge > d_dt and not assignment.get("allow_late") and not (ex and ex.get("allow_resubmission")):
                 raise IdentityError("마감된 과제입니다. 선생님께 기한 연장을 요청해 주세요.", 409, "DEADLINE_EXCEEDED")
 
         ans_id = f"{assignment_id}__{student_id}"
@@ -1069,14 +1099,40 @@ class AssessmentDataService:
 
         @self.identity._transactional
         def persist(tx):
+            ledger_ref = None
+            if offline is not None:
+                # Read the idempotency ledger and the device state before any
+                # write, matching the offline grading transaction order.
+                ledger_ref = self.db.collection("offlineSubmissionOperations").document(
+                    f"{offline['device_id']}__{offline['operation_id']}")
+                ledger_snap = ledger_ref.get(transaction=tx)
+                ledger = ledger_snap.to_dict() if ledger_snap.exists else None
+                if ledger:
+                    if ledger.get("payload_hash") == offline["payload_hash"]:
+                        result_holder["response"] = {
+                            "answer_id": ledger.get("answer_id"),
+                            "version": ledger.get("version"),
+                            "status": "submitted",
+                            "receipt": ledger.get("receipt"),
+                        }
+                        return
+                    raise _offline_conflict("같은 제출 ID로 다른 내용이 도착했습니다.", "OFFLINE_CONFLICT")
+                device_snap = self.db.collection("offlineDevices").document(offline["device_id"]).get(transaction=tx)
+                device = device_snap.to_dict() if device_snap.exists else None
+                if not device or device.get("revoked") or device.get("epoch") != offline["epoch"]:
+                    raise IdentityError("기기 등록을 갱신해 주세요.", 403, "OFFLINE_DEVICE_REVOKED")
+
             ans_snap = ans_ref.get(transaction=tx)
             existing = ans_snap.to_dict() if ans_snap.exists else None
             current = existing.get("current_version", 0) if existing else 0
 
-            # Optimistic lock check
-            expected = payload.get("expected_version")
-            if type(expected) is not int or expected != current:
-                raise IdentityError("다른 창에서 답안이 변경되었습니다. 새로 열어 확인해 주세요.", 409, "CONCURRENT_MODIFICATION")
+            # Optimistic lock check. Offline devices cannot know the server
+            # version, so the device path skips it and checks submission state
+            # below instead.
+            if offline is None:
+                expected = payload.get("expected_version")
+                if type(expected) is not int or expected != current:
+                    raise IdentityError("다른 창에서 답안이 변경되었습니다. 새로 열어 확인해 주세요.", 409, "CONCURRENT_MODIFICATION")
 
             # Check if already submitted
             if existing and existing.get("submission_status") in {"submitted", "resubmission_complete"}:
@@ -1087,13 +1143,31 @@ class AssessmentDataService:
                 latest_body = v_snaps[0].to_dict().get("body", "") if v_snaps else ""
                 latest_struct = v_snaps[0].to_dict().get("structured_answer", {}) if v_snaps else {}
                 if submit and latest_body == body and latest_struct == (structured_answer or {}):
+                    if offline is None:
+                        result_holder["response"] = {
+                            "answer_id": ans_id,
+                            "version": current,
+                            "status": existing["submission_status"],
+                            "saved_at": v_snaps[0].to_dict().get("saved_at") if v_snaps else None,
+                        }
+                        return
+                    # A new operation with the same frozen content still needs
+                    # its own receipt, but must not create another version.
+                    receipt = offline["receipt_builder"](int(now.timestamp() * 1000))
+                    tx.create(ledger_ref, {
+                        "payload_hash": offline["payload_hash"], "receipt": receipt,
+                        "answer_id": ans_id, "version": current, "created_at": now,
+                    })
                     result_holder["response"] = {
                         "answer_id": ans_id,
                         "version": current,
                         "status": existing["submission_status"],
                         "saved_at": v_snaps[0].to_dict().get("saved_at") if v_snaps else None,
+                        "receipt": receipt,
                     }
                     return
+                if offline is not None:
+                    raise _offline_conflict("제출된 답안은 수정할 수 없습니다.", "ALREADY_SUBMITTED", current)
                 raise IdentityError("제출된 답안은 수정할 수 없습니다.", 409, "ALREADY_SUBMITTED")
 
             new_ver = current + 1
@@ -1110,7 +1184,7 @@ class AssessmentDataService:
                 "structured_answer": structured_answer or {},
                 "saved_at": now_iso,
                 "submitted_at": now_iso if submit else None,
-                "input_mode": "student_web",
+                "input_mode": "student_offline" if offline is not None else "student_web",
                 "recorder_id": student_id,
                 "transcribed_at": now_iso,
             }
@@ -1128,6 +1202,12 @@ class AssessmentDataService:
             }
             if not existing:
                 a_doc["created_at"] = now
+            if offline is not None:
+                created_ms = offline.get("created_ms")
+                created_dt = (datetime.fromtimestamp(created_ms / 1000, tz=timezone.utc)
+                              if created_ms is not None else None)
+                a_doc["offline_submitted_at"] = created_dt.isoformat() if created_dt is not None else None
+                a_doc["offline_arrived_late"] = bool(created_dt is not None and d_dt is not None and created_dt <= d_dt < now)
 
             if submit:
                 if q_type != "essay":
@@ -1168,12 +1248,20 @@ class AssessmentDataService:
             tx.set(ans_ref, a_doc, merge=True)
 
             result_holder["vid"] = vid
-            result_holder["response"] = {
+            response = {
                 "answer_id": ans_id,
                 "version": new_ver,
                 "status": sub_status,
                 "saved_at": now_iso,
             }
+            if offline is not None:
+                receipt = offline["receipt_builder"](int(now.timestamp() * 1000))
+                tx.create(ledger_ref, {
+                    "payload_hash": offline["payload_hash"], "receipt": receipt,
+                    "answer_id": ans_id, "version": new_ver, "created_at": now,
+                })
+                response["receipt"] = receipt
+            result_holder["response"] = response
 
         persist(transaction)
         media_ids = payload.get("media_ids")
