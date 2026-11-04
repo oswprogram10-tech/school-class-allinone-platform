@@ -486,6 +486,10 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                         return
                     if self.classroom_diagnostic_route(path):
                         return
+                    if self.class_materials_route(path):
+                        return
+                    if self.marketplace_route(path):
+                        return
                     if self.ai_authoring_route(path):
                         return
                     code = "CLOUD_DATA_MIGRATION_PENDING" if path.startswith("/api/essay/") else "CLOUD_MIGRATION_PENDING"
