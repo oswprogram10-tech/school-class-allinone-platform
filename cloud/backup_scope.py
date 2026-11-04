@@ -361,10 +361,15 @@ COLLECTION_RULES = (
 
 EXCLUDED_RULES = (
     CollectionRule("appConversionHostingSlots", (), note="live isolated hosting allocation authority; never restore from teacher backup"),
+    CollectionRule("appConversions", (), note="app conversion build jobs; sources and outputs live in isolated build storage and are rebuilt, not restored"),
+    CollectionRule("appConversionClaims", (), runtime=True, note="conversion worker lease; never restore"),
+    CollectionRule("appConversionPreviews", (), runtime=True, note="per-viewer preview acknowledgement of a build hash; never restore"),
+    CollectionRule("appConversionQuotas", (), note="daily conversion rate ledger; never restore"),
     CollectionRule("offlineDeviceCodes", (), note="one-time device enrollment capability; never restore"),
     CollectionRule("offlineDeviceIssuance", (), note="device code issuance rate ledger; never restore"),
     CollectionRule("offlineDevices", (), note="live device epoch and revocation authority; never restore from teacher backup"),
     CollectionRule("offlineGradingOperations", (), note="atomic delivery deduplication ledger; never replay on restore"),
+    CollectionRule("offlineSubmissionOperations", (), note="installed-app submission deduplication ledger with signed receipts; never replay on restore"),
     CollectionRule("offlineGameAssignments", (), note="live game distribution authorization; reissue after restore"),
     CollectionRule("classMaterialUploadSessions", (), runtime=True,
                    note="ephemeral chunked upload session state; excluded from backup so restore never revives dead sessions"),
@@ -482,7 +487,8 @@ EXTERNAL_DEPENDENCIES = ({
 # excluded) must exist for each name or validate_coverage() fails.
 KNOWN_COLLECTIONS = (
     "classMaterials", "classMaterialUploadSessions", "offlineClassMaterialAssignments",
-    "offlineDeviceCodes", "offlineDeviceIssuance", "offlineDevices", "offlineGradingOperations", "offlineGameAssignments",
+    "offlineDeviceCodes", "offlineDeviceIssuance", "offlineDevices", "offlineGradingOperations", "offlineSubmissionOperations", "offlineGameAssignments",
+    "appConversionHostingSlots", "appConversions", "appConversionClaims", "appConversionPreviews", "appConversionQuotas",
     "engineStates", "engineLeases", "engineSessions", "engineEntryTokens", "schoolDecisions",
     "schools", "schoolMemberships", "schoolAdminMemberships",
     "oidcAuthorizationCodes", "oidcAccessTokens",
