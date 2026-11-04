@@ -23,11 +23,13 @@ def handler_for_offline(settings, services=None):
         server_version = "ThinkGrowOffline"
         sys_version = ""
         def log_message(self, *args): pass
-        def send_json(self, status, value):
+        def send_json(self, status, value, headers=()):
             body = json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
             self.send_response(status)
             for name, value in {"Content-Type":"application/json; charset=utf-8", "Content-Length":str(len(body)),
                                 "Cache-Control":"no-store", "X-Content-Type-Options":"nosniff", "Referrer-Policy":"no-referrer"}.items():
+                self.send_header(name, value)
+            for name, value in headers:
                 self.send_header(name, value)
             self.send_header("Connection", "close"); self.end_headers(); self.close_connection = True
             if self.command != "HEAD": self.wfile.write(body)

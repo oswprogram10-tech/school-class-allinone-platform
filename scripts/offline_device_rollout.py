@@ -32,7 +32,24 @@ STATE=ROOT/'cloud/offline-deployment-state.json'
 ASSETS=('offline-register.html','offline-register.css','offline-register.js')
 SAFE_ENV={'THINKGROW_ENV','GCLOUD_PROJECT','THINKGROW_PUBLIC_ORIGIN','FIREBASE_WEB_API_KEY',
           'THINKGROW_PRODUCTION_VERIFIED','THINKGROW_TEACHER_SIGNUP_MODE','THINKGROW_ADMIN_API_URL',
-          'THINKGROW_ADMIN_SERVICE_ACCOUNT_EMAIL','THINKGROW_SERVICE_URL'}
+          'THINKGROW_ADMIN_SERVICE_ACCOUNT_EMAIL','THINKGROW_SERVICE_URL','THINKGROW_OFFLINE_RECEIPT_KEY_ID'}
+
+
+def receipt_reference(secret, version):
+    """Resolve a receipt Secret name/version without creating or registering it."""
+    if not isinstance(secret, str) or not secret or not re.fullmatch(r'\d+', str(version)):
+        raise RuntimeError('Receipt secret name and numeric version are required')
+    name=secret.rstrip('/').split('/')[-1]
+    expected=f'projects/{PROJECT}/secrets/{name}'
+    if secret.startswith('projects/') and secret!=expected:
+        raise RuntimeError('Receipt secret must belong to the offline project')
+    if name.startswith('thinkgrow-'):
+        key_id=name[len('thinkgrow-'):]
+    else:
+        key_id=name
+    if not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', key_id):
+        raise RuntimeError('Invalid receipt key id')
+    return expected, key_id, str(version)
 
 
 def reuse_issuer(policy, state):
@@ -77,6 +94,9 @@ def source_environment(main):
         if item['name']=='THINKGROW_SECRET_MASTER_KEY':
             if not item.get('valueSource',{}).get('secretKeyRef'):raise RuntimeError('Master key must remain a secret reference')
             selected.append(copy.deepcopy(item))
+        if item['name']=='THINKGROW_OFFLINE_RECEIPT_KEY':
+            if not item.get('valueSource',{}).get('secretKeyRef'):raise RuntimeError('Receipt key must remain a secret reference')
+            selected.append(copy.deepcopy(item))
     return selected
 
 
@@ -93,11 +113,12 @@ def public_get(url):
         return json.loads(r.read(262144))
 
 
-def await_capability(url, metadata, attempts=12):
+def await_capability(url, metadata, attempts=12, receipt_key_id=None):
     for attempt in range(attempts):
         try:
             value = public_get(url)
-            if value.get("registration_enabled") and value.get("credential_keys", {}).get(metadata["key_id"]) == metadata["public_key"]:
+            if (value.get("registration_enabled") and value.get("credential_keys", {}).get(metadata["key_id"]) == metadata["public_key"]
+                    and (receipt_key_id is None or receipt_key_id in value.get("online_receipt_keys", {}))):
                 return value
         except (urllib.error.URLError, ValueError):
             pass
@@ -164,7 +185,14 @@ def main():
     p.add_argument('--issuer-store',type=Path);p.add_argument('--native-policy',type=Path,required=True)
     p.add_argument('--reuse-configured-issuer',action='store_true',help='Update using the verified existing Secret Manager reference and pinned public metadata')
     p.add_argument('--expected-main-revision',help='Exact reviewed active main revision when updating after an independently verified main deployment')
+    p.add_argument('--receipt-secret',help='Secret Manager secret name for the online receipt signing seed; never created by this script')
+    p.add_argument('--receipt-secret-version',help='Enabled Secret Manager version for the online receipt signing seed')
     args=p.parse_args()
+    if bool(args.receipt_secret)!=bool(args.receipt_secret_version):
+        p.error('Receipt secret name and version must be provided together')
+    receipt_secret=receipt_key_id=receipt_version=None
+    if args.receipt_secret:
+        receipt_secret,receipt_key_id,receipt_version=receipt_reference(args.receipt_secret,args.receipt_secret_version)
     policy=json.loads(args.native_policy.read_text(encoding='utf-8'))
     if args.reuse_configured_issuer:
         if not args.update or args.issuer_tool or args.issuer_store:p.error('Issuer reuse requires --update and no private issuer files')
@@ -182,6 +210,8 @@ def main():
           'source_sha256':source_hash,'source_files':count,'source_bytes':len(content),'credential_key_id':metadata['key_id'],
           'public_fingerprint':metadata['fingerprint'],'secret':secret_name,'hosting_files':list(ASSETS),'hosting_rewrite':'/api/offline/**',
           'max_instances':1,'min_instances':0,'application_files_published':False}
+    if receipt_secret:
+        plan.update(receipt_key_id=receipt_key_id,receipt_secret=receipt_secret,receipt_secret_version=receipt_version)
     if not args.apply:print(json.dumps(plan));return
     state=json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
     if args.update and state.get('hosting_release') and state.get('verified'):
@@ -191,7 +221,7 @@ def main():
         previous={k:state.get(k) for k in ('source_sha256','build_id','image','revision','hosting_version','hosting_release','verified','main_config_sha256')}
         state={'source_sha256':source_hash,'secret_version':state['secret_version'],'previous_releases':state.get('previous_releases',[])+[previous],'update':True}
     if state.get('hosting_release'):
-        await_capability('https://'+PROJECT+'.web.app/api/offline/v1/devices/capabilities', metadata)
+        await_capability('https://'+PROJECT+'.web.app/api/offline/v1/devices/capabilities', metadata, receipt_key_id=receipt_key_id)
         if state.get('main_config_sha256') != main_fingerprint(main_service): raise RuntimeError('Main API changed since bootstrap')
         catalog=public_get('https://'+PROJECT+'.web.app/downloads/catalog.json')
         if catalog.get('publication_approved') is not False or catalog.get('releases') != []: raise RuntimeError('Unexpected public application files')
@@ -248,6 +278,10 @@ def main():
     env.extend([{'name':'THINKGROW_SERVICE_STATE','value':'active'},{'name':'THINKGROW_OFFLINE_ENROLLMENT_ENABLED','value':'true'},
                 {'name':'THINKGROW_OFFLINE_CREDENTIAL_KEY_ID','value':metadata['key_id']},
                 {'name':'THINKGROW_OFFLINE_CREDENTIAL_KEY','valueSource':{'secretKeyRef':{'secret':secret_name,'version':state['secret_version']}}}])
+    if receipt_secret:
+        env[:]=[e for e in env if e['name'] not in {'THINKGROW_OFFLINE_RECEIPT_KEY','THINKGROW_OFFLINE_RECEIPT_KEY_ID'}]
+        env.extend([{'name':'THINKGROW_OFFLINE_RECEIPT_KEY_ID','value':receipt_key_id},
+                    {'name':'THINKGROW_OFFLINE_RECEIPT_KEY','valueSource':{'secretKeyRef':{'secret':receipt_secret,'version':receipt_version}}}])
     existing=client.optional('run.googleapis.com',BASE+SERVICE)
     body={'description':'ThinkGrow isolated offline device registration','labels':{'managed-by':'thinkgrow-offline-device'},'ingress':'INGRESS_TRAFFIC_ALL',
           'scaling':{'minInstanceCount':0,'maxInstanceCount':1},'template':{'serviceAccount':RUNTIME,'timeout':'60s','maxInstanceRequestConcurrency':40,
@@ -261,10 +295,10 @@ def main():
     state['deploy_operation']=op['name'];save(state);client.wait('run.googleapis.com',op['name'],'v2')
     bind(client,'run.googleapis.com',BASE+SERVICE,'roles/run.invoker','allUsers','GET')
     service=client.request('run.googleapis.com',BASE+SERVICE);state['uri']=service['uri'];state['revision']=service.get('latestReadyRevision');save(state)
-    await_capability(service['uri']+'/api/offline/v1/devices/capabilities', metadata)
+    await_capability(service['uri']+'/api/offline/v1/devices/capabilities', metadata, receipt_key_id=receipt_key_id)
     assert_main(client,main_service)
     publish_hosting(client,state,update=state.get("update",False))
-    await_capability('https://'+PROJECT+'.web.app/api/offline/v1/devices/capabilities', metadata)
+    await_capability('https://'+PROJECT+'.web.app/api/offline/v1/devices/capabilities', metadata, receipt_key_id=receipt_key_id)
     catalog=public_get('https://'+PROJECT+'.web.app/downloads/catalog.json')
     if catalog.get('publication_approved') is not False or catalog.get('releases')!=[]:raise RuntimeError('Unexpected public application files')
     assert_main(client,main_service)

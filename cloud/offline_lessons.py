@@ -81,6 +81,13 @@ def project_question(raw,actor,assignment_id,secret):
     return {"title":string(safe.get("title",""),512),"prompt":string(prompt),
             "hint":string(safe.get("hint",""),8192),"content":content}
 
+def package_public(scope,question,assignment):
+    return {**scope,**question,"starts_ms":milliseconds(assignment.get("starts_at")),
+            "due_ms":milliseconds(assignment.get("due_at")),"allow_late":assignment.get("allow_late") is True}
+
+def package_revision(public):
+    return hashlib.sha256(compact(public).encode()).hexdigest()
+
 def authenticate(devices,envelope):
     devices.ready()
     if not isinstance(envelope,dict) or set(envelope)!={"credential","payload","proof"}:raise invalid()
@@ -123,8 +130,8 @@ def prepare(devices,envelope):
         scope=devices.scopes(actor,[assignment_id])[0]
         if not any(s==scope for s in grant["scopes"]):raise IdentityError("수업 연결이 변경되었습니다. 기기 자격을 갱신하세요.",403,"OFFLINE_SCOPE_DENIED")
         question=project_question(raw,actor,assignment_id,assessment.matching_id_secret())
-        public={**scope,**question,"starts_ms":milliseconds(assignment.get("starts_at")),"due_ms":milliseconds(assignment.get("due_at")),"allow_late":assignment.get("allow_late") is True}
-        revision=hashlib.sha256(compact(public).encode()).hexdigest()
+        public=package_public(scope,question,assignment)
+        revision=package_revision(public)
         lesson={"protocol":1,"app_id":APPS["student"],"subject_id":actor["id"],"device_id":grant["device_id"],"credential_epoch":grant["epoch"],
                 "issued_ms":current,"expires_ms":grant["expires_ms"],"package_revision":revision,**public}
         payload=compact(lesson)

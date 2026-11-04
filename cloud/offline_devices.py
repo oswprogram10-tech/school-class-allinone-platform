@@ -57,6 +57,25 @@ class OfflineDeviceService:
                 self.signer = Ed25519PrivateKey.from_private_bytes(seed)
             except (ValueError, TypeError):
                 raise IdentityError("설치판 자격 발급 설정을 확인해 주세요.", 503, "OFFLINE_NOT_CONFIGURED") from None
+        # Receipt signing is independent from credential issuance. A missing
+        # pair leaves the submission receiver unavailable without affecting
+        # enrollment or lesson preparation.
+        self.receipt_signer = None
+        self.receipt_key_id = os.environ.get("THINKGROW_OFFLINE_RECEIPT_KEY_ID", "")
+        receipt_raw = os.environ.get("THINKGROW_OFFLINE_RECEIPT_KEY", "")
+        if receipt_raw and self.receipt_key_id:
+            try:
+                seed = base64.b64decode(receipt_raw, validate=True)
+                if len(seed) != 32 or not re.fullmatch(r"[A-Za-z0-9_-]{1,80}", self.receipt_key_id):
+                    raise ValueError()
+                self.receipt_signer = Ed25519PrivateKey.from_private_bytes(seed)
+            except (ValueError, TypeError):
+                raise IdentityError("설치판 제출 확인 키 설정을 확인해 주세요.", 503, "OFFLINE_NOT_CONFIGURED") from None
+
+    def receipt_ready(self):
+        if self.receipt_signer is None or not self.receipt_key_id:
+            raise IdentityError("설치판 제출 수신을 준비 중입니다.", 503, "OFFLINE_NOT_CONFIGURED")
+        return self.receipt_signer
 
     def capabilities(self):
         from cryptography.hazmat.primitives import serialization
@@ -64,9 +83,13 @@ class OfflineDeviceService:
         if self.signer is not None:
             raw = self.signer.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
             keys[self.key_id] = encode(raw)
+        online = {}
+        if self.receipt_signer is not None:
+            raw = self.receipt_signer.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+            online[self.receipt_key_id] = encode(raw)
         return {"protocol": 1, "registration_enabled": self.enabled and self.signer is not None,
                 "role_workspace_enabled": self.enabled and self.signer is not None, "offline_game_host_api": 1,
-                "credential_keys": keys, "app_ids": list(APPS.values())}
+                "credential_keys": keys, "online_receipt_keys": online, "app_ids": list(APPS.values())}
 
     def ready(self):
         if not self.enabled or self.signer is None:
