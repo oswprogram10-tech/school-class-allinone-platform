@@ -4685,3 +4685,44 @@ body.dashboard-view .dashboard-feature-metric.is-muted { color: var(--tg-text-mu
   body.dashboard-view .dashboard-feature { border-left: 0; border-top: 1px solid var(--bp-ink); }
   body.dashboard-view .dashboard-feature:first-child { border-top: 0; }
 }
+
+/* UI-PLT-05 review fixes: #workspace ID rules outrank the blueprint block, so these repeat it with #workspace. */
+:root[data-theme="dark"] body.dashboard-view { --bp-shadow: 5px 5px 0 var(--tg-line); }
+body.dashboard-view #workspace {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+body.dashboard-view #workspace .dashboard-intro-details > summary,
+body.dashboard-view #workspace .dashboard-card-head .dashboard-section-details > summary {
+  width: auto;
+  min-height: 44px;
+  padding: 6px 14px;
+  white-space: nowrap;
+}
+body[data-role="teacher"].dashboard-view #workspace .teacher-action-filter.is-active,
+body[data-role="teacher"].dashboard-view #workspace .teacher-action-filter.is-active:hover {
+  border-color: var(--tg-text);
+  background: var(--tg-text);
+  color: var(--tg-surface);
+}
+body[data-role="teacher"].dashboard-view #workspace .teacher-action-filter.is-active .teacher-action-filter-count {
+  border-color: var(--tg-surface);
+  color: var(--tg-surface);
+}
+body.dashboard-view .dashboard-summary-grid {
+  border: 0;
+  border-top: 1px solid var(--bp-ink);
+  border-bottom: 1px solid var(--bp-ink);
+  border-radius: 0;
+}
+body.dashboard-view .dashboard-chart-list {
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--tg-line);
+}
+body.dashboard-view button.dashboard-chart-row { border-top-color: var(--tg-line); }
+@media (max-width: 700px) {
+  body.dashboard-view .teacher-action-filter { flex: 0 0 auto; flex-basis: auto; }
+}

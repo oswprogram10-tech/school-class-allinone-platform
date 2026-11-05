@@ -1161,7 +1161,7 @@ async function dashboard(parent) {
     meter.setAttribute('aria-label',pendingLabel);
     meter.setAttribute('title',pendingLabel);
     const fill=el('span','',{className:'dashboard-waffle-meter-fill'});
-    if(aggregate.submitted>0)fill.style.width=aggregate.pending>0?Math.max(3,Math.min(1,aggregate.pending/aggregate.submitted)*100)+'%':'0%';
+    if(aggregate.submitted>0)fill.style.width=aggregate.pending>0?`max(3px, ${Math.min(1,aggregate.pending/aggregate.submitted)*100}%)`:'0%';
     fill.setAttribute('aria-hidden','true');
     meter.append(fill);introChart.append(meter);
     if(percentMode)introChart.append(el('p','한 칸 = 제출 대상의 1%',{className:'dashboard-waffle-caption'}));
@@ -1205,7 +1205,7 @@ async function dashboard(parent) {
         meter.setAttribute('aria-label',meterLabel);
         meter.setAttribute('title',meterLabel);
         const fill=el('span','',{className:'dashboard-meter-fill'});
-        fill.style.width=ratio>0?Math.max(3,ratio*100)+'%':'0%';
+        fill.style.width=ratio>0?`max(3px, ${ratio*100}%)`:'0%';
         fill.setAttribute('aria-hidden','true');
         meter.append(fill);item.append(meter);
       }
@@ -1623,7 +1623,7 @@ async function dashboard(parent) {
       meter.setAttribute('aria-label',ratioLabel);
       meter.setAttribute('title',ratioLabel);
       const fill=el('span','',{className:'teacher-action-meter-fill'});
-      fill.style.width=ratio>0?Math.max(3,ratio*100)+'%':'0%';
+      fill.style.width=ratio>0?`max(3px, ${ratio*100}%)`:'0%';
       fill.setAttribute('aria-hidden','true');
       meter.append(fill);
       head.append(meter,el('span',ratioLabel,{className:'teacher-action-ratio'}));

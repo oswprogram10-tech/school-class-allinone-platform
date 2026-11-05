@@ -115,3 +115,12 @@
 - [x] 그래프마다 `aria-label`·`title`·수치 글자.
 - [x] 다른 교사 화면(학급·과제) 사진이 작업 전과 같음 — 위 픽셀 비교 참고.
 - [x] `.mece/cells/UI-PLT-05/REPORT.md`, 커밋 1개.
+
+## 검수 수정 (Opus, 병합 전)
+
+- 기존 `#workspace` ID 규칙(essay.css `#workspace summary`, `body[data-role="teacher"] #workspace .teacher-action-filter.is-active`, `#workspace`)이 새 블록보다 우선해 "자세히"·"집계 기준"이 찌그러지고, 활성 필터가 연초록이며, 바깥 흰 패널이 대시보드를 감쌌다. 파일 끝에 `#workspace`를 붙인 수정 블록을 더했다.
+- 지표 격자와 과제 막대 목록의 바깥 테두리(상자 안 상자)를 없앴다.
+- 700px 이하에서 필터가 한 줄씩 쌓이지 않게 내용 폭으로 바꿨다.
+- 어두운 화면 각진 그림자를 `5px 5px 0 var(--tg-line)`로 바꿨다(#000은 바탕과 구분되지 않음).
+- 미터 최소 폭을 3%에서 `max(3px, n%)`로 바꿨다(essay.js 3곳).
+- 다시 실행: `node --test tests/test_essay_browser.js` 36/36, `test_firebase_cloud_ui.js` exit 0, Python 3종 OK. 화면 사진 4장을 다시 찍었다.
