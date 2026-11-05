@@ -62,7 +62,11 @@ class FirebaseFoundationTests(unittest.TestCase):
         self.assertEqual(production["hosting"]["site"], "schoolclassscorecheck")
         self.assertEqual((ROOT / production["hosting"]["public"]).resolve(),
                          (ROOT / "cloud" / local["hosting"]["public"]).resolve())
-        for rewrite in production["hosting"]["rewrites"]:
+        rewrites = production["hosting"]["rewrites"]
+        # The offline device API is a separate service; its route must precede the /api/** catch-all.
+        self.assertEqual(rewrites[0], {"source": "/api/offline/**",
+                                       "run": {"serviceId": "thinkgrow-offline-api", "region": "us-central1"}})
+        for rewrite in rewrites[1:]:
             self.assertEqual(rewrite["run"], {"serviceId": "think-grow-api", "region": "us-central1"})
 
     def test_login_requires_origin_and_unimplemented_data_routes_stay_closed(self):
