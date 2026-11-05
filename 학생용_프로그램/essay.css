@@ -511,8 +511,8 @@ body.theme-high-contrast .canvas-toolbar button.active {
   margin: 12px 0 16px 0;
   padding: 10px 12px;
   border-radius: 12px;
-  background: var(--paper);
-  border: 1px solid var(--line);
+  background: var(--tg-surface-2);
+  border: 1px solid var(--tg-line);
 }
 .step-item {
   display: flex;
@@ -522,8 +522,8 @@ body.theme-high-contrast .canvas-toolbar button.active {
   border-radius: 9px;
   font-size: 0.9rem;
   font-weight: 500;
-  color: var(--muted);
-  background: rgba(255, 255, 255, 0.55);
+  color: var(--tg-text-muted);
+  background: transparent;
   border: 1px solid transparent;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
@@ -538,18 +538,18 @@ body.theme-high-contrast .canvas-toolbar button.active {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235a6d61' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3C/svg%3E");
 }
 .step-item.is-done {
-  color: var(--green);
+  color: var(--tg-accent-text);
   font-weight: 600;
 }
 .step-item.is-done::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23216747' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m8.5 12.5 2.5 2.5 5-5.5'/%3E%3C/svg%3E");
 }
 .step-item.is-current {
-  background: #ffffff;
-  border-color: var(--green);
-  color: var(--ink);
+  background: var(--tg-surface);
+  border-color: var(--tg-accent);
+  color: var(--tg-text);
   font-weight: 700;
-  box-shadow: 0 2px 6px rgba(33, 103, 71, 0.1);
+  box-shadow: var(--tg-shadow);
 }
 .step-item.is-current::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23216747' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z'/%3E%3Cpath d='m15 5 4 4'/%3E%3C/svg%3E");
@@ -1031,20 +1031,24 @@ footer {
 .card:hover { box-shadow: none; }
 button, .button, input, select, textarea { border-radius: 8px; }
 button, .button {
-  background: var(--ink-strong);
-  border-color: var(--ink-strong);
-  color: #fff;
+  background: var(--tg-accent);
+  border-color: var(--tg-accent);
+  color: var(--tg-on-accent);
   font-weight: 600;
 }
-button:hover, .button:hover { background: #2a2b2e; border-color: #2a2b2e; }
-button.secondary, .button.secondary {
-  background: var(--surface);
-  border-color: var(--line-strong);
-  color: var(--ink-strong);
+button:hover, .button:hover {
+  background: var(--tg-accent);
+  border-color: var(--tg-accent);
+  filter: brightness(1.06);
 }
-button.secondary:hover, .button.secondary:hover { background: var(--nav-hover); }
-input, select, textarea { border-color: #bcbdb6; }
-input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+button.secondary, .button.secondary {
+  background: var(--tg-surface);
+  border-color: var(--tg-line-strong);
+  color: var(--tg-text);
+}
+button.secondary:hover, .button.secondary:hover { background: var(--tg-surface-2); }
+input, select, textarea { border-color: var(--tg-line-strong); }
+input:focus, select:focus, textarea:focus { border-color: var(--tg-accent); }
 a { color: var(--accent); }
 #notice { border-radius: 8px; }
 .stats-grid .stat-card { border-radius: 8px; box-shadow: none; }
@@ -3574,5 +3578,402 @@ body[data-role="teacher"] #workspace .teacher-action-filter.is-active {
 .stage3-teacher-tools {
   margin-top: 14px;
   background: var(--tg-surface-2);
+}
+
+/* --------------------------------------------------------------------------
+   UI-PLT-03: student screens — 18px text, 48px controls, one clear action.
+   Every selector keeps the existing ids/classes; only size, spacing, colour
+   and order change.
+   -------------------------------------------------------------------------- */
+
+/* Login: the form comes first on narrow screens; the story panel follows. */
+@media (max-width: 900px) {
+  #auth.login-shell {
+    display: flex;
+    flex-direction: column;
+  }
+  #auth .login-panel {
+    order: -1;
+  }
+  #auth .login-story {
+    order: 0;
+    border-top: 1px solid var(--tg-line);
+  }
+}
+body[data-role="student"] .login-panel label {
+  font-size: 16px;
+}
+body[data-role="student"] .login-panel input {
+  min-height: 48px;
+  font-size: 18px;
+}
+body[data-role="student"] .login-panel form > button {
+  min-height: 48px;
+  border: 1px solid var(--tg-accent);
+  border-radius: var(--tg-radius-pill);
+  background: var(--tg-accent);
+  color: var(--tg-on-accent);
+  font-size: 16px;
+  font-weight: 600;
+}
+body[data-role="student"] .login-panel details {
+  border-top: 0;
+}
+body[data-role="student"] .login-panel summary {
+  min-height: 48px;
+  margin-top: var(--tg-space-2);
+  padding: 0 var(--tg-space-3);
+  justify-content: center;
+  border: 1px solid var(--tg-line-strong);
+  border-radius: var(--tg-radius-pill);
+  font-size: 16px;
+  font-weight: 600;
+}
+body[data-role="student"] .login-panel summary:hover {
+  border-color: var(--tg-accent-text);
+  background: var(--tg-surface-2);
+}
+.login-privacy-details {
+  margin-top: var(--tg-space-2);
+}
+.login-privacy-details summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--tg-text-muted);
+  font-size: var(--tg-text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.login-privacy-details .login-privacy {
+  margin: 0;
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* Student workspace base type and touch targets. */
+body[data-role="student"] #workspace {
+  font-size: 18px;
+  line-height: 1.7;
+}
+body[data-role="student"] #workspace button,
+body[data-role="student"] #workspace .button {
+  min-height: 48px;
+  font-size: 16px;
+  font-weight: 600;
+}
+body[data-role="student"] #workspace button.button-primary,
+body[data-role="student"] #workspace .button-primary {
+  padding: 0 var(--tg-space-3);
+  border: 1px solid var(--tg-accent);
+  border-radius: var(--tg-radius-pill);
+  background: var(--tg-accent);
+  color: var(--tg-on-accent);
+}
+body[data-role="student"] #workspace button.button-primary:hover,
+body[data-role="student"] #workspace .button-primary:hover {
+  filter: brightness(1.06);
+}
+body[data-role="student"] #workspace button.secondary,
+body[data-role="student"] #workspace .button.secondary {
+  padding: 0 var(--tg-space-3);
+  border: 1px solid var(--tg-line-strong);
+  border-radius: var(--tg-radius-pill);
+  background: transparent;
+  color: var(--tg-text);
+}
+body[data-role="student"] #workspace button.secondary:hover,
+body[data-role="student"] #workspace .button.secondary:hover {
+  border-color: var(--tg-accent-text);
+  background: var(--tg-surface-2);
+}
+
+/* Assignment list: one card per assignment, two columns on wide screens. */
+body[data-role="student"] #workspace .student-activity-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--tg-space-3);
+  margin-top: var(--tg-space-3);
+}
+@media (max-width: 700px) {
+  body[data-role="student"] #workspace .student-activity-list {
+    grid-template-columns: 1fr;
+  }
+}
+.student-activity-card {
+  min-width: 0;
+  padding: var(--tg-space-3);
+  gap: var(--tg-space-2);
+  border: 1px solid var(--tg-line);
+  border-radius: var(--tg-radius);
+  background: var(--tg-surface);
+  box-shadow: var(--tg-shadow);
+}
+.student-activity-kind {
+  color: var(--tg-spark-text);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.student-activity-title {
+  color: var(--tg-text);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.student-activity-state {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  min-height: 34px;
+  padding: 4px 12px;
+  border-radius: var(--tg-radius-pill);
+  background: var(--tg-warning-soft);
+  color: var(--tg-warning);
+  font-size: 14px;
+  font-weight: 700;
+}
+.student-activity-card[data-activity-state="submitted"] .student-activity-state,
+.student-activity-card[data-activity-state="revision"] .student-activity-state {
+  background: var(--tg-accent-soft);
+  color: var(--tg-accent-text);
+}
+.student-activity-card[data-activity-state="past"] .student-activity-state {
+  background: var(--tg-danger-soft);
+  color: var(--tg-danger);
+}
+.student-activity-due,
+.student-activity-next {
+  color: var(--tg-text-muted);
+  font-size: 15px;
+}
+.student-activity-action {
+  min-height: 48px;
+  margin-top: auto;
+  padding: 0 var(--tg-space-3);
+  border: 1px solid var(--tg-line-strong);
+  border-radius: var(--tg-radius-pill);
+  background: transparent;
+  color: var(--tg-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+.student-activity-action:hover {
+  border-color: var(--tg-accent-text);
+  background: var(--tg-surface-2);
+}
+.student-activity-empty {
+  border: 1px dashed var(--tg-line-strong);
+  color: var(--tg-text-muted);
+  font-size: 16px;
+}
+.student-activity-warning {
+  border: 1px solid var(--tg-warning);
+  background: var(--tg-warning-soft);
+  color: var(--tg-warning);
+  font-size: 16px;
+}
+
+/* Courses: lesson blocks separated by rules, not nested cards. */
+.student-course-list,
+.student-offline-course-list {
+  display: grid;
+  gap: var(--tg-space-3);
+  margin-top: var(--tg-space-3);
+}
+.student-course-offering {
+  padding: var(--tg-space-4);
+}
+.student-course-offering h3 {
+  font-size: 22px;
+}
+.student-course-progress {
+  color: var(--tg-accent-text);
+  font-size: 16px;
+  font-weight: 700;
+}
+.student-course-unit {
+  margin-top: var(--tg-space-3);
+  padding-top: var(--tg-space-3);
+  border-top: 1px solid var(--tg-line);
+}
+.student-course-unit h4 {
+  margin: 0 0 var(--tg-space-2);
+  font-size: 19px;
+}
+.student-course-session {
+  margin-top: var(--tg-space-2);
+  padding-left: var(--tg-space-3);
+  border-left: 3px solid var(--tg-accent-soft);
+}
+.student-course-session h5 {
+  margin: 0 0 var(--tg-space-1);
+  color: var(--tg-text);
+  font-size: 17px;
+}
+.student-course-item {
+  margin-top: var(--tg-space-3);
+  padding-top: var(--tg-space-3);
+  border-top: 1px dashed var(--tg-line);
+}
+.student-course-item h4 {
+  margin: 0 0 var(--tg-space-1);
+  font-size: 18px;
+}
+.student-course-state {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin: var(--tg-space-1) 0;
+  padding: 3px 10px;
+  border-radius: var(--tg-radius-pill);
+  background: var(--tg-surface-2);
+  color: var(--tg-text);
+  font-size: 14px;
+  font-weight: 650;
+}
+.student-course-attachments {
+  margin-top: var(--tg-space-2);
+}
+
+/* Offline answer/lesson status. */
+.student-offline-bar {
+  margin: 0 0 var(--tg-space-3);
+  padding: var(--tg-space-3);
+  border: 1px solid var(--tg-warning);
+  border-radius: var(--tg-radius-sm);
+  background: var(--tg-warning-soft);
+  color: var(--tg-warning);
+}
+.student-offline-bar p {
+  margin: 0 0 var(--tg-space-2);
+}
+.card.student-offline-item {
+  margin-top: var(--tg-space-3);
+  padding: var(--tg-space-3) 0 0;
+  border: 0;
+  border-top: 1px solid var(--tg-line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.card.student-offline-item h3 {
+  margin: 0 0 var(--tg-space-1);
+  font-size: 18px;
+}
+
+/* Writing: problem → answer → save status → submission action. */
+body[data-role="student"] #workspace textarea.answer {
+  min-height: 40vh;
+  font-size: 18px;
+  line-height: 1.7;
+}
+body[data-role="student"] #workspace .student-step-bar {
+  background: var(--tg-surface-2);
+  border-color: var(--tg-line);
+}
+body[data-role="student"] #workspace .step-item {
+  font-size: 14px;
+}
+.student-answer-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tg-space-2);
+  margin-top: var(--tg-space-2);
+  color: var(--tg-text-muted);
+  font-size: 15px;
+}
+.student-answer-status .saved {
+  margin-left: 0;
+}
+.student-answer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tg-space-2);
+  margin-top: var(--tg-space-3);
+  padding-top: var(--tg-space-3);
+  border-top: 1px solid var(--tg-line);
+}
+.student-answer-actions > button {
+  flex: 0 1 auto;
+}
+@media (max-width: 600px) {
+  .student-answer-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* Help request widget. */
+.student-help-request {
+  margin-top: var(--tg-space-4);
+  padding: var(--tg-space-3);
+  border: 1px solid var(--tg-line);
+  border-radius: var(--tg-radius);
+  background: var(--tg-surface);
+}
+.student-help-title {
+  margin: 0 0 var(--tg-space-1);
+  color: var(--tg-text);
+  font-size: 19px;
+}
+.student-help-desc {
+  margin: 0 0 var(--tg-space-2);
+  color: var(--tg-text-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.student-help-status.is-requested {
+  color: var(--tg-warning);
+}
+.student-help-status.is-acknowledged {
+  color: var(--tg-accent-text);
+}
+.student-help-status.is-resolved {
+  color: var(--tg-accent-text);
+}
+.student-help-status.is-error {
+  color: var(--tg-danger);
+}
+.student-help-button {
+  min-height: 48px;
+  padding: 0 var(--tg-space-3);
+  border: 1px solid var(--tg-accent);
+  border-radius: var(--tg-radius-pill);
+  background: var(--tg-accent);
+  color: var(--tg-on-accent);
+  font-size: 16px;
+  font-weight: 600;
+}
+.student-help-button:disabled {
+  opacity: 0.62;
+}
+.student-help-retry {
+  min-height: 48px;
+  padding: 0 var(--tg-space-3);
+  border: 1px solid var(--tg-line-strong);
+  border-radius: var(--tg-radius-pill);
+  background: transparent;
+  color: var(--tg-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Larger questionnaire controls (ids/classes unchanged). */
+body[data-role="student"] #workspace .tf-btn,
+body[data-role="student"] #workspace .mc-option-btn {
+  min-height: 56px;
+}
+body[data-role="student"] #workspace .ordering-item {
+  min-height: 56px;
+}
+body[data-role="student"] #workspace .ordering-item-actions button,
+body[data-role="student"] #workspace .matching-right-select,
+body[data-role="student"] #workspace .short-answer-input {
+  min-height: 48px;
+}
+body[data-role="student"] #workspace .qtype-student-widget {
+  color: var(--tg-text);
 }
 

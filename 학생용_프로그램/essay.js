@@ -2918,6 +2918,7 @@ function studentHome(parent) {
       complete:submitted,
       past,
       scheduled,
+      state:submitted?'submitted':past?'past':draft?'draft':scheduled?'scheduled':revision?'revision':'pending',
       assignmentId:a.id,
       buttonLabel:'문제·답안·피드백 보기',
       open:()=>studentAnswer(parent,a.id)
@@ -2947,6 +2948,7 @@ function studentHome(parent) {
       next,
       complete,
       past:false,
+      state:complete?'submitted':rec.status==='needs_revision'?'revision':'pending',
       taskId:t.id,
       buttonLabel:'일반 과제 화면 열기',
       open:()=>openUtilityPanel('tasks','내 기록·설정','내 할 일·알림장')
@@ -2964,6 +2966,7 @@ function studentHome(parent) {
       next:'게임 입장 화면에서 참여해요.',
       complete:false,
       past:false,
+      state:'pending',
       gameId:game.id,
       buttonLabel:'게임 입장 화면 열기',
       open:()=>navigateTo('game-entry.html?game_id='+encodeURIComponent(game.id)+(game.class_id?'&class_id='+encodeURIComponent(game.class_id):''))
@@ -3003,6 +3006,7 @@ function studentHome(parent) {
       complete:false,
       past,
       scheduled,
+      state:past?'past':scheduled?'scheduled':'pending',
       inquiryId:a.id,
       buttonLabel:'탐구실 바로 열기',
       open:()=>navigateTo('inquiry.html?activity_id='+encodeURIComponent(a.id))
@@ -3024,6 +3028,7 @@ function studentHome(parent) {
     const item=el('section',null,{className:'student-activity-card'});
     item.dataset.activityKind=activity.kind;
     item.dataset.activityId=activity.key;
+    item.dataset.activityState=activity.state||'pending';
     if(activity.assignmentId)item.dataset.assignmentId=activity.assignmentId;
     const kind=el('span',activity.kindLabel,{className:'student-activity-kind'});
     const title=el('h3',activity.title,{className:'student-activity-title'});
@@ -4279,7 +4284,9 @@ async function studentAnswer(parent,id,options={}) {
     renderStudentWidget();
   }
   if(detail.problem.char_limit)answer.maxLength=detail.problem.char_limit;
-  const saved=el('p','저장된 답안을 불러왔습니다.',{role:'status',className:'saved'}),count=el('span');add(box,count,saved);
+  const saved=el('p','저장된 답안을 불러왔습니다.',{role:'status',className:'saved'}),count=el('span');
+  const statusRow=el('div',null,{className:'student-answer-status'});add(statusRow,count,saved);box.append(statusRow);
+  const answerActions=el('div',null,{className:'student-answer-actions'});box.append(answerActions);
   if(qType!=='essay')count.hidden=true;
   let version=detail.answer?.current_version||0,dirty=false,chain=Promise.resolve(),disposed=false,timer,pending=null,comparisonBtn=null;
   const localClient=crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random(),recovery=card(box,'이 기기에 보관한 답안'),conflicts=el('div');box.append(conflicts);
@@ -4367,7 +4374,7 @@ async function studentAnswer(parent,id,options={}) {
     try {await save(true);}catch(error){answer.disabled=false;submitBtn.disabled=false;renderStudentWidget();throw error;}
   });
   retry.disabled=submitBtn.disabled=answer.disabled;
-  add(box,retry,submitBtn,button('과제 목록',async()=>{if(dirty)await save();await refresh();render();},true));
+  add(answerActions,submitBtn,retry,button('과제 목록',async()=>{if(dirty)await save();await refresh();render();},true));
   conflicts.hidden=true;conflicts.append(button('서버 최신 답안과 비교',async()=>{
     const latest=await api('detail?assignment_id='+id);conflicts.replaceChildren(el('h3','서버에 저장된 답안'),el('pre',latest.version?.body||''));
     const blocked=['submitted','resubmission_complete'].includes(latest.answer?.submission_status);
