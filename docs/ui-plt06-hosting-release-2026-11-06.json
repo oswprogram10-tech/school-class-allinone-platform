@@ -1,0 +1,43 @@
+{
+  "source_version": "sites/schoolclassscorecheck/versions/38a411818b1c2281",
+  "paths": [
+    "/교사용_프로그램/essay-app.js",
+    "/학생용_프로그램/essay-app.js",
+    "/학생용_프로그램/essay-curriculum.js",
+    "/학생용_프로그램/essay-extra.js",
+    "/학생용_프로그램/essay-stage2.js",
+    "/학생용_프로그램/essay-stage3.js",
+    "/학생용_프로그램/essay-stage4.js",
+    "/학생용_프로그램/essay.css",
+    "/학생용_프로그램/essay.js"
+  ],
+  "files_published": true,
+  "paths_already_present": [
+    "/교사용_프로그램/essay-app.js",
+    "/학생용_프로그램/essay-app.js",
+    "/학생용_프로그램/essay-curriculum.js",
+    "/학생용_프로그램/essay-extra.js",
+    "/학생용_프로그램/essay-stage2.js",
+    "/학생용_프로그램/essay-stage3.js",
+    "/학생용_프로그램/essay-stage4.js",
+    "/학생용_프로그램/essay.css",
+    "/학생용_프로그램/essay.js"
+  ],
+  "version": "sites/schoolclassscorecheck/versions/a8b9ba34ba298281",
+  "release": "sites/schoolclassscorecheck/releases/1793915837933000",
+  "verified": true,
+  "mismatches": [],
+  "config_preserved": true,
+  "unrelated_files_preserved": true,
+  "sha256": {
+    "/교사용_프로그램/essay-app.js": "6b89de683dcd4ceab823d8d7ee07a8abbff6918e5f2f957fba5e08d092efbe4d",
+    "/학생용_프로그램/essay-app.js": "16385d2c13d2c10e653572bb21330b25b8a22e58719851ea356ab25c0c7108c1",
+    "/학생용_프로그램/essay-curriculum.js": "5b50d4f437ac4cb0f317ce4bbbd30f248e9004d2c04e5edd47514fffd5c0e2db",
+    "/학생용_프로그램/essay-extra.js": "4feedf61a6d3436cf5a0e60d0c9c3538ad90f82e4bde7e0fcae9643b11d7f9b5",
+    "/학생용_프로그램/essay-stage2.js": "8162ff0b51674ccc748699069d2eba341876d09a7e5f00868a54f7315efb8703",
+    "/학생용_프로그램/essay-stage3.js": "f1aacd81d034e7abc9cb433c17f98dbb7bc88bd0c3c2d8c17f81575dab2286d1",
+    "/학생용_프로그램/essay-stage4.js": "0923dc1ecf69fc95b02a52c8253465d153a7c99ca3ba135d7478b88d3e036605",
+    "/학생용_프로그램/essay.css": "ae6b627cb95d131fed880ba9f7d1ce7f26e64708521c971fd9dc62e0311ce10c",
+    "/학생용_프로그램/essay.js": "d59ec185bb22f39c06ddbc3a0dfdae6fb2c4a7cd6744bb64f47dde5b5d865013"
+  }
+}
