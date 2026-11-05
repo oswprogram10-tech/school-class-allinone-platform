@@ -1,0 +1,12 @@
+{
+  "release": "teacher roster offline-submission marker (targeted Hosting file)",
+  "date": "2026-11-05",
+  "path": "/교사용_프로그램/essay-app.js",
+  "files_published": true,
+  "sha256": "3d0af6b8adb4db963a8f81550636b6f55947ceb2d1365c709575cacf808743b5",
+  "verified": true,
+  "verification": "Live bytes equal patch(previous live bundle): one inserted roster line, byte-for-byte re-serialization of every other module; marker appears once",
+  "publish_note": "publish_teacher_offline_marker.py --publish finalized and released the cloned version; its post-release read-back crashed on the unquoted Korean path before writing this report, so the version and release names were not captured. The read-back was redone manually and the quoting bug fixed in publish_school_admin_pages.publish_assets.",
+  "api_revision": "projects/schoolclassscorecheck/locations/us-central1/services/think-grow-api/revisions/think-grow-api-00068-xgk",
+  "branch_teacher_bundle_published": false
+}

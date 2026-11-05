@@ -60,7 +60,7 @@ def publish_assets(assets,report_path,message,publish,client=None,before=None,re
     mismatches=[]
     for path,data in assets.items():
         for attempt in range(5):
-            if read_live(path)==data:break
+            if read_live(urllib.parse.quote(path))==data:break
             time.sleep(2)
         else:mismatches.append(path)
     report.update(version=name,release=release['name'],files_published=True,verified=not mismatches,
