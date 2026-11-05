@@ -231,11 +231,11 @@ function renderSelfReflection(parent, assignmentId, existing) {
 // -----------------------------------------------------------------------------
 function renderStage2TeacherTools(parent, assignmentId, studentId, studentName) {
   const wrap = el('div', null, { className: 'card stage2-teacher-tools' });
-  wrap.append(el('h3', '✏️ 3.0 맞춤 지도 도구 (대리 입력 · 고쳐 쓰기)'));
+  wrap.append(el('h3', '맞춤 지도 도구 (대리 입력 · 고쳐 쓰기)'));
 
   // 1. Revision Guidance Form
   const revDetails = el('details');
-  revDetails.append(el('summary', '🔄 고쳐 쓰기(재제출) 지도 작성 (W16)'));
+  revDetails.append(el('summary', '🔄 고쳐 쓰기(재제출) 지도 작성'));
   const revForm = el('div', null, { style: 'padding: 10px 0;' });
   const p1 = field(revForm, '고칠 점 1 (핵심 조언)', 'revP1', '관찰한 사실과 까닭을 구별하여 써 보세요.');
   const p2 = field(revForm, '고칠 점 2 (선택)', 'revP2', '');
@@ -256,7 +256,7 @@ function renderStage2TeacherTools(parent, assignmentId, studentId, studentName) 
 
   // 2. Proxy Input Form (W11)
   const proxyDetails = el('details');
-  proxyDetails.append(el('summary', '📝 교사 대리 입력 (지필·구술 답안 전사) (W11)'));
+  proxyDetails.append(el('summary', '📝 교사 대리 입력 (지필·구술 답안 전사)'));
   const proxyForm = el('div', null, { style: 'padding: 10px 0;' });
   const modeField = field(proxyForm, '입력 방식', 'proxyMode', 'proxy_paper', 'select');
   option(modeField, 'proxy_paper', '지필 답안 전사 (종이 활동지 대리 입력)');
@@ -642,7 +642,7 @@ async function lessonTemplatesView(parent) {
   });
 
   // 2. Shared Problem Package Export / Import (W09)
-  const pkgBox = card(parent, '📦 문제 공유 패키지 가져오기 및 내보내기 (W09)');
+  const pkgBox = card(parent, '📦 문제 공유 패키지 가져오기 및 내보내기');
   pkgBox.append(el('p', '학생 개인정보와 채점 결과를 엄격히 제외한 생각쑥쑥 문제 공유 패키지(think-grow-package/v1)를 가져오거나 내보냅니다.'));
 
   const qTypeLabels = {
@@ -715,7 +715,7 @@ async function lessonTemplatesView(parent) {
 
   // 3. Post-Game Reflection Assignment ("생각 한 스푼", W31)
   if (classId) {
-    const gameRefBox = card(parent, '🎮 게임 연계 성찰 과제 배포 — "생각 한 스푼" (W31)');
+    const gameRefBox = card(parent, '🎮 게임 연계 성찰 과제 배포 — "생각 한 스푼"');
     gameRefBox.append(el('p', '미니게임 활동 후 배운 개념이나 협동 경험을 기록하는 성찰 글쓰기 과제를 학급에 배포합니다.'));
     const gTitle = field(gameRefBox, '과제 제목', 'gameRefTitle', '생각 한 스푼 — 분수 게임에서 배운 점');
     const gPrompt = field(gameRefBox, '성찰 질문', 'gameRefPrompt', '게임을 하면서 분수의 크기를 비교할 때 어떤 방법을 사용했는지 적어 보세요.', 'textarea');

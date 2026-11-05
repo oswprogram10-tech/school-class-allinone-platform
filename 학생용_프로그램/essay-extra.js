@@ -357,15 +357,19 @@ async function reportExtras(parent,report) {
   if(typeof renderTeacherPeerReviewsPanel==='function')await renderTeacherPeerReviewsPanel(parent,report.assignment.id);
 }
 async function gradeExtras(parent,box,report,student,feedback,fields,level) {
-  const phrases=await api('library?kind=phrase'),select=field(box,'자주 쓰는 피드백','phrase','','select');option(select,'','선택하세요');phrases.forEach(p=>option(select,p.id,p.title));
-  box.append(button('문구를 피드백에 추가',()=>{const p=phrases.find(p=>p.id===select.value);if(!p)return;feedback.value=(feedback.value+'\n'+p.document.body).trim();feedback.oninput();},true));
-  const title=field(box,'문구 이름','phraseTitle');box.append(button('현재 피드백을 문구로 저장',async()=>{await api('library-save',{kind:'phrase',title:title.value,document:{body:feedback.value}});notice('문구를 저장했습니다.');},true));
-  box.append(button('최초·수정 답안 비교',()=>compareView(parent,report.assignment.id,student.student_id),true));
+  const phrases=await api('library?kind=phrase');
+  const phraseCard=foldCard(box,'자주 쓰는 피드백');
+  const select=field(phraseCard,'자주 쓰는 피드백','phrase','','select');option(select,'','선택하세요');phrases.forEach(p=>option(select,p.id,p.title));
+  phraseCard.append(button('문구를 피드백에 추가',()=>{const p=phrases.find(p=>p.id===select.value);if(!p)return;feedback.value=(feedback.value+'\n'+p.document.body).trim();feedback.oninput();},true));
+  const title=field(phraseCard,'문구 이름','phraseTitle');phraseCard.append(button('현재 피드백을 문구로 저장',async()=>{await api('library-save',{kind:'phrase',title:title.value,document:{body:feedback.value}});notice('문구를 저장했습니다.');},true));
+  const revisionCard=foldCard(box,'고쳐 쓰기·대리 입력');
+  revisionCard.append(button('최초·수정 답안 비교',()=>compareView(parent,report.assignment.id,student.student_id),true));
   if(typeof renderStage2TeacherTools==='function'){
-    renderStage2TeacherTools(box, report.assignment.id, student.student_id, student.name);
+    renderStage2TeacherTools(revisionCard, report.assignment.id, student.student_id, student.name);
   }
+  const supportCard=foldCard(box,'맞춤 피드백·지원');
   if(typeof renderStage3TeacherTools==='function'){
-    renderStage3TeacherTools(box, report.assignment.id, student.student_id, student.name);
+    renderStage3TeacherTools(supportCard, report.assignment.id, student.student_id, student.name);
   }
   const apply=async()=>{const r=await api('submissions?assignment_id='+report.assignment.id),s=r.students.find(x=>x.student_id===student.student_id);await gradeView(parent,r,s);};
   const modified=original=>({...original,feedback:feedback.value,level:level.value||null,scores:original.scores.map(s=>{const f=fields[report.problem.rubrics[Number(s.criterion.slice(1))-1]?.id];if(f&&f.value==='')throw Error('모든 평가 항목의 점수를 입력해 주세요.');return {...s,score:f?Number(f.value):s.score};})});

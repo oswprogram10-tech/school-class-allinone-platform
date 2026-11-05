@@ -194,14 +194,29 @@ async function main() {
         await evaluate(`classId = (Array.isArray(classes) && classes[0]) ? classes[0].id : classId`);
       }
       if (spec.grading) {
-        await evaluate(`(async () => {
+        // The grading screen is opened from the assignment list in the real
+        // workspace; render that view first so body.teacher-work-view is set
+        // before the capture, matching the user's navigation path. A late
+        // draft-save can still put the setup view back, so retry until the
+        // grading split stays on screen.
+        const grading = `(async () => {
           const report = await api('submissions?assignment_id=' + ${assignment});
           const student = report.students.find(item => item.version);
           if (!student) throw new Error('No submitted student in the synthetic fixture');
           const parent = document.querySelector('.workspace-content');
           parent.replaceChildren();
           await gradeView(parent, report, student);
-        })()`);
+        })()`;
+        let graded = false;
+        for (let attempt = 0; attempt < 6 && !graded; attempt++) {
+          await evaluate(`render('assignments')`);
+          await waitFor(`!!document.querySelector('.workspace-content') && document.body.classList.contains('teacher-work-view')`, 240);
+          await sleep(600);
+          await evaluate(grading);
+          await sleep(800);
+          graded = await evaluate(`!!document.querySelector('.grading-split-layout') && document.body.classList.contains('teacher-work-view')`);
+        }
+        if (!graded) throw new Error('Grading view did not stay on screen');
         await waitFor(`!!document.querySelector('.grading-split-layout')`, 240);
       } else {
         // A late draft-save render can put the setup view back; render again

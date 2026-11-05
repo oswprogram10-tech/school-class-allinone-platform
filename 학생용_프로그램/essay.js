@@ -702,6 +702,16 @@ function card(parent, title, index) {
   }else if(title) box.append(el('h2',title));
   parent.append(box); return box;
 }
+function foldCard(parent, title, open = false) {
+  const box = el('section', null, {className: 'card fold-card'});
+  const details = el('details');
+  details.open = !!open;
+  const summary = el('summary');
+  summary.append(el('h2', title));
+  details.append(summary);
+  box.append(details); parent.append(box);
+  return details;
+}
 function option(select,value,label) { select.append(el('option',label,{value})); }
 function empty(parent, message) { parent.append(el('p',message,{className:'muted'})); }
 function stamp(value) { return value?new Date(value).toLocaleString('ko-KR'):'—'; }
@@ -960,6 +970,7 @@ async function render(view=currentView) {
   add(top,context,picker); root.append(top);
   const layout=el('div',null,{className:'layout'}),content=el('div',null,{className:'workspace-content'});
   add(layout,content);root.append(layout);
+  document.body?.classList?.toggle('teacher-work-view', role==='teacher' && ['classes','problems','assignments'].includes(view));
   return Promise.resolve(({dashboard:dashboard,classes:classView,problems:problemView,assignments:assignmentView,calendar:weeklyCalendarView,diagnostics:typeof classroomDiagnosisView==='function'?classroomDiagnosisView:recordsView,statistics:typeof statisticsView==='function'?statisticsView:recordsView,videos:typeof videoActivityView==='function'?videoActivityView:recordsView,records:recordsView,setup:typeof onboardingView==='function'?onboardingView:recordsView,foundation:typeof foundationView==='function'?foundationView:recordsView,curriculum:typeof curriculumView==='function'?curriculumView:recordsView,templates:typeof lessonTemplatesView==='function'?lessonTemplatesView:recordsView,courses:typeof coursesView==='function'?coursesView:recordsView,stage4:typeof stage4View==='function'?stage4View:recordsView,tasks:typeof generalTasksView==='function'?generalTasksView:recordsView}[view] || dashboard)(content)).catch(showError);
 }
 async function dashboard(parent) {
@@ -1910,25 +1921,38 @@ async function dashboard(parent) {
   }
 }
 async function classView(parent) {
-  const form=card(parent,'학급 만들기');
-  const name=field(form,'학급명','name'),grade=field(form,'학년','grade'),section=field(form,'반','section');
-  form.append(button('학급 저장',async()=>{const r=await api('class',{name:name.value,grade:grade.value,section:section.value});classId=r.id;await refresh();render('classes');notice('학급을 만들었습니다.');}));
-  if(!classId)return;
+  const classForm=open=>{
+    const form=foldCard(parent,'새 학급 만들기',open);
+    const name=field(form,'학급명','name'),grade=field(form,'학년','grade'),section=field(form,'반','section');
+    form.append(button('학급 저장',async()=>{const r=await api('class',{name:name.value,grade:grade.value,section:section.value});classId=r.id;await refresh();render('classes');notice('학급을 만들었습니다.');}));
+  };
+  const readRosterRow=s=>{
+    const row=el('div',null,{className:'card roster-row'}),main=el('div',null,{className:'roster-main'});
+    add(main,el('span',s.number,{className:'roster-number'}),el('strong',s.name,{className:'roster-name'}));
+    if(s.login)main.append(el('span','학생 ID: '+s.login,{className:'roster-login'}));
+    row.append(main);return row;
+  };
+  if(!classId){classForm(true);return;}
   if(classes.find(c=>c.id===classId)?.owner===false){
+    classForm(classes.length===0);
     const roster=card(parent,'학생 목록 · 공동 학급');
-    (await api('students?class_id='+classId)).forEach(s=>roster.append(el('p',s.number+' · '+s.name)));
+    (await api('students?class_id='+classId)).forEach(s=>roster.append(readRosterRow(s)));
     empty(roster,'학생 계정과 명부 변경은 대표 교사가 관리합니다. 공동 권한은 수업·공동 운영에서 확인하세요.');return;
   }
   const member=card(parent,'학생 등록');
-  const number=field(member,'번호','number'),studentName=field(member,'이름','name');
-  member.append(button('학생 등록·접속 정보 발급',async()=>{
+  const inline=el('div',null,{className:'inline-form'});
+  const number=field(inline,'번호','number'),studentName=field(inline,'이름','name');
+  inline.append(button('학생 등록·접속 정보 발급',async()=>{
     const r=await api('student',{class_id:classId,name:studentName.value,number:number.value});
     await render('classes');
     const guidance=isCloudMode()?'온라인 학생 로그인 QR은 로그인 화면만 엽니다. 이 정보를 학생에게 안전하게 전달해 주세요.':'접속 코드는 이때만 표시됩니다. 학생에게 안전하게 전달해 주세요.';
     credentialModal('학생 접속 정보 발급','학생 ID: '+r.login+'\n접속 코드: '+r.code+'\n'+guidance);
-  },true));
+  }));
+  member.append(inline);
+  let csvCard=null;
   if(isCloudMode()){
-    const importer=card(parent,'학생 명부 CSV 가져오기');
+    const holder=el('div'),importer=foldCard(holder,'학생 명부 CSV 가져오기');
+    csvCard=importer.parentElement;
     empty(importer,'UTF-8 CSV의 이름·번호 열을 선택해 먼저 미리보기합니다. UTF-8이 아닌 파일(CP949/EUC-KR)은 지원하지 않습니다. 미리보기에서는 명부가 바뀌지 않으며, 오류·충돌 행을 고치고 확인해야 반영됩니다.');
     const fileInput=field(importer,'CSV 파일','rosterCsv','','file');
     fileInput.accept='.csv,text/csv';
@@ -2048,9 +2072,12 @@ async function classView(parent) {
     };
   }
   const box=card(parent,'학생 목록'),rosterList=el('div',null,{className:'roster-list'}),students=await api('students?class_id='+classId);
+  const heading=box.querySelector('h2');if(heading)heading.append(el('span',students.length+'명',{className:'roster-count'}));
   box.append(rosterList);
   students.forEach(s=>{
-    const row=el('div',null,{className:'card roster-row'}),n=field(row,'번호','number',s.number),name=field(row,'이름','name',s.name);
+    const row=readRosterRow(s),manage=el('details',null,{className:'roster-manage'});
+    manage.append(el('summary','관리'));
+    const n=field(manage,'번호','number',s.number),name=field(manage,'이름','name',s.name);
     const actions=[button('수정 저장',async()=>{await api('student',{id:s.id,class_id:classId,name:name.value,number:n.value});notice('학생 정보를 저장했습니다.');},true)];
     if(isCloudMode()){
       actions.push(button('접속 코드 보기',async()=>{
@@ -2069,21 +2096,37 @@ async function classView(parent) {
         credentialModal('학생 접속 코드 재발급','학생 ID: '+r.login+'\n새 코드: '+r.code+'\n한 번만 표시됩니다.');
       },true));
     }
-    actions.push(button('학생 로그인 정지',async()=>{
+    const stop=button('학생 로그인 정지',async()=>{
       if(!confirm('학생 로그인을 정지할까요? 답안은 보존됩니다.'))return;
       await api('account',{action:'deactivate',class_id:classId,student_id:s.id});notice('학생 로그인을 정지했습니다.');
-    },true));
-    add(row,el('p','학생 ID: '+s.login),...actions);
+    },true);
+    stop.className+=' danger-action';
+    actions.push(stop);
+    manage.append(...actions);
+    row.append(manage);
     rosterList.append(row);
   });
+  if(!students.length)empty(box,'아직 등록한 학생이 없습니다. 위에서 번호와 이름을 입력해 등록해 주세요.');
+  if(csvCard)parent.append(csvCard);
+  classForm(classes.length===0);
 }
 async function problemView(parent) {
   const drafts=await api('drafts');
   const templates=await api('library?kind=rubric');
-  const list=card(parent,'문제은행'),search=field(list,'제목·교과·학년·단원 검색','search');
-  const gradeFilter=field(list,'학년 분류','gradeFilter'),subjectFilter=field(list,'교과 분류','subjectFilter'),unitFilter=field(list,'단원 분류','unitFilter');
-  const results=el('div'); list.append(results);
-  const draw=()=>{results.replaceChildren();problems.filter(p=>[p.title,p.subject,p.grade,p.unit].join(' ').includes(search.value)&&(!gradeFilter.value||String(p.grade)===gradeFilter.value)&&p.subject.includes(subjectFilter.value)&&String(p.unit||'').includes(unitFilter.value)).forEach(p=>add(results,button(p.title+' · '+p.subject+' · '+p.grade+'학년 · '+p.unit,()=>editor(p),true),button('보관',async()=>{if(!confirm('문제를 문제은행에서 보관할까요? 기존 배포·답안은 유지됩니다.'))return;await api('problem-archive',{problem_id:p.id});await refresh();await render('problems');},true)));};
+  const list=card(parent,'문제은행'),filterBar=el('div',null,{className:'problem-filters'});
+  const search=field(filterBar,'제목·교과·학년·단원 검색','search');
+  const gradeFilter=field(filterBar,'학년 분류','gradeFilter'),subjectFilter=field(filterBar,'교과 분류','subjectFilter'),unitFilter=field(filterBar,'단원 분류','unitFilter');
+  list.append(filterBar);
+  const results=el('div',null,{className:'problem-results'}); list.append(results);
+  const draw=()=>{results.replaceChildren();problems.filter(p=>[p.title,p.subject,p.grade,p.unit].join(' ').includes(search.value)&&(!gradeFilter.value||String(p.grade)===gradeFilter.value)&&p.subject.includes(subjectFilter.value)&&String(p.unit||'').includes(unitFilter.value)).forEach(p=>{
+    const row=el('div',null,{className:'card problem-row'}),main=el('div',null,{className:'problem-row-main'});
+    main.append(el('strong',p.title),el('p',p.subject+' · '+p.grade+'학년 · '+p.unit,{className:'muted'}));
+    const actions=el('div',null,{className:'problem-row-actions'});
+    actions.append(button('수정',()=>editor(p),true));
+    const archive=button('보관',async()=>{if(!confirm('문제를 문제은행에서 보관할까요? 기존 배포·답안은 유지됩니다.'))return;await api('problem-archive',{problem_id:p.id});await refresh();await render('problems');},true);
+    archive.className+=' danger-action';actions.append(archive);
+    add(row,main,actions);results.append(row);
+  });};
   search.oninput=gradeFilter.oninput=subjectFilter.oninput=unitFilter.oninput=draw;draw();
   list.append(button('보관된 문제·이전 버전',async()=>{const old=await api('archived-problems');const archive=card(parent,'보관된 문제');old.forEach(p=>add(archive,el('p',p.title+' · 버전 '+p.version),button('복원',async()=>{await api('problem-archive',{problem_id:p.id,restore:true});await refresh();await render('problems');},true)));},true));
   const editorBox=card(parent,'문제 출제');
@@ -2763,8 +2806,27 @@ async function openAIAuthoringModal(parent, editorCallback) {
   gradeBand.focus();
 }
 async function assignmentView(parent) {
-  const box=card(parent,'문제 배포');
-  if(!classId){empty(box,'학급을 먼저 선택해 주세요.');return;}
+  if(!classId){const only=foldCard(parent,'새 과제 배포',true);empty(only,'학급을 먼저 선택해 주세요.');return;}
+  const list=card(parent,'과제·제출 현황'),classAssignments=assignments.filter(a=>a.class_id===classId);
+  if(!classAssignments.length)empty(list,'아직 배포한 과제가 없습니다. 아래에서 새 과제를 배포해 주세요.');
+  classAssignments.forEach(a=>{
+    const item=el('section',null,{className:'card assignment-row'});item.dataset.assignmentId=a.id;
+    const main=el('div',null,{className:'assignment-main'});
+    if(a.bundle)main.append(el('p',a.bundle.title+' · '+(a.bundle.position+1)+'번',{className:'assignment-bundle'}));
+    main.append(el('h3',a.title));
+    const meta=el('p',null,{className:'assignment-meta'});
+    meta.append(el('span',assignmentStatus(a.state),{className:'status-pill'}));
+    const due=a.due_at?stamp(a.due_at):'—';
+    meta.append(el('span',!due||due==='—'?'마감 없음':'마감 '+due));
+    main.append(meta);
+    const actions=el('div',null,{className:'assignment-actions'});
+    actions.append(button('제출 현황·채점',()=>openReport(parent,a.id,reportFilter)));
+    const more=el('details',null,{className:'assignment-more'});
+    more.append(el('summary','상태 변경'),button(a.state==='draft'?'배포 시작':'다시 진행',()=>change(a.id,'published'),true),button('마감',()=>change(a.id,'closed'),true));
+    const end=button('종료',()=>change(a.id,'ended'),true);end.className+=' danger-action';more.append(end);
+    add(item,main,actions,more);list.append(item);
+  });
+  const box=foldCard(parent,'새 과제 배포',!classAssignments.length);
   const problem=field(box,'배포 문제','problem','','select');problems.forEach(p=>option(problem,p.id,p.title));
   const target=field(box,'대상','target','','select');option(target,'','학급 전체');
   (await api('students?class_id='+classId)).forEach(s=>option(target,s.id,s.number+' '+s.name));
@@ -2774,8 +2836,6 @@ async function assignmentView(parent) {
   box.append(button('선택 문항 추가',()=>{if(extra.value===problem.value||ordered.includes(extra.value))throw new Error('이미 선택한 문항입니다.');ordered.push(extra.value);drawOrder();},true));
   async function deploy(draft=false){const selected=[problem.value,...ordered];const total=selected.reduce((n,id)=>n+(problems.find(p=>p.id===id)?.rubrics||[]).reduce((s,r)=>s+r.max_score,0),0);if(!draft&&!confirm('총 '+selected.length+'문항 · 총점 '+total+'점으로 배포할까요?'))return;const payload={class_id:classId,problem_id:problem.value,student_id:target.value||null,starts_at:localDate(starts.value),due_at:localDate(due.value),allow_late:late.checked,draft};if(ordered.length){payload.title=bundleTitle.value;payload.problem_ids=selected;await api('bundle',payload);}else await api('assignment',payload);await refresh();await render('assignments');notice(draft?'배포 초안을 저장했습니다.':'문제를 배포했습니다.');}
   add(box,button('배포 임시 저장',()=>deploy(true),true),button('배포 확정',()=>deploy()));
-  const list=card(parent,'과제·제출 현황');
-  assignments.filter(a=>a.class_id===classId).forEach(a=>{const item=card(list,a.title);item.dataset.assignmentId=a.id;add(item,el('p',(a.bundle?a.bundle.title+' · '+(a.bundle.position+1)+'번 · ':'')+assignmentStatus(a.state)+' · 마감 '+stamp(a.due_at)),button('제출 현황·채점',()=>openReport(parent,a.id,reportFilter),true),button(a.state==='draft'?'배포 시작':'다시 진행',()=>change(a.id,'published'),true),button('마감',()=>change(a.id,'closed'),true),button('종료',()=>change(a.id,'ended'),true));});
   if(typeof selectedClassPermission==='function'&&!selectedClassPermission('assign')){
     box.querySelectorAll('input,select,button').forEach(e=>e.disabled=true);
     list.querySelectorAll('button').forEach(e=>{if(e.textContent!=='제출 현황·채점')e.disabled=true;});
@@ -2788,32 +2848,46 @@ async function openReport(parent,id,preset='') {
   parent.replaceChildren();
   const report=await api('submissions?assignment_id='+id),box=card(parent,report.problem.title+' · 제출 현황');
   if(report.assignment.migration_origin)box.append(el('p','로컬에서 이관한 과거 기록입니다. 이관 시각: '+stamp(report.assignment.migration_imported_at)+' · 학생 열람은 이관 검토 화면에서, 점수·피드백 공개는 기존 결과 공개 기능에서 확인해 주세요.'));
-  const filters=el('div',null,{className:'grid'}),search=field(filters,'학생 이름·번호','search'),submission=field(filters,'제출 상태','submission','','select'),grading=field(filters,'채점 상태','grading','','select');
+  const filterBar=el('div',null,{className:'report-filter-bar'});
+  const filters=el('div',null,{className:'report-filters'}),search=field(filters,'학생 이름·번호','search'),submission=field(filters,'제출 상태','submission','','select'),grading=field(filters,'채점 상태','grading','','select');
   option(submission,'','전체');['not_started','draft','submitted','resubmission_complete','revision_allowed'].forEach(s=>option(submission,s,status(s)));
   option(grading,'','전체');['ungraded','grading','graded','published'].forEach(s=>option(grading,s,status(s)));
   const sort=field(filters,'정렬','sort','','select');[['number','학생 번호순'],['submitted','제출순'],['ungraded','미채점 먼저']].forEach(([v,label])=>option(sort,v,label));
-  box.append(filters);
+  filterBar.append(filters,button('현황 새로고침',()=>openReport(parent,id),true));
+  box.append(filterBar);
+  const progress=el('div',null,{className:'report-progress'});
+  const progressSubmitted=el('span',null,{className:'report-progress-submitted'}),progressMissing=el('span',null,{className:'report-progress-missing'}),progressPending=el('span',null,{className:'report-progress-pending'});
+  add(progress,progressSubmitted,progressMissing,progressPending);
   const summary=el('p'),liveStatus=el('p','제출 현황을 약 8초마다 자동 확인합니다.',{className:'muted'}),list=el('div',null,{className:'roster-list'});
   liveStatus.setAttribute('role','status');liveStatus.setAttribute('aria-live','polite');
-  add(box,summary,liveStatus,list);
+  add(box,progress,summary,liveStatus,list);
   let rows=report.students;
   let previousSubmissions=new Map(rows.map(s=>[s.student_id,{submission_status:s.submission_status,current_version:Number(s.current_version)||0}]));
   function draw() {
-    summary.textContent='전체 '+rows.length+'명 · 제출 '+rows.filter(s=>['submitted','resubmission_complete'].includes(s.submission_status)).length+'명 · 마감 '+stamp(report.assignment.due_at);
+    const submittedRows=rows.filter(s=>['submitted','resubmission_complete'].includes(s.submission_status));
+    const pendingRows=submittedRows.filter(s=>['ungraded','grading'].includes(s.grading_status||'ungraded'));
+    const markProgress=(cell,count,label)=>{const text=label+' '+count+'명';cell.hidden=!count;cell.style.width=(rows.length?count/rows.length*100:0)+'%';cell.title=text;cell.setAttribute('aria-label',text);};
+    markProgress(progressSubmitted,submittedRows.length,'제출');
+    markProgress(progressMissing,rows.length-submittedRows.length,'미제출');
+    markProgress(progressPending,pendingRows.length,'채점 대기');
+    summary.textContent='전체 '+rows.length+'명 · 제출 '+submittedRows.length+'명 · 마감 '+stamp(report.assignment.due_at);
     list.replaceChildren();
     rows.filter(s=>(s.name+' '+s.number).includes(search.value)&&(!preset||(preset==='missing'?!['submitted','resubmission_complete'].includes(s.submission_status):['submitted','resubmission_complete'].includes(s.submission_status)&&(preset!=='pending'||['ungraded','grading'].includes(s.grading_status||'ungraded'))))&&(!submission.value||(s.submission_status||'not_started')===submission.value)&&(!grading.value||(s.grading_status||'ungraded')===grading.value)).sort((a,b)=>sort.value==='submitted'?String(a.submitted_at||'9999').localeCompare(String(b.submitted_at||'9999')):sort.value==='ungraded'?(Number(['graded','published'].includes(a.grading_status))-Number(['graded','published'].includes(b.grading_status))||Number(a.number||9999)-Number(b.number||9999)):Number(a.number||9999)-Number(b.number||9999)).forEach(s=>{
-      const row=el('div',null,{className:'card roster-row'});
-      add(row,el('h3',s.number+' '+s.name),el('p',status(s.submission_status)+' · '+status(s.grading_status||'ungraded')+' · '+stamp(s.submitted_at)));
-      if(s.version?.input_mode==='student_offline')add(row,el('p','설치판 오프라인 제출'+(s.offline_submitted_at?' · 기기 제출 '+stamp(s.offline_submitted_at):'')+(s.offline_arrived_late?' · 마감 뒤 도착(기기 제출 시각으로 정시 인정)':'')));
-      if(s.version)add(row,button('답안·채점',()=>gradeView(parent,report,s)));
-      const extension=field(row,'학생별 새 마감일','due','','datetime-local');
-      row.append(button('기한 연장',async()=>{await api('exception',{assignment_id:id,student_id:s.student_id,due_at:localDate(extension.value)});notice('기한을 변경했습니다.');},true));
-      const regrade=field(row,'재제출 후 새로 채점','regrade','','checkbox');regrade.checked=true;
-      row.append(button('재제출 허용',async()=>{await api('retake',{assignment_id:id,student_id:s.student_id,due_at:localDate(extension.value),allowed:true,regrade:regrade.checked});await openReport(parent,id);notice('재제출을 허용했습니다. 최초 답안은 보존됩니다.');},true),button('재제출 허용 회수',async()=>{await api('retake',{assignment_id:id,student_id:s.student_id,allowed:false});await openReport(parent,id);},true));list.append(row);
+      const row=el('div',null,{className:'card roster-row report-row'}),main=el('div',null,{className:'report-row-main'});
+      add(main,el('h3',s.number+' '+s.name),el('p',status(s.submission_status)+' · '+status(s.grading_status||'ungraded')+' · '+stamp(s.submitted_at)));
+      if(s.version?.input_mode==='student_offline')add(main,el('p','설치판 오프라인 제출'+(s.offline_submitted_at?' · 기기 제출 '+stamp(s.offline_submitted_at):'')+(s.offline_arrived_late?' · 마감 뒤 도착(기기 제출 시각으로 정시 인정)':'')));
+      row.append(main);
+      if(s.version)row.append(button('답안·채점',()=>gradeView(parent,report,s)));
+      const more=el('details',null,{className:'report-row-more'});
+      more.append(el('summary','기한·재제출'));
+      const extension=field(more,'학생별 새 마감일','due','','datetime-local');
+      more.append(button('기한 연장',async()=>{await api('exception',{assignment_id:id,student_id:s.student_id,due_at:localDate(extension.value)});notice('기한을 변경했습니다.');},true));
+      const regrade=field(more,'재제출 후 새로 채점','regrade','','checkbox');regrade.checked=true;
+      more.append(button('재제출 허용',async()=>{await api('retake',{assignment_id:id,student_id:s.student_id,due_at:localDate(extension.value),allowed:true,regrade:regrade.checked});await openReport(parent,id);notice('재제출을 허용했습니다. 최초 답안은 보존됩니다.');},true),button('재제출 허용 회수',async()=>{await api('retake',{assignment_id:id,student_id:s.student_id,allowed:false});await openReport(parent,id);},true));
+      row.append(more);list.append(row);
     });
   }
   search.oninput=draw;submission.onchange=grading.onchange=sort.onchange=draw;draw();
-  box.append(button('현황 새로고침',()=>openReport(parent,id),true));
   if(typeof reportExtras==='function')await reportExtras(parent,report);
   let polling=false;
   if(!stopped)timers.push(setInterval(async()=>{
@@ -2933,12 +3007,15 @@ async function gradeView(parent,report,student) {
     notice(confirm?'채점을 완료했습니다. 학생에게 공개하려면 결과 공개를 눌러 주세요.':'채점을 임시 저장했습니다.');
   }
   beforeNavigate=async()=>{if(dirty)await save(false);};
+  const index=report.students.indexOf(student),hasNext=index+1<report.students.length;
   const gradingActions=el('div',null,{className:'grading-actions'});
-  add(gradingActions,button('채점 임시 저장',()=>save(false),true),button('채점 완료 저장',()=>save(true)),button('결과 공개',async()=>{if(!gradeId)throw new Error('채점 완료 저장을 먼저 해 주세요.');await api('publish',{grading_id:gradeId});const [pubClass,pubText]=stampState('published');gradingStamp.className=pubClass;gradingStamp.textContent=pubText;notice('평가 결과를 공개했습니다.');},true),
+  const primaryActions=el('div',null,{className:'grading-primary-actions'}),secondaryActions=el('div',null,{className:'grading-secondary-actions'});
+  if(index>0)primaryActions.append(button('이전 학생',async()=>{await beforeNavigate();beforeNavigate=async()=>{};const previous=report.students.slice(0,index).reverse().find(s=>s.version);if(previous)await gradeView(parent,report,previous);},true));
+  primaryActions.append(button('채점 완료 저장',()=>save(true),hasNext));
+  if(hasNext)primaryActions.append(button('저장 후 다음 학생',async()=>{await save(true);const next=report.students.slice(index+1).find(s=>s.version);if(next)gradeView(parent,report,next);else await openReport(parent,report.assignment.id);}));
+  add(secondaryActions,button('채점 임시 저장',()=>save(false),true),button('결과 공개',async()=>{if(!gradeId)throw new Error('채점 완료 저장을 먼저 해 주세요.');await api('publish',{grading_id:gradeId});const [pubClass,pubText]=stampState('published');gradingStamp.className=pubClass;gradingStamp.textContent=pubText;notice('평가 결과를 공개했습니다.');},true),
     button('목록으로',()=>openReport(parent,report.assignment.id),true));
-  const index=report.students.indexOf(student);
-  if(index>0)gradingActions.append(button('이전 학생',async()=>{await beforeNavigate();beforeNavigate=async()=>{};const previous=report.students.slice(0,index).reverse().find(s=>s.version);if(previous)await gradeView(parent,report,previous);},true));
-  if(index+1<report.students.length)gradingActions.append(button('저장 후 다음 학생',async()=>{await save(true);const next=report.students.slice(index+1).find(s=>s.version);if(next)gradeView(parent,report,next);else await openReport(parent,report.assignment.id);},true));
+  add(gradingActions,primaryActions,secondaryActions);
   rubricPane.append(gradingActions);
   const history=await api('history?assignment_id='+report.assignment.id+'&student_id='+student.student_id);
   const historyBox=el('details');historyBox.append(el('summary','채점 수정·공개 이력'));history.forEach(h=>historyBox.append(el('p','답안 버전 '+h.version+' · '+stamp(h.created_at)+' · '+(h.public?'공개':'비공개')+' · '+(h.total_score??h.level??'피드백')+' · '+h.feedback)));answerPane.append(historyBox);
