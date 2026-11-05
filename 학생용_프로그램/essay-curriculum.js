@@ -89,7 +89,7 @@ function learningEditor(parent,p,getSubject){
     if(found.next_offset!==null)empty(results,'처음 100개를 표시했습니다. 검색어를 좁혀 주세요.');
   },true));
   // W15 Writing Scaffold Editor
-  const scaffoldBox = card(panel, '💡 글쓰기 비계 설정 (W15)');
+  const scaffoldBox = card(panel, '💡 글쓰기 비계 설정');
   const scWords = field(scaffoldBox, '핵심 낱말 (쉼표로 구분)', 'scaffoldWords', (p.learning?.scaffold?.keywords || []).join(', '));
   const scGraphic = field(scaffoldBox, '생각 정리 틀', 'scaffoldGraphic', p.learning?.scaffold?.graphic_organizer || '[관찰] → [까닭] → [결론]', 'text');
   const scStarters = field(scaffoldBox, '문장 시작 도우미 (한 줄에 하나씩)', 'scaffoldStarters', (p.learning?.scaffold?.sentence_starters || []).join('\n'), 'textarea');

@@ -23,7 +23,7 @@ async function stage4View(parent) {
   // ---------------------------------------------------------------------------
   // 1. W24: Evidence Search & Anchor Browsing
   // ---------------------------------------------------------------------------
-  const w24Card = card(wrap, '🔍 근거 자료 검색 및 출처 앵커 (W24)');
+  const w24Card = card(wrap, '🔍 근거 자료 검색 및 출처 앵커');
   w24Card.append(el('p', '교과 성취기준 및 학생 답안 버전에서 검증된 근거 문장을 검색하고 출처 앵커를 확인합니다.'));
   const searchBox = el('div', null, { className: 'form-group' });
   const qInput = field(searchBox, '검색어', 'w24_query', '증발');
@@ -53,7 +53,7 @@ async function stage4View(parent) {
   // ---------------------------------------------------------------------------
   // 2. W25: AI Virtual Deliberation (Multi-Perspective Comparison)
   // ---------------------------------------------------------------------------
-  const w25Card = card(wrap, '⚖️ AI 가상 협의 및 복수 관점 피드백 비교 (W25)');
+  const w25Card = card(wrap, '⚖️ AI 가상 협의 및 복수 관점 피드백 비교');
   w25Card.append(el('p', '교과 개념 타당성과 논리적 서술 구성의 두 초안을 비교합니다. 답안 미리보기와 외부 제공자·모델을 확인한 뒤 전송하며, 생성 결과는 점수에 반영되지 않는 교사용 초안입니다.'));
 
   const asgnPicker25 = field(w25Card, '과제 선택', 'w25_assignment', '', 'select');
@@ -112,7 +112,7 @@ async function stage4View(parent) {
       }));
       box.append(formBox);delibOutDiv.append(box);
   };
-  w25Card.append(button('가상 협의 초안 생성 (W25)', async () => {
+  w25Card.append(button('가상 협의 초안 생성', async () => {
     if (!asgnPicker25.value) {
       notice('과제를 선택해 주세요.');
       return;
@@ -140,7 +140,7 @@ async function stage4View(parent) {
   // ---------------------------------------------------------------------------
   // 3. W26: AI Batched Proposals & Cost Observability
   // ---------------------------------------------------------------------------
-  const w26Card = card(wrap, '📊 AI 일괄 제안 및 비용/토큰 관측 대시보드 (W26)');
+  const w26Card = card(wrap, '📊 AI 일괄 제안 및 비용/토큰 관측 대시보드');
   w26Card.append(el('p', '제출 답안 미리보기와 학생별 외부 처리 허용을 확인한 뒤 선택한 AI 제공자로 교사용 초안을 만듭니다. 제안은 자동 채점·공개되지 않습니다.'));
 
   const batchControlBox = el('div', null, { className: 'card', style: 'background: #fdfefe; margin-bottom: 12px;' });
@@ -236,7 +236,7 @@ async function stage4View(parent) {
   // ---------------------------------------------------------------------------
   // 4. W27: AI Provider Selection & Boundary Isolation
   // ---------------------------------------------------------------------------
-  const w27Card = card(wrap, '🔒 AI 제공자 설정 및 어댑터 격리 (W27)');
+  const w27Card = card(wrap, '🔒 AI 제공자 설정 및 어댑터 격리');
   w27Card.append(el('p', '지원 제공자: OpenAI, Claude, Gemini. 각 키는 교사 계정별로 암호화 저장됩니다. 키 추가·교체·삭제는 내 운영 설정에서 할 수 있고, 학교 전송 정책과 학생별 허용을 통과한 경우에만 요청을 보냅니다.'));
   const provDiv = el('div');
   w27Card.append(provDiv);
@@ -266,7 +266,7 @@ async function stage4View(parent) {
   // ---------------------------------------------------------------------------
   // 5. W33: Student Growth Portfolio & One-Page Report
   // ---------------------------------------------------------------------------
-  const w33Card = card(wrap, '🌱 학생 성장 포트폴리오 (W33)');
+  const w33Card = card(wrap, '🌱 학생 성장 포트폴리오');
   w33Card.append(el('p', '다회차 수정 궤적과 공개 승인된 관찰 기록을 모아 학생의 성장을 한눈에 확인합니다. (비공개 교사 관찰 메모는 학생 화면에 노출되지 않고 안전하게 제외됩니다.)'));
 
   const stuPicker = field(w33Card, '학생 선택', 'w33_student', '', 'select');
@@ -484,7 +484,7 @@ async function stage4View(parent) {
   // ---------------------------------------------------------------------------
   // 6. W34: Elementary School Record Draft Grounded in MOE 2026 Guidelines
   // ---------------------------------------------------------------------------
-  const w34Card = card(wrap, '📝 학교생활기록부 교과학습발달상황 문안 생성 (W34)');
+  const w34Card = card(wrap, '📝 학교생활기록부 교과학습발달상황 문안 생성');
   w34Card.append(el('p', '학생의 실제 답안과 성취수준, 피드백을 기반으로 교육부 초등학교 기재요령에 맞추어 문안을 객관적 사실 위주로 작성합니다.'));
 
   const moeLinkDiv = el('p', null, { style: 'background: #eef5fc; padding: 8px; border-radius: 6px;' });
@@ -530,7 +530,7 @@ async function stage4View(parent) {
         });
       }
 
-      dBox.append(button('문안 승인 및 확정 저장 (W34)', async () => {
+      dBox.append(button('문안 승인 및 확정 저장', async () => {
         const res = await api('school-record-save', {
           class_id: currentClassId,
           student_id: stuPicker34.value,
@@ -570,7 +570,7 @@ async function stage4View(parent) {
   // ---------------------------------------------------------------------------
   // 7. W35: Education Office CSV Prototype Adapter
   // ---------------------------------------------------------------------------
-  const w35Card = card(wrap, '📁 교육청 CSV 연계 시제품 (W35)');
+  const w35Card = card(wrap, '📁 교육청 CSV 연계 시제품');
   w35Card.append(el('p', '교육청 서식 연계를 위한 범용 매핑 시제품입니다. 수식 인젝션 방어 및 표준 RFC 4180 규격을 준수합니다. 공식 나이스 직접 연동은 교육청 표준 확정 후 제공됩니다.', { className: 'muted' }));
 
   const csvPrevDiv = el('div');
@@ -595,7 +595,7 @@ async function stage4View(parent) {
   // ---------------------------------------------------------------------------
   // 8. W36: Conditional Retention & Deletion Policy (Dual Cryptographic Auth)
   // ---------------------------------------------------------------------------
-  const w36Card = card(wrap, '🛡️ 데이터 보유·삭제 정책 및 2인 승인 안전 삭제 (W36)');
+  const w36Card = card(wrap, '🛡️ 데이터 보유·삭제 정책 및 2인 승인 안전 삭제');
   w36Card.append(el('p', '개인정보보호 및 학사 기준에 따라 보존 기간을 설정하며, 삭제 시에는 반드시 관리자/동료 교사의 비밀번호 2차 승인이 요구됩니다. 불변 백업은 영구 보존됩니다.'));
 
   const retBox = el('div', null, { className: 'card' });

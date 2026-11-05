@@ -703,7 +703,7 @@ function renderPeerReviewCard(parent, assignmentId) {
 // Teacher Peer Review Moderation Panel
 // -----------------------------------------------------------------------------
 async function renderTeacherPeerReviewsPanel(parent, assignmentId) {
-  const box = card(parent, '🤝 동료 피드백 관리 및 검토 (W19)');
+  const box = card(parent, '🤝 동료 피드백 관리 및 검토');
 
   const assignPairsBtn = button('동료 피드백 짝 자동 배정하기', async () => {
     if (confirm('학급 학생들을 서로 1:1 익명 짝으로 배정하시겠습니까?')) {
@@ -775,11 +775,11 @@ async function renderTeacherPeerReviewsPanel(parent, assignmentId) {
 // -----------------------------------------------------------------------------
 function renderStage3TeacherTools(parent, assignmentId, studentId, studentName) {
   const wrap = el('div', null, { className: 'card stage3-teacher-tools' });
-  wrap.append(el('h3', '🎙️ 맞춤 피드백 및 지원 설정 (W15 · W17)'));
+  wrap.append(el('h3', '🎙️ 맞춤 피드백 및 지원 설정'));
 
   // 1. Voice Feedback & Text Alternative
   const vfDetails = el('details');
-  vfDetails.append(el('summary', '🎤 교사 음성 피드백 & 텍스트 대안 작성 (W17)'));
+  vfDetails.append(el('summary', '🎤 교사 음성 피드백 & 텍스트 대안 작성'));
   const vfBox = el('div', null, { style: 'padding: 10px 0;' });
   const textAlt = field(vfBox, '텍스트 대안 (필수: 음성을 듣지 못하는 학생을 위한 글 피드백)', 'vf_text', '', 'textarea');
   textAlt.placeholder = '음성으로 말씀하신 내용과 같은 뜻의 피드백을 글로 작성해 주세요.';
@@ -806,7 +806,7 @@ function renderStage3TeacherTools(parent, assignmentId, studentId, studentName) 
 
   // 2. Support Profile Accommodations
   const spDetails = el('details');
-  spDetails.append(el('summary', '🎧 학생 맞춤 지원 프로필 설정 (W15 확장)'));
+  spDetails.append(el('summary', '🎧 학생 맞춤 지원 프로필 설정'));
   const spBox = el('div', null, { style: 'padding: 10px 0;' });
   const modeField = field(spBox, '선호 응답 방식', 'sp_mode', 'text', 'select');
   [['text', '기본 글 작성'], ['drawing', '그림/도형 중심'], ['mixed', '글 + 그림 복합'], ['voice_alternative', '음성 보조 대안']].forEach(([v, l]) => option(modeField, v, l));

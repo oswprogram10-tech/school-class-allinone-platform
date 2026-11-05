@@ -926,8 +926,8 @@ test('Question Types UI: score editing persists to max_score and binds correctly
 
   vm.runInContext("problems = [__prob];", h.context);
   await vm.runInContext("problemView($('workspace'))", h.context);
-  const probBtn = all(h.elements.workspace).find(n => n.tagName === 'BUTTON' && (n.textContent || '').includes('배점 테스트'));
-  assert.ok(probBtn, 'found existing problem button');
+  const probBtn = all(h.elements.workspace).find(n => n.tagName === 'BUTTON' && n.textContent === '수정');
+  assert.ok(probBtn, 'found existing problem edit button');
   await probBtn.onclick();
   const pointsInput = all(h.elements.workspace).find(n => n.name === 'q_points');
   assert.ok(pointsInput);
@@ -1786,4 +1786,115 @@ test('A05 curriculum import clearly assigns teacher responsibility and requires 
   responsibility.checked=true;responsibility.onchange();assert.equal(save.disabled,false);
   await save.onclick();
   assert.equal(imports.length,1);assert.equal(imports[0].reviewed,true);
+});
+
+// UI-PLT-06: teacher work views show lists first, fold creation forms, and keep
+// exactly one filled primary action per decision in the card.
+function workPanels(root) {
+  return root.children.filter(n => n instanceof Element && n.tagName === 'SECTION' && (n.className || '').split(' ').includes('card'));
+}
+function foldDetails(root, title) {
+  return all(root).find(n => n.tagName === 'DETAILS' && n.querySelector('h2')?.textContent === title);
+}
+
+test('Teacher work UI: classView lists students before the forms and folds class creation',async()=>{
+  const h=harness(async()=>({ok:true,json:async()=>({})}));
+  vm.runInContext("classId='c1';classes=[{id:'c1',name:'5-2',owner:true}];",h.context);
+  h.context.fetch=async(url)=>{
+    if(url.includes('/students'))return {ok:true,json:async()=>([
+      {id:'s1',login:'5-2-01',number:1,name:'김민준'},
+      {id:'s2',login:'5-2-02',number:2,name:'이서연'}
+    ])};
+    return {ok:true,json:async()=>({})};
+  };
+  await vm.runInContext("classView($('workspace'))",h.context);
+  const panels=workPanels(h.elements.workspace);
+  assert.equal(panels[0].querySelector('h2').textContent,'학생 등록');
+  assert.equal(panels[1].querySelector('h2').textContent,'학생 목록');
+  const creation=foldDetails(h.elements.workspace,'새 학급 만들기');
+  assert.ok(creation,'class creation fold exists');
+  assert.equal(creation.open,false,'class creation starts folded when a class is selected');
+  const rows=all(h.elements.workspace).filter(n=>(n.className||'').split(' ').includes('roster-row'));
+  assert.equal(rows.length,2);
+  rows.forEach(row=>{
+    const manage=row.querySelector('.roster-manage');
+    assert.ok(manage,'each roster row folds its management controls');
+    const reissue=all(manage).find(n=>n.tagName==='BUTTON'&&n.textContent==='접속 코드 재발급');
+    assert.ok(reissue,'reissue button stays inside the roster management fold');
+  });
+});
+
+test('Teacher work UI: assignmentView shows the list first and folds deployment when assignments exist',async()=>{
+  const h=harness(async()=>({ok:true,json:async()=>({})}));
+  vm.runInContext("classId='c1';classes=[{id:'c1',name:'5-2',owner:true}];assignments=[{id:'a1',class_id:'c1',title:'증발 과제',state:'active',due_at:null}];problems=[];",h.context);
+  h.context.fetch=async(url)=>{
+    if(url.includes('/students'))return {ok:true,json:async()=>[]};
+    return {ok:true,json:async()=>({})};
+  };
+  await vm.runInContext("assignmentView($('workspace'))",h.context);
+  const panels=workPanels(h.elements.workspace);
+  assert.equal(panels[0].querySelector('h2').textContent,'과제·제출 현황');
+  const deployment=foldDetails(h.elements.workspace,'새 과제 배포');
+  assert.ok(deployment,'deployment fold exists');
+  assert.equal(deployment.open,false,'deployment starts folded when assignments exist');
+  const meta=all(h.elements.workspace).find(n=>(n.className||'').split(' ').includes('assignment-meta'));
+  const metaText=all(meta).map(n=>n.textContent).join(' ');
+  assert.ok(metaText.includes('마감 없음'),'a missing due date reads 마감 없음');
+  const more=all(h.elements.workspace).find(n=>(n.className||'').split(' ').includes('assignment-more'));
+  assert.ok(more,'status changes fold exists on the assignment row');
+  const moreButtons=all(more).filter(n=>n.tagName==='BUTTON').map(n=>n.textContent);
+  assert.ok(moreButtons.includes('마감'));
+  assert.ok(moreButtons.includes('종료'));
+});
+
+test('Teacher work UI: assignmentView opens deployment when the class has no assignments',async()=>{
+  const h=harness(async()=>({ok:true,json:async()=>({})}));
+  vm.runInContext("classId='c1';classes=[{id:'c1',name:'5-2',owner:true}];assignments=[];problems=[];",h.context);
+  h.context.fetch=async(url)=>{
+    if(url.includes('/students'))return {ok:true,json:async()=>[]};
+    return {ok:true,json:async()=>({})};
+  };
+  await vm.runInContext("assignmentView($('workspace'))",h.context);
+  const deployment=foldDetails(h.elements.workspace,'새 과제 배포');
+  assert.ok(deployment,'deployment fold exists');
+  assert.equal(deployment.open,true,'deployment is open when the class has no assignments');
+});
+
+test('Teacher work UI: gradeView has one filled primary action',async()=>{
+  const h=harness(async()=>({ok:true,json:async()=>({})}));
+  h.context.fetch=async(url)=>{
+    if(url.includes('/history'))return {ok:true,json:async()=>[]};
+    return {ok:true,json:async()=>({})};
+  };
+  const report={
+    assignment:{id:'a1',title:'증발 실험 서술형'},
+    problem:{id:'p1',title:'증발 원리',body:'증발을 설명하세요.',model_answer:'모범 답안',evaluation_mode:'score',rubrics:[{id:'r1',label:'핵심 개념',max_score:5,description:'입자 운동 설명'}]},
+    students:[
+      {student_id:'s1',number:1,name:'김민준',grading_status:'ungraded',version:{id:'v1',body:'물이 수증기로 변합니다.'},grade:null},
+      {student_id:'s2',number:2,name:'이서연',grading_status:'ungraded',version:{id:'v2',body:'물이 기체가 됩니다.'},grade:null}
+    ]
+  };
+  h.context.__report=report;h.context.__student=report.students[0];
+  await vm.runInContext("gradeView($('workspace'),__report,__student)",h.context);
+  const primaries=all(h.elements.workspace).filter(n=>n.tagName==='BUTTON'&&(n.className||'').split(' ').includes('button-primary'));
+  assert.equal(primaries.length,1);
+  assert.equal(primaries[0].textContent,'저장 후 다음 학생');
+});
+test('Teacher work UI: openReport from dashboard switches to teacher-work-view',async()=>{
+  const h=harness(async()=>({ok:true,json:async()=>({})}));
+  const classes=new Set(['dashboard-view']);
+  h.context.document.body.classList={
+    add:value=>classes.add(value),
+    remove:value=>classes.delete(value),
+    contains:value=>classes.has(value),
+    toggle:(value,force)=>{if(force===undefined)force=!classes.has(value);if(force)classes.add(value);else classes.delete(value);return classes.has(value);},
+  };
+  const report={assignment:{id:'a1',title:'증발 실험 서술형',due_at:null},problem:{id:'p1',title:'증발 원리'},students:[]};
+  h.context.fetch=async url=>{
+    if(url.includes('submissions'))return {ok:true,json:async()=>report};
+    return {ok:true,json:async()=>({})};
+  };
+  await vm.runInContext("openReport($('workspace'),'a1')",h.context);
+  assert.equal(classes.has('teacher-work-view'),true,'report opens with the teacher work style');
+  assert.equal(classes.has('dashboard-view'),false,'report removes the dashboard style');
 });
