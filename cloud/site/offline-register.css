@@ -1,3 +1,132 @@
-.registration-header{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:88px}.registration-header>a:last-child{font-size:14px}.registration-main{max-width:824px;padding-top:64px;padding-bottom:80px}.registration-eyebrow{font-size:14px;color:var(--slate)}.registration-main h1{font-family:var(--font-serif);font-size:clamp(32px,5vw,50px);letter-spacing:-.04em;line-height:1.3;margin:20px 0}.registration-lead{color:var(--slate);margin-bottom:32px}.registration-notice{padding:20px 24px;background:var(--peach);color:var(--sienna);border-radius:16px;font-size:15px}.registration-main form{padding:28px 0;border-bottom:1px solid var(--hairline)}.registration-main label{display:block;font-size:15px;font-weight:600;margin-bottom:10px}.registration-main select,.registration-main input{font:inherit;padding:12px 14px;border:1px solid #8b9098;border-radius:8px;width:100%;min-height:48px;background:white;color:var(--ink)}.registration-main button{font:inherit}.registration-main button:disabled{cursor:default;background:var(--mist);color:var(--slate);border-color:var(--hairline)}.registration-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.registration-actions .pill{height:auto;min-height:48px;padding:10px 20px}#account-state,#expires,.registration-footnote{font-size:14px;color:var(--slate)}#code-panel{padding:28px 0;border-bottom:1px solid var(--hairline)}#code-panel h2{font-size:22px}#code-panel p{font-size:14px}#registration-code{font-family:monospace;font-size:15px;overflow:auto}.registration-steps{padding-left:22px;margin-top:32px;font-size:15px}.registration-steps li+li{margin-top:12px}[hidden]{display:none!important}@media(max-width:540px){.registration-main{padding-top:32px;padding-bottom:48px}.registration-header{min-height:76px}.registration-actions .pill{flex:1}.registration-notice{padding:18px}}
+/* 오프라인 기기 등록 — public-home.css와 tokens.css의 --tg-* 토큰 사용. */
+.registration-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 88px;
+}
+.registration-header > a:last-child { font-size: 14px; }
+.registration-main {
+  max-width: 824px;
+  padding-top: 64px;
+  padding-bottom: 80px;
+}
+.registration-eyebrow {
+  font-size: 14px;
+  color: var(--tg-text-muted);
+}
+.registration-main h1 {
+  font-family: var(--tg-font);
+  font-size: clamp(32px, 5vw, 50px);
+  letter-spacing: -.04em;
+  line-height: 1.3;
+  margin: 20px 0;
+  color: var(--tg-text);
+}
+.registration-lead {
+  color: var(--tg-text-muted);
+  margin-bottom: 32px;
+}
+.registration-notice {
+  padding: 20px 24px;
+  background: var(--tg-accent-soft);
+  color: var(--tg-accent-text);
+  border-radius: var(--tg-radius);
+  font-size: 15px;
+}
+.registration-main form {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--tg-line);
+}
+.registration-main label {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--tg-text);
+}
+.registration-main select,
+.registration-main input {
+  font: inherit;
+  padding: 12px 14px;
+  border: 1px solid var(--tg-line-strong);
+  border-radius: var(--tg-radius-sm);
+  width: 100%;
+  min-height: 48px;
+  background: var(--tg-surface);
+  color: var(--tg-text);
+}
+.registration-main button { font: inherit; }
+.registration-main button:disabled {
+  cursor: default;
+  background: var(--tg-surface-2);
+  color: var(--tg-text-muted);
+  border-color: var(--tg-line);
+}
+.registration-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.registration-actions .pill {
+  height: auto;
+  min-height: 48px;
+  padding: 10px 20px;
+}
+#account-state,
+#expires,
+.registration-footnote {
+  font-size: 14px;
+  color: var(--tg-text-muted);
+}
+#code-panel {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--tg-line);
+}
+#code-panel h2 { font-size: 22px; }
+#code-panel p { font-size: 14px; }
+#registration-code {
+  font-family: monospace;
+  font-size: 15px;
+  overflow: auto;
+}
+.registration-steps {
+  padding-left: 22px;
+  margin-top: 32px;
+  font-size: 15px;
+}
+.registration-steps li + li { margin-top: 12px; }
+[hidden] { display: none !important; }
 
-#assignments-panel{border:1px solid #8d929c;border-radius:12px;margin:24px 0;padding:20px}#assignments-panel[hidden]{display:none}#assignments-list label{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:400}#assignments-list input{width:20px;height:20px;flex:0 0 20px}#assignments-list span{overflow-wrap:anywhere}
+@media (max-width: 540px) {
+  .registration-main {
+    padding-top: 32px;
+    padding-bottom: 48px;
+  }
+  .registration-header { min-height: 76px; }
+  .registration-actions .pill { flex: 1; }
+  .registration-notice { padding: 18px; }
+}
+
+#assignments-panel {
+  border: 1px solid var(--tg-line-strong);
+  border-radius: var(--tg-radius-sm);
+  margin: 24px 0;
+  padding: 20px;
+}
+#assignments-panel[hidden] { display: none; }
+#assignments-list label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 48px;
+  font-weight: 400;
+}
+#assignments-list input {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+}
+#assignments-list span { overflow-wrap: anywhere; }

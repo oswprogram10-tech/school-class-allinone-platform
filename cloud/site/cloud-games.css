@@ -1,7 +1,7 @@
 /* Scoped to the game console. Same-color surfaces with raised/inset shadows. */
 body.game-console {
-  --console-base: #e7eae6; --console-light: #fff; --console-shadow: #c0c8c0;
-  --console-ink: #25352e; --console-muted: #596a62; --console-accent: #205844;
+  --console-base: var(--tg-surface-2); --console-light: var(--tg-surface); --console-shadow: var(--tg-line);
+  --console-ink: var(--tg-text); --console-muted: var(--tg-text-muted); --console-accent: var(--tg-accent-text);
   --console-raised: 7px 7px 14px var(--console-shadow), -7px -7px 14px var(--console-light);
   --console-inset: inset 4px 4px 8px var(--console-shadow), inset -4px -4px 8px var(--console-light);
   margin: 0; background: var(--console-base); color: var(--console-ink); font-size: 15px; line-height: 1.55;
@@ -19,7 +19,7 @@ body.game-console {
 .game-console .primary { color: var(--console-accent); font-weight: 700; }
 .game-console button:active, .game-console .button:active { box-shadow: var(--console-inset); }
 .game-console button:disabled { cursor: not-allowed; opacity: .6; }
-.game-console :is(button, a, input, select, textarea, summary):focus-visible { outline: 3px solid #24735c; outline-offset: 4px; }
+.game-console :is(button, a, input, select, textarea, summary):focus-visible { outline: 3px solid var(--tg-focus); outline-offset: 4px; }
 .game-console .console-main { max-width: 1320px; padding: 30px 30px 60px; }
 .game-console .console-context { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
 .game-console .console-eyebrow { margin: 0 0 5px; color: var(--console-muted); font-size: 12px; }
@@ -31,7 +31,7 @@ body.game-console {
 .game-console .class-context { width: 210px; flex: 0 0 210px; }
 .game-console .class-context label { margin: 0 0 6px; font-size: 12px; color: var(--console-muted); }
 .game-console :is(input, select, textarea) { border: 0; border-radius: 11px; background: var(--console-base); color: var(--console-ink); box-shadow: var(--console-inset); }
-.game-console :is(input[type="checkbox"], input[type="radio"]) { width: 20px; height: 20px; min-height: 20px; accent-color: #24735c; box-shadow: none; flex: 0 0 auto; }
+.game-console :is(input[type="checkbox"], input[type="radio"]) { width: 20px; height: 20px; min-height: 20px; accent-color: var(--tg-focus); box-shadow: none; flex: 0 0 auto; }
 .game-console label { margin: 12px 0; }
 .game-console label:has(> input[type="checkbox"]), .game-console label:has(> input[type="radio"]) { display: flex; align-items: flex-start; gap: 8px; }
 .game-console .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 26px 0 16px; }
@@ -51,9 +51,9 @@ body.game-console {
 .game-console .game-tile > .game-cover { margin-bottom: 18px; }
 .game-console .game-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; box-shadow: inset 2px 2px 4px var(--console-shadow), inset -2px -2px 4px var(--console-light); color: var(--console-accent); font-size: 12px; font-weight: 500; vertical-align: middle; }
 .game-console .room-state { margin-bottom: 11px; justify-self: start; align-self: start; }
-.game-console .room-state.is-live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #267247; }
-.game-console .room-state.is-blocked::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #b45309; }
-.game-console .room-state.is-blocked { color: #8a5a12; }
+.game-console .room-state.is-live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--tg-accent-text); }
+.game-console .room-state.is-blocked::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--tg-warning); }
+.game-console .room-state.is-blocked { color: var(--tg-warning); }
 .game-console .game-meta { color: var(--console-muted); }
 .game-console .game-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
 .game-console .game-actions > * { margin: 0; }
@@ -67,7 +67,7 @@ body.game-console {
 .game-console .console-help, .game-console .game-more { margin: 18px 0 0; color: var(--console-muted); font-size: 13px; }
 .game-console summary { cursor: pointer; padding: 8px 0; }
 .game-console .game-more button, .game-console .game-more a { margin: 8px 8px 8px 0; }
-.game-console .danger-action { color: #8a3831; }
+.game-console .danger-action { color: var(--tg-danger); }
 .game-console .browse-callout { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 28px; padding: 22px; border-radius: 14px; box-shadow: var(--console-raised); }
 .game-console .browse-callout h3 { margin: 0; }
 .game-console .browse-callout p { margin: 6px 0 0; color: var(--console-muted); font-size: 13px; }
@@ -80,9 +80,9 @@ body.game-console {
 .game-console #share-search label { margin: 0 0 6px; color: var(--console-muted); font-size: 12px; }
 .game-console .discovery-results > section, .game-console #panel-manage > section { margin-bottom: 30px; }
 .game-console .console-dialog { width: min(550px, calc(100vw - 40px)); max-height: calc(100dvh - 40px); padding: 26px; border: 0; border-radius: 20px; color: var(--console-ink); background: var(--console-base); box-shadow: var(--console-raised); overflow: auto; }
-.game-console .console-dialog::backdrop { background: #15291f66; backdrop-filter: blur(3px); }
+.game-console .console-dialog::backdrop { background: color-mix(in srgb, var(--tg-text) 40%, transparent); backdrop-filter: blur(3px); }
 .game-console .dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-.game-console .game-join-qr { width: max-content; max-width: 100%; padding: 16px; margin: 20px auto; background: #fff; border-radius: 10px; }
+.game-console .game-join-qr { width: max-content; max-width: 100%; padding: 16px; margin: 20px auto; background: var(--tg-surface); border-radius: 10px; }
 .game-console .game-join-qr img { max-width: 100%; }
 .game-console #console-feedback { position: fixed; display: flex; align-items: flex-start; gap: 16px; z-index: 100; left: 50%; bottom: 90px; transform: translateX(-50%); width: max-content; max-width: min(650px, calc(100vw - 40px)); max-height: 35dvh; overflow: auto; margin: 0; padding: 18px 22px; border-radius: 15px; color: var(--console-ink); background: var(--console-base); box-shadow: var(--console-raised); }
 .game-console #notice { margin: 0; overflow-wrap: anywhere; }
@@ -91,7 +91,7 @@ body.game-console {
 .game-console .game-report-card { margin-top: 18px; overflow-x: auto; }
 .game-console .game-report-card h3 { margin: 0 0 6px; }
 .game-console .game-report-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
-.game-console .game-report-table th, .game-console .game-report-table td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--console-shadow, rgba(0, 0, 0, .15)); white-space: nowrap; }
+.game-console .game-report-table th, .game-console .game-report-table td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--console-shadow, var(--tg-line)); white-space: nowrap; }
 .game-console .game-report-table th { font-weight: 600; }
 @media (max-width: 1100px) {
   .game-console .console-header { flex-wrap: wrap; gap: 12px 22px; padding: 16px 24px; }
@@ -107,9 +107,24 @@ body.game-console {
   .game-console .discovery-filters label { margin: 0; }
 }
 @media (max-width: 600px) {
-  .game-console .console-header { padding: 14px 16px; }
-  .game-console .console-links { font-size: 11px; gap: 12px; }
-  .game-console .console-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+  .game-console .console-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 10px 14px;
+    padding: 14px 16px;
+  }
+  .game-console .console-brand { grid-column: 1; }
+  .game-console .console-links {
+    grid-column: 2;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    margin-left: 0;
+    gap: 8px 10px;
+    font-size: 11px;
+  }
+  .game-console .console-links .theme-toggle { min-height: 32px; padding: 4px 10px; font-size: 11px; }
+  .game-console .console-tabs { grid-column: 1 / -1; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
   .game-console .console-tabs button { padding: 8px 4px; font-size: 12px; }
   .game-console .console-main { padding: 24px 18px 40px; }
   .game-console .console-context { align-items: stretch; flex-direction: column; }
@@ -125,6 +140,7 @@ body.game-console {
   .game-console .section-heading button { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .game-console button, .game-console .button { transition: none; } }
+/* High-contrast exception: forced palette is intentional and outside the token theme. */
 body.game-console.theme-high-contrast { --console-base: #000; --console-ink: #fff; --console-muted: #ddd; --console-accent: #ff0; --console-light: #000; --console-shadow: #000; --console-raised: none; --console-inset: none; }
 .game-console.theme-high-contrast :is(.game-cover, .empty-state, .game-badge, .console-dialog, #console-feedback) { border: 1px solid currentColor; }
 @media (forced-colors: active) {

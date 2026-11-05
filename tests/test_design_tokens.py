@@ -25,6 +25,9 @@ class DesignTokenTests(unittest.TestCase):
         cls.light = block(cls.css, ":root")
         cls.dark = block(cls.css, ':root[data-theme="dark"]')
         cls.theme = (ROOT / "학생용_프로그램/theme.js").read_text(encoding="utf-8")
+        cls.public_css = (ROOT / "cloud/site/tokens.css").read_text(encoding="utf-8")
+        cls.public_light = block(cls.public_css, ":root")
+        cls.public_dark = block(cls.public_css, ':root[data-theme="dark"]')
 
     def test_fixed_and_light_tokens_match(self):
         expected = {**TOKENS["fixed"],
@@ -37,6 +40,37 @@ class DesignTokenTests(unittest.TestCase):
         for name, value in TOKENS["themed"].items():
             self.assertIn(name, self.dark, name)
             self.assertEqual(self.dark[name], re.sub(r"\s+", "", value["dark"]), name)
+
+    def test_public_tokens_match(self):
+        expected = {**TOKENS["fixed"],
+                    **{name: value["light"] for name, value in TOKENS["themed"].items()}}
+        for name, value in expected.items():
+            self.assertIn(name, self.public_light, name)
+            self.assertEqual(self.public_light[name], re.sub(r"\s+", "", value), name)
+        for name, value in TOKENS["themed"].items():
+            self.assertIn(name, self.public_dark, name)
+            self.assertEqual(self.public_dark[name], re.sub(r"\s+", "", value["dark"]), name)
+
+    def test_public_pages_load_tokens_first(self):
+        pages = [
+            "school-admin.html", "guardian.html", "notifications.html",
+            "downloads.html", "marketplace.html", "offline-register.html",
+            "online-scope.html", "apps.html",
+        ]
+        for page in pages:
+            html = (ROOT / "cloud/site" / page).read_text(encoding="utf-8")
+            styles = re.findall(r'<link[^>]+rel="stylesheet"[^>]*href="([^"]+)"', html)
+            self.assertIn("/tokens.css", styles, page)
+            token_index = styles.index("/tokens.css")
+            self.assertEqual(token_index, 0, f"{page}: tokens.css must load first")
+            self.assertIn('src="/학생용_프로그램/theme.js"', html, page)
+            self.assertIn('id="theme-toggle"', html, page)
+
+    def test_cloud_games_uses_essay_tokens_and_theme(self):
+        html = (ROOT / "cloud/site/cloud-games.html").read_text(encoding="utf-8")
+        self.assertIn("/학생용_프로그램/theme.js", html)
+        self.assertIn('id="theme-toggle"', html)
+        self.assertNotIn("/tokens.css", html)
 
     def test_theme_helper_uses_the_shared_key_and_light_default(self):
         self.assertIn('"thinkgrow-theme"', self.theme)

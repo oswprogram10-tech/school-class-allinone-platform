@@ -1,22 +1,23 @@
 /* 생각쑥쑥 공개 홈페이지 — 로그인 전 소개 페이지 전용 스타일.
-   DESIGN.md 토큰 기준: 흰 배경, 잉크 블랙, 알약 버튼, 24px 카드, 복숭아색 1곳. */
+   색·글꼴·모서리는 tokens.css의 --tg-* 토큰을 따른다. */
 
 :root {
-  --ink: #17191c;
-  --paper: #ffffff;
-  --mist: #f2f2f3;
-  --fog: #fafafb;
-  --slate: #626772;
-  --ash: #696d77;
-  --peach: #fbe1d1;
-  --sienna: #5d2a1a;
-  --hairline: #ececec;
-  --radius-card: 24px;
-  --radius-artifact: 20px;
-  --font-serif: "Noto Serif KR", "나눔명조", "바탕", Batang, "AppleMyungjo", Georgia, serif;
-  --font-sans: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", Roboto, sans-serif;
+  /* Legacy names kept for older rules; each points at a shared token. */
+  --ink: var(--tg-text);
+  --paper: var(--tg-surface);
+  --mist: var(--tg-surface-2);
+  --fog: var(--tg-bg);
+  --slate: var(--tg-text-muted);
+  --ash: var(--tg-text-muted);
+  --peach: var(--tg-accent-soft);
+  --sienna: var(--tg-accent-text);
+  --hairline: var(--tg-line);
+  --radius-card: var(--tg-radius);
+  --radius-artifact: var(--tg-radius);
+  --font-serif: var(--tg-font);
+  --font-sans: var(--tg-font);
   --page-max: 1200px;
-  --shadow-artifact: 0 0 0 1px rgba(4, 23, 43, 0.05), 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --shadow-artifact: var(--tg-shadow);
 }
 
 * { box-sizing: border-box; }
@@ -25,9 +26,9 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-sans);
+  background: var(--tg-bg);
+  color: var(--tg-text);
+  font-family: var(--tg-font);
   font-size: 17px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -38,7 +39,7 @@ a { color: inherit; }
 h1, h2, h3, p { word-break: keep-all; overflow-wrap: anywhere; }
 
 :focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--tg-focus);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -81,8 +82,8 @@ h1, h2, h3, p { word-break: keep-all; overflow-wrap: anywhere; }
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
 }
 .pill-lg { min-width: 168px; }
-.pill-solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.pill-solid:hover { background: #2c2f34; }
+.pill-solid { background: var(--tg-text); color: var(--tg-surface); border-color: var(--tg-text); }
+.pill-solid:hover { filter: brightness(1.12); }
 .pill-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
 .pill-ghost:hover { background: var(--mist); }
 .pill:active { transform: translateY(1px); }
@@ -93,11 +94,11 @@ h1, h2, h3, p { word-break: keep-all; overflow-wrap: anywhere; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--tg-surface);
   transition: background-color 200ms ease, box-shadow 200ms ease;
 }
 .site-header.scrolled {
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--tg-surface);
   box-shadow: 0 1px 0 var(--hairline);
 }
 
@@ -276,8 +277,8 @@ h1, h2, h3, p { word-break: keep-all; overflow-wrap: anywhere; }
 .hero-card-submit { background: var(--peach); }
 .hero-card-submit .hero-card-title,
 .hero-card-submit .submit-num { color: var(--sienna); }
-.hero-card-submit .mock-tag { color: var(--sienna); border-color: rgba(93, 42, 26, 0.4); }
-.hero-card-submit .donut-track { stroke: rgba(93, 42, 26, 0.25); }
+.hero-card-submit .mock-tag { color: var(--sienna); border-color: var(--tg-accent-text); }
+.hero-card-submit .donut-track { stroke: var(--tg-accent-text); }
 .hero-card-submit .donut-value { stroke: var(--sienna); }
 
 .mock-tag {
@@ -289,7 +290,7 @@ h1, h2, h3, p { word-break: keep-all; overflow-wrap: anywhere; }
   padding: 2px 8px;
   margin: 0 0 10px;
 }
-.mock-tag-peach { color: var(--sienna); border-color: rgba(93, 42, 26, 0.4); }
+.mock-tag-peach { color: var(--sienna); border-color: var(--tg-accent-text); }
 
 .task-list {
   list-style: none;
