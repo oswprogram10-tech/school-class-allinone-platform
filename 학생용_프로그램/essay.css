@@ -1711,8 +1711,6 @@ body.theme-high-contrast .dashboard-warning {
 /* --------------------------------------------------------------------------
    Sign-in: split story and credentials
    -------------------------------------------------------------------------- */
-body.auth-booting .app-header,
-body.auth-view .app-header,
 body.auth-booting footer,
 body.auth-view footer {
   display: none !important;
@@ -3975,5 +3973,68 @@ body[data-role="student"] #workspace .short-answer-input {
 }
 body[data-role="student"] #workspace .qtype-student-widget {
   color: var(--tg-text);
+}
+
+/* UI review follow-ups: button rows, sort label, toolkit clearance, recovery list, folded notes. */
+.grading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tg-space-2);
+  margin: var(--tg-space-2) 0;
+}
+.grading-actions > button {
+  margin: 0;
+}
+.teacher-action-sort-label {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+@media (min-width: 901px) {
+  .grading-rubric-pane.card {
+    margin-right: 64px;
+  }
+}
+.recovery-item {
+  padding: var(--tg-space-3) 0;
+}
+.recovery-item + .recovery-item {
+  border-top: 1px solid var(--tg-line);
+}
+.recovery-time {
+  margin: 0 0 6px;
+  color: var(--tg-text-muted);
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+  white-space: nowrap;
+}
+.recovery-body {
+  margin: 0 0 var(--tg-space-2);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--tg-text);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.dashboard-section-summary {
+  margin-bottom: 6px;
+}
+.dashboard-section-details {
+  margin: 0 0 var(--tg-space-2);
+}
+.dashboard-section-details > summary {
+  min-height: 32px;
+  padding: 0;
+  color: var(--tg-accent-text);
+  font-size: var(--tg-text-sm);
+  font-weight: 600;
+}
+.dashboard-section-details > p {
+  margin: 6px 0 0;
 }
 

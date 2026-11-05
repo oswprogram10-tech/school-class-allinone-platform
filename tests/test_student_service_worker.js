@@ -14,7 +14,8 @@ const APP_PAGE = page('essay.html');
 const APP_JS = page('essay-app.js');
 const APP_CSS = page('essay.css');
 const WIDGET = page('help-request-widget.js');
-const SHELL = [APP_PAGE, APP_CSS, APP_JS, WIDGET];
+const THEME = page('theme.js');
+const SHELL = [APP_PAGE, APP_CSS, APP_JS, WIDGET, THEME];
 const CACHE_NAME = 'thinkgrow-student-shell-v1';
 
 class FakeCache {
@@ -60,6 +61,7 @@ function harness({ offline = false, network = {} } = {}) {
       [APP_CSS]: 'body{color:#111}',
       [APP_JS]: 'const EssayOffline = {};',
       [WIDGET]: '/* widget */',
+      [THEME]: 'window.ThinkGrowTheme = {};',
       ...network,
     },
   };
@@ -164,6 +166,6 @@ test('a missing optional widget still installs the shell', async () => {
   const network = { [WIDGET]: undefined };
   const h = harness({ network });
   const cache = await install(h);
-  assert.deepEqual(cache.keys().sort(), [APP_PAGE, APP_CSS, APP_JS].sort());
+  assert.deepEqual(cache.keys().sort(), [APP_PAGE, APP_CSS, APP_JS, THEME].sort());
   assert.equal(h.state.skipped, true);
 });

@@ -9,7 +9,7 @@ const {join, resolve, dirname, basename} = require('node:path');
 const {createHash} = require('node:crypto');
 
 const root = resolve(__dirname, '..');
-const card = 'UI-PLT-03';
+const card = arg('--card', 'UI-PLT-03');
 const output = join(root, 'docs', 'ui-screens', card);
 const fixtureDirectory = process.env.TEST_FIXTURE_DIRECTORY || join(__dirname, 'tmp', 'capture-ui-student');
 const edge = join(process.env['ProgramFiles(x86)'] || 'C:/Program Files (x86)',
@@ -71,7 +71,7 @@ async function main() {
     let ready = false;
     server.stdout.on('data', data => { if (data.toString().includes('TEST_READY')) ready = true; });
     server.stderr.on('data', data => process.stderr.write(data));
-    for (let n = 0; n < 240 && !ready; n++) {
+    for (let n = 0; n < 600 && !ready; n++) {
       if (server.exitCode !== null) throw new Error('Fixture server exited');
       await sleep(250);
     }

@@ -9,7 +9,7 @@ const {join, resolve, dirname, basename} = require('node:path');
 const {createHash, randomUUID} = require('node:crypto');
 
 const root = resolve(__dirname, '..');
-const card = 'UI-PLT-02';
+const card = arg('--card', 'UI-PLT-02');
 const output = join(root, 'docs', 'ui-screens', card);
 const fixtureDirectory = process.env.TEST_FIXTURE_DIRECTORY || join(__dirname, 'tmp', 'capture-ui');
 const edge = join(process.env['ProgramFiles(x86)'] || 'C:/Program Files (x86)',
@@ -18,7 +18,9 @@ const port = process.env.TEST_PORT || String(8900 + Math.floor(Math.random() * 8
 const base = `http://127.0.0.1:${port}`;
 
 const screens = {
+  'teacher-login': {login: false, ready: '#login-form'},
   'teacher-dashboard': {view: 'dashboard', ready: '.dashboard-metric'},
+  'teacher-nav-open': {view: 'dashboard', ready: '.dashboard-metric', nav: '수업하기', navMenu: '#primary-nav-teacher-learn-menu'},
   'teacher-classes': {view: 'classes', classId: true},
   'teacher-problems': {view: 'problems'},
   'teacher-assignments': {view: 'assignments', classId: true},
@@ -99,7 +101,7 @@ async function main() {
       if (await evaluate(expression)) return true;
       await sleep(100);
     }
-    throw new Error('Timed out waiting for ' + expression);
+    throw new Error('Timed out waiting for ' + expression + ' :: ' + await evaluate(`JSON.stringify({path:location.pathname,body:document.body.className,view:typeof currentView==='undefined'?null:currentView,workspaceHidden:document.getElementById('workspace')?.hidden,workspaceText:(document.querySelector('.workspace-content,#workspace')?.textContent||'').slice(0,200)})`));
   };
   const captured = [];
   const profile = mkdtempSync(join(tmpdir(), 'thinkgrow-platform-capture-'));
@@ -110,7 +112,7 @@ async function main() {
     let ready = false;
     server.stdout.on('data', data => { if (data.toString().includes('TEST_READY')) ready = true; });
     server.stderr.on('data', data => process.stderr.write(data));
-    for (let n = 0; n < 240 && !ready; n++) {
+    for (let n = 0; n < 600 && !ready; n++) {
       if (server.exitCode !== null) throw new Error('Fixture server exited');
       await sleep(250);
     }
@@ -153,15 +155,38 @@ async function main() {
         form.requestSubmit();
       })()`);
       await waitFor(`document.getElementById('workspace') && !document.getElementById('workspace').hidden`, 240);
-      await sleep(500);
-      // The fixture teacher has not completed personal setup; keep the draft path.
+      // The fixture teacher has not completed personal setup; wait for the
+      // setup view to render before choosing the draft path, otherwise it can
+      // replace the dashboard after this helper returns.
+      await waitFor(`(() => {
+        if (document.querySelector('.dashboard-metric')) return true;
+        return [...document.querySelectorAll('#workspace button')]
+          .some(node => node.textContent.trim() === '임시 저장하고 나중에 설정');
+      })()`, 600);
       await evaluate(`(() => {
         const button = [...document.querySelectorAll('#workspace button')]
           .find(node => node.textContent.trim() === '임시 저장하고 나중에 설정');
         if (button) button.click();
       })()`);
-      await sleep(400);
+      await sleep(900);
       await waitFor(`!!document.querySelector('.workspace-content')`, 240);
+    }
+
+    async function openTeacherLogin() {
+      await send('Page.navigate', {url: `${base}/교사용_프로그램/essay.html`});
+      await waitFor(`!!document.getElementById('login-form') && !document.querySelector('#login-form button').disabled`);
+      await waitFor(`(() => {
+        const auth = document.getElementById('auth');
+        const boot = document.getElementById('auth-boot');
+        return !!auth && !auth.hidden && (!boot || boot.hidden)
+          && !document.body.classList.contains('auth-booting');
+      })()`, 240);
+      for (let n = 0; n < 30; n++) {
+        const running = await evaluate(`document.getAnimations().some(a => a.playState === 'running')`);
+        if (!running) break;
+        await sleep(100);
+      }
+      await sleep(300);
     }
 
     async function openScreen(spec) {
@@ -183,6 +208,18 @@ async function main() {
         await waitFor(`!!document.querySelector('.workspace-content')`, 240);
       }
       if (spec.ready) await waitFor(`!!document.querySelector(${JSON.stringify(spec.ready)})`, 240);
+      if (spec.nav) {
+        await evaluate(`(() => {
+          const trigger = [...document.querySelectorAll('.nav-trigger, button')]
+            .find(node => node.textContent.trim() === ${JSON.stringify(spec.nav)});
+          if (trigger) trigger.click();
+        })()`);
+        await waitFor(`(() => {
+          const menu = document.querySelector(${JSON.stringify(spec.navMenu)});
+          return !!menu && menu.getBoundingClientRect().height > 0;
+        })()`, 240);
+        await sleep(250);
+      }
       await evaluate(`(() => {
         const notice = document.getElementById('notice');
         if (notice) { notice.textContent = ''; notice.className = ''; }
@@ -198,8 +235,11 @@ async function main() {
         await send('Emulation.setDeviceMetricsOverride', {
           width, height, deviceScaleFactor: 1, mobile: width < 700,
         });
-        await login();
-        await openScreen(spec);
+        if (spec.login === false) await openTeacherLogin();
+        else {
+          await login();
+          await openScreen(spec);
+        }
         for (const theme of ['light', 'dark']) {
           await evaluate(`window.ThinkGrowTheme.set(${JSON.stringify(theme)})`);
           await sleep(350);
