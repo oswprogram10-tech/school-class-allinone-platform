@@ -1,0 +1,21 @@
+{
+  "source_version": "sites/schoolclassscorecheck/versions/86d7d8f985a58ed0",
+  "paths": [
+    "/index.html",
+    "/vendor/three/three.min.js"
+  ],
+  "files_published": true,
+  "paths_already_present": [
+    "/index.html"
+  ],
+  "version": "sites/schoolclassscorecheck/versions/4c4ca77f6b8eee55",
+  "release": "sites/schoolclassscorecheck/releases/1793858088360000",
+  "verified": true,
+  "mismatches": [],
+  "config_preserved": true,
+  "unrelated_files_preserved": true,
+  "sha256": {
+    "/index.html": "056d324ac7f8fd34e7cec9e6c5f8edbd499f582641b305d341027e14a664988d",
+    "/vendor/three/three.min.js": "7ae04663bb431808bc025280122162029ea3a354efc5fcca8bd8f95d1a1933e9"
+  }
+}
