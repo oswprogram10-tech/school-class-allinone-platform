@@ -54,6 +54,18 @@ def web_files(directory):
             yield path, relative
 
 
+# Logs the newly registered teacher in after cloud-signup-ui.js completes an approved signup.
+TEACHER_REGISTRATION_LISTENER = (
+    "\nwindow.addEventListener('thinkgrow:teacher-registration-complete',async event=>{"
+    "try{const detail=event.detail||{};const oldForm=$('register-form');if(oldForm)oldForm.reset();"
+    "$('created-account').hidden=false;$('created-recovery').textContent='복구 코드: '+detail.registration.recovery_code;"
+    "user=await api('login',{login:detail.credentials.login,password:detail.credentials.password});"
+    "currentView='setup';await start({animateLogin:true,focusAfter:true});notice('가입을 완료했습니다. 복구 코드를 보관한 뒤 개인 운영 설정을 진행해 주세요.');"
+    "}catch(error){showError(error);}});\n")
+SIGNUP_DETAILS = re.compile(r'<details><summary>교사 계정 만들기</summary><form id="register-form".*?</details>', re.S)
+SIGNUP_MOUNT = '<details><summary>학교 코드로 가입 신청</summary><div id="cloud-signup-ui"></div></details>'
+
+
 def essay_bundle(root, teacher):
     prefix = "학생용_프로그램/"
     common = [prefix + name for name in ("essay.js", "essay-extra.js", "essay-toolkit.js")]
@@ -74,13 +86,7 @@ def essay_bundle(root, teacher):
                     "async function render(view=currentView) {",
                     "async function render(view=currentView) {\n"
                     "if(teacherSetup?.cloud&&!teacherSetup.cloud.data_access_allowed)view='setup';")
-                module["source"] += (
-                    "\nwindow.addEventListener('thinkgrow:teacher-registration-complete',async event=>{"
-                    "try{const detail=event.detail||{};const oldForm=$('register-form');if(oldForm)oldForm.reset();"
-                    "$('created-account').hidden=false;$('created-recovery').textContent='복구 코드: '+detail.registration.recovery_code;"
-                    "user=await api('login',{login:detail.credentials.login,password:detail.credentials.password});"
-                    "currentView='setup';await start({animateLogin:true,focusAfter:true});notice('가입을 완료했습니다. 복구 코드를 보관한 뒤 개인 운영 설정을 진행해 주세요.');"
-                    "}catch(error){showError(error);}});\n")
+                module["source"] += TEACHER_REGISTRATION_LISTENER
             elif module["path"].endswith("/essay-setup.js"):
                 module["source"] = module["source"].replace("학교 표시 이름 (선택)", "학교 표시 이름 (학생 자료 이용 시 필수)")
                 module["source"] = module["source"].replace(
@@ -138,9 +144,7 @@ def cloud_teacher_page(data):
                         '이메일<input name="login" type="email" autocomplete="username" required maxlength="254">')
     page = page.replace('로그인 ID<input name="login" required autocomplete="username" maxlength="80">',
                         '이메일<input name="login" type="email" required autocomplete="username" maxlength="254">')
-    page = re.sub(r'<details><summary>교사 계정 만들기</summary><form id="register-form".*?</details>',
-                  '<details><summary>학교 코드로 가입 신청</summary><div id="cloud-signup-ui"></div></details>',
-                  page, count=1, flags=re.S)
+    page = SIGNUP_DETAILS.sub(SIGNUP_MOUNT, page, count=1)
     page = page.replace('로그인 ID<input name="login" autocomplete="username" required>',
                         '이메일<input name="login" type="email" autocomplete="username" required maxlength="254">')
     return page.encode("utf-8")
