@@ -1,0 +1,216 @@
+/* 생각쑥쑥 공개 페이지 공통 디자인 토큰.
+   값의 정본은 docs/design/tokens.json 이다. essay.css와 같은 값이어야 한다. */
+
+:root {
+  /* Fixed tokens (tokens.json "fixed"). */
+  --tg-font: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --tg-text-xs: 12px;
+  --tg-text-sm: 14px;
+  --tg-text-base: 16px;
+  --tg-text-lg: 18px;
+  --tg-text-xl: 24px;
+  --tg-text-2xl: 32px;
+  --tg-space-1: 6px;
+  --tg-space-2: 12px;
+  --tg-space-3: 18px;
+  --tg-space-4: 24px;
+  --tg-space-5: 36px;
+  --tg-space-6: 60px;
+  --tg-radius-sm: 10px;
+  --tg-radius: 16px;
+  --tg-radius-pill: 999px;
+  --tg-ease: cubic-bezier(.22,.61,.36,1);
+
+  /* Themed tokens, light values (tokens.json "themed"). */
+  --tg-bg: #f6f7f5;
+  --tg-surface: #ffffff;
+  --tg-surface-2: #eef1ef;
+  --tg-text: #121614;
+  --tg-text-muted: #58615c;
+  --tg-line: #dfe4e1;
+  --tg-line-strong: #7d8882;
+  --tg-accent: #38c98a;
+  --tg-on-accent: #03170d;
+  --tg-accent-text: #127a4c;
+  --tg-accent-soft: #e3f6ec;
+  --tg-spark-text: #8a5a00;
+  --tg-danger: #b4312a;
+  --tg-danger-soft: #fbe9e7;
+  --tg-warning: #8f5a00;
+  --tg-warning-soft: #fff3d6;
+  --tg-focus: #1f6feb;
+  --tg-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.06);
+  color-scheme: light;
+
+  /* Legacy aliases keep older rules working while pointing at the new tokens. */
+  --ink: var(--tg-text);
+  --paper: var(--tg-surface);
+  --mist: var(--tg-surface-2);
+  --fog: var(--tg-bg);
+  --slate: var(--tg-text-muted);
+  --ash: var(--tg-text-muted);
+  --hairline: var(--tg-line);
+  --line: var(--tg-line);
+  --line-strong: var(--tg-line-strong);
+  --surface: var(--tg-surface);
+  --surface-muted: var(--tg-surface-2);
+  --accent: var(--tg-accent-text);
+  --font-sans: var(--tg-font);
+  --font-serif: var(--tg-font);
+  --radius-card: var(--tg-radius);
+  --radius-artifact: var(--tg-radius);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --tg-bg: #0b0d0c;
+  --tg-surface: #151917;
+  --tg-surface-2: #1d2220;
+  --tg-text: #f1f4f2;
+  --tg-text-muted: #a4ada8;
+  --tg-line: #2a302d;
+  --tg-line-strong: #6b7570;
+  --tg-accent: #38c98a;
+  --tg-on-accent: #03170d;
+  --tg-accent-text: #5fdca5;
+  --tg-accent-soft: #123326;
+  --tg-spark-text: #ffc85a;
+  --tg-danger: #ff8a7d;
+  --tg-danger-soft: #3a1714;
+  --tg-warning: #ffc65c;
+  --tg-warning-soft: #3a2a0a;
+  --tg-focus: #7aa7ff;
+  --tg-shadow: none;
+}
+
+/* ---------- 공통 기본 요소 ---------- */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--tg-bg);
+  color: var(--tg-text);
+  font-family: var(--tg-font);
+  font-size: var(--tg-text-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .2s var(--tg-ease), color .2s var(--tg-ease);
+}
+
+h1, h2, h3, h4, h5, p, li, dd, dt { word-break: keep-all; overflow-wrap: anywhere; }
+
+[hidden] { display: none !important; }
+
+::placeholder { color: var(--tg-text-muted); opacity: 1; }
+
+a { color: var(--tg-accent-text); text-underline-offset: 3px; }
+
+button,
+.button {
+  min-height: 44px;
+  padding: 0 var(--tg-space-3);
+  border: 1px solid var(--tg-accent);
+  border-radius: var(--tg-radius-pill);
+  background: var(--tg-accent);
+  color: var(--tg-on-accent);
+  font: inherit;
+  font-size: var(--tg-text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.secondary,
+.button.secondary {
+  background: transparent;
+  border-color: var(--tg-line-strong);
+  color: var(--tg-text);
+}
+
+button:disabled { opacity: .55; cursor: default; }
+
+input,
+select,
+textarea {
+  min-height: 44px;
+  padding: 10px var(--tg-space-2);
+  border: 1px solid var(--tg-line-strong);
+  border-radius: var(--tg-radius-sm);
+  background: var(--tg-surface);
+  color: var(--tg-text);
+  font: inherit;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--tg-focus);
+  outline-offset: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--tg-focus);
+  outline-offset: 2px;
+}
+
+.card,
+.panel {
+  background: var(--tg-surface);
+  border: 1px solid var(--tg-line);
+  border-radius: var(--tg-radius);
+  box-shadow: var(--tg-shadow);
+}
+
+.notice {
+  border: 1px solid var(--tg-line);
+  border-radius: var(--tg-radius-sm);
+  background: var(--tg-surface);
+  color: var(--tg-text-muted);
+}
+
+.notice.is-error {
+  border-color: var(--tg-danger);
+  background: var(--tg-danger-soft);
+  color: var(--tg-danger);
+}
+
+.notice.is-ok {
+  border-color: var(--tg-accent-text);
+  background: var(--tg-accent-soft);
+  color: var(--tg-accent-text);
+}
+
+table { width: 100%; border-collapse: collapse; }
+th, td { border-bottom: 1px solid var(--tg-line); }
+thead th { color: var(--tg-text-muted); font-size: var(--tg-text-sm); }
+
+/* 화면 전환 버튼: 밝을 때 "어두운 화면", 어두울 때 "밝은 화면". */
+button.theme-toggle,
+.theme-toggle {
+  min-height: 38px;
+  padding: 6px 14px;
+  border: 1px solid var(--tg-line-strong);
+  border-radius: var(--tg-radius-pill);
+  background: transparent;
+  color: var(--tg-text);
+  font: inherit;
+  font-size: var(--tg-text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.theme-toggle:hover { background: var(--tg-surface-2); }
+.theme-toggle[aria-pressed="true"] {
+  border-color: var(--tg-accent);
+  color: var(--tg-accent-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
