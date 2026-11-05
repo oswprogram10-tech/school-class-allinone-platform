@@ -692,7 +692,16 @@ function field(parent, label, name, value = '', type = 'text') {
   add(parent, add(el('label',label),input));
   return input;
 }
-function card(parent, title) { const box = el('section',null,{className:'card'}); if(title) box.append(el('h2',title)); parent.append(box); return box; }
+function card(parent, title, index) {
+  const box = el('section',null,{className:'card'});
+  if(index){
+    const head=el('div',null,{className:'dashboard-card-head'});
+    head.append(el('p',index,{className:'eyebrow dashboard-section-index'}));
+    if(title)head.append(el('h2',title));
+    box.append(head);
+  }else if(title) box.append(el('h2',title));
+  parent.append(box); return box;
+}
 function option(select,value,label) { select.append(el('option',label,{value})); }
 function empty(parent, message) { parent.append(el('p',message,{className:'muted'})); }
 function stamp(value) { return value?new Date(value).toLocaleString('ko-KR'):'—'; }
@@ -1002,37 +1011,47 @@ async function dashboard(parent) {
     if(typeof onboardingView==='function')teacherSetup=await api('teacher-setup');
     await render('dashboard');
   },true));
-  intro.append(el('p','교사 대시보드',{className:'eyebrow'}),title,scope,scopeNote);
+  const introDetails=el('details',null,{className:'dashboard-intro-details'});
+  introDetails.append(el('summary','집계 기준'),scopeNote);
+  const introMain=el('div',null,{className:'dashboard-intro-main'});
+  introMain.append(el('p','교사 대시보드',{className:'eyebrow'}),title,scope,introActions,introDetails);
+  const introChart=el('div',null,{className:'dashboard-intro-chart'});
+  introChart.hidden=true;
+  intro.append(introMain,introChart);
   parent.append(intro);
 
   function dashboardNote(host, summary, detail) {
-    host.append(el('p',summary,{className:'dashboard-section-note dashboard-section-summary'}));
+    let head=Array.from(host.children||[]).find(node=>node&&String(node.className||'').split(' ').includes('dashboard-card-head'));
+    if(!head){head=el('div',null,{className:'dashboard-card-head'});host.append(head);}
+    head.append(el('p',summary,{className:'dashboard-section-note dashboard-section-summary'}));
     const fold=el('details',null,{className:'dashboard-section-details'});
     fold.append(el('summary','자세히'),el('p',detail,{className:'dashboard-section-note'}));
-    host.append(fold);
+    head.append(fold);
   }
 
   const summaryCard=card(parent,'핵심 요약');
-  summaryCard.append(el('p','접근 가능한 학급 전체의 현재 상태입니다. 제출·채점 수치는 진행 중 과제의 제출 대상 명부를 기준으로 계산합니다.',{className:'dashboard-section-note'}));
-  const summaryBody=el('div');summaryCard.append(summaryBody,introActions);
+  summaryCard.className='card dashboard-summary-card';
+  const summaryBody=el('div');summaryCard.append(summaryBody);
 
-  const actionCard=card(parent,'지금 처리할 일');
+  const actionCard=card(parent,'지금 처리할 일','01 · 처리 대기열');
   dashboardNote(actionCard,'처리할 일과 도움 요청을 모았습니다.','현재 진행 중인 서술형 과제와 게시된 일반 과제에서 교사가 처리할 수 있는 항목, 그리고 학급별 도움 요청을 한 목록에 모았습니다. 과제 마감일과 교사가 처리하지 못한 채 기다린 시간은 서로 다른 기준이므로 각각 따로 표시하며, 정렬 기준도 선택할 수 있습니다. 도움 요청은 요청 학생·활동·요청 시각·처리 상태를 표시하고 이 화면에서 확인·지원 완료로 처리할 수 있습니다.');
   const actionBody=el('div');actionBody.setAttribute('aria-live','polite');actionCard.append(actionBody);
 
-  const assignmentCard=card(parent,'과제 진행');
+  const split=el('div',null,{className:'dashboard-split'});
+  parent.append(split);
+  const assignmentCard=card(split,'과제 진행','02 · 과제');
   dashboardNote(assignmentCard,'제출·채점 현황을 한눈에 봅니다.','현재 제출 가능한 과제만 표시합니다. 제출·미제출은 과제별 대상 명부, 채점 대기는 제출 답안 중 아직 채점 완료·공개되지 않은 답안입니다.');
   const assignmentBody=el('div');assignmentCard.append(assignmentBody);
 
-  const learningCard=card(parent,'학습 결과');
+  const learningCard=card(split,'학습 결과','03 · 결과');
   dashboardNote(learningCard,'확정된 평가의 그룹별 결과입니다.','확정된 평가만 표시합니다. 서버가 같은 문제·평가 방식·루브릭으로 묶은 그룹별 결과이며, 서로 다른 그룹이나 평가 방식을 합산하지 않습니다. 개별 학생 이름과 점수는 개요에 표시하지 않습니다.');
   const learningBody=el('div');learningCard.append(learningBody);
 
-  const readinessCard=card(parent,'운영 준비 상태');
+  const readinessCard=card(parent,'운영 준비 상태','04 · 운영');
   dashboardNote(readinessCard,'저장한 준비 상태와 계정 설정입니다.','교사가 저장한 자가 보고와 현재 계정 설정입니다. 실제 학교망 검사·35명 동시 접속 시험·학교 승인을 대신하지 않습니다.');
   const readinessBody=el('div');readinessCard.append(readinessBody);
 
-  const featureCard=card(parent,'기능 영역');
+  const featureCard=card(parent,'기능 영역','05 · 바로가기');
   dashboardNote(featureCard,'영역별 자료와 바로가기입니다.','각 영역의 현재 자료·상태와 기존 화면으로 가는 링크입니다. 메뉴 방문이나 메뉴 존재를 사용량으로 계산하지 않습니다.');
   const featureBody=el('div');featureCard.append(featureBody);
 
@@ -1086,6 +1105,7 @@ async function dashboard(parent) {
     line.append(el('span',label,{className:'dashboard-bar-label'}));
     const track=el('span',null,{className:'dashboard-bar-track'});
     track.setAttribute('role','img');track.setAttribute('aria-label',ariaLabel);
+    track.setAttribute('title',ariaLabel);
     segments.forEach(([kind,count])=>{
       if(!count||!total)return;
       const part=el('span','',{className:'dashboard-bar-segment dashboard-bar-'+kind});
@@ -1107,6 +1127,47 @@ async function dashboard(parent) {
     fill.style.width=(Math.max(0,Math.min(1,ratio))*100)+'%';fill.setAttribute('aria-hidden','true');
     track.append(fill);row.append(track);return row;
   }
+  function submissionWaffle(aggregate){
+    const partialReports=reportErrors.length>0;
+    introChart.replaceChildren();
+    const hidden=!activeAssignments.length||aggregate.loaded===0||aggregate.total===0;
+    introChart.hidden=hidden;
+    intro.className='dashboard-intro'+(hidden?' is-chart-hidden':'');
+    if(hidden)return;
+    const percentMode=aggregate.total>150;
+    const cellCount=percentMode?100:aggregate.total;
+    const doneCount=percentMode
+      ?(aggregate.submitted>0?Math.max(1,Math.round(aggregate.submitted/aggregate.total*100)):0)
+      :aggregate.submitted;
+    const waffleLabel=`제출 완료 ${formatNumber(aggregate.submitted)}건, 미제출 ${formatNumber(aggregate.missing)}건, 제출 대상 ${formatNumber(aggregate.total)}건`;
+    introChart.append(el('p','제출 현황 · 진행 중 과제의 제출 대상',{className:'eyebrow'}));
+    const ratio=el('p',null,{className:'dashboard-intro-ratio-row'});
+    ratio.append(el('span',formatNumber(aggregate.submitted),{className:'dashboard-intro-ratio'}),el('small','/ '+formatNumber(aggregate.total)+'건 제출 완료'));
+    introChart.append(ratio);
+    const waffle=el('div',null,{className:'dashboard-waffle'});
+    waffle.setAttribute('role','img');
+    waffle.setAttribute('aria-label',waffleLabel);
+    waffle.setAttribute('title',waffleLabel);
+    for(let index=0;index<cellCount;index++){
+      const cell=el('span','',{className:'dashboard-waffle-cell '+(index<doneCount?'is-done':'is-miss')});
+      cell.setAttribute('aria-hidden','true');
+      waffle.append(cell);
+    }
+    introChart.append(waffle,el('p',`제출 완료 ${formatNumber(aggregate.submitted)} · 미제출 ${formatNumber(aggregate.missing)}`,{className:'dashboard-waffle-legend'}));
+    const pendingLabel=`채점 대기 ${formatNumber(aggregate.pending)} / 제출 답안 ${formatNumber(aggregate.submitted)}`;
+    introChart.append(el('p',pendingLabel,{className:'dashboard-waffle-meter-label'}));
+    const meter=el('div',null,{className:'dashboard-waffle-meter'});
+    meter.setAttribute('role','img');
+    meter.setAttribute('aria-label',pendingLabel);
+    meter.setAttribute('title',pendingLabel);
+    const fill=el('span','',{className:'dashboard-waffle-meter-fill'});
+    if(aggregate.submitted>0)fill.style.width=aggregate.pending>0?Math.max(3,Math.min(1,aggregate.pending/aggregate.submitted)*100)+'%':'0%';
+    fill.setAttribute('aria-hidden','true');
+    meter.append(fill);introChart.append(meter);
+    if(percentMode)introChart.append(el('p','한 칸 = 제출 대상의 1%',{className:'dashboard-waffle-caption'}));
+    if(aggregate.submitted===0)introChart.append(el('p','제출 답안 없음',{className:'dashboard-waffle-caption'}));
+    if(partialReports&&aggregate.loaded>0)introChart.append(el('p','확인된 과제만 포함',{className:'dashboard-waffle-caption'}));
+  }
   function renderSummary(){
     const aggregate=aggregateReports();
     const studentKnown=classList.length-studentErrors.length;
@@ -1120,20 +1181,40 @@ async function dashboard(parent) {
     };
     const grid=el('div',null,{className:'dashboard-summary-grid'});
     const metrics=[
-      ['접근 가능한 학급',formatNumber(classList.length),'공동 학급 포함 · 활성 학급'],
-      ['고유 학생',studentValue,(memberships?`학급 소속 합계 ${formatNumber(memberships)}명`:'등록된 학생 없음')+(partialStudent?' · 일부 학급 확인 불가':'')],
-      ['진행 중 과제',formatNumber(activeAssignments.length),scheduledCount?`배포 예정 ${formatNumber(scheduledCount)}개 별도`:'현재 제출 가능한 과제'],
-      ['제출 완료',reportValue(aggregate.submitted),aggregate.loaded?`제출 대상 ${formatNumber(aggregate.total)}건 기준`:'제출 대상 집계 없음'],
-      ['미제출',reportValue(aggregate.missing),'진행 중 과제의 제출 대상 기준'],
-      ['채점 대기',reportValue(aggregate.pending),'제출 완료 답안 중 미채점']
+      ['접근 가능한 학급',formatNumber(classList.length),'공동 학급 포함 · 활성 학급','classes'],
+      ['고유 학생',studentValue,(memberships?`학급 소속 합계 ${formatNumber(memberships)}명`:'등록된 학생 없음')+(partialStudent?' · 일부 학급 확인 불가':''),'students'],
+      ['진행 중 과제',formatNumber(activeAssignments.length),scheduledCount?`배포 예정 ${formatNumber(scheduledCount)}개 별도`:'현재 제출 가능한 과제','active'],
+      ['제출 완료',reportValue(aggregate.submitted),aggregate.loaded?`제출 대상 ${formatNumber(aggregate.total)}건 기준`:'제출 대상 집계 없음','submitted'],
+      ['미제출',reportValue(aggregate.missing),'진행 중 과제의 제출 대상 기준','missing'],
+      ['채점 대기',reportValue(aggregate.pending),'제출 완료 답안 중 미채점','pending']
     ];
-    metrics.forEach(([label,value,note])=>{
-      const item=el('div',null,{className:'dashboard-metric'});
+    metrics.forEach(([label,value,note,kind])=>{
+      const item=el('div',null,{className:'dashboard-metric is-'+kind});
       item.setAttribute('aria-label',label+': '+value+'. '+note);
-      item.append(el('span',value,{className:'dashboard-metric-value'}),el('span',label,{className:'dashboard-metric-label'}),el('span',note,{className:'dashboard-metric-note'}));
+      item.append(el('span',value,{className:'dashboard-metric-value'}));
+      const denominators={submitted:aggregate.total,missing:aggregate.total,pending:aggregate.submitted};
+      const numerators={submitted:aggregate.submitted,missing:aggregate.missing,pending:aggregate.pending};
+      const denominator=denominators[kind],numerator=numerators[kind];
+      if(denominator>0&&value!=='—'){
+        const ratio=Math.max(0,Math.min(1,numerator/denominator));
+        const meterLabel=kind==='pending'
+          ?`채점 대기 ${formatNumber(numerator)}건 / 제출 답안 ${formatNumber(denominator)}건`
+          :`${label} ${formatNumber(numerator)}건 / 제출 대상 ${formatNumber(denominator)}건`;
+        const meter=el('span',null,{className:'dashboard-metric-meter dashboard-metric-meter-'+kind});
+        meter.setAttribute('role','img');
+        meter.setAttribute('aria-label',meterLabel);
+        meter.setAttribute('title',meterLabel);
+        const fill=el('span','',{className:'dashboard-meter-fill'});
+        fill.style.width=ratio>0?Math.max(3,ratio*100)+'%':'0%';
+        fill.setAttribute('aria-hidden','true');
+        meter.append(fill);item.append(meter);
+      }
+      item.append(el('span',label,{className:'dashboard-metric-label'}),el('span',note,{className:'dashboard-metric-note'}));
       grid.append(item);
     });
-    summaryBody.replaceChildren(grid);
+    const summaryCaption=el('p','접근 가능한 학급 전체의 현재 상태입니다. 제출·채점 수치는 진행 중 과제의 제출 대상 명부를 기준으로 계산합니다.',{className:'dashboard-summary-caption'});
+    summaryBody.replaceChildren(grid,summaryCaption);
+    submissionWaffle(aggregate);
     if(partialReports&&aggregate.loaded>0){
       const warning=el('p','일부 진행 중 과제의 제출 현황을 불러오지 못해 합계는 확인된 과제만 포함합니다.',{className:'dashboard-warning'});
       warning.setAttribute('role','status');summaryBody.append(warning);
@@ -1188,6 +1269,9 @@ async function dashboard(parent) {
         row.setAttribute('aria-label',aria);
         addBarLine(row,'제출',[['submitted',counts.submitted],['missing',counts.missing]],counts.total,`제출 완료 ${counts.submitted}명, 미제출 ${counts.missing}명, 제출 대상 ${counts.total}명`);
         addBarLine(row,'채점',[['pending',counts.pending],['graded',Math.max(0,counts.submitted-counts.pending)]],counts.submitted,`채점 대기 ${counts.pending}명, 채점 완료·공개 ${Math.max(0,counts.submitted-counts.pending)}명, 제출 완료 ${counts.submitted}명 기준`);
+        const axis=el('span',null,{className:'dashboard-bar-axis'});
+        axis.append(el('span','0'),el('span','대상 '+formatNumber(counts.total)+'명'));
+        row.append(axis);
         row.append(el('span',counts.total?`제출 ${counts.submitted} / 대상 ${counts.total} · 미제출 ${counts.missing} · 채점 대기 ${counts.pending}`:'제출 대상 0명',{className:'dashboard-chart-values'}));
       }
       list.append(row);
@@ -1288,13 +1372,28 @@ async function dashboard(parent) {
     items.push(['개인정보 정책',policy.approved?'교사 확인 기록 있음':'미확정',policy.approved?'정책 확인 기록 · 학교 승인과는 별개':'보유·삭제 정책이 아직 확정되지 않았습니다',policy.approved?'ok':'warn']);
     items.push(['로그인 측정',measure.count?`최근 ${formatNumber(measure.count)}회 · p95 ${(Number(measure.p95_ms)/1000).toFixed(2)}초`:'측정 기록 없음',measure.count?'교사 브라우저에서 측정한 기록':'로그인 후 다음 측정에서 기록됩니다','neutral']);
     items.push(['35명 동시 접속',setup.school_35_device_verified?'검증 기록 있음':'미검증',setup.school_35_device_verified?'서버가 확인한 기록':'자가 보고와 별도로 학교·기기 시험이 필요합니다','warn']);
+    const toneCounts={ok:0,warn:0,neutral:0};
     const grid=el('div',null,{className:'readiness-grid'});
     items.forEach(([label,value,detail,tone])=>{
+      toneCounts[tone]=(toneCounts[tone]||0)+1;
       const item=el('div',null,{className:'readiness-item is-'+tone});
-      item.append(el('span',label,{className:'readiness-label'}),el('span',value,{className:'readiness-value'}),el('span',detail,{className:'readiness-detail'}));
+      const valueNode=el('span',value,{className:'readiness-value'+(label==='로그인 측정'?' is-mono':'')});
+      item.append(el('span',label,{className:'readiness-label'}),valueNode,el('span',detail,{className:'readiness-detail'}));
       grid.append(item);
     });
-    readinessBody.replaceChildren(grid);
+    const summary=el('p',`확인 완료 ${toneCounts.ok} / ${items.length} · 확인 전 ${toneCounts.neutral} · 주의 ${toneCounts.warn}`,{className:'readiness-summary'});
+    const segments=el('div',null,{className:'readiness-segments'});
+    segments.setAttribute('role','img');
+    const segmentsLabel=`준비 항목 ${items.length}개 중 확인 완료 ${toneCounts.ok}개, 확인 전 ${toneCounts.neutral}개, 주의 ${toneCounts.warn}개`;
+    segments.setAttribute('aria-label',segmentsLabel);
+    segments.setAttribute('title',segmentsLabel);
+    items.forEach(([label,value,,tone])=>{
+      const segment=el('span','',{className:'readiness-segment is-'+tone});
+      segment.setAttribute('title',label+' · '+value);
+      segment.setAttribute('aria-label',label+' · '+value);
+      segments.append(segment);
+    });
+    readinessBody.replaceChildren(summary,segments,grid);
     const actions=el('div',null,{className:'dashboard-inline-actions'});
     actions.append(button('운영 설정 열기',()=>render('setup'),true));readinessBody.append(actions);
     readinessBody.append(el('p','표시된 확인 기록은 교사가 입력한 자가 보고입니다. 실제 시스템 검사·학교 승인 완료로 해석하지 마세요. API 키와 비밀값은 표시하지 않습니다.',{className:'dashboard-chart-hint'}));
@@ -1514,6 +1613,21 @@ async function dashboard(parent) {
     const category=el('span',actionLabels[item.category],{className:'teacher-action-category'});
     const count=el('span',formatNumber(item.count)+'건',{className:'teacher-action-count'});
     head.append(category,count);
+    if(Number.isFinite(item.total)&&item.total>0){
+      const ratio=Math.max(0,Math.min(1,item.count/item.total));
+      const ratioLabel=item.category==='missing'
+        ?`대상 ${formatNumber(item.total)}명 중 ${formatNumber(item.count)}명`
+        :`제출 답안 ${formatNumber(item.total)}건 중 ${formatNumber(item.count)}건`;
+      const meter=el('span',null,{className:'teacher-action-meter is-'+(item.category==='missing'?'missing':'grading')});
+      meter.setAttribute('role','img');
+      meter.setAttribute('aria-label',ratioLabel);
+      meter.setAttribute('title',ratioLabel);
+      const fill=el('span','',{className:'teacher-action-meter-fill'});
+      fill.style.width=ratio>0?Math.max(3,ratio*100)+'%':'0%';
+      fill.setAttribute('aria-hidden','true');
+      meter.append(fill);
+      head.append(meter,el('span',ratioLabel,{className:'teacher-action-ratio'}));
+    }
     const title=el('span',item.title||'이름 없는 항목',{className:'teacher-action-title'});
     const meta=el('span',null,{className:'teacher-action-meta'});
     meta.append(el('span',item.className||'학급',{className:'teacher-action-class'}));
@@ -1570,7 +1684,7 @@ async function dashboard(parent) {
     const makeFilter=(key,label,count,available,error)=>{
       const active=actionFilter===key;
       const btn=button('',()=>setActionFilter(key),true);
-      btn.className='teacher-action-filter'+(active?' is-active':'');
+      btn.className='teacher-action-filter'+(active?' is-active':'')+(count===0?' is-zero':'');
       btn.setAttribute('aria-pressed',active?'true':'false');
       btn.append(el('span',label,{className:'teacher-action-filter-label'}),el('span',error?'확인 실패':available?(count===null?'—':formatNumber(count)):'권한 없음',{className:'teacher-action-filter-count'}));
       btn.setAttribute('aria-label',`${label}, ${error?'확인 실패':available?count===null?'확인 불가':formatNumber(count):'권한 없음'}`);
@@ -1632,16 +1746,18 @@ async function dashboard(parent) {
     const aggregate=aggregateReports();
     const reportPartial=reportErrors.length>0;
     const featureGrid=el('div',null,{className:'dashboard-feature-grid'});
-    const addFeature=(title,description,metric,note,actionLabel,action)=>{
+    const addFeature=(iconKey,title,description,metric,note,actionLabel,action)=>{
       const box=el('article',null,{className:'dashboard-feature'});
-      box.append(el('h3',title),el('p',description,{className:'dashboard-feature-description'}),el('p',metric,{className:'dashboard-feature-metric'}),el('p',note,{className:'dashboard-feature-note'}));
+      const icon=el('span','',{className:'dashboard-feature-icon is-'+iconKey});
+      icon.setAttribute('aria-hidden','true');
+      box.append(icon,el('h3',title),el('p',description,{className:'dashboard-feature-description'}),el('p',metric,{className:'dashboard-feature-metric'+(iconKey==='activity'?' is-muted':'')}),el('p',note,{className:'dashboard-feature-note'}));
       const actions=el('div',null,{className:'dashboard-feature-actions'});
       actions.append(button(actionLabel,action,true));box.append(actions);featureGrid.append(box);
     };
-    addFeature('수업하기','과제 배포·제출·채점으로 이어지는 영역',`${formatNumber(activeAssignments.length)}개 진행 중${aggregate.loaded?` · ${formatNumber(aggregate.pending)}건 채점 대기`:''}`,reportPartial?'일부 과제 제출 현황 확인 불가':'현재 제출 가능한 과제 기준','과제·채점 열기',()=>render('assignments'));
-    addFeature('자료 준비','문제은행·교육과정·수업 템플릿 영역',problemCount===null?'자료 수 확인 불가':`${formatNumber(problemCount)}개 문제은행 자료`,'내 문제은행의 보관 제외 자료 수 · 사용량 아님','문제은행 열기',()=>render('problems'));
-    addFeature('활동·기록','탐구·게임·투표·학습 분석 영역','사용량 집계 데이터 없음','메뉴 방문·사용 이벤트 API가 없어 임의 수치를 만들지 않습니다','학습 분석 열기',()=>render('statistics'));
-    addFeature('학급·설정','학급·학생·공동 운영·개인정보 설정 영역',`${formatNumber(classList.length)}개 학급 접근`,'공동 학급 포함 · 활성 학급 기준','학급 관리 열기',()=>render('classes'));
+    addFeature('lesson','수업하기','과제 배포·제출·채점으로 이어지는 영역',`${formatNumber(activeAssignments.length)}개 진행 중${aggregate.loaded?` · ${formatNumber(aggregate.pending)}건 채점 대기`:''}`,reportPartial?'일부 과제 제출 현황 확인 불가':'현재 제출 가능한 과제 기준','과제·채점 열기',()=>render('assignments'));
+    addFeature('materials','자료 준비','문제은행·교육과정·수업 템플릿 영역',problemCount===null?'자료 수 확인 불가':`${formatNumber(problemCount)}개 문제은행 자료`,'내 문제은행의 보관 제외 자료 수 · 사용량 아님','문제은행 열기',()=>render('problems'));
+    addFeature('activity','활동·기록','탐구·게임·투표·학습 분석 영역','사용량 집계 데이터 없음','메뉴 방문·사용 이벤트 API가 없어 임의 수치를 만들지 않습니다','학습 분석 열기',()=>render('statistics'));
+    addFeature('classes','학급·설정','학급·학생·공동 운영·개인정보 설정 영역',`${formatNumber(classList.length)}개 학급 접근`,'공동 학급 포함 · 활성 학급 기준','학급 관리 열기',()=>render('classes'));
     featureBody.replaceChildren(featureGrid);
     featureBody.append(el('p','영역별 실제 자료 수와 현재 상태만 표시합니다. 메뉴가 있다는 사실이나 방문 횟수를 기능 사용량으로 간주하지 않습니다.',{className:'dashboard-chart-hint'}));
   }
@@ -1751,6 +1867,7 @@ async function dashboard(parent) {
           assignmentId:assignment.id,
           title:assignment.title||'과제',
           count:counts.pending,
+          total:counts.submitted,
           dueAt:assignment.due_at||null,
           waitSince:oldest!==null?new Date(oldest).toISOString():null
         });
@@ -1764,6 +1881,7 @@ async function dashboard(parent) {
           assignmentId:assignment.id,
           title:assignment.title||'과제',
           count:counts.missing,
+          total:counts.total,
           dueAt:assignment.due_at||null,
           waitSince:null
         });
