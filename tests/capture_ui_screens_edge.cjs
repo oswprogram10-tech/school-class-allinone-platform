@@ -204,8 +204,15 @@ async function main() {
         })()`);
         await waitFor(`!!document.querySelector('.grading-split-layout')`, 240);
       } else {
-        await evaluate(`render(${JSON.stringify(spec.view)})`);
-        await waitFor(`!!document.querySelector('.workspace-content')`, 240);
+        // A late draft-save render can put the setup view back; render again
+        // until the requested view stays on screen.
+        for (let attempt = 0; attempt < 5; attempt++) {
+          await evaluate(`render(${JSON.stringify(spec.view)})`);
+          await waitFor(`!!document.querySelector('.workspace-content')`, 240);
+          await sleep(700);
+          const settled = await evaluate(`typeof currentView === 'undefined' || currentView === ${JSON.stringify(spec.view)}`);
+          if (settled) break;
+        }
       }
       if (spec.ready) await waitFor(`!!document.querySelector(${JSON.stringify(spec.ready)})`, 240);
       if (spec.nav) {
