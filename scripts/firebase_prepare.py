@@ -66,6 +66,29 @@ SIGNUP_DETAILS = re.compile(r'<details><summary>교사 계정 만들기</summary
 SIGNUP_MOUNT = '<details><summary>학교 코드로 가입 신청</summary><div id="cloud-signup-ui"></div></details>'
 
 
+def must_replace(text, old, new, label):
+    """Replace a build anchor, or fail loudly when the source moved."""
+    if old not in text:
+        raise ValueError(f"Build patch anchor missing: {label}")
+    return text.replace(old, new)
+
+
+def must_replace_any(text, pairs, label):
+    """Apply the first matching alternative anchor, or fail loudly."""
+    for old, new in pairs:
+        if old in text:
+            return text.replace(old, new)
+    raise ValueError(f"Build patch anchor missing: {label}")
+
+
+def must_sub(pattern, replacement, text, label, flags=0):
+    """Apply exactly one regex substitution, or fail loudly."""
+    result, count = re.subn(pattern, replacement, text, count=1, flags=flags)
+    if count != 1:
+        raise ValueError(f"Build patch anchor missing: {label}")
+    return result
+
+
 def essay_bundle(root, teacher):
     prefix = "학생용_프로그램/"
     common = [prefix + name for name in ("essay.js", "essay-extra.js", "essay-toolkit.js")]
@@ -76,29 +99,41 @@ def essay_bundle(root, teacher):
     if teacher:
         for module in modules:
             if module["path"].endswith("/essay.js"):
-                module["source"] = module["source"].replace(
+                module["source"] = must_replace(
+                    module["source"],
                     "$('workspace').hidden=false; await refresh();",
                     "$('workspace').hidden=false;window.THINK_GROW_CLOUD_GAME_LINKS=true;"
                     "teacherSetup=await api('teacher-setup');"
                     "if(teacherSetup.cloud.data_access_allowed){await refresh();}"
-                    "else{classes=[];problems=[];assignments=[];currentView='setup';}")
-                module["source"] = module["source"].replace(
+                    "else{classes=[];problems=[];assignments=[];currentView='setup';}",
+                    "teacher workspace bootstrap")
+                module["source"] = must_replace(
+                    module["source"],
                     "async function render(view=currentView) {",
                     "async function render(view=currentView) {\n"
-                    "if(teacherSetup?.cloud&&!teacherSetup.cloud.data_access_allowed)view='setup';")
+                    "if(teacherSetup?.cloud&&!teacherSetup.cloud.data_access_allowed)view='setup';",
+                    "teacher render gate")
                 module["source"] += TEACHER_REGISTRATION_LISTENER
             elif module["path"].endswith("/essay-setup.js"):
-                module["source"] = module["source"].replace("학교 표시 이름 (선택)", "학교 표시 이름 (학생 자료 이용 시 필수)")
-                module["source"] = module["source"].replace(
+                module["source"] = must_replace(
+                    module["source"], "학교 표시 이름 (선택)", "학교 표시 이름 (학생 자료 이용 시 필수)",
+                    "essay setup school name")
+                module["source"] = must_replace(
+                    module["source"],
                     "policyApproved.checked=savedSetup.policy.approved===true;",
                     "policyApproved.checked=savedSetup.policy.approved===true;"
-                    "const cloudApproval=cloudApprovalFields(pages[2],savedSetup);")
-                module["source"] = module["source"].replace(
-                    "complete,document:{", "complete,cloud_approvals:cloudApproval(),document:{")
-                module["source"] = module["source"].replace(
+                    "const cloudApproval=cloudApprovalFields(pages[2],savedSetup);",
+                    "essay setup policy approval")
+                module["source"] = must_replace(
+                    module["source"],
+                    "complete,document:{", "complete,cloud_approvals:cloudApproval(),document:{",
+                    "essay setup cloud approvals")
+                module["source"] = must_replace(
+                    module["source"],
                     "notice(complete?'개인 운영 설정을 저장했습니다. 미시험·정책 미확정 상태는 그대로 표시됩니다.':'입력한 설정을 임시 저장했습니다. 다음 로그인에서 이어서 설정할 수 있습니다.');",
                     "notice(teacherSetup.cloud.data_access_allowed?'운영 설정을 저장했습니다. 학급 기능을 이용할 수 있습니다.':"
-                    "'설정을 저장했습니다. 학교 확인과 개인정보 정책이 완료되면 학생 자료를 이용할 수 있습니다.');")
+                    "'설정을 저장했습니다. 학교 확인과 개인정보 정책이 완료되면 학생 자료를 이용할 수 있습니다.');",
+                    "essay setup notice")
         modules.append({"path": "/cloud-account-setup.js", "source": (root / "cloud/site/cloud-account-setup.js").read_text(encoding="utf-8")})
         modules.append({"path": "/cloud-backup-ui.js", "source": (root / "cloud/site/cloud-backup-ui.js").read_text(encoding="utf-8")})
         modules.append({"path": "/cloud-network-diagnostics-ui.js", "source": (root / "cloud/site/cloud-network-diagnostics-ui.js").read_text(encoding="utf-8")})
@@ -135,33 +170,41 @@ def essay_bundle(root, teacher):
 def cloud_teacher_page(data):
     """Adapt only the generated cloud copy; the local teacher app remains unchanged."""
     page = data.decode("utf-8-sig")
-    page = re.sub(
+    page = must_sub(
         r'<p class="login-context">.*?</p>',
         '<p class="login-context">교사 이메일과 비밀번호로 로그인합니다. 신규 교사는 학교 초대 코드로 가입 승인을 요청하고, 승인 후 계정을 만들 수 있습니다. 첫 로그인에서 학교 확인 사항·개인정보 정책·기기 환경을 설정합니다. '
         '<a href="/online-scope.html">온라인 제공 기능과 주의 사항</a></p>',
-        page, count=1, flags=re.S)
-    page = page.replace('로그인 ID<input name="login" autocomplete="username" required maxlength="80">',
-                        '이메일<input name="login" type="email" autocomplete="username" required maxlength="254">')
-    page = page.replace('로그인 ID<input name="login" required autocomplete="username" maxlength="80">',
-                        '이메일<input name="login" type="email" required autocomplete="username" maxlength="254">')
-    page = SIGNUP_DETAILS.sub(SIGNUP_MOUNT, page, count=1)
-    page = page.replace('로그인 ID<input name="login" autocomplete="username" required>',
-                        '이메일<input name="login" type="email" autocomplete="username" required maxlength="254">')
+        page, "teacher login context", flags=re.S)
+    page = must_replace_any(page, (
+        ('로그인 ID<input name="login" autocomplete="username" required maxlength="80">',
+         '이메일<input name="login" type="email" autocomplete="username" required maxlength="254">'),
+        ('로그인 ID<input name="login" required autocomplete="username" maxlength="80">',
+         '이메일<input name="login" type="email" required autocomplete="username" maxlength="254">'),
+        ('로그인 ID<input name="login" autocomplete="username" required>',
+         '이메일<input name="login" type="email" autocomplete="username" required maxlength="254">'),
+    ), "teacher email login field")
+    page = must_sub(SIGNUP_DETAILS, SIGNUP_MOUNT, page, "teacher signup details")
     return page.encode("utf-8")
 
 
 def cloud_student_page(data):
     """Keep online student credentials available from the public login page."""
     page = data.decode("utf-8-sig")
-    page = page.replace(
+    page = must_replace(
+        page,
         '선생님이 알려준 학생 ID와 접속 코드를 입력하세요.',
-        '선생님이 알려준 학생 ID와 숫자 접속 코드를 입력하세요.')
-    page = page.replace(
-        '<p>로그인 버튼이 계속 비활성 상태라면 연결을 확인하고 화면을 새로 열어 주세요.</p>',
-        '<p>로그인 정보가 맞지 않으면 담당 선생님께 학생 ID와 접속 코드를 확인해 주세요.</p>')
-    page = page.replace(
+        '선생님이 알려준 학생 ID와 숫자 접속 코드를 입력하세요.',
+        "student login guidance")
+    page = must_replace(
+        page,
+        '<p class="login-help">로그인 버튼이 계속 비활성 상태라면 연결을 확인하고 화면을 새로 열어 주세요.</p>',
+        '<p class="login-help">로그인 정보가 맞지 않으면 담당 선생님께 학생 ID와 접속 코드를 확인해 주세요.</p>',
+        "student login help")
+    page = must_replace(
+        page,
         '<label>접속 코드<input name="password" type="password" autocomplete="current-password" required maxlength="200"></label>',
-        '<label>6자리 숫자 접속 코드<input name="password" type="password" inputmode="numeric" pattern="[0-9]{6}" autocomplete="current-password" required maxlength="6"></label>')
+        '<label>6자리 숫자 접속 코드<input name="password" type="password" inputmode="numeric" pattern="[0-9]{6}" autocomplete="current-password" required maxlength="6"></label>',
+        "student access code field")
     return page.encode("utf-8")
 
 
