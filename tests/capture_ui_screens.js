@@ -71,6 +71,103 @@ async function teacherGrading(page, fixture) {
   await page.waitForTimeout(400);
 }
 
+async function studentView(page, fixture, view, ready) {
+  await login(page, fixture.students[0], 'student');
+  await page.evaluate(value => render(value), view);
+  if (ready) await page.locator(ready).first().waitFor({ timeout: 20000 });
+  await page.waitForTimeout(400);
+}
+
+const syntheticAnswer = '물은 햇볕을 받으면 표면에서 천천히 증발합니다. '
+  + '물방울이 수증기로 바뀌어 공기 중으로 흩어지기 때문에 컵에 남은 물의 양이 줄어듭니다. '
+  + '이때 온도가 높을수록 증발이 더 빠르게 일어납니다.';
+
+async function studentAnswerScreen(page, fixture) {
+  await login(page, fixture.students[0], 'student');
+  await page.evaluate(async assignmentId => {
+    await studentAnswer(document.getElementById('workspace'), assignmentId);
+  }, fixture.assignment_id);
+  await page.locator('textarea.answer').waitFor({ timeout: 20000 });
+  await page.locator('textarea.answer').fill(syntheticAnswer);
+  await page.waitForTimeout(400);
+}
+
+async function studentCourses(page, fixture) {
+  await studentView(page, fixture, 'student-courses', '.student-course-list');
+  // The fixture has no published course; inject one synthetic offering that
+  // uses the same classes as offeringCard() so the layout is visible.
+  await page.evaluate(() => {
+    const list = document.querySelector('.student-course-list');
+    const status = list && list.previousElementSibling;
+    if (status) { status.textContent = '공개된 수업을 불러왔습니다.'; status.className = 'muted'; }
+    if (!list) return;
+    list.innerHTML = `
+      <section class="card student-course-offering">
+        <h3>물의 상태 변화 탐구</h3>
+        <p class="muted">과학 · 5~6학년</p>
+        <p>물이 증발하는 조건을 관찰하고 글로 설명하는 수업입니다.</p>
+        <p class="student-course-progress">과제 제출 확인 1 / 3</p>
+        <section class="student-course-unit">
+          <h4>1단원 · 물의 상태 변화</h4>
+          <div class="student-course-session">
+            <h5>1차시 · 증발 관찰하기</h5>
+            <p class="muted">목표: 증발이 일어나는 조건을 설명한다.</p>
+            <div class="student-course-item">
+              <h4>과제 · 증발 설명하기</h4>
+              <p class="student-course-state">제출 확인됨</p>
+              <p class="muted">마감 2026-11-12 오후 6:00</p>
+              <button type="button" class="secondary">문제·답안 열기</button>
+            </div>
+            <div class="student-course-item">
+              <h4>탐구 활동 · 물방울 관찰</h4>
+              <p class="student-course-state">지금 참여할 수 있어요</p>
+              <p class="muted">활동을 열어 본 것은 완료로 계산하지 않습니다.</p>
+            </div>
+          </div>
+          <div class="student-course-session">
+            <h5>2차시 · 증발과 응결 비교하기</h5>
+            <p class="muted">목표: 두 현상의 차이를 예로 설명한다.</p>
+            <div class="student-course-item">
+              <h4>게임 활동 · 상태 변화 퀴즈</h4>
+              <p class="student-course-state">수업에 연결된 게임 활동입니다. 참여 기록은 학습 완료를 뜻하지 않습니다.</p>
+            </div>
+          </div>
+        </section>
+      </section>`;
+  });
+  await page.waitForTimeout(300);
+}
+
+async function studentPictureLogin(page, fixture) {
+  await page.goto(`${base}/학생용_프로그램/essay.html`);
+  await page.locator('#auth').waitFor({ state: 'visible' });
+  await page.locator('#login-form').waitFor({ state: 'visible' });
+  await page.evaluate(login => {
+    const details = document.getElementById('picture-login');
+    details.hidden = false;
+    details.open = true;
+    document.getElementById('picture-login-id').value = login;
+  }, fixture.students[0].login);
+  await page.locator('#picture-catalog .error').waitFor({ timeout: 20000 });
+  await page.evaluate(() => {
+    const grid = document.getElementById('picture-catalog');
+    const glyphs = ['🌱','☀️','🌧️','⭐','🐢','🐳','📚','✏️','🔵','🟡','🟢','🟣'];
+    grid.replaceChildren();
+    glyphs.forEach((glyph, index) => {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.textContent = glyph;
+      item.dataset.iconId = 'synthetic-' + (index + 1);
+      item.setAttribute('aria-label', '합성 그림 ' + (index + 1) + ' 선택');
+      item.setAttribute('aria-pressed', index < 2 ? 'true' : 'false');
+      grid.append(item);
+    });
+    document.getElementById('picture-sequence').textContent = '합성 그림 1 → 합성 그림 2 · 3개 더 골라 주세요.';
+    document.getElementById('auth').scrollTop = 0;
+  });
+  await page.waitForTimeout(300);
+}
+
 async function seedSubmission() {
   const context = await browser.newContext();
   try {
@@ -100,11 +197,26 @@ const SCREENS = {
     await page.goto(`${base}/교사용_프로그램/essay.html`);
     await page.locator('#auth').waitFor({ state: 'visible' });
     await page.locator('#login-form').waitFor({ state: 'visible' });
+    await page.waitForTimeout(800);
   },
   'student-login': async (page) => {
     await page.goto(`${base}/학생용_프로그램/essay.html`);
     await page.locator('#auth').waitFor({ state: 'visible' });
     await page.locator('#login-form').waitFor({ state: 'visible' });
+    await page.locator('#auth-boot').waitFor({ state: 'hidden', timeout: 20000 });
+    await page.waitForTimeout(800);
+  },
+  'student-picture-login': async (page) => {
+    await studentPictureLogin(page, currentFixture);
+  },
+  'student-home': async (page) => {
+    await studentView(page, currentFixture, 'student-home', '.student-activity-card');
+  },
+  'student-courses': async (page) => {
+    await studentCourses(page, currentFixture);
+  },
+  'student-answer': async (page) => {
+    await studentAnswerScreen(page, currentFixture);
   },
   'teacher-dashboard': async (page) => {
     await teacherDashboard(page, currentFixture);
@@ -157,7 +269,9 @@ let currentFixture;
       assert(SCREENS[screen], `Unknown screen: ${screen}`);
       for (const theme of ['light', 'dark']) {
         for (const width of [1280, 390]) {
-          const height = width === 390 ? 844 : 900;
+          const height = screen === 'student-picture-login'
+            ? (width === 390 ? 1900 : 1400)
+            : (width === 390 ? 844 : 900);
           const context = await browser.newContext({
             viewport: { width, height }, locale: 'ko-KR', timezoneId: 'Asia/Seoul',
             isMobile: width === 390, hasTouch: width === 390,

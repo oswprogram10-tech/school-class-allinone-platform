@@ -1005,28 +1005,35 @@ async function dashboard(parent) {
   intro.append(el('p','교사 대시보드',{className:'eyebrow'}),title,scope,scopeNote);
   parent.append(intro);
 
+  function dashboardNote(host, summary, detail) {
+    host.append(el('p',summary,{className:'dashboard-section-note dashboard-section-summary'}));
+    const fold=el('details',null,{className:'dashboard-section-details'});
+    fold.append(el('summary','자세히'),el('p',detail,{className:'dashboard-section-note'}));
+    host.append(fold);
+  }
+
   const summaryCard=card(parent,'핵심 요약');
   summaryCard.append(el('p','접근 가능한 학급 전체의 현재 상태입니다. 제출·채점 수치는 진행 중 과제의 제출 대상 명부를 기준으로 계산합니다.',{className:'dashboard-section-note'}));
   const summaryBody=el('div');summaryCard.append(summaryBody,introActions);
 
   const actionCard=card(parent,'지금 처리할 일');
-  actionCard.append(el('p','현재 진행 중인 서술형 과제와 게시된 일반 과제에서 교사가 처리할 수 있는 항목, 그리고 학급별 도움 요청을 한 목록에 모았습니다. 과제 마감일과 교사가 처리하지 못한 채 기다린 시간은 서로 다른 기준이므로 각각 따로 표시하며, 정렬 기준도 선택할 수 있습니다. 도움 요청은 요청 학생·활동·요청 시각·처리 상태를 표시하고 이 화면에서 확인·지원 완료로 처리할 수 있습니다.',{className:'dashboard-section-note'}));
+  dashboardNote(actionCard,'처리할 일과 도움 요청을 모았습니다.','현재 진행 중인 서술형 과제와 게시된 일반 과제에서 교사가 처리할 수 있는 항목, 그리고 학급별 도움 요청을 한 목록에 모았습니다. 과제 마감일과 교사가 처리하지 못한 채 기다린 시간은 서로 다른 기준이므로 각각 따로 표시하며, 정렬 기준도 선택할 수 있습니다. 도움 요청은 요청 학생·활동·요청 시각·처리 상태를 표시하고 이 화면에서 확인·지원 완료로 처리할 수 있습니다.');
   const actionBody=el('div');actionBody.setAttribute('aria-live','polite');actionCard.append(actionBody);
 
   const assignmentCard=card(parent,'과제 진행');
-  assignmentCard.append(el('p','현재 제출 가능한 과제만 표시합니다. 제출·미제출은 과제별 대상 명부, 채점 대기는 제출 답안 중 아직 채점 완료·공개되지 않은 답안입니다.',{className:'dashboard-section-note'}));
+  dashboardNote(assignmentCard,'제출·채점 현황을 한눈에 봅니다.','현재 제출 가능한 과제만 표시합니다. 제출·미제출은 과제별 대상 명부, 채점 대기는 제출 답안 중 아직 채점 완료·공개되지 않은 답안입니다.');
   const assignmentBody=el('div');assignmentCard.append(assignmentBody);
 
   const learningCard=card(parent,'학습 결과');
-  learningCard.append(el('p','확정된 평가만 표시합니다. 서버가 같은 문제·평가 방식·루브릭으로 묶은 그룹별 결과이며, 서로 다른 그룹이나 평가 방식을 합산하지 않습니다. 개별 학생 이름과 점수는 개요에 표시하지 않습니다.',{className:'dashboard-section-note'}));
+  dashboardNote(learningCard,'확정된 평가의 그룹별 결과입니다.','확정된 평가만 표시합니다. 서버가 같은 문제·평가 방식·루브릭으로 묶은 그룹별 결과이며, 서로 다른 그룹이나 평가 방식을 합산하지 않습니다. 개별 학생 이름과 점수는 개요에 표시하지 않습니다.');
   const learningBody=el('div');learningCard.append(learningBody);
 
   const readinessCard=card(parent,'운영 준비 상태');
-  readinessCard.append(el('p','교사가 저장한 자가 보고와 현재 계정 설정입니다. 실제 학교망 검사·35명 동시 접속 시험·학교 승인을 대신하지 않습니다.',{className:'dashboard-section-note'}));
+  dashboardNote(readinessCard,'저장한 준비 상태와 계정 설정입니다.','교사가 저장한 자가 보고와 현재 계정 설정입니다. 실제 학교망 검사·35명 동시 접속 시험·학교 승인을 대신하지 않습니다.');
   const readinessBody=el('div');readinessCard.append(readinessBody);
 
   const featureCard=card(parent,'기능 영역');
-  featureCard.append(el('p','각 영역의 현재 자료·상태와 기존 화면으로 가는 링크입니다. 메뉴 방문이나 메뉴 존재를 사용량으로 계산하지 않습니다.',{className:'dashboard-section-note'}));
+  dashboardNote(featureCard,'영역별 자료와 바로가기입니다.','각 영역의 현재 자료·상태와 기존 화면으로 가는 링크입니다. 메뉴 방문이나 메뉴 존재를 사용량으로 계산하지 않습니다.');
   const featureBody=el('div');featureCard.append(featureBody);
 
   function showLoading(host){
@@ -2808,11 +2815,13 @@ async function gradeView(parent,report,student) {
     notice(confirm?'채점을 완료했습니다. 학생에게 공개하려면 결과 공개를 눌러 주세요.':'채점을 임시 저장했습니다.');
   }
   beforeNavigate=async()=>{if(dirty)await save(false);};
-  add(rubricPane,button('채점 임시 저장',()=>save(false),true),button('채점 완료 저장',()=>save(true)),button('결과 공개',async()=>{if(!gradeId)throw new Error('채점 완료 저장을 먼저 해 주세요.');await api('publish',{grading_id:gradeId});const [pubClass,pubText]=stampState('published');gradingStamp.className=pubClass;gradingStamp.textContent=pubText;notice('평가 결과를 공개했습니다.');},true),
+  const gradingActions=el('div',null,{className:'grading-actions'});
+  add(gradingActions,button('채점 임시 저장',()=>save(false),true),button('채점 완료 저장',()=>save(true)),button('결과 공개',async()=>{if(!gradeId)throw new Error('채점 완료 저장을 먼저 해 주세요.');await api('publish',{grading_id:gradeId});const [pubClass,pubText]=stampState('published');gradingStamp.className=pubClass;gradingStamp.textContent=pubText;notice('평가 결과를 공개했습니다.');},true),
     button('목록으로',()=>openReport(parent,report.assignment.id),true));
   const index=report.students.indexOf(student);
-  if(index>0)rubricPane.append(button('이전 학생',async()=>{await beforeNavigate();beforeNavigate=async()=>{};const previous=report.students.slice(0,index).reverse().find(s=>s.version);if(previous)await gradeView(parent,report,previous);},true));
-  if(index+1<report.students.length)rubricPane.append(button('저장 후 다음 학생',async()=>{await save(true);const next=report.students.slice(index+1).find(s=>s.version);if(next)gradeView(parent,report,next);else await openReport(parent,report.assignment.id);},true));
+  if(index>0)gradingActions.append(button('이전 학생',async()=>{await beforeNavigate();beforeNavigate=async()=>{};const previous=report.students.slice(0,index).reverse().find(s=>s.version);if(previous)await gradeView(parent,report,previous);},true));
+  if(index+1<report.students.length)gradingActions.append(button('저장 후 다음 학생',async()=>{await save(true);const next=report.students.slice(index+1).find(s=>s.version);if(next)gradeView(parent,report,next);else await openReport(parent,report.assignment.id);},true));
+  rubricPane.append(gradingActions);
   const history=await api('history?assignment_id='+report.assignment.id+'&student_id='+student.student_id);
   const historyBox=el('details');historyBox.append(el('summary','채점 수정·공개 이력'));history.forEach(h=>historyBox.append(el('p','답안 버전 '+h.version+' · '+stamp(h.created_at)+' · '+(h.public?'공개':'비공개')+' · '+(h.total_score??h.level??'피드백')+' · '+h.feedback)));answerPane.append(historyBox);
   if(typeof gradeExtras==='function')await gradeExtras(parent,rubricPane,report,student,feedback,fields,level);
@@ -2918,6 +2927,7 @@ function studentHome(parent) {
       complete:submitted,
       past,
       scheduled,
+      state:submitted?'submitted':past?'past':draft?'draft':scheduled?'scheduled':revision?'revision':'pending',
       assignmentId:a.id,
       buttonLabel:'문제·답안·피드백 보기',
       open:()=>studentAnswer(parent,a.id)
@@ -2947,6 +2957,7 @@ function studentHome(parent) {
       next,
       complete,
       past:false,
+      state:complete?'submitted':rec.status==='needs_revision'?'revision':'pending',
       taskId:t.id,
       buttonLabel:'일반 과제 화면 열기',
       open:()=>openUtilityPanel('tasks','내 기록·설정','내 할 일·알림장')
@@ -2964,6 +2975,7 @@ function studentHome(parent) {
       next:'게임 입장 화면에서 참여해요.',
       complete:false,
       past:false,
+      state:'pending',
       gameId:game.id,
       buttonLabel:'게임 입장 화면 열기',
       open:()=>navigateTo('game-entry.html?game_id='+encodeURIComponent(game.id)+(game.class_id?'&class_id='+encodeURIComponent(game.class_id):''))
@@ -3003,6 +3015,7 @@ function studentHome(parent) {
       complete:false,
       past,
       scheduled,
+      state:past?'past':scheduled?'scheduled':'pending',
       inquiryId:a.id,
       buttonLabel:'탐구실 바로 열기',
       open:()=>navigateTo('inquiry.html?activity_id='+encodeURIComponent(a.id))
@@ -3024,6 +3037,7 @@ function studentHome(parent) {
     const item=el('section',null,{className:'student-activity-card'});
     item.dataset.activityKind=activity.kind;
     item.dataset.activityId=activity.key;
+    item.dataset.activityState=activity.state||'pending';
     if(activity.assignmentId)item.dataset.assignmentId=activity.assignmentId;
     const kind=el('span',activity.kindLabel,{className:'student-activity-kind'});
     const title=el('h3',activity.title,{className:'student-activity-title'});
@@ -4279,7 +4293,9 @@ async function studentAnswer(parent,id,options={}) {
     renderStudentWidget();
   }
   if(detail.problem.char_limit)answer.maxLength=detail.problem.char_limit;
-  const saved=el('p','저장된 답안을 불러왔습니다.',{role:'status',className:'saved'}),count=el('span');add(box,count,saved);
+  const saved=el('p','저장된 답안을 불러왔습니다.',{role:'status',className:'saved'}),count=el('span');
+  const statusRow=el('div',null,{className:'student-answer-status'});add(statusRow,count,saved);box.append(statusRow);
+  const answerActions=el('div',null,{className:'student-answer-actions'});box.append(answerActions);
   if(qType!=='essay')count.hidden=true;
   let version=detail.answer?.current_version||0,dirty=false,chain=Promise.resolve(),disposed=false,timer,pending=null,comparisonBtn=null;
   const localClient=crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random(),recovery=card(box,'이 기기에 보관한 답안'),conflicts=el('div');box.append(conflicts);
@@ -4367,7 +4383,7 @@ async function studentAnswer(parent,id,options={}) {
     try {await save(true);}catch(error){answer.disabled=false;submitBtn.disabled=false;renderStudentWidget();throw error;}
   });
   retry.disabled=submitBtn.disabled=answer.disabled;
-  add(box,retry,submitBtn,button('과제 목록',async()=>{if(dirty)await save();await refresh();render();},true));
+  add(answerActions,submitBtn,retry,button('과제 목록',async()=>{if(dirty)await save();await refresh();render();},true));
   conflicts.hidden=true;conflicts.append(button('서버 최신 답안과 비교',async()=>{
     const latest=await api('detail?assignment_id='+id);conflicts.replaceChildren(el('h3','서버에 저장된 답안'),el('pre',latest.version?.body||''));
     const blocked=['submitted','resubmission_complete'].includes(latest.answer?.submission_status);
@@ -4378,8 +4394,11 @@ async function studentAnswer(parent,id,options={}) {
     const records=await EssayOffline.list(id);
     if(!records.length)recovery.hidden=true;
     records.forEach(record=>{
-      const row=card(recovery,'보관 시각 '+stamp(record.updatedAt));row.append(el('pre',record.body));
-      const restored=()=>{row.remove();if(!recovery.querySelector('.card'))recovery.hidden=true;};
+      const row=el('div',null,{className:'recovery-item'});
+      row.append(el('p','보관 시각 '+stamp(record.updatedAt),{className:'recovery-time'}));
+      row.append(el('pre',record.body,{className:'recovery-body'}));
+      recovery.append(row);
+      const restored=()=>{row.remove();if(!recovery.querySelector('.recovery-item'))recovery.hidden=true;};
       const restore=button('이 답안 이어 쓰기',async()=>{if(!confirm('기기 보관 답안을 화면에 불러올까요? 서버 답안은 아직 바뀌지 않습니다.'))return;answer.value=record.body;if(record.structured_answer){currentStructured=record.structured_answer;renderStudentWidget();}version=record.baseVersion;pending=record.pending;pendingMedia=[...new Set(record.media_ids||record.pending?.media_ids||pendingMedia)];dirty=true;count.textContent=answer.value.length+'자';await preserve();await EssayOffline.remove(id,record.client,record.revision);restored();saved.textContent='기기 답안 복원 · 서버 확인 전';},true);restore.disabled=answer.disabled;
       add(row,restore,button('이 기기 보관본 지우기',async()=>{if(!confirm('서버 자료는 유지됩니다. 이 기기의 보관본을 지울까요?'))return;await EssayOffline.remove(id,record.client,record.revision);restored();},true));
     });
