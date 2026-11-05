@@ -2120,7 +2120,7 @@ async function problemView(parent) {
   const results=el('div',null,{className:'problem-results'}); list.append(results);
   const draw=()=>{results.replaceChildren();problems.filter(p=>[p.title,p.subject,p.grade,p.unit].join(' ').includes(search.value)&&(!gradeFilter.value||String(p.grade)===gradeFilter.value)&&p.subject.includes(subjectFilter.value)&&String(p.unit||'').includes(unitFilter.value)).forEach(p=>{
     const row=el('div',null,{className:'card problem-row'}),main=el('div',null,{className:'problem-row-main'});
-    main.append(el('strong',p.title),el('p',p.subject+' · '+p.grade+'학년 · '+p.unit,{className:'muted'}));
+    main.append(el('strong',p.title),el('p',[p.subject,p.grade?p.grade+'학년':'',p.unit].filter(Boolean).join(' · '),{className:'muted'}));
     const actions=el('div',null,{className:'problem-row-actions'});
     actions.append(button('수정',()=>editor(p),true));
     const archive=button('보관',async()=>{if(!confirm('문제를 문제은행에서 보관할까요? 기존 배포·답안은 유지됩니다.'))return;await api('problem-archive',{problem_id:p.id});await refresh();await render('problems');},true);
@@ -2843,6 +2843,9 @@ async function assignmentView(parent) {
   async function change(id,state){await api('assignment-state',{assignment_id:id,state});await refresh();await render('assignments');}
 }
 async function openReport(parent,id,preset='') {
+  // The dashboard opens reports directly, so switch the work-view scope here
+  // too. render() still cleans it up when another menu is selected.
+  document.body?.classList?.remove('dashboard-view');document.body?.classList?.add('teacher-work-view');
   await beforeNavigate();beforeNavigate=async()=>{};
   cleanup();let stopped=false;const timers=[];cleanup=()=>{stopped=true;timers.forEach(clearInterval);};
   parent.replaceChildren();
@@ -2908,6 +2911,7 @@ async function openReport(parent,id,preset='') {
   },8000));
 }
 async function gradeView(parent,report,student) {
+  document.body?.classList?.remove('dashboard-view');document.body?.classList?.add('teacher-work-view');
   await beforeNavigate();beforeNavigate=async()=>{};
   cleanup();cleanup=()=>{};
   parent.replaceChildren();

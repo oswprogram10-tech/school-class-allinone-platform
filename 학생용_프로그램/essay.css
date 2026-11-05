@@ -5053,6 +5053,38 @@ body.teacher-work-view #workspace .grading-rubric-pane .fold-card > details > su
 body.teacher-work-view #workspace .grading-rubric-pane .fold-card > details > summary h2 { font-size: 16px; font-weight: 700; }
 body.teacher-work-view #workspace .grading-rubric-pane .fold-card > details > *:not(summary) { margin-left: 0; margin-right: 0; }
 body.teacher-work-view #workspace .grading-rubric-pane .fold-card > details[open] > *:last-child { margin-bottom: 0; }
+/* AI helper folds are appended outside the grading panel: give them the same
+   folded-summary look instead of the browser's default triangle marker. */
+body.teacher-work-view #workspace .workspace-content > details {
+  margin: var(--tg-space-4) 0 0;
+  padding: 0 24px;
+  border-top: 1px solid var(--tg-line);
+}
+body.teacher-work-view #workspace .workspace-content > details > summary {
+  min-height: 48px;
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+body.teacher-work-view #workspace .workspace-content > details > summary::-webkit-details-marker { display: none; }
+body.teacher-work-view #workspace .workspace-content > details > summary::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border-right: 2px solid var(--tg-text);
+  border-bottom: 2px solid var(--tg-text);
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+body.teacher-work-view #workspace .workspace-content > details[open] > summary::after { transform: rotate(-135deg); }
 body.teacher-work-view #workspace .stage2-teacher-tools,
 body.teacher-work-view #workspace .stage3-teacher-tools {
   margin: var(--tg-space-2) 0 0;
@@ -5138,6 +5170,7 @@ body.teacher-work-view #workspace button.secondary.danger-action:hover { backgro
   body.teacher-work-view #workspace .fold-card > details > summary h2 { font-size: 20px; }
   body.teacher-work-view #workspace .fold-card > details > *:not(summary) { margin-left: 18px; margin-right: 18px; }
   body.teacher-work-view #workspace .fold-card > details[open] > *:last-child { margin-bottom: 18px; }
+  body.teacher-work-view #workspace .workspace-content > details { padding: 0 18px; }
   body.teacher-work-view #workspace .roster-main { grid-template-columns: auto minmax(0, 1fr); }
   body.teacher-work-view #workspace .roster-login { grid-column: 1 / -1; }
   body.teacher-work-view #workspace .assignment-row { grid-template-columns: minmax(0, 1fr); }

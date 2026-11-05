@@ -25,6 +25,7 @@ const screens = {
   'teacher-problems': {view: 'problems'},
   'teacher-assignments': {view: 'assignments', classId: true},
   'teacher-grading': {grading: true, classId: true},
+  'teacher-report-from-dashboard': {reportFromDashboard: true, classId: true, ready: '.report-progress'},
   'teacher-records': {view: 'records'},
   'teacher-setup': {view: 'setup'},
 };
@@ -193,7 +194,25 @@ async function main() {
       if (spec.classId) {
         await evaluate(`classId = (Array.isArray(classes) && classes[0]) ? classes[0].id : classId`);
       }
-      if (spec.grading) {
+      if (spec.reportFromDashboard) {
+        // Open the submission report straight from the dashboard, the path
+        // that used to miss body.teacher-work-view. Retry because a late
+        // draft-save can put the setup view back.
+        const open = `(async () => {
+          await openReport(document.querySelector('.workspace-content'), ${assignment});
+        })()`;
+        let opened = false;
+        for (let attempt = 0; attempt < 6 && !opened; attempt++) {
+          await evaluate(`render('dashboard')`);
+          await waitFor(`!!document.querySelector('.workspace-content') && !!document.querySelector('.dashboard-metric')`, 240);
+          await sleep(600);
+          await evaluate(open);
+          await sleep(800);
+          opened = await evaluate(`!!document.querySelector('.report-progress') && document.body.classList.contains('teacher-work-view') && !document.body.classList.contains('dashboard-view')`);
+        }
+        if (!opened) throw new Error('Report from dashboard did not keep the teacher work style');
+        await waitFor(`!!document.querySelector('.report-progress')`, 240);
+      } else if (spec.grading) {
         // The grading screen is opened from the assignment list in the real
         // workspace; render that view first so body.teacher-work-view is set
         // before the capture, matching the user's navigation path. A late

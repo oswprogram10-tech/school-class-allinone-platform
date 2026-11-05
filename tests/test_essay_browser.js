@@ -1880,4 +1880,21 @@ test('Teacher work UI: gradeView has one filled primary action',async()=>{
   assert.equal(primaries.length,1);
   assert.equal(primaries[0].textContent,'저장 후 다음 학생');
 });
-
+test('Teacher work UI: openReport from dashboard switches to teacher-work-view',async()=>{
+  const h=harness(async()=>({ok:true,json:async()=>({})}));
+  const classes=new Set(['dashboard-view']);
+  h.context.document.body.classList={
+    add:value=>classes.add(value),
+    remove:value=>classes.delete(value),
+    contains:value=>classes.has(value),
+    toggle:(value,force)=>{if(force===undefined)force=!classes.has(value);if(force)classes.add(value);else classes.delete(value);return classes.has(value);},
+  };
+  const report={assignment:{id:'a1',title:'증발 실험 서술형',due_at:null},problem:{id:'p1',title:'증발 원리'},students:[]};
+  h.context.fetch=async url=>{
+    if(url.includes('submissions'))return {ok:true,json:async()=>report};
+    return {ok:true,json:async()=>({})};
+  };
+  await vm.runInContext("openReport($('workspace'),'a1')",h.context);
+  assert.equal(classes.has('teacher-work-view'),true,'report opens with the teacher work style');
+  assert.equal(classes.has('dashboard-view'),false,'report removes the dashboard style');
+});

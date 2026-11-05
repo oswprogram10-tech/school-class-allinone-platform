@@ -109,3 +109,28 @@
 - 대시보드(UI-PLT-05) 화면과 CSS 동작, 학생 화면, 공개 페이지, 공통 머리글·메뉴·푸터.
 - `:root` 토큰, `docs/design/tokens.json`, `docs/design/design-system.md`, 설정 마법사, 자료·운영 설정 화면.
 - `cloud/site/`, 게임 관련 파일, `graphify-out/`, `.superdesign/`, 배포·푸시.
+
+## 후속 수정 (2차 커밋)
+
+- **대시보드에서 바로 연 제출 현황·채점**: `openReport()`와 `gradeView()` 시작에서 `document.body?.classList?.remove('dashboard-view')`와 `document.body?.classList?.add('teacher-work-view')`를 실행한다. 대시보드의 세 진입 경로(essay.js 1112·1546·1680)로 열어도 새 작업 화면 스타일이 적용된다. 다른 메뉴로 이동할 때는 `render()`의 기존 `toggle`이 class를 정리하므로 그대로 두었다.
+- **문제은행 보조 줄**: `[p.subject, p.grade?p.grade+'학년':'', p.unit].filter(Boolean).join(' · ')`로 바꿔 빈 값을 빼고 이어 붙인다.
+- **AI 도우미 접기**: `essay-extra.js` 376–377의 `AI 채점 보조`, `맞춤 보충 문제 추천` details는 채점 패널 밖 `.workspace-content` 바로 아래에 붙는다. JS 구조와 문구는 그대로 두고, `body.teacher-work-view #workspace .workspace-content > details` CSS로 위 구분선·굵은 제목·오른쪽 화살표를 입혔다(600px 이하 좌우 여백 18px).
+- **시험 1개 추가**: `Teacher work UI: openReport from dashboard switches to teacher-work-view` — body에 `dashboard-view`가 있는 상태에서 `openReport`를 부르면 `teacher-work-view`가 있고 `dashboard-view`가 없음을 확인한다.
+- **화면 사진 2장 추가**: `docs/ui-screens/UI-PLT-06/teacher-report-from-dashboard-light-{1280,390}.png`. 실제 대시보드를 렌더한 뒤 `openReport()`를 직접 호출해 캡처했고, 390px 폭은 정확히 390px이다.
+- **캡처 스크립트**: `teacher-report-from-dashboard` 화면을 추가해 대시보드 → `openReport()` 경로를 재현한다. 로그인 직후 늦은 설정 화면 렌더가 덮으면 다시 시도한다.
+
+### 2차 테스트 결과
+
+| 명령 | 결과 |
+|---|---|
+| `node --check` (`essay.js`, `test_essay_browser.js`, `capture_ui_screens_edge.cjs`) | 모두 exit 0 |
+| `node --test tests/test_essay_browser.js` | **41 tests, 41 pass, 0 fail** |
+| `python -m unittest discover -s tests -p test_roster_csv_import.py` | **15 tests OK** |
+| `node tests/capture_ui_screens_edge.cjs --card UI-PLT-06 --screens teacher-report-from-dashboard --widths 1280,390` | 4장 생성 후 밝게 2장만 남김 |
+
+### 2차 완료 확인
+
+- [x] 대시보드에서 연 제출 현황에서도 `teacher-work-view` 스타일 적용(1280·390 사진)
+- [x] 문제은행 결과 행에서 빈 교과·학년·단원 값을 빼고 `·`로 이어 붙임
+- [x] AI 채점 보조·맞춤 보충 문제 추천 접기가 기본 ▶ 대신 굵은 제목·오른쪽 화살표·위 구분선으로 표시됨
+- [x] `node --test tests/test_essay_browser.js` 41/41 통과, 2차 커밋 1개(푸시·main 병합 없음)
