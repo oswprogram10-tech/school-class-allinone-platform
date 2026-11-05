@@ -230,7 +230,7 @@ function renderSelfReflection(parent, assignmentId, existing) {
 // Stage 2 Teacher Grading Tools: Proxy Input & Revision Guidance
 // -----------------------------------------------------------------------------
 function renderStage2TeacherTools(parent, assignmentId, studentId, studentName) {
-  const wrap = el('div', null, { className: 'card', style: 'margin-top: 14px; background: #fafafa;' });
+  const wrap = el('div', null, { className: 'card stage2-teacher-tools' });
   wrap.append(el('h3', '✏️ 3.0 맞춤 지도 도구 (대리 입력 · 고쳐 쓰기)'));
 
   // 1. Revision Guidance Form

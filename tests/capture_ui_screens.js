@@ -47,6 +47,54 @@ async function teacherDashboard(page, fixture) {
   await page.waitForTimeout(200);
 }
 
+async function teacherView(page, fixture, view, ready) {
+  await teacherDashboard(page, fixture);
+  await page.evaluate(value => {
+    classId = (Array.isArray(classes) && classes[0]) ? classes[0].id : classId;
+    return render(value);
+  }, view);
+  if (ready) await page.locator(ready).first().waitFor({ timeout: 20000 });
+  await page.waitForTimeout(400);
+}
+
+async function teacherGrading(page, fixture) {
+  await teacherDashboard(page, fixture);
+  await page.evaluate(async assignmentId => {
+    const report = await api('submissions?assignment_id=' + encodeURIComponent(assignmentId));
+    const student = report.students.find(item => item.version);
+    if (!student) throw new Error('No submitted student in the synthetic fixture');
+    const parent = document.querySelector('.workspace-content');
+    parent.replaceChildren();
+    await gradeView(parent, report, student);
+  }, fixture.assignment_id);
+  await page.locator('.grading-split-layout').first().waitFor({ timeout: 20000 });
+  await page.waitForTimeout(400);
+}
+
+async function seedSubmission() {
+  const context = await browser.newContext();
+  try {
+    const loginResponse = await context.request.post(`${base}/api/essay/login`, {
+      data: { login: 'phone-test', password: 'synthetic-phone-password' },
+    });
+    assert(loginResponse.ok(), 'Synthetic student login failed');
+    const answerResponse = await context.request.post(`${base}/api/essay/answer`, {
+      data: {
+        assignment_id: currentFixture.assignment_id,
+        body: '물은 햇볕을 받으면 표면에서 천천히 증발합니다. 물방울이 수증기로 바뀌어 공기 중으로 흩어지기 때문에 컵에 남은 물의 양이 줄어듭니다.',
+        structured_answer: null,
+        expected_version: 0,
+        submit: true,
+        media_ids: [],
+        request_id: `capture-${Date.now()}`,
+      },
+    });
+    assert(answerResponse.ok(), 'Synthetic answer seed failed');
+  } finally {
+    await context.close();
+  }
+}
+
 const SCREENS = {
   'teacher-login': async (page) => {
     await page.goto(`${base}/교사용_프로그램/essay.html`);
@@ -60,6 +108,24 @@ const SCREENS = {
   },
   'teacher-dashboard': async (page) => {
     await teacherDashboard(page, currentFixture);
+  },
+  'teacher-classes': async (page) => {
+    await teacherView(page, currentFixture, 'classes', '.roster-row');
+  },
+  'teacher-problems': async (page) => {
+    await teacherView(page, currentFixture, 'problems', '.qtype-config-box, textarea');
+  },
+  'teacher-assignments': async (page) => {
+    await teacherView(page, currentFixture, 'assignments', 'select');
+  },
+  'teacher-grading': async (page) => {
+    await teacherGrading(page, currentFixture);
+  },
+  'teacher-records': async (page) => {
+    await teacherView(page, currentFixture, 'records', 'a.button, .settings-panel');
+  },
+  'teacher-setup': async (page) => {
+    await teacherView(page, currentFixture, 'setup', '#workspace h2');
   },
   'teacher-nav-open': async (page) => {
     await teacherDashboard(page, currentFixture);
@@ -86,6 +152,7 @@ let currentFixture;
     currentFixture = JSON.parse(fs.readFileSync(path.join(fixtureDirectory, 'fixture.json'), 'utf8'));
 
     browser = await chromium.launch(browserOptions);
+    await seedSubmission();
     for (const screen of screens) {
       assert(SCREENS[screen], `Unknown screen: ${screen}`);
       for (const theme of ['light', 'dark']) {

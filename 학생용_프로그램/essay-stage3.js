@@ -11,11 +11,11 @@ function renderTouchCanvas(parent, assignmentId, onMediaAttached) {
   const cardBox = card(parent, '그림·도형으로 생각 표현하기');
   cardBox.className = 'card touch-canvas-card';
 
-  const desc = el('p', '손가락이나 펜으로 그림을 그려 내 생각을 표현할 수 있어요. 그림은 생각을 돕는 자료이며 자동 채점되지 않습니다.', { style: 'color: #555; font-size: 0.95rem; margin-bottom: 8px;' });
+  const desc = el('p', '손가락이나 펜으로 그림을 그려 내 생각을 표현할 수 있어요. 그림은 생각을 돕는 자료이며 자동 채점되지 않습니다.', { className: 'touch-canvas-desc' });
   cardBox.append(desc);
 
   // Responsive drawing canvas
-  const canvasWrap = el('div', null, { className: 'canvas-wrapper', style: 'border: 2px solid #ccc; border-radius: 8px; overflow: hidden; background: white; margin-bottom: 10px; touch-action: none; position: relative;' });
+  const canvasWrap = el('div', null, { className: 'canvas-wrapper' });
   const canvas = el('canvas', null, { width: 760, height: 420, style: 'width: 100%; height: auto; display: block; background: #ffffff;' });
   canvasWrap.append(canvas);
   cardBox.append(canvasWrap);
@@ -256,9 +256,9 @@ function renderVoiceInputComponent(parent, assignmentId, onTranscriptConfirmed) 
   const box = card(parent, '말로 표현하기');
   box.className = 'card voice-input-card';
 
-  const disclaimerBox = el('div', null, { className: 'privacy-disclaimer-box', style: 'background: #fffbeb; border: 1px solid #fef3c7; border-radius: 8px; padding: 10px; margin-bottom: 12px;' });
-  const disclaimerText = el('p', '⚠️ 안내: 웹 브라우저 내장 음성 인식(Web Speech API)은 브라우저 정책 및 제조사(예: Google/Chrome 등)에 따라 음성 데이터가 외부 음성 서버로 전송되어 처리될 수 있습니다. 개인정보(실명, 전화번호, 주소 등)는 발화하지 마시고, 수업 시험용으로만 사용해 주세요. 키보드로 직접 입력하셔도 무방합니다.', { style: 'font-size: 0.88rem; color: #92400e; margin: 0 0 8px 0; line-height: 1.4;' });
-  const consentLabel = el('label', null, { style: 'display: flex; align-items: center; gap: 8px; font-size: 0.88rem; color: #78350f; font-weight: 600; cursor: pointer;' });
+  const disclaimerBox = el('div', null, { className: 'privacy-disclaimer-box' });
+  const disclaimerText = el('p', '⚠️ 안내: 웹 브라우저 내장 음성 인식(Web Speech API)은 브라우저 정책 및 제조사(예: Google/Chrome 등)에 따라 음성 데이터가 외부 음성 서버로 전송되어 처리될 수 있습니다. 개인정보(실명, 전화번호, 주소 등)는 발화하지 마시고, 수업 시험용으로만 사용해 주세요. 키보드로 직접 입력하셔도 무방합니다.', { className: 'privacy-disclaimer-text' });
+  const consentLabel = el('label', null, { className: 'privacy-disclaimer-label' });
   const consentCheckbox = el('input', null, { type: 'checkbox' });
   const consentSpan = el('span', '외부 음성 서버 전송 가능성 안내를 확인하였으며, 학교 정책에 따른 음성 인식 시험 이용에 동의합니다.');
   consentLabel.append(consentCheckbox, consentSpan);
@@ -383,29 +383,29 @@ function renderOcrPhotoComponent(parent, assignmentId, onMediaAttached) {
   const box = card(parent, '공책·학습지 사진 첨부');
   box.className = 'card ocr-input-card';
 
-  const desc = el('p', '공책이나 학습지에 손으로 쓴 내용을 사진으로 찍어 과제 참고 자료로 안전하게 보관할 수 있습니다.', { style: 'font-size: 0.9rem; color: #555; margin-bottom: 8px; line-height: 1.4;' });
+  const desc = el('p', '공책이나 학습지에 손으로 쓴 내용을 사진으로 찍어 과제 참고 자료로 안전하게 보관할 수 있습니다.', { className: 'ocr-desc' });
   box.append(desc);
 
   // Clear privacy & engine notice
-  const noticeBox = el('div', null, { className: 'ocr-engine-notice', style: 'background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; margin-bottom: 12px;' });
-  const noticeTitle = el('strong', '🖥️ 처리 위치: 교사 PC 로컬 서버 (외부 클라우드 전송 없음) | 문자 인식(OCR) 안내: ', { style: 'color: #334155; font-size: 0.88rem;' });
-  const noticeBody = el('span', '교사 PC에 설치된 로컬 Tesseract 엔진으로 사진 속 글자를 판독합니다. 사진이나 인식 결과가 외부 클라우드로 전송되지 않으며, 인식 결과는 초안으로 제공되어 확인 후 직접 답안에 넣을 수 있습니다. 기존 답안을 자동으로 덮어쓰지 않습니다.', { style: 'color: #475569; font-size: 0.88rem; line-height: 1.4;' });
+  const noticeBox = el('div', null, { className: 'ocr-engine-notice' });
+  const noticeTitle = el('strong', '🖥️ 처리 위치: 교사 PC 로컬 서버 (외부 클라우드 전송 없음) | 문자 인식(OCR) 안내: ', { className: 'ocr-engine-notice-title' });
+  const noticeBody = el('span', '교사 PC에 설치된 로컬 Tesseract 엔진으로 사진 속 글자를 판독합니다. 사진이나 인식 결과가 외부 클라우드로 전송되지 않으며, 인식 결과는 초안으로 제공되어 확인 후 직접 답안에 넣을 수 있습니다. 기존 답안을 자동으로 덮어쓰지 않습니다.', { className: 'ocr-engine-notice-body' });
   noticeBox.append(noticeTitle, noticeBody);
 
-  const consentLabel = el('label', null, { style: 'display: flex; align-items: center; gap: 8px; font-size: 0.88rem; color: #1e293b; font-weight: 600; margin-top: 8px; cursor: pointer;' });
+  const consentLabel = el('label', null, { className: 'ocr-consent-label' });
   const consentCheckbox = el('input', null, { type: 'checkbox' });
   const consentSpan = el('span', '교사 PC 로컬 문자 인식(Tesseract) 안내를 확인하였으며, 사진 글자 판독을 요청합니다.');
   consentLabel.append(consentCheckbox, consentSpan);
   noticeBox.append(consentLabel);
   box.append(noticeBox);
 
-  const fileRow = el('div', null, { style: 'margin-bottom: 10px;' });
-  const fileInput = el('input', null, { type: 'file', accept: 'image/png, image/jpeg, image/webp', style: 'margin-bottom: 8px;' });
+  const fileRow = el('div', null, { className: 'ocr-file-row' });
+  const fileInput = el('input', null, { type: 'file', accept: 'image/png, image/jpeg, image/webp', className: 'ocr-file-input' });
   fileRow.append(fileInput);
   box.append(fileRow);
 
-  const previewWrap = el('div', null, { className: 'ocr-preview-wrap', style: 'display: none; margin-bottom: 12px;' });
-  const previewImg = el('img', null, { alt: '선택한 학습지 사진 미리보기', style: 'max-width: 280px; max-height: 200px; border-radius: 6px; border: 1px solid #ddd; display: block; margin-bottom: 8px;' });
+  const previewWrap = el('div', null, { className: 'ocr-preview-wrap' });
+  const previewImg = el('img', null, { alt: '선택한 학습지 사진 미리보기', className: 'ocr-preview-image' });
   previewWrap.append(previewImg);
   box.append(previewWrap);
 
@@ -445,15 +445,15 @@ function renderOcrPhotoComponent(parent, assignmentId, onMediaAttached) {
     reader.readAsDataURL(file);
   };
 
-  const statusText = el('p', '공책이나 학습지를 촬영한 사진 파일(JPG, PNG, WebP)을 선택하세요.', { style: 'font-weight: bold; margin-bottom: 8px; font-size: 0.92rem;' });
+  const statusText = el('p', '공책이나 학습지를 촬영한 사진 파일(JPG, PNG, WebP)을 선택하세요.', { className: 'ocr-status-text' });
   box.append(statusText);
 
   let uploadedMediaId = null;
 
-  const resultContainer = el('div', null, { style: 'display: none; margin-top: 14px; background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px; padding: 12px;' });
-  const resultTitle = el('strong', '📝 읽어낸 글자 초안 (필요하면 직접 고칠 수 있어요):', { style: 'color: #166534; font-size: 0.92rem; display: block; margin-bottom: 6px;' });
-  const resultTextarea = el('textarea', '', { style: 'width: 100%; min-height: 80px; box-sizing: border-box; border: 1px solid #bbf7d0; border-radius: 6px; padding: 8px; font-size: 0.95rem;' });
-  const resultActionRow = el('div', null, { style: 'display: flex; gap: 8px; margin-top: 8px;' });
+  const resultContainer = el('div', null, { className: 'ocr-result-box' });
+  const resultTitle = el('strong', '📝 읽어낸 글자 초안 (필요하면 직접 고칠 수 있어요):', { className: 'ocr-result-title' });
+  const resultTextarea = el('textarea', '', { className: 'ocr-result-textarea' });
+  const resultActionRow = el('div', null, { className: 'ocr-result-actions' });
   const applyAnswerBtn = button('📋 답안 상자에 넣기', () => {
     const txt = resultTextarea.value.trim();
     if (!txt) {
@@ -562,7 +562,7 @@ function renderOcrPhotoComponent(parent, assignmentId, onMediaAttached) {
 function renderSupportProfileBanner(parent, profile) {
   if (!profile || (!profile.tts_enabled && !profile.dictionary_enabled)) return;
 
-  const banner = el('div', null, { className: 'support-profile-banner', style: 'background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 12px; margin-bottom: 14px;' });
+  const banner = el('div', null, { className: 'support-profile-banner' });
   const title = el('strong', '🎧 내 맞춤 학습 지원 도우미');
   banner.append(title);
 
@@ -608,7 +608,7 @@ function renderVoiceFeedbackDisplay(parent, voiceFeedback) {
   }
 
   if (voiceFeedback.text_alternative) {
-    const textAltBox = el('div', null, { style: 'background: #f8fafc; border-left: 4px solid #6366f1; padding: 10px 14px; border-radius: 6px; margin-top: 8px;' });
+    const textAltBox = el('div', null, { className: 'peer-text-alt-box' });
     textAltBox.append(el('strong', '📝 텍스트로 읽는 피드백: '));
     textAltBox.append(el('span', voiceFeedback.text_alternative));
     cardBox.append(textAltBox);
@@ -619,19 +619,19 @@ function renderVoiceFeedbackDisplay(parent, voiceFeedback) {
 // W19: Teacher-Approved Peer Feedback Components
 // -----------------------------------------------------------------------------
 function renderPeerReviewCard(parent, assignmentId) {
-  const container = el('div', null, { className: 'peer-review-section', style: 'margin-top: 20px;' });
+  const container = el('div', null, { className: 'peer-review-section' });
 
   // 1. Task Section (Reviewer)
   api(`peer-review-task?assignment_id=${encodeURIComponent(assignmentId)}`).then(task => {
     if (!task.has_task) return;
 
     const taskCard = card(container, '🤝 친구의 생각 읽고 다정한 도움말 쓰기 (동료 피드백 W19)');
-    taskCard.append(el('p', `내 별칭: [${task.reviewer_alias}] · 서로를 배려하는 따뜻한 말로 응원해 보아요.`, { style: 'color: #4b5563; font-size: 0.95rem;' }));
+    taskCard.append(el('p', `내 별칭: [${task.reviewer_alias}] · 서로를 배려하는 따뜻한 말로 응원해 보아요.`, { className: 'peer-alias-note' }));
 
     if (!task.target_has_submitted) {
-      taskCard.append(el('p', '동료 학생이 아직 답안을 작성 중입니다. 답안이 제출되면 피드백을 쓸 수 있어요.', { style: 'color: #9ca3af; font-style: italic;' }));
+      taskCard.append(el('p', '동료 학생이 아직 답안을 작성 중입니다. 답안이 제출되면 피드백을 쓸 수 있어요.', { className: 'peer-awaiting' }));
     } else {
-      const answerBox = el('div', null, { style: 'background: #fdf6ec; border: 1px solid #faecd8; padding: 12px; border-radius: 8px; margin: 10px 0;' });
+      const answerBox = el('div', null, { className: 'peer-answer-box' });
       answerBox.append(el('strong', '친구의 답안:'));
       answerBox.append(el('p', task.target_answer_body || '(내용 없음)'));
       taskCard.append(answerBox);
@@ -668,11 +668,11 @@ function renderPeerReviewCard(parent, assignmentId) {
 
     const receivedCard = card(container, '💬 친구들이 보내준 따뜻한 도움말');
     reviews.forEach(r => {
-      const item = el('div', null, { style: 'border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 10px; background: white;' });
+      const item = el('div', null, { className: 'peer-feedback-item' });
       if (r.is_exemplary) {
-        item.append(el('span', '⭐ 선생님 추천 모범 도움말', { className: 'badge', style: 'background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: bold; margin-bottom: 6px; display: inline-block;' }));
+        item.append(el('span', '⭐ 선생님 추천 모범 도움말', { className: 'badge peer-recommended-badge' }));
       }
-      item.append(el('p', `작성자: [${r.reviewer_alias}]`, { style: 'font-weight: bold; color: #3b82f6;' }));
+      item.append(el('p', `작성자: [${r.reviewer_alias}]`, { className: 'peer-author' }));
       if (r.praise_text) {
         item.append(el('p', `👍 좋았던 점: ${r.praise_text}`));
       }
@@ -690,8 +690,7 @@ function renderPeerReviewCard(parent, assignmentId) {
           }
         }
       }, true);
-      reportBtn.style.fontSize = '0.8rem';
-      reportBtn.style.marginTop = '6px';
+      reportBtn.className = 'secondary peer-report-button';
       item.append(reportBtn);
       receivedCard.append(item);
     });
@@ -731,15 +730,15 @@ async function renderTeacherPeerReviewsPanel(parent, assignmentId) {
         return;
       }
       reviews.forEach(r => {
-        const item = el('div', null, { style: 'border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; margin-bottom: 10px; background: white;' });
+        const item = el('div', null, { className: 'peer-report-item' });
         item.append(el('strong', `작성: ${r.reviewer_name} (별칭: ${r.reviewer_alias}) ➡️ 대상: ${r.reviewee_name} · 상태: [${r.status}]`));
         if (r.praise_text) item.append(el('p', `👍 칭찬: ${r.praise_text}`));
         item.append(el('p', `💡 도움말: ${r.feedback_text}`));
         if (r.report_reason) {
-          item.append(el('p', `🚨 학생 신고 사유: ${r.report_reason}`, { style: 'color: #dc2626; font-weight: bold;' }));
+          item.append(el('p', `🚨 학생 신고 사유: ${r.report_reason}`, { className: 'peer-report-reason' }));
         }
 
-        const actions = el('div', null, { style: 'display: flex; gap: 8px; margin-top: 8px;' });
+        const actions = el('div', null, { className: 'peer-report-actions' });
         if (r.status !== 'approved') {
           actions.append(button('승인 (학생에게 공개)', async () => {
             await api('peer-review-moderate', { review_id: r.id, action: 'approve' });
@@ -775,7 +774,7 @@ async function renderTeacherPeerReviewsPanel(parent, assignmentId) {
 // Teacher Stage 3 Tools (Voice Feedback & Support Profile in grading view)
 // -----------------------------------------------------------------------------
 function renderStage3TeacherTools(parent, assignmentId, studentId, studentName) {
-  const wrap = el('div', null, { className: 'card stage3-teacher-tools', style: 'margin-top: 14px; background: #f8fafc;' });
+  const wrap = el('div', null, { className: 'card stage3-teacher-tools' });
   wrap.append(el('h3', '🎙️ 맞춤 피드백 및 지원 설정 (W15 · W17)'));
 
   // 1. Voice Feedback & Text Alternative
