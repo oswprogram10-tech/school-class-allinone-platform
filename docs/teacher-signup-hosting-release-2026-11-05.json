@@ -1,0 +1,25 @@
+{
+  "source_version": "sites/schoolclassscorecheck/versions/8124430427da5fbe",
+  "paths": [
+    "/index.html",
+    "/교사용_프로그램/essay-app.js",
+    "/교사용_프로그램/essay.html"
+  ],
+  "files_published": true,
+  "paths_already_present": [
+    "/index.html",
+    "/교사용_프로그램/essay-app.js",
+    "/교사용_프로그램/essay.html"
+  ],
+  "version": "sites/schoolclassscorecheck/versions/00baca9e2a631964",
+  "release": "sites/schoolclassscorecheck/releases/1793846996339000",
+  "verified": true,
+  "mismatches": [],
+  "config_preserved": true,
+  "unrelated_files_preserved": true,
+  "sha256": {
+    "/index.html": "4e5bc33547e61ac87b6a37f5a665a986444adab8b69ee9a79a2bb8ab965295aa",
+    "/교사용_프로그램/essay.html": "4befea9d81362f27a57bece5c1bafd82bcbdf0ed77bdc76c738070d119ed1754",
+    "/교사용_프로그램/essay-app.js": "24f1c4c8ce95e8a59048cc2387e0b16d2cc20c25409040e5a8e60aea6a63c32b"
+  }
+}
