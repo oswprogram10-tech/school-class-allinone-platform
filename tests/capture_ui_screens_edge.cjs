@@ -1,0 +1,241 @@
+// Synthetic UI screenshots for the teacher workspace card.
+// Edge CDP fallback for tests/capture_ui_screens.js when Playwright is not
+// installed. Uses the isolated device_server fixture only; every value below
+// is made up and never touches production data.
+const {spawn} = require('node:child_process');
+const {existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync} = require('node:fs');
+const {tmpdir} = require('node:os');
+const {join, resolve, dirname, basename} = require('node:path');
+const {createHash, randomUUID} = require('node:crypto');
+
+const root = resolve(__dirname, '..');
+const card = 'UI-PLT-02';
+const output = join(root, 'docs', 'ui-screens', card);
+const fixtureDirectory = process.env.TEST_FIXTURE_DIRECTORY || join(__dirname, 'tmp', 'capture-ui');
+const edge = join(process.env['ProgramFiles(x86)'] || 'C:/Program Files (x86)',
+  'Microsoft/Edge/Application/msedge.exe');
+const port = process.env.TEST_PORT || String(8900 + Math.floor(Math.random() * 80));
+const base = `http://127.0.0.1:${port}`;
+
+const screens = {
+  'teacher-dashboard': {view: 'dashboard', ready: '.dashboard-metric'},
+  'teacher-classes': {view: 'classes', classId: true},
+  'teacher-problems': {view: 'problems'},
+  'teacher-assignments': {view: 'assignments', classId: true},
+  'teacher-grading': {grading: true, classId: true},
+  'teacher-records': {view: 'records'},
+  'teacher-setup': {view: 'setup'},
+};
+
+function arg(name, fallback) {
+  const index = process.argv.indexOf(name);
+  return index === -1 ? fallback : process.argv[index + 1];
+}
+const selected = arg('--screens', Object.keys(screens).join(','))
+  .split(',').map(value => value.trim()).filter(Boolean);
+const widths = arg('--widths', '1280,390')
+  .split(',').map(value => Number(value.trim())).filter(Boolean);
+
+const syntheticAnswer = '물은 햇볕을 받으면 표면에서 천천히 증발합니다. '
+  + '물방울이 수증기로 바뀌어 공기 중으로 흩어지기 때문에 컵에 남은 물의 양이 줄어듭니다. '
+  + '이때 온도가 높을수록 증발이 더 빠르게 일어납니다.';
+
+mkdirSync(output, {recursive: true});
+mkdirSync(fixtureDirectory, {recursive: true});
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function apiJson(path, payload, cookie) {
+  const headers = {'Content-Type': 'application/json'};
+  if (cookie) headers.Cookie = cookie;
+  const response = await fetch(`${base}/api/essay/${path}`, {
+    method: 'POST', headers, body: JSON.stringify(payload),
+  });
+  const body = await response.json();
+  if (!response.ok) throw new Error(`${path}: ${response.status} ${JSON.stringify(body)}`);
+  return {body, cookie: cookieOf(response)};
+}
+
+function cookieOf(response) {
+  const values = typeof response.headers.getSetCookie === 'function'
+    ? response.headers.getSetCookie()
+    : [response.headers.get('set-cookie')].filter(Boolean);
+  return values.map(value => value.split(';')[0]).join('; ');
+}
+
+async function seedSubmission(fixture) {
+  const login = await apiJson('login', {login: 'phone-test', password: 'synthetic-phone-password'});
+  let cookie = login.cookie;
+  const assignment = fixture.assignment_id;
+  try {
+    await apiJson('answer', {
+      assignment_id: assignment,
+      body: syntheticAnswer,
+      structured_answer: null,
+      expected_version: 0,
+      submit: true,
+      media_ids: [],
+      request_id: randomUUID(),
+    }, cookie);
+  } finally {
+    await fetch(`${base}/api/essay/logout`, {method: 'POST', headers: {Cookie: cookie}}).catch(() => {});
+  }
+}
+
+async function main() {
+  let server, browser, ws, id = 0;
+  const pending = new Map();
+  const send = (method, params = {}) => new Promise((resolveCall, reject) => {
+    pending.set(++id, {resolve: resolveCall, reject});
+    ws.send(JSON.stringify({id, method, params}));
+  });
+  const evaluate = async expression => {
+    const result = await send('Runtime.evaluate', {expression, returnByValue: true, awaitPromise: true});
+    if (result.exceptionDetails) throw new Error(JSON.stringify(result.exceptionDetails));
+    return result.result.value;
+  };
+  const waitFor = async (expression, limit = 160) => {
+    for (let n = 0; n < limit; n++) {
+      if (await evaluate(expression)) return true;
+      await sleep(100);
+    }
+    throw new Error('Timed out waiting for ' + expression);
+  };
+  const captured = [];
+  const profile = mkdtempSync(join(tmpdir(), 'thinkgrow-platform-capture-'));
+
+  try {
+    server = spawn(process.env.PYTHON || 'python', ['-B', 'tests/device_server.py', '--port', port,
+      '--results', fixtureDirectory, '--parent-pipe'], {cwd: root, stdio: ['pipe', 'pipe', 'pipe']});
+    let ready = false;
+    server.stdout.on('data', data => { if (data.toString().includes('TEST_READY')) ready = true; });
+    server.stderr.on('data', data => process.stderr.write(data));
+    for (let n = 0; n < 240 && !ready; n++) {
+      if (server.exitCode !== null) throw new Error('Fixture server exited');
+      await sleep(250);
+    }
+    if (!ready) throw new Error('Fixture server startup timeout');
+    const fixture = JSON.parse(readFileSync(join(fixtureDirectory, 'fixture.json'), 'utf8'));
+    await seedSubmission(fixture);
+
+    browser = spawn(edge, ['--headless', '--disable-extensions', '--disable-gpu', '--no-first-run',
+      '--remote-debugging-port=0', '--user-data-dir=' + profile, 'about:blank'],
+    {windowsHide: true, stdio: 'ignore'});
+    for (let n = 0; !existsSync(join(profile, 'DevToolsActivePort')); n++) {
+      if (n > 120) throw new Error('Browser did not start');
+      await sleep(100);
+    }
+    const debugPort = readFileSync(join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0];
+    const tabs = await (await fetch('http://127.0.0.1:' + debugPort + '/json')).json();
+    const tab = tabs.find(item => item.type === 'page' && item.url === 'about:blank');
+    ws = new WebSocket(tab.webSocketDebuggerUrl);
+    await new Promise(r => ws.addEventListener('open', r, {once: true}));
+    ws.addEventListener('message', event => {
+      const message = JSON.parse(event.data);
+      if (!message.id) return;
+      const call = pending.get(message.id);
+      pending.delete(message.id);
+      message.error ? call.reject(message.error) : call.resolve(message.result);
+    });
+    await send('Page.enable');
+    await send('Runtime.enable');
+
+    const teacher = fixture.teacher;
+    const assignment = JSON.stringify(fixture.assignment_id);
+
+    async function login() {
+      await send('Page.navigate', {url: `${base}/교사용_프로그램/essay.html`});
+      await waitFor(`!!document.getElementById('login-form') && !document.querySelector('#login-form button').disabled`);
+      await evaluate(`(() => {
+        const form = document.getElementById('login-form');
+        form.querySelector('input[name=login]').value = ${JSON.stringify(teacher.login)};
+        form.querySelector('input[name=password]').value = ${JSON.stringify(teacher.password)};
+        form.requestSubmit();
+      })()`);
+      await waitFor(`document.getElementById('workspace') && !document.getElementById('workspace').hidden`, 240);
+      await sleep(500);
+      // The fixture teacher has not completed personal setup; keep the draft path.
+      await evaluate(`(() => {
+        const button = [...document.querySelectorAll('#workspace button')]
+          .find(node => node.textContent.trim() === '임시 저장하고 나중에 설정');
+        if (button) button.click();
+      })()`);
+      await sleep(400);
+      await waitFor(`!!document.querySelector('.workspace-content')`, 240);
+    }
+
+    async function openScreen(spec) {
+      if (spec.classId) {
+        await evaluate(`classId = (Array.isArray(classes) && classes[0]) ? classes[0].id : classId`);
+      }
+      if (spec.grading) {
+        await evaluate(`(async () => {
+          const report = await api('submissions?assignment_id=' + ${assignment});
+          const student = report.students.find(item => item.version);
+          if (!student) throw new Error('No submitted student in the synthetic fixture');
+          const parent = document.querySelector('.workspace-content');
+          parent.replaceChildren();
+          await gradeView(parent, report, student);
+        })()`);
+        await waitFor(`!!document.querySelector('.grading-split-layout')`, 240);
+      } else {
+        await evaluate(`render(${JSON.stringify(spec.view)})`);
+        await waitFor(`!!document.querySelector('.workspace-content')`, 240);
+      }
+      if (spec.ready) await waitFor(`!!document.querySelector(${JSON.stringify(spec.ready)})`, 240);
+      await evaluate(`(() => {
+        const notice = document.getElementById('notice');
+        if (notice) { notice.textContent = ''; notice.className = ''; }
+      })()`);
+      await sleep(700);
+    }
+
+    for (const name of selected) {
+      const spec = screens[name];
+      if (!spec) throw new Error(`Unknown screen: ${name}`);
+      for (const width of widths) {
+        const height = width === 390 ? 844 : 900;
+        await send('Emulation.setDeviceMetricsOverride', {
+          width, height, deviceScaleFactor: 1, mobile: width < 700,
+        });
+        await login();
+        await openScreen(spec);
+        for (const theme of ['light', 'dark']) {
+          await evaluate(`window.ThinkGrowTheme.set(${JSON.stringify(theme)})`);
+          await sleep(350);
+          const shot = await send('Page.captureScreenshot', {format: 'png', captureBeyondViewport: true});
+          const file = join(output, `${name}-${theme}-${width}.png`);
+          writeFileSync(file, Buffer.from(shot.data, 'base64'));
+          captured.push(file);
+          console.log(file);
+        }
+      }
+    }
+  } finally {
+    if (ws?.readyState === 1) await send('Browser.close').catch(() => {});
+    if (browser?.exitCode === null) browser.kill();
+    if (server && server.exitCode === null) {
+      server.stdin.end();
+      await sleep(400);
+      if (server.exitCode === null) server.kill();
+    }
+    if (resolve(dirname(profile)) === resolve(tmpdir()) && basename(profile).startsWith('thinkgrow-platform-capture-')) {
+      for (let n = 0; n < 10; n++) {
+        try { rmSync(profile, {recursive: true, force: true}); break; } catch { await sleep(200); }
+      }
+    }
+  }
+  writeFileSync(join(fixtureDirectory, 'capture-report.json'), JSON.stringify({
+    status: 'passed',
+    card,
+    screenshots: captured.length,
+    synthetic_only: true,
+    folder: `docs/ui-screens/${card}`,
+    digest: createHash('sha256').update(captured.join('\n')).digest('hex'),
+  }, null, 2) + '\n');
+}
+
+main().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

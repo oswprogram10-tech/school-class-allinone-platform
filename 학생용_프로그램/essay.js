@@ -16,7 +16,7 @@ function el(tag, value, props = {}) {
 }
 function add(parent, ...nodes) { parent.append(...nodes); return parent; }
 function button(label, action, secondary = false) {
-  const b = el('button', label, {type:'button', className:secondary?'secondary':''});
+  const b = el('button', label, {type:'button', className:secondary?'secondary':'button-primary'});
   b.onclick = () => Promise.resolve().then(async()=>{if(b.dataset.busy==='true')return;b.dataset.busy='true';try{return await action();}finally{b.dataset.busy='false';}}).catch(showError);
   return b;
 }
@@ -1002,12 +1002,12 @@ async function dashboard(parent) {
     if(typeof onboardingView==='function')teacherSetup=await api('teacher-setup');
     await render('dashboard');
   },true));
-  intro.append(el('p','교사 대시보드',{className:'eyebrow'}),title,scope,scopeNote,introActions);
+  intro.append(el('p','교사 대시보드',{className:'eyebrow'}),title,scope,scopeNote);
   parent.append(intro);
 
   const summaryCard=card(parent,'핵심 요약');
   summaryCard.append(el('p','접근 가능한 학급 전체의 현재 상태입니다. 제출·채점 수치는 진행 중 과제의 제출 대상 명부를 기준으로 계산합니다.',{className:'dashboard-section-note'}));
-  const summaryBody=el('div');summaryCard.append(summaryBody);
+  const summaryBody=el('div');summaryCard.append(summaryBody,introActions);
 
   const actionCard=card(parent,'지금 처리할 일');
   actionCard.append(el('p','현재 진행 중인 서술형 과제와 게시된 일반 과제에서 교사가 처리할 수 있는 항목, 그리고 학급별 도움 요청을 한 목록에 모았습니다. 과제 마감일과 교사가 처리하지 못한 채 기다린 시간은 서로 다른 기준이므로 각각 따로 표시하며, 정렬 기준도 선택할 수 있습니다. 도움 요청은 요청 학생·활동·요청 시각·처리 상태를 표시하고 이 화면에서 확인·지원 완료로 처리할 수 있습니다.',{className:'dashboard-section-note'}));
@@ -1801,7 +1801,7 @@ async function classView(parent) {
     await render('classes');
     const guidance=isCloudMode()?'온라인 학생 로그인 QR은 로그인 화면만 엽니다. 이 정보를 학생에게 안전하게 전달해 주세요.':'접속 코드는 이때만 표시됩니다. 학생에게 안전하게 전달해 주세요.';
     credentialModal('학생 접속 정보 발급','학생 ID: '+r.login+'\n접속 코드: '+r.code+'\n'+guidance);
-  }));
+  },true));
   if(isCloudMode()){
     const importer=card(parent,'학생 명부 CSV 가져오기');
     empty(importer,'UTF-8 CSV의 이름·번호 열을 선택해 먼저 미리보기합니다. UTF-8이 아닌 파일(CP949/EUC-KR)은 지원하지 않습니다. 미리보기에서는 명부가 바뀌지 않으며, 오류·충돌 행을 고치고 확인해야 반영됩니다.');
@@ -1817,7 +1817,7 @@ async function classView(parent) {
     const previewBox=el('div');const confirmWrap=el('label');const confirmBox=el('input',null,{type:'checkbox'});
     confirmWrap.append(confirmBox,document.createTextNode(' 미리보기 결과를 확인했고 이 명부를 반영합니다.'));
     const previewBtn=button('명부 미리보기',async()=>{await runPreview();},true);
-    const applyBtn=button('명부에 반영',async()=>{await applyImport();});applyBtn.disabled=true;
+    const applyBtn=button('명부에 반영',async()=>{await applyImport();},true);applyBtn.disabled=true;
     add(importer,fileInput,previewBtn,importStatus,previewBox,confirmWrap,applyBtn);
     let csvText='',preview=null,loading=false;
 
@@ -1926,7 +1926,7 @@ async function classView(parent) {
   box.append(rosterList);
   students.forEach(s=>{
     const row=el('div',null,{className:'card roster-row'}),n=field(row,'번호','number',s.number),name=field(row,'이름','name',s.name);
-    const actions=[button('수정 저장',async()=>{await api('student',{id:s.id,class_id:classId,name:name.value,number:n.value});notice('학생 정보를 저장했습니다.');})];
+    const actions=[button('수정 저장',async()=>{await api('student',{id:s.id,class_id:classId,name:name.value,number:n.value});notice('학생 정보를 저장했습니다.');},true)];
     if(isCloudMode()){
       actions.push(button('접속 코드 보기',async()=>{
         const r=await api('account',{action:'view-code',class_id:classId,student_id:s.id});
@@ -2286,7 +2286,7 @@ async function problemView(parent) {
     }
     async function draft(){await api('problem-draft',{key:p.id||'new',document:document()});notice('문제 초안을 서버에 저장했습니다.');}
     add(editorBox,button('평가 항목 추가',()=>{rubric();learning?.invalidate();},true),button('임시 저장',draft,true),button('미리보기',()=>{notice(fields.body.value+'\n총점: '+rubricFields.reduce((n,r)=>n+Number(r.score.value),0)+(learning?.enabled()?'\n학생용 기준:\n'+rubricFields.map(r=>r.studentDescription.value).join('\n'):''));},true),
-      button('문제 저장',async()=>save(p.id)),button('저장 후 배포',async()=>{await save(p.id);await render('assignments');}),button('새 문제로 복제',async()=>save(null),true));
+      button('문제 저장',async()=>save(p.id)),button('저장 후 배포',async()=>{await save(p.id);await render('assignments');},true),button('새 문제로 복제',async()=>save(null),true));
     async function save(id) {
       const data=document();if(id)data.problem.id=id;else delete data.problem.id;
       if(!id&&p.id)data.clone_from=p.id;
@@ -2772,7 +2772,7 @@ async function gradeView(parent,report,student) {
   }
   add(answerPane,el('div',student.version?.body||'',{className:'answer-text'}));
   if(student.version?.media?.length){
-    const mediaWrap=el('div',null,{className:'student-version-media',style:'margin:10px 0;padding:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;'});
+    const mediaWrap=el('div',null,{className:'student-version-media'});
     mediaWrap.append(el('strong','제출된 그림·미디어 답안:'));
     student.version.media.forEach(m=>{
       if(m.media_type==='drawing'||m.mime_type?.startsWith('image/')){
@@ -2808,7 +2808,7 @@ async function gradeView(parent,report,student) {
     notice(confirm?'채점을 완료했습니다. 학생에게 공개하려면 결과 공개를 눌러 주세요.':'채점을 임시 저장했습니다.');
   }
   beforeNavigate=async()=>{if(dirty)await save(false);};
-  add(rubricPane,button('채점 임시 저장',()=>save(false),true),button('채점 완료 저장',()=>save(true)),button('결과 공개',async()=>{if(!gradeId)throw new Error('채점 완료 저장을 먼저 해 주세요.');await api('publish',{grading_id:gradeId});const [pubClass,pubText]=stampState('published');gradingStamp.className=pubClass;gradingStamp.textContent=pubText;notice('평가 결과를 공개했습니다.');}),
+  add(rubricPane,button('채점 임시 저장',()=>save(false),true),button('채점 완료 저장',()=>save(true)),button('결과 공개',async()=>{if(!gradeId)throw new Error('채점 완료 저장을 먼저 해 주세요.');await api('publish',{grading_id:gradeId});const [pubClass,pubText]=stampState('published');gradingStamp.className=pubClass;gradingStamp.textContent=pubText;notice('평가 결과를 공개했습니다.');},true),
     button('목록으로',()=>openReport(parent,report.assignment.id),true));
   const index=report.students.indexOf(student);
   if(index>0)rubricPane.append(button('이전 학생',async()=>{await beforeNavigate();beforeNavigate=async()=>{};const previous=report.students.slice(0,index).reverse().find(s=>s.version);if(previous)await gradeView(parent,report,previous);},true));
@@ -2839,7 +2839,7 @@ async function recordsView(parent) {
       const blob=await response.blob(),url=URL.createObjectURL(blob),link=el('a','',{href:url,download:'think-grow-migration.json'});
       document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
       notice('이관 파일을 만들었습니다. 원본 자료는 변경되지 않았습니다.');
-    });
+    },true);
     migration.append(exportButton);
     migration.append(button('온라인으로 직접 이관',async()=>{
       if(!classId)throw new Error('먼저 이관할 학급을 선택해 주세요.');
@@ -2847,10 +2847,10 @@ async function recordsView(parent) {
         await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='/학생용_프로그램/direct-migration-ui.js';script.onload=resolve;script.onerror=()=>reject(new Error('이관 화면을 불러오지 못했습니다.'));document.head.append(script);});
       }
       window.ThinkGrowDirectMigration.open(classId);
-    }));
+    },true));
   }
   const current=field(box,'현재 비밀번호','currentPassword','','password'),next=field(box,'새 비밀번호 (12자 이상)','newPassword','','password');
-  box.append(button('비밀번호 변경·모든 세션 종료',async()=>{await api('account',{action:'password',current_password:current.value,new_password:next.value});current.value=next.value='';cleanup();location.reload();}));
+  box.append(button('비밀번호 변경·모든 세션 종료',async()=>{await api('account',{action:'password',current_password:current.value,new_password:next.value});current.value=next.value='';cleanup();location.reload();},true));
   box.append(button('복구 코드 발급',async()=>{const r=await api('account',{action:'issue-recovery',current_password:current.value});current.value='';credentialModal('복구 코드 발급','복구 코드: '+r.recovery_code+'\n안전한 곳에 별도로 보관해 주세요.');},true));
   box.append(button('내 모든 세션 종료',async()=>{await api('account',{action:'revoke'});cleanup();location.reload();},true));
   add(box,el('p','학생 기록은 과제별 제출 현황과 학생 홈에서 확인합니다. 점수 수정과 공개 작업은 변경 이력으로 보관합니다.'),
