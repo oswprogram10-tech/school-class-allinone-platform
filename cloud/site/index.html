@@ -1,316 +1,553 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>생각쑥쑥 — 수업의 순간을 모아, 아이의 성장을 이어갑니다</title>
-<meta name="description" content="학급 운영부터 수업·평가, 학습 게임과 성장 기록까지. 생각쑥쑥에서 한 흐름으로 이어가세요.">
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="/public-home.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>생각쑥쑥 · 학교와 교사를 위한 학급 플랫폼</title>
+<meta name="description" content="과제를 내고, 학생 글을 읽고, 피드백을 돌려주는 일을 한 곳에서. 인터넷이 끊긴 교실에서도 설치판으로 제출을 받습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* DESIGN.md: pure black void, white type, one saturated accent for the single filled action */
+  --void:#000; --white:#fff; --ash:#9a9a9a; --mist:#bdbdbd;
+  --accent:#38c98a; --accent-ink:#03170d;        /* our brand green takes the role of the reference's violet */
+  --spark:#ffb829;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--void);color:var(--white);
+  font-family:"Noto Sans KR",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none;
+  word-break:keep-all}
+canvas#scene{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0}
+.fallback{display:none;position:fixed;right:8vw;top:50%;transform:translateY(-50%);width:min(40vw,520px)}
+.no-webgl .fallback{display:block}
+
+header{position:fixed;top:0;left:0;right:0;z-index:3}
+.bar{display:flex;align-items:center;justify-content:space-between;max-width:1280px;margin:0 auto;padding:20px 31px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--white);text-decoration:none;font-size:15px;font-weight:600}
+.brand svg{width:20px;height:20px}
+nav{display:flex;align-items:center;gap:26px}
+nav a{color:var(--ash);text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.025em;transition:color .3s var(--ease)}
+nav a:hover,nav a.on{color:var(--white)}
+.pill{display:inline-flex;align-items:center;border-radius:24px;padding:14px 18px;background:var(--accent);color:var(--accent-ink);
+  font-size:14px;font-weight:600;letter-spacing:.025em;text-decoration:none;transition:transform .25s var(--ease),filter .25s}
+.pill:hover{transform:translateY(-2px);filter:brightness(1.08)} .pill:active{transform:translateY(0)}
+nav .pill{padding:10px 16px;color:var(--accent-ink)}
+.ghost{color:var(--white);font-size:14px;text-decoration:none;letter-spacing:.025em;position:relative;padding:4px 0}
+.ghost::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:currentColor;transition:right .35s var(--ease)}
+.ghost:hover::after{right:0}
+
+/* screens: stacked, one shown at a time, crossfading while the particles morph */
+.page{position:fixed;inset:0;z-index:1;display:flex;align-items:center;pointer-events:none}
+.page .inner{width:100%;max-width:1088px;margin:0 auto;padding:0 31px;display:flex}
+.page[data-side="right"] .inner{justify-content:flex-end}
+.page[data-layout="center"] .inner{justify-content:center;text-align:center}
+.copy{max-width:560px;opacity:0;transform:translateY(36px);filter:blur(6px);
+  transition:opacity .7s var(--ease),transform .9s var(--ease),filter .7s var(--ease)}
+.page.before .copy{transform:translateY(-36px)}
+.page.on .copy{opacity:1;transform:none;filter:none;transition-delay:.55s;pointer-events:auto}
+.page[data-layout="center"] .copy{max-width:760px}
+h1,h2{margin:0;font-weight:400;letter-spacing:-.04em;line-height:1.1}
+h1{font-size:clamp(50px,6.8vw,104px)}
+h2{font-size:clamp(38px,5vw,78px)}
+.page[data-layout="center"] h2{font-size:clamp(30px,3.4vw,48px);letter-spacing:-.035em;line-height:1.25}
+.label{margin:31px 0 10px;color:var(--spark);font-size:14px;font-weight:600;letter-spacing:.025em}
+.lede{margin:0;color:var(--white);font-size:18px;font-weight:300;line-height:1.6;max-width:480px}
+.page[data-layout="center"] .lede{color:var(--mist);margin:20px auto 0;max-width:600px}
+.actions{display:flex;align-items:center;gap:24px;margin-top:31px}
+.page[data-layout="center"] .actions{justify-content:center}
+
+.dots{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:10px}
+.dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.22);cursor:pointer;
+  transition:background .5s var(--ease),transform .5s var(--ease)}
+.dots button[aria-current="true"]{background:var(--accent);transform:scale(1.3)}
+.hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;color:var(--ash);font-size:12px;letter-spacing:.06em;
+  transition:opacity .6s var(--ease)}
+.hint.gone{opacity:0}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:44px}
+.links a{color:var(--ash);font-size:13px;text-decoration:none;transition:color .3s var(--ease)}
+.links a:hover{color:var(--white)}
+@media (max-width:820px){
+  .bar{padding:15px 17px} nav a:not(.pill):not(.keep){display:none}
+  .page{align-items:flex-end} .page .inner{padding:0 20px 9vh}
+  .page[data-side="right"] .inner{justify-content:flex-start}
+  .page[data-layout="center"]{align-items:center} .page[data-layout="center"] .inner{padding-bottom:0}
+  h1{font-size:clamp(40px,11vw,58px)} h2{font-size:clamp(32px,9vw,46px)}
+  .lede{font-size:16px} .dots{right:12px} .hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){ .copy{transition:opacity .3s;transform:none!important;filter:none!important} }
+</style>
+<noscript><style>html,body{overflow:auto;height:auto}.page{position:static;min-height:80vh}.copy{opacity:1;transform:none;filter:none;pointer-events:auto}.dots,.hint{display:none}.fallback{display:block}</style></noscript>
 </head>
 <body>
-<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<svg class="fallback" viewBox="88 110 336 310" aria-hidden="true">
+  <path d="M100 298c56-26 108-24 156 8 48-32 100-34 156-8v104c-56-26-108-24-156 8-48-32-100-34-156-8V298Z" fill="#ffb829"/>
+  <path d="M256 306v-96m0 30c-46 0-72-25-76-62 44-2 73 17 76 62Zm0-30c3-45 32-64 76-62-4 37-30 62-76 62Z" fill="#38C98A"/>
+</svg>
 
-<header class="site-header" id="site-header">
-  <div class="header-inner">
-    <a class="brand" href="/" aria-label="생각쑥쑥 홈">생각쑥쑥</a>
-    <nav class="main-nav" aria-label="주요 메뉴">
-      <a href="#features">기능 소개</a>
-      <a href="#flow">수업의 흐름</a>
-      <a href="#guide">이용 방법</a>
-      <a href="/downloads.html">설치판 다운로드</a>
-      <a href="/marketplace.html">마켓플레이스</a>
-      <a href="/guardian.html">보호자 로그인</a>
-      <a href="/notifications.html">알림 설정</a>
-    </nav>
-    <div class="header-actions">
-      <a class="header-student" href="/학생용_프로그램/essay.html">학생 로그인</a>
-      <a class="pill pill-solid header-teacher" href="/교사용_프로그램/essay.html">교사 로그인</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
-        <span class="menu-toggle-label">메뉴</span>
-        <span class="menu-toggle-icon" aria-hidden="true"></span>
-      </button>
-    </div>
-  </div>
-  <div class="mobile-menu" id="mobile-menu" hidden>
-    <nav aria-label="모바일 메뉴">
-      <a href="#features">기능 소개</a>
-      <a href="#flow">수업의 흐름</a>
-      <a href="#guide">이용 방법</a>
-      <a href="/downloads.html">설치판 다운로드</a>
-      <a href="/marketplace.html">마켓플레이스</a>
-      <a href="/guardian.html">보호자 로그인</a>
-      <a href="/notifications.html">알림 설정</a>
-      <a href="/교사용_프로그램/essay.html">교사 로그인</a>
-      <a href="/school-admin.html">학교 관리자 로그인</a>
-    </nav>
-  </div>
-</header>
+<header><div class="bar">
+  <a class="brand" href="#" data-go="0" aria-label="생각쑥쑥 처음 화면">
+    <svg viewBox="0 0 512 512" aria-hidden="true"><rect x="24" y="24" width="464" height="464" rx="104" fill="#183B5B"/>
+      <path d="M100 298c56-26 108-24 156 8 48-32 100-34 156-8v104c-56-26-108-24-156 8-48-32-100-34-156-8V298Z" fill="#F7FAFC"/>
+      <path d="M256 306v-96m0 30c-46 0-72-25-76-62 44-2 73 17 76 62Zm0-30c3-45 32-64 76-62-4 37-30 62-76 62Z" fill="#38C98A"/></svg>
+    생각쑥쑥
+  </a>
+  <nav>
+    <a class="keep" href="/학생용_프로그램/essay.html">학생 로그인</a><a href="#" data-go="2">과제·평가</a><a href="#" data-go="3">오프라인 제출</a><a href="#" data-go="4">학교 관리</a>
+    <a class="pill" href="/교사용_프로그램/essay.html">학교 가입 신청</a>
+  </nav>
+</div></header>
 
-<main id="main">
+<section class="page" data-side="left" aria-label="소개"><div class="inner"><div class="copy">
+  <h1 id="hero-title">생각이 쑥쑥<br>자라는 교실.</h1>
+  <p class="label">학교와 교사를 위한 학급 플랫폼</p>
+  <p class="lede">과제를 내고, 학생 글을 읽고, 피드백을 돌려주는 일을 한 곳에서. 인터넷이 끊긴 교실에서도 설치판으로 제출을 받습니다.</p>
+  <div class="actions"><a class="pill" href="/교사용_프로그램/essay.html">학교 가입 신청</a><a class="ghost" href="/교사용_프로그램/essay.html">교사 로그인 →</a></div>
+</div></div></section>
+<section class="page" data-layout="center" aria-label="지금의 교실"><div class="inner"><div class="copy">
+  <h2>지금 교실의 기록은 여기저기 흩어져 있습니다.</h2>
+  <p class="lede">과제는 메신저에, 학생 글은 공책에, 피드백은 선생님 기억 속에. 한 학기가 지나면 무엇이 자랐는지 다시 찾기 어렵습니다.</p>
+</div></div></section>
+<section class="page" data-side="right" aria-label="과제와 평가"><div class="inner"><div class="copy">
+  <h2>글을 읽고,<br>바로 돌려줍니다.</h2>
+  <p class="label">과제와 피드백</p>
+  <p class="lede">과제를 내면 학생 글이 한 화면에 모입니다. 기준표로 채점하고, 피드백을 학생에게 바로 돌려줍니다.</p>
+</div></div></section>
+<section class="page" data-side="left" aria-label="오프라인 제출"><div class="inner"><div class="copy">
+  <h2>인터넷이 끊겨도<br>수업은 계속됩니다.</h2>
+  <p class="label">설치판 오프라인 제출</p>
+  <p class="lede">학생 기기에 설치판을 등록하면 인터넷 없이 글을 쓰고 제출합니다. 연결되면 기기에서 제출한 시각 그대로 선생님께 도착합니다.</p>
+</div></div></section>
+<section class="page" data-side="right" aria-label="학교 단위 관리"><div class="inner"><div class="copy">
+  <h2>학교가 함께 쓰는<br>하나의 공간.</h2>
+  <p class="label">학교 단위 관리</p>
+  <p class="lede">학교 관리자가 교사 가입을 승인하고, 학급과 기기 등록을 한곳에서 관리합니다.</p>
+</div></div></section>
+<section class="page" data-layout="center" aria-label="시작하기"><div class="inner"><div class="copy">
+  <h2>우리 학교에서 함께 키워 가요.</h2>
+  <p class="lede">학교 코드로 가입을 신청하면, 관리자가 승인한 뒤 바로 수업을 열 수 있습니다.</p>
+  <div class="actions"><a class="pill" href="/교사용_프로그램/essay.html">학교 가입 신청</a><a class="ghost" href="/downloads.html">설치판 다운로드 →</a></div>
+  <div class="links" role="navigation" aria-label="바로가기"><a href="/학생용_프로그램/essay.html">학생 로그인</a><a href="/교사용_프로그램/essay.html">교사 로그인</a><a href="/school-admin.html">학교 관리자</a><a href="/guardian.html">보호자</a><a href="/marketplace.html">마켓플레이스</a><a href="/notifications.html">알림 설정</a><a href="/online-scope.html">이용·개인정보 안내</a><a href="https://thinkgrow-admin-schoolclassscorecheck.web.app/" rel="noopener">운영자 로그인</a></div>
+</div></div></section>
+<div class="dots" aria-label="화면 이동"></div>
+<p class="hint">스크롤하면 다음 화면으로 넘어갑니다</p>
 
-  <!-- 1. 첫 화면 -->
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-stage">
-      <div class="hero-copy">
-        <h1 class="hero-title" id="hero-title" data-reveal style="--reveal-delay:80ms">수업의 순간을 모아,<br>아이의 성장을 이어갑니다.</h1>
-        <p class="hero-sub" data-reveal style="--reveal-delay:180ms">학급 운영부터 수업·평가, 학습 게임과 성장 기록까지.<br>생각쑥쑥에서 한 흐름으로 이어가세요.</p>
-        <div class="hero-actions" data-reveal style="--reveal-delay:280ms">
-          <a class="pill pill-solid pill-lg" href="/교사용_프로그램/essay.html">교사로 시작하기</a>
-          <a class="pill pill-ghost pill-lg" href="/downloads.html">설치판 다운로드</a>
-          <a class="pill pill-ghost pill-lg" href="/marketplace.html">마켓플레이스 둘러보기</a>
-          <a class="pill pill-ghost pill-lg" href="/학생용_프로그램/essay.html">학생 로그인</a>
-          <a class="pill pill-ghost pill-lg" href="/guardian.html">보호자 포털</a>
-        </div>
-      </div>
+<script src="/vendor/three/three.min.js"></script>
+<script>
+(() => {
+'use strict';
+const DESIGN_SCALE = 0.85;   // the whole design at 85%
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pages = [...document.querySelectorAll('.page')];
+const dotsEl = document.querySelector('.dots');
+const hint = document.querySelector('.hint');
+const listeners = [];
+let current = -1, locked = false, lastWheel = 0;
 
-      <div class="hero-card hero-card-task" data-reveal-card style="--reveal-delay:340ms" aria-hidden="true">
-        <span class="mock-tag">예시 화면</span>
-        <p class="hero-card-title">우리 반 과제</p>
-        <ul class="task-list">
-          <li><span class="dot dot-done" aria-hidden="true"></span>읽고 생각 쓰기</li>
-          <li><span class="dot dot-now" aria-hidden="true"></span>도형 관찰하기</li>
-          <li><span class="dot dot-wait" aria-hidden="true"></span>수업 활동 정리</li>
-        </ul>
-      </div>
+// ---- 1. Paging: one wheel gesture, key or swipe = one screen ------------------------------
+pages.forEach((p, i) => {
+  const b = document.createElement('button');
+  b.setAttribute('aria-label', (i + 1) + '번째 화면: ' + p.getAttribute('aria-label'));
+  b.addEventListener('click', () => go(i));
+  dotsEl.appendChild(b);
+});
+function go(i) {
+  i = Math.max(0, Math.min(pages.length - 1, i));
+  if (i === current) return;
+  current = i; locked = true;
+  pages.forEach((p, k) => { p.classList.toggle('on', k === i); p.classList.toggle('before', k < i);
+    p.setAttribute('aria-hidden', k !== i); p.inert = k !== i; });
+  [...dotsEl.children].forEach((d, k) => d.setAttribute('aria-current', k === i));
+  document.querySelectorAll('nav a[data-go]:not(.pill)').forEach(a => a.classList.toggle('on', +a.dataset.go === i));
+  hint.classList.toggle('gone', i > 0);
+  listeners.forEach(f => f(i));
+  setTimeout(() => { locked = false; }, reduce ? 300 : 1300);
+}
+addEventListener('wheel', e => {
+  e.preventDefault();
+  const now = performance.now(), gap = now - lastWheel; lastWheel = now;
+  if (locked || gap < 200 || Math.abs(e.deltaY) < 4) return;    // a trackpad's coasting never flips twice
+  go(current + (e.deltaY > 0 ? 1 : -1));
+}, {passive:false});
+addEventListener('keydown', e => {
+  if (['ArrowDown','PageDown',' '].includes(e.key)) { e.preventDefault(); if (!locked) go(current + 1); }
+  if (['ArrowUp','PageUp'].includes(e.key)) { e.preventDefault(); if (!locked) go(current - 1); }
+  if (e.key === 'Home') go(0); if (e.key === 'End') go(pages.length - 1);
+});
+let touchY = null;
+addEventListener('touchstart', e => { touchY = e.touches[0].clientY; }, {passive:true});
+addEventListener('touchend', e => {
+  if (touchY === null) return; const dy = touchY - e.changedTouches[0].clientY; touchY = null;
+  if (Math.abs(dy) > 50 && !locked) go(current + (dy > 0 ? 1 : -1));
+});
+document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(+a.dataset.go); }));
 
-      <div class="hero-card hero-card-submit" data-reveal-card style="--reveal-delay:420ms" aria-hidden="true">
-        <span class="mock-tag mock-tag-peach">예시 화면</span>
-        <p class="hero-card-title">제출 현황</p>
-        <div class="submit-row">
-          <svg class="donut" viewBox="0 0 72 72" role="img" aria-label="제출 24명, 전체 28명 진행 링">
-            <circle class="donut-track" cx="36" cy="36" r="30" />
-            <circle class="donut-value" cx="36" cy="36" r="30" stroke-dasharray="188.5" stroke-dashoffset="26.9" />
-          </svg>
-          <p class="submit-num"><strong>24명</strong><span>/ 전체 28명</span></p>
-        </div>
-      </div>
+// ---- 2. Scene ----------------------------------------------------------------------------
+const canvas = document.getElementById('scene');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({canvas, antialias:true}); }
+catch (e) { document.documentElement.classList.add('no-webgl'); go(0); return; }
+renderer.setClearColor(0x000000, 1);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+camera.position.set(0, 0, 9);
 
-      <div class="hero-card hero-card-growth" data-reveal-card style="--reveal-delay:500ms" aria-hidden="true">
-        <span class="mock-tag">예시 화면</span>
-        <p class="hero-card-title">성장 기록</p>
-        <svg class="spark" viewBox="0 0 180 56" role="img" aria-label="과제별 학습 기록 선 그래프 예시">
-          <polyline points="4,44 34,40 64,42 94,30 124,26 154,18 176,14" />
-        </svg>
-        <p class="hero-card-note">과제별 학습 기록을 잇는 그래프</p>
-      </div>
+// ---- 3. Shapes (512-unit drawing space, like the app icon) --------------------------------
+const circle = (cx, cy, r) => `M${cx + r} ${cy}a${r} ${r} 0 1 1 ${-2 * r} 0a${r} ${r} 0 1 1 ${2 * r} 0Z`;
+const BOOK = 'M100 298c56-26 108-24 156 8 48-32 100-34 156-8v104c-56-26-108-24-156 8-48-32-100-34-156-8V298Z';
+const LEAVES = 'M256 240c-46 0-72-25-76-62 44-2 73 17 76 62Zm0-30c3-45 32-64 76-62-4 37-30 62-76 62Z';
+// parts without `pal` take the height gradient; `pal` marks details that must read (check, windows, lines)
+const SHAPES = [
+  [ {fill:BOOK, z:'book'},
+    {stroke:'M137 333c33-9 66-5 96 12m142-12c-33-9-66-5-96 12', w:14, pal:'spark', z:'book'},
+    {fill:LEAVES, z:'leaf', sway:1},
+    {stroke:'M256 306V204', w:14, z:'leaf', sway:1} ],
+  [ {fill:'M160 112H318l62 62V392a14 14 0 0 1-14 14H160a14 14 0 0 1-14-14V126a14 14 0 0 1 14-14Z', z:'flat'},
+    {stroke:'M318 112v48a14 14 0 0 0 14 14h48', w:10, pal:'white', z:'flat'},
+    {stroke:'M186 210H330M186 250H330M186 290H280', w:12, pal:'spark', z:'flat'},
+    {fill:circle(352, 366, 60), pal:'green', z:'round'},
+    {stroke:'M324 366l20 20 36-40', w:16, pal:'white', z:'round'} ],
+  [ {stroke:'M164 140H348a14 14 0 0 1 14 14V300H150V154a14 14 0 0 1 14-14Z', w:16, z:'flat'},
+    {fill:'M110 312H402l-26 38H136Z', z:'flat'},
+    {stroke:'M256 272V186M222 220l34-34 34 34', w:18, pal:'green', z:'leaf'} ],
+  [ {stroke:'M110 400H402', w:8, z:'flat'},
+    {fill:'M146 226H366V396H146Z', z:'flat'},
+    {fill:'M126 232L256 150L386 232Z', z:'flat'},
+    {fill:'M172 258h40v36h-40ZM300 258h40v36h-40ZM172 316h40v36h-40ZM300 316h40v36h-40Z', pal:'spark', z:'flat'},
+    {fill:'M232 318h48v78h-48Z', pal:'deep', z:'flat'},
+    {stroke:'M256 150V92', w:8, z:'flat'},
+    {fill:'M256 92h50l-12 16 12 16h-50Z', pal:'green', z:'leaf', sway:1} ],
+  [ {fill:BOOK, z:'book', at:[0.75, 0, 0, 0.75, 64, 126]},
+    {stroke:'M256 345C250 300 262 270 256 222', w:24, z:'flat'},
+    {stroke:'M256 296C236 280 214 270 196 252M257 278C280 262 300 252 318 236', w:12, z:'flat'},
+    {fill:circle(256,180,74) + circle(186,214,54) + circle(326,210,56) + circle(212,140,46) + circle(300,136,48), z:'round', sway:1} ],
+];
+// bottom -> top, like the reference: amber, coral, magenta, violet, blue, teal, green
+const GRADIENT = ['#ffb829','#ff7a45','#e8559a','#a35cff','#5b7cff','#2fc4d6','#38c98a'].map(c => new THREE.Color(c));
+const PAL = {
+  spark:[['#ffb829',.7],['#ffd36b',.3]], white:[['#ffffff',1]], green:[['#38c98a',.6],['#7be3b4',.25],['#2fc4d6',.15]],
+  deep:[['#5b7cff',.6],['#a35cff',.4]],
+};
+const ACCENTS = ['#ffb829','#a35cff','#2fc4d6','#e8559a','#5b7cff','#ffffff'];
+const pickPal = list => { let r = Math.random(); for (const [c, w] of list) { if ((r -= w) < 0) return c; } return list[0][0]; };
+function gradientColor(v, out) {
+  v = Math.min(0.999, Math.max(0, v)) * (GRADIENT.length - 1);
+  const i = Math.floor(v); return out.copy(GRADIENT[i]).lerp(GRADIENT[i + 1], v - i);
+}
 
-      <div class="hero-card hero-card-activity" data-reveal-card style="--reveal-delay:580ms" aria-hidden="true">
-        <span class="mock-tag">예시 화면</span>
-        <p class="hero-card-title">오늘의 학습 활동</p>
-        <ul class="task-list">
-          <li><span class="dot dot-now" aria-hidden="true"></span>정리 퍼즐 · 진행 중</li>
-          <li><span class="dot dot-wait" aria-hidden="true"></span>도형 자르기 · 대기 중</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+const SIZE = 512, CX = 256, CY = 262, SCALE = 4.4 / 312, STEP = 4.2 / Math.SQRT2;
+const tmp = new THREE.Color();
+function sample(parts) {
+  const masks = parts.map(p => {
+    const c = document.createElement('canvas'); c.width = c.height = SIZE;
+    const g = c.getContext('2d'); if (p.at) g.setTransform(...p.at);
+    const path = new Path2D(p.fill || p.stroke);
+    if (p.fill) g.fill(path); else { g.lineWidth = p.w; g.lineCap = g.lineJoin = 'round'; g.stroke(path); }
+    return g.getImageData(0, 0, SIZE, SIZE).data;
+  });
+  const out = []; let top = 1e9, bottom = -1e9;
+  for (let y = 60; y < 460; y += STEP) for (let x = 60; x < 452; x += STEP) {
+    const jx = x + (Math.random() - .5) * STEP, jy = y + (Math.random() - .5) * STEP;
+    const idx = ((jy | 0) * SIZE + (jx | 0)) * 4 + 3;
+    let k = parts.length - 1; while (k >= 0 && masks[k][idx] <= 128) k--;
+    if (k < 0) continue;
+    const p = parts[k]; top = Math.min(top, jy); bottom = Math.max(bottom, jy);
+    for (let layer = 0; layer < 2; layer++) {
+      const u = (jx - CX) / 156; let z;
+      if (p.z === 'book') z = -0.55 * Math.abs(u) + 0.25 + (Math.random() - .5) * 0.22;
+      else if (p.z === 'leaf') z = 0.15 + Math.sin(Math.random() * Math.PI) * 0.22 * (Math.random() < .5 ? -1 : 1);
+      else if (p.z === 'round') z = (Math.random() - .5) * 0.7;
+      else z = (Math.random() - .5) * 0.3;
+      out.push({x:(jx - CX) * SCALE, y:-(jy - CY) * SCALE, z, py:jy, pal:p.pal, sway:p.sway ? 1 : 0});
+    }
+  }
+  for (const q of out) {                                  // colour: height gradient, a few stray sparks
+    const r = Math.random();
+    if (q.pal) tmp.set(pickPal(PAL[q.pal]));
+    else if (r < 0.12) tmp.set(ACCENTS[(Math.random() * ACCENTS.length) | 0]);
+    else gradientColor((bottom - q.py) / (bottom - top) + (Math.random() - .5) * 0.18, tmp);
+    q.c = [tmp.r, tmp.g, tmp.b];
+  }
+  return out;
+}
+const sets = SHAPES.map(sample);
+const NS = Math.max(...sets.map(s => s.length));
+sets.forEach(s => {
+  const base = s.length;
+  while (s.length < NS) { const q = s[(Math.random() * base) | 0];
+    s.push({...q, x:q.x + (Math.random() - .5) * 0.03, y:q.y + (Math.random() - .5) * 0.03}); }
+  s.sort((a, b) => a.x - b.x);
+});
+// the "scattered" screen: every particle loose in a deep field across the whole view
+// a loose cloud above the centred text, thinning out towards the edges (not an even noise)
+const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
+const scatter = [];
+for (let i = 0; i < NS; i++) {
+  let x, y, z;
+  if (Math.random() < 0.7) { z = -4.5 + gauss() * 2.5; x = gauss() * 7; y = 2.0 + gauss() * 1.9; }
+  else { z = -5 + Math.random() * 7; const spread = (9 - z) / 9;
+         x = (Math.random() - .5) * 15 * spread; y = (Math.random() - .5) * 8.5 * spread; }
+  tmp.set(ACCENTS[(Math.random() * 5) | 0]);
+  scatter.push({x, y, z, c:[tmp.r, tmp.g, tmp.b], sway:0});
+}
+scatter.sort((a, b) => a.x - b.x);
+sets.splice(1, 0, scatter);                       // shape order follows the screens
 
-  <!-- 2. 대시보드 미리보기 -->
-  <section class="section section-fog" aria-labelledby="dashboard-title">
-    <div class="container">
-      <h2 class="section-title" id="dashboard-title" data-reveal>우리 반의 오늘을, 한눈에.</h2>
-      <p class="section-sub" data-reveal>과제 진행과 제출 현황, 학습 기록을 한 화면에서 확인합니다.</p>
-      <div class="dashboard" data-reveal role="img" aria-label="생각쑥쑥 대시보드 화면 예시: 과제 진행, 제출 현황, 학습 기록 패널">
-        <div class="dashboard-bar"><span class="dashboard-dot" aria-hidden="true"></span>생각쑥쑥 대시보드 · 우리 반</div>
-        <div class="dashboard-grid">
-          <div class="dashboard-panel">
-            <p class="panel-title">과제 진행</p>
-            <div class="progress-row"><span>읽고 생각 쓰기</span><span class="progress"><span class="progress-fill" style="width:86%"></span></span><span class="progress-num">86%</span></div>
-            <div class="progress-row"><span>도형 관찰하기</span><span class="progress"><span class="progress-fill" style="width:54%"></span></span><span class="progress-num">54%</span></div>
-            <div class="progress-row"><span>수업 활동 정리</span><span class="progress"><span class="progress-fill" style="width:21%"></span></span><span class="progress-num">21%</span></div>
-          </div>
-          <div class="dashboard-panel">
-            <p class="panel-title">제출 현황</p>
-            <div class="submit-row">
-              <svg class="donut" viewBox="0 0 72 72" role="img" aria-label="제출 24명, 전체 28명 진행 링">
-                <circle class="donut-track" cx="36" cy="36" r="30" />
-                <circle class="donut-value" cx="36" cy="36" r="30" stroke-dasharray="188.5" stroke-dashoffset="26.9" />
-              </svg>
-              <p class="submit-num"><strong>24명</strong><span>/ 전체 28명</span></p>
-            </div>
-            <p class="panel-note">미제출 4명 · 마감 연장 1명</p>
-          </div>
-          <div class="dashboard-panel">
-            <p class="panel-title">학습 기록</p>
-            <svg class="spark spark-lg" viewBox="0 0 220 64" role="img" aria-label="학습 기록 선 그래프 예시">
-              <polyline points="6,52 42,46 78,48 114,34 150,30 186,20 214,16" />
-            </svg>
-            <p class="panel-note">최근 과제 기준 학습 기록</p>
-          </div>
-        </div>
-      </div>
-      <p class="mock-caption" data-reveal>대시보드 화면 예시 — 실제 학급 자료가 아닌 합성 예시입니다.</p>
-    </div>
-  </section>
+const DUST = 700, N = NS + DUST;
+const target = sets.map(s => {
+  const t = {pos:new Float32Array(N * 3), col:new Float32Array(N * 3), sway:new Float32Array(N)};
+  s.forEach((q, i) => { t.pos.set([q.x, q.y, q.z], i * 3); t.col.set(q.c, i * 3); t.sway[i] = q.sway; });
+  return t;
+});
+for (let d = 0; d < DUST; d++) {
+  const i = NS + d, z = -6 + Math.random() * 8, spread = (9 - z) / 9;
+  const p = [(Math.random() - .5) * 16 * spread, (Math.random() - .5) * 9 * spread, z];
+  tmp.set(ACCENTS[(Math.random() * 5) | 0]);
+  target.forEach(t => { t.pos.set(p, i * 3); t.col.set([tmp.r, tmp.g, tmp.b], i * 3); });
+}
 
-  <!-- 3. 수업의 흐름 -->
-  <section class="section" id="flow" aria-labelledby="flow-title">
-    <div class="container">
-      <h2 class="section-title" id="flow-title" data-reveal>준비하고, 함께하고, 돌아보는 수업.</h2>
-      <p class="section-sub" data-reveal>수업 전 준비부터 수업 중 활동과 평가, 수업 후 기록까지 이어집니다.</p>
-      <div class="flow-grid">
-        <article class="flow-card" data-reveal>
-          <p class="card-tag">준비</p>
-          <h3>수업 준비</h3>
-          <p class="flow-desc">문제은행과 교육과정 자료로 수업 전에 과제를 준비합니다.</p>
-          <div class="flow-frag" role="img" aria-label="문제은행 과제 준비 화면 예시">
-            <span class="frag-line frag-strong">문제은행</span>
-            <span class="frag-line">교육과정 연결 · 문항 구성</span>
-            <span class="frag-line">과제 배포 준비 완료</span>
-          </div>
-        </article>
-        <article class="flow-card" data-reveal style="--reveal-delay:100ms">
-          <p class="card-tag">함께</p>
-          <h3>활동과 평가</h3>
-          <p class="flow-desc">학생 답안 제출과 교사 채점·피드백을 한 자리에서 진행합니다.</p>
-          <div class="flow-frag" role="img" aria-label="제출 확인과 채점 화면 예시">
-            <span class="frag-line frag-strong">제출 확인</span>
-            <span class="frag-line">교사 검토 · 피드백 작성</span>
-            <span class="frag-line">결과 공개</span>
-          </div>
-        </article>
-        <article class="flow-card" data-reveal style="--reveal-delay:200ms">
-          <p class="card-tag">돌아봄</p>
-          <h3>성장 살펴보기</h3>
-          <p class="flow-desc">한 번의 결과를 넘어 누적된 학습 기록을 함께 살펴봅니다.</p>
-          <div class="flow-frag" role="img" aria-label="성장 기록 화면 예시">
-            <span class="frag-line frag-strong">성장 기록</span>
-            <span class="frag-line">과제별 학습 기록 그래프</span>
-            <span class="frag-line">피드백 모아보기</span>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
+const pos = new Float32Array(N * 3), col = new Float32Array(N * 3), drawCol = new Float32Array(N * 3);
+const fromPos = new Float32Array(N * 3), fromCol = new Float32Array(N * 3), homePos = new Float32Array(N * 3);
+const baseSize = new Float32Array(N), size = new Float32Array(N), angle = new Float32Array(N), spin = new Float32Array(N), alpha = new Float32Array(N);
+const fill = new Float32Array(N), delay = new Float32Array(N), arc = new Float32Array(N * 3), phase = new Float32Array(N);
+const wobbleRate = new Float32Array(N), wobbleSize = new Float32Array(N);   // each particle's own hover orbit
+for (let i = 0; i < N; i++) {
+  const dust = i >= NS;
+  baseSize[i] = size[i] = dust ? 0.35 + Math.random() * 0.55 : 0.5 + Math.random() * 0.55;
+  wobbleRate[i] = 0.4 + Math.random() * 2.6; wobbleSize[i] = Math.random();
+  angle[i] = Math.random() * Math.PI * 2;
+  spin[i] = (Math.random() - .5) * 0.3;
+  fill[i] = Math.random() < (dust ? 0.05 : 0.12) ? 1 : 0;
+  alpha[i] = dust ? 0.45 : 0.92;
+  delay[i] = dust ? 0 : 0.28 * (i / NS) + Math.random() * 0.14;   // a soft left-to-right wave
+  const a = Math.random() * Math.PI * 2, b = (Math.random() - .5) * Math.PI, m = 0.3 + Math.random() * 1.1;
+  arc.set([Math.cos(a) * Math.cos(b) * m, Math.sin(b) * m, Math.sin(a) * Math.cos(b) * m], i * 3);
+  phase[i] = Math.random() * Math.PI * 2;
+}
+// intro: start from the scattered field and gather into the logo
+fromPos.set(target[1].pos); fromCol.set(target[1].col);
+homePos.set(target[1].pos); col.set(target[1].col); drawCol.set(col);
 
-  <!-- 4. 기능 탭 -->
-  <section class="section section-fog" id="features" aria-labelledby="features-title">
-    <div class="container">
-      <h2 class="section-title" id="features-title" data-reveal>필요한 순간에, 필요한 기능을.</h2>
-      <p class="section-sub" data-reveal>항목을 선택하면 설명과 화면 예시가 바뀝니다.</p>
-      <div class="feature-tabs" data-reveal>
-        <div class="tab-list" role="tablist" aria-label="기능 항목">
-          <button class="tab" role="tab" id="tab-class" aria-controls="panel-class" aria-selected="true" type="button">학급·학생</button>
-          <button class="tab" role="tab" id="tab-assign" aria-controls="panel-assign" aria-selected="false" tabindex="-1" type="button">과제·평가</button>
-          <button class="tab" role="tab" id="tab-activity" aria-controls="panel-activity" aria-selected="false" tabindex="-1" type="button">활동·게임</button>
-          <button class="tab" role="tab" id="tab-growth" aria-controls="panel-growth" aria-selected="false" tabindex="-1" type="button">성장 기록</button>
-        </div>
-        <div class="tab-panels">
-          <div class="tab-panel" role="tabpanel" id="panel-class" aria-labelledby="tab-class" tabindex="0">
-            <div class="tab-copy">
-              <h3>학급·학생</h3>
-              <p>학생 접속 정보를 관리하고, 우리 반 수업을 준비하세요. 학생 ID와 6자리 숫자 접속 코드를 확인하고, 필요하면 코드를 재설정할 수 있습니다.</p>
-            </div>
-            <div class="tab-screen" role="img" aria-label="학생 접속 정보 화면 예시">
-              <span class="mock-tag">예시 화면</span>
-              <p class="frag-strong">학생 접속 정보</p>
-              <div class="screen-row"><span>학생 ID 12</span><span>코드 482 •••</span><span class="screen-chip">코드 보기</span></div>
-              <div class="screen-row"><span>학생 ID 13</span><span>코드 915 •••</span><span class="screen-chip">재설정</span></div>
-              <div class="screen-row"><span>학생 ID 14</span><span>코드 203 •••</span><span class="screen-chip">코드 보기</span></div>
-            </div>
-          </div>
-          <div class="tab-panel" role="tabpanel" id="panel-assign" aria-labelledby="tab-assign" tabindex="0" hidden>
-            <div class="tab-copy">
-              <h3>과제·평가</h3>
-              <p>문제 준비부터 제출 확인, 피드백까지 이어가세요. 교사가 검토한 뒤 결과를 공개하고, 필요하면 재제출을 받을 수 있습니다.</p>
-            </div>
-            <div class="tab-screen" role="img" aria-label="과제와 제출 상태 화면 예시">
-              <span class="mock-tag">예시 화면</span>
-              <p class="frag-strong">과제 목록</p>
-              <div class="screen-row"><span>읽고 생각 쓰기</span><span>제출 24/28</span><span class="screen-chip">검토</span></div>
-              <div class="screen-row"><span>도형 관찰하기</span><span>제출 19/28</span><span class="screen-chip">검토</span></div>
-              <div class="screen-row"><span>수업 활동 정리</span><span>진행 중</span><span class="screen-chip">결과 공개</span></div>
-            </div>
-          </div>
-          <div class="tab-panel" role="tabpanel" id="panel-activity" aria-labelledby="tab-activity" tabindex="0" hidden>
-            <div class="tab-copy">
-              <h3>활동·게임</h3>
-              <p>수업에 맞는 활동을 고르고 함께 참여하세요. 정리 퍼즐·도형 자르기·배움길 교통 설계·컬러풀 랩과 익명 투표·룰렛을 활용할 수 있습니다.</p>
-            </div>
-            <div class="tab-screen" role="img" aria-label="학습 게임과 활동 목록 화면 예시">
-              <span class="mock-tag">예시 화면</span>
-              <p class="frag-strong">활동 목록</p>
-              <div class="screen-row"><span>정리 퍼즐</span><span>학습 게임</span><span class="screen-chip">참여 QR</span></div>
-              <div class="screen-row"><span>도형 자르기</span><span>학습 게임</span><span class="screen-chip">참여 QR</span></div>
-              <div class="screen-row"><span>배움길 교통 설계 · 컬러풀 랩</span><span>학습 게임</span><span class="screen-chip">참여 QR</span></div>
-            </div>
-          </div>
-          <div class="tab-panel" role="tabpanel" id="panel-growth" aria-labelledby="tab-growth" tabindex="0" hidden>
-            <div class="tab-copy">
-              <h3>성장 기록</h3>
-              <p>한 번의 결과를 넘어, 배움의 과정을 살펴보세요. 학생별 학습 기록과 교사 피드백을 모아 확인합니다.</p>
-            </div>
-            <div class="tab-screen" role="img" aria-label="학습 기록과 피드백 화면 예시">
-              <span class="mock-tag">예시 화면</span>
-              <p class="frag-strong">학습 기록</p>
-              <svg class="spark spark-lg" viewBox="0 0 220 64" role="img" aria-label="학습 기록 선 그래프 예시">
-                <polyline points="6,50 42,44 78,46 114,32 150,28 186,18 214,14" />
-              </svg>
-              <div class="screen-row"><span>교사 피드백</span><span>설명이 더 분명해졌어요.</span><span class="screen-chip">기록</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+const geo = new THREE.BufferGeometry();
+geo.setAttribute('position', new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage));
+geo.setAttribute('color', new THREE.BufferAttribute(drawCol, 3).setUsage(THREE.DynamicDrawUsage));
+geo.setAttribute('size', new THREE.BufferAttribute(size, 1).setUsage(THREE.DynamicDrawUsage));
+geo.setAttribute('angle', new THREE.BufferAttribute(angle, 1).setUsage(THREE.DynamicDrawUsage));
+geo.setAttribute('fill', new THREE.BufferAttribute(fill, 1));
+geo.setAttribute('alpha', new THREE.BufferAttribute(alpha, 1));
+const mat = new THREE.ShaderMaterial({
+  transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+  uniforms:{uScale:{value:1}, uDim:{value:1}},
+  vertexShader:`
+    attribute vec3 color; attribute float size, angle, fill, alpha;
+    uniform float uScale, uDim;
+    varying vec3 vColor; varying float vAngle, vFill, vAlpha;
+    void main(){
+      vec4 mv = modelViewMatrix * vec4(position,1.0);
+      gl_Position = projectionMatrix * mv;
+      gl_PointSize = clamp(uScale * size / -mv.z, 1.0, 64.0);
+      vColor = color; vAngle = angle; vFill = fill;
+      vAlpha = alpha * uDim * clamp(1.2 - (-mv.z - 7.0) * 0.14, 0.3, 1.0);
+    }`,
+  fragmentShader:`
+    varying vec3 vColor; varying float vAngle, vFill, vAlpha;
+    float sdTri(vec2 p, float r){
+      float k = 1.7320508;
+      p.x = abs(p.x) - r; p.y = p.y + r / k;
+      if (p.x + k * p.y > 0.0) p = vec2(p.x - k * p.y, -k * p.x - p.y) / 2.0;
+      p.x -= clamp(p.x, -2.0 * r, 0.0);
+      return -length(p) * sign(p.y);
+    }
+    void main(){
+      vec2 p = gl_PointCoord * 2.0 - 1.0; p.y = -p.y;
+      float c = cos(vAngle), s = sin(vAngle);
+      p = mat2(c, -s, s, c) * p;
+      float d = sdTri(p, 0.62);
+      float a = vFill > 0.5 ? 1.0 - smoothstep(-0.04, 0.04, d) : 1.0 - smoothstep(0.04, 0.13, abs(d));
+      if (a < 0.02) discard;
+      gl_FragColor = vec4(vColor, a * vAlpha);
+    }`
+});
+const group = new THREE.Group();
+group.add(new THREE.Points(geo, mat));
+scene.add(group);
 
-  <!-- 5. 이용 방법 -->
-  <section class="section" id="guide" aria-labelledby="guide-title">
-    <div class="container">
-      <h2 class="section-title" id="guide-title" data-reveal>우리 반에서 시작하는 방법</h2>
-      <ol class="steps" data-reveal>
-        <li class="step">
-          <span class="step-num" aria-hidden="true">1</span>
-          <h3>학교 초대와 가입 승인</h3>
-          <p>운영자의 학교 초대 코드로 가입을 신청하고, 승인 후 교사 계정을 만듭니다.</p>
-        </li>
-        <li class="step">
-          <span class="step-num" aria-hidden="true">2</span>
-          <h3>운영 설정·학급 등록</h3>
-          <p>학교 확인 사항과 개인정보 정책을 마치고 우리 반 학급을 등록합니다.</p>
-        </li>
-        <li class="step">
-          <span class="step-num" aria-hidden="true">3</span>
-          <h3>학생 접속 정보 전달</h3>
-          <p>학생 ID와 6자리 숫자 접속 코드를 전달합니다. QR은 학생 로그인 화면만 엽니다.</p>
-        </li>
-        <li class="step">
-          <span class="step-num" aria-hidden="true">4</span>
-          <h3>수업 시작</h3>
-          <p>과제와 활동을 배포하고, 제출과 기록이 수업 흐름에 쌓입니다.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
+// a field of small tumbling pyramids at every depth. Like the reference, each one has its own
+// parallax weight: it slides against the (eased) mouse by that weight, so near and far ones drift
+// apart and the field reads as deep space. Pyramids close to the camera look large.
+const PYR = 120;
+const pyrMesh = new THREE.InstancedMesh(new THREE.TetrahedronGeometry(1),
+  new THREE.MeshBasicMaterial({wireframe:true, transparent:true, opacity:.55}), PYR);
+const pyr = [];
+const pyrColors = ['#ffb829','#a35cff','#2fc4d6','#e8559a','#5b7cff','#c8b8e0'];
+for (let i = 0; i < PYR; i++) {
+  const z = -4 + Math.random() * 10.5, spread = (9.5 - z) / 9;
+  pyr.push({x:(Math.random() - .5) * 15 * spread, y:(Math.random() - .5) * 8.5 * spread, z,
+            s:(0.05 + Math.random() * 0.05) * DESIGN_SCALE, weight:Math.random(),                      // parallax weight 0..1
+            dx:Math.random() * 2 - 1, dy:Math.random() * 2 - 1, rate:Math.random(),   // slow drift
+            axis:new THREE.Vector3(Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random() * 2 - 1).normalize(),
+            turn:(Math.random() * 2 - 1) * Math.PI});
+  pyrMesh.setColorAt(i, tmp.set(pyrColors[i % pyrColors.length]));
+}
+scene.add(pyrMesh);
+const pyrQ = new THREE.Quaternion(), pyrM = new THREE.Matrix4(), pyrP = new THREE.Vector3(), pyrS = new THREE.Vector3();
 
-  <!-- 6. 마지막 시작 -->
-  <section class="section section-fog closing" aria-labelledby="closing-title">
-    <div class="container closing-inner">
-      <h2 class="section-title" id="closing-title" data-reveal>다음 수업을, 생각쑥쑥에서 시작하세요.</h2>
-      <div class="hero-actions closing-actions" data-reveal>
-        <a class="pill pill-solid pill-lg" href="/교사용_프로그램/essay.html">교사로 시작하기</a>
-        <a class="pill pill-ghost pill-lg" href="/학생용_프로그램/essay.html">학생 로그인</a>
-      </div>
-    </div>
-  </section>
+// ---- 4. What each screen asks of the particles --------------------------------------------
+//  x: fraction of half the view width, s: scale, dim: brightness behind centred text
+const STAGE = [
+  {x: 0.50, s:1.00, dim:1},
+  {x: 0.00, s:1.00, dim:0.6, free:1},
+  {x:-0.56, s:1.22, dim:1},
+  {x: 0.50, s:1.05, dim:1},
+  {x:-0.52, s:1.05, dim:1},
+  {x: 0.00, s:1.30, dim:0.42},
+];
+let shape = 0, morph = 0;
+const MORPH_SECONDS = reduce ? 0.01 : 2.1;
+const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+listeners.push(i => {
+  if (i === shape && morph > 0) return;
+  fromPos.set(homePos); fromCol.set(col);          // start from wherever the particles are now
+  shape = i; morph = 0;
+});
 
-</main>
+// ---- 5. Layout ---------------------------------------------------------------------------
+let W = 1, H = 1, PR = 1, mobile = false, visW = 1, fit = 1;
+function resize() {
+  W = innerWidth; H = innerHeight; PR = Math.min(devicePixelRatio || 1, 2);
+  renderer.setPixelRatio(PR); renderer.setSize(W, H, false);
+  camera.aspect = W / H; camera.updateProjectionMatrix();
+  mobile = W < 820;
+  visW = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z * camera.aspect;
+  fit = (mobile ? Math.min(0.9, visW / 6) : Math.min(1.35, visW / 9.5)) * DESIGN_SCALE;
+  mat.uniforms.uScale.value = 70 * DESIGN_SCALE * PR * (H / 900) ** 0.35;
+}
+addEventListener('resize', resize); resize();
+function stageTarget() {
+  const st = STAGE[shape];
+  if (st.free) return {x:0, y:0, s:1};
+  if (mobile) return {x:0, y:st.dim < 1 ? 0 : 1.55, s:fit * Math.min(st.s, 1.1)};
+  return {x:st.x * visW / 2, y:-0.1, s:fit * st.s};
+}
+{ const t0 = stageTarget(); group.position.set(t0.x, t0.y, 0); group.scale.setScalar(t0.s); }
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <p class="footer-brand">생각쑥쑥</p>
-    <nav class="footer-links" aria-label="보조 안내">
-      <a href="/downloads.html">설치판 다운로드</a>
-      <a href="/online-scope.html">이용 안내</a>
-      <a href="/online-scope.html">개인정보 안내</a>
-      <a href="/school-admin.html">학교 관리자 로그인</a>
-      <a href="https://thinkgrow-admin-schoolclassscorecheck.web.app/" rel="noopener">운영자 로그인</a>
-    </nav>
-    <p class="footer-note">이 페이지의 화면 예시는 합성 자료이며 실제 학급 자료가 아닙니다.</p>
-  </div>
-</footer>
+// ---- 6. Pointer -------------------------------------------------------------------------
+// Behaviour analysed from the reference (re-implemented, not copied):
+//  - the mouse position is eased, never followed directly;
+//  - mouse *speed* (not position) is what stirs the mark: speed = clamp(50 x movement, +-2), then it
+//    decays to zero, so a resting cursor only makes particles under it sway gently;
+//  - particles inside a soft disc around the cursor each circle on their own rhythm; the disc grows
+//    and the circles widen with speed; hovered particles grow and fade towards grey;
+//  - the mark itself does not tilt with the mouse; the floating pyramids slide against it instead.
+const HOVER_RADIUS = 1.0;       // in the mark's own units (the logo is about 4.4 wide)
+const mouse = {tx:0, ty:0, x:0, y:0, prevX:0, prevY:0, dx:0, dy:0, sdx:0, sdy:0, on:0, want:0};
+addEventListener('pointermove', e => {
+  const nx = e.clientX / W * 2 - 1, ny = -(e.clientY / H * 2 - 1);
+  if (!mouse.want) { mouse.prevX = mouse.x = nx; mouse.prevY = mouse.y = ny; }
+  const cap = e.pointerType === 'touch' || mobile ? 0.1 : 2;
+  mouse.dx = Math.max(-cap, Math.min(cap, 50 * (nx - mouse.prevX)));
+  mouse.dy = Math.max(-cap, Math.min(cap, 50 * (ny - mouse.prevY)));
+  mouse.prevX = mouse.tx = nx; mouse.prevY = mouse.ty = ny; mouse.want = 1;
+});
+document.addEventListener('mouseleave', () => { mouse.want = 0; mouse.dx = mouse.dy = 0; });
 
-<script src="/public-home.js" defer></script>
+// ---- 7. Animate --------------------------------------------------------------------------
+const M = new THREE.Matrix4();
+let last = performance.now(), t = 0, dim = 1, pyrX = 0, pyrY = 0;
+const per = (k, dt) => 1 - Math.pow(1 - k, dt * 60);     // a per-frame factor at 60 fps, any frame rate
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
+  const glide = 1 - Math.exp(-dt * 2.2);
+  // eased mouse, decaying speed, eased speed, hover strength
+  mouse.x += (mouse.tx - mouse.x) * per(0.075, dt); mouse.y += (mouse.ty - mouse.y) * per(0.075, dt);
+  mouse.dx *= 1 - per(0.1, dt); mouse.dy *= 1 - per(0.1, dt);
+  mouse.sdx += (mouse.dx - mouse.sdx) * per(0.075, dt); mouse.sdy += (mouse.dy - mouse.sdy) * per(0.075, dt);
+  mouse.on += (mouse.want - mouse.on) * per(0.05, dt);
+  pyrX += (0.25 * mouse.tx - pyrX) * per(0.1, dt); pyrY += (0.25 * mouse.ty - pyrY) * per(0.1, dt);
+
+  const st = stageTarget();
+  group.position.x += (st.x - group.position.x) * glide;
+  group.position.y += (st.y - group.position.y) * glide;
+  group.scale.setScalar(group.scale.x + (st.s - group.scale.x) * glide);
+  const wantDim = STAGE[shape].dim * (mobile && STAGE[shape].dim < 1 ? 0.5 : 1);   // text sits on top on phones
+  dim += (wantDim - dim) * glide; mat.uniforms.uDim.value = dim;
+  if (!reduce) {
+    group.rotation.y = Math.sin(t * 0.17) * 0.38;
+    group.rotation.x = Math.sin(t * 0.13) * 0.05;
+  }
+  const morphing = morph < 1;
+  if (morphing) morph = Math.min(1, morph + dt / MORPH_SECONDS);
+  group.updateMatrixWorld();
+  M.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).multiply(group.matrixWorld);
+  const e = M.elements;
+  // hover disc in screen pixels: radius in mark units -> pixels at the mark's depth, wider when fast
+  const visH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
+  const speed = Math.max(Math.abs(mouse.sdx), Math.abs(mouse.sdy));
+  const R = (HOVER_RADIUS + speed * 0.5) * group.scale.x * H / visH;
+  const mx = (mouse.x + 1) * 0.5 * W, my = (1 - mouse.y) * 0.5 * H;
+  const hoverOn = reduce ? 0 : mouse.on;
+  const tg = target[shape], free = STAGE[shape].free ? 1 : 0;
+  const swayAmt = reduce ? 0 : Math.sin(t * 0.7) * 0.045;
+  const shimmer = reduce ? 0 : 0.018, drift = reduce ? 0 : 0.22;
+  for (let i = 0; i < N; i++) {
+    const j = i * 3;
+    let hx, hy, hz;
+    if (morphing) {
+      const m = ease(Math.min(1, Math.max(0, (morph - delay[i]) / 0.58)));
+      const bow = Math.sin(Math.PI * m);
+      hx = fromPos[j] + (tg.pos[j] - fromPos[j]) * m + arc[j] * bow;
+      hy = fromPos[j + 1] + (tg.pos[j + 1] - fromPos[j + 1]) * m + arc[j + 1] * bow;
+      hz = fromPos[j + 2] + (tg.pos[j + 2] - fromPos[j + 2]) * m + arc[j + 2] * bow;
+      for (let a = 0; a < 3; a++) col[j + a] = fromCol[j + a] + (tg.col[j + a] - fromCol[j + a]) * m;
+    } else { hx = tg.pos[j]; hy = tg.pos[j + 1]; hz = tg.pos[j + 2]; }
+    homePos[j] = hx; homePos[j + 1] = hy; homePos[j + 2] = hz;
+    // living motion: a fine shimmer always, a slow drift for loose particles
+    const ph = phase[i], amp = (i >= NS || free) ? drift : shimmer;
+    let x = hx + Math.sin(t * 0.5 + ph) * amp, y = hy + Math.cos(t * 0.43 + ph * 1.3) * amp, z = hz + Math.sin(t * 0.37 + ph * 0.7) * amp;
+    if (tg.sway[i] && hy > -0.6) x += swayAmt * (hy + 0.6);
+    // hover: weight 1 at the cursor, 0 at the disc edge (smoothstep), then each particle circles
+    let h = 0;
+    if (hoverOn > 0.01) {
+      const w = e[3] * x + e[7] * y + e[11] * z + e[15];
+      const sx = ((e[0] * x + e[4] * y + e[8] * z + e[12]) / w + 1) * 0.5 * W;
+      const sy = (1 - (e[1] * x + e[5] * y + e[9] * z + e[13]) / w) * 0.5 * H;
+      const d = Math.hypot(sx - mx, sy - my);
+      if (d < R) { const u = 1 - d / R; h = u * u * (3 - 2 * u) * hoverOn; }
+    }
+    if (h > 0) {
+      const r = t * wobbleRate[i];
+      x += h * Math.sin(r) * (wobbleSize[i] * 0.35 + mouse.sdx) * 0.35;
+      y += h * Math.cos(r) * (wobbleSize[i] * 0.35 + mouse.sdy) * 0.35;
+    }
+    pos[j] = x; pos[j + 1] = y; pos[j + 2] = z;
+    size[i] = baseSize[i] * (1 + h * 0.75);
+    for (let a = 0; a < 3; a++) drawCol[j + a] = col[j + a] + (0.45 - col[j + a]) * h;
+    angle[i] += spin[i] * dt;
+    spin[i] += ((i % 7 - 3) * 0.03 - spin[i]) * 0.015;
+  }
+  geo.attributes.position.needsUpdate = true;
+  geo.attributes.angle.needsUpdate = true;
+  geo.attributes.size.needsUpdate = true;
+  geo.attributes.color.needsUpdate = true;
+
+  // pyramids: slide against the eased mouse by their own weight, drift, and tumble
+  for (let i = 0; i < PYR; i++) {
+    const p = pyr[i], k = reduce ? 0 : 1;
+    pyrP.set(p.x - pyrX * p.weight * 2.4 + Math.sin(t * p.rate * 0.5) * p.dx * 0.15 * k,
+             p.y - pyrY * p.weight * 2.4 + Math.cos(t * p.rate * 0.5) * p.dy * 0.15 * k, p.z);
+    pyrQ.setFromAxisAngle(p.axis, k * (p.turn * t * 0.15) % (Math.PI * 2));
+    pyrS.setScalar(p.s);
+    pyrMesh.setMatrixAt(i, pyrM.compose(pyrP, pyrQ, pyrS));
+  }
+  pyrMesh.instanceMatrix.needsUpdate = true;
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+go(0);
+requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>

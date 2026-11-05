@@ -63,6 +63,8 @@ def select(branch, live_paths, read):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--publish', action='store_true')
+    parser.add_argument('--report', type=Path, default=REPORT, help='where to write the release report')
+    parser.add_argument('--message', default='Web pages: release branch UI')
     args = parser.parse_args()
     output = ROOT / 'dist/branch-web-ui' / datetime.now().strftime('%Y%m%d-%H%M%S')
     branch = branch_files(Path(prepare(ROOT, output)['output']))
@@ -73,7 +75,7 @@ def main():
     assets = select(branch, live_paths, lambda path: read_live(urllib.parse.quote(path)))
     print(json.dumps({'build': str(output), 'new': sorted(p for p in assets if p not in live_paths),
                       'changed': sorted(p for p in assets if p in live_paths)}, ensure_ascii=False))
-    publish_assets(assets, REPORT, 'Web pages: release branch UI', args.publish, client=client, before=before)
+    publish_assets(assets, args.report, args.message, args.publish, client=client, before=before)
 
 
 if __name__ == '__main__':
