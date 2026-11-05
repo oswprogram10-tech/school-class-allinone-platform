@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>교사 대시보드 · 설계도 시안</title>
+<style>
+:root{
+  --tg-font:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --tg-mono:ui-monospace,"D2Coding","Cascadia Mono",Consolas,"Malgun Gothic",monospace;
+  --tg-text-xs:12px;--tg-text-sm:14px;--tg-text-base:16px;--tg-text-lg:18px;--tg-text-xl:24px;--tg-text-2xl:32px;
+  --tg-space-1:6px;--tg-space-2:12px;--tg-space-3:18px;--tg-space-4:24px;--tg-space-5:36px;--tg-space-6:60px;
+  --tg-radius-sm:10px;--tg-radius:16px;--tg-radius-pill:999px;
+  --tg-bg:#f6f7f5;--tg-surface:#ffffff;--tg-surface-2:#eef1ef;--tg-text:#121614;--tg-text-muted:#58615c;
+  --tg-line:#dfe4e1;--tg-line-strong:#7d8882;--tg-accent:#38c98a;--tg-on-accent:#03170d;--tg-accent-text:#127a4c;
+  --tg-accent-soft:#e3f6ec;--tg-spark-text:#8a5a00;--tg-danger:#b4312a;--tg-danger-soft:#fbe9e7;
+  --tg-warning:#8f5a00;--tg-warning-soft:#fff3d6;--tg-focus:#1f6feb;
+  /* Blueprint layer: hairlines and the hard offset shadow are drawn in the text colour. */
+  --bp-ink:var(--tg-text);
+  --bp-shadow:5px 5px 0 var(--bp-ink);
+  --chart-done:#38c98a;--chart-pending:#c98a1a;--chart-miss:var(--tg-line-strong);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --tg-bg:#0b0d0c;--tg-surface:#151917;--tg-surface-2:#1d2220;--tg-text:#f1f4f2;--tg-text-muted:#a4ada8;
+  --tg-line:#2a302d;--tg-line-strong:#6b7570;--tg-accent-text:#5fdca5;--tg-accent-soft:#123326;
+  --tg-spark-text:#ffc85a;--tg-danger:#ff8a7d;--tg-danger-soft:#3a1714;--tg-warning:#ffc65c;--tg-warning-soft:#3a2a0a;--tg-focus:#7aa7ff;
+  --bp-ink:#6b7570;--bp-shadow:5px 5px 0 #000;
+  --chart-done:#25a06b;--chart-pending:#c4831c;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;color:var(--tg-text);font:var(--tg-text-base)/1.6 var(--tg-font);
+  background-color:var(--tg-bg);
+  /* Graph-paper dots, 20px pitch, ~6% ink. */
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='1' cy='1' r='1' fill='%23121614' fill-opacity='.07'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='1' cy='1' r='1' fill='%23ffffff' fill-opacity='.06'/%3E%3C/svg%3E")}
+a{color:var(--tg-accent-text)}
+.mono{font-family:var(--tg-mono);letter-spacing:.06em}
+.eyebrow{font:500 var(--tg-text-xs)/1.4 var(--tg-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--tg-text-muted);margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--tg-space-4)}
+
+/* Status bar (announcement wash, no gradient) */
+.statusbar{background:var(--tg-accent-soft);border-bottom:1px solid var(--bp-ink);font:500 var(--tg-text-xs)/1 var(--tg-mono);letter-spacing:.04em}
+.statusbar .wrap{display:flex;justify-content:center;gap:var(--tg-space-3);padding-block:10px;flex-wrap:wrap}
+.statusbar b{color:var(--tg-accent-text);font-weight:700}
+
+/* Header */
+.app-header{background:var(--tg-surface);border-bottom:1px solid var(--bp-ink)}
+.app-header .wrap{display:flex;align-items:center;gap:var(--tg-space-4);min-height:64px}
+.brand{display:flex;align-items:baseline;gap:8px;text-decoration:none;color:var(--tg-text);white-space:nowrap}
+.brand-mark{width:22px;height:22px;border:1.5px solid var(--bp-ink);border-radius:50%;display:inline-grid;place-items:center;align-self:center}
+.brand-mark::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--tg-accent)}
+.brand-name{font-weight:800;font-size:var(--tg-text-lg);letter-spacing:-.02em}
+.brand-context{font:500 var(--tg-text-xs)/1 var(--tg-mono);color:var(--tg-text-muted);letter-spacing:.06em}
+.primary-nav{display:flex;gap:2px;flex:1;overflow-x:auto}
+.nav-trigger{font:600 var(--tg-text-sm)/1 var(--tg-font);color:var(--tg-text);background:none;border:0;padding:10px 12px;border-radius:4px;white-space:nowrap;cursor:pointer;min-height:40px}
+.nav-trigger:hover{background:var(--tg-surface-2)}
+.nav-trigger[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--tg-accent)}
+.class-picker{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.class-picker select{font:600 var(--tg-text-sm)/1 var(--tg-font);color:var(--tg-text);background:var(--tg-surface);border:1px solid var(--bp-ink);border-radius:4px;min-height:40px;padding:0 10px}
+
+/* Buttons: rectangular, mono labels, one green primary per screen */
+.btn{font:600 var(--tg-text-xs)/1 var(--tg-mono);letter-spacing:.08em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:4px;border:1px solid var(--bp-ink);background:var(--tg-surface);color:var(--tg-text);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--tg-surface-2)}
+.btn-primary{background:var(--tg-accent);border-color:var(--bp-ink);color:var(--tg-on-accent)}
+.btn-primary:hover{background:var(--tg-accent);filter:brightness(.95)}
+.btn:focus-visible,.nav-trigger:focus-visible,.filter:focus-visible,.row:focus-visible,summary:focus-visible{outline:2px solid var(--tg-focus);outline-offset:2px}
+
+/* Blueprint panel: black hairline, 12-ish radius, hard offset shadow */
+.panel{background:var(--tg-surface);border:1px solid var(--bp-ink);border-radius:var(--tg-radius-sm);box-shadow:var(--bp-shadow)}
+main.wrap{padding-block:var(--tg-space-5) var(--tg-space-6);display:grid;gap:var(--tg-space-5)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--tg-space-5);padding:var(--tg-space-5)}
+.hero h1{margin:14px 0 10px;font-size:44px;line-height:1.1;letter-spacing:-.035em;font-weight:800;color:var(--tg-accent-text)}
+.hero .scope{margin:0;color:var(--tg-text-muted);font-size:var(--tg-text-sm)}
+.hero .scope strong{color:var(--tg-text)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:var(--tg-space-4)}
+.hero-note{margin-top:var(--tg-space-3);font-size:var(--tg-text-sm);color:var(--tg-text-muted)}
+.hero-note summary{cursor:pointer;font:600 var(--tg-text-xs)/1.4 var(--tg-mono);letter-spacing:.08em;color:var(--tg-text)}
+.hero-note p{margin:8px 0 0}
+.hero-figure{border-left:1px dashed var(--tg-line-strong);padding-left:var(--tg-space-4);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.hero-figure svg{width:100%;height:auto;max-height:190px;color:var(--tg-text)}
+.hero-figure .eyebrow{font-size:11px}
+
+/* Stats banner */
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.stat{padding:var(--tg-space-4) var(--tg-space-3);border-left:1px solid var(--bp-ink);display:grid;gap:4px;align-content:start}
+.stat:first-child{border-left:0}
+.stat-value{font:700 44px/1 var(--tg-mono);letter-spacing:-.04em;color:var(--tg-accent-text)}
+.stat-label{font:600 var(--tg-text-xs)/1.4 var(--tg-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tg-text)}
+.stat-note{font-size:var(--tg-text-xs);color:var(--tg-text-muted)}
+.stat.is-warn .stat-value{color:var(--tg-warning)}
+.stats-caption{margin:12px 2px 0;font-size:var(--tg-text-xs);color:var(--tg-text-muted)}
+
+/* Section head (outside or inside panels) */
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--tg-space-3);padding:var(--tg-space-4) var(--tg-space-4) var(--tg-space-3)}
+.section-head h2{margin:6px 0 0;font-size:30px;line-height:1.15;letter-spacing:-.03em;font-weight:800}
+.section-head .summary{margin:6px 0 0;color:var(--tg-text-muted);font-size:var(--tg-text-sm)}
+.more{font-size:var(--tg-text-sm);color:var(--tg-text-muted)}
+.more summary{cursor:pointer;list-style:none;font:600 var(--tg-text-xs)/1 var(--tg-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--tg-text);border:1px solid var(--bp-ink);border-radius:4px;padding:10px 12px;display:inline-flex;min-height:36px;align-items:center}
+.more summary::-webkit-details-marker{display:none}
+.more[open] summary{background:var(--tg-surface-2)}
+.more-body{padding:0 var(--tg-space-4) var(--tg-space-3);margin:0;color:var(--tg-text-muted);font-size:var(--tg-text-sm);max-width:80ch}
+
+/* Action queue */
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:var(--tg-space-3);flex-wrap:wrap;padding:var(--tg-space-2) var(--tg-space-4);border-top:1px solid var(--bp-ink);border-bottom:1px solid var(--bp-ink);background:var(--tg-surface-2)}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filter{font:600 var(--tg-text-xs)/1 var(--tg-mono);letter-spacing:.04em;display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 12px;border:1px solid var(--bp-ink);border-radius:var(--tg-radius-pill);background:var(--tg-surface);color:var(--tg-text);cursor:pointer}
+.filter .n{color:var(--tg-text-muted)}
+.filter.is-active{background:var(--tg-text);color:var(--tg-surface)}
+.filter.is-active .n{color:var(--tg-accent)}
+.filter.is-zero{border-color:var(--tg-line-strong);color:var(--tg-text-muted)}
+.sort{display:flex;align-items:center;gap:8px;font:600 var(--tg-text-xs)/1 var(--tg-mono);letter-spacing:.06em;white-space:nowrap}
+.sort select{font:500 var(--tg-text-sm)/1 var(--tg-font);min-height:36px;border:1px solid var(--bp-ink);border-radius:4px;background:var(--tg-surface);color:var(--tg-text);padding:0 8px;min-width:18rem;max-width:100%}
+.sort-note{margin:0;padding:10px var(--tg-space-4);font-size:var(--tg-text-xs);color:var(--tg-text-muted);border-bottom:1px solid var(--tg-line)}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) auto;align-items:center;gap:var(--tg-space-3);padding:var(--tg-space-3) var(--tg-space-4);border-bottom:1px solid var(--tg-line)}
+.row:last-child{border-bottom:0}
+.row:hover{background:var(--tg-surface-2)}
+.row-cat{display:grid;gap:4px;justify-items:start}
+.tag{font:700 11px/1 var(--tg-mono);letter-spacing:.1em;text-transform:uppercase;padding:6px 9px;border:1px solid var(--bp-ink);border-radius:var(--tg-radius-pill);background:var(--tg-surface)}
+.tag.is-grade{background:var(--tg-warning-soft);color:var(--tg-warning);border-color:currentColor}
+.tag.is-missing{color:var(--tg-text)}
+.row-count{font:700 26px/1 var(--tg-mono);letter-spacing:-.03em}
+.row-count small{font-size:12px;letter-spacing:0;color:var(--tg-text-muted);margin-left:2px}
+.row-title{margin:0;font-weight:700;font-size:var(--tg-text-lg);letter-spacing:-.01em}
+.row-meta{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:4px;font-size:var(--tg-text-xs);color:var(--tg-text-muted)}
+.row-meta span{display:inline-flex;align-items:center;gap:6px}
+.row-meta span::before{content:"";width:6px;height:6px;border:1px solid currentColor;border-radius:1px}
+.row-meta .wait{color:var(--tg-warning)}
+
+/* Split panel: assignment progress | learning results */
+.split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.split > section + section{border-left:1px solid var(--bp-ink)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;padding:0 var(--tg-space-4) var(--tg-space-2);font:600 11px/1 var(--tg-mono);letter-spacing:.06em;color:var(--tg-text-muted)}
+.legend i{display:inline-block;width:12px;height:12px;border:1px solid var(--bp-ink);margin-right:6px;vertical-align:-2px}
+.sw-sub{background:var(--chart-done)}
+.sw-miss{background:repeating-linear-gradient(135deg,var(--tg-surface) 0 3px,var(--chart-miss) 3px 4px)}
+.sw-pend{background:var(--chart-pending)}
+.bars{list-style:none;margin:0;padding:0}
+.bar-row{padding:var(--tg-space-3) var(--tg-space-4);border-top:1px solid var(--tg-line);display:grid;gap:8px}
+.bar-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.bar-head strong{font-size:var(--tg-text-base)}
+.bar-head span{font-size:var(--tg-text-xs);color:var(--tg-text-muted)}
+.bar-line{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:10px;font:600 11px/1 var(--tg-mono);letter-spacing:.06em;color:var(--tg-text-muted)}
+.track{display:flex;height:14px;border:1px solid var(--bp-ink);border-radius:2px;overflow:hidden;background:var(--tg-surface)}
+.track > i{display:block;height:100%}
+.track .empty{flex:1;background:var(--tg-surface-2)}
+.bar-values{font:500 var(--tg-text-xs)/1.4 var(--tg-mono);color:var(--tg-text)}
+.hint{margin:0;padding:var(--tg-space-3) var(--tg-space-4);font-size:var(--tg-text-xs);color:var(--tg-text-muted);border-top:1px solid var(--tg-line)}
+.empty-state{margin:0 var(--tg-space-4) var(--tg-space-4);padding:var(--tg-space-4);border:1px dashed var(--tg-line-strong);border-radius:6px;display:grid;gap:12px;justify-items:start}
+.empty-state svg{width:56px;height:56px;color:var(--tg-text-muted)}
+.empty-state p{margin:0;font-size:var(--tg-text-sm);color:var(--tg-text-muted)}
+
+/* Primitives-style grid */
+.grid{display:grid;border-top:1px solid var(--bp-ink)}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cell{padding:var(--tg-space-3) var(--tg-space-4) var(--tg-space-4);border-right:1px solid var(--bp-ink);border-bottom:1px solid var(--bp-ink);display:grid;gap:6px;align-content:start}
+.grid-3 .cell:nth-child(3n),.grid-4 .cell:nth-child(4n){border-right:0}
+.grid-3 .cell:nth-last-child(-n+3),.grid-4 .cell:nth-last-child(-n+4){border-bottom:0}
+.cell-head{display:flex;align-items:center;gap:8px;font-weight:700;font-size:var(--tg-text-sm)}
+.cell-head svg{width:18px;height:18px;flex:none}
+.cell-value{font:700 var(--tg-text-base)/1.3 var(--tg-mono);letter-spacing:-.01em}
+.cell-detail{font-size:var(--tg-text-xs);color:var(--tg-text-muted);margin:0}
+.status{justify-self:start;font:700 11px/1 var(--tg-mono);letter-spacing:.08em;padding:5px 8px;border-radius:var(--tg-radius-pill);border:1px solid var(--tg-line-strong);color:var(--tg-text-muted)}
+.status.is-warn{border-color:var(--tg-warning);color:var(--tg-warning);background:var(--tg-warning-soft)}
+.status.is-ok{border-color:var(--tg-accent-text);color:var(--tg-accent-text);background:var(--tg-accent-soft)}
+.panel-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--tg-space-3);flex-wrap:wrap;padding:var(--tg-space-3) var(--tg-space-4);border-top:1px solid var(--bp-ink)}
+.panel-foot p{margin:0;font-size:var(--tg-text-xs);color:var(--tg-text-muted);max-width:70ch}
+.feature{gap:10px}
+.feature .icon{width:40px;height:40px;border:1px solid var(--bp-ink);border-radius:6px;display:grid;place-items:center}
+.feature .icon svg{width:22px;height:22px}
+.feature h3{margin:4px 0 0;font-size:var(--tg-text-lg);letter-spacing:-.01em}
+.feature .desc{margin:0;font-size:var(--tg-text-sm);color:var(--tg-text-muted)}
+.feature .metric{margin:6px 0 0;font:700 var(--tg-text-sm)/1.4 var(--tg-mono);color:var(--tg-accent-text)}
+.feature .metric.is-none{color:var(--tg-text-muted)}
+.feature .btn{justify-self:start;margin-top:8px}
+
+/* Charts */
+.track > i + i{border-left:2px solid var(--tg-surface)}
+.axis{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;font:500 10px/1 var(--tg-mono);color:var(--tg-text-muted)}
+.axis span{display:flex;justify-content:space-between;border-top:1px solid var(--tg-line);padding-top:4px}
+.axis b{font-weight:500}
+.waffle-wrap{display:grid;gap:10px}
+.waffle{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;max-width:330px}
+.waffle i{aspect-ratio:1;border:1px solid var(--bp-ink);border-radius:2px;background:var(--tg-surface)}
+.waffle i.miss{background:repeating-linear-gradient(135deg,var(--tg-surface) 0 2px,var(--chart-miss) 2px 3px);border-color:var(--tg-line-strong)}
+.waffle i.done{background:var(--chart-done)}
+.big-ratio{display:flex;align-items:baseline;gap:8px;font:700 40px/1 var(--tg-mono);letter-spacing:-.04em}
+.big-ratio small{font:600 var(--tg-text-sm)/1 var(--tg-font);color:var(--tg-text-muted);letter-spacing:0}
+.chart-legend{display:flex;gap:12px;flex-wrap:wrap;font:600 11px/1 var(--tg-font);color:var(--tg-text-muted)}
+.chart-legend i{display:inline-block;width:11px;height:11px;border:1px solid var(--bp-ink);margin-right:5px;vertical-align:-2px;border-radius:2px}
+.meter{display:flex;width:100%;height:8px;border:1px solid var(--bp-ink);border-radius:2px;overflow:hidden;background:var(--tg-surface);margin-top:6px}
+.meter > i{display:block;height:100%}
+.meter-cap{font:500 11px/1.3 var(--tg-font);color:var(--tg-text-muted)}
+.row-meter{width:110px;margin-top:2px}
+.segments{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:0 var(--tg-space-4) var(--tg-space-3)}
+.segments i{height:12px;border:1px solid var(--tg-line-strong);border-radius:2px;background:var(--tg-surface-2)}
+.segments i.warn{background:var(--chart-pending);border-color:var(--bp-ink)}
+.segments i.ok{background:var(--chart-done);border-color:var(--bp-ink)}
+.seg-summary{display:flex;gap:14px;flex-wrap:wrap;padding:0 var(--tg-space-4) 8px;font:600 var(--tg-text-xs)/1 var(--tg-font);color:var(--tg-text-muted)}
+.seg-summary b{color:var(--tg-text);font-family:var(--tg-mono)}
+.seg-summary i{display:inline-block;width:10px;height:10px;border:1px solid var(--tg-line-strong);border-radius:2px;background:var(--tg-surface-2);margin-right:5px;vertical-align:-1px}
+.seg-summary i.ok{background:var(--chart-done);border-color:var(--bp-ink)}
+.seg-summary i.warn{background:var(--chart-pending);border-color:var(--bp-ink)}
+.tip{position:fixed;z-index:10;pointer-events:none;background:var(--tg-text);color:var(--tg-surface);font:600 12px/1.4 var(--tg-font);padding:6px 9px;border-radius:4px;box-shadow:3px 3px 0 var(--tg-accent);opacity:0}
+.tip.on{opacity:1}
+
+/* Closing band */
+.band{background:var(--tg-accent-soft);border-top:1px solid var(--bp-ink);border-bottom:1px solid var(--bp-ink)}
+.band .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--tg-space-4);padding-block:var(--tg-space-5);flex-wrap:wrap}
+.band h2{margin:0;font:700 22px/1.3 var(--tg-mono);letter-spacing:.02em}
+.band p{margin:6px 0 0;font-size:var(--tg-text-sm);color:var(--tg-text-muted)}
+.foot{background:var(--tg-text);color:var(--tg-surface)}
+.foot .wrap{display:flex;justify-content:space-between;gap:var(--tg-space-3);flex-wrap:wrap;padding-block:var(--tg-space-4);font-size:var(--tg-text-xs)}
+.foot .brand-name{font-size:var(--tg-text-base)}
+:root[data-theme="dark"] .foot{background:#000;color:var(--tg-text)}
+
+@media (max-width:1024px){
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stat:nth-child(4){border-left:0}
+  .stat:nth-child(n+4){border-top:1px solid var(--bp-ink)}
+  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-4 .cell:nth-child(4n){border-right:1px solid var(--bp-ink)}
+  .grid-4 .cell:nth-child(2n){border-right:0}
+  .grid-4 .cell:nth-last-child(-n+4){border-bottom:1px solid var(--bp-ink)}
+  .grid-4 .cell:nth-last-child(-n+2){border-bottom:0}
+}
+@media (max-width:760px){
+  .app-header .wrap{flex-wrap:wrap;gap:8px;padding-block:10px}
+  .primary-nav{order:3;flex-basis:100%}
+  .class-picker{margin-left:auto}
+  .hero{grid-template-columns:1fr;padding:var(--tg-space-4)}
+  .hero h1{font-size:34px}
+  .hero-figure{border-left:0;padding-left:0;border-top:1px dashed var(--tg-line-strong);padding-top:var(--tg-space-3)}
+  .split{grid-template-columns:1fr}
+  .split > section + section{border-left:0;border-top:1px solid var(--bp-ink)}
+  .grid-3{grid-template-columns:1fr}
+  .grid-3 .cell{border-right:0;border-bottom:1px solid var(--bp-ink)}
+  .grid-3 .cell:last-child{border-bottom:0}
+}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  main.wrap{gap:var(--tg-space-4);padding-block:var(--tg-space-4) var(--tg-space-5)}
+  .panel{box-shadow:3px 3px 0 var(--bp-ink)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{border-left:1px solid var(--bp-ink);border-top:1px solid var(--bp-ink);padding:var(--tg-space-3) 14px}
+  .stat:nth-child(odd){border-left:0}
+  .stat:nth-child(-n+2){border-top:0}
+  .stat-value{font-size:34px}
+  .section-head{flex-direction:column;align-items:flex-start;padding:var(--tg-space-3) 16px var(--tg-space-2)}
+  .section-head h2{font-size:24px}
+  .toolbar,.sort-note,.more-body,.hint,.legend,.bar-row,.panel-foot{padding-left:16px;padding-right:16px}
+  .sort{flex-wrap:wrap;white-space:normal;width:100%}
+  .sort select{min-width:0;width:100%}
+  .row{grid-template-columns:1fr;gap:10px;padding:var(--tg-space-3) 16px}
+  .row-cat{grid-auto-flow:column;align-items:center;justify-content:start;gap:10px}
+  .row .btn{width:100%}
+  .grid-4{grid-template-columns:1fr}
+  .grid-4 .cell{border-right:0 !important;border-bottom:1px solid var(--bp-ink) !important}
+  .grid-4 .cell:last-child{border-bottom:0 !important}
+  .cell{padding:var(--tg-space-3) 16px}
+  .empty-state{margin:0 16px 16px}
+  .band h2{font-size:18px}
+}
+@media (prefers-reduced-motion:no-preference){.btn,.filter,.row{transition:background-color .15s ease}}
+</style>
+</head>
+<body>
+<div id="app-root">
+
+<div class="statusbar" role="status">
+  <div class="wrap"><span>진행 중 과제 <b>3</b></span><span>채점 대기 <b>1</b></span><span>미제출 <b>104</b></span><span>도움 요청 <b>0</b></span></div>
+</div>
+
+<header class="app-header">
+  <div class="wrap">
+    <a id="dash-link-1" class="brand" href="#link-0"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">생각쑥쑥</span><span class="brand-context">교사 배움터</span></a>
+    <nav class="primary-nav" aria-label="주 메뉴">
+      <button class="nav-trigger" aria-current="page">대시보드</button>
+      <button class="nav-trigger">수업하기</button>
+      <button class="nav-trigger">자료 준비</button>
+      <button class="nav-trigger">활동·기록</button>
+      <button class="nav-trigger">학급·설정</button>
+    </nav>
+    <label class="class-picker"><span class="eyebrow">학급</span>
+      <select><option>학급을 선택해 주세요</option><option selected>가상 35명 시험 학급</option></select>
+    </label>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Hero -->
+  <section class="panel hero" aria-labelledby="dash-title">
+    <div>
+      <p class="eyebrow">대시보드 / 교사 대시보드</p>
+      <h1 id="dash-title">프로그램 전체 현황</h1>
+      <p class="scope">데이터 범위: 접근 가능한 활성 학급 전체 <strong>1개</strong> · 고유 학생 <strong>35명</strong> · 진행 중 과제 <strong>3개</strong></p>
+      <div class="hero-actions">
+        <button class="btn">수업 도구</button>
+        <button class="btn">현황 새로고침</button>
+      </div>
+      <details class="hero-note">
+        <summary>집계 기준</summary>
+        <p>상단의 학급 선택은 상세 화면 이동에 사용됩니다. 이 요약은 공동 학급을 포함해 내가 접근할 수 있는 학급 전체를 집계합니다.</p>
+      </details>
+    </div>
+    <div class="hero-figure">
+      <p class="eyebrow">제출 현황 · 진행 중 과제의 제출 대상</p>
+      <div class="waffle-wrap">
+        <div class="big-ratio">1<small>/ 105건 제출 완료</small></div>
+        <div class="waffle" role="img" aria-label="제출 대상 105건 중 제출 완료 1건, 미제출 104건" data-tip="제출 완료 1건 · 미제출 104건 (대상 105건)"><i class="done"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i></div>
+        <div class="chart-legend"><span><i class="sw-sub"></i>제출 완료 1</span><span><i class="sw-miss"></i>미제출 104</span></div>
+      </div>
+      <div>
+        <div class="chart-legend"><span><i class="sw-pend"></i>채점 대기 1 / 제출 답안 1</span></div>
+        <div class="meter" role="img" aria-label="제출 답안 1건 중 채점 대기 1건" data-tip="채점 대기 1건 · 채점 완료 0건"><i class="sw-pend" style="width:100%"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats banner -->
+  <section aria-label="핵심 요약">
+    <div class="panel stats">
+      <div class="stat"><span class="stat-value">1</span><span class="stat-label">접근 가능한 학급</span><span class="stat-note">공동 학급 포함 · 활성 학급</span></div>
+      <div class="stat"><span class="stat-value">35</span><span class="stat-label">고유 학생</span><span class="stat-note">학급 소속 합계 35명</span></div>
+      <div class="stat"><span class="stat-value">3</span><span class="stat-label">진행 중 과제</span><span class="stat-note">현재 제출 가능한 과제</span></div>
+      <div class="stat"><span class="stat-value">1</span><span class="stat-label">제출 완료</span><span class="stat-note">제출 대상 105건 기준</span><span class="meter" role="img" aria-label="105건 중 1건" data-tip="제출 완료 1 / 대상 105 (1%)"><i class="sw-sub" style="width:0.95%;min-width:3px"></i></span></div>
+      <div class="stat is-warn"><span class="stat-value">104</span><span class="stat-label">미제출</span><span class="stat-note">진행 중 과제의 제출 대상 기준</span><span class="meter" role="img" aria-label="105건 중 104건" data-tip="미제출 104 / 대상 105 (99%)"><i class="sw-miss" style="width:99.05%"></i></span></div>
+      <div class="stat is-warn"><span class="stat-value">1</span><span class="stat-label">채점 대기</span><span class="stat-note">제출 완료 답안 중 미채점</span><span class="meter" role="img" aria-label="제출 답안 1건 중 1건" data-tip="채점 대기 1 / 제출 답안 1 (100%)"><i class="sw-pend" style="width:100%"></i></span></div>
+    </div>
+    <p class="stats-caption">접근 가능한 학급 전체의 현재 상태입니다. 제출·채점 수치는 진행 중 과제의 제출 대상 명부를 기준으로 계산합니다.</p>
+  </section>
+
+  <!-- Action queue -->
+  <section class="panel" aria-labelledby="todo-title">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">01 · 처리 대기열</p>
+        <h2 id="todo-title">지금 처리할 일</h2>
+        <p class="summary">처리할 일과 도움 요청을 모았습니다.</p>
+      </div>
+      <details class="more"><summary>자세히</summary></details>
+    </div>
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="분류">
+        <button class="filter is-active" aria-pressed="true">전체 <span class="n">105</span></button>
+        <button class="filter">채점 대기 <span class="n">1</span></button>
+        <button class="filter">미제출 <span class="n">104</span></button>
+        <button class="filter is-zero">일반 과제 확인 <span class="n">0</span></button>
+        <button class="filter is-zero">동료 피드백 검토 <span class="n">0</span></button>
+        <button class="filter is-zero">도움 요청 <span class="n">0</span></button>
+      </div>
+      <label class="sort">정렬 기준
+        <select><option>우선순위(기한 지남 → 오래 대기 → 마감 임박)</option><option>과제 마감일 순</option><option>교사 처리 대기 순</option><option>학급·분류 순</option></select>
+      </label>
+    </div>
+    <p class="sort-note">기한이 지난 과제를 먼저, 그다음 교사가 오래 기다린 항목, 그다음 마감이 가까운 항목 순으로 보여 줍니다. 마감일과 대기 시간은 각각 다른 기준으로 계산합니다.</p>
+    <ul class="rows">
+      <li class="row">
+        <div class="row-cat"><span class="tag is-grade">채점 대기</span><span class="row-count">1<small>건</small></span><span class="meter row-meter" role="img" aria-label="제출 답안 1건 중 1건" data-tip="채점 대기 1 / 제출 답안 1"><i class="sw-pend" style="width:100%"></i></span><span class="meter-cap">제출 답안 1건 중 1건</span></div>
+        <div><p class="row-title">증발 설명하기</p><div class="row-meta"><span>가상 35명 시험 학급</span><span>마감일 미기록</span><span class="wait">교사 처리 대기 1시간 미만 대기</span></div></div>
+        <a id="dash-link-2" class="btn btn-primary" href="#link-1">기존 화면 열기 →</a>
+      </li>
+      <li class="row">
+        <div class="row-cat"><span class="tag is-missing">미제출</span><span class="row-count">35<small>건</small></span><span class="meter row-meter" role="img" aria-label="대상 35명 중 미제출 35명" data-tip="미제출 35 / 대상 35"><i class="sw-miss" style="width:100.00%"></i></span><span class="meter-cap">대상 35명 중 35명</span></div>
+        <div><p class="row-title">탐구 이어가기</p><div class="row-meta"><span>가상 35명 시험 학급</span><span>마감일 미기록</span></div></div>
+        <a id="dash-link-3" class="btn" href="#link-2">기존 화면 열기</a>
+      </li>
+      <li class="row">
+        <div class="row-cat"><span class="tag is-missing">미제출</span><span class="row-count">34<small>건</small></span><span class="meter row-meter" role="img" aria-label="대상 35명 중 미제출 34명" data-tip="미제출 34 / 대상 35"><i class="sw-miss" style="width:97.14%"></i></span><span class="meter-cap">대상 35명 중 34명</span></div>
+        <div><p class="row-title">증발 설명하기</p><div class="row-meta"><span>가상 35명 시험 학급</span><span>마감일 미기록</span></div></div>
+        <a id="dash-link-4" class="btn" href="#link-3">기존 화면 열기</a>
+      </li>
+      <li class="row">
+        <div class="row-cat"><span class="tag is-missing">미제출</span><span class="row-count">35<small>건</small></span><span class="meter row-meter" role="img" aria-label="대상 35명 중 미제출 35명" data-tip="미제출 35 / 대상 35"><i class="sw-miss" style="width:100.00%"></i></span><span class="meter-cap">대상 35명 중 35명</span></div>
+        <div><p class="row-title">증발 설명하기</p><div class="row-meta"><span>가상 35명 시험 학급</span><span>마감일 미기록</span></div></div>
+        <a id="dash-link-5" class="btn" href="#link-4">기존 화면 열기</a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Split: progress | results -->
+  <div class="panel split">
+    <section aria-labelledby="prog-title">
+      <div class="section-head">
+        <div><p class="eyebrow">02 · 과제</p><h2 id="prog-title">과제 진행</h2><p class="summary">제출·채점 현황을 한눈에 봅니다.</p></div>
+        <details class="more"><summary>자세히</summary></details>
+      </div>
+      <div class="legend"><span><i class="sw-sub"></i>제출 완료</span><span><i class="sw-miss"></i>미제출</span><span><i class="sw-pend"></i>채점 대기 (제출 답안 중)</span></div>
+      <ul class="bars">
+        <li class="bar-row">
+          <div class="bar-head"><strong>증발 설명하기</strong><span>가상 35명 시험 학급 · 진행 중 · 마감 —</span></div>
+          <div class="bar-line">제출<span class="track" data-tip="제출 1 · 미제출 34 (대상 35)"><i class="sw-sub" style="width:2.86%"></i><i class="sw-miss" style="width:97.14%"></i></span></div>
+          <div class="bar-line">채점<span class="track" data-tip="채점 대기 1 / 제출 답안 1"><i class="sw-pend" style="width:100%"></i></span></div>
+          <div class="axis"><i></i><span><b>0</b><b>대상 35명</b></span></div>
+          <div class="bar-values">제출 1 / 대상 35 · 미제출 34 · 채점 대기 1</div>
+        </li>
+        <li class="bar-row">
+          <div class="bar-head"><strong>두 문항 탐구 · 1번 문항</strong><span>가상 35명 시험 학급 · 진행 중 · 마감 —</span></div>
+          <div class="bar-line">제출<span class="track" data-tip="제출 0 · 미제출 35 (대상 35)"><i class="sw-miss" style="width:100%"></i></span></div>
+          <div class="bar-line">채점<span class="track" data-tip="제출 답안이 없어 채점할 답안이 없습니다"><i class="empty"></i></span></div>
+          <div class="axis"><i></i><span><b>0</b><b>대상 35명</b></span></div>
+          <div class="bar-values">제출 0 / 대상 35 · 미제출 35 · 채점 대기 0</div>
+        </li>
+        <li class="bar-row">
+          <div class="bar-head"><strong>두 문항 탐구 · 2번 문항</strong><span>가상 35명 시험 학급 · 진행 중 · 마감 —</span></div>
+          <div class="bar-line">제출<span class="track" data-tip="제출 0 · 미제출 35 (대상 35)"><i class="sw-miss" style="width:100%"></i></span></div>
+          <div class="bar-line">채점<span class="track" data-tip="제출 답안이 없어 채점할 답안이 없습니다"><i class="empty"></i></span></div>
+          <div class="axis"><i></i><span><b>0</b><b>대상 35명</b></span></div>
+          <div class="bar-values">제출 0 / 대상 35 · 미제출 35 · 채점 대기 0</div>
+        </li>
+      </ul>
+      <p class="hint">막대를 누르면 해당 과제의 기존 제출 현황·채점 화면이 열립니다. 채점 막대의 분모는 제출 완료 답안 수입니다. 배포 예정 0개, 마감·종료 0개는 제외했습니다.</p>
+    </section>
+    <section aria-labelledby="res-title">
+      <div class="section-head">
+        <div><p class="eyebrow">03 · 결과</p><h2 id="res-title">학습 결과</h2><p class="summary">확정된 평가의 그룹별 결과입니다.</p></div>
+        <details class="more"><summary>자세히</summary></details>
+      </div>
+      <div class="empty-state">
+        <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="6" y="8" width="44" height="40" rx="3"/><path d="M14 40V30M24 40V22M34 40V34M44 40V26" stroke-dasharray="2 3"/><path d="M10 44h36"/></svg>
+        <p>분석 권한이 있는 학급에 아직 확정된 평가 기록이 없습니다. 확정·공개 전 채점은 학습 결과 그래프에 포함되지 않습니다.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Readiness grid -->
+  <section class="panel" aria-labelledby="ready-title">
+    <div class="section-head">
+      <div><p class="eyebrow">04 · 운영</p><h2 id="ready-title">운영 준비 상태</h2><p class="summary">저장한 준비 상태와 계정 설정입니다.</p></div>
+      <details class="more"><summary>자세히</summary></details>
+    </div>
+    <div class="seg-summary"><span><i class="ok"></i>확인 완료 <b>0</b> / 6</span><span><i></i>확인 전 <b>4</b></span><span><i class="warn"></i>주의 <b>2</b></span></div>
+    <div class="segments" role="img" aria-label="준비 항목 6개 중 확인 완료 0개, 확인 전 4개, 주의 2개">
+      <i data-tip="개인 설정 · 설정 중"></i><i data-tip="실물 기기 확인 · 미시험"></i><i data-tip="학교망 확인 · 미시험"></i><i class="warn" data-tip="개인정보 정책 · 미확정"></i><i data-tip="로그인 측정 · 최근 1회"></i><i class="warn" data-tip="35명 동시 접속 · 미검증"></i>
+    </div>
+    <div class="grid grid-3">
+      <div class="cell"><div class="cell-head"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="6" r="3"/><path d="M3 16c1-3 3.5-4.5 6-4.5S14 13 15 16"/></svg>개인 설정</div><span class="status">설정 중</span><p class="cell-detail">아직 저장 완료되지 않은 설정</p></div>
+      <div class="cell"><div class="cell-head"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="2" width="10" height="14" rx="2"/><path d="M8 13h2"/></svg>실물 기기 확인</div><span class="status">미시험</span><p class="cell-detail">실제 기기 시험을 자동 인증하지 않습니다</p></div>
+      <div class="cell"><div class="cell-head"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 7a10 10 0 0 1 14 0M4.5 9.5a6.5 6.5 0 0 1 9 0M7 12a3 3 0 0 1 4 0"/><circle cx="9" cy="14.5" r=".8" fill="currentColor"/></svg>학교망 확인</div><span class="status">미시험</span><p class="cell-detail">학교망 승인·성능 시험을 자동 인증하지 않습니다</p></div>
+      <div class="cell"><div class="cell-head"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 2l6 2.5v4c0 4-2.6 6.3-6 7.5-3.4-1.2-6-3.5-6-7.5v-4z"/></svg>개인정보 정책</div><span class="status is-warn">미확정</span><p class="cell-detail">보유·삭제 정책이 아직 확정되지 않았습니다</p></div>
+      <div class="cell"><div class="cell-head"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="10" r="6"/><path d="M9 10l3-3M7 2h4"/></svg>로그인 측정</div><span class="cell-value">최근 1회 · p95 0.80초</span><p class="cell-detail">교사 브라우저에서 측정한 기록</p></div>
+      <div class="cell"><div class="cell-head"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="5" cy="6" r="2"/><circle cx="13" cy="6" r="2"/><circle cx="9" cy="5" r="2"/><path d="M1.5 15c.5-2.5 2-3.5 3.5-3.5M16.5 15c-.5-2.5-2-3.5-3.5-3.5M5 15.5c.6-3 2.2-4.2 4-4.2s3.4 1.2 4 4.2"/></svg>35명 동시 접속</div><span class="status is-warn">미검증</span><p class="cell-detail">자가 보고와 별도로 학교·기기 시험이 필요합니다</p></div>
+    </div>
+    <div class="panel-foot">
+      <p>표시된 확인 기록은 교사가 입력한 자가 보고입니다. 실제 시스템 검사·학교 승인 완료로 해석하지 마세요. API 키와 비밀값은 표시하지 않습니다.</p>
+      <button class="btn">운영 설정 열기</button>
+    </div>
+  </section>
+
+  <!-- Feature areas -->
+  <section class="panel" aria-labelledby="feat-title">
+    <div class="section-head">
+      <div><p class="eyebrow">05 · 바로가기</p><h2 id="feat-title">기능 영역</h2><p class="summary">영역별 자료와 바로가기입니다.</p></div>
+      <details class="more"><summary>자세히</summary></details>
+    </div>
+    <div class="grid grid-4">
+      <article class="cell feature">
+        <span class="icon"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="16" height="12" rx="1.5"/><path d="M8 19h6M11 16v3M7 9l3 3 5-5"/></svg></span>
+        <h3>수업하기</h3><p class="desc">과제 배포·제출·채점으로 이어지는 영역</p>
+        <p class="metric">3개 진행 중 · 1건 채점 대기</p><p class="cell-detail">현재 제출 가능한 과제 기준</p>
+        <button class="btn">과제·채점 열기</button>
+      </article>
+      <article class="cell feature">
+        <span class="icon"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 4h6v14H4zM12 4h6v14h-6z"/><path d="M6 8h2M14 8h2M6 11h2M14 11h2"/></svg></span>
+        <h3>자료 준비</h3><p class="desc">문제은행·교육과정·수업 템플릿 영역</p>
+        <p class="metric">2개 문제은행 자료</p><p class="cell-detail">내 문제은행의 보관 제외 자료 수 · 사용량 아님</p>
+        <button class="btn">문제은행 열기</button>
+      </article>
+      <article class="cell feature">
+        <span class="icon"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 18h16"/><path d="M6 15V10M11 15V6M16 15v-3"/><circle cx="16" cy="7" r="2"/></svg></span>
+        <h3>활동·기록</h3><p class="desc">탐구·게임·투표·학습 분석 영역</p>
+        <p class="metric is-none">사용량 집계 데이터 없음</p><p class="cell-detail">메뉴 방문·사용 이벤트 API가 없어 임의 수치를 만들지 않습니다</p>
+        <button class="btn">학습 분석 열기</button>
+      </article>
+      <article class="cell feature">
+        <span class="icon"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="3"/><path d="M11 2v3M11 17v3M2 11h3M17 11h3M4.6 4.6l2.1 2.1M15.3 15.3l2.1 2.1M4.6 17.4l2.1-2.1M15.3 6.7l2.1-2.1"/></svg></span>
+        <h3>학급·설정</h3><p class="desc">학급·학생·공동 운영·개인정보 설정 영역</p>
+        <p class="metric">1개 학급 접근</p><p class="cell-detail">공동 학급 포함 · 활성 학급 기준</p>
+        <button class="btn">학급 관리 열기</button>
+      </article>
+    </div>
+    <div class="panel-foot"><p>영역별 실제 자료 수와 현재 상태만 표시합니다. 메뉴가 있다는 사실이나 방문 횟수를 기능 사용량으로 간주하지 않습니다.</p></div>
+  </section>
+</main>
+
+<section class="band" aria-label="개인정보 안내">
+  <div class="wrap">
+    <div><h2>학급과 기록은 교사 계정의 권한 범위에서 운영됩니다</h2><p>답안과 평가 결과는 본인과 담당 선생님만 확인할 수 있습니다. 개인정보 문의는 담당 선생님께 해 주세요.</p></div>
+    <button class="btn">운영 설정 열기</button>
+  </div>
+</section>
+<footer class="foot">
+  <div class="wrap"><span class="brand-name">생각쑥쑥</span><span class="mono">교사 배움터 · 3.1</span></div>
+</footer>
+<div class="tip" id="chart-tip" role="tooltip"></div>
+<script>
+(function () {
+  var tip = document.getElementById('chart-tip');
+  document.addEventListener('pointermove', function (e) {
+    var el = e.target.closest && e.target.closest('[data-tip]');
+    if (!el) { tip.classList.remove('on'); return; }
+    tip.textContent = el.getAttribute('data-tip');
+    tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + 'px';
+    tip.style.top = (e.clientY + 16) + 'px';
+    tip.classList.add('on');
+  });
+})();
+</script>
+</div>
+</body>
+</html>
