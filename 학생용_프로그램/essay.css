@@ -3986,8 +3986,24 @@ body[data-role="student"] #workspace .qtype-student-widget {
   margin: 0;
 }
 .teacher-action-sort-label {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  max-width: 100%;
   white-space: nowrap;
+}
+.teacher-action-sort-label > .teacher-action-sort {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+}
+@media (min-width: 601px) {
+  .teacher-action-sort-label > .teacher-action-sort {
+    min-width: 18rem;
+  }
+}
+@media (max-width: 600px) {
+  .teacher-action-sort-label {
+    flex: 1 1 100%;
+  }
 }
 @media (min-width: 901px) {
   .grading-rubric-pane.card {
