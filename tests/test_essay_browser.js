@@ -261,6 +261,65 @@ test('Teacher Pilot UI: dashboard renders accessible program scope, assignment c
     'dashboard keeps an in-flow 수업 도구 action');
 });
 
+test('Teacher Pilot UI: dashboard draws a submission waffle and metric meters',async()=>{
+  const h=harness(async()=>({ok:true,json:async()=>({})}),async()=>({ok:true,json:async()=>[]}));
+  vm.runInContext("classId='c1';classes=[{id:'c1',name:'5-2',owner:true,permissions:[]}];assignments=[{id:'a1',class_id:'c1',class_name:'5-2',title:'증발 과제',state:'active',due_at:null}];problems=[];",h.context);
+  h.context.fetch=async(url)=>{
+    if(url.includes('/submissions'))return {ok:true,json:async()=>({students:Array.from({length:30},(_,i)=>({student_id:'s'+i,submission_status:i===0?'submitted':'not_started',grading_status:i===0?'ungraded':''}))})};
+    if(url.includes('/students'))return {ok:true,json:async()=>Array.from({length:30},(_,i)=>({id:'s'+i}))};
+    if(url.includes('/statistics'))return {ok:true,json:async()=>({groups:[]})};
+    return {ok:true,json:async()=>([])};
+  };
+  await vm.runInContext("dashboard($('workspace'))",h.context);
+  const chart=all(h.elements.workspace).find(n=>String(n.className||'').split(' ').includes('dashboard-intro-chart'));
+  assert.ok(chart,'intro chart exists');
+  assert.equal(chart.hidden,false);
+  const cells=all(chart).filter(n=>String(n.className||'').includes('dashboard-waffle-cell'));
+  assert.equal(cells.length,30,'one waffle cell per submission target');
+  assert.equal(cells.filter(n=>String(n.className||'').includes('is-done')).length,1,'one submitted cell');
+  const waffle=all(chart).find(n=>String(n.className||'').split(' ').includes('dashboard-waffle'));
+  assert.ok(waffle.getAttribute('aria-label'));
+  assert.equal(waffle.getAttribute('title'),waffle.getAttribute('aria-label'),'waffle title repeats the aria label');
+  const meters=all(h.elements.workspace).filter(n=>String(n.className||'').split(' ').includes('dashboard-metric-meter'));
+  assert.equal(meters.length,3,'submitted, missing, and pending meters');
+  const metrics=all(h.elements.workspace).filter(n=>(n.className||'').includes('dashboard-metric-value')).map(n=>n.textContent);
+  assert.deepEqual(metrics,['1','30','1','1','29','1']);
+  const track=all(h.elements.workspace).find(n=>String(n.className||'').split(' ').includes('dashboard-bar-track'));
+  assert.ok(track.getAttribute('title'),'bar track repeats its aria label as a title');
+  assert.equal(all(h.elements.workspace).filter(n=>String(n.className||'').split(' ').includes('dashboard-bar-axis')).length,1,'one axis per assignment row');
+});
+
+test('Teacher Pilot UI: dashboard waffle switches to percent cells above 150 targets',async()=>{
+  const h=harness(async()=>({ok:true,json:async()=>({})}),async()=>({ok:true,json:async()=>[]}));
+  vm.runInContext("classId='c1';classes=[{id:'c1',name:'5-2',owner:true,permissions:[]}];assignments=[{id:'a1',class_id:'c1',class_name:'5-2',title:'큰 반 과제',state:'active',due_at:null}];problems=[];",h.context);
+  h.context.fetch=async(url)=>{
+    if(url.includes('/submissions'))return {ok:true,json:async()=>({students:Array.from({length:200},(_,i)=>({student_id:'s'+i,submission_status:i<3?'submitted':'not_started',grading_status:i<3?'ungraded':''}))})};
+    if(url.includes('/students'))return {ok:true,json:async()=>Array.from({length:200},(_,i)=>({id:'s'+i}))};
+    if(url.includes('/statistics'))return {ok:true,json:async()=>({groups:[]})};
+    return {ok:true,json:async()=>([])};
+  };
+  await vm.runInContext("dashboard($('workspace'))",h.context);
+  const chart=all(h.elements.workspace).find(n=>String(n.className||'').split(' ').includes('dashboard-intro-chart'));
+  const cells=all(chart).filter(n=>String(n.className||'').includes('dashboard-waffle-cell'));
+  assert.equal(cells.length,100,'large cohorts switch to 100 percent cells');
+  assert.equal(cells.filter(n=>String(n.className||'').includes('is-done')).length,2,'3 of 200 rounds to 2 percent cells');
+  assert.ok(all(chart).some(n=>n.textContent==='한 칸 = 제출 대상의 1%'));
+});
+
+test('Teacher Pilot UI: dashboard hides the submission chart without report data',async()=>{
+  const h=harness(async()=>({ok:true,json:async()=>({})}),async()=>({ok:true,json:async()=>[]}));
+  vm.runInContext("classId='c1';classes=[{id:'c1',name:'5-2',owner:true,permissions:[]}];assignments=[];problems=[];",h.context);
+  h.context.fetch=async(url)=>{
+    if(url.includes('/students'))return {ok:true,json:async()=>[]};
+    if(url.includes('/statistics'))return {ok:true,json:async()=>({groups:[]})};
+    return {ok:true,json:async()=>([])};
+  };
+  await vm.runInContext("dashboard($('workspace'))",h.context);
+  const chart=all(h.elements.workspace).find(n=>String(n.className||'').split(' ').includes('dashboard-intro-chart'));
+  assert.equal(chart.hidden,true,'no active assignment hides the intro chart');
+  assert.equal(all(chart).filter(n=>String(n.className||'').includes('dashboard-waffle-cell')).length,0);
+});
+
 test('Teacher Pilot UI: dashboard includes accessible co-teacher classes and excludes non-analyze classes from learning results',async()=>{
   const h=harness(async()=>({ok:true,json:async()=>({})}),async()=>({ok:true,json:async()=>[]}));
   vm.runInContext("classId='c1';classes=[{id:'c1',name:'내 반',owner:true,permissions:[]},{id:'c2',name:'공동 반',owner:false,permissions:['read']}];assignments=[{id:'a1',class_id:'c1',class_name:'내 반',title:'과제1',state:'active'},{id:'a2',class_id:'c2',class_name:'공동 반',title:'과제2',state:'active'}];problems=[];",h.context);
