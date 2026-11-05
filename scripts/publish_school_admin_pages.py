@@ -21,11 +21,17 @@ REPORT=ROOT/'docs/school-admin-pages-hosting-release-2026-11-04.json'
 
 def publish_pages(names,report_path,message,publish,entry_page,entry_refs):
     """Clone the live teacher Hosting version and add only the named cloud/site files."""
-    client=Client();before=active(client)
     assets={'/'+name:(ROOT/'cloud/site'/name).read_bytes() for name in names}
     page=assets[entry_page]
     if any(ref not in page for ref in entry_refs):raise RuntimeError('Missing page entry')
+    publish_assets(assets,report_path,message,publish)
+
+def publish_assets(assets,report_path,message,publish,client=None,before=None,require_present=False):
+    """Clone the live Hosting version and replace or add only the given path->bytes assets."""
+    client=client or Client();before=before or active(client)
     source_files=files(client,before['name'])
+    if require_present and any(path not in source_files for path in assets):
+        raise RuntimeError('Expected Hosting path is missing from the live version')
     report={'source_version':before['name'],'paths':sorted(assets),'files_published':False,
             'paths_already_present':sorted(path for path in assets if path in source_files)}
     if not publish:print(json.dumps(report));return
