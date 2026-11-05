@@ -27,6 +27,11 @@ from scripts.publish_teacher_offline_marker import MARKER
 
 REPORT = ROOT / 'docs/branch-web-ui-hosting-release-2026-11-05.json'
 RESERVED = '/__/'
+OFFLINE_MARKER_PARTS = (
+    "s.version?.input_mode==='student_offline'",
+    "'설치판 오프라인 제출'",
+    "s.offline_arrived_late?' · 마감 뒤 도착(기기 제출 시각으로 정시 인정)'",
+)
 
 
 def same_text(a, b):
@@ -40,7 +45,8 @@ def branch_files(public):
 def check_branch(branch):
     """Fixes published straight to live must also be in the branch build."""
     teacher = branch['/교사용_프로그램/essay-app.js'].decode('utf-8')
-    if MARKER.strip() not in teacher:
+    # Check the feature, not one exact line: the roster layout may move the marker.
+    if not all(part in teacher for part in OFFLINE_MARKER_PARTS):
         raise RuntimeError('Teacher offline marker missing from branch build')
     if TEACHER_REGISTRATION_LISTENER.strip() not in teacher or '/cloud-signup-ui.js' not in branch:
         raise RuntimeError('School-approved signup missing from branch build')

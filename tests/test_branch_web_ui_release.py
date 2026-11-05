@@ -26,6 +26,8 @@ class BranchWebUiReleaseTests(unittest.TestCase):
 
     def test_branch_must_keep_live_only_fixes_and_id_login_entry(self):
         check_branch(build())
+        moved = MARKER.replace('add(row,', 'add(main,')
+        check_branch(build(**{'/교사용_프로그램/essay-app.js': ('x' + moved + TEACHER_REGISTRATION_LISTENER).encode('utf-8')}))
         with self.assertRaisesRegex(RuntimeError, 'offline marker'):
             check_branch(build(**{'/교사용_프로그램/essay-app.js': TEACHER_REGISTRATION_LISTENER.encode('utf-8')}))
         with self.assertRaisesRegex(RuntimeError, 'student login page'):
