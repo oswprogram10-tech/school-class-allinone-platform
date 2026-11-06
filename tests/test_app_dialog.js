@@ -28,6 +28,13 @@ const CONVERTED = [
   'cloud/site/cloud-class-showcase-ui.js',
   'cloud/site/cloud-class-points-ui.js',
   'cloud/site/cloud-class-focus-ui.js',
+  'cloud/site/cloud-attendance-teacher-ui.js',
+  'cloud/site/cloud-classroom-diagnostics-ui.js',
+  'cloud/site/cloud-external-links-ui.js',
+  'cloud/site/cloud-interactive-materials-ui.js',
+  'cloud/site/cloud-signup-ui.js',
+  '학생용_프로그램/essay-curriculum.js',
+  '학생용_프로그램/essay-setup.js',
 ];
 
 function fakeElement() {

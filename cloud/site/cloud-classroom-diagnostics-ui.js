@@ -49,7 +49,7 @@ classroomDiagnosisView = async function(parent) {
       notice('학생 화면에 질문을 반영했습니다.');
     },true));
     controls.append(button('진단 종료',async()=>{
-      if(!confirm('진단을 종료할까요? 현재까지 제출된 응답은 보존됩니다.'))return;
+      if(!await appConfirm('진단을 종료할까요? 현재까지 제출된 응답은 보존됩니다.',{okLabel:'진단 종료',danger:true}))return;
       await api('diagnostic-session',{action:'end',class_id:classId,session_id:session.id});
       await render('diagnostics');notice('진단을 종료했습니다. 제출 기록은 유지됩니다.');
     },true));

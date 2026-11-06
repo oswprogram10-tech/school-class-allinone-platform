@@ -148,8 +148,7 @@
         form.scrollIntoView?.({block:'nearest'});
       }, true));
       const revoke = button('사용 중지', async () => {
-        if (typeof window.confirm === 'function'
-            && !window.confirm('이 링크를 지금 사용 중지할까요? 학생은 더 이상 열 수 없습니다.')) return;
+        if (!await appConfirm('이 링크를 지금 사용 중지할까요? 학생은 더 이상 열 수 없습니다.', { okLabel: '사용 중지', danger: true })) return;
         try {
           await api('external-links-revoke', {class_id: classId, link_id: link.id, reason: '교사 사용 중지'});
           notice('외부 수업 링크를 사용 중지했습니다.');

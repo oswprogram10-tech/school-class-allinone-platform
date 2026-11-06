@@ -330,7 +330,7 @@
     function showAssignModal(materialId, materialTitle) {
       const rooms = activeClasses();
       if (!rooms.length) {
-        alert('배정 가능한 활성 학급이 없습니다.');
+        appAlert('배정 가능한 활성 학급이 없습니다.');
         return;
       }
       const modal = el('div', null, {

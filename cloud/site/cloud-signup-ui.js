@@ -121,7 +121,7 @@
   });
 
   byId('school-application-withdraw').addEventListener('click', async () => {
-    if (!currentRequest || !window.confirm('이 가입 신청을 취소할까요?')) return;
+    if (!currentRequest || !await appConfirm('이 가입 신청을 취소할까요?', { okLabel: '신청 취소', danger: true })) return;
     try {
       await post('/api/essay/join-requests/withdraw', currentRequest);
       applicationStatus = { ...applicationStatus, status: 'withdrawn' };

@@ -125,7 +125,7 @@
       const items=[];
       for(const [studentId,select] of statusSelects)if(select.value)items.push({student_id:studentId,status:select.value,revision:revisions.get(studentId)||0});
       if(!items.length)throw new Error('저장할 출결을 한 명 이상 선택해 주세요.');
-      if(!confirm('선택한 '+items.length+'명의 출결 참고 기록을 저장할까요?\n\n학교의 공식 출결 시스템에는 반영되지 않습니다.'))return;
+      if(!await appConfirm('선택한 '+items.length+'명의 출결 참고 기록을 저장할까요?\n\n학교의 공식 출결 시스템에는 반영되지 않습니다.',{okLabel:'저장'}))return;
       saving=true;saveButton.disabled=true;
       try {
         const result=await api('attendance-save',{class_id:classSelect.value,date:dateInput.value,items});

@@ -40,13 +40,13 @@
   cursor: pointer;
 }
 .app-dialog-actions button:focus-visible { outline: 2px solid var(--tg-focus, CanvasText); outline-offset: 2px; }
-.app-dialog-cancel { background: transparent; }
-.app-dialog-ok {
+.app-dialog-actions .app-dialog-cancel { background: transparent; }
+.app-dialog-actions .app-dialog-ok {
   background: var(--tg-accent, ButtonText);
   border-color: var(--tg-accent, ButtonText);
   color: var(--tg-on-accent, ButtonFace);
 }
-.app-dialog-ok.is-danger {
+.app-dialog-actions .app-dialog-ok.is-danger {
   background: var(--tg-danger, CanvasText);
   border-color: var(--tg-danger, CanvasText);
   color: var(--tg-on-accent, Canvas);

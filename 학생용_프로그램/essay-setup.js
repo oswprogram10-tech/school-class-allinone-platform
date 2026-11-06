@@ -69,7 +69,7 @@ async function onboardingView(parent) {
   async function save(complete){teacherSetup=await api('teacher-setup-save',payload(complete));keyInput.value='';beforeNavigate=async()=>{};await render('dashboard');notice(complete?'개인 운영 설정을 저장했습니다. 미시험·정책 미확정 상태는 그대로 표시됩니다.':'입력한 설정을 임시 저장했습니다. 대시보드의 \'설정 이어서 하기\'에서 이어서 설정할 수 있습니다.');}
   const prev=button('이전 단계',()=>{step--;draw();},true),next=button('다음 단계',()=>{step++;draw();}),finish=button('설정 저장 후 시작',()=>save(true));
   const draft=button('임시 저장하고 나중에 설정',()=>save(false),true);add(controls,prev,next,finish,draft);box.append(controls);
-  let dirty=false;pages.forEach(p=>{p.addEventListener('input',()=>dirty=true);p.addEventListener('change',()=>dirty=true);});beforeNavigate=async()=>{if(dirty&&!confirm('아직 저장하지 않은 설정이 있습니다. 저장하지 않고 이동할까요?'))throw Error('설정 화면에서 저장하거나 계속 입력해 주세요.');};
+  let dirty=false;pages.forEach(p=>{p.addEventListener('input',()=>dirty=true);p.addEventListener('change',()=>dirty=true);});beforeNavigate=async()=>{if(dirty&&!await appConfirm('아직 저장하지 않은 설정이 있습니다. 저장하지 않고 이동할까요?',{okLabel:'저장 없이 이동',danger:true}))throw Error('설정 화면에서 저장하거나 계속 입력해 주세요.');};
   function draw(){progress.textContent=(step+1)+' / 4 단계';stepItems.forEach((item,index)=>{item.className=index===step?'is-current':index<step?'is-done':'';if(index===step)item.setAttribute('aria-current','step');else if(typeof item.removeAttribute==='function')item.removeAttribute('aria-current');});pages.forEach((p,i)=>p.hidden=i!==step);prev.hidden=step===0;next.hidden=step===3;finish.hidden=step!==3;}draw();
 }
 

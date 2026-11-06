@@ -56,7 +56,7 @@ async function curriculumView(parent){
   initial.releases.filter(r=>!r.archived).forEach(r=>option(release,r.id,r.document.title+' · '+r.document.edition));
   const catalogList=card(box,'가져온 개정판');initial.releases.forEach(r=>{const row=el('div');add(row,el('p',r.document.title+' · '+r.document.edition+' · '+(r.archived?'보관됨':'사용 중')),
     el('p','자료 상태: '+curriculumStatusText(r.document),{className:'curriculum-status'+(curriculumStatusWarning(r.document)?' is-warning':'')}),
-    button(r.archived?'이 개정판 다시 사용':'이 개정판 보관',async()=>{if(!confirm('이미 배포한 과제는 유지됩니다. 교육과정 자료의 사용 상태를 바꿀까요?'))return;await api('curriculum-archive',{id:r.id,archived:!r.archived});await curriculumViewReload();},true));catalogList.append(row);});
+    button(r.archived?'이 개정판 다시 사용':'이 개정판 보관',async()=>{if(!await appConfirm('이미 배포한 과제는 유지됩니다. 교육과정 자료의 사용 상태를 바꿀까요?',{okLabel:r.archived?'다시 사용':'보관'}))return;await api('curriculum-archive',{id:r.id,archived:!r.archived});await curriculumViewReload();},true));catalogList.append(row);});
   if(!initial.releases.length)empty(rows,'아직 가져온 교육과정 자료가 없습니다. 원문을 검수한 파일을 먼저 저장해 주세요.');
   async function search(offset=0){const result=await api('curriculum?'+new URLSearchParams({query:query.value,subject:subject.value,grade_band:grade.value,release_id:release.value,offset:String(offset)}));
     rows.replaceChildren(el('p','총 '+result.total+'개 · '+(result.total?offset+1:0)+'번째부터'));
