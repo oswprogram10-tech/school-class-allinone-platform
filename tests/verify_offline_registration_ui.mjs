@@ -16,6 +16,7 @@ const server=createServer(async(req,res)=>{
  if(url.pathname==='/api/offline/v1/devices/code'){
   posts++;let body='';for await(const data of req)body+=data;const request=JSON.parse(body);
   assert.equal(request.app_id,'com.thinkgrow.offline.student');assert.deepEqual(request.assignment_ids,scenario.selectedIds||[]);
+  if(scenario.classNotReady){res.writeHead(409,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'학교에 연결된 수업만 설치판으로 준비할 수 있습니다.',code:'OFFLINE_CLASS_NOT_READY'}));return;}
   res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify({app_id:scenario.wrongApp?'com.thinkgrow.offline.parent':request.app_id,registration_code:'a'.repeat(43),expires_ms:Date.now()+(scenario.expireSoon?200:600000)}));return;
  }
  const names={'/offline-register.html':'text/html; charset=utf-8','/offline-register.js':'text/javascript','/offline-register.css':'text/css','/public-home.css':'text/css'};
@@ -48,6 +49,7 @@ try{
  await load({ready:true,actor:'student',expireSoon:true});await evaluate("document.getElementById('registration-form').requestSubmit()");await sleep(1300);assert.equal(await evaluate("document.getElementById('registration-code').value"),'');checks++;
  await load({ready:true,actor:'student',selectedIds:['assignment-0']});await sleep(150);await evaluate("document.querySelector('#assignments-list input').click();document.getElementById('registration-form').requestSubmit()");await sleep(200);assert.equal(await evaluate("document.getElementById('registration-code').value.length"),43);checks++;
  await load({ready:true,actor:'student'});await sleep(150);await evaluate("[...document.querySelectorAll('#assignments-list input')].slice(0,17).forEach(i=>i.click())");assert.equal(await evaluate("document.querySelectorAll('#assignments-list input:checked').length"),16);checks++;
+ await load({ready:true,actor:'student',classNotReady:true,selectedIds:['assignment-0']});await sleep(150);await evaluate("document.querySelector('#assignments-list input').click()");await evaluate("document.getElementById('registration-form').requestSubmit()");await sleep(200);assert.equal(await evaluate("document.getElementById('status').textContent.includes('학교에 연결되지 않은 학급')"),true);assert.equal(await evaluate("document.getElementById('code-panel').hidden"),true);checks++;
  const report={status:'passed',checks,synthetic_only:true,production_server:false,clipboard_mocked:true};writeFileSync(join(output,'report.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
 }finally{
  if(ws?.readyState===1)await send('Browser.close').catch(()=>{});if(browser?.exitCode===null)browser.kill();server.close();
