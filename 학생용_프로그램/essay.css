@@ -3883,6 +3883,48 @@ body[data-role="student"] #workspace .student-home-links > button {
 body[data-role="student"] #workspace .student-home-links > button:hover {
   background: var(--tg-surface-2);
 }
+body[data-role="student"] #workspace .student-home-toolbar {
+  margin: var(--tg-space-2) 0;
+}
+body[data-role="student"] #workspace .student-home-toolbar label {
+  margin: 0;
+}
+
+/* Folded student cards (offline snapshots): same shape as teacher fold cards. */
+body[data-role="student"] #workspace section.card.fold-card { padding: 0; }
+body[data-role="student"] #workspace .fold-card > details { margin: 0; }
+body[data-role="student"] #workspace .fold-card > details > summary {
+  min-height: 64px;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+body[data-role="student"] #workspace .fold-card > details > summary::-webkit-details-marker { display: none; }
+body[data-role="student"] #workspace .fold-card > details > summary::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border-right: 2px solid var(--tg-text);
+  border-bottom: 2px solid var(--tg-text);
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+body[data-role="student"] #workspace .fold-card > details[open] > summary::after { transform: rotate(-135deg); }
+body[data-role="student"] #workspace .fold-card > details > summary h2 { margin: 0; }
+body[data-role="student"] #workspace .fold-card > details > *:not(summary) {
+  margin-left: 24px;
+  margin-right: 24px;
+}
+body[data-role="student"] #workspace .fold-card > details[open] > *:last-child { margin-bottom: 24px; }
+@media (max-width: 600px) {
+  body[data-role="student"] #workspace .fold-card > details > summary { padding: 16px; }
+  body[data-role="student"] #workspace .fold-card > details > *:not(summary) { margin-left: 16px; margin-right: 16px; }
+}
 
 /* Courses: lesson blocks separated by rules, not nested cards. */
 .student-course-list,

@@ -3334,7 +3334,7 @@ function studentHome(parent) {
     sourceErrors.tasks='';sourceErrors.games='';sourceErrors.inquiry='';
     loading=true;
     drawActivities();
-    await loadExtraActivities();
+    await loadExtraActivities().catch(()=>{if(!stopped){loading=false;sourceErrors.tasks='일반 과제 정보를 확인하지 못했어요.';sourceErrors.games='게임 활동 정보를 확인하지 못했어요.';sourceErrors.inquiry='탐구 활동 정보를 확인하지 못했어요.';drawActivities();}});
   }
   async function loadExtraActivities(){
     const [taskResult,gameResult,inquiryResult]=await Promise.allSettled([
@@ -4239,7 +4239,7 @@ async function studentAnswer(parent,id,options={}) {
   const stepNodes=['1. 문제 읽기','2. 내 생각 쓰기','3. 제출 완료','4. 피드백·성찰'].map(label=>{
     const item=el('div',null,{className:'step-item',role:'listitem'});
     const match=/^(\d+)\.\s*(.*)$/.exec(label);
-    if(match)item.append(el('span',match[1],{className:'step-index'}),el('span','. ',{className:'step-dot'}),el('span',' '+match[2],{className:'step-label'}));
+    if(match)item.append(el('span',match[1],{className:'step-index'}),el('span','.',{className:'step-dot'}),el('span',' '+match[2],{className:'step-label'}));
     else item.append(el('span',label,{className:'step-label'}));
     stepBar.append(item);
     return item;
