@@ -1,0 +1,30 @@
+{
+  "source_version": "sites/schoolclassscorecheck/versions/1e4890642104e7c7",
+  "paths": [
+    "/app-converter.js",
+    "/market-confirm.js",
+    "/marketplace.css",
+    "/marketplace.html",
+    "/marketplace.js"
+  ],
+  "files_published": true,
+  "paths_already_present": [
+    "/app-converter.js",
+    "/marketplace.css",
+    "/marketplace.html",
+    "/marketplace.js"
+  ],
+  "version": "sites/schoolclassscorecheck/versions/0fff588526e14d79",
+  "release": "sites/schoolclassscorecheck/releases/1793966808138000",
+  "verified": true,
+  "mismatches": [],
+  "config_preserved": true,
+  "unrelated_files_preserved": true,
+  "sha256": {
+    "/app-converter.js": "f5f5279441306e5ddea1de0c8473694c1e54f4e1be5654e3b0353e41805f5dc0",
+    "/market-confirm.js": "2ff1df03b4ceef3a637de68359342cafc83a898275af2ab9f7c8b60cb0e15efd",
+    "/marketplace.css": "664933a2b4453451b04a9c972fd95cad2b4ca3102fdbf729b0a8ed7bed7f87a4",
+    "/marketplace.html": "4c2c649156b45f3d501ae28b73b9202a88c0f7e4a81aa148b40ceb5b04dca7bc",
+    "/marketplace.js": "efca7cfa254018059739751fa37931dc7de2b201b3ed33c0024fed4395344e50"
+  }
+}
