@@ -1,0 +1,40 @@
+{
+  "source_version": "sites/schoolclassscorecheck/versions/a8b9ba34ba298281",
+  "paths": [
+    "/cloud-learning-ui.js",
+    "/cloud-ui-scope.js",
+    "/교사용_프로그램/essay-app.js",
+    "/학생용_프로그램/essay-app.js",
+    "/학생용_프로그램/essay-extra.js",
+    "/학생용_프로그램/essay-setup.js",
+    "/학생용_프로그램/essay.css",
+    "/학생용_프로그램/essay.js"
+  ],
+  "files_published": true,
+  "paths_already_present": [
+    "/cloud-learning-ui.js",
+    "/cloud-ui-scope.js",
+    "/교사용_프로그램/essay-app.js",
+    "/학생용_프로그램/essay-app.js",
+    "/학생용_프로그램/essay-extra.js",
+    "/학생용_프로그램/essay-setup.js",
+    "/학생용_프로그램/essay.css",
+    "/학생용_프로그램/essay.js"
+  ],
+  "version": "sites/schoolclassscorecheck/versions/527941e89405db97",
+  "release": "sites/schoolclassscorecheck/releases/1793939247031000",
+  "verified": true,
+  "mismatches": [],
+  "config_preserved": true,
+  "unrelated_files_preserved": true,
+  "sha256": {
+    "/cloud-learning-ui.js": "dc2985ef2850d040799d240228e369c986eda2fbee1062c7c3da7fac7a196b78",
+    "/cloud-ui-scope.js": "2281bd322aacae28cc009f0975f48e38b28493b83da85d811f8593e232548b45",
+    "/교사용_프로그램/essay-app.js": "71d0174ed7b4d051297cacc22e96c91a640a7191a7f059d6e77e1cf54f6c1fdb",
+    "/학생용_프로그램/essay-app.js": "4a5945dd9a00253ed9e4256c2a0968fc3452c97347d9111e808b71bb5f73bd76",
+    "/학생용_프로그램/essay-extra.js": "49159ac894a51ebf7045bb9bdcbbcef9601fe9910745406f111fa13af3af55c3",
+    "/학생용_프로그램/essay-setup.js": "1f62c30c2aff4fe66cfa95c388d6dc8d53b24ebee786324e2054246fe389155d",
+    "/학생용_프로그램/essay.css": "38f2b557408375a8c9451454a47ca74aae921ca4e93faa16e57ff8ca400cab2f",
+    "/학생용_프로그램/essay.js": "753edfe185f713c62bb19f6196cf531766e9d5533ab1cd76753874655c77aa2a"
+  }
+}
