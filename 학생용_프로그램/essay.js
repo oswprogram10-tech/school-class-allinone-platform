@@ -2041,7 +2041,7 @@ async function classView(parent) {
     async function applyImport(){
       if(!preview){importStatus.textContent='먼저 미리보기를 확인해 주세요.';return;}
       if(!confirmBox.checked){importStatus.textContent='미리보기 결과를 확인했다는 확인란을 선택해 주세요.';return;}
-      if(!confirm(`${preview.new_rows}명의 새 학생을 이 학급 명부에 추가할까요? 이미 있는 학생은 건너뜁니다.`))return;
+      if(!await appConfirm(`${preview.new_rows}명의 새 학생을 이 학급 명부에 추가할까요? 이미 있는 학생은 건너뜁니다.`,{okLabel:'추가하기'}))return;
       loading=true;importStatus.textContent='명부에 반영하는 중입니다.';
       try{
         const result=await api('roster-import-apply',{class_id:classId,csv_text:csvText,mapping:mappingPayload(),confirm:true,preview_digest:preview.preview_digest});
@@ -2095,19 +2095,19 @@ async function classView(parent) {
         if(r.reset_required){credentialModal('숫자 접속 코드 재설정 필요','학생 ID: '+r.login+'\n이 계정은 숫자 코드 도입 전에 만들어져 기존 코드를 확인할 수 없습니다. 학생에게 새 숫자 코드를 발급하려면 “접속 코드 재설정”을 선택하세요.');return;}
         credentialModal('학생 접속 정보','학생 ID: '+r.login+'\n숫자 접속 코드: '+r.code+'\n학생에게 안전하게 전달해 주세요.');
       },true),button('접속 코드 재설정',async()=>{
-        if(!confirm('새 6자리 숫자 코드로 변경할까요? 기존 코드는 즉시 사용할 수 없게 됩니다. 이미 로그인된 기기는 다시 로그인할 때 새 코드가 필요합니다.'))return;
+        if(!await appConfirm('새 6자리 숫자 코드로 변경할까요? 기존 코드는 즉시 사용할 수 없게 됩니다. 이미 로그인된 기기는 다시 로그인할 때 새 코드가 필요합니다.',{okLabel:'코드 변경',danger:true}))return;
         const r=await api('account',{action:'reissue',class_id:classId,student_id:s.id});
         credentialModal('학생 접속 코드 재설정','학생 ID: '+r.login+'\n새 숫자 접속 코드: '+r.code+'\n학생에게 안전하게 전달해 주세요.');
       },true));
     }else{
       actions.push(button('접속 코드 재발급',async()=>{
-        if(!confirm('이 학생의 기존 로그인을 종료하고 코드를 재발급할까요?'))return;
+        if(!await appConfirm('이 학생의 기존 로그인을 종료하고 코드를 재발급할까요?',{okLabel:'재발급',danger:true}))return;
         const r=await api('account',{action:'reissue',class_id:classId,student_id:s.id});
         credentialModal('학생 접속 코드 재발급','학생 ID: '+r.login+'\n새 코드: '+r.code+'\n한 번만 표시됩니다.');
       },true));
     }
     const stop=button('학생 로그인 정지',async()=>{
-      if(!confirm('학생 로그인을 정지할까요? 답안은 보존됩니다.'))return;
+      if(!await appConfirm('학생 로그인을 정지할까요? 답안은 보존됩니다.',{okLabel:'정지',danger:true}))return;
       await api('account',{action:'deactivate',class_id:classId,student_id:s.id});notice('학생 로그인을 정지했습니다.');
     },true);
     stop.className+=' danger-action';
@@ -2133,7 +2133,7 @@ async function problemView(parent) {
     main.append(el('strong',p.title),el('p',[p.subject,p.grade?p.grade+'학년':'',p.unit].filter(Boolean).join(' · '),{className:'muted'}));
     const actions=el('div',null,{className:'problem-row-actions'});
     actions.append(button('수정',()=>editor(p),true));
-    const archive=button('보관',async()=>{if(!confirm('문제를 문제은행에서 보관할까요? 기존 배포·답안은 유지됩니다.'))return;await api('problem-archive',{problem_id:p.id});await refresh();await render('problems');},true);
+    const archive=button('보관',async()=>{if(!await appConfirm('문제를 문제은행에서 보관할까요? 기존 배포·답안은 유지됩니다.',{okLabel:'보관'}))return;await api('problem-archive',{problem_id:p.id});await refresh();await render('problems');},true);
     archive.className+=' danger-action';actions.append(archive);
     add(row,main,actions);results.append(row);
   });};
@@ -2386,7 +2386,7 @@ async function problemView(parent) {
     const template=field(editorBox,'평가 기준 템플릿','template','','select');option(template,'','선택하세요');templates.forEach(t=>option(template,t.id,t.title));
     editorBox.append(button('템플릿 적용',()=>{const selected=templates.find(t=>t.id===template.value);if(!selected)return;rubricFields.splice(0);rubricBox.replaceChildren();selected.document.rubrics.forEach(rubric);if(selected.document.evaluation_mode)fields.evaluation_mode.value=selected.document.evaluation_mode;learning?.invalidate();},true));
     if(learning){const stages=field(editorBox,'단계별 기준 예시','rubricStages','','select');option(stages,'3','3단계 · 0~2점');option(stages,'4','4단계 · 0~3점');
-      editorBox.append(button('단계별 예시 적용',()=>{if(!learning.enabled())throw Error('학생용 쉬운 기준 사용을 먼저 선택해 주세요.');if(!confirm('작성 중인 평가 항목을 단계별 예시로 바꿀까요? 저장된 과제는 유지됩니다.'))return;
+      editorBox.append(button('단계별 예시 적용',async()=>{if(!learning.enabled())throw Error('학생용 쉬운 기준 사용을 먼저 선택해 주세요.');if(!await appConfirm('작성 중인 평가 항목을 단계별 예시로 바꿀까요? 저장된 과제는 유지됩니다.',{okLabel:'바꾸기'}))return;
         const count=Number(stages.value),guide=count===3?{'0':'확인할 수 있는 근거가 아직 없음','1':'근거 또는 설명 중 일부를 확인함','2':'근거와 설명의 연결을 확인함'}:{'0':'확인할 수 있는 근거가 아직 없음','1':'근거를 제시함','2':'근거와 설명을 연결함','3':'근거와 설명의 연결이 분명하고 한계도 살펴봄'};
         rubricFields.splice(0);rubricBox.replaceChildren();rubric({label:'근거로 설명하기',description:'수업 목표에 맞는 관찰 가능한 판단 근거로 수정하세요.',student_description:'내가 살펴본 것과 내 생각을 연결해 설명해 보아요.',max_score:count-1,level_guide:guide});fields.evaluation_mode.value='score';learning.invalidate();
       },true));}
@@ -2563,7 +2563,7 @@ async function openAIAuthoringModal(parent, editorCallback) {
         const label = el('span', `[${s.code}] ${s.body} (${s.grade_band})`);
         const addBtn = button('선택', () => {
           if (selectedStandards.size >= 5) {
-            alert('성취기준은 한 번에 최대 5개까지 선택할 수 있습니다.');
+            appAlert('성취기준은 한 번에 최대 5개까지 선택할 수 있습니다.');
             return;
           }
           selectedStandards.set(s.id, s);
@@ -2844,7 +2844,7 @@ async function assignmentView(parent) {
   const bundleTitle=field(box,'여러 문항 과제 제목','bundleTitle'),extra=field(box,'추가 문항 선택','extra','','select');problems.forEach(p=>option(extra,p.id,p.title));const ordered=[],orderBox=el('div');box.append(orderBox);
   function drawOrder(){orderBox.replaceChildren();ordered.forEach((id,i)=>{const row=el('div',null,{className:'toolbar'});add(row,el('span',(i+2)+'번 · '+problems.find(p=>p.id===id)?.title),button('위로',()=>{if(i>0){[ordered[i-1],ordered[i]]=[ordered[i],ordered[i-1]];drawOrder();}},true),button('아래로',()=>{if(i+1<ordered.length){[ordered[i],ordered[i+1]]=[ordered[i+1],ordered[i]];drawOrder();}},true),button('빼기',()=>{ordered.splice(i,1);drawOrder();},true));orderBox.append(row);});}
   box.append(button('선택 문항 추가',()=>{if(extra.value===problem.value||ordered.includes(extra.value))throw new Error('이미 선택한 문항입니다.');ordered.push(extra.value);drawOrder();},true));
-  async function deploy(draft=false){const selected=[problem.value,...ordered];const total=selected.reduce((n,id)=>n+(problems.find(p=>p.id===id)?.rubrics||[]).reduce((s,r)=>s+r.max_score,0),0);if(!draft&&!confirm('총 '+selected.length+'문항 · 총점 '+total+'점으로 배포할까요?'))return;const payload={class_id:classId,problem_id:problem.value,student_id:target.value||null,starts_at:localDate(starts.value),due_at:localDate(due.value),allow_late:late.checked,draft};if(ordered.length){payload.title=bundleTitle.value;payload.problem_ids=selected;await api('bundle',payload);}else await api('assignment',payload);await refresh();await render('assignments');notice(draft?'배포 초안을 저장했습니다.':'문제를 배포했습니다.');}
+  async function deploy(draft=false){const selected=[problem.value,...ordered];const total=selected.reduce((n,id)=>n+(problems.find(p=>p.id===id)?.rubrics||[]).reduce((s,r)=>s+r.max_score,0),0);if(!draft&&!await appConfirm('총 '+selected.length+'문항 · 총점 '+total+'점으로 배포할까요?',{okLabel:'배포하기'}))return;const payload={class_id:classId,problem_id:problem.value,student_id:target.value||null,starts_at:localDate(starts.value),due_at:localDate(due.value),allow_late:late.checked,draft};if(ordered.length){payload.title=bundleTitle.value;payload.problem_ids=selected;await api('bundle',payload);}else await api('assignment',payload);await refresh();await render('assignments');notice(draft?'배포 초안을 저장했습니다.':'문제를 배포했습니다.');}
   add(box,button('배포 임시 저장',()=>deploy(true),true),button('배포 확정',()=>deploy()));
   if(typeof selectedClassPermission==='function'&&!selectedClassPermission('assign')){
     box.querySelectorAll('input,select,button').forEach(e=>e.disabled=true);
@@ -3414,7 +3414,7 @@ function studentHome(parent) {
       if(row.dueAt)item.append(el('p','마감 '+stamp(row.dueAt)));
       const actions=el('div',null,{className:'toolbar'});
       if(!row.corrupt)actions.append(button('오프라인으로 열기',()=>studentAnswer(parent,row.assignmentId,{offline:true})));
-      actions.append(button('이 기기에서 삭제',async()=>{if(!confirm('서버의 문제와 답안은 유지됩니다. 이 기기의 오프라인 보관본을 삭제할까요?'))return;await EssayOffline.removeSnapshot(row.assignmentId);await drawOffline();},true));
+      actions.append(button('이 기기에서 삭제',async()=>{if(!await appConfirm('서버의 문제와 답안은 유지됩니다. 이 기기의 오프라인 보관본을 삭제할까요?',{okLabel:'삭제',danger:true}))return;await EssayOffline.removeSnapshot(row.assignmentId);await drawOffline();},true));
       item.append(actions);
       if(row.corrupt)item.append(el('p','이 보관본은 해독할 수 없습니다. 삭제 후 온라인에서 다시 열어 주세요.',{className:'error'}));
       offlineList.append(item);
@@ -3620,7 +3620,7 @@ async function studentCoursesView(parent) {
     row.append(el('p','저장 '+stamp(summary.savedAt)+' · 만료 '+stamp(summary.expiresAt)+(summary.remoteStatus==='archived'?' · 서버에서 공개 취소됨':''),{className:'muted'}));
     if(summary.remoteStatus==='archived')row.append(el('p','선생님이 공개를 취소한 수업입니다. 기기에 저장된 내용은 삭제할 때까지 남아 있습니다.',{className:'student-course-state'}));
     row.append(button('오프라인 수업 열기',()=>showLocalCourse(summary.id),true));
-    row.append(button('이 기기에서 삭제',async()=>{if(!confirm('서버 자료는 유지됩니다. 이 기기에 저장한 수업과 첨부를 삭제할까요?'))return;await EssayOffline.removeCourse(summary.id);await load();},true));
+    row.append(button('이 기기에서 삭제',async()=>{if(!await appConfirm('서버 자료는 유지됩니다. 이 기기에 저장한 수업과 첨부를 삭제할까요?',{okLabel:'삭제',danger:true}))return;await EssayOffline.removeCourse(summary.id);await load();},true));
     return row;
   }
   async function loadLocal(){
@@ -3667,7 +3667,7 @@ async function studentCoursesView(parent) {
       if(summary){
         offlineRow.append(el('p','오프라인 저장됨 · 첨부 '+summary.fileCount+'개'+(summary.omittedCount?' · 미포함 '+summary.omittedCount+'개':'')+' · '+formatBytes(summary.bytes)+' · 만료 '+stamp(summary.expiresAt),{className:'muted'}));
         const prep=button('오프라인 새로 준비',()=>prepareOffline(offering,prep));
-        offlineRow.append(prep,button('오프라인 보관 삭제',async()=>{if(!confirm('서버 자료는 유지됩니다. 이 기기에 저장한 수업과 첨부를 삭제할까요?'))return;await EssayOffline.removeCourse(offering.id);await load();},true));
+        offlineRow.append(prep,button('오프라인 보관 삭제',async()=>{if(!await appConfirm('서버 자료는 유지됩니다. 이 기기에 저장한 수업과 첨부를 삭제할까요?',{okLabel:'삭제',danger:true}))return;await EssayOffline.removeCourse(offering.id);await load();},true));
       }else{
         offlineRow.append(el('p','이 수업을 기기에 저장하면 연결이 끊긴 동안 문제·자료·첨부를 열고 답안 초안을 쓸 수 있습니다. 제출은 연결 후에만 가능합니다.',{className:'muted'}));
         const prep=button('오프라인 준비',()=>prepareOffline(offering,prep),true);
@@ -3903,7 +3903,7 @@ async function weeklyCalendarView(parent) {
   }
   async function deleteSchedule() {
     if (!editingScheduleId) return;
-    if (!confirm('이 일정을 삭제할까요? 과제·게임·탐구 자료 자체는 삭제되지 않습니다.')) return;
+    if (!await appConfirm('이 일정을 삭제할까요? 과제·게임·탐구 자료 자체는 삭제되지 않습니다.',{okLabel:'삭제',danger:true})) return;
     await api('schedule-delete',{class_id:editorClass.value,id:editingScheduleId});
     resetScheduleEditor();
     await load();
@@ -4215,7 +4215,7 @@ async function studentAnswer(parent,id,options={}) {
     const offlineBar=el('div',null,{className:'student-offline-bar'});
     const offlineText=el('p','오프라인 보관본입니다 · '+stamp(detail.savedAt)+' 저장. 온라인에 연결하면 최신 문제·마감을 다시 확인하세요. 첨부 파일·미디어·제출 이력은 보관본에 포함되지 않습니다.',{className:'muted'});
     offlineText.setAttribute('role','status');
-    const deleteSnapshot=button('이 기기의 오프라인 보관본 삭제',async()=>{if(!confirm('서버의 문제와 답안은 유지됩니다. 이 기기에 저장한 오프라인 보관본만 삭제할까요?'))return;await EssayOffline.removeSnapshot(id);offlineText.textContent='이 기기의 오프라인 보관본을 삭제했습니다. 서버의 문제·답안은 유지됩니다.';deleteSnapshot.disabled=true;},true);
+    const deleteSnapshot=button('이 기기의 오프라인 보관본 삭제',async()=>{if(!await appConfirm('서버의 문제와 답안은 유지됩니다. 이 기기에 저장한 오프라인 보관본만 삭제할까요?',{okLabel:'삭제',danger:true}))return;await EssayOffline.removeSnapshot(id);offlineText.textContent='이 기기의 오프라인 보관본을 삭제했습니다. 서버의 문제·답안은 유지됩니다.';deleteSnapshot.disabled=true;},true);
     add(offlineBar,offlineText,deleteSnapshot);
     const offlineAttachments=Array.isArray(options.attachments)?options.attachments:[];
     if(offlineAttachments.length){
@@ -4646,7 +4646,7 @@ async function studentAnswer(parent,id,options={}) {
   const retry=button('지금 저장·재시도',()=>save(),true);
   beforeNavigate=async()=>{voiceCard?.stopVoiceListening?.();if(dirty)await save();};
   const submitBtn=button('제출하기',async()=>{
-    if(!confirm('이 답안으로 제출할까요? 제출 후에는 선생님이 허용해야 수정할 수 있어요.'))return;
+    if(!await appConfirm('이 답안으로 제출할까요? 제출 후에는 선생님이 허용해야 수정할 수 있어요.',{okLabel:'제출하기'}))return;
     clearTimeout(timer);answer.disabled=true;submitBtn.disabled=true;renderStudentWidget();
     try {await save(true);}catch(error){answer.disabled=false;submitBtn.disabled=false;renderStudentWidget();throw error;}
   });
@@ -4656,7 +4656,7 @@ async function studentAnswer(parent,id,options={}) {
     const latest=await api('detail?assignment_id='+id);conflicts.replaceChildren(el('h3','서버에 저장된 답안'),el('pre',latest.version?.body||''));
     const blocked=['submitted','resubmission_complete'].includes(latest.answer?.submission_status);
     if(blocked){empty(conflicts,'서버에는 제출된 답안이 있습니다. 기기 답안은 남겨 두고 선생님에게 수정 허용을 요청하세요.');return;}
-    conflicts.append(button('기기 답안을 최신 버전 다음에 저장',async()=>{if(!confirm('위 서버 답안도 이력에 남습니다. 현재 기기 답안을 새 버전으로 저장할까요?'))return;version=latest.answer?.current_version||0;pending=null;await preserve();await save();conflicts.hidden=true;},true));
+    conflicts.append(button('기기 답안을 최신 버전 다음에 저장',async()=>{if(!await appConfirm('위 서버 답안도 이력에 남습니다. 현재 기기 답안을 새 버전으로 저장할까요?',{okLabel:'저장하기'}))return;version=latest.answer?.current_version||0;pending=null;await preserve();await save();conflicts.hidden=true;},true));
   },true));
   if(typeof EssayOffline!=='undefined'&&EssayOffline.ready()){
     const records=await EssayOffline.list(id);
@@ -4667,8 +4667,8 @@ async function studentAnswer(parent,id,options={}) {
       row.append(el('pre',record.body,{className:'recovery-body'}));
       recovery.append(row);
       const restored=()=>{row.remove();if(!recovery.querySelector('.recovery-item'))recovery.hidden=true;};
-      const restore=button('이 답안 이어 쓰기',async()=>{if(!confirm('기기 보관 답안을 화면에 불러올까요? 서버 답안은 아직 바뀌지 않습니다.'))return;answer.value=record.body;if(record.structured_answer){currentStructured=record.structured_answer;renderStudentWidget();}version=record.baseVersion;pending=record.pending;pendingMedia=[...new Set(record.media_ids||record.pending?.media_ids||pendingMedia)];dirty=true;count.textContent=answer.value.length+'자';await preserve();await EssayOffline.remove(id,record.client,record.revision);restored();saved.textContent='기기 답안 복원 · 서버 확인 전';},true);restore.disabled=answer.disabled;
-      add(row,restore,button('이 기기 보관본 지우기',async()=>{if(!confirm('서버 자료는 유지됩니다. 이 기기의 보관본을 지울까요?'))return;await EssayOffline.remove(id,record.client,record.revision);restored();},true));
+      const restore=button('이 답안 이어 쓰기',async()=>{if(!await appConfirm('기기 보관 답안을 화면에 불러올까요? 서버 답안은 아직 바뀌지 않습니다.',{okLabel:'불러오기'}))return;answer.value=record.body;if(record.structured_answer){currentStructured=record.structured_answer;renderStudentWidget();}version=record.baseVersion;pending=record.pending;pendingMedia=[...new Set(record.media_ids||record.pending?.media_ids||pendingMedia)];dirty=true;count.textContent=answer.value.length+'자';await preserve();await EssayOffline.remove(id,record.client,record.revision);restored();saved.textContent='기기 답안 복원 · 서버 확인 전';},true);restore.disabled=answer.disabled;
+      add(row,restore,button('이 기기 보관본 지우기',async()=>{if(!await appConfirm('서버 자료는 유지됩니다. 이 기기의 보관본을 지울까요?',{okLabel:'지우기',danger:true}))return;await EssayOffline.remove(id,record.client,record.revision);restored();},true));
     });
   }else recovery.hidden=true;
   const navigation=detail.navigation||[{assignment_id:id,position:0}],index=navigation.findIndex(n=>n.assignment_id===id);box.prepend?box.prepend(el('p','전체 '+navigation.length+'문항 · 현재 '+(index+1)+'번')):box.append(el('p','전체 '+navigation.length+'문항 · 현재 '+(index+1)+'번'));
@@ -4720,7 +4720,7 @@ if($('register-form'))$('register-form').onsubmit=async e=>{e.preventDefault();t
 if($('dismiss-recovery'))$('dismiss-recovery').onclick=()=>{$('created-account').hidden=true;$('created-recovery').textContent='';};
 if($('brand-home'))$('brand-home').onclick=async event=>{event.preventDefault();if(!user)return;try{closePrimaryNav();await render(role==='teacher'?'dashboard':'student-home');}catch(error){showError(error);}};
 if($('recovery-form'))$('recovery-form').onsubmit=async e=>{e.preventDefault();try{const r=await api('recover',Object.fromEntries(new FormData(e.target)));e.target.reset();notice('비밀번호를 복구했습니다. 로그인해 주세요.\n새 복구 코드: '+r.recovery_code);}catch(error){showError(error);}};
-$('logout').onclick=async()=>{try{if(offlineSession){if(!confirm('이 기기에 보관한 오프라인 수업과 답안을 모두 지울까요? 서버 자료는 유지됩니다.'))return;await EssayOffline.forgetDevice();EssayOffline.lock();offlineSession=false;location.reload();return;}if(!confirm('현재 입력을 저장하고 로그아웃할까요?'))return;await beforeNavigate();await api('logout',{});if(typeof EssayOffline!=='undefined'){if(role==='student'&&EssayOffline.ready()&&confirm('공동 기기를 위해 이 기기에 보관한 답안과 오프라인 과제 보관본을 모두 지울까요? 서버 자료는 유지됩니다.'))await EssayOffline.clear();EssayOffline.lock();}cleanup();location.reload();}catch(error){showError(error);}};
+$('logout').onclick=async()=>{try{if(offlineSession){if(!await appConfirm('이 기기에 보관한 오프라인 수업과 답안을 모두 지울까요? 서버 자료는 유지됩니다.',{okLabel:'지우고 로그아웃',danger:true}))return;await EssayOffline.forgetDevice();EssayOffline.lock();offlineSession=false;location.reload();return;}if(!await appConfirm('현재 입력을 저장하고 로그아웃할까요?',{okLabel:'로그아웃',danger:true}))return;await beforeNavigate();await api('logout',{});if(typeof EssayOffline!=='undefined'){if(role==='student'&&EssayOffline.ready()&&await appConfirm('공동 기기를 위해 이 기기에 보관한 답안과 오프라인 과제 보관본을 모두 지울까요? 서버 자료는 유지됩니다.',{okLabel:'지우기',danger:true}))await EssayOffline.clear();EssayOffline.lock();}cleanup();location.reload();}catch(error){showError(error);}};
 // Never allow the browser's default credential form navigation before handlers exist.
 for(const id of ['login-form','register-form','recovery-form'])if($(id)?.querySelector)$(id).querySelector('button').disabled=false;
 initPictureLogin();

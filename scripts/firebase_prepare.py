@@ -91,10 +91,11 @@ def must_sub(pattern, replacement, text, label, flags=0):
 
 def essay_bundle(root, teacher):
     prefix = "학생용_프로그램/"
+    dialog = [prefix + "app-dialog.js"]
     common = [prefix + name for name in ("essay.js", "essay-extra.js", "essay-toolkit.js")]
     tail = [prefix + name for name in ("essay-foundation.js", "essay-curriculum.js", "essay-stage2.js", "essay-stage3.js", "essay-stage4.js")]
-    paths = (common + [prefix + "essay-setup.js", "교사용_프로그램/qrcode.min.js"] + tail
-             if teacher else [prefix + "essay-offline.js"] + common + tail)
+    paths = (dialog + common + [prefix + "essay-setup.js", "교사용_프로그램/qrcode.min.js"] + tail
+             if teacher else dialog + [prefix + "essay-offline.js"] + common + tail)
     modules = [{"path": "/" + name, "source": (root / name).read_text(encoding="utf-8-sig")} for name in paths]
     if teacher:
         for module in modules:

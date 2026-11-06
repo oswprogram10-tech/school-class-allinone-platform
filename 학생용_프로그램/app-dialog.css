@@ -1,0 +1,53 @@
+/* app-dialog.js — tokens are optional because worksheet.html has no --tg-* set. */
+.app-dialog {
+  width: min(440px, calc(100vw - 32px));
+  max-width: 440px;
+  max-height: min(84vh, 900px);
+  overflow: auto;
+  padding: 20px;
+  border: 1px solid var(--tg-line-strong, GrayText);
+  border-radius: var(--tg-radius, 12px);
+  background: var(--tg-surface, Canvas);
+  color: var(--tg-text, CanvasText);
+}
+.app-dialog::backdrop { background: color-mix(in srgb, var(--tg-text, CanvasText) 45%, transparent); }
+.app-dialog h2 { margin: 0 0 10px; font-size: 1.15rem; overflow-wrap: anywhere; }
+.app-dialog p { margin: 0 0 14px; line-height: 1.6; overflow-wrap: anywhere; white-space: pre-wrap; }
+.app-dialog-field { display: block; margin: 0 0 14px; }
+.app-dialog-field[hidden] { display: none; }
+.app-dialog-field textarea {
+  width: 100%;
+  min-height: 88px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--tg-line-strong, GrayText);
+  border-radius: var(--tg-radius-sm, 8px);
+  background: var(--tg-surface, Canvas);
+  color: var(--tg-text, CanvasText);
+  font: inherit;
+  resize: vertical;
+}
+.app-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.app-dialog-actions button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--tg-line-strong, GrayText);
+  border-radius: var(--tg-radius-pill, 9999px);
+  background: var(--tg-surface, ButtonFace);
+  color: var(--tg-text, ButtonText);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.app-dialog-actions button:focus-visible { outline: 2px solid var(--tg-focus, CanvasText); outline-offset: 2px; }
+.app-dialog-cancel { background: transparent; }
+.app-dialog-ok {
+  background: var(--tg-accent, ButtonText);
+  border-color: var(--tg-accent, ButtonText);
+  color: var(--tg-on-accent, ButtonFace);
+}
+.app-dialog-ok.is-danger {
+  background: var(--tg-danger, CanvasText);
+  border-color: var(--tg-danger, CanvasText);
+  color: var(--tg-on-accent, Canvas);
+}
