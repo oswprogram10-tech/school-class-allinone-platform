@@ -176,6 +176,29 @@ async function test(name,fn){await fn();checkNames.push(name);}
     h.set('class-archive',{status:'archived',records_preserved:true});await h.click('선택 학급 보관');
     assert.equal(h.nodes('img').length,0);assert.deepEqual(h.failures,[]);
   });
+  await test('operations: cloud panels go into the settings groups',async()=> {
+    const h=harness();
+    h.set('ai-settings',{provider_id:'openai',model:'gpt-4o-mini',enabled:true,configured:true,revision:7,policy_approved:true});
+    h.set('ai-providers',[{provider_id:'openai',name:'OpenAI',default_model:'gpt-4o-mini',model:'gpt-4o-mini',has_key:true}]);
+    h.set('policy',{approved:true});h.set('library',[]);h.set('privacy-requests',[]);h.set('audit',[]);h.set('archived-classes',[]);
+    h.run('var dataGroup=document.createElement("section"),aiGroup=document.createElement("section"),recordsGroup=document.createElement("section");mount.append(dataGroup,aiGroup,recordsGroup);');
+    await h.run('operationsView(mount,{data:dataGroup,ai:aiGroup,records:recordsGroup})');
+    const [dataGroup,aiGroup,recordsGroup]=h.mount.children;
+    const panel=(host,title)=>host.children.find(node=>node.tagName==='section'&&node.querySelector('h2')?.textContent===title);
+    assert.equal(h.mount.children.length,3,'no panel is attached directly to the mount');
+    assert.ok(panel(aiGroup,'AI 연결 상태'),'AI status lives in the AI group');
+    assert.ok(panel(recordsGroup,'학급 보관·복원'),'archive lives in the records group');
+    assert.ok(panel(dataGroup,'저장한 문구·평가 기준 템플릿'),'templates live in the data group');
+    assert.equal(panel(dataGroup,'AI 연결 상태'),undefined);
+    assert.equal(panel(aiGroup,'학급 보관·복원'),undefined);
+    assert.equal(h.nodes('button').some(node=>node.textContent==='내 학교 확인·개인정보·AI·기기 설정'),false,'the duplicate setup button is skipped with groups');
+    assert.match(aiGroup.textContent,/사용할 모델 · gpt-4o-mini/);
+    const modelName=aiGroup.querySelectorAll('span').find(node=>String(node.className).split(' ').includes('settings-model-name'));
+    assert.ok(modelName,'the model name uses its own span');assert.equal(modelName.textContent,'gpt-4o-mini');
+    const audit=recordsGroup.children.find(node=>node.tagName==='section'&&node.querySelector('h2')?.textContent==='관리·평가 변경 이력 (최근 200건)');
+    assert.ok(audit,'the audit panel exists');assert.equal(audit.querySelector('details').open,false,'the audit panel starts folded');
+    assert.deepEqual(h.failures,[]);
+  });
   await test('AI settings: OpenAI, Claude and Gemini can be selected and saved without exposing existing keys',async()=> {
     const h=harness();
     const providers=[

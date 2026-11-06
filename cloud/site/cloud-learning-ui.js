@@ -94,9 +94,12 @@ const CloudLearningUI = (() => {
       }, true));
     }
   }
-  async function operations(parent) {
-    parent.append(button('내 학교 확인·개인정보·AI·기기 설정', () => render('setup'), true));
-    await section(parent, '로컬 학급 자료 이관', async box => {
+  async function operations(parent, groups) {
+    const dataHost=(groups&&groups.data)||parent;
+    const aiHost=(groups&&groups.ai)||parent;
+    const recordsHost=(groups&&groups.records)||parent;
+    if(!groups) parent.append(button('내 학교 확인·개인정보·AI·기기 설정', () => render('setup'), true));
+    await section(dataHost, '로컬 학급 자료 이관', async box => {
       empty(box, '교사 PC에서 직접 만든 이관 JSON 파일을 선택해 기존 온라인 학급으로 복사합니다. 이 화면은 파일을 자동으로 찾거나 읽지 않습니다. 대상 학급의 학생과 원본 학생을 교사가 직접 연결해야 합니다.');
       const picker=el('input',null,{type:'file',accept:'application/json,.json','ariaLabel':'생각쑥쑥 이관 JSON 파일 선택'});
       box.append(picker);
@@ -150,10 +153,13 @@ const CloudLearningUI = (() => {
       };
       if(!can('assign')){picker.disabled=true;status.textContent='현재 학급에 과제 생성 권한이 없습니다.';}
     });
-    await section(parent, 'AI 연결 상태', async box => {
+    await section(aiHost, 'AI 연결 상태', async box => {
       const [settings, providers] = await Promise.all([api('ai-settings'), api('ai-providers')]);
+      const modelLine=el('p');
+      modelLine.append(document.createTextNode('사용할 모델 · '),el('span',settings.model||'아직 정하지 않음',{className:'settings-model-name'}));
       add(box, el('p', (settings.configured?'키·모델 설정됨':'키·모델 미설정') + ' · ' + (settings.enabled?'사용 설정됨':'비활성화')),
-        el('p', '현재 제공자: ' + (providers.find(p=>p.provider_id===settings.provider_id)?.name || settings.provider_id || '미설정') + ' · 모델: ' + (settings.model || '미정')),
+        el('p', '현재 제공자: ' + (providers.find(p=>p.provider_id===settings.provider_id)?.name || settings.provider_id || '미설정')),
+        modelLine,
         el('p', settings.policy_approved?'학교 외부 전송 정책 확인됨':'학교 외부 전송 정책 확인이 필요함'),
         el('p', '키는 서버에서 교사 계정별로 암호화하며 화면에 다시 표시하지 않습니다. 실제 전송에는 학교 정책·학생별 허용 기록과 매번 교사의 전송 확인이 필요합니다.'));
       const provider=field(box,'AI 제공자','aiProvider',settings.provider_id||'openai','select');
@@ -177,13 +183,13 @@ const CloudLearningUI = (() => {
         notice('선택한 제공자의 키를 제거했습니다.');await render('records');
       }));
     });
-    await section(parent, '학교 개인정보 안내', async box => {
+    await section(aiHost, '학교 개인정보 안내', async box => {
       const policy = await api('policy');
       for (const key of ['purpose','items','retention','contact','deletion_procedure','backup_retention','consent_procedure','notice']) if (policy[key]) box.append(el('p', policy[key]));
       empty(box, policy.approved?'학교 정책 확인 기록이 있습니다.':'학교 정책이 아직 확정되지 않았습니다.');
       box.append(button('학교 정책 확인·수정', () => render('setup'), true));
     });
-    await section(parent, '저장한 문구·평가 기준 템플릿', async box => {
+    await section(dataHost, '저장한 문구·평가 기준 템플릿', async box => {
       const [phrases, templates] = await Promise.all([api('library?kind=phrase'), api('library?kind=rubric')]);
       if (!phrases.length && !templates.length) empty(box, '저장한 자료가 없습니다. 문구는 채점 화면에서, 평가 기준은 문제 편집 화면에서 저장합니다.');
       for (const item of [...phrases, ...templates]) {
@@ -193,19 +199,22 @@ const CloudLearningUI = (() => {
         }, true));
       }
     });
-    const tools = card(parent, '학습·피드백 도구');
+    const tools = card(dataHost, '학습·피드백 도구');
     empty(tools, '공통 피드백·동료 피드백 검토는 과제 제출 현황에서, 학생별 지원·음성 피드백 대체 글은 채점 화면에서 사용합니다. 글쓰기 도움은 교사가 승인한 비계를 학생 과제 화면에 표시합니다.');
     tools.append(button('마켓플레이스(문항·게임 검색·공유)', () => { location.href = '/marketplace.html'; }, true));
     tools.append(button('수업 템플릿·학급 약속', () => render('templates'), true));
     if (can('read')) tools.append(button('과제·제출·채점', () => render('assignments'), true));
     if (can('analyze')) tools.append(button('학생·학급 학습 분석', () => render('statistics'), true));
-    await section(parent, '개인정보 요청 처리', box => privacyRequests(box, true));
-    await section(parent, '관리·평가 변경 이력 (최근 200건)', async box => {
+    await section(aiHost, '개인정보 요청 처리', box => privacyRequests(box, true));
+    const audit = foldCard(recordsHost, '관리·평가 변경 이력 (최근 200건)');
+    try {
       const logs = await api('audit');
-      if (!logs.length) empty(box, '표시할 이력이 없습니다.');
-      logs.forEach(item => box.append(el('p', when(item.created_at) + ' · ' + item.action + ' · ' + item.target_type + ' · ' + item.target_id)));
-    });
-    await section(parent, '학급 보관·복원', async box => {
+      if (!logs.length) empty(audit, '표시할 이력이 없습니다.');
+      logs.forEach(item => audit.append(el('p', when(item.created_at) + ' · ' + item.action + ' · ' + item.target_type + ' · ' + item.target_id)));
+    } catch (error) {
+      audit.append(el('p', error.message || '불러오지 못했습니다.', {className:'error'}));
+    }
+    await section(recordsHost, '학급 보관·복원', async box => {
       empty(box, '학급 보관은 기록을 유지하고 학생 접근을 중단합니다. 상점·좌석표 같은 운영 기록을 정리하려면 보관 전에 각 화면에서 실행하세요. 백업 설정과 실행 기록은 내 운영 설정에서 확인하세요.');
       if (classes.find(c => c.id === classId)?.owner === true) box.append(button('선택 학급 보관', async () => {
         if (!confirm('학급 기록을 유지하고 학생 접근을 중단할까요?')) return;

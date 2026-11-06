@@ -106,3 +106,29 @@
 - [x] 체크박스가 글자 왼쪽에 있음(설정 마법사 3단계, 자료·운영 설정 02, 과제 배포)
 - [x] 대시보드 칠한 버튼 수가 UI-PLT-05 사진과 같음(안내 띠 버튼은 보조)
 - [x] `.mece/cells/UI-PLT-07/REPORT.md`, 커밋 1개
+
+## 후속 수정 (온라인 모드 자료·운영 설정 묶음)
+
+- **문제**: 온라인 모드에서 `cloud/site/cloud-ui-scope.js`가 `operationsView`를 `CloudLearningUI.operationsView`로 바꾸면서 `groups`를 넘기지 않았다. 그래서 `recordsView`의 03 AI·개인정보와 04 기록·백업이 비고, 온라인 전용 패널이 화면 끝에 따로 붙었다.
+- **수정 1** — `cloud/site/cloud-ui-scope.js`: `operationsView=async function(parent,groups){ ... CloudLearningUI.operationsView(parent,groups) ... }`로 `groups`를 전달한다.
+- **수정 2** — `cloud/site/cloud-learning-ui.js`의 `operations(parent, groups)`:
+  - `groups`가 있으면 `data`·`ai`·`records` host로 나누고, 맨 앞 '내 학교 확인·개인정보·AI·기기 설정' 버튼은 만들지 않는다. `groups`가 없으면 기존처럼 모두 `parent`에 붙이고 버튼도 만든다.
+  - '로컬 학급 자료 이관'·'저장한 문구·평가 기준 템플릿'·'학습·피드백 도구' → `groups.data`
+  - 'AI 연결 상태'·'학교 개인정보 안내'·'개인정보 요청 처리' → `groups.ai`
+  - '관리·평가 변경 이력 (최근 200건)'·'학급 보관·복원' → `groups.records`
+  - 변경 이력은 `foldCard`와 같은 `details`(닫힘)로 접고, 기존처럼 `section()`의 오류 표시를 유지한다. 감사 API 오류는 접힌 패널 안에 표시한다.
+  - 'AI 연결 상태'의 `· 모델: …` 표기를 카드 결정 5와 같이 `사용할 모델 · {이름}`으로 바꾸고(없으면 '아직 정하지 않음'), 이름은 `span.settings-model-name`에 `--tg-mono`로 표시한다.
+  - 버튼 문구·입력 `name`·API 호출·확인 창은 바꾸지 않았다.
+- **수정 3** — `tests/test_firebase_cloud_ui.js`: `operations: cloud panels go into the settings groups` 시험 추가. `operationsView(mount,{data,ai,records})` 뒤 'AI 연결 상태'는 `ai`, '학급 보관·복원'은 `records`, '저장한 문구·평가 기준 템플릿'은 `data`에 있고, `mount`에 직접 붙은 패널이 없으며, 중복 설정 버튼이 없고, 변경 이력 `details.open===false`임을 확인한다. 기존 `operationsView(mount)` 시험은 그대로 통과한다.
+- **온라인 화면 캡처**: 추가하지 못했다. 온라인 records 화면은 `dist/firebase/hosting` 빌드와 Firebase Auth/Firestore 에뮬레이터, 로그인된 교사·학급 데이터가 필요하다. 이 작업 환경에는 `run_firebase_preview.js`가 쓰는 Playwright가 없고 에뮬레이터/시드 구성도 실행 중이 아니며, `capture_ui_screens_edge.cjs`는 로컬 SQLite fixture와 로컬 교사 번들만 제공한다. 따라서 `teacher-records-cloud-*.png` 대신 위 묶음 배치 시험으로 검증했다.
+
+### 후속 테스트 결과
+
+| 명령 | 결과 |
+|---|---|
+| `node --test tests/test_essay_browser.js` | **46 tests, 46 pass, 0 fail** |
+| `node tests/test_firebase_cloud_ui.js` | exit 0 (`passed: true`, `firebaseEmulatorsStarted: 0`, `networkRequests: 0`, `physicalDevicesTested: 0`), 새 시험 포함 |
+| `node --test tests/test_email_verification_ui.js` | **8 tests, 8 pass, 0 fail** |
+
+추가 커밋 1개로 기록했고, 푸시·main 병합은 하지 않았다.
+
