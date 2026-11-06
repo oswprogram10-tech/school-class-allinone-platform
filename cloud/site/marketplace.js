@@ -77,6 +77,9 @@ function fitFilterValue(text) {
 function fitFilterLabel(value) {
   return value === 'unknown' ? '미기록' : value;
 }
+function materialFilterState(subtype, appKind) {
+  return { material_subtype: subtype || '', app_kind: subtype === 'app' ? (appKind || '') : '' };
+}
 
 async function loadPortOneSdk() {
   if (window.PortOne?.requestPayment) return window.PortOne;
@@ -292,7 +295,9 @@ function updateFilterCount() {
 function applyFilterVisibility() {
   for (const label of document.querySelectorAll('[data-filter]')) {
     if (state.tab === 'class_material') {
-      label.hidden = label.dataset.filter !== 'class_material';
+      label.hidden = label.id === 'filter-app-kind-wrap'
+        ? state.material_subtype !== 'app'
+        : label.dataset.filter !== 'class_material';
     } else if (label.dataset.filter === 'class_material') {
       label.hidden = true;
     } else {
@@ -1156,7 +1161,8 @@ for (const id of ['filter-subject', 'filter-grade', 'filter-bundle', 'filter-qty
     state.standard = $('filter-standard').value.trim(); state.duration = $('filter-duration').value;
     state.device = fitFilterValue($('filter-device').value); state.material = fitFilterValue($('filter-material').value);
     state.review = $('filter-review').value;
-    writeHash(); updateFilterCount(); search(true);
+    Object.assign(state, materialFilterState($('filter-material-subtype')?.value, $('filter-app-kind')?.value));
+    writeHash(); updateFilterCount(); applyFilterVisibility(); search(true);
   });
 $('filter-category').addEventListener('change', () => {
   state.category = $('filter-category').value.trim(); writeHash(); updateFilterCount(); search(true);
