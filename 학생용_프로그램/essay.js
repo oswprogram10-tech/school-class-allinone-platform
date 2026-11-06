@@ -4646,6 +4646,7 @@ async function studentAnswer(parent,id,options={}) {
   const retry=button('지금 저장·재시도',()=>save(),true);
   beforeNavigate=async()=>{voiceCard?.stopVoiceListening?.();if(dirty)await save();};
   const submitBtn=button('제출하기',async()=>{
+    if(!answer.value.trim()&&!pendingMedia.length){await appAlert('아직 답이 비어 있어요. 답을 쓰거나 그림·사진을 넣은 뒤 제출해 주세요.');answer.focus?.();return;}
     if(!await appConfirm('이 답안으로 제출할까요? 제출 후에는 선생님이 허용해야 수정할 수 있어요.',{okLabel:'제출하기'}))return;
     clearTimeout(timer);answer.disabled=true;submitBtn.disabled=true;renderStudentWidget();
     try {await save(true);}catch(error){answer.disabled=false;submitBtn.disabled=false;renderStudentWidget();throw error;}

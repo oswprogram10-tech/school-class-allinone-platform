@@ -159,6 +159,43 @@ test('FR13 submission waits for acknowledgement and never claims success on fail
   assert.ok(all(h.elements.workspace).some(n=>n.textContent.startsWith('제출 완료')));
 });
 
+test('an empty answer is stopped before the submit confirmation',async()=>{
+  const requests=[],alerts=[];let confirms=0;
+  const h=harness(async p=>{requests.push(p);return {ok:true,json:async()=>({version:requests.length,saved_at:'2026-10-14T01:00:00Z'})};});
+  h.context.appAlert=async text=>{alerts.push(text);};
+  h.context.appConfirm=async()=>{confirms+=1;return true;};
+  await vm.runInContext("studentAnswer($('workspace'),'a')",h.context);
+  const nodes=all(h.elements.workspace),answer=nodes.find(n=>n.tagName==='TEXTAREA'),submit=nodes.find(n=>n.textContent==='제출하기');
+  answer.value='   \n ';answer.oninput();
+  await submit.onclick();
+  assert.equal(alerts.length,1);
+  assert.match(alerts[0],/답이 비어 있어요/);
+  assert.equal(confirms,0,'the submit confirmation must not open for an empty answer');
+  assert.equal(requests.length,0);
+  assert.equal(answer.disabled,false);
+  assert.equal(submit.disabled,false);
+  answer.value='이제 쓴 답';answer.oninput();
+  await submit.onclick();
+  assert.equal(confirms,1);
+  assert.equal(requests.length,1);
+  assert.equal(requests[0].submit,true);
+});
+
+test('a drawing-only answer can still be submitted',async()=>{
+  const requests=[],alerts=[];
+  const h=harness(async p=>{requests.push(p);return {ok:true,json:async()=>({version:requests.length,saved_at:'2026-10-14T01:00:00Z'})};});
+  h.context.appAlert=async text=>{alerts.push(text);};
+  let attach;
+  h.context.renderTouchCanvas=(_parent,_id,callback)=>{attach=callback;};
+  await vm.runInContext("studentAnswer($('workspace'),'a')",h.context);
+  attach('drawing-1');
+  await all(h.elements.workspace).find(n=>n.textContent==='제출하기').onclick();
+  assert.equal(alerts.length,0);
+  assert.equal(requests.length,1);
+  assert.equal(requests[0].submit,true);
+  assert.deepEqual(requests[0].media_ids,['drawing-1']);
+});
+
 test('FR14 an offline submit attempt keeps the draft and allows manual submission after reconnection',async()=>{
   const requests=[];
   const h=harness(async p=>{requests.push(p);return {ok:true,json:async()=>({version:1,saved_at:'2026-10-14T01:00:00Z'})};});
