@@ -3,8 +3,8 @@
 window.THINK_GROW_CLOUD = true;
 const pictureLogin=document.getElementById('picture-login');
 if(pictureLogin&&document.body?.dataset?.role==='student')pictureLogin.hidden=false;
-operationsView=async function(parent){
- if(typeof CloudLearningUI!=='undefined')return CloudLearningUI.operationsView(parent);
+operationsView=async function(parent,groups){
+ if(typeof CloudLearningUI!=='undefined')return CloudLearningUI.operationsView(parent,groups);
  const box=card(parent,'온라인 학습 도구를 불러오지 못했습니다.');
  box.append(el('p','화면을 새로고침해 주세요. 계속되면 담당자에게 문의해 주세요.'));
 };

@@ -689,7 +689,11 @@ function field(parent, label, name, value = '', type = 'text') {
   const input = el(type==='textarea'?'textarea':type==='select'?'select':'input', null, {name});
   if (input.tagName === 'INPUT') input.type = type;
   if (type !== 'select') input.value = value;
-  add(parent, add(el('label',label),input));
+  if (type === 'checkbox') {
+    const checkLabel = el('label', null, {className:'check-field'});
+    checkLabel.append(input, document.createTextNode(label));
+    parent.append(checkLabel);
+  } else add(parent, add(el('label',label),input));
   return input;
 }
 function card(parent, title, index) {
@@ -737,7 +741,7 @@ async function start({animateLogin = false, loginStartedAt = null, recordLogin =
   }
   offlineSession=false;
   if(role==='student'&&offlineReady()){syncOfflineDrafts().catch(()=>{});refreshOfflineCourses().catch(()=>{});}
-  if(role==='teacher'&&typeof onboardingView==='function'){teacherSetup=await api('teacher-setup');if(!teacherSetup.completed)currentView='setup';}
+  if(role==='teacher'&&typeof onboardingView==='function'){teacherSetup=await api('teacher-setup');if(!teacherSetup.completed&&!teacherSetup.revision)currentView='setup';}
   if(role==='teacher'&&currentView!=='setup'&&new URLSearchParams(location.search).get('marketplace-share')==='problem'&&(typeof lessonTemplatesView==='function'))currentView='templates';
   await render();
   const readyAt=typeof performance==='object'&&typeof performance.now==='function'?performance.now():null;
@@ -970,7 +974,7 @@ async function render(view=currentView) {
   add(top,context,picker); root.append(top);
   const layout=el('div',null,{className:'layout'}),content=el('div',null,{className:'workspace-content'});
   add(layout,content);root.append(layout);
-  document.body?.classList?.toggle('teacher-work-view', role==='teacher' && ['classes','problems','assignments'].includes(view));
+  document.body?.classList?.toggle('teacher-work-view', role==='teacher' && ['classes','problems','assignments','records','setup'].includes(view));
   return Promise.resolve(({dashboard:dashboard,classes:classView,problems:problemView,assignments:assignmentView,calendar:weeklyCalendarView,diagnostics:typeof classroomDiagnosisView==='function'?classroomDiagnosisView:recordsView,statistics:typeof statisticsView==='function'?statisticsView:recordsView,videos:typeof videoActivityView==='function'?videoActivityView:recordsView,records:recordsView,setup:typeof onboardingView==='function'?onboardingView:recordsView,foundation:typeof foundationView==='function'?foundationView:recordsView,curriculum:typeof curriculumView==='function'?curriculumView:recordsView,templates:typeof lessonTemplatesView==='function'?lessonTemplatesView:recordsView,courses:typeof coursesView==='function'?coursesView:recordsView,stage4:typeof stage4View==='function'?stage4View:recordsView,tasks:typeof generalTasksView==='function'?generalTasksView:recordsView}[view] || dashboard)(content)).catch(showError);
 }
 async function dashboard(parent) {
@@ -993,6 +997,12 @@ async function dashboard(parent) {
   const analyzeClasses=classList.filter(c=>c.owner===true||(Array.isArray(c.permissions)&&c.permissions.includes('analyze')));
   let setup=null;
   try{if(typeof teacherSetup!=='undefined')setup=teacherSetup;}catch(error){setup=null;}
+
+  if(setup&&setup.completed!==true){
+    const callout=el('section',null,{className:'setup-callout'});
+    callout.append(el('h2','운영 설정이 아직 끝나지 않았어요'),el('p','기기·학교망 확인, 개인정보 처리, AI 연결을 정해 두면 수업 준비가 편해집니다. 지금 하지 않아도 앱은 그대로 쓸 수 있어요.'),button('설정 이어서 하기',()=>render('setup'),true));
+    parent.append(callout);
+  }
 
   const intro=el('section',null,{className:'dashboard-intro'});
   intro.setAttribute('aria-labelledby','dashboard-overview-title');
@@ -3033,10 +3043,21 @@ async function gradeView(parent,report,student) {
   }
 }
 async function recordsView(parent) {
-  const box=card(parent,'자료 다운로드·운영 설정');
-  if(classId&&(typeof selectedClassPermission!=='function'||selectedClassPermission('export')))box.append(el('a','선택 학급 답안·평가 CSV 다운로드',{href:'/api/essay/export?class_id='+classId,className:'button'}));
+  const overview=card(parent,'자료·운영 설정');
+  overview.append(el('p','계정, 자료, AI·개인정보, 기록을 나눠 두었습니다.',{className:'muted'}));
+  const jump=el('nav',null,{className:'settings-jump'});jump.setAttribute('aria-label','설정 묶음 바로가기');
+  [['settings-account','계정·보안'],['settings-data','자료 내보내기'],['settings-ai','AI·개인정보'],['settings-records','기록·백업']]
+    .forEach(([id,label])=>jump.append(el('a',label,{href:'#'+id,className:'settings-jump-link'})));
+  overview.append(jump,button('내 운영 설정 열기',()=>render('setup'),true));
+
+  const account=card(parent,'계정·보안','01');account.id='settings-account';
+  const data=card(parent,'자료 내보내기','02');data.id='settings-data';
+  const ai=card(parent,'AI·개인정보','03');ai.id='settings-ai';
+  const records=card(parent,'기록·백업','04');records.id='settings-records';
+
+  if(classId&&(typeof selectedClassPermission!=='function'||selectedClassPermission('export')))data.append(el('a','선택 학급 답안·평가 CSV 다운로드',{href:'/api/essay/export?class_id='+classId,className:'button'}));
   if(role==='teacher'&&!(typeof window!=='undefined'&&window.THINK_GROW_CLOUD===true)){
-    const migration=card(box,'온라인 자료 이관');
+    const migration=card(data,'온라인 자료 이관');
     add(migration,el('p','직접 이관은 명부·문항·과제·답안·채점·첨부를 온라인 화면에서 사용할 수 있게 옮깁니다. 기존 파일 방식은 문항·과제를 초안으로 복사하고 추가 기록을 조회용 보관함에 보존하며, 첨부 바이너리는 포함하지 않습니다. 계정 비밀값과 학교 승인 상태는 이전하지 않습니다.'));
     const consent=field(migration,'학생 이름·번호가 이 파일에 포함될 수 있음을 확인합니다. 파일은 안전한 위치에 보관하고 필요한 경우에만 온라인으로 가져오겠습니다.','migrationConsent','','checkbox');
     const exportButton=button('선택한 학급 이관 파일 다운로드',async()=>{
@@ -3057,14 +3078,21 @@ async function recordsView(parent) {
       window.ThinkGrowDirectMigration.open(classId);
     },true));
   }
-  const current=field(box,'현재 비밀번호','currentPassword','','password'),next=field(box,'새 비밀번호 (12자 이상)','newPassword','','password');
-  box.append(button('비밀번호 변경·모든 세션 종료',async()=>{await api('account',{action:'password',current_password:current.value,new_password:next.value});current.value=next.value='';cleanup();location.reload();},true));
-  box.append(button('복구 코드 발급',async()=>{const r=await api('account',{action:'issue-recovery',current_password:current.value});current.value='';credentialModal('복구 코드 발급','복구 코드: '+r.recovery_code+'\n안전한 곳에 별도로 보관해 주세요.');},true));
-  box.append(button('내 모든 세션 종료',async()=>{await api('account',{action:'revoke'});cleanup();location.reload();},true));
-  add(box,el('p','학생 기록은 과제별 제출 현황과 학생 홈에서 확인합니다. 점수 수정과 공개 작업은 변경 이력으로 보관합니다.'),
-    el('p','접속 코드는 학생에게 개별 전달해 주세요. 인터넷 공개 운영은 HTTPS 설정과 학교 개인정보 처리 안내를 완료한 뒤 진행해 주세요.'),
-    el('p','학습 분석·첨부·문구 관리가 추가되었습니다. AI 제안은 교사 검토와 별도 공개 승인이 필요합니다.',{className:'muted'}));
-  if(typeof operationsView==='function')await operationsView(parent);
+  const current=field(account,'현재 비밀번호','currentPassword','','password'),next=field(account,'새 비밀번호 (12자 이상)','newPassword','','password');
+  account.append(button('비밀번호 변경·모든 세션 종료',async()=>{await api('account',{action:'password',current_password:current.value,new_password:next.value});current.value=next.value='';cleanup();location.reload();},true));
+  account.append(button('복구 코드 발급',async()=>{const r=await api('account',{action:'issue-recovery',current_password:current.value});current.value='';credentialModal('복구 코드 발급','복구 코드: '+r.recovery_code+'\n안전한 곳에 별도로 보관해 주세요.');},true));
+  const endAll=button('내 모든 세션 종료',async()=>{await api('account',{action:'revoke'});cleanup();location.reload();},true);
+  endAll.className='secondary danger-action';account.append(endAll);
+  account.append(el('p','접속 코드는 학생에게 개별 전달해 주세요. 인터넷 공개 운영은 HTTPS 설정과 학교 개인정보 처리 안내를 완료한 뒤 진행해 주세요.',{className:'muted'}));
+
+  if(typeof operationsView==='function')await operationsView(parent,{data,ai,records});
+  data.append(el('p','학생 기록은 과제별 제출 현황과 학생 홈에서 확인합니다. 점수 수정과 공개 작업은 변경 이력으로 보관합니다.',{className:'muted'}));
+
+  const emailCard=[...parent.querySelectorAll('section')].find(section=>{
+    const heading=[...section.children].find(child=>child.tagName==='H2');
+    return heading&&heading.textContent.trim()==='내 이메일 인증';
+  });
+  if(emailCard)account.prepend(emailCard);
 }
 function studentHome(parent) {
   const box=card(parent,'오늘의 과제·학습 기록');

@@ -1898,3 +1898,84 @@ test('Teacher work UI: openReport from dashboard switches to teacher-work-view',
   assert.equal(classes.has('teacher-work-view'),true,'report opens with the teacher work style');
   assert.equal(classes.has('dashboard-view'),false,'report removes the dashboard style');
 });
+
+// UI-PLT-07: setup wizard, grouped records, and checkbox alignment.
+function startHarness(setup) {
+  const h=harness(async()=>({ok:true,json:async()=>({})}),undefined,'teacher');
+  h.context.__setup=setup;
+  h.context.URLSearchParams=URLSearchParams;
+  vm.runInContext(`
+    user={role:'teacher'};
+    var teacherSetup=null;
+    var onboardingView=async function(){};
+    api=async function(path){if(path==='teacher-setup')return __setup;throw new Error('unexpected '+path);};
+    refresh=async function(){};
+    render=async function(){};
+    finishLoginView=function(){};
+  `,h.context);
+  return h;
+}
+
+test('Setup flow: saved but unfinished setup does not force the wizard',async()=>{
+  const h=startHarness({completed:false,revision:2,document:{},policy:{},measurements:{}});
+  await vm.runInContext('start()',h.context);
+  assert.notEqual(vm.runInContext('currentView',h.context),'setup');
+});
+
+test('Setup flow: never-saved setup still opens the wizard once',async()=>{
+  const h=startHarness({completed:false,revision:0,document:{},policy:{},measurements:{}});
+  await vm.runInContext('start()',h.context);
+  assert.equal(vm.runInContext('currentView',h.context),'setup');
+});
+
+test('Setup flow: dashboard shows the continue-setup callout until setup is completed',async()=>{
+  const setup={completed:false,revision:2,document:{},policy:{},measurements:{}};
+  const h=harness(async()=>({ok:true,json:async()=>({})}),undefined,'teacher');
+  h.context.teacherSetup=setup;
+  await vm.runInContext("dashboard($('workspace'))",h.context);
+  let callout=h.elements.workspace.querySelector('.setup-callout');
+  assert.ok(callout,'unfinished setup shows the callout');
+  assert.ok(all(callout).some(n=>n.tagName==='BUTTON'&&n.textContent==='설정 이어서 하기'),'the callout links to setup');
+
+  h.elements.workspace.replaceChildren();
+  h.context.teacherSetup={...setup,completed:true};
+  await vm.runInContext("dashboard($('workspace'))",h.context);
+  callout=h.elements.workspace.querySelector('.setup-callout');
+  assert.equal(callout,null,'completed setup hides the callout');
+});
+
+test('Settings view: records view groups panels in four numbered sections',async()=>{
+  const h=harness(async()=>({ok:true,json:async()=>({})}),undefined,'teacher');
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../학생용_프로그램/essay-extra.js'),'utf8'),h.context);
+  vm.runInContext('classId="";classes=[];',h.context);
+  h.context.api=async path=>{
+    if(path==='ai-settings')return {provider_id:'openai',configured:true,enabled:true,policy_approved:false,model:'gpt-4o-mini',warning:'store=false는 로컬 전용 설정입니다.'};
+    if(path==='policy')return {approved:false};
+    if(path==='privacy-requests')return [];
+    if(path==='audit')return [];
+    if(path==='archived-classes')return [];
+    if(String(path).startsWith('library'))return [];
+    return [];
+  };
+  await vm.runInContext("recordsView($('workspace'))",h.context);
+  const sections=h.elements.workspace.children.filter(n=>n instanceof Element&&n.tagName==='SECTION');
+  assert.deepEqual(sections.filter(n=>n.id).map(n=>n.id),['settings-account','settings-data','settings-ai','settings-records']);
+  const byId=id=>sections.find(n=>n.id===id),account=byId('settings-account'),ai=byId('settings-ai');
+  assert.ok(all(account).some(n=>n.tagName==='BUTTON'&&n.textContent==='비밀번호 변경·모든 세션 종료'),'password action stays in 01');
+  assert.ok(all(ai).some(n=>n.tagName==='H2'&&n.textContent==='AI 연결·운영 상태'),'AI status stays in 03');
+  const text=all(h.elements.workspace).map(n=>n.textContent).join(' ');
+  assert.ok(!text.includes('store=false'),'server warning text is replaced');
+  assert.ok(!text.includes('학습 분석·첨부·문구 관리가 추가되었습니다'),'obsolete change notice is removed');
+});
+
+test('Form fields: checkbox comes before its label text',async()=>{
+  const h=harness(async()=>({ok:true,json:async()=>({})}));
+  const host=new Element('div');
+  h.context.__host=host;
+  const input=vm.runInContext("field(__host,'동의','agree','','checkbox')",h.context);
+  const label=host.children[0];
+  assert.equal(label.className,'check-field');
+  assert.equal(label.children[0],input,'the checkbox is the first child of its label');
+  assert.equal(label.children[1].textContent,'동의','the label text follows the checkbox');
+  assert.equal(input.name,'agree');
+});

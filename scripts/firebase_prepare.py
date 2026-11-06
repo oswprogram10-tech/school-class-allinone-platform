@@ -130,7 +130,7 @@ def essay_bundle(root, teacher):
                     "essay setup cloud approvals")
                 module["source"] = must_replace(
                     module["source"],
-                    "notice(complete?'개인 운영 설정을 저장했습니다. 미시험·정책 미확정 상태는 그대로 표시됩니다.':'입력한 설정을 임시 저장했습니다. 다음 로그인에서 이어서 설정할 수 있습니다.');",
+                    "notice(complete?'개인 운영 설정을 저장했습니다. 미시험·정책 미확정 상태는 그대로 표시됩니다.':'입력한 설정을 임시 저장했습니다. 대시보드의 \\'설정 이어서 하기\\'에서 이어서 설정할 수 있습니다.');",
                     "notice(teacherSetup.cloud.data_access_allowed?'운영 설정을 저장했습니다. 학급 기능을 이용할 수 있습니다.':"
                     "'설정을 저장했습니다. 학교 확인과 개인정보 정책이 완료되면 학생 자료를 이용할 수 있습니다.');",
                     "essay setup notice")

@@ -28,6 +28,10 @@ const screens = {
   'teacher-report-from-dashboard': {reportFromDashboard: true, classId: true, ready: '.report-progress'},
   'teacher-records': {view: 'records'},
   'teacher-setup': {view: 'setup'},
+  // Extra card evidence: the setup policy step and the unfolded deployment
+  // form are the two places the checkbox alignment is visible.
+  'teacher-setup-checks': {view: 'setup', ready: '.setup-steps', setupChecks: true},
+  'teacher-assignments-form': {view: 'assignments', classId: true, expandDeploy: true},
 };
 
 function arg(name, fallback) {
@@ -247,6 +251,28 @@ async function main() {
           const settled = await evaluate(`typeof currentView === 'undefined' || currentView === ${JSON.stringify(spec.view)}`);
           if (settled) break;
         }
+      }
+      if (spec.setupChecks) {
+        // Step 3 holds the policy checkboxes; the wizard keeps `step` local,
+        // so reach it through the real "다음 단계" button. Click one step at a
+        // time: the shared button helper ignores clicks while it is busy.
+        for (let n = 0; n < 2; n++) {
+          await evaluate(`(() => {
+            const next = [...document.querySelectorAll('.setup-controls button')]
+              .find(node => node.textContent.trim() === '다음 단계');
+            if (next) next.click();
+          })()`);
+          await sleep(250);
+        }
+        await waitFor(`document.querySelector('.setup-steps > li.is-current .setup-step-name')?.textContent.includes('개인정보')`, 240);
+      }
+      if (spec.expandDeploy) {
+        await evaluate(`(() => {
+          [...document.querySelectorAll('details')].forEach(node => {
+            if (node.querySelector('h2')?.textContent === '새 과제 배포') node.open = true;
+          });
+        })()`);
+        await waitFor(`!![...document.querySelectorAll('label.check-field')].find(node => node.textContent.includes('마감 후 제출 허용'))`, 240);
       }
       if (spec.ready) await waitFor(`!!document.querySelector(${JSON.stringify(spec.ready)})`, 240);
       if (spec.nav) {
