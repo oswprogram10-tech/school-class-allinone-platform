@@ -31,5 +31,5 @@
     if(kind==="zip"){const file=$("converter-file").files[0];if(!file||file.size>32*1024*1024)throw Error("32 MB 이하의 ZIP 파일을 선택해 주세요.");const bytes=new Uint8Array(await file.arrayBuffer());let raw="";for(let i=0;i<bytes.length;i+=32768)raw+=String.fromCharCode(...bytes.subarray(i,i+32768));data.zip_base64=btoa(raw);}
     await api("create",data);notice("변환을 요청했습니다. 작업 목록에서 진행 상태를 확인하세요.");await list();
   });};
-  $("converter-approve").onclick=()=>task(async()=>{if(!selected)return;if(!confirm("미리보기와 내용·출처 검토를 완료했으며 이 결과의 게시를 승인할까요?"))return;await api("approve",{id:selected});selected=null;$("converter-preview").hidden=true;notice("수업 자료에 게시했습니다.");await list();});
+  $("converter-approve").onclick=()=>task(async()=>{if(!selected)return;if(!await marketConfirm("미리보기와 내용·출처 검토를 완료했으며 이 결과의 게시를 승인할까요?",{okLabel:"게시 승인"}))return;await api("approve",{id:selected});selected=null;$("converter-preview").hidden=true;notice("수업 자료에 게시했습니다.");await list();});
 })();

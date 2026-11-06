@@ -159,3 +159,97 @@ test('Marketplace: app kind is shown only for the app subtype', () => {
   assert.match(visibility[1], /filter-app-kind-wrap/);
   assert.match(visibility[1], /material_subtype !== 'app'/);
 });
+
+const appConverterScript = fs.readFileSync(path.join(root, 'cloud', 'site', 'app-converter.js'), 'utf8');
+const confirmScript = fs.readFileSync(path.join(root, 'cloud', 'site', 'market-confirm.js'), 'utf8');
+
+function stripComments(source) {
+  return source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+}
+
+test('Marketplace: no browser confirm or alert dialogs remain', () => {
+  const marketplaceCode = stripComments(script);
+  const converterCode = stripComments(appConverterScript);
+  assert.doesNotMatch(marketplaceCode, /\b(window\.)?(confirm|alert)\(/);
+  assert.doesNotMatch(converterCode, /\b(window\.)?(confirm|alert)\(/);
+  const calls = (marketplaceCode.match(/marketConfirm\(/g) || []).length
+    + (converterCode.match(/marketConfirm\(/g) || []).length;
+  assert.ok(calls >= 13, 'marketConfirm is used for every confirmation (' + calls + ')');
+  for (const id of ['confirm-dialog', 'confirm-ok', 'confirm-cancel']) {
+    assert.match(html, new RegExp('id="' + id + '"'));
+  }
+  const confirmAt = html.indexOf('src="/market-confirm.js"');
+  assert.ok(confirmAt > -1, 'market-confirm.js is loaded');
+  assert.ok(confirmAt < html.indexOf('src="/marketplace.js"'), 'market-confirm.js loads before marketplace.js');
+  assert.ok(confirmAt < html.indexOf('src="/app-converter.js"'), 'market-confirm.js loads before app-converter.js');
+});
+
+test('Marketplace: confirm dialog resolves true on OK and false on cancel or Esc', async () => {
+  const vm = require('node:vm');
+  function fakeElement() {
+    const handlers = new Map();
+    return {
+      hidden: false, textContent: '', open: false, focused: 0, closeCalls: 0,
+      classList: {
+        values: new Set(),
+        add(name) { this.values.add(name); },
+        remove(name) { this.values.delete(name); },
+        contains(name) { return this.values.has(name); },
+      },
+      addEventListener(type, handler) {
+        const list = handlers.get(type) || [];
+        list.push(handler);
+        handlers.set(type, list);
+      },
+      removeEventListener(type, handler) {
+        const list = handlers.get(type) || [];
+        const index = list.indexOf(handler);
+        if (index > -1) list.splice(index, 1);
+      },
+      emit(type, event = { preventDefault() {} }) {
+        for (const handler of [...(handlers.get(type) || [])]) handler(event);
+      },
+      showModal() { this.open = true; },
+      close() { this.open = false; this.closeCalls += 1; },
+      focus() { this.focused += 1; },
+    };
+  }
+  const dialog = fakeElement(), title = fakeElement(), message = fakeElement(),
+    ok = fakeElement(), cancel = fakeElement(), opener = fakeElement();
+  const context = { window: {}, document: { activeElement: opener, getElementById: () => null } };
+  vm.runInNewContext(confirmScript, context);
+  const ask = context.window.createMarketConfirm({ dialog, title, message, ok, cancel });
+
+  let answer = ask('삭제할까요?', { okLabel: '삭제', danger: true });
+  assert.equal(title.textContent, '확인');
+  assert.equal(message.textContent, '삭제할까요?');
+  assert.equal(ok.textContent, '삭제');
+  assert.equal(ok.classList.contains('pill-danger'), true);
+  ok.emit('click');
+  assert.equal(await answer, true);
+  assert.equal(dialog.closeCalls, 1);
+  assert.equal(opener.focused, 1);
+
+  answer = ask('취소할까요?');
+  assert.equal(ok.classList.contains('pill-danger'), false);
+  cancel.emit('click');
+  assert.equal(await answer, false);
+
+  answer = ask('Esc로 닫을까요?');
+  dialog.emit('cancel');
+  assert.equal(await answer, false);
+
+  answer = ask('알림입니다.', { alertOnly: true, okLabel: '확인' });
+  assert.equal(cancel.hidden, true);
+  ok.emit('click');
+  assert.equal(await answer, true);
+});
+
+test('Marketplace: app kind select is cleared when the subtype is not app', () => {
+  const commonChange = script.slice(
+    script.indexOf("for (const id of ['filter-subject'"),
+    script.indexOf("$('filter-category').addEventListener"));
+  assert.match(commonChange, /\$\('filter-app-kind'\)\.value = ''/);
+  assert.ok(commonChange.indexOf("$('filter-app-kind').value = ''")
+    > commonChange.indexOf('materialFilterState('));
+});

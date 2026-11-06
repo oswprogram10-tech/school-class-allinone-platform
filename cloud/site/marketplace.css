@@ -61,6 +61,10 @@
 
 .market-dialog { border: 1px solid var(--tg-line-strong); border-radius: var(--tg-radius); padding: 0; max-width: 720px; width: min(720px, calc(100vw - 32px)); max-height: min(84vh, 900px); background: var(--tg-surface); color: var(--tg-text); }
 .market-dialog::backdrop { background: color-mix(in srgb, var(--tg-text) 45%, transparent); }
+.confirm-dialog { max-width: 440px; }
+.confirm-dialog .dialog-actions { justify-content: flex-end; }
+.pill-danger { background: var(--tg-danger); border-color: var(--tg-danger); color: var(--tg-on-accent); }
+.pill-danger:hover { filter: brightness(1.08); }
 .dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--tg-line); position: sticky; top: 0; background: var(--tg-surface); }
 .dialog-head h2 { margin: 0; font-size: 1.15rem; overflow-wrap: anywhere; }
 .dialog-body { padding: 16px 18px 22px; overflow-wrap: anywhere; }
