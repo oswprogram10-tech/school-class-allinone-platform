@@ -20,6 +20,7 @@ const base = `http://127.0.0.1:${port}`;
 const screens = {
   'student-login': {login: true},
   'student-picture-login': {login: true, picture: true},
+  'student-start': {view: 'student-start', ready: '.metro-tile'},
   'student-home': {view: 'student-home', ready: '.student-activity-card'},
   'student-courses': {view: 'student-courses', ready: '.student-course-list'},
   'student-answer': {answer: true},

@@ -159,6 +159,38 @@ test('FR13 submission waits for acknowledgement and never claims success on fail
   assert.ok(all(h.elements.workspace).some(n=>n.textContent.startsWith('제출 완료')));
 });
 
+test('student start screen shows menu items as tiles and returns to them',async()=>{
+  const h=harness(async()=>({ok:true,json:async()=>({})}));
+  vm.runInContext("assignments=[{id:'a1',title:'관찰 기록',state:'active',submission_status:'',due_at:'2026-11-08T06:00:00Z'},{id:'a2',title:'끝난 과제',state:'active',submission_status:'submitted'}]",h.context);
+  await vm.runInContext("render('student-start')",h.context);
+  const tiles=()=>all(h.elements.workspace).filter(n=>String(n.className||'').split(' ').includes('metro-tile'));
+  const labels=tiles().map(n=>n['aria-label']);
+  assert.ok(labels.some(l=>l.startsWith('과제 목록, 해야 할 과제 1개, 다음 마감 관찰 기록')),labels.join(' | '));
+  assert.ok(labels.some(l=>l.startsWith('주간 일정')));
+  assert.ok(labels.some(l=>l.startsWith('함께 탐구실')));
+  assert.equal(new Set(tiles().map(n=>n.dataset.metroKey)).size,tiles().length,'each tile has its own return key');
+  const home=tiles().find(n=>n.dataset.metroKey==='tile:student-home');
+  assert.ok(String(home.className).includes('metro-wide'));
+  await home.onclick();
+  assert.ok(all(h.elements.workspace).some(n=>n.textContent==='오늘의 과제·학습 기록'));
+  await new Promise(resolve=>setImmediate(resolve));
+  const back=all(h.elements.workspace).find(n=>String(n.className||'')==='metro-back');
+  assert.ok(back,'inner screens get a back button');
+  assert.equal(back['aria-label'],'이전 화면으로');
+  await back.onclick();
+  assert.ok(tiles().length>0,'back returns to the start tiles');
+  assert.equal(vm.runInContext('metroStack.length',h.context),0);
+});
+
+test('activity cards carry a return key and open through the transition',async()=>{
+  const h=harness(async()=>({ok:true,json:async()=>({})}));
+  vm.runInContext("assignments=[{id:'a1',title:'관찰 기록',state:'active',submission_status:''}]",h.context);
+  await vm.runInContext("render('student-home')",h.context);
+  const card=all(h.elements.workspace).find(n=>n.dataset&&n.dataset.assignmentId==='a1');
+  assert.ok(card);
+  assert.match(card.dataset.metroKey,/^activity:.*assignment:a1$/);
+});
+
 test('an empty answer is stopped before the submit confirmation',async()=>{
   const requests=[],alerts=[];let confirms=0;
   const h=harness(async p=>{requests.push(p);return {ok:true,json:async()=>({version:requests.length,saved_at:'2026-10-14T01:00:00Z'})};});

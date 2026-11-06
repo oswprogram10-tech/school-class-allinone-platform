@@ -227,6 +227,235 @@ function studentNavGroups(){
   if(records.length) groups.push({id:'student-records', label:'내 기록·설정', items:records});
   return groups;
 }
+// ---------------------------------------------------------------------------
+// Student start screen (Metro tiles) and expand/collapse screen transitions.
+// Student role only. Colors come from student-metro.css (--tg-tile-*).
+// ---------------------------------------------------------------------------
+const METRO_ICONS = {
+  task:'M5 3h10l4 4v14H5zM15 3v4h4M8 12h8M8 16h6',
+  cal:'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',
+  book:'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14',
+  chat:'M4 5h16v11H9l-5 4z',
+  search:'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 20 20',
+  video:'M3 6h13v12H3zM16 10l5-3v10l-5-3',
+  game:'M6 8h12a3 3 0 0 1 3 3v3a3 3 0 0 1-5 2l-1-1H9l-1 1a3 3 0 0 1-5-2v-3a3 3 0 0 1 3-3zM8 10v4M6 12h4M15 11h.01M17 13h.01',
+  sprout:'M12 21v-9M12 12C12 7 8 5 4 5c0 4 3 7 8 7zM12 10c0-4 3-6 8-6 0 4-3 6-8 6z',
+  bell:'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20h4',
+  lock:'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3',
+  text:'M5 6h14M12 6v13M3 19h18',
+  shield:'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z',
+  home:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',
+  apps:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  back:'M15 5l-7 7 7 7'
+};
+const METRO_TILES = {
+  'student-home':['wide','task','green'], 'student-courses':['medium','book','teal'], calendar:['medium','cal','blue'],
+  './':['small','home','slate'], 'inquiry.html':['wide','search','purple'], 'video-activity.html':['medium','video','magenta'],
+  'game-entry.html':['medium','game','orange'], portfolio:['wide-short','sprout','olive'], tasks:['medium','bell','red'],
+  privacy:['small','shield','slate'], '/notifications.html':['small','bell','teal'], picture:['small','lock','indigo'],
+  settings:['small','text','slate'], 'ai-tutoring':['medium','chat','indigo']
+};
+const METRO_FALLBACK_COLORS = ['teal','blue','indigo','purple','magenta','orange','olive','slate'];
+let metroStack = [];
+function metroIcon(name, className){
+  if(typeof document === 'undefined' || typeof document.createElementNS !== 'function') return null;
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox','0 0 24 24');
+  svg.setAttribute('aria-hidden','true');
+  svg.setAttribute('focusable','false');
+  if(className) svg.setAttribute('class', className);
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute('d', METRO_ICONS[name] || METRO_ICONS.apps);
+  path.setAttribute('fill','none');
+  path.setAttribute('stroke','currentColor');
+  path.setAttribute('stroke-width', name === 'back' ? '2' : '1.6');
+  path.setAttribute('stroke-linecap','round');
+  path.setAttribute('stroke-linejoin','round');
+  svg.append(path);
+  return svg;
+}
+function metroMotion(){
+  if(role !== 'student' || typeof window === 'undefined' || typeof document === 'undefined' || !document.body) return false;
+  if(typeof document.body.animate !== 'function' || typeof window.getComputedStyle !== 'function') return false;
+  return !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+function metroColorOf(node){
+  try {
+    const style = window.getComputedStyle(node);
+    return style.getPropertyValue('--metro-color').trim() || style.backgroundColor;
+  } catch { return ''; }
+}
+function metroPageColor(){ try { return window.getComputedStyle(document.body).backgroundColor; } catch { return ''; } }
+function metroFull(){ return {left:'0px', top:'0px', width:window.innerWidth+'px', height:window.innerHeight+'px'}; }
+function metroBox(node){ const r = node.getBoundingClientRect(); return {left:r.left+'px', top:r.top+'px', width:r.width+'px', height:r.height+'px'}; }
+function metroLayer(color, frame){
+  const layer = document.createElement('div');
+  layer.className = 'metro-fx';
+  layer.setAttribute('aria-hidden','true');
+  layer.style.backgroundColor = color;
+  Object.assign(layer.style, frame);
+  document.body.append(layer);
+  return layer;
+}
+// Size eases out quickly; color changes mostly in the middle so the tile color
+// lingers while it grows and blends into the page as it fills the screen.
+function metroMorph(layer, frames, colors, duration, easing){
+  return Promise.all([
+    layer.animate(frames, {duration, easing, fill:'forwards'}).finished,
+    layer.animate([{backgroundColor:colors[0]}, {backgroundColor:colors[1]}], {duration, easing:'cubic-bezier(.65,0,.35,1)', fill:'forwards'}).finished
+  ]);
+}
+function metroFade(layer, duration){
+  layer.animate([{opacity:1}, {opacity:0}], {duration, easing:'ease-out', fill:'forwards'}).finished
+    .catch(()=>{}).then(()=>layer.remove());
+}
+function metroFind(key){
+  if(!key || typeof document.querySelectorAll !== 'function') return null;
+  return Array.from(document.querySelectorAll('[data-metro-key]')).find(node => node.dataset.metroKey === key) || null;
+}
+function metroFocus(entry){
+  const target = entry && metroFind(entry.key);
+  if(!target) return;
+  const focusable = target.matches && target.matches('button,a') ? target : target.querySelector && target.querySelector('button,a');
+  try { focusable?.focus({preventScroll:true}); } catch {}
+}
+async function metroOpen(source, go, back){
+  const entry = {key:source?.dataset?.metroKey || '', color:'', back};
+  metroStack.push(entry);
+  if(!metroMotion() || !source || typeof source.getBoundingClientRect !== 'function'){
+    try { return await go(); } catch(error) { metroStack.pop(); throw error; }
+  }
+  entry.color = metroColorOf(source);
+  const start = metroBox(source);
+  const layer = metroLayer(entry.color, start);
+  try {
+    await metroMorph(layer, [start, metroFull()], [entry.color, metroPageColor()], 460, 'cubic-bezier(.2,.8,.2,1)');
+    await go();
+    if(typeof window.scrollTo === 'function') window.scrollTo(0, 0);
+  } catch(error) {
+    metroStack.pop();
+    throw error;
+  } finally {
+    metroFade(layer, 140);
+  }
+}
+async function metroClose(go){
+  const entry = metroStack.pop();
+  const run = go || entry?.back || (()=>render('student-start'));
+  if(!metroMotion() || !entry || !entry.color){
+    try { await run(); } catch(error) { if(entry) metroStack.push(entry); throw error; }
+    metroFocus(entry);
+    return;
+  }
+  const page = metroPageColor();
+  const layer = metroLayer(page, metroFull());
+  try {
+    await layer.animate([{opacity:0}, {opacity:1}], {duration:110, easing:'ease-in', fill:'forwards'}).finished;
+    await run();
+    let target = metroFind(entry.key);
+    if(!target) { await new Promise(resolve => (window.requestAnimationFrame || setTimeout)(resolve)); target = metroFind(entry.key); }
+    if(target){
+      try { target.scrollIntoView({block:'nearest', inline:'nearest'}); } catch {}
+      await metroMorph(layer, [metroFull(), metroBox(target)], [page, entry.color], 420, 'cubic-bezier(.4,0,.2,1)');
+    }
+  } catch(error) {
+    metroStack.push(entry);
+    throw error;
+  } finally {
+    metroFade(layer, 100);
+  }
+  metroFocus(entry);
+}
+function metroActivate(item, group){
+  if(item.view) return render(item.view);
+  if(item.utility) return openUtilityPanel(item.utility, group.label, item.label);
+  if(item.href) return navigateTo(item.href);
+}
+function metroPendingAssignments(){
+  return (Array.isArray(assignments) ? assignments : []).filter(a =>
+    a && a.state === 'active' && !['submitted','resubmission_complete'].includes(a.submission_status));
+}
+function metroTile(item, group, index){
+  const key = item.view || item.utility || item.href || item.label;
+  const [size, icon, color] = METRO_TILES[key] || ['small', 'apps', METRO_FALLBACK_COLORS[index % METRO_FALLBACK_COLORS.length]];
+  const tile = el('button', null, {type:'button', className:`metro-tile metro-${size} metro-c-${color}`});
+  tile.dataset.metroKey = 'tile:' + key;
+  let accessible = item.label;
+  const iconNode = metroIcon(icon, 'metro-tile-icon');
+  const label = el('span', item.label, {className:'metro-tile-label'});
+  if(key === 'student-home'){
+    const pending = metroPendingAssignments();
+    const next = pending.filter(a => a.due_at && Number.isFinite(Date.parse(a.due_at)))
+      .sort((a, b) => Date.parse(a.due_at) - Date.parse(b.due_at))[0];
+    accessible += pending.length ? `, 해야 할 과제 ${pending.length}개` : ', 지금 할 과제 없음';
+    if(next) accessible += `, 다음 마감 ${next.title || '이름 없는 과제'}`;
+    const faces = el('span', null, {className:'metro-faces' + (next ? ' is-live' : '')});
+    const first = el('span', null, {className:'metro-face'});
+    if(iconNode) first.append(iconNode);
+    first.append(el('span', String(pending.length), {className:'metro-count'}),
+      el('span', pending.length ? `해야 할 과제가 ${pending.length}개 있어요` : '지금 할 과제가 없어요', {className:'metro-face-big'}), label);
+    faces.append(first);
+    if(next){
+      const second = el('span', null, {className:'metro-face'});
+      second.append(el('span', '마감 ' + stamp(next.due_at), {className:'metro-face-meta'}),
+        el('span', next.title || '이름 없는 과제', {className:'metro-face-big'}),
+        el('span', item.label, {className:'metro-tile-label'}));
+      faces.append(second);
+    }
+    tile.append(faces);
+  } else {
+    if(iconNode) tile.append(iconNode);
+    tile.append(label);
+  }
+  if(item.description) accessible += ', ' + item.description;
+  tile.setAttribute('aria-label', accessible);
+  tile.title = item.label;
+  tile.onclick = () => {
+    if(tile.dataset.busy === 'true') return;
+    tile.dataset.busy = 'true';
+    return metroOpen(tile, () => metroActivate(item, group), () => render('student-start'))
+      .catch(showError).finally(() => { tile.dataset.busy = 'false'; });
+  };
+  return tile;
+}
+function studentStart(root){
+  setNavContext('시작', '시작');
+  const head = el('div', null, {className:'page-context student-context metro-start-head'});
+  head.dataset.metroStart = 'true';
+  head.append(el('h1', '시작', {className:'metro-start-title'}));
+  root.append(head);
+  const panorama = el('div', null, {className:'metro-panorama'});
+  studentNavGroups().forEach(group => {
+    if(!group.items?.length) return;
+    const section = el('section', null, {className:'metro-group'});
+    const titleId = 'metro-group-' + group.id;
+    section.setAttribute('aria-labelledby', titleId);
+    section.append(el('h2', group.label, {className:'metro-group-title', id:titleId}));
+    const tiles = el('div', null, {className:'metro-tiles'});
+    group.items.forEach((item, index) => tiles.append(metroTile(item, group, index)));
+    section.append(tiles);
+    panorama.append(section);
+  });
+  root.append(panorama);
+}
+function studentMetroDecorate(){
+  if(role !== 'student') return;
+  const root = $('workspace');
+  const context = root && typeof root.querySelector === 'function' ? root.querySelector('.page-context') : null;
+  if(!context || context.dataset.metroStart === 'true' || context.querySelector('.metro-back')) return;
+  const back = el('button', null, {type:'button', className:'metro-back'});
+  back.setAttribute('aria-label', '이전 화면으로');
+  back.title = '이전 화면으로';
+  const icon = metroIcon('back');
+  if(icon) back.append(icon);
+  back.onclick = () => {
+    if(back.dataset.busy === 'true') return;
+    back.dataset.busy = 'true';
+    return metroClose().catch(showError).finally(() => { back.dataset.busy = 'false'; });
+  };
+  context.prepend(back);
+}
 function primaryNavItem(item, group, index){
   const active = item.label === navContext.label;
   const appendContent = element => {
@@ -269,6 +498,9 @@ function primaryNavItem(item, group, index){
   return action;
 }
 function renderPrimaryNav(){
+  // Every student screen calls this right before it adds its heading, so the
+  // back button is attached once that heading exists.
+  if(role === 'student') Promise.resolve().then(() => { try { studentMetroDecorate(); } catch {} });
   const nav = $('primary-nav');
   if(!nav) return;
   if(!user || (role !== 'teacher' && role !== 'student')){
@@ -742,6 +974,7 @@ async function start({animateLogin = false, loginStartedAt = null, recordLogin =
   offlineSession=false;
   if(role==='student'&&offlineReady()){syncOfflineDrafts().catch(()=>{});refreshOfflineCourses().catch(()=>{});}
   if(role==='teacher'&&typeof onboardingView==='function'){teacherSetup=await api('teacher-setup');if(!teacherSetup.completed&&!teacherSetup.revision)currentView='setup';}
+  if(role==='student'&&currentView==='dashboard')currentView='student-start';
   if(role==='teacher'&&currentView!=='setup'&&new URLSearchParams(location.search).get('marketplace-share')==='problem'&&(typeof lessonTemplatesView==='function'))currentView='templates';
   await render();
   const readyAt=typeof performance==='object'&&typeof performance.now==='function'?performance.now():null;
@@ -954,6 +1187,7 @@ async function render(view=currentView) {
   else if(role==='student') setNavContext('내 수업',view==='calendar'?'주간 일정':view==='student-courses'?'수업·차시':'과제 목록');
   renderPrimaryNav();
   const root=$('workspace'); root.replaceChildren();
+  if(role==='student'&&view==='student-start'){studentStart(root);return;}
   if(role==='student') {
     const context=el('div',null,{className:'page-context student-context'});
     context.append(el('span',navContext.group),el('span','/',{className:'context-separator'}),el('strong',navContext.label));
@@ -3286,7 +3520,8 @@ function studentHome(parent) {
     item.append(kind,title,stateLine);
     if(activity.dueAt)item.append(el('p','마감 '+stamp(activity.dueAt),{className:'student-activity-due'}));
     item.append(el('p','다음 행동: '+activity.next,{className:'student-activity-next'}));
-    const action=button(activity.buttonLabel,activity.open,true);
+    item.dataset.metroKey='activity:'+activity.key;
+    const action=button(activity.buttonLabel,()=>metroOpen(item,activity.open,()=>render('student-home')),true);
     action.className='student-activity-action';
     item.append(action);
     return item;
@@ -4652,7 +4887,7 @@ async function studentAnswer(parent,id,options={}) {
     try {await save(true);}catch(error){answer.disabled=false;submitBtn.disabled=false;renderStudentWidget();throw error;}
   });
   retry.disabled=submitBtn.disabled=answer.disabled;
-  add(answerActions,submitBtn,retry,button('과제 목록',async()=>{if(dirty)await save();await refresh();render();},true));
+  add(answerActions,submitBtn,retry,button('과제 목록',()=>metroClose(async()=>{if(dirty)await save();await refresh();await render();}),true));
   conflicts.hidden=true;conflicts.append(button('서버 최신 답안과 비교',async()=>{
     const latest=await api('detail?assignment_id='+id);conflicts.replaceChildren(el('h3','서버에 저장된 답안'),el('pre',latest.version?.body||''));
     const blocked=['submitted','resubmission_complete'].includes(latest.answer?.submission_status);
@@ -4719,7 +4954,7 @@ async function acceptLogin(authenticated,begun){
 $('login-form').onsubmit=async e=>{e.preventDefault();const begun=typeof performance!=='undefined'?performance.now():null;try{const authenticated=await api('login',Object.fromEntries(new FormData(e.target)));e.target.reset();await acceptLogin(authenticated,begun);}catch(error){showError(error);}};
 if($('register-form'))$('register-form').onsubmit=async e=>{e.preventDefault();try{const credentials=Object.fromEntries(new FormData(e.target));const r=await api('register',credentials);e.target.reset();$('created-account').hidden=false;$('created-recovery').textContent='복구 코드: '+r.recovery_code;user=await api('login',{login:credentials.login,password:credentials.password});currentView='setup';await start({animateLogin:true,focusAfter:true});notice('계정을 만들었습니다. 복구 코드를 보관한 뒤 개인 운영 설정을 진행해 주세요.');}catch(error){showError(error);}};
 if($('dismiss-recovery'))$('dismiss-recovery').onclick=()=>{$('created-account').hidden=true;$('created-recovery').textContent='';};
-if($('brand-home'))$('brand-home').onclick=async event=>{event.preventDefault();if(!user)return;try{closePrimaryNav();await render(role==='teacher'?'dashboard':'student-home');}catch(error){showError(error);}};
+if($('brand-home'))$('brand-home').onclick=async event=>{event.preventDefault();if(!user)return;try{closePrimaryNav();if(role==='student')metroStack=[];await render(role==='teacher'?'dashboard':'student-start');}catch(error){showError(error);}};
 if($('recovery-form'))$('recovery-form').onsubmit=async e=>{e.preventDefault();try{const r=await api('recover',Object.fromEntries(new FormData(e.target)));e.target.reset();notice('비밀번호를 복구했습니다. 로그인해 주세요.\n새 복구 코드: '+r.recovery_code);}catch(error){showError(error);}};
 $('logout').onclick=async()=>{try{if(offlineSession){if(!await appConfirm('이 기기에 보관한 오프라인 수업과 답안을 모두 지울까요? 서버 자료는 유지됩니다.',{okLabel:'지우고 로그아웃',danger:true}))return;await EssayOffline.forgetDevice();EssayOffline.lock();offlineSession=false;location.reload();return;}if(!await appConfirm('현재 입력을 저장하고 로그아웃할까요?',{okLabel:'로그아웃',danger:true}))return;await beforeNavigate();await api('logout',{});if(typeof EssayOffline!=='undefined'){if(role==='student'&&EssayOffline.ready()&&await appConfirm('공동 기기를 위해 이 기기에 보관한 답안과 오프라인 과제 보관본을 모두 지울까요? 서버 자료는 유지됩니다.',{okLabel:'지우기',danger:true}))await EssayOffline.clear();EssayOffline.lock();}cleanup();location.reload();}catch(error){showError(error);}};
 // Never allow the browser's default credential form navigation before handlers exist.
