@@ -17,6 +17,17 @@ const CONVERTED = [
   '학생용_프로그램/essay-foundation.js',
   '학생용_프로그램/inquiry.js',
   '학생용_프로그램/worksheet.js',
+  'cloud/site/cloud-learning-ui.js',
+  'cloud/site/cloud-guardian-teacher-ui.js',
+  'cloud/site/cloud-ai-tutoring-ui.js',
+  'cloud/site/cloud-wellbeing-ui.js',
+  'cloud/site/cloud-seating-ui.js',
+  'cloud/site/cloud-backup-ui.js',
+  'cloud/site/cloud-adaptive-diagnostics-ui.js',
+  'cloud/site/cloud-network-diagnostics-ui.js',
+  'cloud/site/cloud-class-showcase-ui.js',
+  'cloud/site/cloud-class-points-ui.js',
+  'cloud/site/cloud-class-focus-ui.js',
 ];
 
 function fakeElement() {

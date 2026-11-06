@@ -122,14 +122,14 @@
       if(item.status==='pending'){
         if(!item.email_verified)details.lastChild.textContent+=' · 이메일 인증 필요';
         const approve=gButton('승인',async()=>{
-          if(!confirm('학교에서 확인한 보호자 연락 경로로 이 관계를 확인했나요? 이메일 인증만으로는 보호자 관계가 확인되지 않습니다. 확인한 경우에만 승인해 주세요.'))return;
+          if(!await appConfirm('학교에서 확인한 보호자 연락 경로로 이 관계를 확인했나요? 이메일 인증만으로는 보호자 관계가 확인되지 않습니다. 확인한 경우에만 승인해 주세요.',{okLabel:'승인하기'}))return;
           await api('guardian/link-decision',{link_id:item.id,action:'approve',relationship_verified:true});
           notice('보호자 연결을 승인했습니다.');await renderGuardianSharing(root);
         },true);
         approve.disabled=!item.email_verified;
         actions.append(approve,gButton('거절',async()=>{await api('guardian/link-decision',{link_id:item.id,action:'reject'});await renderGuardianSharing(root);},true));
       } else if(item.status==='active') {
-        actions.append(gButton('연결 해제',async()=>{if(!confirm('이 보호자의 자녀 기록 접근을 해제할까요?'))return;await api('guardian/link-decision',{link_id:item.id,action:'revoke'});await renderGuardianSharing(root);},true));
+        actions.append(gButton('연결 해제',async()=>{if(!await appConfirm('이 보호자의 자녀 기록 접근을 해제할까요?',{okLabel:'해제하기',danger:true}))return;await api('guardian/link-decision',{link_id:item.id,action:'revoke'});await renderGuardianSharing(root);},true));
       }
       row.append(details,actions); linksCard.append(row);
     }
@@ -177,7 +177,7 @@
         if(!recipient)throw new Error('공유 대상 보호자를 선택해 주세요.');
         if(!startInput.value||!endInput.value||!summary.value.trim())throw new Error('기간과 주간 요약을 입력해 주세요.');
         const recordIds=Array.from(records.querySelectorAll('input[type="checkbox"]:checked')).map(input=>input.value);
-        if(!confirm('선택한 주간 요약과 '+recordIds.length+'개 학습 기록을 '+recipient.label+'에게 읽기 전용으로 공유할까요?\n\n성적과 채점 의견은 공유하지 않습니다.'))return;
+        if(!await appConfirm('선택한 주간 요약과 '+recordIds.length+'개 학습 기록을 '+recipient.label+'에게 읽기 전용으로 공유할까요?\n\n성적과 채점 의견은 공유하지 않습니다.',{okLabel:'공유하기'}))return;
         await api('guardian/report',{class_id:classId,student_id:recipient.student_id,guardian_link_id:recipient.id,
           week_start:startInput.value,week_end:endInput.value,summary:summary.value.trim(),record_ids:recordIds,confirmed:true});
         notice('보호자에게 주간 요약을 공유했습니다.');await renderGuardianSharing(root);
@@ -190,7 +190,7 @@
       const row=g('div',null,{className:'guardian-share-link'}), details=g('div');
       details.append(g('strong',(report.student_name||'학생')+' · '+(report.guardian_name||'보호자')),
         g('p',report.week_start+' ~ '+report.week_end+' · '+report.guardian_email),g('p',report.summary||''));
-      row.append(details,gButton('공유 취소',async()=>{if(!confirm('이 주간 요약을 보호자 화면에서 숨길까요?'))return;await api('guardian/report-revoke',{report_id:report.id});await renderGuardianSharing(root);},true));
+      row.append(details,gButton('공유 취소',async()=>{if(!await appConfirm('이 주간 요약을 보호자 화면에서 숨길까요?',{okLabel:'숨기기',danger:true}))return;await api('guardian/report-revoke',{report_id:report.id});await renderGuardianSharing(root);},true));
       reportsCard.append(row);
     }
 
@@ -404,7 +404,7 @@
       const payload={class_id:classId,title:title.value.trim(),content:content.value.trim(),kind:kind.value,target_type:target.value};
       if(target.value==='selected')payload.link_ids=chosen;
       if(editing){payload.notice_id=editing.id;payload.expected_version=editing.version;}
-      if(!confirm((editing?'수정한 가정통신문을 새 차수로 다시 발행할까요?':'가정통신문을 발행할까요?')+'\n\n대상 보호자: '+(target.value==='all'?links.length:chosen.length)+'명\n이전 차수 회신은 현재 회신으로 집계되지 않습니다.'))return;
+      if(!await appConfirm((editing?'수정한 가정통신문을 새 차수로 다시 발행할까요?':'가정통신문을 발행할까요?')+'\n\n대상 보호자: '+(target.value==='all'?links.length:chosen.length)+'명\n이전 차수 회신은 현재 회신으로 집계되지 않습니다.',{okLabel:'발행하기'}))return;
       const result=await api('guardian/notice-publish',payload);
       notice(result.message||'가정통신문을 발행했습니다.');resetEditor();await loadNotices();
     });
@@ -440,7 +440,7 @@
             editing=item;title.value=item.title||'';content.value=item.content||'';kind.value=item.kind||'notice';target.value='selected';selectedIds.clear();
             targetList.querySelectorAll('input').forEach(box=>{box.checked=(item.targets||[]).some(person=>person.link_id===box.value);if(box.checked)selectedIds.add(box.value);});
             syncTargets();publishButton.textContent='수정 발행';cancelEdit.hidden=false;title.scrollIntoView({block:'center',behavior:'smooth'});notice('수정할 내용을 고친 뒤 발행 버튼을 눌러 주세요. 발행하면 새 차수가 됩니다.');
-          },true),gButton('발행 취소',async()=>{if(!confirm('보호자 화면에서 이 가정통신문을 숨길까요? 이미 받은 회신 기록은 보존됩니다.'))return;await api('guardian/notice-revoke',{notice_id:item.id});notice('가정통신문을 발행 취소했습니다.');await loadNotices();},true));
+          },true),gButton('발행 취소',async()=>{if(!await appConfirm('보호자 화면에서 이 가정통신문을 숨길까요? 이미 받은 회신 기록은 보존됩니다.',{okLabel:'취소하기',danger:true}))return;await api('guardian/notice-revoke',{notice_id:item.id});notice('가정통신문을 발행 취소했습니다.');await loadNotices();},true));
         }
         box.append(actions);list.append(box);
       }

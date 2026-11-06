@@ -74,7 +74,7 @@ async function cloudBackupPanel(parent){
    empty(row,`실행 ${item.run_id} · 문서 ${item.documents}개 · 파일 ${item.media_objects}개 · 보관 객체 ${item.object_count}개`);
    if(item.ready){
     row.append(button('이 백업 삭제 승인·실행',async()=>{
-     const yes=confirm(`보유 기간이 지난 내 백업을 삭제할까요?\n\n완료: ${stamp(item.completed_at)}\n보유 기간: ${item.retention_days}일\n삭제 객체: ${item.object_count}개\n\n실행 중인 과제·학급 원본 자료는 변경하지 않습니다. Cloud Storage Soft Delete가 설정되어 있으면 제공자 보유 기간 동안 복구 가능 상태가 남을 수 있습니다.`);
+     const yes=await appConfirm(`보유 기간이 지난 내 백업을 삭제할까요?\n\n완료: ${stamp(item.completed_at)}\n보유 기간: ${item.retention_days}일\n삭제 객체: ${item.object_count}개\n\n실행 중인 과제·학급 원본 자료는 변경하지 않습니다. Cloud Storage Soft Delete가 설정되어 있으면 제공자 보유 기간 동안 복구 가능 상태가 남을 수 있습니다.`,{okLabel:'삭제',danger:true});
      if(!yes)return;
      const result=await api('backup-expiry-delete',{run_id:item.run_id,plan_sha256:item.plan_sha256,confirmed:true});
      notice(`백업 ${result.status==='deleted'?'삭제 완료':'확인 필요'} · 객체 ${result.deleted_objects||0}개. ${result.note||''}`);
@@ -91,14 +91,14 @@ async function cloudBackupPanel(parent){
    empty(row,(run.source==='lesson-close'?'수업 종료 백업 · ':'')+'문서 '+run.documents+'개 · 파일 '+run.media_objects+'개'+(run.error_code?' · '+run.error_code:''));
    if(run.status==='running')row.append(button('이 백업 이어서 진행',async()=>{activeRun=run.run_id;requestKey=run.idempotency_key;await create();},true));
     if(run.status==='complete')row.append(button('백업 무결성 검증',async()=>{const result=await api('backup-preview',{run_id:run.run_id,verify_hashes:true}),plan=result.restore_plan;notice(result.verification.verified?'백업 무결성 확인 완료'+(plan?` · 복구 누락 문서 ${plan.documents.missing}개, 파일 ${plan.media.missing}개${plan.blocked?' · 복구 계획 차단':''}`:''):'백업 검증 결과를 확인해 주세요.');},true),
-     button('격리 영역에서 복구 시험',async()=>{if(!confirm('실제 자료를 바꾸지 않고 격리 영역에서 복구 시험 후 정리할까요?'))return;const result=await api('backup-rehearse',{run_id:run.run_id,target_namespace:'drill'+crypto.randomUUID().replaceAll('-','').slice(0,12)});notice(result.verified&&result.cleanup?.verified?'격리 복구와 시험 자료 정리를 확인했습니다.':'복구 또는 정리 검증이 완료되지 않았습니다. 운영자 확인이 필요합니다.');},true),
+     button('격리 영역에서 복구 시험',async()=>{if(!await appConfirm('실제 자료를 바꾸지 않고 격리 영역에서 복구 시험 후 정리할까요?',{okLabel:'시험하기'}))return;const result=await api('backup-rehearse',{run_id:run.run_id,target_namespace:'drill'+crypto.randomUUID().replaceAll('-','').slice(0,12)});notice(result.verified&&result.cleanup?.verified?'격리 복구와 시험 자료 정리를 확인했습니다.':'복구 또는 정리 검증이 완료되지 않았습니다. 운영자 확인이 필요합니다.');},true),
      button('누락 자료 복구 계획 확인',async()=>{
       const preview=await api('backup-preview',{run_id:run.run_id,verify_hashes:true}),plan=preview.restore_plan;
       if(!preview.verification.verified||!plan){notice('백업 검증을 통과하지 못해 복구 계획을 만들지 않았습니다.');return;}
       if(plan.blocked){notice('기존 자료 충돌 또는 복구 한도 때문에 진행할 수 없습니다. 현재 자료는 변경되지 않았습니다.');return;}
       if(!plan.documents.missing&&!plan.media.missing){notice('복구할 누락 자료가 없습니다. 기존 자료는 변경되지 않았습니다.');return;}
       const confirmText=`교사 자료 복구를 실행할까요?\n\n복구 문서: ${plan.documents.missing}개\n복구 파일: ${plan.media.missing}개 (${plan.media.bytes}바이트)\n덮어쓰기: 0개 · 삭제: 0개\n\n계정·권한·개인정보 승인·게임 상태 등은 복구하지 않습니다. 서비스 유지보수 모드가 아니면 실행이 거부됩니다.`;
-      if(!confirm(confirmText))return;
+      if(!await appConfirm(confirmText,{okLabel:'복구하기',danger:true}))return;
       const operationId=crypto.randomUUID().replaceAll('-','');
       const restored=await api('backup-restore',{run_id:run.run_id,confirm_run_id:run.run_id,plan_sha256:plan.plan_sha256,operation_id:operationId});
       notice(`복구 ${restored.status==='complete'?'완료':'미실행'} · 문서 ${restored.restored_documents}개 · 파일 ${restored.restored_media}개`);

@@ -153,8 +153,8 @@
     const actButtons = el('div', null, {className:'focus-actions'});
     const startBtn = button('수업 집중 모드 시작', async () => {
       const t = titleInput.value.trim();
-      if (typeSelect.value === 'assignment' && !assignmentSelect.value) { alert('과제를 선택해 주세요.'); return; }
-      if (typeSelect.value !== 'assignment' && !t) { alert('활동 제목을 입력해 주세요.'); return; }
+      if (typeSelect.value === 'assignment' && !assignmentSelect.value) { appAlert('과제를 선택해 주세요.'); return; }
+      if (typeSelect.value !== 'assignment' && !t) { appAlert('활동 제목을 입력해 주세요.'); return; }
       try {
         await api('focus-session-start', {
           class_id: roomSelect.value,

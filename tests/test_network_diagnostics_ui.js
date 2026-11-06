@@ -22,7 +22,7 @@ function walk(node){return [node,...node.children.flatMap(walk)];}
     field:(parent,label,name,value,type)=>{const input=new Element(type==='number'?'input':'input','',{name,type,value});parent.append(new Element('label',label,{children:[input]}));return input;},
     button:(label,action)=>new Element('button',label,{onclick:action}),
     api:async(path,payload)=>{calls.push({path,payload});if(path==='network-test-create')return {run_id:'synthetic-run-id',join_token:'t'.repeat(43),start_at:new Date(Date.now()+90000).toISOString(),expires_at:new Date(Date.now()+900000).toISOString()};if(path.startsWith('network-test-status'))return {run_id:'synthetic-run-id',state:'complete',participant_count:2,max_devices:2,reports,start_at:new Date().toISOString(),expires_at:new Date(Date.now()+900000).toISOString()};if(path==='network-test-close')return {closed:true,deleted_reports:2};throw Error('unexpected API '+path);},
-    confirm:()=>true,location:{origin:'https://example.invalid'},URL,URLSearchParams,Date,
+    confirm:()=>true,appConfirm:async()=>true,appAlert(){},appPrompt:async(_m,o)=>o?.value??'',location:{origin:'https://example.invalid'},URL,URLSearchParams,Date,
     sessionStorage:{getItem:key=>storage.get(key)||null,setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)},
     setInterval:()=>1,clearInterval:()=>{},QRCode:class{constructor(node,options){qr.push(options.text);node.append(new Element('canvas'));}},
   };

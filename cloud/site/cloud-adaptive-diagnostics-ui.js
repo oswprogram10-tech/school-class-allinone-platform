@@ -160,7 +160,7 @@
     }, true));
 
     topBtns.append(button('학급에 진단 시작 (진단 문항 배포)', async () => {
-      if (!confirm('선택한 학급 학생들에게 이 진단 경로의 평가 문항을 배정할까요?')) return;
+      if (!await appConfirm('선택한 학급 학생들에게 이 진단 경로의 평가 문항을 배정할까요?', { okLabel: '배정하기' })) return;
       try {
         const res = await api('adaptive-path-launch', {
           class_id: roomSelect.value,
@@ -273,7 +273,7 @@
 
         if (rec && decStatus === 'pending') {
           actBox.append(button('승인', async () => {
-            const noteInput = prompt('학생에게 남길 배움 안내 메모 (선택):', '차근차근 배움 과제를 해결해 보세요.');
+            const noteInput = await appPrompt('학생에게 남길 배움 안내 메모 (선택):', { value: '차근차근 배움 과제를 해결해 보세요.', okLabel: '승인하기' });
             if (noteInput === null) return;
             try {
               await api('adaptive-path-decide', {
@@ -290,7 +290,7 @@
           }, true));
 
           actBox.append(button('해제', async () => {
-            if (!confirm(st.student_name + ' 학생의 개별 과제 배정을 제외할까요?')) return;
+            if (!await appConfirm(st.student_name + ' 학생의 개별 과제 배정을 제외할까요?', { okLabel: '제외하기', danger: true })) return;
             try {
               await api('adaptive-path-decide', {
                 class_id: cId,
