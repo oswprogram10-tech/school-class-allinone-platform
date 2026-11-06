@@ -11,11 +11,12 @@ const sessionState = $('session-state'), statusLine = $('market-status'), grid =
   paymentOrdersDialog = $('payment-orders-dialog'), paymentOrdersBody = $('payment-orders-body'),
   collectionsDialog = $('collections-dialog'), collectionList = $('collection-list'),
   collectionDetail = $('collection-detail'), collectionItems = $('collection-items'),
-  copyDialog = $('copy-dialog'), copyResult = $('copy-result');
+  copyDialog = $('copy-dialog'), copyResult = $('copy-result'), moreFilters = $('more-filters');
 
 let actor = null;
 let paymentConfig = { enabled: false };
 let handledHash = '';
+let filtersInitialized = false;
 let state = { tab: 'all', q: '', subject: '', grade: '', bundle: '', qtype: '', category: '',
   runtime: '', ready: '', standard: '', duration: '', device: '', material: '', review: '',
   material_subtype: '', app_kind: '',
@@ -55,6 +56,27 @@ function fmtBytes(value) {
   return (n / 1024 / 1024).toFixed(1) + ' MB';
 }
 function won(value) { return Number(value || 0).toLocaleString('ko-KR') + '원'; }
+
+function activeFilterCount(s) {
+  const keys = ['subject', 'grade', 'bundle', 'qtype', 'category', 'runtime', 'ready',
+    'standard', 'duration', 'device', 'material', 'review'];
+  let count = 0;
+  for (const key of keys) {
+    if (s && s[key] != null && String(s[key]).trim() !== '') count += 1;
+  }
+  if (s && s.tab === 'class_material') {
+    if (s.material_subtype) count += 1;
+    if (s.app_kind) count += 1;
+  }
+  return count;
+}
+function fitFilterValue(text) {
+  const value = String(text == null ? '' : text).trim();
+  return value === '미기록' ? 'unknown' : value;
+}
+function fitFilterLabel(value) {
+  return value === 'unknown' ? '미기록' : value;
+}
 
 async function loadPortOneSdk() {
   if (window.PortOne?.requestPayment) return window.PortOne;
@@ -120,7 +142,7 @@ async function finishReturnedPayment() {
     return;
   }
   if (!paymentId) {
-    popup('결제 확인 정보가 돌아오지 않았습니다. 테스트 결제 내역에서 상태를 확인해 주세요.', true);
+    popup('결제 확인 정보가 돌아오지 않았습니다. 결제 내역에서 상태를 확인해 주세요.', true);
     return;
   }
   try {
@@ -215,6 +237,7 @@ async function boot() {
   sessionState.textContent = (actor.name || '교사') + ' · 로그인됨';
   try { paymentConfig = await call('/api/marketplace/payments/config'); }
   catch { paymentConfig = { enabled: false }; }
+  $('open-payment-orders').hidden = paymentConfig.enabled !== true;
   await finishReturnedPayment();
   try {
     const reportAccess = await call('/api/marketplace/reports');
@@ -247,12 +270,24 @@ function syncControls() {
   $('filter-ready').value = state.ready;
   $('filter-standard').value = state.standard;
   $('filter-duration').value = state.duration;
-  $('filter-device').value = state.device;
-  $('filter-material').value = state.material;
+  $('filter-device').value = fitFilterLabel(state.device);
+  $('filter-material').value = fitFilterLabel(state.material);
   $('filter-review').value = state.review;
   if ($('filter-material-subtype')) $('filter-material-subtype').value = state.material_subtype;
   if ($('filter-app-kind')) $('filter-app-kind').value = state.app_kind;
+  if (!filtersInitialized) {
+    filtersInitialized = true;
+    if (activeFilterCount(state) > 0) moreFilters.open = true;
+  }
   applyFilterVisibility();
+  updateFilterCount();
+}
+function updateFilterCount() {
+  const badge = moreFilters.querySelector('.filter-count');
+  if (!badge) return;
+  const count = activeFilterCount(state);
+  badge.textContent = count ? '· ' + count + '개 적용' : '';
+  badge.hidden = count === 0;
 }
 function applyFilterVisibility() {
   for (const label of document.querySelectorAll('[data-filter]')) {
@@ -1096,8 +1131,8 @@ $('search-form').addEventListener('submit', event => {
   state.ready = $('filter-ready').value;
   state.standard = $('filter-standard').value.trim();
   state.duration = $('filter-duration').value;
-  state.device = $('filter-device').value.trim();
-  state.material = $('filter-material').value.trim();
+  state.device = fitFilterValue($('filter-device').value);
+  state.material = fitFilterValue($('filter-material').value);
   state.review = $('filter-review').value;
   state.detail = '';
   state.detailType = '';
@@ -1119,18 +1154,18 @@ for (const id of ['filter-subject', 'filter-grade', 'filter-bundle', 'filter-qty
     state.bundle = $('filter-bundle').value; state.qtype = $('filter-qtype').value; state.runtime = $('filter-runtime').value;
     state.ready = $('filter-ready').value;
     state.standard = $('filter-standard').value.trim(); state.duration = $('filter-duration').value;
-    state.device = $('filter-device').value.trim(); state.material = $('filter-material').value.trim();
+    state.device = fitFilterValue($('filter-device').value); state.material = fitFilterValue($('filter-material').value);
     state.review = $('filter-review').value;
-    writeHash(); search(true);
+    writeHash(); updateFilterCount(); search(true);
   });
 $('filter-category').addEventListener('change', () => {
-  state.category = $('filter-category').value.trim(); writeHash(); search(true);
+  state.category = $('filter-category').value.trim(); writeHash(); updateFilterCount(); search(true);
 });
 $('reset-filters').addEventListener('click', () => {
   state = { ...state, q: '', subject: '', grade: '', bundle: '', qtype: '', category: '', runtime: '', ready: '',
     standard: '', duration: '', device: '', material: '', review: '',
     material_subtype: '', app_kind: '', detail: '', detailType: '' };
-  writeHash(); syncControls(); search(true);
+  writeHash(); syncControls(); updateFilterCount(); search(true);
 });
 moreButton.addEventListener('click', () => search(false));
 $('detail-close').addEventListener('click', () => detailDialog.close());
@@ -1148,7 +1183,7 @@ $('open-collections').addEventListener('click', openCollections);
 $('open-payment-orders').addEventListener('click', async () => {
   paymentOrdersDialog.showModal();
   paymentOrdersBody.replaceChildren(Object.assign(document.createElement('p'), {
-    textContent: '테스트 결제 내역을 불러오는 중입니다…' }));
+    textContent: '결제 내역을 불러오는 중입니다…' }));
   try {
     const result = await call('/api/marketplace/payments/orders');
     paymentOrdersBody.replaceChildren();

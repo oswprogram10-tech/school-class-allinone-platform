@@ -89,3 +89,55 @@ test('Teacher submission and marketplace status badges distinguish all 8 states 
   assert.match(script, /ThinkGrow 서버 실행 가능 여부/);
   assert.match(script, /실행 준비 미완료 사유/);
 });
+
+function sourceFunction(name, params) {
+  const match = new RegExp('function ' + name + '\\(' + params + '\\) \\{([\\s\\S]*?)\\n\\}').exec(script);
+  assert.ok(match, name + ' is missing from marketplace.js');
+  return new Function(...params.split(',').map(value => value.trim()), match[1]);
+}
+
+test('Marketplace: search and type tabs stay outside the folded filters', () => {
+  const detailsStart = html.indexOf('<details');
+  const detailsEnd = html.indexOf('</details>', detailsStart);
+  assert.ok(detailsStart > -1 && detailsEnd > detailsStart, 'filters are wrapped in details');
+  assert.ok(html.indexOf('id="search-form"') < detailsStart);
+  assert.ok(html.indexOf('class="tab-row"') < detailsStart);
+  for (const id of ['filter-row', 'fit-row', 'reset-filters']) {
+    const at = html.indexOf('id="' + id + '"');
+    assert.ok(at > detailsStart && at < detailsEnd, id + ' stays inside the folded filters');
+  }
+  const openTag = /<details[^>]*id="more-filters"[^>]*>/.exec(html);
+  assert.ok(openTag, 'the details id is unchanged');
+  assert.doesNotMatch(openTag[0], /\bopen\b/, 'the filters start folded');
+});
+
+test('Marketplace: active filter count follows the search params rules', () => {
+  const count = sourceFunction('activeFilterCount', 's');
+  assert.equal(count({}), 0);
+  assert.equal(count({ subject: '과학', device: 'unknown' }), 2);
+  assert.equal(count({ q: '태양계' }), 0);
+  assert.equal(count({ tab: 'problem', material_subtype: 'pdf' }), 0);
+  assert.equal(count({ tab: 'class_material', material_subtype: 'pdf' }), 1);
+  assert.equal(count({ tab: 'class_material', material_subtype: 'pdf', app_kind: 'web_app' }), 2);
+});
+
+test("Marketplace: '미기록' is sent as unknown and shown back as 미기록", () => {
+  const toValue = sourceFunction('fitFilterValue', 'text');
+  const toLabel = sourceFunction('fitFilterLabel', 'value');
+  assert.equal(toValue(' 미기록 '), 'unknown');
+  assert.equal(toValue('태블릿'), '태블릿');
+  assert.equal(toValue(''), '');
+  assert.equal(toLabel('unknown'), '미기록');
+  assert.equal(toLabel('태블릿'), '태블릿');
+});
+
+test('Marketplace: no developer wording on the main screen', () => {
+  assert.doesNotMatch(html, /미기록=unknown/);
+  assert.doesNotMatch(html, /테스트 결제 내역/);
+  assert.doesNotMatch(script, /테스트 결제 내역/);
+  const button = /<button[^>]*id="open-payment-orders"[^>]*>([^<]*)<\/button>/.exec(html);
+  assert.ok(button, 'the payment orders button exists');
+  assert.equal(button[1].trim(), '결제 내역');
+  assert.match(button[0], /\bhidden\b/);
+  assert.match(script, /\$\('open-payment-orders'\)\.hidden = paymentConfig\.enabled/);
+});
