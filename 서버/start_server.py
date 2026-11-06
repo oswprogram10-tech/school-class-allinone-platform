@@ -239,13 +239,14 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
     def serve_essay_bundle(self, teacher=False):
         """Keep script order, but use one connection for classroom startup assets."""
         student_dir = '학생용_프로그램/'
+        dialog = (student_dir + 'app-dialog.js',)
         common = tuple(student_dir + name for name in (
             'essay.js', 'essay-extra.js', 'essay-toolkit.js'))
         tail = tuple(student_dir + name for name in (
             'essay-foundation.js', 'essay-curriculum.js', 'essay-stage2.js',
             'essay-stage3.js', 'essay-stage4.js'))
-        sources = (common + (student_dir + 'essay-setup.js', '교사용_프로그램/qrcode.min.js') + tail
-                   if teacher else (student_dir + 'essay-offline.js',) + common + tail)
+        sources = (dialog + common + (student_dir + 'essay-setup.js', '교사용_프로그램/qrcode.min.js') + tail
+                   if teacher else dialog + (student_dir + 'essay-offline.js',) + common + tail)
         try:
             modules = []
             for relative in sources:

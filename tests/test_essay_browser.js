@@ -52,7 +52,7 @@ function harness(saveRequest,readRequest,role='student') {
   });
   const intervals=[],timeouts=[],durations=[];
   const context=vm.createContext({console,document:{body:{dataset:{role}},getElementById:id=>elements[id],createElement:tag=>new Element(tag),createTextNode:text=>{const e=new Element('span');e.textContent=text;return e;}},
-    window:{addEventListener(){},removeEventListener(){}},location:{reload(){}},navigator:{onLine:true},confirm:()=>true,crypto:{randomUUID:require('node:crypto').randomUUID},
+    window:{addEventListener(){},removeEventListener(){}},location:{reload(){}},navigator:{onLine:true},confirm:()=>true,appConfirm:async()=>true,appAlert(){},appPrompt:async(_m,o)=>o?.value??'',crypto:{randomUUID:require('node:crypto').randomUUID},
     setTimeout:(fn,ms)=>{timeouts.push(fn);durations.push(ms);return timeouts.length;},clearTimeout(){},setInterval:(fn,ms)=>{intervals.push(fn);durations.push(ms);return intervals.length;},clearInterval(){},
     fetch:async(url,options)=>{
       if(url.includes('/session'))return {ok:false,status:401,json:async()=>({error:'login'})};
@@ -214,6 +214,7 @@ test('cloud school signup UI previews, applies without a password, resumes after
     fetch:async(url,options)=>{const body=JSON.parse(options.body);requests.push({url,body});return {ok:true,status:url.endsWith('/join-requests')?202:200,json:async()=>responses[url]};},
     navigator:{clipboard:{writeText:async()=>{}}},
     window:{confirm:()=>true,dispatchEvent:event=>{events.push(event);}},
+    appConfirm:async()=>true,appAlert(){},appPrompt:async(_m,o)=>o?.value??'',
     CustomEvent:class{constructor(type,options){this.type=type;this.detail=options.detail;}}
   });
   vm.runInContext(source,context);

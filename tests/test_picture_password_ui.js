@@ -78,6 +78,9 @@ function loadEssay() {
     setInterval() { return 0; }, clearInterval() {},
     navigator: { onLine: true },
     confirm: () => true,
+    appConfirm: async () => true,
+    appAlert() {},
+    appPrompt: async (_message, options) => options?.value ?? '',
     fetch: async (url, options) => {
       const body = options?.body ? JSON.parse(options.body) : null;
       requests.push({ url, body });
