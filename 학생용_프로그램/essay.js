@@ -3092,7 +3092,13 @@ async function recordsView(parent) {
     const heading=[...section.children].find(child=>child.tagName==='H2');
     return heading&&heading.textContent.trim()==='내 이메일 인증';
   });
-  if(emailCard)account.prepend(emailCard);
+  if(emailCard){
+    // Keep the "01 계정·보안" heading first; the email card belongs under it.
+    emailCard.remove();
+    const head=account.querySelector('.dashboard-card-head');
+    if(head)account.replaceChildren(head,emailCard,...[...account.children].filter(node=>node!==head));
+    else account.prepend(emailCard);
+  }
 }
 function studentHome(parent) {
   const box=card(parent,'오늘의 과제·학습 기록');

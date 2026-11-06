@@ -1968,6 +1968,22 @@ test('Settings view: records view groups panels in four numbered sections',async
   assert.ok(!text.includes('학습 분석·첨부·문구 관리가 추가되었습니다'),'obsolete change notice is removed');
 });
 
+test('Settings view: the online email card sits under the 01 account heading',async()=>{
+  const h=harness(async()=>({ok:true,json:async()=>({})}),undefined,'teacher');
+  vm.runInContext('classId="";classes=[];',h.context);
+  h.context.api=async()=>[];
+  // The online build's email wrapper draws its card before recordsView runs.
+  const email=new Element('section');email.className='card';
+  const title=new Element('h2');title.textContent='내 이메일 인증';email.append(title);
+  h.elements.workspace.append(email);
+  await vm.runInContext("recordsView($('workspace'))",h.context);
+  const account=h.elements.workspace.children.find(n=>n instanceof Element&&n.id==='settings-account');
+  assert.ok(account);
+  assert.equal(account.children[0].className,'dashboard-card-head','the numbered heading stays first');
+  assert.equal(account.children[1],email,'the email card follows the heading');
+  assert.ok(!h.elements.workspace.children.includes(email),'the email card is no longer a top-level card');
+});
+
 test('Form fields: checkbox comes before its label text',async()=>{
   const h=harness(async()=>({ok:true,json:async()=>({})}));
   const host=new Element('div');
