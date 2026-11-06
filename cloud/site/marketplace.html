@@ -303,8 +303,19 @@
       </section>
     </div>
   </dialog>
+  <dialog id="confirm-dialog" class="market-dialog confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <div class="dialog-head"><h2 id="confirm-title">확인</h2></div>
+    <div class="dialog-body">
+      <p id="confirm-message"></p>
+      <div class="dialog-actions">
+        <button class="pill pill-ghost" type="button" id="confirm-cancel">취소</button>
+        <button class="pill pill-solid" type="button" id="confirm-ok">확인</button>
+      </div>
+    </div>
+  </dialog>
 </main>
 
+<script src="/market-confirm.js"></script>
 <script src="/marketplace.js"></script>
 <script src="/app-converter.js"></script>
 </body>

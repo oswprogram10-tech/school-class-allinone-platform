@@ -12,7 +12,7 @@ raw,manifest=package({'index.html':b'<h1>Preview</h1><script>try{top.document.bo
 print(json.dumps({'zip_base64':base64.b64encode(raw).decode(),'manifest':manifest,'preview_html':preview_document(raw)}))`],{cwd:root,encoding:'utf8'}));
 const edge=join(process.env['ProgramFiles(x86)']||'C:/Program Files (x86)','Microsoft/Edge/Application/msedge.exe');
 const profile=mkdtempSync(join(output,'profile-'));let browser,ws,next=0;const pending=new Map();
-const mock=`window.__calls=[];window.__previewReady=false;window.confirm=()=>true;
+const mock=`window.__calls=[];window.__previewReady=false;
 addEventListener('message',e=>{if(e.data?.previewReady)window.__previewReady=true});
 window.fetch=async(url,options={})=>{const action=String(url).split('/').pop(),data=options.body?JSON.parse(options.body):null;window.__calls.push({action,data});
 const mine={id:'a'.repeat(32),title:'내 앱',status:'ready'},review={id:'b'.repeat(32),title:'검토할 앱',status:'ready'};
@@ -20,7 +20,7 @@ const result=action==='mine'?{jobs:[mine]}:action==='pending'?{jobs:[review]}:ac
 return new Response(JSON.stringify(result),{status:200,headers:{'Content-Type':'application/json'}})};`;
 const server=createServer((req,res)=>{
   const name=req.url==='/'?'marketplace.html':req.url.slice(1);
-  if(!['marketplace.html','marketplace.css','public-home.css','app-converter.js'].includes(name)){res.writeHead(404);res.end();return;}
+  if(!['marketplace.html','marketplace.css','public-home.css','market-confirm.js','app-converter.js'].includes(name)){res.writeHead(404);res.end();return;}
   let data=readFileSync(join(root,'cloud/site',name));
   if(name==='marketplace.html')data=Buffer.from(data.toString().replace('<script src="/marketplace.js"></script>','').replace('<script src="/app-converter.js">','<script>'+mock+'</script><script src="/app-converter.js">'));
   res.setHeader('Content-Type',name.endsWith('.js')?'application/javascript':name.endsWith('.css')?'text/css':'text/html; charset=utf-8');res.end(data);
@@ -48,7 +48,9 @@ try{
   assert.equal(await evaluate(`document.body.dataset.escaped`),undefined);
   assert.equal(await evaluate(`document.querySelector('#converter-approve').hidden`),true);
   await evaluate(`document.querySelectorAll('#converter-jobs button')[1].click()`);await until(`!document.querySelector('#converter-approve').hidden && !document.querySelector('#converter-approve').disabled`);
-  await evaluate(`document.querySelector('#converter-approve').click()`);await until(`window.__calls.some(c=>c.action==='approve')`);
+  await evaluate(`document.querySelector('#converter-approve').click()`);await until(`document.querySelector('#confirm-dialog')?.open===true`);
+  assert.equal(await evaluate(`document.querySelector('#confirm-dialog').open`),true);
+  await evaluate(`document.querySelector('#confirm-ok').click()`);await until(`window.__calls.some(c=>c.action==='approve')`);
   assert.equal(await evaluate(`window.__calls.find(c=>c.action==='approve').data.id`),'b'.repeat(32));
   await evaluate(`document.querySelector('#converter-name').value='새 앱';document.querySelector('#converter-rights').checked=true;
     const raw=atob(${JSON.stringify(fixture.zip_base64)}),bytes=Uint8Array.from(raw,c=>c.charCodeAt(0)),transfer=new DataTransfer();transfer.items.add(new File([bytes],'synthetic.zip',{type:'application/zip'}));document.querySelector('#converter-file').files=transfer.files;document.querySelector('#converter-form').requestSubmit();`);
@@ -56,7 +58,7 @@ try{
   await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});
   assert.equal(await evaluate(`document.documentElement.scrollWidth<=innerWidth+1`),true);
   const shot=await send('Page.captureScreenshot',{format:'png'});writeFileSync(join(output,'mobile.png'),Buffer.from(shot.data,'base64'));
-  console.log(JSON.stringify({status:'passed',checks:9,synthetic_only:true}));
+  console.log(JSON.stringify({status:'passed',checks:10,synthetic_only:true}));
 }catch(error){console.error(await evaluate(`JSON.stringify({notice:document.querySelector('#converter-notice')?.textContent,calls:window.__calls,open:document.querySelector('#converter-dialog')?.open})`).catch(()=>''));throw error;}finally{
   if(ws?.readyState===1)try{await Promise.race([send('Browser.close'),sleep(1500)]);}catch{}
   ws?.close();browser?.kill();await new Promise(r=>server.close(r));await sleep(800);

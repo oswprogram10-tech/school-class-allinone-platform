@@ -40,7 +40,7 @@ async function call(path, body) {
 function popup(message, isError = false) {
   statusLine.textContent = message;
   statusLine.classList.toggle('error', isError);
-  if (isError) window.alert(message);
+  if (isError) window.marketAlert?.(message);
 }
 
 function fmtDate(value) {
@@ -718,14 +718,14 @@ function renderDetail(detail) {
   }
   if (isMaterial) {
     actions.append(actionButton('파일 다운로드', true, async () => {
-      const confirmed = window.confirm('수업 자료 파일을 내려받을까요? 파일 형식·크기·SHA-256은 서버가 검증합니다.');
+      const confirmed = await marketConfirm('수업 자료 파일을 내려받을까요? 파일 형식·크기·SHA-256은 서버가 검증합니다.', { okLabel: '내려받기' });
       if (!confirmed) return;
       download('class_material', detail.id, detail.version);
       popup('다운로드를 시작했습니다. 브라우저 저장 위치를 확인하세요.');
     }));
     if (detail.is_owner) {
       actions.append(actionButton('자료 게시 철회', false, async () => {
-        if (!window.confirm('이 수업 자료의 게시를 철회할까요? 철회된 자료는 신규 검색과 다운로드가 차단됩니다.')) return;
+        if (!await marketConfirm('이 수업 자료의 게시를 철회할까요? 철회된 자료는 신규 검색과 다운로드가 차단됩니다.', { okLabel: '게시 철회', danger: true })) return;
         await call('/api/class-materials/withdraw', { id: detail.id });
         popup('자료 게시를 철회했습니다.');
         detailDialog.close();
@@ -763,7 +763,7 @@ function renderDetail(detail) {
     }
   } else if (isProblem) {
     actions.append(actionButton('내 문제은행에 담기', true, async () => {
-      const confirmed = window.confirm('이 자료를 내 문제은행에 독립 사본으로 가져올까요? 상세 내용을 확인했습니다.');
+      const confirmed = await marketConfirm('이 자료를 내 문제은행에 독립 사본으로 가져올까요? 상세 내용을 확인했습니다.', { okLabel: '가져오기' });
       if (!confirmed) return;
       const preview = await call('/api/essay/problem-share-detail?id=' + encodeURIComponent(detail.id));
       await call('/api/essay/package-import', {
@@ -777,13 +777,13 @@ function renderDetail(detail) {
     note.textContent = '승인·배포 해시가 일치하는 서버형 게임만 내 계정에 설치됩니다. 아래 “설치 후 바로 배정”은 기존 승인·설치 계약으로 실행본을 설치하고 성찰 활동을 배정하며, 수업 시작은 게임 관제실의 학급 방에서 이 설치 ID로 진행합니다.';
     actions.append(note);
     actions.append(actionButton('설치 후 바로 배정', true, async () => {
-      const confirmed = window.confirm('승인된 서버형 실행본을 내 계정에 설치하고 선택한 학급에 성찰 활동을 배정할까요? 철회·미승인·실행 불가 상태이면 설치되지 않습니다.');
+      const confirmed = await marketConfirm('승인된 서버형 실행본을 내 계정에 설치하고 선택한 학급에 성찰 활동을 배정할까요? 철회·미승인·실행 불가 상태이면 설치되지 않습니다.', { okLabel: '설치하고 배정' });
       if (!confirmed) return;
       openCopy(detail);
     }));
   } else {
     actions.append(actionButton('내 게임에 추가(설치)', true, async () => {
-      const confirmed = window.confirm('이 게임을 내 계정의 설치 목록으로 복사할까요? 상세 내용과 검증 결과를 확인했습니다.');
+      const confirmed = await marketConfirm('이 게임을 내 계정의 설치 목록으로 복사할까요? 상세 내용과 검증 결과를 확인했습니다.', { okLabel: '복사하기' });
       if (!confirmed) return;
       await call('/api/games/shares/' + encodeURIComponent(detail.id) + '/install', { reviewed: true });
       popup('내 게임 목록에 설치했습니다. 게임 관제실에서 확인하세요.');
@@ -794,7 +794,7 @@ function renderDetail(detail) {
   }
   actions.append(collectionControl(detail));
   actions.append(actionButton('파일 다운로드', false, async () => {
-    const confirmed = window.confirm('게시 버전의 파일을 내려받을까요? 파일명·형식·크기·SHA-256은 서버가 검증합니다.');
+    const confirmed = await marketConfirm('게시 버전의 파일을 내려받을까요? 파일명·형식·크기·SHA-256은 서버가 검증합니다.', { okLabel: '내려받기' });
     if (!confirmed) return;
     download(kind, detail.id, detail.version);
     popup('다운로드를 시작했습니다. 브라우저 저장 위치를 확인하세요.');
@@ -805,7 +805,7 @@ function renderDetail(detail) {
     reason.setAttribute('aria-label', '자료 신고 사유');
     actions.append(reason, actionButton(isProblem ? '문항 신고' : '게임 신고', false, async () => {
       if (!reason.value.trim()) throw Error('신고 사유를 입력해 주세요.');
-      if (!window.confirm('이 게시 자료를 검토 요청할까요? 신고 내용은 교사 검토자에게 전달됩니다.')) return;
+      if (!await marketConfirm('이 게시 자료를 검토 요청할까요? 신고 내용은 교사 검토자에게 전달됩니다.', { okLabel: '검토 요청' })) return;
       const response = isProblem
         ? await call('/api/marketplace/problem/' + encodeURIComponent(detail.id) + '/report', { reason: reason.value.trim() })
         : await call('/api/marketplace/game/' + encodeURIComponent(detail.id) + '/report', { reason: reason.value.trim() });
@@ -897,7 +897,7 @@ function renderCollections() {
     const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'pill pill-ghost';
     remove.textContent = '삭제';
     remove.addEventListener('click', async () => {
-      if (!window.confirm(`‘${row.name}’ 컬렉션을 삭제할까요? 담긴 참조 목록만 삭제되며 원본 자료는 유지됩니다.`)) return;
+      if (!await marketConfirm(`‘${row.name}’ 컬렉션을 삭제할까요? 담긴 참조 목록만 삭제되며 원본 자료는 유지됩니다.`, { okLabel: '삭제', danger: true })) return;
       await call('/api/marketplace/collections/' + encodeURIComponent(row.id) + '/delete', {});
       if (state.openCollection === row.id) { state.openCollection = ''; collectionDetail.hidden = true; }
       await loadCollections();
@@ -958,7 +958,7 @@ function renderCollectionItems(detail) {
     up.disabled = index === 0;
     down.disabled = index === items.length - 1;
     const remove = actionButton('빼기', false, async () => {
-      if (!window.confirm('이 자료를 컬렉션에서 뺄까요? 원본 게시 자료는 삭제되지 않습니다.')) return;
+      if (!await marketConfirm('이 자료를 컬렉션에서 뺄까요? 원본 게시 자료는 삭제되지 않습니다.', { okLabel: '빼기', danger: true })) return;
       await call('/api/marketplace/collections/' + encodeURIComponent(detail.id) + '/items/remove',
         { item_id: item.id });
       await openCollection(detail.id); await loadCollections();
@@ -1162,6 +1162,7 @@ for (const id of ['filter-subject', 'filter-grade', 'filter-bundle', 'filter-qty
     state.device = fitFilterValue($('filter-device').value); state.material = fitFilterValue($('filter-material').value);
     state.review = $('filter-review').value;
     Object.assign(state, materialFilterState($('filter-material-subtype')?.value, $('filter-app-kind')?.value));
+    if (state.material_subtype !== 'app' && $('filter-app-kind')) $('filter-app-kind').value = '';
     writeHash(); updateFilterCount(); applyFilterVisibility(); search(true);
   });
 $('filter-category').addEventListener('change', () => {
@@ -1217,7 +1218,7 @@ $('open-payment-orders').addEventListener('click', async () => {
         box.append(actionButton('테스트 결제 환불', false, async () => {
           const reason = window.prompt('환불 사유를 5~500자로 입력해 주세요.');
           if (!reason || reason.trim().length < 5) return;
-          if (!window.confirm(`${won(order.amount_krw)} 테스트 결제를 환불할까요? 확인된 환불은 이용 권한도 회수됩니다.`)) return;
+          if (!await marketConfirm(`${won(order.amount_krw)} 테스트 결제를 환불할까요? 확인된 환불은 이용 권한도 회수됩니다.`, { okLabel: '환불하기', danger: true })) return;
           const updated = await call('/api/marketplace/payments/refund', {
             order_id: order.order_id, reason: reason.trim(),
           });
@@ -1251,7 +1252,7 @@ $('collection-form').addEventListener('submit', async event => {
 });
 $('collection-delete').addEventListener('click', async () => {
   if (!state.openCollection) return;
-  if (!window.confirm('이 컬렉션을 삭제할까요? 담긴 참조 목록만 삭제되며 원본 자료는 유지됩니다.')) return;
+  if (!await marketConfirm('이 컬렉션을 삭제할까요? 담긴 참조 목록만 삭제되며 원본 자료는 유지됩니다.', { okLabel: '삭제', danger: true })) return;
   try {
     await call('/api/marketplace/collections/' + encodeURIComponent(state.openCollection) + '/delete', {});
     state.openCollection = ''; collectionDetail.hidden = true;
@@ -1284,7 +1285,7 @@ $('open-reports').addEventListener('click', async () => {
           popup('신고 검토를 완료했습니다.'); $('open-reports').click();
         }));
         box.append(actionButton('게시 중단으로 처리', true, async () => {
-          if (!window.confirm(`해당 ${typeName}의 신규 조회와 다운로드를 막을까요?`)) return;
+          if (!await marketConfirm(`해당 ${typeName}의 신규 조회와 다운로드를 막을까요?`, { okLabel: '막기', danger: true })) return;
           await call('/api/marketplace/reports/' + encodeURIComponent(item.id) + '/review',
             { decision: 'withdrawn', note: note.value.trim() });
           popup(`신고 검토와 ${typeName} 게시 중단을 기록했습니다.`); $('open-reports').click();
@@ -1358,30 +1359,30 @@ if (materialUploadForm) {
     const fileInput = $('mat-file') || $('material-file');
     const file = fileInput?.files?.[0];
     if (!file) {
-      alert('업로드할 파일을 선택해 주세요.');
+      window.marketAlert?.('업로드할 파일을 선택해 주세요.');
       return;
     }
     const stSelect = $('mat-subtype') || $('material-subtype');
     const subtype = stSelect?.value;
     if (!subtype) {
-      alert('자료 구분을 선택해 주세요.');
+      window.marketAlert?.('자료 구분을 선택해 주세요.');
       return;
     }
     const appKindSelect = $('mat-app-kind') || $('material-app-kind');
     const appKind = subtype === 'app' ? (appKindSelect?.value || '') : '';
     if (subtype === 'app' && !appKind) {
-      alert('애플리케이션 유형(웹 앱 / 설치형)을 선택해 주세요.');
+      window.marketAlert?.('애플리케이션 유형(웹 앱 / 설치형)을 선택해 주세요.');
       return;
     }
     const titleInput = $('mat-title') || $('material-title');
     const title = titleInput?.value.trim();
     if (!title) {
-      alert('자료 제목을 입력해 주세요.');
+      window.marketAlert?.('자료 제목을 입력해 주세요.');
       return;
     }
     const rightsCheck = $('mat-rights') || $('material-rights');
     if (rightsCheck && !rightsCheck.checked) {
-      alert('저작권 및 개인정보 미포함 확인에 동의해 주세요.');
+      window.marketAlert?.('저작권 및 개인정보 미포함 확인에 동의해 주세요.');
       return;
     }
 
@@ -1456,7 +1457,7 @@ if (materialUploadForm) {
       await search(true);
     } catch (err) {
       if (materialUploadStatus) materialUploadStatus.textContent = '업로드 실패: ' + err.message;
-      alert('자료 업로드 중 오류가 발생했습니다: ' + err.message);
+      window.marketAlert?.('자료 업로드 중 오류가 발생했습니다: ' + err.message);
     } finally {
       if (submitBtn) submitBtn.disabled = false;
     }
