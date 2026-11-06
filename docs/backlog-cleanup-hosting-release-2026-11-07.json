@@ -1,0 +1,25 @@
+{
+  "source_version": "sites/schoolclassscorecheck/versions/ba3618aa2f33b131",
+  "paths": [
+    "/offline-register.js",
+    "/school-admin.html",
+    "/school-admin.js"
+  ],
+  "files_published": true,
+  "paths_already_present": [
+    "/offline-register.js",
+    "/school-admin.html",
+    "/school-admin.js"
+  ],
+  "version": "sites/schoolclassscorecheck/versions/32878def31678d1b",
+  "release": "sites/schoolclassscorecheck/releases/1794001569433000",
+  "verified": true,
+  "mismatches": [],
+  "config_preserved": true,
+  "unrelated_files_preserved": true,
+  "sha256": {
+    "/offline-register.js": "3bb6d0bf786e95c758b67388727a040fa4da0cc8bbdb83cb0dd1f0070e367c6f",
+    "/school-admin.html": "b605882cca826a3c3a6d74a15c7036ed14a7471ca2bf3cd7d40eb7b2f9eb98d2",
+    "/school-admin.js": "0c61dc824fb78af1c9c83839a0259cc8fd61626f4b9a482e80dfb887e1ddb715"
+  }
+}
