@@ -172,10 +172,13 @@ test('Marketplace: no browser confirm or alert dialogs remain', () => {
   const converterCode = stripComments(appConverterScript);
   assert.doesNotMatch(marketplaceCode, /\b(window\.)?(confirm|alert)\(/);
   assert.doesNotMatch(converterCode, /\b(window\.)?(confirm|alert)\(/);
+  assert.doesNotMatch(marketplaceCode, /\b(window\.)?prompt\(/);
+  assert.doesNotMatch(converterCode, /\b(window\.)?prompt\(/);
+  assert.equal((marketplaceCode.match(/await marketPrompt\(/g) || []).length, 3);
   const calls = (marketplaceCode.match(/marketConfirm\(/g) || []).length
     + (converterCode.match(/marketConfirm\(/g) || []).length;
   assert.ok(calls >= 13, 'marketConfirm is used for every confirmation (' + calls + ')');
-  for (const id of ['confirm-dialog', 'confirm-ok', 'confirm-cancel']) {
+  for (const id of ['confirm-dialog', 'confirm-ok', 'confirm-cancel', 'confirm-field', 'confirm-input']) {
     assert.match(html, new RegExp('id="' + id + '"'));
   }
   const confirmAt = html.indexOf('src="/market-confirm.js"');
@@ -241,6 +244,49 @@ test('Marketplace: confirm dialog resolves true on OK and false on cancel or Esc
 
   answer = ask('알림입니다.', { alertOnly: true, okLabel: '확인' });
   assert.equal(cancel.hidden, true);
+  ok.emit('click');
+  assert.equal(await answer, true);
+});
+
+test('Marketplace: prompt mode resolves the typed text on OK and null on cancel or Esc', async () => {
+  const vm = require('node:vm');
+  function fakeElement() {
+    const handlers = new Map();
+    return {
+      hidden: false, textContent: '', value: '', open: false, focused: 0,
+      classList: { values: new Set(), add(n) { this.values.add(n); }, remove(n) { this.values.delete(n); } },
+      addEventListener(type, h) { handlers.set(type, [...(handlers.get(type) || []), h]); },
+      removeEventListener(type, h) { handlers.set(type, (handlers.get(type) || []).filter(x => x !== h)); },
+      emit(type, event = { preventDefault() {} }) { for (const h of [...(handlers.get(type) || [])]) h(event); },
+      showModal() { this.open = true; },
+      close() { this.open = false; },
+      focus() { this.focused += 1; },
+    };
+  }
+  const [dialog, title, message, ok, cancel, field, input] = Array.from({ length: 7 }, fakeElement);
+  const context = { window: {}, document: { activeElement: null, getElementById: () => null } };
+  vm.runInNewContext(confirmScript, context);
+  const ask = context.window.createMarketConfirm({ dialog, title, message, ok, cancel, field, input });
+
+  let answer = ask('승인 의견?', { prompt: { value: '확인 완료' } });
+  assert.equal(field.hidden, false);
+  assert.equal(input.value, '확인 완료');
+  assert.equal(input.focused, 1);
+  input.value = '서명 확인';
+  ok.emit('click');
+  assert.equal(await answer, '서명 확인');
+
+  answer = ask('반려 사유?', { prompt: {} });
+  assert.equal(input.value, '');
+  cancel.emit('click');
+  assert.equal(await answer, null);
+
+  answer = ask('환불 사유?', { prompt: {} });
+  dialog.emit('cancel');
+  assert.equal(await answer, null);
+
+  answer = ask('그냥 확인?');
+  assert.equal(field.hidden, true);
   ok.emit('click');
   assert.equal(await answer, true);
 });

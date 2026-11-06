@@ -63,6 +63,9 @@
 .market-dialog::backdrop { background: color-mix(in srgb, var(--tg-text) 45%, transparent); }
 .confirm-dialog { max-width: 440px; }
 .confirm-dialog .dialog-actions { justify-content: flex-end; }
+.confirm-field { display: block; margin: 0 0 12px; }
+.confirm-field[hidden] { display: none; }
+.confirm-field textarea { box-sizing: border-box; width: 100%; min-height: 88px; padding: 9px 10px; border: 1px solid var(--tg-line-strong); border-radius: var(--tg-radius-sm); font: inherit; background: var(--tg-surface); color: var(--tg-text); resize: vertical; }
 .pill-danger { background: var(--tg-danger); border-color: var(--tg-danger); color: var(--tg-on-accent); }
 .pill-danger:hover { filter: brightness(1.08); }
 .dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--tg-line); position: sticky; top: 0; background: var(--tg-surface); }

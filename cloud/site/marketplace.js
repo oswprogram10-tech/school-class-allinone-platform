@@ -743,7 +743,7 @@ function renderDetail(detail) {
       reviewBox.append(reviewNotice);
       if (!detail.is_owner) {
         reviewBox.append(actionButton('앱 검토 승인', true, async () => {
-          const notes = window.prompt('승인 검토 의견을 입력하세요 (선택):', '코드 서명 및 안전성 확인 완료');
+          const notes = await marketPrompt('승인 검토 의견을 입력하세요 (선택):', { value: '코드 서명 및 안전성 확인 완료', title: '앱 검토 승인', okLabel: '승인' });
           if (notes === null) return;
           await call('/api/class-materials/review', { id: detail.id, approved: true, notes: notes || '' });
           popup('애플리케이션을 승인했습니다.');
@@ -751,7 +751,7 @@ function renderDetail(detail) {
           await search(true);
         }));
         reviewBox.append(actionButton('앱 반려', false, async () => {
-          const notes = window.prompt('반려 사유를 입력하세요:');
+          const notes = await marketPrompt('반려 사유를 입력하세요:', { title: '앱 반려', okLabel: '반려', danger: true });
           if (!notes) return;
           await call('/api/class-materials/review', { id: detail.id, approved: false, notes });
           popup('애플리케이션을 반려했습니다.');
@@ -1216,7 +1216,7 @@ $('open-payment-orders').addEventListener('click', async () => {
       box.append(title, summary);
       if (order.status === 'paid') {
         box.append(actionButton('테스트 결제 환불', false, async () => {
-          const reason = window.prompt('환불 사유를 5~500자로 입력해 주세요.');
+          const reason = await marketPrompt('환불 사유를 5~500자로 입력해 주세요.', { title: '테스트 결제 환불', okLabel: '다음' });
           if (!reason || reason.trim().length < 5) return;
           if (!await marketConfirm(`${won(order.amount_krw)} 테스트 결제를 환불할까요? 확인된 환불은 이용 권한도 회수됩니다.`, { okLabel: '환불하기', danger: true })) return;
           const updated = await call('/api/marketplace/payments/refund', {
