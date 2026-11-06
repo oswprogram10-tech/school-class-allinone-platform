@@ -6,7 +6,16 @@ async function onboardingView(parent) {
   teacherSetup=await api('teacher-setup');const savedSetup=teacherSetup,doc=savedSetup.document;
   const box=card(parent,savedSetup.completed?'내 운영 설정':'처음 사용하기 · 교사 개인 운영 설정');
   empty(box,'설정은 로그인한 교사 계정에만 저장됩니다. 설정 완료는 실물 기기·학교망 시험 통과나 학교 승인 완료가 아닙니다. 다른 교사의 설정·학생 기록은 바꾸지 않습니다.');
-  const pages=[el('section'),el('section'),el('section'),el('section')],progress=el('p',null,{role:'status'}),controls=el('div',null,{className:'actions'});box.append(progress);
+  const stepNames=['기기·학교망','로그인 목표','개인정보','AI 계정'];
+  const steps=el('ol',null,{className:'setup-steps'});
+  const stepItems=stepNames.map((name,index)=>{
+    const item=el('li');
+    item.append(el('span',String(index+1),{className:'setup-step-number'}),el('span',name,{className:'setup-step-name'}));
+    steps.append(item);
+    return item;
+  });
+  box.append(steps);
+  const pages=[el('section'),el('section'),el('section'),el('section')],progress=el('p',null,{role:'status',className:'setup-progress-text'}),controls=el('div',null,{className:'actions setup-controls'});box.append(progress);
   pages.forEach(p=>box.append(p));let step=0;const school=field(pages[0],'학교 표시 이름 (선택)','setupSchool',doc.school);
   pages[0].append(el('h3','1. 실물 기기·학교망 확인'));
   const devices={};[['pc','교사/학생 PC'],['phone','스마트폰'],['chromebook','크롬북'],['tablet','태블릿']].forEach(([key,label])=>{devices[key]=field(pages[0],label+' 수','device_'+key,doc.devices[key],'number');devices[key].min=0;devices[key].max=100;devices[key].step=1;});
@@ -57,11 +66,11 @@ async function onboardingView(parent) {
   empty(pages[3],'실제 호출 비용은 선택한 OpenAI·Claude·Gemini 계정에 발생합니다. 키·모델·사용 체크·외부 전송 승인·매 요청 미리보기가 모두 필요합니다. 키가 없다면 AI 없이 직접 채점할 수 있습니다.');
   const acknowledge=field(pages[3],'설정 저장과 실제 시험·학교 승인은 다르며, 미확인 사항이 남을 수 있음을 확인했습니다.','setupAcknowledged','','checkbox');acknowledge.checked=doc.acknowledged;
   function payload(complete){return {revision:savedSetup.revision,complete,document:{school:school.value,devices:Object.fromEntries(Object.entries(devices).map(([k,v])=>[k,Number(v.value)])),device_test:{status:physical.state.value,date:physical.day.value,notes:physical.notes.value},network:{name:networkName.value,status:network.state.value,date:network.day.value,notes:network.notes.value,tested_devices:Number(networkCount.value)},login_target_seconds:Number(target.value),acknowledged:acknowledge.checked},policy:{...Object.fromEntries(Object.entries(policyFields).map(([k,v])=>[k,v.value])),approved:policyApproved.checked,external_ai_approved:external.checked},ai_account:{revision:account.revision,provider_id:provider.value,api_key:keyInput.value,model:model.value,enabled:aiEnabled.checked,remove_key:remove.checked}};}
-  async function save(complete){teacherSetup=await api('teacher-setup-save',payload(complete));keyInput.value='';beforeNavigate=async()=>{};await render('dashboard');notice(complete?'개인 운영 설정을 저장했습니다. 미시험·정책 미확정 상태는 그대로 표시됩니다.':'입력한 설정을 임시 저장했습니다. 다음 로그인에서 이어서 설정할 수 있습니다.');}
+  async function save(complete){teacherSetup=await api('teacher-setup-save',payload(complete));keyInput.value='';beforeNavigate=async()=>{};await render('dashboard');notice(complete?'개인 운영 설정을 저장했습니다. 미시험·정책 미확정 상태는 그대로 표시됩니다.':'입력한 설정을 임시 저장했습니다. 대시보드의 \'설정 이어서 하기\'에서 이어서 설정할 수 있습니다.');}
   const prev=button('이전 단계',()=>{step--;draw();},true),next=button('다음 단계',()=>{step++;draw();}),finish=button('설정 저장 후 시작',()=>save(true));
   const draft=button('임시 저장하고 나중에 설정',()=>save(false),true);add(controls,prev,next,finish,draft);box.append(controls);
   let dirty=false;pages.forEach(p=>{p.addEventListener('input',()=>dirty=true);p.addEventListener('change',()=>dirty=true);});beforeNavigate=async()=>{if(dirty&&!confirm('아직 저장하지 않은 설정이 있습니다. 저장하지 않고 이동할까요?'))throw Error('설정 화면에서 저장하거나 계속 입력해 주세요.');};
-  function draw(){progress.textContent=(step+1)+' / 4 단계';pages.forEach((p,i)=>p.hidden=i!==step);prev.hidden=step===0;next.hidden=step===3;finish.hidden=step!==3;}draw();
+  function draw(){progress.textContent=(step+1)+' / 4 단계';stepItems.forEach((item,index)=>{item.className=index===step?'is-current':index<step?'is-done':'';if(index===step)item.setAttribute('aria-current','step');else if(typeof item.removeAttribute==='function')item.removeAttribute('aria-current');});pages.forEach((p,i)=>p.hidden=i!==step);prev.hidden=step===0;next.hidden=step===3;finish.hidden=step!==3;}draw();
 }
 
 function setupSummary(parent) {

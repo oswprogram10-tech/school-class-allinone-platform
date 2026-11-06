@@ -82,6 +82,8 @@ button.secondary,.button.secondary{background:transparent;color:var(--tg-text);b
 input,textarea,select{width:100%;font:inherit;color:var(--tg-text);border:1px solid var(--tg-line-strong);border-radius:var(--tg-radius-sm);padding:10px var(--tg-space-2);background:var(--tg-surface)}
 label{display:block;margin:var(--tg-space-2) 0}textarea{resize:vertical;min-height:130px}textarea.answer{min-height:300px;font-size:var(--tg-text-lg);line-height:1.8}
 input[type=checkbox]{width:auto;margin-right:10px}.card{padding:var(--tg-space-4);background:var(--tg-surface);border:1px solid var(--tg-line);border-radius:var(--tg-radius);box-shadow:var(--tg-shadow);margin:var(--tg-space-3) 0}.narrow{max-width:520px;margin:20px auto}
+label.check-field{display:flex;align-items:flex-start;gap:10px}
+label.check-field input[type=checkbox]{flex:0 0 auto;width:20px;height:20px;margin:2px 0 0}
 .layout{display:grid;grid-template-columns:260px 1fr;gap:24px}.sidebar{align-self:start}.sidebar button{display:block;width:100%;margin:8px 0;text-align:left}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.muted{color:var(--tg-text-muted)}.chip{border-radius:var(--tg-radius-pill);background:var(--tg-accent-soft);color:var(--tg-accent-text);padding:3px 10px;font-size:var(--tg-text-sm)}
 #notice:empty{display:none}#notice{background:var(--tg-warning-soft);color:var(--tg-warning);padding:var(--tg-space-2) var(--tg-space-3);border-radius:var(--tg-radius-sm);white-space:pre-wrap}.error{color:var(--tg-danger)}.saved{color:var(--tg-accent-text)}
@@ -5182,4 +5184,157 @@ body.teacher-work-view #workspace button.secondary.danger-action:hover { backgro
   body.teacher-work-view #workspace .report-row-more { grid-row: 3; }
   body.teacher-work-view #workspace .problem-row { grid-template-columns: minmax(0, 1fr); }
   body.teacher-work-view #workspace .problem-row-actions { grid-column: 1; grid-row: 2; justify-content: flex-start; }
+}
+
+/* UI-PLT-07 setup flow, grouped records and setup wizard */
+body.dashboard-view #workspace .setup-callout {
+  margin: 0 0 var(--tg-space-5);
+  padding: 20px 24px 20px 20px;
+  border: 1px solid var(--bp-ink);
+  border-left: 4px solid var(--tg-warning);
+  border-radius: var(--tg-radius-sm);
+  background: var(--tg-surface);
+  box-shadow: none;
+}
+body.dashboard-view #workspace .setup-callout > h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+body.dashboard-view #workspace .setup-callout > p {
+  margin: 0 0 var(--tg-space-3);
+  color: var(--tg-text-muted);
+}
+body.dashboard-view #workspace .setup-callout > button { margin: 0; }
+
+body.teacher-work-view #workspace .settings-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: var(--tg-space-3) 0;
+}
+body.teacher-work-view #workspace .settings-jump > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--bp-ink);
+  border-radius: var(--tg-radius-pill);
+  color: var(--tg-text);
+  font-size: var(--tg-text-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+body.teacher-work-view #workspace .settings-jump > a:hover { background: var(--tg-surface-2); }
+
+body.teacher-work-view #workspace .workspace-content > section.card > .dashboard-card-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--tg-space-3);
+  align-items: start;
+  margin: 0 0 var(--tg-space-3);
+}
+body.teacher-work-view #workspace .workspace-content > section.card > .dashboard-card-head > .dashboard-section-index {
+  grid-column: 1 / -1;
+  margin: 0 0 4px;
+  color: var(--tg-spark-text);
+  font-family: var(--tg-mono);
+  font-size: var(--tg-text-sm);
+  font-weight: 600;
+}
+body.teacher-work-view #workspace .workspace-content > section.card > .dashboard-card-head > h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+body.teacher-work-view #workspace .settings-model-name { font-family: var(--tg-mono); }
+
+body.teacher-work-view #workspace .setup-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 var(--tg-space-4);
+  padding: 0;
+  list-style: none;
+}
+body.teacher-work-view #workspace .setup-steps > li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--tg-line);
+  border-radius: var(--tg-radius-pill);
+  color: var(--tg-text-muted);
+  font-size: var(--tg-text-sm);
+  line-height: 1.2;
+}
+body.teacher-work-view #workspace .setup-steps .setup-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-family: var(--tg-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+body.teacher-work-view #workspace .setup-steps .setup-step-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.teacher-work-view #workspace .setup-steps > li.is-current {
+  border-color: var(--tg-accent);
+  color: var(--tg-text);
+  font-weight: 700;
+}
+body.teacher-work-view #workspace .setup-steps > li.is-done { color: var(--tg-accent-text); }
+body.teacher-work-view #workspace .setup-progress-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+body.teacher-work-view #workspace .setup-controls {
+  justify-content: flex-end;
+  margin-top: var(--tg-space-4);
+}
+
+@media (max-width: 760px) {
+  body.dashboard-view #workspace .setup-callout { padding: 18px 20px 18px 16px; }
+}
+@media (max-width: 600px) {
+  body.dashboard-view #workspace .setup-callout { padding: 16px 18px 16px 14px; }
+  body.teacher-work-view #workspace .workspace-content > section.card > .dashboard-card-head > h2 { font-size: 20px; }
+  body.teacher-work-view #workspace .setup-steps > li {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 8px 6px;
+  }
+  body.teacher-work-view #workspace .setup-steps .setup-step-name { display: none; }
+  body.teacher-work-view #workspace .setup-steps > li.is-current .setup-step-name {
+    display: block;
+    font-size: 11px;
+    line-height: 1.15;
+    text-align: center;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  body.teacher-work-view #workspace .setup-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  body.teacher-work-view #workspace .setup-controls > button { width: 100%; }
 }
