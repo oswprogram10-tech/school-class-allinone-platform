@@ -108,6 +108,23 @@ async function main() {
     }
     throw new Error('Timed out waiting for ' + expression + ' :: ' + await evaluate(`JSON.stringify({path:location.pathname,body:document.body.className,view:typeof currentView==='undefined'?null:currentView,workspaceHidden:document.getElementById('workspace')?.hidden,workspaceText:(document.querySelector('.workspace-content,#workspace')?.textContent||'').slice(0,200)})`));
   };
+  const navMenuOpen = spec => evaluate(`(() => {
+    const menu = document.querySelector(${JSON.stringify(spec.navMenu)});
+    return !!menu && menu.getBoundingClientRect().height > 0;
+  })()`);
+  const ensureNavMenuOpen = async spec => {
+    if (await navMenuOpen(spec)) return;
+    await evaluate(`(() => {
+      const trigger = [...document.querySelectorAll('.nav-trigger, button')]
+        .find(node => node.textContent.trim() === ${JSON.stringify(spec.nav)});
+      if (trigger) trigger.click();
+    })()`);
+    await waitFor(`(() => {
+      const menu = document.querySelector(${JSON.stringify(spec.navMenu)});
+      return !!menu && menu.getBoundingClientRect().height > 0;
+    })()`, 240);
+    await sleep(250);
+  };
   const captured = [];
   const profile = mkdtempSync(join(tmpdir(), 'thinkgrow-platform-capture-'));
 
@@ -275,18 +292,7 @@ async function main() {
         await waitFor(`!![...document.querySelectorAll('label.check-field')].find(node => node.textContent.includes('마감 후 제출 허용'))`, 240);
       }
       if (spec.ready) await waitFor(`!!document.querySelector(${JSON.stringify(spec.ready)})`, 240);
-      if (spec.nav) {
-        await evaluate(`(() => {
-          const trigger = [...document.querySelectorAll('.nav-trigger, button')]
-            .find(node => node.textContent.trim() === ${JSON.stringify(spec.nav)});
-          if (trigger) trigger.click();
-        })()`);
-        await waitFor(`(() => {
-          const menu = document.querySelector(${JSON.stringify(spec.navMenu)});
-          return !!menu && menu.getBoundingClientRect().height > 0;
-        })()`, 240);
-        await sleep(250);
-      }
+      if (spec.nav) await ensureNavMenuOpen(spec);
       await evaluate(`(() => {
         const notice = document.getElementById('notice');
         if (notice) { notice.textContent = ''; notice.className = ''; }
@@ -310,7 +316,15 @@ async function main() {
         for (const theme of ['light', 'dark']) {
           await evaluate(`window.ThinkGrowTheme.set(${JSON.stringify(theme)})`);
           await sleep(350);
-          const shot = await send('Page.captureScreenshot', {format: 'png', captureBeyondViewport: true});
+          if (spec.nav) {
+            await ensureNavMenuOpen(spec);
+            if (!await navMenuOpen(spec)) {
+              throw new Error(`Primary navigation is closed before capture: ${name}-${theme}-${width}`);
+            }
+          }
+          const shot = await send('Page.captureScreenshot', {
+            format: 'png', captureBeyondViewport: !spec.nav,
+          });
           const file = join(output, `${name}-${theme}-${width}.png`);
           writeFileSync(file, Buffer.from(shot.data, 'base64'));
           captured.push(file);

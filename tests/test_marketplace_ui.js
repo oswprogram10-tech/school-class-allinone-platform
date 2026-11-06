@@ -141,3 +141,21 @@ test('Marketplace: no developer wording on the main screen', () => {
   assert.match(button[0], /\bhidden\b/);
   assert.match(script, /\$\('open-payment-orders'\)\.hidden = paymentConfig\.enabled/);
 });
+
+test('Marketplace: material subtype and app kind reach the search state', () => {
+  const toState = sourceFunction('materialFilterState', 'subtype, appKind');
+  assert.deepEqual(toState('pdf', 'web_app'), { material_subtype: 'pdf', app_kind: '' });
+  assert.deepEqual(toState('app', 'web_app'), { material_subtype: 'app', app_kind: 'web_app' });
+  assert.deepEqual(toState('', ''), { material_subtype: '', app_kind: '' });
+  const commonChange = script.slice(
+    script.indexOf("for (const id of ['filter-subject'"),
+    script.indexOf("$('filter-category').addEventListener"));
+  assert.match(commonChange, /materialFilterState\(/);
+});
+
+test('Marketplace: app kind is shown only for the app subtype', () => {
+  const visibility = /function applyFilterVisibility\(\) \{([\s\S]*?)\n\}/.exec(script);
+  assert.ok(visibility, 'applyFilterVisibility is missing from marketplace.js');
+  assert.match(visibility[1], /filter-app-kind-wrap/);
+  assert.match(visibility[1], /material_subtype !== 'app'/);
+});
