@@ -1,0 +1,34 @@
+{
+  "source_version": "sites/schoolclassscorecheck/versions/527941e89405db97",
+  "paths": [
+    "/apps.html",
+    "/guardian.html",
+    "/marketplace.css",
+    "/marketplace.html",
+    "/marketplace.js",
+    "/school-admin.html"
+  ],
+  "files_published": true,
+  "paths_already_present": [
+    "/apps.html",
+    "/guardian.html",
+    "/marketplace.css",
+    "/marketplace.html",
+    "/marketplace.js",
+    "/school-admin.html"
+  ],
+  "version": "sites/schoolclassscorecheck/versions/a00cfae2ae7ed0d3",
+  "release": "sites/schoolclassscorecheck/releases/1793954703351000",
+  "verified": true,
+  "mismatches": [],
+  "config_preserved": true,
+  "unrelated_files_preserved": true,
+  "sha256": {
+    "/apps.html": "2f7a9c01edc3e93cfc31152ca7c3ceb4cd9dffd1b5c4b02d1ebe915ff47286c2",
+    "/guardian.html": "88f5856210f2c709ad5c66e222110f1c28f026dfee9a53b8e12d2d1b06e356f7",
+    "/marketplace.css": "14e7e3a430349540d857bed3d19bb2aa8f77e6b5d997b1224e5de3d0d04e5e7a",
+    "/marketplace.html": "b8778209fc75624ca79bdd2036856897271b0a08e43e69c0d527f434ace1d7dc",
+    "/marketplace.js": "a1cdad859166d9b0f9c90e2d9dbb191bf6030ea6e772515fc88d3bd454c8986f",
+    "/school-admin.html": "3d5b44aff4c5774a46db6035d29be4095d032448df68214fb33a82d8cd6ebef0"
+  }
+}
