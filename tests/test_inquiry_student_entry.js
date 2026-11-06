@@ -64,6 +64,9 @@ function harness({ search, workspaceResponses = [], joinResponse, loginResponse 
     setInterval: () => 0,
     clearInterval() {},
     confirm: () => true,
+    appConfirm: async () => true,
+    appAlert() {},
+    appPrompt: async (_message, options) => options?.value ?? '',
     fetch: async (url, options = {}) => {
       requests.push({ url, options });
       if (url.startsWith('/api/inquiry/workspace')) {

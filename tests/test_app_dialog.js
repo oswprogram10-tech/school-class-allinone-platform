@@ -9,7 +9,15 @@ const vm = require('node:vm');
 
 const root = path.join(__dirname, '..');
 const dialogScript = fs.readFileSync(path.join(root, '학생용_프로그램', 'app-dialog.js'), 'utf8');
-const CONVERTED = ['학생용_프로그램/essay.js'];
+const CONVERTED = [
+  '학생용_프로그램/essay.js',
+  '학생용_프로그램/essay-extra.js',
+  '학생용_프로그램/essay-stage2.js',
+  '학생용_프로그램/essay-stage3.js',
+  '학생용_프로그램/essay-foundation.js',
+  '학생용_프로그램/inquiry.js',
+  '학생용_프로그램/worksheet.js',
+];
 
 function fakeElement() {
   const handlers = new Map();

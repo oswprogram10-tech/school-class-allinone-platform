@@ -172,8 +172,8 @@ function renderTouchCanvas(parent, assignmentId, onMediaAttached) {
     };
   }, true);
 
-  const clearBtn = button('🗑️ 전체 지우기', () => {
-    if (confirm('그림을 모두 지우시겠습니까?')) {
+  const clearBtn = button('🗑️ 전체 지우기', async () => {
+    if (await appConfirm('그림을 모두 지우시겠습니까?', { okLabel: '지우기', danger: true })) {
       saveSnapshot();
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       strokes = [];
@@ -679,7 +679,7 @@ function renderPeerReviewCard(parent, assignmentId) {
       item.append(el('p', `💡 보완할 점: ${r.feedback_text}`));
 
       const reportBtn = button('🚨 부적절한 말 신고하기', async () => {
-        const reason = prompt('신고 사유를 간단히 적어 주세요 (예: 장난스러운 말, 불쾌한 표현):');
+        const reason = await appPrompt('신고 사유를 간단히 적어 주세요 (예: 장난스러운 말, 불쾌한 표현):', { okLabel: '신고하기' });
         if (reason) {
           try {
             await api('peer-review-report', { review_id: r.id, reason: reason });
@@ -706,7 +706,7 @@ async function renderTeacherPeerReviewsPanel(parent, assignmentId) {
   const box = card(parent, '🤝 동료 피드백 관리 및 검토');
 
   const assignPairsBtn = button('동료 피드백 짝 자동 배정하기', async () => {
-    if (confirm('학급 학생들을 서로 1:1 익명 짝으로 배정하시겠습니까?')) {
+    if (await appConfirm('학급 학생들을 서로 1:1 익명 짝으로 배정하시겠습니까?', { okLabel: '배정하기' })) {
       try {
         const res = await api('peer-pairs-assign', { assignment_id: assignmentId });
         notice(`${res.pairs_count}개의 동료 피드백 짝이 배정되었습니다.`);
@@ -748,7 +748,7 @@ async function renderTeacherPeerReviewsPanel(parent, assignmentId) {
         }
         if (r.status !== 'rejected') {
           actions.append(button('반려 (수정 요구)', async () => {
-            const comment = prompt('학생에게 전할 교사 지도 메모:');
+            const comment = await appPrompt('학생에게 전할 교사 지도 메모:', { okLabel: '반려하기', danger: true });
             await api('peer-review-moderate', { review_id: r.id, action: 'reject', teacher_comment: comment || '' });
             notice('피드백을 반려했습니다.');
             draw();

@@ -669,7 +669,7 @@
       if (res.conflict) {
         notice('다른 모둠원이 먼저 저장했습니다. 작성 중인 글을 유지했으니 최신 내용과 비교해 주세요.', true);
         const serverConclusion = res.shared_notes?.conclusion || '';
-        if (confirm('다른 모둠원의 최신 결론:\n' + serverConclusion + '\n\n현재 작성한 글과 비교한 뒤, 현재 글을 다음 버전으로 저장할 준비가 되었나요? 확인 후 저장 버튼을 다시 눌러 주세요.')) {
+        if (await appConfirm('다른 모둠원의 최신 결론:\n' + serverConclusion + '\n\n현재 작성한 글과 비교한 뒤, 현재 글을 다음 버전으로 저장할 준비가 되었나요? 확인 후 저장 버튼을 다시 눌러 주세요.', { okLabel: '저장하기' })) {
           expectedVersion = res.current_version;
         }
         $('syncStatusNotice').textContent = `버전 ${expectedVersion} (충돌 확인 필요)`;
@@ -1001,7 +1001,7 @@
         const fileId = btn.getAttribute('data-file-id');
         const file = files.find((f) => f.id === fileId);
         if (!file) return;
-        if (confirm(`'${file.file_name}' 파일을 정말 삭제하시겠습니까?`)) {
+        if (await appConfirm(`'${file.file_name}' 파일을 정말 삭제하시겠습니까?`, { okLabel: '삭제', danger: true })) {
           await handleDeleteFile(fileId);
         }
       });
@@ -1483,7 +1483,7 @@
 
   async function handleReportExplanation() {
     if (!currentActivityId) return;
-    const note = prompt('모둠원들에게 설명한 내용을 간단히 남겨주세요 (선택 사항):', '모둠원들에게 담당 소주제 핵심 내용을 설명했습니다.');
+    const note = await appPrompt('모둠원들에게 설명한 내용을 간단히 남겨주세요 (선택 사항):', { value: '모둠원들에게 담당 소주제 핵심 내용을 설명했습니다.', okLabel: '보고하기' });
     if (note === null) return;
     try {
       await api('/api/inquiry/jigsaw-explain-report', {
@@ -1576,7 +1576,7 @@
   async function handleSubmitFinalJigsaw() {
     if (!currentActivityId || !currentGroupId) return;
     const conclusion = $('sharedConclusionText')?.value || '';
-    if (!confirm('우리 모둠의 최종 결론을 선생님께 제출하시겠습니까?')) return;
+    if (!await appConfirm('우리 모둠의 최종 결론을 선생님께 제출하시겠습니까?', { okLabel: '제출하기' })) return;
     try {
       await api('/api/inquiry/jigsaw-final-submit', {
         method: 'POST',

@@ -148,7 +148,7 @@ async function anonymousDisplayPanel(parent, assignmentId, classId) {
         + ' · 답안 ' + (item.card_count || 0) + '개 · 만료 ' + stamp(item.expires_at)));
       if (item.status === 'active') {
         row.append(button('이 큰 화면 세션 종료', async () => {
-          if (!confirm('이 큰 화면 링크를 지금 종료할까요? 종료하면 바로 열리지 않습니다.')) return;
+          if (!await appConfirm('이 큰 화면 링크를 지금 종료할까요? 종료하면 바로 열리지 않습니다.', { okLabel: '종료하기', danger: true })) return;
           await api('anonymous-display-revoke', { id: item.id });
           notice('큰 화면 세션을 종료했습니다.');
           await loadSessions();
@@ -348,9 +348,9 @@ async function reportExtras(parent,report) {
   const box=card(parent,'학급 공통 피드백·재제출 설정');
   let commonRequest=null;
   const body=field(box,'공통 피드백 (학생별 기존 의견 뒤에 추가, 비공개 초안)','commonFeedback','','textarea');
-  box.append(button('제출한 학생에게 공통 피드백 초안 적용',async()=>{if(!confirm('기존 공개 결과는 새 비공개 초안으로 가려집니다. 학생별 채점 확정·공개를 다시 할까요?'))return;if(!commonRequest||commonRequest.body!==body.value)commonRequest={body:body.value,id:crypto.randomUUID()};const r=await api('common-feedback',{assignment_id:report.assignment.id,body:body.value,request_id:commonRequest.id});commonRequest=null;notice(r.applied+'명에게 비공개 채점 초안을 만들었습니다.');},true));
+  box.append(button('제출한 학생에게 공통 피드백 초안 적용',async()=>{if(!await appConfirm('기존 공개 결과는 새 비공개 초안으로 가려집니다. 학생별 채점 확정·공개를 다시 할까요?',{okLabel:'적용하기',danger:true}))return;if(!commonRequest||commonRequest.body!==body.value)commonRequest={body:body.value,id:crypto.randomUUID()};const r=await api('common-feedback',{assignment_id:report.assignment.id,body:body.value,request_id:commonRequest.id});commonRequest=null;notice(r.applied+'명에게 비공개 채점 초안을 만들었습니다.');},true));
   const due=field(box,'재제출 마감일 (선택)','retakeDue','','datetime-local'),regrade=field(box,'재제출 뒤 새로 채점','regradeAll','','checkbox');regrade.checked=true;
-  add(box,button('과제 전체 재제출 허용',async()=>{if(!confirm('배정된 모든 학생의 재제출을 허용할까요?'))return;await api('retake',{assignment_id:report.assignment.id,allowed:true,regrade:regrade.checked,due_at:localDate(due.value)});await openReport(parent,report.assignment.id);},true),button('과제 전체 재제출 허용 회수',async()=>{await api('retake',{assignment_id:report.assignment.id,allowed:false});await openReport(parent,report.assignment.id);},true));
+  add(box,button('과제 전체 재제출 허용',async()=>{if(!await appConfirm('배정된 모든 학생의 재제출을 허용할까요?',{okLabel:'허용하기'}))return;await api('retake',{assignment_id:report.assignment.id,allowed:true,regrade:regrade.checked,due_at:localDate(due.value)});await openReport(parent,report.assignment.id);},true),button('과제 전체 재제출 허용 회수',async()=>{await api('retake',{assignment_id:report.assignment.id,allowed:false});await openReport(parent,report.assignment.id);},true));
   if(typeof renderHelpRequestsCard==='function')await renderHelpRequestsCard(parent,report.assignment.id,report.assignment.class_id);
   if(report.assignment.class_id)await anonymousDisplayPanel(parent,report.assignment.id,report.assignment.class_id);
   await aiBox(parent,{kind:'misconceptions',assignment_id:report.assignment.id},'학급 공통 오개념 제안');
@@ -391,7 +391,7 @@ async function aiBox(parent,payload,title,onApplied,modified) {
         add(row,button('제안 수락·비공개 초안 적용',()=>review('accept'),true),button('현재 입력으로 수정·초안 적용',()=>review('modify',{result:modified(p.result)}),true));
       }else if(payload.kind==='recommend'){
         const choice=field(row,'배포할 추천 문제','recommendedProblem','','select');p.result.recommendations.forEach(r=>option(choice,r.problem,(p.catalog?.[r.problem]||r.problem)+' · '+r.reason));
-        row.append(button('선택한 보충 문제 배포 승인',async()=>{if(!confirm('이 학생에게 선택한 보충 문제를 새로 배포할까요?'))return;await review('accept',{deploy_approved:true,problem_alias:choice.value});},true));
+        row.append(button('선택한 보충 문제 배포 승인',async()=>{if(!await appConfirm('이 학생에게 선택한 보충 문제를 새로 배포할까요?',{okLabel:'배포하기'}))return;await review('accept',{deploy_approved:true,problem_alias:choice.value});},true));
       }else row.append(button('오개념 제안 검토 완료',()=>review('reviewed'),true));
       row.append(button('제안 거부',()=>review('reject'),true));
     });
@@ -564,7 +564,7 @@ function renderChoiceDistribution(parent,group) {
     remediation.append(button('선택한 학생에게 보충 과제 배정',async()=>{
       if(!selected.size)throw Error('배정할 학생을 한 명 이상 직접 선택해 주세요.');
       if(!problemSelect.value)throw Error('배정할 보충 문제를 골라 주세요.');
-      if(!confirm('선택한 '+selected.size+'명에게 이 보충 문제를 배정할까요? 자동 진단이나 자동 그룹 배정은 하지 않습니다.'))return;
+      if(!await appConfirm('선택한 '+selected.size+'명에게 이 보충 문제를 배정할까요? 자동 진단이나 자동 그룹 배정은 하지 않습니다.',{okLabel:'배정하기'}))return;
       const result=await api('remedial-assign',{class_id:classId,problem_id:problemSelect.value,student_ids:[...selected]});
       notice((result.student_count||selected.size)+'명에게 보충 과제를 배정했습니다.');
     }));
@@ -712,7 +712,7 @@ async function operationsView(parent, groups) {
   requests.forEach(r=>{const row=card(requestBox,r.kind+' · '+r.status);add(row,el('p',r.body),el('p','접수 '+stamp(r.created_at)));const state=field(row,'처리 상태','requestStatus','','select');['reviewing','approved','rejected','completed'].forEach(v=>option(state,v,v));const response=field(row,'처리 내용·학교 승인 기록','response',r.response,'textarea');row.append(button('요청 처리 기록',async()=>{await api('privacy-review',{id:r.id,status:state.value,response:response.value});await render('records');},true));});
   const auditBox=foldCard(recordsHost,'관리·평가 변경 이력 (최근 200건)');(await api('audit')).forEach(a=>auditBox.append(el('p',stamp(a.created_at)+' · '+a.action+' · '+a.target_type+' · '+a.target_id)));
   const backupBox=card(recordsHost,'백업·복구·보존');empty(backupBox,'일일 SQLite 백업은 계속 생성합니다. 수동 백업·별도 보관·복구 리허설은 교사 PC의 essay_ops.py 도구를 사용합니다. 복구는 새 파일로 만들며 원본을 덮어쓰지 않습니다. 학교 정책 확정 전 영구 삭제와 백업 자동 삭제는 제공하지 않습니다.');
-  if(classId)backupBox.append(button('선택 학급 보관 (기록 유지·학생 세션 종료)',async()=>{if(!confirm('학급을 보관할까요? 답안은 삭제되지 않으며 학생 접속이 중단됩니다.'))return;await api('class-archive',{class_id:classId});await refresh();await render('records');},true));
+  if(classId)backupBox.append(button('선택 학급 보관 (기록 유지·학생 세션 종료)',async()=>{if(!await appConfirm('학급을 보관할까요? 답안은 삭제되지 않으며 학생 접속이 중단됩니다.',{okLabel:'보관하기'}))return;await api('class-archive',{class_id:classId});await refresh();await render('records');},true));
   (await api('archived-classes')).forEach(c=>backupBox.append(button('보관 학급 복원 · '+c.name,async()=>{await api('class-archive',{class_id:c.id,restore:true});await refresh();await render('records');},true)));
 }
 async function studentPrivacyView(parent) {
@@ -871,7 +871,7 @@ async function openTaskRecordsModal(parent, taskId) {
         notice(r.student_name+' 학생의 과제를 확인 완료했습니다.');
       }));
       actions.append(button('보완 요청',async()=>{
-        const note=prompt('학생에게 보낼 보완 안내 문구를 입력하세요:','과제 내용을 보완하여 다시 제출해 주세요.');
+        const note=await appPrompt('학생에게 보낼 보완 안내 문구를 입력하세요:',{value:'과제 내용을 보완하여 다시 제출해 주세요.',okLabel:'요청하기'});
         if(!note)return;
         await api('general-task-revision',{task_id:taskId,student_id:r.student_id,revision_note:note,expected_revision:r.revision});
         backdrop.remove();
@@ -880,7 +880,7 @@ async function openTaskRecordsModal(parent, taskId) {
       },true));
     } else if(r.status==='verified'){
       actions.append(button('확인 취소 (재검토)',async()=>{
-        const reason=prompt('확인을 취소하고 재검토로 전환하는 사유를 입력하세요:','확인 내용 재점검');
+        const reason=await appPrompt('확인을 취소하고 재검토로 전환하는 사유를 입력하세요:',{value:'확인 내용 재점검',okLabel:'전환하기'});
         if(!reason)return;
         await api('general-task-reopen',{task_id:taskId,student_id:r.student_id,reason,status:'completed',expected_revision:r.revision});
         backdrop.remove();
@@ -889,7 +889,7 @@ async function openTaskRecordsModal(parent, taskId) {
       },true));
     } else if(r.status==='exempted'||r.status==='cancelled'){
       actions.append(button('면제/취소 해제 (과제 재개)',async()=>{
-        const reason=prompt('면제/취소를 해제하고 과제를 재개하는 사유를 입력하세요:','학생 요청/출석으로 재개');
+        const reason=await appPrompt('면제/취소를 해제하고 과제를 재개하는 사유를 입력하세요:',{value:'학생 요청/출석으로 재개',okLabel:'재개하기'});
         if(!reason)return;
         await api('general-task-reopen',{task_id:taskId,student_id:r.student_id,reason,status:'assigned',expected_revision:r.revision});
         backdrop.remove();
@@ -900,7 +900,7 @@ async function openTaskRecordsModal(parent, taskId) {
 
     if(r.status!=='exempted'&&r.status!=='cancelled'){
       actions.append(button('면제/취소',async()=>{
-        const reason=prompt('과제 면제/취소 사유를 입력하세요 (예: 결석, 보건실):','결석');
+        const reason=await appPrompt('과제 면제/취소 사유를 입력하세요 (예: 결석, 보건실):',{value:'결석',okLabel:'처리하기'});
         if(!reason)return;
         await api('general-task-exempt',{task_id:taskId,student_id:r.student_id,status:'exempted',reason,expected_revision:r.revision});
         backdrop.remove();
