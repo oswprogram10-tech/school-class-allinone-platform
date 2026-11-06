@@ -1063,6 +1063,7 @@ test('General Tasks & Announcements UI: teacher create/publish -> student comple
   const h = harness(async () => ({ ok: true, json: async () => ({}) }), null, 'teacher');
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../학생용_프로그램/essay-extra.js'), 'utf8'), h.context);
   h.context.prompt = (msg, def) => promptAnswer || def;
+  h.context.appPrompt = async (msg, options) => promptAnswer || options?.value || '';
   vm.runInContext("classId = 'c1';", h.context);
 
   h.context.fetch = async (url, options) => {

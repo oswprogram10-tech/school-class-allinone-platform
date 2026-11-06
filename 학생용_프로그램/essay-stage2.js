@@ -212,7 +212,7 @@ function renderSelfReflection(parent, assignmentId, existing) {
   const noteInput = field(box, '배움 한 줄 소감 (궁금한 점이나 느낀 점)', 'reflectionNote', existing?.note || '', 'text');
   const saveBtn = button('성찰 기록 저장', async () => {
     if (!selected) {
-      alert('이해도(○ / △ / □) 중 하나를 선택해 주세요.');
+      appAlert('이해도(○ / △ / □) 중 하나를 선택해 주세요.');
       return;
     }
     await api('self-reflection', {
@@ -546,7 +546,7 @@ async function lessonTemplateCollabPanel(parent, template) {
         const action = el('td');
         if (!item.current) {
           action.append(button('이 버전으로 복원', async () => {
-            if (!confirm('v' + item.revision + ' 내용으로 복원할까요? 현재 내용은 새 버전으로 남습니다.')) return;
+            if (!await appConfirm('v' + item.revision + ' 내용으로 복원할까요? 현재 내용은 새 버전으로 남습니다.', { okLabel: '복원하기' })) return;
             try {
               await api('lesson-template-restore', {
                 id: template.id,
@@ -626,7 +626,7 @@ async function lessonTemplatesView(parent) {
         modal.scrollIntoView({ behavior: 'smooth' });
       }, true),
       button('템플릿 복제하여 사용', async () => {
-        if (!confirm('이 템플릿을 복제하여 내 수업 목록에 추가할까요?')) return;
+        if (!await appConfirm('이 템플릿을 복제하여 내 수업 목록에 추가할까요?', { okLabel: '복제하기' })) return;
         const res = await api('lesson-template-clone', { id: t.id });
         notice('템플릿을 복제했습니다. (ID: ' + res.id + ')');
         await render('templates');

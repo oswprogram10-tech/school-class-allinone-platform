@@ -27,7 +27,7 @@ async function foundationView(parent) {
     const row=card(grantBox,g.name+' · '+g.login);
     add(row,el('p',(g.revoked?'철회됨':'설정됨')+' · '+g.actions.map(a=>labels[a]).join(', ')+' · 교과 '+(g.subjects.join(', ')||'전체')),
       button('이 권한을 편집',()=>{login.value=g.login;subjects.value=g.subjects.join(', ');Object.keys(checks).forEach(k=>checks[k].checked=g.actions.includes(k));expires.value=g.expires?new Date(g.expires*1000-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16):'';},true),
-      button('공동 권한 철회',async()=>{if(!confirm('이 교사의 공동 학급 접근을 회수할까요?'))return;await api('class-grant-save',{class_id:classId,login:g.login,subjects:g.subjects,actions:g.actions,revision:g.revision,revoked:true});await render('foundation');},true));
+      button('공동 권한 철회',async()=>{if(!await appConfirm('이 교사의 공동 학급 접근을 회수할까요?',{okLabel:'철회하기',danger:true}))return;await api('class-grant-save',{class_id:classId,login:g.login,subjects:g.subjects,actions:g.actions,revision:g.revision,revoked:true});await render('foundation');},true));
   });
   const permissions=await api('processing-permissions?class_id='+classId),students=await api('students?class_id='+classId),pbox=card(parent,'학생별 처리 근거와 허용 기록');
   empty(pbox,'학교에서 필요한 처리 근거·동의 확인 내용을 기록하세요. 외부 AI 허용이 없는 학생은 전송 대상에서 제외됩니다. 직접 채점은 계속 가능합니다. 학교 정책이 바뀌면 기존 허용 기록을 다시 확인합니다.');
@@ -54,7 +54,7 @@ async function foundationView(parent) {
   }));
   check.lessons.forEach(l=>{
     const row=card(lessonBox,'수업 '+stamp(l.created_at));add(row,el('p',(l.closed_at?'종료됨':'입장 종료 시각 '+stamp(l.expires*1000))+' · 백업 '+backupLabel(l.backup_state)),el('p',l.backup_error||''));
-    if(l.backup_state!=='saved')row.append(button('수업 종료·일관된 백업 저장',async()=>{if(!confirm('QR로 입장한 학생 세션을 종료하고 백업할까요? 게임 서버 종료는 게임 관제실에서 확인하세요.'))return;const result=await api('lesson-close',{id:l.id});await render('foundation');notice('수업 종료 · 백업 '+backupLabel(result.backup));},true));
+    if(l.backup_state!=='saved')row.append(button('수업 종료·일관된 백업 저장',async()=>{if(!await appConfirm('QR로 입장한 학생 세션을 종료하고 백업할까요? 게임 서버 종료는 게임 관제실에서 확인하세요.',{okLabel:'종료하기',danger:true}))return;const result=await api('lesson-close',{id:l.id});await render('foundation');notice('수업 종료 · 백업 '+backupLabel(result.backup));},true));
   });
 }
 

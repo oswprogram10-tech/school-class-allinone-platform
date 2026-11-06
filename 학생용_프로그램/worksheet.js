@@ -406,7 +406,7 @@
 
   deleteButton.addEventListener('click', async () => {
     if (!editingId) return;
-    if (!confirm('이 주석을 삭제할까요?')) return;
+    if (!await appConfirm('이 주석을 삭제할까요?', { okLabel: '삭제', danger: true })) return;
     try {
       const payload = { id: editingId };
       if (assignmentId) payload.assignment_id = assignmentId;
