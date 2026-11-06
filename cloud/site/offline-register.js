@@ -6,7 +6,16 @@ let enabled=false,busy=false,actor=null,generation=0,expiresAt=0,timer;
 function message(text){$("status").textContent=text;}
 function clearCode(){clearInterval(timer);$("registration-code").value="";$("registration-code").type="password";$("code-panel").hidden=true;$("reveal").textContent="코드 보기";$("reveal").setAttribute("aria-pressed","false");expiresAt=0;}
 function availability(){$("issue").disabled=busy||!enabled||actor?.role!==roles[$("role").value].role;$("role").disabled=busy;}
-async function response(url,options={}){const r=await fetch(url,{credentials:"same-origin",cache:"no-store",redirect:"error",...options});let data;try{data=await r.json();}catch{throw Error("등록 서비스에 연결하지 못했습니다.");}if(!r.ok)throw Error(data.code==="RATE_LIMITED"?"잠시 기다린 뒤 새 등록 코드를 요청해 주세요.":data.code==="AUTH_REQUIRED"?"온라인 계정으로 다시 로그인해 주세요.":data.code==="OFFLINE_CLASS_NOT_READY"?"고른 수업 중 학교에 연결되지 않은 학급의 수업이 있습니다. 학교 관리자에게 학급을 학교에 연결해 달라고 요청하거나, 수업 선택을 빼고 기기만 등록하세요.":"기기 등록 서비스를 아직 이용할 수 없습니다.");return data;}
+const errorMessages={
+ RATE_LIMITED:"잠시 기다린 뒤 새 등록 코드를 요청해 주세요.",
+ AUTH_REQUIRED:"온라인 계정으로 다시 로그인해 주세요.",
+ OFFLINE_CLASS_NOT_READY:"고른 수업 중 학교에 연결되지 않은 학급의 수업이 있습니다. 학교 관리자에게 학급을 학교에 연결해 달라고 요청하거나, 수업 선택을 빼고 기기만 등록하세요.",
+ ACCESS_DENIED:"설치한 앱 종류와 온라인 계정의 역할이 맞지 않습니다. 위에서 앱 종류를 다시 고르거나, 그 역할의 계정으로 로그인해 주세요.",
+ ACCOUNT_INACTIVE:"이 계정은 지금 기기를 등록할 수 없습니다. 다시 로그인해도 같으면 학교 관리자에게 계정 상태를 문의해 주세요.",
+ CLASS_ACCESS_DENIED:"고른 수업 중 지금 이 계정에 배정되지 않은 수업이 있습니다. 이 페이지를 새로 열어 수업을 다시 골라 주세요.",
+ MIGRATION_REVIEW_REQUIRED:"고른 수업 중 선생님이 옮겨 온 자료를 아직 확인하지 않은 수업이 있습니다. 선생님께 확인을 부탁하거나, 그 수업을 빼고 등록해 주세요."
+};
+async function response(url,options={}){const r=await fetch(url,{credentials:"same-origin",cache:"no-store",redirect:"error",...options});let data;try{data=await r.json();}catch{throw Error("등록 서비스에 연결하지 못했습니다.");}if(!r.ok)throw Error(Object.hasOwn(errorMessages,data?.code)?errorMessages[data.code]:"기기 등록 서비스를 아직 이용할 수 없습니다.");return data;}
 async function loadAssignments(current){
  $("assignments-list").replaceChildren();selectedAssignments=[];$("assignments-panel").hidden=$("role").value!=="student"||actor?.role!=="student";
  if($("assignments-panel").hidden)return;

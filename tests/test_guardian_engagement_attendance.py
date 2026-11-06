@@ -1506,11 +1506,16 @@ class IntegrationSurfaceTests(unittest.TestCase):
     def test_indexes_cover_attendance_and_expire_translation_drafts(self):
         import json
         config = json.loads((ROOT / "cloud" / "firestore.indexes.json").read_text(encoding="utf-8"))
+        # The file may be in Firebase's exported form, which appends the implicit
+        # __name__ field and a density value; compare only the declared shape.
+        def shape(index):
+            return (index.get("collectionGroup"), index.get("queryScope"),
+                    tuple((f.get("fieldPath"), f.get("order")) for f in index.get("fields", [])
+                          if f.get("fieldPath") != "__name__"))
         self.assertIn(
-            {"collectionGroup": "attendanceRecords", "queryScope": "COLLECTION",
-             "fields": [{"fieldPath": "class_id", "order": "ASCENDING"},
-                        {"fieldPath": "date", "order": "ASCENDING"}]},
-            config["indexes"])
+            ("attendanceRecords", "COLLECTION",
+             (("class_id", "ASCENDING"), ("date", "ASCENDING"))),
+            [shape(index) for index in config["indexes"]])
         self.assertIn(
             {"collectionGroup": "guardianTranslationDrafts", "fieldPath": "expires_at",
              "ttl": True, "indexes": []},

@@ -35,6 +35,7 @@ const CONVERTED = [
   'cloud/site/cloud-signup-ui.js',
   '학생용_프로그램/essay-curriculum.js',
   '학생용_프로그램/essay-setup.js',
+  'cloud/site/school-admin.js',
 ];
 
 function fakeElement() {
@@ -177,6 +178,10 @@ test('App dialog: bundles and pages load app-dialog first', () => {
   const inquiry = fs.readFileSync(path.join(root, '학생용_프로그램/inquiry.html'), 'utf8');
   assert.ok(inquiry.indexOf('/학생용_프로그램/app-dialog.js') > -1);
   assert.ok(inquiry.indexOf('/학생용_프로그램/app-dialog.js') < inquiry.indexOf('inquiry.js'));
+  const schoolAdmin = fs.readFileSync(path.join(root, 'cloud/site/school-admin.html'), 'utf8');
+  assert.match(schoolAdmin, /<link rel="stylesheet" href="\/학생용_프로그램\/app-dialog\.css">/);
+  assert.ok(schoolAdmin.indexOf('/학생용_프로그램/app-dialog.js') > -1);
+  assert.ok(schoolAdmin.indexOf('/학생용_프로그램/app-dialog.js') < schoolAdmin.indexOf('/school-admin.js'));
   const worksheet = fs.readFileSync(path.join(root, '학생용_프로그램/worksheet.html'), 'utf8');
   assert.ok(worksheet.indexOf('/학생용_프로그램/app-dialog.js') > -1);
   assert.ok(worksheet.indexOf('/학생용_프로그램/app-dialog.js') < worksheet.indexOf('worksheet.js'));

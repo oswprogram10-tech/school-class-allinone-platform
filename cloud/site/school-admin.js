@@ -443,7 +443,7 @@
       payload.decision = kind;
       path += "/decision";
     } else {
-      if (!window.confirm("이 사이트를 사용 중지할까요? 같은 학교의 관련 학급 링크도 더 이상 열 수 없습니다.")) return;
+      if (!(await window.appConfirm("이 사이트를 사용 중지할까요? 같은 학교의 관련 학급 링크도 더 이상 열 수 없습니다.", { title: "사이트 사용 중지", okLabel: "사용 중지", danger: true }))) return;
       payload.reason = "학교 관리자 사용 중지";
       path += "/revoke";
     }

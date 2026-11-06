@@ -214,6 +214,7 @@
 !cloud/requirements-offline.txt
 
 !cloud/offline_lessons.py
+!cloud/offline_submissions.py
 !cloud/offline_roles.py
 
 !cloud/installer_security.py
