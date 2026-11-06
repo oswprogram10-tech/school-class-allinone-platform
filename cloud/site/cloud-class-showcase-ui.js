@@ -267,7 +267,7 @@
             }));
           }
           modActions.append(button('삭제', async () => {
-            if (!confirm('댓글을 삭제하시겠습니까?')) return;
+            if (!await appConfirm('댓글을 삭제하시겠습니까?', { okLabel: '삭제', danger: true })) return;
             try {
               await api('showcase-comment-moderate', {class_id: cId, comment_id: c.id, action: 'delete'});
               detail.comments = detail.comments.filter(item => item.id !== c.id);
@@ -497,7 +497,7 @@
 
       const submitBtn = button('댓글 등록', async () => {
         const text = textarea.value.trim();
-        if (!text) { alert('댓글 내용을 입력해 주세요.'); return; }
+        if (!text) { appAlert('댓글 내용을 입력해 주세요.'); return; }
         submitBtn.disabled = true;
         try {
           const res = await api('showcase-comment-submit', {

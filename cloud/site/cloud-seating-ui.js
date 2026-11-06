@@ -395,8 +395,8 @@
         notice('무작위로 빈자리를 채웠습니다. 추천이나 판단이 아니며, 저장 전에 직접 확인해 주세요.');
         renderAll();
       }));
-      actions.append(button('모든 배치 비우기', () => {
-        if (!confirm('모든 좌석 배치를 비울까요? 모둠은 그대로 남습니다.')) return;
+      actions.append(button('모든 배치 비우기', async () => {
+        if (!await appConfirm('모든 좌석 배치를 비울까요? 모둠은 그대로 남습니다.', { okLabel: '비우기', danger: true })) return;
         draft.assignments.clear();
         draft.randomized = false;
         renderAll();
@@ -437,7 +437,7 @@
           + (item.randomized ? ' · 무작위 채우기 포함' : '')));
         row.append(info);
         row.append(button('이 배치로 복원', async () => {
-          if (!confirm(`버전 ${item.revision} 배치로 복원할까요? 현재 배치는 기록에 남습니다.`)) return;
+          if (!await appConfirm(`버전 ${item.revision} 배치로 복원할까요? 현재 배치는 기록에 남습니다.`, { okLabel: '복원하기' })) return;
           try {
             await api('seating-restore', {class_id:state.class_id, expected_revision:state.revision,
                                           revision:item.revision});
@@ -456,7 +456,7 @@
       note(box, '학급 담당 교사만 실행할 수 있습니다. 학급 보관은 기록을 유지하므로, 정리가 필요하면 보관 전에 직접 실행해 주세요. 정리 중에는 다른 창에서 저장하지 마세요.');
       const actions = el('div', null, {className:'seating-actions'});
       actions.append(button('좌석표 기록 정리', async () => {
-        if (!confirm('이 학급의 좌석표·모둠·변경 이력을 모두 지웁니다. 학생 명단은 유지됩니다. 계속할까요?')) return;
+        if (!await appConfirm('이 학급의 좌석표·모둠·변경 이력을 모두 지웁니다. 학생 명단은 유지됩니다. 계속할까요?', { okLabel: '정리하기', danger: true })) return;
         try {
           const result = await api('seating-reset', {class_id: state.class_id, confirmed: true});
           notice(result.message || '좌석표 기록을 정리했습니다.');

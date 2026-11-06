@@ -74,7 +74,7 @@ async function cloudNetworkDiagnosticsPanel(parent, onResult, networkNameField) 
     if(!Number.isInteger(count)||count<2||count>35)throw Error('시험 기기 수는 2~35대여야 합니다.');
     if(!networkNameField?.value?.trim())throw Error('먼저 실제 학교 Wi-Fi 표시 이름을 입력해 주세요. 네트워크 비밀번호는 입력하지 않습니다.');
     if(!wifiConfirmed.checked)throw Error('교사와 참여 기기가 실제 학교 Wi-Fi에 연결되었는지 확인한 뒤 체크해 주세요.');
-    if(!confirm(`합성 연결 확인 세션을 만들까요? 실제 ${count}대의 기기만 참여할 수 있습니다. 학생 정보나 학급 기록은 사용하지 않습니다.`))return;
+    if(!await appConfirm(`합성 연결 확인 세션을 만들까요? 실제 ${count}대의 기기만 참여할 수 있습니다. 학생 정보나 학급 기록은 사용하지 않습니다.`,{okLabel:'만들기'}))return;
     run=await api('network-test-create',{max_devices:count});
     saveRun();renderInvite();
     startButton.disabled=true;target.disabled=true;closeButton.disabled=false;
@@ -82,7 +82,7 @@ async function cloudNetworkDiagnosticsPanel(parent, onResult, networkNameField) 
   });
   const closeButton=button('시험 종료 · 결과 삭제',async()=>{
     if(!run||closed)return;
-    if(!confirm('이 시험의 임시 참여·측정 결과를 삭제할까요? 교사 운영 설정과 학급 자료는 바뀌지 않습니다.'))return;
+    if(!await appConfirm('이 시험의 임시 참여·측정 결과를 삭제할까요? 교사 운영 설정과 학급 자료는 바뀌지 않습니다.',{okLabel:'삭제',danger:true}))return;
     closed=true;if(timer)clearInterval(timer);
     const deleted=await api('network-test-close',{run_id:run.run_id});
     output.replaceChildren(el('h2','점검 상태'),el('p',`시험 종료 및 임시 결과 ${deleted.deleted_reports}건 삭제 완료`));

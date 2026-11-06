@@ -178,7 +178,7 @@ const CloudLearningUI = (() => {
       },true));
       const selectedProvider=settings.providers?.find(p=>p.provider_id===settings.provider_id);
       if(selectedProvider?.has_key)box.append(button('선택한 제공자 키 제거',async()=>{
-        if(!confirm('이 제공자의 저장된 API 키를 제거하고 사용을 끌까요?'))return;
+        if(!await appConfirm('이 제공자의 저장된 API 키를 제거하고 사용을 끌까요?',{okLabel:'제거하기',danger:true}))return;
         await api('ai-account-save',{provider_id:provider.value,model:model.value.trim(),enabled:false,remove_key:true,revision:settings.revision||0});
         notice('선택한 제공자의 키를 제거했습니다.');await render('records');
       }));
@@ -217,7 +217,7 @@ const CloudLearningUI = (() => {
     await section(recordsHost, '학급 보관·복원', async box => {
       empty(box, '학급 보관은 기록을 유지하고 학생 접근을 중단합니다. 상점·좌석표 같은 운영 기록을 정리하려면 보관 전에 각 화면에서 실행하세요. 백업 설정과 실행 기록은 내 운영 설정에서 확인하세요.');
       if (classes.find(c => c.id === classId)?.owner === true) box.append(button('선택 학급 보관', async () => {
-        if (!confirm('학급 기록을 유지하고 학생 접근을 중단할까요?')) return;
+        if (!await appConfirm('학급 기록을 유지하고 학생 접근을 중단할까요?',{okLabel:'보관하기'})) return;
         await api('class-archive', {class_id:classId}); await refresh(); await render('records');
       }, true));
       (await api('archived-classes')).forEach(room => box.append(button('보관 학급 복원 · ' + room.name, async () => {
@@ -271,7 +271,7 @@ const CloudLearningUI = (() => {
           el('p', '교과: ' + (list(grant.subjects).join(', ') || '전체') + ' · 종료: ' + when(grant.expires)),
           button('이 권한을 편집', () => { login.value=grant.login; subjects.value=list(grant.subjects).join(', '); expiry.value=localInput(grant.expires); Object.keys(checks).forEach(k => checks[k].checked=list(grant.actions).includes(k)); },true),
           button('공동 권한 철회', async () => {
-            if (!confirm('이 교사의 공동 학급 접근을 회수할까요?')) return;
+            if (!await appConfirm('이 교사의 공동 학급 접근을 회수할까요?',{okLabel:'철회하기',danger:true})) return;
             await api('class-grant-save',{class_id:classId,login:grant.login,subjects:grant.subjects,actions:grant.actions,revision:grant.revision,revoked:true});
             await refresh(); await render('foundation');
           },true));
@@ -348,7 +348,7 @@ const CloudLearningUI = (() => {
           },true));
         }
         if(!lesson.closed_at) row.append(button('수업 종료',async () => {
-          if(!confirm('수업을 종료할까요? 수업 종료 백업을 켠 경우 정책 확인 후 백업이 시작됩니다. 학생 로그인 QR은 학생 로그인 화면으로 계속 연결됩니다.')) return;
+          if(!await appConfirm('수업을 종료할까요? 수업 종료 백업을 켠 경우 정책 확인 후 백업이 시작됩니다. 학생 로그인 QR은 학생 로그인 화면으로 계속 연결됩니다.',{okLabel:'종료하기',danger:true})) return;
           const result=await api('lesson-close',{id:lesson.id}); await render('foundation'); notice('수업 종료 · 백업 '+backupLabel(result.backup)+(result.backup_error?' ('+result.backup_error+')':''));
         },true));
       }
@@ -497,7 +497,7 @@ const CloudLearningUI = (() => {
         if(detail.ai_promise) { const promise=card(panel,detail.ai_promise.title); list(detail.ai_promise.rules).forEach(rule => promise.append(el('p',rule))); }
         panel.append(button('상세 닫기',() => panel.remove(),true));
       },true),button('템플릿 복제하여 사용',async () => {
-        if(!confirm('수업 계획을 내 목록으로 복제할까요? 과제는 별도로 배포합니다.')) return;
+        if(!await appConfirm('수업 계획을 내 목록으로 복제할까요? 과제는 별도로 배포합니다.',{okLabel:'복제하기'})) return;
         await api('lesson-template-clone',{id:template.id}); await render('templates'); notice('수업 계획을 복제했습니다. 과제는 별도로 배포해 주세요.');
       },true));
       if(!template.is_builtin) row.append(button('수업 흐름 저장·재실행 (A04)',() => lessonFlowEditor(box,template),true));
@@ -625,7 +625,7 @@ const CloudLearningUI = (() => {
         },true));
       },true));
       if(item.is_owner) row.append(button('내 공유 자료 게시 철회',async()=>{
-        if(!confirm('자료실에서 더 이상 보이지 않게 할까요? 보존과 되돌림을 위해 기록은 삭제하지 않습니다.')) return;
+        if(!await appConfirm('자료실에서 더 이상 보이지 않게 할까요? 보존과 되돌림을 위해 기록은 삭제하지 않습니다.',{okLabel:'철회하기',danger:true})) return;
         await api('problem-share-withdraw',{id:item.id}); notice('공유를 철회했습니다. 원본 문제와 백업 기록은 유지됩니다.'); await render('templates');
       }));
     });
@@ -748,7 +748,7 @@ const CloudLearningUI = (() => {
         panel.append(button('닫기',()=>panel.remove()));
       },true));
       row.append(button(offering.status==='archived'?'다시 공개':'공개 취소',async()=>{
-        if(!confirm(offering.status==='archived'?'이 수업을 다시 학생에게 공개할까요?':'학생 화면에서 이 수업을 숨길까요? 기존 과제·활동 기록은 삭제되지 않습니다.')) return;
+        if(!await appConfirm(offering.status==='archived'?'이 수업을 다시 학생에게 공개할까요?':'학생 화면에서 이 수업을 숨길까요? 기존 과제·활동 기록은 삭제되지 않습니다.',{okLabel:offering.status==='archived'?'공개하기':'숨기기',danger:offering.status!=='archived'})) return;
         await api('course-offering-update',{id:offering.id,action:offering.status==='archived'?'restore':'archive'});
         notice(offering.status==='archived'?'수업을 다시 공개했습니다.':'수업 공개를 취소했습니다.');
         await render('courses');
@@ -877,7 +877,7 @@ const CloudLearningUI = (() => {
           unitTools.append(
             button('위로',()=>{if(unitIndex>0){units.splice(unitIndex-1,0,units.splice(unitIndex,1)[0]);dirty=true;renderUnits();}}),
             button('아래로',()=>{if(unitIndex<units.length-1){units.splice(unitIndex+1,0,units.splice(unitIndex,1)[0]);dirty=true;renderUnits();}}),
-            button('단원 삭제',()=>{if(!confirm('이 단원과 차시 구성을 삭제할까요? 저장 전에는 서버에 반영되지 않습니다.'))return;units.splice(unitIndex,1);dirty=true;renderUnits();})
+            button('단원 삭제',async()=>{if(!await appConfirm('이 단원과 차시 구성을 삭제할까요? 저장 전에는 서버에 반영되지 않습니다.',{okLabel:'삭제',danger:true}))return;units.splice(unitIndex,1);dirty=true;renderUnits();})
           );
           unitCard.append(unitTools);
           const sessionsBox=el('div'); unitCard.append(sessionsBox);
@@ -892,7 +892,7 @@ const CloudLearningUI = (() => {
             tools.append(
               button('위로',()=>{if(sessionIndex>0){unit.sessions.splice(sessionIndex-1,0,unit.sessions.splice(sessionIndex,1)[0]);dirty=true;renderUnits();}}),
               button('아래로',()=>{if(sessionIndex<unit.sessions.length-1){unit.sessions.splice(sessionIndex+1,0,unit.sessions.splice(sessionIndex,1)[0]);dirty=true;renderUnits();}}),
-              button('차시 삭제',()=>{if(!confirm('이 차시를 삭제할까요?'))return;unit.sessions.splice(sessionIndex,1);dirty=true;renderUnits();})
+              button('차시 삭제',async()=>{if(!await appConfirm('이 차시를 삭제할까요?',{okLabel:'삭제',danger:true}))return;unit.sessions.splice(sessionIndex,1);dirty=true;renderUnits();})
             );
             sessionCard.append(tools);
             const itemsBox=card(sessionCard,'연결된 자료');
@@ -1049,7 +1049,7 @@ const CloudLearningUI = (() => {
       reviews.forEach(review => {
         const row=card(target,review.reviewer_alias||'동료'); if(review.is_exemplary) row.append(el('p','선생님 추천 도움말'));
         add(row,el('p',review.praise_text||''),el('p',review.feedback_text),button('부적절한 말 신고하기',async () => {
-          const reason=prompt('신고 사유 (500자 이내)'); if(!reason?.trim()) return;
+          const reason=await appPrompt('신고 사유 (500자 이내)',{okLabel:'신고하기'}); if(!reason?.trim()) return;
           await api('peer-review-report',{review_id:review.id,reason:reason.trim()}); row.remove(); notice('신고가 접수되어 도움말이 숨겨졌습니다.');
         },true));
       });
@@ -1066,13 +1066,13 @@ const CloudLearningUI = (() => {
           const row=card(rows,review.reviewer_name+' → '+review.reviewee_name);
           add(row,el('p',stateLabels[review.status]||review.status),el('p',review.praise_text||''),el('p',review.feedback_text),el('p',review.report_reason||''));
           const moderate=async (action,extra={}) => { await api('peer-review-moderate',{review_id:review.id,action,...extra}); await draw(); };
-          add(row,button('승인 (학생에게 공개)',()=>moderate('approve')),button('반려 (수정 요구)',()=>{ const comment=prompt('지도 메모 (500자 이내)'); if(comment!==null) return moderate('reject',{teacher_comment:comment}); },true),
+          add(row,button('승인 (학생에게 공개)',()=>moderate('approve')),button('반려 (수정 요구)',async()=>{ const comment=await appPrompt('지도 메모 (500자 이내)',{okLabel:'반려하기',danger:true}); if(comment!==null) return moderate('reject',{teacher_comment:comment}); },true),
             button(review.is_exemplary?'모범 해제':'모범 지정',()=>moderate(review.is_exemplary?'unmark_exemplary':'mark_exemplary'),true));
         }
       } catch(error) { empty(rows,error.message); }
     };
     box.append(button('동료 피드백 짝 자동 배정하기',async () => {
-      if(!confirm('기존 짝을 교체하고 허용 기록이 확인된 학생에게 익명 짝을 배정할까요? 이전 도움말이 표시되지 않을 수 있습니다.')) return;
+      if(!await appConfirm('기존 짝을 교체하고 허용 기록이 확인된 학생에게 익명 짝을 배정할까요? 이전 도움말이 표시되지 않을 수 있습니다.',{okLabel:'배정하기'})) return;
       const result=await api('peer-pairs-assign',{assignment_id:assignmentId}); notice(result.pairs_count+'개의 짝 배정을 확인했습니다.'); await draw();
     },true)); await draw();
   };

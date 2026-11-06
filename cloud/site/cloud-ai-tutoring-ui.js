@@ -241,7 +241,7 @@
         const bBox = el('div', null, {className:'tutor-actions'});
         bBox.append(button('대화 원문 확인', () => showSessionModal(actId, s.student_id)));
         bBox.append(button('즉시 삭제', async () => {
-          if (!confirm('이 학생의 대화 기록을 즉시 영구 삭제할까요?')) return;
+          if (!await appConfirm('이 학생의 대화 기록을 즉시 영구 삭제할까요?', { okLabel: '삭제', danger: true })) return;
           try {
             await api('ai-tutoring-session-delete', {activity_id: actId, student_id: s.student_id});
             notice('대화 기록을 삭제했습니다.');
@@ -262,10 +262,11 @@
         sess = await api(`ai-tutoring-session-detail?activity_id=${encodeURIComponent(actId)}&student_id=${encodeURIComponent(stuId)}`);
       } catch (err) { showError(err); return; }
 
-      const win = prompt(
+      const win = await appPrompt(
         `[${sess.student_name} 학생 대화 기록]\n` +
         safeList(sess.messages).map(m => `[${m.role === 'student' ? '학생' : 'AI 튜터'}] ${m.text}`).join('\n\n') +
-        `\n\n[학생 배움 성찰]\n${sess.reflection || '(미제출)'}\n\n교사 피드백 코멘트를 남기시겠습니까? (취소 시 닫힘)`
+        `\n\n[학생 배움 성찰]\n${sess.reflection || '(미제출)'}\n\n교사 피드백 코멘트를 남기시겠습니까? (취소 시 닫힘)`,
+        { okLabel: '저장하기' }
       );
       if (win !== null && win.trim()) {
         try {
@@ -278,9 +279,9 @@
     }
 
     async function showCreateModal(cId) {
-      const title = prompt('활동 제목을 입력하세요:', '분수 덧셈 생각 돋보기');
+      const title = await appPrompt('활동 제목을 입력하세요:', { value: '분수 덧셈 생각 돋보기', okLabel: '입력하기' });
       if (!title) return;
-      const topic = prompt('학습 주제 또는 핵심 개념을 입력하세요:', '분모가 다른 분수의 덧셈과 통분 원리');
+      const topic = await appPrompt('학습 주제 또는 핵심 개념을 입력하세요:', { value: '분모가 다른 분수의 덧셈과 통분 원리', okLabel: '개설하기' });
       if (!topic) return;
       try {
         await api('ai-tutoring-activity-save', {
@@ -398,7 +399,7 @@
 
     async function onSubmitReflection() {
       const text = refTextarea.value.trim();
-      if (!text) { alert('배움 성찰을 1문장 이상 적어주세요.'); return; }
+      if (!text) { appAlert('배움 성찰을 1문장 이상 적어주세요.'); return; }
       try {
         await api('ai-tutoring-reflection-submit', {activity_id: act.id, reflection: text});
         notice('배움 성찰을 제출했습니다!');

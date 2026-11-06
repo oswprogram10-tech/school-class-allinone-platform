@@ -55,7 +55,7 @@ function harness(role='teacher') {
   const context=vm.createContext({document,URL,URLSearchParams,Blob,Date,Map,Set,Event,console,
     location:{origin:'https://school.test',protocol:'https:',hash:'',pathname:'/학생용_프로그램/essay.html'},
     localStorage:{getItem:()=>null,setItem(){}},crypto:{randomUUID:()=> 'test-request-uuid'},
-    confirm:()=>true,prompt:()=> '검토 메모',appConfirm:async()=>true,appAlert(){},appPrompt:async(_m,o)=>o?.value??'',setTimeout,clearTimeout,setInterval:()=>0,clearInterval(){},
+    confirm:()=>true,prompt:()=> '검토 메모',appConfirm:async()=>true,appAlert(){},appPrompt:async()=> '검토 메모',setTimeout,clearTimeout,setInterval:()=>0,clearInterval(){},
     fetch:async(url,options={})=> {
       if(url==='/api/status') {
         calls.push({action:'status'});

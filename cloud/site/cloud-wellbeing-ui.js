@@ -318,7 +318,7 @@
       await refresh();
     }));
     actions.append(button('학급 기록 즉시 삭제', async () => {
-      if (!confirm('이 학급의 감정 체크인·지원 기록·보호자 요약을 모두 지웁니다. 계속할까요?')) return;
+      if (!await appConfirm('이 학급의 감정 체크인·지원 기록·보호자 요약을 모두 지웁니다. 계속할까요?', { okLabel: '삭제', danger: true })) return;
       await api('wellbeing-delete', {class_id:classId, confirmed:true});
       notice('학급의 마음 지원 기록을 즉시 삭제했습니다.');
       await refresh();
@@ -391,7 +391,7 @@
     caseCard.append(actions);
     if (classState.role === 'owner') {
       caseCard.append(button('이 학생 마음 기록 즉시 삭제', async () => {
-        if (!confirm('이 학생의 감정 체크인·지원 기록·보호자 요약을 즉시 지웁니다. 계속할까요?')) return;
+        if (!await appConfirm('이 학생의 감정 체크인·지원 기록·보호자 요약을 즉시 지웁니다. 계속할까요?', { okLabel: '삭제', danger: true })) return;
         await api('wellbeing-delete', {class_id:classId, student_id:detail.student.student_id, confirmed:true});
         notice('학생의 마음 지원 기록을 즉시 삭제했습니다.');
         await refresh();
@@ -490,7 +490,7 @@
           el('p', (item.period_start || '') + ' ~ ' + (item.period_end || '') + ' · ' + (item.guardian_email || '')),
           el('p', item.summary || ''));
         row.append(info, button('공유 취소', async () => {
-          if (!confirm('보호자 화면에서 이 요약을 숨길까요?')) return;
+          if (!await appConfirm('보호자 화면에서 이 요약을 숨길까요?', { okLabel: '숨기기', danger: true })) return;
           await api('guardian/wellbeing-summary-revoke', {summary_id:item.id});
           notice('보호자에게 공유한 마음 지원 요약을 숨겼습니다.');
           await refresh();

@@ -391,7 +391,7 @@
     note(box, '학급 담당 교사만 실행할 수 있습니다. 학급 보관은 기록을 유지하므로, 정리가 필요하면 보관 전에 직접 실행해 주세요. 정리 중에는 다른 창에서 적립하지 마세요.');
     const actions = el('div', null, {className:'points-actions'});
     actions.append(button('학생 포인트 기록 정리', async () => {
-      if (!confirm('이 학급의 학생 포인트 계정·원장·교환 신청을 모두 지웁니다. 행동·보상·설정은 유지됩니다. 계속할까요?')) return;
+      if (!await appConfirm('이 학급의 학생 포인트 계정·원장·교환 신청을 모두 지웁니다. 행동·보상·설정은 유지됩니다. 계속할까요?', { okLabel: '정리하기', danger: true })) return;
       try {
         const result = await api('class-points-reset', {class_id: state.class_id, confirmed: true});
         notice(result.message || '학생 포인트 기록을 정리했습니다.');
@@ -428,7 +428,7 @@
       row.append(el('span', entry.reversed ? '정정 완료' : ''));
       if (entry.kind === 'award' && entry.reversed !== true && role === 'teacher') {
         row.append(button('적립 정정', async () => {
-          const reason = prompt('정정 사유를 입력해 주세요 (200자 이내)');
+          const reason = await appPrompt('정정 사유를 입력해 주세요 (200자 이내)', { okLabel: '정정하기', danger: true });
           if (reason === null || !reason.trim()) return;
           try {
             await api('class-points-reverse', {class_id: classIdValue, entry_id: entry.id, reason: reason.trim()});
