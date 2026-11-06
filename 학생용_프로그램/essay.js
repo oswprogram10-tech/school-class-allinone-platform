@@ -3097,13 +3097,19 @@ async function recordsView(parent) {
 function studentHome(parent) {
   const box=card(parent,'오늘의 과제·학습 기록');
   box.append(el('p','오늘 해야 할 일과 이어서 할 활동을 한곳에 모았어요.',{className:'muted'}));
-  const group=field(box,'활동 보기','studentHomeFilter','','select');
+  const toolbar=el('div',null,{className:'student-home-toolbar'});
+  box.append(toolbar);
+  const group=field(toolbar,'활동 보기','studentHomeFilter','','select');
   [['now','지금 할 일'],['done','완료한 활동'],['all','전체 활동']].forEach(([v,label])=>option(group,v,label));
   group.value='all';
+  const refreshButton=button('활동 새로고침',async()=>{await refresh();render('student-home');},true);
+  refreshButton.className='secondary student-home-refresh';
+  toolbar.append(refreshButton);
   const summary=el('p','활동을 불러오는 중이에요.',{className:'student-activity-summary'});
   summary.setAttribute('role','status');summary.setAttribute('aria-live','polite');
+  const alerts=el('div',null,{className:'student-home-alerts'});
   const items=el('div',null,{className:'student-activity-list'});
-  box.append(group,summary,items);
+  box.append(summary,alerts,items);
 
   let stopped=false;
   const studentHomeCleanup=[];
@@ -3266,6 +3272,8 @@ function studentHome(parent) {
     item.dataset.activityId=activity.key;
     item.dataset.activityState=activity.state||'pending';
     if(activity.assignmentId)item.dataset.assignmentId=activity.assignmentId;
+    const isTask=activity.kind==='assignment'||activity.kind==='general';
+    if(isTask&&!activity.complete&&!activity.past&&!activity.scheduled)item.dataset.activityEmphasis='primary';
     const kind=el('span',activity.kindLabel,{className:'student-activity-kind'});
     const title=el('h3',activity.title,{className:'student-activity-title'});
     const stateLine=el('p',activity.status,{className:'student-activity-state'});
@@ -3277,9 +3285,10 @@ function studentHome(parent) {
     item.append(action);
     return item;
   }
-  function render(){
+  function drawActivities(){
     if(stopped)return;
     items.replaceChildren();
+    alerts.replaceChildren();
     const value=group.value||'now';
     const visible=activities.filter(activity=>value==='all'||value==='done'&&activity.complete||value==='now'&&!activity.complete&&!activity.past&&!activity.scheduled).sort(activitySort);
     if(loading){
@@ -3301,13 +3310,31 @@ function studentHome(parent) {
         :value==='all'?'아직 배정된 활동이 없어요.'
         :'지금 할 일이 없어요.';
       items.append(el('p',message,{className:'student-activity-empty'}));
-    }else visible.forEach(activity=>items.append(activityCard(activity)));
+    }else{
+      [['tasks','해야 할 과제',activity=>activity.kind==='assignment'||activity.kind==='general'],
+        ['together','함께 하는 활동',activity=>activity.kind==='game'||activity.kind==='inquiry']].forEach(([key,title,matches])=>{
+        const grouped=visible.filter(matches);
+        if(!grouped.length)return;
+        const groupBox=el('section',null,{className:'student-activity-group'});
+        groupBox.dataset.group=key;
+        groupBox.append(el('h3',title,{className:'student-activity-group-title'}));
+        grouped.forEach(activity=>groupBox.append(activityCard(activity)));
+        items.append(groupBox);
+      });
+    }
     if(!loading&&(sourceErrors.tasks||sourceErrors.games||sourceErrors.inquiry)){
       const errorText=[sourceErrors.tasks,sourceErrors.games,sourceErrors.inquiry].filter(Boolean).join(' ');
       const warning=el('p',errorText,{className:'student-activity-warning'});
-      warning.setAttribute('role','status');items.append(warning);
-      items.append(button('다시 확인',()=>render('student-home'),true));
+      warning.setAttribute('role','status');alerts.append(warning);
+      alerts.append(button('다시 확인',()=>retryActivities(),true));
     }
+  }
+  async function retryActivities(){
+    if(stopped)return;
+    sourceErrors.tasks='';sourceErrors.games='';sourceErrors.inquiry='';
+    loading=true;
+    drawActivities();
+    await loadExtraActivities();
   }
   async function loadExtraActivities(){
     const [taskResult,gameResult,inquiryResult]=await Promise.allSettled([
@@ -3334,21 +3361,24 @@ function studentHome(parent) {
     else sourceErrors.games='게임 활동 정보를 확인하지 못했어요.';
     if(inquiryResult.status==='fulfilled'&&Array.isArray(inquiryResult.value))inquiryResult.value.forEach(inquiryActivity);
     else sourceErrors.inquiry='탐구 활동 정보를 확인하지 못했어요.';
-    loading=false;render();
+    loading=false;drawActivities();
   }
-  group.onchange=render;
-  render();
-  loadExtraActivities().catch(()=>{if(!stopped){loading=false;sourceErrors.tasks='일반 과제 정보를 확인하지 못했어요.';sourceErrors.games='게임 활동 정보를 확인하지 못했어요.';sourceErrors.inquiry='탐구 활동 정보를 확인하지 못했어요.';render();}});
+  group.onchange=drawActivities;
+  drawActivities();
+  loadExtraActivities().catch(()=>{if(!stopped){loading=false;sourceErrors.tasks='일반 과제 정보를 확인하지 못했어요.';sourceErrors.games='게임 활동 정보를 확인하지 못했어요.';sourceErrors.inquiry='탐구 활동 정보를 확인하지 못했어요.';drawActivities();}});
 
-  box.append(button('활동 새로고침',async()=>{await refresh();await render('student-home');},true));
-  if(typeof studentPrivacyView==='function')box.append(button('개인정보 안내·내 요청',()=>openUtilityPanel('privacy','내 기록·설정','개인정보 안내·내 요청'),true));
-  if(typeof studentTasksView==='function')box.append(button('내 할 일·알림장 확인',()=>openUtilityPanel('tasks','내 기록·설정','내 할 일·알림장'),true));
-  if(typeof studentPortfolioView==='function')box.append(button('내 성장 포트폴리오',()=>openUtilityPanel('portfolio','내 기록·설정','내 성장 포트폴리오'),true));
-  if(typeof studentPicturePasswordView==='function'&&isCloudMode())box.append(button('그림 비밀번호 설정',()=>openUtilityPanel('picture','내 기록·설정','그림 비밀번호'),true));
-  if(typeof renderViewSettingsPanel==='function')box.append(button('화면 맞춤·접근성 설정',()=>openUtilityPanel('settings','내 기록·설정','화면 맞춤·접근성 설정'),true));
+  const links=el('nav',null,{className:'student-home-links'});
+  links.setAttribute('aria-label','내 기록·설정');
+  links.append(el('p','내 기록·설정',{className:'student-home-links-title'}));
+  if(typeof studentPrivacyView==='function')links.append(button('개인정보 안내·내 요청',()=>openUtilityPanel('privacy','내 기록·설정','개인정보 안내·내 요청'),true));
+  if(typeof studentTasksView==='function')links.append(button('내 할 일·알림장 확인',()=>openUtilityPanel('tasks','내 기록·설정','내 할 일·알림장'),true));
+  if(typeof studentPortfolioView==='function')links.append(button('내 성장 포트폴리오',()=>openUtilityPanel('portfolio','내 기록·설정','내 성장 포트폴리오'),true));
+  if(typeof studentPicturePasswordView==='function'&&isCloudMode())links.append(button('그림 비밀번호 설정',()=>openUtilityPanel('picture','내 기록·설정','그림 비밀번호'),true));
+  if(typeof renderViewSettingsPanel==='function')links.append(button('화면 맞춤·접근성 설정',()=>openUtilityPanel('settings','내 기록·설정','화면 맞춤·접근성 설정'),true));
+  if(links.children.length>1)box.append(links);
   if(typeof classroomDiagnosticStudentHome==='function')classroomDiagnosticStudentHome(parent);
 
-  const offlineCard=card(parent,'오프라인 보관 과제');
+  const offlineCard=foldCard(parent,'오프라인 보관 과제');
   const offlineStatus=el('p','',{className:'muted'}),offlineList=el('div');
   add(offlineCard,
     el('p','온라인일 때 연 과제 1개를 이 기기에 암호화해 보관합니다. 보관 기간은 7일이며, 문제·안내·마감과 내 답안만 포함합니다. 첨부 파일·미디어·다른 학생 자료·제출 이력은 보관하지 않습니다.'),
@@ -3363,13 +3393,15 @@ function studentHome(parent) {
     offlineStatus.textContent=onlineStateText();
     offlineList.replaceChildren();
     if(typeof EssayOffline==='undefined'||!EssayOffline.ready()){
+      offlineCard.open=false;
       offlineList.append(el('p','로그인 후 기기 보관 키를 받으면 오프라인 보관 과제를 사용할 수 있습니다.',{className:'muted'}));
       return;
     }
     let rows=[];
     try{rows=await EssayOffline.listSnapshots();}
-    catch(error){offlineList.append(el('p','오프라인 보관 목록을 확인하지 못했습니다. '+error.message,{className:'error'}));return;}
-    if(!rows.length){offlineList.append(el('p','아직 이 기기에 보관한 과제가 없습니다. 온라인에서 과제를 열면 자동으로 보관됩니다.',{className:'muted'}));return;}
+    catch(error){offlineCard.open=false;offlineList.append(el('p','오프라인 보관 목록을 확인하지 못했습니다. '+error.message,{className:'error'}));return;}
+    if(!rows.length){offlineCard.open=false;offlineList.append(el('p','아직 이 기기에 보관한 과제가 없습니다. 온라인에서 과제를 열면 자동으로 보관됩니다.',{className:'muted'}));return;}
+    offlineCard.open=true;
     rows.forEach(row=>{
       const item=el('div',null,{className:'card student-offline-item'});
       add(item,el('h3',row.title||'제목을 확인할 수 없는 보관본'),el('p',(row.subject?row.subject+' · ':'')+'보관 '+stamp(row.savedAt)+' · 만료 '+stamp(row.expiresAt)));
@@ -4205,7 +4237,10 @@ async function studentAnswer(parent,id,options={}) {
   const box=card(parent,detail.problem.title);
   const stepBar=el('div',null,{className:'student-step-bar',role:'list',ariaLabel:'학습 진행 단계'});
   const stepNodes=['1. 문제 읽기','2. 내 생각 쓰기','3. 제출 완료','4. 피드백·성찰'].map(label=>{
-    const item=el('div',label,{className:'step-item',role:'listitem'});
+    const item=el('div',null,{className:'step-item',role:'listitem'});
+    const match=/^(\d+)\.\s*(.*)$/.exec(label);
+    if(match)item.append(el('span',match[1],{className:'step-index'}),el('span','. ',{className:'step-dot'}),el('span',' '+match[2],{className:'step-label'}));
+    else item.append(el('span',label,{className:'step-label'}));
     stepBar.append(item);
     return item;
   });

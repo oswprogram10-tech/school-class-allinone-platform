@@ -59,6 +59,7 @@ function homeHarness(options = {}) {
   });
   const assigned = [];
   const requests = [];
+  let inquiryCalls = 0;
   const context = vm.createContext({
     console,
     document: {
@@ -86,7 +87,8 @@ function homeHarness(options = {}) {
       if (url.includes('/api/essay/general-tasks')) return response(200, options.tasks || []);
       if (url.includes('/api/games/participation')) return response(200, { games: options.games || [] });
       if (url.includes('/api/inquiry/student-activities')) {
-        if (options.inquiryError) return response(503, { error: '탐구 조회 실패' });
+        inquiryCalls += 1;
+        if (options.inquiryError || (options.inquiryErrorOnce && inquiryCalls === 1)) return response(503, { error: '탐구 조회 실패' });
         return response(200, { activities: options.inquiry || [] });
       }
       return response(404, { error: 'not found' });
@@ -192,4 +194,68 @@ test('A10 inquiry failure keeps other cards and is never reported as zero activi
   const emptyClean = await openHome({});
   assert.equal(byClass(emptyClean, 'student-activity-empty')[0].textContent, '아직 배정된 활동이 없어요.');
   assert.equal(byClass(emptyClean, 'student-activity-warning').length, 0);
+});
+
+test('Student home: tasks and together activities are drawn in separate groups', async () => {
+  const h = await openHome({
+    assignments: [{ id: 'a1', title: '평가 과제', submission_status: 'draft', state: 'active' }],
+    games: [{ id: 'g1', title: '학급 게임' }],
+    inquiry: [{ id: 'act-progress', title: '진행 중 탐구', status: 'in_progress' }],
+  });
+  const groups = byClass(h, 'student-activity-group');
+  assert.deepEqual(groups.map(group => group.dataset.group), ['tasks', 'together']);
+
+  const cardsIn = group => all(group).filter(node => node.className === 'student-activity-card');
+  assert.deepEqual(cardsIn(groups[0]).map(card => card.dataset.activityKind), ['assignment']);
+  assert.equal(cardsIn(groups[1]).length, 2);
+  assert.ok(cardsIn(groups[1]).some(card => card.dataset.activityKind === 'game'));
+  assert.ok(cardsIn(groups[1]).some(card => card.dataset.activityKind === 'inquiry'));
+
+  assert.equal(groups[0].children[0].className, 'student-activity-group-title');
+  assert.equal(groups[0].children[0].textContent, '해야 할 과제');
+  assert.equal(groups[1].children[0].textContent, '함께 하는 활동');
+  const list = byClass(h, 'student-activity-list')[0];
+  assert.equal(list.children[0], groups[0], 'the tasks group is drawn first');
+});
+
+test('Student home: only pending tasks are emphasized', async () => {
+  const h = await openHome({
+    assignments: [
+      { id: 'a-pending', title: '아직 안 한 과제', submission_status: 'draft', state: 'active' },
+      { id: 'a-submitted', title: '제출한 과제', submission_status: 'submitted', state: 'active' },
+    ],
+    games: [{ id: 'g1', title: '학급 게임' }],
+  });
+  const cards = cardsOf(h);
+  const pending = cards.find(card => card.dataset.assignmentId === 'a-pending');
+  const submitted = cards.find(card => card.dataset.assignmentId === 'a-submitted');
+  const game = cards.find(card => card.dataset.activityKind === 'game');
+  assert.equal(pending.dataset.activityEmphasis, 'primary');
+  assert.equal(submitted.dataset.activityEmphasis, undefined);
+  assert.equal(game.dataset.activityEmphasis, undefined);
+});
+
+test('Student home: retry reloads activities and the warning sits above the list', async () => {
+  const h = await openHome({
+    tasks: [{ id: 't1', title: '일반 과제', record: { status: 'assigned' } }],
+    inquiryErrorOnce: true,
+    inquiry: [{ id: 'act-late', title: '늦게 확인된 탐구', status: 'in_progress' }],
+  });
+  const warning = byClass(h, 'student-activity-warning')[0];
+  assert.ok(warning);
+  assert.match(warning.textContent, /탐구 활동 정보를 확인하지 못했어요/);
+  const firstGroup = byClass(h, 'student-activity-group')[0];
+  assert.ok(firstGroup);
+  const order = all(h.elements.workspace);
+  assert.ok(order.indexOf(warning) < order.indexOf(firstGroup), 'the warning is above the first group');
+
+  const retry = all(h.elements.workspace).find(node => node.tagName === 'BUTTON' && node.textContent === '다시 확인');
+  assert.ok(retry);
+  await retry.onclick();
+  await flush();
+  await flush();
+
+  assert.equal(byClass(h, 'student-activity-warning').length, 0);
+  assert.equal(inquiryCards(h).length, 1);
+  assert.equal(inquiryCards(h)[0].dataset.activityId, 's1:inquiry:act-late');
 });
