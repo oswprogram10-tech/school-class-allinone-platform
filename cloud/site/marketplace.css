@@ -15,7 +15,8 @@
 .tab-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 .tab { padding: 8px 16px; border-radius: var(--tg-radius-pill); border: 1px solid var(--tg-line-strong); background: transparent; color: var(--tg-text); font: inherit; cursor: pointer; }
 .tab[aria-selected="true"] { background: var(--tg-accent); border-color: var(--tg-accent); color: var(--tg-on-accent); font-weight: 700; }
-.sort-note { margin-left: auto; color: var(--tg-text-muted); font-size: .9rem; }
+.tab-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sort-note { margin-left: auto; color: var(--tg-text-muted); font-size: .9rem; white-space: nowrap; }
 
 .more-filters > summary { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px;
   border: 1px solid var(--tg-line-strong); border-radius: var(--tg-radius-pill); background: transparent;
@@ -124,6 +125,7 @@
 }
 
 @media (max-width: 480px) {
+  .tab { padding: 8px 12px; }
   .header-actions { gap: 8px; }
   #session-state { font-size: 12px; padding: 0 12px; }
 }
