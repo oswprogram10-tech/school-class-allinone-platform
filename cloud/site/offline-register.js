@@ -6,7 +6,7 @@ let enabled=false,busy=false,actor=null,generation=0,expiresAt=0,timer;
 function message(text){$("status").textContent=text;}
 function clearCode(){clearInterval(timer);$("registration-code").value="";$("registration-code").type="password";$("code-panel").hidden=true;$("reveal").textContent="코드 보기";$("reveal").setAttribute("aria-pressed","false");expiresAt=0;}
 function availability(){$("issue").disabled=busy||!enabled||actor?.role!==roles[$("role").value].role;$("role").disabled=busy;}
-async function response(url,options={}){const r=await fetch(url,{credentials:"same-origin",cache:"no-store",redirect:"error",...options});let data;try{data=await r.json();}catch{throw Error("등록 서비스에 연결하지 못했습니다.");}if(!r.ok)throw Error(data.code==="RATE_LIMITED"?"잠시 기다린 뒤 새 등록 코드를 요청해 주세요.":data.code==="AUTH_REQUIRED"?"온라인 계정으로 다시 로그인해 주세요.":"기기 등록 서비스를 아직 이용할 수 없습니다.");return data;}
+async function response(url,options={}){const r=await fetch(url,{credentials:"same-origin",cache:"no-store",redirect:"error",...options});let data;try{data=await r.json();}catch{throw Error("등록 서비스에 연결하지 못했습니다.");}if(!r.ok)throw Error(data.code==="RATE_LIMITED"?"잠시 기다린 뒤 새 등록 코드를 요청해 주세요.":data.code==="AUTH_REQUIRED"?"온라인 계정으로 다시 로그인해 주세요.":data.code==="OFFLINE_CLASS_NOT_READY"?"고른 수업 중 학교에 연결되지 않은 학급의 수업이 있습니다. 학교 관리자에게 학급을 학교에 연결해 달라고 요청하거나, 수업 선택을 빼고 기기만 등록하세요.":"기기 등록 서비스를 아직 이용할 수 없습니다.");return data;}
 async function loadAssignments(current){
  $("assignments-list").replaceChildren();selectedAssignments=[];$("assignments-panel").hidden=$("role").value!=="student"||actor?.role!=="student";
  if($("assignments-panel").hidden)return;
