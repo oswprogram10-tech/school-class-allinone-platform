@@ -7,7 +7,12 @@ const { tmpdir } = require('node:os');
 const { join, resolve } = require('node:path');
 
 const root = resolve(__dirname, '..');
-const card = 'UI-PLT-04';
+
+function arg(name, fallback) {
+  const index = process.argv.indexOf(name);
+  return index === -1 ? fallback : process.argv[index + 1];
+}
+const card = arg('--card', 'UI-PLT-04');
 const output = join(root, 'docs', 'ui-screens', card);
 const dist = join(root, 'dist', 'firebase', 'hosting');
 const edge = join(process.env['ProgramFiles(x86)'] || 'C:/Program Files (x86)',
@@ -15,10 +20,6 @@ const edge = join(process.env['ProgramFiles(x86)'] || 'C:/Program Files (x86)',
 const port = process.env.TEST_PORT || String(8960 + Math.floor(Math.random() * 30));
 const base = `http://127.0.0.1:${port}`;
 
-function arg(name, fallback) {
-  const index = process.argv.indexOf(name);
-  return index === -1 ? fallback : process.argv[index + 1];
-}
 const selected = arg('--pages', 'school-admin,guardian,notifications,downloads,marketplace,offline-register,online-scope,apps,cloud-games')
   .split(',').map(value => value.trim()).filter(Boolean);
 const widths = arg('--widths', '1280,390')

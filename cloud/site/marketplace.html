@@ -43,14 +43,17 @@
       <label class="visually-hidden" for="search-input">통합 검색</label>
       <input id="search-input" type="search" placeholder="제목·설명·교과·단원·태그 검색" autocomplete="off">
       <button class="pill pill-solid" type="submit">검색</button>
-      <button class="pill pill-ghost" type="button" id="reset-filters">조건 지우기</button>
     </form>
     <div class="tab-row" role="tablist" aria-label="자료 유형">
       <button class="tab" type="button" role="tab" data-tab="all" aria-selected="true">전체</button>
       <button class="tab" type="button" role="tab" data-tab="problem" aria-selected="false">문항</button>
       <button class="tab" type="button" role="tab" data-tab="game" aria-selected="false">게임</button>
       <button class="tab" type="button" role="tab" data-tab="class_material" aria-selected="false">수업 자료</button>
+      <span class="sort-note" aria-label="정렬 기준">최신순</span>
     </div>
+    <details class="more-filters" id="more-filters">
+    <summary>필터 더 보기<span class="filter-count" hidden></span></summary>
+    <p class="filter-group-title">자료 조건</p>
     <div class="filter-row" id="filter-row">
       <label>교과 <input id="filter-subject" type="text" maxlength="100" placeholder="예: 과학"></label>
       <label>학년 <input id="filter-grade" type="text" maxlength="40" placeholder="예: 5학년"></label>
@@ -83,8 +86,8 @@
         <option value="web_app">웹 앱</option>
         <option value="os_installer">설치 파일</option>
       </select></label>
-      <span class="sort-note" aria-label="정렬 기준">최신순</span>
     </div>
+    <p class="filter-group-title">수업 적합 조건</p>
     <div class="filter-row fit-row" id="fit-row" aria-label="수업 적합 조건">
       <label>성취기준 <input id="filter-standard" type="text" maxlength="100" placeholder="ID 또는 코드(정확히 일치)"></label>
       <label>소요 시간 <select id="filter-duration">
@@ -92,17 +95,21 @@
         <option value="20to40">21~40분</option><option value="over40">40분 초과</option>
         <option value="unknown">미기록</option>
       </select></label>
-      <label>기기 <input id="filter-device" type="text" maxlength="100" placeholder="예: 태블릿 (미기록=unknown)"></label>
-      <label>준비물 <input id="filter-material" type="text" maxlength="100" placeholder="예: 모눈종이 (미기록=unknown)"></label>
+      <label>기기 <input id="filter-device" type="text" maxlength="100" placeholder="예: 태블릿"><small class="filter-hint">기록이 없는 자료만 보려면 '미기록'을 입력하세요.</small></label>
+      <label>준비물 <input id="filter-material" type="text" maxlength="100" placeholder="예: 모눈종이"><small class="filter-hint">기록이 없는 자료만 보려면 '미기록'을 입력하세요.</small></label>
       <label>검토 상태 <select id="filter-review">
         <option value="">전체</option><option value="reviewed">검토 완료</option>
         <option value="not_reviewed">검토 미완료</option><option value="unknown">확인 불가</option><option value="pending_review">검토 대기 (앱 심사용)</option>
       </select></label>
     </div>
+    <div class="more-filters-actions">
+      <button class="pill pill-ghost" type="button" id="reset-filters">조건 지우기</button>
+    </div>
+    </details>
     <div class="head-actions">
       <button class="pill pill-solid" type="button" id="open-share">자료 공유하기</button>
       <button class="pill pill-ghost" type="button" id="open-collections">내 컬렉션</button>
-      <button class="pill pill-ghost" type="button" id="open-payment-orders">테스트 결제 내역</button>
+      <button class="pill pill-ghost" type="button" id="open-payment-orders" hidden>결제 내역</button>
       <button class="pill pill-ghost" type="button" id="open-mine">내 자료</button>
       <button class="pill pill-ghost" type="button" id="open-reports" hidden>자료 신고 검토</button>
     </div>
@@ -261,7 +268,7 @@
   </dialog>
   <dialog id="payment-orders-dialog" class="market-dialog" aria-labelledby="payment-orders-title">
     <div class="dialog-head">
-      <h2 id="payment-orders-title">테스트 결제 내역</h2>
+      <h2 id="payment-orders-title">결제 내역</h2>
       <button class="pill pill-ghost" type="button" id="payment-orders-close">닫기</button>
     </div>
     <div class="dialog-body" id="payment-orders-body"></div>
