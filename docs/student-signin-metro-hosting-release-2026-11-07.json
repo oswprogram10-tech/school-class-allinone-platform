@@ -1,0 +1,48 @@
+{
+  "source_version": "sites/schoolclassscorecheck/versions/32878def31678d1b",
+  "paths": [
+    "/cloud-learning-ui.js",
+    "/cloud-signup-ui.js",
+    "/cloud-ui-scope.js",
+    "/index.html",
+    "/교사용_프로그램/essay-app.js",
+    "/학생용_프로그램/essay-app.js",
+    "/학생용_프로그램/essay.css",
+    "/학생용_프로그램/essay.html",
+    "/학생용_프로그램/essay.js",
+    "/학생용_프로그램/student-metro.css",
+    "/학생용_프로그램/sw.js"
+  ],
+  "files_published": true,
+  "paths_already_present": [
+    "/cloud-learning-ui.js",
+    "/cloud-signup-ui.js",
+    "/cloud-ui-scope.js",
+    "/index.html",
+    "/교사용_프로그램/essay-app.js",
+    "/학생용_프로그램/essay-app.js",
+    "/학생용_프로그램/essay.css",
+    "/학생용_프로그램/essay.html",
+    "/학생용_프로그램/essay.js",
+    "/학생용_프로그램/sw.js"
+  ],
+  "version": "sites/schoolclassscorecheck/versions/55be3505aed2b863",
+  "release": "sites/schoolclassscorecheck/releases/1794022672391000",
+  "verified": true,
+  "mismatches": [],
+  "config_preserved": true,
+  "unrelated_files_preserved": true,
+  "sha256": {
+    "/cloud-learning-ui.js": "df26fe39a5246b04b4a3adfd3d0b2602f4d6c16f4fb4acacc1b855e29e7d45ac",
+    "/cloud-signup-ui.js": "02f9735cf4b6a949dfa1672a68fe46f2f41060bd33ab6314697dbbe51ff2b10a",
+    "/cloud-ui-scope.js": "33ee860bf9da04d2c838b2fd4364d7cdcae7b5fc8e9cf2346a5fc9528b3dbe34",
+    "/index.html": "eca707438169b6385d45b995140007efbc1855e2c170f16fb7755801d8835c87",
+    "/교사용_프로그램/essay-app.js": "3638471a14c3e31b51e00b841e9fecba2c926ba6134a3789235ec06c160438b8",
+    "/학생용_프로그램/essay-app.js": "03d515015a58faba64f3e7c58aae8a52b78f91f78a718352f5a0a13266510c6d",
+    "/학생용_프로그램/essay.css": "e6298e883794398891f66904469c59128aa37cee92bdbc3d3b19ec1c843d3063",
+    "/학생용_프로그램/essay.html": "67a55a18e43b2b7a877b9ae82708a630e1bd6d58fb6bdfa825c99102091edee6",
+    "/학생용_프로그램/essay.js": "0bba04931fa23cc356814ccd540a4a5492c27a3218a8f94ffc24f019bc49082d",
+    "/학생용_프로그램/student-metro.css": "9f92e5a2ec9d456d80c3ce45b2c91064412c6b39a40303c4158d031109b9f7be",
+    "/학생용_프로그램/sw.js": "06b1e7dafec2879a14ac3d4654420f446c8fc2231df98cc22030d78e6506bc4e"
+  }
+}
