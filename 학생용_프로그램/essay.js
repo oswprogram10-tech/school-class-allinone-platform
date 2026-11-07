@@ -1189,11 +1189,26 @@ function initClassSignin(){
   box.setAttribute('aria-label','우리 반 번호로 로그인');
   const status=el('p','',{className:'class-signin-status'});status.setAttribute('role','status');status.setAttribute('aria-live','polite');
   let selected=null,busy=false,active=false;
+  // Two screens: first only the number tiles, then only the code keypad.
+  const setStep=step=>{
+    panel?.classList?.toggle('class-step-number',active&&step==='number');
+    panel?.classList?.toggle('class-step-code',active&&step==='code');
+  };
   const setMode=on=>{
     active=on;panel?.classList?.toggle('is-class-mode',on);
     idInput.required=!on;box.hidden=!on;
-    if(!on){selected=null;}
+    if(!on)selected=null;
+    setStep(on&&selected?'code':'number');
   };
+  const numberView=el('div',null,{className:'class-number-view'});
+  const codeView=el('div',null,{className:'class-code-view'});
+  const codeTitle=el('p','',{className:'class-code-title'});
+  const again=button('← 번호 다시 고르기',()=>{
+    selected=null;codeInput.value='';status.textContent='';
+    for(const b of box.querySelectorAll('.class-number'))b.setAttribute('aria-pressed','false');
+    setStep('number');scrollTo?.(0,0);
+  },true);again.type='button';again.className+=' class-code-again';
+  codeView.append(again,codeTitle,status);
   const leave=button('학생 ID로 로그인하기',()=>{setMode(false);who.hidden=!who.children.length;idInput.focus?.();},true);
   const back=button('번호로 로그인하기',()=>{setMode(true);},true);back.type='button';back.className+=' class-signin-return';back.hidden=true;
   const forget=button('이 기기에서 반 연결 끊기',async()=>{
@@ -1206,10 +1221,11 @@ function initClassSignin(){
   function choose(student,tile){
     selected=student;
     for(const b of box.querySelectorAll('.class-number'))b.setAttribute('aria-pressed',b===tile?'true':'false');
-    codeInput.value='';status.textContent=student.number+'번 · 접속 코드 6자리를 누르세요.';
+    codeInput.value='';codeTitle.textContent=student.number+'번';status.textContent='접속 코드 6자리를 누르세요.';
+    setStep('code');
     // Keep the on-screen keypad in view; focusing the field would open the
     // device keyboard on tablets, which is what this flow avoids.
-    studentLoginParts.keypad.scrollIntoView?.({block:'center',behavior:'smooth'});
+    codeView.scrollIntoView?.({block:'start',behavior:'smooth'});
   }
   async function submit(){
     if(busy||!selected)return;
@@ -1219,7 +1235,7 @@ function initClassSignin(){
       const authenticated=await api('class-login',{token,key:selected.key,code:codeInput.value});
       codeInput.value='';await acceptLogin(authenticated,begun);
     }catch(error){
-      codeInput.value='';
+      codeInput.value='';status.textContent='번호나 접속 코드를 확인하고 다시 눌러 주세요.';
       if(error.code==='CLASS_LINK_INVALID'){try{localStorage.removeItem(CLASS_LINK_KEY);}catch{}setMode(false);box.remove();}
       showError(error);
     }finally{busy=false;}
@@ -1230,8 +1246,8 @@ function initClassSignin(){
   setMode(true);
   api('class-roster',{token}).then(data=>{
     const students=Array.isArray(data?.students)?data.students:[];
-    box.replaceChildren();
-    box.append(el('p',(data.class_name?data.class_name+' · ':'')+'내 번호를 누르세요.',{className:'class-signin-title'}));
+    box.replaceChildren(numberView,codeView);
+    numberView.append(el('p',(data.class_name?data.class_name+' · ':'')+'내 번호를 누르세요.',{className:'class-signin-title'}));
     const grid=el('div',null,{className:'class-number-grid'});
     students.forEach((student,index)=>{
       const label=student.number||String(index+1);
@@ -1240,8 +1256,8 @@ function initClassSignin(){
       grid.append(tile);
     });
     if(!students.length)grid.append(el('p','아직 반에 등록된 학생이 없어요. 선생님께 알려 주세요.',{className:'muted'}));
-    box.append(grid,status);
-    const tools=el('div',null,{className:'class-signin-tools'});tools.append(leave,forget);box.append(tools);
+    numberView.append(grid);
+    const tools=el('div',null,{className:'class-signin-tools'});tools.append(leave,forget);numberView.append(tools);
   }).catch(error=>{
     if(error.code==='CLASS_LINK_INVALID'){try{localStorage.removeItem(CLASS_LINK_KEY);}catch{}}
     setMode(false);box.remove();classSignin=null;

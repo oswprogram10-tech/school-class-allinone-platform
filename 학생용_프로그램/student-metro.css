@@ -291,6 +291,29 @@ body[data-role="student"] .class-signin-tools { display: flex; flex-wrap: wrap; 
 body[data-role="student"] .is-class-mode .login-who,
 body[data-role="student"] .is-class-mode .login-remember,
 body[data-role="student"] .is-class-mode #login-form label:has(input[name="login"]) { display: none !important; }
+/* Step 1 shows only the number tiles; step 2 only the code keypad. */
+body[data-role="student"] .is-class-mode .login-lead,
+body[data-role="student"] .is-class-mode .login-help,
+body[data-role="student"] .is-class-mode #picture-login,
+body[data-role="student"] .class-step-number #login-form,
+body[data-role="student"] .class-step-number #code-keypad,
+body[data-role="student"] .class-step-number .class-code-view,
+body[data-role="student"] .class-step-code .class-number-view { display: none !important; }
+body[data-role="student"] .class-step-code #login-form > button { display: none !important; }
+body[data-role="student"] .class-code-view { margin-bottom: 4px; }
+body[data-role="student"] .class-code-title { margin: 12px 0 0; font-size: 56px; font-weight: 300; line-height: 1.05; }
+body[data-role="student"] .class-code-view .class-signin-status { margin-top: 4px; }
+body[data-role="student"] .class-code-again { min-height: 48px; padding: 0 16px; font-size: 16px; font-weight: 600; }
+body[data-role="student"] .class-number-view,
+body[data-role="student"] .class-step-code .class-code-view,
+body[data-role="student"] .class-step-code #code-keypad { animation: class-step-in .28s cubic-bezier(.2, .8, .2, 1) both; }
+body[data-role="student"] .class-step-code #code-keypad { animation-delay: .05s; }
+@keyframes class-step-in { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  body[data-role="student"] .class-number-view,
+  body[data-role="student"] .class-step-code .class-code-view,
+  body[data-role="student"] .class-step-code #code-keypad { animation: none; }
+}
 body[data-role="student"] .login-who { margin: 0 0 16px; }
 body[data-role="student"] .login-who-title { margin: 0 0 8px; font-weight: 600; }
 body[data-role="student"] .login-who-list { display: flex; flex-wrap: wrap; gap: 8px; }

@@ -2130,17 +2130,23 @@ test('class sign-in shows numbers only and signs in with number plus six digits'
   assert.equal(store.get('tg3_class_link'),token,'link is remembered on the device');
   assert.equal(replaced,'/essay.html','token is removed from the address bar');
   assert.ok(classes.has('is-class-mode'));assert.equal(idInput.required,false);
+  assert.ok(classes.has('class-step-number')&&!classes.has('class-step-code'),'first screen shows only numbers');
   const box=panel.children.find(n=>n.id==='class-signin');
   const tiles=all(box).filter(n=>(n.className||'').split(' ').includes('class-number'));
   assert.deepEqual(tiles.map(t=>t.textContent),['1','7']);
   assert.ok(!JSON.stringify(calls).includes('kid-'),'no IDs are sent or shown');
   tiles[1].onclick();await new Promise(r=>setImmediate(r));
   assert.equal(tiles[1]['aria-pressed'],'true');
+  assert.ok(classes.has('class-step-code')&&!classes.has('class-step-number'),'picking a number switches to the code screen');
+  assert.ok(all(box).some(n=>n.textContent==='7번'));
   const keypad=panel.children.find(n=>n.id==='code-keypad');
   for(const d of '123456'){keypad.children.find(n=>n.textContent===d).onclick();await new Promise(r=>setImmediate(r));}
   await new Promise(r=>setImmediate(r));
   const login=calls.find(c=>c.url.endsWith('/class-login'));
   assert.deepEqual(login.body,{token,key:'k7',code:'123456'});
   assert.equal(accepted.id,'s7');assert.equal(codeInput.value,'');
+  const again=all(box).find(n=>n.textContent==='← 번호 다시 고르기');
+  again.onclick();await new Promise(r=>setImmediate(r));
+  assert.ok(classes.has('class-step-number')&&!classes.has('class-step-code'),'back returns to the number screen');
   assert.ok(![...store.values()].some(v=>v.includes('123456')),'codes are never stored');
 });
