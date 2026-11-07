@@ -5573,3 +5573,61 @@ body.teacher-work-view #workspace .setup-controls {
   }
   body.teacher-work-view #workspace .setup-controls > button { width: 100%; }
 }
+
+/* Printable student sign-in cards (teacher roster). */
+.code-card-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  overflow: auto;
+  padding: 0 16px 32px;
+  background: var(--tg-bg, #f5f5f2);
+  color: var(--tg-text, #111);
+}
+.code-card-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 -16px 16px;
+  padding: 12px 16px;
+  background: var(--tg-surface, #fff);
+  border-bottom: 1px solid var(--tg-line, #ccc);
+}
+.code-card-bar strong { font-size: 18px; }
+.code-card-bar .muted { flex: 1 1 260px; }
+.code-card-sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0;
+  max-width: 960px;
+  margin: 0 auto;
+  background: #fff;
+  color: #111;
+}
+.code-card {
+  display: grid;
+  gap: 2px;
+  padding: 14px 16px;
+  border: 1px dashed #777;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.code-card p { margin: 0; }
+.code-card-class { font-size: 12px; color: #444; }
+.code-card-number { font-size: 34px; font-weight: 700; line-height: 1.1; }
+.code-card-name { font-size: 16px; font-weight: 600; }
+.code-card-label { margin-top: 6px !important; font-size: 12px; color: #444; }
+.code-card-code { font-family: Consolas, "Courier New", monospace; font-size: 30px; font-weight: 700; letter-spacing: .08em; }
+.code-card-login { font-size: 11px; color: #444; overflow-wrap: anywhere; }
+.code-card-note { margin-top: 4px !important; font-size: 11px; color: #444; }
+@media print {
+  body.print-code-cards > *:not(.code-card-overlay) { display: none !important; }
+  body.print-code-cards .code-card-overlay { position: static; overflow: visible; padding: 0; background: #fff; }
+  body.print-code-cards .code-card-bar { display: none !important; }
+  body.print-code-cards .code-card-sheet { grid-template-columns: repeat(3, 1fr); max-width: none; }
+  @page { margin: 10mm; }
+}

@@ -145,6 +145,26 @@ class CompletionIntegrationTests(unittest.TestCase):
         self.assertEqual(self.call("/api/essay/class-signin-link", "POST", {"class_id": room["id"], "op": "stop"}, teacher["cookie"])[1]["active"], False)
         self.assertEqual(self.call("/api/essay/class-roster", "POST", {"token": state2["token"]})[0], 404)
 
+    def test_class_code_cards_are_owner_only_and_audited(self):
+        teacher = self.register_teacher("code-cards")
+        other = self.register_teacher("code-cards-other")
+        room = self.create_class(teacher)
+        first = self.create_student(teacher, room["id"], name="합성 카드 학생", number="2")
+        second = self.create_student(teacher, room["id"], name="합성 카드 친구", number="10")
+        self.addCleanup(self.clean_extensions, teacher["id"], first["id"], room["id"])
+        status, error, _ = self.call("/api/essay/account", "POST", {"action": "view-class-codes", "class_id": room["id"]}, first["cookie"])
+        self.assertIn(status, (401, 403), error)
+        status, error, _ = self.call("/api/essay/account", "POST", {"action": "view-class-codes", "class_id": room["id"]}, other["cookie"])
+        self.assertIn(status, (403, 404), error)
+        status, data, _ = self.call("/api/essay/account", "POST", {"action": "view-class-codes", "class_id": room["id"]}, teacher["cookie"])
+        self.assertEqual(status, 200, data)
+        self.assertEqual([(c["number"], c["code"], c["login"]) for c in data["cards"]],
+                         [("2", first["code"], first["login"]), ("10", second["code"], second["login"])])
+        db = IdentityService(self.settings).db
+        audits = [a.to_dict() for a in db.collection("auditLogs").where("target_id", "==", room["id"]).stream()]
+        self.assertTrue(any(a.get("action") == "view_class_access_codes" for a in audits))
+        self.assertNotIn(first["code"], str(audits))
+
     def test_picture_password_is_optional_hashed_and_numeric_recovery_stays(self):
         status, catalog, _ = self.call("/api/essay/picture-catalog")
         self.assertEqual(status, 200, catalog)

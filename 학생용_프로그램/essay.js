@@ -1264,6 +1264,40 @@ function initClassSignin(){
     notice(error.message||'우리 반 번호를 불러오지 못했습니다.',true);
   });
 }
+// Printable sign-in cards: one small card per student with the class, number,
+// name and 6-digit code, laid out to cut apart. Teacher-only, owner-checked.
+function formatAccessCode(code){return /^[0-9]{6}$/.test(code||'')?code.slice(0,3)+' '+code.slice(3):code||'';}
+async function showCodeCards(classId){
+  const data=await api('account',{action:'view-class-codes',class_id:classId});
+  const cards=Array.isArray(data?.cards)?data.cards:[];
+  document.getElementById('code-card-overlay')?.remove();
+  const overlay=el('div',null,{className:'code-card-overlay',id:'code-card-overlay'});
+  overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','접속 코드 카드');
+  const bar=el('div',null,{className:'code-card-bar'});
+  const close=()=>{overlay.remove();document.body.classList.remove('print-code-cards');};
+  const missing=cards.filter(c=>c.reset_required).length;
+  bar.append(el('strong',(data.class_name||'우리 반')+' 접속 코드 카드 '+cards.length+'장'),
+    el('span',missing?'코드를 확인할 수 없는 학생 '+missing+'명은 "접속 코드 재설정" 후 다시 인쇄하세요.':'인쇄한 뒤 선을 따라 잘라 학생에게 한 장씩 나눠 주세요.',{className:'muted'}),
+    button('인쇄',()=>{document.body.classList.add('print-code-cards');window.print?.();}),
+    button('닫기',close,true));
+  const sheet=el('div',null,{className:'code-card-sheet'});
+  for(const c of cards){
+    const card=el('section',null,{className:'code-card'});
+    card.append(el('p',(data.class_name||'')+' · 생각쑥쑥 로그인 카드',{className:'code-card-class'}),
+      el('p',(c.number||'-')+'번',{className:'code-card-number'}),
+      el('p',c.name||'',{className:'code-card-name'}),
+      el('p','접속 코드',{className:'code-card-label'}),
+      el('p',c.reset_required?'재설정 필요':formatAccessCode(c.code),{className:'code-card-code'}),
+      el('p','학생 ID: '+(c.login||''),{className:'code-card-login'}),
+      el('p','코드는 친구에게 보여 주지 마세요.',{className:'code-card-note'}));
+    sheet.append(card);
+  }
+  if(!cards.length)sheet.append(el('p','등록된 학생이 없습니다.',{className:'muted'}));
+  overlay.append(bar,sheet);
+  window.addEventListener?.('afterprint',()=>document.body.classList.remove('print-code-cards'),{once:true});
+  document.body.append(overlay);
+  bar.querySelector('button')?.focus?.();
+}
 async function studentPicturePasswordView(parent){
   await beforeNavigate(); beforeNavigate=async()=>{};
   cleanup(); cleanup=()=>{};
@@ -2484,6 +2518,7 @@ async function classView(parent) {
   }
   const box=card(parent,'학생 목록'),rosterList=el('div',null,{className:'roster-list'}),students=await api('students?class_id='+classId);
   const heading=box.querySelector('h2');if(heading)heading.append(el('span',students.length+'명',{className:'roster-count'}));
+  if(isCloudMode()&&students.length)box.append(button('접속 코드 카드 인쇄',()=>showCodeCards(classId),true));
   box.append(rosterList);
   students.forEach(s=>{
     const row=readRosterRow(s),manage=el('details',null,{className:'roster-manage'});

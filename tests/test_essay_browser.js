@@ -2150,3 +2150,27 @@ test('class sign-in shows numbers only and signs in with number plus six digits'
   assert.ok(classes.has('class-step-number')&&!classes.has('class-step-code'),'back returns to the number screen');
   assert.ok(![...store.values()].some(v=>v.includes('123456')),'codes are never stored');
 });
+
+test('teacher code cards show number, name and spaced 6-digit code and print only the sheet',async()=>{
+  const h=harness(async()=>({ok:true,json:async()=>({})}),null,'teacher');
+  const body=new Element('body');const classes=new Set();body.dataset={role:'teacher'};
+  body.classList={add:c=>classes.add(c),remove:c=>classes.delete(c),toggle:(c,on)=>on?classes.add(c):classes.delete(c),contains:c=>classes.has(c)};
+  h.context.document.body=body;h.context.document.getElementById=id=>id==='code-card-overlay'?body.children.find(n=>n.id===id)||null:h.elements[id];
+  let printed=0;h.context.window.print=()=>{printed++;};
+  const calls=[];
+  h.context.fetch=async(url,options)=>{calls.push(JSON.parse(options.body));return {ok:true,json:async()=>({class_name:'3학년 2반',cards:[
+    {number:'2',name:'합성 학생',login:'s-0000000000000001',code:'123456',reset_required:false},
+    {number:'10',name:'합성 친구',login:'s-0000000000000002',code:null,reset_required:true}]})};};
+  await vm.runInContext("showCodeCards('class-1')",h.context);
+  assert.deepEqual(calls[0],{action:'view-class-codes',class_id:'class-1'});
+  const overlay=body.children.find(n=>n.id==='code-card-overlay');
+  const cards=all(overlay).filter(n=>n.className==='code-card');
+  assert.equal(cards.length,2);
+  const text=c=>all(c).map(n=>n.textContent);
+  assert.ok(text(cards[0]).includes('2번')&&text(cards[0]).includes('합성 학생')&&text(cards[0]).includes('123 456'));
+  assert.ok(text(cards[1]).includes('재설정 필요'));
+  all(overlay).find(n=>n.textContent==='인쇄').onclick();await new Promise(r=>setImmediate(r));
+  assert.equal(printed,1);assert.ok(classes.has('print-code-cards'));
+  all(overlay).find(n=>n.textContent==='닫기').onclick();await new Promise(r=>setImmediate(r));
+  assert.ok(!body.children.includes(overlay));assert.ok(!classes.has('print-code-cards'));
+});

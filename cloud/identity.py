@@ -734,6 +734,34 @@ class IdentityService:
         row = teacher.to_dict(); uid = row["uid"]
         self._teacher_profile(uid)
         action = payload.get("action")
+        if action == "view-class-codes":
+            # Printable code cards for the whole class: owner only, one audit row.
+            class_id = _field(payload.get("class_id"), "학급", 128)
+            room = self.authorize_teacher_class(uid, class_id, action="assign", roster=True)
+            if room.get("owner_id") != actor["id"]:
+                raise IdentityError("학생 접속 정보는 담당 교사만 열람·변경할 수 있습니다.", 403,
+                                    "ROSTER_OWNER_REQUIRED")
+            cards = []
+            for snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+                member = snap.to_dict() or {}
+                sid = member.get("student_id")
+                if member.get("active") is not True or not isinstance(sid, str) or not sid:
+                    continue
+                student_snap = self.db.collection("students").document(sid).get()
+                student = student_snap.to_dict() if student_snap.exists else None
+                if not student or student.get("active") is not True:
+                    continue
+                code = self._decrypt_student_access_code(sid, student)
+                cards.append({"number": str(member.get("number") or student.get("number") or ""),
+                              "name": student.get("name", "학생"), "login": student.get("login", ""),
+                              "code": code, "reset_required": code is None})
+            cards.sort(key=lambda c: (int(c["number"]) if c["number"].isdigit() else 999999, c["number"], c["name"]))
+            self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+                "actor_id": actor["id"], "action": "view_class_access_codes",
+                "target_type": "class", "target_id": class_id,
+                "details": {"count": len(cards)}, "created_at": datetime.now(timezone.utc),
+            })
+            return {"class_name": str(room.get("name") or ""), "cards": cards}
         if action in {"view-code", "reissue", "deactivate"}:
             class_id = _field(payload.get("class_id"), "학급", 128)
             room = self.authorize_teacher_class(uid, class_id, action="assign", roster=True)
