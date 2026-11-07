@@ -157,4 +157,21 @@
       message('school-application-status', error.message);
     }
   });
+
+  // The home page's "학교 가입 신청" links here with #signup: open the folded signup box
+  // and bring it into view once the login screen is shown.
+  function openFromLink() {
+    if (location.hash !== '#signup') return;
+    const box = mount.closest('details');
+    if (box) box.open = true;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+    let tries = 0;
+    const reveal = () => {
+      if (mount.offsetParent) { (box || mount).scrollIntoView({ block: 'start' }); return; }
+      if (++tries < 100) setTimeout(reveal, 100);
+    };
+    reveal();
+  }
+  openFromLink();
+  window.addEventListener('hashchange', openFromLink);
 })();
