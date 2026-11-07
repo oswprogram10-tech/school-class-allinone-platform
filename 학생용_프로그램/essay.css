@@ -5918,7 +5918,7 @@ body.teacher-app-view {
     radial-gradient(800px 480px at 100% 4%, rgba(217, 147, 94, .22), transparent 70%);
 }
 body.teacher-app-view header.app-header {
-  top: 12px;
+  top: 0;
   padding: 12px 16px 0;
   background: transparent;
   border-bottom: 0;
@@ -5985,4 +5985,236 @@ body.teacher-app-view .button { border-radius: 9999px; }
 @media (prefers-reduced-motion: reduce) {
   .teacher-site-hero, .teacher-hero-ruler::after, .teacher-hero-swap, .teacher-hero-badge { animation: none; }
   .teacher-hero-row-bar, body.dashboard-view .teacher-hero-dock-item { transition: none; }
+}
+
+/* Teacher login: one dusk background across the screen, liquid-glass login card.
+   Teacher page only (the student page shares .login-shell); high contrast keeps its own rules. */
+body[data-role="teacher"]:not(.theme-high-contrast) #auth.login-shell {
+  --login-glass: rgba(255, 255, 255, .42);
+  --login-glass-edge: rgba(255, 255, 255, .7);
+  --login-glass-shade: rgba(255, 255, 255, .18);
+  --login-text: #101412;
+  --login-muted: rgba(16, 20, 18, .68);
+  --login-field: rgba(255, 255, 255, .45);
+  --login-field-line: rgba(255, 255, 255, .75);
+  --login-rule: rgba(16, 20, 18, .12);
+  --login-primary: #101412;
+  --login-primary-text: #fff;
+  --login-veil: rgba(255, 255, 255, .08);
+  isolation: isolate;
+  background: linear-gradient(180deg, #3d63b8 0%, #6f86b4 34%, #b7a59a 68%, #d9935e 100%);
+  background-size: 100% 220%;
+  animation: teacher-dusk 18s ease-in-out infinite alternate;
+}
+:root[data-theme="dark"] body[data-role="teacher"]:not(.theme-high-contrast) #auth.login-shell {
+  --login-glass: rgba(20, 22, 28, .34);
+  --login-glass-edge: rgba(255, 255, 255, .38);
+  --login-glass-shade: rgba(255, 255, 255, .06);
+  --login-text: #fff;
+  --login-muted: rgba(255, 255, 255, .74);
+  --login-field: rgba(255, 255, 255, .1);
+  --login-field-line: rgba(255, 255, 255, .26);
+  --login-rule: rgba(255, 255, 255, .16);
+  --login-primary: #fff;
+  --login-primary-text: #0a0a0a;
+  --login-veil: rgba(10, 10, 10, .3);
+}
+body[data-role="teacher"]:not(.theme-high-contrast) #auth.login-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(520px 520px at 74% 30%, rgba(94, 224, 160, .32), transparent 70%),
+    radial-gradient(560px 560px at 88% 84%, rgba(229, 120, 70, .42), transparent 70%),
+    radial-gradient(460px 460px at 58% 92%, rgba(61, 99, 184, .55), transparent 70%),
+    linear-gradient(90deg, rgba(10, 10, 10, .55), rgba(10, 10, 10, .15) 50%, var(--login-veil));
+}
+
+/* Left story on the shared background */
+body[data-role="teacher"]:not(.theme-high-contrast) .login-story {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: transparent;
+  color: #ededed;
+}
+body[data-role="teacher"]:not(.theme-high-contrast) .login-story::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 18px;
+  z-index: -1;
+  background: repeating-linear-gradient(90deg, rgba(229, 229, 229, .22) 0 1px, transparent 1px 12px);
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent);
+  mask-image: linear-gradient(180deg, #000, transparent);
+}
+body[data-role="teacher"]:not(.theme-high-contrast) .login-story-brand { align-items: center; gap: 10px; }
+body[data-role="teacher"]:not(.theme-high-contrast) .login-story-brand::before {
+  content: "";
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #3d63b8, #6f86b4 34%, #b7a59a 68%, #d9935e);
+  box-shadow: inset 0 0 0 1px rgba(229, 229, 229, .5);
+}
+body[data-role="teacher"]:not(.theme-high-contrast) .login-story-wordmark { color: #fff; font-size: 22px; font-weight: 800; }
+body[data-role="teacher"]:not(.theme-high-contrast) .login-story-context { color: #c2c2c2; }
+body[data-role="teacher"]:not(.theme-high-contrast) .login-story .login-kicker { color: #5ee0a0; text-transform: none; }
+body[data-role="teacher"]:not(.theme-high-contrast) .login-story-title {
+  margin-bottom: 18px;
+  color: #fff;
+  font-size: clamp(34px, 4.2vw, 52px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  word-break: keep-all;
+}
+body[data-role="teacher"]:not(.theme-high-contrast) .login-story-body { color: #ededed; word-break: keep-all; }
+body[data-role="teacher"]:not(.theme-high-contrast) .login-feature-list { gap: 10px; border: 0; }
+body[data-role="teacher"]:not(.theme-high-contrast) .login-feature,
+body[data-role="teacher"]:not(.theme-high-contrast) .login-feature:last-child {
+  position: relative;
+  padding: 16px 16px 16px 44px;
+  border: 1px solid rgba(229, 229, 229, .22);
+  border-radius: 18px;
+  background: rgba(10, 10, 10, .28);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+body[data-role="teacher"]:not(.theme-high-contrast) .login-feature::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 21px;
+  width: 11px;
+  height: 6px;
+  border-left: 2px solid #5ee0a0;
+  border-bottom: 2px solid #5ee0a0;
+  transform: rotate(-45deg);
+}
+body[data-role="teacher"]:not(.theme-high-contrast) .login-feature strong { color: #fff; font-weight: 700; }
+body[data-role="teacher"]:not(.theme-high-contrast) .login-feature span,
+body[data-role="teacher"]:not(.theme-high-contrast) .login-story-foot { color: #c2c2c2; }
+
+/* Right: liquid-glass card */
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel { background: transparent; }
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel-inner {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 430px);
+  padding: 32px;
+  border-radius: 34px;
+  color: var(--login-text);
+  background: linear-gradient(160deg, var(--login-glass-shade), transparent 45%), var(--login-glass);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  backdrop-filter: blur(28px) saturate(185%);
+  box-shadow:
+    inset 0 1px 0 var(--login-glass-edge),
+    inset 1px 0 0 rgba(255, 255, 255, .18),
+    inset 0 -1px 0 rgba(255, 255, 255, .12),
+    0 30px 70px rgba(10, 10, 20, .35),
+    0 2px 8px rgba(10, 10, 20, .12);
+}
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.2px;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .18) 30%, rgba(255, 255, 255, .04) 60%, rgba(255, 255, 255, .5));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 52% 0;
+  z-index: -1;
+  border-radius: 34px 34px 60% 60% / 34px 34px 22% 22%;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .16), transparent);
+}
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel h2,
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel label,
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel summary { color: var(--login-text); }
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel h2 { font-size: 30px; font-weight: 800; }
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel .login-kicker,
+body[data-role="teacher"]:not(.theme-high-contrast) .login-lead,
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel .login-context,
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel .login-help,
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel .login-privacy { color: var(--login-muted); }
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel .login-kicker { text-transform: none; }
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel .login-context a {
+  color: var(--login-text);
+  text-decoration-color: #5ee0a0;
+  text-underline-offset: 3px;
+}
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel input {
+  min-height: 50px;
+  padding: 0 18px;
+  border: 1px solid var(--login-field-line);
+  border-radius: 16px;
+  background: var(--login-field);
+  color: var(--login-text);
+  box-shadow: inset 0 1px 2px rgba(10, 10, 20, .12);
+}
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel input:hover { border-color: var(--login-muted); }
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel input:focus {
+  border-color: #5ee0a0;
+  background: var(--login-field);
+  box-shadow: 0 0 0 4px rgba(94, 224, 160, .22);
+}
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel form > button {
+  min-height: 50px;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--login-primary);
+  color: var(--login-primary-text);
+  font-weight: 800;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 8px 20px rgba(10, 10, 20, .22);
+}
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel form > button:disabled { opacity: .55; }
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel details form > button {
+  border: 1px solid var(--login-field-line);
+  background: var(--login-field);
+  color: var(--login-text);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel details,
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel .login-context,
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel .login-privacy { border-top-color: var(--login-rule); }
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel summary { justify-content: space-between; list-style: none; }
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel summary::-webkit-details-marker { display: none; }
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  opacity: .6;
+  transform: rotate(45deg);
+  transition: transform .2s;
+}
+body[data-role="teacher"]:not(.theme-high-contrast) .login-panel details[open] > summary::after { transform: rotate(-135deg); }
+body[data-role="teacher"]:not(.theme-high-contrast) #auth :focus-visible { outline: 3px solid #5ee0a0; outline-offset: 2px; }
+
+@media (max-width: 900px) {
+  body[data-role="teacher"]:not(.theme-high-contrast) #auth.login-shell { background-size: 100% 100%; }
+  body[data-role="teacher"]:not(.theme-high-contrast) .login-story-title { font-size: 34px; }
+  body[data-role="teacher"]:not(.theme-high-contrast) .login-panel-inner { width: 100%; max-width: 520px; }
+}
+@media (max-width: 600px) {
+  body[data-role="teacher"]:not(.theme-high-contrast) .login-feature,
+  body[data-role="teacher"]:not(.theme-high-contrast) .login-feature:last-child { padding: 14px 14px 14px 44px; border-bottom: 1px solid rgba(229, 229, 229, .22); }
+  body[data-role="teacher"]:not(.theme-high-contrast) .login-panel-inner { padding: 26px 20px; border-radius: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-role="teacher"]:not(.theme-high-contrast) #auth.login-shell { animation: none; }
+  body[data-role="teacher"]:not(.theme-high-contrast) .login-panel summary::after { transition: none; }
 }
