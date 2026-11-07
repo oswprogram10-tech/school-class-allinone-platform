@@ -20,8 +20,8 @@ function record(label){checks.push(label);console.log('PASS '+label);}
 let teacher=true,hasClasses=true,reviewer=false,failStatus=false,delayClass=false,origin;
 const rooms={c1:{alley8:true},c2:{}};
 const builtins=[
- {id:'alley8',title:'8번 골목',runtime_type:'bundled-engine',is_builtin:true},
- {id:'eduworld-3d',title:'EduWorld 3D',runtime_type:'bundled-engine',is_builtin:true},
+ {id:'alley8',title:'8번 골목',runtime_type:'bundled-engine',is_builtin:true,engine_configured:true},
+ {id:'eduworld-3d',title:'EduWorld 3D',runtime_type:'bundled-engine',is_builtin:true,engine_configured:true},
  {id:'fraction_blitz',title:'분수 번개',runtime_type:'static',is_builtin:true,studentPath:'/student-preview'},
  {id:'question-quiz',title:'공통 문항 퀴즈',runtime_type:'content-game',is_builtin:true,content_mode:true}
 ];

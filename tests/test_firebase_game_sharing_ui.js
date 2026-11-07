@@ -329,7 +329,9 @@ function button(root,label){const found=root.querySelectorAll('button').find(ite
   assert.match(report.textContent,/정답 1 \/ 제출 2/);
   assert.match(report.textContent,/정답 \/ 제출/);
   // Self-reported minigame activity is labelled as unverified self-report.
-  assert.match(report.textContent,/활동 기록\(자기 보고\)/);
+  // A game whose primary kind is server-checked answers still shows its
+  // self-reported activity under its own unverified label.
+  assert.match(report.textContent,/학생 자기 보고 활동/);
   assert.match(report.textContent,/학습 성과를 검증하지 않았습니다/);
   // Participation is a connection record, not a learning result.
   assert.match(report.textContent,/게임 방 참여 기록/);
@@ -458,7 +460,8 @@ function button(root,label){const found=root.querySelectorAll('button').find(ite
   await button(submissionDetail,'이 제출을 승인').click();await settle();
   const approveCall=h.calls.find(call=>call.action==='/api/games/submissions/sub-pending/approve');
   assert.ok(approveCall);
-  assert.match(submissionDetail.textContent,/승인됨/);
+  // A private (not marketplace) teacher submission reads as a private approval.
+  assert.match(submissionDetail.textContent,/비공개 승인 완료/);
   assert.match(submissionDetail.textContent,/승인 철회/);
 
   const reportSection=h.ids.get('share-report-review-section');
