@@ -159,11 +159,11 @@ async function unusedPort() {
     await page.goto(origin);
     assert.equal(new URL(page.url()).pathname,'/','An existing teacher session should resume at the root app without an intermediate landing screen');
     await page.getByRole('heading',{name:'처음 사용하기 · 교사 개인 운영 설정'}).waitFor();
-    await page.getByRole('button',{name:'수업하기',exact:true}).click();
+    await page.getByRole('button',{name:'수업',exact:true}).click();
     assert.equal(await page.locator('.nav-item[aria-label="실시간 생각 진단"]').count(),1,
       'Cloud teacher navigation must keep the supported diagnostics entry');
     await page.keyboard.press('Escape');
-    await page.getByRole('button',{name:'활동·기록',exact:true}).click();
+    await page.getByRole('button',{name:'수업',exact:true}).click();
     assert.equal(await page.locator('#cloud-game-link').isVisible(),true);
     assert.equal(await page.locator('#cloud-vote-link').isVisible(),true);
     await page.keyboard.press('Escape');

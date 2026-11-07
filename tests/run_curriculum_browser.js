@@ -16,7 +16,7 @@ async function main(){
   browser=await chromium.launch(require('./browser_launch_options'));
   const teacher=await browser.newContext(),student=await browser.newContext();
   const page=await login(teacher,fixture.teacher,'teacher');await page.getByRole('button',{name:'임시 저장하고 나중에 설정',exact:true}).click();
-  await openTeacherMenuItem(page,'자료 준비','교육과정 자료');await page.getByRole('heading',{name:'성취기준 검색',exact:true}).waitFor();
+  await openTeacherMenuItem(page,'수업 자료','교육과정 자료');await page.getByRole('heading',{name:'성취기준 검색',exact:true}).waitFor();
   await page.getByText('책임은 전적으로 등록한 교사에게 있습니다.',{exact:false}).waitFor();
   const document={format:'think-grow-curriculum/v1',release:{title:'공식 자료가 아닌 합성 카탈로그',edition:'synthetic-browser-1',source_title:'합성 시험 원문',source_url:'https://example.org/synthetic',source_file_sha256:'a'.repeat(64),license_name:'합성 문구',license_url:'https://example.org/license',review_note:'비공개 합성 검수 메모'},
     standards:[{code:'SYN-BROWSER-01',body:'실험에서 살펴본 근거를 설명하는 합성 기준',subject:'과학',grade_band:'합성 학년군',content_area:'관찰',source_location:'합성 1쪽'}]};
@@ -28,7 +28,7 @@ async function main(){
   await page.locator('input[name=catalogResponsibility]').check();assert(!await importButton.isDisabled(),'teacher responsibility acknowledgement enables import');
   await importButton.click();await page.getByText('교육과정 자료를 저장했습니다.',{exact:true}).waitFor();
   const catalog=await api(teacher,'curriculum');assert.equal(catalog.total,1);report.checks.push('teacher previews and explicitly imports a provenance-bearing synthetic catalog');
-  await openTeacherMenuItem(page,'자료 준비','문제은행·출제');
+  await openTeacherMenuItem(page,'수업 자료','문제은행·출제');
   for(const [key,value] of Object.entries({title:'브라우저 이중 기준 문항',subject:'과학',grade:'5',unit:'합성 단원'}))await page.locator('input[name='+key+']').fill(value);
   await page.locator('textarea[name=body]').fill('관찰한 내용과 생각을 연결해 설명하세요.');await page.locator('textarea[name=model_answer]').fill('비공개 정답 문자열');
   await page.locator('input[name=learningEnabled]').check();await page.getByRole('button',{name:'단계별 예시 적용',exact:true}).click();
@@ -38,7 +38,7 @@ async function main(){
   await page.locator('textarea[name=body]').fill('관찰한 근거와 자신의 생각을 연결해 설명하세요.');for(const key of reviewKeys)assert(!await page.locator('input[name=review_'+key+']').isChecked());
   for(const key of reviewKeys)await page.locator('input[name=review_'+key+']').check();
   await page.getByRole('button',{name:'임시 저장',exact:true}).click();await page.getByText('문제 초안을 서버에 저장했습니다.',{exact:true}).waitFor();
-  await openTeacherMenuItem(page,'자료 준비','문제은행·출제');await page.getByRole('button',{name:'임시저장 불러오기 · 브라우저 이중 기준 문항',exact:true}).click();
+  await openTeacherMenuItem(page,'수업 자료','문제은행·출제');await page.getByRole('button',{name:'임시저장 불러오기 · 브라우저 이중 기준 문항',exact:true}).click();
   assert(await page.locator('input[name=learningEnabled]').isChecked());await page.getByText('SYN-BROWSER-01 · 실험에서 살펴본 근거를 설명하는 합성 기준',{exact:true}).waitFor();
   await page.getByRole('button',{name:'문제 저장',exact:true}).click();await page.getByText('문제를 저장했습니다. 이미 배포된 문제와 평가 기준은 유지됩니다.',{exact:true}).waitFor();
   const problem=(await api(teacher,'problems')).find(p=>p.title==='브라우저 이중 기준 문항');assert(problem);assert.equal(problem.rubrics[0].max_score,2);assert.equal(problem.learning.standards.length,1);
@@ -56,7 +56,7 @@ async function main(){
   await page.locator('textarea[name=student_description]').fill('수정한 버전에서만 보여야 하는 기준');for(const key of reviewKeys)await page.locator('input[name=review_'+key+']').check();
   await page.getByRole('button',{name:'문제 저장',exact:true}).click();await page.getByText('문제를 저장했습니다. 이미 배포된 문제와 평가 기준은 유지됩니다.',{exact:true}).waitFor();
   assert.equal((await api(student,'detail?assignment_id='+assignment.id)).problem.rubrics[0].student_description,problem.rubrics[0].student_description);
-  await openTeacherMenuItem(page,'자료 준비','교육과정 자료');await page.getByRole('button',{name:'이 개정판 보관',exact:true}).click();await page.getByRole('button',{name:'이 개정판 다시 사용',exact:true}).waitFor();
+  await openTeacherMenuItem(page,'수업 자료','교육과정 자료');await page.getByRole('button',{name:'이 개정판 보관',exact:true}).click();await page.getByRole('button',{name:'이 개정판 다시 사용',exact:true}).waitFor();
   assert.equal((await api(teacher,'curriculum')).total,0);assert.equal((await api(student,'detail?assignment_id='+assignment.id)).problem.learning.standards.length,1);
   report.checks.push('problem edit and catalog archive preserve historical student assignment snapshots');
   await page.setViewportSize({width:390,height:844});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));

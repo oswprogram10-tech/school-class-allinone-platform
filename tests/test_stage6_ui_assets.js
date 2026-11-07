@@ -125,7 +125,7 @@ test('teacher navigation reaches video activities, worksheet flow, and paper car
   const essay = student('essay.js');
   assert.match(essay, /view:'videos'/);
   assert.match(essay, /videos:typeof videoActivityView==='function'\?videoActivityView:recordsView/);
-  assert.match(essay, /videos:\['활동·기록','영상 질문 활동'\]/);
+  assert.match(essay, /videos:\['수업','영상 질문 활동'\]/);
   assert.match(essay, /paper-card-scan\.html/);
   assert.match(essay, /video-activity\.html/);
   assert.match(teacher('paper-card-scan.html'), /paper-card-scan-core\.js/);

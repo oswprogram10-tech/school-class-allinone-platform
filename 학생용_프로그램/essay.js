@@ -136,24 +136,26 @@ function finishLoginView({animate = false, focus = false} = {}) {
 let primaryNavOpen = null, navHoverCloseTimer = null;
 const navHideTimers = new WeakMap();
 let navContext = {group:'대시보드', label:'대시보드'};
+// Teacher menu, ordered by what a teacher is doing: today → in class → assignments →
+// preparing → my class → looking back → settings. Breadcrumb = [group, item label].
 const teacherViewMeta = {
-  dashboard:['대시보드','대시보드'],
-  assignments:['수업하기','과제·제출·채점'],
-  calendar:['수업하기','주간 수업 달력'],
-  diagnostics:['수업하기','실시간 생각 진단'],
-  foundation:['수업하기','수업·공동 운영'],
-  tasks:['수업하기','일반 과제·알림장'],
-  courses:['수업하기','수업 설계·공개'],
-  problems:['자료 준비','문제은행·출제'],
-  curriculum:['자료 준비','교육과정 자료'],
-  templates:['자료 준비','수업 템플릿·약속'],
-  statistics:['활동·기록','학습 분석'],
-  videos:['활동·기록','영상 질문 활동'],
-  stage4:['활동·기록','학습 확장·관측'],
-  classes:['학급·설정','학급·학생 관리'],
-  records:['학급·설정','자료·운영 설정'],
-  setup:['학급·설정','내 운영 설정'],
-  'view-settings':['학급·설정','화면 맞춤·접근성 설정']
+  dashboard:['오늘','오늘'],
+  calendar:['수업','주간 시간표·달력'],
+  diagnostics:['수업','실시간 생각 진단'],
+  videos:['수업','영상 질문 활동'],
+  assignments:['과제·평가','과제 내기·채점'],
+  tasks:['과제·평가','알림장·일반 과제'],
+  courses:['수업 자료','수업 설계·학급 공개'],
+  templates:['수업 자료','수업 템플릿·AI 약속'],
+  problems:['수업 자료','문제은행·출제'],
+  curriculum:['수업 자료','교육과정 자료'],
+  classes:['우리 반','학생 명단·로그인'],
+  foundation:['우리 반','공동 교사·수업 기록'],
+  statistics:['기록·분석','학습 분석'],
+  stage4:['기록·분석','성장 기록·생기부'],
+  setup:['설정','운영 준비·학교 확인'],
+  records:['설정','계정·데이터·백업'],
+  'view-settings':['설정','화면 맞춤·접근성']
 };
 function isCloudMode(){ return window.THINK_GROW_CLOUD === true; }
 function setNavContext(group,label){ navContext = {group,label}; }
@@ -161,46 +163,98 @@ function setNavContextForView(view){
   const meta = teacherViewMeta[view] || teacherViewMeta.dashboard;
   setNavContext(meta[0], meta[1]);
 }
+// Base items. Cloud modules wrap teacherNavGroups() and push their own items into
+// 'learn' (or 'live'/'settings'); arrangeTeacherNav() then files every item, theirs
+// included, by TEACHER_NAV_LAYOUT so one table decides where things live.
 function teacherNavGroups(){
   const groups = [
-    { id:'dashboard', label:'대시보드', view:'dashboard' },
-    { id:'learn', label:'수업하기', items:[
-      {view:'assignments', label:'과제·제출·채점', description:'과제 배포, 제출 확인, 채점'},
-      {view:'courses', label:'수업 설계·공개', description:'수업→단원→차시 구성과 학급 공개'},
-      {view:'calendar', label:'주간 수업 달력', description:'저장된 시작·마감·게시 일정'},
+    { id:'today', label:'오늘', view:'dashboard' },
+    { id:'live', label:'수업', items:[
+      {view:'calendar', label:'주간 시간표·달력', description:'시간표와 시작·마감·게시 일정'},
       ...(typeof classroomDiagnosisView === 'function' ? [
         {view:'diagnostics', label:'실시간 생각 진단', description:'수업 중 생각과 이해 확인'}
       ] : []),
-      {view:'foundation', label:'수업·공동 운영', description:'공동 교사와 수업 운영'},
-      {view:'tasks', label:'일반 과제·알림장', description:'일반 과제와 학급 알림'}
-    ]},
-    { id:'prepare', label:'자료 준비', items:[
-      {view:'problems', label:'문제은행·출제', description:'문항과 평가 기준 관리'},
-      {view:'curriculum', label:'교육과정 자료', description:'성취기준과 교육과정 자료'},
-      {view:'templates', label:'수업 템플릿·약속', description:'수업 템플릿과 학급 약속'},
-      {href:'paper-card-scan.html', label:'종이 카드 스캔 (A13)', description:'인쇄 카드 스캔 시험용 프로토타입'}
-    ]},
-    { id:'activities', label:'활동·기록', items:[
       {href:'inquiry.html', label:'함께 탐구실', description:'모둠 탐구 활동'},
-      ...(!isCloudMode() || window.THINK_GROW_CLOUD_GAME_LINKS === true ? [
-        {href:isCloudMode()?'/cloud-games.html':'game-hub.html', id:'cloud-game-link', label:'통합 게임 관제실', description:'정적 게임 설치·실행'},
-        {href:'vote.html', id:'cloud-vote-link', label:'익명 투표·룰렛', description:'익명 투표와 룰렛 추첨'}
-      ] : []),
-      {view:'statistics', label:'학습 분석', description:'학습 결과와 통계'},
       {view:'videos', label:'영상 질문 활동', description:'영상 시간 위치별 질문과 답변'},
-      {view:'stage4', label:'학습 확장·관측', description:'확장 학습과 관측 기록'}
+      ...(!isCloudMode() || window.THINK_GROW_CLOUD_GAME_LINKS === true ? [
+        {href:isCloudMode()?'/cloud-games.html':'game-hub.html', id:'cloud-game-link', label:'게임 관제실', description:'수업 게임 설치·실행'},
+        {href:'vote.html', id:'cloud-vote-link', label:'익명 투표·룰렛', description:'익명 투표와 룰렛 추첨'}
+      ] : [])
     ]},
-    { id:'settings', label:'학급·설정', items:[
-      {view:'classes', label:'학급·학생 관리', description:'학급과 학생 명부'},
-      {view:'records', label:'자료·운영 설정', description:'자료와 운영 정책'},
-      {view:'setup', label:'내 운영 설정', description:'계정과 운영 환경'},
+    { id:'learn', label:'과제·평가', items:[
+      {view:'assignments', label:'과제 내기·채점', description:'과제 배포, 제출 확인, 채점과 피드백'},
+      {view:'tasks', label:'알림장·일반 과제', description:'일반 과제와 학급 알림장'}
+    ]},
+    { id:'prepare', label:'수업 자료', items:[
+      {view:'courses', label:'수업 설계·학급 공개', description:'수업→단원→차시 구성과 학급 공개'},
+      {view:'templates', label:'수업 템플릿·AI 약속', description:'수업 흐름 템플릿, 학급 AI 약속, 문제 공유'},
+      {view:'problems', label:'문제은행·출제', description:'문항과 평가 기준 관리'},
+      {view:'curriculum', label:'교육과정 자료', description:'성취기준과 교육과정 자료'}
+    ]},
+    { id:'class', label:'우리 반', items:[
+      {view:'classes', label:'학생 명단·로그인', description:'학급, 학생 명부, 접속 코드와 반 로그인 링크'},
+      {view:'foundation', label:'공동 교사·수업 기록', description:'공동 교사 권한, 학생 처리 기록, 수업 운영 기록'}
+    ]},
+    { id:'records', label:'기록·분석', items:[
+      {view:'statistics', label:'학습 분석', description:'학생·학급 학습 결과와 성취기준 증거'},
+      {view:'stage4', label:'성장 기록·생기부', description:'성장 포트폴리오, 근거 타임라인, 생기부 문안'}
+    ]},
+    { id:'settings', label:'설정', items:[
+      {view:'setup', label:'운영 준비·학교 확인', description:'기기·학교망, 개인정보, AI 계정, 백업'},
+      {view:'records', label:'계정·데이터·백업', description:'비밀번호, 자료 내보내기, AI 연결, 변경 이력'},
       ...(isCloudMode() ? [{href:'/notifications.html', label:'알림 설정', description:'푸시와 하루 1회 이메일 요약'}] : []),
-      {utility:'settings', label:'화면 맞춤·접근성 설정', description:'글자, 고대비, 줄 간격'}
+      {utility:'settings', label:'화면 맞춤·접근성', description:'글자, 고대비, 줄 간격'},
+      {href:'paper-card-scan.html', label:'시험 중: 종이 카드 스캔', description:'인쇄 카드 스캔 시험용 기능'}
     ]}
   ];
   if(!isCloudMode()){
-    groups.find(group=>group.id==='learn')?.items.push({href:'./', label:'기존 학급 화면', description:'이전 학급·게임 화면'});
+    groups.find(group=>group.id==='live')?.items.push({href:'./', label:'기존 학급 화면', description:'이전 학급·게임 화면'});
   }
+  return groups;
+}
+// Where each item lives, keyed by view, utility ('u:'), id ('#') or href, in menu
+// order. Items not listed stay in the group they were added to.
+const TEACHER_NAV_LAYOUT = {
+  live:['calendar','diagnostics','u:class-focus','inquiry.html','videos','#cloud-game-link','#cloud-vote-link','./'],
+  learn:['assignments','tasks','u:adaptive-diagnostics','u:ai-tutoring'],
+  prepare:['courses','templates','problems','curriculum','u:interactive-materials'],
+  class:['classes','u:seating','u:attendance','u:wellbeing','u:points','u:class-showcase','u:guardian-sharing','foundation'],
+  records:['statistics','stage4'],
+  settings:['setup','records','/notifications.html','u:settings','paper-card-scan.html']
+};
+const TEACHER_NAV_RENAME = {
+  'u:attendance':'출결 참고', 'u:interactive-materials':'퀘스트 제작기'
+};
+function teacherNavKeys(item){
+  return [item.view, item.utility && 'u:'+item.utility, item.id && '#'+item.id, item.href].filter(Boolean);
+}
+function arrangeTeacherNav(groups){
+  if(!Array.isArray(groups)) return groups;
+  const homeOf = {}, rank = {};
+  Object.entries(TEACHER_NAV_LAYOUT).forEach(([id, keys]) => keys.forEach((key, index) => { homeOf[key] = id; rank[key] = index; }));
+  const byId = new Map(groups.map(group => [group.id, group]));
+  const moved = [];
+  groups.forEach(group => {
+    if(!Array.isArray(group.items)) return;
+    group.items = group.items.filter(item => {
+      const key = teacherNavKeys(item).find(k => homeOf[k]);
+      if(!key || homeOf[key] === group.id || !byId.has(homeOf[key])) return true;
+      moved.push([homeOf[key], item]);
+      return false;
+    });
+  });
+  moved.forEach(([id, item]) => byId.get(id).items.push(item));
+  groups.forEach(group => {
+    if(!Array.isArray(group.items)) return;
+    const order = item => { const key = teacherNavKeys(item).find(k => k in rank); return key === undefined ? 999 : rank[key]; };
+    group.items = group.items
+      .map((item, index) => {
+        const renamed = teacherNavKeys(item).find(k => TEACHER_NAV_RENAME[k]);
+        return [order(item), index, renamed ? {...item, label:TEACHER_NAV_RENAME[renamed]} : item];
+      })
+      .sort((a, b) => a[0] - b[0] || a[1] - b[1])
+      .map(row => row[2]);
+  });
   return groups;
 }
 function studentNavGroups(){
@@ -509,7 +563,7 @@ function renderPrimaryNav(){
   }
   closePrimaryNav({immediate:true});
   nav.replaceChildren();
-  const groups = role === 'student' ? studentNavGroups() : teacherNavGroups();
+  const groups = role === 'student' ? studentNavGroups() : arrangeTeacherNav(teacherNavGroups());
   groups.forEach((group, index) => {
     if(group.view){
       const wrap = el('div', null, {className:'nav-group', id:`primary-nav-${role}-${group.id}`});

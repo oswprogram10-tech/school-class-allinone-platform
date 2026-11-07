@@ -139,13 +139,12 @@ async function test(name,fn){await fn();checkNames.push(name);}
     await h.click('이 권한을 편집'); assert.match(h.field('grantExpiry').value,/^2026-10-17T/);
     h.set('class-grant-save',({data})=>{assert.equal(data.revision,2);assert.match(data.expires,/2026-10-17T/);return {revision:3};});
     await h.click('공동 교사 권한 저장');
-    const qr=h.nodes('a').find(a=>a.textContent==='학생 로그인 화면 열기');assert.ok(qr);
-    assert.equal(new URL(qr.href).pathname,'/%ED%95%99%EC%83%9D%EC%9A%A9_%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8/essay.html');
-    assert.equal(new URL(qr.href).search,'');assert.equal(new URL(qr.href).hash,'');
-    assert.match(h.mount.textContent,/QR에는 수업 토큰이나 학생별 정보가 들어 있지 않습니다/);
+    // Sign-in tools moved to 우리 반 → 학생 명단·로그인; this screen only points there.
+    assert.equal(h.nodes('a').some(a=>a.textContent==='학생 로그인 화면 열기'),false);
+    assert.match(h.mount.textContent,/우리 반 → 학생 명단·로그인에 모았습니다/);
+    assert.ok(h.nodes('button').some(b=>b.textContent==='학생 명단·로그인 열기'));
     await h.click('수업 운영 기록 시작');
     assert.match(h.run("$('notice').textContent"),/학생 로그인 QR은 계속 사용할 수 있습니다/);
-    const stillLogin= h.nodes('a').find(a=>a.textContent==='학생 로그인 화면 열기');assert.ok(stillLogin);
     await h.click('수업 종료');
     assert.match(h.run("$('notice').textContent"),/수업 종료 · 백업 생성되지 않음/); assert.doesNotMatch(h.run("$('notice').textContent"),/저장 완료/);
     assert.deepEqual(h.failures,[]);assert.equal(h.run('onboardingView===originalOnboarding'),true);
@@ -1023,6 +1022,22 @@ async function test(name,fn){await fn();checkNames.push(name);}
     await b('지금 과제 열기').click();await tick();assert.equal(s.context.openedAssignment,'a1');
     assert.deepEqual(s.failures,[]);
   });
+  await test('teacher menu: every module item is filed into the task-based groups',async()=>{
+    const h=harness();
+    // Modules not loaded by this harness add their items like this (into 'learn' / 'settings').
+    h.run(`{const base=teacherNavGroups;teacherNavGroups=function(){const g=base();
+      g.find(x=>x.id==='learn').items.push({utility:'adaptive-diagnostics',label:'a'},{utility:'ai-tutoring',label:'t'},{utility:'attendance',label:'오늘 출결 참고'},{utility:'interactive-materials',label:'i'});
+      g.find(x=>x.id==='settings').items.push({utility:'guardian-sharing',label:'g'});return g;};}`);
+    const groups=JSON.parse(h.run('JSON.stringify(arrangeTeacherNav(teacherNavGroups()).map(g=>({id:g.id,label:g.label,items:(g.items||[]).map(i=>i.view||i.utility||i.href)})))'));
+    const where=key=>groups.find(g=>g.items.includes(key))?.id;
+    assert.deepEqual(groups.slice(0,7).map(g=>g.label),['오늘','수업','과제·평가','수업 자료','우리 반','기록·분석','설정']);
+    for(const [key,id] of [['calendar','live'],['class-focus','live'],['videos','live'],['assignments','learn'],['adaptive-diagnostics','learn'],
+      ['courses','prepare'],['interactive-materials','prepare'],['classes','class'],['seating','class'],['attendance','class'],['wellbeing','class'],
+      ['points','class'],['class-showcase','class'],['guardian-sharing','class'],['foundation','class'],['statistics','records'],['stage4','records'],
+      ['setup','settings'],['records','settings'],['settings','settings']]) assert.equal(where(key),id,key);
+    assert.equal(groups.find(g=>g.id==='class').items[0],'classes');
+    assert.equal(groups.filter(g=>g.items.length).every(g=>new Set(g.items).size===g.items.length),true);
+  });
   await test('B20: approved host only, student sees host and notice, and opening severs opener with no-referrer',async()=>{
     const h=harness();
     let created=null,requested=null;
@@ -1033,6 +1048,14 @@ async function test(name,fn){await fn();checkNames.push(name);}
     h.set('external-links-create',({data})=>{created=data;return {id:'l2',...data,expires_at:iso};});
     h.set('external-links-host-request',({data})=>{requested=data;return {host:data.host,status:'pending',created:true};});
     await h.run('classView(mount)');await tick();
+    // 우리 반 → 학생 명단·로그인 holds the sign-in tools: login QR and class sign-in link.
+    assert.match(h.mount.textContent,/학생 로그인 · QR과 반 로그인 링크/);
+    const qr=h.nodes('a').find(a=>a.textContent==='학생 로그인 화면 열기');assert.ok(qr);
+    assert.equal(new URL(qr.href).pathname,'/%ED%95%99%EC%83%9D%EC%9A%A9_%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8/essay.html');
+    assert.equal(new URL(qr.href).search,'');assert.equal(new URL(qr.href).hash,'');
+    assert.match(h.mount.textContent,/QR에는 수업 토큰이나 학생별 정보가 들어 있지 않습니다/);
+    const classLink=h.nodes('a').find(a=>a.textContent==='반 로그인 화면 열기');assert.ok(classLink);
+    assert.equal(new URL(classLink.href).hash,'#class=synthetic-class-link-token');
     assert.match(h.mount.textContent,/학급 외부 수업 링크/);
     assert.match(h.mount.textContent,/classroom\.google\.com/);
     assert.doesNotMatch(h.mount.textContent,/c\/secret/);

@@ -83,7 +83,7 @@ async function main(){
   assert.equal(await page.evaluate(id=>EssayOffline.list(id).then(r=>r.length),assignment),0);await answer(page,assignment);
   assert(!await page.getByText('학생 A에게만 보이는 보관본',{exact:true}).count());report.checks.push('different account sees no prior student draft');
   teacher=await chromium.launchPersistentContext(path.join(directory,'teacher-profile'),options);
-  const tpage=await login(teacher,fixture.teacher,'teacher');await openTeacherMenuItem(tpage,'수업하기','수업·공동 운영');await tpage.getByRole('heading',{name:'공동 교사 권한',exact:true}).waitFor();
+  const tpage=await login(teacher,fixture.teacher,'teacher');await openTeacherMenuItem(tpage,'우리 반','공동 교사·수업 기록');await tpage.getByRole('heading',{name:'공동 교사 권한',exact:true}).waitFor();
   const registered=await api(teacher,'register',{login:'foundation-co-teacher',name:'합성 공동 교사',password:'synthetic-teacher-pass'});
   await tpage.locator('input[name=grantLogin]').fill('foundation-co-teacher');await tpage.locator('input[name=grantSubjects]').fill('과학');await tpage.locator('input[name=grade]').check();
   await tpage.getByRole('button',{name:'공동 교사 권한 저장',exact:true}).click();await tpage.getByRole('heading',{name:'합성 공동 교사 · foundation-co-teacher',exact:true}).waitFor();
@@ -92,7 +92,7 @@ async function main(){
   const forbidden=await shared.request.get(base+'/api/essay/export?class_id='+fixture.class_id);assert.equal(forbidden.status(),403);
   report.checks.push('teacher screen grants a subject-scoped grader while CSV remains denied');
   await api(teacher,'policy-save',{document:{...Object.fromEntries(['purpose','items','retention','contact','deletion_procedure','backup_retention','consent_procedure','ai_review'].map(k=>[k,'합성 정책 검토'])),approved:true,external_ai_approved:true}});
-  await openTeacherMenuItem(tpage,'수업하기','수업·공동 운영');await tpage.locator('select[name=processingStudent]').selectOption(fixture.students[0].id);await tpage.locator('select[name=processingState]').selectOption('allowed');await tpage.locator('textarea[name=processingEvidence]').fill('합성 승인 증빙 참조');
+  await openTeacherMenuItem(tpage,'우리 반','공동 교사·수업 기록');await tpage.locator('select[name=processingStudent]').selectOption(fixture.students[0].id);await tpage.locator('select[name=processingState]').selectOption('allowed');await tpage.locator('textarea[name=processingEvidence]').fill('합성 승인 증빙 참조');
   await tpage.getByRole('button',{name:'학생 처리 기록 저장',exact:true}).click();await tpage.getByText('현재 정책에 연결된 허용 기록',{exact:true}).waitFor();
   assert.equal((await api(teacher,'processing-permissions?class_id='+fixture.class_id)).records[0].effective,true);
   report.checks.push('teacher records a purpose-specific policy-linked permission');
@@ -102,7 +102,7 @@ async function main(){
   const entryOrigin=new URL(epage.url()).origin;
   const entryUser=await (await entry.request.get(entryOrigin+'/api/essay/session')).json();assert.equal(entryUser.id,fixture.students[0].id);
   const repeated=await entry.request.post(entryOrigin+'/api/essay/lesson-login',{data:{token:new URL(url).hash.slice(7)}});assert.equal(repeated.status(),401);
-  await openTeacherMenuItem(tpage,'수업하기','수업·공동 운영');await tpage.getByRole('button',{name:'수업 종료·일관된 백업 저장',exact:true}).click();await tpage.getByText('수업 종료 · 백업 저장 완료',{exact:true}).waitFor();
+  await openTeacherMenuItem(tpage,'우리 반','공동 교사·수업 기록');await tpage.getByRole('button',{name:'수업 종료·일관된 백업 저장',exact:true}).click();await tpage.getByText('수업 종료 · 백업 저장 완료',{exact:true}).waitFor();
   assert.equal((await entry.request.get(entryOrigin+'/api/essay/session')).status(),401);
   const check=await api(teacher,'lesson-preflight?class_id='+fixture.class_id);assert.equal(check.lessons[0].backup_state,'saved');
   report.checks.push('35 one-time QR cards, fragment removal, session revocation and end-of-lesson backup');

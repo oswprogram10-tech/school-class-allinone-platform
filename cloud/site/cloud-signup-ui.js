@@ -161,8 +161,8 @@
   // The home page's "학교 가입 신청" links here with #signup: open the folded signup box
   // and bring it into view once the login screen is shown.
   function openFromLink() {
-    if (location.hash !== '#signup') return;
-    const box = mount.closest('details');
+    if (typeof location === 'undefined' || location.hash !== '#signup') return;
+    const box = mount.closest && mount.closest('details');
     if (box) box.open = true;
     try { history.replaceState(null, '', location.pathname + location.search); } catch {}
     let tries = 0;
@@ -173,5 +173,5 @@
     reveal();
   }
   openFromLink();
-  window.addEventListener('hashchange', openFromLink);
+  if (typeof window.addEventListener === 'function') window.addEventListener('hashchange', openFromLink);
 })();

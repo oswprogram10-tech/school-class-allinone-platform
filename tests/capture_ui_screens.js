@@ -241,7 +241,7 @@ const SCREENS = {
   },
   'teacher-nav-open': async (page) => {
     await teacherDashboard(page, currentFixture);
-    await page.getByRole('button', { name: '수업하기', exact: true }).click();
+    await page.getByRole('button', { name: '과제·평가', exact: true }).click();
     await page.locator('#primary-nav-teacher-learn-menu').waitFor({ state: 'visible' });
     await page.waitForTimeout(200);
   },
