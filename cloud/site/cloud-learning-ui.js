@@ -683,52 +683,63 @@ const CloudLearningUI = (() => {
       const term=search.value.trim().toLocaleLowerCase('ko-KR');
       itemRows.forEach(({item,row})=>{row.hidden=!!term&&!([item.title,item.subject,item.grade_band,item.unit].join(' ').toLocaleLowerCase('ko-KR').includes(term));});
     };
-    if (classId) {
-      const gBox = card(parent, '게임 연계 성찰 과제 배포 — "생각 한 스푼"');
-      empty(gBox, '미니게임 활동 후 배운 개념이나 협동 경험을 기록하는 성찰 글쓰기 과제를 학급에 배포합니다.');
-      const gameSelect = field(gBox, '연계 게임', 'gameRefId', '', 'select');
-      [['alley8', '8번 골목 (alley8)'], ['donut', '도넛 마스터 (donut)'], ['pico', '피코 탐험대 (pico)'], ['runner', '에듀 러너 3D (runner)'], ['fraction_blitz', '분수 대작전 (기본)']].forEach(([k, l]) => option(gameSelect, k, l));
-      const gTitle = field(gBox, '과제 제목', 'gameRefTitle', '생각 한 스푼 — 게임에서 배운 점');
-      const gPrompt = field(gBox, '성찰 질문', 'gameRefPrompt', '게임을 하면서 새롭게 알게 된 사실이나 친구와 협동한 경험을 적어 보세요.', 'textarea');
-      gBox.append(button('학급에 "생각 한 스푼" 과제 배포', async () => {
-        if (!gTitle.value.trim() || !gPrompt.value.trim()) throw new Error('과제 제목과 성찰 질문을 입력해 주세요.');
-        await api('game-reflection-assign', {
-          class_id: classId,
-          game_id: gameSelect.value,
-          title: gTitle.value.trim(),
-          prompt: gPrompt.value.trim()
-        });
-        notice('학급에 게임 연계 성찰 과제를 배포했습니다.');
-        await refresh(); await render('assignments');
-      }, true));
+  };
 
-      await section(parent, '맞춤 보충 과제 배정', async rBox => {
-        empty(rBox, '학습 지원이 필요한 학생을 선택하여 맞춤형 보충 문제를 개별 배정합니다.');
-        const [probs, students] = await Promise.all([api('problems'), api(query('students', {class_id: classId}))]);
-        if (!list(probs).length) { empty(rBox, '등록된 문제가 없습니다. 문제은행에서 문제를 먼저 등록해 주세요.'); return; }
-        if (!list(students).length) { empty(rBox, '학급에 등록된 학생이 없습니다.'); return; }
-        const rProb = field(rBox, '배정할 문제', 'remedialProblem', '', 'select');
-        list(probs).forEach(p => option(rProb, p.id, p.title + ' (' + (p.subject || '일반') + ')'));
-        const sContainer = card(rBox, '배정 대상 학생 선택');
-        const sChecks = {};
-        list(students).forEach(s => {
-          const c = field(sContainer, s.number + ' · ' + s.name, 'rem_stu_' + s.id, '', 'checkbox');
-          sChecks[s.id] = c;
-        });
-        rBox.append(button('선택한 학생에게 보충 과제 배정', async () => {
-          const chosenSids = Object.keys(sChecks).filter(id => sChecks[id].checked);
-          if (!chosenSids.length) throw new Error('과제를 배정할 학생을 한 명 이상 선택해 주세요.');
-          if (!rProb.value) throw new Error('문제를 선택해 주세요.');
-          const res = await api('remedial-assign', {
+  // Assignment-giving tools belong under 과제·평가 → 과제 내기·채점, not in the template
+  // library: the game reflection and individual remedial assignment cards render there.
+  async function assignmentExtrasPanels(parent) {
+      if (classId) {
+        const gBox = card(parent, '게임 연계 성찰 과제 배포 — "생각 한 스푼"');
+        empty(gBox, '미니게임 활동 후 배운 개념이나 협동 경험을 기록하는 성찰 글쓰기 과제를 학급에 배포합니다.');
+        const gameSelect = field(gBox, '연계 게임', 'gameRefId', '', 'select');
+        [['alley8', '8번 골목 (alley8)'], ['donut', '도넛 마스터 (donut)'], ['pico', '피코 탐험대 (pico)'], ['runner', '에듀 러너 3D (runner)'], ['fraction_blitz', '분수 대작전 (기본)']].forEach(([k, l]) => option(gameSelect, k, l));
+        const gTitle = field(gBox, '과제 제목', 'gameRefTitle', '생각 한 스푼 — 게임에서 배운 점');
+        const gPrompt = field(gBox, '성찰 질문', 'gameRefPrompt', '게임을 하면서 새롭게 알게 된 사실이나 친구와 협동한 경험을 적어 보세요.', 'textarea');
+        gBox.append(button('학급에 "생각 한 스푼" 과제 배포', async () => {
+          if (!gTitle.value.trim() || !gPrompt.value.trim()) throw new Error('과제 제목과 성찰 질문을 입력해 주세요.');
+          await api('game-reflection-assign', {
             class_id: classId,
-            problem_id: rProb.value,
-            student_ids: chosenSids
+            game_id: gameSelect.value,
+            title: gTitle.value.trim(),
+            prompt: gPrompt.value.trim()
           });
-          notice((res.student_count || chosenSids.length) + '명의 학생에게 보충 과제를 배정했습니다.');
+          notice('학급에 게임 연계 성찰 과제를 배포했습니다.');
           await refresh(); await render('assignments');
         }, true));
-      });
-    }
+
+        await section(parent, '맞춤 보충 과제 배정', async rBox => {
+          empty(rBox, '학습 지원이 필요한 학생을 선택하여 맞춤형 보충 문제를 개별 배정합니다.');
+          const [probs, students] = await Promise.all([api('problems'), api(query('students', {class_id: classId}))]);
+          if (!list(probs).length) { empty(rBox, '등록된 문제가 없습니다. 문제은행에서 문제를 먼저 등록해 주세요.'); return; }
+          if (!list(students).length) { empty(rBox, '학급에 등록된 학생이 없습니다.'); return; }
+          const rProb = field(rBox, '배정할 문제', 'remedialProblem', '', 'select');
+          list(probs).forEach(p => option(rProb, p.id, p.title + ' (' + (p.subject || '일반') + ')'));
+          const sContainer = card(rBox, '배정 대상 학생 선택');
+          const sChecks = {};
+          list(students).forEach(s => {
+            const c = field(sContainer, s.number + ' · ' + s.name, 'rem_stu_' + s.id, '', 'checkbox');
+            sChecks[s.id] = c;
+          });
+          rBox.append(button('선택한 학생에게 보충 과제 배정', async () => {
+            const chosenSids = Object.keys(sChecks).filter(id => sChecks[id].checked);
+            if (!chosenSids.length) throw new Error('과제를 배정할 학생을 한 명 이상 선택해 주세요.');
+            if (!rProb.value) throw new Error('문제를 선택해 주세요.');
+            const res = await api('remedial-assign', {
+              class_id: classId,
+              problem_id: rProb.value,
+              student_ids: chosenSids
+            });
+            notice((res.student_count || chosenSids.length) + '명의 학생에게 보충 과제를 배정했습니다.');
+            await refresh(); await render('assignments');
+          }, true));
+        });
+      }
+  }
+  const cloudBaseAssignmentView=assignmentView;
+  assignmentView=async function(parent,...rest) {
+    const result=await cloudBaseAssignmentView(parent,...rest);
+    if(role==='teacher') await assignmentExtrasPanels(parent);
+    return result;
   };
 
   // B08: 수업 -> 단원 -> 차시 composition and class publication.
@@ -1213,9 +1224,9 @@ const CloudLearningUI = (() => {
 
   // Keep the full Stage 4 screen. Correct cloud-specific claims and give the
   // actual simulation-only batch action a clear label before it is clicked.
-  const originalStage4=stage4View;
-  stage4View=async function(parent) {
-    await originalStage4(parent);
+  // The same corrections apply to the retention card, which now renders in
+  // 설정 → 계정·데이터·백업 instead of the Stage 4 screen.
+  async function correctStage4Text(parent) {
     const replacements=new Map([
       ['교과 성취기준 및 학생 답안 버전에서 검증된 근거 문장을 검색하고 출처 앵커를 확인합니다.','교육과정·자료·답안의 검색 결과를 표시합니다. 발췌문과 출처를 직접 확인해 주세요.'],
       ['외부 AI 호출 일일 한도(50건) 준수 여부와 실제 유료 호출 및 시뮬레이션 요청을 분리하여 관측하고 학급 일괄 제안을 실행합니다.','선택한 AI 제공자의 일일 요청 수와 토큰을 표시합니다. 가격을 검증할 수 없으면 비용은 미산정으로 표시하고, 일괄 제안은 교사가 확인한 뒤 개별 초안으로 생성합니다.'],
@@ -1232,6 +1243,20 @@ const CloudLearningUI = (() => {
       try { const policy=await api(query('retention-policy',{class_id:classId})); if(days && policy.retention_days!=null) days.value=String(policy.retention_days); }
       catch(error) { empty(parent,'보존 기간을 확인하지 못했습니다: '+error.message); }
     }
+  }
+  const originalStage4=stage4View;
+  stage4View=async function(parent) {
+    await originalStage4(parent);
+    await correctStage4Text(parent);
   };
+  if(typeof stage4RetentionCard==='function') {
+    const originalRetentionCard=stage4RetentionCard;
+    stage4RetentionCard=function(parent,currentClassId) {
+      const box=el('div');parent.append(box);
+      const result=originalRetentionCard(box,currentClassId);
+      correctStage4Text(box).catch(showError);
+      return result;
+    };
+  }
   return {operationsView:operations,studentPrivacyView:studentPrivacy,when,localInput,backupLabel};
 })();

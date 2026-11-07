@@ -182,11 +182,12 @@ function teacherNavGroups(){
       ] : [])
     ]},
     { id:'learn', label:'과제·평가', items:[
-      {view:'assignments', label:'과제 내기·채점', description:'과제 배포, 제출 확인, 채점과 피드백'},
+      {view:'assignments', label:'과제 내기·채점', description:'과제 배포, 보충·성찰 과제, 제출 확인, 채점'},
       {view:'tasks', label:'알림장·일반 과제', description:'일반 과제와 학급 알림장'}
     ]},
     { id:'prepare', label:'수업 자료', items:[
-      {view:'courses', label:'수업 설계·학급 공개', description:'수업→단원→차시 구성과 학급 공개'},
+      // Course design exists only online; the local classroom server has no screen for it.
+      ...(typeof coursesView==='function' ? [{view:'courses', label:'수업 설계·학급 공개', description:'수업→단원→차시 구성과 학급 공개'}] : []),
       {view:'templates', label:'수업 템플릿·AI 약속', description:'수업 흐름 템플릿, 학급 AI 약속, 문제 공유'},
       {view:'problems', label:'문제은행·출제', description:'문항과 평가 기준 관리'},
       {view:'curriculum', label:'교육과정 자료', description:'성취기준과 교육과정 자료'}
@@ -200,8 +201,8 @@ function teacherNavGroups(){
       {view:'stage4', label:'성장 기록·생기부', description:'성장 포트폴리오, 근거 타임라인, 생기부 문안'}
     ]},
     { id:'settings', label:'설정', items:[
-      {view:'setup', label:'운영 준비·학교 확인', description:'기기·학교망, 개인정보, AI 계정, 백업'},
-      {view:'records', label:'계정·데이터·백업', description:'비밀번호, 자료 내보내기, AI 연결, 변경 이력'},
+      {view:'setup', label:'운영 준비·학교 확인', description:'처음 한 번: 기기·학교망, 학급 개인정보, 내 AI 계정'},
+      {view:'records', label:'계정·데이터·백업', description:'계정·이메일 인증, AI 연결, 백업·보존, 변경 이력'},
       ...(isCloudMode() ? [{href:'/notifications.html', label:'알림 설정', description:'푸시와 하루 1회 이메일 요약'}] : []),
       {utility:'settings', label:'화면 맞춤·접근성', description:'글자, 고대비, 줄 간격'},
       {href:'paper-card-scan.html', label:'시험 중: 종이 카드 스캔', description:'인쇄 카드 스캔 시험용 기능'}
@@ -2436,7 +2437,7 @@ async function classView(parent) {
     classForm(classes.length===0);
     const roster=card(parent,'학생 목록 · 공동 학급');
     (await api('students?class_id='+classId)).forEach(s=>roster.append(readRosterRow(s)));
-    empty(roster,'학생 계정과 명부 변경은 대표 교사가 관리합니다. 공동 권한은 수업·공동 운영에서 확인하세요.');return;
+    empty(roster,'학생 계정과 명부 변경은 대표 교사가 관리합니다. 공동 권한은 우리 반 → 공동 교사·수업 기록에서 확인하세요.');return;
   }
   const member=card(parent,'학생 등록');
   const inline=el('div',null,{className:'inline-form'});
@@ -3576,6 +3577,10 @@ async function recordsView(parent) {
   account.append(el('p','접속 코드는 학생에게 개별 전달해 주세요. 인터넷 공개 운영은 HTTPS 설정과 학교 개인정보 처리 안내를 완료한 뒤 진행해 주세요.',{className:'muted'}));
 
   if(typeof operationsView==='function')await operationsView(parent,{data,ai,records});
+  // AI connection, online backup and data retention each have one home: this page.
+  if(role==='teacher'&&typeof stage4AiProviderCard==='function')stage4AiProviderCard(ai);
+  if(role==='teacher'&&typeof cloudBackupPanel==='function'){try{await cloudBackupPanel(records);}catch(error){showError(error);}}
+  if(role==='teacher'&&classId&&typeof stage4RetentionCard==='function')stage4RetentionCard(records,classId);
   data.append(el('p','학생 기록은 과제별 제출 현황과 학생 홈에서 확인합니다. 점수 수정과 공개 작업은 변경 이력으로 보관합니다.',{className:'muted'}));
 
   const emailCard=[...parent.querySelectorAll('section')].find(section=>{

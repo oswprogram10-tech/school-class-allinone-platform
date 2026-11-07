@@ -244,6 +244,9 @@ async function test(name,fn){await fn();checkNames.push(name);}
     h.field('pkgJson').value=JSON.stringify(pkg);await h.click('패키지 무결성 검증 및 미리보기');h.field('impReview').checked=true;
     h.set('package-import',({data})=>{assert.equal(data.preview_hash,'hash');assert.equal(data.reviewed,true);return {id:'imported'};});await h.click('검토 확인 및 내 문제은행으로 가져오기');
     h.set('game-reflection-assign',({data})=>{assert.equal(data.class_id,'c1');assert.equal(data.game_id,'alley8');return {status:'assigned'};});
+    // Reflection and remedial assignment cards render under 과제·평가 → 과제 내기·채점.
+    assert.equal(h.nodes('button').some(b=>b.textContent==='학급에 "생각 한 스푼" 과제 배포'),false);
+    h.mount.replaceChildren();await h.run('assignmentView(mount)');
     await h.click('학급에 "생각 한 스푼" 과제 배포');assert.match(h.run("$('notice').textContent"),/성찰 과제를 배포/);
     h.mount.replaceChildren();h.run('classId=""');h.set('problems',[{id:'p1',title:'내 문제',subject:'과학'}]);await h.run('lessonTemplatesView(mount)');
     h.set('problem-share-publish',({data})=>{assert.deepEqual(data,{problem_id:'p1',rights_confirmed:true,privacy_reviewed:true,description:'',tags:[]});return {id:'share2',status:'published'};});
@@ -273,7 +276,7 @@ async function test(name,fn){await fn();checkNames.push(name);}
     h.set('problem-share-withdraw',({data})=>{assert.deepEqual(data,{id:'share1'});return {id:'share1',status:'withdrawn'};});
     await h.click('내 공유 자료 게시 철회');
     h.mount.replaceChildren();h.run('classId="c1"');h.set('problems',[{id:'rem_prob',title:'보충 문제',subject:'과학'}]);
-    await h.run('lessonTemplatesView(mount)');
+    await h.run('assignmentView(mount)');
     h.nodes('[name="rem_stu_s1"]')[0].checked=true;
     h.set('remedial-assign',({data})=>{assert.equal(data.class_id,'c1');assert.equal(data.problem_id,'rem_prob');assert.deepEqual(data.student_ids,['s1']);return {status:'assigned',student_count:1};});
     await h.click('선택한 학생에게 보충 과제 배정');assert.match(h.run("$('notice').textContent"),/1명의 학생에게/);
@@ -506,9 +509,13 @@ async function test(name,fn){await fn();checkNames.push(name);}
     h.set('ai-settings',{provider_id:'gemini',model:'gemini-3.5-flash-lite',enabled:true,configured:true});
     h.set('ai-cost-observability',{today_requests:1,daily_limit:50,real_requests:0,simulated_requests:1,real_cost_usd:0,simulated_cost_usd:0.01,metrics_by_model:[{model:'mock',status:'simulated_success',is_simulated:true,req_count:1,total_cost_usd:0.01}]});
     h.set('retention-policy',{class_id:'c1',status:'unconfigured',retention_days:null,backup_rule:'separate_locked_bucket_required'});
-    await h.run('stage4View(mount)');await tick();
+    // AI providers and retention/deletion moved to 설정 → 계정·데이터·백업.
+    h.set('policy',{approved:true});h.set('library',[]);h.set('privacy-requests',[]);h.set('audit',[]);h.set('archived-classes',[]);
+    await h.run('recordsView(mount)');await tick();
     assert.match(h.mount.textContent,/OpenAI, Claude, Gemini/);assert.match(h.mount.textContent,/보존 기간: 미설정/);assert.doesNotMatch(h.mount.textContent,/\[object Object\]|백업은 영구 보존됩니다|보존 기간: 365일/);
-    assert.equal(h.field('ret_days').value,'');assert.ok(h.nodes('td').length>0);
+    assert.equal(h.field('ret_days').value,'');
+    h.mount.replaceChildren();await h.run('stage4View(mount)');await tick();assert.ok(h.nodes('td').length>0);
+    assert.doesNotMatch(h.mount.textContent,/OpenAI, Claude, Gemini|보존 기간/);
     h.set('evidence-search',{results:[{title:'관찰 기록',source_type:'class_answer',excerpt:'관찰한 근거'}],status:'found'});await h.click('근거 검색');assert.match(h.mount.textContent,/관찰한 근거/);
     h.set('submissions',{students:[{student_id:'s1',number:1,name:'합성 학생',submission_status:'submitted',version:{id:'version1'}}]});
     h.set('ai-batch-preview',({data})=>{assert.equal(data.assignment_id,'a1');assert.equal(data.items[0].version_id,'version1');return {eligible_count:1,total_count:1,skipped:[],preview_hash:'batch-hash',warning:'외부 AI 전송 확인',items:[{student_id:'s1',version_id:'version1',preview_hash:'answer-hash',data:{answers:[{text:'합성 답안'}]}}]};});

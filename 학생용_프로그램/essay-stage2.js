@@ -713,7 +713,11 @@ async function lessonTemplatesView(parent) {
   }, true));
   pkgBox.append(impDiv);
 
-  // 3. Post-Game Reflection Assignment ("생각 한 스푼", W31)
+}
+
+// Giving the reflection task is an assignment action, so it renders under
+// 과제·평가 → 과제 내기·채점 instead of the lesson-template library.
+async function gameReflectionAssignPanel(parent) {
   if (classId) {
     const gameRefBox = card(parent, '🎮 게임 연계 성찰 과제 배포 — "생각 한 스푼"');
     gameRefBox.append(el('p', '미니게임 활동 후 배운 개념이나 협동 경험을 기록하는 성찰 글쓰기 과제를 학급에 배포합니다.'));
@@ -731,4 +735,12 @@ async function lessonTemplatesView(parent) {
       await render('assignments');
     }));
   }
+}
+if (typeof assignmentView === 'function') {
+  const stage2BaseAssignmentView = assignmentView;
+  assignmentView = async function (parent, ...rest) {
+    const result = await stage2BaseAssignmentView(parent, ...rest);
+    if (role === 'teacher' && !(typeof window !== 'undefined' && window.THINK_GROW_CLOUD === true)) await gameReflectionAssignPanel(parent);
+    return result;
+  };
 }

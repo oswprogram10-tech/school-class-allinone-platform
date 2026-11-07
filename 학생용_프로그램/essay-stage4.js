@@ -10,8 +10,8 @@ async function stage4View(parent) {
   parent.replaceChildren();
 
   const wrap = el('div', null, { className: 'stage4-container' });
-  wrap.append(el('h1', '학습 확장·관측·기록 관리'));
-  wrap.append(el('p', '교육과정 기반 근거 검색, 가상 협의 피드백, 비용/토큰 관측, 성장 포트폴리오, 2026 교육부 기재요령 연계 및 데이터 보유 정책을 종합 관리합니다.', { className: 'muted' }));
+  wrap.append(el('h1', '성장 기록·생기부'));
+  wrap.append(el('p', '근거 검색, 가상 협의 피드백, AI 일괄 제안, 성장 포트폴리오, 생기부 문안과 교육청 CSV를 모았습니다. AI 제공자 연결과 데이터 보존·삭제는 설정 → 계정·데이터·백업에 있습니다.', { className: 'muted' }));
 
   const currentClassId = classId;
   if (!currentClassId) {
@@ -232,36 +232,6 @@ async function stage4View(parent) {
     }
   }
   loadCostMetrics();
-
-  // ---------------------------------------------------------------------------
-  // 4. W27: AI Provider Selection & Boundary Isolation
-  // ---------------------------------------------------------------------------
-  const w27Card = card(wrap, '🔒 AI 제공자 설정 및 어댑터 격리');
-  w27Card.append(el('p', '지원 제공자: OpenAI, Claude, Gemini. 각 키는 교사 계정별로 암호화 저장됩니다. 키 추가·교체·삭제는 내 운영 설정에서 할 수 있고, 학교 전송 정책과 학생별 허용을 통과한 경우에만 요청을 보냅니다.'));
-  const provDiv = el('div');
-  w27Card.append(provDiv);
-
-  api('ai-providers').then(providers => {
-    provDiv.replaceChildren();
-    providers.forEach(p => {
-      const box = el('div', null, { className: 'card', style: 'margin: 6px 0; padding: 10px;' });
-      box.append(el('strong', p.name + ' '));
-      const statusBadge = el('span', p.status === 'configured' ? '사용 가능' : '격리/미지원 어댑터', {
-        className: p.status === 'configured' ? 'badge badge-success' : 'badge badge-warning'
-      });
-      box.append(statusBadge);
-      box.append(el('p', 'RPM 제한: ' + p.rate_limit_rpm + ' · 활성화: ' + (p.is_active ? '예' : '아니오'), { className: 'muted' }));
-      box.append(button('연결 시험', async () => {
-        try {
-          const res = await api('ai-provider-test?provider_id=' + encodeURIComponent(p.provider_id));
-          notice(res.message);
-        } catch (err) {
-          showError(err);
-        }
-      }, true));
-      provDiv.append(box);
-    });
-  }).catch(() => {});
 
   // ---------------------------------------------------------------------------
   // 5. W33: Student Growth Portfolio & One-Page Report
@@ -592,10 +562,48 @@ async function stage4View(parent) {
     }
   }, true));
 
+  parent.append(wrap);
+}
+
+// Settings → 계정·데이터·백업 shows these two; the records view keeps growth and evidence tools.
+function stage4AiProviderCard(parent) {
+  // ---------------------------------------------------------------------------
+  // 4. W27: AI Provider Selection & Boundary Isolation
+  // ---------------------------------------------------------------------------
+  const w27Card = card(parent, '🔒 AI 제공자 설정 및 어댑터 격리');
+  w27Card.append(el('p', '지원 제공자: OpenAI, Claude, Gemini. 각 키는 교사 계정별로 암호화 저장됩니다. 키 추가·교체·삭제는 내 운영 설정에서 할 수 있고, 학교 전송 정책과 학생별 허용을 통과한 경우에만 요청을 보냅니다.'));
+  const provDiv = el('div');
+  w27Card.append(provDiv);
+
+  api('ai-providers').then(providers => {
+    provDiv.replaceChildren();
+    providers.forEach(p => {
+      const box = el('div', null, { className: 'card', style: 'margin: 6px 0; padding: 10px;' });
+      box.append(el('strong', p.name + ' '));
+      const statusBadge = el('span', p.status === 'configured' ? '사용 가능' : '격리/미지원 어댑터', {
+        className: p.status === 'configured' ? 'badge badge-success' : 'badge badge-warning'
+      });
+      box.append(statusBadge);
+      box.append(el('p', 'RPM 제한: ' + p.rate_limit_rpm + ' · 활성화: ' + (p.is_active ? '예' : '아니오'), { className: 'muted' }));
+      box.append(button('연결 시험', async () => {
+        try {
+          const res = await api('ai-provider-test?provider_id=' + encodeURIComponent(p.provider_id));
+          notice(res.message);
+        } catch (err) {
+          showError(err);
+        }
+      }, true));
+      provDiv.append(box);
+    });
+  }).catch(() => {});
+
+}
+
+function stage4RetentionCard(parent, currentClassId) {
   // ---------------------------------------------------------------------------
   // 8. W36: Conditional Retention & Deletion Policy (Dual Cryptographic Auth)
   // ---------------------------------------------------------------------------
-  const w36Card = card(wrap, '🛡️ 데이터 보유·삭제 정책 및 2인 승인 안전 삭제');
+  const w36Card = card(parent, '🛡️ 데이터 보유·삭제 정책 및 2인 승인 안전 삭제');
   w36Card.append(el('p', '개인정보보호 및 학사 기준에 따라 보존 기간을 설정하며, 삭제 시에는 반드시 관리자/동료 교사의 비밀번호 2차 승인이 요구됩니다. 불변 백업은 영구 보존됩니다.'));
 
   const retBox = el('div', null, { className: 'card' });
@@ -717,7 +725,6 @@ async function stage4View(parent) {
 
   w36Card.append(retBox);
 
-  parent.append(wrap);
 }
 
 // -----------------------------------------------------------------------------

@@ -17,6 +17,4 @@
   }
   const previousRecords = recordsView;
   recordsView = async function(parent) { panel(parent); return previousRecords(parent); };
-  const previousOnboarding = onboardingView;
-  onboardingView = async function(parent) { panel(parent); return previousOnboarding(parent); };
 })();

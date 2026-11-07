@@ -167,12 +167,19 @@ async function unusedPort() {
     assert.equal(await page.locator('#cloud-game-link').isVisible(),true);
     assert.equal(await page.locator('#cloud-vote-link').isVisible(),true);
     await page.keyboard.press('Escape');
+    // Online backup settings live only in 설정 → 계정·데이터·백업; onboarding points there.
+    await page.getByRole('heading',{name:'온라인 백업·이메일 인증',exact:true}).waitFor();
+    await page.getByRole('button',{name:'계정·데이터·백업 열기',exact:true}).click();
     await page.getByRole('heading',{name:'내 온라인 백업 설정',exact:true}).waitFor();
+    assert.equal(await page.locator('#settings-records').getByRole('heading',{name:'내 온라인 백업 설정',exact:true}).count(),1);
     assert.equal(await page.locator('input[name=cloudBackupEnabled]').isChecked(),false);
     assert.equal(await page.locator('input[name=cloudBackupOnLessonClose]').isDisabled(),true);
     await page.getByRole('button',{name:'내 백업 정책 저장',exact:true}).click();
     await page.waitForFunction(()=>document.getElementById('notice').textContent.includes('내 백업 설정을 저장했습니다'));
     assert.equal(backupPayload.enabled,false);assert.equal(backupPayload.backup_on_lesson_close,false);assert.equal(backupPayload.retention.status,'undecided');
+    await page.getByRole('button',{name:'설정',exact:true}).click();
+    await page.getByRole('button',{name:'운영 준비·학교 확인',exact:true}).click();
+    await page.getByRole('heading',{name:'처음 사용하기 · 교사 개인 운영 설정'}).waitFor();
     await page.getByRole('button',{name:'다음 단계',exact:true}).click();
     await page.getByRole('button',{name:'다음 단계',exact:true}).click();
     await page.getByRole('heading',{name:'온라인 사용에 필요한 학교 확인'}).waitFor();

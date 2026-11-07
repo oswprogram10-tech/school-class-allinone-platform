@@ -127,7 +127,7 @@ test('cloud entry link mounts in the split login panel when present', async () =
   assert.equal(panelEntries[0].children[0].href, '/email-verification.html');
 });
 
-test('cloud entry links remain available before onboarding and preserve existing views', async () => {
+test('cloud entry link stays on the login screen and the panel lives only in settings', async () => {
   const panels = [], auth = { append(entry) { panels.push(entry); } };
   function element(tag, text, attrs) { return { tag, text, ...attrs, children: [], append(...children) { this.children.push(...children); } }; }
   const ctx = vm.createContext({
@@ -141,7 +141,8 @@ test('cloud entry links remain available before onboarding and preserve existing
   const records = [], onboarding = [];
   await ctx.recordsView(records); await ctx.onboardingView(onboarding);
   assert.equal(records.at(-1), 'original-records');
-  assert.equal(onboarding.at(-1), 'original-onboarding');
-  assert.equal(onboarding[0].children[1].target, '_blank');
-  assert.equal(onboarding[0].children[1].rel, 'noopener noreferrer');
+  // Email verification lives only in 설정 → 계정·데이터·백업; onboarding is left as it was.
+  assert.deepEqual(onboarding, ['original-onboarding']);
+  assert.equal(records[0].children[1].target, '_blank');
+  assert.equal(records[0].children[1].rel, 'noopener noreferrer');
 });

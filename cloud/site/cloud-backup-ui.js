@@ -9,7 +9,7 @@ async function cloudBackupPanel(parent){
  closeBackup.checked=policy.backup_on_lesson_close===true;
  const syncCloseBackup=()=>{closeBackup.disabled=enabled.checked!==true;};
  enabled.addEventListener('change',syncCloseBackup);syncCloseBackup();
- empty(box,'켜면 수업 종료 직후 내 계정 자료를 백업합니다. 백업이 길어지거나 잠시 실패하면 서버가 이어서 처리합니다. 수업·공동 운영 화면에서 수업별 상태를 확인할 수 있습니다. 정책이 미확정이면 실행하지 않습니다.');
+ empty(box,'켜면 수업 종료 직후 내 계정 자료를 백업합니다. 백업이 길어지거나 잠시 실패하면 서버가 이어서 처리합니다. 수업별 상태는 우리 반 → 공동 교사·수업 기록에서 확인할 수 있습니다. 정책이 미확정이면 실행하지 않습니다.');
  const schedule=policy.schedule||{};
  empty(box,'아래 자동 백업 주기·시각은 내 계정에만 적용됩니다. 서버 점검은 자주 돌아도 내가 정한 현지 시각 이후 그 기간에 한 번만 실행합니다.');
  const cadence=field(box,'자동 백업 주기','cloudBackupCadence','','select');
@@ -115,5 +115,11 @@ async function cloudBackupPanel(parent){
  box.append(createButton,button('실행 기록 새로고침',refreshRuns,true));
  if(teacherSetup?.cloud?.data_access_allowed){await Promise.all([refreshRuns(),refreshExpiryReview()]);}
 }
+// The backup settings card now lives only in 설정 → 계정·데이터·백업 (recordsView calls
+// cloudBackupPanel). Onboarding keeps one pointer so a new teacher still finds it.
 const cloudOriginalOnboarding=onboardingView;
-onboardingView=async function(parent){await cloudOriginalOnboarding(parent);await cloudBackupPanel(parent);};
+onboardingView=async function(parent){
+ await cloudOriginalOnboarding(parent);
+ const box=card(parent,'온라인 백업·이메일 인증');
+ box.append(el('p','온라인 백업 설정과 내 이메일 인증은 설정 → 계정·데이터·백업 한곳에서 합니다.',{className:'muted'}),button('계정·데이터·백업 열기',()=>render('records'),true));
+};
