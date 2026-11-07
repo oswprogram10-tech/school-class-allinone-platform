@@ -1,0 +1,40 @@
+{
+  "source_version": "sites/schoolclassscorecheck/versions/6031c56a8fa32fa6",
+  "paths": [
+    "/cloud-backup-ui.js",
+    "/cloud-email-verification-ui.js",
+    "/cloud-learning-ui.js",
+    "/교사용_프로그램/essay-app.js",
+    "/학생용_프로그램/essay-app.js",
+    "/학생용_프로그램/essay-stage2.js",
+    "/학생용_프로그램/essay-stage4.js",
+    "/학생용_프로그램/essay.js"
+  ],
+  "files_published": true,
+  "paths_already_present": [
+    "/cloud-backup-ui.js",
+    "/cloud-email-verification-ui.js",
+    "/cloud-learning-ui.js",
+    "/교사용_프로그램/essay-app.js",
+    "/학생용_프로그램/essay-app.js",
+    "/학생용_프로그램/essay-stage2.js",
+    "/학생용_프로그램/essay-stage4.js",
+    "/학생용_프로그램/essay.js"
+  ],
+  "version": "sites/schoolclassscorecheck/versions/2dc72d1fe3222449",
+  "release": "sites/schoolclassscorecheck/releases/1794057134088000",
+  "verified": true,
+  "mismatches": [],
+  "config_preserved": true,
+  "unrelated_files_preserved": true,
+  "sha256": {
+    "/cloud-backup-ui.js": "712329082d66f71ab9bd3938d56eeec7c2835752e325d25285fb4952c3d542ed",
+    "/cloud-email-verification-ui.js": "0c48aa6d0688d23e0713c2534ef64741ae91bedc93500ffa4106713c8197e447",
+    "/cloud-learning-ui.js": "4bd8af0de2015b6f39819859111449fa179b83ad5fcc25ef12188fc0765b6d6f",
+    "/교사용_프로그램/essay-app.js": "e2777c91fb5be09483d1ce04b7cbf118c6d0411e6506bb086b611a1d24e338cb",
+    "/학생용_프로그램/essay-app.js": "3b330f1eba9239e9ee71b9af8444305ec84741481f551975df19c08196867e8b",
+    "/학생용_프로그램/essay-stage2.js": "e97615af8c9f0de4bf5132a7d7c1b6e48bdf2a05fc6ed49cc6611c3031281c76",
+    "/학생용_프로그램/essay-stage4.js": "6877359094998fd3290bf6e6cd6af4572d9b882f7855478cdfc5cc7211fe3d19",
+    "/학생용_프로그램/essay.js": "e42c4e4a07863a532060007f36a76a5e6df93ef1df279ce4966de2318c3055e9"
+  }
+}
