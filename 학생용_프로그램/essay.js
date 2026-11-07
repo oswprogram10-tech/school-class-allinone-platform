@@ -1097,6 +1097,75 @@ function initPictureLogin(){
   // first open keeps the local build from requesting a cloud-only route.
   details.ontoggle=()=>{if(details.open)loadCatalog();};
 }
+// Easier student sign-in: tap a remembered ID, then tap the code on a big
+// keypad. Only login IDs are remembered on the device; codes never are.
+const REMEMBERED_LOGINS_KEY='tg3_student_logins',REMEMBERED_LOGINS_MAX=6;
+function rememberedLogins(){
+  try{const list=JSON.parse(localStorage.getItem(REMEMBERED_LOGINS_KEY)||'[]');return Array.isArray(list)?list.filter(x=>typeof x==='string'&&x&&x.length<=80).slice(0,REMEMBERED_LOGINS_MAX):[];}
+  catch{return [];}
+}
+function saveRememberedLogins(list){
+  try{if(list.length)localStorage.setItem(REMEMBERED_LOGINS_KEY,JSON.stringify(list.slice(0,REMEMBERED_LOGINS_MAX)));else localStorage.removeItem(REMEMBERED_LOGINS_KEY);}catch{}
+}
+function rememberLogin(login){if(login)saveRememberedLogins([login,...rememberedLogins().filter(x=>x!==login)]);}
+function forgetLogin(login){saveRememberedLogins(rememberedLogins().filter(x=>x!==login));}
+let studentLoginRemember=null;
+function initStudentLoginHelpers(){
+  if(role!=='student')return;
+  const form=$('login-form');
+  const idInput=form?.querySelector?.('input[name=login]'),codeInput=form?.querySelector?.('input[name=password]');
+  if(!idInput||!codeInput||typeof form.before!=='function'||typeof form.after!=='function')return;
+  codeInput.setAttribute('inputmode','numeric');
+  const who=el('div',null,{className:'login-who',id:'remembered-logins'});
+  const keypad=el('div',null,{className:'code-keypad',id:'code-keypad'});
+  keypad.setAttribute('role','group');keypad.setAttribute('aria-label','접속 코드 숫자판');
+  const keep=document.createElement('input');keep.type='checkbox';keep.id='remember-login';keep.checked=true;
+  const keepLabel=el('label',null,{className:'login-remember'});keepLabel.append(keep,document.createTextNode(' 이 기기에서 내 ID 기억하기'));
+  studentLoginRemember=()=>keep.checked;
+  const submitIfReady=()=>{
+    // Cloud access codes are exactly six digits, so the sixth tap signs in.
+    if(isCloudMode()&&/^[0-9]{6}$/.test(codeInput.value)&&idInput.value.trim())form.requestSubmit?.();
+  };
+  const press=digit=>{
+    if(isCloudMode()&&codeInput.value.length>=6)return;
+    codeInput.value+=digit;submitIfReady();
+  };
+  for(const key of ['1','2','3','4','5','6','7','8','9','back','0','clear']){
+    const label=key==='back'?'⌫':key==='clear'?'모두 지우기':key;
+    const b=button(label,()=>{
+      if(key==='back')codeInput.value=codeInput.value.slice(0,-1);
+      else if(key==='clear')codeInput.value='';
+      else press(key);
+    },key==='back'||key==='clear');
+    b.type='button';b.className=(b.className?b.className+' ':'')+'code-key';
+    if(key==='back')b.setAttribute('aria-label','한 글자 지우기');
+    keypad.append(b);
+  }
+  codeInput.oninput=submitIfReady;
+  function pick(login){
+    idInput.value=login;
+    for(const chip of who.querySelectorAll('.login-who-name'))chip.setAttribute('aria-pressed',chip.dataset.login===login?'true':'false');
+    codeInput.value='';codeInput.focus?.();
+  }
+  function drawWho(){
+    const list=rememberedLogins();
+    who.replaceChildren();who.hidden=!list.length;
+    if(!list.length)return;
+    who.append(el('p','누구인가요? 내 ID를 누르세요.',{className:'login-who-title'}));
+    const row=el('div',null,{className:'login-who-list'});
+    for(const login of list){
+      const item=el('div',null,{className:'login-who-item'});
+      const chip=button(login,()=>pick(login),true);chip.type='button';chip.className=(chip.className?chip.className+' ':'')+'login-who-name';
+      chip.dataset.login=login;chip.setAttribute('aria-pressed',idInput.value===login?'true':'false');
+      const remove=button('×',()=>{forgetLogin(login);if(idInput.value===login)idInput.value='';drawWho();},true);
+      remove.type='button';remove.className=(remove.className?remove.className+' ':'')+'login-who-forget';remove.setAttribute('aria-label',login+' 기억 지우기');
+      item.append(chip,remove);row.append(item);
+    }
+    who.append(row);
+  }
+  drawWho();
+  form.before(who);form.after(keypad,keepLabel);
+}
 async function studentPicturePasswordView(parent){
   await beforeNavigate(); beforeNavigate=async()=>{};
   cleanup(); cleanup=()=>{};
@@ -4951,7 +5020,7 @@ async function acceptLogin(authenticated,begun){
   if(resumeSession){resumeSession=false;renderPrimaryNav();finishLoginView({animate:true,focus:true});notice('다시 로그인했습니다. 저장 재시도 버튼을 눌러 주세요.');}
   else await start({animateLogin:true,loginStartedAt:begun,recordLogin:role==='teacher',focusAfter:true});
 }
-$('login-form').onsubmit=async e=>{e.preventDefault();const begun=typeof performance!=='undefined'?performance.now():null;try{const authenticated=await api('login',Object.fromEntries(new FormData(e.target)));e.target.reset();await acceptLogin(authenticated,begun);}catch(error){showError(error);}};
+$('login-form').onsubmit=async e=>{e.preventDefault();const begun=typeof performance!=='undefined'?performance.now():null;try{const credentials=Object.fromEntries(new FormData(e.target));const authenticated=await api('login',credentials);if(role==='student'&&authenticated?.role==='student'&&studentLoginRemember?.())rememberLogin(String(credentials.login||'').trim());e.target.reset();await acceptLogin(authenticated,begun);}catch(error){showError(error);}};
 if($('register-form'))$('register-form').onsubmit=async e=>{e.preventDefault();try{const credentials=Object.fromEntries(new FormData(e.target));const r=await api('register',credentials);e.target.reset();$('created-account').hidden=false;$('created-recovery').textContent='복구 코드: '+r.recovery_code;user=await api('login',{login:credentials.login,password:credentials.password});currentView='setup';await start({animateLogin:true,focusAfter:true});notice('계정을 만들었습니다. 복구 코드를 보관한 뒤 개인 운영 설정을 진행해 주세요.');}catch(error){showError(error);}};
 if($('dismiss-recovery'))$('dismiss-recovery').onclick=()=>{$('created-account').hidden=true;$('created-recovery').textContent='';};
 if($('brand-home'))$('brand-home').onclick=async event=>{event.preventDefault();if(!user)return;try{closePrimaryNav();if(role==='student')metroStack=[];await render(role==='teacher'?'dashboard':'student-start');}catch(error){showError(error);}};
@@ -4960,6 +5029,7 @@ $('logout').onclick=async()=>{try{if(offlineSession){if(!await appConfirm('이 �
 // Never allow the browser's default credential form navigation before handlers exist.
 for(const id of ['login-form','register-form','recovery-form'])if($(id)?.querySelector)$(id).querySelector('button').disabled=false;
 initPictureLogin();
+try{initStudentLoginHelpers();}catch{}
 api('session').then(async r=>{user=r;await start();}).catch(async e=>{
   if(role==='student'&&typeof EssayOffline!=='undefined'&&e.status!==401){
     try{

@@ -2066,3 +2066,36 @@ test('Form fields: checkbox comes before its label text',async()=>{
   assert.equal(label.children[1].textContent,'동의','the label text follows the checkbox');
   assert.equal(input.name,'agree');
 });
+test('student login keypad fills the code, remembers IDs, and signs in on the sixth digit',async()=>{
+  const h=harness(async()=>({ok:true,json:async()=>({})}));
+  const store=new Map([['tg3_student_logins',JSON.stringify(['kid-07','kid-03'])]]);
+  h.context.localStorage={getItem:k=>store.has(k)?store.get(k):null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)};
+  h.context.window.THINK_GROW_CLOUD=true;
+  const form=new Element('form'),idInput=new Element('input'),codeInput=new Element('input'),placed={before:[],after:[]};
+  let submitted=0;
+  form.querySelector=sel=>sel==='input[name=login]'?idInput:sel==='input[name=password]'?codeInput:null;
+  form.before=(...n)=>placed.before.push(...n);form.after=(...n)=>placed.after.push(...n);form.requestSubmit=()=>{submitted++;};
+  h.elements['login-form']=form;
+  vm.runInContext('initStudentLoginHelpers()',h.context);
+  assert.equal(codeInput.inputmode,'numeric');
+  const who=placed.before[0],keypad=placed.after[0];
+  const chips=all(who).filter(n=>(n.className||'').split(' ').includes('login-who-name'));
+  assert.deepEqual(chips.map(c=>c.textContent),['kid-07','kid-03']);
+  chips[1].onclick();await new Promise(r=>setImmediate(r));
+  assert.equal(idInput.value,'kid-03');
+  assert.equal(chips[1]['aria-pressed'],'true');
+  const key=label=>keypad.children.find(n=>n.textContent===label);
+  for(const d of ['1','2','3','4','5']){key(d).onclick();await new Promise(r=>setImmediate(r));}
+  assert.equal(codeInput.value,'12345');assert.equal(submitted,0);
+  key('⌫').onclick();await new Promise(r=>setImmediate(r));
+  assert.equal(codeInput.value,'1234');
+  for(const d of ['5','6','7']){key(d).onclick();await new Promise(r=>setImmediate(r));}
+  assert.equal(codeInput.value,'123456');assert.equal(submitted,1,'sixth digit submits once; seventh is ignored');
+  const forget=all(who).find(n=>n['aria-label']==='kid-07 기억 지우기');
+  forget.onclick();await new Promise(r=>setImmediate(r));
+  assert.deepEqual(JSON.parse(store.get('tg3_student_logins')),['kid-03']);
+  vm.runInContext("rememberLogin('kid-09');for(let i=0;i<8;i++)rememberLogin('k'+i);",h.context);
+  const saved=JSON.parse(store.get('tg3_student_logins'));
+  assert.equal(saved.length,6);assert.equal(saved[0],'k7');
+  assert.ok(!JSON.stringify([...store.values()]).includes('123456'),'codes are never stored');
+});
