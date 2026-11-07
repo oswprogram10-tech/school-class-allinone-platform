@@ -1465,12 +1465,173 @@ async function render(view=currentView) {
   const layout=el('div',null,{className:'layout'}),content=el('div',null,{className:'workspace-content'});
   add(layout,content);root.append(layout);
   document.body?.classList?.toggle('teacher-work-view', role==='teacher' && ['classes','problems','assignments','records','setup'].includes(view));
+  // Sub-menu screens get the app shell (pill top nav, tinted canvas, glass panels).
+  document.body?.classList?.toggle('teacher-app-view', role==='teacher' && !!view && view!=='dashboard');
   return Promise.resolve(({dashboard:dashboard,classes:classView,problems:problemView,assignments:assignmentView,calendar:weeklyCalendarView,diagnostics:typeof classroomDiagnosisView==='function'?classroomDiagnosisView:recordsView,statistics:typeof statisticsView==='function'?statisticsView:recordsView,videos:typeof videoActivityView==='function'?videoActivityView:recordsView,records:recordsView,setup:typeof onboardingView==='function'?onboardingView:recordsView,foundation:typeof foundationView==='function'?foundationView:recordsView,curriculum:typeof curriculumView==='function'?curriculumView:recordsView,templates:typeof lessonTemplatesView==='function'?lessonTemplatesView:recordsView,courses:typeof coursesView==='function'?coursesView:recordsView,stage4:typeof stage4View==='function'?stage4View:recordsView,tasks:typeof generalTasksView==='function'?generalTasksView:recordsView}[view] || dashboard)(content)).catch(showError);
+}
+// First screen after teacher login: a dusk hero that walks through the menu groups.
+// Each numbered row swaps the right panel to that group's tools and live counts.
+const TEACHER_HERO_COPY = {
+  live:'수업 시간에 바로 꺼내 쓰는 진단·탐구·영상·게임 도구예요.',
+  learn:'과제를 내고, 제출을 확인하고, 채점과 피드백 공개까지 이어서 해요.',
+  prepare:'문항·평가 기준·수업 템플릿과 교육과정 자료를 미리 준비해요.',
+  class:'학생 명단, 접속 코드, 공동 교사와 학급 운영 기록을 관리해요.',
+  records:'학습 결과와 성장 기록을 모아 생기부 문안까지 정리해요.',
+  settings:'계정·AI 연결·백업과 학교 운영 준비 상태를 한곳에서 정해요.'
+};
+function teacherHeroOpen(item, group){
+  if(item.href) return navigateTo(item.href);
+  if(item.view) return render(item.view);
+  if(item.utility) return openUtilityPanel(item.utility, group.label, item.label);
+}
+function teacherSiteHero(parent){
+  const groups = (arrangeTeacherNav(teacherNavGroups()) || []).filter(group => Array.isArray(group.items) && group.items.length);
+  let stats = {}, selected = 0, timer = null;
+  const hero = el('section', null, {className:'teacher-site-hero'});
+  hero.setAttribute('aria-labelledby', 'teacher-hero-title');
+  const left = el('div', null, {className:'teacher-hero-left'});
+  const right = el('div', null, {className:'teacher-hero-right'});
+  left.append(el('p', '교사 배움터', {className:'teacher-hero-eyebrow'}),
+    el('h2', '오늘 수업, 여기서 시작해요', {id:'teacher-hero-title', className:'teacher-hero-title'}));
+  const bullets = el('ul', null, {className:'teacher-hero-bullets'});
+  ['학급·과제·채점을 한 화면에서 이어서 처리해요', '학생 제출과 도움 요청을 바로 확인해요', 'AI 피드백은 선생님이 확인한 뒤에 공개돼요']
+    .forEach(text => bullets.append(el('li', text)));
+  const pills = el('div', null, {className:'teacher-hero-pills'});
+  const pill = (label, view, solid) => {
+    const b = button(label, () => render(view), !solid);
+    b.className = 'teacher-hero-pill' + (solid ? ' is-solid' : '');
+    return b;
+  };
+  pills.append(pill('과제 내기·채점', 'assignments', true), pill('학생 명단', 'classes', false));
+  left.append(bullets, pills, el('p', '생각쑥쑥이 맡는 일', {className:'teacher-hero-rows-title'}));
+  const rows = el('div', null, {className:'teacher-hero-rows'});
+  rows.setAttribute('role', 'tablist');
+  rows.setAttribute('aria-label', '생각쑥쑥이 맡는 일');
+  const bar = el('span', null, {className:'teacher-hero-row-bar'});
+  bar.setAttribute('aria-hidden', 'true');
+  rows.append(bar);
+  const rowButtons = groups.map((group, index) => {
+    const row = el('button', null, {type:'button', className:'teacher-hero-row', id:`teacher-hero-row-${group.id}`});
+    row.setAttribute('role', 'tab');
+    row.setAttribute('aria-controls', 'teacher-hero-panel');
+    row.append(el('span', String(index + 1).padStart(2, '0'), {className:'teacher-hero-row-num'}), el('span', group.label, {className:'teacher-hero-row-label'}));
+    row.onclick = () => select(index);
+    row.onkeydown = event => {
+      const step = {ArrowDown:1, ArrowRight:1, ArrowUp:-1, ArrowLeft:-1}[event.key];
+      if(step === undefined && event.key !== 'Home' && event.key !== 'End') return;
+      event.preventDefault();
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? groups.length - 1 : (index + step + groups.length) % groups.length;
+      select(next, true);
+      rowButtons[next].focus();
+    };
+    rows.append(row);
+    return row;
+  });
+  left.append(rows);
+
+  const top = el('div', null, {className:'teacher-hero-top'});
+  const ruler = el('div', null, {className:'teacher-hero-ruler'});
+  ruler.setAttribute('aria-hidden', 'true');
+  const clock = el('span', '', {className:'teacher-hero-clock'});
+  const status = el('span', '', {className:'teacher-hero-status'});
+  status.setAttribute('role', 'status');
+  top.append(clock, status);
+  const panel = el('div', null, {className:'teacher-hero-panel', id:'teacher-hero-panel'});
+  panel.setAttribute('role', 'tabpanel');
+  right.append(ruler, top, panel);
+  hero.append(left, right);
+  parent.append(hero);
+
+  const number = value => Number(value || 0).toLocaleString('ko-KR');
+  function badgeFor(item){
+    if(item.view === 'assignments') return stats.pending || 0;
+    if(item.view === 'calendar') return stats.scheduled || 0;
+    return 0;
+  }
+  function linesFor(group){
+    const known = stats.loaded;
+    const pending = known ? number(stats.pending) + '건' : '확인 중';
+    const missing = known ? number(stats.missing) + '건' : '확인 중';
+    return ({
+      live:[['진행 중 과제', number(stats.active) + '개'], ['배포 예정', number(stats.scheduled) + '개']],
+      learn:[['진행 중 과제', number(stats.active) + '개'], ['채점 대기', pending], ['미제출', missing]],
+      prepare:[['문제은행 문항', stats.problems === null || stats.problems === undefined ? '—' : number(stats.problems) + '개']],
+      class:[['접근 가능한 학급', number(stats.classes) + '개'], ['고유 학생', known ? number(stats.students) + '명' : '확인 중']],
+      records:[['마감된 과제', number(stats.closed) + '개'], ['진행 중 과제', number(stats.active) + '개']],
+      settings:[['운영 준비', stats.setupDone ? '완료' : '이어서 하기']]
+    })[group.id] || [['메뉴', number(group.items.length) + '개']];
+  }
+  function paintStatus(){
+    status.textContent = stats.active ? `진행 중 과제 ${number(stats.active)}개` : '진행 중 과제 없음';
+    status.className = 'teacher-hero-status' + (stats.active ? ' is-live' : '');
+  }
+  function paintPanel(){
+    const group = groups[selected];
+    if(!group) { panel.replaceChildren(); return; }
+    const swap = el('div', null, {className:'teacher-hero-swap'});
+    swap.append(el('p', String(selected + 1).padStart(2, '0') + ' · ' + group.label, {className:'teacher-hero-demo-eyebrow'}),
+      el('h3', group.label, {className:'teacher-hero-demo-title'}),
+      el('p', TEACHER_HERO_COPY[group.id] || '', {className:'teacher-hero-demo-desc'}));
+    const dock = el('div', null, {className:'teacher-hero-dock'});
+    group.items.slice(0, 8).forEach(item => {
+      const tool = el('button', null, {type:'button', className:'teacher-hero-dock-item'});
+      tool.setAttribute('aria-label', item.label + (item.description ? ' — ' + item.description : ''));
+      tool.title = item.description || item.label;
+      tool.append(el('span', Array.from(item.label)[0] || '·', {className:'teacher-hero-dock-icon'}), el('span', item.label, {className:'teacher-hero-dock-label'}));
+      const count = badgeFor(item);
+      if(count > 0) tool.append(el('span', count > 99 ? '99+' : String(count), {className:'teacher-hero-badge'}));
+      tool.onclick = () => Promise.resolve().then(() => teacherHeroOpen(item, group)).catch(showError);
+      dock.append(tool);
+    });
+    const summary = el('div', null, {className:'teacher-hero-card'});
+    linesFor(group).forEach(([label, value]) => {
+      const line = el('p', null, {className:'teacher-hero-line'});
+      line.append(el('span', label), el('strong', value));
+      summary.append(line);
+    });
+    swap.append(dock, summary);
+    panel.replaceChildren(swap);
+    panel.setAttribute('aria-labelledby', rowButtons[selected]?.id || '');
+  }
+  function placeBar(){
+    const row = rowButtons[selected];
+    if(!bar.style) return;
+    if(!row || !row.offsetHeight) { bar.style.opacity = '0'; return; }
+    bar.style.opacity = '1';
+    bar.style.transform = `translateY(${row.offsetTop}px)`;
+    bar.style.height = row.offsetHeight + 'px';
+  }
+  function select(index){
+    selected = index;
+    rowButtons.forEach((row, i) => {
+      row.setAttribute('aria-selected', String(i === index));
+      row.tabIndex = i === index ? 0 : -1;
+      row.className = 'teacher-hero-row' + (i === index ? ' is-active' : '');
+    });
+    paintPanel();
+    placeBar();
+  }
+  function tick(){
+    const now = new Date();
+    clock.textContent = now.toLocaleTimeString('ko-KR', {hour:'2-digit', minute:'2-digit'});
+    clock.setAttribute('aria-label', '현재 시각 ' + clock.textContent);
+  }
+  tick();
+  if(typeof setInterval === 'function') timer = setInterval(tick, 30000);
+  const startIndex = Math.max(0, groups.findIndex(group => group.id === 'learn'));
+  select(startIndex);
+  if(typeof requestAnimationFrame === 'function') requestAnimationFrame(placeBar);
+  if(typeof window !== 'undefined' && window.addEventListener) window.addEventListener('resize', placeBar);
+  return {
+    update(next){ stats = {...stats, ...next}; paintStatus(); paintPanel(); },
+    stop(){ if(timer) clearInterval(timer); if(typeof window !== 'undefined' && window.removeEventListener) window.removeEventListener('resize', placeBar); }
+  };
 }
 async function dashboard(parent) {
   let stopped=false;
   document.body?.classList?.add('dashboard-view');
-  cleanup=()=>{stopped=true;document.body?.classList?.remove('dashboard-view');};
+  const hero=role==='teacher'?teacherSiteHero(parent):null;
+  cleanup=()=>{stopped=true;hero?.stop();document.body?.classList?.remove('dashboard-view');};
   const classList=(Array.isArray(classes)?classes:[]).slice();
   const assignmentList=(Array.isArray(assignments)?assignments:[]).slice();
   const activeAssignments=assignmentList.filter(a=>a.state==='active');
@@ -1487,6 +1648,7 @@ async function dashboard(parent) {
   const analyzeClasses=classList.filter(c=>c.owner===true||(Array.isArray(c.permissions)&&c.permissions.includes('analyze')));
   let setup=null;
   try{if(typeof teacherSetup!=='undefined')setup=teacherSetup;}catch(error){setup=null;}
+  hero?.update({classes:classList.length,active:activeAssignments.length,scheduled:scheduledCount,closed:closedCount,problems:problemCount,setupDone:!setup||setup.completed===true});
 
   if(setup&&setup.completed!==true){
     const callout=el('section',null,{className:'setup-callout'});
@@ -2413,6 +2575,7 @@ async function dashboard(parent) {
     }
     if(warningParts.length)scopeNote.textContent+=' '+warningParts.join(' · ')+'.';
     renderSummary();renderActionCenter();renderAssignments();renderLearning();renderReadiness();renderFeatures();
+    if(hero){const aggregate=aggregateReports();hero.update({loaded:aggregate.loaded>0||activeAssignments.length===0,pending:aggregate.pending,missing:aggregate.missing,students:uniqueStudents});}
   }catch(error){
     if(stopped)return;
     scope.textContent='데이터 범위를 확인하지 못했습니다.';
