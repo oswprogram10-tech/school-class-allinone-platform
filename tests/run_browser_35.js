@@ -32,12 +32,36 @@ async function login(page,credentials,role='student'){
   await page.locator('#login-form input[name=login]').fill(credentials.login);
   await page.locator('#login-form input[name=password]').fill(credentials.password||credentials.code);
   await page.locator('#login-form button').click();
-  try{await page.locator('#workspace').waitFor({state:'visible'});await page.locator('#auth').waitFor({state:'hidden',timeout:5000});}
-  catch(error){throw Error('Synthetic login '+credentials.login+' failed: '+JSON.stringify(await page.evaluate(()=>({notice:document.querySelector('#notice').textContent,login:document.querySelector('input[name=login]').value,authHidden:document.querySelector('#auth').hidden,url:location.pathname,queryPresent:!!location.search,controller:typeof api,submitHandler:typeof document.querySelector('#login-form').onsubmit})))+'; '+error.message);}
-  if(role==='student')await page.getByRole('heading',{name:'오늘의 과제·학습 기록'}).waitFor();
+  // 35 students sign in at the same moment on one local server; allow for the queue, and on failure
+  // report which API calls answered and which were still waiting.
+  try{await page.locator('#workspace').waitFor({state:'visible'});await page.locator('#auth').waitFor({state:'hidden',timeout:20000});}
+  catch(error){throw Error('Synthetic login '+credentials.login+' failed (api: '+(page.apiTrace||[]).slice(-12).join(', ')+'; pending: '+[...(page.apiPending||new Map())].map(([,[n,t]])=>n+' '+Math.round(performance.now()-t)+'ms').join(', ')+'): '+JSON.stringify(await page.evaluate(()=>({notice:document.querySelector('#notice').textContent,login:document.querySelector('input[name=login]').value,authHidden:document.querySelector('#auth').hidden,authClass:document.querySelector('#auth').className,bodyClass:document.body.className,heading:(document.querySelector('#workspace h1,#workspace h2')||{}).textContent,url:location.pathname,queryPresent:!!location.search,controller:typeof api,submitHandler:typeof document.querySelector('#login-form').onsubmit})))+'; '+error.message);}
+  if(role==='student')await goStudentHome(page);
   report.homeMs.push(performance.now()-start);
 }
+// Some teacher cards start folded once a class has work; open one by its heading.
+async function openFoldCard(page,title){
+  const details=page.locator('details',{has:page.getByRole('heading',{name:title,exact:true})}).first();
+  if(!await details.evaluate(d=>d.open))await details.locator('summary').first().click();
+}
+// Submitting asks for confirmation in the app's own dialog, whose OK button is also '제출하기'.
+async function submitAnswer(page){
+  await page.locator('#workspace').getByRole('button',{name:'제출하기',exact:true}).click();
+  await page.locator('#app-dialog').getByRole('button',{name:'제출하기',exact:true}).click();
+}
+async function acknowledgeNotice(page,text){
+  const dialog=page.locator('#app-notice-dialog');
+  await dialog.getByText(text,{exact:false}).first().waitFor();
+  await dialog.getByRole('button',{name:'확인'}).click();await dialog.waitFor({state:'hidden'});
+}
+// Students land on the Metro start screen; the assignment list is the '과제 목록' tile.
+async function goStudentHome(page){
+  const home=page.getByRole('heading',{name:'오늘의 과제·학습 기록'});
+  await home.or(page.locator('.metro-start-title')).first().waitFor();
+  if(!await home.isVisible()){await page.locator('[title="과제 목록"]').first().click();await home.waitFor();}
+}
 async function openAnswer(page,title='증발 설명하기'){
+  await goStudentHome(page);
   const start=performance.now();
   const card=title==='증발 설명하기'?page.locator('section[data-assignment-id="'+defaultAssignmentId+'"]'):page.getByRole('heading',{name:title,exact:true}).locator('..');
   await card.getByRole('button',{name:'문제·답안·피드백 보기'}).click();
@@ -51,6 +75,7 @@ function observe(page){
   page.on('request',r=>{if(r.url().includes('/api/essay/answer'))times.set(r,performance.now());});
   page.on('response',r=>{if(times.has(r.request())){report.requestMs.push({status:r.status(),ms:performance.now()-times.get(r.request())});times.delete(r.request());}});
   page.on('dialog',d=>d.accept());
+  page.apiTrace=[];page.apiPending=new Map();const apiName=r=>new URL(r.url()).pathname.replace('/api/essay/','');page.on('request',r=>{if(r.url().includes('/api/'))page.apiPending.set(r,[apiName(r),performance.now()]);});page.on('requestfailed',r=>{page.apiPending.delete(r);if(r.url().includes('/api/'))page.apiTrace.push('failed '+apiName(r));});page.on('response',r=>{page.apiPending.delete(r.request());if(r.url().includes('/api/'))page.apiTrace.push(r.status()+' '+apiName(r));});
 }
 async function saved(page){await page.getByText(/^저장됨 ·/).waitFor({timeout:25000});}
 function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorted.length,median:sorted[Math.floor(sorted.length*.5)]||0,p95:sorted[Math.max(0,Math.ceil(sorted.length*.95)-1)]||0,max:sorted.at(-1)||0};}
@@ -139,13 +164,15 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     report.stages.push('35 independent browser logins and assignment views');
     await Promise.all(clients.map(async(c,i)=>{await c.page.locator('textarea.answer').fill('자동 저장 '+(i+1)+'번 답안: 물은 증발하여 공기 중으로 이동합니다.');await saved(c.page);}));
     report.stages.push('35 simultaneous actual 5-second autosaves');
-    await Promise.all(clients.map(async(c,i)=>{const start=performance.now();await c.page.reload();await c.page.getByRole('heading',{name:'오늘의 과제·학습 기록'}).waitFor();report.homeRenderMs.push(performance.now()-start);await openAnswer(c.page);assert.equal(await c.page.locator('textarea.answer').inputValue(),'자동 저장 '+(i+1)+'번 답안: 물은 증발하여 공기 중으로 이동합니다.');}));
+    await Promise.all(clients.map(async(c,i)=>{const start=performance.now();await c.page.reload();await goStudentHome(c.page);report.homeRenderMs.push(performance.now()-start);await openAnswer(c.page);assert.equal(await c.page.locator('textarea.answer').inputValue(),'자동 저장 '+(i+1)+'번 답안: 물은 증발하여 공기 중으로 이동합니다.');}));
     report.stages.push('35 browser reloads restored server-confirmed answers');
 
     const first=clients[0];await first.context.setOffline(true);
+    // Going offline and a failed save each open a modal notice; acknowledge them like a real student.
+    await acknowledgeNotice(first.page,'오프라인 상태입니다');
     await first.page.locator('textarea.answer').fill('통신 끊김 후 입력 보존');
     await first.page.getByRole('button',{name:'지금 저장·재시도'}).click();
-    await first.page.getByText(/^저장 실패:/).waitFor();
+    await first.page.getByText(/^저장 실패:/).waitFor();await acknowledgeNotice(first.page,'');
     assert.equal(await first.page.locator('textarea.answer').inputValue(),'통신 끊김 후 입력 보존');
     await first.context.setOffline(false);await first.page.getByRole('button',{name:'지금 저장·재시도'}).click();await saved(first.page);
     report.stages.push('offline error preserves input and recovers using real browser network offline mode');
@@ -161,7 +188,7 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     report.stages.push('two-tab optimistic conflict preserves input and never overwrites first save');
 
     await first.context.clearCookies();await first.page.locator('textarea.answer').fill('세션 재로그인 뒤에도 남을 답안');
-    await first.page.getByRole('button',{name:'지금 저장·재시도'}).click();await first.page.locator('#auth').waitFor({state:'visible'});
+    await first.page.getByRole('button',{name:'지금 저장·재시도'}).click();await first.page.locator('#auth').waitFor({state:'visible'});await acknowledgeNotice(first.page,'로그인이 필요합니다');
     assert.equal(await first.page.locator('textarea.answer').inputValue(),'세션 재로그인 뒤에도 남을 답안');
     await first.page.locator('#login-form input[name=login]').fill(first.student.login);await first.page.locator('#login-form input[name=password]').fill(first.student.code);
     await first.page.locator('#login-form button').click();await first.page.locator('#auth').waitFor({state:'hidden'});
@@ -171,9 +198,9 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
 
     await Promise.all(clients.map(async(c,i)=>{
       await c.page.locator('textarea.answer').fill('최종 제출 '+(i+1)+'번: 물이 증발해 공기 중으로 이동합니다.');
-      await c.page.getByRole('button',{name:'제출하기',exact:true}).click();
+      await submitAnswer(c.page);
       await c.page.getByText(/^제출 완료 ·/).waitFor({timeout:30000});
-      assert(await c.page.getByRole('button',{name:'제출하기',exact:true}).isDisabled());
+      assert(await c.page.locator('#workspace').getByRole('button',{name:'제출하기',exact:true}).isDisabled());
       const detail=await json(c.context,'detail?assignment_id='+fixture.assignment_id);
       assert.equal(detail.version.body,'최종 제출 '+(i+1)+'번: 물이 증발해 공기 중으로 이동합니다.');
       const retry=await json(c.context,'answer',{assignment_id:fixture.assignment_id,body:detail.version.body,submit:true,expected_version:detail.answer.current_version});
@@ -205,7 +232,7 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     await student.page.getByRole('button',{name:'과제 목록',exact:true}).click();await openAnswer(student.page,'탐구 이어가기');
     assert(await student.page.locator('textarea.answer').isEnabled());
     await student.page.locator('textarea.answer').fill('개별 연장 뒤에도 제출할 수 있습니다.');
-    await student.page.getByRole('button',{name:'제출하기',exact:true}).click();await student.page.getByText(/^제출 완료 ·/).waitFor();
+    await submitAnswer(student.page);await student.page.getByText(/^제출 완료 ·/).waitFor();
     report.stages.push('closed assignment reopens for individually extended student in actual UI');
 
     const csv=await teacherContext.request.get(base+'/api/essay/export?class_id='+fixture.class_id);assert(csv.ok());assert((await csv.text()).includes('개념 이해'));
@@ -217,24 +244,25 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     await teacher.getByRole('button',{name:'현재 기준을 템플릿으로 저장',exact:true}).click();
     await teacher.getByText('템플릿을 저장했습니다. 다시 열면 선택할 수 있습니다.',{exact:true}).waitFor();
     await teacher.getByRole('button',{name:'문제 저장',exact:true}).click();
-    await teacher.getByRole('button',{name:'경험 설명하기 · 국어 · 5학년 · 1단원',exact:true}).click();
+    await teacher.locator('.problem-row',{has:teacher.getByText('경험 설명하기',{exact:true})}).getByRole('button',{name:'수정',exact:true}).click();
     await teacher.locator('input[name=attachment]').setInputFiles({name:'참고.txt',mimeType:'text/plain',buffer:Buffer.from('가상 참고자료','utf8')});
     await teacher.getByRole('button',{name:'선택한 자료 첨부',exact:true}).click();await teacher.getByRole('link',{name:'참고.txt',exact:true}).waitFor();
     report.stages.push('P1 question creation, rubric template and protected attachment through teacher UI');
     await openTeacherMenuItem(teacher,'과제·평가','과제 내기·채점');
+    await openFoldCard(teacher,'새 과제 배포');
     await teacher.locator('select[name=problem]').selectOption({label:'경험 설명하기'});await teacher.locator('select[name=target]').selectOption(fixture.students[0].id);
-    await teacher.getByRole('button',{name:'배포 확정',exact:true}).click();await teacher.getByText('문제를 배포했습니다.',{exact:true}).waitFor();
+    await teacher.getByRole('button',{name:'배포 확정',exact:true}).click();await teacher.locator('#app-dialog').getByRole('button',{name:'배포하기',exact:true}).click();await teacher.getByText('문제를 배포했습니다.',{exact:true}).waitFor();
     const extendedAssignment=(await json(teacherContext,'assignments')).find(a=>a.title==='경험 설명하기');assert(extendedAssignment);
     await student.page.reload();await openAnswer(student.page,'경험 설명하기');
     const attachment=student.page.getByRole('link',{name:'참고.txt',exact:true}),fileUrl=base+await attachment.getAttribute('href');
     const fileResponse=await student.context.request.get(fileUrl);assert(fileResponse.ok());assert.equal(await fileResponse.text(),'가상 참고자료');assert.equal((await clients[1].context.request.get(fileUrl)).status(),403);
-    await student.page.locator('textarea.answer').fill('경험에서 근거를 찾은 최초 답안');await student.page.getByRole('button',{name:'제출하기',exact:true}).click();await student.page.getByText(/^제출 완료 ·/).waitFor();
+    await student.page.locator('textarea.answer').fill('경험에서 근거를 찾은 최초 답안');await submitAnswer(student.page);await student.page.getByText(/^제출 완료 ·/).waitFor();
     report.stages.push('P1 targeted assignment and student attachment authorization');
     const openGradeReport=async()=>{await openTeacherMenuItem(teacher,'과제·평가','과제 내기·채점');await teacher.locator('section[data-assignment-id="'+extendedAssignment.id+'"]').getByRole('button',{name:'제출 현황·채점',exact:true}).click();};
     await openGradeReport();await teacher.getByRole('button',{name:'답안·채점',exact:true}).click();
     const extendedReport=await json(teacherContext,'submissions?assignment_id='+extendedAssignment.id);
     await teacher.locator('input[name="'+extendedReport.problem.rubrics[0].id+'"]').fill('4');await teacher.locator('textarea[name=feedback]').fill('근거를 잘 설명했습니다.');
-    await teacher.locator('input[name=phraseTitle]').fill('근거 칭찬');await teacher.getByRole('button',{name:'현재 피드백을 문구로 저장',exact:true}).click();await teacher.getByText('문구를 저장했습니다.',{exact:true}).waitFor();
+    await openFoldCard(teacher,'자주 쓰는 피드백');await teacher.locator('input[name=phraseTitle]').fill('근거 칭찬');await teacher.getByRole('button',{name:'현재 피드백을 문구로 저장',exact:true}).click();await teacher.getByText('문구를 저장했습니다.',{exact:true}).waitFor();
     await teacher.getByRole('button',{name:'채점 완료 저장',exact:true}).click();await teacher.getByText('채점을 완료했습니다. 학생에게 공개하려면 결과 공개를 눌러 주세요.',{exact:true}).waitFor();
     assert.equal((await json(student.context,'detail?assignment_id='+extendedAssignment.id)).result,null);
     await teacher.getByRole('button',{name:'결과 공개',exact:true}).click();await teacher.getByText('평가 결과를 공개했습니다.',{exact:true}).waitFor();
@@ -247,8 +275,8 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     const settings=await json(teacherContext,'ai-settings');assert.equal(settings.policy_approved,false);assert.equal(settings.enabled,false);await teacher.screenshot({path:path.join(out,'teacher-policy-ai-disabled.png'),fullPage:true});
     report.stages.push('P1 analysis UI and unspecified school policy keeps real AI off');
     await openGradeReport();await teacher.locator('input[name=regradeAll]').uncheck();
-    await Promise.all([teacher.waitForResponse(r=>r.url().endsWith('/api/essay/retake')&&r.request().method()==='POST'&&r.ok()),teacher.getByRole('button',{name:'과제 전체 재제출 허용',exact:true}).click()]);
-    await student.page.reload();await openAnswer(student.page,'경험 설명하기');await student.page.locator('textarea.answer').fill('근거를 보완한 수정 답안');await student.page.getByRole('button',{name:'제출하기',exact:true}).click();await student.page.getByText(/^제출 완료 ·/).waitFor();
+    await Promise.all([teacher.waitForResponse(r=>r.url().endsWith('/api/essay/retake')&&r.request().method()==='POST'&&r.ok()),teacher.getByRole('button',{name:'과제 전체 재제출 허용',exact:true}).click().then(()=>teacher.locator('#app-dialog').getByRole('button',{name:'허용하기',exact:true}).click())]);
+    await student.page.reload();await openAnswer(student.page,'경험 설명하기');await student.page.locator('textarea.answer').fill('근거를 보완한 수정 답안');await submitAnswer(student.page);await student.page.getByText(/^제출 완료 ·/).waitFor();
     assert.equal((await json(student.context,'detail?assignment_id='+extendedAssignment.id)).result,null);
     await student.page.getByRole('button',{name:'최초·수정 답안 나란히 비교',exact:true}).click();await student.page.getByRole('heading',{name:'최초·수정 답안 비교',exact:true}).waitFor();
     const comparison=student.page.getByRole('heading',{name:'최초·수정 답안 비교',exact:true}).locator('..');
