@@ -834,7 +834,8 @@ async function api(path, data) {
   if (!response.ok) {
     const error = new Error(result.error || '요청을 처리하지 못했습니다.');
     error.status = response.status;
-    if (response.status === 401 && user && path !== 'login') {
+    if (typeof result.code === 'string') error.code = result.code;
+    if (response.status === 401 && user && path !== 'login' && path !== 'class-login') {
       resumeSession = true;
       showLoginView({animate:false});
       showError(error);
@@ -1109,7 +1110,7 @@ function saveRememberedLogins(list){
 }
 function rememberLogin(login){if(login)saveRememberedLogins([login,...rememberedLogins().filter(x=>x!==login)]);}
 function forgetLogin(login){saveRememberedLogins(rememberedLogins().filter(x=>x!==login));}
-let studentLoginRemember=null;
+let studentLoginRemember=null,studentLoginParts=null,classSignin=null;
 function initStudentLoginHelpers(){
   if(role!=='student')return;
   const form=$('login-form');
@@ -1124,7 +1125,9 @@ function initStudentLoginHelpers(){
   studentLoginRemember=()=>keep.checked;
   const submitIfReady=()=>{
     // Cloud access codes are exactly six digits, so the sixth tap signs in.
-    if(isCloudMode()&&/^[0-9]{6}$/.test(codeInput.value)&&idInput.value.trim())form.requestSubmit?.();
+    if(!isCloudMode()||!/^[0-9]{6}$/.test(codeInput.value))return;
+    if(classSignin?.ready())classSignin.submit();
+    else if(idInput.value.trim())form.requestSubmit?.();
   };
   const press=digit=>{
     if(isCloudMode()&&codeInput.value.length>=6)return;
@@ -1145,7 +1148,7 @@ function initStudentLoginHelpers(){
   function pick(login){
     idInput.value=login;
     for(const chip of who.querySelectorAll('.login-who-name'))chip.setAttribute('aria-pressed',chip.dataset.login===login?'true':'false');
-    codeInput.value='';codeInput.focus?.();
+    codeInput.value='';keypad.scrollIntoView?.({block:'center',behavior:'smooth'});
   }
   function drawWho(){
     const list=rememberedLogins();
@@ -1165,6 +1168,85 @@ function initStudentLoginHelpers(){
   }
   drawWho();
   form.before(who);form.after(keypad,keepLabel);
+  studentLoginParts={form,idInput,codeInput,who,keypad,keepLabel};
+}
+// Class sign-in (cloud only): a classroom device remembers the class link;
+// students tap their number, then the 6-digit code. Only numbers are shown.
+const CLASS_LINK_KEY='tg3_class_link';
+function storedClassLink(){try{const t=localStorage.getItem(CLASS_LINK_KEY);return typeof t==='string'&&/^[A-Za-z0-9_-]{16,200}$/.test(t)?t:'';}catch{return '';}}
+function initClassSignin(){
+  if(role!=='student'||!isCloudMode()||!studentLoginParts)return;
+  const {form,idInput,codeInput,who}=studentLoginParts;
+  const fromHash=/^#class=([A-Za-z0-9_-]{16,200})$/.exec(location.hash||'');
+  if(fromHash){
+    try{localStorage.setItem(CLASS_LINK_KEY,fromHash[1]);}catch{}
+    try{history.replaceState(null,'',location.pathname+location.search);}catch{}
+  }
+  const token=fromHash?fromHash[1]:storedClassLink();
+  if(!token)return;
+  const panel=form.parentElement;
+  const box=el('section',null,{className:'class-signin',id:'class-signin'});
+  box.setAttribute('aria-label','우리 반 번호로 로그인');
+  const status=el('p','',{className:'class-signin-status'});status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+  let selected=null,busy=false,active=false;
+  const setMode=on=>{
+    active=on;panel?.classList?.toggle('is-class-mode',on);
+    idInput.required=!on;box.hidden=!on;
+    if(!on){selected=null;}
+  };
+  const leave=button('학생 ID로 로그인하기',()=>{setMode(false);who.hidden=!who.children.length;idInput.focus?.();},true);
+  const back=button('번호로 로그인하기',()=>{setMode(true);},true);back.type='button';back.className+=' class-signin-return';back.hidden=true;
+  const forget=button('이 기기에서 반 연결 끊기',async()=>{
+    if(!await appConfirm('이 기기에서 우리 반 번호 화면을 지울까요? 학생 ID와 접속 코드로는 계속 로그인할 수 있습니다.',{okLabel:'연결 끊기',danger:true}))return;
+    try{localStorage.removeItem(CLASS_LINK_KEY);}catch{}
+    setMode(false);box.remove();back.remove();classSignin=null;
+  },true);
+  leave.onclick=(o=>()=>{o();back.hidden=false;})(leave.onclick);
+  back.onclick=(o=>()=>{o();back.hidden=true;})(back.onclick);
+  function choose(student,tile){
+    selected=student;
+    for(const b of box.querySelectorAll('.class-number'))b.setAttribute('aria-pressed',b===tile?'true':'false');
+    codeInput.value='';status.textContent=student.number+'번 · 접속 코드 6자리를 누르세요.';
+    // Keep the on-screen keypad in view; focusing the field would open the
+    // device keyboard on tablets, which is what this flow avoids.
+    studentLoginParts.keypad.scrollIntoView?.({block:'center',behavior:'smooth'});
+  }
+  async function submit(){
+    if(busy||!selected)return;
+    if(!/^[0-9]{6}$/.test(codeInput.value)){status.textContent='접속 코드 6자리를 눌러 주세요.';return;}
+    busy=true;const begun=typeof performance!=='undefined'?performance.now():null;
+    try{
+      const authenticated=await api('class-login',{token,key:selected.key,code:codeInput.value});
+      codeInput.value='';await acceptLogin(authenticated,begun);
+    }catch(error){
+      codeInput.value='';
+      if(error.code==='CLASS_LINK_INVALID'){try{localStorage.removeItem(CLASS_LINK_KEY);}catch{}setMode(false);box.remove();}
+      showError(error);
+    }finally{busy=false;}
+  }
+  classSignin={ready:()=>active&&!!selected,submit,active:()=>active};
+  box.append(el('p','우리 반 번호를 불러오는 중이에요.',{className:'muted'}));
+  panel?.insertBefore?.(box,who);who.after?.(back);
+  setMode(true);
+  api('class-roster',{token}).then(data=>{
+    const students=Array.isArray(data?.students)?data.students:[];
+    box.replaceChildren();
+    box.append(el('p',(data.class_name?data.class_name+' · ':'')+'내 번호를 누르세요.',{className:'class-signin-title'}));
+    const grid=el('div',null,{className:'class-number-grid'});
+    students.forEach((student,index)=>{
+      const label=student.number||String(index+1);
+      const tile=button(label,()=>choose({...student,number:label},tile),true);
+      tile.type='button';tile.className+=' class-number';tile.setAttribute('aria-label',label+'번');tile.setAttribute('aria-pressed','false');
+      grid.append(tile);
+    });
+    if(!students.length)grid.append(el('p','아직 반에 등록된 학생이 없어요. 선생님께 알려 주세요.',{className:'muted'}));
+    box.append(grid,status);
+    const tools=el('div',null,{className:'class-signin-tools'});tools.append(leave,forget);box.append(tools);
+  }).catch(error=>{
+    if(error.code==='CLASS_LINK_INVALID'){try{localStorage.removeItem(CLASS_LINK_KEY);}catch{}}
+    setMode(false);box.remove();classSignin=null;
+    notice(error.message||'우리 반 번호를 불러오지 못했습니다.',true);
+  });
 }
 async function studentPicturePasswordView(parent){
   await beforeNavigate(); beforeNavigate=async()=>{};
@@ -5020,7 +5102,7 @@ async function acceptLogin(authenticated,begun){
   if(resumeSession){resumeSession=false;renderPrimaryNav();finishLoginView({animate:true,focus:true});notice('다시 로그인했습니다. 저장 재시도 버튼을 눌러 주세요.');}
   else await start({animateLogin:true,loginStartedAt:begun,recordLogin:role==='teacher',focusAfter:true});
 }
-$('login-form').onsubmit=async e=>{e.preventDefault();const begun=typeof performance!=='undefined'?performance.now():null;try{const credentials=Object.fromEntries(new FormData(e.target));const authenticated=await api('login',credentials);if(role==='student'&&authenticated?.role==='student'&&studentLoginRemember?.())rememberLogin(String(credentials.login||'').trim());e.target.reset();await acceptLogin(authenticated,begun);}catch(error){showError(error);}};
+$('login-form').onsubmit=async e=>{e.preventDefault();if(classSignin?.active()){await classSignin.submit();return;}const begun=typeof performance!=='undefined'?performance.now():null;try{const credentials=Object.fromEntries(new FormData(e.target));const authenticated=await api('login',credentials);if(role==='student'&&authenticated?.role==='student'&&studentLoginRemember?.())rememberLogin(String(credentials.login||'').trim());e.target.reset();await acceptLogin(authenticated,begun);}catch(error){showError(error);}};
 if($('register-form'))$('register-form').onsubmit=async e=>{e.preventDefault();try{const credentials=Object.fromEntries(new FormData(e.target));const r=await api('register',credentials);e.target.reset();$('created-account').hidden=false;$('created-recovery').textContent='복구 코드: '+r.recovery_code;user=await api('login',{login:credentials.login,password:credentials.password});currentView='setup';await start({animateLogin:true,focusAfter:true});notice('계정을 만들었습니다. 복구 코드를 보관한 뒤 개인 운영 설정을 진행해 주세요.');}catch(error){showError(error);}};
 if($('dismiss-recovery'))$('dismiss-recovery').onclick=()=>{$('created-account').hidden=true;$('created-recovery').textContent='';};
 if($('brand-home'))$('brand-home').onclick=async event=>{event.preventDefault();if(!user)return;try{closePrimaryNav();if(role==='student')metroStack=[];await render(role==='teacher'?'dashboard':'student-start');}catch(error){showError(error);}};

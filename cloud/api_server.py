@@ -48,6 +48,7 @@ from .class_materials_routes import dispatch_class_materials_route
 MAINTENANCE_POST_ALLOWLIST = frozenset({
     "/api/essay/session", "/api/essay/register", "/api/essay/login", "/api/essay/recover",
     "/api/essay/lesson-login", "/api/essay/picture-login", "/api/essay/logout", "/api/essay/account",
+    "/api/essay/class-roster", "/api/essay/class-login",
     "/api/essay/signup-school-preview", "/api/essay/join-requests",
     "/api/essay/join-requests/status", "/api/essay/join-requests/withdraw",
     "/api/essay/guardian/register", "/api/essay/guardian/login",
@@ -411,6 +412,7 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
             identity_paths = {"/api/essay/session", "/api/essay/register", "/api/essay/login",
                               "/api/essay/recover", "/api/essay/lesson-login", "/api/essay/picture-login",
                               "/api/essay/picture-catalog", "/api/essay/picture-password",
+                              "/api/essay/class-roster", "/api/essay/class-login",
                               "/api/essay/logout",
                               "/api/essay/account", "/api/essay/signup-school-preview",
                               "/api/essay/join-requests", "/api/essay/join-requests/status",

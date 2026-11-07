@@ -3,6 +3,7 @@
 window.THINK_GROW_CLOUD = true;
 const pictureLogin=document.getElementById('picture-login');
 if(pictureLogin&&document.body?.dataset?.role==='student')pictureLogin.hidden=false;
+if(typeof initClassSignin==='function'){try{initClassSignin();}catch(error){console.warn('class sign-in unavailable',error);}}
 operationsView=async function(parent,groups){
  if(typeof CloudLearningUI!=='undefined')return CloudLearningUI.operationsView(parent,groups);
  const box=card(parent,'온라인 학습 도구를 불러오지 못했습니다.');

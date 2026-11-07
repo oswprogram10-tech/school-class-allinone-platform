@@ -12,6 +12,7 @@ def dispatch_identity_route(self, path, *, settings, identity_provider):
         return True
     identity_posts = {"/api/essay/register", "/api/essay/login", "/api/essay/recover",
                       "/api/essay/lesson-login", "/api/essay/picture-login", "/api/essay/picture-password",
+                      "/api/essay/class-roster", "/api/essay/class-login",
                       "/api/essay/logout", "/api/essay/account",
                       "/api/essay/signup-school-preview", "/api/essay/join-requests",
                       "/api/essay/join-requests/status", "/api/essay/join-requests/withdraw"}
@@ -57,6 +58,12 @@ def dispatch_identity_route(self, path, *, settings, identity_provider):
             self.send_json(200, user, (("Set-Cookie", cookie),))
         elif path == "/api/essay/picture-login":
             user, session = service.picture_login(payload, self.client_address[0])
+            cookie = service.cookie_header(session, settings.mode == "cloud")
+            self.send_json(200, user, (("Set-Cookie", cookie),))
+        elif path == "/api/essay/class-roster":
+            self.send_json(200, service.class_roster(payload, self.client_address[0]))
+        elif path == "/api/essay/class-login":
+            user, session = service.class_login(payload, self.client_address[0])
             cookie = service.cookie_header(session, settings.mode == "cloud")
             self.send_json(200, user, (("Set-Cookie", cookie),))
         elif path == "/api/essay/picture-password":

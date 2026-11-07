@@ -521,6 +521,70 @@ class IdentityService:
                 self._failed(login, remote_addr)
             raise
 
+    # ----- class sign-in link: pick your number, then tap the 6-digit code -----
+    # The link only narrows who can sign in; the numeric code is still checked
+    # by _student_login, so throttling and account checks are shared.
+    def _class_link(self, payload):
+        token = _field(payload.get("token"), "반 로그인 링크", 200)
+        snap = self.db.collection("classSigninLinks").document(_digest(token)).get()
+        link = snap.to_dict() if snap.exists else None
+        if not link or link.get("active") is not True or not isinstance(link.get("class_id"), str):
+            raise IdentityError("반 로그인 링크가 멈췄거나 바뀌었습니다. 선생님께 새 링크를 받아 주세요.", 404, "CLASS_LINK_INVALID")
+        room_snap = self.db.collection("classes").document(link["class_id"]).get()
+        room = room_snap.to_dict() if room_snap.exists else None
+        if not room or room.get("active") is not True or room.get("status") == "archived":
+            raise IdentityError("반 로그인 링크가 멈췄거나 바뀌었습니다. 선생님께 새 링크를 받아 주세요.", 404, "CLASS_LINK_INVALID")
+        return token, link["class_id"], room
+
+    @staticmethod
+    def _class_member_key(token, student_id):
+        return hmac.new(token.encode("utf-8"), student_id.encode("utf-8"), hashlib.sha256).hexdigest()[:24]
+
+    def _class_link_members(self, token, class_id):
+        members = []
+        for snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
+            row = snap.to_dict() or {}
+            sid = row.get("student_id")
+            if row.get("active") is not True or not isinstance(sid, str) or not sid:
+                continue
+            student_snap = self.db.collection("students").document(sid).get()
+            student = student_snap.to_dict() if student_snap.exists else None
+            if not student or student.get("active") is not True or not isinstance(student.get("login"), str):
+                continue
+            number = str(row.get("number") or student.get("number") or "").strip()[:8]
+            members.append({"key": self._class_member_key(token, sid), "number": number,
+                            "student_id": sid, "login": student["login"]})
+        members.sort(key=lambda m: (int(m["number"]) if m["number"].isdigit() else 999999, m["number"], m["key"]))
+        return members
+
+    def class_roster(self, payload, remote_addr=""):
+        """Numbers only: no names, IDs or student identifiers leave the server."""
+        self._throttle("class-link", remote_addr)
+        try:
+            token, class_id, room = self._class_link(payload)
+        except IdentityError:
+            self._failed("class-link", remote_addr)
+            raise
+        members = self._class_link_members(token, class_id)
+        return {"class_name": str(room.get("name") or "")[:80],
+                "students": [{"key": m["key"], "number": m["number"]} for m in members]}
+
+    def class_login(self, payload, remote_addr=""):
+        token, class_id, _room = self._class_link(payload)
+        key = _field(payload.get("key"), "번호", 64)
+        code = _field(payload.get("code"), "접속 코드", MAX_SECRET_LENGTH)
+        member = next((m for m in self._class_link_members(token, class_id) if hmac.compare_digest(m["key"], key)), None)
+        if member is None:
+            self._throttle("class-link", remote_addr)
+            self._failed("class-link", remote_addr)
+            raise IdentityError("번호나 접속 코드를 확인해 주세요.", 401, "INVALID_CREDENTIALS")
+        try:
+            return self._student_login(member["login"], code, remote_addr)
+        except IdentityError as error:
+            if error.code == "INVALID_CREDENTIALS":
+                raise IdentityError("번호나 접속 코드를 확인해 주세요.", 401, "INVALID_CREDENTIALS") from None
+            raise
+
     def update_student_picture(self, actor, payload):
         """Student-owned picture password. Setting or clearing requires the code."""
         if actor.get("role") != "student":

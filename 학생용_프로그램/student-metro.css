@@ -265,6 +265,32 @@ body[data-role="student"] .login-panel-inner:has(#code-keypad) { display: flex; 
 body[data-role="student"] .login-panel-inner:has(#code-keypad) > #login-form { display: contents; }
 body[data-role="student"] .login-panel-inner:has(#code-keypad) > #login-form > button,
 body[data-role="student"] .login-panel-inner:has(#code-keypad) > #login-form ~ :not(#code-keypad):not(.login-remember) { order: 1; }
+/* Class sign-in: number tiles replace the ID field on a class device. */
+body[data-role="student"] .class-signin { margin: 0 0 12px; }
+body[data-role="student"] .class-signin-title { margin: 0 0 10px; font-size: 20px; font-weight: 600; }
+body[data-role="student"] .class-number-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 6px;
+}
+body[data-role="student"] .class-number {
+  aspect-ratio: 4 / 3;
+  min-height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--tg-tile-blue);
+  color: var(--tg-tile-ink);
+  font-size: 26px;
+  font-weight: 300;
+}
+body[data-role="student"] .class-number[aria-pressed="true"] { background: var(--tg-tile-green); box-shadow: inset 0 0 0 4px var(--tg-tile-ink); }
+body[data-role="student"] .class-number:focus-visible { outline: 3px solid var(--tg-focus); outline-offset: 2px; }
+body[data-role="student"] .class-signin-status { min-height: 1.5em; margin: 12px 0 0; font-size: 18px; font-weight: 600; }
+body[data-role="student"] .class-signin-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+body[data-role="student"] .is-class-mode .login-who,
+body[data-role="student"] .is-class-mode .login-remember,
+body[data-role="student"] .is-class-mode #login-form label:has(input[name="login"]) { display: none !important; }
 body[data-role="student"] .login-who { margin: 0 0 16px; }
 body[data-role="student"] .login-who-title { margin: 0 0 8px; font-weight: 600; }
 body[data-role="student"] .login-who-list { display: flex; flex-wrap: wrap; gap: 8px; }

@@ -110,6 +110,7 @@ function harness(role='teacher') {
   set('class-grants',[{name:'공동 교사',login:'teacher@example.test',actions:['read'],subjects:[],expires:iso,revision:2}]);
   set('processing-permissions',{policy_hash:'real-shape-hash',records:[]});
   set('lesson-preflight',{active_student_accounts:1,free_bytes:null,latest_backup_at:iso,lessons:[{id:'lesson1',created_at:iso,expires:1792200000,closed_at:null,backup_state:'pending'}]});
+  set('class-signin-link',{active:true,token:'synthetic-class-link-token',created_at:iso});
   run('classes=[{id:"c1",name:"학급",owner:true,permissions:[]}];classId="c1";assignments=[{id:"a1",class_id:"c1",title:"관찰"}];');
   set('external-links',{class_id:'c1',school_id:'school-a',can_manage:true,links:[],hosts:[],default_expiry_days:1,max_expiry_days:365,notice:''});
   set('external-links-student',{class_id:'c1',links:[],notice:''});

@@ -2099,3 +2099,48 @@ test('student login keypad fills the code, remembers IDs, and signs in on the si
   assert.equal(saved.length,6);assert.equal(saved[0],'k7');
   assert.ok(!JSON.stringify([...store.values()]).includes('123456'),'codes are never stored');
 });
+
+test('class sign-in shows numbers only and signs in with number plus six digits',async()=>{
+  const h=harness(async()=>({ok:true,json:async()=>({})}));
+  const store=new Map();
+  h.context.localStorage={getItem:k=>store.has(k)?store.get(k):null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)};
+  h.context.window.THINK_GROW_CLOUD=true;
+  const token='T'.repeat(32);
+  h.context.location.hash='#class='+token;h.context.location.pathname='/essay.html';h.context.location.search='';
+  let replaced=null;h.context.history={replaceState:(_s,_t,url)=>{replaced=url;h.context.location.hash='';}};
+  const calls=[];
+  h.context.fetch=async(url,options)=>{
+    const body=options?.body?JSON.parse(options.body):null;calls.push({url,body});
+    if(url.endsWith('/class-roster'))return {ok:true,json:async()=>({class_name:'3학년 2반',students:[{key:'k1',number:'1'},{key:'k7',number:'7'}]})};
+    if(url.endsWith('/class-login'))return {ok:true,json:async()=>({id:'s7',role:'student',name:'학생'})};
+    return {ok:false,status:401,json:async()=>({error:'login'})};
+  };
+  const panel=new Element('div'),form=new Element('form'),idInput=new Element('input'),codeInput=new Element('input');
+  const classes=new Set();panel.classList={toggle:(c,on)=>on?classes.add(c):classes.delete(c)};
+  panel.insertBefore=(node,ref)=>{const i=panel.children.indexOf(ref);node.parentElement=panel;panel.children.splice(i<0?panel.children.length:i,0,node);};
+  form.querySelector=sel=>sel==='input[name=login]'?idInput:sel==='input[name=password]'?codeInput:null;
+  form.before=(...n)=>n.forEach(x=>panel.insertBefore(x,form));form.after=(...n)=>n.forEach(x=>panel.append(x));
+  panel.append(form);idInput.required=true;
+  h.elements['login-form']=form;
+  vm.runInContext('initStudentLoginHelpers()',h.context);
+  for(const node of panel.children)if(!node.after)node.after=(...n)=>n.forEach(x=>panel.append(x));
+  let accepted=null;h.context.acceptLogin=async a=>{accepted=a;};
+  vm.runInContext('initClassSignin()',h.context);
+  await new Promise(r=>setImmediate(r));await new Promise(r=>setImmediate(r));
+  assert.equal(store.get('tg3_class_link'),token,'link is remembered on the device');
+  assert.equal(replaced,'/essay.html','token is removed from the address bar');
+  assert.ok(classes.has('is-class-mode'));assert.equal(idInput.required,false);
+  const box=panel.children.find(n=>n.id==='class-signin');
+  const tiles=all(box).filter(n=>(n.className||'').split(' ').includes('class-number'));
+  assert.deepEqual(tiles.map(t=>t.textContent),['1','7']);
+  assert.ok(!JSON.stringify(calls).includes('kid-'),'no IDs are sent or shown');
+  tiles[1].onclick();await new Promise(r=>setImmediate(r));
+  assert.equal(tiles[1]['aria-pressed'],'true');
+  const keypad=panel.children.find(n=>n.id==='code-keypad');
+  for(const d of '123456'){keypad.children.find(n=>n.textContent===d).onclick();await new Promise(r=>setImmediate(r));}
+  await new Promise(r=>setImmediate(r));
+  const login=calls.find(c=>c.url.endsWith('/class-login'));
+  assert.deepEqual(login.body,{token,key:'k7',code:'123456'});
+  assert.equal(accepted.id,'s7');assert.equal(codeInput.value,'');
+  assert.ok(![...store.values()].some(v=>v.includes('123456')),'codes are never stored');
+});

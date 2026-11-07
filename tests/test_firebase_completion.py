@@ -112,6 +112,39 @@ class CompletionIntegrationTests(unittest.TestCase):
             ref=db.collection(collection).document("alley8");snap=ref.get()
             if snap.exists and snap.to_dict().get("class_id")==class_id:ref.delete()
 
+    def test_class_signin_link_shows_numbers_and_still_needs_the_code(self):
+        teacher = self.register_teacher("class-link")
+        room = self.create_class(teacher)
+        student = self.create_student(teacher, room["id"], name="합성 번호 학생", number="07")
+        self.addCleanup(self.clean_extensions, teacher["id"], student["id"], room["id"])
+        db = IdentityService(self.settings).db
+        self.addCleanup(lambda: [r.reference.delete() for r in db.collection("classSigninLinks").where("class_id", "==", room["id"]).stream()])
+        status, error, _ = self.call("/api/essay/class-signin-link", "POST", {"class_id": room["id"], "op": "issue"})
+        self.assertEqual(status, 401, error)
+        status, state, _ = self.call("/api/essay/class-signin-link", "POST", {"class_id": room["id"], "op": "status"}, teacher["cookie"])
+        self.assertEqual(status, 200, state); self.assertFalse(state["active"])
+        status, state, _ = self.call("/api/essay/class-signin-link", "POST", {"class_id": room["id"], "op": "issue"}, teacher["cookie"])
+        self.assertEqual(status, 200, state); self.assertTrue(state["active"])
+        token = state["token"]
+        self.assertFalse(db.collection("classSigninLinks").document(token).get().exists, "link is keyed by digest")
+        status, roster, _ = self.call("/api/essay/class-roster", "POST", {"token": token})
+        self.assertEqual(status, 200, roster)
+        self.assertEqual([s["number"] for s in roster["students"]], ["07"])
+        self.assertNotIn("합성 번호 학생", str(roster)); self.assertNotIn(student["login"], str(roster)); self.assertNotIn(student["id"], str(roster))
+        key = roster["students"][0]["key"]
+        wrong = "000000" if student["code"] != "000000" else "000001"
+        status, error, _ = self.call("/api/essay/class-login", "POST", {"token": token, "key": key, "code": wrong})
+        self.assertEqual(status, 401, error)
+        status, error, _ = self.call("/api/essay/class-login", "POST", {"token": token, "key": "f" * 24, "code": student["code"]})
+        self.assertEqual(status, 401, error)
+        status, user, headers = self.call("/api/essay/class-login", "POST", {"token": token, "key": key, "code": student["code"]})
+        self.assertEqual(status, 200, user); self.assertEqual(user["id"], student["id"])
+        status, state2, _ = self.call("/api/essay/class-signin-link", "POST", {"class_id": room["id"], "op": "issue"}, teacher["cookie"])
+        self.assertEqual(status, 200, state2); self.assertNotEqual(state2["token"], token)
+        self.assertEqual(self.call("/api/essay/class-roster", "POST", {"token": token})[0], 404)
+        self.assertEqual(self.call("/api/essay/class-signin-link", "POST", {"class_id": room["id"], "op": "stop"}, teacher["cookie"])[1]["active"], False)
+        self.assertEqual(self.call("/api/essay/class-roster", "POST", {"token": state2["token"]})[0], 404)
+
     def test_picture_password_is_optional_hashed_and_numeric_recovery_stays(self):
         status, catalog, _ = self.call("/api/essay/picture-catalog")
         self.assertEqual(status, 200, catalog)

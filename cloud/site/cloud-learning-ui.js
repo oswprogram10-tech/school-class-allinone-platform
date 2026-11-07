@@ -325,6 +325,35 @@ const CloudLearningUI = (() => {
           window.addEventListener('afterprint',finish); window.print();
         },true),el('p','이 QR은 수업 시간과 관계없이 학생 로그인 화면으로 연결됩니다. 게임 참여 QR은 로그인 후 별도로 사용합니다.'));
       }
+      if(studentLoginUrl) {
+        // Class sign-in link: a classroom device remembers the class, students
+        // tap their number and the 6-digit code. Only numbers are shown.
+        const linkBox=el('section',null,{className:'entry-card class-signin-link'}); box.append(linkBox);
+        const drawLink=async next => {
+          const s=next||await api('class-signin-link',{class_id:classId,op:'status'});
+          linkBox.replaceChildren(el('h3','반 로그인 링크 · 번호 누르고 코드 입력'),
+            el('p','교실 기기에서 이 QR이나 링크를 한 번 열면 그 기기가 우리 반을 기억합니다. 학생은 자기 번호를 누르고 6자리 접속 코드를 숫자판으로 누릅니다. 화면에는 번호만 보이고 이름은 나오지 않습니다.'));
+          if(!s.active) {
+            linkBox.append(button('반 로그인 링크 만들기',async () => { await drawLink(await api('class-signin-link',{class_id:classId,op:'issue'})); notice('반 로그인 링크를 만들었습니다.'); }));
+            return;
+          }
+          const url=new URL(studentLoginUrl.href); url.hash='class='+encodeURIComponent(s.token);
+          const qr=el('div'); linkBox.append(qr);
+          if(typeof QRCode!=='undefined') new QRCode(qr,{text:url.href,width:180,height:180,correctLevel:QRCode.CorrectLevel.M});
+          else qr.append(el('p','QR 표시 기능을 불러오지 못했습니다. 아래 링크를 사용해 주세요.'));
+          linkBox.append(el('a','반 로그인 화면 열기',{href:url.href}),
+            el('p','링크만으로는 로그인되지 않습니다. 링크가 밖으로 퍼졌다면 새 링크로 바꾸세요. 바꾸면 이전 링크를 기억한 기기는 다시 연결해야 합니다.',{className:'muted'}),
+            button('새 링크로 바꾸기',async () => {
+              if(!await appConfirm('지금 링크를 멈추고 새 링크를 만들까요? 교실 기기에서 새 링크를 다시 열어야 합니다.',{okLabel:'새 링크 만들기',danger:true})) return;
+              await drawLink(await api('class-signin-link',{class_id:classId,op:'issue'})); notice('새 반 로그인 링크를 만들었습니다.');
+            },true),
+            button('링크 멈추기',async () => {
+              if(!await appConfirm('반 로그인 링크를 멈출까요? 학생 ID와 접속 코드 로그인은 그대로 쓸 수 있습니다.',{okLabel:'멈추기',danger:true})) return;
+              await drawLink(await api('class-signin-link',{class_id:classId,op:'stop'})); notice('반 로그인 링크를 멈췄습니다.');
+            },true));
+        };
+        await drawLink().catch(error => linkBox.append(el('p',error.message,{className:'error'})));
+      }
       const minutes=field(box,'수업 운영 시간 (분, 5~120)','lessonMinutes',30,'number'); minutes.min=5; minutes.max=120; minutes.step=1;
       const activeLesson=list(check.lessons).find(lesson=>{
         const expiry=date(lesson.expires_at||lesson.expires)?.getTime()||0;

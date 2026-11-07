@@ -132,6 +132,7 @@ WRITE_ACTIONS: frozenset[str] = frozenset({
     "class-grant-save",
     "lesson-open",
     "lesson-close",
+    "class-signin-link",
     "class-archive",
     "library-archive",
     "privacy-request",
@@ -674,6 +675,8 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             return self.open_lesson(actor, payload)
         if action == "lesson-close":
             return self.close_lesson(actor, payload)
+        if action == "class-signin-link":
+            return self.class_signin_link(actor, payload)
 
         # B. Operations, Comparison & Analysis
         if action == "class-archive":
@@ -1176,6 +1179,52 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             "lessons": lessons,
             "physical_devices_verified": False,
         }
+
+    def class_signin_link(self, actor, payload):
+        """Owner-only class sign-in link. One active link per class; reissuing
+        stops the old one. The link alone never signs a student in."""
+        class_id = _safe_id(payload.get("class_id"), "학급")
+        op = payload.get("op", "status")
+        if op not in {"status", "issue", "stop"}:
+            raise IdentityError("요청 형식이 올바르지 않습니다.", 400, "INVALID_REQUEST")
+        self._require_class_owner(actor, class_id)
+        class_ref = self.db.collection("classes").document(class_id)
+        links = self.db.collection("classSigninLinks")
+        now = datetime.now(timezone.utc)
+
+        def state():
+            room = class_ref.get().to_dict() or {}
+            token = room.get("signin_link_token")
+            if isinstance(token, str) and token:
+                snap = links.document(_digest(token)).get()
+                link = snap.to_dict() if snap.exists else None
+                if link and link.get("active") is True and link.get("class_id") == class_id:
+                    return {"active": True, "token": token, "created_at": _iso(link.get("created_at"))}
+            return {"active": False, "token": None, "created_at": None}
+
+        if op == "status":
+            return state()
+
+        @self.identity._transactional
+        def change(tx):
+            self._require_class_owner(actor, class_id, tx=tx)
+            room = class_ref.get(transaction=tx).to_dict() or {}
+            old = room.get("signin_link_token")
+            old_ref = links.document(_digest(old)) if isinstance(old, str) and old else None
+            old_exists = old_ref is not None and old_ref.get(transaction=tx).exists
+            token = secrets.token_urlsafe(24) if op == "issue" else None
+            if old_exists:
+                tx.update(old_ref, {"active": False, "stopped_at": now})
+            if token:
+                tx.create(links.document(_digest(token)), {
+                    "class_id": class_id, "owner_id": actor["id"], "active": True, "created_at": now})
+            tx.update(class_ref, {"signin_link_token": token})
+            tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+                "actor_id": actor["id"], "action": "class_signin_link_" + op, "target_type": "class",
+                "target_id": class_id, "details": {}, "created_at": now})
+
+        change(self.db.transaction())
+        return state()
 
     def open_lesson(self, actor, payload):
         class_id = _safe_id(payload.get("class_id"), "학급")
