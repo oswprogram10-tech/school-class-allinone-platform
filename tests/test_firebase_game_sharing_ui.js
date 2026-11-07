@@ -53,7 +53,7 @@ function tick(){return new Promise(resolve=>setImmediate(resolve));}
 async function settle(){for(let index=0;index<16;index++)await tick();}
 
 function harness(options={}){
-  const ids=new Map(),calls=[];
+  const ids=new Map(),calls=[],confirms=[];
   for(const id of ['notice','console-feedback','login-required','dashboard','game-usage','game-report','game-report-refresh','controls','games','active-games','active-room-count','panel-operation','game-status-refresh','game-source-filter','game-grade-filter','game-subject-filter','game-mode-filter','builtin-catalog','builtin-section','catalog-section','shared-section','game-room-detail','catalog','installed','share-publish','shared-games','share-detail','my-shares','share-search','submission-form','my-submissions','submission-detail','submission-review-section','review-submissions','share-report-review-section','share-report-review']){
     ids.set(id,new Element('div'));
   }
@@ -288,16 +288,22 @@ function harness(options={}){
     location:{origin:'https://school.test',protocol:'https:',hostname:'school.test',pathname:'/cloud-games.html',
       href:'https://school.test/cloud-games.html',search:'',hash:''},
     history:{replaceState(){}},
-    window:{confirm:()=>true,GameConsoleUI:{closeRoom(){},openRoom(){},activate(){}}},
+    window:{GameConsoleUI:{closeRoom(){},openRoom(){},activate(){}}},
+    appConfirm:async(text,options)=>{confirms.push({text,options});return true;},
     fetch,setTimeout,clearTimeout,
   });
   context.window=Object.assign(context.window,{addEventListener(){},removeEventListener(){}});
-  return {context,ids,calls,state};
+  return {context,ids,calls,state,confirms};
 }
 
 function button(root,label){const found=root.querySelectorAll('button').find(item=>item.textContent===label);assert.ok(found,'Missing button '+label);return found;}
 
 (async()=>{
+  const consoleSource=fs.readFileSync(path.join(root,'cloud/site/cloud-games.js'),'utf8');
+  assert.doesNotMatch(consoleSource,/\b(window\.)?confirm\(/,'game console must use appConfirm, not the browser confirm()');
+  const consoleHtml=fs.readFileSync(path.join(root,'cloud/site/cloud-games.html'),'utf8');
+  const dialogAt=consoleHtml.indexOf('src="/학생용_프로그램/app-dialog.js"');
+  assert.ok(dialogAt>-1&&dialogAt<consoleHtml.indexOf('src="/cloud-games.js"'),'app-dialog.js must load before cloud-games.js');
   const h=harness();
   vm.runInContext(fs.readFileSync(path.join(root,'cloud/site/cloud-games.js'),'utf8'),h.context,{filename:'cloud-games.js'});
   await settle();
@@ -458,6 +464,8 @@ function button(root,label){const found=root.querySelectorAll('button').find(ite
   await button(reviewList,'검토 상세 보기').click();await settle();
   assert.match(submissionDetail.textContent,/검토 대기/);
   await button(submissionDetail,'이 제출을 승인').click();await settle();
+  // Approval asks through the in-app dialog (never the browser confirm()).
+  assert.ok(h.confirms.some(item=>/이 제출 패키지를 승인할까요/.test(item.text)&&item.options?.okLabel==='승인'));
   const approveCall=h.calls.find(call=>call.action==='/api/games/submissions/sub-pending/approve');
   assert.ok(approveCall);
   // A private (not marketplace) teacher submission reads as a private approval.
