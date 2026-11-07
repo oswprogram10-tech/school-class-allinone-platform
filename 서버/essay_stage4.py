@@ -1682,6 +1682,7 @@ class EssayStage4Mixin:
             # the active writer lock prevents competing writes until this txn completes.
             with self.read_connection() as source, closing(sqlite3.connect(str(pre_backup_target), timeout=15)) as dst:
                 source.backup(dst)
+                dst.execute('PRAGMA journal_mode=DELETE')  # backups stay single, self-contained files
                 result = dst.execute('PRAGMA integrity_check').fetchone()
                 if not result or result[0] != 'ok':
                     pre_backup_target.unlink(missing_ok=True)
@@ -1922,6 +1923,7 @@ class EssayStage4Mixin:
                     check_integrity(source)
                     with closing(sqlite3.connect(str(candidate_path))) as candidate:
                         source.backup(candidate)
+                        candidate.execute('PRAGMA journal_mode=DELETE')
 
                 pre_restore_target = backup_dir / (
                     datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ') +
@@ -1944,9 +1946,11 @@ class EssayStage4Mixin:
                     # Preserve the complete current database before any live write.
                     with self.read_connection() as live, closing(sqlite3.connect(str(pre_restore_target))) as before:
                         live.backup(before)
+                        before.execute('PRAGMA journal_mode=DELETE')  # backups stay single, self-contained files
                         check_integrity(before)
                     with closing(sqlite3.connect(self.path, timeout=15)) as destination:
                         candidate.backup(destination)
+                        destination.execute('PRAGMA journal_mode=WAL')  # the live store keeps WAL
         except (sqlite3.Error, OSError) as exc:
             raise self.Error('백업 검증 또는 복원에 실패했습니다. 오프라인 운영 도구로 확인해 주세요.', 400) from exc
 

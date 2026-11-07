@@ -75,7 +75,7 @@ def backup(source, output):
     check=inspect(source)
     if check['integrity']!='ok' or check['foreign_key_errors']:raise ValueError('원본 DB 무결성이 올바르지 않습니다.')
     target.parent.mkdir(parents=True,exist_ok=True)
-    with closing(readonly(source)) as db,closing(sqlite3.connect(target)) as destination:db.backup(destination)
+    with closing(readonly(source)) as db,closing(sqlite3.connect(target)) as destination:db.backup(destination);destination.execute('PRAGMA journal_mode=DELETE')
     verified=inspect(target)
     if check['records_sha256']!=verified['records_sha256']:raise ValueError('백업 원문 대조에 실패했습니다. 원본은 그대로 유지됩니다.')
     if check['foundation_sha256']!=verified['foundation_sha256']:raise ValueError('백업 권한·학생 처리 기록 대조에 실패했습니다.')

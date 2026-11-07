@@ -247,6 +247,7 @@ class _EssayCore(EssayStore):
         target=directory/(datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')+'-before-schema'+str(SCHEMA_VERSION)+'-'+ident()+'.sqlite3')
         with closing(sqlite3.connect(self.path)) as source,closing(sqlite3.connect(target)) as destination:
             source.backup(destination)
+            destination.execute('PRAGMA journal_mode=DELETE')  # backups stay single, self-contained files
         return str(target)
 
     def daily_backup(self):
@@ -260,6 +261,7 @@ class _EssayCore(EssayStore):
         try:
             with closing(sqlite3.connect(self.path)) as source, closing(sqlite3.connect(str(temporary))) as destination:
                 source.backup(destination)
+                destination.execute('PRAGMA journal_mode=DELETE')  # backups stay single, self-contained files
             temporary.rename(target)
         finally:
             if temporary.exists():

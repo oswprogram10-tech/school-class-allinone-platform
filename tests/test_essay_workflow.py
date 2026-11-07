@@ -160,6 +160,12 @@ class EssayWorkflowTests(unittest.TestCase):
         self.assertEqual(first,self.store.save(self.sid,payload))
         self.assertEqual(self.store.detail(self.sid,self.assignment)['version']['body'],'정확한 초안\n')
         backup=self.store.daily_backup()
+        # The live store runs in WAL mode; a backup must still be one self-contained file.
+        import sqlite3
+        from contextlib import closing
+        with closing(sqlite3.connect(Path(backup).absolute().as_uri()+'?mode=ro',uri=True)) as db:
+            self.assertEqual(db.execute('PRAGMA journal_mode').fetchone()[0],'delete')
+        self.assertFalse(Path(str(backup)+'-wal').exists())
         restored=EssayService(backup)
         self.assertEqual(restored.detail(self.sid,self.assignment)['version']['body'],'정확한 초안\n')
 

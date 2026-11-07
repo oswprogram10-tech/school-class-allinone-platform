@@ -18,6 +18,17 @@ class EssayStoreTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    def test_store_uses_wal_so_readers_do_not_wait_for_a_writer(self):
+        import sqlite3
+        from contextlib import closing
+        path = Path(self.tmp.name) / "essay.sqlite3"
+        with closing(sqlite3.connect(path)) as db:
+            self.assertEqual(db.execute("PRAGMA journal_mode").fetchone()[0], "wal")
+        with self.store.connection() as writer:
+            writer.execute("UPDATE users SET display_name='교사 변경 중' WHERE id='T-1'")
+            with closing(sqlite3.connect(path.absolute().as_uri() + "?mode=ro", uri=True, timeout=0.1)) as reader:
+                self.assertEqual(reader.execute("SELECT display_name FROM users WHERE id='T-1'").fetchone()[0], "교사")
+
     def test_schema_persists_and_separates_submission_and_grading_state(self):
         self.store.create_class("C-1", "5학년 1반", "T-1", "5", "1")
         self.store.add_member("C-1", "S-1", "T-1")

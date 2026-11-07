@@ -306,6 +306,7 @@ class EssayFoundationMixin:
             directory.mkdir(exist_ok=True)
             with self.read_connection() as source, closing(sqlite3.connect(directory / filename)) as destination:
                 source.backup(destination)
+                destination.execute('PRAGMA journal_mode=DELETE')  # backups stay single, self-contained files
                 if destination.execute('PRAGMA integrity_check').fetchone()[0] != 'ok' or destination.execute('PRAGMA foreign_key_check').fetchall():
                     raise ValueError('backup integrity')
         except (OSError, sqlite3.Error, ValueError):

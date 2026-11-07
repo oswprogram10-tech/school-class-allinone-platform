@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterator
@@ -46,6 +46,13 @@ class EssayStore:
             conn.close()
 
     def _initialize(self) -> None:
+        if self.path != ":memory:":
+            # WAL lets the classroom server's read-only lookups (session checks, login
+            # hashing reads) proceed while one writer commits, so 35 students logging in
+            # at once no longer queue every request behind the rollback-journal lock.
+            # The setting is stored in the database file and survives restarts.
+            with closing(sqlite3.connect(self.path, timeout=15)) as db:
+                db.execute("PRAGMA journal_mode=WAL")
         with self.connection() as db:
             db.executescript(
                 """
