@@ -120,11 +120,11 @@ body.teacher-meadow-on { background: transparent; }
 body.teacher-meadow-on.dashboard-view .meadow-place { display: flex; }
 .meadow-place-toggle {
   display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px;
-  border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 9999px;
-  background: rgba(16, 32, 26, 0.62); color: #fff; font-size: var(--tg-text-sm, 14px); font-weight: 700;
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); cursor: pointer;
+  border: 1px solid rgba(229, 229, 229, 0.3); border-radius: 9999px;
+  background: rgba(22, 22, 22, 0.6); color: #ededed; font-size: var(--tg-text-sm, 14px); font-weight: 500;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: none; cursor: pointer;
 }
-.meadow-place-toggle:hover { background: rgba(16, 32, 26, 0.78); }
+.meadow-place-toggle:hover { background: rgba(22, 22, 22, 0.78); }
 .meadow-place-name { font-weight: 500; opacity: 0.85; }
 .meadow-place-name::before { content: "· "; }
 .meadow-place-panel {

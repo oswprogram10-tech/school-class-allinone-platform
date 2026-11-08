@@ -437,6 +437,12 @@
     preload,
     play,
     cancel,
+    /** 이미 로그인된 채로 화면을 열었을 때(새로고침·다시 열기): 전환 없이 배경만 켠다 */
+    resume() {
+      if (dashboardReady || starting || world || photo || !allowed()) return;
+      dashboardReady = true;
+      startBackground();
+    },
     enabled,
     /** 배경 움직임: 'on'(움직이기) | 'still'(멈춰 두기) | 'off'(끄기). 로그인한 채로 곧바로 반영 */
     setPreference(value) {

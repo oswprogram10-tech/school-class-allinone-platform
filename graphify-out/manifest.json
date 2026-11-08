@@ -1610,9 +1610,9 @@
     "semantic_hash": "9134ed7c11190b582276070b8e546cfb"
   },
   "cloud/deployment-state.json": {
-    "mtime": 1794021938.5040777,
-    "seen": 1794066275.74173,
-    "ast_hash": "77f4974b0d4737884c60fbc3386b0612",
+    "mtime": 1794102070.511997,
+    "seen": 1794107654.2399595,
+    "ast_hash": "38b2c7e81e1e57ab08d8dd3416f3aa6c",
     "semantic_hash": ""
   },
   "cloud/direct_migration.py": {
@@ -45258,9 +45258,9 @@
     "semantic_hash": "99f81b5ab325ccd188fecb35eff4b844"
   },
   "scripts/firebase_deploy.py": {
-    "mtime": 1793827705.7874007,
-    "seen": 1794009894.248342,
-    "ast_hash": "19352a8e6b04d66ac3e66c268676c7f2",
+    "mtime": 1794098610.007413,
+    "seen": 1794107655.755216,
+    "ast_hash": "15593eb8b47524ae0e3ac48946a3028a",
     "semantic_hash": ""
   },
   "scripts/firebase_email_verification_release.py": {
@@ -45300,9 +45300,9 @@
     "semantic_hash": "3abb4314813a27020874ae9cc94934f9"
   },
   "scripts/live_school_signup_probe.py": {
-    "mtime": 1794021624.8815787,
-    "seen": 1794066279.9604135,
-    "ast_hash": "d295f3cadd1b292e25413d0f7e06f7f8",
+    "mtime": 1794101813.1171334,
+    "seen": 1794107655.758647,
+    "ast_hash": "a586c23a89f962cfcc209107e537a550",
     "semantic_hash": ""
   },
   "scripts/online_stage2_emulator.py": {
@@ -46278,9 +46278,9 @@
     "semantic_hash": ""
   },
   "tests/test_school_signup_release.py": {
-    "mtime": 1794021624.885243,
-    "seen": 1794066280.0818532,
-    "ast_hash": "b8f5561378e9e21439f4bdf244012081",
+    "mtime": 1794101830.1715646,
+    "seen": 1794107655.820772,
+    "ast_hash": "23825b6ec65161c520c1e15843c1cfb1",
     "semantic_hash": ""
   },
   "tests/test_server_game_gateway.js": {
@@ -47564,9 +47564,9 @@
     "semantic_hash": "d12036fd77c39eb2daa3e724f3204981"
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/essay.js": {
-    "mtime": 1794093024.3161733,
-    "seen": 1794096360.3116567,
-    "ast_hash": "a3ba1ce50329d946c5abd5d6db037bd5",
+    "mtime": 1794108676.1770594,
+    "seen": 1794109155.7221398,
+    "ast_hash": "723947b0a1aae4d59a62d3c5b48b9d7e",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/game-content.js": {
@@ -130382,9 +130382,9 @@
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/teacher-meadow.js": {
-    "mtime": 1794097536.9766996,
-    "seen": 1794098151.1475487,
-    "ast_hash": "f84988a3e3dc77c32b58a8a8a2dd4315",
+    "mtime": 1794108675.6710155,
+    "seen": 1794109155.7244503,
+    "ast_hash": "388ffd23f5dbaeaf37d6e9f297006d38",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/vendor/three/addons/math/ImprovedNoise.js": {
@@ -130412,9 +130412,9 @@
     "semantic_hash": ""
   },
   "docs/design/login-leaf-transition-plan.md": {
-    "mtime": 1794097834.6094735,
-    "seen": 1794098151.219531,
-    "ast_hash": "bb8b43b7db878689242e4358e79507e1",
+    "mtime": 1794102977.644503,
+    "seen": 1794107655.9453206,
+    "ast_hash": "af8dd6514e6649f8b86138a76c74c08d",
     "semantic_hash": ""
   },
   "experiments/login-leaf/index.html": {
@@ -130493,6 +130493,24 @@
     "mtime": 1794097340.4644666,
     "seen": 1794098154.2373934,
     "ast_hash": "8759e18f4005039847339c5232876bae",
+    "semantic_hash": ""
+  },
+  "docs/live-school-signup-release-2026-11-08.json": {
+    "mtime": 1794102070.5140135,
+    "seen": 1794107654.273831,
+    "ast_hash": "5b36650862a4167f3b400035acf7dbf3",
+    "semantic_hash": ""
+  },
+  "docs/login-meadow-hosting-release-2026-11-08.json": {
+    "mtime": 1794102660.0067432,
+    "seen": 1794107654.273831,
+    "ast_hash": "9e212497142722e4692016d2d3eedbb1",
+    "semantic_hash": ""
+  },
+  "experiments/dimension-dashboard/index.html": {
+    "mtime": 1794105428.5579646,
+    "seen": 1794107655.9618208,
+    "ast_hash": "01b6042e61d334ceac9405717e6d447c",
     "semantic_hash": ""
   },
   "apps/b21-school-operations/package-lock.json": {
