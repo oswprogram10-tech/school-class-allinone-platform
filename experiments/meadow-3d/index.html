@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>들판 나무 3D 시험판</title>
+<link rel="stylesheet" href="./meadow.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+</head>
+<body>
+<canvas id="scene" aria-label="들판 위 큰 나무 3D 장면"></canvas>
+<img id="photo" alt="" hidden>
+<div id="shade" hidden></div>
+<section id="dash" hidden aria-label="대시보드 글자 얹어보기">
+  <p class="eyebrow">교사 배움터</p>
+  <h1>오늘 수업,<br>여기서 시작해요</h1>
+  <p class="desc">과제를 내고, 학생 글을 확인하고, 평가 결과를 한곳에서 봐요.</p>
+</section>
+<div id="bloom" aria-hidden="true"></div>
+<div id="fallback" hidden><p>이 기기에서는 3D를 그릴 수 없어 사진 배경으로 보여요.</p></div>
+
+<aside id="panel" aria-label="시험판 조절">
+  <div class="row head">
+    <strong>들판 나무 시험판</strong>
+    <button type="button" id="collapse" aria-expanded="true" aria-controls="panel-body">접기</button>
+  </div>
+  <div id="panel-body">
+    <fieldset>
+      <legend>날씨</legend>
+      <div class="chips" id="weather"></div>
+    </fieldset>
+    <label class="field">시각 <output id="hour-out"></output>
+      <input type="range" id="hour" min="0" max="24" step="0.25">
+    </label>
+    <label class="check"><input type="checkbox" id="hour-now" checked> 지금 시각 따르기</label>
+    <fieldset>
+      <legend>카메라</legend>
+      <div class="chips">
+        <button type="button" id="play">로그인 성공 전환 재생</button>
+        <button type="button" data-view="close">줄기 확대</button>
+        <button type="button" data-view="wide">전체 장면</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>성능 단계</legend>
+      <div class="chips" id="tiers"></div>
+    </fieldset>
+    <label class="check"><input type="checkbox" id="dash-mode"> 대시보드 모드 (30fps)</label>
+    <label class="check"><input type="checkbox" id="motion-off"> 배경 움직임 끄기</label>
+    <label class="check"><input type="checkbox" id="dash-on"> 대시보드 글자 얹어보기</label>
+    <label class="check"><input type="checkbox" id="fallback-on"> 사진 대체 화면 보기</label>
+    <label class="field">사진 겹쳐 비교 <output id="photo-out">0%</output>
+      <input type="range" id="photo-mix" min="0" max="100" step="5" value="0">
+    </label>
+    <p class="stat" id="stat" role="status" aria-live="off">준비 중…</p>
+  </div>
+</aside>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

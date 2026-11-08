@@ -43,6 +43,7 @@ from .notifications_routes import dispatch_notifications_route
 from .service_container import CloudServices
 from .direct_migration_routes import dispatch_direct_migration
 from .class_materials_routes import dispatch_class_materials_route
+from .weather import dispatch_weather_route
 
 
 MAINTENANCE_POST_ALLOWLIST = frozenset({
@@ -421,6 +422,7 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                            "/api/essay/login-measurement", "/api/essay/policy", "/api/essay/policy-save",
                            "/api/essay/ai-settings"}
             setup_paths |= {"/api/essay/backup-policy", "/api/essay/backup-policy-save"}
+            setup_paths |= {"/api/essay/weather"}  # 교사 첫 화면 3D 배경 날씨 (cloud/weather.py)
             setup_paths |= {"/api/essay/network-test-create", "/api/essay/network-test-status",
                             "/api/essay/network-test-close", "/api/essay/network-test-join",
                             "/api/essay/network-test-ping", "/api/essay/network-test-report"}
@@ -451,6 +453,8 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
             if self.network_diagnostics_route(path):
                 return
             if self.teacher_tools_route(path):
+                return
+            if dispatch_weather_route(self, path, identity_provider=identity):
                 return
             if self.backup_route(path):
                 return

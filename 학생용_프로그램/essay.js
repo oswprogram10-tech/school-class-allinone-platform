@@ -102,7 +102,29 @@ function showLoginView({animate = false} = {}) {
   if (typeof requestAnimationFrame === 'function') requestAnimationFrame(start);
   else setTimeout(start, 0);
 }
+// 교사 로그인 잎 전환(login-leaf.js·teacher-meadow.js)이 진행 중이면, 3D 장면이 "이제 보여 줘"라고 할 때까지 기다린다.
+let loginIntro = null;
 function finishLoginView({animate = false, focus = false} = {}) {
+  if (loginIntro) {
+    const intro = loginIntro;
+    loginIntro = null;
+    intro.reveal.then(async () => {
+      await intro.toBackground?.();
+      // 로그인 화면은 장면 뒤에서 바로 감추고, 대시보드만 기존 등장 효과로 떠오르게 한다.
+      const auth = $('auth');
+      if (auth) auth.hidden = true;
+      intro.leaf?.close?.();
+      finishLoginView({animate:false, focus});
+      const workspace = $('workspace');
+      if (workspace?.classList && !loginMotionReduced()) {
+        workspace.classList.remove('auth-reveal');
+        void workspace.offsetWidth;
+        workspace.classList.add('auth-reveal');
+        setTimeout(() => workspace.classList?.remove('auth-reveal'), LOGIN_MOTION_MS + 80);
+      }
+    });
+    return;
+  }
   const auth = $('auth');
   const workspace = $('workspace');
   hideAuthBoot();
@@ -5375,7 +5397,27 @@ async function acceptLogin(authenticated,begun){
   if(resumeSession){resumeSession=false;renderPrimaryNav();finishLoginView({animate:true,focus:true});notice('다시 로그인했습니다. 저장 재시도 버튼을 눌러 주세요.');}
   else await start({animateLogin:true,loginStartedAt:begun,recordLogin:role==='teacher',focusAfter:true});
 }
-$('login-form').onsubmit=async e=>{e.preventDefault();if(classSignin?.active()){await classSignin.submit();return;}const begun=typeof performance!=='undefined'?performance.now():null;try{const credentials=Object.fromEntries(new FormData(e.target));const authenticated=await api('login',credentials);if(role==='student'&&authenticated?.role==='student'&&studentLoginRemember?.())rememberLogin(String(credentials.login||'').trim());e.target.reset();await acceptLogin(authenticated,begun);}catch(error){showError(error);}};
+// 교사 로그인: 로그인 카드가 그 자리에서 "로그인 중" 화면으로 바뀌고(login-leaf.js), 성공하면 3D 들판 전환(teacher-meadow.js).
+function startTeacherLoginLeaf(form){
+  if(role!=='teacher'||typeof LoginLeaf==='undefined'||!form?.closest)return null;
+  const host=form.closest('.login-panel-inner');
+  if(!host)return null;
+  if(typeof TeacherMeadow!=='undefined')TeacherMeadow.preload();
+  return LoginLeaf.start({
+    host,
+    onRetry:()=>{const field=form.querySelector('input[name="password"]');field?.select?.();field?.focus?.();},
+    onForgot:()=>{const details=$('recovery-form')?.closest?.('details');if(details){details.open=true;details.querySelector('summary')?.focus?.();}},
+    onResubmit:()=>form.requestSubmit?.(),
+  });
+}
+async function playTeacherLoginSuccess(leaf,state){
+  await leaf.success();
+  // 카드가 커지는 사이 로그인 뒤 단계에서 오류가 나 취소됐으면 3D 장면을 띄우지 않는다
+  if(state?.cancelled)return {reveal:Promise.resolve(),leaf};
+  const intro=typeof TeacherMeadow!=='undefined'?TeacherMeadow.play():{reveal:Promise.resolve()};
+  return {...intro,leaf};
+}
+$('login-form').onsubmit=async e=>{e.preventDefault();if(classSignin?.active()){await classSignin.submit();return;}const begun=typeof performance!=='undefined'?performance.now():null;let leaf=null,succeeded=false;const introState={cancelled:false};try{const credentials=Object.fromEntries(new FormData(e.target));leaf=startTeacherLoginLeaf(e.target);const authenticated=await api('login',credentials);succeeded=true;if(role==='student'&&authenticated?.role==='student'&&studentLoginRemember?.())rememberLogin(String(credentials.login||'').trim());if(leaf&&!resumeSession&&authenticated?.role==='teacher'){const intro=playTeacherLoginSuccess(leaf,introState);loginIntro={reveal:intro.then(i=>i.reveal),toBackground:()=>intro.then(i=>i.toBackground?.()),leaf};}else{leaf?.close();leaf=null;}e.target.reset();await acceptLogin(authenticated,begun);}catch(error){if(leaf&&!succeeded){await leaf.fail(error);return;}introState.cancelled=true;if(leaf&&typeof TeacherMeadow!=='undefined')TeacherMeadow.cancel();loginIntro=null;leaf?.close();showError(error);}};
 if($('register-form'))$('register-form').onsubmit=async e=>{e.preventDefault();try{const credentials=Object.fromEntries(new FormData(e.target));const r=await api('register',credentials);e.target.reset();$('created-account').hidden=false;$('created-recovery').textContent='복구 코드: '+r.recovery_code;user=await api('login',{login:credentials.login,password:credentials.password});currentView='setup';await start({animateLogin:true,focusAfter:true});notice('계정을 만들었습니다. 복구 코드를 보관한 뒤 개인 운영 설정을 진행해 주세요.');}catch(error){showError(error);}};
 if($('dismiss-recovery'))$('dismiss-recovery').onclick=()=>{$('created-account').hidden=true;$('created-recovery').textContent='';};
 if($('brand-home'))$('brand-home').onclick=async event=>{event.preventDefault();if(!user)return;try{closePrimaryNav();if(role==='student')metroStack=[];await render(role==='teacher'?'dashboard':'student-start');}catch(error){showError(error);}};

@@ -1,0 +1,456 @@
+/* 교사 로그인 성공 → 3D 줄기 장면 → 잎이 앉음 → 들판 전체 → 대시보드 (교사 로그인 전환 3단계)
+ * 계획: docs/design/login-leaf-transition-plan.md 2-3, 4
+ *
+ *   TeacherMeadow.preload();                 // 로그인 버튼을 누른 순간: three.js·장면 코드를 미리 받는다
+ *   const intro = TeacherMeadow.play();      // 로그인 카드가 화면 가득 커진 직후
+ *   await intro.reveal;                      // 대시보드를 보여 줄 때 (줄기 → 전체로 물러나는 중)
+ *   intro.toBackground();                    // 장면을 대시보드 뒤 배경으로 내린다
+ *
+ * WebGL이 없거나 불러오기에 실패하면 장면 없이 곧바로 reveal 된다(기존 화면 그대로).
+ * 클릭·Esc·Enter·Space로 전환을 건너뛸 수 있다.
+ * localStorage 'thinkgrow-meadow' = 'off' 이면 3D를 쓰지 않는다. 'still' 이면 배경을 멈춰 둔다.
+ *
+ * 날씨(4단계): 로그인 직후 서버 /api/essay/weather(기상청 동네예보 캐시, cloud/weather.py)에 묻고 30분마다 다시 묻는다.
+ * 서버가 날씨를 모르면(키 없음·실패·교실 서버) 맑음 + 실제 시각만 반영한다. 시각은 장면이 기기 시계를 따른다.
+ * 확인용 강제값: 주소 ?meadow-weather=snow 또는 localStorage 'thinkgrow-meadow-weather'.
+ *
+ * 날씨 위치: 대시보드 왼쪽 아래 단추에서 교사가 시·도를 고르거나 '현재 위치 사용'을 누른다.
+ * 이 기기(localStorage 'thinkgrow-meadow-location')에 5km 격자 번호만 저장하고 서버에도 격자 번호만 보낸다.
+ * 고르지 않으면 서버 기본 위치(THINKGROW_WEATHER_LAT/LON).
+ *
+ * 마무리(5단계):
+ *  - 사진 대체 화면: WebGL이 없거나 장면을 불러오지 못했거나, 가장 낮은 성능 단계에서도 초당 10프레임이 안 나오면
+ *    3D 대신 날씨 사진(meadow-photos/<날씨>.webp) 한 장을 배경으로 둔다.
+ *  - 대시보드에서는 장면의 자동 성능 단계가 멈추므로(30fps 제한) 여기서 3초마다 프레임을 보고 단계를 낮춘다.
+ *    확인용으로 주소에 ?meadow-tier=high|medium|low 를 붙이면 그 단계로 고정하고 자동 조정을 하지 않는다.
+ *  - 설정의 '배경 움직임'(setPreference)과 고대비 전환은 로그인한 채로 곧바로 반영한다.
+ */
+(function () {
+  'use strict';
+
+  const SCENE_URL = '/학생용_프로그램/meadow-scene.js';
+  const PREF_KEY = 'thinkgrow-meadow';
+  const DASHBOARD_FPS = 30;
+  const WEATHER_URL = '/api/essay/weather';
+  const WEATHER_REFRESH_MS = 30 * 60 * 1000;
+  const WEATHER_WAIT_MS = 700;
+  const LOCATION_KEY = 'thinkgrow-meadow-location';
+  // 시·도청 자리의 5km 격자 (cloud/weather.py latlon_to_grid 로 계산)
+  const REGIONS = [['서울', 60, 127], ['부산', 98, 76], ['대구', 89, 91], ['인천', 55, 124], ['광주', 58, 74], ['대전', 67, 100],
+    ['울산', 102, 84], ['세종', 66, 103], ['경기', 60, 120], ['강원', 73, 134], ['충북', 69, 107], ['충남', 55, 107],
+    ['전북', 63, 89], ['전남', 51, 67], ['경북', 87, 106], ['경남', 91, 77], ['제주', 53, 38]];
+  const PHOTO_DIR = '/학생용_프로그램/meadow-photos/';
+  const WATCH_MS = 3000;
+  const WEATHER_LABELS = { sunny: '맑음', partly_cloudy: '구름 조금', overcast: '흐림', light_rain: '약한 비', heavy_rain: '강한 비',
+    thunderstorm: '뇌우', fog: '안개', windy: '강풍', snow: '눈', rainbow: '무지개' };
+
+  let modulePromise = null;
+  let world = null;
+  let canvas = null;
+  let cancelled = false;
+  let weatherTimer = 0;
+  let lastWeather = null;
+  let place = null;
+  let photo = null;          // 사진 대체 화면 요소
+  let wantPhoto = false;     // 3D를 못 써서 사진으로 대신할 때
+  let dashboardReady = false; // 대시보드 배경까지 내려왔는지 (설정·고대비를 곧바로 반영할 때 씀)
+  let watchTimer = 0;
+  let slowCount = 0;
+  let starting = false;
+
+  function savedLocation() {
+    try {
+      const v = JSON.parse(localStorage.getItem(LOCATION_KEY) || 'null');
+      if (v && Number.isInteger(v.nx) && Number.isInteger(v.ny) && typeof v.label === 'string') return v;
+    } catch (e) { /* 저장값이 깨졌으면 기본 위치 */ }
+    return null;
+  }
+
+  function saveLocation(value) {
+    try {
+      if (value) localStorage.setItem(LOCATION_KEY, JSON.stringify(value));
+      else localStorage.removeItem(LOCATION_KEY);
+    } catch (e) { /* 저장 못 해도 지금 화면에는 적용 */ }
+  }
+
+  /** 위·경도 → 기상청 5km 격자 (cloud/weather.py latlon_to_grid 와 같은 식) */
+  function latLonToGrid(lat, lon) {
+    const RE = 6371.00877 / 5.0, D = Math.PI / 180;
+    const s1 = 30 * D, s2 = 60 * D, olon = 126 * D, olat = 38 * D;
+    const sn = Math.log(Math.cos(s1) / Math.cos(s2)) / Math.log(Math.tan(Math.PI / 4 + s2 / 2) / Math.tan(Math.PI / 4 + s1 / 2));
+    const sf = Math.pow(Math.tan(Math.PI / 4 + s1 / 2), sn) * Math.cos(s1) / sn;
+    const ro = RE * sf / Math.pow(Math.tan(Math.PI / 4 + olat / 2), sn);
+    const ra = RE * sf / Math.pow(Math.tan(Math.PI / 4 + lat * D / 2), sn);
+    let theta = lon * D - olon;
+    if (theta > Math.PI) theta -= 2 * Math.PI;
+    if (theta < -Math.PI) theta += 2 * Math.PI;
+    theta *= sn;
+    return { nx: Math.floor(ra * Math.sin(theta) + 43 + 0.5), ny: Math.floor(ro - ra * Math.cos(theta) + 136 + 0.5) };
+  }
+
+  function forcedWeather() {
+    try { const q = new URLSearchParams(location.search).get('meadow-weather'); if (q) return q; } catch (e) { /* 주소 해석 실패 무시 */ }
+    try { return localStorage.getItem('thinkgrow-meadow-weather') || ''; } catch (e) { return ''; }
+  }
+
+  /** 서버에 날씨를 묻는다. 실패하면 null (장면은 지금 날씨 그대로) */
+  async function fetchWeather() {
+    const forced = forcedWeather();
+    if (forced) return { preset: forced, wind_level: null };
+    try {
+      const loc = savedLocation();
+      const url = loc ? `${WEATHER_URL}?nx=${loc.nx}&ny=${loc.ny}` : WEATHER_URL;
+      const response = await fetch(url, { credentials: 'same-origin', headers: { Accept: 'application/json' } });
+      if (!response.ok) return null;
+      const data = await response.json();
+      return data && typeof data.preset === 'string' ? data : null;
+    } catch (e) { return null; }
+  }
+
+  function applyWeather(weather, instant) {
+    lastWeather = weather;
+    updatePlace();
+    if (photo && weather) setPhoto(weather.preset);
+    if (!world || !weather) return;
+    world.setWeather(weather.preset, { instant, wind: typeof weather.wind_level === 'number' ? weather.wind_level : null });
+  }
+
+  function startWeatherRefresh() {
+    clearInterval(weatherTimer);
+    weatherTimer = setInterval(async () => applyWeather(await fetchWeather(), false), WEATHER_REFRESH_MS);
+  }
+
+  function pref() {
+    try { return localStorage.getItem(PREF_KEY) || 'on'; } catch (e) { return 'on'; }
+  }
+
+  /** 배경을 쓸 수 있는지 (끄기·고대비가 아니면). 3D가 안 되면 사진으로 대신한다. */
+  function allowed() {
+    return pref() !== 'off' && !document.body.classList.contains('theme-high-contrast');
+  }
+
+  function forcedTier() {
+    try { const t = new URLSearchParams(location.search).get('meadow-tier'); return ['high', 'medium', 'low'].includes(t) ? t : ''; } catch (e) { return ''; }
+  }
+
+  /** 3D 장면을 쓸 수 있는지 */
+  function enabled() {
+    if (!allowed()) return false;
+    try {
+      const c = document.createElement('canvas');
+      return !!(c.getContext('webgl2') || c.getContext('webgl'));
+    } catch (e) { return false; }
+  }
+
+  function preload() {
+    if (!enabled()) return null;
+    if (!modulePromise) {
+      modulePromise = import(SCENE_URL).catch((error) => {
+        console.warn('3D 장면을 불러오지 못했습니다.', error);
+        modulePromise = null;
+        return null;
+      });
+    }
+    return modulePromise;
+  }
+
+  function ensureWorld(mod) {
+    if (world) return world;
+    canvas = document.createElement('canvas');
+    canvas.className = 'teacher-meadow-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.append(canvas);
+    try {
+      const tier = forcedTier();
+      world = mod.createMeadowScene(canvas, tier ? { weather: 'sunny', tier } : { weather: 'sunny' });
+    } catch (error) {
+      console.warn('3D 장면을 만들지 못했습니다.', error);
+      canvas.remove();
+      canvas = null;
+      world = null;
+    }
+    return world;
+  }
+
+
+  // ---- 날씨 위치 단추 (대시보드 왼쪽 아래) ----
+  function placeName() { return savedLocation()?.label || '기본 위치'; }
+
+  function updatePlace() {
+    if (!place) return;
+    const preset = lastWeather?.preset;
+    place.weather.textContent = preset && WEATHER_LABELS[preset] ? WEATHER_LABELS[preset] : '날씨 정보 없음';
+    place.name.textContent = placeName();
+    const loc = savedLocation();
+    const here = !!(loc && loc.label === '현재 위치');
+    place.hereOption.hidden = !here;
+    place.select.value = !loc ? '' : (here ? 'here' : 'r:' + loc.label);
+  }
+
+  async function changeLocation(value) {
+    saveLocation(value);
+    updatePlace();
+    place.note.textContent = '날씨를 불러오는 중이에요.';
+    const weather = await fetchWeather();
+    applyWeather(weather, false);
+    if (place) place.note.textContent = weather ? `${placeName()} 날씨로 바꿨어요.` : '날씨를 불러오지 못했어요. 장면은 지금 날씨 그대로 둡니다.';
+  }
+
+  function useCurrentPosition() {
+    if (!navigator.geolocation) { place.note.textContent = '이 기기에서는 현재 위치를 쓸 수 없어요. 목록에서 골라 주세요.'; return; }
+    place.note.textContent = '현재 위치를 확인하는 중이에요.';
+    navigator.geolocation.getCurrentPosition((pos) => {
+      const grid = latLonToGrid(pos.coords.latitude, pos.coords.longitude);
+      if (grid.nx < 1 || grid.nx > 149 || grid.ny < 1 || grid.ny > 253) { place.note.textContent = '기상청 예보 범위 밖이에요. 목록에서 골라 주세요.'; return; }
+      changeLocation({ label: '현재 위치', nx: grid.nx, ny: grid.ny });  // 정확한 위·경도는 저장하지 않는다
+    }, () => { if (place) place.note.textContent = '위치를 가져오지 못했어요. 목록에서 골라 주세요.'; },
+    { enableHighAccuracy: false, timeout: 10000, maximumAge: 60 * 60 * 1000 });
+  }
+
+  function setPlaceOpen(open) {
+    if (!place) return;
+    place.panel.hidden = !open;
+    place.toggle.setAttribute('aria-expanded', String(open));
+    if (open) place.select.focus();
+  }
+
+  function onOutside(e) { if (place && !place.panel.hidden && !place.root.contains(e.target)) setPlaceOpen(false); }
+
+  function buildPlace() {
+    if (place) return;
+    const root = document.createElement('div');
+    root.className = 'meadow-place';
+    root.innerHTML = `
+      <button type="button" class="meadow-place-toggle" aria-expanded="false" aria-controls="meadow-place-panel" aria-label="배경 날씨 위치 바꾸기">
+        <span class="meadow-place-weather"></span><span class="meadow-place-name"></span>
+      </button>
+      <div class="meadow-place-panel" id="meadow-place-panel" role="group" aria-label="배경 날씨 위치" hidden>
+        <label class="meadow-place-label" for="meadow-place-select">배경 날씨 위치</label>
+        <select id="meadow-place-select"></select>
+        <button type="button" class="secondary meadow-place-here">현재 위치 사용</button>
+        <p class="meadow-place-note" role="status"></p>
+      </div>`;
+    const select = root.querySelector('select');
+    const add = (value, text) => { const o = document.createElement('option'); o.value = value; o.textContent = text; select.append(o); return o; };
+    add('', '기본 위치 (서버 설정)');
+    const hereOption = add('here', '현재 위치');
+    REGIONS.forEach(([label]) => add('r:' + label, label));
+    place = {
+      root, select, hereOption,
+      toggle: root.querySelector('.meadow-place-toggle'),
+      panel: root.querySelector('.meadow-place-panel'),
+      weather: root.querySelector('.meadow-place-weather'),
+      name: root.querySelector('.meadow-place-name'),
+      note: root.querySelector('.meadow-place-note'),
+    };
+    place.toggle.addEventListener('click', () => setPlaceOpen(place.panel.hidden));
+    select.addEventListener('change', () => {
+      const v = select.value;
+      if (v === 'here') return;
+      const region = REGIONS.find(([label]) => 'r:' + label === v);
+      changeLocation(region ? { label: region[0], nx: region[1], ny: region[2] } : null);
+    });
+    root.querySelector('.meadow-place-here').addEventListener('click', useCurrentPosition);
+    root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !place.panel.hidden) { e.stopPropagation(); setPlaceOpen(false); place.toggle.focus(); } });
+    document.addEventListener('pointerdown', onOutside, true);
+    document.body.append(root);
+    updatePlace();
+  }
+
+  function removePlace() {
+    if (!place) return;
+    document.removeEventListener('pointerdown', onOutside, true);
+    place.root.remove();
+    place = null;
+  }
+
+
+  // ---- 사진 대체 화면 ----
+  function setPhoto(preset) {
+    if (!photo) return;
+    const key = WEATHER_LABELS[preset] ? preset : 'sunny';
+    if (photo.dataset.weather === key) return;
+    photo.dataset.weather = key;
+    const url = PHOTO_DIR + key + '.webp';
+    const img = new Image();
+    img.onload = () => { if (photo && photo.dataset.weather === key) photo.style.backgroundImage = `url("${url}")`; };
+    img.src = url;
+  }
+
+  function showPhoto() {
+    if (!photo) {
+      photo = document.createElement('div');
+      photo.className = 'teacher-meadow-photo';
+      photo.setAttribute('aria-hidden', 'true');
+      document.body.append(photo);
+    }
+    setPhoto(lastWeather?.preset || 'sunny');
+  }
+
+  function removeWorld() {
+    clearInterval(watchTimer);
+    if (world) world.dispose();
+    canvas?.remove();
+    world = null;
+    canvas = null;
+  }
+
+  /** 대시보드에서 프레임을 보고 성능 단계를 낮추고, 가장 낮은 단계도 버거우면 사진으로 바꾼다 */
+  function startWatch() {
+    clearInterval(watchTimer);
+    slowCount = 0;
+    if (forcedTier()) return;
+    watchTimer = setInterval(() => {
+      if (!world || document.hidden || pref() !== 'on') { slowCount = 0; return; }
+      const { fps, tier } = world.info();
+      if (!fps) return;
+      const limit = tier === 'low' ? 10 : 18;
+      slowCount = fps < limit ? slowCount + 1 : 0;
+      if (slowCount < 2) return;
+      slowCount = 0;
+      if (tier !== 'low') { world.setTier(tier === 'high' ? 'medium' : 'low'); return; }
+      removeWorld();
+      wantPhoto = true;
+      showPhoto();
+    }, WATCH_MS);
+  }
+
+  /** 배경을 모두 걷는다 (끄기·고대비·로그인 취소) */
+  function teardown() {
+    clearInterval(weatherTimer);
+    document.body.classList.remove('teacher-meadow-on');
+    removePlace();
+    removeWorld();
+    photo?.remove();
+    photo = null;
+  }
+
+  /** 로그인한 채로 배경을 다시 켤 때 (설정에서 다시 켜기, 고대비 해제): 전환 없이 들판 전체 장면으로 */
+  async function startBackground() {
+    if (starting || world || photo || !allowed()) return;
+    starting = true;
+    try {
+      const mod = await (preload() || Promise.resolve(null));
+      if (!dashboardReady || !allowed() || world || photo) return;
+      const w = mod && ensureWorld(mod);
+      wantPhoto = !w;
+      w?.setView('wide');
+      applyWeather(lastWeather || await fetchWeather(), true);
+      startWeatherRefresh();
+      toBackground();
+    } finally { starting = false; }
+  }
+
+  function toBackground() {
+    if (!canvas && !wantPhoto) return;
+    dashboardReady = true;
+    if (canvas) {
+      canvas.classList.remove('is-intro');
+      canvas.classList.add('is-background');
+      world?.setFpsCap(DASHBOARD_FPS);
+      if (pref() === 'still') world?.setPaused(true);
+      startWatch();
+    } else {
+      showPhoto();
+    }
+    document.body.classList.add('teacher-meadow-on');
+    buildPlace();
+  }
+
+  /** 줄기 장면부터 전환을 재생한다. reveal: 대시보드를 보여 줄 때 resolve. done: 전환이 끝날 때 resolve. */
+  function play() {
+    let revealResolve, doneResolve;
+    const reveal = new Promise((r) => { revealResolve = r; });
+    const done = new Promise((r) => { doneResolve = r; });
+    const handle = { reveal, done, toBackground, skip() {} };
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    cancelled = false;
+    wantPhoto = false;
+    const weatherPromise = allowed() ? fetchWeather() : Promise.resolve(null);
+    (async () => {
+      const mod = await (preload() || Promise.resolve(null));
+      if (cancelled) { revealResolve(); doneResolve(); return; }
+      const w = mod && ensureWorld(mod);
+      if (!w) {
+        // 3D를 못 쓰면 전환 없이 곧바로 대시보드, 배경은 날씨 사진
+        if (allowed()) {
+          wantPhoto = true;
+          weatherPromise.then((weather) => { if (!cancelled) { applyWeather(weather, true); startWeatherRefresh(); } });
+        }
+        revealResolve(); doneResolve(); return;
+      }
+      // 날씨는 잠깐만 기다린다(전환을 늦추지 않게). 늦게 오면 그때 천천히 바뀐다.
+      let weatherApplied = false;
+      const early = await Promise.race([weatherPromise, new Promise((r) => setTimeout(r, WEATHER_WAIT_MS, undefined))]);
+      if (early !== undefined) { applyWeather(early, true); weatherApplied = true; }
+      else weatherPromise.then((late) => { if (!weatherApplied) applyWeather(late, false); });
+      startWeatherRefresh();
+      if (cancelled) { revealResolve(); doneResolve(); return; }
+      // 움직임 줄이기, 또는 창이 가려진 상태(장면이 멈춰 있어 전환이 끝나지 않는다)면 곧바로 들판 전체로
+      if (reduce || document.hidden) { w.setView('wide'); revealResolve(); doneResolve(); return; }
+      canvas.classList.add('is-intro');
+      // 한 프레임 그린 뒤 빛 속에서 장면이 떠오르게
+      requestAnimationFrame(() => canvas.classList.add('is-visible'));
+      const stop = () => w.skip();
+      const onKey = (e) => { if (['Escape', 'Enter', ' '].includes(e.key)) { e.preventDefault(); stop(); } };
+      const onHide = () => { if (document.hidden) stop(); };
+      document.addEventListener('keydown', onKey, true);
+      document.addEventListener('visibilitychange', onHide);
+      canvas.addEventListener('click', stop);
+      handle.skip = stop;
+      w.playLanding({
+        onReveal: () => revealResolve(),
+        onDone: () => {
+          document.removeEventListener('keydown', onKey, true);
+          document.removeEventListener('visibilitychange', onHide);
+          canvas.removeEventListener('click', stop);
+          doneResolve();
+        },
+      });
+    })();
+    return handle;
+  }
+
+  /** 로그인 뒤 오류 등으로 전환을 멈출 때: 장면을 걷어낸다 */
+  function cancel() {
+    cancelled = true;
+    dashboardReady = false;
+    wantPhoto = false;
+    teardown();
+  }
+
+  // 고대비를 켜고 끄면 곧바로 배경을 걷거나 다시 켠다 (essay-stage2.js applyViewSettings 가 body class를 바꾼다)
+  let contrastOn = document.body?.classList.contains('theme-high-contrast');
+  function watchContrast() {
+    new MutationObserver(() => {
+      const on = document.body.classList.contains('theme-high-contrast');
+      if (on === contrastOn) return;
+      contrastOn = on;
+      if (!dashboardReady) return;
+      if (on) teardown(); else startBackground();
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+  if (document.body) watchContrast(); else document.addEventListener('DOMContentLoaded', () => { contrastOn = document.body.classList.contains('theme-high-contrast'); watchContrast(); });
+
+  window.TeacherMeadow = {
+    preload,
+    play,
+    cancel,
+    enabled,
+    /** 배경 움직임: 'on'(움직이기) | 'still'(멈춰 두기) | 'off'(끄기). 로그인한 채로 곧바로 반영 */
+    setPreference(value) {
+      if (!['on', 'still', 'off'].includes(value)) return;
+      try { localStorage.setItem(PREF_KEY, value); } catch (e) { /* 저장 못 해도 지금 화면에는 적용 */ }
+      if (value === 'off') { teardown(); return; }
+      world?.setPaused(value !== 'on');
+      if (dashboardReady) startBackground();
+    },
+    preference: pref,
+    get world() { return world; },
+    /** 지금 배경: 'scene' | 'photo' | 'none' */
+    get mode() { return world ? 'scene' : photo ? 'photo' : 'none'; },
+    /** 지금 날씨를 다시 묻고 반영한다 */
+    async refreshWeather() { applyWeather(await fetchWeather(), false); },
+  };
+})();

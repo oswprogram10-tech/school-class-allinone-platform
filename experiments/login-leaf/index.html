@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>로그인 잎 시험판</title>
+<link rel="stylesheet" href="../../학생용_프로그램/essay.css">
+<link rel="stylesheet" href="../../학생용_프로그램/login-leaf.css">
+<style>
+  /* 시험용 조절판 (실제 화면에는 없음) */
+  .mock-panel { position: fixed; left: 16px; bottom: 16px; z-index: 2000; width: min(300px, calc(100vw - 32px)); padding: 12px 14px; border-radius: 16px; background: #10201a; color: #e8f3ee; font: 13px/1.5 var(--tg-font); box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+  .mock-panel strong { display: block; margin-bottom: 6px; }
+  .mock-panel label { display: flex; gap: 6px; align-items: center; margin: 3px 0; }
+  .mock-panel input[type=range] { width: 100%; }
+  .mock-panel input[type=radio] { width: auto; min-height: 0; margin: 0; }
+  .mock-panel .row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .mock-panel button { min-height: 30px; padding: 0 10px; font-size: 12px; }
+  .mock-done { position: fixed; inset: 0; z-index: 1150; display: grid; place-items: center; background: linear-gradient(180deg, #8fb8e8, #dff0d8 70%, #7fbf6a); color: #0d2a18; font: 700 28px var(--tg-font); }
+  .mock-done[hidden] { display: none; }
+</style>
+</head>
+<body data-role="teacher">
+<main>
+  <section id="auth" class="login-shell" aria-labelledby="login-title">
+    <aside class="login-story" aria-label="생각쑥쑥 교사 배움터 소개">
+      <div class="login-story-brand"><span class="login-story-wordmark">생각쑥쑥</span><span class="login-story-context">교사 배움터</span></div>
+      <div class="login-story-copy">
+        <p class="login-kicker">수업과 기록을 한곳에서</p>
+        <h1 class="login-story-title">수업의 흐름을<br>한눈에 이어가세요.</h1>
+        <p class="login-story-body">생각쑥쑥은 교사가 학급과 수업을 운영하고, 학생의 활동과 학습 기록을 살펴보는 배움터입니다.</p>
+      </div>
+    </aside>
+    <div class="login-panel"><div class="login-panel-inner">
+      <p class="login-kicker">교사 계정</p>
+      <h2 id="login-title">교사 로그인</h2>
+      <p class="login-lead">학급과 수업을 이어서 운영하려면 로그인해 주세요.</p>
+      <form id="login-form" method="post"><label>로그인 ID<input name="login" autocomplete="username" required maxlength="80" value="teacher-demo"></label><label>비밀번호<input name="password" type="password" autocomplete="current-password" required maxlength="200" value="demo-only"></label><button>로그인</button></form>
+      <details id="recovery-details"><summary>비밀번호를 잊었어요</summary><p>(시험판) 실제 화면에서는 여기서 복구 코드로 비밀번호를 바꿉니다.</p></details>
+    </div></div>
+  </section>
+</main>
+<div class="mock-done" id="mock-done" hidden>대시보드 자리 (3단계에서 3D 장면으로 바뀜) <button type="button" id="mock-back">처음으로</button></div>
+
+<aside class="mock-panel" aria-label="가짜 응답 고르기">
+  <strong>가짜 서버 응답</strong>
+  <label><input type="radio" name="mock" value="ok" checked> 성공</label>
+  <label><input type="radio" name="mock" value="bad"> 실패: 비밀번호 틀림</label>
+  <label><input type="radio" name="mock" value="locked"> 실패: 계정 잠김</label>
+  <label><input type="radio" name="mock" value="network"> 네트워크 오류</label>
+  <label>응답 시간 <output id="delay-out">0.4초</output></label>
+  <input type="range" id="delay" min="0" max="12" step="0.2" value="0.4" aria-label="응답 시간(초)">
+  <div class="row">
+    <button type="button" class="secondary" id="theme">어두운 화면</button>
+    <button type="button" class="secondary" id="contrast">고대비</button>
+  </div>
+</aside>
+
+<script src="../../학생용_프로그램/login-leaf.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+$('delay').oninput = () => { $('delay-out').textContent = Number($('delay').value).toFixed(1) + '초'; };
+$('theme').onclick = () => {
+  const dark = document.documentElement.dataset.theme !== 'dark';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  $('theme').textContent = dark ? '밝은 화면' : '어두운 화면';
+};
+$('contrast').onclick = () => document.body.classList.toggle('theme-high-contrast');
+const params = new URLSearchParams(location.search);
+if (params.get('mock')) document.querySelector(`input[name=mock][value=${params.get('mock')}]`).checked = true;
+if (params.get('delay')) { $('delay').value = params.get('delay'); $('delay').oninput(); }
+if (params.get('theme') === 'dark') $('theme').onclick();
+
+function fakeLogin() {
+  const kind = document.querySelector('input[name=mock]:checked').value;
+  const ms = Number($('delay').value) * 1000;
+  return new Promise((resolve, reject) => setTimeout(() => {
+    if (kind === 'ok') resolve({ role: 'teacher' });
+    else if (kind === 'network') reject(new TypeError('Failed to fetch'));
+    else {
+      const e = new Error(kind === 'locked' ? '로그인 시도가 많아 계정이 잠시 잠겼습니다. 10분 뒤 다시 시도해 주세요.' : '로그인 ID 또는 비밀번호를 확인해 주세요.');
+      e.status = kind === 'locked' ? 429 : 401;
+      reject(e);
+    }
+  }, ms));
+}
+
+// 실제 essay.js의 login-form 제출 흐름을 흉내 낸다 (3단계에서 이 자리에 연결)
+$('login-form').onsubmit = async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const submit = async () => {
+    const run = LoginLeaf.start({
+      host: document.querySelector('.login-panel-inner'),
+      onRetry: () => { const pw = form.querySelector('input[type=password]'); pw.select(); pw.focus(); },
+      onForgot: () => { $('recovery-details').open = true; $('recovery-details').querySelector('summary').focus(); },
+      onResubmit: submit,
+    });
+    try {
+      await fakeLogin();
+      await run.success();
+      $('mock-done').hidden = false;
+      run.close();
+    } catch (error) {
+      await run.fail(error);
+    }
+  };
+  submit();
+};
+$('mock-back').onclick = () => { $('mock-done').hidden = true; };
+window.demo = { submit: () => $('login-form').requestSubmit() };
+</script>
+</body>
+</html>

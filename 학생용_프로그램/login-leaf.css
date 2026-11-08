@@ -1,0 +1,138 @@
+/* 로그인 카드가 그 자리에서 "로그인 중" 화면으로 바뀐다 (login-leaf.js). 색은 essay.css 토큰과 카드 글자색을 따른다. */
+
+/* 1) 입력 내용이 흐려지며 빠진다 */
+.leaf-login-host.is-leaving-form > * { opacity: 0; transform: translateY(-6px); transition: opacity 0.17s ease, transform 0.17s ease; }
+
+/* 2) 입력 내용은 감추고 대기 화면만 카드 가운데에 */
+.leaf-login-host.is-busy { display: flex; flex-direction: column; justify-content: center; }
+.leaf-login-host.is-busy > :not(.leaf-login-view) { display: none !important; }
+
+.leaf-login-view {
+  text-align: center;
+  outline: none;
+  animation: leaf-login-in 0.28s var(--tg-ease, ease) both;
+}
+@keyframes leaf-login-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* 잎이 날아다니는 자리: 옅은 하늘 → 풀빛 */
+.leaf-login-stage {
+  position: relative;
+  height: 170px;
+  margin-bottom: var(--tg-space-3, 18px);
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 70% at 50% 120%, rgba(94, 224, 160, 0.34), rgba(94, 224, 160, 0) 70%),
+    linear-gradient(180deg, rgba(150, 196, 238, 0.28), rgba(255, 255, 255, 0.04));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+.leaf-login-stage.is-fallen {
+  background:
+    radial-gradient(120% 70% at 50% 120%, rgba(196, 152, 44, 0.24), rgba(196, 152, 44, 0) 70%),
+    linear-gradient(180deg, rgba(160, 170, 180, 0.2), rgba(255, 255, 255, 0.03));
+  transition: background 0.4s ease;
+}
+
+.leaf-login-label { margin: 0; font-size: var(--tg-text-lg, 18px); font-weight: 700; }
+.leaf-login-dots i { font-style: normal; animation: leaf-login-dot 1.2s infinite both; }
+.leaf-login-dots i:nth-child(2) { animation-delay: 0.2s; }
+.leaf-login-dots i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes leaf-login-dot { 0%, 100% { opacity: 0.2; } 40% { opacity: 1; } }
+.leaf-login-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.leaf-login-slow { margin: var(--tg-space-1, 6px) 0 0; font-size: var(--tg-text-sm, 14px); opacity: 0.85; }
+
+.leaf-login-result { animation: leaf-login-in 0.32s var(--tg-ease, ease) both; }
+.leaf-login-title { margin: 0 0 var(--tg-space-1, 6px); font-size: var(--tg-text-xl, 24px); font-weight: 800; line-height: 1.3; }
+.leaf-login-reason { margin: 0 0 var(--tg-space-3, 18px); font-size: var(--tg-text-base, 16px); opacity: 0.88; word-break: keep-all; }
+.leaf-login-actions { display: grid; gap: var(--tg-space-1, 6px); }
+.leaf-login-actions button { width: 100%; }
+
+/* 잎 */
+.leaf-login-leaf {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 64px;
+  pointer-events: none;
+  z-index: 1200;
+  will-change: transform;
+  filter: drop-shadow(0 6px 8px rgba(10, 40, 20, 0.25));
+}
+.leaf-login-leaf svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.leaf-login-stem { stroke: #6b5a3a; stroke-width: 2.2; stroke-linecap: round; fill: none; }
+.leaf-login-vein { stroke: rgba(255, 255, 255, 0.45); stroke-width: 1.1; stroke-linecap: round; fill: none; }
+.leaf-login-leaf.is-still { animation: leaf-login-breathe 3s ease-in-out infinite; }
+.leaf-login-leaf.is-landed { position: absolute; left: calc(50% + 18px); top: calc(100% - 14px); z-index: 1; }
+@keyframes leaf-login-breathe { 50% { opacity: 0.8; } }
+
+.leaf-login-dust {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: rgba(150, 118, 78, 0.55);
+  pointer-events: none;
+  z-index: 1200;
+  animation: leaf-login-dust 0.65s ease-out forwards;
+}
+@keyframes leaf-login-dust { to { transform: translate(var(--dx), var(--dy)) scale(1.8); opacity: 0; } }
+
+/* 성공: 로그인 카드가 화면 가득 커지며 빛이 번진다 */
+.leaf-login-host.is-expanding .leaf-login-view > * { opacity: 0; transition: opacity 0.18s ease; }
+.leaf-login-host.is-expanding .leaf-login-view {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f1fbef 45%, #dff3e6 100%);
+  animation: leaf-login-bloom 0.52s ease-out both;
+}
+@keyframes leaf-login-bloom { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf-login-host.is-leaving-form > *, .leaf-login-host.is-expanding .leaf-login-view > * { transition: none; }
+  .leaf-login-view, .leaf-login-result, .leaf-login-dots i, .leaf-login-leaf.is-still { animation: none; }
+  .leaf-login-dots i { opacity: 1; }
+}
+
+/* 고대비: 배경 효과 없이 */
+.leaf-login-host.is-plain .leaf-login-stage { background: none; box-shadow: inset 0 0 0 2px currentColor; }
+.leaf-login-host.is-plain .leaf-login-reason, .leaf-login-host.is-plain .leaf-login-slow { opacity: 1; }
+body.theme-high-contrast .leaf-login-leaf { filter: none; }
+
+/* 3D 들판 장면 (teacher-meadow.js) — 전환 중에는 맨 위, 끝나면 대시보드 뒤 배경 */
+.teacher-meadow-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; pointer-events: none; }
+.teacher-meadow-canvas.is-intro { z-index: 1150; opacity: 0; transition: opacity 0.35s ease; pointer-events: auto; cursor: pointer; }
+.teacher-meadow-canvas.is-intro.is-visible { opacity: 1; }
+.teacher-meadow-canvas.is-background { z-index: -1; opacity: 1; transition: none; }
+body.teacher-meadow-on { background: transparent; }
+/* 사진 대체 화면: 3D를 못 쓸 때 날씨 사진 한 장 (사진을 받기 전에는 하늘색) */
+.teacher-meadow-photo { position: fixed; inset: 0; z-index: -1; background: #9cc3dc center / cover no-repeat; pointer-events: none; }
+@media (max-width: 640px) {
+  .meadow-place { left: 12px; bottom: 12px; }
+  .meadow-place-toggle { min-height: 36px; padding: 0 12px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .teacher-meadow-canvas.is-intro { transition: none; } }
+
+/* 배경 날씨 위치 단추 (teacher-meadow.js) — 대시보드 첫 화면에서만, 왼쪽 아래 */
+.meadow-place { position: fixed; left: var(--tg-space-3, 18px); bottom: var(--tg-space-3, 18px); z-index: 40; display: none; flex-direction: column-reverse; align-items: flex-start; gap: 8px; }
+body.teacher-meadow-on.dashboard-view .meadow-place { display: flex; }
+.meadow-place-toggle {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 9999px;
+  background: rgba(16, 32, 26, 0.62); color: #fff; font-size: var(--tg-text-sm, 14px); font-weight: 700;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); cursor: pointer;
+}
+.meadow-place-toggle:hover { background: rgba(16, 32, 26, 0.78); }
+.meadow-place-name { font-weight: 500; opacity: 0.85; }
+.meadow-place-name::before { content: "· "; }
+.meadow-place-panel {
+  width: min(280px, calc(100vw - 36px)); padding: 14px; border-radius: 18px;
+  background: var(--tg-surface, #fff); color: var(--tg-text, #161616); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+  display: grid; gap: 8px;
+}
+.meadow-place-panel[hidden] { display: none; }
+.meadow-place-label { font-size: var(--tg-text-sm, 14px); font-weight: 700; }
+.meadow-place-panel select, .meadow-place-here { width: 100%; }
+.meadow-place-note { margin: 0; min-height: 1.2em; font-size: 13px; opacity: 0.8; word-break: keep-all; }

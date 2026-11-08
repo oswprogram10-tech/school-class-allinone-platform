@@ -65,6 +65,18 @@ function renderViewSettingsPanel(parent) {
   const contrastField = field(form, '흑백 고대비 모드 (명확한 테두리)', 'highContrast', '', 'checkbox');
   contrastField.checked = !!current.highContrast;
 
+  // 5. 교사 대시보드 들판 배경 (teacher-meadow.js가 있는 교사 화면에서만). 이 기기에 저장, 곧바로 반영
+  const meadow = typeof TeacherMeadow !== 'undefined' ? TeacherMeadow : null;
+  let meadowField = null;
+  if (meadow) {
+    meadowField = field(form, '대시보드 배경 움직임', 'meadowMotion', meadow.preference(), 'select');
+    option(meadowField, 'on', '움직이기 (날씨·바람 반영)');
+    option(meadowField, 'still', '멈춰 두기');
+    option(meadowField, 'off', '끄기 (배경 없이)');
+    meadowField.value = meadow.preference();
+    meadowField.onchange = () => meadow.setPreference(meadowField.value);
+  }
+
   box.append(form);
 
   presetField.onchange = () => {
@@ -103,6 +115,7 @@ function renderViewSettingsPanel(parent) {
     lineField.value = def.lineHeight;
     contrastField.checked = false;
     saveViewSettings(def);
+    if (meadowField) { meadowField.value = 'on'; meadow.setPreference('on'); }
     notice('화면 설정을 기본값으로 초기화했습니다.');
   }, true));
 
