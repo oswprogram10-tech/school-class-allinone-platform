@@ -5,10 +5,22 @@
   const loginForm = $('login-form'), registerForm = $('register-form');
   const acceptForm = $('accept-invite-form');
   const status = $('auth-status'), portalStatus = $('portal-status');
-  const messagesPanel = $('messages-panel'), noticesPanel = $('notices-panel');
+  const homePanel = $('home-panel'), recordsPanel = $('records-panel');
+  const messagesPanel = $('messages-panel'), noticesPanel = $('notices-panel'), mePanel = $('me-panel');
+  const panel = $('gp-panel'), kidSheet = $('gp-kid-sheet');
+  const deck = $('gp-deck'), track = $('gp-track');
+  const secs = [...track.children];
+  const TABS = ['home', 'records', 'messages', 'notices', 'me'];
+  const TAB_NAMES = ['홈', '주간 기록', '메시지', '가정통신문', '내 정보'];
+  const MARKS = ['green', 'blue', 'yellow', 'pink', 'orange'];
+  const WEEK = 7 * 24 * 60 * 60 * 1000;
   let mode = 'login';
   let savedInvite = '';
   let inbox = null;
+  let home = null;
+  // i: 지금 보는 메뉴, kid: 고른 자녀 연결(all = 모두), filter: 가정통신문 거르기, sheet: 상세 판에 띄운 것, pick: 고른 회신
+  const state = {i: 0, kid: 'all', filter: 'all', sheet: null, pick: {}};
+  let toastTimer = 0;
 
   async function request(path, payload) {
     const response = await fetch('/api/essay/guardian/' + path, {
@@ -42,31 +54,299 @@
     status.textContent = '';
   }
 
+  /* ---------- 작은 도구 ---------- */
   function node(tag, text, className) {
     const item = document.createElement(tag);
     if (text) item.textContent = text;
     if (className) item.className = className;
     return item;
   }
+  function button(text, className) {
+    const item = node('button', text, className);
+    item.type = 'button';
+    return item;
+  }
+  function mark(text, color) { return node('span', text, 'hl ' + (color || 'y')); }
+  function say(text) {
+    portalStatus.textContent = text;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { portalStatus.textContent = ''; }, 5000);
+  }
+  function fmt(value) {
+    if (!value) return '';
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString('ko-KR');
+  }
+  function short(value) {
+    if (!value) return '';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return String(value);
+    return date.toDateString() === new Date().toDateString()
+      ? date.toLocaleTimeString('ko-KR', {hour: 'numeric', minute: '2-digit'})
+      : date.toLocaleDateString('ko-KR', {month: 'long', day: 'numeric'});
+  }
+  function recent(value) {
+    const time = new Date(value || '').getTime();
+    return !Number.isNaN(time) && Date.now() - time < WEEK;
+  }
+  function colorOf(linkId) {
+    const index = (home?.links || []).findIndex(link => link.id === linkId);
+    return MARKS[(index < 0 ? 0 : index) % MARKS.length];
+  }
+  function avatar(link) {
+    const item = node('span', (link.student_name || '학생').slice(0, 1), 'gp-av');
+    item.style.setProperty('--c', 'var(--gp-mark-' + colorOf(link.id) + ')');
+    item.setAttribute('aria-hidden', 'true');
+    return item;
+  }
+  const picked = link => state.kid === 'all' || state.kid === link.id;
+  const homeLinks = () => (home?.links || []).filter(picked);
+  const inboxLinks = () => (inbox?.links || []).filter(picked);
+  const unreadOf = link => (link.messages || []).filter(message => message.sender_role === 'teacher' && !message.guardian_read_at);
+  const noticeKey = (link, notice) => link.id + ':' + notice.id;
 
-  function renderHome(data) {
-    authPanel.hidden = true;
-    portal.hidden = false;
-    $('guardian-email').textContent = data.guardian?.email || '';
+  function head(index, titleParts, lede) {
+    const box = node('div', null, 'gp-head');
+    const idx = node('p', null, 'gp-idx');
+    idx.append(node('b', String(index + 1).padStart(2, '0')), node('span', TAB_NAMES[index]));
+    const title = node('h3');
+    title.tabIndex = -1;
+    title.append(...titleParts);
+    box.append(idx, title);
+    if (lede) box.append(node('p', lede));
+    return box;
+  }
+  function nextButton(index) {
+    const last = index === TABS.length - 1;
+    const target = last ? 0 : index + 1;
+    const next = button(null, 'gp-next');
+    const label = node('span');
+    label.append(node('span', (last ? '처음으로 · ' : '다음 · ') + String(target + 1).padStart(2, '0')), node('b', TAB_NAMES[target]));
+    next.append(label, node('span', last ? '↑' : '↓', 'arrow'));
+    next.addEventListener('click', () => goTo(target, {focus: true}));
+    return next;
+  }
+
+  /* ---------- 한 번에 한 메뉴: 메뉴 안 내용을 끝까지 본 뒤 한 번 더 굴리면 다음 메뉴 ---------- */
+  const scroller = () => secs[state.i].firstElementChild;
+  const atTop = sc => sc.scrollTop <= 1;
+  const atBottom = sc => sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 1;
+  let lockUntil = 0, lastWheel = 0, lastInner = 0;
+
+  function goTo(n, {focus = false} = {}) {
+    n = Math.max(0, Math.min(TABS.length - 1, n));
+    const moved = n !== state.i;
+    state.i = n;
+    document.documentElement.style.setProperty('--gp-i', n);
+    secs.forEach((sec, k) => { sec.inert = k !== n; });
+    if (moved) lockUntil = performance.now() + 750;
+    renderNav();
+    history.replaceState(null, '', location.pathname + location.search + '#' + TABS[n]);
+    if (focus) setTimeout(() => secs[n].querySelector('h3')?.focus({preventScroll: true}), 60);
+  }
+
+  deck.addEventListener('wheel', event => {
+    if (Math.abs(event.deltaY) < Math.abs(event.deltaX) || Math.abs(event.deltaY) < 2) return;
+    const now = performance.now(), gap = now - lastWheel; lastWheel = now;
+    const sc = scroller(), down = event.deltaY > 0;
+    if (down ? !atBottom(sc) : !atTop(sc)) { lastInner = now; return; }
+    event.preventDefault();
+    // 한 동작에 한 메뉴만: 이어지는 관성 휠은 무시
+    if (now < lockUntil || gap < 180 || now - lastInner < 350) return;
+    goTo(state.i + (down ? 1 : -1));
+  }, {passive: false});
+
+  let touch = null;
+  deck.addEventListener('touchstart', event => {
+    const sc = scroller();
+    touch = {y: event.touches[0].clientY, x: event.touches[0].clientX, top: atTop(sc), bottom: atBottom(sc)};
+  }, {passive: true});
+  deck.addEventListener('touchend', event => {
+    if (!touch) return;
+    const dy = touch.y - event.changedTouches[0].clientY, dx = touch.x - event.changedTouches[0].clientX;
+    if (Math.abs(dy) > 60 && Math.abs(dy) > Math.abs(dx) * 1.5 && performance.now() > lockUntil) {
+      if (dy > 0 && touch.bottom) goTo(state.i + 1);
+      if (dy < 0 && touch.top) goTo(state.i - 1);
+    }
+    touch = null;
+  });
+  document.addEventListener('keydown', event => {
+    if (portal.hidden || document.querySelector('dialog[open]')) return;
+    if (event.target.closest('input, textarea, select, button')) return;
+    const sc = scroller();
+    if ((event.key === 'PageDown' || (event.key === ' ' && !event.shiftKey)) && atBottom(sc)) { event.preventDefault(); goTo(state.i + 1, {focus: true}); }
+    if ((event.key === 'PageUp' || (event.key === ' ' && event.shiftKey)) && atTop(sc)) { event.preventDefault(); goTo(state.i - 1, {focus: true}); }
+  });
+
+  /* ---------- 메뉴 표시·자녀 고르기 ---------- */
+  function renderNav() {
+    const unread = inboxLinks().filter(link => unreadOf(link).length).length;
+    const waiting = inboxLinks().reduce((sum, link) => sum + (link.notices || []).filter(notice => !notice.reply).length, 0);
+    const counts = {messages: unread, notices: waiting};
+    document.querySelectorAll('[data-guardian-tab]').forEach(tab => {
+      const name = tab.dataset.guardianTab;
+      if (TABS.indexOf(name) === state.i) tab.setAttribute('aria-current', 'true');
+      else tab.removeAttribute('aria-current');
+      tab.querySelector('.gp-count')?.remove();
+      if (counts[name]) {
+        const count = node('span', String(counts[name]), 'gp-count');
+        count.setAttribute('aria-label', counts[name] + '개 확인 필요');
+        tab.append(count);
+      }
+    });
+    $('gp-progress-now').textContent = String(state.i + 1).padStart(2, '0');
+  }
+
+  function pickKid(id) {
+    state.kid = id;
+    state.filter = 'all';
+    if (kidSheet.open) kidSheet.close();
+    renderAll();
+  }
+
+  function renderKids() {
+    const box = $('gp-kids'), pick = $('gp-kid-pick');
+    box.replaceChildren();
+    pick.replaceChildren();
+    const links = home?.links || [];
+    box.classList.toggle('many', links.length >= 3);
+    if (links.length < 2) return;
+    const all = button('모두 보기', 'gp-kid all');
+    all.setAttribute('aria-pressed', String(state.kid === 'all'));
+    all.addEventListener('click', () => pickKid('all'));
+    box.append(all);
+    for (const link of links) {
+      const chip = button(null, 'gp-kid' + (link.status === 'active' ? '' : ' pending'));
+      chip.append(avatar(link), node('span', (link.student_name || '학생') + (link.status === 'active' ? '' : ' · 확인 중')));
+      chip.setAttribute('aria-pressed', String(state.kid === link.id));
+      chip.addEventListener('click', () => pickKid(link.id));
+      box.append(chip);
+    }
+    // 자녀가 셋 이상이면 좁은 화면에서는 한 버튼으로 모아 아래 시트에서 고른다
+    const current = links.find(link => link.id === state.kid);
+    const switcher = button(null, 'gp-switch');
+    switcher.append(current ? avatar(current) : node('span', '모', 'gp-av all'),
+      node('span', current ? current.student_name || '학생' : '모두 보기'), node('span', '바꾸기', 'sub'));
+    switcher.addEventListener('click', () => kidSheet.showModal());
+    box.append(switcher);
+    const options = [{id: 'all', student_name: '모두 보기', class_name: links.length + '명의 소식을 함께 봐요'}, ...links];
+    for (const link of options) {
+      const row = button(null, 'gp-pick');
+      row.setAttribute('role', 'radio');
+      row.setAttribute('aria-checked', String(state.kid === link.id));
+      const text = node('span');
+      text.append(node('b', link.student_name || '학생'), node('span', link.class_name || '학급', 'sub'));
+      row.append(link.id === 'all' ? node('span', '모', 'gp-av all') : avatar(link), text);
+      if (state.kid === link.id) row.append(node('span', '✓', 'ok'));
+      row.addEventListener('click', () => pickKid(link.id));
+      pick.append(row);
+    }
+  }
+
+  /* ---------- 01 홈 ---------- */
+  function todoItem(title, meta, tag, onOpen) {
+    const item = button(null, 'gp-item');
+    const line = node('span', null, 't');
+    if (tag) line.append(tag);
+    line.append(node('span', title));
+    item.append(line, node('span', meta, 'm'), node('span', '→', 'go'));
+    item.addEventListener('click', onOpen);
+    return item;
+  }
+  function group(title, items) {
+    const box = node('details', null, 'gp-group');
+    box.open = true;
+    box.append(node('summary', title + ' · ' + items.length));
+    box.append(...items);
+    return box;
+  }
+
+  function renderHomePanel() {
+    homePanel.replaceChildren();
+    const links = inboxLinks();
+    const waiting = [], unread = [];
+    for (const link of links) {
+      for (const notice of link.notices || []) if (!notice.reply) waiting.push([link, notice]);
+      if (unreadOf(link).length) unread.push(link);
+    }
+    const reports = homeLinks().flatMap(link => (link.reports || []).map(report => [link, report]));
+    const fresh = reports.filter(([, report]) => recent(report.created_at));
+    const total = waiting.length + unread.length;
+    homePanel.append(head(0, total
+      ? ['확인할 것이 ', mark(total + '개', 'y'), ' 있어요']
+      : ['새로 확인할 것은 ', mark('없어요', 'g')],
+      total ? '회신이 필요한 가정통신문과 읽지 않은 메시지를 모았어요.' : '선생님이 새 소식을 보내면 이곳에 모아 보여 드려요.'));
+
+    const stats = node('div', null, 'gp-stats');
+    for (const [count, label, target] of [[waiting.length, '회신할 가정통신문', 3], [unread.length, '읽지 않은 대화', 2], [fresh.length, '최근 7일 새 기록', 1]]) {
+      const stat = button(null, 'gp-stat' + (count ? '' : ' zero'));
+      stat.append(node('b', String(count)), node('span', label));
+      stat.addEventListener('click', () => goTo(target, {focus: true}));
+      stats.append(stat);
+    }
+    homePanel.append(stats);
+
+    const grid = node('div', null, 'gp-home-grid');
+    const todo = node('section', null, 'card');
+    todo.append(node('h4', '할 일', 'card-title'));
+    if (!total && !fresh.length) todo.append(node('p', '지금은 확인할 일이 없어요.', 'empty-state'));
+    if (waiting.length) todo.append(group('회신 기다리는 가정통신문', waiting.map(([link, notice]) =>
+      todoItem(notice.title || '가정통신문', (link.student_name || '학생') + ' · ' + short(notice.published_at),
+        node('span', notice.kind === 'consent' ? '동의 요청' : '안내', 'pill ' + (notice.kind === 'consent' ? 'o' : 'b')),
+        () => openNotice(link.id, notice.id)))));
+    if (unread.length) todo.append(group('읽지 않은 메시지', unread.map(link =>
+      todoItem((link.student_name || '학생') + ' 담당 교사', '새 메시지 ' + unreadOf(link).length + '개', null, () => openThread(link.id)))));
+    if (fresh.length) todo.append(group('최근 7일 새 기록', fresh.map(([link, report]) =>
+      todoItem('주간 배움 요약', (link.student_name || '학생') + ' · ' + (report.week_start || '') + ' ~ ' + (report.week_end || ''), null, () => goTo(1, {focus: true})))));
+    const pending = homeLinks().filter(link => link.status !== 'active');
+    if (pending.length) todo.append(group('연결 확인 중', pending.map(link =>
+      todoItem(link.student_name || '학생', '담당 교사가 연결을 확인하고 있습니다.', null, () => goTo(4, {focus: true})))));
+
+    const latest = node('section', null, 'card');
+    latest.append(node('h4', '최근 메시지', 'card-title'));
+    const withMessages = links.filter(link => link.messages?.length);
+    if (!withMessages.length) latest.append(node('p', '아직 주고받은 메시지가 없습니다.', 'empty-state'));
+    for (const link of withMessages) {
+      const last = link.messages[link.messages.length - 1];
+      const preview = node('div', null, 'gp-preview');
+      preview.append(node('span', (link.student_name || '학생') + ' · ' + (last.sender_role === 'teacher' ? '담당 교사' : '보호자(나)') + ' · ' + short(last.created_at), 'who'),
+        node('p', last.body || ''));
+      const open = button('대화 열기', 'text-button');
+      open.addEventListener('click', () => openThread(link.id));
+      preview.append(open);
+      latest.append(preview);
+    }
+    grid.append(todo, latest);
+    homePanel.append(grid, nextButton(0));
+  }
+
+  /* ---------- 02 주간 기록 ---------- */
+  function renderHome() {
+    const headBox = recordsPanel.querySelector('[data-head="records"]');
+    const links = homeLinks();
+    const reports = links.flatMap(link => link.reports || []);
+    headBox.replaceChildren(head(1, ['선생님이 고른 ', mark('배움 기록', 'g')],
+      '담당 교사가 직접 확인하고 공유한 주간 요약만 보여 드려요.'));
+    const mini = node('div', null, 'gp-mini');
+    for (const [label, count] of [['공유된 주간 요약', reports.length], ['학습 기록', reports.reduce((sum, report) => sum + (report.records?.length || 0), 0)], ['최근 7일', reports.filter(report => recent(report.created_at)).length]]) {
+      const box = node('div', null, 'card');
+      box.append(node('span', label), node('b', String(count)));
+      mini.append(box);
+    }
+    headBox.append(mini);
     const root = $('children-list');
     root.replaceChildren();
-    if (!data.links?.length) {
+    if (!home?.links?.length) {
       root.append(node('p', '아직 자녀 연결 요청이 없습니다. 담당 교사에게 연결 초대를 요청해 주세요.', 'empty-state'));
-      return;
     }
-    for (const child of data.links) {
+    for (const child of links) {
       const card = node('article', null, 'child-card');
       const heading = node('div', null, 'child-heading');
       const title = node('div');
       title.append(node('h3', child.student_name || '학생'), node('p', child.class_name || '학급'));
       const badge = node('span', child.status === 'active' ? '교사 승인 완료' : '교사 승인 대기',
         'badge' + (child.status === 'active' ? ' active' : ''));
-      heading.append(title, badge);
+      heading.append(avatar(child), title, badge);
       card.append(heading);
       if (child.status !== 'active') {
         card.append(node('p', '담당 교사가 연결을 확인하고 있습니다. 승인되면 이곳에 공유된 주간 기록이 표시됩니다.', 'empty-state'));
@@ -76,7 +356,9 @@
         }
         for (const report of child.reports || []) {
           const reportCard = node('section', null, 'report-card');
-          reportCard.append(node('h4', '주간 배움 요약'),
+          const titleRow = node('h4', '주간 배움 요약 ');
+          if (recent(report.created_at)) titleRow.append(node('span', '새 기록', 'pill fill-y'));
+          reportCard.append(titleRow,
             node('p', `${report.week_start || ''} ~ ${report.week_end || ''}`, 'report-date'),
             node('p', report.summary, 'report-summary'));
           if (report.records?.length) {
@@ -93,8 +375,10 @@
           card.append(reportCard);
         }
         for (const summary of child.wellbeing_summaries || []) {
-          const summaryCard = node('section', null, 'report-card');
-          summaryCard.append(node('h4', '마음 지원 요약'),
+          const summaryCard = node('details', null, 'report-card calm');
+          const summaryHead = node('summary');
+          summaryHead.append(node('h4', '마음 지원 요약'), node('span', null, 'hint'));
+          summaryCard.append(summaryHead,
             node('p', `${summary.period_start || ''} ~ ${summary.period_end || ''}`, 'report-date'),
             node('p', summary.summary, 'report-summary'),
             node('p', '선생님이 직접 작성한 요약입니다. 감정 체크인 원문과 메모는 포함되지 않습니다.', 'report-date'));
@@ -103,178 +387,334 @@
       }
       root.append(card);
     }
+    recordsPanel.querySelector('[data-next="records"]').replaceChildren(nextButton(1));
   }
 
-  async function loadHome() {
-    const data = await request('home');
-    renderHome(data);
+  /* ---------- 03 메시지 ---------- */
+  function renderMessages() {
+    messagesPanel.replaceChildren(head(2, ['담임선생님과 1:1 ', mark('메시지', 'b')],
+      '선생님과 주고받은 이야기를 자녀별로 모았어요.'));
+    const links = inboxLinks();
+    if (!links.length) {
+      messagesPanel.append(node('p', '교사가 승인한 자녀 연결이 있어야 메시지를 주고받을 수 있습니다.', 'empty-state'), nextButton(2));
+      return;
+    }
+    messagesPanel.append(node('p', '보낸 메시지는 담당 교사만 볼 수 있어요. 급한 일은 학교로 전화해 주세요.', 'gp-guide'));
+    const list = node('div', null, 'gp-list');
+    for (const link of links) {
+      const unread = unreadOf(link).length;
+      const last = link.messages?.[link.messages.length - 1];
+      const row = button(null, 'gp-row' + (unread ? ' unread' : ''));
+      const text = node('span');
+      const name = node('b', (link.student_name || '학생') + ' 담당 교사');
+      text.append(name, node('span', last ? last.body || '' : '아직 주고받은 메시지가 없습니다.', 'sub'));
+      const side = node('span', null, 'side');
+      side.append(node('span', last ? short(last.created_at) : link.class_name || ''));
+      if (unread) side.append(node('span', '새 ' + unread, 'pill o'));
+      row.append(avatar(link), text, side);
+      row.addEventListener('click', () => openThread(link.id));
+      list.append(row);
+    }
+    messagesPanel.append(list, nextButton(2));
   }
 
-  function fmt(value) {
-    if (!value) return '';
-    const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString('ko-KR');
+  /* ---------- 04 가정통신문 ---------- */
+  function renderNotices() {
+    noticesPanel.replaceChildren(head(3, ['회신이 필요한 ', mark('가정통신문', 'y')],
+      '읽음과 회신은 따로 기록돼요. 동의 요청은 직접 골라 회신해 주세요.'));
+    const links = inboxLinks();
+    if (!links.length) {
+      noticesPanel.append(node('p', '교사가 승인한 자녀 연결이 있어야 가정통신문을 볼 수 있습니다.', 'empty-state'), nextButton(3));
+      return;
+    }
+    const all = links.flatMap(link => (link.notices || []).map(notice => [link, notice]))
+      .sort((a, b) => String(b[1].published_at || '').localeCompare(String(a[1].published_at || '')));
+    const filters = node('div', null, 'gp-filters');
+    filters.setAttribute('role', 'group');
+    filters.setAttribute('aria-label', '가정통신문 거르기');
+    for (const [value, label] of [['all', '전체'], ['waiting', '회신 필요'], ['done', '회신 완료']]) {
+      const count = value === 'all' ? all.length : all.filter(([, notice]) => value === 'done' ? notice.reply : !notice.reply).length;
+      const chip = button(label + ' ' + count, 'gp-filter');
+      chip.setAttribute('aria-pressed', String(state.filter === value));
+      chip.addEventListener('click', () => { state.filter = value; renderNotices(); });
+      filters.append(chip);
+    }
+    noticesPanel.append(filters);
+    const shown = all.filter(([, notice]) => state.filter === 'all' || (state.filter === 'done' ? notice.reply : !notice.reply));
+    if (!shown.length) noticesPanel.append(node('p', all.length ? '이 조건에 맞는 가정통신문이 없습니다.' : '아직 받은 가정통신문이 없습니다.', 'empty-state'));
+    const list = node('div', null, 'gp-list');
+    for (const [link, notice] of shown) {
+      const row = button(null, 'gp-row' + (notice.read_at ? '' : ' unread'));
+      const text = node('span');
+      const name = node('b');
+      if (!notice.read_at) name.append(node('span', null, 'gp-dot'));
+      name.append(node('span', notice.title || '가정통신문'));
+      text.append(name, node('span', (notice.kind === 'consent' ? '동의 요청' : '안내') + ' · ' + (link.student_name || '학생') + ' · ' + short(notice.published_at), 'sub'));
+      const side = node('span', null, 'side');
+      side.append(node('span', notice.reply ? '회신 완료' : '회신 필요', 'pill ' + (notice.reply ? 'ok' : 'fill-y')));
+      if (notice.version > 1) side.append(node('span', notice.version + '차 수정', 'pill mute'));
+      row.append(avatar(link), text, side);
+      row.addEventListener('click', () => openNotice(link.id, notice.id));
+      list.append(row);
+    }
+    noticesPanel.append(list, nextButton(3));
   }
 
+  /* ---------- 05 내 정보 ---------- */
+  function renderMe() {
+    mePanel.querySelector('[data-head="me"]').replaceChildren(head(4, ['내 ', mark('보호자 포털', 'p')], ''));
+    $('guardian-email').textContent = home?.guardian?.email || '';
+    const root = $('me-children');
+    root.replaceChildren();
+    if (!home?.links?.length) root.append(node('p', '아직 자녀 연결 요청이 없습니다. 담당 교사에게 연결 초대를 요청해 주세요.', 'empty-state'));
+    for (const link of home?.links || []) {
+      const row = node('div', null, 'gp-link-row');
+      const text = node('span');
+      text.append(node('b', link.student_name || '학생'), node('span', link.class_name || '학급', 'sub'));
+      row.append(avatar(link), text, node('span', link.status === 'active' ? '교사 승인 완료' : '교사 승인 대기', 'pill ' + (link.status === 'active' ? 'ok' : 'mute')));
+      root.append(row);
+      if (link.status !== 'active') {
+        const steps = node('ol', null, 'gp-steps');
+        for (const [label, sub, done, now] of [['가입 완료', '', true, false], ['이메일 인증 완료', '', true, false],
+          ['선생님 확인 중', '담당 교사가 연결을 확인하고 있습니다.', false, true], ['연결 완료', '승인되면 공유된 주간 기록이 표시됩니다.', false, false]]) {
+          const step = node('li', null, done ? 'done' : now ? 'now' : '');
+          const body = node('span', label);
+          if (sub) body.append(node('small', sub));
+          step.append(body, node('span', done ? '완료' : now ? '진행 중' : '대기', 'st'));
+          steps.append(step);
+        }
+        root.append(steps);
+      }
+    }
+    mePanel.querySelector('[data-next="me"]').replaceChildren(nextButton(4));
+  }
+
+  /* ---------- 상세 판: 대화 ---------- */
   function linkHeading(link) {
     const heading = node('div', null, 'thread-heading');
-    heading.append(node('h3', (link.student_name || '학생') + ' · ' + (link.class_name || '학급')),
+    heading.append(node('h4', (link.student_name || '학생') + ' · ' + (link.class_name || '학급')),
       node('p', '담당 교사가 승인한 연결입니다. 연결이 해제되면 이 대화와 가정통신문은 즉시 보이지 않습니다.', 'thread-meta'));
     return heading;
   }
-
-  function renderMessages() {
-    messagesPanel.replaceChildren();
-    if (!inbox?.links?.length) {
-      messagesPanel.append(node('p', '교사가 승인한 자녀 연결이 있어야 메시지를 주고받을 수 있습니다.', 'empty-state'));
-      return;
-    }
-    for (const link of inbox.links) {
-      const card = node('article', null, 'thread-card');
-      card.append(linkHeading(link));
-      const thread = node('div', null, 'message-thread');
-      if (!link.messages?.length) {
-        thread.append(node('p', '아직 주고받은 메시지가 없습니다.', 'empty-state'));
-      }
-      for (const message of link.messages || []) {
-        const row = node('div', null, 'message-row ' + (message.sender_role === 'teacher' ? 'from-teacher' : 'from-guardian'));
-        row.append(node('strong', message.sender_role === 'teacher' ? '담당 교사' : '보호자(나)'),
-          node('p', message.body || '', 'message-body'),
-          node('p', fmt(message.created_at), 'message-time'));
-        for (const translation of Object.values(message.translations || {})) {
-          const translated = node('div', null, 'message-translation');
-          translated.append(node('strong', '번역(' + translation.language + ')'), node('p', translation.text || ''));
-          row.append(translated);
-        }
-        thread.append(row);
-      }
-      card.append(thread);
-      const hasUnread = (link.messages || []).some(message =>
-        message.sender_role === 'teacher' && !message.guardian_read_at);
-      if (hasUnread) {
-        const read = node('button', '이 대화를 읽음으로 표시', 'secondary');
-        read.type = 'button';
-        read.setAttribute('data-read-link', link.id);
-        read.addEventListener('click', async () => {
-          read.disabled = true;
-          try {
-            await request('inbox-read', {link_id: link.id});
-            portalStatus.textContent = '이 대화의 새 메시지만 읽음으로 표시했습니다.';
-            await loadInbox();
-          } catch (error) { portalStatus.textContent = error.message; }
-          finally { read.disabled = false; }
-        });
-        card.append(read);
-      }
-      const form = node('form', null, 'reply-form');
-      const label = node('label', '메시지');
-      const textarea = node('textarea', null, '');
-      textarea.maxLength = 2000;
-      textarea.placeholder = '담당 교사에게 보낼 내용을 2000자 이내로 적어 주세요.';
-      label.append(textarea);
-      const submit = node('button', '메시지 보내기', 'secondary');
-      submit.type = 'submit';
-      form.append(label, submit);
-      form.addEventListener('submit', async event => {
-        event.preventDefault();
-        if (!textarea.value.trim()) { portalStatus.textContent = '보낼 메시지를 입력해 주세요.'; textarea.focus(); return; }
-        submit.disabled = true;
-        try {
-          await request('message-reply', {link_id: link.id, body: textarea.value.trim()});
-          textarea.value = '';
-          portalStatus.textContent = '메시지를 보냈습니다.';
-          await loadInbox();
-        } catch (error) { portalStatus.textContent = error.message; }
-        finally { submit.disabled = false; }
-      });
-      card.append(form);
-      messagesPanel.append(card);
-    }
+  function panelFrame(title, sub) {
+    const frame = node('div', null, 'gp-panel-in');
+    const top = node('div', null, 'gp-panel-head');
+    const heading = node('h2', title);
+    heading.id = 'gp-panel-title';
+    heading.append(node('span', sub, 'sub'));
+    const close = button('✕', 'gp-close');
+    close.setAttribute('aria-label', '닫기');
+    close.addEventListener('click', () => panel.close());
+    top.append(heading, close);
+    const body = node('div', null, 'gp-panel-body');
+    frame.append(top, body);
+    panel.replaceChildren(frame, portalStatus);   // 판이 열려 있는 동안 알림 글은 판 안에 보여야 가려지지 않는다
+    return {frame, body};
   }
 
-  function renderNotices() {
-    noticesPanel.replaceChildren();
-    if (!inbox?.links?.length) {
-      noticesPanel.append(node('p', '교사가 승인한 자녀 연결이 있어야 가정통신문을 볼 수 있습니다.', 'empty-state'));
-      return;
-    }
-    for (const link of inbox.links) {
-      const card = node('article', null, 'thread-card');
-      card.append(linkHeading(link));
-      if (!link.notices?.length) {
-        card.append(node('p', '아직 받은 가정통신문이 없습니다.', 'empty-state'));
-        noticesPanel.append(card);
-        continue;
+  function drawThread(link) {
+    const {frame, body} = panelFrame((link.student_name || '학생') + ' 담당 교사', link.class_name || '학급');
+    const card = node('article', null, 'thread-card');
+    card.append(linkHeading(link));
+    const thread = node('div', null, 'message-thread');
+    if (!link.messages?.length) thread.append(node('p', '아직 주고받은 메시지가 없습니다.', 'empty-state'));
+    for (const message of link.messages || []) {
+      const fresh = message.sender_role === 'teacher' && !message.guardian_read_at;
+      const row = node('div', null, 'message-row ' + (message.sender_role === 'teacher' ? 'from-teacher' : 'from-guardian') + (fresh ? ' unread' : ''));
+      row.append(node('strong', message.sender_role === 'teacher' ? '담당 교사' : '보호자(나)'),
+        node('p', message.body || '', 'message-body'),
+        node('p', fmt(message.created_at), 'message-time'));
+      for (const translation of Object.values(message.translations || {})) {
+        const translated = node('div', null, 'message-translation');
+        translated.append(node('strong', '번역(' + translation.language + ')'), node('p', translation.text || ''));
+        row.append(translated);
       }
-      for (const notice of link.notices) {
-        const box = node('section', null, 'notice-card');
-        box.append(node('h4', (notice.kind === 'consent' ? '동의 요청 · ' : '안내 · ') + notice.version + '차'),
-          node('h5', notice.title || '가정통신문'), node('p', notice.content || '', 'notice-content'),
-          node('p', notice.read_at ? '읽음 ' + fmt(notice.read_at) : '아직 읽지 않음', 'thread-meta'));
-        if (!notice.read_at) {
-          const read = node('button', '이 가정통신문 읽음 확인', 'secondary');
-          read.type = 'button';
-          read.setAttribute('data-read-notice', notice.id);
-          read.addEventListener('click', async () => {
-            read.disabled = true;
-            try {
-              await request('notice-read', {link_id: link.id, notice_id: notice.id,
-                version: notice.version});
-              portalStatus.textContent = '이 가정통신문만 읽음으로 기록했습니다. 읽음은 동의와 별개입니다.';
-              await loadInbox();
-            } catch (error) {
-              if (error.code === 'NOTICE_VERSION_CHANGED') {
-                portalStatus.textContent = '가정통신문이 수정되었거나 발행 취소되었습니다. 새 내용을 확인한 뒤 다시 읽어 주세요.';
-                await loadInbox();
-              } else portalStatus.textContent = error.message;
-            }
-            finally { read.disabled = false; }
-          });
-          box.append(read);
-        }
-        if (notice.reply) {
-          box.append(node('p', '내 회신: ' + notice.reply.choice_label + (notice.reply.updated_at ? ' · ' + fmt(notice.reply.updated_at) : ''), 'notice-reply-state'));
-          if (notice.reply.message) box.append(node('p', notice.reply.message, 'notice-reply-message'));
-        } else {
-          box.append(node('p', notice.kind === 'consent' ? '확인·동의·미동의 중 하나를 직접 선택해 주세요. 읽음만으로는 동의가 되지 않습니다.' : '확인을 선택하면 회신으로 기록됩니다. 읽음만으로는 회신이 되지 않습니다.', 'thread-meta'));
-        }
-        const messageLabel = node('label', '회신에 덧붙일 내용 (선택)');
-        const messageInput = node('textarea', null, '');
-        messageInput.maxLength = 500;
-        messageInput.placeholder = '500자 이내로 의견을 남길 수 있습니다.';
-        messageLabel.append(messageInput);
-        box.append(messageLabel);
-        const choices = node('div', null, 'notice-choices');
-        for (const choice of notice.choices || []) {
-          const action = node('button', choice.label, choice.value === 'disagree' ? 'secondary danger' : 'secondary');
-          action.type = 'button';
-          action.addEventListener('click', async () => {
-            action.disabled = true;
-            try {
-              await request('notice-reply', {link_id: link.id, notice_id: notice.id,
-                version: notice.version, choice: choice.value, message: messageInput.value.trim()});
-              portalStatus.textContent = '회신을 저장했습니다. 앱 회신은 학교의 공식 동의나 법적 전자서명을 대체하지 않습니다.';
-              await loadInbox();
-            } catch (error) {
-              if (error.code === 'NOTICE_VERSION_CHANGED') {
-                portalStatus.textContent = '가정통신문이 수정되었거나 발행 취소되었습니다. 새 내용을 확인한 뒤 다시 회신해 주세요.';
-                await loadInbox();
-              } else portalStatus.textContent = error.message;
-            }
-            finally { action.disabled = false; }
-          });
-          choices.append(action);
-        }
-        box.append(choices, node('p', notice.notice || '앱 회신은 학교의 공식 출처를 대체하지 않습니다.', 'notice-disclaimer'));
-        card.append(box);
-      }
-      noticesPanel.append(card);
+      thread.append(row);
     }
+    card.append(thread);
+    if (unreadOf(link).length) {
+      const action = node('div', null, 'read-action');
+      const read = button('이 대화를 읽음으로 표시', 'secondary');
+      read.setAttribute('data-read-link', link.id);
+      read.addEventListener('click', async () => {
+        read.disabled = true;
+        try {
+          await request('inbox-read', {link_id: link.id});
+          say('이 대화의 새 메시지만 읽음으로 표시했습니다.');
+          await loadInbox();
+        } catch (error) { say(error.message); }
+        finally { read.disabled = false; }
+      });
+      action.append(read, node('span', '열어 보기만 해서는 읽음으로 바뀌지 않아요.'));
+      card.append(action);
+    }
+    body.append(card);
+    const foot = node('div', null, 'gp-panel-foot');
+    const form = node('form', null, 'reply-form');
+    const label = node('label', '메시지');
+    const textarea = node('textarea', null, '');
+    textarea.id = 'gp-reply-text';
+    label.htmlFor = textarea.id;
+    textarea.maxLength = 2000;
+    textarea.rows = 1;
+    textarea.placeholder = '담당 교사에게 보낼 내용을 2000자 이내로 적어 주세요.';
+    const submit = node('button', '메시지 보내기', 'primary');
+    submit.type = 'submit';
+    const box = node('div', null, 'reply-box');
+    box.append(textarea, submit);
+    form.append(label, box);
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!textarea.value.trim()) { say('보낼 메시지를 입력해 주세요.'); textarea.focus(); return; }
+      submit.disabled = true;
+      try {
+        await request('message-reply', {link_id: link.id, body: textarea.value.trim()});
+        textarea.value = '';
+        say('메시지를 보냈습니다.');
+        await loadInbox();
+      } catch (error) { say(error.message); }
+      finally { submit.disabled = false; }
+    });
+    foot.append(form);
+    frame.append(foot);
+    requestAnimationFrame(() => { body.scrollTop = body.scrollHeight; });
+  }
+
+  /* ---------- 상세 판: 가정통신문 ---------- */
+  function versionChanged(action) {
+    say('가정통신문이 수정되었거나 발행 취소되었습니다. 새 내용을 확인한 뒤 다시 ' + action + ' 주세요.');
+  }
+
+  function drawNotice(link, notice) {
+    const {body} = panelFrame(notice.title || '가정통신문', (link.student_name || '학생') + ' · ' + (link.class_name || '학급'));
+    const box = node('section', null, 'notice-card');
+    const kind = node('h4');
+    kind.append(node('span', notice.kind === 'consent' ? '동의 요청' : '안내', 'pill ' + (notice.kind === 'consent' ? 'o' : 'b')),
+      node('span', notice.version + '차' + (notice.version > 1 ? ' · 내용이 수정됐어요' : '')),
+      node('span', short(notice.published_at)));
+    box.append(kind, node('h5', notice.title || '가정통신문'), node('p', notice.content || '', 'notice-content'));
+    const readRow = node('div', null, 'read-action');
+    readRow.append(node('span', notice.read_at ? '읽음 ' + fmt(notice.read_at) : '아직 읽지 않음', 'thread-meta'));
+    if (!notice.read_at) {
+      const read = button('이 가정통신문 읽음 확인', 'secondary');
+      read.setAttribute('data-read-notice', notice.id);
+      read.addEventListener('click', async () => {
+        read.disabled = true;
+        try {
+          await request('notice-read', {link_id: link.id, notice_id: notice.id,
+            version: notice.version});
+          say('이 가정통신문만 읽음으로 기록했습니다. 읽음은 동의와 별개입니다.');
+          await loadInbox();
+        } catch (error) {
+          if (error.code === 'NOTICE_VERSION_CHANGED') { versionChanged('읽어'); await loadInbox(); }
+          else say(error.message);
+        }
+        finally { read.disabled = false; }
+      });
+      readRow.prepend(read);
+    }
+    box.append(readRow);
+    if (notice.reply) {
+      box.append(node('p', '내 회신: ' + notice.reply.choice_label + (notice.reply.updated_at ? ' · ' + fmt(notice.reply.updated_at) : ''), 'notice-reply-state'));
+      if (notice.reply.message) box.append(node('p', notice.reply.message, 'notice-reply-message'));
+    }
+    box.append(node('p', notice.kind === 'consent' ? '확인·동의·미동의 중 하나를 직접 선택해 주세요. 읽음만으로는 동의가 되지 않습니다.' : '확인을 선택하면 회신으로 기록됩니다. 읽음만으로는 회신이 되지 않습니다.', 'notice-hint'));
+
+    const key = noticeKey(link, notice);
+    const form = node('form', null, 'notice-reply-form');
+    const set = node('fieldset');
+    set.append(node('legend', notice.reply ? '회신 바꾸기' : '회신 고르기'));
+    const choices = node('div', null, 'notice-choices');
+    for (const choice of notice.choices || []) {
+      const option = button(choice.label, '');
+      option.dataset.choice = choice.value;
+      option.setAttribute('aria-pressed', String(state.pick[key] === choice.value));
+      option.addEventListener('click', () => { state.pick[key] = choice.value; drawSheet(); });
+      choices.append(option);
+    }
+    set.append(choices);
+    form.append(set);
+    if (state.pick[key]) {
+      const messageLabel = node('label', '회신에 덧붙일 내용 (선택)');
+      const messageInput = node('textarea', null, '');
+      messageInput.maxLength = 500;
+      messageInput.rows = 2;
+      messageInput.placeholder = '500자 이내로 의견을 남길 수 있습니다.';
+      messageLabel.append(messageInput);
+      const split = node('div', null, 'notice-split');
+      const cancel = button('취소', 'secondary');
+      cancel.addEventListener('click', () => { delete state.pick[key]; drawSheet(); });
+      const send = node('button', '회신 보내기', 'primary');
+      send.type = 'submit';
+      split.append(cancel, send);
+      form.append(messageLabel, split);
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        send.disabled = true;
+        try {
+          await request('notice-reply', {link_id: link.id, notice_id: notice.id,
+            version: notice.version, choice: state.pick[key], message: messageInput.value.trim()});
+          delete state.pick[key];
+          say('회신을 저장했습니다. 앱 회신은 학교의 공식 동의나 법적 전자서명을 대체하지 않습니다.');
+          await loadInbox();
+        } catch (error) {
+          if (error.code === 'NOTICE_VERSION_CHANGED') { delete state.pick[key]; versionChanged('회신해'); await loadInbox(); }
+          else say(error.message);
+        }
+        finally { send.disabled = false; }
+      });
+    }
+    box.append(form, node('p', notice.notice || inbox?.notice || '앱 회신은 학교의 공식 출처를 대체하지 않습니다.', 'notice-disclaimer'));
+    body.append(box);
+  }
+
+  function drawSheet() {
+    if (!state.sheet) return;
+    const link = (inbox?.links || []).find(item => item.id === state.sheet.link);
+    const notice = state.sheet.notice && link?.notices?.find(item => item.id === state.sheet.notice);
+    if (!link || (state.sheet.notice && !notice)) { panel.close(); return; }
+    const scroll = panel.querySelector('.gp-panel-body')?.scrollTop;
+    if (notice) drawNotice(link, notice); else drawThread(link);
+    if (notice && scroll) panel.querySelector('.gp-panel-body').scrollTop = scroll;
+  }
+  function openThread(linkId) {
+    state.sheet = {link: linkId};
+    drawSheet();
+    if (!panel.open) panel.showModal();
+  }
+  function openNotice(linkId, noticeId) {
+    state.sheet = {link: linkId, notice: noticeId};
+    drawSheet();
+    if (!panel.open) panel.showModal();
+  }
+  panel.addEventListener('close', () => { state.sheet = null; portal.append(portalStatus); });
+  for (const dialog of [panel, kidSheet]) {
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  }
+
+  /* ---------- 불러오기 ---------- */
+  function renderAll() {
+    renderKids();
+    renderHomePanel();
+    renderHome();
+    renderMessages();
+    renderNotices();
+    renderMe();
+    renderNav();
   }
 
   function renderInbox() {
-    renderMessages();
-    renderNotices();
+    renderAll();
+    if (panel.open) drawSheet();
+  }
+
+  async function loadHome() {
+    home = await request('home');
+    if (state.kid !== 'all' && !home.links?.some(link => link.id === state.kid)) state.kid = 'all';
+    authPanel.hidden = true;
+    portal.hidden = false;
+    document.body.classList.add('gp-in-portal');
+    renderAll();
   }
 
   async function loadInbox() {
@@ -286,25 +726,19 @@
     await loadHome();
     try { await loadInbox(); }
     catch (error) {
-      portalStatus.textContent = '메시지와 가정통신문을 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
+      say('메시지와 가정통신문을 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
     }
   }
 
   function showPortalTab(next) {
-    document.querySelectorAll('[data-guardian-tab]').forEach(tab => {
-      const active = tab.dataset.guardianTab === next;
-      tab.classList.toggle('is-active', active);
-      tab.setAttribute('aria-selected', String(active));
-    });
-    $('records-panel').hidden = next !== 'records';
-    messagesPanel.hidden = next !== 'messages';
-    noticesPanel.hidden = next !== 'notices';
+    goTo(Math.max(0, TABS.indexOf(next)), {focus: true});
   }
 
   document.querySelectorAll('.tab[data-mode]').forEach(tab => tab.addEventListener('click', () => showMode(tab.dataset.mode)));
   document.querySelectorAll('[data-guardian-tab]').forEach(tab => {
     tab.addEventListener('click', () => showPortalTab(tab.dataset.guardianTab));
   });
+  goTo(Math.max(0, TABS.indexOf(location.hash.slice(1))));
   const invite = new URLSearchParams(location.search).get('invite');
   if (invite) {
     savedInvite = invite;
@@ -323,7 +757,9 @@
       await request('login', {email:loginForm.elements.email.value.trim(), password:loginForm.elements.password.value});
       loginForm.elements.password.value = '';
       if (savedInvite) acceptForm.elements.invite_code.value = savedInvite;
+      status.textContent = '';
       await loadPortal();
+      goTo(savedInvite ? 4 : 0, {focus: true});
     } catch (error) {
       status.textContent = error.code === 'EMAIL_VERIFICATION_REQUIRED'
         ? '이메일 인증이 필요합니다. 인증 메일의 링크를 누른 뒤 다시 로그인해 주세요.'
@@ -368,12 +804,15 @@
     try {
       await request('logout', {});
       inbox = null;
-      messagesPanel.replaceChildren();
-      noticesPanel.replaceChildren();
+      home = null;
+      state.kid = 'all'; state.filter = 'all'; state.pick = {};
+      if (panel.open) panel.close();
+      if (kidSheet.open) kidSheet.close();
       portalStatus.textContent = '';
-      showPortalTab('records');
+      goTo(0);
+      document.body.classList.remove('gp-in-portal');
       portal.hidden = true; authPanel.hidden = false; loginForm.reset(); showMode('login');
-    } catch (error) { status.textContent = '로그아웃 요청이 완료되지 않았습니다. 연결을 확인한 뒤 다시 시도해 주세요.'; }
+    } catch (error) { say('로그아웃 요청이 완료되지 않았습니다. 연결을 확인한 뒤 다시 시도해 주세요.'); }
   });
 
   acceptForm.addEventListener('submit', async event => {
@@ -383,10 +822,10 @@
     submit.disabled = true;
     try {
       const result = await request('accept-invite', {invite_code:acceptForm.elements.invite_code.value.trim()});
-      status.textContent = result.message;
       acceptForm.reset();
       await loadPortal();
-    } catch (error) { status.textContent = error.message; }
+      say(result.message);
+    } catch (error) { say(error.message); }
     finally { submit.disabled = false; }
   });
 

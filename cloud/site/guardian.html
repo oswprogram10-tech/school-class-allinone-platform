@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="교사가 승인한 자녀의 주간 학습 요약과 포트폴리오를 확인합니다.">
   <title>보호자 포털 · 생각쑥쑥</title>
   <link rel="icon" href="data:,">
@@ -13,37 +13,36 @@
   <script defer src="/guardian.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="/">생각쑥쑥</a>
-    <a class="home-link" href="/notifications.html">알림 설정</a>
-    <a class="home-link" href="/">홈으로</a>
-    <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">어두운 화면</button>
-  </header>
-  <main class="portal-shell">
-    <section class="intro" aria-labelledby="page-title">
+  <!-- 로그인·가입: 문장 속 단어가 바람에 넘어가는 책장처럼 펄럭이며 내려앉는다(다른 글씨는 가리지 않음). -->
+  <section class="panel gp-login" id="auth-panel" aria-labelledby="page-title">
+    <div class="gp-login-in">
+      <a class="brand" href="/">생각쑥쑥<small>보호자</small></a>
       <p class="eyebrow">보호자 포털</p>
-      <h1 id="page-title">아이의 배움을<br>함께 살펴보세요.</h1>
-      <p>교사가 직접 연결을 승인하고 공유한 주간 학습 기록만 보여드립니다. 성적 자동 공유와 외부 문자·메일 알림은 제공하지 않습니다.</p>
-      <div class="intro-note"><span aria-hidden="true">✓</span><span>자녀 연결은 초대 코드, 이메일 인증, 교사 승인을 거칩니다.</span></div>
-    </section>
+      <h1 id="page-title" class="manuscript">아이의 배움은 교실에서 끝나지 않아요. 선생님이 고른
+        <span class="flip g" data-d="1"><span class="pg p3" aria-hidden="true">배움 기록</span><span class="pg p2" aria-hidden="true">배움 기록</span><span class="pg p1">배움 기록</span></span>,
+        담임선생님과의 1:1
+        <span class="flip b" data-d="2"><span class="pg p3" aria-hidden="true">메시지</span><span class="pg p2" aria-hidden="true">메시지</span><span class="pg p1">메시지</span></span>,
+        회신이 필요한
+        <span class="flip y" data-d="3"><span class="pg p3" aria-hidden="true">가정통신문</span><span class="pg p2" aria-hidden="true">가정통신문</span><span class="pg p1">가정통신문</span></span>까지
+        한곳에서 보고, 집에서도 함께
+        <span class="flip o" data-d="4"><span class="pg p3" aria-hidden="true">쑥쑥</span><span class="pg p2" aria-hidden="true">쑥쑥</span><span class="pg p1">쑥쑥</span></span>
+        <span class="soft">자라도록 이어 가세요.</span></h1>
 
-    <section class="panel" id="auth-panel" aria-labelledby="auth-title">
       <div class="panel-heading">
-        <p class="eyebrow">보호자 계정</p>
-        <h2 id="auth-title">로그인</h2>
-        <p id="auth-description">등록한 이메일과 비밀번호로 로그인합니다.</p>
+        <h2 id="auth-title" class="sr-only">로그인</h2>
+        <p id="auth-description" class="sr-only">등록한 이메일과 비밀번호로 로그인합니다.</p>
       </div>
       <div class="tabs" role="tablist" aria-label="보호자 계정 메뉴">
         <button class="tab is-active" type="button" role="tab" aria-selected="true" data-mode="login">로그인</button>
         <button class="tab" type="button" role="tab" aria-selected="false" data-mode="register">초대 코드로 가입</button>
       </div>
-      <form id="login-form" class="form-stack">
-        <label>이메일<input name="email" type="email" autocomplete="username" required maxlength="254"></label>
-        <label>비밀번호<input name="password" type="password" autocomplete="current-password" required maxlength="200"></label>
+      <form id="login-form" class="form-stack form-row">
+        <label>이메일<input name="email" type="email" autocomplete="username" required maxlength="254" placeholder="이메일"></label>
+        <label>비밀번호<input name="password" type="password" autocomplete="current-password" required maxlength="200" placeholder="비밀번호"></label>
         <button class="primary" type="submit">보호자 포털 로그인</button>
         <button class="text-button" id="reset-password" type="button">비밀번호를 잊으셨나요?</button>
       </form>
-      <form id="register-form" class="form-stack" hidden>
+      <form id="register-form" class="form-stack form-grid" hidden>
         <p class="form-help">교사가 알려준 보호자 초대 코드를 입력해 주세요. 가입 후 이메일 인증과 교사 승인을 마치면 자녀 기록을 볼 수 있습니다.</p>
         <label>보호자 이름<input name="name" autocomplete="name" required maxlength="80"></label>
         <label>초대 코드<input name="invite_code" autocomplete="off" required maxlength="128"></label>
@@ -52,31 +51,80 @@
         <button class="primary" type="submit">계정 만들기</button>
       </form>
       <p class="status" id="auth-status" role="status" aria-live="polite"></p>
-      <a class="verification-link" href="/email-verification.html">인증 메일 다시 보내기 / 인증 확인</a>
-    </section>
+      <div class="login-foot">
+        <a class="verification-link" href="/email-verification.html">인증 메일 다시 보내기 / 인증 확인</a>
+        <span class="intro-note"><span aria-hidden="true">✓</span><span>자녀 연결은 초대 코드, 이메일 인증, 교사 승인을 거칩니다.</span></span>
+      </div>
+      <p class="intro-text">교사가 직접 연결을 승인하고 공유한 주간 학습 기록만 보여드립니다. 성적 자동 공유와 외부 문자·메일 알림은 제공하지 않습니다.</p>
+    </div>
+  </section>
 
-    <section class="portal-content" id="portal-content" hidden aria-labelledby="welcome-title">
-      <div class="welcome-row">
-        <div><p class="eyebrow">내 보호자 포털</p><h2 id="welcome-title">자녀의 배움 기록</h2><p id="guardian-email"></p></div>
-        <button class="secondary" id="logout" type="button">로그아웃</button>
+  <!-- 로그인 뒤: 메뉴 다섯 개가 한 화면씩. 메뉴 안 내용을 끝까지 본 뒤 한 번 더 굴리면 다음 메뉴로 넘어간다. -->
+  <section class="portal-content" id="portal-content" hidden aria-labelledby="welcome-title">
+    <h2 id="welcome-title" class="sr-only">자녀의 배움 기록</h2>
+    <aside class="gp-rail" aria-label="보호자 포털 메뉴">
+      <a class="brand" href="/">생각쑥쑥<small>보호자</small></a>
+      <nav class="portal-tabs" aria-label="보호자 포털 메뉴">
+        <button type="button" data-guardian-tab="home"><small>01</small><span class="nm">홈</span></button>
+        <button type="button" data-guardian-tab="records"><small>02</small><span class="nm">주간 기록</span></button>
+        <button type="button" data-guardian-tab="messages"><small>03</small><span class="nm">메시지</span></button>
+        <button type="button" data-guardian-tab="notices"><small>04</small><span class="nm">가정통신문</span></button>
+        <button type="button" data-guardian-tab="me"><small>05</small><span class="nm">내 정보</span></button>
+      </nav>
+      <div class="gp-rail-foot">
+        <p class="gp-hint"><span aria-hidden="true">↓</span>끝까지 본 뒤 한 번 더 굴리면 다음 메뉴로 넘어가요</p>
+        <p class="gp-progress"><b id="gp-progress-now">01</b><i aria-hidden="true"></i><span>05</span></p>
       </div>
-      <div class="portal-tabs" role="tablist" aria-label="보호자 포털 메뉴">
-        <button class="tab is-active" type="button" role="tab" aria-selected="true" data-guardian-tab="records">주간 기록</button>
-        <button class="tab" type="button" role="tab" aria-selected="false" data-guardian-tab="messages">메시지</button>
-        <button class="tab" type="button" role="tab" aria-selected="false" data-guardian-tab="notices">가정통신문</button>
+    </aside>
+    <header class="gp-top">
+      <a class="brand" href="/">생각쑥쑥<small>보호자</small></a>
+      <div class="gp-kids" id="gp-kids" role="group" aria-label="자녀 고르기"></div>
+    </header>
+    <div class="gp-deck" id="gp-deck">
+      <div class="gp-track" id="gp-track">
+        <section class="gp-sec" aria-label="홈"><div class="gp-scroll"><div class="gp-in" id="home-panel"></div></div></section>
+        <section class="gp-sec" aria-label="주간 기록"><div class="gp-scroll"><div class="gp-in" id="records-panel">
+          <div data-head="records"></div>
+          <div id="children-list" class="children-list"></div>
+          <div data-next="records"></div>
+        </div></div></section>
+        <section class="gp-sec" aria-label="메시지"><div class="gp-scroll"><div class="gp-in portal-panel" id="messages-panel"></div></div></section>
+        <section class="gp-sec" aria-label="가정통신문"><div class="gp-scroll"><div class="gp-in portal-panel" id="notices-panel"></div></div></section>
+        <section class="gp-sec" aria-label="내 정보"><div class="gp-scroll"><div class="gp-in" id="me-panel">
+          <div data-head="me"></div>
+          <div class="welcome-row card"><span class="gp-av gp-av-me" aria-hidden="true">보</span><div><p class="eyebrow">내 보호자 포털</p><p id="guardian-email"></p></div></div>
+          <div class="card">
+            <h3 class="card-title">연결된 자녀</h3>
+            <div id="me-children"></div>
+            <form id="accept-invite-form" class="accept-invite-form">
+              <label>새 자녀 연결 초대 코드<input name="invite_code" autocomplete="off" required maxlength="128"></label>
+              <button class="secondary" type="submit">초대 코드 연결 요청</button>
+            </form>
+          </div>
+          <div class="card settings">
+            <a class="set-row home-link" href="/notifications.html">알림 설정<span aria-hidden="true">→</span></a>
+            <div class="set-row"><span>화면 밝기</span><button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">어두운 화면</button></div>
+            <a class="set-row home-link" href="/">홈으로<span aria-hidden="true">→</span></a>
+            <div class="set-row"><span>이 기기에서 나가기</span><button class="secondary" id="logout" type="button">로그아웃</button></div>
+          </div>
+          <footer>궁금한 점이나 연결 정보 수정이 필요하면 담당 교사에게 문의해 주세요.</footer>
+          <div data-next="me"></div>
+        </div></div></section>
       </div>
-      <div id="records-panel">
-        <form id="accept-invite-form" class="accept-invite-form">
-          <label>새 자녀 연결 초대 코드<input name="invite_code" autocomplete="off" required maxlength="128"></label>
-          <button class="secondary" type="submit">초대 코드 연결 요청</button>
-        </form>
-        <div id="children-list" class="children-list"></div>
-      </div>
-      <div id="messages-panel" class="portal-panel" hidden></div>
-      <div id="notices-panel" class="portal-panel" hidden></div>
-      <p class="status" id="portal-status" role="status" aria-live="polite"></p>
-    </section>
-  </main>
-  <footer>궁금한 점이나 연결 정보 수정이 필요하면 담당 교사에게 문의해 주세요.</footer>
+    </div>
+    <nav class="gp-dock" id="gp-dock" aria-label="보호자 포털 메뉴">
+      <button type="button" data-guardian-tab="home"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>홈</button>
+      <button type="button" data-guardian-tab="records"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.5 4.3 9.5 4.3 12 6c2.5-1.7 5.5-1.7 8-.5V19c-2.5-1.2-5.5-1.2-8 .5-2.5-1.7-5.5-1.7-8-.5z"/><path d="M12 6v13.5"/></svg>주간 기록</button>
+      <button type="button" data-guardian-tab="messages"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-4.5 3.5V17H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>메시지</button>
+      <button type="button" data-guardian-tab="notices"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M14 3.5V8h4M9.5 12.5h5M9.5 16h5"/></svg>가정통신문</button>
+      <button type="button" data-guardian-tab="me"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.6-3.6 3.4-5.5 7-5.5s6.4 1.9 7 5.5"/></svg>내 정보</button>
+    </nav>
+    <p class="status gp-toast" id="portal-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <dialog class="gp-panel" id="gp-panel" aria-labelledby="gp-panel-title"></dialog>
+  <dialog class="gp-sheet" id="gp-kid-sheet" aria-labelledby="gp-kid-sheet-title">
+    <div class="gp-sheet-in"><h2 id="gp-kid-sheet-title">누구의 소식을 볼까요?</h2><div id="gp-kid-pick" role="radiogroup" aria-labelledby="gp-kid-sheet-title"></div></div>
+  </dialog>
 </body>
 </html>

@@ -2243,10 +2243,10 @@
     "semantic_hash": "0494d33c0929af98596255cc693fd152"
   },
   "cloud/site/guardian.js": {
-    "mtime": 1793743119.0320044,
-    "seen": 1793746947.7395296,
-    "ast_hash": "abeb4ee7c2b108b37f6ec488da925025",
-    "semantic_hash": "abeb4ee7c2b108b37f6ec488da925025"
+    "mtime": 1794164617.3002717,
+    "seen": 1794165012.9683404,
+    "ast_hash": "57d8dcaf36dc0582189c5c27c246f8a6",
+    "semantic_hash": ""
   },
   "cloud/site/inquiry-pdf-viewer.mjs": {
     "mtime": 1793743058.0145552,
@@ -49100,9 +49100,9 @@
     "semantic_hash": ""
   },
   "cloud/site/guardian.html": {
-    "mtime": 1793954019.584604,
-    "seen": 1794009894.3759532,
-    "ast_hash": "60fb1524d2839260dc9224f8abee9b20",
+    "mtime": 1794164147.795894,
+    "seen": 1794165014.7021592,
+    "ast_hash": "7efb209ec8da080022f4234d0acec7fa",
     "semantic_hash": ""
   },
   "cloud/site/index.html": {
@@ -127718,9 +127718,9 @@
     "semantic_hash": ""
   },
   "docs/branch-web-ui-hosting-release-2026-11-05.json": {
-    "mtime": 1793850413.631081,
-    "seen": 1794009892.8342917,
-    "ast_hash": "3ec4244240245262135d1885bb5cb6e4",
+    "mtime": 1794163283.3493176,
+    "seen": 1794165012.9807775,
+    "ast_hash": "55064ee0303b599f007c27d5c726e868",
     "semantic_hash": ""
   },
   "docs/essay-empty-submit-hosting-release-2026-11-07.json": {
