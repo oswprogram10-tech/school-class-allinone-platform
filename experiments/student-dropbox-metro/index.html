@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학생 시작 화면 시안 · 색 구획</title>
+<style>
+/* 시안 전용. 앱 코드에는 아직 반영하지 않음. 외부 CDN 없음. */
+:root{
+  --ink:#1e1919; --paper:#f7f5f2; --line:#1e1919;
+  --sprout:#2fbf71; --sprout-ink:#0b2e1c;
+  --ocean:#0061fe; --sky:#5f9dff; --canary:#fad24b; --papaya:#ff8c19;
+  --aqua:#3dd3ee; --plum:#892055; --violet:#c8aff0; --coral:#ffafa5;
+  --forest:#175641; --teal-ink:#055463; --stone:#e4dfd6;
+  --u:4px; --gap:calc(var(--u)*4); --pad:calc(var(--u)*6); --section:calc(var(--u)*12);
+  --font:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+
+/* 상단 줄 */
+.top{display:flex;align-items:center;gap:var(--gap);padding:calc(var(--u)*5) clamp(16px,4vw,56px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:-.02em;font-size:18px}
+.brand i{display:block;width:20px;height:20px;background:var(--sprout)}
+.who{margin-left:auto;font-size:14px;font-weight:500}
+.clock{font-variant-numeric:tabular-nums;font-size:14px;font-weight:500;padding-left:var(--gap);border-left:1px solid var(--line)}
+
+main{padding:var(--section) clamp(16px,4vw,56px) calc(var(--section)*2)}
+.start-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--gap);margin-bottom:var(--section)}
+.start-head h1{margin:0;font-size:clamp(56px,9vw,128px);line-height:.9;font-weight:700;letter-spacing:-.04em}
+.start-head p{margin:0;max-width:30ch;font-size:15px;line-height:1.5}
+
+/* 판넬: 넓은 화면에선 그룹이 가로로 이어지고, 좁은 화면에선 세로로 쌓임 */
+.panorama{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--section)}
+.group-title{margin:0 0 var(--gap);padding-bottom:calc(var(--u)*3);border-bottom:2px solid var(--ink);font-size:20px;font-weight:700;letter-spacing:-.02em;display:flex;justify-content:space-between}
+.group-title span{font-weight:500;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:var(--gap)}
+
+.tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:var(--pad);border:0;border-radius:0;box-shadow:none;text-align:left;cursor:pointer;overflow:hidden;background:var(--bg);color:var(--fg);transition:transform .18s ease}
+.tile:hover{transform:translateY(-3px)}
+.tile:active{transform:scale(.98)}
+.tile:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.tile svg{width:28px;height:28px}
+.tile b{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.tile small{display:block;margin-top:4px;font-size:13px;line-height:1.4;font-weight:500;opacity:.82}
+.tile.wide{grid-column:span 2}
+.tile.tall{grid-row:span 2}
+.tile.small b{font-size:16px}
+.tile.small small{display:none}
+
+/* 색 구획: 메뉴마다 고정 색 */
+.c-sprout{--bg:var(--sprout);--fg:var(--sprout-ink)}
+.c-ocean{--bg:var(--ocean);--fg:#fff}
+.c-canary{--bg:var(--canary);--fg:var(--ink)}
+.c-ink{--bg:var(--ink);--fg:#fff}
+.c-plum{--bg:var(--plum);--fg:#fff}
+.c-papaya{--bg:var(--papaya);--fg:var(--ink)}
+.c-aqua{--bg:var(--aqua);--fg:var(--teal-ink)}
+.c-forest{--bg:var(--forest);--fg:#fff}
+.c-coral{--bg:var(--coral);--fg:var(--ink)}
+.c-violet{--bg:var(--violet);--fg:var(--ink)}
+.c-sky{--bg:var(--sky);--fg:var(--ink)}
+.c-teal{--bg:var(--teal-ink);--fg:#fff}
+.c-stone{--bg:var(--stone);--fg:var(--ink)}
+
+/* 살아있는 과제 타일: 남은 개수와 다음 마감이 번갈아 보임 */
+.live{justify-content:flex-start}
+.live .faces{position:relative;flex:1;margin-top:var(--gap)}
+.live .face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.live .face[aria-hidden="true"]{transform:translateY(24px);opacity:0}
+.count{font-size:clamp(88px,10vw,132px);font-weight:700;line-height:.82;letter-spacing:-.05em}
+.count-label{font-size:15px;font-weight:600;margin-top:8px}
+.face-big{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.live-head{display:flex;justify-content:space-between;align-items:flex-start}
+.badge{font-size:12px;font-weight:700;padding:4px 8px;background:var(--sprout-ink);color:var(--sprout)}
+
+/* 진도 막대(포트폴리오) */
+.bars{display:flex;gap:4px;align-items:flex-end;height:36px}
+.bars i{flex:1;background:currentColor;opacity:.9}
+
+/* 타일 열기: 색 그대로 화면을 채움 */
+.sheet{position:fixed;inset:0;z-index:10;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;padding:var(--section) clamp(16px,4vw,56px);clip-path:inset(var(--t) var(--r) var(--b) var(--l));transition:clip-path .42s cubic-bezier(.2,.8,.2,1)}
+.sheet[hidden]{display:none}
+.sheet .back{align-self:flex-start;display:flex;align-items:center;gap:8px;padding:10px 16px 10px 10px;border:2px solid currentColor;background:transparent;font-weight:700;cursor:pointer}
+.sheet .back svg{width:20px;height:20px}
+.sheet h2{margin:var(--section) 0 8px;font-size:clamp(40px,7vw,88px);font-weight:700;letter-spacing:-.04em;line-height:.95}
+.sheet p{margin:0;font-size:16px;font-weight:500;max-width:40ch}
+.sheet .rows{margin-top:var(--section);display:grid;gap:2px;max-width:720px}
+.sheet .rows div{display:flex;justify-content:space-between;gap:var(--gap);padding:18px 0;border-top:2px solid currentColor;font-weight:600}
+.sheet .rows div span{font-weight:500;opacity:.8}
+
+@media (max-width:1100px){
+  .panorama{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  .panorama{grid-template-columns:1fr;gap:calc(var(--section)*.75)}
+  .start-head{flex-direction:column;align-items:flex-start;margin-bottom:calc(var(--section)*.75)}
+  .tiles{grid-auto-rows:128px;gap:12px}
+  .tile{padding:18px}
+  .who{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .tile,.sheet,.live .face{transition:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><i aria-hidden="true"></i>ThinkGrow</div>
+  <div class="who">김새싹 · 5학년 2반</div>
+  <div class="clock" id="clock">--:--</div>
+</header>
+<main>
+  <div class="start-head">
+    <h1>시작</h1>
+    <p>오늘 할 일부터 하나씩. 타일을 누르면 그 색 그대로 화면이 열려요.</p>
+  </div>
+  <div class="panorama" id="panorama"></div>
+</main>
+<section class="sheet" id="sheet" hidden aria-modal="true" role="dialog" aria-labelledby="sheet-title">
+  <button class="back" id="sheet-back" type="button"></button>
+  <h2 id="sheet-title"></h2>
+  <p id="sheet-desc"></p>
+  <div class="rows" id="sheet-rows"></div>
+</section>
+<script>
+const ICONS = {
+  task:'M5 3h10l4 4v14H5zM15 3v4h4M8 12h8M8 16h6', cal:'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',
+  book:'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14', chat:'M4 5h16v11H9l-5 4z',
+  search:'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 20 20', video:'M3 6h13v12H3zM16 10l5-3v10l-5-3',
+  game:'M6 8h12a3 3 0 0 1 3 3v3a3 3 0 0 1-5 2l-1-1H9l-1 1a3 3 0 0 1-5-2v-3a3 3 0 0 1 3-3zM8 10v4M6 12h4M15 11h.01M17 13h.01',
+  sprout:'M12 21v-9M12 12C12 7 8 5 4 5c0 4 3 7 8 7zM12 10c0-4 3-6 8-6 0 4-3 6-8 6z', bell:'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20h4',
+  lock:'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3', text:'M5 6h14M12 6v13M3 19h18', shield:'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z',
+  home:'M4 11l8-7 8 7v9h-5v-6H9v6H4z', back:'M15 5l-7 7 7 7'
+};
+// 메뉴 이름·설명은 studentNavGroups()와 같은 문구. [크기, 아이콘, 색]
+const GROUPS = [
+  {label:'내 수업', items:[
+    {key:'student-home', label:'과제 목록', desc:'배정된 과제와 피드백', tile:['wide tall live','task','sprout']},
+    {key:'student-courses', label:'수업·차시', desc:'수업과 차시별 할 일', tile:['','book','ocean']},
+    {key:'calendar', label:'주간 일정', desc:'저장된 시작·마감·게시 일정', tile:['','cal','canary']},
+    {key:'./', label:'기존 학급·게임 화면', desc:'이전 화면으로 이동', tile:['wide small','home','ink']}
+  ]},
+  {label:'함께 활동', items:[
+    {key:'inquiry', label:'함께 탐구실', desc:'모둠 탐구 활동', tile:['wide tall','search','plum']},
+    {key:'video', label:'영상 질문 활동', desc:'영상 시간 위치별 질문에 답하기', tile:['','video','papaya']},
+    {key:'game', label:'학급 게임 참여', desc:'게임 입장과 참여', tile:['','game','aqua']}
+  ]},
+  {label:'내 기록·설정', items:[
+    {key:'portfolio', label:'내 성장 포트폴리오', desc:'내 글과 피드백 기록', tile:['wide portfolio','sprout','forest']},
+    {key:'tasks', label:'내 할 일·알림장', desc:'할 일과 알림 확인', tile:['','bell','coral']},
+    {key:'privacy', label:'개인정보 안내·내 요청', desc:'개인정보 안내와 요청', tile:['small','shield','violet']},
+    {key:'notify', label:'알림 설정', desc:'푸시와 하루 1회 이메일 요약', tile:['small','bell','sky']},
+    {key:'picture', label:'그림 비밀번호', desc:'선택 로그인 설정과 해제', tile:['small','lock','teal']},
+    {key:'settings', label:'화면 맞춤·접근성 설정', desc:'글자, 고대비, 줄 간격', tile:['small','text','stone']}
+  ]}
+];
+const PENDING = [
+  {title:'우리 동네 문제 해결 글쓰기', due:'오늘 17:00'},
+  {title:'과학 관찰 일지 3회차', due:'내일 09:00'},
+  {title:'독서 감상문 고쳐 쓰기', due:'금 12:00'}
+];
+
+function icon(name){
+  const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg'), p=document.createElementNS(ns,'path');
+  svg.setAttribute('viewBox','0 0 24 24'); svg.setAttribute('aria-hidden','true');
+  p.setAttribute('d',ICONS[name]); p.setAttribute('fill','none'); p.setAttribute('stroke','currentColor');
+  p.setAttribute('stroke-width',name==='back'?'2':'1.6'); p.setAttribute('stroke-linecap','round'); p.setAttribute('stroke-linejoin','round');
+  svg.append(p); return svg;
+}
+function el(tag, cls, text){ const n=document.createElement(tag); if(cls) n.className=cls; if(text!=null) n.textContent=text; return n; }
+
+function tile(item){
+  const [size, ic, color] = item.tile;
+  const b = el('button', `tile ${size} c-${color}`.trim()); b.type='button';
+  b.setAttribute('aria-label', `${item.label}. ${item.desc}`);
+  if(size.includes('live')){
+    const head = el('div','live-head'); const nm = el('b',null,item.label); nm.prepend(icon(ic)); nm.style.cssText='display:flex;align-items:center;gap:10px';
+    head.append(nm, el('span','badge','오늘 마감 1'));
+    const faces = el('div','faces');
+    const f1 = el('div','face'); f1.append(el('div','count',String(PENDING.length)), el('div','count-label','남은 과제'));
+    const f2 = el('div','face'); f2.setAttribute('aria-hidden','true');
+    f2.append(el('div','count-label','다음 마감 · '+PENDING[0].due), el('div','face-big',PENDING[0].title));
+    faces.append(f1,f2);
+    b.append(head, faces);
+    let i=0; setInterval(()=>{ i^=1; f1.setAttribute('aria-hidden', i?'true':'false'); f2.setAttribute('aria-hidden', i?'false':'true'); }, 3600);
+  } else {
+    const top = el('div'); top.append(icon(ic));
+    if(size.includes('portfolio')){ const bars=el('div','bars'); [30,45,40,62,58,80,92].forEach(h=>{const i=el('i'); i.style.height=h+'%'; bars.append(i);}); top.style.display='flex'; top.style.justifyContent='space-between'; top.style.gap='24px'; bars.style.width='45%'; top.append(bars); }
+    const name = el('div'); name.append(el('b',null,item.label), el('small',null,item.desc));
+    b.append(top, name);
+  }
+  b.addEventListener('click', ()=>openSheet(item, b, color));
+  return b;
+}
+
+const sheet = document.getElementById('sheet');
+let lastTile = null;
+function insetFor(rect){ const w=innerWidth, h=innerHeight; return {t:rect.top+'px', r:(w-rect.right)+'px', b:(h-rect.bottom)+'px', l:rect.left+'px'}; }
+function setInset(v){ for(const k in v) sheet.style.setProperty('--'+k, v[k]); }
+function openSheet(item, from, color){
+  lastTile = from;
+  sheet.className = 'sheet c-'+color;
+  document.getElementById('sheet-title').textContent = item.label;
+  document.getElementById('sheet-desc').textContent = item.desc;
+  const rows = document.getElementById('sheet-rows'); rows.replaceChildren();
+  (item.key==='student-home' ? PENDING : [{title:'시안 화면', due:'내용은 앱 연결 때 채움'}]).forEach(r=>{ const d=el('div'); d.append(el('b',null,r.title), el('span',null,r.due)); rows.append(d); });
+  setInset(insetFor(from.getBoundingClientRect()));
+  sheet.hidden = false;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>setInset({t:'0px',r:'0px',b:'0px',l:'0px'})));
+  document.getElementById('sheet-back').focus();
+}
+function closeSheet(){
+  if(sheet.hidden) return;
+  setInset(insetFor(lastTile.getBoundingClientRect()));
+  const done=()=>{ sheet.hidden=true; lastTile.focus(); };
+  matchMedia('(prefers-reduced-motion: reduce)').matches ? done() : setTimeout(done, 420);
+}
+const back = document.getElementById('sheet-back'); back.append(icon('back'), document.createTextNode('시작으로'));
+back.addEventListener('click', closeSheet);
+addEventListener('keydown', e=>{ if(e.key==='Escape') closeSheet(); });
+
+const pano = document.getElementById('panorama');
+GROUPS.forEach(g=>{
+  const s = el('section','group'); const h = el('h2','group-title'); h.append(document.createTextNode(g.label), el('span',null,g.items.length+'개'));
+  const t = el('div','tiles'); g.items.forEach(it=>t.append(tile(it)));
+  s.append(h,t); pano.append(s);
+});
+const clock = document.getElementById('clock');
+const tick = ()=>{ const d=new Date(); clock.textContent = d.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false}); };
+tick(); setInterval(tick, 15000);
+</script>
+</body>
+</html>

@@ -87,6 +87,8 @@ function showLoginView({animate = false} = {}) {
   setAuthBodyClass('auth-view', true);
   hidePrimaryNav();
   if ($('logout')) $('logout').hidden = !user;
+  // 학생 화면: 정사각형·격자선·로고 첫 등장(student-launch.js)이 대신 맡는다.
+  if (role === 'student' && typeof StudentLaunch !== 'undefined' && StudentLaunch.intro?.()) return;
   if (!auth.classList || !document.body?.classList) animate = false;
   if (!animate || loginMotionReduced()) {
     auth.classList?.remove('auth-entering');
@@ -115,6 +117,8 @@ function finishLoginView({animate = false, focus = false} = {}) {
       if (auth) auth.hidden = true;
       intro.leaf?.close?.();
       finishLoginView({animate:false, focus});
+      // 학생: 결과 창이 그대로 가운데 버튼이 되고 타일이 사방에서 모여든다.
+      if (intro.student) { StudentLaunch.playIn?.(); return; }
       const workspace = $('workspace');
       if (workspace?.classList && !loginMotionReduced()) {
         workspace.classList.remove('auth-reveal');
@@ -325,14 +329,15 @@ const METRO_ICONS = {
   shield:'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z',
   home:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',
   apps:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
-  back:'M15 5l-7 7 7 7'
+  back:'M15 5l-7 7 7 7',
+  gear:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1'
 };
 const METRO_TILES = {
   'student-home':['wide','task','green'], 'student-courses':['medium','book','teal'], calendar:['medium','cal','blue'],
   './':['small','home','slate'], 'inquiry.html':['wide','search','purple'], 'video-activity.html':['medium','video','magenta'],
   'game-entry.html':['medium','game','orange'], portfolio:['wide-short','sprout','olive'], tasks:['medium','bell','red'],
   privacy:['small','shield','slate'], '/notifications.html':['small','bell','teal'], picture:['small','lock','indigo'],
-  settings:['small','text','slate'], 'ai-tutoring':['medium','chat','indigo']
+  settings:['small','text','slate'], 'ai-tutoring':['medium','chat','indigo'], 'student-settings':['medium','gear','slate']
 };
 const METRO_FALLBACK_COLORS = ['teal','blue','indigo','purple','magenta','orange','olive','slate'];
 let metroStack = [];
@@ -419,6 +424,18 @@ async function metroOpen(source, go, back){
     metroFade(layer, 140);
   }
 }
+// 타일이 이미 화면 전체로 커진 뒤(student-launch.js): 색 덮개 없이 바로 들어가고, 돌아올 때는 그 색으로 타일 자리에 접힌다.
+async function metroEnter(source, color, go, back){
+  const entry = {key:source?.dataset?.metroKey || '', color, back};
+  metroStack.push(entry);
+  try {
+    await go();
+    if(typeof window.scrollTo === 'function') window.scrollTo(0, 0);
+  } catch(error) {
+    metroStack.pop();
+    throw error;
+  }
+}
 async function metroClose(go){
   const entry = metroStack.pop();
   const run = go || entry?.back || (()=>render('student-start'));
@@ -493,7 +510,10 @@ function metroTile(item, group, index){
   tile.onclick = () => {
     if(tile.dataset.busy === 'true') return;
     tile.dataset.busy = 'true';
-    return metroOpen(tile, () => metroActivate(item, group), () => render('student-start'))
+    const go = () => metroActivate(item, group), back = () => render('student-start');
+    // 시작 타일 판(student-launch.js)이면 누른 타일이 먼저 화면 전체로 커지고, 그 색을 돌아올 때 쓴다.
+    const grow = typeof StudentLaunch !== 'undefined' && StudentLaunch.enlarge ? StudentLaunch.enlarge(tile) : Promise.resolve(null);
+    return grow.then(color => color ? metroEnter(tile, color, go, back) : metroOpen(tile, go, back))
       .catch(showError).finally(() => { tile.dataset.busy = 'false'; });
   };
   return tile;
@@ -503,6 +523,12 @@ function studentStart(root){
   const head = el('div', null, {className:'page-context student-context metro-start-head'});
   head.dataset.metroStart = 'true';
   head.append(el('h1', '시작', {className:'metro-start-title'}));
+  if(studentBoardMode()){
+    head.className += ' launch-sr';
+    root.append(head);
+    studentBoard(root);
+    return;
+  }
   root.append(head);
   const panorama = el('div', null, {className:'metro-panorama'});
   studentNavGroups().forEach(group => {
@@ -517,6 +543,55 @@ function studentStart(root){
     panorama.append(section);
   });
   root.append(panorama);
+}
+// 시작 타일 판: 원본 8칸 바람개비 + 남는 메뉴를 모은 '설정' 칸. 배치·전환은 student-launch.css/js.
+// 고대비 화면은 예전 파노라마 그대로 둔다.
+const LAUNCH_ORDER = ['student-home','calendar','student-courses','video-activity.html','game-entry.html','tasks','inquiry.html','portfolio'];
+function studentBoardMode(){
+  return role === 'student' && !document.body?.classList?.contains?.('theme-high-contrast');
+}
+function launchMenus(){
+  const all = [];
+  studentNavGroups().forEach(group => (group.items || []).forEach(item => all.push({item, group})));
+  const keyOf = entry => entry.item.view || entry.item.utility || entry.item.href || entry.item.label;
+  const main = [];
+  LAUNCH_ORDER.forEach(key => { const entry = all.find(x => keyOf(x) === key); if(entry) main.push(entry); });
+  const rest = all.filter(entry => !main.includes(entry));
+  while(main.length < 8 && rest.length) main.push(rest.shift());
+  return {main, rest};
+}
+function studentBoard(root){
+  const {main, rest} = launchMenus();
+  const board = el('div', null, {className:'launch-board' + (rest.length ? ' has-hub' : '')});
+  board.setAttribute('role', 'group');
+  board.setAttribute('aria-label', '시작 메뉴');
+  const place = (tile, index) => { tile.className += ' launch-tile launch-t' + (index + 1); board.append(tile); };
+  main.forEach((entry, index) => place(metroTile(entry.item, entry.group, index), index));
+  if(rest.length){
+    const hub = {view:'student-settings', label:'설정', description:rest.map(entry => entry.item.label).join(', ')};
+    place(metroTile(hub, {id:'student-records', label:'내 기록·설정'}, 8), 8);
+  }
+  const center = el('button', null, {type:'button', className:'launch-center'});
+  center.setAttribute('aria-label', '내 메뉴');
+  center.setAttribute('aria-expanded', 'false');
+  board.append(center);
+  root.append(board);
+  if(typeof StudentLaunch !== 'undefined' && StudentLaunch.board) StudentLaunch.board(board);
+}
+// '설정' 칸: 시작 판에 자리가 없는 메뉴(개인정보·알림·그림 비밀번호·화면 맞춤·기존 화면)를 모아 보여 준다.
+function studentSettings(root){
+  setNavContext('내 기록·설정', '설정');
+  const context = el('div', null, {className:'page-context student-context'});
+  context.append(el('span', '내 기록·설정'), el('span', '/', {className:'context-separator'}), el('strong', '설정'));
+  root.append(context);
+  const list = el('div', null, {className:'launch-settings'});
+  launchMenus().rest.forEach(({item, group}) => {
+    const row = el('button', null, {type:'button', className:'launch-setting'});
+    row.append(el('strong', item.label), el('span', item.description || ''));
+    row.onclick = () => Promise.resolve(metroActivate(item, group)).catch(showError);
+    list.append(row);
+  });
+  root.append(list);
 }
 function studentMetroDecorate(){
   if(role !== 'student') return;
@@ -1470,6 +1545,7 @@ async function render(view=currentView) {
   renderPrimaryNav();
   const root=$('workspace'); root.replaceChildren();
   if(role==='student'&&view==='student-start'){studentStart(root);return;}
+  if(role==='student'&&view==='student-settings'){studentSettings(root);return;}
   if(role==='student') {
     const context=el('div',null,{className:'page-context student-context'});
     context.append(el('span',navContext.group),el('span','/',{className:'context-separator'}),el('strong',navContext.label));
@@ -5467,7 +5543,9 @@ async function playTeacherLoginSuccess(leaf,state){
   const intro=typeof TeacherMeadow!=='undefined'?TeacherMeadow.play():{reveal:Promise.resolve()};
   return {...intro,leaf};
 }
-$('login-form').onsubmit=async e=>{e.preventDefault();if(classSignin?.active()){await classSignin.submit();return;}const begun=typeof performance!=='undefined'?performance.now():null;let leaf=null,succeeded=false;const introState={cancelled:false};try{const credentials=Object.fromEntries(new FormData(e.target));leaf=startTeacherLoginLeaf(e.target);const authenticated=await api('login',credentials);succeeded=true;if(role==='student'&&authenticated?.role==='student'&&studentLoginRemember?.())rememberLogin(String(credentials.login||'').trim());if(leaf&&!resumeSession&&authenticated?.role==='teacher'){const intro=playTeacherLoginSuccess(leaf,introState);loginIntro={reveal:intro.then(i=>i.reveal),toBackground:()=>intro.then(i=>i.toBackground?.()),leaf};}else{leaf?.close();leaf=null;}e.target.reset();await acceptLogin(authenticated,begun);}catch(error){if(leaf&&!succeeded){await leaf.fail(error);return;}introState.cancelled=true;if(leaf&&typeof TeacherMeadow!=='undefined')TeacherMeadow.cancel();loginIntro=null;leaf?.close();showError(error);}};
+// 학생 로그인: 정사각형이 결과 창(초록 ✓ / 빨강 ✕)으로 바뀌고, 성공하면 시작 타일이 모여든다(student-launch.js).
+function studentLaunchFor(){return role==='student'&&typeof StudentLaunch!=='undefined'&&StudentLaunch.active?.()?StudentLaunch:null;}
+$('login-form').onsubmit=async e=>{e.preventDefault();if(classSignin?.active()){await classSignin.submit();return;}const begun=typeof performance!=='undefined'?performance.now():null;let leaf=null,succeeded=false;const launch=studentLaunchFor();const introState={cancelled:false};try{const credentials=Object.fromEntries(new FormData(e.target));leaf=startTeacherLoginLeaf(e.target);const authenticated=await api('login',credentials);succeeded=true;if(role==='student'&&authenticated?.role==='student'&&studentLoginRemember?.())rememberLogin(String(credentials.login||'').trim());if(leaf&&!resumeSession&&authenticated?.role==='teacher'){const intro=playTeacherLoginSuccess(leaf,introState);loginIntro={reveal:intro.then(i=>i.reveal),toBackground:()=>intro.then(i=>i.toBackground?.()),leaf};}else{leaf?.close();leaf=null;}if(launch&&!resumeSession&&authenticated?.role==='student')loginIntro={reveal:launch.success(authenticated.name),student:true};e.target.reset();await acceptLogin(authenticated,begun);}catch(error){if(leaf&&!succeeded){await leaf.fail(error);return;}if(launch&&!succeeded&&await launch.fail(error))return;launch?.reset();introState.cancelled=true;if(leaf&&typeof TeacherMeadow!=='undefined')TeacherMeadow.cancel();loginIntro=null;leaf?.close();showError(error);}};
 if($('register-form'))$('register-form').onsubmit=async e=>{e.preventDefault();try{const credentials=Object.fromEntries(new FormData(e.target));const r=await api('register',credentials);e.target.reset();$('created-account').hidden=false;$('created-recovery').textContent='복구 코드: '+r.recovery_code;user=await api('login',{login:credentials.login,password:credentials.password});currentView='setup';await start({animateLogin:true,focusAfter:true});notice('계정을 만들었습니다. 복구 코드를 보관한 뒤 개인 운영 설정을 진행해 주세요.');}catch(error){showError(error);}};
 if($('dismiss-recovery'))$('dismiss-recovery').onclick=()=>{$('created-account').hidden=true;$('created-recovery').textContent='';};
 if($('brand-home'))$('brand-home').onclick=async event=>{event.preventDefault();if(!user)return;try{closePrimaryNav();if(role==='student')metroStack=[];await render(role==='teacher'?'dashboard':'student-start');}catch(error){showError(error);}};

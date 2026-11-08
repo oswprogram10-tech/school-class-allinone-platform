@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학생 로그인 전환 시안</title>
+<style>
+/* 시안 전용. 원본(brand.dropbox.com 첫 화면)의 움직임 수치를 그대로 옮기고, 로고·내용·색만 바꿈. 외부 CDN 없음. */
+:root{
+  --ink:#1e1919; --paper:#fff; --accent:#1f9d5c; --ok:#1f9d5c; --bad:#d83a34;
+  --line-solid:#cfe3d6;
+  --button-size:90px; --gap:10px;
+  --font:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+@media (max-width:991px){ :root{ --button-size:64px; --gap:5px; } }
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+
+/* 격자선: 타일 자리 윤곽 + 정사각형 가장자리 연장선 */
+.grid-wrap{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:1}
+.grid-wrap.animating-in{transition:opacity 1.5s ease-in-out .75s}
+.ghost{position:absolute;outline:calc(1px / var(--sc,1)) solid var(--line-solid);outline-offset:calc(-1px / var(--sc,1));opacity:0}
+.grid-wrap.final .ghost{opacity:1;transition:opacity 1.5s ease-in-out 1.25s}
+
+/* 타일 */
+.tiles{position:fixed;inset:0;z-index:2;pointer-events:none}
+.tile{position:absolute;pointer-events:none;will-change:transform}
+.tile.live-on{pointer-events:auto}
+.tile a{position:absolute;inset:0;display:block;padding:18px 20px;background:var(--bg);color:var(--fg);text-decoration:none;cursor:pointer;overflow:hidden;transition:background-color .35s cubic-bezier(.4,0,.2,1)}
+.tile a:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.tile-title{position:absolute;left:20px;top:16px;font-size:clamp(15px,1.5vw,20px);font-weight:600;letter-spacing:-.02em;transform-origin:left center;white-space:nowrap}
+.tile-art{position:absolute;right:20px;bottom:18px;opacity:1;transition:opacity .3s}
+.tile-art svg{width:clamp(40px,6vw,84px);height:clamp(40px,6vw,84px)}
+.tile .count{font-size:clamp(56px,9vw,140px);font-weight:700;line-height:.8;letter-spacing:-.05em;text-align:right}
+.tile .count small{display:block;font-size:13px;font-weight:600;letter-spacing:0;margin-top:10px}
+@media (max-width:991px){ .tile a{padding:12px} .tile-title{left:12px;top:10px} .tile-art{right:12px;bottom:12px} .tile .count small{font-size:11px;margin-top:6px} .tile .count .due{display:none} }
+
+/* 가운데 정사각형(원본의 nav-button) */
+.menu{position:fixed;left:50%;top:50%;z-index:3;transform:translate(-50%,-50%);pointer-events:none}
+.frame{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.frame .ln{position:absolute;background:var(--accent)}
+.frame .l,.frame .r{top:50%;width:1px;height:200vh;transform:translate(0,-50%) scaleY(0)}
+.frame .l{left:-1px;transform-origin:center top}.frame .r{right:-1px;transform-origin:center bottom}
+.frame .t,.frame .b{left:50%;height:1px;width:200vw;transform:translate(-50%,0) scaleX(0)}
+.frame .t{top:-1px;transform-origin:right center}.frame .b{bottom:-1px;transform-origin:left center}
+.animating-in .frame .ln{transition:transform 3s cubic-bezier(.5,0,0,1),background-color 1.5s ease-in-out .75s}
+.final .frame .l,.final .frame .r{transform:translate(0,-50%) scaleY(1);background:var(--line-solid)}
+.final .frame .t,.final .frame .b{transform:translate(-50%,0) scaleX(1);background:var(--line-solid)}
+
+.square{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;color:var(--accent);border:1px solid var(--line-solid);overflow:hidden;pointer-events:auto}
+.square.result{border-color:transparent}
+.face{position:absolute;inset:0;padding:clamp(20px,5%,44px);transform-origin:center}
+
+/* 1단계: 로그인 */
+.login h1{margin:0;font-size:clamp(22px,3.4vw,40px);line-height:1.12;font-weight:700;letter-spacing:-.03em;max-width:15em}
+.login .lead{margin:12px 0 0;font-size:15px;font-weight:500;color:var(--ink);opacity:.75;max-width:30em}
+/* 로그인 내용을 네모 한가운데로 */
+.login{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.login form{margin-top:clamp(16px,4%,36px);display:grid;gap:12px;width:100%;max-width:420px;text-align:left}
+.login .err,.login .hint{text-align:center}
+/* 입력칸: Descript식 — 왼쪽에 정사각형 아이콘 칸이 붙은 한 줄. 아이콘 칸은 새싹 초록. */
+.login form{grid-template-columns:minmax(0,1fr)}
+.field{display:grid;gap:6px;min-width:0}
+.field>label{font-size:13px;font-weight:600;color:var(--ink)}
+.field-row{--h:48px;display:flex;height:var(--h);border:1px solid var(--ink);background:#fff;transition:border-color .2s,box-shadow .2s}
+.field-icon{flex:0 0 var(--h);display:grid;place-items:center;background:var(--accent);color:#fff;transition:background-color .2s}
+.field-icon svg{width:20px;height:20px}
+.field-row input{flex:1 1 0;width:0;min-width:0;height:100%;padding:0 14px;border:0;border-radius:0;background:transparent;color:var(--ink);font-size:16px;outline:none}
+.field-row:focus-within{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.field-row:focus-within .field-icon{background:#14703f}
+.field.is-error .field-row{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.field.is-error .field-icon{background:var(--bad)}
+.eye{flex:0 0 var(--h);display:grid;place-items:center;border:0;border-left:1px solid var(--line-solid);background:transparent;color:var(--ink);cursor:pointer}
+.eye svg{width:20px;height:20px}
+.eye:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.login #loginBtn{height:50px;margin-top:4px;border:0;border-radius:0;background:var(--accent);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+.login #loginBtn:disabled{opacity:.6;cursor:progress}
+.login .err{min-height:20px;margin:0;font-size:13px;font-weight:600;color:var(--bad)}
+.login .hint{font-size:12px;color:var(--ink);opacity:.55;margin:0}
+@media (max-width:991px){
+  .login .lead,.login .hint{display:none}
+  .login form{gap:8px;margin-top:12px}
+  .field-row{--h:40px}
+  .login{justify-content:flex-start} /* 좁은 화면은 내용이 네모를 거의 채워, 아래 로고와 겹치지 않게 위에서 시작 */
+  .login #loginBtn{height:44px}
+  .field{gap:4px}
+  .field>label{font-size:12px}
+  .login h1{font-size:20px}
+  .login .err:empty{display:none}
+}
+
+/* 2단계: 결과 창 */
+.result-face{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;text-align:center;color:#fff;opacity:0}
+.result-face svg{width:clamp(72px,22%,120px);height:clamp(72px,22%,120px)}
+.result-face svg path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.result-face.draw svg path{transition:stroke-dashoffset .45s cubic-bezier(.4,0,.2,1) .25s;stroke-dashoffset:0}
+.result-face h2{margin:0;font-size:clamp(22px,3vw,32px);font-weight:700;letter-spacing:-.03em}
+.result-face p{margin:0;font-size:15px;font-weight:500;opacity:.9}
+
+/* 로고: 크게 선으로 그려진 뒤 채워지고, 왼쪽 아래로 줄어듦 */
+.logo-box{position:absolute;left:0;bottom:0;width:100%;height:100%;pointer-events:none}
+.logo-box svg{width:100%;height:100%;display:block}
+.logo-box path{vector-effect:non-scaling-stroke;stroke:var(--accent);stroke-width:1px;stroke-dasharray:1 1;stroke-dashoffset:1;fill:currentColor;fill-opacity:0;animation:drawIn 1.25s cubic-bezier(.4,0,.3,1) .5s forwards}
+@keyframes drawIn{to{stroke-dashoffset:0}}
+.animating-in .logo-box{transition:width 1.5s cubic-bezier(.5,0,.05,1) 1s,height 1.5s cubic-bezier(.5,0,.05,1) 1s,left 1.25s cubic-bezier(.5,0,.3,1) 1.25s,bottom 1.25s cubic-bezier(.5,0,.3,1) 1.25s}
+.final .logo-box{width:72px;height:72px;left:36px;bottom:34px}
+.animating-in .logo-box path{transition:fill-opacity .75s ease-in-out 1.25s,stroke-opacity .5s ease-in-out 1.5s}
+.final .logo-box path{fill-opacity:1;stroke-opacity:0}
+.animating-in .login{transition:opacity 1.25s ease-in-out 1.25s}
+.menu:not(.final) .login{opacity:0}
+@media (max-width:991px){ .final .logo-box{width:32px;height:32px;left:18px;bottom:14px} }
+.center-logo{position:absolute;left:50%;top:50%;width:62%;height:62%;transform:translate(-50%,-50%);color:#fff;opacity:0}
+.center-logo path{fill:currentColor}
+
+/* 타일 누름: 화면 전체로 커짐(원본 0.6초) */
+.stage.close .tile{opacity:0;transition:.2s}
+.stage.close .tile.enlarge{opacity:1;z-index:9;transition:.6s cubic-bezier(.65,0,.15,1);transform:none!important;left:0!important;top:0!important;width:100vw!important;height:100vh!important}
+.tile.enlarge a{background-color:#1e1919;color:#fff}
+.tile.enlarge .tile-art{opacity:0}
+.stage.close .tile.enlarge .tile-title{top:50%;transform:translateY(-50%) scale(4);transition:top .6s cubic-bezier(.65,0,.15,1),transform .6s cubic-bezier(.65,0,.15,1);left:8vw}
+@media (max-width:991px){ .stage.close .tile.enlarge .tile-title{transform:translateY(-50%) scale(2.5)} }
+.stage.close .menu{opacity:0;transition:opacity .3s}
+.page{position:fixed;inset:0;z-index:10;background:#1e1919;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:8vh 8vw;opacity:0;pointer-events:none;transition:opacity .25s}
+.page.on{opacity:1;pointer-events:auto}
+.page p{margin:0 0 24px;font-size:16px;opacity:.75}
+.page-list{display:grid;max-width:720px;margin-bottom:28px}
+.page-list:empty{display:none}
+.page .page-list button{display:flex;justify-content:space-between;align-items:baseline;gap:16px;height:auto;padding:16px 0;border:0;border-top:2px solid #fff;background:transparent;color:#fff;text-align:left;cursor:pointer}
+.page-list strong{font-size:clamp(17px,2vw,22px);font-weight:700;letter-spacing:-.02em}
+.page-list span{font-size:14px;font-weight:500;opacity:.7;text-align:right}
+@media (max-width:520px){ .page .page-list button{flex-direction:column;gap:4px} .page-list span{text-align:left} }
+.page button{align-self:flex-start;height:48px;padding:0 20px;border:2px solid #fff;background:transparent;color:#fff;font-weight:700;cursor:pointer}
+
+.replay{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:20;height:32px;padding:0 12px;border:1px solid var(--ink);background:#fff;font-size:12px;font-weight:600;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="grid-wrap animating-in" id="gridWrap"></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="menu animating-in" id="menu">
+    <div class="frame" id="frame"><i class="ln l"></i><i class="ln r"></i><i class="ln t"></i><i class="ln b"></i></div>
+    <div class="square" id="square">
+      <div class="face login" id="loginFace">
+        <h1>생각쑥쑥 학생 배움터에 들어가요</h1>
+        <p class="lead">선생님이 알려준 학생 ID와 접속 코드를 입력하세요.</p>
+        <form id="loginForm" novalidate>
+          <div class="field" id="fieldId">
+            <label for="loginId">로그인 ID</label>
+            <div class="field-row">
+              <span class="field-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
+              <input id="loginId" name="login" autocomplete="username" required maxlength="80" aria-describedby="loginErr">
+            </div>
+          </div>
+          <div class="field" id="fieldCode">
+            <label for="loginCode">접속 코드</label>
+            <div class="field-row">
+              <span class="field-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+              <input id="loginCode" name="password" type="password" autocomplete="current-password" required maxlength="200" aria-describedby="loginErr">
+              <button class="eye" id="codeEye" type="button" aria-label="접속 코드 보기" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg></button>
+            </div>
+          </div>
+          <button id="loginBtn" type="submit">로그인</button>
+          <p class="err" id="loginErr" role="alert"></p>
+          <p class="hint">시안: 접속 코드가 1234면 성공, 그 밖은 실패로 보여 줍니다.</p>
+        </form>
+      </div>
+      <div class="face result-face" id="resultFace" aria-hidden="true">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path id="resultIcon" pathLength="1" d="M12 25l8 8 16-18"/></svg>
+        <h2 id="resultTitle"></h2>
+        <p id="resultText"></p>
+      </div>
+      <div class="logo-box" id="logoBox" aria-hidden="true">
+        <svg viewBox="88 110 336 310"><path pathLength="1" d="M100 298c56-26 108-24 156 8 48-32 100-34 156-8v104c-56-26-108-24-156 8-48-32-100-34-156-8V298Z"/><path pathLength="1" d="M256 306v-96m0 30c-46 0-72-25-76-62 44-2 73 17 76 62Zm0-30c3-45 32-64 76-62-4 37-30 62-76 62Z"/></svg>
+      </div>
+      <svg class="center-logo" id="centerLogo" viewBox="88 110 336 310" aria-hidden="true"><path d="M100 298c56-26 108-24 156 8 48-32 100-34 156-8v104c-56-26-108-24-156 8-48-32-100-34-156-8V298Z"/><path d="M256 306v-96m0 30c-46 0-72-25-76-62 44-2 73 17 76 62Zm0-30c3-45 32-64 76-62-4 37-30 62-76 62Z" fill="none" stroke="currentColor" stroke-width="14"/></svg>
+    </div>
+  </div>
+</div>
+<section class="page" id="page" aria-live="polite"><p id="pageText"></p><div class="page-list" id="pageList"></div><button type="button" id="pageBack">시작으로</button></section>
+<p class="sr" id="live" role="status" aria-live="polite"></p>
+<button class="replay" type="button" onclick="location.reload()">처음부터 다시</button>
+
+<script>
+const ICONS = {
+  book:'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14', cal:'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',
+  search:'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 20 20', video:'M3 6h13v12H3zM16 10l5-3v10l-5-3',
+  game:'M6 8h12a3 3 0 0 1 3 3v3a3 3 0 0 1-5 2l-1-1H9l-1 1a3 3 0 0 1-5-2v-3a3 3 0 0 1 3-3zM8 10v4M6 12h4M15 11h.01M17 13h.01',
+  sprout:'M12 21v-9M12 12C12 7 8 5 4 5c0 4 3 7 8 7zM12 10c0-4 3-6 8-6 0 4-3 6-8 6z', bell:'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20h4',
+  gear:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1'
+};
+// 원본 타일 8칸 자리에 학생 메뉴 8개. 색은 원본 순서의 색 구획을 그대로.
+const TILES = [
+  {label:'과제 목록', live:true, bg:'#283750', fg:'#fff'},
+  {label:'주간 일정', icon:'cal', bg:'#fad24b', fg:'#1e1919'},
+  {label:'수업·차시', icon:'book', bg:'#3dd3ee', fg:'#055463'},
+  {label:'영상 질문 활동', icon:'video', bg:'#fa551e', fg:'#1e1919'},
+  {label:'학급 게임 참여', icon:'game', bg:'#b4dc19', fg:'#175641'},
+  {label:'내 할 일·알림장', icon:'bell', bg:'#ff8c19', fg:'#1e1919'},
+  {label:'함께 탐구실', icon:'search', bg:'#892055', fg:'#ffafa5'},
+  {label:'내 성장 포트폴리오', icon:'sprout', bg:'#c8aff0', fg:'#892055'},
+  // 9번째: 원본 8칸 중 오른쪽 아래 칸을 나눠 넣은 설정 타일. 타일에 못 들어간 메뉴를 모두 담음.
+  {label:'설정', icon:'gear', bg:'#e4dfd6', fg:'#1e1919', items:[
+    {label:'화면 맞춤·접근성 설정', desc:'글자, 고대비, 줄 간격'},
+    {label:'알림 설정', desc:'푸시와 하루 1회 이메일 요약'},
+    {label:'그림 비밀번호', desc:'선택 로그인 설정과 해제'},
+    {label:'개인정보 안내·내 요청', desc:'개인정보 안내와 요청'},
+    {label:'기존 학급·게임 화면', desc:'이전 화면으로 이동'}
+  ]}
+];
+// 원본 값 그대로
+const desktopTransformations = [[4,2],[-0.1,1],[-1,-0.1],[-4,2],[4,-2],[1,0.1],[0.1,-1],[-4,-2]];
+const mobileTransformations  = [[2,3],[-2,3],[0.25,1.5],[-1.5,0.25],[1.5,-0.25],[-0.25,-1.5],[2,-3],[-2,-3]];
+const initialScale = 2;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function cubicBezier(x1,y1,x2,y2){
+  const cx=3*x1, bx=3*(x2-x1)-cx, ax=1-cx-bx, cy=3*y1, by=3*(y2-y1)-cy, ay=1-cy-by;
+  const sx=t=>((ax*t+bx)*t+cx)*t, sy=t=>((ay*t+by)*t+cy)*t, dx=t=>(3*ax*t+2*bx)*t+cx;
+  return x=>{ if(x<=0) return 0; if(x>=1) return 1; let t=x; for(let i=0;i<8;i++){ const e=sx(t)-x, d=dx(t); if(Math.abs(e)<1e-5) break; if(Math.abs(d)<1e-6) break; t-=e/d; }
+    if(t<0||t>1){ let lo=0,hi=1; t=x; for(let i=0;i<30;i++){ const v=sx(t); if(v<x) lo=t; else hi=t; t=(lo+hi)/2; } } return sy(t); };
+}
+const easeFunction = cubicBezier(1, 0.25, 0.85, 1);
+
+const $ = id => document.getElementById(id);
+const stage=$('stage'), menu=$('menu'), square=$('square'), frame=$('frame'), gridWrap=$('gridWrap');
+const loginFace=$('loginFace'), resultFace=$('resultFace'), logoBox=$('logoBox'), centerLogo=$('centerLogo');
+const tilesEl=$('tiles');
+
+function icon(name){ const ns='http://www.w3.org/2000/svg', s=document.createElementNS(ns,'svg'), p=document.createElementNS(ns,'path');
+  s.setAttribute('viewBox','0 0 24 24'); s.setAttribute('aria-hidden','true'); p.setAttribute('d',ICONS[name]);
+  p.setAttribute('fill','none'); p.setAttribute('stroke','currentColor'); p.setAttribute('stroke-width','1.4'); p.setAttribute('stroke-linecap','round'); p.setAttribute('stroke-linejoin','round');
+  s.append(p); return s; }
+
+const tiles=[], ghosts=[];
+TILES.forEach((t,i)=>{
+  const tile=document.createElement('div'); tile.className='tile';
+  const a=document.createElement('a'); a.href='#'; a.tabIndex=-1; a.style.setProperty('--bg',t.bg); a.style.setProperty('--fg',t.fg);
+  const title=document.createElement('div'); title.className='tile-title'; title.textContent=t.label;
+  const art=document.createElement('div'); art.className='tile-art';
+  if(t.live){ art.innerHTML='<div class="count">3<small>남은 과제<span class=\"due\"> · 다음 마감 오늘 17:00</span></small></div>'; } else art.append(icon(t.icon));
+  a.append(title,art); tile.append(a); tilesEl.append(tile); tiles.push(tile);
+  a.addEventListener('click',e=>{ e.preventDefault(); openTile(i); });
+  const g=document.createElement('div'); g.className='ghost'; gridWrap.append(g); ghosts.push(g);
+});
+
+let layout, progress=0, phase='intro';
+function computeLayout(){
+  const W=innerWidth, H=innerHeight, mobile=W<=991, g=mobile?5:10, b=mobile?64:90, cx=W/2, cy=H/2;
+  let R;
+  if(!mobile){ const a=W/5, A=4*W/5; R=[
+    [g,g,a-g,cy+b/2],[a,g,cx+b/2,cy-b/2-g],[cx+b/2+g,g,A,cy+b/2],[A+g,g,W-g,cy-b/2-g],
+    [g,cy+b/2+g,a-g,H-g],[a,cy-b/2,cx-b/2-g,H-g],[cx-b/2,cy+b/2+g,A,H-g],[A+g,cy-b/2,W-g,H-g]];
+  } else { const r=H/4, Q=3*H/4; R=[
+    [g,g,cx-b/2-g,r-g],[cx-b/2,g,W-g,r-g],[g,r,cx+b/2,cy-b/2-g],[cx+b/2+g,r,W-g,cy+b/2],
+    [g,cy-b/2,cx-b/2-g,Q],[cx-b/2,cy+b/2+g,W-g,Q],[g,Q+g,cx+b/2,H-g],[cx+b/2+g,Q+g,W-g,H-g]]; }
+  { // 오른쪽 아래 칸(8번)을 긴 쪽으로 나눠 9번째 설정 타일 자리를 만듦
+    const [x0,y0,x1,y1]=R[7];
+    if(y1-y0>=x1-x0){ const m=y0+(y1-y0)*0.58; R[7]=[x0,y0,x1,m]; R.push([x0,m+g,x1,y1]); }
+    else { const m=x0+(x1-x0)*0.58; R[7]=[x0,y0,m,y1]; R.push([m+g,y0,x1,y1]); }
+  }
+  layout={W,H,mobile,b,cx,cy,rects:R.map(([x0,y0,x1,y1])=>({x:x0,y:y0,w:x1-x0,h:y1-y0,ox:((x0+x1)/2<cx)?x1-x0:0,oy:((y0+y1)/2<cy)?y1-y0:0}))};
+  [tiles,ghosts].forEach(list=>list.forEach((el,i)=>{ const r=layout.rects[i];
+    Object.assign(el.style,{left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px',transformOrigin:`${r.ox}px ${r.oy}px`}); }));
+  const baseWindowSize=Math.max(W,H);
+  layout.secondBreakpoint = 0.05 + baseWindowSize/5000;
+  layout.yeet = (baseWindowSize-90)/2/initialScale;
+  applyTiles(progress);
+}
+// 원본 introScrollHandler의 타일 변환을 진행값(eased)으로 재현
+function applyTiles(e){
+  const scale=initialScale-(initialScale-1)*e, fwd=e-1, bwd=1-e;
+  const T=layout.mobile?mobileTransformations:desktopTransformations;
+  for(let i=0;i<tiles.length;i++){ const [x,y]=T[Math.min(i,7)]; // 설정 타일은 같은 칸이던 8번과 함께 날아옴
+    const tx=(x>0?fwd:bwd)*Math.abs(x*layout.yeet), ty=(y>0?fwd:bwd)*Math.abs(y*layout.yeet);
+    const tf=`scale(${scale}) translate(${tx}px, ${ty}px)`;
+    tiles[i].style.transform=tf; ghosts[i].style.transform=tf; ghosts[i].style.setProperty('--sc',scale); }
+}
+const SIZE1='min(800px, calc(min(100vw, 100vh) - 64px))';
+const SIZE2='min(500px, calc(min(100vw, 100vh) - 64px))';
+function setSquare(size, transition, inner){
+  square.style.transition=transition; frame.style.transition=transition;
+  square.style.width=square.style.height=inner||size; frame.style.width=frame.style.height=size;
+}
+
+// 1) 첫 등장 — 원본 animateInHome 순서와 시간 그대로
+setSquare(SIZE1,'initial',`calc(${SIZE1} - 2px)`);
+computeLayout();
+addEventListener('resize',()=>{ computeLayout(); if(phase==='menu') sizeForProgress(1); });
+requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  menu.classList.add('final'); gridWrap.classList.add('final');
+  gridWrap.style.opacity='.4';
+  setTimeout(()=>{ phase='login'; $('loginId').focus(); }, reduce?0:1800);
+  setTimeout(()=>{ menu.classList.remove('animating-in'); gridWrap.classList.remove('animating-in'); }, 3000);
+}));
+
+// 2) 로그인 → 결과 창(원본의 '파랑 + 500px' 단계)
+const titleTrans='opacity 0.2s cubic-bezier(.2,.5,.5,1) 0.1s';
+function showResult(ok, name){
+  phase='result';
+  loginFace.style.transition=titleTrans; resultFace.style.transition=titleTrans;
+  setSquare(SIZE2,'0.6s cubic-bezier(.5,0,.2,1)');
+  square.classList.add('result');
+  square.style.background= ok?'var(--ok)':'var(--bad)'; square.style.color='#fff';
+  logoBox.style.transition='color .6s';
+  $('resultIcon').setAttribute('d', ok?'M12 25l8 8 16-18':'M14 14l20 20M34 14 14 34');
+  $('resultTitle').textContent= ok?'로그인했어요':'로그인하지 못했어요';
+  $('resultText').textContent= ok?`${name} 학생, 배움터를 열고 있어요.`:'로그인 ID나 접속 코드를 확인해 주세요.';
+  $('live').textContent = $('resultTitle').textContent+'. '+$('resultText').textContent;
+  loginFace.style.opacity='0'; loginFace.setAttribute('aria-hidden','true');
+  resultFace.style.opacity='1'; resultFace.setAttribute('aria-hidden','false');
+  resultFace.classList.remove('draw'); void resultFace.offsetWidth; resultFace.classList.add('draw');
+  if(ok) setTimeout(runMenu, reduce?0:1500);
+  else setTimeout(backToLogin, reduce?1200:1700);
+}
+function backToLogin(){
+  setSquare(SIZE1,'0.6s cubic-bezier(.5,0,.2,1)',`calc(${SIZE1} - 2px)`);
+  square.classList.remove('result'); square.style.background='#fff'; square.style.color='var(--accent)';
+  resultFace.style.opacity='0'; resultFace.setAttribute('aria-hidden','true');
+  loginFace.style.opacity='1'; loginFace.removeAttribute('aria-hidden');
+  $('loginErr').textContent='로그인 ID나 접속 코드를 다시 확인해 주세요.';
+  $('loginCode').value=''; $('loginBtn').disabled=false; $('loginBtn').textContent='로그인';
+  $('fieldId').classList.add('is-error'); $('fieldCode').classList.add('is-error');
+  $('loginId').setAttribute('aria-invalid','true'); $('loginCode').setAttribute('aria-invalid','true');
+  phase='login'; setTimeout(()=>$('loginCode').focus(), 650);
+}
+
+// 3) 성공 뒤 — 원본의 3단계(정사각형이 버튼 크기로 줄고 타일이 모여듦)를 시간으로 재생
+function sizeForProgress(e){
+  const sb=layout.secondBreakpoint, p=Math.max(0,(e-sb)/(1-sb));
+  const size=`calc(${SIZE2} - calc(${p} * calc(${SIZE2} - var(--button-size))))`;
+  setSquare(size,'initial');
+  resultFace.style.transform=`scale(${1-p*0.9})`; resultFace.style.opacity=String(Math.max(0,1-p*4));
+  logoBox.style.opacity=String(Math.max(0,1-p*4));
+  centerLogo.style.opacity=String(Math.max(0,(p-0.85)/0.15));
+  if(e>0.95){ gridWrap.style.transition='initial'; const o=0.4-((e-0.95)/0.05)*0.4; gridWrap.style.opacity=o; frame.style.opacity=o/0.4; }
+  else { gridWrap.style.transition='initial'; gridWrap.style.opacity='.4'; frame.style.opacity='1'; }
+}
+function runMenu(){
+  phase='menu-in';
+  const sb=layout.secondBreakpoint, D=reduce?0:2200, t0=performance.now();
+  const step=now=>{
+    const lin = D? Math.min(1,(now-t0)/D) : 1;
+    const e = sb + (1-sb)*easeFunction(lin);
+    progress=e; applyTiles(e); sizeForProgress(e);
+    if(lin<1) requestAnimationFrame(step); else finishMenu();
+  };
+  requestAnimationFrame(step);
+}
+function finishMenu(){
+  phase='menu';
+  tiles.forEach(t=>{ t.classList.add('live-on'); t.querySelector('a').tabIndex=0; });
+  square.setAttribute('aria-label','생각쑥쑥 학생 배움터');
+  $('live').textContent='학생 시작 화면이 열렸어요.';
+  tiles[0].querySelector('a').focus({preventScroll:true});
+}
+
+// 타일 누름 — 원본의 close/enlarge 0.6초
+function openTile(i){
+  if(phase!=='menu') return;
+  phase='page';
+  stage.classList.add('close'); tiles[i].classList.add('enlarge');
+  setTimeout(()=>{
+    const list=$('pageList'); list.replaceChildren();
+    if(TILES[i].items){
+      $('pageText').textContent='설정 — 화면, 알림, 로그인, 개인정보를 여기서 바꿔요.';
+      TILES[i].items.forEach(it=>{ const b=document.createElement('button'); b.type='button';
+        const s=document.createElement('strong'); s.textContent=it.label; const d=document.createElement('span'); d.textContent=it.desc;
+        b.append(s,d); list.append(b); });
+    } else $('pageText').textContent=`${TILES[i].label} 화면(시안). 실제 내용은 앱에 옮길 때 연결합니다.`;
+    $('page').classList.add('on'); $('pageBack').focus(); }, reduce?0:600);
+}
+$('pageBack').addEventListener('click',()=>{
+  $('page').classList.remove('on'); stage.classList.remove('close');
+  const t=document.querySelector('.tile.enlarge'); t.classList.remove('enlarge'); phase='menu'; t.querySelector('a').focus();
+});
+
+function clearFieldError(){
+  ['fieldId','fieldCode'].forEach(id=>$(id).classList.remove('is-error'));
+  ['loginId','loginCode'].forEach(id=>$(id).removeAttribute('aria-invalid'));
+}
+['loginId','loginCode'].forEach(id=>$(id).addEventListener('input',()=>{ clearFieldError(); $('loginErr').textContent=''; }));
+$('codeEye').addEventListener('click',()=>{
+  const show=$('loginCode').type==='password';
+  $('loginCode').type= show?'text':'password';
+  $('codeEye').setAttribute('aria-pressed', String(show));
+  $('codeEye').setAttribute('aria-label', show?'접속 코드 숨기기':'접속 코드 보기');
+});
+$('loginForm').addEventListener('submit',e=>{
+  e.preventDefault(); if(phase!=='login') return;
+  const id=$('loginId').value.trim(), code=$('loginCode').value;
+  if(!id||!code){ $('loginErr').textContent='로그인 ID와 접속 코드를 모두 입력해 주세요.'; return; }
+  $('loginErr').textContent=''; $('loginBtn').disabled=true; $('loginBtn').textContent='확인 중…';
+  clearFieldError();
+  setTimeout(()=>showResult(code==='1234', id), 600);
+});
+</script>
+</body>
+</html>

@@ -47564,9 +47564,9 @@
     "semantic_hash": "d12036fd77c39eb2daa3e724f3204981"
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/essay.js": {
-    "mtime": 1794108676.1770594,
-    "seen": 1794109155.7221398,
-    "ast_hash": "723947b0a1aae4d59a62d3c5b48b9d7e",
+    "mtime": 1794116549.457266,
+    "seen": 1794118062.9084234,
+    "ast_hash": "9a55ff29a43190767e8eabe5b400a47a",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/game-content.js": {
@@ -47600,9 +47600,9 @@
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/sw.js": {
-    "mtime": 1794007268.2759814,
-    "seen": 1794009894.3268485,
-    "ast_hash": "d1df81ac0c5dac22d764a2666748731e",
+    "mtime": 1794116571.171589,
+    "seen": 1794118062.9099298,
+    "ast_hash": "aa95d3ff50c0c7b1e051977af7de382c",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/video-activity.js": {
@@ -54890,9 +54890,9 @@
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/essay.html": {
-    "mtime": 1794007268.272918,
-    "seen": 1794009894.5795074,
-    "ast_hash": "7dfcd5c246d5dff3a3579073258aa1f8",
+    "mtime": 1794116571.1690843,
+    "seen": 1794118063.1722002,
+    "ast_hash": "9f1b9f419be307ab75b915557a615d82",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/game-content.html": {
@@ -130511,6 +130511,108 @@
     "mtime": 1794105428.5579646,
     "seen": 1794107655.9618208,
     "ast_hash": "01b6042e61d334ceac9405717e6d447c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/refero-design/agents/openai.yaml": {
+    "mtime": 1794112717.3892026,
+    "seen": 1794118061.3221388,
+    "ast_hash": "d11bf938dc863ad53f10bab6085bdc5b",
+    "semantic_hash": ""
+  },
+  "docs/teacher-dimension-hosting-release-2026-11-08.json": {
+    "mtime": 1794111511.6152854,
+    "seen": 1794118061.4332447,
+    "ast_hash": "03fec0080fc95d15f60f1647eb6247d7",
+    "semantic_hash": ""
+  },
+  "skills-lock.json": {
+    "mtime": 1794112731.197813,
+    "seen": 1794118062.8297963,
+    "ast_hash": "ded955d23537e5c42b47b089f50607f0",
+    "semantic_hash": ""
+  },
+  "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/student-launch.js": {
+    "mtime": 1794116497.6342154,
+    "seen": 1794118062.9099298,
+    "ast_hash": "496e3893c6009702239f502d661969f6",
+    "semantic_hash": ""
+  },
+  ".agents/skills/refero-design/SKILL.md": {
+    "mtime": 1794112717.388203,
+    "seen": 1794118062.9109313,
+    "ast_hash": "7a8fbc4b02f3dca1e3b96887b103a164",
+    "semantic_hash": ""
+  },
+  ".agents/skills/refero-design/references/anti-ai-slop.md": {
+    "mtime": 1794112717.390203,
+    "seen": 1794118062.9109313,
+    "ast_hash": "d974860f7ccb1930fe6272d2bc84e9f7",
+    "semantic_hash": ""
+  },
+  ".agents/skills/refero-design/references/color.md": {
+    "mtime": 1794112717.3912034,
+    "seen": 1794118062.9109313,
+    "ast_hash": "63346f7bbd36140b3ad76823ac30b25d",
+    "semantic_hash": ""
+  },
+  ".agents/skills/refero-design/references/copywriting.md": {
+    "mtime": 1794112717.3923883,
+    "seen": 1794118062.9109313,
+    "ast_hash": "eabf6c1df24a48060500000e89754c41",
+    "semantic_hash": ""
+  },
+  ".agents/skills/refero-design/references/craft-details.md": {
+    "mtime": 1794112717.393567,
+    "seen": 1794118062.9109313,
+    "ast_hash": "9a10fc5c66387c48d0d6493d6492bfd6",
+    "semantic_hash": ""
+  },
+  ".agents/skills/refero-design/references/example-workflow.md": {
+    "mtime": 1794112717.3946493,
+    "seen": 1794118062.9109313,
+    "ast_hash": "ffc39395cdca09f4fb6e621acff09a1d",
+    "semantic_hash": ""
+  },
+  ".agents/skills/refero-design/references/icons.md": {
+    "mtime": 1794112717.395721,
+    "seen": 1794118062.9109313,
+    "ast_hash": "e53de2348b7b6320a550cd8e411e4b2e",
+    "semantic_hash": ""
+  },
+  ".agents/skills/refero-design/references/mcp-tools.md": {
+    "mtime": 1794112717.3962688,
+    "seen": 1794118062.9109313,
+    "ast_hash": "b6a8b5ded735867c15a51f223d73d593",
+    "semantic_hash": ""
+  },
+  ".agents/skills/refero-design/references/motion.md": {
+    "mtime": 1794112717.3968198,
+    "seen": 1794118062.9109313,
+    "ast_hash": "18a1b1b32493e8c5baf05544aec24b92",
+    "semantic_hash": ""
+  },
+  ".agents/skills/refero-design/references/typography.md": {
+    "mtime": 1794112717.3973439,
+    "seen": 1794118062.9109313,
+    "ast_hash": "ba178c7f8ce9cf4b24f3a69c0c1e7e4f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/refero-design/references/visual-workflow.md": {
+    "mtime": 1794112717.3984308,
+    "seen": 1794118062.9109313,
+    "ast_hash": "8828ca388f6993778608f3e2ff07db49",
+    "semantic_hash": ""
+  },
+  "experiments/student-dropbox-metro/index.html": {
+    "mtime": 1794113206.6969552,
+    "seen": 1794118063.158592,
+    "ast_hash": "d0840a60b6650d0a0c882a124ab91992",
+    "semantic_hash": ""
+  },
+  "experiments/student-login-transition/index.html": {
+    "mtime": 1794115592.611765,
+    "seen": 1794118063.158592,
+    "ast_hash": "f46329d614bf133562c8664180855726",
     "semantic_hash": ""
   },
   "apps/b21-school-operations/package-lock.json": {
