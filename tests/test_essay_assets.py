@@ -22,7 +22,7 @@ class EssayAssetTests(unittest.TestCase):
             start = text.index('  const modules = ') + len('  const modules = ')
             end = text.index(';\n  for(', start)
             modules = json.loads(text[start:end])
-            common = ['essay.js', 'essay-extra.js', 'essay-toolkit.js']
+            common = ['essay.js', 'essay-extra.js', 'essay-toolkit.js', 'essay-picture-password.js']
             tail = ['essay-foundation.js', 'essay-curriculum.js', 'essay-stage2.js', 'essay-stage3.js', 'essay-stage4.js']
             expected = ['/학생용_프로그램/app-dialog.js'] + (['/학생용_프로그램/' + name for name in common] +
                         ['/학생용_프로그램/essay-setup.js', '/교사용_프로그램/qrcode.min.js'] +
