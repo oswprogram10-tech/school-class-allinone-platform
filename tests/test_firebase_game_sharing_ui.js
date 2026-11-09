@@ -53,7 +53,7 @@ function tick(){return new Promise(resolve=>setImmediate(resolve));}
 async function settle(){for(let index=0;index<16;index++)await tick();}
 
 function harness(options={}){
-  const ids=new Map(),calls=[];
+  const ids=new Map(),calls=[],confirms=[];
   for(const id of ['notice','console-feedback','login-required','dashboard','game-usage','game-report','game-report-refresh','controls','games','active-games','active-room-count','panel-operation','game-status-refresh','game-source-filter','game-grade-filter','game-subject-filter','game-mode-filter','builtin-catalog','builtin-section','catalog-section','shared-section','game-room-detail','catalog','installed','share-publish','shared-games','share-detail','my-shares','share-search','submission-form','my-submissions','submission-detail','submission-review-section','review-submissions','share-report-review-section','share-report-review']){
     ids.set(id,new Element('div'));
   }
@@ -288,16 +288,22 @@ function harness(options={}){
     location:{origin:'https://school.test',protocol:'https:',hostname:'school.test',pathname:'/cloud-games.html',
       href:'https://school.test/cloud-games.html',search:'',hash:''},
     history:{replaceState(){}},
-    window:{confirm:()=>true,GameConsoleUI:{closeRoom(){},openRoom(){},activate(){}}},
+    window:{GameConsoleUI:{closeRoom(){},openRoom(){},activate(){}}},
+    appConfirm:async(text,options)=>{confirms.push({text,options});return true;},
     fetch,setTimeout,clearTimeout,
   });
   context.window=Object.assign(context.window,{addEventListener(){},removeEventListener(){}});
-  return {context,ids,calls,state};
+  return {context,ids,calls,state,confirms};
 }
 
 function button(root,label){const found=root.querySelectorAll('button').find(item=>item.textContent===label);assert.ok(found,'Missing button '+label);return found;}
 
 (async()=>{
+  const consoleSource=fs.readFileSync(path.join(root,'cloud/site/cloud-games.js'),'utf8');
+  assert.doesNotMatch(consoleSource,/\b(window\.)?confirm\(/,'game console must use appConfirm, not the browser confirm()');
+  const consoleHtml=fs.readFileSync(path.join(root,'cloud/site/cloud-games.html'),'utf8');
+  const dialogAt=consoleHtml.indexOf('src="/학생용_프로그램/app-dialog.js"');
+  assert.ok(dialogAt>-1&&dialogAt<consoleHtml.indexOf('src="/cloud-games.js"'),'app-dialog.js must load before cloud-games.js');
   const h=harness();
   vm.runInContext(fs.readFileSync(path.join(root,'cloud/site/cloud-games.js'),'utf8'),h.context,{filename:'cloud-games.js'});
   await settle();
@@ -329,7 +335,9 @@ function button(root,label){const found=root.querySelectorAll('button').find(ite
   assert.match(report.textContent,/정답 1 \/ 제출 2/);
   assert.match(report.textContent,/정답 \/ 제출/);
   // Self-reported minigame activity is labelled as unverified self-report.
-  assert.match(report.textContent,/활동 기록\(자기 보고\)/);
+  // A game whose primary kind is server-checked answers still shows its
+  // self-reported activity under its own unverified label.
+  assert.match(report.textContent,/학생 자기 보고 활동/);
   assert.match(report.textContent,/학습 성과를 검증하지 않았습니다/);
   // Participation is a connection record, not a learning result.
   assert.match(report.textContent,/게임 방 참여 기록/);
@@ -456,9 +464,12 @@ function button(root,label){const found=root.querySelectorAll('button').find(ite
   await button(reviewList,'검토 상세 보기').click();await settle();
   assert.match(submissionDetail.textContent,/검토 대기/);
   await button(submissionDetail,'이 제출을 승인').click();await settle();
+  // Approval asks through the in-app dialog (never the browser confirm()).
+  assert.ok(h.confirms.some(item=>/이 제출 패키지를 승인할까요/.test(item.text)&&item.options?.okLabel==='승인'));
   const approveCall=h.calls.find(call=>call.action==='/api/games/submissions/sub-pending/approve');
   assert.ok(approveCall);
-  assert.match(submissionDetail.textContent,/승인됨/);
+  // A private (not marketplace) teacher submission reads as a private approval.
+  assert.match(submissionDetail.textContent,/비공개 승인 완료/);
   assert.match(submissionDetail.textContent,/승인 철회/);
 
   const reportSection=h.ids.get('share-report-review-section');

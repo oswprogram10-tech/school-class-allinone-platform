@@ -7,7 +7,7 @@ const output=process.env.THINKGROW_CONSOLE_TEST_OUTPUT||path.join(root,'tmp','ga
 const out=path.join(output,'screens');fs.mkdirSync(out,{recursive:true});
 const assets={
  '/cloud-games.html':'cloud/site/cloud-games.html','/cloud-games.js':'cloud/site/cloud-games.js','/cloud-games-ui.js':'cloud/site/cloud-games-ui.js','/cloud-games.css':'cloud/site/cloud-games.css',
- '/학생용_프로그램/essay.css':'학생용_프로그램/essay.css','/학생용_프로그램/essay-toolkit.js':'학생용_프로그램/essay-toolkit.js','/교사용_프로그램/qrcode.min.js':'교사용_프로그램/qrcode.min.js'
+ '/학생용_프로그램/essay.css':'학생용_프로그램/essay.css','/학생용_프로그램/essay-toolkit.js':'학생용_프로그램/essay-toolkit.js','/학생용_프로그램/app-dialog.js':'학생용_프로그램/app-dialog.js','/학생용_프로그램/app-dialog.css':'학생용_프로그램/app-dialog.css','/교사용_프로그램/qrcode.min.js':'교사용_프로그램/qrcode.min.js'
 };
 async function assetRoute(route){
  const request=route.request(),pathname=decodeURIComponent(new URL(request.url()).pathname);
@@ -20,8 +20,8 @@ function record(label){checks.push(label);console.log('PASS '+label);}
 let teacher=true,hasClasses=true,reviewer=false,failStatus=false,delayClass=false,origin;
 const rooms={c1:{alley8:true},c2:{}};
 const builtins=[
- {id:'alley8',title:'8번 골목',runtime_type:'bundled-engine',is_builtin:true},
- {id:'eduworld-3d',title:'EduWorld 3D',runtime_type:'bundled-engine',is_builtin:true},
+ {id:'alley8',title:'8번 골목',runtime_type:'bundled-engine',is_builtin:true,engine_configured:true},
+ {id:'eduworld-3d',title:'EduWorld 3D',runtime_type:'bundled-engine',is_builtin:true,engine_configured:true},
  {id:'fraction_blitz',title:'분수 번개',runtime_type:'static',is_builtin:true,studentPath:'/student-preview'},
  {id:'question-quiz',title:'공통 문항 퀴즈',runtime_type:'content-game',is_builtin:true,content_mode:true}
 ];
@@ -78,6 +78,14 @@ async function api(route){
   delayClass=true;await page.locator('#game-class-select').selectOption('c1');assert.equal(await page.locator('#active-games button').count(),0);await page.locator('#game-class-select').selectOption('c2');await page.waitForTimeout(400);assert.equal(await page.locator('#active-room-count').textContent(),'0개');delayClass=false;record('late class response cannot overwrite current class and old-class controls are removed');
   await page.locator('#game-class-select').selectOption('c1');await page.locator('#active-room-count').filter({hasText:'2개'}).waitFor();
   await page.locator('#console-game-alley8 summary').click();await page.locator('#console-game-alley8').getByRole('button',{name:'방 닫기',exact:true}).click();await page.locator('#active-room-count').filter({hasText:'1개'}).waitFor();record('secondary room close preserves endpoint and refreshes room state');
+  {const edu=page.locator('#console-game-eduworld-3d'),starts=()=>calls.filter(c=>c.path==='/api/games/eduworld-3d/start').length,before=starts();
+  await edu.locator('summary').click();await edu.getByRole('button',{name:'학급 방 다시 열기 · QR 새로 만들기',exact:true}).click();
+  await page.locator('#app-dialog').waitFor();assert.match(await page.locator('#app-dialog-message').textContent(),/참여 QR과 코드를 다시 발급할까요/);
+  assert.equal(await page.locator('#app-dialog-ok').textContent(),'다시 발급');
+  await page.locator('#app-dialog-cancel').click();await page.locator('#app-dialog').waitFor({state:'hidden'});await page.waitForTimeout(150);assert.equal(starts(),before);
+  await edu.getByRole('button',{name:'학급 방 다시 열기 · QR 새로 만들기',exact:true}).click();await page.locator('#app-dialog-ok').click();
+  await page.locator('#game-room-detail').waitFor();assert.equal(starts(),before+1);await page.getByRole('button',{name:'닫기',exact:true}).click();
+  record('room reissue asks in the in-app dialog; cancel sends nothing and OK restarts');}
   await page.getByRole('tab',{name:'게임 탐색',exact:true}).click();await page.locator('#game-source-filter').selectOption('shared');assert.equal(await page.locator('#catalog-section').isVisible(),false);assert.equal(await page.locator('#shared-section').isVisible(),true);record('source filter shows only selected source');
   await page.locator('#game-grade-filter').selectOption('3학년');await page.locator('#game-subject-filter').selectOption('과학');await page.locator('#game-mode-filter').selectOption('browser');assert.equal(await page.locator('#shared-games .card').count(),1);await page.locator('#game-mode-filter').selectOption('together');assert.equal(await page.locator('#shared-games .card').count(),0);await page.locator('#game-grade-filter').selectOption('');await page.locator('#game-subject-filter').selectOption('');await page.locator('#game-mode-filter').selectOption('');record('grade, subject and play-mode filters use published metadata');
   await page.getByRole('searchbox',{name:'게임 검색',exact:true}).fill('과학');assert.equal(await page.locator('#shared-games .card').count(),1);record('search matches education tags');

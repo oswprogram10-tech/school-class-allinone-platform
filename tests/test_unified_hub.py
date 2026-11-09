@@ -62,10 +62,15 @@ class TestUnifiedHub(unittest.TestCase):
             'requirements.txt', 'version.json', 'scripts', 'dist', 'docs',
             'cloud', '.dockerignore',
             'firebase.production.json',
-            # Tracked tooling and work areas; none of them goes into the release package.
-            '.agents', '.codex', 'apps', 'experiments', 'graphify-out',
             'node_modules'  # Ignored local/CI Playwright dependency, never packaged.
         }
+        # Development-only folders: agent rules, the app converter, prototypes and the
+        # code graph. scripts/build_release.py packages only its ROOT_DIRS whitelist.
+        dev_only = {'.agents', '.codex', 'apps', 'experiments', 'graphify-out'}
+        release = (ROOT / 'scripts' / 'build_release.py').read_text(encoding='utf-8')
+        for name in dev_only:
+            self.assertNotIn('"' + name + '"', release.split('ROOT_DIRS', 1)[1].split('\n', 1)[0])
+        allowed |= dev_only
         # Check distributable working files, not ignored DB backups, logs or caches.
         result = subprocess.run(['git', 'ls-files', '--cached', '--others', '--exclude-standard', '-z'],
                                 cwd=ROOT, check=True, stdout=subprocess.PIPE)

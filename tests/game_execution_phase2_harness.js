@@ -79,8 +79,10 @@ function createSyntheticBackend(options = {}) {
           role: value.role, actor_id: value.actor_id, display_name: value.display_name });
       }
       if (action === 'lease') {
-        return send(200, { fence: 1, state: payload.load ? checkpoints.get(payload.game_id + ':' + payload.class_id) || null : null });
+        return send(200, { fence: 1, run_id: 'synthetic-run', state: payload.load ? checkpoints.get(payload.game_id + ':' + payload.class_id) || null : null });
       }
+      // cloud/games_runtime.js renews every 5 s and stops the engine when renewal fails.
+      if (action === 'renew_lease') return send(200, { fence: 1 });
       if (action === 'checkpoint') {
         checkpoints.set(payload.game_id + ':' + payload.class_id, payload.state);
         return send(200, { saved: true });

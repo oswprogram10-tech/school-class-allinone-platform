@@ -62,7 +62,8 @@ test('answer events use the authenticated ordered queue and show server verifica
   assert.deepEqual(bodies.map(body=>body.event_type),['start','answer','finish']);
   assert.equal(bodies[1].question_id,0);assert.equal(bodies[1].answer,'1/6');
   assert.equal(bodies[1].class_id,'class-a');assert.equal(bodies[1].student_id,undefined);
-  assert.match(f.elements[0].textContent,/답안을 서버가 확인해 저장했습니다/);
+  const status=f.elements.find(e=>e.tag==='span');
+  assert.match(status.textContent,/답안을 서버가 확인해 저장했습니다/);
 });
 test('closed room is terminal and cannot be silently retried as saved', async () => {
   const f = fixture(); await settle(); f.mode('closed'); f.sdk.submitScore(0); await settle();
