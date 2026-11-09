@@ -41,7 +41,7 @@ async function unusedPort() {
     browser = await chromium.launch(require('./browser_launch_options'));
     const context = await browser.newContext({viewport: {width: 1280, height: 800}, locale: 'ko-KR', reducedMotion:'reduce'});
     // Keep the optional 3D backdrop out of this functional preview check.
-    await context.addInitScript(expectedOrigin=>{if(location.origin===expectedOrigin)localStorage.setItem('thinkgrow-meadow','off');},origin);
+    await context.addInitScript(expectedOrigin=>{if(window.origin===expectedOrigin)localStorage.setItem('thinkgrow-meadow','off');},origin);
     let ready = false;
     for (let attempt = 0; attempt < 40; attempt++) {
       if (server.exitCode !== null) throw new Error('Owned preview exited: ' + log);
