@@ -1006,6 +1006,21 @@ class TestQuestionRulesGoldenContract(unittest.TestCase):
         from cloud import question_types
         self.assert_golden(question_types)
 
+    def test_local_path_reexports_the_single_online_source(self):
+        from cloud import question_types
+        from 서버 import essay_questions
+        names = ["QUESTION_TYPES", "QuestionValidationError", "_stable_shuffle", "auto_grade_answer",
+                 "canonicalize_matching_pairs", "format_answer_body", "get_matching_student_id_maps",
+                 "normalize_text", "project_matching_pairs_for_student", "sanitize_question_for_student",
+                 "validate_question_config"]
+        for name in names:
+            with self.subTest(name=name):
+                self.assertIs(getattr(essay_questions, name), getattr(question_types, name))
+        self.assertEqual(sorted(essay_questions.__all__), sorted(n for n in names if not n.startswith("_")))
+        # An error raised by the online source is caught by the local import path.
+        with self.assertRaises(essay_questions.QuestionValidationError):
+            question_types.validate_question_config("true_false", {}, "")
+
     def test_error_class_is_still_a_value_error(self):
         from cloud import question_types
         from 서버 import essay_questions
