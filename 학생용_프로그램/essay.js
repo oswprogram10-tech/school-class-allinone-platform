@@ -8,6 +8,18 @@ let classroomDiagnosisView, classroomDiagnosticStudentHome;
 let coursesView;
 let cleanup = () => {};
 let beforeNavigate=async()=>{},reportFilter='',resumeSession=false;
+// Navigation lifecycle. A view registers beforeNavigate (save or stop its work;
+// throwing keeps the user on the view) and cleanup (timers, listeners). View
+// entry points here use leaveCurrentView(): it awaits beforeNavigate first
+// and only after that succeeds resets it and runs cleanup once. On failure
+// both hooks stay as they were, so the user can retry. keepCleanup leaves the
+// spent cleanup in place for a view that installs its own later on.
+async function leaveCurrentView({keepCleanup=false}={}){
+  await beforeNavigate();
+  beforeNavigate=async()=>{};
+  cleanup();
+  if(!keepCleanup)cleanup=()=>{};
+}
 function el(tag, value, props = {}) {
   const e = document.createElement(tag);
   if (value !== undefined && value !== null) e.textContent = value;
@@ -864,10 +876,7 @@ function hidePrimaryNav(){
 }
 async function navigateTo(href){
   try {
-    await beforeNavigate();
-    beforeNavigate = async()=>{};
-    cleanup();
-    cleanup = ()=>{};
+    await leaveCurrentView();
   } catch(error) {
     showError(error);
     return;
@@ -876,10 +885,7 @@ async function navigateTo(href){
 }
 async function openUtilityPanel(kind, group, label){
   try {
-    await beforeNavigate();
-    beforeNavigate = async()=>{};
-    cleanup();
-    cleanup = ()=>{};
+    await leaveCurrentView();
   } catch(error) {
     showError(error);
     return;
@@ -1455,8 +1461,7 @@ async function showCodeCards(classId){
   bar.querySelector('button')?.focus?.();
 }
 async function studentPicturePasswordView(parent){
-  await beforeNavigate(); beforeNavigate=async()=>{};
-  cleanup(); cleanup=()=>{};
+  await leaveCurrentView();
   parent.replaceChildren();
   if(!isCloudMode()){
     parent.append(el('p','그림 비밀번호 설정은 클라우드 학생 화면에서 사용할 수 있습니다.',{className:'muted'}));
@@ -1538,8 +1543,7 @@ async function studentPicturePasswordView(parent){
   await Promise.all([loadStatus(),loadCatalog()]);
 }
 async function render(view=currentView) {
-  await beforeNavigate();beforeNavigate=async()=>{};
-  cleanup(); cleanup=()=>{}; currentView=view;
+  await leaveCurrentView(); currentView=view;
   if(role==='teacher') setNavContextForView(view);
   else if(role==='student') setNavContext('내 수업',view==='calendar'?'주간 일정':view==='student-courses'?'수업·차시':'과제 목록');
   renderPrimaryNav();
@@ -3658,8 +3662,7 @@ async function openReport(parent,id,preset='') {
   // The dashboard opens reports directly, so switch the work-view scope here
   // too. render() still cleans it up when another menu is selected.
   document.body?.classList?.remove('dashboard-view');document.body?.classList?.add('teacher-work-view');
-  await beforeNavigate();beforeNavigate=async()=>{};
-  cleanup();let stopped=false;const timers=[];cleanup=()=>{stopped=true;timers.forEach(clearInterval);};
+  await leaveCurrentView();let stopped=false;const timers=[];cleanup=()=>{stopped=true;timers.forEach(clearInterval);};
   parent.replaceChildren();
   const report=await api('submissions?assignment_id='+id),box=card(parent,report.problem.title+' · 제출 현황');
   if(report.assignment.migration_origin)box.append(el('p','로컬에서 이관한 과거 기록입니다. 이관 시각: '+stamp(report.assignment.migration_imported_at)+' · 학생 열람은 이관 검토 화면에서, 점수·피드백 공개는 기존 결과 공개 기능에서 확인해 주세요.'));
@@ -3724,8 +3727,7 @@ async function openReport(parent,id,preset='') {
 }
 async function gradeView(parent,report,student) {
   document.body?.classList?.remove('dashboard-view');document.body?.classList?.add('teacher-work-view');
-  await beforeNavigate();beforeNavigate=async()=>{};
-  cleanup();cleanup=()=>{};
+  await leaveCurrentView();
   parent.replaceChildren();
   const box=card(parent,student.name+' · 답안 채점');
   const split=el('div',null,{className:'grading-split-layout'}),answerPane=el('div',null,{className:'grading-answer-pane'}),rubricPane=el('div',null,{className:'card grading-rubric-pane'});
@@ -4239,8 +4241,7 @@ function studentHome(parent) {
 // derived only from assignment submission records; opening an activity is not
 // completion.
 async function studentCoursesView(parent) {
-  await beforeNavigate(); beforeNavigate=async()=>{};
-  cleanup(); cleanup=()=>{};
+  await leaveCurrentView();
   parent.replaceChildren();
 
   const offline=offlineSession||(typeof EssayOffline!=='undefined'&&EssayOffline.isOffline());
@@ -4517,8 +4518,7 @@ function weeklyCalendarRangeLabel(start) {
   return left + ' – ' + right;
 }
 async function weeklyCalendarView(parent) {
-  await beforeNavigate();beforeNavigate=async()=>{};
-  cleanup();cleanup=()=>{};
+  await leaveCurrentView();
   parent.replaceChildren();
   setNavContext(role==='teacher'?'수업하기':'내 수업',role==='teacher'?'주간 수업 달력':'주간 일정');
   renderPrimaryNav();
@@ -4994,8 +4994,7 @@ async function weeklyCalendarView(parent) {
   await load();
 }
 async function studentAnswer(parent,id,options={}) {
-  await beforeNavigate();beforeNavigate=async()=>{};
-  cleanup();
+  await leaveCurrentView({keepCleanup:true});
   const editorToken=id+':'+Date.now()+':'+Math.random();
   activeAnswerEditor=editorToken;
   let detail=null,fromOffline=options.offline===true;
