@@ -46,7 +46,7 @@ async function login(context,credentials,kind='student'){
   if(await page.locator('#auth').isVisible()){
     await page.locator('#login-form input[name=login]').fill(credentials.login);await page.locator('#login-form input[name=password]').fill(credentials.password||credentials.code);await page.locator('#login-form').getByRole('button',{name:'로그인',exact:true}).click();
   }
-  await workspace.waitFor({state:'visible'});await page.locator('#auth').waitFor({state:'hidden',timeout:5000});
+  await workspace.waitFor({state:'visible'});await page.locator('#auth').waitFor(kind==='teacher'?{state:'hidden'}:{state:'hidden',timeout:5000});
   if(kind==='student')await goStudentHome(page);
   return page;
 }
@@ -111,7 +111,9 @@ async function main(){
   await goStudentHome(page);
   assert.equal(await page.evaluate(id=>EssayOffline.list(id).then(r=>r.length),assignment),0);await answer(page,assignment);
   assert(!await page.getByText('학생 A에게만 보이는 보관본',{exact:true}).count());report.checks.push('different account sees no prior student draft');
-  teacher=await chromium.launchPersistentContext(path.join(directory,'teacher-profile'),options);
+  // Use supported reduced motion and disable the optional 3D background for functional checks.
+  teacher=await chromium.launchPersistentContext(path.join(directory,'teacher-profile'),{...options,reducedMotion:'reduce'});
+  await teacher.addInitScript(origin=>{if(location.origin===origin)localStorage.setItem('thinkgrow-meadow','off');},base);
   const tpage=await login(teacher,fixture.teacher,'teacher');await tpage.getByRole('button',{name:'임시 저장하고 나중에 설정',exact:true}).click();
   await tpage.getByText('입력한 설정을 임시 저장했습니다. 대시보드의 \'설정 이어서 하기\'에서 이어서 설정할 수 있습니다.',{exact:true}).waitFor();
   await openTeacherMenuItem(tpage,'우리 반','공동 교사·수업 기록');await tpage.getByRole('heading',{name:'공동 교사 권한',exact:true}).waitFor();

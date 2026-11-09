@@ -112,8 +112,16 @@ def essay_bundle(root, teacher):
                     module["source"],
                     "async function render(view=currentView) {",
                     "async function render(view=currentView) {\n"
-                    "if(teacherSetup?.cloud&&!teacherSetup.cloud.data_access_allowed)view='setup';",
+                    "if(teacherSetup?.cloud&&!teacherSetup.cloud.data_access_allowed&&view!=='records')view='setup';",
                     "teacher render gate")
+                module["source"] = must_replace(
+                    module["source"],
+                    "async function recordsView(parent) {",
+                    "async function recordsView(parent) {\n"
+                    "if(teacherSetup?.cloud&&!teacherSetup.cloud.data_access_allowed){"
+                    "const records=card(parent,'기록·백업');records.id='settings-records';"
+                    "if(typeof cloudBackupPanel==='function')await cloudBackupPanel(records);return;}",
+                    "restricted teacher backup settings")
                 module["source"] += TEACHER_REGISTRATION_LISTENER
             elif module["path"].endswith("/essay-setup.js"):
                 module["source"] = must_replace(

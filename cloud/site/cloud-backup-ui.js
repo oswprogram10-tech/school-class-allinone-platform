@@ -48,15 +48,17 @@ async function cloudBackupPanel(parent){
  school.value=policy.school_confirmation.status;
  const schoolNote=field(box,'학교 확인 담당 역할·문서 등 근거','cloudBackupSchoolNote',policy.school_confirmation.source||'','textarea');
  empty(box,'학교 확인 상태와 근거는 내가 임의로 승인을 만들 수 없습니다. 확인을 철회하면 자동 백업이 즉시 중단됩니다. 개인정보 처리 근거와 학교 확인이 모두 확인 상태이고 보유 기간·근거가 확정되어야 자동 백업과 백업 생성을 사용할 수 있습니다.');
+ let createButton=null;
  const status=()=>{const current=policy.schedule||{};state.textContent=policy.schedulable?'정책이 확인되었습니다. 자동 백업은 '+(current.cadence==='weekly'?'매주 '+current.weekday:'매일')+' '+current.time_of_day+' ('+current.timezone+') 이후 첫 점검에 한 번 실행됩니다. 실행 결과는 아래 기록에서 확인하세요.':'미확정 정책: 자동 백업과 백업 생성을 사용하지 않습니다.';};status();
  box.append(button('내 백업 정책 저장',async()=>{
   policy=await api('backup-policy-save',{revision:policy.revision,enabled:enabled.checked,backup_on_lesson_close:closeBackup.checked,
    schedule:{cadence:cadence.value,timezone:timezone.value,time_of_day:timeOfDay.value,weekday:weekday.value},
    retention:{status:retention.value,days:days.value?Number(days.value):null,basis:basis.value,manual_hold:hold.checked},
    privacy_basis:{status:privacy.value,note:privacyNote.value},school_confirmation:{status:school.value,source:schoolNote.value}});
-  status();createButton.disabled=!policy.schedulable||!teacherSetup?.cloud?.data_access_allowed;
-  if(teacherSetup?.cloud?.data_access_allowed)await refreshRuns();notice('내 백업 설정을 저장했습니다.');
+  status();if(createButton)createButton.disabled=!policy.schedulable||!teacherSetup?.cloud?.data_access_allowed;
+  if(createButton&&teacherSetup?.cloud?.data_access_allowed)await refreshRuns();notice('내 백업 설정을 저장했습니다.');
  }));
+ if(!teacherSetup?.cloud?.data_access_allowed){empty(box,'학교 확인이 완료되기 전에는 백업 정책만 설정할 수 있습니다.');return;}
  empty(box,'격리 복구 시험은 별도 임시 영역에서 확인 후 정리합니다. 실제 복구는 확인한 누락 자료만 추가하고 기존 자료를 덮어쓰거나 삭제하지 않습니다. 충돌·한도 초과가 있으면 중단되며 서비스 유지보수 중에만 실행됩니다. 계정·권한·개인정보 승인·게임 실행 상태 등은 복구하지 않습니다.');
  const runs=el('div');box.append(runs);
  const expiryPanel=card(box,'보유 기간 만료 백업 검토'),expiryRows=el('div');expiryPanel.append(expiryRows);
@@ -111,7 +113,7 @@ async function cloudBackupPanel(parent){
   activeRun=result.run_id;state.textContent=result.status==='complete'?'백업 생성·검증을 완료했습니다.':'백업을 나누어 처리 중입니다. 같은 실행을 이어서 진행해 주세요.';
   if(result.status==='complete'){requestKey=null;activeRun=null;}await refreshRuns();
  }
- const createButton=button('내 자료 지금 백업 · 이어서 진행',create);createButton.disabled=!policy.schedulable||!teacherSetup?.cloud?.data_access_allowed;
+ createButton=button('내 자료 지금 백업 · 이어서 진행',create);createButton.disabled=!policy.schedulable||!teacherSetup?.cloud?.data_access_allowed;
  box.append(createButton,button('실행 기록 새로고침',refreshRuns,true));
  if(teacherSetup?.cloud?.data_access_allowed){await Promise.all([refreshRuns(),refreshExpiryReview()]);}
 }
