@@ -37,7 +37,7 @@ class TLSIntegrationTests(unittest.TestCase):
             if not openssl:
                 self.skipTest('격리 TLS 통합 시험에 필요한 OpenSSL 실행 파일이 없습니다.')
             subprocess.run([openssl,'req','-x509','-newkey','rsa:2048','-nodes','-sha256','-days','1','-subj','/CN=localhost','-addext','subjectAltName=DNS:localhost,IP:127.0.0.1','-keyout',str(key),'-out',str(cert)],check=True,capture_output=True)
-            env={**os.environ,'CLASSROOM_TLS_CERT':str(cert),'CLASSROOM_TLS_KEY':str(key),'CLASSROOM_TLS_CA':str(cert),'CLASSROOM_PUBLIC_HOST':'127.0.0.1','ESSAY_DB_PATH':str(temp/'synthetic.sqlite3'),'ESSAY_AI_ENABLED':'0','CLASSROOM_NO_BROWSER':'1'}
+            env={**os.environ,'CLASSROOM_TLS_CERT':str(cert),'CLASSROOM_TLS_KEY':str(key),'CLASSROOM_TLS_CA':str(cert),'CLASSROOM_PUBLIC_HOST':'127.0.0.1','ESSAY_DB_PATH':str(temp/'synthetic.sqlite3'),'VOTE_DB_PATH':str(temp/'vote.sqlite3'),'ESSAY_AI_ENABLED':'0','CLASSROOM_NO_BROWSER':'1'}
             env.pop('OPENAI_API_KEY',None)
             context=ssl.create_default_context(cafile=str(cert))
             process=subprocess.Popen(['python','-B','launch.py'],cwd=ROOT,env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)

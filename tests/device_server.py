@@ -13,7 +13,6 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from 서버 import essay_api,start_server
 from 서버.essay_service import EssayService
 from 서버.essay_ops import backup,readonly
 
@@ -70,6 +69,8 @@ def create_fixture(service,directory):
 
 
 def serve(service,args):
+        os.environ['ESSAY_DB_PATH']=str(service.path)
+        from 서버 import essay_api,start_server
         essay_api._store=service
         class QuietHandler(start_server.ClassroomHTTPHandler):
             def log_message(self,*args):pass

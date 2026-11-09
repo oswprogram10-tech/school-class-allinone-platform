@@ -7,9 +7,25 @@ const path = require('node:path');
 const net = require('node:net');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
-const output = path.join(__dirname, 'device-results');
+const output = path.resolve(process.env.TEST_RESULT_DIRECTORY || path.join(__dirname, 'device-results'));
 const report = {kind: 'Firebase foundation and isolated static modules', games: [], physicalDevicesTested: 0, schoolWifiTested: false, passed: false};
 let server, browser, log = '';
+async function openTeacherMenu(page,name) {
+  const trigger=page.getByRole('button',{name,exact:true});
+  // Move the pointer off the navigation before using its hover-sensitive keyboard menu.
+  await page.mouse.move(0,0);
+  await trigger.waitFor({state:'visible'});
+  await trigger.press('ArrowDown');
+  await page.waitForFunction(el=>el.getAttribute('aria-expanded')==='true',await trigger.elementHandle());
+  return page.locator('#'+await trigger.getAttribute('aria-controls'));
+}
+async function chooseTeacherMenuItem(page,menu,name) {
+  const target=menu.getByRole('button',{name,exact:true});await target.waitFor({state:'visible'});
+  const count=await menu.locator('a[href],button:not([disabled])').count();
+  for(let i=0;i<count&&(await page.locator(':focus').getAttribute('aria-label'))!==name;i++)await page.keyboard.press('ArrowDown');
+  assert.equal(await page.locator(':focus').getAttribute('aria-label'),name,'menu item receives keyboard focus');
+  await target.press('Enter');
+}
 async function unusedPort() {
   const probe = net.createServer();
   await new Promise((resolve, reject) => probe.once('error', reject).listen(0, '127.0.0.1', resolve));
@@ -25,7 +41,9 @@ async function unusedPort() {
     server = spawn(process.env.PYTHON || 'python', ['-B', '-m', 'cloud.api_server', '--static-root', path.join(root, 'dist/firebase/hosting')], {cwd: root, env, stdio: ['ignore', 'pipe', 'pipe']});
     for (const stream of [server.stdout, server.stderr]) stream.on('data', chunk => log = (log + chunk.toString()).slice(-5000));
     browser = await chromium.launch(require('./browser_launch_options'));
-    const context = await browser.newContext({viewport: {width: 1280, height: 800}, locale: 'ko-KR'});
+    const context = await browser.newContext({viewport: {width: 1280, height: 800}, locale: 'ko-KR', reducedMotion:'reduce'});
+    // Keep the optional 3D backdrop out of this functional preview check.
+    await context.addInitScript(expectedOrigin=>{if(window.origin===expectedOrigin)localStorage.setItem('thinkgrow-meadow','off');},origin);
     let ready = false;
     for (let attempt = 0; attempt < 40; attempt++) {
       if (server.exitCode !== null) throw new Error('Owned preview exited: ' + log);
@@ -38,9 +56,13 @@ async function unusedPort() {
     const entry=await context.newPage();
     await entry.route('**/api/essay/session',route=>route.fulfill({status:401,contentType:'application/json',body:'{"error":"login"}'}));
     await entry.goto(origin);
-    assert.equal(new URL(entry.url()).pathname,'/','The root path itself should serve the teacher app');
+    assert.equal(new URL(entry.url()).pathname,'/','The root path should serve the public home page');
+    await entry.locator('#hero-title').waitFor({state:'visible'});
+    await entry.getByRole('button',{name:'로그인',exact:true}).click();
+    await entry.getByRole('menuitem',{name:/^교사/}).click();
+    await entry.waitForURL(url=>decodeURIComponent(new URL(url).pathname)==='/교사용_프로그램/essay.html');
     await entry.locator('#auth').waitFor({state:'visible'});
-    assert.equal(await entry.getByRole('heading',{name:'교사 로그인'}).count(),1,'The root entry should be the teacher login screen itself');
+    assert.equal(await entry.getByRole('heading',{name:'교사 로그인'}).count(),1,'The public home must lead to teacher login');
     assert.equal(await entry.locator('#login-form').isVisible(),true);
     assert.equal(await entry.locator('a[href="/online-scope.html"]').count(),1,'Online scope explanation is consolidated on the login screen');
     assert.equal(await entry.getByRole('link',{name:/온라인 게임 관제실|익명 투표/}).count(),0);
@@ -75,28 +97,31 @@ async function unusedPort() {
     await directStudent.route('**/api/essay/session',route=>route.fulfill({status:401,contentType:'application/json',body:'{"error":"login"}'}));
     await directStudent.goto(origin+'/학생용_프로그램/essay.html');
     await directStudent.locator('#auth').waitFor({state:'visible'});
-    assert.equal(await directStudent.locator('#login-form').isVisible(),false);
+    assert.equal(await directStudent.locator('#login-form').isVisible(),true);
+    assert.equal(await directStudent.locator('#login-form input[name=password]').getAttribute('pattern'),'[0-9]{6}');
+    assert.equal(await directStudent.locator('#login-form input[name=password]').getAttribute('maxlength'),'6');
     await directStudent.goto(origin+'/학생용_프로그램/lesson-entry.html');
-    assert.equal(await directStudent.locator('#student-login').isVisible(),false);
+    await directStudent.waitForURL(url=>decodeURIComponent(new URL(url).pathname)==='/학생용_프로그램/essay.html');
+    await directStudent.locator('#auth').waitFor({state:'visible'});
+    assert.equal(await directStudent.locator('#login-form').isVisible(),true);
     await directStudent.close();
     let qrLoginPayload=null;const qrStudent=await context.newPage();
     await qrStudent.route('**/api/essay/session',route=>route.fulfill({status:401,contentType:'application/json',body:'{"error":"login"}'}));
-    await qrStudent.route('**/api/essay/lesson-login',async route=>{
-      qrLoginPayload=route.request().postDataJSON();
-      await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({id:'synthetic-student',role:'student',name:'합성 학생'})});
-    });
+    await qrStudent.route('**/api/essay/lesson-login',async route=>{qrLoginPayload=route.request().postDataJSON();await route.abort();});
     await qrStudent.goto(origin+'/학생용_프로그램/lesson-entry.html#token=synthetic-one-use-token');
-    await qrStudent.getByLabel('학생 ID').fill('synthetic-login');
-    await qrStudent.getByLabel('학생 접속 코드').fill('synthetic-code');
-    await qrStudent.getByRole('button',{name:'QR 확인 후 로그인'}).click();
     await qrStudent.waitForURL(url=>decodeURIComponent(new URL(url).pathname)==='/학생용_프로그램/essay.html');
-    assert.deepEqual(qrLoginPayload,{login:'synthetic-login',password:'synthetic-code',token:'synthetic-one-use-token'});
+    await qrStudent.locator('#auth').waitFor({state:'visible'});
+    assert.equal(new URL(qrStudent.url()).hash,'');assert.equal(qrLoginPayload,null);
+    assert.equal(await qrStudent.locator('#login-form').isVisible(),true);
     await qrStudent.close();
-    const noStudentSession=await context.newPage();
+    const noStudentSession=await context.newPage();let unauthenticatedGameRequests=0;
     await noStudentSession.route('**/api/essay/session',route=>route.fulfill({status:401,contentType:'application/json',body:'{"error":"login"}'}));
+    await noStudentSession.route('**/api/games/**',route=>{unauthenticatedGameRequests++;return route.abort();});
     await noStudentSession.goto(origin+'/game-entry.html#game=drawer-sort&class_id=mock-class&room_code=1234');
-    await noStudentSession.getByText('학생은 선생님이 나눠 준 개인 입장 QR로 먼저 로그인해 주세요.',{exact:true}).waitFor();
+    await noStudentSession.getByText('학생용 프로그램에서 학생 ID와 숫자 접속 코드로 로그인한 뒤 게임 QR을 다시 열어 주세요.',{exact:true}).waitFor();
+    assert.equal(await noStudentSession.locator('#qr-help').isVisible(),true);
     assert.equal(await noStudentSession.locator('#join').isVisible(),false);
+    assert.equal(unauthenticatedGameRequests,0,'Unauthenticated entry must not request participation or join');
     await noStudentSession.close();
     const loggedStudent=await context.newPage();
     await loggedStudent.route('**/api/essay/session',route=>route.fulfill({status:200,contentType:'application/json',body:'{"id":"synthetic-student","role":"student","name":"합성 학생"}'}));
@@ -156,14 +181,14 @@ async function unusedPort() {
       else return route.fulfill({status:500,contentType:'application/json',body:JSON.stringify({error:'Unexpected data API before approval: '+action})});
       await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(data)});
     });
-    await page.goto(origin);
-    assert.equal(new URL(page.url()).pathname,'/','An existing teacher session should resume at the root app without an intermediate landing screen');
+    await page.goto(origin+'/교사용_프로그램/essay.html');
+    assert.equal(decodeURIComponent(new URL(page.url()).pathname),'/교사용_프로그램/essay.html','An existing teacher session resumes in the teacher app');
     await page.getByRole('heading',{name:'처음 사용하기 · 교사 개인 운영 설정'}).waitFor();
-    await page.getByRole('button',{name:'수업',exact:true}).click();
+    await openTeacherMenu(page,'수업');
     assert.equal(await page.locator('.nav-item[aria-label="실시간 생각 진단"]').count(),1,
       'Cloud teacher navigation must keep the supported diagnostics entry');
     await page.keyboard.press('Escape');
-    await page.getByRole('button',{name:'수업',exact:true}).click();
+    await openTeacherMenu(page,'수업');
     assert.equal(await page.locator('#cloud-game-link').isVisible(),true);
     assert.equal(await page.locator('#cloud-vote-link').isVisible(),true);
     await page.keyboard.press('Escape');
@@ -174,12 +199,38 @@ async function unusedPort() {
     assert.equal(await page.locator('#settings-records').getByRole('heading',{name:'내 온라인 백업 설정',exact:true}).count(),1);
     assert.equal(await page.locator('input[name=cloudBackupEnabled]').isChecked(),false);
     assert.equal(await page.locator('input[name=cloudBackupOnLessonClose]').isDisabled(),true);
+    assert.equal(await page.getByRole('button',{name:'내 자료 지금 백업 · 이어서 진행',exact:true}).count(),0);
+    assert.equal(await page.getByRole('button',{name:'실행 기록 새로고침',exact:true}).count(),0);
+    assert.equal(await page.getByRole('heading',{name:'보유 기간 만료 백업 검토',exact:true}).count(),0);
     await page.getByRole('button',{name:'내 백업 정책 저장',exact:true}).click();
     await page.waitForFunction(()=>document.getElementById('notice').textContent.includes('내 백업 설정을 저장했습니다'));
     assert.equal(backupPayload.enabled,false);assert.equal(backupPayload.backup_on_lesson_close,false);assert.equal(backupPayload.retention.status,'undecided');
-    await page.getByRole('button',{name:'설정',exact:true}).click();
-    await page.getByRole('button',{name:'운영 준비·학교 확인',exact:true}).click();
-    await page.getByRole('heading',{name:'처음 사용하기 · 교사 개인 운영 설정'}).waitFor();
+    assert(!calls.some(p=>['backup-runs','backup-expiry-review','backup-create','backup-preview','backup-restore','backup-rehearse','backup-expiry-delete','library','privacy-requests','audit','archived-classes','ai-providers','students'].includes(p)),'Unapproved settings must not fetch protected records or backup data');
+    const setupNavEvents=[],setupStarted=Date.now();
+    const onSetupRequest=request=>{if(new URL(request.url()).pathname==='/api/essay/teacher-setup')setupNavEvents.push({event:'request',method:request.method(),ms:Date.now()-setupStarted});};
+    const onSetupResponse=response=>{if(new URL(response.url()).pathname==='/api/essay/teacher-setup')setupNavEvents.push({event:'response',status:response.status(),ms:Date.now()-setupStarted});};
+    page.on('request',onSetupRequest);page.on('response',onSetupResponse);
+    await page.evaluate(()=>{
+      window.__previewSetupNav=[];
+      for(const type of ['keydown','click'])document.addEventListener(type,event=>{
+        const button=event.target.closest?.('button[aria-label="운영 준비·학교 확인"]');
+        if(button)window.__previewSetupNav.push({type,key:type==='keydown'?event.key:null,trusted:event.isTrusted});
+      },true);
+    });
+    try{
+      const settingsMenu=await openTeacherMenu(page,'설정');
+      await chooseTeacherMenuItem(page,settingsMenu,'운영 준비·학교 확인');
+      await page.getByRole('heading',{name:'처음 사용하기 · 교사 개인 운영 설정'}).waitFor();
+    }catch(error){
+      report.setupNavigationDiagnostic={events:setupNavEvents};
+      try{report.setupNavigationDiagnostic.ui=await page.evaluate(()=>({
+        menuEvents:window.__previewSetupNav||[],notice:document.querySelector('#notice')?.innerText||'',
+        dialogs:[...document.querySelectorAll('dialog[open]')].map(dialog=>dialog.innerText),
+        headings:[...document.querySelectorAll('#workspace h1,#workspace h2')].map(heading=>heading.innerText).slice(0,20),
+        currentNav:[...document.querySelectorAll('#primary-nav [aria-current="page"]')].map(element=>element.getAttribute('aria-label')||element.innerText)
+      }));}catch(diagnosticError){report.setupNavigationDiagnostic.uiError=diagnosticError.message;}
+      throw error;
+    }finally{page.off('request',onSetupRequest);page.off('response',onSetupResponse);}
     await page.getByRole('button',{name:'다음 단계',exact:true}).click();
     await page.getByRole('button',{name:'다음 단계',exact:true}).click();
     await page.getByRole('heading',{name:'온라인 사용에 필요한 학교 확인'}).waitFor();
@@ -195,11 +246,11 @@ async function unusedPort() {
       const url=new URL(route.request().url());const data=url.pathname.endsWith('/session')?{id:'mock-teacher',role:'teacher'}:[{id:'mock-class',name:'합성 학급'}];
       return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(data)});
     });
-    let quizInstalled=false;const activeGameRooms=new Map(),quizInstallId='install-quiz-1';
+    let quizInstalled=false,engineConfigured=false,engineStart=null,engineTicket=null,engineLaunch=null;const activeGameRooms=new Map(),quizInstallId='install-quiz-1';
     const catalogItem={id:'quiz-cards',name:'플래시 퀴즈 카드',version:'1.0.0',author:'합성 카탈로그',category:'종합 퀴즈',description:'합성 시험용 정적 게임',runtime_type:'static',signature_status:'static',can_install:true,requires_operator_approval:false,persists_data:false,transports:['http'],endpoints:{student:'/index.html'}};
     const statusGames=()=>[
       {id:'drawer-sort',title:'서랍 정리',is_builtin:true,module_status:'built-in',runtime_type:'static',studentPath:'/play/drawer-sort/index.html',running:activeGameRooms.has('drawer-sort'),room_code:activeGameRooms.get('drawer-sort')||null},
-      {id:'alley8',title:'8번 골목',is_builtin:true,module_status:'built-in',runtime_type:'bundled-engine',studentPath:'/play/alley8/student/',running:activeGameRooms.has('alley8'),room_code:activeGameRooms.get('alley8')||null},
+      {id:'alley8',title:'8번 골목',is_builtin:true,module_status:'built-in',runtime_type:'bundled-engine',engine_configured:engineConfigured,studentPath:'/play/alley8/student/',running:activeGameRooms.has('alley8'),room_code:activeGameRooms.get('alley8')||null},
       ...(quizInstalled?[{id:quizInstallId,install_id:quizInstallId,source_module_id:'quiz-cards',title:'플래시 퀴즈 카드',is_builtin:false,module_status:'installed',version:'1.0.0',previous_version:null,has_rollback:false,runtime_type:'static',studentPath:'/api/games/'+quizInstallId+'/content/index.html',running:activeGameRooms.has(quizInstallId),room_code:activeGameRooms.get(quizInstallId)||null}]:[])
     ];
     await page.route('**/api/games/**',async route=>{
@@ -207,8 +258,8 @@ async function unusedPort() {
       if(path==='/api/games/catalog')data={catalog:[catalogItem]};
       else if(path==='/api/games/status')data={games:statusGames(),scopeMode:'multiple-classes-per-engine'};
       else if(path==='/api/games/install'){quizInstalled=true;data={success:true,module_id:quizInstallId,install_id:quizInstallId,source_module_id:'quiz-cards',version:'1.0.0',status:'installed'};}
-      else if(path.endsWith('/start')){const id=path.split('/').at(-2),code=id===quizInstallId?'5678':'1234';activeGameRooms.set(id,code);data={success:true,room_code:code,status:'running'};}
-      else if(path.endsWith('/engine-ticket'))data={launch_url:'https://engine.example/teacher',token:'synthetic-engine-ticket'};
+      else if(path.endsWith('/start')){const id=path.split('/').at(-2),code=id===quizInstallId?'5678':'1234';if(id==='alley8')engineStart=route.request().postDataJSON();activeGameRooms.set(id,code);data={success:true,room_code:code,status:'running'};}
+      else if(path.endsWith('/engine-ticket')){engineTicket=route.request().postDataJSON();data={launch_url:'https://engine.example/teacher',token:'synthetic-engine-ticket'};}
       await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(data)});
     });
     await page.goto(origin+'/cloud-games.html#explore');
@@ -232,10 +283,20 @@ async function unusedPort() {
     assert.equal(await roomDialog.locator('canvas').count(),1,'Installed game QR must render');
     const moduleLink=await roomDialog.getByRole('link',{name:'학생 참여 링크'}).getAttribute('href');assert.match(new URL(moduleLink).hash,/game=install-quiz-1/);
     await roomDialog.getByRole('button',{name:'닫기',exact:true}).click();
+    const unconfiguredEngine=page.locator('#games .card').filter({has:page.getByRole('heading',{name:'8번 골목',exact:true})});
+    await unconfiguredEngine.getByText('실행할 수 없습니다: 이 서버에 번들 게임 실행 환경(THINKGROW_ENGINE_ORIGIN·THINKGROW_ENGINE_BRIDGE_SECRET)이 설정되지 않았습니다.',{exact:true}).waitFor();
+    assert.equal(await unconfiguredEngine.getByRole('button',{name:'학급 방 열기 · QR/코드 만들기'}).count(),0);
+    engineConfigured=true;await unconfiguredEngine.getByRole('button',{name:'실행 환경 다시 확인',exact:true}).click();
+    await page.getByText('실행 환경이 확인되었습니다. 게임 방을 열 수 있습니다.',{exact:true}).waitFor();
     await page.locator('#games .card').filter({has:page.getByRole('heading',{name:'8번 골목',exact:true})}).getByRole('button',{name:'학급 방 열기 · QR/코드 만들기'}).click();
-    await roomDialog.waitFor();await roomDialog.getByRole('button',{name:'닫기',exact:true}).click();
+    await roomDialog.waitFor();assert.deepEqual(engineStart,{class_id:'mock-class'});await roomDialog.getByRole('button',{name:'닫기',exact:true}).click();
     const engineCard=page.locator('#active-games .card').filter({has:page.getByRole('heading',{name:'8번 골목',exact:true})});
     assert.equal(await engineCard.getByRole('button',{name:'교사용 게임 화면 열기'}).count(),1,'Bundled engine teacher action remains available');
+    await page.route('https://engine.example/teacher',route=>{engineLaunch={method:route.request().method(),body:route.request().postData()};return route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>합성 엔진</title>'});});
+    await engineCard.getByRole('button',{name:'교사용 게임 화면 열기'}).click();
+    await page.waitForURL('https://engine.example/teacher');
+    assert.deepEqual(engineTicket,{class_id:'mock-class'});assert.equal(engineLaunch.method,'POST');
+    assert.equal(new URLSearchParams(engineLaunch.body).get('token'),'synthetic-engine-ticket');
     const samplePoll={id:'mock-poll',class_id:'mock-class',title:'합성 투표',description:'',join_code:'123456',
       status:'open',show_results:false,allow_multiple:false,options:[{id:'opt_1',text:'가',votes:0},{id:'opt_2',text:'나',votes:0}]};
     let pollCreated=false;
@@ -282,8 +343,8 @@ async function unusedPort() {
     report.passed = true;
     console.log(JSON.stringify(report));
   } catch (error) {
-    report.error = error.message;
-    console.error(error.message);
+    report.error = error.stack || error.message;
+    console.error(report.error);
     process.exitCode = 1;
   } finally {
     if (browser) await browser.close();

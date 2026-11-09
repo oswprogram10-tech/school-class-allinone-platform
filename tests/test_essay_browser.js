@@ -20,7 +20,7 @@ class Element {
     const search = (node) => {
       for (const child of node.children) {
         if (child instanceof Element) {
-          if (child.tagName === match || (sel.startsWith('.') && (child.className || '').split(' ').includes(sel.slice(1)))) return child;
+          if (child.tagName === match || (sel === 'button:not([type]),button[type="submit"]' && child.tagName === 'BUTTON' && (!child.type || child.type === 'submit')) || (sel.startsWith('.') && (child.className || '').split(' ').includes(sel.slice(1)))) return child;
           const res = search(child);
           if (res) return res;
         }
@@ -45,11 +45,16 @@ class Element {
   }
 }
 function all(root) {return [root,...root.children.filter(n=>n instanceof Element).flatMap(all)];}
-function harness(saveRequest,readRequest,role='student') {
+function harness(saveRequest,readRequest,role='student',leadingButton=false) {
   const elements={}; ['notice','workspace','auth','identity','logout','login-form','register-form','recovery-form'].forEach(id=>{
     elements[id]=new Element('div');
     elements[id].append(new Element('button'));
   });
+  if(leadingButton){
+    const eye=new Element('button');eye.type='button';eye.disabled=true;
+    elements['login-form'].children[0].disabled=true;
+    elements['login-form'].prepend(eye);
+  }
   const intervals=[],timeouts=[],durations=[];
   const context=vm.createContext({console,document:{body:{dataset:{role}},getElementById:id=>elements[id],createElement:tag=>new Element(tag),createTextNode:text=>{const e=new Element('span');e.textContent=text;return e;}},
     window:{addEventListener(){},removeEventListener(){}},location:{reload(){}},navigator:{onLine:true},confirm:()=>true,appConfirm:async()=>true,appAlert(){},appPrompt:async(_m,o)=>o?.value??'',crypto:{randomUUID:require('node:crypto').randomUUID},
@@ -63,6 +68,13 @@ function harness(saveRequest,readRequest,role='student') {
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../학생용_프로그램/essay.js'),'utf8'),context);
   return {context,elements,intervals,timeouts,durations};
 }
+
+test('login initialization enables the submit button when a non-submit button precedes it',()=>{
+  const h=harness(async()=>({ok:true,json:async()=>({})}),null,'student',true);
+  const [eye,submit]=h.elements['login-form'].children;
+  assert.equal(eye.disabled,true);
+  assert.equal(submit.disabled,false);
+});
 
 // Harness for the standalone classroom-toolkit script: a real Element body so the
 // panel/receiver can append nodes, a canvas stub, and a fetch recorder.

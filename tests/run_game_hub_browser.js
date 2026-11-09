@@ -1,24 +1,27 @@
 'use strict';
 // CI-only owned 8000/8080/3000/5000 servers, synthetic names, no live essay data.
-const {chromium}=require('playwright'),{spawn}=require('node:child_process'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {chromium}=require('playwright'),{spawn}=require('node:child_process'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),assert=require('node:assert/strict');
+const isolation=require('./game_test_isolation');
 if(process.env.RUN_GAME_HUB_INTEGRATION!=='1'){console.log('Game hub browser integration requires the isolated CI flag.');process.exit(0);}
-const root=path.resolve(__dirname,'..'),out=path.join(__dirname,'device-results'),temp=fs.mkdtempSync(path.join(__dirname,'tmp','game-hub-'));
-const base='http://localhost:8000',wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const root=path.resolve(__dirname,'..');isolation.verifyCheckout(root);
+const out=path.resolve(process.env.TEST_RESULT_DIRECTORY||path.join(__dirname,'device-results')),temp=fs.mkdtempSync(path.join(os.tmpdir(),'thinkgrow-game-hub-'));
+const base='http://127.0.0.1:8000',wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const report={kind:'full-page game hub with owned real game servers',physicalDevicesTested:0,schoolWifiTested:false,stages:[],browserErrors:[],popups:0,passed:false};
 let server,browser,context,serverLog='';
-async function data(route,body){const response=body?await context.request.post(base+route,{data:body}):await context.request.get(base+route);assert(response.ok(),route+' HTTP '+response.status());return response.json();}
+async function data(route,body){isolation.requireOwner(server);const response=body?await context.request.post(base+route,{data:body}):await context.request.get(base+route);assert(response.ok(),route+' HTTP '+response.status());return response.json();}
 (async()=>{
   try{
     fs.mkdirSync(out,{recursive:true});
-    const env={...process.env,CLASSROOM_PUBLIC_HOST:'127.0.0.1',CLASSROOM_NO_BROWSER:'1',ESSAY_DB_PATH:path.join(temp,'synthetic.sqlite3'),ESSAY_AI_ENABLED:'0'};
-    for(const key of ['OPENAI_API_KEY','OPENAI_MODEL','CLASSROOM_TLS_CERT','CLASSROOM_TLS_KEY','CLASSROOM_TLS_CA','ESSAY_HTTPS'])delete env[key];
-    server=spawn(process.env.PYTHON||'python',['-B','launch.py'],{cwd:root,env,stdio:['ignore','pipe','pipe']});
+    await isolation.checkPorts();
+    const env=isolation.environment(temp);
+    server=spawn(process.env.PYTHON||'python',['-B','-m','서버.start_server'],{cwd:root,env,stdio:['ignore','pipe','pipe']});
+    server.on('error',error=>{serverLog+='\n'+error.message;});
     for(const stream of [server.stdout,server.stderr])stream.on('data',b=>serverLog=(serverLog+b.toString()).slice(-12000));
     browser=await chromium.launch(require('./browser_launch_options'));context=await browser.newContext({viewport:{width:1600,height:1000},locale:'ko-KR'});
     let ready=false;
     for(let i=0;i<100;i++){
-      if(server.exitCode!==null)throw Error('Owned server exited: '+serverLog);
-      try{const response=await context.request.get(base+'/api/status',{timeout:1500});if(response.ok()){ready=true;break;}}catch{}
+      if(server.exitCode!==null||server.signalCode!==null||!server.pid)throw Error('Owned server exited or failed to spawn: '+serverLog);
+      try{isolation.requireOwner(server);const response=await context.request.get(base+'/api/status',{timeout:1500});if(response.ok()){ready=true;break;}}catch{}
       await wait(200);
     }assert(ready,'Synthetic game server startup timed out');
     const page=await context.newPage();page.on('pageerror',e=>report.browserErrors.push(e.message));page.on('popup',()=>report.popups++);page.on('dialog',d=>d.accept());
@@ -67,10 +70,9 @@ async function data(route,body){const response=body?await context.request.post(b
     assert.equal(report.browserErrors.length,0,'Runtime errors');assert.equal(report.popups,0,'Unexpected popup');report.passed=true;
   }catch(error){report.error=error.stack;process.exitCode=1;console.error(error.stack);if(browser){const page=browser.contexts()[0]?.pages()[0];if(page)await page.screenshot({path:path.join(out,'game-hub-failure.png'),fullPage:true}).catch(()=>{});}}
   finally{
-    if(context)for(const name of ['alley8','donut','pico'])await context.request.post(base+'/api/'+name+'/stop').catch(()=>{});
-    if(server&&server.exitCode===null){server.kill('SIGINT');await Promise.race([new Promise(resolve=>server.once('exit',resolve)),wait(12000)]);if(server.exitCode===null)server.kill('SIGKILL');}
+    try{await isolation.stopOwned(server);if(server&&(server.signalCode!==null||(server.exitCode!==null&&server.exitCode!==0)))throw Error('Owned server exit code '+server.exitCode+' signal '+server.signalCode);await isolation.checkPorts();}catch(error){report.cleanupError=error.message;report.passed=false;process.exitCode=1;}
     if(browser)await browser.close();fs.writeFileSync(path.join(out,'game-hub-results.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({gameHubBrowser:report},null,2));
     // Only a disposable synthetic directory created by this script is removed.
-    if(temp.startsWith(path.join(__dirname,'tmp','game-hub-')))fs.rmSync(temp,{recursive:true,force:true});
+    if(server?.exitCode!==null||server?.signalCode!==null)fs.rmSync(temp,{recursive:true,force:true});
   }
 })();
