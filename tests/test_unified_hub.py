@@ -62,6 +62,8 @@ class TestUnifiedHub(unittest.TestCase):
             'requirements.txt', 'version.json', 'scripts', 'dist', 'docs',
             'cloud', '.dockerignore',
             'firebase.production.json',
+            # Tracked tooling and work areas; none of them goes into the release package.
+            '.agents', '.codex', 'apps', 'experiments', 'graphify-out',
             'node_modules'  # Ignored local/CI Playwright dependency, never packaged.
         }
         # Check distributable working files, not ignored DB backups, logs or caches.

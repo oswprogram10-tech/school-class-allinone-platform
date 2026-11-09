@@ -11,14 +11,18 @@ from pathlib import Path
 import socket
 import sys
 import threading
+import unittest
 import uuid
 
-import pytest
-import requests
-from fastapi.testclient import TestClient
-from firebase_admin import auth
-from google.auth.credentials import AnonymousCredentials
-from google.cloud import firestore
+try:
+    import pytest
+    import requests
+    from fastapi.testclient import TestClient
+    from firebase_admin import auth
+    from google.auth.credentials import AnonymousCredentials
+    from google.cloud import firestore
+except ImportError as missing:  # plain unittest runs (CI) have no pytest/admin test stack
+    raise unittest.SkipTest(f"admin signup emulator test needs the thinkgrow-admin test environment: {missing}")
 
 
 ADMIN_ROOT = Path(__file__).resolve().parents[2] / "thinkgrow-admin"
@@ -27,8 +31,11 @@ if ADMIN_ROOT.is_dir():
     sys.path.insert(0, str(ADMIN_ROOT))
 sys.path.insert(0, str(PLATFORM_ROOT))
 
-from api.app import app
-from api.config import settings as admin_settings
+try:
+    from api.app import app
+    from api.config import settings as admin_settings
+except ImportError as missing:  # needs the sibling thinkgrow-admin checkout
+    raise unittest.SkipTest(f"admin signup emulator test needs the sibling thinkgrow-admin repo: {missing}")
 
 
 PROJECT = "demo-thinkgrow-admin"

@@ -750,7 +750,10 @@ class ClassPointStoreSurfaceTests(unittest.TestCase):
 
     def test_indexes_cover_ledger_and_request_paging(self):
         config = json.loads((ROOT / "cloud" / "firestore.indexes.json").read_text(encoding="utf-8"))
-        indexes = config["indexes"]
+        # The file mirrors the live export, which adds the implicit __name__ field and density.
+        indexes = [{"collectionGroup": index["collectionGroup"], "queryScope": index["queryScope"],
+                    "fields": [field for field in index["fields"] if field["fieldPath"] != "__name__"]}
+                   for index in config["indexes"]]
         self.assertIn(
             {"collectionGroup": "classPointEntries", "queryScope": "COLLECTION",
              "fields": [{"fieldPath": "class_id", "order": "ASCENDING"},

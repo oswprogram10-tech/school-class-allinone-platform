@@ -37,6 +37,6 @@ class CloudServiceContainerTests(TestCase):
                 second = services.evaluation_materials()
 
         self.assertIs(first, second)
-        assessment_constructor.assert_called_once_with(identity)
+        assessment_constructor.assert_called_once_with(identity, notification_provider=services.notifications)
         materials_constructor.assert_called_once_with(identity, assessment)
         self.assertEqual(materials.recover_pending_retention_deletions.call_count, 2)
