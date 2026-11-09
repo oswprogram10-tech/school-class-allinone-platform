@@ -32,6 +32,23 @@ class EssayAssetTests(unittest.TestCase):
             for module in modules:
                 self.assertEqual(module['source'], (ROOT / module['path'].lstrip('/')).read_bytes().decode('utf-8-sig'))
 
+    def test_online_bundle_starts_with_the_same_script_order_as_the_lan_bundle(self):
+        from scripts.firebase_prepare import essay_bundle
+        from 서버.essay_bundle_manifest import essay_script_paths
+        for role, teacher in (('student', False), ('teacher', True)):
+            folder = '교사용_프로그램' if teacher else '학생용_프로그램'
+            local = request('/' + folder + '/essay-app.js', role=role, method='GET').wfile.getvalue().decode('utf-8')
+            start = local.index('  const modules = ') + len('  const modules = ')
+            local_paths = [m['path'] for m in json.loads(local[start:local.index(';\n  for(', start)])]
+            online = essay_bundle(ROOT, teacher).decode('utf-8')
+            start = online.index('const modules=') + len('const modules=')
+            online_paths = [m['path'] for m in json.loads(online[start:online.index(';\nfor(', start)])]
+            shared = ['/' + p for p in essay_script_paths(teacher)]
+            self.assertEqual(local_paths, shared)
+            # Online appends cloud-only scripts after the shared order.
+            self.assertEqual(online_paths[:len(shared)], shared)
+            self.assertTrue(all(p.startswith('/cloud-') for p in online_paths[len(shared):]), online_paths[len(shared):])
+
     def test_loader_preserves_classic_script_hoisting_strictness_and_global_lexicals(self):
         body = request('/학생용_프로그램/essay-app.js', method='GET').wfile.getvalue().decode('utf-8')
         start = body.index('  const modules = ') + len('  const modules = ')

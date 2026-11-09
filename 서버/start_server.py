@@ -25,6 +25,7 @@ from 서버 import inquiry_api
 from 서버 import classroom_tls, game_api, game_gateway, game_access
 from 서버 import vote_runtime, vote_gateway, vote_ops
 from 서버.app_version import RELEASE, VERSION
+from 서버.essay_bundle_manifest import essay_script_paths
 from 서버.game_runtime import GameRuntime, GameScopeStore, RuntimeErrorResponse
 from http.cookies import SimpleCookie, CookieError
 
@@ -241,15 +242,8 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
 
     def serve_essay_bundle(self, teacher=False):
         """Keep script order, but use one connection for classroom startup assets."""
-        student_dir = '학생용_프로그램/'
-        dialog = (student_dir + 'app-dialog.js',)
-        common = tuple(student_dir + name for name in (
-            'essay.js', 'essay-extra.js', 'essay-toolkit.js'))
-        tail = tuple(student_dir + name for name in (
-            'essay-foundation.js', 'essay-curriculum.js', 'essay-stage2.js',
-            'essay-stage3.js', 'essay-stage4.js'))
-        sources = (dialog + common + (student_dir + 'essay-setup.js', '교사용_프로그램/qrcode.min.js') + tail
-                   if teacher else dialog + (student_dir + 'essay-offline.js',) + common + tail)
+        # The order is shared with the online build (서버/essay_bundle_manifest.py).
+        sources = essay_script_paths(teacher)
         try:
             modules = []
             for relative in sources:
