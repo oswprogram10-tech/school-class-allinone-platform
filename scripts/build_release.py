@@ -8,7 +8,10 @@ import subprocess
 import zipfile
 
 ROOT_FILES = {"START.bat", "launch.py", "README.md", "requirements.txt", "version.json"}
-REQUIRED = ROOT_FILES - {"requirements.txt"} | {"교사용_프로그램/Code.gs", "교사용_프로그램/pico/package-lock.json", "서버/start_server.py"}
+# Single-source modules the LAN server imports from outside ROOT_DIRS. Listed file by
+# file so no other online (cloud/) code enters the school package.
+SHARED_FILES = {"cloud/__init__.py", "cloud/question_types.py"}
+REQUIRED = ROOT_FILES - {"requirements.txt"} | SHARED_FILES | {"교사용_프로그램/Code.gs", "교사용_프로그램/pico/package-lock.json", "서버/start_server.py"}
 ROOT_DIRS = {"서버", "교사용_프로그램", "학생용_프로그램", "게임_서버", "docs"}
 PRIVATE_DIRS = {".git", ".essay-secrets", "__pycache__", "node_modules", "data", "backups", "tmp", "temp", "device-results"}
 PRIVATE_EXTS = {".db", ".sqlite", ".sqlite3", ".pem", ".key", ".crt", ".p12", ".pfx", ".pyc", ".pyo", ".log"}
@@ -18,7 +21,7 @@ def eligible(path):
     p = PurePosixPath(path)
     if p.is_absolute() or ".." in p.parts or "\\" in path:
         raise ValueError("Unsafe tracked path")
-    if p.parts[0] not in ROOT_DIRS and path not in ROOT_FILES:
+    if p.parts[0] not in ROOT_DIRS and path not in ROOT_FILES and path not in SHARED_FILES:
         return False
     # Public quiz data directories are intentional; only server/data is private.
     if any(part in PRIVATE_DIRS - {"data"} or part.startswith(".") for part in p.parts):

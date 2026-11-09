@@ -1,6 +1,10 @@
 """Release identity and package privacy tests. Never publishes or touches real data."""
+import hashlib
 import json
+import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 import zipfile
@@ -53,6 +57,41 @@ class ReleaseTests(unittest.TestCase):
         self.assertFalse(eligible("RELEASE_NOTES_4.0.md"))
         self.assertTrue(eligible("docs/releases/RELEASE_NOTES_3.1.md"))
         self.assertTrue(eligible("docs/3.0/installation.md"))
+        # Only the shared question rules leave cloud/; other online code stays out.
+        self.assertTrue(eligible("cloud/__init__.py"))
+        self.assertTrue(eligible("cloud/question_types.py"))
+        for path in ["cloud/assessment_data.py", "cloud/api_server.py", "cloud/Dockerfile", "cloud/site/index.html"]:
+            self.assertFalse(eligible(path))
+
+    def test_zip_runs_question_rules_from_its_own_files(self):
+        (ROOT/"tests/tmp").mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=ROOT/"tests/tmp") as directory:
+            result=build(ROOT,Path(directory)/"dist")
+            extracted=Path(directory)/"unzipped"
+            with zipfile.ZipFile(result["zip"]) as archive:
+                names=archive.namelist()
+                prefix=names[0].split("/",1)[0]+"/"
+                self.assertEqual(sorted(n[len(prefix):] for n in names if n.startswith(prefix+"cloud/")),
+                                 ["cloud/__init__.py","cloud/question_types.py"])
+                manifest=json.loads(archive.read(prefix+"release-manifest.json"))
+                archive.extractall(extracted)
+            app=extracted/prefix.rstrip("/")
+            listed={f["path"]:f["sha256"] for f in manifest["files"]}
+            self.assertEqual(listed["cloud/question_types.py"],
+                             hashlib.sha256((app/"cloud/question_types.py").read_bytes()).hexdigest())
+            # Isolated interpreter (-I): only the extracted package is importable.
+            probe=("import json,sys;sys.path.insert(0,sys.argv[1]);"
+                   "from 서버 import essay_questions as l;from cloud import question_types as c;"
+                   "g=l.auto_grade_answer('true_false',{'correct_answer':True,'max_score':5},{'selected':True});"
+                   "s=l.sanitize_question_for_student({'id':'p','question_type':'short_answer','question_config':{'canonical_answer':'a','max_score':2}});"
+                   "print(json.dumps({'local':l.__file__,'online':c.__file__,'same':l.validate_question_config is c.validate_question_config,"
+                   "'score':g['score'],'masked':'canonical_answer' not in s['question_config']}))")
+            output=subprocess.run([sys.executable,"-I","-B","-c",probe,str(app)],cwd=directory,check=True,
+                                  stdout=subprocess.PIPE,env={**os.environ,"PYTHONIOENCODING":"utf-8"}).stdout
+            seen=json.loads(output)
+            for key in ("local","online"):
+                self.assertTrue(Path(seen[key]).resolve().is_relative_to(app.resolve()), seen[key])
+            self.assertEqual((seen["same"],seen["score"],seen["masked"]),(True,5,True))
 
     def test_zip_is_committed_only_verifiable_and_never_overwrites(self):
         (ROOT/"tests/tmp").mkdir(exist_ok=True)
