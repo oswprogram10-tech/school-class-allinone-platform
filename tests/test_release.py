@@ -13,18 +13,19 @@ ROOT=Path(__file__).resolve().parents[1]
 
 class ReleaseTests(unittest.TestCase):
     def test_application_version_identity_is_public_and_not_database_schema(self):
-        self.assertEqual(VERSION,"4.0")
-        self.assertEqual(RELEASE,{"name":"생각쑥쑥","version":"4.0","tag":"v4.0","releaseName":"정식 버전 2.0"})
+        self.assertEqual(VERSION,"4.1")
+        self.assertEqual(RELEASE,{"name":"생각쑥쑥","version":"4.1","tag":"v4.1","releaseName":"정식 버전 2.1"})
         response=request("/api/version",method="GET")
         self.assertEqual(response.status,200)
-        self.assertEqual(json.loads(response.wfile.getvalue()),{"name":"생각쑥쑥","version":"4.0","tag":"v4.0","releaseName":"정식 버전 2.0"})
-        self.assertEqual(json.loads(request("/api/status",method="GET").wfile.getvalue())["version"],"4.0")
+        self.assertEqual(json.loads(response.wfile.getvalue()),{"name":"생각쑥쑥","version":"4.1","tag":"v4.1","releaseName":"정식 버전 2.1"})
+        self.assertEqual(json.loads(request("/api/status",method="GET").wfile.getvalue())["version"],"4.1")
 
     def test_release_label_is_independent_and_bound_to_official_version(self):
         self.assertEqual(validate_release_identity(RELEASE), RELEASE)
         self.assertEqual(validate_release_identity({"name":"생각쑥쑥","version":"3.0","tag":"v3.0"})["version"], "3.0")
         for invalid in (
-            {"name":"생각쑥쑥","version":"4.0","tag":"v4.0"},
+            {"name":"생각쑥쑥","version":"4.1","tag":"v4.1"},
+            {"name":"생각쑥쑥","version":"4.1","tag":"v4.1","releaseName":"정식 버전 2.0"},
             {"name":"생각쑥쑥","version":"4.0","tag":"v4.0","releaseName":"4.0"},
             {"name":"생각쑥쑥","version":"3.0","tag":"v3.0","releaseName":"Stable 1.0"},
         ):
@@ -34,11 +35,11 @@ class ReleaseTests(unittest.TestCase):
     def test_stable_release_metadata_uses_official_tag_and_display_name(self):
         manifest={**RELEASE,"commit":"abc123"}
         result=release_metadata(manifest,"abc123")
-        self.assertEqual(result["tag"],"v4.0")
-        self.assertEqual(result["title"],"생각쑥쑥 4.0 — 정식 버전 2.0")
-        self.assertEqual(result["notes"],"docs/releases/RELEASE_NOTES_4.0.md")
-        self.assertEqual(result["package"],"think-grow-4.0.zip")
-        self.assertEqual(result["assets"],{"think-grow-4.0.zip","SHA256SUMS.txt","release-manifest.json"})
+        self.assertEqual(result["tag"],"v4.1")
+        self.assertEqual(result["title"],"생각쑥쑥 4.1 — 정식 버전 2.1")
+        self.assertEqual(result["notes"],"docs/releases/RELEASE_NOTES_4.1.md")
+        self.assertEqual(result["package"],"think-grow-4.1.zip")
+        self.assertEqual(result["assets"],{"think-grow-4.1.zip","SHA256SUMS.txt","release-manifest.json"})
         with self.assertRaises(ValueError):
             release_metadata({**manifest,"commit":"other"},"abc123")
 
