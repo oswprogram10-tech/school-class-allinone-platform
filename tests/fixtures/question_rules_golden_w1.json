@@ -1,0 +1,1240 @@
+{
+ "QUESTION_TYPES": [
+  "essay",
+  "true_false",
+  "multiple_choice",
+  "matching",
+  "ordering",
+  "short_answer",
+  "fill_in_blank"
+ ],
+ "canonicalize/bad_item": {
+  "error": "QuestionValidationError",
+  "message": "연결형 답안의 연결 항목 형식이 올바르지 않습니다."
+ },
+ "canonicalize/canonical_allowed": {
+  "value": [
+   {
+    "left_id": "L1",
+    "right_id": "R1"
+   },
+   {
+    "left_id": "L2",
+    "right_id": "R2"
+   }
+  ]
+ },
+ "canonicalize/canonical_rejected": {
+  "error": "QuestionValidationError",
+  "message": "연결형 답안에 현재 문항에 없는 항목이 포함되어 있습니다."
+ },
+ "canonicalize/none": {
+  "value": []
+ },
+ "canonicalize/not_list": {
+  "error": "QuestionValidationError",
+  "message": "연결형 답안의 연결 목록 형식이 올바르지 않습니다."
+ },
+ "canonicalize/opaque": {
+  "value": [
+   {
+    "left_id": "L1",
+    "right_id": "R1"
+   },
+   {
+    "left_id": "L2",
+    "right_id": "R2"
+   }
+  ]
+ },
+ "format/0/true_false": {
+  "value": "참 (True)"
+ },
+ "format/1/true_false": {
+  "value": "거짓 (False)"
+ },
+ "format/10/essay": {
+  "value": ""
+ },
+ "format/11/true_false": {
+  "value": ""
+ },
+ "format/2/true_false": {
+  "value": ""
+ },
+ "format/3/multiple_choice": {
+  "value": "오답 보기 1"
+ },
+ "format/4/multiple_choice": {
+  "value": "zz"
+ },
+ "format/5/matching": {
+  "value": "사자 ➔ 육지\n고래 ➔ 바다"
+ },
+ "format/6/ordering": {
+  "value": "꽃 ➔ 씨앗 ➔ x"
+ },
+ "format/7/short_answer": {
+  "value": "답"
+ },
+ "format/8/fill_in_blank": {
+  "value": "(b1: 가), (b2: 나)"
+ },
+ "format/9/multiple_choice": {
+  "value": "오답 보기 2"
+ },
+ "grade/0/essay": {
+  "value": {
+   "details": {},
+   "feedback": "",
+   "is_correct": false,
+   "max_score": 0,
+   "review_needed": true,
+   "score": 0
+  }
+ },
+ "grade/1/true_false": {
+  "value": {
+   "details": {
+    "correct_answer": true,
+    "is_correct": true,
+    "question_type": "true_false",
+    "student_answer": true
+   },
+   "feedback": "자동 채점 결과: 정답입니다. (5/5점)",
+   "is_correct": true,
+   "max_score": 5,
+   "review_needed": false,
+   "score": 5
+  }
+ },
+ "grade/10/matching": {
+  "error": "QuestionValidationError",
+  "message": "연결형 답안에 현재 문항에 없는 항목이 포함되어 있습니다."
+ },
+ "grade/11/matching": {
+  "value": {
+   "details": {
+    "is_correct": true,
+    "matched_count": 2,
+    "pair_results": {
+     "L1": {
+      "actual": "R1",
+      "correct": true,
+      "expected": "R1"
+     },
+     "L2": {
+      "actual": "R2",
+      "correct": true,
+      "expected": "R2"
+     }
+    },
+    "question_type": "matching",
+    "total_pairs": 2
+   },
+   "feedback": "자동 채점 결과: 2/2개 일치 (6/6점)",
+   "is_correct": true,
+   "max_score": 6,
+   "review_needed": false,
+   "score": 6
+  }
+ },
+ "grade/12/matching": {
+  "value": {
+   "details": {
+    "is_correct": true,
+    "matched_count": 2,
+    "pair_results": {
+     "L1": {
+      "actual": "R1",
+      "correct": true,
+      "expected": "R1"
+     },
+     "L2": {
+      "actual": "R2",
+      "correct": true,
+      "expected": "R2"
+     }
+    },
+    "question_type": "matching",
+    "total_pairs": 2
+   },
+   "feedback": "자동 채점 결과: 2/2개 일치 (5/5점)",
+   "is_correct": true,
+   "max_score": 5,
+   "review_needed": false,
+   "score": 5
+  }
+ },
+ "grade/13/ordering": {
+  "value": {
+   "details": {
+    "expected_order": [
+     "i1",
+     "i2",
+     "i3",
+     "i4"
+    ],
+    "is_correct": true,
+    "question_type": "ordering",
+    "student_order": [
+     "i1",
+     "i2",
+     "i3",
+     "i4"
+    ]
+   },
+   "feedback": "자동 채점 결과: 순서가 일치합니다. (8/8점)",
+   "is_correct": true,
+   "max_score": 8,
+   "review_needed": false,
+   "score": 8
+  }
+ },
+ "grade/14/ordering": {
+  "value": {
+   "details": {
+    "expected_order": [
+     "i1",
+     "i2",
+     "i3",
+     "i4"
+    ],
+    "is_correct": false,
+    "question_type": "ordering",
+    "student_order": [
+     "i2",
+     "i1",
+     "i3",
+     "i4"
+    ]
+   },
+   "feedback": "자동 채점 결과: 순서가 일치하지 않습니다. (0/8점)",
+   "is_correct": false,
+   "max_score": 8,
+   "review_needed": false,
+   "score": 0
+  }
+ },
+ "grade/15/ordering": {
+  "value": {
+   "details": {
+    "expected_order": [
+     "i1",
+     "i2",
+     "i3",
+     "i4"
+    ],
+    "is_correct": false,
+    "question_type": "ordering",
+    "student_order": [
+     "i2",
+     "i1",
+     "i3",
+     "i4"
+    ]
+   },
+   "feedback": "자동 채점 결과: 순서가 일치하지 않습니다. (0/8점)",
+   "is_correct": false,
+   "max_score": 8,
+   "review_needed": false,
+   "score": 0
+  }
+ },
+ "grade/16/ordering": {
+  "value": {
+   "details": {
+    "expected_order": [
+     "i1",
+     "i2",
+     "i3",
+     "i4"
+    ],
+    "is_correct": false,
+    "question_type": "ordering",
+    "student_order": [
+     "i1"
+    ]
+   },
+   "feedback": "자동 채점 결과: 순서가 일치하지 않습니다. (0/8점)",
+   "is_correct": false,
+   "max_score": 8,
+   "review_needed": false,
+   "score": 0
+  }
+ },
+ "grade/17/short_answer": {
+  "value": {
+   "details": {
+    "canonical_answer": "광합성",
+    "is_correct": true,
+    "question_type": "short_answer",
+    "review_needed": false,
+    "student_answer": "광합성"
+   },
+   "feedback": "자동 채점: 일치 확인 (4/4점)",
+   "is_correct": true,
+   "max_score": 4,
+   "review_needed": false,
+   "score": 4
+  }
+ },
+ "grade/18/short_answer": {
+  "value": {
+   "details": {
+    "canonical_answer": "광합성",
+    "is_correct": true,
+    "question_type": "short_answer",
+    "review_needed": false,
+    "student_answer": "photosynthesis"
+   },
+   "feedback": "자동 채점: 일치 확인 (4/4점)",
+   "is_correct": true,
+   "max_score": 4,
+   "review_needed": false,
+   "score": 4
+  }
+ },
+ "grade/19/short_answer": {
+  "value": {
+   "details": {
+    "canonical_answer": "광합성",
+    "is_correct": false,
+    "question_type": "short_answer",
+    "review_needed": true,
+    "student_answer": "호흡"
+   },
+   "feedback": "자동 채점: 기준 답안 불일치 (교사 확인 대기, 현재 0/4점)",
+   "is_correct": false,
+   "max_score": 4,
+   "review_needed": true,
+   "score": 0
+  }
+ },
+ "grade/2/true_false": {
+  "value": {
+   "details": {
+    "correct_answer": true,
+    "is_correct": false,
+    "question_type": "true_false",
+    "student_answer": false
+   },
+   "feedback": "자동 채점 결과: 오답입니다. (0/5점)",
+   "is_correct": false,
+   "max_score": 5,
+   "review_needed": false,
+   "score": 0
+  }
+ },
+ "grade/20/short_answer": {
+  "value": {
+   "details": {
+    "canonical_answer": "광합성",
+    "is_correct": true,
+    "question_type": "short_answer",
+    "review_needed": false,
+    "student_answer": "빛합성"
+   },
+   "feedback": "자동 채점: 일치 확인 (4/4점)",
+   "is_correct": true,
+   "max_score": 4,
+   "review_needed": false,
+   "score": 4
+  }
+ },
+ "grade/21/short_answer": {
+  "value": {
+   "details": {
+    "canonical_answer": "US",
+    "is_correct": false,
+    "question_type": "short_answer",
+    "review_needed": true,
+    "student_answer": "us"
+   },
+   "feedback": "자동 채점: 기준 답안 불일치 (교사 확인 대기, 현재 0/5점)",
+   "is_correct": false,
+   "max_score": 5,
+   "review_needed": true,
+   "score": 0
+  }
+ },
+ "grade/22/fill_in_blank": {
+  "value": {
+   "details": {
+    "blank_results": {
+     "b1": {
+      "awarded": 2,
+      "expected": "이산화탄소",
+      "matched": true,
+      "max": 2,
+      "student": "탄산가스"
+     },
+     "b2": {
+      "awarded": 3,
+      "expected": "산소",
+      "matched": true,
+      "max": 3,
+      "student": "o2"
+     }
+    },
+    "is_correct": true,
+    "question_type": "fill_in_blank",
+    "total_score": 5
+   },
+   "feedback": "자동 채점 결과: 빈칸 채점 5/5점",
+   "is_correct": true,
+   "max_score": 5,
+   "review_needed": false,
+   "score": 5
+  }
+ },
+ "grade/23/fill_in_blank": {
+  "value": {
+   "details": {
+    "blank_results": {
+     "b1": {
+      "awarded": 2,
+      "expected": "이산화탄소",
+      "matched": true,
+      "max": 2,
+      "student": "이산화탄소"
+     },
+     "b2": {
+      "awarded": 0,
+      "expected": "산소",
+      "matched": false,
+      "max": 3,
+      "student": "질소"
+     }
+    },
+    "is_correct": false,
+    "question_type": "fill_in_blank",
+    "total_score": 2
+   },
+   "feedback": "자동 채점 결과: 빈칸 채점 2/5점",
+   "is_correct": false,
+   "max_score": 5,
+   "review_needed": true,
+   "score": 2
+  }
+ },
+ "grade/24/fill_in_blank": {
+  "value": {
+   "details": {
+    "blank_results": {
+     "b1": {
+      "awarded": 0,
+      "expected": "이산화탄소",
+      "matched": false,
+      "max": 2,
+      "student": ""
+     },
+     "b2": {
+      "awarded": 0,
+      "expected": "산소",
+      "matched": false,
+      "max": 3,
+      "student": ""
+     }
+    },
+    "is_correct": false,
+    "question_type": "fill_in_blank",
+    "total_score": 0
+   },
+   "feedback": "자동 채점 결과: 빈칸 채점 0/5점",
+   "is_correct": false,
+   "max_score": 5,
+   "review_needed": true,
+   "score": 0
+  }
+ },
+ "grade/25/unknown_type": {
+  "value": {
+   "details": {},
+   "feedback": "",
+   "is_correct": false,
+   "max_score": 3,
+   "review_needed": false,
+   "score": 0
+  }
+ },
+ "grade/3/true_false": {
+  "value": {
+   "details": {
+    "correct_answer": true,
+    "is_correct": true,
+    "question_type": "true_false",
+    "student_answer": true
+   },
+   "feedback": "자동 채점 결과: 정답입니다. (5/5점)",
+   "is_correct": true,
+   "max_score": 5,
+   "review_needed": false,
+   "score": 5
+  }
+ },
+ "grade/4/true_false": {
+  "value": {
+   "details": {
+    "correct_answer": false,
+    "is_correct": false,
+    "question_type": "true_false",
+    "student_answer": null
+   },
+   "feedback": "자동 채점 결과: 오답입니다. (0/5점)",
+   "is_correct": false,
+   "max_score": 5,
+   "review_needed": false,
+   "score": 0
+  }
+ },
+ "grade/5/multiple_choice": {
+  "value": {
+   "details": {
+    "correct_option_id": "o1",
+    "is_correct": true,
+    "question_type": "multiple_choice",
+    "selected_option_id": "o1"
+   },
+   "feedback": "자동 채점 결과: 정답입니다. (6/6점)",
+   "is_correct": true,
+   "max_score": 6,
+   "review_needed": false,
+   "score": 6
+  }
+ },
+ "grade/6/multiple_choice": {
+  "value": {
+   "details": {
+    "correct_option_id": "o1",
+    "is_correct": false,
+    "question_type": "multiple_choice",
+    "selected_option_id": "o2"
+   },
+   "feedback": "자동 채점 결과: 오답입니다. (0/6점)",
+   "is_correct": false,
+   "max_score": 6,
+   "review_needed": false,
+   "score": 0
+  }
+ },
+ "grade/7/multiple_choice": {
+  "value": {
+   "details": {
+    "correct_option_id": "o1",
+    "is_correct": false,
+    "question_type": "multiple_choice",
+    "selected_option_id": "정답 보기"
+   },
+   "feedback": "자동 채점 결과: 오답입니다. (0/6점)",
+   "is_correct": false,
+   "max_score": 6,
+   "review_needed": false,
+   "score": 0
+  }
+ },
+ "grade/8/matching": {
+  "value": {
+   "details": {
+    "is_correct": true,
+    "matched_count": 2,
+    "pair_results": {
+     "L1": {
+      "actual": "R1",
+      "correct": true,
+      "expected": "R1"
+     },
+     "L2": {
+      "actual": "R2",
+      "correct": true,
+      "expected": "R2"
+     }
+    },
+    "question_type": "matching",
+    "total_pairs": 2
+   },
+   "feedback": "자동 채점 결과: 2/2개 일치 (6/6점)",
+   "is_correct": true,
+   "max_score": 6,
+   "review_needed": false,
+   "score": 6
+  }
+ },
+ "grade/9/matching": {
+  "value": {
+   "details": {
+    "is_correct": false,
+    "matched_count": 1,
+    "pair_results": {
+     "L1": {
+      "actual": "R1",
+      "correct": true,
+      "expected": "R1"
+     },
+     "L2": {
+      "actual": "R1",
+      "correct": false,
+      "expected": "R2"
+     }
+    },
+    "question_type": "matching",
+    "total_pairs": 2
+   },
+   "feedback": "자동 채점 결과: 1/2개 일치 (3/6점)",
+   "is_correct": false,
+   "max_score": 6,
+   "review_needed": false,
+   "score": 3
+  }
+ },
+ "matching_maps": {
+  "value": [
+   {
+    "L1": "sl_24e6a1e8fd",
+    "L2": "sl_0092097123"
+   },
+   {
+    "R1": "sr_b36852a7dc",
+    "R2": "sr_f8c02db9fb"
+   },
+   {
+    "sl_0092097123": "L2",
+    "sl_24e6a1e8fd": "L1"
+   },
+   {
+    "sr_b36852a7dc": "R1",
+    "sr_f8c02db9fb": "R2"
+   }
+  ]
+ },
+ "matching_maps/no_secret": {
+  "error": "QuestionValidationError",
+  "message": "연결형 문항의 보안 설정을 확인할 수 없습니다."
+ },
+ "matching_maps/str_secret": {
+  "value": [
+   {
+    "L1": "sl_24e6a1e8fd",
+    "L2": "sl_0092097123"
+   },
+   {
+    "R1": "sr_b36852a7dc",
+    "R2": "sr_f8c02db9fb"
+   },
+   {
+    "sl_0092097123": "L2",
+    "sl_24e6a1e8fd": "L1"
+   },
+   {
+    "sr_b36852a7dc": "R1",
+    "sr_f8c02db9fb": "R2"
+   }
+  ]
+ },
+ "normalize/0": {
+  "value": "사과"
+ },
+ "normalize/1": {
+  "value": "apple pie"
+ },
+ "normalize/2": {
+  "value": "a b"
+ },
+ "normalize/3": {
+  "value": "abc 123"
+ },
+ "normalize/4": {
+  "value": "café"
+ },
+ "normalize/5": {
+  "value": "줄 바꿈"
+ },
+ "normalize_case/0": {
+  "value": "사과"
+ },
+ "normalize_case/1": {
+  "value": "Apple Pie"
+ },
+ "normalize_case/2": {
+  "value": "A B"
+ },
+ "normalize_case/3": {
+  "value": "ABC 123"
+ },
+ "normalize_case/4": {
+  "value": "Café"
+ },
+ "normalize_case/5": {
+  "value": "줄 바꿈"
+ },
+ "project/canonical": {
+  "value": [
+   {
+    "left_id": "sl_24e6a1e8fd",
+    "right_id": "sr_b36852a7dc"
+   },
+   {
+    "left_id": "sl_0092097123",
+    "right_id": "sr_f8c02db9fb"
+   }
+  ]
+ },
+ "project/not_list": {
+  "value": []
+ },
+ "sanitize/matching_without_secret": {
+  "error": "QuestionValidationError",
+  "message": "연결형 문항의 보안 설정을 확인할 수 없습니다."
+ },
+ "sanitize/p0": {
+  "value": {
+   "id": "p0",
+   "question_type": "essay"
+  }
+ },
+ "sanitize/p1": {
+  "value": {
+   "id": "p1",
+   "question_config": {
+    "max_score": 5
+   },
+   "question_type": "true_false"
+  }
+ },
+ "sanitize/p2": {
+  "value": {
+   "id": "p2",
+   "question_config": {
+    "max_score": 6,
+    "options": [
+     {
+      "id": "o3",
+      "text": "오답 보기 2"
+     },
+     {
+      "id": "o2",
+      "text": "오답 보기 1"
+     },
+     {
+      "id": "o1",
+      "text": "정답 보기"
+     }
+    ]
+   },
+   "question_type": "multiple_choice"
+  }
+ },
+ "sanitize/p4": {
+  "value": {
+   "id": "p4",
+   "question_config": {
+    "items": [
+     {
+      "id": "i3",
+      "text": "꽃"
+     },
+     {
+      "id": "i1",
+      "text": "씨앗"
+     },
+     {
+      "id": "i2",
+      "text": "싹"
+     },
+     {
+      "id": "i4",
+      "text": "열매"
+     }
+    ],
+    "max_score": 8,
+    "scoring_mode": "exact"
+   },
+   "question_type": "ordering"
+  }
+ },
+ "sanitize/p5": {
+  "value": {
+   "id": "p5",
+   "question_config": {
+    "case_sensitive": true,
+    "max_score": 4
+   },
+   "question_type": "short_answer"
+  }
+ },
+ "sanitize/p6": {
+  "value": {
+   "id": "p6",
+   "question_config": {
+    "blanks": [
+     {
+      "id": "b1",
+      "max_score": 2
+     },
+     {
+      "id": "b2",
+      "max_score": 3
+     }
+    ],
+    "max_score": 5
+   },
+   "question_type": "fill_in_blank"
+  }
+ },
+ "sanitize/p7": {
+  "value": {
+   "id": "p7",
+   "question_type": "essay"
+  }
+ },
+ "sanitize/prob_g1": {
+  "value": {
+   "id": "prob_g1",
+   "question_config": {
+    "left_items": [
+     {
+      "id": "sl_24e6a1e8fd",
+      "text": "사자"
+     },
+     {
+      "id": "sl_0092097123",
+      "text": "고래"
+     }
+    ],
+    "max_score": 6,
+    "points_per_pair": 3,
+    "right_items": [
+     {
+      "id": "sr_f8c02db9fb",
+      "text": "바다"
+     },
+     {
+      "id": "sr_b36852a7dc",
+      "text": "육지"
+     }
+    ]
+   },
+   "question_type": "matching"
+  }
+ },
+ "sanitize_other_student/p0": {
+  "value": {
+   "id": "p0",
+   "question_type": "essay"
+  }
+ },
+ "sanitize_other_student/p1": {
+  "value": {
+   "id": "p1",
+   "question_config": {
+    "max_score": 5
+   },
+   "question_type": "true_false"
+  }
+ },
+ "sanitize_other_student/p2": {
+  "value": {
+   "id": "p2",
+   "question_config": {
+    "max_score": 6,
+    "options": [
+     {
+      "id": "o1",
+      "text": "정답 보기"
+     },
+     {
+      "id": "o3",
+      "text": "오답 보기 2"
+     },
+     {
+      "id": "o2",
+      "text": "오답 보기 1"
+     }
+    ]
+   },
+   "question_type": "multiple_choice"
+  }
+ },
+ "sanitize_other_student/p4": {
+  "value": {
+   "id": "p4",
+   "question_config": {
+    "items": [
+     {
+      "id": "i4",
+      "text": "열매"
+     },
+     {
+      "id": "i3",
+      "text": "꽃"
+     },
+     {
+      "id": "i2",
+      "text": "싹"
+     },
+     {
+      "id": "i1",
+      "text": "씨앗"
+     }
+    ],
+    "max_score": 8,
+    "scoring_mode": "exact"
+   },
+   "question_type": "ordering"
+  }
+ },
+ "sanitize_other_student/p5": {
+  "value": {
+   "id": "p5",
+   "question_config": {
+    "case_sensitive": true,
+    "max_score": 4
+   },
+   "question_type": "short_answer"
+  }
+ },
+ "sanitize_other_student/p6": {
+  "value": {
+   "id": "p6",
+   "question_config": {
+    "blanks": [
+     {
+      "id": "b1",
+      "max_score": 2
+     },
+     {
+      "id": "b2",
+      "max_score": 3
+     }
+    ],
+    "max_score": 5
+   },
+   "question_type": "fill_in_blank"
+  }
+ },
+ "sanitize_other_student/p7": {
+  "value": {
+   "id": "p7",
+   "question_type": "essay"
+  }
+ },
+ "sanitize_other_student/prob_g1": {
+  "value": {
+   "id": "prob_g1",
+   "question_config": {
+    "left_items": [
+     {
+      "id": "sl_91946fbad7",
+      "text": "사자"
+     },
+     {
+      "id": "sl_5cbdc97e94",
+      "text": "고래"
+     }
+    ],
+    "max_score": 6,
+    "points_per_pair": 3,
+    "right_items": [
+     {
+      "id": "sr_ff30a6f6d2",
+      "text": "육지"
+     },
+     {
+      "id": "sr_b6670ce3f6",
+      "text": "바다"
+     }
+    ]
+   },
+   "question_type": "matching"
+  }
+ },
+ "validate/0/essay": {
+  "value": {}
+ },
+ "validate/1/essay": {
+  "value": {}
+ },
+ "validate/10/multiple_choice": {
+  "error": "QuestionValidationError",
+  "message": "선다형 보기는 2~6개 사이여야 합니다."
+ },
+ "validate/11/multiple_choice": {
+  "error": "QuestionValidationError",
+  "message": "올바른 정답 보기를 지정해 주세요."
+ },
+ "validate/12/multiple_choice": {
+  "error": "QuestionValidationError",
+  "message": "올바른 정답 보기를 지정해 주세요."
+ },
+ "validate/13/matching": {
+  "value": {
+   "left_items": [
+    {
+     "id": "ml_00000000",
+     "text": "사자"
+    },
+    {
+     "id": "ml_00000001",
+     "text": "고래"
+    }
+   ],
+   "max_score": 6,
+   "pairs": [
+    {
+     "left_id": "ml_00000000",
+     "right_id": "mr_00000002"
+    },
+    {
+     "left_id": "ml_00000001",
+     "right_id": "mr_00000003"
+    }
+   ],
+   "points_per_pair": 3,
+   "right_items": [
+    {
+     "id": "mr_00000002",
+     "text": "육지"
+    },
+    {
+     "id": "mr_00000003",
+     "text": "바다"
+    }
+   ]
+  }
+ },
+ "validate/14/matching": {
+  "error": "QuestionValidationError",
+  "message": "연결형 배점(4점)은 연결 쌍 점수 합계(6점)보다 작을 수 없습니다."
+ },
+ "validate/15/matching": {
+  "value": {
+   "left_items": [
+    {
+     "id": "ml_00000000",
+     "text": "해"
+    },
+    {
+     "id": "ml_00000002",
+     "text": "달"
+    }
+   ],
+   "max_score": 6,
+   "pairs": [
+    {
+     "left_id": "ml_00000000",
+     "right_id": "mr_00000001"
+    },
+    {
+     "left_id": "ml_00000002",
+     "right_id": "mr_00000003"
+    }
+   ],
+   "points_per_pair": 3,
+   "right_items": [
+    {
+     "id": "mr_00000001",
+     "text": "낮"
+    },
+    {
+     "id": "mr_00000003",
+     "text": "밤"
+    }
+   ]
+  }
+ },
+ "validate/16/matching": {
+  "error": "QuestionValidationError",
+  "message": "연결형 왼쪽 항목은 2~8개 사이여야 합니다."
+ },
+ "validate/17/ordering": {
+  "value": {
+   "explanation": "",
+   "items": [
+    {
+     "id": "ord_00000000",
+     "text": "씨앗"
+    },
+    {
+     "id": "ord_00000001",
+     "text": "싹"
+    },
+    {
+     "id": "ord_00000002",
+     "text": "꽃"
+    },
+    {
+     "id": "ord_00000003",
+     "text": "열매"
+    }
+   ],
+   "max_score": 8,
+   "scoring_mode": "exact"
+  }
+ },
+ "validate/18/ordering": {
+  "value": {
+   "explanation": "",
+   "items": [
+    {
+     "id": "ord_00000000",
+     "text": "아침"
+    },
+    {
+     "id": "ord_00000001",
+     "text": "점심"
+    },
+    {
+     "id": "ord_00000002",
+     "text": "저녁"
+    }
+   ],
+   "max_score": 5,
+   "scoring_mode": "exact"
+  }
+ },
+ "validate/19/ordering": {
+  "error": "QuestionValidationError",
+  "message": "배열형 항목은 2~8개 사이여야 합니다."
+ },
+ "validate/2/unknown_type": {
+  "error": "QuestionValidationError",
+  "message": "지원하지 않는 문항 유형입니다: unknown_type"
+ },
+ "validate/20/short_answer": {
+  "value": {
+   "acceptable_answers": [
+    "빛합성",
+    "Photosynthesis"
+   ],
+   "canonical_answer": "광합성",
+   "case_sensitive": false,
+   "explanation": "해설",
+   "max_score": 4
+  }
+ },
+ "validate/21/short_answer": {
+  "value": {
+   "acceptable_answers": [],
+   "canonical_answer": "US",
+   "case_sensitive": true,
+   "explanation": "",
+   "max_score": 5
+  }
+ },
+ "validate/22/short_answer": {
+  "value": {
+   "acceptable_answers": [],
+   "canonical_answer": "단답",
+   "case_sensitive": false,
+   "explanation": "",
+   "max_score": 9
+  }
+ },
+ "validate/23/short_answer": {
+  "error": "QuestionValidationError",
+  "message": "단답형 기준 정답을 입력해 주세요."
+ },
+ "validate/24/fill_in_blank": {
+  "value": {
+   "blanks": [
+    {
+     "acceptable_answers": [
+      "탄산가스"
+     ],
+     "canonical_answer": "이산화탄소",
+     "id": "b1",
+     "max_score": 2
+    },
+    {
+     "acceptable_answers": [
+      "O2"
+     ],
+     "canonical_answer": "산소",
+     "id": "b2",
+     "max_score": 3
+    }
+   ],
+   "explanation": "",
+   "max_score": 5
+  }
+ },
+ "validate/25/fill_in_blank": {
+  "error": "QuestionValidationError",
+  "message": "문제 본문에 빈칸 토큰 '[[blank:b2]]' 또는 '(      )'가 포함되어야 합니다."
+ },
+ "validate/26/fill_in_blank": {
+  "value": {
+   "blanks": [
+    {
+     "acceptable_answers": [],
+     "canonical_answer": "얼음",
+     "id": "b1",
+     "max_score": 4
+    },
+    {
+     "acceptable_answers": [],
+     "canonical_answer": "수증기",
+     "id": "b2",
+     "max_score": 6
+    }
+   ],
+   "explanation": "",
+   "max_score": 10
+  }
+ },
+ "validate/27/fill_in_blank": {
+  "error": "QuestionValidationError",
+  "message": "빈칸은 1~10개 사이로 설정해 주세요."
+ },
+ "validate/3/true_false": {
+  "value": {
+   "correct_answer": true,
+   "explanation": "해설",
+   "max_score": 10
+  }
+ },
+ "validate/4/true_false": {
+  "value": {
+   "correct_answer": false,
+   "explanation": "",
+   "max_score": 7
+  }
+ },
+ "validate/5/true_false": {
+  "error": "QuestionValidationError",
+  "message": "진위형 문항의 정답(참/거짓)을 선택해 주세요."
+ },
+ "validate/6/true_false": {
+  "error": "QuestionValidationError",
+  "message": "진위형 문항의 정답(참/거짓)을 선택해 주세요."
+ },
+ "validate/7/true_false": {
+  "error": "QuestionValidationError",
+  "message": "문항 세부 설정(question_config)이 필요합니다."
+ },
+ "validate/8/multiple_choice": {
+  "value": {
+   "correct_option_id": "o1",
+   "explanation": "해설",
+   "max_score": 6,
+   "options": [
+    {
+     "id": "o1",
+     "text": "정답 보기"
+    },
+    {
+     "id": "o2",
+     "text": "오답 보기 1"
+    },
+    {
+     "id": "o3",
+     "text": "오답 보기 2"
+    }
+   ]
+  }
+ },
+ "validate/9/multiple_choice": {
+  "error": "QuestionValidationError",
+  "message": "배점은 1~1000점 사이의 정수여야 합니다."
+ }
+}
