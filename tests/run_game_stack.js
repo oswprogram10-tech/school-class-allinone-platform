@@ -1,17 +1,19 @@
 'use strict';
 // Only opt-in isolated test ports and owned processes; synthetic SQLite, no AI.
-const fs=require('node:fs'),path=require('node:path'),net=require('node:net'),assert=require('node:assert/strict'),{spawn}=require('node:child_process');
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),assert=require('node:assert/strict'),{spawn}=require('node:child_process');
+const isolation=require('./game_test_isolation');
 const WebSocket=require('../교사용_프로그램/pico/node_modules/ws');
 if(process.env.RUN_GAME_STACK_INTEGRATION!=='1'){console.log('Set isolated game-stack test flag to run.');process.exit(0);}
-const root=path.resolve(__dirname,'..'),out=path.join(__dirname,'device-results'),tmpRoot=path.join(__dirname,'tmp');
-fs.mkdirSync(tmpRoot,{recursive:true});fs.mkdirSync(out,{recursive:true});
-const temp=fs.mkdtempSync(path.join(tmpRoot,'game-stack-')),base='http://localhost:8000',wait=ms=>new Promise(r=>setTimeout(r,ms));
+const root=path.resolve(__dirname,'..');isolation.verifyCheckout(root);
+const out=path.resolve(process.env.TEST_RESULT_DIRECTORY||path.join(__dirname,'device-results'));fs.mkdirSync(out,{recursive:true});
+const temp=fs.mkdtempSync(path.join(os.tmpdir(),'thinkgrow-game-stack-')),base='http://127.0.0.1:8000',wait=ms=>new Promise(r=>setTimeout(r,ms));
 const report={kind:'owned game supervisor + same-port HTTP WS SSE + account/class reservations',physicalDevicesTested:0,schoolNetworkTested:false,checks:[],samples:[],passed:false};
 let server,serverLog='',streams=[],sockets=[];
 class Client{
   constructor(){this.cookies=new Map();}
   cookie(){return [...this.cookies].map(([k,v])=>k+'='+v).join('; ');}
   async request(route,body,expected=200){
+    isolation.requireOwner(server);
     const response=await fetch(base+route,{method:body===undefined?'GET':'POST',headers:{Cookie:this.cookie(),'Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)}),signal:AbortSignal.timeout(15000)});
     for(const cookie of response.headers.getSetCookie()){const pair=cookie.split(';')[0],i=pair.indexOf('=');this.cookies.set(pair.slice(0,i),pair.slice(i+1));}
     const text=await response.text();assert.equal(response.status,expected,route+' '+text.slice(0,250));
@@ -19,16 +21,17 @@ class Client{
   }
 }
 const teacher=new Client(),other=new Client(),student=new Client(),outsider=new Client();
-async function empty(port){return new Promise((resolve,reject)=>{const socket=net.connect({host:'127.0.0.1',port});socket.once('connect',()=>{socket.destroy();reject(Error('Test port already occupied; refusing to touch it: '+port));});socket.once('error',e=>e.code==='ECONNREFUSED'?resolve():reject(e));});}
+const empty=isolation.portFree;
 function launch(){
- const env={...process.env,CLASSROOM_NO_BROWSER:'1',CLASSROOM_PUBLIC_HOST:'127.0.0.1',ESSAY_DB_PATH:path.join(temp,'synthetic.sqlite3'),ESSAY_AI_ENABLED:'0'};
- for(const key of ['OPENAI_API_KEY','OPENAI_MODEL','CLASSROOM_TLS_CERT','CLASSROOM_TLS_KEY','CLASSROOM_TLS_CA','ESSAY_HTTPS'])delete env[key];
- server=spawn(process.env.PYTHON||'python',['-B','launch.py'],{cwd:root,env,stdio:['ignore','pipe','pipe']});
+ const env=isolation.environment(temp);
+ server=spawn(process.env.PYTHON||'python',['-B','-m','서버.start_server'],{cwd:root,env,stdio:['ignore','pipe','pipe']});
+ server.on('error',error=>{serverLog+='\n'+error.message;});
  for(const stream of [server.stdout,server.stderr])stream.on('data',b=>serverLog=(serverLog+b.toString()).slice(-10000));
 }
-async function ready(){for(let i=0;i<100;i++){if(server.exitCode!==null||server.signalCode!==null)throw Error('Owned server exit: '+serverLog);try{await teacher.request('/api/status');return;}catch{}await wait(100);}throw Error('Startup timed out');}
-async function stopLaunch(){if(server&&server.exitCode===null&&server.signalCode===null){server.kill('SIGINT');await Promise.race([new Promise(r=>server.once('exit',r)),wait(12000)]);if(server.exitCode===null&&server.signalCode===null){server.kill('SIGKILL');throw Error('Owned launch did not clean up');}}}
+async function ready(){for(let i=0;i<100;i++){if(server.exitCode!==null||server.signalCode!==null||!server.pid)throw Error('Owned server exit or failed to spawn: '+serverLog);try{await teacher.request('/api/status');return;}catch{}await wait(100);}throw Error('Startup timed out');}
+async function stopLaunch(){await isolation.stopOwned(server);if(server&&(server.signalCode!==null||(server.exitCode!==null&&server.exitCode!==0)))throw Error('Owned server exit code '+server.exitCode+' signal '+server.signalCode);}
 async function openWS(client,route){
+ isolation.requireOwner(server);
  const ws=new WebSocket(base.replace('http:','ws:')+route,{headers:{Cookie:client.cookie(),Origin:base}});sockets.push(ws);
  await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('WS open timeout')),5000);ws.once('open',()=>{clearTimeout(timer);resolve();});ws.once('error',e=>{clearTimeout(timer);reject(e);});});return ws;
 }
@@ -36,12 +39,13 @@ async function message(ws,payload,wanted){
  return new Promise((resolve,reject)=>{const timer=setTimeout(()=>{ws.off('message',receive);reject(Error('Message timeout '+wanted));},5000);function receive(bytes){const data=JSON.parse(bytes);if(data.event===wanted||data.type===wanted){clearTimeout(timer);ws.off('message',receive);resolve(data);}}ws.on('message',receive);ws.send(JSON.stringify(payload));});
 }
 async function deniedWS(client,route){
+ isolation.requireOwner(server);
  const ws=new WebSocket(base.replace('http:','ws:')+route,{headers:{Cookie:client.cookie(),Origin:base}});
  await new Promise((resolve,reject)=>{const timer=setTimeout(()=>{ws.terminate();reject(Error('Denied WS timeout'));},5000);ws.once('unexpected-response',(req,res)=>{clearTimeout(timer);assert.equal(res.statusCode,403);res.resume();resolve();});ws.once('error',()=>{});ws.once('open',()=>{clearTimeout(timer);ws.close();reject(Error('Unexpected allowed WS'));});});
 }
 (async()=>{
  try{
-  for(const port of [8000,8080,3000,5000])await empty(port);
+  await isolation.checkPorts();
   launch();await ready();await teacher.request('/교사용_프로그램/');await other.request('/교사용_프로그램/');
   for(const client of [teacher,other]){
    const login=client===teacher?'game-owner':'game-other';
@@ -63,7 +67,7 @@ async function deniedWS(client,route){
     await outsider.request('/play/'+id+'/api/status',undefined,403);
     assert.equal((await student.request('/play/'+id+'/api/status')).gameId,id);
     const port={alley8:8080,donut:3000,pico:5000}[id];
-    const direct=await fetch('http://127.0.0.1:'+port+'/api/status');const directText=await direct.text();assert.equal(direct.status,403,id+' direct-port '+directText);
+    isolation.requireOwner(server);const direct=await fetch('http://127.0.0.1:'+port+'/api/status');const directText=await direct.text();assert.equal(direct.status,403,id+' direct-port '+directText);
   }
   report.checks.push('owner/class checks and all direct-port bypasses denied; shared mode reserved only when stopped');
   const studentGames=(await student.request('/api/games/participation')).games;
@@ -84,7 +88,7 @@ async function deniedWS(client,route){
   const room=await teacher.request('/play/donut/api/room/create',{title:'합성 스트림 시험'});
   await student.request('/play/donut/api/room/join',{pin:room.pin,studentId:'synthetic-id',studentName:'합성 학생'});
   const controller=new AbortController();streams.push(controller);
-  const stream=await fetch(base+'/play/donut/api/stream?role=student&pin='+room.pin+'&clientId=synthetic-id',{headers:{Cookie:student.cookie()},signal:controller.signal});
+  isolation.requireOwner(server);const stream=await fetch(base+'/play/donut/api/stream?role=student&pin='+room.pin+'&clientId=synthetic-id',{headers:{Cookie:student.cookie()},signal:controller.signal});
   assert.equal(stream.status,200);const reader=stream.body.getReader();const first=await reader.read();assert(Buffer.from(first.value).toString().includes('event: connected'));
   await student.request('/play/donut/api/room/control',{pin:room.pin,action:'start'},403);
   controller.abort();report.checks.push('same-port Donut HTTP and streaming SSE; teacher-only controls retained');
@@ -106,7 +110,7 @@ async function deniedWS(client,route){
    await teacher.request('/api/games/pico/start',{});report.checks.push('verified owned Pico failure isolated from Alley/Donut and restarted without class downgrade');
   }
   for(const ws of sockets)ws.terminate();sockets=[];
-  await stopLaunch();launch();await ready();
+  await stopLaunch();await isolation.checkPorts();launch();await ready();
   const restored=await teacher.request('/api/games/status');report.restarted=restored.games;
   for(const id of ['alley8','donut','pico']){
    const restoredGame=restored.games.find(g=>g.id===id);
@@ -120,9 +124,9 @@ async function deniedWS(client,route){
  finally{
   for(const controller of streams)controller.abort();for(const ws of sockets)ws.terminate();
   try{await stopLaunch();}catch(error){report.cleanupError=error.message;process.exitCode=1;}
-  if(server?.exitCode!==null){for(const port of [8000,8080,3000,5000])try{await empty(port);}catch(error){report.cleanupError=error.message;process.exitCode=1;}}
+  if(server&&server.exitCode!==null){for(const port of [8000,8080,3000,5000,3100])try{await empty(port);}catch(error){report.cleanupError=error.message;process.exitCode=1;}}
   fs.writeFileSync(path.join(out,'game-stack-results.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({passed:report.passed,checks:report.checks,samples:report.samples.length,error:report.error,cleanupError:report.cleanupError},null,2));
-  if(temp.startsWith(path.join(tmpRoot,'game-stack-')))fs.rmSync(temp,{recursive:true,force:true});
+  if(!server||server.exitCode!==null||server.signalCode!==null)fs.rmSync(temp,{recursive:true,force:true});
  }
 })();
 

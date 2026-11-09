@@ -5552,7 +5552,10 @@ if($('brand-home'))$('brand-home').onclick=async event=>{event.preventDefault();
 if($('recovery-form'))$('recovery-form').onsubmit=async e=>{e.preventDefault();try{const r=await api('recover',Object.fromEntries(new FormData(e.target)));e.target.reset();notice('비밀번호를 복구했습니다. 로그인해 주세요.\n새 복구 코드: '+r.recovery_code);}catch(error){showError(error);}};
 $('logout').onclick=async()=>{try{if(offlineSession){if(!await appConfirm('이 기기에 보관한 오프라인 수업과 답안을 모두 지울까요? 서버 자료는 유지됩니다.',{okLabel:'지우고 로그아웃',danger:true}))return;await EssayOffline.forgetDevice();EssayOffline.lock();offlineSession=false;location.reload();return;}if(!await appConfirm('현재 입력을 저장하고 로그아웃할까요?',{okLabel:'로그아웃',danger:true}))return;await beforeNavigate();await api('logout',{});if(typeof EssayOffline!=='undefined'){if(role==='student'&&EssayOffline.ready()&&await appConfirm('공동 기기를 위해 이 기기에 보관한 답안과 오프라인 과제 보관본을 모두 지울까요? 서버 자료는 유지됩니다.',{okLabel:'지우기',danger:true}))await EssayOffline.clear();EssayOffline.lock();}cleanup();location.reload();}catch(error){showError(error);}};
 // Never allow the browser's default credential form navigation before handlers exist.
-for(const id of ['login-form','register-form','recovery-form'])if($(id)?.querySelector)$(id).querySelector('button').disabled=false;
+for(const id of ['login-form','register-form','recovery-form']){
+  const submit=$(id)?.querySelector?.('button:not([type]),button[type="submit"]');
+  if(submit)submit.disabled=false;
+}
 initPictureLogin();
 try{initStudentLoginHelpers();}catch{}
 api('session').then(async r=>{user=r;await start();}).catch(async e=>{

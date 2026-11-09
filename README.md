@@ -76,9 +76,11 @@ python -B launch.py --config "C:\학교운영\classroom.env"
 
 ~~~powershell
 python -B -m unittest discover -s tests -p "test_*.py"
-node --test tests/test_game_security.js tests/test_essay_browser.js tests/test_essay_offline.js tests/test_student_service_worker.js tests/test_picture_password_ui.js tests/test_firebase_cloud_ui.js tests/test_app_launcher.js tests/test_game_hub.js tests/test_game_gateway.js
+node --test tests/test_game_security.js tests/test_essay_browser.js tests/test_essay_offline.js tests/test_student_service_worker.js tests/test_picture_password_ui.js tests/test_firebase_cloud_ui.js tests/test_app_launcher.js tests/test_game_hub.js tests/test_game_gateway.js tests/test_browser_fixture_server.js
 node tests/run_browser_35.js
 node tests/run_edge_offline_service_worker.js
 ~~~
+
+Foundation·교육과정 브라우저 검사는 OS 임시 폴더에 고유한 합성 DB와 프로필을 만듭니다. 결과는 기본 `tests/device-results/`에 저장하며, 이전 결과를 보존하려면 `TEST_RESULT_DIRECTORY`로 별도 경로를 지정합니다.
 
 Python 시험에는 Pillow가 필요하며 실제 OCR 시험에는 Tesseract와 `kor` 언어팩·한글 글꼴이 필요합니다. 브라우저 시험에는 Playwright가 필요합니다. `run_edge_offline_service_worker.js`는 Microsoft Edge가 설치된 Windows에서 실행하며, 루프백 서버·임시 프로필·합성 수업만 사용해 오프라인 새로고침을 확인합니다. 자동 시험은 합성 자료와 격리된 DB를 사용합니다. TLS·게임 통합 시험의 실행 조건은 GitHub Actions 설정을 참고하세요.

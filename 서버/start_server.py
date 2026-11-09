@@ -200,14 +200,17 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
         self.send_header('Set-Cookie', f'classroom_{role}={session_token(role)}; Path=/; HttpOnly; SameSite=Strict; Max-Age=28800{secure}')
 
     def json_response(self, status, data, headers=()):
-        self.send_response(status)
-        self.send_header('Content-Type', 'application/json; charset=utf-8')
-        for name, value in headers:
-            self.send_header(name, value)
         encoded = json.dumps(data, ensure_ascii=False).encode('utf-8')
-        self.send_header('Content-Length', str(len(encoded)))
-        self.end_headers()
-        self.wfile.write(encoded)
+        try:
+            self.send_response(status)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            for name, value in headers:
+                self.send_header(name, value)
+            self.send_header('Content-Length', str(len(encoded)))
+            self.end_headers()
+            self.wfile.write(encoded)
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            self.close_connection = True
 
     def serve_public_file(self, filename, teacher=False):
         if not filename or not os.path.isfile(filename):

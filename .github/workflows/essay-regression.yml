@@ -44,7 +44,7 @@ jobs:
       - name: Python workflow and regression tests
         run: python -B -m unittest discover -s tests -p "test_*.py" -v
       - name: Game security and essay UI logic
-        run: node --test tests/test_game_security.js tests/test_essay_browser.js tests/test_game_hub.js tests/test_game_gateway.js
+        run: node --test tests/test_game_security.js tests/test_essay_browser.js tests/test_game_hub.js tests/test_game_gateway.js tests/test_browser_fixture_server.js
       - name: Certificate-verified HTTPS WSS SSE integration (synthetic records only)
         env:
           RUN_CLASSROOM_TLS_INTEGRATION: '1'

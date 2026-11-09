@@ -31,7 +31,7 @@ async function login(page,credentials,role='student'){
   await page.goto(base+'/'+(role==='teacher'?'교사용_프로그램':'학생용_프로그램')+'/essay.html');
   await page.locator('#login-form input[name=login]').fill(credentials.login);
   await page.locator('#login-form input[name=password]').fill(credentials.password||credentials.code);
-  await page.locator('#login-form button').click();
+  await page.locator('#login-form').getByRole('button',{name:'로그인',exact:true}).click();
   // 35 students sign in at the same moment on one local server; allow for the queue, and on failure
   // report which API calls answered and which were still waiting.
   try{await page.locator('#workspace').waitFor({state:'visible'});await page.locator('#auth').waitFor({state:'hidden',timeout:20000});}
@@ -108,6 +108,9 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     await teacher.locator('#toolkit-panel-overlay').waitFor({state:'hidden'});
     assert.equal(await teacher.locator('.nav-item[aria-label="실시간 생각 진단"]').count(),0,
       'Local teacher navigation must not expose cloud-only diagnostics');
+    // The dashboard hides its dock while scrolling down to the toolkit; return to the top as a user can.
+    await teacher.keyboard.press('Home');
+    await teacher.waitForFunction(()=>window.scrollY===0&&!document.body.classList.contains('teacher-dock-hidden'));
     // Close a menu and immediately open another; the first menu must still become hidden/inert.
     await teacher.getByRole('button',{name:'과제·평가',exact:true}).click();
     const firstMenu=teacher.locator('#primary-nav-teacher-learn-menu');
@@ -191,7 +194,7 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     await first.page.getByRole('button',{name:'지금 저장·재시도'}).click();await first.page.locator('#auth').waitFor({state:'visible'});await acknowledgeNotice(first.page,'로그인이 필요합니다');
     assert.equal(await first.page.locator('textarea.answer').inputValue(),'세션 재로그인 뒤에도 남을 답안');
     await first.page.locator('#login-form input[name=login]').fill(first.student.login);await first.page.locator('#login-form input[name=password]').fill(first.student.code);
-    await first.page.locator('#login-form button').click();await first.page.locator('#auth').waitFor({state:'hidden'});
+    await first.page.locator('#login-form').getByRole('button',{name:'로그인',exact:true}).click();await first.page.locator('#auth').waitFor({state:'hidden'});
     await first.page.getByRole('button',{name:'지금 저장·재시도'}).click();await saved(first.page);
     assert.equal((await json(first.context,'detail?assignment_id='+fixture.assignment_id)).version.body,'세션 재로그인 뒤에도 남을 답안');
     report.stages.push('removed session cookie triggers same-account reauthentication without losing input');
@@ -286,7 +289,7 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     const setupContext=await browser.newContext({locale:'ko-KR',timezoneId:'Asia/Seoul'}),setupPage=await setupContext.newPage();observe(setupPage);
     await setupPage.goto(base+'/교사용_프로그램/essay.html');await setupPage.getByText('교사 계정 만들기',{exact:true}).click();
     for(const [name,value] of Object.entries({name:'가상 설정 교사',login:'first-run-teacher',password:'synthetic-first-run-password'}))await setupPage.locator('#register-form input[name='+name+']').fill(value);
-    await setupPage.locator('#register-form button').click();await setupPage.getByRole('heading',{name:'처음 사용하기 · 교사 개인 운영 설정',exact:true}).waitFor();
+    await setupPage.locator('#register-form').getByRole('button',{name:'계정 만들기',exact:true}).click();await setupPage.getByRole('heading',{name:'처음 사용하기 · 교사 개인 운영 설정',exact:true}).waitFor();
     await setupPage.getByText(/^복구 코드:/).waitFor();await setupPage.getByRole('button',{name:'복구 코드를 보관했어요',exact:true}).click();
     await setupPage.locator('input[name=setupSchool]').fill('가상 학교');await setupPage.locator('input[name=device_phone]').fill('1');
     await setupPage.getByRole('button',{name:'다음 단계',exact:true}).click();await setupPage.locator('input[name=loginTarget]').fill('10');await setupPage.getByRole('button',{name:'다음 단계',exact:true}).click();
