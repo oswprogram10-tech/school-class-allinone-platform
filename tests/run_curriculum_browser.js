@@ -9,7 +9,7 @@ let server,browser,serverClosed;
 async function api(context,route,data){const response=data===undefined?await context.request.get(base+'/api/essay/'+route):await context.request.post(base+'/api/essay/'+route,{data});assert(response.ok(),route+' '+response.status()+' '+await response.text());return response.json();}
 async function goStudentHome(page){const home=page.getByRole('heading',{name:'오늘의 과제·학습 기록',exact:true});await home.or(page.locator('.metro-start-title')).first().waitFor();if(!await home.isVisible()){await page.locator('[title="과제 목록"]').first().click();await home.waitFor();}}
 async function login(context,credentials,kind){const page=await context.newPage();page.on('pageerror',e=>report.errors.push(e.message));page.on('dialog',d=>d.accept());
-  await page.goto(base+'/'+(kind==='teacher'?'교사용_프로그램':'학생용_프로그램')+'/essay.html');await page.locator('#login-form input[name=login]').fill(credentials.login);await page.locator('#login-form input[name=password]').fill(credentials.password||credentials.code);await page.locator('#login-form').getByRole('button',{name:'로그인',exact:true}).click();await page.locator('#workspace').waitFor({state:'visible'});await page.locator('#auth').waitFor({state:'hidden',timeout:5000});if(kind==='student')await goStudentHome(page);return page;}
+  await page.goto(base+'/'+(kind==='teacher'?'교사용_프로그램':'학생용_프로그램')+'/essay.html');await page.locator('#login-form input[name=login]').fill(credentials.login);await page.locator('#login-form input[name=password]').fill(credentials.password||credentials.code);await page.locator('#login-form').getByRole('button',{name:'로그인',exact:true}).click();await page.locator('#workspace').waitFor({state:'visible'});await page.locator('#auth').waitFor(kind==='teacher'?{state:'hidden'}:{state:'hidden',timeout:5000});if(kind==='student')await goStudentHome(page);return page;}
 async function openTeacherMenuItem(page,group,item){if(await page.locator('body').evaluate(body=>body.classList.contains('teacher-dock'))){await page.keyboard.press('Home');await page.waitForFunction(()=>window.scrollY===0&&!document.body.classList.contains('teacher-dock-hidden'));}const trigger=page.getByRole('button',{name:group,exact:true});if(await trigger.getAttribute('aria-expanded')!=='true')await trigger.click();await page.getByRole('button',{name:item,exact:true}).click();}
 async function main(){
   server=spawn(process.env.PYTHON||'python',['-B','tests/device_server.py','--port','8883','--results',directory,'--parent-pipe'],{cwd:root,stdio:['pipe','pipe','pipe']});
@@ -17,7 +17,9 @@ async function main(){
   server.stderr.on('data',b=>report.errors.push(String(b)));await waitForFixture(server,45000);
   const fixture=JSON.parse(fs.readFileSync(path.join(directory,'fixture.json'),'utf8'));
   browser=await chromium.launch(require('./browser_launch_options'));
-  const teacher=await browser.newContext(),student=await browser.newContext();
+  // Use supported reduced motion and disable the optional 3D background for teacher functional checks.
+  const teacher=await browser.newContext({reducedMotion:'reduce'}),student=await browser.newContext();
+  await teacher.addInitScript(origin=>{if(window.origin===origin)localStorage.setItem('thinkgrow-meadow','off');},base);
   const page=await login(teacher,fixture.teacher,'teacher');await page.getByRole('button',{name:'임시 저장하고 나중에 설정',exact:true}).click();
   await page.getByText('입력한 설정을 임시 저장했습니다. 대시보드의 \'설정 이어서 하기\'에서 이어서 설정할 수 있습니다.',{exact:true}).waitFor();
   await openTeacherMenuItem(page,'수업 자료','교육과정 자료');await page.getByRole('heading',{name:'성취기준 검색',exact:true}).waitFor();

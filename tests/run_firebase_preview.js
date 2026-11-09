@@ -12,6 +12,8 @@ const report = {kind: 'Firebase foundation and isolated static modules', games: 
 let server, browser, log = '';
 async function openTeacherMenu(page,name) {
   const trigger=page.getByRole('button',{name,exact:true});
+  // Move the pointer off the navigation before using its hover-sensitive keyboard menu.
+  await page.mouse.move(0,0);
   await trigger.waitFor({state:'visible'});
   await trigger.press('ArrowDown');
   await page.waitForFunction(el=>el.getAttribute('aria-expanded')==='true',await trigger.elementHandle());
@@ -204,9 +206,31 @@ async function unusedPort() {
     await page.waitForFunction(()=>document.getElementById('notice').textContent.includes('내 백업 설정을 저장했습니다'));
     assert.equal(backupPayload.enabled,false);assert.equal(backupPayload.backup_on_lesson_close,false);assert.equal(backupPayload.retention.status,'undecided');
     assert(!calls.some(p=>['backup-runs','backup-expiry-review','backup-create','backup-preview','backup-restore','backup-rehearse','backup-expiry-delete','library','privacy-requests','audit','archived-classes','ai-providers','students'].includes(p)),'Unapproved settings must not fetch protected records or backup data');
-    const settingsMenu=await openTeacherMenu(page,'설정');
-    await chooseTeacherMenuItem(page,settingsMenu,'운영 준비·학교 확인');
-    await page.getByRole('heading',{name:'처음 사용하기 · 교사 개인 운영 설정'}).waitFor();
+    const setupNavEvents=[],setupStarted=Date.now();
+    const onSetupRequest=request=>{if(new URL(request.url()).pathname==='/api/essay/teacher-setup')setupNavEvents.push({event:'request',method:request.method(),ms:Date.now()-setupStarted});};
+    const onSetupResponse=response=>{if(new URL(response.url()).pathname==='/api/essay/teacher-setup')setupNavEvents.push({event:'response',status:response.status(),ms:Date.now()-setupStarted});};
+    page.on('request',onSetupRequest);page.on('response',onSetupResponse);
+    await page.evaluate(()=>{
+      window.__previewSetupNav=[];
+      for(const type of ['keydown','click'])document.addEventListener(type,event=>{
+        const button=event.target.closest?.('button[aria-label="운영 준비·학교 확인"]');
+        if(button)window.__previewSetupNav.push({type,key:type==='keydown'?event.key:null,trusted:event.isTrusted});
+      },true);
+    });
+    try{
+      const settingsMenu=await openTeacherMenu(page,'설정');
+      await chooseTeacherMenuItem(page,settingsMenu,'운영 준비·학교 확인');
+      await page.getByRole('heading',{name:'처음 사용하기 · 교사 개인 운영 설정'}).waitFor();
+    }catch(error){
+      report.setupNavigationDiagnostic={events:setupNavEvents};
+      try{report.setupNavigationDiagnostic.ui=await page.evaluate(()=>({
+        menuEvents:window.__previewSetupNav||[],notice:document.querySelector('#notice')?.innerText||'',
+        dialogs:[...document.querySelectorAll('dialog[open]')].map(dialog=>dialog.innerText),
+        headings:[...document.querySelectorAll('#workspace h1,#workspace h2')].map(heading=>heading.innerText).slice(0,20),
+        currentNav:[...document.querySelectorAll('#primary-nav [aria-current="page"]')].map(element=>element.getAttribute('aria-label')||element.innerText)
+      }));}catch(diagnosticError){report.setupNavigationDiagnostic.uiError=diagnosticError.message;}
+      throw error;
+    }finally{page.off('request',onSetupRequest);page.off('response',onSetupResponse);}
     await page.getByRole('button',{name:'다음 단계',exact:true}).click();
     await page.getByRole('button',{name:'다음 단계',exact:true}).click();
     await page.getByRole('heading',{name:'온라인 사용에 필요한 학교 확인'}).waitFor();
