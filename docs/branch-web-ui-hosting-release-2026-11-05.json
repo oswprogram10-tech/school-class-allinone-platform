@@ -1,35 +1,28 @@
 {
-  "source_version": "sites/schoolclassscorecheck/versions/0af9e15b9e3742f2",
+  "source_version": "sites/schoolclassscorecheck/versions/7dc74eedf796bf3e",
   "paths": [
-    "/교사용_프로그램/essay-app.js",
-    "/학생용_프로그램/essay-app.js",
-    "/학생용_프로그램/essay.html",
-    "/학생용_프로그램/essay.js",
-    "/학생용_프로그램/student-launch.css",
-    "/학생용_프로그램/student-launch.js",
-    "/학생용_프로그램/sw.js"
+    "/guardian-extra.css",
+    "/guardian.css",
+    "/guardian.html",
+    "/guardian.js"
   ],
   "files_published": true,
   "paths_already_present": [
-    "/교사용_프로그램/essay-app.js",
-    "/학생용_프로그램/essay-app.js",
-    "/학생용_프로그램/essay.html",
-    "/학생용_프로그램/essay.js",
-    "/학생용_프로그램/sw.js"
+    "/guardian-extra.css",
+    "/guardian.css",
+    "/guardian.html",
+    "/guardian.js"
   ],
-  "version": "sites/schoolclassscorecheck/versions/7dc74eedf796bf3e",
-  "release": "sites/schoolclassscorecheck/releases/1794163280019000",
+  "version": "sites/schoolclassscorecheck/versions/66dcb3eadad3ab1d",
+  "release": "sites/schoolclassscorecheck/releases/1794165395416000",
   "verified": true,
   "mismatches": [],
   "config_preserved": true,
   "unrelated_files_preserved": true,
   "sha256": {
-    "/교사용_프로그램/essay-app.js": "cc265a1df771753378f70fc93e2fa96181be2cfe730ede1b86bc6884c63c4167",
-    "/학생용_프로그램/essay-app.js": "40985adfb93bda3d72f823f0481be9a07879ad72d88126ee62c645fca8c00e8d",
-    "/학생용_프로그램/essay.html": "2f261de5c3fdb4a2b6241fcd03a7ffcaaeebdcc43c8ee79a98e0db9122eecf5f",
-    "/학생용_프로그램/essay.js": "fab886cabcee3a15fde503ad6eecfb5eff46697cfcdcf4c9254a9ff60fc21f69",
-    "/학생용_프로그램/student-launch.css": "426b4daf18947a14114b0874650ce394c7b6b5452f2f540f586134313f92b853",
-    "/학생용_프로그램/student-launch.js": "86495e98f792991dff0e55f06863291f8ca4cec6b2dde46f81c438392c53a7c3",
-    "/학생용_프로그램/sw.js": "904989cc040cc728de45affbe3c853ee0fea145d294aa6b2e58ae78e7853c305"
+    "/guardian-extra.css": "81a0ea69b1a61bf7dfb08da5f0a128125e0980aa9b15bce073444297482f9b67",
+    "/guardian.css": "9abb9f2bbdba572419d0b95e851995209eaf553513243b754f0d3a86f2054c8f",
+    "/guardian.html": "7df7c4e7b674fa5b4cfd9f86400c85fb01bbd5a315ed38cb6a39998cf19138e1",
+    "/guardian.js": "cd1b1294f9764db327f13324d2551471f065f671dac833efae9fa130cc550752"
   }
 }
