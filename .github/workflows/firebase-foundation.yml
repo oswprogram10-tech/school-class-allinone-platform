@@ -58,8 +58,25 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Preview and sandboxed static games in a real browser
         run: node tests/run_firebase_preview.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: firebase-foundation-evidence
+          path: |
+            dist/firebase/build-manifest.json
+            tests/device-results/firebase-emulator-smoke.json
+            tests/device-results/firebase-preview-browser.json
+            tests/device-results/firebase-foundation-*.png
+          if-no-files-found: warn
+  container-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
       - name: Build isolated Cloud Run foundation image
-        run: docker build -f cloud/Dockerfile -t think-grow-foundation:ci .
+        run: |
+          set -o pipefail
+          docker build --progress plain -f cloud/Dockerfile -t think-grow-foundation:ci . 2>&1 | tee docker-build.log
       - name: Verify container liveness and unfinished readiness
         run: |
           docker run --rm -d --name think-grow-foundation-ci -p 127.0.0.1:5201:8080 -e GCLOUD_PROJECT=ci-foundation-project -e THINKGROW_PUBLIC_ORIGIN=https://ci.example.invalid think-grow-foundation:ci
@@ -73,10 +90,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: firebase-foundation-evidence
-          path: |
-            dist/firebase/build-manifest.json
-            tests/device-results/firebase-emulator-smoke.json
-            tests/device-results/firebase-preview-browser.json
-            tests/device-results/firebase-foundation-*.png
+          name: firebase-container-build-log
+          path: docker-build.log
           if-no-files-found: warn
