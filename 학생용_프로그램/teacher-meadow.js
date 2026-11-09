@@ -34,6 +34,8 @@
   const WEATHER_URL = '/api/essay/weather';
   const WEATHER_REFRESH_MS = 30 * 60 * 1000;
   const WEATHER_WAIT_MS = 700;
+  // 전환(2.6초) 중 대시보드를 보여 주기까지 기다리는 최대 시간
+  const REVEAL_LIMIT_MS = 4000;
   const LOCATION_KEY = 'thinkgrow-meadow-location';
   // 시·도청 자리의 5km 격자 (cloud/weather.py latlon_to_grid 로 계산)
   const REGIONS = [['서울', 60, 127], ['부산', 98, 76], ['대구', 89, 91], ['인천', 55, 124], ['광주', 58, 74], ['대전', 67, 100],
@@ -399,9 +401,12 @@
       document.addEventListener('visibilitychange', onHide);
       canvas.addEventListener('click', stop);
       handle.skip = stop;
+      // 장면이 너무 느리게 그려져도 대시보드는 정해진 시간 안에 보여 준다(남은 전환은 건너뛴다).
+      const revealLimit = setTimeout(() => { if (world === w) stop(); }, REVEAL_LIMIT_MS);
       w.playLanding({
-        onReveal: () => revealResolve(),
+        onReveal: () => { clearTimeout(revealLimit); revealResolve(); },
         onDone: () => {
+          clearTimeout(revealLimit);
           document.removeEventListener('keydown', onKey, true);
           document.removeEventListener('visibilitychange', onHide);
           canvas.removeEventListener('click', stop);
