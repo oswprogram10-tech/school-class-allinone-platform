@@ -261,7 +261,17 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     const fileResponse=await student.context.request.get(fileUrl);assert(fileResponse.ok());assert.equal(await fileResponse.text(),'가상 참고자료');assert.equal((await clients[1].context.request.get(fileUrl)).status(),403);
     await student.page.locator('textarea.answer').fill('경험에서 근거를 찾은 최초 답안');await submitAnswer(student.page);await student.page.getByText(/^제출 완료 ·/).waitFor();
     report.stages.push('P1 targeted assignment and student attachment authorization');
-    const openGradeReport=async()=>{await openTeacherMenuItem(teacher,'과제·평가','과제 내기·채점');await teacher.locator('section[data-assignment-id="'+extendedAssignment.id+'"]').getByRole('button',{name:'제출 현황·채점',exact:true}).click();};
+    const openGradeReport=async()=>{
+      const trigger=teacher.getByRole('button',{name:'과제·평가',exact:true});
+      await trigger.waitFor({state:'visible'});await trigger.focus();assert(await trigger.evaluate(el=>document.activeElement===el));
+      await trigger.press('ArrowDown');await teacher.waitForFunction(el=>el.getAttribute('aria-expanded')==='true',await trigger.elementHandle());
+      const menu=teacher.locator('#'+await trigger.getAttribute('aria-controls'));
+      const target=menu.getByRole('button',{name:'과제 내기·채점',exact:true});await target.waitFor({state:'visible'});
+      const count=await menu.getByRole('button').count();
+      for(let i=0;i<count&&!await target.evaluate(el=>document.activeElement===el);i++)await teacher.keyboard.press('ArrowDown');
+      assert(await target.evaluate(el=>document.activeElement===el),'menu item receives keyboard focus');await teacher.keyboard.press('Enter');
+      await teacher.locator('section[data-assignment-id="'+extendedAssignment.id+'"]').getByRole('button',{name:'제출 현황·채점',exact:true}).click();
+    };
     await openGradeReport();await teacher.getByRole('button',{name:'답안·채점',exact:true}).click();
     const extendedReport=await json(teacherContext,'submissions?assignment_id='+extendedAssignment.id);
     await teacher.locator('input[name="'+extendedReport.problem.rubrics[0].id+'"]').fill('4');await teacher.locator('textarea[name=feedback]').fill('근거를 잘 설명했습니다.');
