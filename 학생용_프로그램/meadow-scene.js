@@ -824,7 +824,9 @@ heroRest.lookAt(heroRest.position.clone().add(CLOSE.pos.clone().sub(perch).norma
     lastRender = now;
     elapsed += dt;
     U.uTime.value = elapsed;
-    runAnim(dt);
+    // 전환은 실제 시간으로 진행한다. 0.1초 상한을 쓰면 초당 몇 프레임밖에 못 그리는 기기에서
+    // 2.6초 전환이 수십 초로 늘어나 대시보드가 늦게 뜬다(프레임이 끊겨 보여도 제시간에 끝난다).
+    runAnim(dtRaw);
     applyLook(dt);
 
     parallax.lerp(parallaxT, 1 - Math.exp(-dt * 2));
@@ -897,6 +899,7 @@ heroRest.lookAt(heroRest.position.clone().add(CLOSE.pos.clone().sub(perch).norma
     playLanding({ onReveal, onDone } = {}) {
       if (reduced) { setCam(WIDE, WIDE, 0); heroFlight(1); heroLeaf.visible = true; onReveal?.(); onDone?.(); return; }
       heroLeaf.visible = false;
+      clock.getDelta(); // 전환 시간은 지금부터 잰다
       anim = { kind: 'landing', t: 0, onReveal, onDone };
       if (paused) { paused = false; loopState(); }
     },
