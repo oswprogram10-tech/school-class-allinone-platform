@@ -49,6 +49,7 @@
 !cloud/class_focus_mode.py
 !cloud/learning_routes.py
 !cloud/learning_common.py
+!cloud/authoring_items.py
 !cloud/class_roster.py
 !cloud/learning_analysis.py
 !cloud/problem_packages.py

@@ -10,7 +10,7 @@ import json
 import unittest
 from pathlib import Path
 
-from cloud import ai_authoring
+from cloud import ai_authoring, authoring_items
 import 서버.essay_ai_authoring as essay_ai_authoring
 
 FIXTURE = Path(__file__).resolve().parent / "fixtures" / "authoring_item_golden_w4.json"
@@ -41,6 +41,17 @@ class AuthoringItemGoldenTests(unittest.TestCase):
             for index, case in enumerate(load_cases()):
                 with self.subTest(side=side.__name__, index=index, name=case["name"]):
                     self.assertEqual(run(side._normalize_authoring_item, case), case["expected"])
+
+    def test_both_servers_use_the_shared_function(self):
+        self.assertIs(ai_authoring._normalize_authoring_item, authoring_items.normalize_authoring_item)
+        self.assertIs(essay_ai_authoring._normalize_authoring_item, authoring_items.normalize_authoring_item)
+
+    def test_module_imports_only_json_and_question_rules(self):
+        import ast
+        tree = ast.parse(Path(authoring_items.__file__).read_text(encoding="utf-8"))
+        modules = {alias.name for node in ast.walk(tree) if isinstance(node, ast.Import) for alias in node.names}
+        modules |= {node.module for node in ast.walk(tree) if isinstance(node, ast.ImportFrom)}
+        self.assertEqual(modules, {"__future__", "json", "typing", "question_types"})
 
 
 if __name__ == "__main__":
