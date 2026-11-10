@@ -10,6 +10,7 @@ import ast
 import unittest
 from pathlib import Path
 
+from cloud import class_roster
 from cloud.class_point_store import ClassPointStoreService
 from cloud.seating_chart import SeatingChartService
 from test_firebase_learning_extensions import MockFirestore
@@ -67,6 +68,22 @@ class ClassRosterTests(unittest.TestCase):
                 self.assertEqual(service(cls, world())._roster("class_2"),
                                  [{"student_id": "s_g", "name": "아라", "number": 1}])
                 self.assertEqual(service(cls, world())._roster("class_none"), [])
+
+    def test_shared_helper_matches_and_services_delegate(self):
+        self.assertEqual(class_roster.active_roster(world(), "class_1"), EXPECTED)
+        calls = []
+        original = class_roster.active_roster
+        class_roster.active_roster = lambda db, class_id: calls.append(class_id) or ["shared"]
+        try:
+            for cls in (ClassPointStoreService, SeatingChartService):
+                self.assertEqual(service(cls, world())._roster("class_1"), ["shared"])
+        finally:
+            class_roster.active_roster = original
+        self.assertEqual(calls, ["class_1", "class_1"])
+
+    def test_module_reads_storage_only_through_the_given_client(self):
+        tree = ast.parse(Path(class_roster.__file__).read_text(encoding="utf-8"))
+        self.assertFalse([node for node in ast.walk(tree) if isinstance(node, (ast.Import, ast.ImportFrom))])
 
 
 if __name__ == "__main__":
