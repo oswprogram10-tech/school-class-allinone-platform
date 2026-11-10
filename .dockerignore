@@ -49,6 +49,7 @@
 !cloud/class_focus_mode.py
 !cloud/learning_routes.py
 !cloud/learning_common.py
+!cloud/learning_analysis.py
 !cloud/learning_peer_review.py
 !cloud/picture_password.py
 !cloud/vote_routes.py
