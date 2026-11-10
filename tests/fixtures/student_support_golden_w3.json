@@ -1,0 +1,2180 @@
+{
+ "cases": [
+  {
+   "args": {
+    "setup": [
+     [
+      "selfReflections",
+      "r1",
+      {
+       "assignment_id": "assign_1",
+       "created_at": "2026-11-11T00:10:00+00:00",
+       "id": "r1",
+       "note": "성찰에만 남긴 비공개 메모",
+       "student_id": "s_charlie",
+       "understanding": "need_help"
+      }
+     ],
+     [
+      "selfReflections",
+      "r2",
+      {
+       "assignment_id": "assign_1",
+       "created_at": "2026-11-11T00:20:00+00:00",
+       "id": "r2",
+       "note": "성찰에만 남긴 비공개 메모",
+       "student_id": "s_charlie",
+       "understanding": "confident"
+      }
+     ],
+     [
+      "selfReflections",
+      "r3",
+      {
+       "assignment_id": "assign_1",
+       "created_at": "2026-11-11T00:05:00+00:00",
+       "id": "r3",
+       "note": "성찰에만 남긴 비공개 메모",
+       "student_id": "s_david",
+       "understanding": "confused"
+      }
+     ],
+     [
+      "selfReflections",
+      "r4",
+      {
+       "assignment_id": "assign_1",
+       "created_at": "2026-11-11T00:01:00+00:00",
+       "id": "r4",
+       "note": "성찰에만 남긴 비공개 메모",
+       "student_id": "s_david",
+       "understanding": "need_help"
+      }
+     ],
+     [
+      "selfReflections",
+      "r5",
+      {
+       "assignment_id": "assign_1",
+       "created_at": "2026-11-11T00:30:00+00:00",
+       "id": "r5",
+       "note": "성찰에만 남긴 비공개 메모",
+       "student_id": "",
+       "understanding": "need_help"
+      }
+     ],
+     [
+      "selfReflections",
+      "r6",
+      {
+       "assignment_id": "assign_1",
+       "created_at": "2026-11-11T00:30:00+00:00",
+       "id": "r6",
+       "note": "성찰에만 남긴 비공개 메모",
+       "student_id": "s_unknown",
+       "understanding": "need_help"
+      }
+     ],
+     [
+      "selfReflections",
+      "r7",
+      {
+       "assignment_id": "assign_1",
+       "created_at": "2026-11-11T00:30:00+00:00",
+       "id": "r7",
+       "note": "성찰에만 남긴 비공개 메모",
+       "student_id": "s_gina",
+       "understanding": "maybe"
+      }
+     ],
+     [
+      "selfReflections",
+      "r8",
+      {
+       "assignment_id": "assign_3",
+       "created_at": {
+        "$ago": 5
+       },
+       "id": "r8",
+       "note": "성찰에만 남긴 비공개 메모",
+       "student_id": "s_charlie",
+       "understanding": "need_help"
+      }
+     ]
+    ],
+    "steps": [
+     [
+      "read",
+      "alice",
+      "reflections-summary",
+      {
+       "assignment_id": "assign_1"
+      }
+     ],
+     [
+      "read",
+      "alice",
+      "reflections-summary",
+      {
+       "assignment_id": "assign_3"
+      }
+     ]
+    ]
+   },
+   "expected": [
+    {
+     "audits": [],
+     "result": {
+      "answered_count": 4,
+      "confident_count": 1,
+      "confused_count": 1,
+      "items": [
+       {
+        "created_at": "2026-11-11T00:20:00+00:00",
+        "note": "성찰에만 남긴 비공개 메모",
+        "student_id": "s_charlie",
+        "student_name": "이하늘",
+        "understanding": "confident"
+       },
+       {
+        "created_at": "2026-11-11T00:05:00+00:00",
+        "note": "성찰에만 남긴 비공개 메모",
+        "student_id": "s_david",
+        "student_name": "최바다",
+        "understanding": "confused"
+       },
+       {
+        "created_at": "2026-11-11T00:30:00+00:00",
+        "note": "성찰에만 남긴 비공개 메모",
+        "student_id": "s_unknown",
+        "student_name": "학생",
+        "understanding": "need_help"
+       },
+       {
+        "created_at": "2026-11-11T00:30:00+00:00",
+        "note": "성찰에만 남긴 비공개 메모",
+        "student_id": "s_gina",
+        "student_name": "윤솔",
+        "understanding": "maybe"
+       }
+      ],
+      "need_help_count": 1,
+      "total_students": 3,
+      "unanswered_count": 0
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "result": {
+      "answered_count": 1,
+      "confident_count": 0,
+      "confused_count": 0,
+      "items": [
+       {
+        "created_at": "2026-11-11T00:55:00+00:00",
+        "note": "성찰에만 남긴 비공개 메모",
+        "student_id": "s_charlie",
+        "student_name": "이하늘",
+        "understanding": "need_help"
+       }
+      ],
+      "need_help_count": 1,
+      "total_students": 3,
+      "unanswered_count": 2
+     },
+     "writes": []
+    }
+   ],
+   "kind": "flow",
+   "name": "summary with latest choice per student and names"
+  },
+  {
+   "args": {
+    "setup": [
+     [
+      "selfReflections",
+      "r_b",
+      {
+       "assignment_id": "assign_1",
+       "created_at": "2026-11-11T00:10:00+00:00",
+       "id": "r_b",
+       "note": "성찰에만 남긴 비공개 메모",
+       "student_id": "s_charlie",
+       "understanding": "need_help"
+      }
+     ],
+     [
+      "selfReflections",
+      "r_a",
+      {
+       "assignment_id": "assign_1",
+       "created_at": "2026-11-11T00:10:00+00:00",
+       "id": "r_a",
+       "note": "성찰에만 남긴 비공개 메모",
+       "student_id": "s_charlie",
+       "understanding": "confident"
+      }
+     ],
+     [
+      "selfReflections",
+      "r_c",
+      {
+       "assignment_id": "assign_1",
+       "created_at": null,
+       "id": "r_c",
+       "note": "성찰에만 남긴 비공개 메모",
+       "student_id": "s_david",
+       "understanding": "confident"
+      }
+     ],
+     [
+      "selfReflections",
+      "r_d",
+      {
+       "assignment_id": "assign_1",
+       "created_at": "",
+       "id": "r_d",
+       "note": "성찰에만 남긴 비공개 메모",
+       "student_id": "s_david",
+       "understanding": "need_help"
+      }
+     ]
+    ],
+    "steps": [
+     [
+      "read",
+      "alice",
+      "reflections-summary",
+      {
+       "assignment_id": "assign_1"
+      }
+     ]
+    ]
+   },
+   "expected": [
+    {
+     "audits": [],
+     "result": {
+      "answered_count": 2,
+      "confident_count": 1,
+      "confused_count": 0,
+      "items": [
+       {
+        "created_at": "2026-11-11T00:10:00+00:00",
+        "note": "성찰에만 남긴 비공개 메모",
+        "student_id": "s_charlie",
+        "student_name": "이하늘",
+        "understanding": "need_help"
+       },
+       {
+        "created_at": null,
+        "note": "성찰에만 남긴 비공개 메모",
+        "student_id": "s_david",
+        "student_name": "최바다",
+        "understanding": "confident"
+       }
+      ],
+      "need_help_count": 1,
+      "total_students": 3,
+      "unanswered_count": 1
+     },
+     "writes": []
+    }
+   ],
+   "kind": "flow",
+   "name": "summary ties keep the first reflection read"
+  },
+  {
+   "args": {
+    "setup": [
+     [
+      "selfReflections",
+      "r0",
+      {
+       "assignment_id": "assign_1",
+       "created_at": "2026-11-11T00:10:00+00:00",
+       "id": "r0",
+       "note": "성찰에만 남긴 비공개 메모",
+       "student_id": "s_x0",
+       "understanding": "confident"
+      }
+     ],
+     [
+      "selfReflections",
+      "r1",
+      {
+       "assignment_id": "assign_1",
+       "created_at": "2026-11-11T00:10:00+00:00",
+       "id": "r1",
+       "note": "성찰에만 남긴 비공개 메모",
+       "student_id": "s_x1",
+       "understanding": "confident"
+      }
+     ],
+     [
+      "selfReflections",
+      "r2",
+      {
+       "assignment_id": "assign_1",
+       "created_at": "2026-11-11T00:10:00+00:00",
+       "id": "r2",
+       "note": "성찰에만 남긴 비공개 메모",
+       "student_id": "s_x2",
+       "understanding": "confident"
+      }
+     ],
+     [
+      "selfReflections",
+      "r3",
+      {
+       "assignment_id": "assign_1",
+       "created_at": "2026-11-11T00:10:00+00:00",
+       "id": "r3",
+       "note": "성찰에만 남긴 비공개 메모",
+       "student_id": "s_x3",
+       "understanding": "confident"
+      }
+     ],
+     [
+      "selfReflections",
+      "r4",
+      {
+       "assignment_id": "assign_1",
+       "created_at": "2026-11-11T00:10:00+00:00",
+       "id": "r4",
+       "note": "성찰에만 남긴 비공개 메모",
+       "student_id": "s_x4",
+       "understanding": "confident"
+      }
+     ]
+    ],
+    "steps": [
+     [
+      "read",
+      "alice",
+      "reflections-summary",
+      {
+       "assignment_id": "assign_1"
+      }
+     ]
+    ]
+   },
+   "expected": [
+    {
+     "audits": [],
+     "result": {
+      "answered_count": 5,
+      "confident_count": 5,
+      "confused_count": 0,
+      "items": [
+       {
+        "created_at": "2026-11-11T00:10:00+00:00",
+        "note": "성찰에만 남긴 비공개 메모",
+        "student_id": "s_x0",
+        "student_name": "학생",
+        "understanding": "confident"
+       },
+       {
+        "created_at": "2026-11-11T00:10:00+00:00",
+        "note": "성찰에만 남긴 비공개 메모",
+        "student_id": "s_x1",
+        "student_name": "학생",
+        "understanding": "confident"
+       },
+       {
+        "created_at": "2026-11-11T00:10:00+00:00",
+        "note": "성찰에만 남긴 비공개 메모",
+        "student_id": "s_x2",
+        "student_name": "학생",
+        "understanding": "confident"
+       },
+       {
+        "created_at": "2026-11-11T00:10:00+00:00",
+        "note": "성찰에만 남긴 비공개 메모",
+        "student_id": "s_x3",
+        "student_name": "학생",
+        "understanding": "confident"
+       },
+       {
+        "created_at": "2026-11-11T00:10:00+00:00",
+        "note": "성찰에만 남긴 비공개 메모",
+        "student_id": "s_x4",
+        "student_name": "학생",
+        "understanding": "confident"
+       }
+      ],
+      "need_help_count": 0,
+      "total_students": 3,
+      "unanswered_count": 0
+     },
+     "writes": []
+    }
+   ],
+   "kind": "flow",
+   "name": "summary with more answers than active students"
+  },
+  {
+   "args": {
+    "setup": [],
+    "steps": [
+     [
+      "read",
+      "alice",
+      "reflections-summary",
+      {
+       "assignment_id": "assign_1"
+      }
+     ],
+     [
+      "read",
+      "bob",
+      "reflections-summary",
+      {
+       "assignment_id": "assign_2"
+      }
+     ],
+     [
+      "read",
+      "alice",
+      "reflections-summary",
+      {
+       "assignment_id": "assign_draft"
+      }
+     ]
+    ]
+   },
+   "expected": [
+    {
+     "audits": [],
+     "result": {
+      "answered_count": 0,
+      "confident_count": 0,
+      "confused_count": 0,
+      "items": [],
+      "need_help_count": 0,
+      "total_students": 3,
+      "unanswered_count": 3
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "result": {
+      "answered_count": 0,
+      "confident_count": 0,
+      "confused_count": 0,
+      "items": [],
+      "need_help_count": 0,
+      "total_students": 2,
+      "unanswered_count": 2
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "result": {
+      "answered_count": 0,
+      "confident_count": 0,
+      "confused_count": 0,
+      "items": [],
+      "need_help_count": 0,
+      "total_students": 3,
+      "unanswered_count": 3
+     },
+     "writes": []
+    }
+   ],
+   "kind": "flow",
+   "name": "summary with no reflections and other classes"
+  },
+  {
+   "args": {
+    "setup": [],
+    "steps": [
+     [
+      "read",
+      "bob",
+      "reflections-summary",
+      {
+       "assignment_id": "assign_1"
+      }
+     ],
+     [
+      "read",
+      "co_read",
+      "reflections-summary",
+      {
+       "assignment_id": "assign_1"
+      }
+     ],
+     [
+      "read",
+      "co_assign",
+      "reflections-summary",
+      {
+       "assignment_id": "assign_1"
+      }
+     ],
+     [
+      "read",
+      "charlie",
+      "reflections-summary",
+      {
+       "assignment_id": "assign_1"
+      }
+     ],
+     [
+      "read",
+      "nobody",
+      "reflections-summary",
+      {
+       "assignment_id": "assign_1"
+      }
+     ],
+     [
+      "read",
+      "alice",
+      "reflections-summary",
+      {
+       "assignment_id": "bad id"
+      }
+     ],
+     [
+      "read",
+      "alice",
+      "reflections-summary",
+      {
+       "assignment_id": "missing"
+      }
+     ],
+     [
+      "read",
+      "alice",
+      "reflections-summary",
+      {
+       "assignment_id": ""
+      }
+     ],
+     [
+      "read",
+      "alice",
+      "reflections-summary",
+      {}
+     ],
+     [
+      "read",
+      "no_uid",
+      "reflections-summary",
+      {
+       "assignment_id": "assign_1"
+      }
+     ]
+    ]
+   },
+   "expected": [
+    {
+     "audits": [],
+     "error": {
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "이 학급 또는 작업의 권한이 없거나 종료되었습니다.",
+      "status": 403
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "result": {
+      "answered_count": 0,
+      "confident_count": 0,
+      "confused_count": 0,
+      "items": [],
+      "need_help_count": 0,
+      "total_students": 3,
+      "unanswered_count": 3
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "이 학급 또는 작업의 권한이 없거나 종료되었습니다.",
+      "status": 403
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "교사 권한이 필요합니다.",
+      "status": 403
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "교사 권한이 필요합니다.",
+      "status": 403
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "INVALID_REQUEST",
+      "message": "과제 ID을(를) 확인해 주세요.",
+      "status": 400
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "ASSIGNMENT_NOT_FOUND",
+      "message": "과제를 찾을 수 없습니다.",
+      "status": 404
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "INVALID_REQUEST",
+      "message": "과제 ID을(를) 확인해 주세요.",
+      "status": 400
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "INVALID_REQUEST",
+      "message": "과제 ID을(를) 확인해 주세요.",
+      "status": 400
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "ACCOUNT_INACTIVE",
+      "message": "활성 교사 계정을 찾을 수 없습니다.",
+      "status": 403
+     },
+     "writes": []
+    }
+   ],
+   "kind": "flow",
+   "name": "summary access checks"
+  },
+  {
+   "args": {
+    "setup": [],
+    "steps": [
+     [
+      "write",
+      "alice",
+      "support-profile-save",
+      {
+       "approved_hint_id": " hint_1 ",
+       "class_id": "class_1",
+       "dictionary_enabled": "yes",
+       "extended_due_at": "2026-11-20T00:00:00+00:00",
+       "note": "그림으로 답하기",
+       "preferred_response_mode": "drawing",
+       "student_id": "s_charlie",
+       "tts_enabled": true
+      }
+     ],
+     [
+      "read",
+      "alice",
+      "support-profile",
+      {
+       "class_id": "class_1",
+       "student_id": "s_charlie"
+      }
+     ],
+     [
+      "read",
+      "charlie",
+      "support-profile",
+      {
+       "class_id": "class_1"
+      }
+     ],
+     [
+      "write",
+      "alice",
+      "support-profile-save",
+      {
+       "class_id": "class_1",
+       "student_id": "s_charlie"
+      }
+     ],
+     [
+      "read",
+      "charlie",
+      "support-profile",
+      {
+       "class_id": "class_1"
+      }
+     ],
+     [
+      "write",
+      "alice",
+      "support-profile-save",
+      {
+       "class_id": "class_1",
+       "extended_due_at": {
+        "days": 2
+       },
+       "preferred_response_mode": "voice_alternative",
+       "student_id": "s_charlie",
+       "tts_enabled": 0
+      }
+     ],
+     [
+      "write",
+      "co_assign",
+      "support-profile-save",
+      {
+       "class_id": "class_1",
+       "preferred_response_mode": "mixed",
+       "student_id": "s_david"
+      }
+     ]
+    ]
+   },
+   "expected": [
+    {
+     "audits": [
+      [
+       "t_alice",
+       "support_profile_saved",
+       "user",
+       "s_charlie",
+       {
+        "class_id": "class_1",
+        "response_mode": "drawing"
+       }
+      ]
+     ],
+     "result": {
+      "ok": true,
+      "preferred_response_mode": "drawing",
+      "status": "saved",
+      "student_id": "s_charlie"
+     },
+     "writes": [
+      [
+       "set",
+       "supportProfiles",
+       "class_1__s_charlie",
+       {
+        "approved_hint_id": "hint_1",
+        "class_id": "class_1",
+        "configured_by": "t_alice",
+        "dictionary_enabled": true,
+        "extended_due_at": "2026-11-20T00:00:00+00:00",
+        "id": "class_1__s_charlie",
+        "preferred_response_mode": "drawing",
+        "student_id": "s_charlie",
+        "tts_enabled": true,
+        "updated_at": {
+         "$datetime": "2026-11-11T01:00:00+00:00"
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "audits": [],
+     "result": {
+      "approved_hint_id": "hint_1",
+      "class_id": "class_1",
+      "configured_by": "t_alice",
+      "dictionary_enabled": true,
+      "extended_due_at": "2026-11-20T00:00:00+00:00",
+      "id": "class_1__s_charlie",
+      "preferred_response_mode": "drawing",
+      "student_id": "s_charlie",
+      "tts_enabled": true,
+      "updated_at": "2026-11-11T01:00:00+00:00"
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "result": {
+      "approved_hint_id": "hint_1",
+      "class_id": "class_1",
+      "configured_by": "t_alice",
+      "dictionary_enabled": true,
+      "extended_due_at": "2026-11-20T00:00:00+00:00",
+      "id": "class_1__s_charlie",
+      "preferred_response_mode": "drawing",
+      "student_id": "s_charlie",
+      "tts_enabled": true,
+      "updated_at": "2026-11-11T01:00:00+00:00"
+     },
+     "writes": []
+    },
+    {
+     "audits": [
+      [
+       "t_alice",
+       "support_profile_saved",
+       "user",
+       "s_charlie",
+       {
+        "class_id": "class_1",
+        "response_mode": "text"
+       }
+      ]
+     ],
+     "result": {
+      "ok": true,
+      "preferred_response_mode": "text",
+      "status": "saved",
+      "student_id": "s_charlie"
+     },
+     "writes": [
+      [
+       "set",
+       "supportProfiles",
+       "class_1__s_charlie",
+       {
+        "approved_hint_id": "",
+        "class_id": "class_1",
+        "configured_by": "t_alice",
+        "dictionary_enabled": false,
+        "extended_due_at": null,
+        "id": "class_1__s_charlie",
+        "preferred_response_mode": "text",
+        "student_id": "s_charlie",
+        "tts_enabled": false,
+        "updated_at": {
+         "$datetime": "2026-11-11T01:00:00+00:00"
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "audits": [],
+     "result": {
+      "approved_hint_id": "",
+      "class_id": "class_1",
+      "configured_by": "t_alice",
+      "dictionary_enabled": false,
+      "extended_due_at": null,
+      "id": "class_1__s_charlie",
+      "preferred_response_mode": "text",
+      "student_id": "s_charlie",
+      "tts_enabled": false,
+      "updated_at": "2026-11-11T01:00:00+00:00"
+     },
+     "writes": []
+    },
+    {
+     "audits": [
+      [
+       "t_alice",
+       "support_profile_saved",
+       "user",
+       "s_charlie",
+       {
+        "class_id": "class_1",
+        "response_mode": "voice_alternative"
+       }
+      ]
+     ],
+     "result": {
+      "ok": true,
+      "preferred_response_mode": "voice_alternative",
+      "status": "saved",
+      "student_id": "s_charlie"
+     },
+     "writes": [
+      [
+       "set",
+       "supportProfiles",
+       "class_1__s_charlie",
+       {
+        "approved_hint_id": "",
+        "class_id": "class_1",
+        "configured_by": "t_alice",
+        "dictionary_enabled": false,
+        "extended_due_at": {
+         "days": 2
+        },
+        "id": "class_1__s_charlie",
+        "preferred_response_mode": "voice_alternative",
+        "student_id": "s_charlie",
+        "tts_enabled": false,
+        "updated_at": {
+         "$datetime": "2026-11-11T01:00:00+00:00"
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "audits": [
+      [
+       "t_co_assign",
+       "support_profile_saved",
+       "user",
+       "s_david",
+       {
+        "class_id": "class_1",
+        "response_mode": "mixed"
+       }
+      ]
+     ],
+     "result": {
+      "ok": true,
+      "preferred_response_mode": "mixed",
+      "status": "saved",
+      "student_id": "s_david"
+     },
+     "writes": [
+      [
+       "set",
+       "supportProfiles",
+       "class_1__s_david",
+       {
+        "approved_hint_id": "",
+        "class_id": "class_1",
+        "configured_by": "t_co_assign",
+        "dictionary_enabled": false,
+        "extended_due_at": null,
+        "id": "class_1__s_david",
+        "preferred_response_mode": "mixed",
+        "student_id": "s_david",
+        "tts_enabled": false,
+        "updated_at": {
+         "$datetime": "2026-11-11T01:00:00+00:00"
+        }
+       }
+      ]
+     ]
+    }
+   ],
+   "kind": "flow",
+   "name": "save profile and overwrite"
+  },
+  {
+   "args": {
+    "setup": [],
+    "steps": [
+     [
+      "write",
+      "charlie",
+      "support-profile-save",
+      {
+       "class_id": "class_1",
+       "student_id": "s_charlie"
+      }
+     ],
+     [
+      "write",
+      "nobody",
+      "support-profile-save",
+      {
+       "class_id": "class_1",
+       "student_id": "s_charlie"
+      }
+     ],
+     [
+      "write",
+      "alice",
+      "support-profile-save",
+      {
+       "class_id": "bad id",
+       "student_id": "s_charlie"
+      }
+     ],
+     [
+      "write",
+      "alice",
+      "support-profile-save",
+      {
+       "class_id": "class_1",
+       "student_id": ""
+      }
+     ],
+     [
+      "write",
+      "alice",
+      "support-profile-save",
+      {
+       "class_id": "class 1",
+       "preferred_response_mode": "nope",
+       "student_id": "s_charlie"
+      }
+     ],
+     [
+      "write",
+      "bob",
+      "support-profile-save",
+      {
+       "class_id": "class_1",
+       "note": "ADHD 지원",
+       "student_id": "s_charlie"
+      }
+     ],
+     [
+      "write",
+      "bob",
+      "support-profile-save",
+      {
+       "class_id": "class_1",
+       "note": "Deficit",
+       "student_id": "s_charlie"
+      }
+     ],
+     [
+      "write",
+      "bob",
+      "support-profile-save",
+      {
+       "class_id": "class_1",
+       "extra": [
+        "자폐"
+       ],
+       "student_id": "s_charlie"
+      }
+     ],
+     [
+      "write",
+      "bob",
+      "support-profile-save",
+      {
+       "class_id": "class_1",
+       "preferred_response_mode": "nope",
+       "student_id": "s_charlie"
+      }
+     ],
+     [
+      "write",
+      "bob",
+      "support-profile-save",
+      {
+       "class_id": "class_1",
+       "preferred_response_mode": null,
+       "student_id": "s_charlie"
+      }
+     ],
+     [
+      "write",
+      "bob",
+      "support-profile-save",
+      {
+       "class_id": "class_1",
+       "student_id": "s_charlie"
+      }
+     ],
+     [
+      "write",
+      "co_read",
+      "support-profile-save",
+      {
+       "class_id": "class_1",
+       "student_id": "s_charlie"
+      }
+     ],
+     [
+      "write",
+      "co_revoked",
+      "support-profile-save",
+      {
+       "class_id": "class_1",
+       "student_id": "s_charlie"
+      }
+     ],
+     [
+      "write",
+      "alice",
+      "support-profile-save",
+      {
+       "class_id": "class_1",
+       "student_id": "s_eve"
+      }
+     ],
+     [
+      "write",
+      "alice",
+      "support-profile-save",
+      {
+       "class_id": "class_1",
+       "student_id": "s_frank"
+      }
+     ],
+     [
+      "write",
+      "alice",
+      "support-profile-save",
+      {
+       "class_id": "class_1",
+       "student_id": "s_ghost"
+      }
+     ],
+     [
+      "write",
+      "alice",
+      "support-profile-save",
+      {
+       "class_id": "class_arch",
+       "student_id": "s_gina"
+      }
+     ],
+     [
+      "write",
+      "alice",
+      "support-profile-save",
+      {
+       "approved_hint_id": "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+       "class_id": "class_1",
+       "student_id": "s_charlie"
+      }
+     ],
+     [
+      "write",
+      "alice",
+      "support-profile-save",
+      {
+       "approved_hint_id": "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+       "class_id": "class_1",
+       "student_id": "s_charlie"
+      }
+     ],
+     [
+      "write",
+      "alice",
+      "support-profile-save",
+      {
+       "approved_hint_id": 123,
+       "class_id": "class_1",
+       "student_id": "s_charlie"
+      }
+     ],
+     [
+      "write",
+      "alice",
+      "support-profile-save",
+      {
+       "approved_hint_id": null,
+       "class_id": "class_1",
+       "student_id": "s_charlie"
+      }
+     ],
+     [
+      "write",
+      "alice",
+      "support-profile-save",
+      {
+       "class_id": "class_1",
+       "preferred_response_mode": "TEXT",
+       "student_id": "s_charlie"
+      }
+     ],
+     [
+      "write",
+      "alice",
+      "support-profile-save",
+      {
+       "class_id": "class_1",
+       "note": "진단 없음",
+       "student_id": "s_charlie"
+      }
+     ],
+     [
+      "write",
+      "alice",
+      "support-profile-save",
+      {
+       "class_id": "class_1",
+       "count": 0,
+       "flag": true,
+       "student_id": "s_david"
+      }
+     ]
+    ]
+   },
+   "expected": [
+    {
+     "audits": [],
+     "error": {
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "교사 권한이 필요합니다.",
+      "status": 403
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "교사 권한이 필요합니다.",
+      "status": 403
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "INVALID_REQUEST",
+      "message": "학급을(를) 확인해 주세요.",
+      "status": 400
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "INVALID_REQUEST",
+      "message": "학생 ID을(를) 확인해 주세요.",
+      "status": 400
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "INVALID_REQUEST",
+      "message": "학급을(를) 확인해 주세요.",
+      "status": 400
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "CLINICAL_LABEL_FORBIDDEN",
+      "message": "의학적·임상적 진단명은 기록할 수 없습니다. 교수학습 지원 설정만 기록해 주세요.",
+      "status": 400
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "CLINICAL_LABEL_FORBIDDEN",
+      "message": "의학적·임상적 진단명은 기록할 수 없습니다. 교수학습 지원 설정만 기록해 주세요.",
+      "status": 400
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "CLINICAL_LABEL_FORBIDDEN",
+      "message": "의학적·임상적 진단명은 기록할 수 없습니다. 교수학습 지원 설정만 기록해 주세요.",
+      "status": 400
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "INVALID_REQUEST",
+      "message": "지원되는 응답 방식은 text, drawing, mixed, voice_alternative 중 하나여야 합니다.",
+      "status": 400
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "INVALID_REQUEST",
+      "message": "지원되는 응답 방식은 text, drawing, mixed, voice_alternative 중 하나여야 합니다.",
+      "status": 400
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "이 학급 또는 작업의 권한이 없거나 종료되었습니다.",
+      "status": 403
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "이 학급 또는 작업의 권한이 없거나 종료되었습니다.",
+      "status": 403
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "이 학급 또는 작업의 권한이 없거나 종료되었습니다.",
+      "status": 403
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "학급 접근 권한이 없습니다.",
+      "status": 403
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "학급 접근 권한이 없습니다.",
+      "status": 403
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "학급 접근 권한이 없습니다.",
+      "status": 403
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "활성 학급 접근 권한이 없습니다.",
+      "status": 403
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "INVALID_REQUEST",
+      "message": "힌트 ID을(를) 확인해 주세요.",
+      "status": 400
+     },
+     "writes": []
+    },
+    {
+     "audits": [
+      [
+       "t_alice",
+       "support_profile_saved",
+       "user",
+       "s_charlie",
+       {
+        "class_id": "class_1",
+        "response_mode": "text"
+       }
+      ]
+     ],
+     "result": {
+      "ok": true,
+      "preferred_response_mode": "text",
+      "status": "saved",
+      "student_id": "s_charlie"
+     },
+     "writes": [
+      [
+       "set",
+       "supportProfiles",
+       "class_1__s_charlie",
+       {
+        "approved_hint_id": "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+        "class_id": "class_1",
+        "configured_by": "t_alice",
+        "dictionary_enabled": false,
+        "extended_due_at": null,
+        "id": "class_1__s_charlie",
+        "preferred_response_mode": "text",
+        "student_id": "s_charlie",
+        "tts_enabled": false,
+        "updated_at": {
+         "$datetime": "2026-11-11T01:00:00+00:00"
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "INVALID_REQUEST",
+      "message": "힌트 ID을(를) 확인해 주세요.",
+      "status": 400
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "INVALID_REQUEST",
+      "message": "힌트 ID을(를) 확인해 주세요.",
+      "status": 400
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "INVALID_REQUEST",
+      "message": "지원되는 응답 방식은 text, drawing, mixed, voice_alternative 중 하나여야 합니다.",
+      "status": 400
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "CLINICAL_LABEL_FORBIDDEN",
+      "message": "의학적·임상적 진단명은 기록할 수 없습니다. 교수학습 지원 설정만 기록해 주세요.",
+      "status": 400
+     },
+     "writes": []
+    },
+    {
+     "audits": [
+      [
+       "t_alice",
+       "support_profile_saved",
+       "user",
+       "s_david",
+       {
+        "class_id": "class_1",
+        "response_mode": "text"
+       }
+      ]
+     ],
+     "result": {
+      "ok": true,
+      "preferred_response_mode": "text",
+      "status": "saved",
+      "student_id": "s_david"
+     },
+     "writes": [
+      [
+       "set",
+       "supportProfiles",
+       "class_1__s_david",
+       {
+        "approved_hint_id": "",
+        "class_id": "class_1",
+        "configured_by": "t_alice",
+        "dictionary_enabled": false,
+        "extended_due_at": null,
+        "id": "class_1__s_david",
+        "preferred_response_mode": "text",
+        "student_id": "s_david",
+        "tts_enabled": false,
+        "updated_at": {
+         "$datetime": "2026-11-11T01:00:00+00:00"
+        }
+       }
+      ]
+     ]
+    }
+   ],
+   "kind": "flow",
+   "name": "save validation order"
+  },
+  {
+   "args": {
+    "setup": [
+     [
+      "supportProfiles",
+      "class_1__s_charlie",
+      {
+       "approved_hint_id": "",
+       "class_id": "class_1",
+       "configured_by": "t_alice",
+       "dictionary_enabled": false,
+       "extended_due_at": "2026-11-20",
+       "id": "class_1__s_charlie",
+       "preferred_response_mode": "drawing",
+       "student_id": "s_charlie",
+       "tts_enabled": true,
+       "updated_at": {
+        "$ago": 60
+       }
+      }
+     ],
+     [
+      "supportProfiles",
+      "class_1__s_gina",
+      {
+       "approved_hint_id": "",
+       "class_id": "class_2",
+       "configured_by": "t_alice",
+       "dictionary_enabled": false,
+       "extended_due_at": null,
+       "id": "class_1__s_gina",
+       "preferred_response_mode": "drawing",
+       "student_id": "s_gina",
+       "tts_enabled": true,
+       "updated_at": {
+        "$ago": 60
+       }
+      }
+     ],
+     [
+      "supportProfiles",
+      "class_2__s_gina",
+      {
+       "approved_hint_id": "",
+       "class_id": "class_2",
+       "configured_by": "t_alice",
+       "dictionary_enabled": false,
+       "extended_due_at": null,
+       "id": "class_2__s_gina",
+       "preferred_response_mode": "drawing",
+       "student_id": "s_charlie",
+       "tts_enabled": true,
+       "updated_at": {
+        "$ago": 60
+       }
+      }
+     ],
+     [
+      "supportProfiles",
+      "class_2__s_eve",
+      {
+       "approved_hint_id": "",
+       "class_id": "class_2",
+       "configured_by": "t_alice",
+       "dictionary_enabled": false,
+       "extended_due_at": null,
+       "id": "class_2__s_eve",
+       "preferred_response_mode": "drawing",
+       "student_id": "s_eve",
+       "tts_enabled": true,
+       "updated_at": "2026-11-10T00:00:00+00:00"
+      }
+     ]
+    ],
+    "steps": [
+     [
+      "read",
+      "charlie",
+      "support-profile",
+      {
+       "class_id": "class_1"
+      }
+     ],
+     [
+      "read",
+      "charlie",
+      "support-profile",
+      {
+       "class_id": "class_1",
+       "student_id": "s_charlie"
+      }
+     ],
+     [
+      "read",
+      "charlie",
+      "support-profile",
+      {
+       "class_id": "class_1",
+       "student_id": "s_david"
+      }
+     ],
+     [
+      "read",
+      "charlie",
+      "support-profile",
+      {}
+     ],
+     [
+      "read",
+      "charlie",
+      "support-profile",
+      {
+       "class_id": "class_2"
+      }
+     ],
+     [
+      "read",
+      "charlie",
+      "support-profile",
+      {
+       "class_id": "bad id"
+      }
+     ],
+     [
+      "read",
+      "frank",
+      "support-profile",
+      {
+       "class_id": "class_1"
+      }
+     ],
+     [
+      "read",
+      "david",
+      "support-profile",
+      {
+       "class_id": "class_1"
+      }
+     ],
+     [
+      "read",
+      "gina",
+      "support-profile",
+      {
+       "class_id": "class_1"
+      }
+     ],
+     [
+      "read",
+      "gina",
+      "support-profile",
+      {
+       "class_id": "class_2"
+      }
+     ],
+     [
+      "read",
+      "eve",
+      "support-profile",
+      {
+       "class_id": "class_2"
+      }
+     ]
+    ]
+   },
+   "expected": [
+    {
+     "audits": [],
+     "result": {
+      "approved_hint_id": "",
+      "class_id": "class_1",
+      "configured_by": "t_alice",
+      "dictionary_enabled": false,
+      "extended_due_at": "2026-11-20",
+      "id": "class_1__s_charlie",
+      "preferred_response_mode": "drawing",
+      "student_id": "s_charlie",
+      "tts_enabled": true,
+      "updated_at": "2026-11-11T00:00:00+00:00"
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "result": {
+      "approved_hint_id": "",
+      "class_id": "class_1",
+      "configured_by": "t_alice",
+      "dictionary_enabled": false,
+      "extended_due_at": "2026-11-20",
+      "id": "class_1__s_charlie",
+      "preferred_response_mode": "drawing",
+      "student_id": "s_charlie",
+      "tts_enabled": true,
+      "updated_at": "2026-11-11T00:00:00+00:00"
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "SUPPORT_ACCESS_DENIED",
+      "message": "다른 학생의 지원 프로필은 열람할 수 없습니다.",
+      "status": 403
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "INVALID_REQUEST",
+      "message": "학급을(를) 확인해 주세요.",
+      "status": 400
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "학급 접근 권한이 없습니다.",
+      "status": 403
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "INVALID_REQUEST",
+      "message": "학급을(를) 확인해 주세요.",
+      "status": 400
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "학급 접근 권한이 없습니다.",
+      "status": 403
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "result": {
+      "class_id": "class_1",
+      "preferred_response_mode": "text",
+      "student_id": "s_david"
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "SUPPORT_ACCESS_DENIED",
+      "message": "지원 프로필 접근 권한이 없습니다.",
+      "status": 403
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "SUPPORT_ACCESS_DENIED",
+      "message": "지원 프로필 접근 권한이 없습니다.",
+      "status": 403
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "result": {
+      "approved_hint_id": "",
+      "class_id": "class_2",
+      "configured_by": "t_alice",
+      "dictionary_enabled": false,
+      "extended_due_at": null,
+      "id": "class_2__s_eve",
+      "preferred_response_mode": "drawing",
+      "student_id": "s_eve",
+      "tts_enabled": true,
+      "updated_at": "2026-11-10T00:00:00+00:00"
+     },
+     "writes": []
+    }
+   ],
+   "kind": "flow",
+   "name": "student reads own profile"
+  },
+  {
+   "args": {
+    "setup": [
+     [
+      "supportProfiles",
+      "class_1__s_charlie",
+      {
+       "approved_hint_id": "",
+       "class_id": "class_1",
+       "configured_by": "t_alice",
+       "dictionary_enabled": false,
+       "extended_due_at": null,
+       "id": "class_1__s_charlie",
+       "preferred_response_mode": "drawing",
+       "student_id": "s_charlie",
+       "tts_enabled": true,
+       "updated_at": {
+        "$ago": 60
+       }
+      }
+     ],
+     [
+      "supportProfiles",
+      "class_1__s_gina",
+      {
+       "approved_hint_id": "",
+       "class_id": "class_1",
+       "configured_by": "t_alice",
+       "dictionary_enabled": false,
+       "extended_due_at": null,
+       "id": "class_1__s_gina",
+       "preferred_response_mode": "drawing",
+       "student_id": "s_other",
+       "tts_enabled": true,
+       "updated_at": {
+        "$ago": 60
+       }
+      }
+     ],
+     [
+      "supportProfiles",
+      "class_2__s_eve",
+      {
+       "approved_hint_id": "",
+       "class_id": "class_2",
+       "configured_by": "t_alice",
+       "dictionary_enabled": false,
+       "extended_due_at": null,
+       "id": "class_2__s_eve",
+       "preferred_response_mode": "drawing",
+       "student_id": "s_eve",
+       "tts_enabled": true,
+       "updated_at": null
+      }
+     ]
+    ],
+    "steps": [
+     [
+      "read",
+      "alice",
+      "support-profile",
+      {
+       "class_id": "class_1",
+       "student_id": "s_charlie"
+      }
+     ],
+     [
+      "read",
+      "alice",
+      "support-profile",
+      {
+       "class_id": "class_1",
+       "student_id": "s_david"
+      }
+     ],
+     [
+      "read",
+      "alice",
+      "support-profile",
+      {
+       "class_id": "class_1"
+      }
+     ],
+     [
+      "read",
+      "alice",
+      "support-profile",
+      {
+       "student_id": "s_charlie"
+      }
+     ],
+     [
+      "read",
+      "alice",
+      "support-profile",
+      {}
+     ],
+     [
+      "read",
+      "bob",
+      "support-profile",
+      {
+       "class_id": "class_1",
+       "student_id": "s_charlie"
+      }
+     ],
+     [
+      "read",
+      "alice",
+      "support-profile",
+      {
+       "class_id": "class_1",
+       "student_id": "s_eve"
+      }
+     ],
+     [
+      "read",
+      "alice",
+      "support-profile",
+      {
+       "class_id": "class_1",
+       "student_id": "s_frank"
+      }
+     ],
+     [
+      "read",
+      "co_read",
+      "support-profile",
+      {
+       "class_id": "class_1",
+       "student_id": "s_charlie"
+      }
+     ],
+     [
+      "read",
+      "co_assign",
+      "support-profile",
+      {
+       "class_id": "class_1",
+       "student_id": "s_charlie"
+      }
+     ],
+     [
+      "read",
+      "alice",
+      "support-profile",
+      {
+       "class_id": "class_1",
+       "student_id": "s_gina"
+      }
+     ],
+     [
+      "read",
+      "bob",
+      "support-profile",
+      {
+       "class_id": "class_2",
+       "student_id": "s_eve"
+      }
+     ],
+     [
+      "read",
+      "no_uid",
+      "support-profile",
+      {
+       "class_id": "class_1",
+       "student_id": "s_charlie"
+      }
+     ]
+    ]
+   },
+   "expected": [
+    {
+     "audits": [],
+     "result": {
+      "approved_hint_id": "",
+      "class_id": "class_1",
+      "configured_by": "t_alice",
+      "dictionary_enabled": false,
+      "extended_due_at": null,
+      "id": "class_1__s_charlie",
+      "preferred_response_mode": "drawing",
+      "student_id": "s_charlie",
+      "tts_enabled": true,
+      "updated_at": "2026-11-11T00:00:00+00:00"
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "result": {
+      "class_id": "class_1",
+      "preferred_response_mode": "text",
+      "student_id": "s_david"
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "INVALID_REQUEST",
+      "message": "학급 ID와 학생 ID가 필요합니다.",
+      "status": 400
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "INVALID_REQUEST",
+      "message": "학급 ID와 학생 ID가 필요합니다.",
+      "status": 400
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "INVALID_REQUEST",
+      "message": "학급 ID와 학생 ID가 필요합니다.",
+      "status": 400
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "이 학급 또는 작업의 권한이 없거나 종료되었습니다.",
+      "status": 403
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "학급 접근 권한이 없습니다.",
+      "status": 403
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "학급 접근 권한이 없습니다.",
+      "status": 403
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "result": {
+      "approved_hint_id": "",
+      "class_id": "class_1",
+      "configured_by": "t_alice",
+      "dictionary_enabled": false,
+      "extended_due_at": null,
+      "id": "class_1__s_charlie",
+      "preferred_response_mode": "drawing",
+      "student_id": "s_charlie",
+      "tts_enabled": true,
+      "updated_at": "2026-11-11T00:00:00+00:00"
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "이 학급 또는 작업의 권한이 없거나 종료되었습니다.",
+      "status": 403
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "SUPPORT_ACCESS_DENIED",
+      "message": "지원 프로필 접근 권한이 없습니다.",
+      "status": 403
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "result": {
+      "approved_hint_id": "",
+      "class_id": "class_2",
+      "configured_by": "t_alice",
+      "dictionary_enabled": false,
+      "extended_due_at": null,
+      "id": "class_2__s_eve",
+      "preferred_response_mode": "drawing",
+      "student_id": "s_eve",
+      "tts_enabled": true,
+      "updated_at": null
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "ACCOUNT_INACTIVE",
+      "message": "활성 교사 계정을 찾을 수 없습니다.",
+      "status": 403
+     },
+     "writes": []
+    }
+   ],
+   "kind": "flow",
+   "name": "teacher reads class profiles"
+  },
+  {
+   "args": {
+    "setup": [],
+    "steps": [
+     [
+      "read",
+      "admin",
+      "support-profile",
+      {
+       "class_id": "class_1",
+       "student_id": "s_charlie"
+      }
+     ],
+     [
+      "read",
+      "nobody",
+      "support-profile",
+      {
+       "class_id": "class_1"
+      }
+     ],
+     [
+      "read",
+      "bare",
+      "support-profile",
+      {
+       "class_id": "class_1"
+      }
+     ],
+     [
+      "write",
+      "admin",
+      "support-profile-save",
+      {
+       "class_id": "class_1",
+       "student_id": "s_charlie"
+      }
+     ]
+    ]
+   },
+   "expected": [
+    {
+     "audits": [],
+     "error": {
+      "code": "AUTH_REQUIRED",
+      "message": "권한이 없습니다.",
+      "status": 403
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "exception": {
+      "message": "'NoneType' object has no attribute 'get'",
+      "type": "AttributeError"
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "exception": {
+      "message": "'id'",
+      "type": "KeyError"
+     },
+     "writes": []
+    },
+    {
+     "audits": [],
+     "error": {
+      "code": "CLASS_ACCESS_DENIED",
+      "message": "교사 권한이 필요합니다.",
+      "status": 403
+     },
+     "writes": []
+    }
+   ],
+   "kind": "flow",
+   "name": "other roles"
+  }
+ ],
+ "description": "Recorded from LearningExtensionsService before the W3 step 5 reflection-summary and support-profile move. Synthetic data only."
+}
