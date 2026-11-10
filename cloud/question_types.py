@@ -1,4 +1,9 @@
-"""Question types configuration, student sanitization, and server-side auto-grading for Cloud/Firebase.
+"""Question types configuration, student sanitization, and server-side auto-grading.
+
+Single editing source for question rules. The online service imports this module
+directly and the local LAN server re-exports it from 서버/essay_questions.py.
+Keep it free of storage, authentication and service imports so the LAN ZIP, the
+Cloud Run image and the offline image can all ship it as a standalone file.
 
 Supports:
 - essay (default, legacy rubric-based)
@@ -488,13 +493,16 @@ def sanitize_question_for_student(problem: dict[str, Any], student_id: str = "",
     safe_config: dict[str, Any] = {"max_score": config.get("max_score", 0)}
 
     if q_type == "true_false":
+        # Strip correct_answer and explanation
         pass
 
     elif q_type == "multiple_choice":
+        # Shuffle options so order does not reflect index; strip correct_option_id
         opts = copy.deepcopy(config.get("options", []))
         safe_config["options"] = _stable_shuffle(opts, seed)
 
     elif q_type == "matching":
+        # Generate opaque non-correlating student IDs and shuffle independently
         orig_to_sl, orig_to_sr, _, _ = get_matching_student_id_maps(
             config, student_id=student_id, assignment_id=assignment_id, problem_id=problem_id,
             id_secret=matching_id_secret,
@@ -517,8 +525,10 @@ def sanitize_question_for_student(problem: dict[str, Any], student_id: str = "",
         safe_config["points_per_pair"] = config.get("points_per_pair", 1)
 
     elif q_type == "ordering":
+        # Shuffle items so they are NOT in the correct sequence!
         items = copy.deepcopy(config.get("items", []))
         shuffled = _stable_shuffle(items, seed)
+        # Verify it does not accidentally match correct order
         orig_ids = [it["id"] for it in items]
         shuffled_ids = [it["id"] for it in shuffled]
         if orig_ids == shuffled_ids and len(shuffled) > 1:
@@ -530,6 +540,7 @@ def sanitize_question_for_student(problem: dict[str, Any], student_id: str = "",
         safe_config["case_sensitive"] = bool(config.get("case_sensitive", False))
 
     elif q_type == "fill_in_blank":
+        # Strip canonical_answer and acceptable_answers from all blanks
         safe_blanks = []
         for b in config.get("blanks", []):
             safe_blanks.append({"id": b["id"], "max_score": b.get("max_score", 0)})
@@ -706,7 +717,7 @@ def auto_grade_answer(
 
         is_correct = (norm_student in acceptable_set) if norm_student else False
         score = max_score if is_correct else 0
-        review_needed = not is_correct
+        review_needed = not is_correct  # Flagged for teacher review on non-match
 
         details = {
             "question_type": "short_answer",
