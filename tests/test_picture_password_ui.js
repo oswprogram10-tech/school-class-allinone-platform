@@ -96,6 +96,8 @@ function loadEssay() {
   context.window = context; context.window.addEventListener = () => {}; context.window.removeEventListener = () => {};
   const source = fs.readFileSync(path.join(root, '학생용_프로그램/essay.js'), 'utf8');
   vm.runInContext(source.slice(0, source.indexOf("$('login-form').onsubmit=")), context);
+  // Same bundle neighbour as in essay-app.js: the settings screen body.
+  vm.runInContext(fs.readFileSync(path.join(root, '학생용_프로그램/essay-picture-password.js'), 'utf8'), context);
   vm.runInContext('var acceptedLogin=null; async function acceptLogin(authenticated){acceptedLogin=authenticated;}', context);
   return { context, elements, requests, accepted, run: code => vm.runInContext(code, context) };
 }
@@ -218,6 +220,25 @@ async function test(name, fn) {
     assert.equal(status.enabled, false);
     assert.equal(inputs[0].value, '');
     assert.match(box.textContent, /사용하지 않습니다/);
+  });
+
+  await test('picture settings ignore late responses after the student leaves the screen', async () => {
+    const h = loadEssay();
+    h.run('window.THINK_GROW_CLOUD=true; user={id:"student_1",role:"student"};');
+    const pending = [];
+    h.context.fetch = (url, options) => new Promise(resolve => pending.push({ url, resolve }));
+    h.run('var mount=document.createElement("main");');
+    const opened = h.run('studentPicturePasswordView(mount)');
+    await forAtMost(() => pending.length === 2);
+    const box = h.run('mount');
+    const before = box.textContent;
+    assert.match(before, /설정 상태를 확인하는 중이에요/);
+    await h.run('leaveCurrentView()');
+    pending.find(item => item.url.includes('/picture-password')).resolve({ ok: true, status: 200, json: async () => ({ enabled: true, length: 5, catalog_version: 1 }) });
+    pending.find(item => item.url.includes('/picture-catalog')).resolve({ ok: true, status: 200, json: async () => catalog });
+    await opened;
+    assert.equal(box.textContent, before);
+    assert.equal(all(box, 'button').filter(button => button.dataset.iconId).length, 0);
   });
 
   await test('picture settings are exposed only in cloud navigation', async () => {

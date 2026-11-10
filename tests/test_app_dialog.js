@@ -186,14 +186,17 @@ test('App dialog: bundles and pages load app-dialog first', () => {
   assert.ok(worksheet.indexOf('/학생용_프로그램/app-dialog.js') > -1);
   assert.ok(worksheet.indexOf('/학생용_프로그램/app-dialog.js') < worksheet.indexOf('worksheet.js'));
 
+  // One script order for both bundles: the dialog loads first, offline only for students.
+  const manifest = fs.readFileSync(path.join(root, '서버/essay_bundle_manifest.py'), 'utf8');
+  assert.match(manifest, /DIALOG = \(STUDENT_DIR \+ "app-dialog\.js",\)/);
+  assert.match(manifest, /STUDENT_ONLY = \(STUDENT_DIR \+ "essay-offline\.js",\)/);
+  assert.match(manifest, /return DIALOG \+ COMMON \+ TEACHER_ONLY/);
+  assert.match(manifest, /return DIALOG \+ STUDENT_ONLY \+ COMMON/);
+
   const prepare = fs.readFileSync(path.join(root, 'scripts/firebase_prepare.py'), 'utf8');
   const bundle = prepare.slice(prepare.indexOf('def essay_bundle'), prepare.indexOf('\ndef ', prepare.indexOf('def essay_bundle') + 1));
-  assert.match(bundle, /dialog = \[prefix \+ "app-dialog\.js"\]/);
-  assert.match(bundle, /paths = \(dialog \+ common/);
-  assert.match(bundle, /dialog \+ \[prefix \+ "essay-offline\.js"\]/);
+  assert.match(bundle, /paths = list\(essay_script_paths\(teacher\)\)/);
 
   const server = fs.readFileSync(path.join(root, '서버/start_server.py'), 'utf8');
-  assert.match(server, /dialog = \(student_dir \+ 'app-dialog\.js',\)/);
-  assert.match(server, /sources = \(dialog \+ common/);
-  assert.match(server, /dialog \+ \(student_dir \+ 'essay-offline\.js',\)/);
+  assert.match(server, /sources = essay_script_paths\(teacher\)/);
 });

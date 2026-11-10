@@ -4,8 +4,12 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:  # also run directly as `python scripts/firebase_prepare.py`
+    sys.path.insert(0, str(ROOT))
+from 서버.essay_bundle_manifest import essay_script_paths  # noqa: E402  (shared with the LAN server)
 WEB_EXTENSIONS = {".html", ".js", ".mjs", ".css", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico", ".woff", ".woff2", ".ttf", ".pfb", ".bcmap", ".wasm", ".mp3", ".wav", ".ogg", ".glb", ".gltf"}
 PRIVATE_PARTS = {"node_modules", "data", "prisma", "test", "tests", "dist", "source_games", "__pycache__", "client"}
 PRIVATE_NAMES = {"server.js", "package.json", "package-lock.json", "manifest.json", "package.sig"}
@@ -90,12 +94,7 @@ def must_sub(pattern, replacement, text, label, flags=0):
 
 
 def essay_bundle(root, teacher):
-    prefix = "학생용_프로그램/"
-    dialog = [prefix + "app-dialog.js"]
-    common = [prefix + name for name in ("essay.js", "essay-extra.js", "essay-toolkit.js")]
-    tail = [prefix + name for name in ("essay-foundation.js", "essay-curriculum.js", "essay-stage2.js", "essay-stage3.js", "essay-stage4.js")]
-    paths = (dialog + common + [prefix + "essay-setup.js", "교사용_프로그램/qrcode.min.js"] + tail
-             if teacher else dialog + [prefix + "essay-offline.js"] + common + tail)
+    paths = list(essay_script_paths(teacher))
     modules = [{"path": "/" + name, "source": (root / name).read_text(encoding="utf-8-sig")} for name in paths]
     if teacher:
         for module in modules:

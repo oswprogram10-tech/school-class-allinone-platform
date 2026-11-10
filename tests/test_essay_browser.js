@@ -2186,3 +2186,63 @@ test('teacher code cards show number, name and spaced 6-digit code and print onl
   all(overlay).find(n=>n.textContent==='닫기').onclick();await new Promise(r=>setImmediate(r));
   assert.ok(!body.children.includes(overlay));assert.ok(!classes.has('print-code-cards'));
 });
+
+// W2-b navigation lifecycle: leaving a view awaits its save first; a failed save
+// keeps the user (and the view's hooks) in place, a successful one cleans up once.
+function navigationHarness(role='student'){
+  const h=harness(()=>({ok:true,json:async()=>({})}),null,role);
+  const assigned=[];
+  h.context.window.location={assign:href=>assigned.push(href)};
+  vm.runInContext("var navCalls=[];",h.context);
+  return {...h,assigned,calls:()=>JSON.parse(vm.runInContext('JSON.stringify(navCalls)',h.context))};
+}
+test('W2 navigation: a failed save blocks navigateTo and keeps both hooks for a retry',async()=>{
+  const h=navigationHarness();
+  vm.runInContext("beforeNavigate=async()=>{navCalls.push('save');throw new Error('저장하지 못했습니다');};cleanup=()=>navCalls.push('cleanup');",h.context);
+  await vm.runInContext("navigateTo('/next')",h.context);
+  assert.deepEqual(h.assigned,[]);
+  assert.deepEqual(h.calls(),['save']);
+  assert.equal(h.elements.notice.textContent,'저장하지 못했습니다');
+  await vm.runInContext("navigateTo('/next')",h.context);
+  assert.deepEqual(h.calls(),['save','save']);
+  assert.deepEqual(h.assigned,[]);
+});
+test('W2 navigation: leaving awaits the save, then cleans up once and resets both hooks',async()=>{
+  const h=navigationHarness();
+  vm.runInContext("beforeNavigate=async()=>{navCalls.push('save-start');await Promise.resolve();await Promise.resolve();navCalls.push('save-end');};cleanup=()=>navCalls.push('cleanup');",h.context);
+  await vm.runInContext("navigateTo('/next')",h.context);
+  assert.deepEqual(h.calls(),['save-start','save-end','cleanup']);
+  assert.deepEqual(h.assigned,['/next']);
+  await vm.runInContext("navigateTo('/again')",h.context);
+  assert.deepEqual(h.calls(),['save-start','save-end','cleanup']);
+  assert.deepEqual(h.assigned,['/next','/again']);
+});
+test('W2 navigation: render keeps the current view when the save fails',async()=>{
+  const h=navigationHarness();
+  vm.runInContext("currentView='calendar';beforeNavigate=async()=>{navCalls.push('save');throw new Error('저장 실패');};cleanup=()=>navCalls.push('cleanup');",h.context);
+  const marker=new Element('p');marker.textContent='작성 중인 답안';
+  h.elements.workspace.replaceChildren(marker);
+  await assert.rejects(vm.runInContext("render('student-home')",h.context),/저장 실패/);
+  assert.equal(vm.runInContext('currentView',h.context),'calendar');
+  assert.deepEqual(h.calls(),['save']);
+  assert.deepEqual(h.elements.workspace.children,[marker]);
+});
+test('W2 navigation: utility panels follow the same leave rule',async()=>{
+  const h=navigationHarness();
+  vm.runInContext("beforeNavigate=async()=>{navCalls.push('save');throw new Error('저장 실패');};cleanup=()=>navCalls.push('cleanup');",h.context);
+  const marker=new Element('p');
+  h.elements.workspace.replaceChildren(marker);
+  await vm.runInContext("openUtilityPanel('settings','내 기록·설정','화면 설정')",h.context);
+  assert.deepEqual(h.calls(),['save']);
+  assert.deepEqual(h.elements.workspace.children,[marker]);
+  assert.equal(h.elements.notice.textContent,'저장 실패');
+});
+test('W2 navigation: a view that replaces its cleanup gets the previous one run exactly once',async()=>{
+  const h=navigationHarness();
+  vm.runInContext("beforeNavigate=async()=>{navCalls.push('save');};cleanup=()=>navCalls.push('old-cleanup');",h.context);
+  await vm.runInContext("render('student-home')",h.context);
+  assert.deepEqual(h.calls().slice(0,2),['save','old-cleanup']);
+  assert.equal(h.calls().filter(call=>call==='old-cleanup').length,1);
+  await vm.runInContext("navigateTo('/next')",h.context);
+  assert.equal(h.calls().filter(call=>call==='old-cleanup').length,1);
+});
