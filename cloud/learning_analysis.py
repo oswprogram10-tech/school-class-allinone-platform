@@ -4,8 +4,8 @@ Moved unchanged from LearningExtensionsService (W3). These functions read only
 the stored problem snapshot and the latest submitted structured answers passed
 in; they never touch storage, sessions, classes or the network, and never expose
 essay text or student names beyond what the caller supplies. The service keeps
-same-named methods that delegate here. The local server keeps its own copy in
-서버/essay_features.py (see docs/maintenance; merging the two is a separate step).
+same-named methods that delegate here, and since W4 so does the local server
+(서버/essay_features.py), which ships this file in the school package.
 """
 import json
 

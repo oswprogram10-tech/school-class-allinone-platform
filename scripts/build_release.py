@@ -10,7 +10,7 @@ import zipfile
 ROOT_FILES = {"START.bat", "launch.py", "README.md", "requirements.txt", "version.json"}
 # Single-source modules the LAN server imports from outside ROOT_DIRS. Listed file by
 # file so no other online (cloud/) code enters the school package.
-SHARED_FILES = {"cloud/__init__.py", "cloud/question_types.py"}
+SHARED_FILES = {"cloud/__init__.py", "cloud/question_types.py", "cloud/learning_analysis.py"}
 REQUIRED = ROOT_FILES - {"requirements.txt"} | SHARED_FILES | {"교사용_프로그램/Code.gs", "교사용_프로그램/pico/package-lock.json", "서버/start_server.py"}
 ROOT_DIRS = {"서버", "교사용_프로그램", "학생용_프로그램", "게임_서버", "docs"}
 PRIVATE_DIRS = {".git", ".essay-secrets", "__pycache__", "node_modules", "data", "backups", "tmp", "temp", "device-results"}

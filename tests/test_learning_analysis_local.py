@@ -11,6 +11,7 @@ import unittest
 
 from test_learning_analysis import METHODS, call, load_cases
 
+from cloud import learning_analysis
 import 서버.essay_features as essay_features
 
 
@@ -21,6 +22,10 @@ class LocalLearningAnalysisGoldenTests(unittest.TestCase):
             with self.subTest(index=index, kind=case["kind"], name=case["name"]):
                 method = getattr(mixin, METHODS[case["kind"]])
                 self.assertEqual(call(method, case), case["expected"])
+
+    def test_local_methods_use_the_shared_module(self):
+        self.assertIs(essay_features.learning_analysis, learning_analysis)
+        self.assertNotIn("normalize_text", vars(essay_features))
 
 
 if __name__ == "__main__":
