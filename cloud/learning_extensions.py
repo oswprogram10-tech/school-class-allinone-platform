@@ -58,6 +58,7 @@ try:
     from . import learning_analysis
     from . import lesson_flows
     from . import problem_packages
+    from . import student_support
     from .lesson_flows import LESSON_FLOW_MAX_STEPS
     from .problem_packages import (
         LEVEL_TEMPLATES, PROBLEM_BUNDLE_FORMAT, PROBLEM_BUNDLE_MAX_ITEMS,
@@ -71,6 +72,7 @@ except ImportError:
     import learning_analysis
     import lesson_flows
     import problem_packages
+    import student_support
     from lesson_flows import LESSON_FLOW_MAX_STEPS
     from problem_packages import (
         LEVEL_TEMPLATES, PROBLEM_BUNDLE_FORMAT, PROBLEM_BUNDLE_MAX_ITEMS,
@@ -294,7 +296,7 @@ COLLECTIONS: tuple[str, ...] = (
 )
 
 CLASS_ACTIONS = ("read", "assign", "grade", "publish", "export", "analyze", "game")
-ALLOWED_RESPONSE_MODES = {"text", "drawing", "mixed", "voice_alternative"}
+ALLOWED_RESPONSE_MODES = student_support.ALLOWED_RESPONSE_MODES
 # A teacher voice-feedback clip is capped at 8 MiB of decoded audio. The JSON
 # request may carry the base64 expansion of that payload; only the decoded size
 # is limited here.
@@ -371,7 +373,7 @@ PAPER_CARD_NOTICE = (
 
 LESSON_TEMPLATE_MAX_EDITORS = 20
 PROBLEM_SHARE_MAX_SNAPSHOT_BYTES = 512 * 1024
-FORBIDDEN_CLINICAL_TERMS = ("adhd", "자폐", "장애", "난독", "우울", "진단", "disorder", "syndrome", "deficit")
+FORBIDDEN_CLINICAL_TERMS = student_support.FORBIDDEN_CLINICAL_TERMS
 
 # A09 help-request queue constants live in help_requests.py (same objects).
 HELP_CONTEXT_TYPES = help_requests.HELP_CONTEXT_TYPES
@@ -4968,43 +4970,13 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 total_students += 1
 
         ref_stream = self.db.collection("selfReflections").where("assignment_id", "==", assignment_id).stream()
-        student_refs = {}
-        for r_snap in ref_stream:
-            r_doc = r_snap.to_dict() or {}
-            sid = r_doc.get("student_id")
-            if not sid:
-                continue
-            cur = student_refs.get(sid)
-            if not cur or str(r_doc.get("created_at") or "") > str(cur.get("created_at") or ""):
-                student_refs[sid] = r_doc
-
-        counts = {"confident": 0, "confused": 0, "need_help": 0}
-        items = []
-        for sid, r in student_refs.items():
-            und = r.get("understanding", "")
-            if und in counts:
-                counts[und] += 1
+        student_refs = student_support.latest_reflection_per_student(
+            r_snap.to_dict() or {} for r_snap in ref_stream)
+        student_names = {}
+        for sid in student_refs:
             st_snap = self.db.collection("students").document(sid).get()
-            sname = (st_snap.to_dict() or {}).get("name", "학생") if st_snap.exists else "학생"
-            items.append({
-                "student_id": sid,
-                "student_name": sname,
-                "understanding": und,
-                "note": r.get("note", ""),
-                "created_at": _iso(r.get("created_at")),
-            })
-
-        answered = len(student_refs)
-        unanswered = max(0, total_students - answered)
-        return {
-            "total_students": total_students,
-            "answered_count": answered,
-            "unanswered_count": unanswered,
-            "confident_count": counts["confident"],
-            "confused_count": counts["confused"],
-            "need_help_count": counts["need_help"],
-            "items": items,
-        }
+            student_names[sid] = (st_snap.to_dict() or {}).get("name", "학생") if st_snap.exists else "학생"
+        return student_support.reflection_summary(total_students, student_refs, student_names)
 
     # --------------------------------------------------------------------------
     # A09 Help-request queue (rules in help_requests.py; reads, writes,
@@ -5881,43 +5853,25 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         teacher_id = self._teacher(actor)
         class_id = _safe_id(payload.get("class_id"), "학급")
         student_id = _safe_id(payload.get("student_id"), "학생 ID")
-
-        # Reject diagnostic / medical labels
-        combined = " ".join(str(v) for v in payload.values()).lower()
-        if any(term in combined for term in FORBIDDEN_CLINICAL_TERMS):
-            raise IdentityError("의학적·임상적 진단명은 기록할 수 없습니다. 교수학습 지원 설정만 기록해 주세요.", 400, "CLINICAL_LABEL_FORBIDDEN")
-
-        response_mode = payload.get("preferred_response_mode", "text")
-        if response_mode not in ALLOWED_RESPONSE_MODES:
-            raise IdentityError("지원되는 응답 방식은 text, drawing, mixed, voice_alternative 중 하나여야 합니다.", 400, "INVALID_REQUEST")
+        student_support.check_no_clinical_label(payload)
+        response_mode = student_support.response_mode_from(payload)
 
         uid = self._teacher_uid(actor)
         self.identity.authorize_teacher_class(uid, class_id, action="assign")
         self.identity.authorize_student_class(student_id, class_id)
 
-        extended_due = payload.get("extended_due_at")
-        approved_hint = _text(payload.get("approved_hint_id", ""), "힌트 ID", 64, required=False)
-        tts = bool(payload.get("tts_enabled"))
-        dictionary = bool(payload.get("dictionary_enabled"))
-
-        doc_id = f"{class_id}__{student_id}"
-        now = datetime.now(timezone.utc)
-        self.db.collection("supportProfiles").document(doc_id).set({
-            "id": doc_id,
-            "class_id": class_id,
-            "student_id": student_id,
-            "preferred_response_mode": response_mode,
-            "extended_due_at": extended_due,
-            "approved_hint_id": approved_hint,
-            "tts_enabled": tts,
-            "dictionary_enabled": dictionary,
-            "configured_by": teacher_id,
-            "updated_at": now,
-        })
+        doc = student_support.profile_document(
+            payload, class_id, student_id, response_mode, teacher_id, datetime.now(timezone.utc))
+        self.db.collection("supportProfiles").document(doc["id"]).set(doc)
         self._create_audit(teacher_id, "support_profile_saved", "user", student_id, {
             "class_id": class_id, "response_mode": response_mode
         })
-        return {"status": "saved", "ok": True, "student_id": student_id, "preferred_response_mode": response_mode}
+        return student_support.saved_response(student_id, response_mode)
+
+    def _support_profile_stored(self, class_id, student_id):
+        snap = self.db.collection("supportProfiles").document(
+            student_support.profile_id(class_id, student_id)).get()
+        return (snap.to_dict() or {}) if snap.exists else None
 
     def get_support_profile(self, actor, student_id=None, class_id=None):
         if actor.get("role") == "student":
@@ -5926,14 +5880,8 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 raise IdentityError("다른 학생의 지원 프로필은 열람할 수 없습니다.", 403, "SUPPORT_ACCESS_DENIED")
             class_id = _safe_id(class_id, "학급")
             self.identity.authorize_student_class(target_sid, class_id)
-            snap = self.db.collection("supportProfiles").document(f"{class_id}__{target_sid}").get()
-            if snap.exists:
-                d = snap.to_dict() or {}
-                if d.get("class_id") != class_id or d.get("student_id") != target_sid:
-                    raise IdentityError("지원 프로필 접근 권한이 없습니다.", 403, "SUPPORT_ACCESS_DENIED")
-                d["updated_at"] = _iso(d.get("updated_at"))
-                return d
-            return {"student_id": target_sid, "class_id": class_id, "preferred_response_mode": "text"}
+            return student_support.profile_view(
+                self._support_profile_stored(class_id, target_sid), class_id, target_sid)
 
         if actor.get("role") == "teacher":
             if not class_id or not student_id:
@@ -5941,14 +5889,8 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             uid = self._teacher_uid(actor)
             self.identity.authorize_teacher_class(uid, class_id, action="read", roster=True)
             self.identity.authorize_student_class(student_id, class_id)
-            snap = self.db.collection("supportProfiles").document(f"{class_id}__{student_id}").get()
-            if snap.exists:
-                d = snap.to_dict() or {}
-                if d.get("class_id") != class_id or d.get("student_id") != student_id:
-                    raise IdentityError("지원 프로필 접근 권한이 없습니다.", 403, "SUPPORT_ACCESS_DENIED")
-                d["updated_at"] = _iso(d.get("updated_at"))
-                return d
-            return {"student_id": student_id, "class_id": class_id, "preferred_response_mode": "text"}
+            return student_support.profile_view(
+                self._support_profile_stored(class_id, student_id), class_id, student_id)
 
         raise IdentityError("권한이 없습니다.", 403, "AUTH_REQUIRED")
 
