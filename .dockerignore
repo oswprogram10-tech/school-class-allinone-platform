@@ -50,6 +50,7 @@
 !cloud/learning_routes.py
 !cloud/learning_common.py
 !cloud/learning_analysis.py
+!cloud/problem_packages.py
 !cloud/learning_peer_review.py
 !cloud/picture_password.py
 !cloud/vote_routes.py
