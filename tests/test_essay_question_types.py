@@ -822,5 +822,213 @@ class TestQuestionWorkflowIntegration(unittest.TestCase):
         self.assertEqual(sub["grade"]["total_score"], 6)
 
 
+# ---------------------------------------------------------------------------
+# W1 golden contract: synthetic inputs whose outputs were recorded from the
+# pre-extraction code at da162a997f508fa6dd87782ed996ccbed046fd61. Both the
+# local and the online module path must keep producing exactly these results.
+# Never regenerate the fixture to match new output; a mismatch is a behaviour
+# change that needs its own review.
+# ---------------------------------------------------------------------------
+
+GOLDEN_FIXTURE = Path(__file__).resolve().parent / "fixtures" / "question_rules_golden_w1.json"
+
+_G_MATCH = {
+    "left_items": [{"id": "L1", "text": "사자"}, {"id": "L2", "text": "고래"}],
+    "right_items": [{"id": "R1", "text": "육지"}, {"id": "R2", "text": "바다"}],
+    "pairs": [{"left_id": "L1", "right_id": "R1"}, {"left_id": "L2", "right_id": "R2"}],
+    "points_per_pair": 3,
+    "max_score": 6,
+}
+_G_MC = {
+    "options": [{"id": "o1", "text": "정답 보기"}, {"id": "o2", "text": "오답 보기 1"}, {"id": "o3", "text": "오답 보기 2"}],
+    "correct_option_id": "o1",
+    "explanation": "해설",
+    "max_score": 6,
+}
+_G_ORD = {"items": [{"id": "i1", "text": "씨앗"}, {"id": "i2", "text": "싹"}, {"id": "i3", "text": "꽃"}, {"id": "i4", "text": "열매"}],
+          "max_score": 8, "scoring_mode": "exact"}
+_G_SA = {"canonical_answer": "광합성", "acceptable_answers": ["빛합성", " Photosynthesis "], "explanation": "해설", "max_score": 4}
+_G_FIB = {"blanks": [{"id": "b1", "canonical_answer": "이산화탄소", "acceptable_answers": ["탄산가스"], "max_score": 2},
+                     {"id": "b2", "canonical_answer": "산소", "acceptable_answers": ["O2"], "max_score": 3}], "max_score": 5}
+_G_FIB_BODY = "식물은 잎에서 [[blank:b1]]을(를) 흡수하고 [[blank:b2]]을(를) 방출합니다."
+
+
+def _golden_call(fn, *args, **kwargs):
+    try:
+        value = fn(*args, **kwargs)
+    except Exception as error:  # record the observable error contract
+        return {"error": type(error).__name__, "message": str(error)}
+    return {"value": json.loads(json.dumps(value, ensure_ascii=False, sort_keys=True))}
+
+
+def run_golden_cases(module):
+    """Runs the fixed synthetic case table against one rules module path."""
+    from unittest import mock
+
+    counter = iter(range(10_000))
+    secret = MATCHING_ID_TEST_SECRET
+    sid, aid, pid = "student_g1", "assign_g1", "prob_g1"
+    m = module
+    results = {"QUESTION_TYPES": list(m.QUESTION_TYPES)}
+
+    def case(name, fn, *args, **kwargs):
+        nonlocal counter
+        counter = iter(range(10_000))  # deterministic stand-in for secrets.token_hex per case
+        with mock.patch("secrets.token_hex", side_effect=lambda n=None: f"{next(counter):0{2 * (n or 4)}x}"):
+            results[name] = _golden_call(fn, *args, **kwargs)
+
+    for index, text in enumerate(["  사과  ", "Apple   Pie ", "A B", "ＡＢＣ　１２３", "Café", "\t줄\n바꿈\r\n"]):
+        case(f"normalize/{index}", m.normalize_text, text)
+        case(f"normalize_case/{index}", m.normalize_text, text, True)
+
+    validate = [
+        ("essay", {}, ""), ("essay", None, ""), ("unknown_type", {}, ""),
+        ("true_false", {"correct_answer": True, "explanation": " 해설 ", "max_score": 10}, "문장"),
+        ("true_false", {"correct_answer": False, "points": 7}, ""), ("true_false", {}, "문장"),
+        ("true_false", {"correct_answer": "yes"}, "문장"), ("true_false", None, "문장"),
+        ("multiple_choice", _G_MC, "문제"), ("multiple_choice", {**_G_MC, "max_score": None, "points": 8}, "문제"),
+        ("multiple_choice", {"options": [{"id": "o1", "text": "1"}], "correct_option_id": "o1"}, "문제"),
+        ("multiple_choice", {"options": [{"id": "o1", "text": "1"}, {"id": "o2", "text": "2"}], "correct_option_id": "o99"}, "문제"),
+        ("multiple_choice", {"options": [{"text": "a"}, {"text": "b"}], "correct_option_id": ""}, "문제"),
+        ("matching", _G_MATCH, "문제"), ("matching", {**_G_MATCH, "max_score": 4}, "문제"),
+        ("matching", {"pairs": [{"left_text": "해", "right_text": "낮"}, {"left_text": "달", "right_text": "밤"}], "points": 3}, "짝짓기"),
+        ("matching", {"left_items": [{"id": "L1", "text": "a"}], "right_items": [], "pairs": []}, "문제"),
+        ("ordering", _G_ORD, "문제"),
+        ("ordering", {"items": [{"id": "item_1", "text": "아침"}, {"id": "item_2", "text": "점심"}, {"id": "item_3", "text": "저녁"}], "points": 5}, "순서"),
+        ("ordering", {"items": [{"id": "i1", "text": "하나"}]}, "문제"),
+        ("short_answer", _G_SA, "문제"), ("short_answer", {"canonical_answer": "US", "case_sensitive": True, "max_score": 5}, "문제"),
+        ("short_answer", {"canonical_answer": "단답", "points": 9}, ""), ("short_answer", {"canonical_answer": ""}, "문제"),
+        # Only one token is missing: with several missing tokens the reported one
+        # follows set iteration order (PYTHONHASHSEED), a pre-existing quirk.
+        ("fill_in_blank", _G_FIB, _G_FIB_BODY), ("fill_in_blank", _G_FIB, "식물은 [[blank:b1]]만 적었습니다."),
+        ("fill_in_blank", {"blanks": [{"id": "b1", "canonical_answer": "얼음", "points": 4}, {"id": "b2", "canonical_answer": "수증기", "points": 6}]},
+         "물은 0도에서 (      )가 되고, 100도에서 (      )가 됩니다."),
+        ("fill_in_blank", {"blanks": []}, _G_FIB_BODY),
+    ]
+    for index, (qtype, config, body) in enumerate(validate):
+        case(f"validate/{index}/{qtype}", m.validate_question_config, qtype, config, body)
+
+    problems = [
+        {"id": "p0", "question_type": "essay", "question_config": {"rubric": "x"}},
+        {"id": "p1", "question_type": "true_false", "question_config": {"correct_answer": True, "explanation": "비밀", "max_score": 5}},
+        {"id": "p2", "question_type": "multiple_choice", "question_config": _G_MC},
+        {"id": pid, "question_type": "matching", "question_config": _G_MATCH},
+        {"id": "p4", "question_type": "ordering", "question_config": _G_ORD},
+        {"id": "p5", "question_type": "short_answer", "question_config": {**_G_SA, "case_sensitive": True}},
+        {"id": "p6", "question_type": "fill_in_blank", "question_config": _G_FIB},
+        {"id": "p7", "question_type": "multiple_choice", "question_config": None},
+    ]
+    for problem in problems:
+        case(f"sanitize/{problem['id']}", m.sanitize_question_for_student, problem, sid, aid, secret)
+        case(f"sanitize_other_student/{problem['id']}", m.sanitize_question_for_student, problem, "student_g2", aid, secret)
+    case("sanitize/matching_without_secret", m.sanitize_question_for_student, problems[3], sid, aid)
+
+    case("matching_maps", m.get_matching_student_id_maps, _G_MATCH, sid, aid, pid, secret)
+    case("matching_maps/str_secret", m.get_matching_student_id_maps, _G_MATCH, sid, aid, pid, secret.decode())
+    case("matching_maps/no_secret", m.get_matching_student_id_maps, _G_MATCH, sid, aid, pid, None)
+    maps = m.get_matching_student_id_maps(_G_MATCH, sid, aid, pid, secret)
+    opaque_correct = [{"left_id": maps[0]["L1"], "right_id": maps[1]["R1"]}, {"left_id": maps[0]["L2"], "right_id": maps[1]["R2"]}]
+    opaque_partial = [{"left_id": maps[0]["L1"], "right_id": maps[1]["R1"]}, {"left_id": maps[0]["L2"], "right_id": maps[1]["R1"]}]
+    canonical = [{"left_id": "L1", "right_id": "R1"}, {"left_id": "L2", "right_id": "R2"}]
+    ids = dict(student_id=sid, assignment_id=aid, problem_id=pid)
+    case("canonicalize/opaque", m.canonicalize_matching_pairs, opaque_correct, _G_MATCH, id_secret=secret, **ids)
+    case("canonicalize/canonical_rejected", m.canonicalize_matching_pairs, canonical, _G_MATCH, id_secret=secret, **ids)
+    case("canonicalize/canonical_allowed", m.canonicalize_matching_pairs, canonical, _G_MATCH, allow_canonical_ids=True, id_secret=secret, **ids)
+    case("canonicalize/none", m.canonicalize_matching_pairs, None, _G_MATCH, id_secret=secret, **ids)
+    case("canonicalize/not_list", m.canonicalize_matching_pairs, {"x": 1}, _G_MATCH, id_secret=secret, **ids)
+    case("canonicalize/bad_item", m.canonicalize_matching_pairs, [{"left_id": "x"}], _G_MATCH, id_secret=secret, **ids)
+    case("project/canonical", m.project_matching_pairs_for_student, canonical, _G_MATCH, id_secret=secret, **ids)
+    case("project/not_list", m.project_matching_pairs_for_student, None, _G_MATCH, id_secret=secret, **ids)
+
+    grade = [
+        ("essay", {}, {"text": "글"}, "글", {}),
+        ("true_false", {"correct_answer": True, "max_score": 5}, {"selected": True}, "", {}),
+        ("true_false", {"correct_answer": True, "max_score": 5}, {"selected": False}, "", {}),
+        ("true_false", {"correct_answer": True, "max_score": 5}, None, "참", {}),
+        ("true_false", {"correct_answer": False, "max_score": 5}, None, "거짓 (False)", {}),
+        ("multiple_choice", _G_MC, {"selected_option_id": "o1"}, "", {}),
+        ("multiple_choice", _G_MC, {"selected_option_id": "o2"}, "", {}),
+        ("multiple_choice", _G_MC, None, "정답 보기", {}),
+        ("matching", _G_MATCH, {"pairs": opaque_correct}, "", {**ids, "matching_id_secret": secret}),
+        ("matching", _G_MATCH, {"pairs": opaque_partial}, "", {**ids, "matching_id_secret": secret}),
+        ("matching", _G_MATCH, {"pairs": canonical}, "", {**ids, "matching_id_secret": secret}),
+        ("matching", _G_MATCH, {"pairs": canonical}, "", {**ids, "allow_canonical_matching_ids": True, "matching_id_secret": secret}),
+        ("matching", {**_G_MATCH, "points_per_pair": 4, "max_score": 5}, {"pairs": canonical}, "",
+         {**ids, "allow_canonical_matching_ids": True, "matching_id_secret": secret}),
+        ("ordering", _G_ORD, {"ordered_ids": ["i1", "i2", "i3", "i4"]}, "", {}),
+        ("ordering", _G_ORD, {"ordered_ids": ["i2", "i1", "i3", "i4"]}, "", {}),
+        ("ordering", {**_G_ORD, "scoring_mode": "partial"}, {"ordered_ids": ["i2", "i1", "i3", "i4"]}, "", {}),
+        ("ordering", _G_ORD, {"ordered_ids": ["i1"]}, "", {}),
+        ("short_answer", _G_SA, {"text": "광합성"}, "", {}),
+        ("short_answer", _G_SA, {"text": "  photosynthesis  "}, "", {}),
+        ("short_answer", _G_SA, {"text": "호흡"}, "", {}),
+        ("short_answer", _G_SA, None, "빛합성", {}),
+        ("short_answer", {"canonical_answer": "US", "case_sensitive": True, "max_score": 5}, {"text": "us"}, "", {}),
+        ("fill_in_blank", _G_FIB, {"blanks": {"b1": "탄산가스", "b2": "o2"}}, "", {}),
+        ("fill_in_blank", _G_FIB, {"blanks": {"b1": "이산화탄소", "b2": "질소"}}, "", {}),
+        ("fill_in_blank", _G_FIB, {"blanks": {}}, "", {}),
+        ("unknown_type", {"max_score": 3}, {"x": 1}, "", {}),
+    ]
+    for index, (qtype, config, answer, body, extra) in enumerate(grade):
+        case(f"grade/{index}/{qtype}", m.auto_grade_answer, qtype, config, answer, body, **extra)
+
+    fmt = [
+        ("true_false", {}, {"selected": True}), ("true_false", {}, {"selected": False}), ("true_false", {}, {"selected": None}),
+        ("multiple_choice", _G_MC, {"selected_option_id": "o2"}), ("multiple_choice", _G_MC, {"selected_option_id": "zz"}),
+        ("matching", _G_MATCH, {"pairs": canonical}), ("ordering", _G_ORD, {"ordered_ids": ["i3", "i1", "x"]}),
+        ("short_answer", _G_SA, {"text": "  답  "}), ("fill_in_blank", _G_FIB, {"blanks": {"b1": "가", "b2": "나"}}),
+        ("multiple_choice", {"selected_option_id": "o3"}, _G_MC),  # legacy swapped argument order
+        ("essay", {}, {"text": "글"}), ("true_false", {}, None),
+    ]
+    for index, (qtype, config, answer) in enumerate(fmt):
+        case(f"format/{index}/{qtype}", m.format_answer_body, qtype, config, answer, matching_id_secret=secret)
+    return results
+
+
+class TestQuestionRulesGoldenContract(unittest.TestCase):
+    """Local and online paths must match the recorded pre-extraction outputs."""
+
+    def setUp(self):
+        self.expected = json.loads(GOLDEN_FIXTURE.read_text(encoding="utf-8"))
+
+    def assert_golden(self, module):
+        actual = run_golden_cases(module)
+        self.assertEqual(sorted(actual), sorted(self.expected))
+        for name in self.expected:
+            with self.subTest(case=name):
+                self.assertEqual(actual[name], self.expected[name])
+
+    def test_local_module_matches_recorded_outputs(self):
+        from 서버 import essay_questions
+        self.assert_golden(essay_questions)
+
+    def test_online_module_matches_recorded_outputs(self):
+        from cloud import question_types
+        self.assert_golden(question_types)
+
+    def test_local_path_reexports_the_single_online_source(self):
+        from cloud import question_types
+        from 서버 import essay_questions
+        names = ["QUESTION_TYPES", "QuestionValidationError", "_stable_shuffle", "auto_grade_answer",
+                 "canonicalize_matching_pairs", "format_answer_body", "get_matching_student_id_maps",
+                 "normalize_text", "project_matching_pairs_for_student", "sanitize_question_for_student",
+                 "validate_question_config"]
+        for name in names:
+            with self.subTest(name=name):
+                self.assertIs(getattr(essay_questions, name), getattr(question_types, name))
+        self.assertEqual(sorted(essay_questions.__all__), sorted(n for n in names if not n.startswith("_")))
+        # An error raised by the online source is caught by the local import path.
+        with self.assertRaises(essay_questions.QuestionValidationError):
+            question_types.validate_question_config("true_false", {}, "")
+
+    def test_error_class_is_still_a_value_error(self):
+        from cloud import question_types
+        from 서버 import essay_questions
+        for module in (essay_questions, question_types):
+            self.assertTrue(issubclass(module.QuestionValidationError, ValueError))
+            with self.assertRaises(module.QuestionValidationError):
+                module.validate_question_config("true_false", {}, "")
+
+
 if __name__ == "__main__":
     unittest.main()
