@@ -1941,10 +1941,10 @@
     "semantic_hash": ""
   },
   "cloud/question_types.py": {
-    "mtime": 1794266047.5682187,
-    "seen": 1794267579.0081067,
-    "ast_hash": "746f2b219df26c7a1c8fcd72a27bdb8f",
-    "semantic_hash": "746f2b219df26c7a1c8fcd72a27bdb8f"
+    "mtime": 1794286403.390887,
+    "seen": 1794288525.4873815,
+    "ast_hash": "c46528910a4ca28cca6af81ad72e0b00",
+    "semantic_hash": ""
   },
   "cloud/rate_limiter.py": {
     "mtime": 1794266047.5712187,
@@ -45228,9 +45228,9 @@
     "semantic_hash": ""
   },
   "scripts/build_release.py": {
-    "mtime": 1794266594.8070908,
-    "seen": 1794267579.0201123,
-    "ast_hash": "394ae40546a8fcbf700136a2073fa61a",
+    "mtime": 1794286409.1922295,
+    "seen": 1794288526.8821864,
+    "ast_hash": "35dfe3f39189f4b5e12e010fa5113315",
     "semantic_hash": ""
   },
   "scripts/cleanup_interrupted_app_probe.py": {
@@ -45282,9 +45282,9 @@
     "semantic_hash": "9d7e8f9eae33ef4482ebd3ba38cd764b"
   },
   "scripts/firebase_prepare.py": {
-    "mtime": 1794266594.8645618,
-    "seen": 1794267579.0201123,
-    "ast_hash": "5f21ab905585dc91a0b7f75047015e8d",
+    "mtime": 1794286410.0029182,
+    "seen": 1794288526.8864973,
+    "ast_hash": "1562948e90bb7d3b23569f83b35171ed",
     "semantic_hash": ""
   },
   "scripts/firebase_release_snapshot.py": {
@@ -45420,9 +45420,9 @@
     "semantic_hash": ""
   },
   "tests/run_browser_35.js": {
-    "mtime": 1794266595.1461487,
-    "seen": 1794267579.0201123,
-    "ast_hash": "8d13f2fb16e9c30caee057b1a8ab43d7",
+    "mtime": 1794286411.4356039,
+    "seen": 1794288526.8912034,
+    "ast_hash": "64e6e8b8eb837f6625a0ea2c43846722",
     "semantic_hash": ""
   },
   "tests/run_bundled_engines_phase2.js": {
@@ -45690,15 +45690,15 @@
     "semantic_hash": ""
   },
   "tests/test_essay_assets.py": {
-    "mtime": 1794266595.489844,
-    "seen": 1794267579.0201123,
-    "ast_hash": "2a5c949a2e33b892ea3712c3b81e9e6a",
+    "mtime": 1794286413.2322536,
+    "seen": 1794288526.9082067,
+    "ast_hash": "f2bc5de21fe50de57257bd6cd066c7de",
     "semantic_hash": ""
   },
   "tests/test_essay_browser.js": {
-    "mtime": 1794266595.4930975,
-    "seen": 1794267579.0201123,
-    "ast_hash": "f16c3ccac243bfd79fee5be0d9d0c5de",
+    "mtime": 1794286413.9362657,
+    "seen": 1794288526.9082067,
+    "ast_hash": "3fd2ee863d90804bb382d3d0237babc3",
     "semantic_hash": ""
   },
   "tests/test_essay_curriculum.py": {
@@ -45738,10 +45738,10 @@
     "semantic_hash": "d8e9cf8e40d07f98f2174e6074972311"
   },
   "tests/test_essay_question_types.py": {
-    "mtime": 1794266595.5057425,
-    "seen": 1794267579.0201123,
-    "ast_hash": "550c9b36cb399a71cd586797f9df1fe1",
-    "semantic_hash": "550c9b36cb399a71cd586797f9df1fe1"
+    "mtime": 1794286414.360468,
+    "seen": 1794288526.9082067,
+    "ast_hash": "d026104dc37b96125acaf7b7b334292c",
+    "semantic_hash": ""
   },
   "tests/test_essay_setup.py": {
     "mtime": 1794266595.507399,
@@ -46218,9 +46218,9 @@
     "semantic_hash": ""
   },
   "tests/test_picture_password_ui.js": {
-    "mtime": 1794266595.7090225,
-    "seen": 1794267579.0201123,
-    "ast_hash": "21cccf9e33b23ef4e459bef5d42459af",
+    "mtime": 1794286415.0596812,
+    "seen": 1794288526.9281697,
+    "ast_hash": "65fee0355ebeba1f7d6eb1e09e406c4d",
     "semantic_hash": ""
   },
   "tests/test_prepare_online_release.py": {
@@ -46248,9 +46248,9 @@
     "semantic_hash": "4542afdc6ed34076b1a8fc6d78e230d6"
   },
   "tests/test_release.py": {
-    "mtime": 1794266595.7280853,
-    "seen": 1794267579.0201123,
-    "ast_hash": "381f66bf28e476bb5a746492506305d2",
+    "mtime": 1794286415.7265773,
+    "seen": 1794288526.929677,
+    "ast_hash": "b9f97936ccf87c21983be9d4f620db27",
     "semantic_hash": ""
   },
   "tests/test_roster_csv_import.py": {
@@ -47263,10 +47263,10 @@
     "semantic_hash": ""
   },
   "\uc11c\ubc84/essay_questions.py": {
-    "mtime": 1794266600.5073044,
-    "seen": 1794267579.0201123,
-    "ast_hash": "541da97e1626756a33ddcdab8714e8e9",
-    "semantic_hash": "541da97e1626756a33ddcdab8714e8e9"
+    "mtime": 1794286417.591261,
+    "seen": 1794288526.9681332,
+    "ast_hash": "218022d759ddf640bdb2ffbead61e571",
+    "semantic_hash": ""
   },
   "\uc11c\ubc84/essay_secrets.py": {
     "mtime": 1794266600.5092306,
@@ -47461,9 +47461,9 @@
     "semantic_hash": "a16437eccb3345b02bac0f65e456aeda"
   },
   "\uc11c\ubc84/start_server.py": {
-    "mtime": 1794266601.2197225,
-    "seen": 1794267579.0201123,
-    "ast_hash": "025ce54ba4260a76c48b79a51f761bae",
+    "mtime": 1794286418.4036713,
+    "seen": 1794288526.9760416,
+    "ast_hash": "9be0259dbcdf0c72d760988cbd59a38d",
     "semantic_hash": ""
   },
   "\uc11c\ubc84/vote_gateway.py": {
@@ -47564,9 +47564,9 @@
     "semantic_hash": "d12036fd77c39eb2daa3e724f3204981"
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/essay.js": {
-    "mtime": 1794266601.690234,
-    "seen": 1794267579.0201123,
-    "ast_hash": "ed831d5e305543d69645570202098ec1",
+    "mtime": 1794286420.453516,
+    "seen": 1794288526.9798143,
+    "ast_hash": "c177ed4bd16a295bbac3ef90191fcf40",
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/game-content.js": {
@@ -127886,9 +127886,9 @@
     "semantic_hash": ""
   },
   "tests/test_app_dialog.js": {
-    "mtime": 1794266595.240723,
-    "seen": 1794267579.0201123,
-    "ast_hash": "cc2bc16daa6db607c31c21fda4351c7c",
+    "mtime": 1794286412.5826702,
+    "seen": 1794288526.9020863,
+    "ast_hash": "e77a509612e3c364553432becc3e0cb7",
     "semantic_hash": ""
   },
   "tests/test_branch_web_ui_release.py": {
@@ -130019,6 +130019,24 @@
     "mtime": 1794266056.434378,
     "seen": 1794267579.0211117,
     "ast_hash": "2843fd6dfde21a8855eca51fab8adef8",
+    "semantic_hash": ""
+  },
+  "tests/fixtures/question_rules_golden_w1.json": {
+    "mtime": 1794286410.466609,
+    "seen": 1794288526.8912034,
+    "ast_hash": "88ead6b3e9a568e6f4759b342b55fb32",
+    "semantic_hash": ""
+  },
+  "\uc11c\ubc84/essay_bundle_manifest.py": {
+    "mtime": 1794286416.1348724,
+    "seen": 1794288526.96517,
+    "ast_hash": "97053c42b624ebc96ece0d6d6955a1f4",
+    "semantic_hash": ""
+  },
+  "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/essay-picture-password.js": {
+    "mtime": 1794286418.8901954,
+    "seen": 1794288526.979056,
+    "ast_hash": "9c6426aa7f0e71048e0e483877e981b2",
     "semantic_hash": ""
   },
   "apps/b21-school-operations/package-lock.json": {
