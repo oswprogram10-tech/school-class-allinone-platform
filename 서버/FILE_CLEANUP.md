@@ -26,3 +26,17 @@
 시험 서버/사용 중인 프로그램을 정상 종료하고 복구 대상 원본의 해시를 manifest와 대조한다. `originals` 아래 필요한 파일·폴더를 프로젝트의 동일 상대 경로에 복사한다. 이미 존재하는 별칭을 덮어쓸 때는 먼저 현재 파일을 보관한다. 폴더 전체를 강제 덮어쓰거나 실제 DB를 대체하지 않는다. 옛 Android/Godot 기능을 재개할 때 해당 소스 팩과 필요한 의존성을 함께 복구한다.
 
 정리 당시 GitHub 반영·main 병합·배포는 실행하지 않았다. 후속 구현과 함께 검토 브랜치에 반영할 수 있지만 운영 승인과는 구분한다.
+
+# 사용하지 않는 게임 모듈 추상화 제거 (2026-11-11, W4)
+
+`서버/game_module.py`(`BaseGameModule`, `StaticGameModule`, `ProcessGameModule`, `process_metrics`)와 그 단위 시험 `tests/test_game_module_runtime.py`를 제거했다. 게임 실행·상태·health는 2026-10-16 도입 때부터 `서버/game_runtime.py`의 `GameRuntime`이 맡아 왔다.
+
+- 확인한 것: 정적·동적 import(`importlib`, `__import__`), 게임 등록, CLI, CI 워크플로, 로컬 패키지(`scripts/build_release.py`)와 Cloud 이미지 목록 어디에서도 이 모듈을 불러오지 않는다. 설치 모듈은 별도 프로세스로 실행되므로 이 파일을 import하는 경로가 없다. 학교 설치본에 이 파일이 남아 있어도 불러오는 곳이 없다.
+- 함께 바꾼 것: EduWorld 통합 준비 도구(`experiments/eduworld-3d-prototype/tools/local_integration_patch.py`)와 그 시험의 컴파일 목록, 적용 기록 패치(`integration/thinkgrow-local-gateway.patch`)에서 이 파일 부분만 뺐다. 이 도구와 기록 패치는 통합이 이미 main에 반영되어 있어 제거 전에도 main에 다시 적용되거나 역적용되지 않았다. `docs/antigravity/feature-upgrade/04b-game-content.md`의 읽을 목록도 고쳤다.
+- 남은 관찰: 실행 경로인 `GameRuntime.health`의 static 갈래도 엔트리 파일이 없을 때 healthy를 돌려준다. 이번 제거와 별개로 재현 근거를 갖춰 다룬다.
+
+복구: 제거 직전 main `0368e417`에서 같은 경로로 되돌린다.
+
+```
+git checkout 0368e417 -- 서버/game_module.py tests/test_game_module_runtime.py experiments/eduworld-3d-prototype/tools/local_integration_patch.py experiments/eduworld-3d-prototype/tests/local_gateway.test.py experiments/eduworld-3d-prototype/integration/thinkgrow-local-gateway.patch
+```
