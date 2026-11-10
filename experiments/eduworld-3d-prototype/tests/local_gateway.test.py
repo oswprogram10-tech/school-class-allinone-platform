@@ -39,7 +39,7 @@ def main(node):
     gateway = types.ModuleType('서버.eduworld_gateway_fixture')
     gateway.__package__ = '서버'
     exec(compile(changed, 'eduworld-local-gateway-fixture.py', 'exec'), gateway.__dict__)
-    for name in ('서버/game_gateway.py', '서버/game_runtime.py', '서버/game_module.py'):
+    for name in ('서버/game_gateway.py', '서버/game_runtime.py'):
         source = prepared[name][1] if name in prepared else (REPO / name).read_text(encoding='utf-8')
         compile(source, '<prepared-local-patch>', 'exec')
     identities = {'teacher': {'id': 'fixture-teacher', 'role': 'teacher', 'name': '합성 교사'},

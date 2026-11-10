@@ -67,7 +67,7 @@ Windows 임시 폴더·localhost·Java·에뮬레이터 접근 문제는 환경 
 
 - cloud/game_service.py, cloud/game_routes.py, cloud/game_package.py, cloud/engine_bridge.py
 - cloud/assessment_data.py, cloud/question_types.py
-- 서버/game_module.py, game_registry.py, game_manifest.py, game_gateway.py, game_access.py
+- 서버/game_registry.py, game_manifest.py, game_gateway.py, game_access.py
 - 서버/essay_questions.py, 서버/essay_service.py
 - 게임_서버/game_sdk.js와 실제 사용되는 게임별 어댑터
 - cloud/site/cloud-games.js, game-entry.js와 교사/학생 게임 관제 화면

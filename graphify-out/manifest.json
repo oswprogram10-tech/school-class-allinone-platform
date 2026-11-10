@@ -943,9 +943,9 @@
     "semantic_hash": ""
   },
   ".mece/runs/game-execution-phase2-20261030/server-game-lifecycle-result.json": {
-    "mtime": 1794341307.2902381,
-    "seen": 1794343433.5478482,
-    "ast_hash": "d122b742d314a12fd92bbb5a6aaa91af",
+    "mtime": 1794346360.3912761,
+    "seen": 1794347539.4833708,
+    "ast_hash": "d21c9e8371007a3ff615515e6b3b6c66",
     "semantic_hash": ""
   },
   ".mece/runs/public-home-20261024/codex-behavior.cjs": {
@@ -45072,10 +45072,10 @@
     "semantic_hash": "f0cefc04cb8dc07e0c65d9c26789562f"
   },
   "experiments/eduworld-3d-prototype/tests/local_gateway.test.py": {
-    "mtime": 1794249016.1102278,
-    "seen": 1794295902.5723236,
-    "ast_hash": "d548128de239207dc6a9e773c64db9c4",
-    "semantic_hash": "d548128de239207dc6a9e773c64db9c4"
+    "mtime": 1794345764.2887523,
+    "seen": 1794347541.1330945,
+    "ast_hash": "6c7637a09f78aa435decc6360cf105b9",
+    "semantic_hash": ""
   },
   "experiments/eduworld-3d-prototype/tests/map.test.cjs": {
     "mtime": 1794249016.1127858,
@@ -45168,10 +45168,10 @@
     "semantic_hash": "222c989bf1ec724d356086eaef6474f2"
   },
   "experiments/eduworld-3d-prototype/tools/local_integration_patch.py": {
-    "mtime": 1794249016.1388044,
-    "seen": 1794295902.5723236,
-    "ast_hash": "707068c50e14c4af24190682a62e78cf",
-    "semantic_hash": "707068c50e14c4af24190682a62e78cf"
+    "mtime": 1794345764.2862382,
+    "seen": 1794347541.1370945,
+    "ast_hash": "0c04364c631ab1d328bacd38e1e30f7a",
+    "semantic_hash": ""
   },
   "experiments/eduworld-3d-prototype/tools/package.py": {
     "mtime": 1794249016.141329,
@@ -46048,12 +46048,6 @@
     "seen": 1794295902.5723236,
     "ast_hash": "1aafdc6a0a57ba3da0e3f64d98e001b8",
     "semantic_hash": "1aafdc6a0a57ba3da0e3f64d98e001b8"
-  },
-  "tests/test_game_module_runtime.py": {
-    "mtime": 1794249270.0766134,
-    "seen": 1794295902.5723236,
-    "ast_hash": "420e6ace4522e9f7123d4f74878119b3",
-    "semantic_hash": "420e6ace4522e9f7123d4f74878119b3"
   },
   "tests/test_game_package.py": {
     "mtime": 1794249270.0784385,
@@ -47363,12 +47357,6 @@
     "seen": 1794295902.5813584,
     "ast_hash": "e41a806eadc22adb17170f8ab42f7cea",
     "semantic_hash": "e41a806eadc22adb17170f8ab42f7cea"
-  },
-  "\uc11c\ubc84/game_module.py": {
-    "mtime": 1794249278.24208,
-    "seen": 1794295902.5813584,
-    "ast_hash": "10b546aeb8d737a00e447386972eb572",
-    "semantic_hash": "10b546aeb8d737a00e447386972eb572"
   },
   "\uc11c\ubc84/game_ports.py": {
     "mtime": 1794249278.2445347,
@@ -48890,9 +48878,9 @@
     "semantic_hash": ""
   },
   ".mece/runs/game-execution-phase2-20261030/server-game-lifecycle-result.md": {
-    "mtime": 1794341307.2926142,
-    "seen": 1794343435.637429,
-    "ast_hash": "3030dc6f2eb0ac2f0946480e5fe478e7",
+    "mtime": 1794346360.39368,
+    "seen": 1794347541.3241866,
+    "ast_hash": "c9b42b3869d48ccfa29055e2c1a029a5",
     "semantic_hash": ""
   },
   ".mece/runs/marketplace-auth-fix-20261026/REPORT.md": {
@@ -49286,9 +49274,9 @@
     "semantic_hash": ""
   },
   "docs/antigravity/feature-upgrade/04b-game-content.md": {
-    "mtime": 1794248857.3421762,
-    "seen": 1794295902.5813584,
-    "ast_hash": "9a318bf7a21a4072f05259dd5c07fc6a",
+    "mtime": 1794345764.2972972,
+    "seen": 1794347541.3408968,
+    "ast_hash": "471d5386b9c3187d79ce0a80a03999f3",
     "semantic_hash": ""
   },
   "docs/antigravity/feature-upgrade/README.md": {
@@ -54806,9 +54794,9 @@
     "semantic_hash": ""
   },
   "\uc11c\ubc84/FILE_CLEANUP.md": {
-    "mtime": 1794249278.0766037,
-    "seen": 1794295902.5829778,
-    "ast_hash": "82911b5dc61dac41fa4124889d31bfe2",
+    "mtime": 1794345846.4914515,
+    "seen": 1794347541.5690303,
+    "ast_hash": "8fb70ae343b355be997fa4c964d00406",
     "semantic_hash": ""
   },
   "\uc11c\ubc84/FOUNDATION_3_0.md": {

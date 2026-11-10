@@ -38,11 +38,6 @@ def changes(repo=REPO):
     old = 'req = urllib.request.Request(f"{self.protocol()}://127.0.0.1:{port}{health_path}",'
     new = 'req = urllib.request.Request(f"{\'http\' if key == \'eduworld-3d\' else self.protocol()}://127.0.0.1:{port}{health_path}",'
     result[name] = (source, replace_once(source, old, new))
-    name = '서버/game_module.py'
-    source = (repo / name).read_text(encoding='utf-8')
-    old = 'url = f"{self.protocol_getter()}://127.0.0.1:{self.port}{health_path}"'
-    new = 'url = f"{\'http\' if self.id == \'eduworld-3d\' else self.protocol_getter()}://127.0.0.1:{self.port}{health_path}"'
-    result[name] = (source, replace_once(source, old, new))
     return result
 
 
