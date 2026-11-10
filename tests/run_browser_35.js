@@ -21,10 +21,22 @@ const report={kind:'35 independent Chromium contexts against real HTTP server',p
 let server,browser,defaultAssignmentId;
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function json(context,url,body){const r=body?await context.request.post(base+'/api/essay/'+url,{data:body}):await context.request.get(base+'/api/essay/'+url);assert(r.ok(),url+': '+r.status()+' '+await r.text());return r.json();}
+// An open top menu closes on any window scroll (essay.js), so a scroll still running from the previous step
+// can close it between opening and clicking. Wait for the page to stop scrolling, and reopen only when the
+// menu was closed under the click (at most 3 tries); any other click failure is reported as before.
 async function openTeacherMenuItem(page,group,item){
   const trigger=page.getByRole('button',{name:group,exact:true});
-  if(await trigger.getAttribute('aria-expanded')!=='true')await trigger.click();
-  await page.getByRole('button',{name:item,exact:true}).click();
+  const target=page.getByRole('button',{name:item,exact:true});
+  for(let attempt=1;;attempt++){
+    await page.waitForFunction(()=>new Promise(resolve=>{const y=scrollY;setTimeout(()=>resolve(scrollY===y),150);}));
+    if(await trigger.getAttribute('aria-expanded')!=='true')await trigger.click();
+    try{await target.click({timeout:attempt<3?8000:30000});return;}
+    catch(error){
+      if(attempt>=3)throw error;
+      // Menu still open: not this race, so keep the usual wait once more and let any failure surface.
+      if(await trigger.getAttribute('aria-expanded')==='true'){await target.click();return;}
+    }
+  }
 }
 async function login(page,credentials,role='student'){
   const start=performance.now();
