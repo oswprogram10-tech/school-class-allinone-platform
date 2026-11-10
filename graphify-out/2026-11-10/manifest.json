@@ -1857,9 +1857,9 @@
     "semantic_hash": "3b954f0cb37192c3d457b34a4371ffb5"
   },
   "cloud/learning_extensions.py": {
-    "mtime": 1794286824.7910724,
-    "seen": 1794295902.5663874,
-    "ast_hash": "c06898d617da88067344aa33f18c99c3",
+    "mtime": 1794299541.6668806,
+    "seen": 1794301582.3609226,
+    "ast_hash": "21f1a0ee9dbf78181eed8d1e4e8c8e39",
     "semantic_hash": ""
   },
   "cloud/learning_peer_review.py": {
@@ -45258,9 +45258,9 @@
     "semantic_hash": "99f81b5ab325ccd188fecb35eff4b844"
   },
   "scripts/firebase_deploy.py": {
-    "mtime": 1794286853.598634,
-    "seen": 1794295902.5723236,
-    "ast_hash": "584a460cd92f2d9a6e940a8a740ef147",
+    "mtime": 1794299599.3149498,
+    "seen": 1794301583.7911026,
+    "ast_hash": "97827379e16c55a5844e21c1709073e5",
     "semantic_hash": ""
   },
   "scripts/firebase_email_verification_release.py": {
@@ -45864,9 +45864,9 @@
     "semantic_hash": "9ef492bb34d9a4e1694142cffa9b26ab"
   },
   "tests/test_firebase_build_source.py": {
-    "mtime": 1794286853.701192,
-    "seen": 1794295902.5723236,
-    "ast_hash": "1efe199e9fdcbcb7944198f2fc46bbe1",
+    "mtime": 1794299600.8548398,
+    "seen": 1794301583.817933,
+    "ast_hash": "adb83d94e329c9e6880feaa883261c88",
     "semantic_hash": ""
   },
   "tests/test_firebase_class_store.py": {
@@ -130055,6 +130055,30 @@
     "mtime": 1794286851.513144,
     "seen": 1794295902.5723236,
     "ast_hash": "dcdc91ee5266e54591b78fedd87f8f40",
+    "semantic_hash": ""
+  },
+  "cloud/problem_packages.py": {
+    "mtime": 1794299518.9449015,
+    "seen": 1794301582.3651319,
+    "ast_hash": "4abe4e5464bcd6e385c5427d7b1d64aa",
+    "semantic_hash": ""
+  },
+  "tests/fixtures/problem_packages_golden_w3.json": {
+    "mtime": 1794299421.1998863,
+    "seen": 1794301583.800305,
+    "ast_hash": "3fc2b1f185ab801a0367dfe7410a1f66",
+    "semantic_hash": ""
+  },
+  "tests/golden_problem_packages.py": {
+    "mtime": 1794299385.9278755,
+    "seen": 1794301583.8013103,
+    "ast_hash": "69933211301fdd630fb229b894830c27",
+    "semantic_hash": ""
+  },
+  "tests/test_problem_packages.py": {
+    "mtime": 1794299617.3458047,
+    "seen": 1794301583.8315246,
+    "ast_hash": "5a7039dcf7b7ddbdbbd2159bcc9cab7c",
     "semantic_hash": ""
   },
   "apps/b21-school-operations/package-lock.json": {

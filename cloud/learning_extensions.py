@@ -55,7 +55,9 @@ try:
     from .qti_export import build_qti3_package
     from .migration import MigrationMixin
     from . import learning_analysis
+    from . import lesson_flows
     from . import problem_packages
+    from .lesson_flows import LESSON_FLOW_MAX_STEPS
     from .problem_packages import (
         LEVEL_TEMPLATES, PROBLEM_BUNDLE_FORMAT, PROBLEM_BUNDLE_MAX_ITEMS,
         PROBLEM_SHARE_MAX_ATTACHMENT_BYTES, canonical_json as _canonical_json,
@@ -65,7 +67,9 @@ except ImportError:
     from qti_export import build_qti3_package
     from migration import MigrationMixin
     import learning_analysis
+    import lesson_flows
     import problem_packages
+    from lesson_flows import LESSON_FLOW_MAX_STEPS
     from problem_packages import (
         LEVEL_TEMPLATES, PROBLEM_BUNDLE_FORMAT, PROBLEM_BUNDLE_MAX_ITEMS,
         PROBLEM_SHARE_MAX_ATTACHMENT_BYTES, canonical_json as _canonical_json,
@@ -294,7 +298,6 @@ ALLOWED_RESPONSE_MODES = {"text", "drawing", "mixed", "voice_alternative"}
 # is limited here.
 MAX_VOICE_MEDIA_BYTES = 8 * 1024 * 1024
 PROBLEM_SHARE_REUSE_TERMS_VERSION = "teacher-classroom-reuse-v1"
-LESSON_FLOW_MAX_STEPS = 12
 # B08 course composition: 수업(lessonTemplates) -> 단원 -> 차시 -> linked items.
 COURSE_MAX_UNITS = 20
 COURSE_MAX_SESSIONS_PER_UNIT = 20
@@ -4037,87 +4040,13 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
     # ------------------------------------------------------------------
     def _normalize_lesson_flow(self, teacher_id, raw, owner_id=None):
         """Validates teacher-owned references without modifying any source."""
-        allowed_authors = {teacher_id, owner_id or teacher_id}
-        if raw is None:
-            raw = {}
-        if not isinstance(raw, dict):
-            raise IdentityError("수업 흐름 형식을 확인해 주세요.", 400, "INVALID_LESSON_FLOW")
-        raw_steps = raw.get("steps")
-        if raw_steps is None:
-            raw_steps = []
-        if not isinstance(raw_steps, list):
-            raise IdentityError("수업 흐름 단계 목록을 확인해 주세요.", 400, "INVALID_LESSON_FLOW")
-        if len(raw_steps) > LESSON_FLOW_MAX_STEPS:
-            raise IdentityError(
-                f"수업 흐름은 {LESSON_FLOW_MAX_STEPS}단계까지 저장할 수 있습니다.",
-                400, "INVALID_LESSON_FLOW")
-
-        steps = []
-        seen = set()
-        for index, raw_step in enumerate(raw_steps):
-            if not isinstance(raw_step, dict):
-                raise IdentityError(f"{index + 1}번째 단계 형식을 확인해 주세요.",
-                                    400, "INVALID_LESSON_FLOW")
-            kind = str(raw_step.get("kind") or "").strip()
-            if kind not in {"assignment", "inquiry", "game"}:
-                raise IdentityError(f"{index + 1}번째 단계 종류를 확인해 주세요.",
-                                    400, "INVALID_LESSON_FLOW")
-            label = str(raw_step.get("label") or "").strip()
-            if len(label) > 100:
-                raise IdentityError("단계 이름은 100자 이내로 입력해 주세요.",
-                                    400, "INVALID_LESSON_FLOW")
-
-            if kind == "assignment":
-                problem_id = _text(raw_step.get("problem_id"), "문제 ID", 128)
-                problem_snap = self.db.collection("problems").document(problem_id).get()
-                problem = problem_snap.to_dict() if problem_snap.exists else None
-                if (not problem or problem.get("author_id") not in allowed_authors
-                        or problem.get("status") == "archived"):
-                    raise IdentityError(
-                        f"{index + 1}번째 단계의 문제는 이 수업자료의 교사가 만든 문제만 사용할 수 있습니다.",
-                        403, "LESSON_FLOW_SOURCE_DENIED")
-                step = {"kind": kind, "problem_id": problem_id}
-                signature = (kind, problem_id)
-            elif kind == "inquiry":
-                activity_id = _text(raw_step.get("activity_id"), "탐구 활동 ID", 128)
-                activity_snap = self.db.collection("inquiryActivities").document(activity_id).get()
-                activity = activity_snap.to_dict() if activity_snap.exists else None
-                if not activity or activity.get("teacher_id") not in allowed_authors:
-                    raise IdentityError(
-                        f"{index + 1}번째 단계의 탐구 활동은 이 수업자료의 교사가 만든 활동만 사용할 수 있습니다.",
-                        403, "LESSON_FLOW_SOURCE_DENIED")
-                step = {"kind": kind, "activity_id": activity_id}
-                signature = (kind, activity_id)
-            else:
-                game_id = _text(raw_step.get("game_id"), "게임 ID", 128)
-                reflection_problem_id = str(
-                    raw_step.get("reflection_problem_id") or "").strip() or None
-                if reflection_problem_id:
-                    reflection_problem_id = _text(
-                        reflection_problem_id, "성찰 문제 ID", 128)
-                    problem_snap = self.db.collection("problems").document(
-                        reflection_problem_id).get()
-                    problem = problem_snap.to_dict() if problem_snap.exists else None
-                    if (not problem or problem.get("author_id") not in allowed_authors
-                            or problem.get("status") == "archived"):
-                        raise IdentityError(
-                            f"{index + 1}번째 단계의 성찰 문제는 이 수업자료의 교사가 만든 문제만 사용할 수 있습니다.",
-                            403, "LESSON_FLOW_SOURCE_DENIED")
-                step = {"kind": kind, "game_id": game_id}
-                if reflection_problem_id:
-                    step["reflection_problem_id"] = reflection_problem_id
-                if raw_step.get("launch_room") is True:
-                    step["launch_room"] = True
-                signature = (kind, game_id, reflection_problem_id)
-
-            if signature in seen:
-                raise IdentityError("같은 자료를 두 번 넣은 단계가 있습니다. 한 번만 넣어 주세요.",
-                                    400, "INVALID_LESSON_FLOW")
-            seen.add(signature)
-            if label:
-                step["label"] = label
-            steps.append(step)
-        return {"version": 1, "steps": steps}
+        def stored(collection, doc_id):
+            snap = self.db.collection(collection).document(doc_id).get()
+            return snap.to_dict() if snap.exists else None
+        return lesson_flows.normalize_lesson_flow(
+            teacher_id, raw, owner_id,
+            lambda problem_id: stored("problems", problem_id),
+            lambda activity_id: stored("inquiryActivities", activity_id))
 
     def save_lesson_flow(self, actor, payload):
         teacher_id = self._teacher(actor)
@@ -4144,51 +4073,18 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             query = query.where("template_id", "==", template_id)
         runs = []
         for snap in query.order_by("created_at", direction="DESCENDING").limit(20).stream():
-            run = snap.to_dict() or {}
-            run["id"] = snap.id
-            run["created_at"] = _iso(run.get("created_at"))
-            run["updated_at"] = _iso(run.get("updated_at"))
-            interrupted = run.get("status") == "running" and self._lesson_flow_stale(
-                run.get("updated_at"))
-            run["interrupted"] = interrupted
-            run["can_resume"] = interrupted or run.get("status") in {"failed", "partial"}
-            if interrupted:
-                run["status"] = "interrupted"
-            runs.append(run)
+            runs.append(lesson_flows.run_list_entry(
+                snap.to_dict() or {}, snap.id, datetime.now(timezone.utc)))
         return {"runs": runs}
 
     def _lesson_flow_stale(self, value):
-        if isinstance(value, datetime):
-            updated = value
-        else:
-            try:
-                updated = datetime.fromisoformat(str(value or "").replace("Z", "+00:00"))
-            except ValueError:
-                return False
-        if updated.tzinfo is None:
-            updated = updated.replace(tzinfo=timezone.utc)
-        return (datetime.now(timezone.utc) - updated) > timedelta(minutes=10)
+        return lesson_flows.is_stale(value, datetime.now(timezone.utc))
 
     def _lesson_flow_step_key(self, run_id, position):
-        return hashlib.sha256(f"{run_id}:{position}".encode("utf-8")).hexdigest()[:24]
+        return lesson_flows.step_key(run_id, position)
 
     def _lesson_flow_run_response(self, run, replayed):
-        status = run.get("status", "running")
-        interrupted = status == "running" and self._lesson_flow_stale(run.get("updated_at"))
-        in_progress = status == "running" and not interrupted
-        return {
-            "status": "interrupted" if interrupted else status,
-            "run_id": run.get("id", ""),
-            "template_id": run.get("template_id", ""),
-            "class_id": run.get("class_id", ""),
-            "draft": bool(run.get("draft")),
-            "steps": run.get("steps", []),
-            "error": run.get("error"),
-            "replayed": replayed,
-            "interrupted": interrupted,
-            "in_progress": in_progress,
-            "can_resume": interrupted or status in {"failed", "partial"},
-        }
+        return lesson_flows.run_response(run, replayed, datetime.now(timezone.utc))
 
     def _lesson_flow_launch_room(self, actor, class_id, step):
         """A04: opens a room only through the approved/installed game contract."""
@@ -4209,10 +4105,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
 
     def _lesson_flow_execute(self, actor, run_ref, run_id, class_id, steps, context, prior=()):
         """Executes only steps that were not already created; persists each step."""
-        by_position = {}
-        for item in prior if isinstance(prior, (list, tuple)) else []:
-            if isinstance(item, dict) and type(item.get("position")) is int:
-                by_position[item["position"]] = item
+        by_position = lesson_flows.prior_by_position(prior)
         draft = bool(context.get("draft"))
         starts_at = context.get("starts_at")
         due_at = context.get("due_at")
@@ -4296,12 +4189,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                     results.append(step_result)
                 run_ref.update({"steps": results, "status": "running",
                                 "updated_at": datetime.now(timezone.utc)})
-        if all(item["status"] == "created" for item in results):
-            status = "completed"
-        elif any(item["status"] == "created" for item in results):
-            status = "partial"
-        else:
-            status = "failed"
+        status = lesson_flows.final_status(results)
         run_ref.update({"status": status, "steps": results,
                         "updated_at": datetime.now(timezone.utc)})
         return status, results
@@ -4364,9 +4252,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         teacher_id = self._teacher(actor)
         template_id = _text(payload.get("id"), "수업 템플릿 ID", 128)
         class_id = _text(payload.get("class_id"), "학급 ID", 128)
-        run_key = str(payload.get("run_key") or "").strip()
-        if not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", run_key):
-            raise IdentityError("재실행 키를 확인해 주세요.", 400, "INVALID_RUN_KEY")
+        run_key = lesson_flows.run_key_from(payload.get("run_key"))
         starts_at = _date(payload.get("starts_at"), "시작 시간")
         due_at = _date(payload.get("due_at"), "마감 시간")
         if starts_at and due_at and starts_at >= due_at:
@@ -4382,25 +4268,12 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         uid = self._teacher_uid(actor)
         self.identity.authorize_teacher_class(uid, class_id, action="assign")
 
-        digest = hashlib.sha256(f"{teacher_id}\n{run_key}".encode("utf-8")).hexdigest()[:40]
-        run_id = f"lfr_{digest}"
+        run_id = lesson_flows.run_id_for(teacher_id, run_key)
         run_ref = self.db.collection("lessonFlowRuns").document(run_id)
         now = datetime.now(timezone.utc)
-        run_doc = {
-            "id": run_id,
-            "teacher_id": teacher_id,
-            "run_key": run_key,
-            "template_id": template_id,
-            "class_id": class_id,
-            "status": "running",
-            "draft": draft,
-            "steps": [],
-            "flow": {"version": 1, "steps": steps},
-            "starts_at": starts_at,
-            "due_at": due_at,
-            "created_at": now,
-            "updated_at": now,
-        }
+        run_doc = lesson_flows.new_run_document(
+            run_id, teacher_id, run_key, template_id, class_id, draft, steps,
+            starts_at, due_at, now)
         try:
             run_ref.create(run_doc)
         except Exception:
@@ -4474,9 +4347,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
 
         steps = (current.get("flow") or {}).get("steps") or []
         if not steps:
-            message = ("이 실행은 이전 버전에서 시작되어 단계 원본이 저장되지 않았습니다. "
-                       "중복 배정을 피하기 위해 자동으로 이어서 실행하지 않습니다. "
-                       "새 재실행 키로 처음부터 다시 실행해 주세요.")
+            message = lesson_flows.LEGACY_RUN_MESSAGE
             run_ref.update({"status": "failed", "error": message,
                             "updated_at": datetime.now(timezone.utc)})
             failed = run_ref.get().to_dict() or {}
@@ -4485,11 +4356,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             response["error"] = message
             return response
 
-        context = {
-            "draft": bool(current.get("draft")),
-            "starts_at": current.get("starts_at"),
-            "due_at": current.get("due_at"),
-        }
+        context = lesson_flows.run_context(current)
         prior = current.get("steps") or []
         try:
             status, results = self._lesson_flow_execute(
