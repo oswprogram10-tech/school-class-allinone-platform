@@ -54,6 +54,7 @@ try:
     from .question_types import QUESTION_TYPES, validate_question_config, QuestionValidationError, normalize_text
     from .qti_export import build_qti3_package
     from .migration import MigrationMixin
+    from . import help_requests
     from . import learning_analysis
     from . import lesson_flows
     from . import problem_packages
@@ -66,6 +67,7 @@ except ImportError:
     from question_types import QUESTION_TYPES, validate_question_config, QuestionValidationError, normalize_text
     from qti_export import build_qti3_package
     from migration import MigrationMixin
+    import help_requests
     import learning_analysis
     import lesson_flows
     import problem_packages
@@ -371,20 +373,11 @@ LESSON_TEMPLATE_MAX_EDITORS = 20
 PROBLEM_SHARE_MAX_SNAPSHOT_BYTES = 512 * 1024
 FORBIDDEN_CLINICAL_TERMS = ("adhd", "자폐", "장애", "난독", "우울", "진단", "disorder", "syndrome", "deficit")
 
-# A09 help-request queue. One stable request document per student and activity
-# context; a resolved request is reopened by the same student's next explicit
-# request instead of creating a second list entry.
-HELP_CONTEXT_TYPES = frozenset({"assignment", "inquiry", "game"})
-HELP_ACTIVE_STATUSES = frozenset({"requested", "acknowledged"})
-HELP_STATUS_LABELS = {
-    "requested": "도움 요청",
-    "acknowledged": "확인함",
-    "resolved": "지원 완료",
-}
-# Request ids are an opaque, collision-free encoding of
-# (context_type, context_id, student_id). The old ``type__id__student`` form was
-# ambiguous whenever an id itself contained ``__``, so it is never parsed.
-HELP_ID_PREFIX = "hr1_"
+# A09 help-request queue constants live in help_requests.py (same objects).
+HELP_CONTEXT_TYPES = help_requests.HELP_CONTEXT_TYPES
+HELP_ACTIVE_STATUSES = help_requests.HELP_ACTIVE_STATUSES
+HELP_STATUS_LABELS = help_requests.HELP_STATUS_LABELS
+HELP_ID_PREFIX = help_requests.HELP_ID_PREFIX
 
 BUILTIN_W32_TEMPLATE = {
     "id": "builtin-w32-science-evaporation",
@@ -5014,64 +5007,24 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         }
 
     # --------------------------------------------------------------------------
-    # A09 Help-request queue
+    # A09 Help-request queue (rules in help_requests.py; reads, writes,
+    # authorization, transactions and audit stay here)
     # --------------------------------------------------------------------------
     @staticmethod
     def _help_request_id(context_type, context_id, student_id):
-        """Opaque, collision-free id; no component may be recovered by splitting."""
-        raw = json.dumps(
-            [context_type, context_id, student_id],
-            ensure_ascii=False,
-            separators=(",", ":"),
-        ).encode("utf-8")
-        return HELP_ID_PREFIX + base64.urlsafe_b64encode(raw).decode("ascii").rstrip("=")
+        return help_requests.request_id(context_type, context_id, student_id)
 
     @staticmethod
     def _help_request_key(request_id):
-        """Decode a new-format id back to its exact components, or return None.
-
-        Stored legacy-format ids are always read by exact document id, never by
-        splitting on a delimiter; this decoder is only used to materialize a
-        synthesized reflection request that has no stored document yet.
-        """
-        if not isinstance(request_id, str) or not request_id.startswith(HELP_ID_PREFIX):
-            return None
-        body = request_id[len(HELP_ID_PREFIX):]
-        try:
-            raw = base64.urlsafe_b64decode(body + "=" * (-len(body) % 4))
-            values = json.loads(raw.decode("utf-8"))
-        except (ValueError, UnicodeDecodeError):
-            return None
-        if not isinstance(values, list) or len(values) != 3:
-            return None
-        if not all(isinstance(value, str) and value for value in values):
-            return None
-        context_type, context_id, student_id = values
-        if context_type not in HELP_CONTEXT_TYPES:
-            return None
-        return context_type, context_id, student_id
+        return help_requests.request_key(request_id)
 
     @staticmethod
     def _help_request_identity(doc):
-        """Logical request key read from stored fields, never parsed from the id."""
-        context_type = doc.get("context_type")
-        context_id = doc.get("context_id")
-        student_id = doc.get("student_id")
-        if context_type not in HELP_CONTEXT_TYPES:
-            return None
-        if not isinstance(context_id, str) or not context_id:
-            return None
-        if not isinstance(student_id, str) or not student_id:
-            return None
-        return context_type, context_id, student_id
+        return help_requests.request_identity(doc)
 
     @staticmethod
     def _help_request_ref(value):
-        """Validate an opaque request document id; components are never parsed."""
-        request_id = _text(value, "도움 요청 ID", 512)
-        if any(char not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-" for char in request_id):
-            raise IdentityError("도움 요청 ID을(를) 확인해 주세요.", 400, "INVALID_REQUEST")
-        return request_id
+        return help_requests.request_ref(value)
 
     def _help_stored_request_id(self, student_id, context_type, context_id, class_id):
         """Exact stored document id for a logical request, whatever its id format."""
@@ -5086,7 +5039,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
 
     @staticmethod
     def _help_status_label(status):
-        return HELP_STATUS_LABELS.get(status, "도움 요청")
+        return help_requests.status_label(status)
 
     def _help_context_title(self, context_type, context_id, class_id=None):
         if context_type == "assignment":
@@ -5106,41 +5059,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         return context_id
 
     def _help_public(self, doc, *, class_name=None, student_name=None):
-        status = doc.get("status")
-        history = []
-        for entry in doc.get("history") or []:
-            if not isinstance(entry, dict):
-                continue
-            history.append({
-                "status": entry.get("status"),
-                "status_label": self._help_status_label(entry.get("status")),
-                "at": _iso(entry.get("at")),
-                "by": entry.get("by"),
-                "by_id": entry.get("by_id"),
-                "source": entry.get("source"),
-            })
-        return {
-            "id": doc.get("id"),
-            "class_id": doc.get("class_id"),
-            "class_name": class_name,
-            "student_id": doc.get("student_id"),
-            "student_name": student_name or doc.get("student_name") or "학생",
-            "context_type": doc.get("context_type"),
-            "context_id": doc.get("context_id"),
-            "context_title": doc.get("context_title") or "활동",
-            "status": status,
-            "status_label": self._help_status_label(status),
-            "active": status in HELP_ACTIVE_STATUSES,
-            "source": doc.get("source") or "request",
-            "requested_at": _iso(doc.get("requested_at")),
-            "updated_at": _iso(doc.get("updated_at")),
-            "request_count": int(doc.get("request_count") or 1),
-            "acknowledged_at": _iso(doc.get("acknowledged_at")),
-            "acknowledged_by": doc.get("acknowledged_by"),
-            "resolved_at": _iso(doc.get("resolved_at")),
-            "resolved_by": doc.get("resolved_by"),
-            "history": history,
-        }
+        return help_requests.public_view(doc, class_name=class_name, student_name=student_name)
 
     def _help_active_memberships(self, student_id):
         class_ids = []
@@ -5154,70 +5073,26 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         return class_ids
 
     def _help_latest_reflections(self, assignment_id):
-        """Latest reflection per student, retained only when that latest choice is need_help.
-
-        A later ``confident``/``confused`` reflection supersedes an earlier explicit help
-        request, matching the local backend. Notes never leave here.
-        """
-        latest = {}
-        for snap in self.db.collection("selfReflections").where("assignment_id", "==", assignment_id).stream():
-            doc = snap.to_dict() or {}
-            student_id = doc.get("student_id")
-            if not student_id:
-                continue
-            key = (str(doc.get("created_at") or ""), snap.id)
-            current = latest.get(student_id)
-            if not current or key > current[0]:
-                latest[student_id] = (key, doc)
-        return {
-            student_id: entry[1]
-            for student_id, entry in latest.items()
-            if entry[1].get("understanding") == "need_help"
-        }
+        """Latest reflection per student, retained only when that latest choice is need_help."""
+        stream = self.db.collection("selfReflections").where("assignment_id", "==", assignment_id).stream()
+        return help_requests.latest_need_help((snap.id, snap.to_dict() or {}) for snap in stream)
 
     def _help_legacy_doc(self, assignment_id, student_id, class_id):
         """Synthesize a read-only request from an explicit legacy need_help reflection.
 
         Nothing is written while reading. The stable document is materialized only
         when a teacher changes status, and the reflection record is never modified.
-        The caller already knows the exact components, so no id parsing is needed.
         """
-        request_id = self._help_request_id("assignment", assignment_id, student_id)
         a_snap = self.db.collection("assignments").document(assignment_id).get()
         assignment = a_snap.to_dict() if a_snap.exists else None
-        if not assignment or assignment.get("class_id") != class_id or assignment.get("status") == "draft":
+        if not help_requests.legacy_assignment_usable(assignment, class_id):
             return None
         reflection = self._help_latest_reflections(assignment_id).get(student_id)
         if not reflection:
             return None
-        requested_at = reflection.get("created_at") or datetime.now(timezone.utc)
-        return {
-            "id": request_id,
-            "class_id": class_id,
-            "student_id": student_id,
-            "student_name": self._help_student_name(student_id),
-            "context_type": "assignment",
-            "context_id": assignment_id,
-            "context_title": ((assignment.get("snapshot") or {}).get("title") or "과제"),
-            "status": "requested",
-            "source": "reflection",
-            "requested_at": requested_at,
-            "updated_at": requested_at,
-            "request_count": 1,
-            "acknowledged_at": None,
-            "acknowledged_by": None,
-            "acknowledged_by_id": None,
-            "resolved_at": None,
-            "resolved_by": None,
-            "resolved_by_id": None,
-            "history": [{
-                "status": "requested",
-                "at": requested_at,
-                "by": self._help_student_name(student_id),
-                "by_id": student_id,
-                "source": "reflection",
-            }],
-        }
+        return help_requests.legacy_request(
+            assignment_id, student_id, class_id, assignment, reflection,
+            self._help_student_name(student_id), datetime.now(timezone.utc))
 
     def _help_student_name(self, student_id):
         snap = self.db.collection("students").document(student_id).get()
@@ -5225,9 +5100,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
 
     def _help_context_for_student(self, actor, payload):
         student_id = self._student(actor)
-        context_type = str(payload.get("context_type") or "").strip()
-        if context_type not in HELP_CONTEXT_TYPES:
-            raise IdentityError("도움 요청 활동 종류를 확인해 주세요.", 400, "INVALID_REQUEST")
+        context_type = help_requests.context_type_from(payload.get("context_type"))
         context_id = _safe_id(payload.get("context_id"), "활동 ID")
         requested_class = payload.get("class_id")
         requested_class = _safe_id(requested_class, "학급 ID") if requested_class else None
@@ -5317,22 +5190,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             self._help_public(doc, class_name=class_name, student_name=student_names.get(doc.get("student_id")))
             for doc in docs.values()
         ]
-        items.sort(key=lambda item: (
-            0 if item.get("active") else 1,
-            str(item.get("requested_at") or ""),
-            str(item.get("id") or ""),
-        ))
-        counts = {status: 0 for status in HELP_STATUS_LABELS}
-        for item in items:
-            if item.get("status") in counts:
-                counts[item["status"]] += 1
-        return {
-            "class_id": class_id,
-            "class_name": class_name,
-            "items": items,
-            "counts": counts,
-            "active_count": counts["requested"] + counts["acknowledged"],
-        }
+        return {"class_id": class_id, "class_name": class_name, **help_requests.queue_view(items)}
 
     def get_my_help_requests(self, actor, class_id=None, context_type=None, context_id=None):
         """Student view of only that student's own requests."""
@@ -5346,9 +5204,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         allowed_set = set(allowed)
 
         if context_type:
-            context_type = str(context_type).strip()
-            if context_type not in HELP_CONTEXT_TYPES:
-                raise IdentityError("도움 요청 활동 종류를 확인해 주세요.", 400, "INVALID_REQUEST")
+            context_type = help_requests.context_type_from(context_type)
         if context_id:
             context_id = _safe_id(context_id, "활동 ID")
 
@@ -5389,21 +5245,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                     docs[legacy["id"]] = legacy
                     identities.add(identity)
 
-        items = [self._help_public(doc) for doc in docs.values()]
-        items.sort(key=lambda item: (
-            0 if item.get("active") else 1,
-            str(item.get("requested_at") or ""),
-            str(item.get("id") or ""),
-        ))
-        counts = {status: 0 for status in HELP_STATUS_LABELS}
-        for item in items:
-            if item.get("status") in counts:
-                counts[item["status"]] += 1
-        return {
-            "items": items,
-            "counts": counts,
-            "active_count": counts["requested"] + counts["acknowledged"],
-        }
+        return help_requests.queue_view([self._help_public(doc) for doc in docs.values()])
 
     def create_student_help_request(self, actor, payload):
         context = self._help_context_for_student(actor, payload)
@@ -5425,71 +5267,10 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             ref = self.db.collection("helpRequests").document(request_id)
             snap = ref.get(transaction=t)
             existing = snap.to_dict() if snap.exists else None
-            if existing:
-                existing["id"] = request_id
-                if existing.get("class_id") != context["class_id"]:
-                    raise IdentityError("도움 요청의 학급 정보가 일치하지 않습니다.", 403, "CLASS_ACCESS_DENIED")
-                status = existing.get("status")
-                if status in HELP_ACTIVE_STATUSES:
-                    holder["response"] = {
-                        "created": False,
-                        "reopened": False,
-                        "message": "이미 접수된 도움 요청이 있습니다. 선생님이 확인하면 알려드릴게요.",
-                        "request": self._help_public(existing),
-                    }
-                    return
-                if status != "resolved":
-                    raise IdentityError("도움 요청 상태를 확인할 수 없습니다.", 409, "HELP_STATUS_INVALID")
-                doc = dict(existing)
-                doc["status"] = "requested"
-                doc["requested_at"] = now
-                doc["updated_at"] = now
-                doc["request_count"] = int(doc.get("request_count") or 1) + 1
-                doc["source"] = "request"
-                doc["acknowledged_at"] = None
-                doc["acknowledged_by"] = None
-                doc["acknowledged_by_id"] = None
-                doc["resolved_at"] = None
-                doc["resolved_by"] = None
-                doc["resolved_by_id"] = None
-                history = list(doc.get("history") or [])
-                history.append({"status": "requested", "at": now, "by": student_name,
-                                "by_id": student_id, "source": "request"})
-                doc["history"] = history
+            doc, holder["response"] = help_requests.student_request(
+                existing, request_id, context, student_name, now)
+            if doc is not None:
                 t.set(ref, doc)
-                holder["response"] = {
-                    "created": False,
-                    "reopened": True,
-                    "message": "도움 요청을 다시 보냈습니다. 선생님이 확인하면 알려드릴게요.",
-                    "request": self._help_public(doc),
-                }
-                return
-
-            doc = {
-                "id": request_id,
-                **context,
-                "student_name": student_name,
-                "status": "requested",
-                "source": "request",
-                "requested_at": now,
-                "updated_at": now,
-                "request_count": 1,
-                "acknowledged_at": None,
-                "acknowledged_by": None,
-                "acknowledged_by_id": None,
-                "resolved_at": None,
-                "resolved_by": None,
-                "resolved_by_id": None,
-                "history": [{"status": "requested", "at": now, "by": student_name,
-                             "by_id": student_id, "source": "request"}],
-            }
-            t.set(ref, doc)
-            holder["response"] = {
-                "created": True,
-                "reopened": False,
-                "message": "도움 요청을 보냈습니다. 선생님이 확인하면 알려드릴게요.",
-                "request": self._help_public(doc),
-            }
 
         persist(tx)
         response = holder["response"]
@@ -5514,9 +5295,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         uid = self._teacher_uid(actor)
         class_id = _safe_id(payload.get("class_id"), "학급 ID")
         request_id = self._help_request_ref(payload.get("request_id"))
-        target = str(payload.get("status") or "").strip()
-        if target not in {"acknowledged", "resolved"}:
-            raise IdentityError("도움 요청 상태는 확인 또는 지원 완료만 선택할 수 있습니다.", 400, "INVALID_REQUEST")
+        target = help_requests.status_target_from(payload.get("status"))
         room = self.identity.authorize_teacher_class(uid, class_id, action="read", roster=True)
         teacher_name = self.identity._teacher_profile(uid).get("name") or "교사"
 
@@ -5551,40 +5330,12 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 doc = dict(legacy)
             else:
                 raise IdentityError("도움 요청을 찾을 수 없습니다.", 404, "HELP_REQUEST_NOT_FOUND")
-            if doc.get("class_id") != class_id:
-                raise IdentityError("이 학급의 도움 요청이 아닙니다.", 403, "CLASS_ACCESS_DENIED")
-            current = doc.get("status")
-            if current == target:
-                holder["response"] = self._help_public(doc, class_name=room.get("name") or "학급")
-                holder["changed"] = False
-                return
-            expected = "requested" if target == "acknowledged" else "acknowledged"
-            if current != expected:
-                raise IdentityError(
-                    "도움 요청은 '확인' 후 '지원 완료' 순서로 처리해 주세요.",
-                    409,
-                    "HELP_STATUS_ORDER",
-                )
-            doc = dict(doc)
-            doc["id"] = request_id
-            doc["status"] = target
-            doc["updated_at"] = now
-            history = list(doc.get("history") or [])
-            entry = {"status": target, "at": now, "by": teacher_name,
-                     "by_id": teacher_id, "source": "teacher"}
-            history.append(entry)
-            doc["history"] = history
-            if target == "acknowledged":
-                doc["acknowledged_at"] = now
-                doc["acknowledged_by"] = teacher_name
-                doc["acknowledged_by_id"] = teacher_id
-            else:
-                doc["resolved_at"] = now
-                doc["resolved_by"] = teacher_name
-                doc["resolved_by_id"] = teacher_id
-            t.set(ref, doc)
-            holder["response"] = self._help_public(doc, class_name=room.get("name") or "학급")
-            holder["changed"] = True
+            new_doc, holder["response"] = help_requests.status_change(
+                doc, request_id, class_id, target, teacher_id, teacher_name,
+                room.get("name") or "학급", now)
+            holder["changed"] = new_doc is not None
+            if new_doc is not None:
+                t.set(ref, new_doc)
 
         persist(tx)
         response = holder["response"]
