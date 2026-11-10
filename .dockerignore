@@ -53,6 +53,7 @@
 !cloud/problem_packages.py
 !cloud/lesson_flows.py
 !cloud/help_requests.py
+!cloud/student_support.py
 !cloud/learning_peer_review.py
 !cloud/picture_password.py
 !cloud/vote_routes.py
