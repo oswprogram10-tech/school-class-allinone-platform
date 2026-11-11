@@ -45228,9 +45228,9 @@
     "semantic_hash": ""
   },
   "scripts/build_release.py": {
-    "mtime": 1794363112.9719472,
-    "seen": 1794365815.229238,
-    "ast_hash": "72ed905cb33fede0fa35bdfcefad7268",
+    "mtime": 1794422978.049579,
+    "seen": 1794425136.8310285,
+    "ast_hash": "e6f0d9aed98b7ce0caac98fcd5c4b9da",
     "semantic_hash": ""
   },
   "scripts/cleanup_interrupted_app_probe.py": {
@@ -46242,9 +46242,9 @@
     "semantic_hash": "4542afdc6ed34076b1a8fc6d78e230d6"
   },
   "tests/test_release.py": {
-    "mtime": 1794363116.7405689,
-    "seen": 1794365815.2299469,
-    "ast_hash": "a9faf17e3a387139d9d6de2e33458115",
+    "mtime": 1794422978.0585613,
+    "seen": 1794425136.9692178,
+    "ast_hash": "a7dccec653f4bd99cbf1e7fb35c37d43",
     "semantic_hash": ""
   },
   "tests/test_roster_csv_import.py": {
@@ -130232,9 +130232,9 @@
     "semantic_hash": ""
   },
   "docs/maintenance/index.md": {
-    "mtime": 1794419947.517276,
-    "seen": 1794421737.7199368,
-    "ast_hash": "2ba52170f41b1a3ec830d5ea1efcf864",
+    "mtime": 1794423344.8911662,
+    "seen": 1794425137.4687998,
+    "ast_hash": "7a603142af15a0e62f73bbc873313af8",
     "semantic_hash": ""
   },
   "docs/maintenance/merge-release.md": {
@@ -130262,9 +130262,9 @@
     "semantic_hash": ""
   },
   "docs/maintenance/modules/packaging.md": {
-    "mtime": 1794419935.698566,
-    "seen": 1794421737.7199368,
-    "ast_hash": "42706bbffa63b7ed388a3d6c5c6c422a",
+    "mtime": 1794423344.741894,
+    "seen": 1794425137.4715261,
+    "ast_hash": "9332be8fd17713bec7a5ec1ab5620df3",
     "semantic_hash": ""
   },
   "docs/maintenance/modules/shell-navigation.md": {
@@ -130295,6 +130295,30 @@
     "mtime": 1794414886.849982,
     "seen": 1794417027.250789,
     "ast_hash": "dfb567963f13c0fdba4ef40210c8208c",
+    "semantic_hash": ""
+  },
+  ".mece/cells/STAB-W5-MEASURE-20261112/baseline.json": {
+    "mtime": 1794423239.8584082,
+    "seen": 1794425133.467881,
+    "ast_hash": "6375910a863c831c42c3b904541e772e",
+    "semantic_hash": ""
+  },
+  ".mece/cells/STAB-W5-MEASURE-20261112/measure_baseline.py": {
+    "mtime": 1794423228.8060827,
+    "seen": 1794425133.467881,
+    "ast_hash": "5ab58ead9f071f2f66dca97b5beafde1",
+    "semantic_hash": ""
+  },
+  ".mece/cells/STAB-W5-MEASURE-20261112/REPORT.md": {
+    "mtime": 1794423301.304911,
+    "seen": 1794425137.203868,
+    "ast_hash": "deebec9b9b862f7d2e83ec1971e1357e",
+    "semantic_hash": ""
+  },
+  "docs/maintenance/report-template.md": {
+    "mtime": 1794423329.490897,
+    "seen": 1794425137.4715261,
+    "ast_hash": "47f4ce323160f8efdf30b6f64584ac18",
     "semantic_hash": ""
   },
   "apps/b21-school-operations/package-lock.json": {

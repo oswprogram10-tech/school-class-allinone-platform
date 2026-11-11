@@ -130232,9 +130232,9 @@
     "semantic_hash": ""
   },
   "docs/maintenance/index.md": {
-    "mtime": 1794406703.2865386,
-    "seen": 1794408680.6858432,
-    "ast_hash": "c69571ce3764f57eb282e87a60cf20c5",
+    "mtime": 1794419947.517276,
+    "seen": 1794421737.7199368,
+    "ast_hash": "2ba52170f41b1a3ec830d5ea1efcf864",
     "semantic_hash": ""
   },
   "docs/maintenance/merge-release.md": {
@@ -130244,33 +130244,33 @@
     "semantic_hash": ""
   },
   "docs/maintenance/modules/assessment-rules.md": {
-    "mtime": 1794406658.3974779,
-    "seen": 1794408680.6858432,
-    "ast_hash": "78154b425f005a2aa87345e8e2bb70c0",
+    "mtime": 1794419918.3967545,
+    "seen": 1794421737.7199368,
+    "ast_hash": "c717ade1c3748e311cd9925466035b48",
     "semantic_hash": ""
   },
   "docs/maintenance/modules/game-runtime.md": {
-    "mtime": 1794406658.5383599,
-    "seen": 1794408680.6858432,
-    "ast_hash": "970dc2133609fa5de50a7354f861d4d9",
+    "mtime": 1794419918.406514,
+    "seen": 1794421737.7199368,
+    "ast_hash": "cbe728d0419ace56129a19f724029747",
     "semantic_hash": ""
   },
   "docs/maintenance/modules/learning-services.md": {
-    "mtime": 1794406658.660408,
-    "seen": 1794408680.6858432,
-    "ast_hash": "df1b652b045a074d842f1eff3e1cfd72",
+    "mtime": 1794419918.4173675,
+    "seen": 1794421737.7199368,
+    "ast_hash": "60c707f8d8cd27b4ae2ff181020142dd",
     "semantic_hash": ""
   },
   "docs/maintenance/modules/packaging.md": {
-    "mtime": 1794406658.820369,
-    "seen": 1794408680.6858432,
-    "ast_hash": "b4c3a33b5235b966b4a7973dfb13fe52",
+    "mtime": 1794419935.698566,
+    "seen": 1794421737.7199368,
+    "ast_hash": "42706bbffa63b7ed388a3d6c5c6c422a",
     "semantic_hash": ""
   },
   "docs/maintenance/modules/shell-navigation.md": {
-    "mtime": 1794406658.990806,
-    "seen": 1794408680.6858432,
-    "ast_hash": "2a7e709670c45baac4456ba00c174186",
+    "mtime": 1794419918.4440777,
+    "seen": 1794421737.7199368,
+    "ast_hash": "6d5fe40258fd41f639b88191273d1dbb",
     "semantic_hash": ""
   },
   "docs/maintenance/stabilization-followup-2026-11-09.md": {
