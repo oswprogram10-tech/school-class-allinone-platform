@@ -130069,6 +130069,228 @@
     "ast_hash": "bd172cc9a47e5958c08af2ec25fa3493",
     "semantic_hash": ""
   },
+  ".mece/runs/STAB-W0-CI-20261109/fixed-submit/results/browser-35-results.json": {
+    "mtime": 1794406661.0042412,
+    "seen": 1794408674.7149363,
+    "ast_hash": "c6b97f4e96eeebc38abad94d39f8585c",
+    "semantic_hash": ""
+  },
+  ".mece/runs/STAB-W0-CI-20261109/foundation-diagnostic-4/diagnostic.json": {
+    "mtime": 1794406661.152431,
+    "seen": 1794408674.7149363,
+    "ast_hash": "830c37dd7ae8d1dddb6337cf34958c40",
+    "semantic_hash": ""
+  },
+  ".mece/runs/STAB-W0-CI-20261109/repro-permitted/results/browser-35-results.json": {
+    "mtime": 1794406661.3348207,
+    "seen": 1794408674.7149363,
+    "ast_hash": "a2d5a032f0e172956127e2b2d6fb5466",
+    "semantic_hash": ""
+  },
+  ".mece/runs/STAB-W0-FOLLOW-20261109/curriculum-final/curriculum-browser.json": {
+    "mtime": 1794406661.4629917,
+    "seen": 1794408674.7149363,
+    "ast_hash": "2f903c8c7c41dfb85131979b3dc45171",
+    "semantic_hash": ""
+  },
+  ".mece/runs/STAB-W0-FOLLOW-20261109/foundation-final/foundation-browser.json": {
+    "mtime": 1794406661.6362016,
+    "seen": 1794408674.7149363,
+    "ast_hash": "97ad918a0d94cb0705371bc00d9deb2a",
+    "semantic_hash": ""
+  },
+  ".mece/runs/STAB-W0B-FIXTURE-20261109/async-wait-probe-fixed/wait-for-function-probe.json": {
+    "mtime": 1794406661.7994509,
+    "seen": 1794408674.7149363,
+    "ast_hash": "6ee7aca107fb32e621986d936cf2cdc1",
+    "semantic_hash": ""
+  },
+  ".mece/runs/STAB-W0B-FIXTURE-20261109/trace-startup/result.json": {
+    "mtime": 1794406661.9849398,
+    "seen": 1794408674.7149363,
+    "ast_hash": "aa2b125a703dbae96917718d4b25f40a",
+    "semantic_hash": ""
+  },
+  ".mece/runs/STAB-W0B-FIXTURE-20261109/trace-system-temp/result.json": {
+    "mtime": 1794406662.1240973,
+    "seen": 1794408674.7149363,
+    "ast_hash": "aa4f3d739f660d22b3c134ed5c32d997",
+    "semantic_hash": ""
+  },
+  ".mece/runs/STAB-W0B-FIXTURE-20261109/verified-async-foundation/foundation-browser.json": {
+    "mtime": 1794406662.2888477,
+    "seen": 1794408674.7149363,
+    "ast_hash": "4b8419edc9afa9bfc7a7b7d4b7e24e88",
+    "semantic_hash": ""
+  },
+  ".mece/runs/STAB-W0B-GRAPH-20261109/recovery-result.json": {
+    "mtime": 1794406662.440506,
+    "seen": 1794408674.7149363,
+    "ast_hash": "6e27ea546c06a11b09a451a966c92417",
+    "semantic_hash": ""
+  },
+  ".mece/runs/STAB-W0B-HTTP-20261109/final-curriculum/curriculum-browser.json": {
+    "mtime": 1794406662.6030862,
+    "seen": 1794408674.7149363,
+    "ast_hash": "c35c17c0469d3a19ad7d6082b3e7b8ce",
+    "semantic_hash": ""
+  },
+  ".mece/runs/STAB-W0C-20261110/ci-package-final/package-verification.json": {
+    "mtime": 1794406662.9165483,
+    "seen": 1794408674.7149363,
+    "ast_hash": "f11870ff32fb8022ebbbc78d37c50e7d",
+    "semantic_hash": ""
+  },
+  ".mece/cells/STAB-HEALTH-STATIC-20261111/REPORT.md": {
+    "mtime": 1794406659.2494576,
+    "seen": 1794408680.5332677,
+    "ast_hash": "ff063d7e4a7c594e843b59c30346ec45",
+    "semantic_hash": ""
+  },
+  ".mece/cells/STAB-W0-CI-20261109/REPORT.md": {
+    "mtime": 1794406659.383006,
+    "seen": 1794408680.5332677,
+    "ast_hash": "6003b33ebb338dbdae7646b8f5651f8f",
+    "semantic_hash": ""
+  },
+  ".mece/cells/STAB-W0-FOLLOW-20261109/REPORT.md": {
+    "mtime": 1794406659.5551715,
+    "seen": 1794408680.5342684,
+    "ast_hash": "ead288db2badd19d36abba227d76aa4c",
+    "semantic_hash": ""
+  },
+  ".mece/cells/STAB-W0-GATE-20261109/REPORT.md": {
+    "mtime": 1794406659.694014,
+    "seen": 1794408680.5342684,
+    "ast_hash": "579d89e03e49e8f37148637ec41bf99b",
+    "semantic_hash": ""
+  },
+  ".mece/cells/STAB-W0-MAP-20261109/REPORT.md": {
+    "mtime": 1794406659.8406332,
+    "seen": 1794408680.5342684,
+    "ast_hash": "f05f630e183da97a937a71cb838952df",
+    "semantic_hash": ""
+  },
+  ".mece/cells/STAB-W0B-CURRICULUM-20261109/REPORT.md": {
+    "mtime": 1794406660.0069716,
+    "seen": 1794408680.5342684,
+    "ast_hash": "6672ce7f9eb603aa55ecadc291a73f18",
+    "semantic_hash": ""
+  },
+  ".mece/cells/STAB-W0B-FIXTURE-20261109/REPORT.md": {
+    "mtime": 1794406660.1779964,
+    "seen": 1794408680.5342684,
+    "ast_hash": "88ab7745f08025a60a74892e1a5bb1e8",
+    "semantic_hash": ""
+  },
+  ".mece/cells/STAB-W0B-GAME-20261109/REPORT.md": {
+    "mtime": 1794406660.3548517,
+    "seen": 1794408680.5342684,
+    "ast_hash": "911458f4b98341bd05886c2280a65ea1",
+    "semantic_hash": ""
+  },
+  ".mece/cells/STAB-W0B-GRAPH-20261109/REPORT.md": {
+    "mtime": 1794406660.4848518,
+    "seen": 1794408680.5342684,
+    "ast_hash": "79c1fa9d08998293fbcb6f40a4e608bd",
+    "semantic_hash": ""
+  },
+  ".mece/cells/STAB-W0B-HTTP-20261109/REPORT.md": {
+    "mtime": 1794406660.6226215,
+    "seen": 1794408680.5342684,
+    "ast_hash": "9d1fbc9c647e35ba0ffbcd13c7cd7a39",
+    "semantic_hash": ""
+  },
+  ".mece/cells/STAB-W1-RULES-20261110/REPORT.md": {
+    "mtime": 1794406660.7505887,
+    "seen": 1794408680.5342684,
+    "ast_hash": "93d1439c8d81982ce06726ceb54fcada",
+    "semantic_hash": ""
+  },
+  ".mece/cells/STAB-W2-SHELL-20261110/REPORT.md": {
+    "mtime": 1794406660.8754382,
+    "seen": 1794408680.5342684,
+    "ast_hash": "5239b160324c6069fb7a642f1656965e",
+    "semantic_hash": ""
+  },
+  ".mece/runs/STAB-W0C-20261110/RESULT.md": {
+    "mtime": 1794406662.7711613,
+    "seen": 1794408680.5836086,
+    "ast_hash": "8bca61aee06754e7bc031672b8ec6ffd",
+    "semantic_hash": ""
+  },
+  "docs/architecture-stabilization-plan-2026-11-09.md": {
+    "mtime": 1794406657.3710976,
+    "seen": 1794408680.6636817,
+    "ast_hash": "d26ecb13d042c3e8b0f2d2874c791fa1",
+    "semantic_hash": ""
+  },
+  "docs/maintenance/claude-code-handoff-2026-11-10.md": {
+    "mtime": 1794406657.5224285,
+    "seen": 1794408680.6858432,
+    "ast_hash": "59ce00b0147931fdbc1233f838ab1b38",
+    "semantic_hash": ""
+  },
+  "docs/maintenance/index.md": {
+    "mtime": 1794406703.2865386,
+    "seen": 1794408680.6858432,
+    "ast_hash": "c69571ce3764f57eb282e87a60cf20c5",
+    "semantic_hash": ""
+  },
+  "docs/maintenance/merge-release.md": {
+    "mtime": 1794406657.8512526,
+    "seen": 1794408680.6858432,
+    "ast_hash": "147e87406f7e16f3b311c83c3adc5c12",
+    "semantic_hash": ""
+  },
+  "docs/maintenance/modules/assessment-rules.md": {
+    "mtime": 1794406658.3974779,
+    "seen": 1794408680.6858432,
+    "ast_hash": "78154b425f005a2aa87345e8e2bb70c0",
+    "semantic_hash": ""
+  },
+  "docs/maintenance/modules/game-runtime.md": {
+    "mtime": 1794406658.5383599,
+    "seen": 1794408680.6858432,
+    "ast_hash": "970dc2133609fa5de50a7354f861d4d9",
+    "semantic_hash": ""
+  },
+  "docs/maintenance/modules/learning-services.md": {
+    "mtime": 1794406658.660408,
+    "seen": 1794408680.6858432,
+    "ast_hash": "df1b652b045a074d842f1eff3e1cfd72",
+    "semantic_hash": ""
+  },
+  "docs/maintenance/modules/packaging.md": {
+    "mtime": 1794406658.820369,
+    "seen": 1794408680.6858432,
+    "ast_hash": "b4c3a33b5235b966b4a7973dfb13fe52",
+    "semantic_hash": ""
+  },
+  "docs/maintenance/modules/shell-navigation.md": {
+    "mtime": 1794406658.990806,
+    "seen": 1794408680.6858432,
+    "ast_hash": "2a7e709670c45baac4456ba00c174186",
+    "semantic_hash": ""
+  },
+  "docs/maintenance/stabilization-followup-2026-11-09.md": {
+    "mtime": 1794406673.948869,
+    "seen": 1794408680.6858432,
+    "ast_hash": "404080e5958231852a681db7ebf0260f",
+    "semantic_hash": ""
+  },
+  "docs/maintenance/stabilization-status-2026-11-09.md": {
+    "mtime": 1794406658.1470265,
+    "seen": 1794408680.6858432,
+    "ast_hash": "677ecaddc972323b0acb1b8ea4cb72df",
+    "semantic_hash": ""
+  },
+  "docs/maintenance/validation.md": {
+    "mtime": 1794406658.270816,
+    "seen": 1794408680.6858432,
+    "ast_hash": "5906495c16806a09b484d405647f49bc",
+    "semantic_hash": ""
+  },
   "apps/b21-school-operations/package-lock.json": {
     "mtime": 1794362049.9456167,
     "seen": 1794365815.2584734,
