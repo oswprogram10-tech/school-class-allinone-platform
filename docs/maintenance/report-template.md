@@ -65,4 +65,5 @@
 | inquiry test_13 시간 초과 | `test_firebase_inquiry` `test_13_inquiry_engine_game_entry_join_and_ticket_flow`가 HTTP 5초 시간 초과 | 전체 실행 중 부하. 단독 실행은 통과, 바꾸기 전 코드에서도 같음 | 단독 실행 통과 |
 | 백업 에뮬레이터 시간 | 백업 에뮬레이터 묶음에서 `'running' != 'complete'` 2건 | 전체 회귀 직후 이어 실행해 백업이 시간 안에 끝나지 않음. 스크립트가 첫 실패에서 멈춰 뒤 묶음은 실행되지 않음 | 같은 묶음의 Firebase CI 통과 |
 | 새 작업 폴더 `dist/` 없음 | `test_game_execution_status` setUpClass 오류 | git이 무시하는 `dist/`가 새 작업 폴더에 없음 | `dist/`를 만든 뒤 통과 |
+| CI 결과물 업로드 오류 | 시험 단계는 모두 통과했는데 결과물 업로드 단계에서 `Failed to CreateArtifact ... "<!DOCTYPE "... is not valid JSON`, 5번 재시도 후 실패 | GitHub 결과물 저장 서비스 장애. 그 커밋의 패키지 결과물은 저장되지 않음 | 실패 단계가 업로드뿐인지 확인. 패키지가 필요하면 그 run을 다시 실행하고, 더 새로운 main 검사가 통과했으면 그것으로 대신함(main #114 → #116) |
 | CI 우분투 미러 DNS | OCR 설치 단계에서 `Temporary failure resolving 'azure.archive.ubuntu.com'`, 뒤 시험 전부 skip | GitHub 실행기 네트워크 문제 | PR #27부터 [apt_install.sh](../../scripts/ci/apt_install.sh)가 최대 3번 다시 시도. 그래도 실패하면 실패한 작업만 다시 실행 |
