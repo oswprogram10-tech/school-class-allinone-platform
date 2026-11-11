@@ -1,9 +1,33 @@
 ---
 feature_id: game-runtime
-reviewed_commit: 586cdb4b3cf2e832fe77d17244c5634cb2bd773b
+reviewed_commit: 177c82a99e95bf41a1396ef5c2501c2d6796aeb4
 environments: [local, cloud]
-entrypoints: [서버/game_runtime.py, 교사용_프로그램/game-hub.html]
-related_checks: [tests/test_game_security.js, tests/test_game_hub.js, tests/test_game_gateway.js, tests/test_game_runtime.py, tests/test_edu_runner_build_copy.py]
+entrypoints: [서버/game_runtime.py, 서버/game_api.py, 교사용_프로그램/game-hub.html]
+public_contracts: [GameRuntime.start, GameRuntime.stop, GameRuntime.release, GameRuntime.status, GameRuntime.health, proxy_ticket, verify_proxy_ticket, /api/games/status, /api/games/participation]
+read_first:
+  - 서버/game_runtime.py
+  - 서버/game_registry.py
+  - tests/test_game_runtime.py
+allowed_edits:
+  - 서버/game_runtime.py
+  - 서버/game_registry.py
+  - 서버/game_api.py
+  - 교사용_프로그램/game-hub.js
+  - 교사용_프로그램/game-hub.html
+  - tests/test_game_*.py
+  - tests/test_game_*.js
+invariants:
+  - 학생은 8000 인증 gateway를 거쳐서만 게임에 들어간다
+  - 학급 연결(scope)과 프로세스 소유권 검사를 완화하지 않는다
+  - 정적 게임은 엔트리 파일이 있을 때만 실행 중으로 보고한다
+  - 게임 통합 검사는 격리된 자료 경로에서만 실행한다(기본 자료 경로면 거부)
+deploy_paths:
+  - "학교 zip: ROOT_DIRS의 게임_서버, 교사용_프로그램, 서버"
+  - "Cloud Run: cloud/Dockerfile COPY(게임_서버/game_gateway.js, 교사용_프로그램/edu-runner-3d 등)"
+quick_checks:
+  - python -B -m unittest discover -s tests -p test_game_runtime.py
+  - node --test tests/test_game_hub.js tests/test_game_gateway.js tests/test_game_security.js
+related_checks: [tests/test_game_security.js, tests/test_game_hub.js, tests/test_game_gateway.js, tests/test_game_runtime.py, tests/test_game_registry.py, tests/test_edu_runner_build_copy.py]
 ---
 
 # 게임 실행·소유권
