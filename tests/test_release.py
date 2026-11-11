@@ -57,9 +57,16 @@ class ReleaseTests(unittest.TestCase):
         self.assertFalse(eligible("RELEASE_NOTES_4.0.md"))
         self.assertTrue(eligible("docs/releases/RELEASE_NOTES_3.1.md"))
         self.assertTrue(eligible("docs/3.0/installation.md"))
-        # Maintenance cards and the stabilization audit are developer records, not school files.
+        # Only user guides, release notes and README-linked docs ship; developer records stay out.
+        for path in ["docs/3.0/student.md", "docs/releases/RELEASE_NOTES_4.1.md", "docs/architecture.md",
+                     "docs/app-integration-contract.md", "docs/online-upload-preparation.md",
+                     "docs/online-stage2-results-2026-10-20.md", "docs/local-online-direct-migration-v3.md"]:
+            self.assertTrue(eligible(path))
         for path in ["docs/maintenance/index.md", "docs/maintenance/modules/packaging.md",
-                     "docs/architecture-stabilization-plan-2026-11-09.md"]:
+                     "docs/architecture-stabilization-plan-2026-11-09.md",
+                     "docs/ui-screens/UI-PLT-02/teacher-records-light-390.png", "docs/public-home-release-2026-10-24.json",
+                     "docs/releases/b21-b22-preparation-2026-10-29.json", "docs/releases/RELEASE_NOTES_4.1.md.bak",
+                     "docs/research/notes.md", "docs/design/tokens.json", "docs/offline-app/plan.md"]:
             self.assertFalse(eligible(path))
         # Only the shared question rules, response analysis and AI item normalization leave cloud/;
         # other online code stays out.
