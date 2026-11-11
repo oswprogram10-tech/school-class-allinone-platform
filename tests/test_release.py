@@ -57,9 +57,12 @@ class ReleaseTests(unittest.TestCase):
         self.assertFalse(eligible("RELEASE_NOTES_4.0.md"))
         self.assertTrue(eligible("docs/releases/RELEASE_NOTES_3.1.md"))
         self.assertTrue(eligible("docs/3.0/installation.md"))
-        # Only the shared question rules leave cloud/; other online code stays out.
+        # Only the shared question rules, response analysis and AI item normalization leave cloud/;
+        # other online code stays out.
         self.assertTrue(eligible("cloud/__init__.py"))
         self.assertTrue(eligible("cloud/question_types.py"))
+        self.assertTrue(eligible("cloud/learning_analysis.py"))
+        self.assertTrue(eligible("cloud/authoring_items.py"))
         for path in ["cloud/assessment_data.py", "cloud/api_server.py", "cloud/Dockerfile", "cloud/site/index.html"]:
             self.assertFalse(eligible(path))
 
@@ -72,7 +75,7 @@ class ReleaseTests(unittest.TestCase):
                 names=archive.namelist()
                 prefix=names[0].split("/",1)[0]+"/"
                 self.assertEqual(sorted(n[len(prefix):] for n in names if n.startswith(prefix+"cloud/")),
-                                 ["cloud/__init__.py","cloud/question_types.py"])
+                                 ["cloud/__init__.py","cloud/authoring_items.py","cloud/learning_analysis.py","cloud/question_types.py"])
                 manifest=json.loads(archive.read(prefix+"release-manifest.json"))
                 archive.extractall(extracted)
             app=extracted/prefix.rstrip("/")

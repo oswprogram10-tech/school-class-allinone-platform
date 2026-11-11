@@ -12,6 +12,7 @@ grades, points, assignments or support access.
 import uuid
 from datetime import datetime, timezone
 
+from . import class_roster
 from .identity import IdentityError
 from .learning_common import iso as _iso, safe_id as _safe_id, text as _text
 
@@ -207,29 +208,7 @@ class SeatingChartService:
         return (snap.to_dict() or {}).get("name", "") if snap.exists else ""
 
     def _roster(self, class_id):
-        members = []
-        for snap in self.db.collection("classMemberships").where("class_id", "==", class_id).stream():
-            data = snap.to_dict() or {}
-            if data.get("active") is not True:
-                continue
-            student_id = data.get("student_id")
-            if not isinstance(student_id, str) or not student_id:
-                continue
-            student_snap = self.db.collection("students").document(student_id).get()
-            student = student_snap.to_dict() if student_snap.exists else {}
-            if (student or {}).get("active") is not True:
-                continue
-            members.append({"student_id": student_id, "name": student.get("name", "학생"),
-                            "number": data.get("number", "")})
-
-        def order(item):
-            try:
-                return (0, int(item["number"]), item["name"])
-            except (TypeError, ValueError):
-                return (1, 0, item["name"])
-
-        members.sort(key=order)
-        return members
+        return class_roster.active_roster(self.db, class_id)
 
     def _member_ok(self, class_id, student_id, tx=None):
         ref = self.db.collection("classMemberships").document(f"{class_id}__{student_id}")

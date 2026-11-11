@@ -1,0 +1,1517 @@
+{
+ "cases": [
+  {
+   "args": [
+    {
+     "body": "합성 탐구 자료\n\n위 내용을 바탕으로 과학 현상의 원인과 특징을 조건에 맞추어 서술하시오.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "핵심 원리와 원인을 명시하고 관찰 사실과 연결하여 논리적으로 서술함.",
+     "question_config": "{}",
+     "question_type": "essay",
+     "rubrics": [
+      {
+       "label": "개념 이해",
+       "level_guide": "{\"0\": \"미서술\", \"2\": \"부분 설명\", \"4\": \"원리를 명확하게 설명함\"}",
+       "max_score": 4,
+       "student_description": "핵심 개념과 원리를 올바르게 설명했는지 평가합니다."
+      },
+      {
+       "label": "근거 제시",
+       "level_guide": "{\"0\": \"근거 없음\", \"3\": \"근거 불충분\", \"6\": \"타당한 근거 제시\"}",
+       "max_score": 6,
+       "student_description": "자료에서 근거를 타당하게 추출했는지 평가합니다."
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 essay 문항",
+     "unit": "단원 탐구"
+    },
+    "essay"
+   ],
+   "expected": {
+    "result": {
+     "body": "합성 탐구 자료\n\n위 내용을 바탕으로 과학 현상의 원인과 특징을 조건에 맞추어 서술하시오.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "핵심 원리와 원인을 명시하고 관찰 사실과 연결하여 논리적으로 서술함.",
+     "question_config": {},
+     "question_type": "essay",
+     "rubrics": [
+      {
+       "label": "개념 이해",
+       "level_guide": {
+        "0": "미서술",
+        "2": "부분 설명",
+        "4": "원리를 명확하게 설명함"
+       },
+       "max_score": 4,
+       "student_description": "핵심 개념과 원리를 올바르게 설명했는지 평가합니다."
+      },
+      {
+       "label": "근거 제시",
+       "level_guide": {
+        "0": "근거 없음",
+        "3": "근거 불충분",
+        "6": "타당한 근거 제시"
+       },
+       "max_score": 6,
+       "student_description": "자료에서 근거를 타당하게 추출했는지 평가합니다."
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 essay 문항",
+     "unit": "단원 탐구"
+    }
+   },
+   "name": "essay encoded config and guides"
+  },
+  {
+   "args": [
+    {
+     "body": "물이 표면에서 기체로 날아가는 현상을 [[blank:b1]](이)라고 하며, 온도가 [[blank:b2]]수록 더 활발하게 일어난다.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "b1: 증발, b2: 높을",
+     "question_config": "{\"blanks\": [{\"acceptable_answers\": [\"증발현상\"], \"canonical_answer\": \"증발\", \"id\": \"b1\", \"max_score\": 2}, {\"acceptable_answers\": [\"높을수록\"], \"canonical_answer\": \"높을\", \"id\": \"b2\", \"max_score\": 3}], \"explanation\": \"증발은 액체가 기체로 변하는 것이며 온도가 높을수록 활발해집니다.\", \"max_score\": 5}",
+     "question_type": "fill_in_blank",
+     "rubrics": [
+      {
+       "label": "문항 배점",
+       "level_guide": "{}",
+       "max_score": 5,
+       "student_description": "괄호형 정답 배점"
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 fill_in_blank 문항",
+     "unit": "단원 탐구"
+    },
+    "fill_in_blank"
+   ],
+   "expected": {
+    "result": {
+     "body": "물이 표면에서 기체로 날아가는 현상을 [[blank:b1]](이)라고 하며, 온도가 [[blank:b2]]수록 더 활발하게 일어난다.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "b1: 증발, b2: 높을",
+     "question_config": {
+      "blanks": [
+       {
+        "acceptable_answers": [
+         "증발현상"
+        ],
+        "canonical_answer": "증발",
+        "id": "b1",
+        "max_score": 2
+       },
+       {
+        "acceptable_answers": [
+         "높을수록"
+        ],
+        "canonical_answer": "높을",
+        "id": "b2",
+        "max_score": 3
+       }
+      ],
+      "explanation": "증발은 액체가 기체로 변하는 것이며 온도가 높을수록 활발해집니다.",
+      "max_score": 5
+     },
+     "question_type": "fill_in_blank",
+     "rubrics": [
+      {
+       "label": "문항 배점",
+       "level_guide": {},
+       "max_score": 5,
+       "student_description": "괄호형 정답 배점"
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 fill_in_blank 문항",
+     "unit": "단원 탐구"
+    }
+   },
+   "name": "fill_in_blank encoded config and guides"
+  },
+  {
+   "args": [
+    {
+     "body": "왼쪽의 현상과 오른쪽의 알맞은 설명을 바르게 연결하시오.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "증발 -> 액체가 기체로 변화, 응결 -> 기체가 액체로 변화",
+     "question_config": "{\"left_items\": [{\"id\": \"ml_3c9d1e7a\", \"text\": \"젖은 빨래가 마르는 현상\"}, {\"id\": \"ml_5b2f8a41\", \"text\": \"차가운 음료 캔 표면의 물방울\"}], \"max_score\": 6, \"pairs\": [{\"left_id\": \"ml_3c9d1e7a\", \"right_id\": \"mr_d84f2b16\"}, {\"left_id\": \"ml_5b2f8a41\", \"right_id\": \"mr_e61a9c35\"}], \"points_per_pair\": 2, \"right_items\": [{\"id\": \"mr_d84f2b16\", \"text\": \"표면의 물이 기체로 날아가는 증발\"}, {\"id\": \"mr_e61a9c35\", \"text\": \"공기 중 수증기가 냉각되어 맺히는 응결\"}]}",
+     "question_type": "matching",
+     "rubrics": [
+      {
+       "label": "문항 배점",
+       "level_guide": "{}",
+       "max_score": 6,
+       "student_description": "연결형 정답 배점"
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 matching 문항",
+     "unit": "단원 탐구"
+    },
+    "matching"
+   ],
+   "expected": {
+    "result": {
+     "body": "왼쪽의 현상과 오른쪽의 알맞은 설명을 바르게 연결하시오.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "증발 -> 액체가 기체로 변화, 응결 -> 기체가 액체로 변화",
+     "question_config": {
+      "left_items": [
+       {
+        "id": "ml_3c9d1e7a",
+        "text": "젖은 빨래가 마르는 현상"
+       },
+       {
+        "id": "ml_5b2f8a41",
+        "text": "차가운 음료 캔 표면의 물방울"
+       }
+      ],
+      "max_score": 6,
+      "pairs": [
+       {
+        "left_id": "ml_3c9d1e7a",
+        "right_id": "mr_d84f2b16"
+       },
+       {
+        "left_id": "ml_5b2f8a41",
+        "right_id": "mr_e61a9c35"
+       }
+      ],
+      "points_per_pair": 2,
+      "right_items": [
+       {
+        "id": "mr_d84f2b16",
+        "text": "표면의 물이 기체로 날아가는 증발"
+       },
+       {
+        "id": "mr_e61a9c35",
+        "text": "공기 중 수증기가 냉각되어 맺히는 응결"
+       }
+      ]
+     },
+     "question_type": "matching",
+     "rubrics": [
+      {
+       "label": "문항 배점",
+       "level_guide": {},
+       "max_score": 6,
+       "student_description": "연결형 정답 배점"
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 matching 문항",
+     "unit": "단원 탐구"
+    }
+   },
+   "name": "matching encoded config and guides"
+  },
+  {
+   "args": [
+    {
+     "body": "다음 중 과학에서 일어나는 상태 변화의 예시로 가장 알맞은 것은 무엇입니까?",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "opt_2: 온도가 높아지면 액체가 기체로 증발한다.",
+     "question_config": "{\"correct_option_id\": \"opt_2\", \"explanation\": \"온도가 높아지면 증발 속도가 증가하므로 2번이 바른 설명입니다.\", \"max_score\": 5, \"options\": [{\"id\": \"opt_1\", \"text\": \"온도가 낮아지면 물이 수증기로 변한다.\"}, {\"id\": \"opt_2\", \"text\": \"온도가 높아지면 액체가 기체로 증발한다.\"}, {\"id\": \"opt_3\", \"text\": \"바람이 불지 않을 때 빨래가 더 빨리 마른다.\"}, {\"id\": \"opt_4\", \"text\": \"얼음이 녹으면 부피가 크게 증가한다.\"}]}",
+     "question_type": "multiple_choice",
+     "rubrics": [
+      {
+       "label": "문항 배점",
+       "level_guide": "{}",
+       "max_score": 5,
+       "student_description": "선다형 정답 배점"
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 multiple_choice 문항",
+     "unit": "단원 탐구"
+    },
+    "multiple_choice"
+   ],
+   "expected": {
+    "result": {
+     "body": "다음 중 과학에서 일어나는 상태 변화의 예시로 가장 알맞은 것은 무엇입니까?",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "opt_2: 온도가 높아지면 액체가 기체로 증발한다.",
+     "question_config": {
+      "correct_option_id": "opt_2",
+      "explanation": "온도가 높아지면 증발 속도가 증가하므로 2번이 바른 설명입니다.",
+      "max_score": 5,
+      "options": [
+       {
+        "id": "opt_1",
+        "text": "온도가 낮아지면 물이 수증기로 변한다."
+       },
+       {
+        "id": "opt_2",
+        "text": "온도가 높아지면 액체가 기체로 증발한다."
+       },
+       {
+        "id": "opt_3",
+        "text": "바람이 불지 않을 때 빨래가 더 빨리 마른다."
+       },
+       {
+        "id": "opt_4",
+        "text": "얼음이 녹으면 부피가 크게 증가한다."
+       }
+      ]
+     },
+     "question_type": "multiple_choice",
+     "rubrics": [
+      {
+       "label": "문항 배점",
+       "level_guide": {},
+       "max_score": 5,
+       "student_description": "선다형 정답 배점"
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 multiple_choice 문항",
+     "unit": "단원 탐구"
+    }
+   },
+   "name": "multiple_choice encoded config and guides"
+  },
+  {
+   "args": [
+    {
+     "body": "다음 과학 탐구 실험의 올바른 진행 순서대로 나열하시오.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "item_1 -> item_2 -> item_3",
+     "question_config": "{\"explanation\": \"실험 준비 -> 조건 조작 및 대조 -> 결과 측정 및 비교 순서로 진행합니다.\", \"items\": [{\"id\": \"ord_4f1c9a2e\", \"text\": \"같은 크기의 두 접시에 같은 양의 물을 담는다.\"}, {\"id\": \"ord_b83d0e57\", \"text\": \"한 접시는 햇빛에, 다른 접시는 그늘에 둔다.\"}, {\"id\": \"ord_19e6c7f4\", \"text\": \"일정 시간 후 두 접시에 남은 물의 양을 비교한다.\"}], \"max_score\": 5, \"scoring_mode\": \"exact\"}",
+     "question_type": "ordering",
+     "rubrics": [
+      {
+       "label": "문항 배점",
+       "level_guide": "{}",
+       "max_score": 5,
+       "student_description": "배열형 정답 배점"
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 ordering 문항",
+     "unit": "단원 탐구"
+    },
+    "ordering"
+   ],
+   "expected": {
+    "result": {
+     "body": "다음 과학 탐구 실험의 올바른 진행 순서대로 나열하시오.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "item_1 -> item_2 -> item_3",
+     "question_config": {
+      "explanation": "실험 준비 -> 조건 조작 및 대조 -> 결과 측정 및 비교 순서로 진행합니다.",
+      "items": [
+       {
+        "id": "ord_4f1c9a2e",
+        "text": "같은 크기의 두 접시에 같은 양의 물을 담는다."
+       },
+       {
+        "id": "ord_b83d0e57",
+        "text": "한 접시는 햇빛에, 다른 접시는 그늘에 둔다."
+       },
+       {
+        "id": "ord_19e6c7f4",
+        "text": "일정 시간 후 두 접시에 남은 물의 양을 비교한다."
+       }
+      ],
+      "max_score": 5,
+      "scoring_mode": "exact"
+     },
+     "question_type": "ordering",
+     "rubrics": [
+      {
+       "label": "문항 배점",
+       "level_guide": {},
+       "max_score": 5,
+       "student_description": "배열형 정답 배점"
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 ordering 문항",
+     "unit": "단원 탐구"
+    }
+   },
+   "name": "ordering encoded config and guides"
+  },
+  {
+   "args": [
+    {
+     "body": "액체 상태의 물이 표면에서 서서히 기체 상태인 수증기로 변하는 현상을 무엇이라고 하는지 쓰시오.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "증발",
+     "question_config": "{\"acceptable_answers\": [\"증발 현상\"], \"canonical_answer\": \"증발\", \"case_sensitive\": false, \"explanation\": \"액체 표면에서 분자가 기화하는 현상을 증발이라고 합니다.\", \"max_score\": 5}",
+     "question_type": "short_answer",
+     "rubrics": [
+      {
+       "label": "문항 배점",
+       "level_guide": "{}",
+       "max_score": 5,
+       "student_description": "단답형 정답 배점"
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 short_answer 문항",
+     "unit": "단원 탐구"
+    },
+    "short_answer"
+   ],
+   "expected": {
+    "result": {
+     "body": "액체 상태의 물이 표면에서 서서히 기체 상태인 수증기로 변하는 현상을 무엇이라고 하는지 쓰시오.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "증발",
+     "question_config": {
+      "acceptable_answers": [
+       "증발 현상"
+      ],
+      "canonical_answer": "증발",
+      "case_sensitive": false,
+      "explanation": "액체 표면에서 분자가 기화하는 현상을 증발이라고 합니다.",
+      "max_score": 5
+     },
+     "question_type": "short_answer",
+     "rubrics": [
+      {
+       "label": "문항 배점",
+       "level_guide": {},
+       "max_score": 5,
+       "student_description": "단답형 정답 배점"
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 short_answer 문항",
+     "unit": "단원 탐구"
+    }
+   },
+   "name": "short_answer encoded config and guides"
+  },
+  {
+   "args": [
+    {
+     "body": "다음 설명이 맞으면 참(O), 틀리면 거짓(X)을 선택하시오.\n\n'과학 현상에서 온도가 높을수록 분자 운동이 활발해진다.'",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "참 (O)",
+     "question_config": "{\"correct_answer\": true, \"explanation\": \"온도가 높아질수록 분자의 열운동 에너지가 증가하므로 참입니다.\", \"max_score\": 5}",
+     "question_type": "true_false",
+     "rubrics": [
+      {
+       "label": "문항 배점",
+       "level_guide": "{}",
+       "max_score": 5,
+       "student_description": "진위형 정답 배점"
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 true_false 문항",
+     "unit": "단원 탐구"
+    },
+    "true_false"
+   ],
+   "expected": {
+    "result": {
+     "body": "다음 설명이 맞으면 참(O), 틀리면 거짓(X)을 선택하시오.\n\n'과학 현상에서 온도가 높을수록 분자 운동이 활발해진다.'",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "참 (O)",
+     "question_config": {
+      "correct_answer": true,
+      "explanation": "온도가 높아질수록 분자의 열운동 에너지가 증가하므로 참입니다.",
+      "max_score": 5
+     },
+     "question_type": "true_false",
+     "rubrics": [
+      {
+       "label": "문항 배점",
+       "level_guide": {},
+       "max_score": 5,
+       "student_description": "진위형 정답 배점"
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 true_false 문항",
+     "unit": "단원 탐구"
+    }
+   },
+   "name": "true_false encoded config and guides"
+  },
+  {
+   "args": [
+    {
+     "body": "합성 탐구 자료\n\n위 내용을 바탕으로 과학 현상의 원인과 특징을 조건에 맞추어 서술하시오.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "핵심 원리와 원인을 명시하고 관찰 사실과 연결하여 논리적으로 서술함.",
+     "question_config": {},
+     "question_type": "essay",
+     "rubrics": [
+      {
+       "label": "개념 이해",
+       "level_guide": {
+        "0": "미서술",
+        "2": "부분 설명",
+        "4": "원리를 명확하게 설명함"
+       },
+       "max_score": 4,
+       "student_description": "핵심 개념과 원리를 올바르게 설명했는지 평가합니다."
+      },
+      {
+       "label": "근거 제시",
+       "level_guide": {
+        "0": "근거 없음",
+        "3": "근거 불충분",
+        "6": "타당한 근거 제시"
+       },
+       "max_score": 6,
+       "student_description": "자료에서 근거를 타당하게 추출했는지 평가합니다."
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 essay 문항",
+     "unit": "단원 탐구"
+    },
+    "essay"
+   ],
+   "expected": {
+    "result": {
+     "body": "합성 탐구 자료\n\n위 내용을 바탕으로 과학 현상의 원인과 특징을 조건에 맞추어 서술하시오.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "핵심 원리와 원인을 명시하고 관찰 사실과 연결하여 논리적으로 서술함.",
+     "question_config": {},
+     "question_type": "essay",
+     "rubrics": [
+      {
+       "label": "개념 이해",
+       "level_guide": {
+        "0": "미서술",
+        "2": "부분 설명",
+        "4": "원리를 명확하게 설명함"
+       },
+       "max_score": 4,
+       "student_description": "핵심 개념과 원리를 올바르게 설명했는지 평가합니다."
+      },
+      {
+       "label": "근거 제시",
+       "level_guide": {
+        "0": "근거 없음",
+        "3": "근거 불충분",
+        "6": "타당한 근거 제시"
+       },
+       "max_score": 6,
+       "student_description": "자료에서 근거를 타당하게 추출했는지 평가합니다."
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 essay 문항",
+     "unit": "단원 탐구"
+    }
+   },
+   "name": "essay already decoded"
+  },
+  {
+   "args": [
+    [
+     "essay"
+    ],
+    "essay"
+   ],
+   "expected": {
+    "error": {
+     "message": "AI 문항 형식이 올바르지 않습니다.",
+     "type": "QuestionValidationError"
+    }
+   },
+   "name": "not an object"
+  },
+  {
+   "args": [
+    null,
+    "essay"
+   ],
+   "expected": {
+    "error": {
+     "message": "AI 문항 형식이 올바르지 않습니다.",
+     "type": "QuestionValidationError"
+    }
+   },
+   "name": "none"
+  },
+  {
+   "args": [
+    {
+     "body": "합성 탐구 자료\n\n위 내용을 바탕으로 과학 현상의 원인과 특징을 조건에 맞추어 서술하시오.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "핵심 원리와 원인을 명시하고 관찰 사실과 연결하여 논리적으로 서술함.",
+     "question_config": "{}",
+     "question_type": "essay",
+     "rubrics": [
+      {
+       "label": "개념 이해",
+       "level_guide": "{\"0\": \"미서술\", \"2\": \"부분 설명\", \"4\": \"원리를 명확하게 설명함\"}",
+       "max_score": 4,
+       "student_description": "핵심 개념과 원리를 올바르게 설명했는지 평가합니다."
+      },
+      {
+       "label": "근거 제시",
+       "level_guide": "{\"0\": \"근거 없음\", \"3\": \"근거 불충분\", \"6\": \"타당한 근거 제시\"}",
+       "max_score": 6,
+       "student_description": "자료에서 근거를 타당하게 추출했는지 평가합니다."
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 essay 문항",
+     "unit": "단원 탐구"
+    },
+    "true_false"
+   ],
+   "expected": {
+    "error": {
+     "message": "AI가 요청한 문항 유형과 다른 문항을 반환했습니다.",
+     "type": "QuestionValidationError"
+    }
+   },
+   "name": "type differs"
+  },
+  {
+   "args": [
+    {
+     "body": "합성 탐구 자료\n\n위 내용을 바탕으로 과학 현상의 원인과 특징을 조건에 맞추어 서술하시오.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "핵심 원리와 원인을 명시하고 관찰 사실과 연결하여 논리적으로 서술함.",
+     "question_config": "{}",
+     "rubrics": [
+      {
+       "label": "개념 이해",
+       "level_guide": "{\"0\": \"미서술\", \"2\": \"부분 설명\", \"4\": \"원리를 명확하게 설명함\"}",
+       "max_score": 4,
+       "student_description": "핵심 개념과 원리를 올바르게 설명했는지 평가합니다."
+      },
+      {
+       "label": "근거 제시",
+       "level_guide": "{\"0\": \"근거 없음\", \"3\": \"근거 불충분\", \"6\": \"타당한 근거 제시\"}",
+       "max_score": 6,
+       "student_description": "자료에서 근거를 타당하게 추출했는지 평가합니다."
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 essay 문항",
+     "unit": "단원 탐구"
+    },
+    "essay"
+   ],
+   "expected": {
+    "error": {
+     "message": "AI가 요청한 문항 유형과 다른 문항을 반환했습니다.",
+     "type": "QuestionValidationError"
+    }
+   },
+   "name": "missing type"
+  },
+  {
+   "args": [
+    {
+     "body": "합성 탐구 자료\n\n위 내용을 바탕으로 과학 현상의 원인과 특징을 조건에 맞추어 서술하시오.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "핵심 원리와 원인을 명시하고 관찰 사실과 연결하여 논리적으로 서술함.",
+     "question_config": "{",
+     "question_type": "essay",
+     "rubrics": [
+      {
+       "label": "개념 이해",
+       "level_guide": "{\"0\": \"미서술\", \"2\": \"부분 설명\", \"4\": \"원리를 명확하게 설명함\"}",
+       "max_score": 4,
+       "student_description": "핵심 개념과 원리를 올바르게 설명했는지 평가합니다."
+      },
+      {
+       "label": "근거 제시",
+       "level_guide": "{\"0\": \"근거 없음\", \"3\": \"근거 불충분\", \"6\": \"타당한 근거 제시\"}",
+       "max_score": 6,
+       "student_description": "자료에서 근거를 타당하게 추출했는지 평가합니다."
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 essay 문항",
+     "unit": "단원 탐구"
+    },
+    "essay"
+   ],
+   "expected": {
+    "error": {
+     "message": "AI 문항 세부 설정이 JSON 형식이 아닙니다.",
+     "type": "QuestionValidationError"
+    }
+   },
+   "name": "config bad json"
+  },
+  {
+   "args": [
+    {
+     "body": "합성 탐구 자료\n\n위 내용을 바탕으로 과학 현상의 원인과 특징을 조건에 맞추어 서술하시오.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "핵심 원리와 원인을 명시하고 관찰 사실과 연결하여 논리적으로 서술함.",
+     "question_config": "[]",
+     "question_type": "essay",
+     "rubrics": [
+      {
+       "label": "개념 이해",
+       "level_guide": "{\"0\": \"미서술\", \"2\": \"부분 설명\", \"4\": \"원리를 명확하게 설명함\"}",
+       "max_score": 4,
+       "student_description": "핵심 개념과 원리를 올바르게 설명했는지 평가합니다."
+      },
+      {
+       "label": "근거 제시",
+       "level_guide": "{\"0\": \"근거 없음\", \"3\": \"근거 불충분\", \"6\": \"타당한 근거 제시\"}",
+       "max_score": 6,
+       "student_description": "자료에서 근거를 타당하게 추출했는지 평가합니다."
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 essay 문항",
+     "unit": "단원 탐구"
+    },
+    "essay"
+   ],
+   "expected": {
+    "error": {
+     "message": "AI 문항 세부 설정이 객체 형식이 아닙니다.",
+     "type": "QuestionValidationError"
+    }
+   },
+   "name": "config json list"
+  },
+  {
+   "args": [
+    {
+     "body": "합성 탐구 자료\n\n위 내용을 바탕으로 과학 현상의 원인과 특징을 조건에 맞추어 서술하시오.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "핵심 원리와 원인을 명시하고 관찰 사실과 연결하여 논리적으로 서술함.",
+     "question_config": [],
+     "question_type": "essay",
+     "rubrics": [
+      {
+       "label": "개념 이해",
+       "level_guide": "{\"0\": \"미서술\", \"2\": \"부분 설명\", \"4\": \"원리를 명확하게 설명함\"}",
+       "max_score": 4,
+       "student_description": "핵심 개념과 원리를 올바르게 설명했는지 평가합니다."
+      },
+      {
+       "label": "근거 제시",
+       "level_guide": "{\"0\": \"근거 없음\", \"3\": \"근거 불충분\", \"6\": \"타당한 근거 제시\"}",
+       "max_score": 6,
+       "student_description": "자료에서 근거를 타당하게 추출했는지 평가합니다."
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 essay 문항",
+     "unit": "단원 탐구"
+    },
+    "essay"
+   ],
+   "expected": {
+    "error": {
+     "message": "AI 문항 세부 설정이 객체 형식이 아닙니다.",
+     "type": "QuestionValidationError"
+    }
+   },
+   "name": "config list"
+  },
+  {
+   "args": [
+    {
+     "body": "합성 탐구 자료\n\n위 내용을 바탕으로 과학 현상의 원인과 특징을 조건에 맞추어 서술하시오.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "핵심 원리와 원인을 명시하고 관찰 사실과 연결하여 논리적으로 서술함.",
+     "question_type": "essay",
+     "rubrics": [
+      {
+       "label": "개념 이해",
+       "level_guide": "{\"0\": \"미서술\", \"2\": \"부분 설명\", \"4\": \"원리를 명확하게 설명함\"}",
+       "max_score": 4,
+       "student_description": "핵심 개념과 원리를 올바르게 설명했는지 평가합니다."
+      },
+      {
+       "label": "근거 제시",
+       "level_guide": "{\"0\": \"근거 없음\", \"3\": \"근거 불충분\", \"6\": \"타당한 근거 제시\"}",
+       "max_score": 6,
+       "student_description": "자료에서 근거를 타당하게 추출했는지 평가합니다."
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 essay 문항",
+     "unit": "단원 탐구"
+    },
+    "essay"
+   ],
+   "expected": {
+    "error": {
+     "message": "AI 문항 세부 설정이 객체 형식이 아닙니다.",
+     "type": "QuestionValidationError"
+    }
+   },
+   "name": "config missing"
+  },
+  {
+   "args": [
+    {
+     "body": "다음 설명이 맞으면 참(O), 틀리면 거짓(X)을 선택하시오.\n\n'과학 현상에서 온도가 높을수록 분자 운동이 활발해진다.'",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "참 (O)",
+     "question_config": "{\"correct_answer\": \"yes\"}",
+     "question_type": "true_false",
+     "rubrics": [
+      {
+       "label": "문항 배점",
+       "level_guide": "{}",
+       "max_score": 5,
+       "student_description": "진위형 정답 배점"
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 true_false 문항",
+     "unit": "단원 탐구"
+    },
+    "true_false"
+   ],
+   "expected": {
+    "error": {
+     "message": "진위형 문항의 정답(참/거짓)을 선택해 주세요.",
+     "type": "QuestionValidationError"
+    }
+   },
+   "name": "config fails type rules"
+  },
+  {
+   "args": [
+    {
+     "body": "합성 탐구 자료\n\n위 내용을 바탕으로 과학 현상의 원인과 특징을 조건에 맞추어 서술하시오.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "핵심 원리와 원인을 명시하고 관찰 사실과 연결하여 논리적으로 서술함.",
+     "question_config": "{}",
+     "question_type": "essay",
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 essay 문항",
+     "unit": "단원 탐구"
+    },
+    "essay"
+   ],
+   "expected": {
+    "error": {
+     "message": "AI 평가 기준 형식이 올바르지 않습니다.",
+     "type": "QuestionValidationError"
+    }
+   },
+   "name": "rubrics missing"
+  },
+  {
+   "args": [
+    {
+     "body": "합성 탐구 자료\n\n위 내용을 바탕으로 과학 현상의 원인과 특징을 조건에 맞추어 서술하시오.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "핵심 원리와 원인을 명시하고 관찰 사실과 연결하여 논리적으로 서술함.",
+     "question_config": "{}",
+     "question_type": "essay",
+     "rubrics": {
+      "a": 1
+     },
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 essay 문항",
+     "unit": "단원 탐구"
+    },
+    "essay"
+   ],
+   "expected": {
+    "error": {
+     "message": "AI 평가 기준 형식이 올바르지 않습니다.",
+     "type": "QuestionValidationError"
+    }
+   },
+   "name": "rubrics not list"
+  },
+  {
+   "args": [
+    {
+     "body": "합성 탐구 자료\n\n위 내용을 바탕으로 과학 현상의 원인과 특징을 조건에 맞추어 서술하시오.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "핵심 원리와 원인을 명시하고 관찰 사실과 연결하여 논리적으로 서술함.",
+     "question_config": "{}",
+     "question_type": "essay",
+     "rubrics": [
+      {
+       "level_guide": "{}"
+      },
+      "x"
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 essay 문항",
+     "unit": "단원 탐구"
+    },
+    "essay"
+   ],
+   "expected": {
+    "error": {
+     "message": "AI 평가 기준 형식이 올바르지 않습니다.",
+     "type": "QuestionValidationError"
+    }
+   },
+   "name": "rubric not object"
+  },
+  {
+   "args": [
+    {
+     "body": "합성 탐구 자료\n\n위 내용을 바탕으로 과학 현상의 원인과 특징을 조건에 맞추어 서술하시오.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "핵심 원리와 원인을 명시하고 관찰 사실과 연결하여 논리적으로 서술함.",
+     "question_config": "{}",
+     "question_type": "essay",
+     "rubrics": [],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 essay 문항",
+     "unit": "단원 탐구"
+    },
+    "essay"
+   ],
+   "expected": {
+    "result": {
+     "body": "합성 탐구 자료\n\n위 내용을 바탕으로 과학 현상의 원인과 특징을 조건에 맞추어 서술하시오.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "핵심 원리와 원인을 명시하고 관찰 사실과 연결하여 논리적으로 서술함.",
+     "question_config": {},
+     "question_type": "essay",
+     "rubrics": [],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 essay 문항",
+     "unit": "단원 탐구"
+    }
+   },
+   "name": "rubrics empty"
+  },
+  {
+   "args": [
+    {
+     "body": "합성 탐구 자료\n\n위 내용을 바탕으로 과학 현상의 원인과 특징을 조건에 맞추어 서술하시오.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "핵심 원리와 원인을 명시하고 관찰 사실과 연결하여 논리적으로 서술함.",
+     "question_config": "{}",
+     "question_type": "essay",
+     "rubrics": [
+      {
+       "criterion": "c",
+       "level_guide": "{"
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 essay 문항",
+     "unit": "단원 탐구"
+    },
+    "essay"
+   ],
+   "expected": {
+    "error": {
+     "message": "AI 평가 단계 안내가 JSON 형식이 아닙니다.",
+     "type": "QuestionValidationError"
+    }
+   },
+   "name": "guide bad json"
+  },
+  {
+   "args": [
+    {
+     "body": "합성 탐구 자료\n\n위 내용을 바탕으로 과학 현상의 원인과 특징을 조건에 맞추어 서술하시오.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "핵심 원리와 원인을 명시하고 관찰 사실과 연결하여 논리적으로 서술함.",
+     "question_config": "{}",
+     "question_type": "essay",
+     "rubrics": [
+      {
+       "criterion": "c",
+       "level_guide": "[1]"
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 essay 문항",
+     "unit": "단원 탐구"
+    },
+    "essay"
+   ],
+   "expected": {
+    "error": {
+     "message": "AI 평가 단계 안내가 객체 형식이 아닙니다.",
+     "type": "QuestionValidationError"
+    }
+   },
+   "name": "guide json list"
+  },
+  {
+   "args": [
+    {
+     "body": "합성 탐구 자료\n\n위 내용을 바탕으로 과학 현상의 원인과 특징을 조건에 맞추어 서술하시오.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "핵심 원리와 원인을 명시하고 관찰 사실과 연결하여 논리적으로 서술함.",
+     "question_config": "{}",
+     "question_type": "essay",
+     "rubrics": [
+      {
+       "criterion": "c",
+       "level_guide": [
+        1
+       ]
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 essay 문항",
+     "unit": "단원 탐구"
+    },
+    "essay"
+   ],
+   "expected": {
+    "error": {
+     "message": "AI 평가 단계 안내가 객체 형식이 아닙니다.",
+     "type": "QuestionValidationError"
+    }
+   },
+   "name": "guide list"
+  },
+  {
+   "args": [
+    {
+     "body": "합성 탐구 자료\n\n위 내용을 바탕으로 과학 현상의 원인과 특징을 조건에 맞추어 서술하시오.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "핵심 원리와 원인을 명시하고 관찰 사실과 연결하여 논리적으로 서술함.",
+     "question_config": "{}",
+     "question_type": "essay",
+     "rubrics": [
+      {
+       "criterion": "c"
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 essay 문항",
+     "unit": "단원 탐구"
+    },
+    "essay"
+   ],
+   "expected": {
+    "result": {
+     "body": "합성 탐구 자료\n\n위 내용을 바탕으로 과학 현상의 원인과 특징을 조건에 맞추어 서술하시오.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "핵심 원리와 원인을 명시하고 관찰 사실과 연결하여 논리적으로 서술함.",
+     "question_config": {},
+     "question_type": "essay",
+     "rubrics": [
+      {
+       "criterion": "c",
+       "level_guide": {}
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 essay 문항",
+     "unit": "단원 탐구"
+    }
+   },
+   "name": "guide missing"
+  },
+  {
+   "args": [
+    {
+     "body": "합성 탐구 자료\n\n위 내용을 바탕으로 과학 현상의 원인과 특징을 조건에 맞추어 서술하시오.",
+     "char_limit": null,
+     "evaluation_mode": "score",
+     "grade": "초등 3~4학년",
+     "hint": "관찰한 사실과 원인을 연결해 보세요.",
+     "learning": {
+      "review": {
+       "alignment": false,
+       "evidence": false,
+       "fairness": false,
+       "language": false
+      },
+      "standards": []
+     },
+     "model_answer": "핵심 원리와 원인을 명시하고 관찰 사실과 연결하여 논리적으로 서술함.",
+     "question_config": "{}",
+     "question_type": "essay",
+     "rubrics": [
+      {
+       "criterion": "c",
+       "level_guide": null
+      }
+     ],
+     "show_hint": true,
+     "subject": "과학",
+     "teacher_memo": "성취기준 [N/A] 연계 AI 초안 문항입니다. 교사 검토 후 저장해 주세요.",
+     "title": "[과학] N/A 성취기준 기반 essay 문항",
+     "unit": "단원 탐구"
+    },
+    "essay"
+   ],
+   "expected": {
+    "error": {
+     "message": "AI 평가 단계 안내가 객체 형식이 아닙니다.",
+     "type": "QuestionValidationError"
+    }
+   },
+   "name": "guide none"
+  }
+ ],
+ "description": "AI authoring item normalization golden (W4); synthetic inputs only; recorded from cloud/ai_authoring.py and 서버/essay_ai_authoring.py before they shared one module."
+}

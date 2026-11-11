@@ -3,7 +3,8 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { resolve } from 'path';
 
-// client/ 를 루트로 빌드 → dist/. 3D 게임(play.html, game.js)은 public/ 에서 그대로 복사됨.
+// client/ 를 루트로 빌드 → frontend_build/. 3D 게임(play.html, js/)은 public/ 에서 그대로 복사됨.
+// public/ 이 편집 원본이다. 고친 뒤 다시 빌드해 frontend_build/ 사본을 맞춘다(tests/test_edu_runner_build_copy.py).
 export default defineConfig({
   root: 'client',
   base: './',
