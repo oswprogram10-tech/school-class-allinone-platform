@@ -1,0 +1,131 @@
+[
+  {
+    "name": "mece",
+    "directory": "D:\\ThinkGrow-Work\\thinkgrow-converter-release-20261104\\.mece\\runs\\STAB-W0B-FIXTURE-20261109\\trace-startup\\trace-fixture-YNzZTC",
+    "executable": "python",
+    "pid": 8736,
+    "ready": true,
+    "readyMs": 24295,
+    "exit": {
+      "code": 0,
+      "signal": null
+    },
+    "elapsedMs": 24921,
+    "spawnError": null,
+    "logTruncated": false,
+    "events": [
+      {
+        "ms": 142,
+        "stream": "stderr",
+        "text": "TRACE_START pid=8736 executable=C:\\Users\\oswtv\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\r\n"
+      },
+      {
+        "ms": 10145,
+        "stream": "stderr",
+        "text": "Timeout (0:00:10)!\nThread 0x00006798 (most recent call first):\n  File \"D:\\Thin"
+      },
+      {
+        "ms": 10145,
+        "stream": "stderr",
+        "text": "kGrow-Work\\thinkgrow-converter-release-20261104\\\\uc11c\\ubc84\\essay_service.py\", line 163 in digest\n  File \"D:\\ThinkGrow-Work\\thinkgrow-converter-release-202"
+      },
+      {
+        "ms": 10145,
+        "stream": "stderr",
+        "text": "61104\\\\uc11c\\ubc84\\essay_service.py\", line 286 in credential\n  File \"D:\\ThinkGrow-Wo"
+      },
+      {
+        "ms": 10145,
+        "stream": "stderr",
+        "text": "rk\\thinkgrow-converter-release-20261104\\\\uc11c\\ubc84\\essay_service.py\", line "
+      },
+      {
+        "ms": 10145,
+        "stream": "stderr",
+        "text": "385 in student\n  File \"D:\\ThinkGrow-Work\\thinkgrow-converter-release-20261104\\tests\\device_server.py\", line 57 in create_fixture\n  File \"D:\\ThinkGrow-Work\\thinkgrow-converter-release-20261104\\tests\\device_server.py\", line 50 in main\n  File \"D:\\ThinkGrow-Work\\thinkgrow-converter-release-20261104\\tests\\device_server.py\", line 89 in <module>\n  File \"<frozen runpy>\", line 88 in _run_code\n  File \"<frozen runpy>\", line 98 in _run_module_code\n  File \"<frozen runpy>\", line 287 in run_path\n  File \"D:\\ThinkGrow-Work\\thinkgrow-converter-release-20261104\\.mece\\cells\\STAB-W0B-FIXTURE-20261109\\trace_device_server.py\", line 13 in <module>\n"
+      },
+      {
+        "ms": 20161,
+        "stream": "stderr",
+        "text": "Timeout (0:00:10)!\nThread 0x00006798 (most recent call first):\n  File \"D:\\ThinkGrow-Work\\thinkgrow-converter-release-20261104\\\\uc11c\\ubc84\\essay_store.py\", line 41 in connection\n  File \"C:\\Users\\oswtv\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\contextlib.py\", line 144 in __exit__\n  File \"D:\\ThinkGrow-Work\\thinkgrow-converter-release-20261104\\\\uc11c\\ubc84\\essay_service.py\", line 370 in student\n  File \"D:\\ThinkGrow-Work\\thinkgrow-converter-release-20261104\\tests\\device_server.py\", line 57 in create_fixture\n  File \"D:\\ThinkGrow-Work\\thinkgrow-converter-release-20261104\\tests\\device_server.py\", line 50 in main\n  File \"D:\\ThinkGrow-Work\\thinkgrow-converter-release-20261104\\tests\\device_server.py\", line 89 in <module>\n  File \"<frozen runpy>\", line 88 in _run_code\n  File \"<frozen runpy>\", line 98 in _run_module_code\n  File \"<frozen runpy>\", line 287 in run_path\n  File \"D:\\ThinkGrow-Work\\thinkgrow-converter-release-20261104\\.mece\\cells\\STAB-W0B-FIXTURE-20261109\\trace_device_server.py\", line 13 in <module>\n"
+      },
+      {
+        "ms": 24295,
+        "stream": "stdout",
+        "text": "TEST_READY http://127.0.0.1:0\r\n"
+      }
+    ]
+  },
+  {
+    "name": "tests-tmp",
+    "directory": "D:\\ThinkGrow-Work\\thinkgrow-converter-release-20261104\\tests\\tmp\\trace-fixture-czFSGX",
+    "executable": "python",
+    "pid": 6684,
+    "ready": true,
+    "readyMs": 27528,
+    "exit": {
+      "code": 0,
+      "signal": null
+    },
+    "elapsedMs": 28067,
+    "spawnError": null,
+    "logTruncated": false,
+    "events": [
+      {
+        "ms": 153,
+        "stream": "stderr",
+        "text": "TRACE_START pid=6684 executable=C:\\Users\\oswtv\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\r\n"
+      },
+      {
+        "ms": 10158,
+        "stream": "stderr",
+        "text": "Timeout (0:00:10)!\nThread 0x0000a350 (most recent call first):\n  File \""
+      },
+      {
+        "ms": 10159,
+        "stream": "stderr",
+        "text": "D:\\ThinkGrow-Work\\thinkgrow-converter-release-20261104\\\\uc11c\\ubc84\\game_content_local.py\", line 49 in initialize_features\n  File \"D:\\ThinkGrow-Work\\thinkgrow-conve"
+      },
+      {
+        "ms": 10159,
+        "stream": "stderr",
+        "text": "rter-release-20261104\\\\uc11c\\ubc84\\essay_service.py\", line 242 in __init__\n  File \"D:\\ThinkGrow-Work\\thinkgrow-converter-release-20261104\\tests\\device_server.py\", line "
+      },
+      {
+        "ms": 10159,
+        "stream": "stderr",
+        "text": "49 in main\n  File \"D:\\ThinkGrow-Work\\thinkgrow-converter-release-20261104\\tests\\device_server.py\", line 89 in <module>\n  File \"<frozen runpy>\", line 88 in _run_code\n  File \"<frozen runpy>\", line 98 in _run_module_code\n  File \"<frozen runpy>\", line 287 in run_path\n  File \"D:\\ThinkGrow-Work\\thinkgrow-converter-release-20261104\\.mece\\cells\\STAB-W0B-FIXTURE-20261109\\trace_device_server.py\""
+      },
+      {
+        "ms": 10159,
+        "stream": "stderr",
+        "text": ", line 13 in <module>\n"
+      },
+      {
+        "ms": 20159,
+        "stream": "stderr",
+        "text": "Timeout (0:00:10)!\nThread 0x0000a350 (most recent call first):\n  File \"D:\\ThinkGrow-Work\\thinkgrow-convert"
+      },
+      {
+        "ms": 20159,
+        "stream": "stderr",
+        "text": "er-release-20261104\\\\uc11c\\ubc84\\essay_store.py\", line 41 in connection\n  File \"C:\\Users\\oswtv\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\contextlib.py\", line 144 in __exit__\n  File \"D:\\ThinkGrow-Work\\thinkgrow-converter-release-20261104\\\\uc11c\\ubc84\\essay_service.py\", line 370 in student\n  File \"D:\\ThinkGrow-Work\\thinkgrow-converter-release-20261104\\tests\\device_server.py\", line 57 in create_fixture\n  File \"D:\\ThinkGrow-Work\\thinkgrow-converter-release-20261104\\tests\\device_server.py\", line 50 in main\n  File \"D:\\ThinkGrow-Work\\thinkgrow-converter-release-20261104\\tests\\device_server.py\", line 89 in <module>\n  File "
+      },
+      {
+        "ms": 20159,
+        "stream": "stderr",
+        "text": "\"<frozen runpy>\", line 88 in _run_code\n  File \"<frozen runpy>\", line 98 in _run_module_code\n  File \"<frozen runpy>\""
+      },
+      {
+        "ms": 20159,
+        "stream": "stderr",
+        "text": ", line 287 in run_path\n  File \"D:\\ThinkGrow-Work\\thinkgrow-converter-release-20261104\\.mece\\cells\\STAB-W0B-FIXTURE-20261109\\trace_device_server.py\", line 13 in <module>\n"
+      },
+      {
+        "ms": 27528,
+        "stream": "stdout",
+        "text": "TEST_READY http://127.0.0.1:0\r\n"
+      }
+    ]
+  }
+]

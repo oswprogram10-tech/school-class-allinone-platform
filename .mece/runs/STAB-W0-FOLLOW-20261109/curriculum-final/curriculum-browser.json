@@ -1,0 +1,9 @@
+{
+  "kind": "synthetic curriculum teacher/student real browser",
+  "physicalDevicesTested": 0,
+  "checks": [],
+  "errors": [
+    "Error: fixture startup timeout\n    at Timeout._onTimeout (D:\\ThinkGrow-Work\\thinkgrow-converter-release-20261104\\tests\\run_curriculum_browser.js:15:74)\n    at listOnTimeout (node:internal/timers:605:17)\n    at process.processTimers (node:internal/timers:541:7)"
+  ],
+  "passed": false
+}

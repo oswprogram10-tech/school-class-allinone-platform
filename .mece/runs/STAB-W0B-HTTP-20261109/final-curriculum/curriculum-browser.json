@@ -1,0 +1,12 @@
+{
+  "kind": "synthetic curriculum teacher/student real browser",
+  "physicalDevicesTested": 0,
+  "checks": [
+    "teacher previews and explicitly imports a provenance-bearing synthetic catalog",
+    "dual criterion authoring, three-level template, review invalidation and draft recovery",
+    "student receives only easy criteria; real submission/grading/publication retains rubric IDs and scores",
+    "problem edit and catalog archive preserve historical student assignment snapshots"
+  ],
+  "errors": [],
+  "passed": true
+}
