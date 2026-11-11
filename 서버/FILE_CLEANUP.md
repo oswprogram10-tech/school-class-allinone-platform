@@ -40,3 +40,18 @@
 ```
 git checkout 0368e417 -- 서버/game_module.py tests/test_game_module_runtime.py experiments/eduworld-3d-prototype/tools/local_integration_patch.py experiments/eduworld-3d-prototype/tests/local_gateway.test.py experiments/eduworld-3d-prototype/integration/thinkgrow-local-gateway.patch
 ```
+
+# 옛 EduRunner 원본 사본 제거 (2026-11-11, W4 후속)
+
+`게임_서버/source_games/edu-runner-3d`(추적 파일 26개)를 제거했다. EduRunner의 실행·배포 원본은 `교사용_프로그램/edu-runner-3d`이고, 그 안에서 편집 원본은 `public/`, 브라우저용 사본은 `frontend_build/`다(사본 일치 시험 `tests/test_edu_runner_build_copy.py`).
+
+- 확인한 것: 지운 폴더는 옛 사본이었다. `game-rules.js`와 `package.json`은 원본과 같았지만 `game.js`(12줄 추가·7줄 삭제만큼), `play.html`, `vite.config.ts`는 달랐고, `server.js`에는 데이터 폴더와 `classroom_security` 처리가 없었다. 코드·시험·CI·게임 등록·Cloud Run 목록에서 이 경로를 쓰는 곳이 없다. Hosting 준비(`scripts/firebase_prepare.py` `PRIVATE_PARTS`의 `source_games`)는 원래 제외하고 있었다.
+- 영향: 학교 zip은 `게임_서버`를 통째로 싣기 때문에, 이 폴더의 점으로 시작하지 않는 파일 25개가 이번부터 빠진다. 학교 설치본에서는 이 사본을 실행하지 않았다.
+- 함께 바꾼 것: `cloud/PHASE6_OPERATIONS.md`의 EduRunner 원본 경로 칸. 날짜가 박힌 조사 기록(`docs/offline-app/game-modularization-github-evidence-2026-11-01.json` 등)은 당시 SHA를 가리키므로 그대로 둔다.
+- 남긴 것: 같은 `source_games`의 다른 정적 게임 원본 4종(colorful-lab, drawer-sort, edu-road, shape-clippers)은 설치 모듈을 다시 빌드할 원본이라 유지한다.
+
+복구: 제거 직전 main `68c0cf64`에서 같은 경로로 되돌린다.
+
+```
+git checkout 68c0cf64 -- 게임_서버/source_games/edu-runner-3d
+```
