@@ -15,8 +15,7 @@ jobs:
           python-version: '3.12'
       - name: Install Korean OCR engine for emulator regression
         run: |
-          sudo apt-get update
-          sudo apt-get install -y tesseract-ocr tesseract-ocr-kor fonts-nanum
+          bash scripts/ci/apt_install.sh tesseract-ocr tesseract-ocr-kor fonts-nanum
           tesseract --list-langs
       - name: Install Firebase Admin SDK for the identity API
         run: |
