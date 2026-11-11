@@ -11,8 +11,9 @@ import tempfile
 import unittest
 from unittest.mock import Mock, patch
 from 서버.game_runtime import GameRuntime, GameScopeStore, GAMES, RuntimeErrorResponse, proxy_ticket
+from 서버.game_registry import GameRegistry
 from 서버.game_gateway import resolve_route
-from 서버 import game_access, essay_api
+from 서버 import game_access, essay_api, game_api
 from 서버.essay_service import EssayService
 from test_classroom_server import Handler, server
 
@@ -161,3 +162,68 @@ class GameAccountTests(unittest.TestCase):
             self.service.grant_save('t',{**grant,'revision':1,'revoked':True})
             with self.assertRaises(RuntimeErrorResponse):game_access.authorize(self.handler(),self.runtime,'pico',True)
 
+
+class StaticEntryHealthTests(unittest.TestCase):
+    """Synthetic temp modules: a static game is healthy only while its entry file exists."""
+    MANIFEST = {
+        "schema_version": "1.0", "name": "합성 정적 게임", "version": "1.0.0", "author": "합성",
+        "description": "합성", "category": "기타",
+        "runtime": {"type": "static", "entry_file": "index.html", "bundled_dependencies": True},
+        "endpoints": {"teacher": None, "student": "/index.html"}, "transports": ["http"],
+        "permissions": {"scope_required": False, "allowed_roles": ["teacher", "student"]},
+        "storage": {"persists_data": False, "backup_supported": False},
+    }
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        installed = self.root / "installed_modules"
+        for key in ("synthetic-present", "synthetic-missing"):
+            module = installed / key
+            module.mkdir(parents=True)
+            (module / "manifest.json").write_text(json.dumps({**self.MANIFEST, "id": key}), encoding="utf-8")
+            (module / "index.html").write_text("<h1>합성</h1>", encoding="utf-8")
+        # Built-in static modules resolve under <root>/게임_서버/games, absent in this temp root.
+        self.registry = GameRegistry(self.root, installed_modules_dir=installed, load_builtins=True)
+        self.store = Mock()
+        self.store.load.return_value = {}
+        self.runtime = GameRuntime(self.root, "synthetic-secret", lambda: {}, lambda: "http",
+                                   lambda: None, self.store, registry=self.registry)
+        (installed / "synthetic-missing" / "index.html").unlink()
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def test_present_entry_stays_healthy(self):
+        self.assertEqual(self.runtime.health("synthetic-present"), {"gameId": "synthetic-present", "status": "healthy"})
+        status = self.runtime.status("synthetic-present")
+        self.assertEqual((status["running"], status["phase"]), (True, "healthy"))
+
+    def test_missing_entry_is_not_reported_running(self):
+        for key in ("synthetic-missing", "fraction_blitz", "word_match"):
+            with self.subTest(key=key):
+                self.assertIsNone(self.runtime.health(key))
+                status = self.runtime.status(key)
+                self.assertEqual((status["running"], status["phase"]), (False, "missing_entry"))
+
+    def test_start_with_missing_entry_refuses_before_saving_scope(self):
+        scope = {"teacher_id": "t", "class_id": "synthetic-class"}
+        with self.assertRaises(RuntimeErrorResponse) as caught:
+            self.runtime.start("synthetic-missing", scope)
+        self.assertEqual(caught.exception.status, 503)
+        self.assertIsNone(self.runtime.states["synthetic-missing"]["scope"])
+        self.store.save.assert_not_called()
+        self.assertEqual(self.runtime.states["synthetic-missing"]["events"][-1]["outcome"], "missing_entry")
+        started = self.runtime.start("synthetic-present", scope)
+        self.assertEqual((started["running"], started["scope"]), (True, scope))
+        self.store.save.assert_called_once_with("synthetic-present", scope)
+
+    def test_participation_lists_only_games_with_entry(self):
+        handler = Mock(path="/api/games/participation", command="GET")
+        handler.same_origin.return_value = True
+        with patch.object(game_access, "actor", return_value={"id": "s", "role": "student"}), \
+                patch.object(game_access, "authorize", return_value="student"):
+            self.assertTrue(game_api.dispatch(handler, self.runtime, lambda *_: None, "127.0.0.1", 8000))
+        status, body = handler.json_response.call_args.args
+        self.assertEqual(status, 200)
+        self.assertEqual([game["id"] for game in body["games"]], ["synthetic-present"])

@@ -264,15 +264,18 @@ class GameRuntime:
     def upstream_protocol(self, key):
         return 'http' if key in {'edu-runner-3d', 'eduworld-3d'} else self.protocol()
 
+    @staticmethod
+    def _static_entry_present(desc):
+        """A static game is servable only while its entry file exists in its module folder."""
+        return bool(desc.module_dir) and (Path(desc.module_dir) / desc.entry_file).is_file()
+
     def health(self, key):
         self._ensure_game(key)
         desc = self._get_descriptor(key)
         if desc and desc.runtime_type == "static":
-            if desc.module_dir:
-                entry = desc.module_dir / desc.entry_file
-                if entry.is_file():
-                    return {"gameId": key, "status": "healthy"}
-            return {"gameId": key, "status": "healthy"}
+            if self._static_entry_present(desc):
+                return {"gameId": key, "status": "healthy"}
+            return None
 
         state = self.states[key]
         proc = state["proc"]
@@ -315,7 +318,7 @@ class GameRuntime:
                 studio_path = f"/play/{key}{desc.studio}" if desc.studio else None
                 return {"id": key, "title": title, "port": None, "transport": transport,
                         "is_builtin": bool(desc and desc.is_builtin),
-                        "running": bool(h), "owned": True, "phase": "healthy" if h else "stopped",
+                        "running": bool(h), "owned": True, "phase": "healthy" if h else "missing_entry",
                         "pid": None, "exitCode": None, "uptimeSeconds": None,
                         "healthMs": 0.1, "metrics": {"rssBytes": None, "cpuSeconds": None},
                         "scope": state["scope"], "roomCode": None,
@@ -361,6 +364,10 @@ class GameRuntime:
 
             # Static module fast path
             if desc and desc.runtime_type == "static":
+                if not self._static_entry_present(desc):
+                    # Refuse before saving any class link so students are never sent to a 404.
+                    self.event(key, "start", "missing_entry")
+                    raise RuntimeErrorResponse("게임 파일을 찾을 수 없습니다. 모듈을 다시 설치해 주세요.", 503)
                 if state["scope"] is not None and state["scope"] != scope:
                     raise RuntimeErrorResponse("기존 담당 교사가 학급 연결을 해제해야 합니다.")
                 state["scope"] = scope
