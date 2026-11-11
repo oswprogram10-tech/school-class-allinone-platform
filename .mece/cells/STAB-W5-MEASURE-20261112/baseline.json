@@ -1,0 +1,313 @@
+{
+  "base": "b6b6d428793c328bd8f6ea6448ff3781dc2db20c",
+  "prs": {
+    "16": {
+      "merge": "ffb42771",
+      "merged_at": "2026-11-10T16:52:52+09:00",
+      "window": "16",
+      "window_hours": 5.95,
+      "git": {
+        "files": {
+          "product": 4,
+          "graph": 18,
+          "tests": 3
+        },
+        "lines": {
+          "product_added": 461,
+          "product_deleted": 422,
+          "graph_added": 43265,
+          "graph_deleted": 43250,
+          "tests_added": 526,
+          "tests_deleted": 1
+        },
+        "hub_lines": {
+          "cloud/learning_extensions.py": 429
+        }
+      }
+    },
+    "17": {
+      "merge": "3ce02c26",
+      "merged_at": "2026-11-10T19:50:15+09:00",
+      "window": "17",
+      "window_hours": 2.96,
+      "git": {
+        "files": {
+          "product": 4,
+          "graph": 19,
+          "tests": 4
+        },
+        "lines": {
+          "product_added": 424,
+          "product_deleted": 328,
+          "graph_added": 43458,
+          "graph_deleted": 43521,
+          "tests_added": 701,
+          "tests_deleted": 1
+        },
+        "hub_lines": {
+          "cloud/learning_extensions.py": 346
+        }
+      }
+    },
+    "18": {
+      "merge": "c52d2721",
+      "merged_at": "2026-11-11T00:50:39+09:00",
+      "window": "18",
+      "window_hours": 5.01,
+      "git": {
+        "files": {
+          "product": 4,
+          "graph": 19,
+          "tests": 4
+        },
+        "lines": {
+          "product_added": 243,
+          "product_deleted": 159,
+          "graph_added": 2272,
+          "graph_deleted": 2004,
+          "tests_added": 911,
+          "tests_deleted": 1
+        },
+        "hub_lines": {
+          "cloud/learning_extensions.py": 183
+        }
+      }
+    },
+    "19": {
+      "merge": "204e13cc",
+      "merged_at": "2026-11-11T03:22:12+09:00",
+      "window": "19",
+      "window_hours": 2.53,
+      "git": {
+        "files": {
+          "product": 4,
+          "graph": 23,
+          "tests": 4
+        },
+        "lines": {
+          "product_added": 375,
+          "product_deleted": 286,
+          "graph_added": 169880,
+          "graph_deleted": 1171,
+          "tests_added": 12992,
+          "tests_deleted": 1
+        },
+        "hub_lines": {
+          "cloud/learning_extensions.py": 321
+        }
+      }
+    },
+    "20": {
+      "merge": "0368e417",
+      "merged_at": "2026-11-11T06:04:01+09:00",
+      "window": "20",
+      "window_hours": 2.7,
+      "git": {
+        "files": {
+          "product": 4,
+          "graph": 21,
+          "tests": 4
+        },
+        "lines": {
+          "product_added": 141,
+          "product_deleted": 84,
+          "graph_added": 2147,
+          "graph_deleted": 2035,
+          "tests_added": 2404,
+          "tests_deleted": 1
+        },
+        "hub_lines": {
+          "cloud/learning_extensions.py": 108
+        }
+      }
+    },
+    "21": {
+      "merge": "7806dafc",
+      "merged_at": "2026-11-11T07:09:41+09:00",
+      "window": "21",
+      "window_hours": 1.09,
+      "git": {
+        "files": {
+          "docs": 2,
+          "product": 4,
+          "graph": 18,
+          "tests": 1
+        },
+        "lines": {
+          "docs_added": 15,
+          "docs_deleted": 1,
+          "product_added": 1,
+          "product_deleted": 373,
+          "graph_added": 2025,
+          "graph_deleted": 2009,
+          "tests_added": 0,
+          "tests_deleted": 581
+        },
+        "hub_lines": {}
+      }
+    },
+    "22": {
+      "merge": "68c0cf64",
+      "merged_at": "2026-11-11T09:57:19+09:00",
+      "window": "22",
+      "window_hours": 2.79,
+      "git": {
+        "files": {
+          "product": 12,
+          "graph": 31,
+          "tests": 7
+        },
+        "lines": {
+          "product_added": 108,
+          "product_deleted": 536,
+          "graph_added": 1925,
+          "graph_deleted": 1865,
+          "tests_added": 1750,
+          "tests_deleted": 3
+        },
+        "hub_lines": {
+          "서버/essay_features.py": 434
+        }
+      }
+    },
+    "23": {
+      "merge": "377be8f4",
+      "merged_at": "2026-11-11T14:29:00+09:00",
+      "window": "23+24",
+      "window_hours": 5.42,
+      "git": {
+        "files": {
+          "graph": 42,
+          "tests": 1,
+          "product": 2
+        },
+        "lines": {
+          "graph_added": 43344,
+          "graph_deleted": 43292,
+          "tests_added": 67,
+          "tests_deleted": 1,
+          "product_added": 17,
+          "product_deleted": 9
+        },
+        "hub_lines": {}
+      }
+    },
+    "24": {
+      "merge": "586cdb4b",
+      "merged_at": "2026-11-11T15:22:31+09:00",
+      "window": "23+24",
+      "window_hours": 5.42,
+      "git": {
+        "files": {
+          "docs": 2,
+          "product": 26
+        },
+        "lines": {
+          "docs_added": 16,
+          "docs_deleted": 1,
+          "product_added": 0,
+          "product_deleted": 8243
+        },
+        "hub_lines": {}
+      }
+    }
+  },
+  "session_windows": {
+    "16": {
+      "api_calls": 127,
+      "input_uncached": 276,
+      "input_cache_write": 502868,
+      "input_cache_read": 30548429,
+      "output": 69977,
+      "tool_calls": 158,
+      "shell_calls": 67,
+      "shell_read_like": 57,
+      "read_calls": 6,
+      "edit_calls": 19
+    },
+    "17": {
+      "api_calls": 69,
+      "input_uncached": 147,
+      "input_cache_write": 176741,
+      "input_cache_read": 12448053,
+      "output": 69786,
+      "tool_calls": 83,
+      "shell_calls": 43,
+      "shell_read_like": 26,
+      "read_calls": 4,
+      "edit_calls": 10
+    },
+    "18": {
+      "api_calls": 81,
+      "input_uncached": 175,
+      "input_cache_write": 179867,
+      "input_cache_read": 12923662,
+      "output": 71452,
+      "tool_calls": 83,
+      "shell_calls": 46,
+      "shell_read_like": 39,
+      "read_calls": 1,
+      "edit_calls": 10
+    },
+    "19": {
+      "api_calls": 71,
+      "input_uncached": 152,
+      "input_cache_write": 131470,
+      "input_cache_read": 12940729,
+      "output": 71869,
+      "tool_calls": 81,
+      "shell_calls": 51,
+      "shell_read_like": 43,
+      "read_calls": 6,
+      "edit_calls": 11
+    },
+    "20": {
+      "api_calls": 136,
+      "input_uncached": 288,
+      "input_cache_write": 416294,
+      "input_cache_read": 18905968,
+      "output": 92978,
+      "tool_calls": 159,
+      "shell_calls": 97,
+      "shell_read_like": 88,
+      "edit_calls": 14,
+      "read_calls": 2,
+      "subagents": 2
+    },
+    "21": {
+      "api_calls": 47,
+      "input_uncached": 99,
+      "input_cache_write": 59616,
+      "input_cache_read": 10323455,
+      "output": 33767,
+      "tool_calls": 65,
+      "shell_calls": 34,
+      "shell_read_like": 31,
+      "edit_calls": 15,
+      "read_calls": 1
+    },
+    "22": {
+      "api_calls": 76,
+      "input_uncached": 162,
+      "input_cache_write": 95179,
+      "input_cache_read": 22906354,
+      "output": 65573,
+      "tool_calls": 99,
+      "shell_calls": 55,
+      "shell_read_like": 52,
+      "edit_calls": 27,
+      "read_calls": 1
+    },
+    "23+24": {
+      "api_calls": 109,
+      "input_uncached": 236,
+      "input_cache_write": 181017,
+      "input_cache_read": 19672453,
+      "output": 60339,
+      "tool_calls": 120,
+      "shell_calls": 84,
+      "shell_read_like": 77,
+      "edit_calls": 13
+    }
+  }
+}
