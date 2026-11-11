@@ -128,7 +128,7 @@ function renderGameHubManagement(){
   if(!data){node.textContent='기초 연산/어휘는 기존 공유 교실 방식입니다. 아래 학급 연결은 골목·도넛·피코에 적용됩니다.';if(log)log.textContent='';return;}
   const memory=data.metrics?.rssBytes==null?'측정 불가':(data.metrics.rssBytes/1048576).toFixed(1)+' MB';
   const cpu=data.metrics?.cpuSeconds==null?'측정 불가':data.metrics.cpuSeconds.toFixed(2)+'초 (누적)';
-  const phases={healthy:'정상',unhealthy:'응답 없음',stopped:'중지',port_conflict:'외부 포트 충돌'};
+  const phases={healthy:'정상',unhealthy:'응답 없음',stopped:'중지',port_conflict:'외부 포트 충돌',missing_entry:'게임 파일 없음'};
   node.textContent=(phases[data.phase]||'확인 중')+' · '+(data.owned?'이 앱이 실행한 서버':'소유한 실행 서버 없음')+' · '+(data.scope?'생각쑥쑥 학급 제한 모드':'기존 공유 교실 모드')+' · 메모리 '+memory+' · CPU '+cpu;
   if(data.scope&&select)select.value=data.scope.class_id;
   if(log)log.textContent=(data.events||[]).slice(-8).map(e=>new Date(e.time*1000).toLocaleTimeString()+' · '+e.action+' · '+e.outcome).join('\n')||'아직 운영 기록이 없습니다.';
@@ -519,8 +519,9 @@ function renderInstalledModules(modules){
     strongStatus.textContent='상태: ';
     const spanStatus=document.createElement('span');
     spanStatus.style.fontWeight='600';
-    spanStatus.style.color=isRunning?'#16a34a':'#4b5563';
-    spanStatus.textContent=isRunning?'🟢 실행 중':'⚪ 대기 중';
+    const missingEntry=mod.phase==='missing_entry';
+    spanStatus.style.color=isRunning?'#16a34a':missingEntry?'#b45309':'#4b5563';
+    spanStatus.textContent=isRunning?'🟢 실행 중':missingEntry?'⚠ 게임 파일 없음':'⚪ 대기 중';
     row2.append(strongStatus,spanStatus);
     if(mod.port){
       const textPort=document.createTextNode(` (Port ${mod.port})`);
