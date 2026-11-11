@@ -46769,102 +46769,6 @@
     "ast_hash": "7029bea0bf729719ae6cb9a25dbab9f2",
     "semantic_hash": "7029bea0bf729719ae6cb9a25dbab9f2"
   },
-  "\uac8c\uc784_\uc11c\ubc84/source_games/edu-runner-3d/client/src/join/main.tsx": {
-    "mtime": 1794363119.7250893,
-    "seen": 1794365815.230482,
-    "ast_hash": "d2d3b30e671116618e08f2417d1bc204",
-    "semantic_hash": "d2d3b30e671116618e08f2417d1bc204"
-  },
-  "\uac8c\uc784_\uc11c\ubc84/source_games/edu-runner-3d/client/src/lib.ts": {
-    "mtime": 1794363119.7280998,
-    "seen": 1794365815.230482,
-    "ast_hash": "81fcdabde614caf333aad85417275d03",
-    "semantic_hash": ""
-  },
-  "\uac8c\uc784_\uc11c\ubc84/source_games/edu-runner-3d/client/src/teacher/Auth.tsx": {
-    "mtime": 1794363119.7327876,
-    "seen": 1794365815.230482,
-    "ast_hash": "27adcf110b9fd2a1dd74afabe84f7c21",
-    "semantic_hash": "27adcf110b9fd2a1dd74afabe84f7c21"
-  },
-  "\uac8c\uc784_\uc11c\ubc84/source_games/edu-runner-3d/client/src/teacher/Editor.tsx": {
-    "mtime": 1794363119.7392495,
-    "seen": 1794365815.230482,
-    "ast_hash": "b4396574af4f1aefd10f65a8d69f8e29",
-    "semantic_hash": "b4396574af4f1aefd10f65a8d69f8e29"
-  },
-  "\uac8c\uc784_\uc11c\ubc84/source_games/edu-runner-3d/client/src/teacher/Maps.tsx": {
-    "mtime": 1794363119.742555,
-    "seen": 1794365815.230482,
-    "ast_hash": "365c53d6b018dc18c31412b51d31eb44",
-    "semantic_hash": "365c53d6b018dc18c31412b51d31eb44"
-  },
-  "\uac8c\uc784_\uc11c\ubc84/source_games/edu-runner-3d/client/src/teacher/Room.tsx": {
-    "mtime": 1794363119.7465806,
-    "seen": 1794365815.230482,
-    "ast_hash": "c3e1200d8670f9250f29048c395faba7",
-    "semantic_hash": "c3e1200d8670f9250f29048c395faba7"
-  },
-  "\uac8c\uc784_\uc11c\ubc84/source_games/edu-runner-3d/client/src/teacher/main.tsx": {
-    "mtime": 1794363119.7515574,
-    "seen": 1794365815.230482,
-    "ast_hash": "1e3f97f214f785776da2bd2373fd0d86",
-    "semantic_hash": "1e3f97f214f785776da2bd2373fd0d86"
-  },
-  "\uac8c\uc784_\uc11c\ubc84/source_games/edu-runner-3d/client/src/types.ts": {
-    "mtime": 1794363119.7605567,
-    "seen": 1794365815.230482,
-    "ast_hash": "05b8ea91e3d17e8ab55ad64233cccc1c",
-    "semantic_hash": "05b8ea91e3d17e8ab55ad64233cccc1c"
-  },
-  "\uac8c\uc784_\uc11c\ubc84/source_games/edu-runner-3d/client/src/vite-env.d.ts": {
-    "mtime": 1794363119.7639034,
-    "seen": 1794365815.230482,
-    "ast_hash": "8f68c27c3fc38817b2726b20e2d4f1ee",
-    "semantic_hash": "8f68c27c3fc38817b2726b20e2d4f1ee"
-  },
-  "\uac8c\uc784_\uc11c\ubc84/source_games/edu-runner-3d/package.json": {
-    "mtime": 1794363120.0415995,
-    "seen": 1794365815.230482,
-    "ast_hash": "1570e2629b03cdb9400f12504f1cddca",
-    "semantic_hash": "1570e2629b03cdb9400f12504f1cddca"
-  },
-  "\uac8c\uc784_\uc11c\ubc84/source_games/edu-runner-3d/public/js/game-rules.js": {
-    "mtime": 1794363120.366578,
-    "seen": 1794365815.230482,
-    "ast_hash": "79af748bd6a9727ae857bb7ac913d859",
-    "semantic_hash": "79af748bd6a9727ae857bb7ac913d859"
-  },
-  "\uac8c\uc784_\uc11c\ubc84/source_games/edu-runner-3d/public/js/game.js": {
-    "mtime": 1794363120.439307,
-    "seen": 1794365815.230482,
-    "ast_hash": "f7721f57897970a8040d5e71d160b03a",
-    "semantic_hash": "f7721f57897970a8040d5e71d160b03a"
-  },
-  "\uac8c\uc784_\uc11c\ubc84/source_games/edu-runner-3d/server.js": {
-    "mtime": 1794363120.6922402,
-    "seen": 1794365815.230482,
-    "ast_hash": "71e681649710ac5b6503cbd693ccfff7",
-    "semantic_hash": "71e681649710ac5b6503cbd693ccfff7"
-  },
-  "\uac8c\uc784_\uc11c\ubc84/source_games/edu-runner-3d/test/smoke.js": {
-    "mtime": 1794363120.6976304,
-    "seen": 1794365815.230482,
-    "ast_hash": "c2aa5c6d81a095f038f83909a603ed8c",
-    "semantic_hash": "c2aa5c6d81a095f038f83909a603ed8c"
-  },
-  "\uac8c\uc784_\uc11c\ubc84/source_games/edu-runner-3d/tsconfig.json": {
-    "mtime": 1794363120.7000983,
-    "seen": 1794365815.230482,
-    "ast_hash": "afd37a12c062d607cb2a3252804f9890",
-    "semantic_hash": "afd37a12c062d607cb2a3252804f9890"
-  },
-  "\uac8c\uc784_\uc11c\ubc84/source_games/edu-runner-3d/vite.config.ts": {
-    "mtime": 1794363122.1079092,
-    "seen": 1794365815.230482,
-    "ast_hash": "7d86d930a24fada723d9f53358166049",
-    "semantic_hash": "7d86d930a24fada723d9f53358166049"
-  },
   "\uac8c\uc784_\uc11c\ubc84/source_games/shape-clippers/package.json": {
     "mtime": 1794363122.438111,
     "seen": 1794365815.230482,
@@ -49010,9 +48914,9 @@
     "semantic_hash": ""
   },
   "cloud/PHASE6_OPERATIONS.md": {
-    "mtime": 1794362050.845949,
-    "seen": 1794365815.231024,
-    "ast_hash": "d3347a15deb37c4b951dc05e6df46b66",
+    "mtime": 1794379146.0507305,
+    "seen": 1794380080.1116483,
+    "ast_hash": "5a87541254e0290500f21631b4a5fe4c",
     "semantic_hash": ""
   },
   "cloud/PHASE7_DEPLOYMENT_GATE.md": {
@@ -54565,24 +54469,6 @@
     "ast_hash": "3ad31e13402d93b024fbe607cd3a9813",
     "semantic_hash": ""
   },
-  "\uac8c\uc784_\uc11c\ubc84/source_games/edu-runner-3d/client/index.html": {
-    "mtime": 1794363119.5866354,
-    "seen": 1794365815.2331476,
-    "ast_hash": "ebc0b4f2d0338022c93b67b1296b306c",
-    "semantic_hash": ""
-  },
-  "\uac8c\uc784_\uc11c\ubc84/source_games/edu-runner-3d/client/teacher.html": {
-    "mtime": 1794363119.945604,
-    "seen": 1794365815.2331476,
-    "ast_hash": "c10d7787306202a78acee40d998cfeaa",
-    "semantic_hash": ""
-  },
-  "\uac8c\uc784_\uc11c\ubc84/source_games/edu-runner-3d/public/play.html": {
-    "mtime": 1794363120.5476108,
-    "seen": 1794365815.2331476,
-    "ast_hash": "12311e0dc4526d6bcf37a45264a3d957",
-    "semantic_hash": ""
-  },
   "\uac8c\uc784_\uc11c\ubc84/source_games/shape-clippers/README.md": {
     "mtime": 1794363122.209337,
     "seen": 1794365815.2331476,
@@ -54794,9 +54680,9 @@
     "semantic_hash": ""
   },
   "\uc11c\ubc84/FILE_CLEANUP.md": {
-    "mtime": 1794363126.711408,
-    "seen": 1794365815.2331476,
-    "ast_hash": "8fb70ae343b355be997fa4c964d00406",
+    "mtime": 1794379146.0507305,
+    "seen": 1794380080.3252766,
+    "ast_hash": "b5d1006a185d0d0c45224a1c37d69a98",
     "semantic_hash": ""
   },
   "\uc11c\ubc84/FOUNDATION_3_0.md": {
@@ -130217,12 +130103,6 @@
     "mtime": 1794363118.9550014,
     "seen": 1794365815.2584734,
     "ast_hash": "35d56e7778e0e4ab65d1faf572e6e820",
-    "semantic_hash": ""
-  },
-  "\uac8c\uc784_\uc11c\ubc84/source_games/edu-runner-3d/package-lock.json": {
-    "mtime": 1794363120.039599,
-    "seen": 1794365815.2584734,
-    "ast_hash": "4db779cc23933d0096c2b46448d66235",
     "semantic_hash": ""
   },
   "\uac8c\uc784_\uc11c\ubc84/source_games/shape-clippers/package-lock.json": {
