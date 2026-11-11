@@ -1,0 +1,23 @@
+{
+  "directory": "C:\\Users\\oswtv\\AppData\\Local\\Temp\\thinkgrow-synthetic-M84qrq",
+  "pid": 21496,
+  "ready": true,
+  "readyMs": 8927,
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "elapsedMs": 9499,
+  "events": [
+    {
+      "ms": 160,
+      "stream": "stderr",
+      "text": "TRACE_START pid=21496 executable=C:\\Users\\oswtv\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\r\n"
+    },
+    {
+      "ms": 8926,
+      "stream": "stdout",
+      "text": "TEST_READY http://127.0.0.1:0\r\n"
+    }
+  ]
+}

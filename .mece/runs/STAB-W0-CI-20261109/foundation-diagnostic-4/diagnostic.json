@@ -1,0 +1,66 @@
+{
+  "synthetic": true,
+  "scenarios": [
+    {
+      "name": "notice-not-acknowledged",
+      "inputState": {
+        "valueMatches": false,
+        "activeElement": false,
+        "noticeVisible": true,
+        "inertAncestor": false
+      },
+      "recordObserved": false
+    },
+    {
+      "name": "acknowledged-immediate-restart",
+      "inputState": {
+        "valueMatches": true,
+        "activeElement": true,
+        "noticeVisible": false,
+        "inertAncestor": false
+      },
+      "recordObserved": true,
+      "elapsedBeforeCloseMs": 21,
+      "before": [
+        {
+          "bodyMatches": true,
+          "pending": false
+        }
+      ],
+      "after": {
+        "localCount": 0,
+        "local": [],
+        "serverVersion": 1,
+        "serverBodyMatches": true,
+        "recoveryButtons": 0,
+        "textareaMatches": true
+      }
+    },
+    {
+      "name": "failed-save-pending",
+      "inputState": {
+        "valueMatches": true,
+        "activeElement": true,
+        "noticeVisible": false,
+        "inertAncestor": false
+      },
+      "recordObserved": true,
+      "elapsedBeforeCloseMs": 87,
+      "before": [
+        {
+          "bodyMatches": true,
+          "pending": true
+        }
+      ],
+      "after": {
+        "localCount": 0,
+        "local": [],
+        "serverVersion": 1,
+        "serverBodyMatches": true,
+        "recoveryButtons": 0,
+        "textareaMatches": true
+      }
+    }
+  ],
+  "error": null
+}

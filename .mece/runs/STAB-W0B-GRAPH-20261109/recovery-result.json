@@ -1,0 +1,15 @@
+{
+  "command": "graphify update . (PYTHONHASHSEED=0; uninstrumented permitted environment)",
+  "exit_code": 0,
+  "nodes": 42373,
+  "edges": 90947,
+  "unique_node_ids": 42373,
+  "dangling_edges": 0,
+  "disconnect_test_nodes": 13,
+  "async_wait_nodes": 1,
+  "communities": 1809,
+  "limitations": [
+    "tree_sitter_sql missing: 2 SQL files contributed no AST symbols",
+    "35 code files yielded no modeled symbols; not evidence of unused code"
+  ]
+}

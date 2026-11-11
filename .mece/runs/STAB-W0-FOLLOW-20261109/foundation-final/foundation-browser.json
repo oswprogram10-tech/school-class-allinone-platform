@@ -1,0 +1,10 @@
+{
+  "kind": "owned synthetic server and real persistent Chromium",
+  "physicalDevicesTested": 0,
+  "schoolWifiTested": false,
+  "checks": [],
+  "errors": [
+    "Error: fixture startup timeout\n    at Timeout._onTimeout (D:\\ThinkGrow-Work\\thinkgrow-converter-release-20261104\\tests\\run_foundation_browser.js:46:90)\n    at listOnTimeout (node:internal/timers:605:17)\n    at process.processTimers (node:internal/timers:541:7)"
+  ],
+  "passed": false
+}

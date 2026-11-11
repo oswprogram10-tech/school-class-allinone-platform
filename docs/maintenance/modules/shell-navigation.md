@@ -1,0 +1,28 @@
+---
+feature_id: shell-navigation
+reviewed_commit: f5c414f2a0243e0932d38145f09b287614163974
+environments: [local, cloud, offline-conditional]
+entrypoints: [학생용_프로그램/essay.js, 서버/essay_bundle_manifest.py, 서버/start_server.py, scripts/firebase_prepare.py, cloud/site/cloud-learning-ui.js]
+related_checks: [tests/test_essay_browser.js, tests/test_essay_assets.py, tests/test_picture_password_ui.js, tests/test_teacher_meadow_reveal.js, tests/test_essay_offline.js, tests/test_student_service_worker.js, tests/test_firebase_cloud_ui.js, tests/run_browser_35.js]
+---
+
+# 공통 화면·내비게이션
+
+교사·학생 화면은 공통 classic script `학생용_프로그램/essay.js`를 사용한다. 시작 스크립트 순서는 `서버/essay_bundle_manifest.py`의 `essay_script_paths(teacher)` 한 곳에 있고, 로컬 `serve_essay_bundle`과 온라인 `essay_bundle`이 같이 쓴다(W2, PR #12). 역할별 `essay-app.js`는 산출물이므로 직접 수정하지 않는다. 온라인 어댑터 `cloud/site/cloud-learning-ui.js`는 전역 화면 함수를 재할당·래핑하고 빌드 때 문자열을 치환하므로 순서와 환경 차이를 확인한다. 근거: [W2 보고서](../../../.mece/cells/STAB-W2-SHELL-20261110/REPORT.md), [감사 §4, §5.2, §6.1](../../architecture-stabilization-plan-2026-11-09.md).
+
+화면을 떠날 때는 `leaveCurrentView()`를 쓴다. `beforeNavigate`를 기다리고, 실패하면 이동·`cleanup`·화면 교체를 하지 않으며 두 훅을 남긴다. 성공하면 `cleanup`을 한 번 실행하고 훅을 초기화한다(`studentAnswer`만 `keepCleanup`). 학급 선택, 이전 학생 버튼, `essay-extra.js`, `cloud/site/*-ui.js`의 비슷한 코드는 의미가 달라 아직 이 함수를 쓰지 않는다. 기존 URL, 세션·API·오류, 늦은 응답의 학급 격리, 저장 중 이동·재인증·오프라인 복구·revision 충돌을 보존한다. 서버 인가를 화면으로 옮기지 않는다. 관련 시험은 front matter와 [검증 안내](../validation.md).
+
+| 작업 유형 | 편집 원본·심볼 | 함께 확인할 경계 / 검사 |
+|---|---|---|
+| 메뉴 구성 | [essay.js](../../../학생용_프로그램/essay.js) `teacherNavGroups`, `studentNavGroups`, `renderPrimaryNav` | 양 역할 메뉴 및 [화면 시험](../../../tests/test_essay_browser.js). 열린 위쪽 메뉴는 창 스크롤·크기 변경 시 닫힘 |
+| 화면 전환 | 같은 파일 `leaveCurrentView`, `render`, `navigateTo` | 위 계약; 학급 변경과 저장 실패 경로 |
+| 답안·채점 이탈 | 같은 파일 `studentAnswer`, `gradeView` | 저장 guard·타이머/리스너 정리; [오프라인 시험](../../../tests/test_essay_offline.js) |
+| 분리된 화면 | [essay-picture-password.js](../../../학생용_프로그램/essay-picture-password.js) `mountPicturePasswordScreen` | 의존성은 인자로만 받고 `{dispose, ready}` 반환; 떠난 뒤 늦은 응답 무시. [시험](../../../tests/test_picture_password_ui.js) |
+| 스크립트 추가·순서 | [essay_bundle_manifest.py](../../../서버/essay_bundle_manifest.py) `essay_script_paths` | 로컬·온라인 순서 일치 [시험](../../../tests/test_essay_assets.py); 온라인 추가분은 공통 순서 뒤 |
+| 온라인 번들·어댑터 | [firebase_prepare.py](../../../scripts/firebase_prepare.py) `essay_bundle`, [cloud-learning-ui.js](../../../cloud/site/cloud-learning-ui.js) | 문자열 치환·추가 스크립트와 [cloud UI 시험](../../../tests/test_firebase_cloud_ui.js) |
+| 교사 로그인 전환 | [teacher-meadow.js](../../../학생용_프로그램/teacher-meadow.js) `play`, [meadow-scene.js](../../../학생용_프로그램/meadow-scene.js) `playLanding` | 전환은 실제 시간 기준, 4초 안에 대시보드 표시(PR #13). [시험](../../../tests/test_teacher_meadow_reveal.js) |
+| 오프라인 자산 | [essay-offline.js](../../../학생용_프로그램/essay-offline.js) | 학생 번들·[service worker 시험](../../../tests/test_student_service_worker.js), HTTPS·재연결 조건 |
+
+현재 공통 순서: `app-dialog.js` → (학생만 `essay-offline.js`) → `essay.js`, `essay-extra.js`, `essay-toolkit.js`, `essay-picture-password.js` → (교사만 `essay-setup.js`, `qrcode.min.js`) → `essay-foundation.js`, `essay-curriculum.js`, `essay-stage2.js`, `essay-stage3.js`, `essay-stage4.js`. 온라인은 그 뒤 cloud 전용 스크립트를 붙이고 일부 원본 문자열을 치환한다.
+
+다음 화면 분리 후보는 `cloud-learning-ui.js`가 재할당하는 `coursesView`이며, 명시적 어댑터를 함께 도입한다.

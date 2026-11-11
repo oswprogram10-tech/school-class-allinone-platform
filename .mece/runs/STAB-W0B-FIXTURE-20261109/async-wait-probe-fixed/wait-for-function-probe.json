@@ -1,0 +1,20 @@
+{
+  "results": [
+    {
+      "kind": "async",
+      "result": false,
+      "calls": 1
+    },
+    {
+      "kind": "sync",
+      "result": true,
+      "calls": 2
+    },
+    {
+      "kind": "expect.poll",
+      "result": true,
+      "calls": 2
+    }
+  ],
+  "error": null
+}

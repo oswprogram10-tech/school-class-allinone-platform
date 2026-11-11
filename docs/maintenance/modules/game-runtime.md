@@ -1,0 +1,23 @@
+---
+feature_id: game-runtime
+reviewed_commit: 586cdb4b3cf2e832fe77d17244c5634cb2bd773b
+environments: [local, cloud]
+entrypoints: [서버/game_runtime.py, 교사용_프로그램/game-hub.html]
+related_checks: [tests/test_game_security.js, tests/test_game_hub.js, tests/test_game_gateway.js, tests/test_game_runtime.py, tests/test_edu_runner_build_copy.py]
+---
+
+# 게임 실행·소유권
+
+로컬 교사 관제와 학생 인증 gateway, 온라인의 별도 게임 서비스 경계를 유지한다. 게임별 설치·서명/해시·격리·시작/종료/복구 및 권한을 변경 대상의 registry·installer·runtime·gateway와 함께 확인한다. README는 학생이 8000 인증 gateway를 사용하고 EduRunner가 별도 저장소를 가진다고 설명한다. [README](../../../README.md), [감사 §3, §6](../../architecture-stabilization-plan-2026-11-09.md).
+
+`source_games`, `installed_modules`, Hosting 파일과 `frontend_build`는 생명주기가 다르다. EduRunner는 `vite.config.ts`의 `publicDir`가 `public/`을 `frontend_build/`로 복사하므로 편집 원본은 `public/`이다. 브라우저는 `frontend_build` 사본을, 서버 규칙(`server.js:14`)은 `public` 사본을 쓰고 배포는 두 경로를 모두 싣는다. 따라서 둘 다 유지하며, 고친 뒤에는 `npm run build`로 다시 맞춘다. [사본 일치 시험](../../../tests/test_edu_runner_build_copy.py)이 두 사본이 같은지 확인한다(W4, PR #22). 실행 경로가 없던 `서버/game_module.py`와 그 시험은 W4(PR #21)에서, 옛 사본 `게임_서버/source_games/edu-runner-3d`는 PR #24에서 제거했다. 근거와 복구 명령은 [FILE_CLEANUP](../../../서버/FILE_CLEANUP.md)에 있다. `experiments/eduworld-3d-prototype`도 런타임 패키징 참조가 있어 이름만으로 삭제하지 않는다. 검사 조건은 [검증 안내](../validation.md).
+
+| 작업 유형 | 편집 원본·심볼 | 함께 확인할 경계 / 검사 |
+|---|---|---|
+| 실행·종료 | [game_runtime.py](../../../서버/game_runtime.py) `GameRuntime.start`, `stop`, `release` | scope·프로세스 소유권, [game hub 시험](../../../tests/test_game_hub.js) |
+| 인증 gateway | 같은 파일 `proxy_ticket`, `verify_proxy_ticket` | 역할·메서드·경로 범위, [gateway 시험](../../../tests/test_game_gateway.js) |
+| 게임 등록 | [game_registry.py](../../../서버/game_registry.py) `GameRegistry`, `GameModuleDescriptor` | `GameRuntime`의 descriptor와 패키징 목록 |
+| 상태·health | [game_runtime.py](../../../서버/game_runtime.py) `health`, `status` | static 갈래는 엔트리 파일(`module_dir/entry_file`)이 있을 때만 healthy. 없으면 `status`가 `running: False`, `phase: "missing_entry"`이고 `start`는 학급 연결 저장 전에 503으로 거부한다(PR #23). 근거는 [STAB-HEALTH-STATIC](../../../.mece/cells/STAB-HEALTH-STATIC-20261111/REPORT.md). [runtime 시험](../../../tests/test_game_runtime.py) |
+| 프로세스 계측 | 같은 파일 `process_metrics` | 유일한 원본. 시험은 `서버.game_runtime.process_metrics` 경로로 패치한다 |
+
+로컬 게임 통합 검사 전에는 essay DB만으로 전체 자료가 격리된다고 가정하지 않는다. `VoteRuntime.start`는 `VOTE_DB_PATH`가 없으면 저장소의 `서버/data/vote.sqlite3`을 사용하며, 기존 게임 시작 경로는 `CLASSROOM_GAME_DATA_DIR`를 저장소 하위로 지정한다. 현재 hub/stack 러너의 상속 환경·자동 설치·고정 포트·종료 요청까지 격리된 복사본에서 확인한 뒤 실행한다. 기존 작업 폴더에서 이 검사를 바로 실행하지 않은 근거와 필요한 경계는 [W0B 게임 검사 조사](../../../.mece/cells/STAB-W0B-GAME-20261109/REPORT.md)에 기록했다. 실제 자료를 읽어 검증하지 않았다.

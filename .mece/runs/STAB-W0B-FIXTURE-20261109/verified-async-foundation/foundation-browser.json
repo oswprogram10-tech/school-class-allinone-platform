@@ -1,0 +1,19 @@
+{
+  "kind": "owned synthetic server and real persistent Chromium",
+  "physicalDevicesTested": 0,
+  "schoolWifiTested": false,
+  "checks": [
+    "unprepared/no-script authentication forms cannot submit credentials through a URL",
+    "offline IndexedDB ciphertext contains no answer plaintext",
+    "browser/profile restart automatically syncs the same student draft",
+    "lost acknowledgement replays the same receipt without duplicate versions",
+    "conflict preserves both versions and requires explicit comparison/rebase",
+    "different account sees no prior student draft",
+    "teacher screen grants a subject-scoped grader while CSV remains denied",
+    "teacher records a purpose-specific policy-linked permission",
+    "35 one-time QR cards, fragment removal, session revocation and end-of-lesson backup",
+    "narrow 390px teacher view has no horizontal overflow"
+  ],
+  "errors": [],
+  "passed": true
+}
