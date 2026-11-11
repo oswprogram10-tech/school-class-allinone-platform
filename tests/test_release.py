@@ -57,6 +57,10 @@ class ReleaseTests(unittest.TestCase):
         self.assertFalse(eligible("RELEASE_NOTES_4.0.md"))
         self.assertTrue(eligible("docs/releases/RELEASE_NOTES_3.1.md"))
         self.assertTrue(eligible("docs/3.0/installation.md"))
+        # Maintenance cards and the stabilization audit are developer records, not school files.
+        for path in ["docs/maintenance/index.md", "docs/maintenance/modules/packaging.md",
+                     "docs/architecture-stabilization-plan-2026-11-09.md"]:
+            self.assertFalse(eligible(path))
         # Only the shared question rules, response analysis and AI item normalization leave cloud/;
         # other online code stays out.
         self.assertTrue(eligible("cloud/__init__.py"))

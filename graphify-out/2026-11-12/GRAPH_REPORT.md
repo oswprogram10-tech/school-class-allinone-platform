@@ -1,7 +1,7 @@
 # Graph Report - thinkgrow-static-health  (2026-11-12)
 
 ## Corpus Check
-- 8191 files · ~9,168,091 words
+- 8191 files · ~9,168,931 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6380 file(s) not represented in the graph (top: .glb 6070, .bcmap 168, .css 40)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5f787764`
+- Built from commit: `d86b187b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

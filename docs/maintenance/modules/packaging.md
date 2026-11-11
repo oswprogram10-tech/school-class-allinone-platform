@@ -53,4 +53,4 @@ related_checks: [tests/test_essay_assets.py, tests/test_release.py, tests/test_f
 | 새 `cloud/` 공유 모듈 | 위 Cloud Run 행과 같은 세 곳 | W3·W4에서 만든 7개 모듈(`learning_analysis`, `problem_packages`, `lesson_flows`, `help_requests`, `student_support`, `class_roster`, `authoring_items`)은 모두 `SOURCE_FILES`와 `.dockerignore`에 있다(2026-11-12 확인). 새 모듈도 같은 세 곳에 넣고, 모듈 시험에 허용 import 시험(`test_module_has_no_storage_*` 등)을 함께 둔다. 로컬 서버도 import하면 `SHARED_FILES`와 [ZIP 시험](../../../tests/test_release.py)의 허용 목록까지 고친다 |
 | CI 도구 | [apt_install.sh](../../../scripts/ci/apt_install.sh) | `scripts/`는 학교 zip·Cloud Run 이미지에 들어가지 않는다. 우분투 미러 DNS 오류에 대비해 OCR 설치를 최대 3번 다시 시도한다(PR #27) |
 
-`docs`는 `ROOT_DIRS`에 있어서 릴리스 노트(`docs/releases/`)와 함께 `docs/` 전체가 학교 zip에 들어간다. PR #26부터는 `docs/maintenance/`와 구조 안정화 감사 문서도 포함된다. 비밀값은 없지만 학교 배포에는 필요 없는 개발 기록이라, 뺄지는 아직 결정하지 않았다.
+`docs`는 `ROOT_DIRS`에 있어서 릴리스 노트(`docs/releases/`)와 함께 `docs/` 전체가 학교 zip에 들어간다. 다만 `DEV_ONLY_PREFIXES`의 `docs/maintenance/`와 `docs/architecture-stabilization-plan-*`은 개발 기록이라 뺀다(W5, [ZIP 시험](../../../tests/test_release.py)이 확인). `docs/`의 다른 개발 기록(배포 결과 JSON, 설계 계획 등)은 아직 그대로 들어가며, 정리하려면 파일별로 학교에서 쓰는지 따로 확인해야 한다.
