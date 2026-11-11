@@ -1,8 +1,31 @@
 ---
 feature_id: shell-navigation
-reviewed_commit: f5c414f2a0243e0932d38145f09b287614163974
+reviewed_commit: 177c82a99e95bf41a1396ef5c2501c2d6796aeb4
 environments: [local, cloud, offline-conditional]
 entrypoints: [학생용_프로그램/essay.js, 서버/essay_bundle_manifest.py, 서버/start_server.py, scripts/firebase_prepare.py, cloud/site/cloud-learning-ui.js]
+public_contracts: [leaveCurrentView, navigateTo, essay_script_paths, mountPicturePasswordScreen, serve_essay_bundle, essay_bundle]
+read_first:
+  - 학생용_프로그램/essay.js에서 작업할 화면 함수와 leaveCurrentView
+  - 서버/essay_bundle_manifest.py
+  - tests/test_essay_browser.js
+allowed_edits:
+  - 학생용_프로그램/essay*.js 원본(산출물 essay-app.js는 제외)
+  - 학생용_프로그램/teacher-meadow.js, meadow-scene.js
+  - 서버/essay_bundle_manifest.py
+  - cloud/site/cloud-learning-ui.js
+  - 아래 related_checks의 시험
+invariants:
+  - 역할별 essay-app.js는 산출물이라 직접 고치지 않는다
+  - 화면은 서버 인가를 대신하지 않는다
+  - 로컬과 온라인의 시작 스크립트 순서가 같다(온라인 추가분은 뒤에)
+  - beforeNavigate가 실패하면 이동·cleanup·화면 교체를 하지 않는다
+deploy_paths:
+  - "로컬: 서버/start_server.py serve_essay_bundle"
+  - "Hosting: scripts/firebase_prepare.py essay_bundle"
+  - "학생 오프라인: 학생용_프로그램/essay-offline.js, service worker 캐시"
+quick_checks:
+  - node --test tests/test_essay_browser.js tests/test_picture_password_ui.js tests/test_teacher_meadow_reveal.js
+  - python -B -m unittest discover -s tests -p test_essay_assets.py
 related_checks: [tests/test_essay_browser.js, tests/test_essay_assets.py, tests/test_picture_password_ui.js, tests/test_teacher_meadow_reveal.js, tests/test_essay_offline.js, tests/test_student_service_worker.js, tests/test_firebase_cloud_ui.js, tests/run_browser_35.js]
 ---
 

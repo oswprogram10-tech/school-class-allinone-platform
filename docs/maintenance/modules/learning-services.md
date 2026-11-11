@@ -1,8 +1,29 @@
 ---
 feature_id: learning-services
-reviewed_commit: 68c0cf64d600c85a4636b5ddbdbb4e46166d2ffe
+reviewed_commit: 177c82a99e95bf41a1396ef5c2501c2d6796aeb4
 environments: [local, cloud]
 entrypoints: [cloud/learning_routes.py, cloud/learning_extensions.py, cloud/learning_analysis.py, cloud/problem_packages.py, cloud/lesson_flows.py, cloud/help_requests.py, cloud/student_support.py, cloud/class_roster.py, 서버/essay_service.py, 서버/essay_features.py]
+public_contracts: [dispatch_learning_route, READ_ACTIONS, WRITE_ACTIONS, "LearningExtensionsService.read(actor, action, query)", "LearningExtensionsService.write(actor, action, payload)", CloudServices._get]
+read_first:
+  - 아래 표에서 작업 유형에 맞는 모듈 하나와 그 고정 기대값 시험
+  - cloud/learning_extensions.py에서 그 모듈에 위임하는 메서드만
+allowed_edits:
+  - 표의 순수 모듈(cloud/learning_analysis.py, problem_packages.py, lesson_flows.py, help_requests.py, student_support.py, class_roster.py)
+  - cloud/learning_extensions.py의 해당 위임 메서드
+  - 서버/essay_features.py의 응답 분석 위임
+  - 해당 모듈의 tests/test_*.py와 tests/fixtures/*_golden_w3.json(바뀐 케이스만)
+invariants:
+  - 교사·학생 확인, 학급·소유권 권한, 저장·트랜잭션, 감사는 서비스에 남기고 순수 모듈로 옮기지 않는다
+  - 순수 모듈은 시험이 정한 import만 쓴다(각 시험의 test_module_has_no_storage_* 등)
+  - action 이름·입출력·오류를 바꾸지 않는다
+  - SQLite와 Firestore를 합치지 않고, 이관은 사용자 확정이 필요한 별도 흐름으로 둔다
+deploy_paths:
+  - "Cloud Run: scripts/firebase_deploy.py SOURCE_FILES, .dockerignore, tests/test_firebase_build_source.py"
+  - "학교 zip: SHARED_FILES(cloud/learning_analysis.py만)"
+quick_checks:
+  - python -B -m unittest discover -s tests -p "test_learning_analysis*.py"
+  - python -B -m unittest discover -s tests -p test_cloud_service_container.py
+  - python -B -m unittest discover -s tests -p test_write_route_dispatch.py
 related_checks: [tests/test_learning_analysis.py, tests/test_learning_analysis_local.py, tests/test_class_roster.py, tests/test_problem_packages.py, tests/test_lesson_flows.py, tests/test_help_requests.py, tests/test_help_request_queue.py, tests/test_student_support.py, tests/test_cloud_service_container.py, tests/test_write_route_dispatch.py, tests/test_firebase_learning_extensions.py]
 ---
 

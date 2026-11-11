@@ -1,10 +1,33 @@
 ---
 feature_id: assessment-question-rules
-reviewed_commit: f5c414f2a0243e0932d38145f09b287614163974
+reviewed_commit: 177c82a99e95bf41a1396ef5c2501c2d6796aeb4
 environments: [local, cloud, offline-image]
 entrypoints: [cloud/question_types.py, 서버/essay_questions.py]
-public_contracts: [validate_question_config, sanitize_question_for_student, auto_grade_answer]
-related_checks: [tests/test_essay_question_types.py, tests/fixtures/question_rules_golden_w1.json, tests/test_release.py, tests/test_firebase_assessment_data.py, tests/test_firebase_build_source.py]
+public_contracts: [validate_question_config, sanitize_question_for_student, auto_grade_answer, get_matching_student_id_maps, normalize_authoring_item, QuestionValidationError]
+read_first:
+  - cloud/question_types.py
+  - tests/test_essay_question_types.py
+  - tests/fixtures/question_rules_golden_w1.json
+allowed_edits:
+  - cloud/question_types.py
+  - cloud/authoring_items.py
+  - 서버/essay_questions.py (새 공개 이름의 재수출만)
+  - tests/test_essay_question_types.py
+  - tests/test_authoring_items.py
+invariants:
+  - 학생에게 가는 문항에 정답·교사 전용 자료를 넣지 않는다
+  - 함수 서명, QuestionValidationError, 반환 형식, 매칭 ID를 바꾸지 않는다
+  - 원본은 표준 라이브러리 외 import를 두지 않는다
+  - 고정 기대값은 일괄 재생성하지 않고 바뀐 케이스만 이유와 함께 고친다
+deploy_paths:
+  - "학교 zip: scripts/build_release.py SHARED_FILES"
+  - "Cloud Run: scripts/firebase_deploy.py SOURCE_FILES, .dockerignore"
+  - "오프라인 이미지: cloud/*.py"
+quick_checks:
+  - python -B -m unittest discover -s tests -p test_essay_question_types.py
+  - python -B -m unittest discover -s tests -p test_authoring_items.py
+  - python -B -m unittest discover -s tests -p test_release.py
+related_checks: [tests/test_essay_question_types.py, tests/fixtures/question_rules_golden_w1.json, tests/test_authoring_items.py, tests/test_release.py, tests/test_firebase_assessment_data.py, tests/test_firebase_build_source.py]
 ---
 
 # 평가 문항 규칙
