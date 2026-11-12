@@ -46026,9 +46026,9 @@
     "semantic_hash": "457326d5fbb5d338dee5494415efdaea"
   },
   "tests/test_game_hub.js": {
-    "mtime": 1794500030.849493,
-    "seen": 1794501975.4634416,
-    "ast_hash": "a5a8c31a16ee048462bc14305aa0e900",
+    "mtime": 1794505347.818724,
+    "seen": 1794508235.959571,
+    "ast_hash": "aa71eb85040ef4a12c5ca7d77548d0a9",
     "semantic_hash": ""
   },
   "tests/test_game_installer_phase4.py": {
@@ -47011,9 +47011,9 @@
     "semantic_hash": "3ff71b42e44612ddc549ada5e1bcb23e"
   },
   "\uad50\uc0ac\uc6a9_\ud504\ub85c\uadf8\ub7a8/game-hub.js": {
-    "mtime": 1794500024.815447,
-    "seen": 1794501975.514559,
-    "ast_hash": "d3ee8833fbddfc42b818a5d9340a7f5f",
+    "mtime": 1794505299.0271022,
+    "seen": 1794508236.039359,
+    "ast_hash": "e2e3e0ea3c0e84caee836b69a60ac668",
     "semantic_hash": ""
   },
   "\uad50\uc0ac\uc6a9_\ud504\ub85c\uadf8\ub7a8/inquiry.js": {
@@ -47227,9 +47227,9 @@
     "semantic_hash": ""
   },
   "\uc11c\ubc84/game_api.py": {
-    "mtime": 1794498630.9054556,
-    "seen": 1794501975.5249443,
-    "ast_hash": "882afce331b90fe64356bd9a346276df",
+    "mtime": 1794505271.3709652,
+    "seen": 1794508236.053872,
+    "ast_hash": "c431a6e613775fefa07cbcaa64d5ffbc",
     "semantic_hash": ""
   },
   "\uc11c\ubc84/game_content_local.py": {
@@ -54566,9 +54566,9 @@
     "semantic_hash": ""
   },
   "\uad50\uc0ac\uc6a9_\ud504\ub85c\uadf8\ub7a8/game-hub.html": {
-    "mtime": 1794498657.39174,
-    "seen": 1794501975.9228787,
-    "ast_hash": "d2e40fcc4a31d68a79057f82745c62d4",
+    "mtime": 1794505299.0427117,
+    "seen": 1794508236.5727515,
+    "ast_hash": "c73fc9f573e3584ae909f0f8b31d0e1b",
     "semantic_hash": ""
   },
   "\uad50\uc0ac\uc6a9_\ud504\ub85c\uadf8\ub7a8/index.html": {
@@ -130250,9 +130250,9 @@
     "semantic_hash": ""
   },
   "docs/maintenance/modules/game-runtime.md": {
-    "mtime": 1794498993.4696338,
-    "seen": 1794501975.6517174,
-    "ast_hash": "88fe5eacfcb57743cc46d209e0d3bf8e",
+    "mtime": 1794505715.5421634,
+    "seen": 1794508236.2650971,
+    "ast_hash": "3edf3345b3f881737bce801447b028e2",
     "semantic_hash": ""
   },
   "docs/maintenance/modules/learning-services.md": {
@@ -130358,15 +130358,15 @@
     "semantic_hash": ""
   },
   "\ud559\uc0dd\uc6a9_\ud504\ub85c\uadf8\ub7a8/class-game-signal.js": {
-    "mtime": 1794473353.1651263,
-    "seen": 1794475566.5794427,
-    "ast_hash": "b197aa5259cc09e0ac06fe4cd45520fd",
+    "mtime": 1794505363.9998713,
+    "seen": 1794508236.0659785,
+    "ast_hash": "8076415136bf4b7911dba7e22965fab0",
     "semantic_hash": ""
   },
   "tests/test_game_results.py": {
-    "mtime": 1794498814.9786494,
-    "seen": 1794501975.4654658,
-    "ast_hash": "e0828d14d92ad6250ee114fdd531e46f",
+    "mtime": 1794505395.0460155,
+    "seen": 1794508235.960573,
+    "ast_hash": "7ab737ccde6fc8a362a17e486ba6eb3a",
     "semantic_hash": ""
   },
   "\uc11c\ubc84/game_results.py": {

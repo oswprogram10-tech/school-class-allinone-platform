@@ -3,7 +3,7 @@ feature_id: game-runtime
 reviewed_commit: 177c82a99e95bf41a1396ef5c2501c2d6796aeb4
 environments: [local, cloud]
 entrypoints: [서버/game_runtime.py, 서버/game_api.py, 교사용_프로그램/game-hub.html]
-public_contracts: [GameRuntime.start, GameRuntime.stop, GameRuntime.release, GameRuntime.status, GameRuntime.health, GameRuntime.collect_results, proxy_ticket, verify_proxy_ticket, /api/games/status, /api/games/participation, /api/games/signal, /api/games/results]
+public_contracts: [GameRuntime.start, GameRuntime.stop, GameRuntime.release, GameRuntime.status, GameRuntime.health, GameRuntime.collect_results, proxy_ticket, verify_proxy_ticket, /api/games/status, /api/games/participation, /api/games/signal, /api/games/results, /api/games/<id>/close]
 read_first:
   - 서버/game_runtime.py
   - 서버/game_registry.py
@@ -45,5 +45,6 @@ related_checks: [tests/test_game_security.js, tests/test_game_hub.js, tests/test
 | 프로세스 계측 | 같은 파일 `process_metrics` | 유일한 원본. 시험은 `서버.game_runtime.process_metrics` 경로로 패치한다 |
 | 학급 신호 | [class_signals.py](../../../서버/class_signals.py) `ClassSignalBoard`, `GET /api/games/signal`, [class-game-signal.js](../../../학생용_프로그램/class-game-signal.js) | 학생의 활성 학급 신호만 준다(P2). [신호 시험](../../../tests/test_class_signals.py) |
 | 결과 내보내기·저장 | 엔진 `GET /api/results`([classroom_security.js](../../../서버/classroom_security.js) `sendResults`), `GameRuntime.collect_results`, [game_results.py](../../../서버/game_results.py) `GameResultStore`, `POST /api/games/<id>/results`, `GET /api/games/results` | 결과 경로는 런타임이 서명한 `results` 티켓으로만 열린다(교사 쿠키·학생·health 티켓은 거부). 저장은 추가 표 `game_results`만 쓰고 평가 표는 바꾸지 않는다. 학급 연결된 서버형 게임만 저장하고 정적 게임은 409(P3). [결과 시험](../../../tests/test_game_results.py) |
+| 수업 게임 종료 | [game_api.py](../../../서버/game_api.py) `_close_lesson_game`, `POST /api/games/<id>/close`, 관제실 `stopLessonGame`·`forceStopLessonGame`, 학생 틀 `showClosing` | 순서는 `game_closing` 신호 → 결과 저장 → `stop`·`release` → `game_closed`(P4). 저장이 실패하면(정적 게임·이미 꺼진 서버의 409 제외) 서버를 끄지 않고 학생은 "곧 끝나요"에 머문다. `force: true`만 저장 없이 끄며, 관제실은 두 번 눌러야 보낸다. 학급 연결 해제는 담당 교사일 때만. [결과 시험](../../../tests/test_game_results.py), [game hub 시험](../../../tests/test_game_hub.js) |
 
 로컬 게임 통합 검사 전에는 essay DB만으로 전체 자료가 격리된다고 가정하지 않는다. `VoteRuntime.start`는 `VOTE_DB_PATH`가 없으면 저장소의 `서버/data/vote.sqlite3`을 사용하며, 기존 게임 시작 경로는 `CLASSROOM_GAME_DATA_DIR`를 저장소 하위로 지정한다. 현재 hub/stack 러너의 상속 환경·자동 설치·고정 포트·종료 요청까지 격리된 복사본에서 확인한 뒤 실행한다. 기존 작업 폴더에서 이 검사를 바로 실행하지 않은 근거와 필요한 경계는 [W0B 게임 검사 조사](../../../.mece/cells/STAB-W0B-GAME-20261109/REPORT.md)에 기록했다. 실제 자료를 읽어 검증하지 않았다.

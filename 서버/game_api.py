@@ -14,6 +14,62 @@ def _results_store(runtime):
     path = getattr(scope_store, "path", None)
     return GameResultStore(path) if path else None
 
+def _small_json(handler):
+    """Reads a small JSON object body (game commands only carry a few fields)."""
+    if handler.headers.get("Transfer-Encoding"):
+        raise RuntimeErrorResponse("요청 형식을 확인해 주세요.", 400)
+    length = int(handler.headers.get("Content-Length", "0"))
+    if not 0 <= length <= 4096:
+        raise RuntimeErrorResponse("요청 크기가 너무 큽니다.", 413)
+    payload = json.loads(handler.rfile.read(length) or "{}")
+    if not isinstance(payload, dict):
+        raise ValueError()
+    return payload
+
+
+def _close_lesson_game(handler, runtime, key):
+    """Lesson end (plan 3.2, P4): game_closing -> save results -> stop -> game_closed.
+
+    If saving fails the server keeps running and students stay on game_closing,
+    so no record is lost. ``force`` stops without saving, after the teacher confirmed."""
+    payload = _small_json(handler)
+    force = payload.get("force") is True
+    scope = runtime.states[key]["scope"]
+    saved = skipped = None
+    if scope:
+        class_id = scope["class_id"]
+        access = game_access.class_scope(handler, class_id)
+        CLASS_SIGNALS.publish(class_id, "game_closing", key)
+        if force:
+            skipped = "forced"
+        else:
+            store = _results_store(runtime)
+            if not store:
+                raise RuntimeErrorResponse("결과 저장소를 찾을 수 없어 게임을 끄지 않았습니다.", 503)
+            try:
+                export = runtime.collect_results(key)
+            except RuntimeErrorResponse as error:
+                if error.status != 409:
+                    raise RuntimeErrorResponse(f"결과를 저장하지 못해 게임을 끄지 않았습니다. {error}", 502)
+                # Static game or a server that is already gone: there is nothing to save.
+                export, skipped = None, "no_results"
+            if export is not None:
+                current = CLASS_SIGNALS.current(class_id)
+                try:
+                    saved = store.save(access, key, export, run=current["run"] if current else None)
+                except GameResultsError as error:
+                    raise RuntimeErrorResponse(f"결과를 저장하지 못해 게임을 끄지 않았습니다. {error}", 502)
+    data = runtime.stop(key)
+    if scope:
+        user = game_access.actor(handler)
+        # Only the owner frees the class link (same rule as "release").
+        if user and user.get("role") == "teacher" and user.get("id") == scope["teacher_id"]:
+            data = runtime.release(key)
+        CLASS_SIGNALS.publish(scope["class_id"], "game_closed", key)
+    data.update(saved=saved, skipped=skipped, forced=force and bool(scope))
+    return data
+
+
 def _available_game_keys(runtime):
     if hasattr(runtime, "all_keys"):
         return runtime.all_keys()
@@ -183,7 +239,7 @@ def dispatch(handler, runtime, append_message, public_host, main_port):
 
         if unified and len(parts) == 4:
             key, action = parts[2:]
-            allowed_actions = {"status", "start", "stop", "release", "logs", "uninstall", "data", "results"}
+            allowed_actions = {"status", "start", "stop", "release", "logs", "uninstall", "data", "results", "close"}
         elif legacy:
             key, action = parts[1:]
             allowed_actions = {"status", "start", "stop", "release", "logs"}
@@ -255,7 +311,11 @@ def dispatch(handler, runtime, append_message, public_host, main_port):
                 except GameResultsError as error:
                     raise RuntimeErrorResponse(str(error), 502)
                 data["success"] = True
-            elif action == "results":
+            elif action == "close" and handler.command == "POST":
+                data = _close_lesson_game(handler, runtime, key)
+                append_message({"type": "CLASSROOM_GAME_UPDATE", "action": key + "_stopped"})
+                data["success"] = True
+            elif action in {"results", "close"}:
                 raise RuntimeErrorResponse("지원하지 않는 요청 방식입니다.", 405)
             elif handler.command == "GET" and action in {"status", "logs"}:
                 data = runtime.status(key)

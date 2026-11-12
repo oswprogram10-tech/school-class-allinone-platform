@@ -18,7 +18,7 @@ function gameHubNotice(message){const node=gameHubNode('gameHubNotice');if(node)
 function updateUnifiedHeaderStatus(){const node=gameHubNode('headerUnifiedGameDot');if(node)node.style.background=Object.values(gameHubRunning).some(Boolean)?'#10b981':'#ef4444';}
 function updateGameHubNotice(){gameHubNotice([...gameHubProblems.values()].join(' · '));}
 async function gameHubRequest(path,options={}){
-  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),options.method==='POST'?10000:4000);
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),options.timeout||(options.method==='POST'?10000:4000));
   try{const response=await fetch(path,{cache:'no-store',...options,signal:controller.signal});if(!response.ok){let message='요청 실패 (HTTP '+response.status+')';try{message=(await response.json()).error||message;}catch{}const error=Error(message);error.status=response.status;throw error;}return await response.json();}
   finally{clearTimeout(timeout);}
 }
@@ -181,16 +181,45 @@ async function startLessonGame(){
     lessonMessage('게임 시작 실패: '+(shared?'이 게임 서버가 이미 공유 모드(학급 연결 없음)로 켜져 있어 학급에 연결할 수 없습니다. "수업 게임 종료"로 끈 뒤 다시 시작하세요. 끄면 그 서버에서 진행 중이던 기록은 사라집니다.':error.message));
   }
 }
+// 수업 게임 종료 (계획 3.2, P4): 학생에게 "곧 끝나요"를 알리고 결과를 저장한 뒤에만 서버를 끈다.
+// 저장에 실패하면 서버를 켜 둔 채 알리고, 교사가 두 번 눌러 확인해야 기록 없이 강제 종료한다.
+let lessonForceArmed=null;
+function lessonForceButton(show){
+  const button=gameHubNode('lessonForceStop');if(!button)return;
+  clearTimeout(lessonForceArmed);lessonForceArmed=null;
+  button.hidden=!show;button.textContent='⚠️ 저장 없이 강제 종료';
+}
+async function closeLessonGame(force){
+  const {gameId}=lessonChoice();
+  lessonMessage(force?'기록을 저장하지 않고 게임을 끄는 중입니다…':'학생에게 종료를 알리고 결과를 저장하는 중입니다…');
+  const data=await gameHubRequest('/api/games/'+encodeURIComponent(gameId)+'/close',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(force?{force:true}:{}),timeout:30000});
+  lessonForceButton(false);
+  const title='['+(data.title||gameId)+'] ';
+  if(data.saved)lessonMessage(title+'결과 '+data.saved.rowCount+'줄을 저장하고 게임을 종료했습니다. 학생 화면의 게임도 닫힙니다.');
+  else if(data.forced)lessonMessage(title+'기록을 저장하지 않고 게임을 종료했습니다.');
+  else if(data.skipped==='no_results')lessonMessage(title+'저장할 결과가 없는 게임이라 바로 종료했습니다. 학생 화면의 게임도 닫힙니다.');
+  else lessonMessage(title+'게임을 종료했습니다.');
+  await checkAllGamesStatus();
+  await loadLessonResults();
+}
 async function stopLessonGame(){
-  try{
-    const {gameId}=lessonChoice();
-    const post={method:'POST',headers:{'Content-Type':'application/json'},body:'{}'};
-    await gameHubRequest('/api/games/'+encodeURIComponent(gameId)+'/stop',post);
-    // The lesson is over: free the class link too, so the engine can serve another class.
-    try{await gameHubRequest('/api/games/'+encodeURIComponent(gameId)+'/release',post);}catch{}
-    lessonMessage('게임을 종료했습니다. 학생 화면의 게임도 닫힙니다.');
-    await checkAllGamesStatus();
-  }catch(error){lessonMessage('게임 종료 실패: '+error.message);}
+  try{await closeLessonGame(false);}
+  catch(error){
+    lessonMessage('게임 종료 실패: '+error.message+' 학생 화면은 "곧 끝나요" 상태로 기다립니다. 다시 시도하거나 강제 종료하세요.');
+    lessonForceButton(true);
+  }
+}
+async function forceStopLessonGame(){
+  const button=gameHubNode('lessonForceStop');
+  if(!lessonForceArmed){
+    // No confirm(): the second press within 10 seconds is the confirmation.
+    if(button)button.textContent='⚠️ 기록이 사라집니다. 한 번 더 누르면 강제 종료';
+    lessonForceArmed=setTimeout(()=>lessonForceButton(true),10000);
+    return;
+  }
+  lessonForceButton(false);
+  try{await closeLessonGame(true);}
+  catch(error){lessonMessage('강제 종료 실패: '+error.message);lessonForceButton(true);}
 }
 // 게임 결과 (계획 3.2, P3): 서버형 게임의 기록을 교사 PC에 저장하고 보기만 한다.
 async function saveLessonResults(){
