@@ -523,6 +523,8 @@ class MarketplaceService:
             "is_owner": share.get("owner_id") == teacher_id,
             "content_sha256": share.get("package_hash", ""),
             "fit": self._fit(share, "game"),
+            # 설치판 호환 (P5): None for snapshots published before the check existed.
+            "local_compat": share.get("local_compat") if isinstance(share.get("local_compat"), dict) else None,
         }
 
     def _server_game_row(self, teacher_id, share_id, share):

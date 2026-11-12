@@ -348,6 +348,8 @@ class GameSubmissionEmulatorTests(unittest.TestCase):
         self.assertEqual(created["source_type"], "teacher_submission")
         self.assertTrue(created["is_owner"])
         self.assertFalse(created["installable"])
+        self.assertEqual(created.get("local_compat", {}).get("compatible"), True,
+                         "the synthetic static package also installs in the 설치판")
 
         status, mine, _ = self.call("/api/games/submissions", cookie=owner["cookie"])
         self.assertEqual(status, 200, mine)

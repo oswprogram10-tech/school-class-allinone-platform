@@ -38,6 +38,7 @@ from .game_package import (
     package_content_hash as _package_content_hash,
     package_content_hash_from_files as _package_content_hash_from_files,
 )
+from . import local_compat
 from .rate_limiter import check_rate_limit, record_failed_attempt, clear_failed_attempts
 from .growth_timeline import KNOWN_GAMES as _KNOWN_GAMES
 
@@ -1615,6 +1616,7 @@ class GameService:
             "file_count": share.get("file_count"),
             "entry_file": share.get("entry_file"),
             "signature_status": share.get("signature_status", "not_present"),
+            "local_compat": share.get("local_compat"),
             "source_type": share.get("source_type"),
             "catalog_id": share.get("catalog_id"),
         }
@@ -2096,6 +2098,7 @@ class GameService:
             "entry_preview_truncated": preview_truncated,
             "manifest": manifest_summary,
             "verification": verification,
+            "local_compat": local_compat.check(source_bytes),
             "content_hash": assessment["content_hash"],
             "source_type": assessment["source_type"],
             "catalog_id": assessment["catalog_id"],
@@ -2566,6 +2569,7 @@ class GameService:
             "signature_status": signature["status"],
             "signature_key_id": signature.get("key_id") if signature["status"] == "verified" else None,
             "verification": verification,
+            "local_compat": local_compat.check(raw_source),
         }
 
     @staticmethod
@@ -2585,6 +2589,7 @@ class GameService:
             "signature_key_id": data["signature_key_id"],
             "source_type": "teacher_submission",
             "verification": data["verification"],
+            "local_compat": data["local_compat"],
             "manifest": data["manifest_summary"],
             "files": data["files"],
             "files_truncated": data["files_truncated"],
@@ -2636,6 +2641,7 @@ class GameService:
             "file_count": doc.get("file_count"),
             "entry_file": doc.get("entry_file"),
             "signature_status": doc.get("signature_status"),
+            "local_compat": doc.get("local_compat"),
             "source_type": "teacher_submission",
             "is_owner": is_owner,
             "reviewer_view": bool(reviewer_view),
@@ -2737,6 +2743,7 @@ class GameService:
             "signature_status": data["signature_status"],
             "signature_key_id": data["signature_key_id"],
             "verification": data["verification"],
+            "local_compat": data["local_compat"],
             "storage_layout": "submission-archive-v1",
             "storage_prefix": prefix,
             "archive_object": archive_path,
@@ -2968,6 +2975,7 @@ class GameService:
             "entry_preview_truncated": preview_truncated,
             "manifest": manifest_summary,
             "verification": verification,
+            "local_compat": local_compat.check(source_bytes),
             "content_hash": assessment["content_hash"],
             "source_type": assessment["source_type"],
             "catalog_id": assessment.get("catalog_id"),
