@@ -25,6 +25,7 @@
 | GitHub 최신 main·통합 브랜치 비교와 게임 모듈화 실행 계획 | [최신 모듈화 계획](game-modularization-plan-2026-11-01.md) |
 | 게임 모듈화 현황·누락·전환 | [게임 조사](research-games-modularity-2026-11-01.md) |
 | 온라인 무료 게임 마켓 전환 | [온라인 인계](online-handoff-game-marketplace-2026-11-01.md) |
+| 마켓·게임 관제실 분리, 게임 시작·종료와 서버 연동, 서버 총괄 관리, 설치판 마켓 연결 (2026-11-12) | [재구성·연결 계획](local-marketplace-link-plan-2026-11-12.md) |
 | Android/Apple 가상환경과 실기기 차이 | [에뮬레이터 조사](research-emulator-validation-2026-11-01.md) |
 | 과거 조사 근거 | [기존 snapshot](source-evidence.json), [이전 목차](history/README-before-2026-11-01-answers.md) |
 

@@ -49418,9 +49418,9 @@
     "semantic_hash": ""
   },
   "docs/offline-app/README.md": {
-    "mtime": 1794362075.6599898,
-    "seen": 1794365815.2315562,
-    "ast_hash": "21f9398a55342f3a7a1dd1faac1b380b",
+    "mtime": 1794451239.506971,
+    "seen": 1794452304.7182598,
+    "ast_hash": "3312079159d6ca15de5f748617ada09d",
     "semantic_hash": ""
   },
   "docs/offline-app/feature-matrix.md": {
@@ -54482,9 +54482,9 @@
     "semantic_hash": ""
   },
   "\uac8c\uc784_\uc11c\ubc84/\uac8c\uc784_\uac1c\ubc1c_\ubc0f_\ud0d1\uc7ac_\uaddc\uaca9\uc11c.md": {
-    "mtime": 1794363123.4611554,
-    "seen": 1794365815.2331476,
-    "ast_hash": "9f5678826f12d27b92bf355f20107e3e",
+    "mtime": 1794445729.529114,
+    "seen": 1794448757.7623308,
+    "ast_hash": "9c5aff12c430a965a09537c90d2b20c5",
     "semantic_hash": ""
   },
   "\uad50\uc0ac\uc6a9_\ud504\ub85c\uadf8\ub7a8/README.md": {
@@ -130319,6 +130319,18 @@
     "mtime": 1794433144.359219,
     "seen": 1794435009.6872175,
     "ast_hash": "a8d5e7dc16c79e60641935650a0a43c1",
+    "semantic_hash": ""
+  },
+  "\uac8c\uc784_\uc11c\ubc84/\uac8c\uc784_\uaddc\uaca9_\ub9de\ucda4_\ud504\ub86c\ud504\ud2b8.md": {
+    "mtime": 1794445773.463644,
+    "seen": 1794448757.7623308,
+    "ast_hash": "efeff4edbcb85f9023a661f61840ae4a",
+    "semantic_hash": ""
+  },
+  "docs/offline-app/local-marketplace-link-plan-2026-11-12.md": {
+    "mtime": 1794451225.8534787,
+    "seen": 1794452304.7240713,
+    "ast_hash": "927870a882d01dcce13b23286787ecb6",
     "semantic_hash": ""
   },
   "apps/b21-school-operations/package-lock.json": {
