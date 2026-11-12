@@ -9,7 +9,7 @@ only. Online-only scripts are appended by firebase_prepare after this list.
 
 STUDENT_DIR = "학생용_프로그램/"
 DIALOG = (STUDENT_DIR + "app-dialog.js",)
-STUDENT_ONLY = (STUDENT_DIR + "essay-offline.js",)
+STUDENT_ONLY = (STUDENT_DIR + "essay-offline.js", STUDENT_DIR + "class-game-signal.js")
 COMMON = tuple(STUDENT_DIR + name for name in (
     "essay.js", "essay-extra.js", "essay-toolkit.js", "essay-picture-password.js"))
 TEACHER_ONLY = (STUDENT_DIR + "essay-setup.js", "교사용_프로그램/qrcode.min.js")

@@ -4,6 +4,7 @@ import json
 from urllib.parse import urlsplit
 from . import game_access
 from .game_runtime import GAMES, RuntimeErrorResponse
+from .class_signals import BOARD as CLASS_SIGNALS
 
 def _available_game_keys(runtime):
     if hasattr(runtime, "all_keys"):
@@ -55,6 +56,13 @@ def dispatch(handler, runtime, append_message, public_host, main_port):
                 except RuntimeErrorResponse:
                     pass
             handler.json_response(200, {'games':entries})
+            return True
+        if unified and parts == ['api','games','signal'] and handler.command == 'GET':
+            # Class signal for the student's own active classes only (plan 3.3).
+            user = game_access.actor(handler)
+            if not user:
+                raise RuntimeErrorResponse('먼저 생각쑥쑥에 로그인하세요.', 401)
+            handler.json_response(200, CLASS_SIGNALS.latest(game_access.student_class_ids(user)))
             return True
         if unified and not game_access.is_teacher(handler):
             raise RuntimeErrorResponse("교사 로그인이 필요합니다.", 403)
@@ -224,10 +232,20 @@ def dispatch(handler, runtime, append_message, public_host, main_port):
                     if scope:
                         scope = game_access.class_scope(handler, scope['class_id'])
                     data = runtime.start(key, scope)
+                    # Only a ready, class-linked game opens on student devices.
+                    if scope and data.get("running"):
+                        CLASS_SIGNALS.publish(scope["class_id"], "game_open", key,
+                                              title=data.get("title"), path=data.get("studentPath"))
                 elif action == "stop":
+                    scope = runtime.states[key]["scope"]
                     data = runtime.stop(key)
+                    if scope:
+                        CLASS_SIGNALS.publish(scope["class_id"], "game_closed", key)
                 else:
+                    scope = runtime.states[key]["scope"]
                     data = runtime.release(key)
+                    if scope:
+                        CLASS_SIGNALS.publish(scope["class_id"], "game_closed", key)
                 if action != "release":
                     append_message({"type": "CLASSROOM_GAME_UPDATE", "action": key + ("_started" if action == "start" else "_stopped")})
                 data["success"] = True

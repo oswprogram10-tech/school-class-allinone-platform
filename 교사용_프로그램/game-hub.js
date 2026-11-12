@@ -136,8 +136,56 @@ function renderGameHubManagement(){
 async function initGameHubClasses(){
   if(!gameHubPage())return;
   const select=gameHubNode('gameHubClass');if(!select)return;
-  try{const classes=await gameHubRequest('/api/essay/classes');for(const cls of classes){const option=document.createElement('option');option.value=cls.id;option.textContent=cls.name;select.append(option);}renderGameHubManagement();}
+  try{const classes=await gameHubRequest('/api/essay/classes');const lesson=gameHubNode('lessonClass');for(const cls of classes){for(const target of [select,lesson]){if(!target)continue;const option=document.createElement('option');option.value=cls.id;option.textContent=cls.name;target.append(option);}}renderGameHubManagement();renderLessonStatus();}
   catch{const hint=gameHubNode('gameHubClassHint');if(hint)hint.textContent='학급 제한 모드를 사용하려면 생각쑥쑥 교사 계정에 로그인하세요. 기존 공유 교실은 그대로 사용할 수 있습니다.';}
+}
+// 게임 수업 (계획 3.1·3.3): 게임 시작 = 학급 연결 + 서버 시작 + 학생 기기 자동 열기.
+let lessonGames=[];
+function renderLessonGames(games){
+  lessonGames=Array.isArray(games)?games:[];
+  const select=gameHubNode('lessonGame');if(!select||typeof document.createElement!=='function')return;
+  const keep=select.value;
+  select.replaceChildren();
+  const first=document.createElement('option');first.value='';first.textContent=lessonGames.length?'게임을 고르세요':'설치된 게임이 없습니다';select.append(first);
+  for(const game of lessonGames){if(game.phase==='reserved'||game.phase==='missing_entry')continue;const option=document.createElement('option');option.value=game.id;option.textContent=game.title||game.id;select.append(option);}
+  select.value=keep||'';
+  renderLessonStatus();
+}
+function renderLessonStatus(){
+  const node=gameHubNode('lessonStatus');if(!node)return;
+  const linked=lessonGames.filter(game=>game.scope&&game.scope.class_id&&game.running);
+  const classSelect=gameHubNode('lessonClass'),names=new Map();
+  for(const option of (classSelect&&classSelect.options)||[])names.set(option.value,option.textContent);
+  node.textContent=linked.length?'학급에 연결되어 진행 중: '+linked.map(game=>(game.title||game.id)+' ('+(names.get(game.scope.class_id)||'연결 학급')+')').join(', '):'진행 중인 게임 수업이 없습니다.';
+}
+// Polling rewrites the page notice, so lesson results keep their own line.
+function lessonMessage(message){const node=gameHubNode('lessonMessage');if(node)node.textContent=message;}
+function lessonChoice(){
+  const gameId=gameHubNode('lessonGame')?.value||'',classId=gameHubNode('lessonClass')?.value||'';
+  if(!gameId)throw Error('게임을 고르세요.');
+  return {gameId,classId};
+}
+async function startLessonGame(){
+  try{
+    const {gameId,classId}=lessonChoice();
+    if(!classId)throw Error('학생 기기에서 자동으로 열려면 학급을 골라야 합니다.');
+    lessonMessage('게임 서버를 켜고 학급을 연결하는 중입니다…');
+    const data=await gameHubRequest('/api/games/'+encodeURIComponent(gameId)+'/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({class_id:classId})});
+    if(!data.running)throw Error('게임 준비를 확인하지 못해 학생에게 열지 않았습니다.');
+    lessonMessage('['+(data.title||gameId)+'] 게임을 시작했습니다. 학급 학생 기기에서 몇 초 안에 열립니다.');
+    await checkAllGamesStatus();
+  }catch(error){lessonMessage('게임 시작 실패: '+error.message);}
+}
+async function stopLessonGame(){
+  try{
+    const {gameId}=lessonChoice();
+    const post={method:'POST',headers:{'Content-Type':'application/json'},body:'{}'};
+    await gameHubRequest('/api/games/'+encodeURIComponent(gameId)+'/stop',post);
+    // The lesson is over: free the class link too, so the engine can serve another class.
+    try{await gameHubRequest('/api/games/'+encodeURIComponent(gameId)+'/release',post);}catch{}
+    lessonMessage('게임을 종료했습니다. 학생 화면의 게임도 닫힙니다.');
+    await checkAllGamesStatus();
+  }catch(error){lessonMessage('게임 종료 실패: '+error.message);}
 }
 async function releaseGameHubClass(){
   const tab=currentActiveGameHubTab;if(!gameHubEngines[tab])return;
@@ -164,6 +212,7 @@ async function loadInstalledModulesList(){
   try{
     const data=await gameHubRequest('/api/games/status');
     const games=data.games||[];
+    renderLessonGames(games);
     const builtins=new Set(['alley8','donut','pico','fraction_blitz','word_match']);
     currentInstalledModules=games.filter(g=>!builtins.has(g.id));
     renderInstalledModules(currentInstalledModules);
