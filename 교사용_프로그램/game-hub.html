@@ -33,6 +33,17 @@
 <div id="lessonResultView" aria-live="polite"></div>
 </details>
 </section>
+<section class="game-management" aria-label="서버 총괄 관리">
+<details id="serverOverview" ontoggle="if(this.open)loadServerOverview()">
+<summary><h2>서버 총괄 관리</h2></summary>
+<p>켜져 있는 게임 서버와 연결 학급, 접속 학생, 메모리·CPU, 마지막 결과 저장 시각을 한눈에 봅니다. 학급에 연결된 서버형 게임은 학생 접속이 <span id="serverIdleLimit">30</span>분 없으면 결과를 저장한 뒤 자동으로 꺼집니다(저장에 실패하면 끄지 않습니다). 자원 경고는 알림만 하고 게임을 끄지 않습니다.</p>
+<button type="button" onclick="loadServerOverview()" class="btn-game-action">↻ 새로 고침</button>
+<button id="serverCloseAll" type="button" onclick="closeAllGames()" class="btn-game-action btn-game-stop">⏹️ 모두 끄기 (저장 후 종료)</button>
+<p id="serverMessage" role="status" aria-live="polite"></p>
+<ul id="serverWarnings" aria-label="자원·이상 종료 경고"></ul>
+<div id="serverTable"></div>
+</details>
+</section>
 <section class="game-management" aria-label="공통 문항 게임">
 <h2>공통 문항 게임</h2>
 <p>평가 편집기에서 만든 자동 채점 문항을 재사용해 공통 퀴즈나 학급 공동 목표를 운영합니다. 기존 독립 게임 모듈과 별도 기능입니다.</p>

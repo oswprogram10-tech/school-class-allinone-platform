@@ -353,3 +353,29 @@ test('game lesson: a server already running in shared mode explains how to relin
   assert.match(h.nodes.get('lessonMessage').textContent,/공유 모드.*수업 게임 종료/);
   assert.deepEqual(calls,['/api/games/donut/start']);
 });
+// Server overview (plan section 4, P4).
+test('server overview: renders a text-only table of running games and the warnings',()=>{
+  const h=harness(true);
+  h.nodes.set('lessonClass',{options:[{value:'c1',textContent:'합성 학급'}]});
+  vm.runInContext(`renderServerOverview(${JSON.stringify({idleLimitMinutes:30,warnings:[{kind:'memory',message:'메모리 경고'}],games:[
+    {id:'pico',title:'<b>피코</b>',running:true,classId:'c1',static:false,liveStudents:3,idleMinutes:0,rssBytes:104857600,cpuPercent:12.5,lastSavedAt:null,abnormalExit:null},
+    {id:'donut',title:'도넛',running:false,classId:'c1',static:false,liveStudents:0,idleMinutes:null,rssBytes:null,cpuPercent:null,lastSavedAt:null,abnormalExit:{exitCode:1}},
+    {id:'alley8',title:'골목',running:false,classId:null,static:false},
+    {id:'shape-clippers',title:'도형',running:true,classId:null,static:true}]})})`,h.context);
+  assert.equal(h.nodes.get('serverWarnings').children[0].textContent,'⚠️ 메모리 경고');
+  const rows=h.nodes.get('serverTable').children[0].children;
+  assert.equal(rows.length,3,'header + two games; the stopped shared game and the unlinked static game are left out');
+  assert.deepEqual(rows[1].children.map(td=>td.textContent),['<b>피코</b>','실행 중','합성 학급','3명','0분','100MB','12.5%','-']);
+  assert.equal(rows[2].children[1].textContent,'⚠️ 비정상 종료');
+});
+test('server overview: close-all needs a second press and reports games it kept running',async()=>{
+  const posts=[],h=harness(true,async(url,options)=>{
+    if(url==='/api/games/close-all'){posts.push(options);return {ok:true,json:async()=>({success:false,games:[{id:'pico',title:'피코',ok:true,saved:2},{id:'donut',title:'도넛',ok:false,error:'결과를 저장하지 못해 게임을 끄지 않았습니다.'}]})};}
+    return {ok:true,json:async()=>({games:[],warnings:[],running:false})};});
+  await vm.runInContext('closeAllGames()',h.context);
+  assert.equal(posts.length,0,'the first press only arms the button');
+  assert.match(h.nodes.get('serverCloseAll').textContent,/한 번 더 누르면/);
+  await vm.runInContext('closeAllGames()',h.context);
+  assert.equal(posts.length,1);assert.equal(posts[0].method,'POST');
+  assert.match(h.nodes.get('serverMessage').textContent,/1개 게임을 껐습니다. 저장한 결과: 피코 2줄.*저장하지 못해 켜 둔 게임: 도넛/);
+});

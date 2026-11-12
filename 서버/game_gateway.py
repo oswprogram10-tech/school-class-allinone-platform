@@ -170,6 +170,8 @@ def relay(handler, runtime, authorize):
             return True
         return False
     key, path = route
+    note = getattr(runtime, "note_student", None) or (lambda *_args: None)
+    live_student = False
     if not RELAY_SLOTS.acquire(blocking=False):
         handler.json_response(503, {"error": "게임 연결 수가 많습니다. 잠시 후 다시 시도해 주세요."})
         return True
@@ -307,6 +309,8 @@ def relay(handler, runtime, authorize):
             role = authorize(key)
             if is_teacher_only_path(key, path, desc) and role != "teacher":
                 raise RuntimeErrorResponse("교사 전용 경로에는 학생이 접근할 수 없습니다.", 403)
+            if role == "student":
+                note(key)
             if desc is not None and role != "teacher":
                 allowed_roles = desc.permissions.get("allowed_roles", ["teacher", "student"])
                 if role not in allowed_roles:
@@ -383,11 +387,15 @@ def relay(handler, runtime, authorize):
             upstream = conn.sock or getattr(response.fp, "raw", None)._sock
             handler.connection.settimeout(10); upstream.settimeout(10)
             last_check = time.monotonic()
+            if role == "student":
+                note(key, 1); live_student = True
             while runtime.states[key]["proc"] is proc and proc.poll() is None:
                 if time.monotonic() - last_check > 2:
                     if authorize(key) != role:
                         raise RuntimeErrorResponse('로그인 권한이 변경되었습니다.',403)
                     last_check = time.monotonic()
+                    if live_student:
+                        note(key)
                 readable, _, _ = select.select([handler.connection, upstream], [], [], .5)
                 if isinstance(upstream, ssl.SSLSocket) and upstream.pending():
                     readable = list(set(readable + [upstream]))
@@ -448,9 +456,13 @@ def relay(handler, runtime, authorize):
         elif is_sse:
             handler.end_headers(); handler.wfile.flush()
             # read1 forwards available bytes without buffering an entire SSE response.
+            if role == "student":
+                note(key, 1); live_student = True
             while runtime.states[key]["proc"] is proc and proc.poll() is None:
                 if authorize(key) != role:
                     raise RuntimeErrorResponse('로그인 권한이 변경되었습니다.',403)
+                if live_student:
+                    note(key)
                 chunk = response.read1(65536)
                 if not chunk: break
                 handler.wfile.write(chunk); handler.wfile.flush()
@@ -473,6 +485,8 @@ def relay(handler, runtime, authorize):
             handler.json_response(502, {"error": "게임 연결을 확인하지 못했습니다. 서버 상태를 확인해 주세요."})
     finally:
         RELAY_SLOTS.release()
+        if live_student:
+            note(key, -1)
         if "conn" in locals():
             conn.close()
     return True
