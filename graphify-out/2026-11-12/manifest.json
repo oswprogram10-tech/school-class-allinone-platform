@@ -49418,9 +49418,9 @@
     "semantic_hash": ""
   },
   "docs/offline-app/README.md": {
-    "mtime": 1794451239.506971,
-    "seen": 1794452304.7182598,
-    "ast_hash": "3312079159d6ca15de5f748617ada09d",
+    "mtime": 1794452362.508004,
+    "seen": 1794458767.7607434,
+    "ast_hash": "9b1c34872ce0b81c02e7037f8c1fd5b4",
     "semantic_hash": ""
   },
   "docs/offline-app/feature-matrix.md": {
@@ -130328,9 +130328,9 @@
     "semantic_hash": ""
   },
   "docs/offline-app/local-marketplace-link-plan-2026-11-12.md": {
-    "mtime": 1794451225.8534787,
-    "seen": 1794452304.7240713,
-    "ast_hash": "927870a882d01dcce13b23286787ecb6",
+    "mtime": 1794457541.1927497,
+    "seen": 1794458767.7637527,
+    "ast_hash": "26540d3c5d2e2fcee11a2203ef8c2d75",
     "semantic_hash": ""
   },
   "apps/b21-school-operations/package-lock.json": {

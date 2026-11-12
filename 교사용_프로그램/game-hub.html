@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>통합 게임 관제실 · 생각쑥쑥 3.0 초기 개발본</title><link rel="stylesheet" href="game-hub.css"><link rel="stylesheet" href="/학생용_프로그램/essay.css"><script defer src="/학생용_프로그램/essay-toolkit.js"></script><script defer src="game-hub.js"></script></head>
 <body data-game-hub-page="true" data-role="teacher">
 <a class="skip-link" href="#gameHubMain">게임 관리 화면으로 바로 이동</a>
-<header class="page-header"><div><p class="eyebrow">교사 통합 운영</p><h1>🎮 통합 게임 관제실</h1><p>게임별 서버 제어·학생 접속 안내·실시간 관제를 한 페이지에서 관리합니다.</p></div><nav><a href="./">학급 대시보드로 돌아가기</a><a href="essay.html">생각쑥쑥 평가</a><a href="inquiry.html">함께 탐구실</a><a href="vote.html">익명 투표·룰렛</a><button id="btnOpenModuleModal" type="button" onclick="openModuleModal()" style="background:#216747; color:#fff; font-weight:600;">➕ 게임 모듈 추가</button><button id="refreshAllGames" type="button" onclick="checkAllGamesStatus()">상태 새로고침</button></nav></header>
+<header class="page-header"><div><p class="eyebrow">교사 통합 운영</p><h1>🎮 통합 게임 관제실</h1><p>게임별 서버 제어·학생 접속 안내·실시간 관제를 한 페이지에서 관리합니다.</p></div><nav><a href="./">학급 대시보드로 돌아가기</a><a href="essay.html">생각쑥쑥 평가</a><a href="inquiry.html">함께 탐구실</a><a href="vote.html">익명 투표·룰렛</a><a id="marketplaceLink" href="local-marketplace.html">🛒 마켓플레이스 (게임 추가·제거)</a><button id="refreshAllGames" type="button" onclick="checkAllGamesStatus()">상태 새로고침</button></nav></header>
 <p class="page-notice" id="gameHubNotice" role="status" aria-live="polite"></p>
 <main id="gameHubMain">
 <section class="game-management" aria-label="공통 서버 관리">
@@ -107,7 +107,7 @@
       </div>
 
       <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--color-slate-gray);">
-        <span>💡 게임 모듈 추가: 상단의 <strong>[➕ 게임 모듈 추가]</strong> 메뉴를 통해 서명 검증을 거쳐 안전하게 설치합니다.</span>
+        <span>💡 게임 추가·제거: <a href="local-marketplace.html">마켓플레이스</a>에서 서명 검증을 거쳐 설치하고 관리합니다.</span>
       </div>
     </div>
 
@@ -242,12 +242,12 @@
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
         <div>
           <strong style="font-size:15px; color:var(--color-ink-black);">📦 설치된 게임 모듈 보관함</strong>
-          <div class="modal-sub">검증된 웹·서버형 모듈을 검색·실행·중지하고 학생에게 안내합니다.</div>
+          <div class="modal-sub">설치된 웹·서버형 모듈을 검색·실행·중지하고 학생에게 안내합니다. 설치·제거는 마켓플레이스에서 합니다.</div>
         </div>
         <div style="display:flex; gap:8px;">
-          <button type="button" class="btn-game-action" onclick="openModuleModal()" style="background:#216747; color:#fff; font-weight:600;">
-            ➕ 새 게임 모듈 가져오기
-          </button>
+          <a class="btn-game-action" href="local-marketplace.html?tab=find" style="background:#216747; color:#fff; font-weight:600; text-decoration:none;">
+            🛒 마켓에서 게임 찾기
+          </a>
           <button type="button" class="btn-game-action" onclick="loadInstalledModulesList()">
             🔄 새로고침
           </button>
@@ -272,85 +272,11 @@
       <div id="installedModulesEmpty" style="display:none; padding:48px 20px; text-align:center; color:var(--color-slate-gray); background:#fdfdfd; border:1px dashed var(--border-hairline); border-radius:12px;">
         <div style="font-size:36px; margin-bottom:8px;">📂</div>
         <p style="margin:0 0 8px; font-weight:600;">설치된 추가 모듈이 없습니다.</p>
-        <p style="margin:0 0 16px; font-size:13px;">[➕ 새 게임 모듈 가져오기] 버튼을 눌러 승인된 카탈로그 모듈이나 호환 패키지를 추가하세요.</p>
-        <button type="button" onclick="openModuleModal()" style="background:#216747; color:#fff; padding:8px 16px; border-radius:8px; font-weight:600;">게임 모듈 추가하기</button>
+        <p style="margin:0 0 16px; font-size:13px;">마켓플레이스에서 공식 카탈로그 게임을 설치하거나 게임 패키지(.zip)를 올리세요.</p>
+        <a href="local-marketplace.html?tab=find" style="display:inline-block; background:#216747; color:#fff; padding:8px 16px; border-radius:8px; font-weight:600; text-decoration:none;">마켓에서 게임 찾기</a>
       </div>
     </div>
 </main>
 
-<!-- Module Install / Catalog Dialog -->
-<dialog id="moduleModal" class="module-dialog">
-  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-    <h2 style="margin:0; font-size:18px;">➕ 게임 모듈 추가 및 검증</h2>
-    <button type="button" onclick="closeModuleModal()" style="border:none; background:transparent; font-size:20px; cursor:pointer;">✕</button>
-  </div>
-
-  <div style="display:flex; gap:8px; margin-bottom:16px; border-bottom:1px solid var(--border-hairline); padding-bottom:8px;">
-    <button type="button" id="tabBtnModalCatalog" onclick="switchModalTab('catalog')" style="background:#216747; color:#fff; font-weight:600;">공식 카탈로그에서 추가</button>
-    <button type="button" id="tabBtnModalUpload" onclick="switchModalTab('upload')" style="background:#fff; color:var(--color-ink-black);">호환 패키지(.zip) 가져오기</button>
-  </div>
-
-  <!-- Catalog View -->
-  <div id="modalCatalogView">
-    <p style="font-size:13px; color:var(--color-slate-gray); margin-bottom:12px;">교육용으로 사전 검증된 권장 게임 모듈입니다. 원클릭으로 안전하게 설치됩니다.</p>
-    <div id="catalogListContainer" style="display:flex; flex-direction:column; gap:12px;"></div>
-  </div>
-
-  <!-- Upload View -->
-  <div id="modalUploadView" style="display:none;">
-    <p style="font-size:13px; color:var(--color-slate-gray); margin-bottom:12px;">교사용 게임 모듈 패키지(.zip)를 선택하면 서명, 파일 무결성, 런타임 보안 검사를 자동으로 수행합니다.</p>
-    <div style="border:2px dashed var(--border-hairline); border-radius:10px; padding:20px; text-align:center; background:#fafafa;">
-      <input type="file" id="packageFileInput" accept=".zip" onchange="handlePackageFileSelect(event)" style="font-size:13px;">
-    </div>
-
-    <!-- Inspection Result Card -->
-    <div id="packageInspectCard" class="inspect-card" style="display:none;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <strong id="inspectTitle" style="font-size:15px;"></strong>
-        <span id="inspectBadge" class="module-badge"></span>
-      </div>
-      <div class="inspect-row"><span>모듈 ID</span><strong id="inspectId"></strong></div>
-      <div class="inspect-row"><span>버전 / 제작자</span><span id="inspectVersionAuthor"></span></div>
-      <div class="inspect-row"><span>과목 / 분류</span><span id="inspectCategory"></span></div>
-      <div class="inspect-row"><span>런타임 유형</span><span id="inspectRuntime"></span></div>
-      <div class="inspect-row"><span>파일 개수 / 압축 해제 용량</span><span id="inspectFilesSize"></span></div>
-      <div class="inspect-row"><span>전송 프로토콜</span><span id="inspectTransports"></span></div>
-      <div class="inspect-row"><span>데이터 저장 요구사항</span><span id="inspectStorage"></span></div>
-
-      <div id="inspectWarnings" style="margin-top:10px; padding:8px 10px; background:#fffbeb; color:#92400e; border-radius:6px; font-size:12.5px; display:none;"></div>
-      <div id="inspectErrors" style="margin-top:10px; padding:8px 10px; background:#fef2f2; color:#991b1b; border-radius:6px; font-size:12.5px; display:none;"></div>
-
-      <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:8px;">
-        <button id="btnConfirmInstall" type="button" onclick="confirmPackageInstall()" style="background:#216747; color:#fff; font-weight:600;" disabled>설치 진행</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="installStatusMessage" style="margin-top:12px; font-size:13px; font-weight:600;"></div>
-</dialog>
-
-<!-- Module Uninstall Confirmation Dialog -->
-<dialog id="moduleUninstallModal" class="module-dialog">
-  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-    <h2 style="margin:0; font-size:18px;">🗑️ 모듈 제거 확인</h2>
-    <button type="button" onclick="closeModuleUninstallModal()" style="border:none; background:transparent; font-size:20px; cursor:pointer;">✕</button>
-  </div>
-  <p id="uninstallModalTargetText" style="font-size:14px; margin-bottom:12px;"></p>
-  <div style="background:var(--color-mist-gray); border-radius:10px; padding:14px; margin-bottom:14px; font-size:13px; line-height:1.5;">
-    <strong>📊 저장 데이터 수명주기 분리 안내:</strong>
-    <p id="uninstallDataStats" style="margin:6px 0 0; color:var(--color-slate-gray);"></p>
-  </div>
-  <div style="margin-bottom:18px;">
-    <label style="display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:600; cursor:pointer;">
-      <input type="checkbox" id="chkKeepData" checked>
-      학생 활동 데이터 및 점수 기록을 안전하게 보존합니다 (권장, modules_archived 보관)
-    </label>
-    <p style="margin:4px 0 0 24px; font-size:12px; color:#b91c1c;">체크 해제 시 해당 모듈의 데이터베이스와 점수 파일이 영구 삭제됩니다.</p>
-  </div>
-  <div style="display:flex; justify-content:flex-end; gap:8px;">
-    <button type="button" onclick="closeModuleUninstallModal()">취소</button>
-    <button type="button" id="btnExecuteUninstall" onclick="executeModuleUninstall()" style="background:#dc2626; color:#fff; font-weight:600;">제거 확인</button>
-  </div>
-</dialog>
 <footer>화면 이동만으로 게임을 시작·종료하지 않습니다. 게임 서버와 학생 접속 주소는 기존 구조를 유지합니다.</footer>
 </body></html>

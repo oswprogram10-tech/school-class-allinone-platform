@@ -213,6 +213,10 @@ class FirebaseFoundationTests(unittest.TestCase):
         self.assertIn("cloud-game-link", teacher_bundle)
         self.assertIn("/cloud-games.html", teacher_bundle)
         self.assertIn("THINK_GROW_CLOUD_GAME_LINKS=true", teacher_bundle)
+        # The installed-version marketplace drives the LAN installer; online uses /marketplace.html.
+        self.assertIn("marketplace-link", teacher_bundle)
+        self.assertFalse((self.output / "hosting" / "교사용_프로그램" / "local-marketplace.html").exists())
+        self.assertFalse((self.output / "hosting" / "교사용_프로그램" / "local-marketplace.js").exists())
         for endpoint in ("signup-school-preview", "join-requests/status", "join-requests/withdraw"):
             self.assertIn(endpoint, teacher_bundle)
 

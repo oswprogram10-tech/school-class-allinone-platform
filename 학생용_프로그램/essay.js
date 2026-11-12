@@ -217,7 +217,7 @@ function teacherNavGroups(){
       {href:'inquiry.html', label:'함께 탐구실', description:'모둠 탐구 활동'},
       {view:'videos', label:'영상 질문 활동', description:'영상 시간 위치별 질문과 답변'},
       ...(!isCloudMode() || window.THINK_GROW_CLOUD_GAME_LINKS === true ? [
-        {href:isCloudMode()?'/cloud-games.html':'game-hub.html', id:'cloud-game-link', label:'게임 관제실', description:'수업 게임 설치·실행'},
+        {href:isCloudMode()?'/cloud-games.html':'game-hub.html', id:'cloud-game-link', label:'게임 관제실', description:'설치된 게임 실행·서버 관리'},
         {href:'vote.html', id:'cloud-vote-link', label:'익명 투표·룰렛', description:'익명 투표와 룰렛 추첨'}
       ] : [])
     ]},
@@ -226,6 +226,10 @@ function teacherNavGroups(){
       {view:'tasks', label:'알림장·일반 과제', description:'일반 과제와 학급 알림장'}
     ]},
     { id:'prepare', label:'수업 자료', items:[
+      // Peer of the game control room: find, upload and manage games and materials.
+      ...(!isCloudMode() || window.THINK_GROW_CLOUD_GAME_LINKS === true ? [
+        {href:isCloudMode()?'/marketplace.html':'local-marketplace.html', id:'marketplace-link', label:'마켓플레이스', description:'게임·문항·수업 자료 찾기·올리기·관리'}
+      ] : []),
       // Course design exists only online; the local classroom server has no screen for it.
       ...(typeof coursesView==='function' ? [{view:'courses', label:'수업 설계·학급 공개', description:'수업→단원→차시 구성과 학급 공개'}] : []),
       {view:'templates', label:'수업 템플릿·AI 약속', description:'수업 흐름 템플릿, 학급 AI 약속, 문제 공유'},
@@ -258,7 +262,7 @@ function teacherNavGroups(){
 const TEACHER_NAV_LAYOUT = {
   live:['calendar','diagnostics','u:class-focus','inquiry.html','videos','#cloud-game-link','#cloud-vote-link','./'],
   learn:['assignments','tasks','u:adaptive-diagnostics','u:ai-tutoring'],
-  prepare:['courses','templates','problems','curriculum','u:interactive-materials'],
+  prepare:['#marketplace-link','courses','templates','problems','curriculum','u:interactive-materials'],
   class:['classes','u:seating','u:attendance','u:wellbeing','u:points','u:class-showcase','u:guardian-sharing','foundation'],
   records:['statistics','stage4'],
   settings:['setup','records','/notifications.html','u:settings','paper-card-scan.html']

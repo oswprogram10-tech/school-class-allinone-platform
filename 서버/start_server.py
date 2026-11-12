@@ -420,7 +420,7 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
             if clean_path.startswith(prefix):
                 teacher = prefix == '/교사용_프로그램/'
                 if teacher and not (self.local_teacher() or self.has_session('teacher') or
-                                    (clean_path.rsplit('/', 1)[-1] in {'game-hub.html', 'game-hub.js', 'game-hub.css', 'inquiry.html', 'inquiry.js', 'inquiry.css'}
+                                    (clean_path.rsplit('/', 1)[-1] in {'game-hub.html', 'game-hub.js', 'game-hub.css', 'local-marketplace.html', 'local-marketplace.js', 'inquiry.html', 'inquiry.js', 'inquiry.css'}
                                      and game_access.is_teacher(self))):
                     self.send_error(403, 'Open the teacher dashboard on localhost on the teacher PC.')
                     return

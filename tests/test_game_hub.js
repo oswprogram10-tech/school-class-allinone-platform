@@ -107,15 +107,81 @@ test('module signature badges display project trusted signature text correctly',
   const card=container.children[0];
   const badge=card.children[0].children[0].children[1];
   assert.equal(badge.textContent, '프로젝트 서명 서버');
-
-  // 2. Inspection card verified badge
-  vm.runInContext(`displayInspectCard({
-    id: 'pkg-signed',
-    name: '서명된 패키지',
-    version: '2.0.0',
-    signature_status: 'verified',
-    can_install: true
-  })`, h.context);
-  const inspectBadge=h.nodes.get('inspectBadge');
-  assert.equal(inspectBadge.textContent, '🟢 프로젝트 서명 확인');
+});
+test('the control room runs installed modules but leaves install and removal to the marketplace',()=>{
+  const h=harness(true);
+  vm.runInContext(`renderInstalledModules([{
+    id: 'synthetic-quiz', name: '합성 퀴즈', version: '1.0.0',
+    runtime_type: 'static', studentUrl: 'https://localhost:8000/play/synthetic-quiz/'
+  }])`,h.context);
+  const actions=h.nodes.get('installedModulesContainer').children[0].children[1];
+  assert.equal(actions.children.some(child=>child.textContent==='🗑️ 제거'),false);
+  for(const name of ['openModuleModal','displayInspectCard','confirmPackageInstall','installCatalogItem','openModuleUninstallModal','executeModuleUninstall']){
+    assert.equal(vm.runInContext(`typeof ${name}`,h.context),'undefined',name);
+  }
+});
+// Installed-version marketplace (local-marketplace.js), the peer screen that owns install and removal.
+const marketSource=fs.readFileSync(path.join(__dirname,'../교사용_프로그램/local-marketplace.js'),'utf8');
+function marketHarness(fetcher=async()=>({ok:true,json:async()=>({})})){
+  const nodes=new Map(),calls=[];
+  function node(){const values=new Set();return {style:{},dataset:{},children:[],value:'',hidden:false,disabled:false,textContent:'',className:'',classList:{toggle(c,on){if(on)values.add(c);else values.delete(c);},contains(c){return values.has(c);}},setAttribute(k,v){this[k]=v;},removeAttribute(k){delete this[k];},append(...ns){this.children.push(...ns);},appendChild(n){this.children.push(n);return n;},addEventListener(name,fn){(this._listeners=this._listeners||{})[name]=fn;},replaceChildren(...ns){this.children=[...ns];}};}
+  const document={body:{dataset:{}},getElementById(id){if(!nodes.has(id))nodes.set(id,node());return nodes.get(id);},createElement:node,createTextNode(t){return {textContent:t,nodeType:3};}};
+  const location={href:'https://localhost:8000/교사용_프로그램/local-marketplace.html?code=synthetic'};
+  const wrapped=async(url,options)=>{calls.push({url,options});return fetcher(url,options);};
+  const context=vm.createContext({document,window:{addEventListener(){}},location,history:{replaceState(a,b,u){location.href=u;}},URL,AbortController,fetch:wrapped,setTimeout,clearTimeout,console});
+  vm.runInContext(marketSource,context);return {context,nodes,calls,location};
+}
+const json=body=>({ok:true,json:async()=>body});
+test('marketplace: tabs switch panes, keep the tab in the address and load each tab on demand',async()=>{
+  const h=marketHarness(async url=>json(url==='/api/games/catalog'?{catalog:[]}:{games:[]}));
+  vm.runInContext("switchMarketTab('mine')",h.context);
+  assert.equal(h.nodes.get('marketPane_mine').classList.contains('active'),true);
+  assert.equal(h.nodes.get('marketPane_find').classList.contains('active'),false);
+  assert.equal(h.nodes.get('marketTabBtn_mine')['aria-selected'],'true');
+  assert.equal(new URL(h.location.href).searchParams.get('tab'),'mine');
+  assert.equal(new URL(h.location.href).searchParams.get('code'),'synthetic');
+  assert.deepEqual(h.calls.map(c=>c.url),['/api/games/status']);
+  vm.runInContext("switchMarketTab('unknown')",h.context);
+  assert.equal(h.nodes.get('marketPane_find').classList.contains('active'),true);
+  assert.equal(h.calls.at(-1).url,'/api/games/catalog');
+});
+test('marketplace: catalog install posts the catalog id to the existing installer API',async()=>{
+  const h=marketHarness(async url=>json(url==='/api/games/install'?{name:'합성 게임'}:{catalog:[]}));
+  await vm.runInContext("installCatalogItem('quiz-cards',null)",h.context);
+  const install=h.calls.find(c=>c.url==='/api/games/install');
+  assert.equal(JSON.parse(install.options.body).catalog_id,'quiz-cards');
+  assert.match(h.nodes.get('marketNotice').textContent,/합성 게임/);
+});
+test('marketplace: my materials hide hub built-ins, keep text safe and only offer removal for non built-ins',async()=>{
+  const games=[{id:'donut',name:'도넛'},{id:'edu-runner-3d',name:'에듀런 3D',runtime_type:'node_builtin',is_builtin:true},{id:'synthetic-quiz',name:'<img src=x onerror=alert(1)>',runtime_type:'static',category:'수학'}];
+  const h=marketHarness(async()=>json({games}));
+  await vm.runInContext('loadMarketInstalledModules()',h.context);
+  const cards=h.nodes.get('installedModulesContainer').children;
+  assert.equal(cards.length,2);
+  const [runner,quiz]=cards;
+  assert.equal(runner.children[0].children[0].children[1].textContent,'기본 통합 게임');
+  assert.equal(runner.children[1].children.some(c=>c.textContent==='🗑️ 제거'),false);
+  assert.equal(quiz.children[0].children[0].children[0].textContent,'<img src=x onerror=alert(1)>');
+  assert.equal(quiz.children[1].children.some(c=>c.textContent==='🗑️ 제거'),true);
+  assert.equal(quiz.children[1].children[0].href,'game-hub.html?tab=modules');
+});
+test('marketplace: uninstall keeps data by default and refreshes the list',async()=>{
+  const h=marketHarness(async url=>json(url.endsWith('/uninstall')?{data_archived:'modules_archived/synthetic'}:url.endsWith('/data')?{has_data:false}:{games:[]}));
+  await vm.runInContext("openModuleUninstallModal('synthetic-quiz','합성 퀴즈')",h.context);
+  h.nodes.set('chkKeepData',{checked:true});
+  await vm.runInContext('executeModuleUninstall()',h.context);
+  const call=h.calls.find(c=>c.url==='/api/games/synthetic-quiz/uninstall');
+  assert.equal(JSON.parse(call.options.body).keep_data,true);
+  assert.equal(h.calls.at(-1).url,'/api/games/status');
+  assert.match(h.nodes.get('marketNotice').textContent,/보관소/);
+});
+test('marketplace: inspection badge and install button follow the inspection report',()=>{
+  const h=marketHarness();
+  vm.runInContext("displayInspectCard({id:'pkg-signed',name:'서명된 패키지',version:'2.0.0',signature_status:'verified',can_install:true})",h.context);
+  assert.equal(h.nodes.get('inspectBadge').textContent,'🟢 프로젝트 서명 확인');
+  assert.equal(h.nodes.get('btnConfirmInstall').disabled,false);
+  vm.runInContext("displayInspectCard({id:'pkg-bad',signature_status:'unsigned',can_install:false,requires_operator_approval:true,reasons:['합성 거부']})",h.context);
+  assert.equal(h.nodes.get('inspectBadge').textContent,'🔴 미서명 서버 모듈 (차단)');
+  assert.equal(h.nodes.get('btnConfirmInstall').disabled,true);
+  assert.equal(h.nodes.get('inspectErrors').textContent,'⛔ 합성 거부');
 });

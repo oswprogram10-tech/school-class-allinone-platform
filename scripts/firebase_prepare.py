@@ -266,6 +266,10 @@ def prepare(root, output):
             # endpoints. Cloud Hosting uses the separately reviewed cloud/site UI.
             if relative.as_posix() in {"game-content.html", "game-content.js"}:
                 continue
+            # The installed-version marketplace drives the LAN installer API.
+            # Online teachers use the separately reviewed /marketplace.html.
+            if folder == "교사용_프로그램" and relative.as_posix() in {"local-marketplace.html", "local-marketplace.js"}:
+                continue
             data = path.read_bytes()
             if relative.as_posix() == "inquiry.js":
                 # Only the cloud copy uses the trusted canvas PDF renderer.
