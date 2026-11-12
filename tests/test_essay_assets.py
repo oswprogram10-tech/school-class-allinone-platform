@@ -27,7 +27,7 @@ class EssayAssetTests(unittest.TestCase):
             expected = ['/학생용_프로그램/app-dialog.js'] + (['/학생용_프로그램/' + name for name in common] +
                         ['/학생용_프로그램/essay-setup.js', '/교사용_프로그램/qrcode.min.js'] +
                         ['/학생용_프로그램/' + name for name in tail] if role == 'teacher' else
-                        ['/학생용_프로그램/' + name for name in ['essay-offline.js'] + common + tail])
+                        ['/학생용_프로그램/' + name for name in ['essay-offline.js', 'class-game-signal.js'] + common + tail])
             self.assertEqual([module['path'] for module in modules], expected)
             for module in modules:
                 self.assertEqual(module['source'], (ROOT / module['path'].lstrip('/')).read_bytes().decode('utf-8-sig'))

@@ -14,6 +14,16 @@
 <p>게임 서버 종료·재시작 시 기존 게임의 메모리 진행 상태는 초기화됩니다. 페이지 이동·탭 변경은 서버를 종료하지 않습니다.</p>
 <p id="gameHubRuntimeStatus" role="status">상태 확인 중…</p><details><summary>최근 서버 운영 기록</summary><pre id="gameHubRuntimeLog"></pre></details>
 </section>
+<section class="game-management" aria-label="게임 수업" id="gameLessonPanel">
+<h2>게임 수업</h2>
+<p>게임과 학급을 고르고 "수업 게임 시작"을 누르면 서버를 켜고 학급을 연결한 뒤, 그 학급에 로그인한 학생 기기에서 게임이 자동으로 열립니다. "수업 게임 종료"를 누르면 학생 화면의 게임도 닫힙니다.</p>
+<label for="lessonGame">게임</label> <select id="lessonGame"><option value="">게임 목록을 불러오는 중…</option></select>
+<label for="lessonClass">학급</label> <select id="lessonClass"><option value="">학급을 고르세요</option></select>
+<button id="lessonStart" type="button" onclick="startLessonGame()" class="btn-game-action btn-game-start">▶ 수업 게임 시작</button>
+<button id="lessonStop" type="button" onclick="stopLessonGame()" class="btn-game-action btn-game-stop">⏹️ 수업 게임 종료</button>
+<p id="lessonMessage" role="status" aria-live="polite"></p>
+<p id="lessonStatus"></p>
+</section>
 <section class="game-management" aria-label="공통 문항 게임">
 <h2>공통 문항 게임</h2>
 <p>평가 편집기에서 만든 자동 채점 문항을 재사용해 공통 퀴즈나 학급 공동 목표를 운영합니다. 기존 독립 게임 모듈과 별도 기능입니다.</p>

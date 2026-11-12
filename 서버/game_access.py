@@ -72,6 +72,16 @@ def authorize(handler, runtime, key, control=False):
         raise RuntimeErrorResponse("교사 권한이 필요합니다.", 403)
     return "student"  # Compatibility mode: original PIN/group validation remains in each engine.
 
+def student_class_ids(user):
+    """Active classes of a logged-in student account (empty for other roles)."""
+    if not user or user.get("role") != "student":
+        return []
+    with essay_api.store().read_connection() as db:
+        rows = db.execute("SELECT m.class_id FROM class_members m JOIN classes c ON c.id=m.class_id "
+                          "WHERE m.student_id=? AND m.status='active' AND c.status='active'",
+                          (user["id"],)).fetchall()
+    return [row["class_id"] for row in rows]
+
 def class_scope(handler, class_id):
     if not class_id:
         return None

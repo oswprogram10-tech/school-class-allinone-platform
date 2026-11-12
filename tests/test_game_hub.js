@@ -185,3 +185,82 @@ test('marketplace: inspection badge and install button follow the inspection rep
   assert.equal(h.nodes.get('btnConfirmInstall').disabled,true);
   assert.equal(h.nodes.get('inspectErrors').textContent,'⛔ 합성 거부');
 });
+// Class game signal receiver (학생용_프로그램/class-game-signal.js), plan 3.3.
+const signalSource=fs.readFileSync(path.join(__dirname,'../학생용_프로그램/class-game-signal.js'),'utf8');
+function signalHarness(){
+  const byId=new Map();
+  function el(tag){return {tag,style:{},dataset:{},children:[],attrs:{},textContent:'',setAttribute(k,v){this.attrs[k]=v;},appendChild(n){this.children.push(n);n.parentNode=this;if(n.id)byId.set(n.id,n);return n;},replaceChildren(...ns){this.children=[...ns];},removeChild(n){this.children=this.children.filter(c=>c!==n);if(n.id)byId.delete(n.id);},addEventListener(name,fn){(this.listeners=this.listeners||{})[name]=fn;}};}
+  const body=el('body');body.dataset.role='';
+  const document={body,readyState:'complete',hidden:false,createElement:el,getElementById:id=>byId.get(id)||null,addEventListener(){}};
+  const window={};
+  const context=vm.createContext({window,document,location:{origin:'https://localhost:8000'},URL,fetch:async()=>{throw Error('no network in unit test');},setTimeout,clearTimeout,console});
+  vm.runInContext(signalSource,context);
+  const api=window.ThinkGrowClassGameSignal;
+  return {api,body,frame:()=>byId.get('classGameFrame')||null};
+}
+const open=(seq,run,extra={})=>({seq,kind:'game_open',game_id:'pico',run,title:'피코 파크',path:'/play/pico/student/',...extra});
+test('class signal: game_open mounts a same-origin game frame once per run',()=>{
+  const h=signalHarness();
+  h.api.apply(open(1,'pico-1'));
+  const frame=h.frame();assert.ok(frame,'frame should open');
+  const iframe=frame.children.find(c=>c.tag==='iframe');
+  assert.equal(iframe.src,'/play/pico/student/');
+  assert.equal(iframe.attrs.allow,'autoplay; fullscreen');
+  h.api.apply(open(1,'pico-1'));
+  assert.equal(h.frame(),frame,'the same run must not remount');
+  assert.equal(h.api.state().openRun,'pico-1');
+});
+test('class signal: game_closed of the open run shows the end screen and confirm removes it',()=>{
+  const h=signalHarness();
+  h.api.apply(open(1,'pico-1'));
+  h.api.apply({seq:2,kind:'game_closed',game_id:'pico',run:'pico-1'});
+  const frame=h.frame();
+  assert.equal(frame.children.some(c=>c.tag==='iframe'),false);
+  const card=frame.children[0];
+  assert.equal(card.children.find(c=>c.tag==='h2').textContent,'게임이 끝났어요');
+  card.children.find(c=>c.tag==='button').listeners.click();
+  assert.equal(h.frame(),null);
+  h.api.apply({seq:2,kind:'game_closed',game_id:'pico',run:'pico-1'});
+  assert.equal(h.frame(),null,'an old close must not reopen anything');
+});
+test('class signal: rejects paths outside /play/ and other origins',()=>{
+  const h=signalHarness();
+  for(const bad of ['https://evil.example/play/x/','javascript:alert(1)','/교사용_프로그램/index.html','//evil.example/play/x']){
+    h.api.apply(open(1,'run-'+bad,{path:bad}));
+    assert.equal(h.frame(),null,bad);
+  }
+});
+test('class signal: a newer run replaces the open game',()=>{
+  const h=signalHarness();
+  h.api.apply(open(1,'pico-1'));
+  h.api.apply(open(3,'donut-2',{game_id:'donut',path:'/play/donut/student/',title:'도넛'}));
+  assert.equal(h.frame().children.find(c=>c.tag==='iframe').src,'/play/donut/student/');
+  assert.equal(h.api.state().openRun,'donut-2');
+});
+// Game lesson panel in the control room (plan 3.1).
+test('game lesson: start sends the chosen class and refuses without one',async()=>{
+  const calls=[],h=harness(true,async(url,options)=>{calls.push({url,options});return {ok:true,json:async()=>url.endsWith('/start')?{running:true,title:'피코 파크'}:{running:false,games:[],leaderboard:[]}};});
+  h.nodes.set('lessonGame',{value:'pico'});h.nodes.set('lessonClass',{value:''});
+  await vm.runInContext('startLessonGame()',h.context);
+  assert.match(h.nodes.get('lessonMessage').textContent,/학급을 골라야/);
+  assert.equal(calls.some(c=>c.url.endsWith('/start')),false);
+  h.nodes.set('lessonClass',{value:'synthetic-class'});
+  await vm.runInContext('startLessonGame()',h.context);
+  const start=calls.find(c=>c.url==='/api/games/pico/start');
+  assert.equal(JSON.parse(start.options.body).class_id,'synthetic-class');
+  assert.match(h.nodes.get('lessonMessage').textContent,/몇 초 안에 열립니다/);
+});
+test('game lesson: a start that is not ready is not reported as started',async()=>{
+  const h=harness(true,async url=>({ok:true,json:async()=>url.endsWith('/start')?{running:false}:{running:false,games:[]}}));
+  h.nodes.set('lessonGame',{value:'pico'});h.nodes.set('lessonClass',{value:'synthetic-class'});
+  await vm.runInContext('startLessonGame()',h.context);
+  assert.match(h.nodes.get('lessonMessage').textContent,/게임 시작 실패/);
+});
+test('game lesson: stop posts to the chosen game',async()=>{
+  const calls=[],h=harness(true,async(url,options)=>{calls.push(url);return {ok:true,json:async()=>({running:false,games:[]})};});
+  h.nodes.set('lessonGame',{value:'synthetic-quiz'});
+  await vm.runInContext('stopLessonGame()',h.context);
+  assert.ok(calls.includes('/api/games/synthetic-quiz/stop'));
+  assert.ok(calls.indexOf('/api/games/synthetic-quiz/release')>calls.indexOf('/api/games/synthetic-quiz/stop'),'lesson end also frees the class link');
+  assert.match(h.nodes.get('lessonMessage').textContent,/학생 화면의 게임도 닫힙니다/);
+});
