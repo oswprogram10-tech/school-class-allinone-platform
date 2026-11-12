@@ -212,6 +212,15 @@ class GameRuntime:
                 if key in self.states:
                     self.states[key]['scope'] = scope
 
+    def note_student(self, key, delta=0):
+        """Gateway hook (P4 overview): last student request and open live relays per game."""
+        state = self.states.get(key)
+        if state is None:
+            return
+        with self.children_lock:
+            state["student_seen"] = time.monotonic()
+            state["live_students"] = max(0, state.get("live_students", 0) + delta)
+
     def _ensure_game(self, key):
         if key not in self.states and ((self.registry and key in self.registry) or key in GAMES):
             self.states[key] = {"proc": None, "instance": None, "scope": None,
@@ -514,6 +523,7 @@ class GameRuntime:
                 self.event(key, "start", "launch_failed")
                 raise RuntimeErrorResponse("Node.js 실행 환경을 확인해 주세요.", 503)
             state["started"] = time.monotonic()
+            state["student_seen"] = None
             deadline = time.monotonic() + 5
             while time.monotonic() < deadline and state["proc"].poll() is None:
                 if self.health(key):

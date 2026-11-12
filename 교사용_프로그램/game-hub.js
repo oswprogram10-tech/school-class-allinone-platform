@@ -91,7 +91,7 @@ async function checkGameHubEngine(tab){
 function checkAlley8Status(){return checkGameHubEngine('alley8');}
 function checkDonutStatus(){return checkGameHubEngine('donut');}
 function checkPicoStatus(){return checkGameHubEngine('pico');}
-async function checkAllGamesStatus(){if(gameHubChecking)return;gameHubChecking=true;try{await Promise.all([fetchGameServerStatus(),checkAlley8Status(),checkDonutStatus(),checkPicoStatus(),loadInstalledModulesList()]);}finally{gameHubChecking=false;renderGameHubManagement();}}
+async function checkAllGamesStatus(){if(gameHubChecking)return;gameHubChecking=true;try{await Promise.all([fetchGameServerStatus(),checkAlley8Status(),checkDonutStatus(),checkPicoStatus(),loadInstalledModulesList()]);}finally{gameHubChecking=false;renderGameHubManagement();if(gameHubNode('serverOverview')?.open)loadServerOverview();}}
 async function toggleGameHubEngine(tab){
   const engine=gameHubEngines[tab],button=gameHubNode('btn'+engine.prefix[0].toUpperCase()+engine.prefix.slice(1)+'ToggleServer');if(button&&button.disabled)return;
   if(button){button.disabled=true;button.textContent='처리 중…';}
@@ -277,6 +277,62 @@ async function showLessonResult(id){
     if(!record.rows.length){const empty=document.createElement('p');empty.textContent='저장할 당시 참여한 학생이 없었습니다.';view.append(heading,summary,empty);return;}
     view.append(heading,summary,table);
   }catch(error){view.textContent='결과를 불러오지 못했습니다: '+error.message;}
+}
+// 서버 총괄 관리 (계획 4절, P4): 보기와 "모두 끄기"만. 자원 경고는 알림만 한다.
+function serverClassName(classId){
+  if(!classId)return '공유 (학급 연결 없음)';
+  for(const option of gameHubNode('lessonClass')?.options||[])if(option.value===classId)return option.textContent;
+  return '연결 학급';
+}
+function serverCell(value,suffix=''){return value===null||value===undefined?'-':String(value)+suffix;}
+function renderServerOverview(data){
+  const warnings=gameHubNode('serverWarnings'),box=gameHubNode('serverTable');if(!box)return;
+  const limit=gameHubNode('serverIdleLimit');if(limit&&data.idleLimitMinutes)limit.textContent=String(data.idleLimitMinutes);
+  if(warnings){warnings.replaceChildren();for(const warning of data.warnings||[]){const li=document.createElement('li');li.textContent='⚠️ '+warning.message;warnings.append(li);}}
+  box.replaceChildren();
+  // Unlinked static games are just files, not servers: leave them out of the server list.
+  const games=(data.games||[]).filter(game=>(game.running||game.abnormalExit||game.classId)&&!(game.static&&!game.classId));
+  if(!games.length){box.textContent='켜져 있는 게임 서버가 없습니다.';return;}
+  const table=document.createElement('table'),head=document.createElement('tr');
+  for(const label of ['게임','상태','연결 학급','접속 학생','학생 활동 없음','메모리','CPU','마지막 결과 저장']){const th=document.createElement('th');th.scope='col';th.textContent=label;head.append(th);}
+  table.append(head);
+  for(const game of games){
+    const tr=document.createElement('tr');
+    const state=game.abnormalExit?'⚠️ 비정상 종료':game.running?(game.static?'열림 (정적)':'실행 중'):'꺼짐';
+    const cells=[game.title,state,serverClassName(game.classId),game.static?'-':String(game.liveStudents||0)+'명',
+      game.idleMinutes===null?'-':game.idleMinutes+'분',game.rssBytes?Math.round(game.rssBytes/1048576)+'MB':'-',
+      serverCell(game.cpuPercent,'%'),game.lastSavedAt?lessonResultTime(game.lastSavedAt):'-'];
+    for(const value of cells){const td=document.createElement('td');td.textContent=value;tr.append(td);}
+    table.append(tr);
+  }
+  box.append(table);
+}
+async function loadServerOverview(){
+  try{renderServerOverview(await gameHubRequest('/api/games/overview'));}
+  catch(error){const box=gameHubNode('serverTable');if(box)box.textContent='서버 현황을 불러오지 못했습니다: '+error.message;}
+}
+let serverCloseArmed=null;
+function serverCloseButton(){const button=gameHubNode('serverCloseAll');clearTimeout(serverCloseArmed);serverCloseArmed=null;if(button)button.textContent='⏹️ 모두 끄기 (저장 후 종료)';}
+async function closeAllGames(){
+  const button=gameHubNode('serverCloseAll'),message=gameHubNode('serverMessage');
+  if(!serverCloseArmed){
+    // No confirm(): the second press within 10 seconds is the confirmation.
+    if(button)button.textContent='⏹️ 모든 게임을 끕니다. 한 번 더 누르면 실행';
+    serverCloseArmed=setTimeout(serverCloseButton,10000);
+    return;
+  }
+  serverCloseButton();
+  if(message)message.textContent='학생에게 종료를 알리고 게임마다 결과를 저장한 뒤 끄는 중입니다…';
+  try{
+    const data=await gameHubRequest('/api/games/close-all',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}',timeout:120000});
+    const done=data.games.filter(game=>game.ok),failed=data.games.filter(game=>!game.ok);
+    const saved=done.filter(game=>game.saved).map(game=>game.title+' '+game.saved+'줄');
+    let text=data.games.length?done.length+'개 게임을 껐습니다.'+(saved.length?' 저장한 결과: '+saved.join(', ')+'.':''):'켜져 있는 게임이 없습니다.';
+    if(failed.length)text+=' 저장하지 못해 켜 둔 게임: '+failed.map(game=>game.title+' ('+game.error+')').join(', ')+'. "게임 수업"에서 다시 시도하거나 강제 종료하세요.';
+    if(message)message.textContent=text;
+  }catch(error){if(message)message.textContent='모두 끄기 실패: '+error.message;}
+  await checkAllGamesStatus();
+  await loadServerOverview();
 }
 async function releaseGameHubClass(){
   const tab=currentActiveGameHubTab;if(!gameHubEngines[tab])return;

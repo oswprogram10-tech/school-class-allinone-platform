@@ -6,6 +6,7 @@ from . import game_access
 from .game_runtime import GAMES, RuntimeErrorResponse
 from .class_signals import BOARD as CLASS_SIGNALS
 from .game_results import GameResultsError, GameResultStore
+from . import game_supervisor
 
 
 def _results_store(runtime):
@@ -27,18 +28,16 @@ def _small_json(handler):
     return payload
 
 
-def _close_lesson_game(handler, runtime, key):
+def close_game(runtime, key, force=False, release=True):
     """Lesson end (plan 3.2, P4): game_closing -> save results -> stop -> game_closed.
 
     If saving fails the server keeps running and students stay on game_closing,
-    so no record is lost. ``force`` stops without saving, after the teacher confirmed."""
-    payload = _small_json(handler)
-    force = payload.get("force") is True
+    so no record is lost. ``force`` stops without saving, after the teacher confirmed.
+    Callers hold ``runtime.locks[key]`` and have checked who may close the game."""
     scope = runtime.states[key]["scope"]
     saved = skipped = None
     if scope:
         class_id = scope["class_id"]
-        access = game_access.class_scope(handler, class_id)
         CLASS_SIGNALS.publish(class_id, "game_closing", key)
         if force:
             skipped = "forced"
@@ -56,18 +55,27 @@ def _close_lesson_game(handler, runtime, key):
             if export is not None:
                 current = CLASS_SIGNALS.current(class_id)
                 try:
-                    saved = store.save(access, key, export, run=current["run"] if current else None)
+                    saved = store.save(scope, key, export, run=current["run"] if current else None)
                 except GameResultsError as error:
                     raise RuntimeErrorResponse(f"결과를 저장하지 못해 게임을 끄지 않았습니다. {error}", 502)
     data = runtime.stop(key)
     if scope:
-        user = game_access.actor(handler)
-        # Only the owner frees the class link (same rule as "release").
-        if user and user.get("role") == "teacher" and user.get("id") == scope["teacher_id"]:
+        if release:
             data = runtime.release(key)
         CLASS_SIGNALS.publish(scope["class_id"], "game_closed", key)
     data.update(saved=saved, skipped=skipped, forced=force and bool(scope))
     return data
+
+
+def _close_lesson_game(handler, runtime, key):
+    payload = _small_json(handler)
+    scope = runtime.states[key]["scope"]
+    if scope:
+        game_access.class_scope(handler, scope["class_id"])  # the teacher must reach that class
+    user = game_access.actor(handler)
+    # Only the owner frees the class link (same rule as "release").
+    owner = bool(scope and user and user.get("role") == "teacher" and user.get("id") == scope["teacher_id"])
+    return close_game(runtime, key, force=payload.get("force") is True, release=owner)
 
 
 def _available_game_keys(runtime):
@@ -145,6 +153,47 @@ def dispatch(handler, runtime, append_message, public_host, main_port):
             handler.json_response(200, {"games": entries, "gateway": f"{runtime.protocol()}://{public_host}:{main_port}",
                                         "scopeMode": "single-active-class-per-engine"})
             return True
+
+        if unified and parts in (["api", "games", "overview"], ["api", "games", "close-all"]):
+            # Server overview (plan section 4, P4): only games this teacher may control.
+            visible = []
+            for key in listed_keys:
+                try:
+                    game_access.authorize(handler, runtime, key, control=True)
+                    visible.append(key)
+                except RuntimeErrorResponse:
+                    pass
+            supervisor = game_supervisor.SUPERVISOR or game_supervisor.GameSupervisor(runtime, close_game)
+            if parts[2] == "overview" and handler.command == "GET":
+                store = _results_store(runtime)
+                latest = (lambda key, class_id: store.latest(key, class_id)) if store else (lambda *_: None)
+                handler.json_response(200, supervisor.overview([runtime.status(key) for key in visible], latest))
+                return True
+            if parts[2] == "close-all" and handler.command == "POST":
+                _small_json(handler)
+                user = game_access.actor(handler)
+                closed = []
+                for key in visible:
+                    with runtime.locks[key]:
+                        data = runtime.status(key)
+                        scope = runtime.states[key]["scope"]
+                        # Static games are always "open" files: only a class-linked one has a lesson to end.
+                        active = bool(scope and data["running"]) if supervisor._static(key) else data["owned"]
+                        if not active:
+                            continue
+                        entry = {"id": key, "title": data["title"]}
+                        try:
+                            owner = bool(scope and user and user.get("id") == scope["teacher_id"])
+                            result = close_game(runtime, key, release=owner) if scope else runtime.stop(key)
+                            entry.update(ok=True, saved=(result.get("saved") or {}).get("rowCount") if scope else None)
+                        except RuntimeErrorResponse as error:
+                            entry.update(ok=False, error=str(error))
+                    closed.append(entry)
+                if any(entry["ok"] for entry in closed):
+                    append_message({"type": "CLASSROOM_GAME_UPDATE", "action": "all_stopped"})
+                handler.json_response(200, {"games": closed, "success": all(entry["ok"] for entry in closed)})
+                return True
+            raise RuntimeErrorResponse("지원하지 않는 요청 방식입니다.", 405)
 
         if unified and parts[2:3] == ["results"] and handler.command == "GET" and len(parts) in (3, 4):
             # Saved results (plan 3.2): view-only, for teachers with access to that class.

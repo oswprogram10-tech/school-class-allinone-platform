@@ -81,6 +81,13 @@ class GameResultStore:
         db.execute("CREATE INDEX IF NOT EXISTS game_results_class ON game_results(class_id, saved_at)")
         return db
 
+    def latest(self, game_id, class_id):
+        """Epoch seconds of the newest saved result for this game and class, or None."""
+        with closing(self._connect()) as db:
+            row = db.execute("SELECT MAX(saved_at) FROM game_results WHERE game_id=? AND class_id=?",
+                             (game_id, class_id)).fetchone()
+        return row[0] if row else None
+
     def save(self, scope, game_id, export, run=None):
         if not scope or not scope.get("class_id") or not scope.get("teacher_id"):
             raise GameResultsError("학급에 연결된 게임만 결과를 저장할 수 있습니다.")

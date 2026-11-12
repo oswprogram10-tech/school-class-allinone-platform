@@ -22,7 +22,7 @@ if _essay_root not in sys.path:
     sys.path.insert(0, _essay_root)
 from 서버 import essay_api
 from 서버 import inquiry_api
-from 서버 import classroom_tls, game_api, game_gateway, game_access
+from 서버 import classroom_tls, game_api, game_gateway, game_access, game_supervisor
 from 서버 import vote_runtime, vote_gateway, vote_ops
 from 서버.app_version import RELEASE, VERSION
 from 서버.essay_bundle_manifest import essay_script_paths
@@ -702,6 +702,8 @@ def main():
             start_alley8_background()
             start_donut_background()
             start_pico_background()
+            # Server overview housekeeping (plan section 4): abnormal exits, idle class games.
+            game_supervisor.install(GAME_RUNTIME, game_api.close_game)
             threading.Thread(target=VOTE_RUNTIME.ensure_running, daemon=True).start()
             if os.environ.get('CLASSROOM_NO_BROWSER')!='1':
                 threading.Thread(target=open_teacher_tab, daemon=True).start()
