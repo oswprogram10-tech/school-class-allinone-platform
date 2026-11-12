@@ -16,11 +16,11 @@
 </section>
 <section class="game-management" aria-label="게임 수업" id="gameLessonPanel">
 <h2>게임 수업</h2>
-<p>게임과 학급을 고르고 "게임 시작"을 누르면 서버를 켜고 학급을 연결한 뒤, 그 학급에 로그인한 학생 기기에서 게임이 자동으로 열립니다. "게임 종료"를 누르면 학생 화면의 게임도 닫힙니다.</p>
+<p>게임과 학급을 고르고 "수업 게임 시작"을 누르면 서버를 켜고 학급을 연결한 뒤, 그 학급에 로그인한 학생 기기에서 게임이 자동으로 열립니다. "수업 게임 종료"를 누르면 학생 화면의 게임도 닫힙니다.</p>
 <label for="lessonGame">게임</label> <select id="lessonGame"><option value="">게임 목록을 불러오는 중…</option></select>
 <label for="lessonClass">학급</label> <select id="lessonClass"><option value="">학급을 고르세요</option></select>
-<button id="lessonStart" type="button" onclick="startLessonGame()" class="btn-game-action btn-game-start">▶ 게임 시작</button>
-<button id="lessonStop" type="button" onclick="stopLessonGame()" class="btn-game-action btn-game-stop">⏹️ 게임 종료</button>
+<button id="lessonStart" type="button" onclick="startLessonGame()" class="btn-game-action btn-game-start">▶ 수업 게임 시작</button>
+<button id="lessonStop" type="button" onclick="stopLessonGame()" class="btn-game-action btn-game-stop">⏹️ 수업 게임 종료</button>
 <p id="lessonMessage" role="status" aria-live="polite"></p>
 <p id="lessonStatus"></p>
 </section>
