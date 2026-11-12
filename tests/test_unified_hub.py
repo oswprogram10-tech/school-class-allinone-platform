@@ -20,6 +20,18 @@ class TestUnifiedHub(unittest.TestCase):
         self.assertIn('data-game-hub-page="true"',page)
         self.assertNotIn('modal-backdrop',page)
         self.assertIn('학급 대시보드로 돌아가기',page)
+        # Install, catalog and removal live in the marketplace, a peer screen.
+        self.assertNotIn('id="moduleModal"',page)
+        self.assertNotIn('id="moduleUninstallModal"',page)
+        self.assertIn('href="local-marketplace.html"',page)
+        self.assertIn('href="local-marketplace.html"',self.teacher_html)
+        market=(ROOT/'교사용_프로그램'/'local-marketplace.html').read_text(encoding='utf-8')
+        self.assertNotIn('game-hub.js',market)
+        for tab in ['find','upload','mine']:
+            self.assertIn(f'id="marketTabBtn_{tab}"',market)
+            self.assertIn(f'id="marketPane_{tab}"',market)
+        self.assertIn('id="moduleUninstallModal"',market)
+        self.assertNotIn('local-marketplace',(ROOT/'교사용_프로그램'/'game-hub.js').read_text(encoding='utf-8').split('let currentInstalledModules')[1])
         for tab in ['minigame', 'alley8', 'donut', 'pico']:
             self.assertIn(f'id="hubTabBtn_{tab}"', page)
             self.assertIn(f'id="hubPane_{tab}"', page)
@@ -33,7 +45,7 @@ class TestUnifiedHub(unittest.TestCase):
 
     def test_full_page_assets_keep_teacher_authorization(self):
         from test_classroom_server import request
-        for file in ['game-hub.html','game-hub.js','game-hub.css']:
+        for file in ['game-hub.html','game-hub.js','game-hub.css','local-marketplace.html','local-marketplace.js']:
             route='/교사용_프로그램/'+file
             self.assertEqual(request(route,method='GET').status,200)
             self.assertEqual(request(route,method='GET',peer='192.168.0.8').status,403)

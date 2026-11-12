@@ -15,7 +15,10 @@ main{padding:20px 28px;width:100%;max-width:none}.page-notice{padding:0 28px;col
    Keep the standalone game-control dashboard genuinely full-width without changing other pages. */
 body[data-game-hub-page="true"] > .page-header,
 body[data-game-hub-page="true"] > main#gameHubMain,
-body[data-game-hub-page="true"] > footer{width:100%;max-width:none;margin-left:0;margin-right:0}
+body[data-game-hub-page="true"] > footer,
+body[data-market-page="true"] > .page-header,
+body[data-market-page="true"] > main#marketMain,
+body[data-market-page="true"] > footer{width:100%;max-width:none;margin-left:0;margin-right:0}
 .module-card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .module-card-title{font-size:16px;font-weight:700;margin:0}
 .module-badge{display:inline-block;padding:3px 8px;border-radius:9999px;font-size:11px;font-weight:600}
