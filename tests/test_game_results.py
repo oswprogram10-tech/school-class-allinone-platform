@@ -161,6 +161,72 @@ class ResultsApiTests(unittest.TestCase):
         _, listed = self.call("/api/games/results?class_id=" + self.class_id, {"id": "t", "role": "teacher"})
         self.assertEqual(listed["results"], [])
 
+    # P4: lesson end = game_closing -> save -> stop -> game_closed (plan 3.2).
+    def close(self, user, body=None):
+        seen = []
+        stop = patch.object(self.runtime, "stop", side_effect=lambda key: seen.append(("stop", (BOARD.current(self.class_id) or {}).get("kind"))) or {"id": key, "running": False})
+        release = patch.object(self.runtime, "release", side_effect=lambda key: seen.append(("release",)) or {"id": key, "running": False})
+        with stop, release:
+            status, data = self.call("/api/games/pico/close", user, "POST", body if body is not None else {})
+        return status, data, seen
+
+    def test_close_saves_before_stopping_and_announces_each_step(self):
+        self.link_pico()
+        kinds = []
+        def collect(key):
+            kinds.append(BOARD.current(self.class_id)["kind"])
+            return export()
+        with patch.object(self.runtime, "collect_results", side_effect=collect):
+            status, data, seen = self.close({"id": "t", "role": "teacher"})
+        self.assertEqual(status, 200)
+        self.assertEqual(kinds, ["game_closing"], "students are told before results are read")
+        self.assertEqual(data["saved"]["rowCount"], 1)
+        self.assertEqual(seen, [("stop", "game_closing"), ("release",)])
+        self.assertEqual(BOARD.current(self.class_id)["kind"], "game_closed")
+        _, listed = self.call("/api/games/results?class_id=" + self.class_id, {"id": "t", "role": "teacher"})
+        self.assertEqual(len(listed["results"]), 1)
+
+    def test_close_keeps_the_game_running_when_saving_fails(self):
+        self.link_pico()
+        with patch.object(self.runtime, "collect_results", side_effect=RuntimeErrorResponse("게임에서 결과를 받지 못했습니다.", 502)):
+            status, data, seen = self.close({"id": "t", "role": "teacher"})
+        self.assertEqual(status, 502)
+        self.assertEqual(seen, [], "the server must not stop without saved results")
+        self.assertEqual(BOARD.current(self.class_id)["kind"], "game_closing")
+        self.assertEqual(self.runtime.states["pico"]["scope"]["class_id"], self.class_id)
+
+    def test_force_close_stops_without_asking_for_results(self):
+        self.link_pico()
+        with patch.object(self.runtime, "collect_results") as collect:
+            status, data, seen = self.close({"id": "t", "role": "teacher"}, {"force": True})
+        collect.assert_not_called()
+        self.assertEqual((status, data["forced"], data["saved"]), (200, True, None))
+        self.assertEqual(seen, [("stop", "game_closing"), ("release",)])
+        self.assertEqual(BOARD.current(self.class_id)["kind"], "game_closed")
+
+    def test_close_with_nothing_to_save_still_closes(self):
+        self.link_pico()
+        with patch.object(self.runtime, "collect_results", side_effect=RuntimeErrorResponse("게임 서버가 켜져 있을 때만 결과를 가져올 수 있습니다.", 409)):
+            status, data, seen = self.close({"id": "t", "role": "teacher"})
+        self.assertEqual((status, data["skipped"], data["saved"]), (200, "no_results", None))
+        self.assertEqual(BOARD.current(self.class_id)["kind"], "game_closed")
+
+    def test_other_teacher_and_student_cannot_close(self):
+        self.link_pico()
+        for user in ({"id": "other", "role": "teacher"}, {"id": "s", "role": "student"}):
+            with patch.object(self.runtime, "collect_results", return_value=export()) as collect:
+                status, _, seen = self.close(user)
+            self.assertEqual(status, 403, user)
+            self.assertEqual(seen, [])
+            collect.assert_not_called()
+        self.assertEqual(BOARD.current(self.class_id)["kind"], "game_open")
+
+    def test_close_of_a_shared_game_just_stops_it(self):
+        with patch.object(self.runtime, "collect_results") as collect:
+            status, data, seen = self.close({"id": "t", "role": "teacher"})
+        collect.assert_not_called()
+        self.assertEqual((status, seen, data["saved"]), (200, [("stop", None)], None))
+
     def test_static_games_have_no_results(self):
         with self.assertRaises(RuntimeErrorResponse) as caught:
             self.runtime.collect_results("shape-clippers")

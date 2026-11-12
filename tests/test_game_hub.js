@@ -223,6 +223,26 @@ test('class signal: game_closed of the open run shows the end screen and confirm
   h.api.apply({seq:2,kind:'game_closed',game_id:'pico',run:'pico-1'});
   assert.equal(h.frame(),null,'an old close must not reopen anything');
 });
+test('class signal: game_closing covers the open game and stops input until it is closed',()=>{
+  const h=signalHarness();
+  h.api.apply(open(1,'pico-1'));
+  h.api.apply({seq:2,kind:'game_closing',game_id:'pico',run:'pico-1'});
+  const frame=h.frame(),iframe=frame.children.find(c=>c.tag==='iframe');
+  assert.ok(iframe,'the game stays loaded in case the teacher retries');
+  assert.equal(iframe.attrs.inert,'');
+  const cover=frame.children.find(c=>c.id==='classGameClosing');
+  assert.equal(cover.children[0].children.find(c=>c.tag==='h2').textContent,'곧 게임이 끝나요');
+  h.api.apply({seq:3,kind:'game_closing',game_id:'pico',run:'pico-1'});
+  assert.equal(frame.children.filter(c=>c.id==='classGameClosing').length,1,'a retried close does not stack covers');
+  h.api.apply({seq:4,kind:'game_closed',game_id:'pico',run:'pico-1'});
+  assert.equal(h.frame().children[0].children.find(c=>c.tag==='h2').textContent,'게임이 끝났어요');
+});
+test('class signal: game_closing for another run is ignored',()=>{
+  const h=signalHarness();
+  h.api.apply(open(1,'pico-1'));
+  h.api.apply({seq:2,kind:'game_closing',game_id:'donut',run:'donut-9'});
+  assert.equal(h.frame().children.some(c=>c.id==='classGameClosing'),false);
+});
 test('class signal: rejects paths outside /play/ and other origins',()=>{
   const h=signalHarness();
   for(const bad of ['https://evil.example/play/x/','javascript:alert(1)','/교사용_프로그램/index.html','//evil.example/play/x']){
@@ -256,13 +276,41 @@ test('game lesson: a start that is not ready is not reported as started',async()
   await vm.runInContext('startLessonGame()',h.context);
   assert.match(h.nodes.get('lessonMessage').textContent,/게임 시작 실패/);
 });
-test('game lesson: stop posts to the chosen game',async()=>{
-  const calls=[],h=harness(true,async(url,options)=>{calls.push(url);return {ok:true,json:async()=>({running:false,games:[]})};});
-  h.nodes.set('lessonGame',{value:'synthetic-quiz'});
+test('game lesson: stop asks the server to save then close, and reports the saved rows',async()=>{
+  const calls=[],h=harness(true,async(url,options)=>{calls.push({url,options});
+    if(url==='/api/games/pico/close')return {ok:true,json:async()=>({title:'피코 파크',saved:{rowCount:4},skipped:null,forced:false})};
+    return {ok:true,json:async()=>({running:false,games:[],results:[]})};});
+  h.nodes.set('lessonGame',{value:'pico'});h.nodes.set('lessonClass',{value:'synthetic-class'});
   await vm.runInContext('stopLessonGame()',h.context);
-  assert.ok(calls.includes('/api/games/synthetic-quiz/stop'));
-  assert.ok(calls.indexOf('/api/games/synthetic-quiz/release')>calls.indexOf('/api/games/synthetic-quiz/stop'),'lesson end also frees the class link');
-  assert.match(h.nodes.get('lessonMessage').textContent,/학생 화면의 게임도 닫힙니다/);
+  const close=calls.find(c=>c.url==='/api/games/pico/close');
+  assert.equal(close.options.method,'POST');assert.deepEqual(JSON.parse(close.options.body),{});
+  assert.equal(calls.some(c=>/\/(stop|release)$/.test(c.url)),false,'the server does stop and release itself');
+  assert.match(h.nodes.get('lessonMessage').textContent,/결과 4줄을 저장하고 게임을 종료했습니다/);
+  assert.equal(h.nodes.get('lessonForceStop').hidden,true);
+});
+test('game lesson: a game with nothing to save closes with its own message',async()=>{
+  const h=harness(true,async url=>({ok:true,json:async()=>url.endsWith('/close')?{title:'도형 자르기',saved:null,skipped:'no_results',forced:false}:{running:false,games:[],results:[]}}));
+  h.nodes.set('lessonGame',{value:'shape-clippers'});
+  await vm.runInContext('stopLessonGame()',h.context);
+  assert.match(h.nodes.get('lessonMessage').textContent,/저장할 결과가 없는 게임/);
+});
+test('game lesson: a failed save keeps the game and offers a two-press force stop',async()=>{
+  const bodies=[],h=harness(true,async(url,options)=>{
+    if(url.endsWith('/close')){bodies.push(JSON.parse(options.body));
+      if(!bodies.at(-1).force)return {ok:false,status:502,json:async()=>({error:'결과를 저장하지 못해 게임을 끄지 않았습니다.'})};
+      return {ok:true,json:async()=>({title:'도넛 카운티',saved:null,skipped:'forced',forced:true})};}
+    return {ok:true,json:async()=>({running:false,games:[],results:[]})};});
+  h.nodes.set('lessonGame',{value:'donut'});h.nodes.set('lessonClass',{value:'synthetic-class'});
+  await vm.runInContext('stopLessonGame()',h.context);
+  assert.match(h.nodes.get('lessonMessage').textContent,/게임 종료 실패: 결과를 저장하지 못해.*곧 끝나요/);
+  const force=h.nodes.get('lessonForceStop');assert.equal(force.hidden,false);
+  await vm.runInContext('forceStopLessonGame()',h.context);
+  assert.equal(bodies.length,1,'the first press only arms the button');
+  assert.match(force.textContent,/한 번 더 누르면/);
+  await vm.runInContext('forceStopLessonGame()',h.context);
+  assert.deepEqual(bodies.at(-1),{force:true});
+  assert.match(h.nodes.get('lessonMessage').textContent,/기록을 저장하지 않고 게임을 종료했습니다/);
+  assert.equal(force.hidden,true);
 });
 test('game results: save posts to the chosen game and refreshes the class list',async()=>{
   const calls=[],h=harness(true,async(url,options)=>{calls.push({url,method:options&&options.method});

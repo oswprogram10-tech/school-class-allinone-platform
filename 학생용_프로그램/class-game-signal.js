@@ -4,7 +4,7 @@
 (function () {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
   var POLL_MS = 4000, IDLE_MS = 15000, LOST_AFTER = 3;
-  var openRun = null, endedRun = null, failures = 0, timer = null, lastSeq = 0;
+  var openRun = null, endedRun = null, failures = 0, timer = null, lastSeq = 0, gameFrame = null;
 
   function declaredStudent() {
     return !!(document.body && document.body.dataset && document.body.dataset.role === 'student');
@@ -54,8 +54,28 @@
     frame.setAttribute('allow', 'autoplay; fullscreen');
     frame.style.cssText = 'flex:1;min-height:0;width:100%;border:0;background:#fff;';
     box.appendChild(frame);
+    gameFrame = frame;
     openRun = signal.run;
     endedRun = null;
+  }
+  // game_closing (P4): the teacher is saving results. Cover the game so input stops,
+  // but keep it loaded: if saving fails the teacher may retry and the game goes on.
+  function showClosing() {
+    var box = document.getElementById('classGameFrame');
+    if (!box || document.getElementById('classGameClosing')) return;
+    if (gameFrame) { gameFrame.setAttribute('inert', ''); gameFrame.setAttribute('tabindex', '-1'); }
+    var cover = node('div', { id: 'classGameClosing', className: 'class-game-closing', tabIndex: -1 });
+    cover.setAttribute('role', 'status');
+    cover.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,.72);z-index:1;';
+    var card = node('div');
+    card.style.cssText = 'background:#fff;border-radius:16px;padding:24px 28px;text-align:center;max-width:min(420px,90vw);font:16px/1.6 system-ui,sans-serif;';
+    card.appendChild(node('p', { style: 'font-size:36px;margin:0' }, '⏳'));
+    card.appendChild(node('h2', { style: 'margin:8px 0' }, '곧 게임이 끝나요'));
+    card.appendChild(node('p', { style: 'margin:0' }, '선생님이 기록을 저장하고 있어요. 잠시 기다려 주세요.'));
+    cover.appendChild(card);
+    box.appendChild(cover);
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    cover.focus && cover.focus();
   }
   function showEnded(message, canReopen) {
     var box = document.getElementById('classGameFrame');
@@ -86,6 +106,7 @@
     if (!signal || typeof signal.seq !== 'number') return;
     lastSeq = signal.seq;
     if (signal.kind === 'game_open' && signal.run && signal.run !== openRun && signal.run !== endedRun) openGame(signal);
+    else if (signal.kind === 'game_closing' && openRun && signal.run === openRun) showClosing();
     else if (signal.kind === 'game_closed' && openRun && signal.run === openRun) showEnded('게임이 끝났어요');
   }
   function schedule(ms) {
