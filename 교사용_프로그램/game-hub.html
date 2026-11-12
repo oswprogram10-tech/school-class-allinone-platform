@@ -18,11 +18,19 @@
 <h2>게임 수업</h2>
 <p>게임과 학급을 고르고 "수업 게임 시작"을 누르면 서버를 켜고 학급을 연결한 뒤, 그 학급에 로그인한 학생 기기에서 게임이 자동으로 열립니다. "수업 게임 종료"를 누르면 학생 화면의 게임도 닫힙니다.</p>
 <label for="lessonGame">게임</label> <select id="lessonGame"><option value="">게임 목록을 불러오는 중…</option></select>
-<label for="lessonClass">학급</label> <select id="lessonClass"><option value="">학급을 고르세요</option></select>
+<label for="lessonClass">학급</label> <select id="lessonClass" onchange="loadLessonResults()"><option value="">학급을 고르세요</option></select>
 <button id="lessonStart" type="button" onclick="startLessonGame()" class="btn-game-action btn-game-start">▶ 수업 게임 시작</button>
+<button id="lessonSaveResults" type="button" onclick="saveLessonResults()" class="btn-game-action">💾 게임 결과 저장</button>
 <button id="lessonStop" type="button" onclick="stopLessonGame()" class="btn-game-action btn-game-stop">⏹️ 수업 게임 종료</button>
 <p id="lessonMessage" role="status" aria-live="polite"></p>
 <p id="lessonStatus"></p>
+<details id="lessonResults">
+<summary>저장된 게임 결과</summary>
+<p>서버형 게임(8번 골목·도넛 카운티·피코 파크 등)은 "게임 결과 저장"을 누르면 지금까지의 기록을 이 PC에 남깁니다. 서버를 끄면 게임 안의 기록이 사라지므로 끄기 전에 저장하세요. 정적 게임은 결과를 저장하지 않습니다. 저장한 결과는 보기만 하며 평가 점수에는 반영되지 않습니다.</p>
+<button type="button" onclick="loadLessonResults()" class="btn-game-action">↻ 목록 새로 고침</button>
+<ul id="lessonResultList"></ul>
+<div id="lessonResultView" aria-live="polite"></div>
+</details>
 </section>
 <section class="game-management" aria-label="공통 문항 게임">
 <h2>공통 문항 게임</h2>

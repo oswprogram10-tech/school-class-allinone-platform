@@ -1,10 +1,18 @@
 import io
 """Unified management API, with old per-game APIs as compatibility wrappers."""
 import json
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 from . import game_access
 from .game_runtime import GAMES, RuntimeErrorResponse
 from .class_signals import BOARD as CLASS_SIGNALS
+from .game_results import GameResultsError, GameResultStore
+
+
+def _results_store(runtime):
+    """Results live in the same teacher-PC DB as the class links (additive table)."""
+    scope_store = getattr(runtime, "scope_store", None)
+    path = getattr(scope_store, "path", None)
+    return GameResultStore(path) if path else None
 
 def _available_game_keys(runtime):
     if hasattr(runtime, "all_keys"):
@@ -82,8 +90,25 @@ def dispatch(handler, runtime, append_message, public_host, main_port):
                                         "scopeMode": "single-active-class-per-engine"})
             return True
 
+        if unified and parts[2:3] == ["results"] and handler.command == "GET" and len(parts) in (3, 4):
+            # Saved results (plan 3.2): view-only, for teachers with access to that class.
+            store = _results_store(runtime)
+            if len(parts) == 3:
+                class_id = (parse_qs(urlsplit(handler.path).query).get("class_id") or [""])[0]
+                if not class_id:
+                    raise RuntimeErrorResponse("학급을 골라 주세요.", 400)
+                game_access.class_scope(handler, class_id)
+                handler.json_response(200, {"results": store.list(class_id) if store else []})
+                return True
+            record = store.get(parts[3]) if store else None
+            if not record:
+                raise RuntimeErrorResponse("저장된 결과를 찾을 수 없습니다.", 404)
+            game_access.class_scope(handler, record["classId"])
+            handler.json_response(200, record)
+            return True
+
         from . import game_installer
-        trusted_keys = runtime.registry.trusted_keys if hasattr(runtime, "registry") and runtime.registry else None
+        trusted_keys =runtime.registry.trusted_keys if hasattr(runtime, "registry") and runtime.registry else None
 
         if unified and parts == ["api", "games", "catalog"] and handler.command == "GET":
             catalog = game_installer.get_catalog(runtime.registry if hasattr(runtime, "registry") else None)
@@ -158,7 +183,7 @@ def dispatch(handler, runtime, append_message, public_host, main_port):
 
         if unified and len(parts) == 4:
             key, action = parts[2:]
-            allowed_actions = {"status", "start", "stop", "release", "logs", "uninstall", "data"}
+            allowed_actions = {"status", "start", "stop", "release", "logs", "uninstall", "data", "results"}
         elif legacy:
             key, action = parts[1:]
             allowed_actions = {"status", "start", "stop", "release", "logs"}
@@ -213,7 +238,26 @@ def dispatch(handler, runtime, append_message, public_host, main_port):
                     raise RuntimeErrorResponse('담당 교사만 학급 연결을 해제할 수 있습니다.', 403)
             else:
                 game_access.authorize(handler, runtime, key, control=action != "status" or game_access.is_teacher(handler))
-            if handler.command == "GET" and action in {"status", "logs"}:
+            if action == "results" and handler.command == "POST":
+                # Ask the running engine for its results and keep them for the linked class.
+                scope = runtime.states[key]["scope"]
+                if not scope:
+                    raise RuntimeErrorResponse("학급에 연결해 시작한 게임만 결과를 저장할 수 있습니다.", 409)
+                scope = game_access.class_scope(handler, scope["class_id"])
+                store = _results_store(runtime)
+                if not store:
+                    raise RuntimeErrorResponse("결과 저장소를 찾을 수 없습니다.", 503)
+                export = runtime.collect_results(key)
+                current = CLASS_SIGNALS.current(scope["class_id"])
+                run = current["run"] if current and current.get("game_id") == key else None
+                try:
+                    data = store.save(scope, key, export, run=run)
+                except GameResultsError as error:
+                    raise RuntimeErrorResponse(str(error), 502)
+                data["success"] = True
+            elif action == "results":
+                raise RuntimeErrorResponse("지원하지 않는 요청 방식입니다.", 405)
+            elif handler.command == "GET" and action in {"status", "logs"}:
                 data = runtime.status(key)
                 if action == "logs":
                     data = {"events": data["events"]}

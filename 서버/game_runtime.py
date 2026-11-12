@@ -14,6 +14,7 @@ import sqlite3
 import subprocess
 import threading
 import time
+import urllib.error
 import urllib.request
 
 from .game_registry import GameRegistry, GameModuleDescriptor
@@ -147,7 +148,7 @@ def verify_proxy_ticket(secret, token, game_id=None, instance=None, scope=None, 
         raise RuntimeErrorResponse("HTTP 메서드가 일치하지 않는 티켓입니다.", 403)
     if path is not None and payload.get("path") != path:
         raise RuntimeErrorResponse("요청 경로가 일치하지 않는 티켓입니다.", 403)
-    if payload.get("role") not in ("teacher", "student", "health"):
+    if payload.get("role") not in ("teacher", "student", "health", "results"):
         raise RuntimeErrorResponse("허용되지 않은 역할(role) 티켓입니다.", 403)
     return payload
 
@@ -298,6 +299,44 @@ class GameRuntime:
         except (OSError, ValueError):
             pass
         return None
+
+    RESULTS_SCHEMA = "thinkgrow.game-results/1"
+    RESULTS_LIMIT = 2 * 1024 * 1024
+
+    def collect_results(self, key):
+        """Asks a running server engine for its results export (plan 3.2).
+
+        Static games have no server and so no results (plan decision 7)."""
+        self._ensure_game(key)
+        desc = self._get_descriptor(key)
+        if desc and desc.runtime_type == "static":
+            raise RuntimeErrorResponse("이 게임은 결과를 저장하지 않습니다. (정적 게임)", 409)
+        state = self.states[key]
+        proc = state["proc"]
+        port = GAMES[key].port if key in GAMES else (desc.port if desc else None)
+        if proc is None or proc.poll() is not None or not port:
+            raise RuntimeErrorResponse("게임 서버가 켜져 있을 때만 결과를 가져올 수 있습니다.", 409)
+        headers = {"X-Classroom-Proxy": self.ticket(key, "results", "GET", "/api/results")}
+        if state.get("instance_token"):
+            headers["X-Classroom-Internal-Token"] = state["instance_token"]
+        req = urllib.request.Request(f"{self.upstream_protocol(key)}://127.0.0.1:{port}/api/results", headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=5, context=self.client_context()) as response:
+                raw = response.read(self.RESULTS_LIMIT + 1)
+        except urllib.error.HTTPError as error:
+            raise RuntimeErrorResponse(f"게임이 결과 요청을 거절했습니다. (HTTP {error.code})", 502)
+        except OSError:
+            raise RuntimeErrorResponse("게임에서 결과를 받지 못했습니다.", 502)
+        if len(raw) > self.RESULTS_LIMIT:
+            raise RuntimeErrorResponse("게임 결과가 너무 큽니다.", 502)
+        try:
+            data = json.loads(raw)
+        except ValueError:
+            raise RuntimeErrorResponse("게임 결과 형식이 올바르지 않습니다.", 502)
+        if (not isinstance(data, dict) or data.get("schema") != self.RESULTS_SCHEMA
+                or data.get("gameId") != key or data.get("instance") != state["instance"]):
+            raise RuntimeErrorResponse("게임 결과의 출처를 확인할 수 없습니다.", 502)
+        return data
 
     def status(self, key):
         self._ensure_game(key)

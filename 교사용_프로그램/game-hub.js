@@ -136,7 +136,7 @@ function renderGameHubManagement(){
 async function initGameHubClasses(){
   if(!gameHubPage())return;
   const select=gameHubNode('gameHubClass');if(!select)return;
-  try{const classes=await gameHubRequest('/api/essay/classes');const lesson=gameHubNode('lessonClass');for(const cls of classes){for(const target of [select,lesson]){if(!target)continue;const option=document.createElement('option');option.value=cls.id;option.textContent=cls.name;target.append(option);}}renderGameHubManagement();renderLessonStatus();}
+  try{const classes=await gameHubRequest('/api/essay/classes');const lesson=gameHubNode('lessonClass');for(const cls of classes){for(const target of [select,lesson]){if(!target)continue;const option=document.createElement('option');option.value=cls.id;option.textContent=cls.name;target.append(option);}}renderGameHubManagement();renderLessonStatus();loadLessonResults();}
   catch{const hint=gameHubNode('gameHubClassHint');if(hint)hint.textContent='학급 제한 모드를 사용하려면 생각쑥쑥 교사 계정에 로그인하세요. 기존 공유 교실은 그대로 사용할 수 있습니다.';}
 }
 // 게임 수업 (계획 3.1·3.3): 게임 시작 = 학급 연결 + 서버 시작 + 학생 기기 자동 열기.
@@ -174,7 +174,12 @@ async function startLessonGame(){
     if(!data.running)throw Error('게임 준비를 확인하지 못해 학생에게 열지 않았습니다.');
     lessonMessage('['+(data.title||gameId)+'] 게임을 시작했습니다. 학급 학생 기기에서 몇 초 안에 열립니다.');
     await checkAllGamesStatus();
-  }catch(error){lessonMessage('게임 시작 실패: '+error.message);}
+  }catch(error){
+    // A server already running in shared mode cannot be re-linked while it runs.
+    // Never stop it silently: another class may be playing on it.
+    const shared=/실행 중인 게임의 학급을 변경할 수 없습니다/.test(error.message);
+    lessonMessage('게임 시작 실패: '+(shared?'이 게임 서버가 이미 공유 모드(학급 연결 없음)로 켜져 있어 학급에 연결할 수 없습니다. "수업 게임 종료"로 끈 뒤 다시 시작하세요. 끄면 그 서버에서 진행 중이던 기록은 사라집니다.':error.message));
+  }
 }
 async function stopLessonGame(){
   try{
@@ -186,6 +191,63 @@ async function stopLessonGame(){
     lessonMessage('게임을 종료했습니다. 학생 화면의 게임도 닫힙니다.');
     await checkAllGamesStatus();
   }catch(error){lessonMessage('게임 종료 실패: '+error.message);}
+}
+// 게임 결과 (계획 3.2, P3): 서버형 게임의 기록을 교사 PC에 저장하고 보기만 한다.
+async function saveLessonResults(){
+  try{
+    const {gameId}=lessonChoice();
+    lessonMessage('게임에서 결과를 가져오는 중입니다…');
+    const data=await gameHubRequest('/api/games/'+encodeURIComponent(gameId)+'/results',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+    lessonMessage('['+(data.title||gameId)+'] 결과 '+data.rowCount+'줄을 저장했습니다.'+(data.truncated?' (너무 많아 일부만 저장)':''));
+    await loadLessonResults();
+  }catch(error){lessonMessage('결과 저장 실패: '+error.message);}
+}
+function lessonResultTime(seconds){
+  const date=new Date(Number(seconds)*1000);if(Number.isNaN(date.getTime()))return '';
+  const pad=n=>String(n).padStart(2,'0');
+  return date.getFullYear()+'-'+pad(date.getMonth()+1)+'-'+pad(date.getDate())+' '+pad(date.getHours())+':'+pad(date.getMinutes());
+}
+function lessonResultCell(value){
+  if(value===true)return '예';if(value===false)return '아니요';
+  return value===null||value===undefined||value===''?'-':String(value);
+}
+async function loadLessonResults(){
+  const list=gameHubNode('lessonResultList'),view=gameHubNode('lessonResultView');if(!list)return;
+  const classId=gameHubNode('lessonClass')?.value||'';
+  list.replaceChildren();if(view)view.replaceChildren();
+  if(!classId){list.textContent='학급을 고르면 저장된 결과가 보입니다.';return;}
+  try{
+    const {results}=await gameHubRequest('/api/games/results?class_id='+encodeURIComponent(classId));
+    if(!results.length){list.textContent='이 학급에 저장된 게임 결과가 없습니다.';return;}
+    for(const item of results){
+      const li=document.createElement('li'),button=document.createElement('button');
+      button.type='button';button.className='btn-game-action';
+      button.textContent=lessonResultTime(item.savedAt)+' · '+(item.title||item.gameId)+' · '+item.rowCount+'줄';
+      button.addEventListener('click',()=>showLessonResult(item.id));
+      li.append(button);list.append(li);
+    }
+  }catch(error){list.textContent='결과 목록을 불러오지 못했습니다: '+error.message;}
+}
+async function showLessonResult(id){
+  const view=gameHubNode('lessonResultView');if(!view)return;
+  view.replaceChildren();
+  try{
+    const record=await gameHubRequest('/api/games/results/'+encodeURIComponent(id));
+    const heading=document.createElement('h3');heading.textContent=(record.title||record.gameId)+' · '+lessonResultTime(record.savedAt);
+    const summary=document.createElement('p');
+    const labels={rooms:'방 수',students:'학생 수',groups:'모둠 수',finished:'완주',roomCode:'방 코드',sessionEnded:'세션 종료',subject:'과목',grade:'학년',unitTitle:'단원'};
+    summary.textContent=Object.entries(record.summary||{}).filter(([,v])=>v===null||typeof v!=='object').map(([k,v])=>(labels[k]||k)+': '+lessonResultCell(v)).join(' · ');
+    const table=document.createElement('table'),head=document.createElement('tr');
+    for(const column of record.columns){const th=document.createElement('th');th.scope='col';th.textContent=column.label;head.append(th);}
+    table.append(head);
+    for(const row of record.rows){
+      const tr=document.createElement('tr');
+      for(const column of record.columns){const td=document.createElement('td');td.textContent=lessonResultCell(row[column.key]);tr.append(td);}
+      table.append(tr);
+    }
+    if(!record.rows.length){const empty=document.createElement('p');empty.textContent='저장할 당시 참여한 학생이 없었습니다.';view.append(heading,summary,empty);return;}
+    view.append(heading,summary,table);
+  }catch(error){view.textContent='결과를 불러오지 못했습니다: '+error.message;}
 }
 async function releaseGameHubClass(){
   const tab=currentActiveGameHubTab;if(!gameHubEngines[tab])return;

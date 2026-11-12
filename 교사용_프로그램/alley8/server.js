@@ -34,6 +34,8 @@ const MIME = {
 let roomCode = generateRoomCode();
 let quizData = loadDefaultQuizzes();
 let students = new Map();
+// Students who left this room: kept only for the results export, not shown live.
+let departed = new Map();
 let teacherSocket = null;
 let sessionEnded = false;
 
@@ -62,6 +64,7 @@ const createServer=handler=>process.env.CLASSROOM_TLS_CERT?http.createServer(sec
 const server = createServer((req, res) => {
   if (!security.gameAccess(req,res)) return;
   if(req.method==='GET'&&req.url==='/api/health'){res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify({...security.healthIdentity(),roomCode}));return;}
+  if(req.url==='/api/results'){security.sendResults(req,res,exportResults);return;}
   security.publicCors(req, res);
   // CORS 헤더 설정
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
@@ -202,6 +205,32 @@ function computeStats() {
   return { ranking: list, wrongByQuestion, totalStudents: students.size };
 }
 
+// Common results export (plan 3.2): one row per student who joined this room.
+function exportResults() {
+  const rows = [];
+  const add = (id, s, present) => rows.push({
+    id, name: s.name || '익명', stage: s.stage || 0, status: s.status || 'playing',
+    attempts: s.attempts || 0, wrong: (s.wrongQuestions || []).length,
+    elapsedSec: s.finishedAt ? Math.floor((s.finishedAt - s.joinedAt) / 1000) : null,
+    connected: present && !!s.socket,
+  });
+  students.forEach((s, id) => add(id, s, true));
+  departed.forEach((s, id) => { if (!students.has(id)) add(id, s, false); });
+  const wrongByQuestion = {};
+  [...students.values(), ...departed.values()].forEach(s => (s.wrongQuestions || []).forEach(q => { wrongByQuestion[q] = (wrongByQuestion[q] || 0) + 1; }));
+  return {
+    title: '8번 골목',
+    summary: { roomCode, sessionEnded, students: rows.length, finished: rows.filter(r => r.status === 'finished').length },
+    columns: [
+      { key: 'name', label: '이름' }, { key: 'stage', label: '도달 단계' }, { key: 'status', label: '상태' },
+      { key: 'attempts', label: '시도' }, { key: 'wrong', label: '틀린 문제 수' }, { key: 'elapsedSec', label: '완주 시간(초)' },
+      { key: 'connected', label: '접속 중' },
+    ],
+    rows,
+    detail: { wrongByQuestion },
+  };
+}
+
 function handleMessage(socket, raw, isTeacher) {
   let msg; try { msg = JSON.parse(raw); } catch { return; }
   if (!msg || typeof msg !== 'object' || Array.isArray(msg)) return;
@@ -223,6 +252,7 @@ function handleMessage(socket, raw, isTeacher) {
         // previous session was closed; old student progress stays in the final
         // stats the teacher already received, not in the new room roster.
         students = new Map();
+        departed = new Map();
         sessionEnded = false;
       }
       roomCode = msg.code || generateRoomCode();
@@ -301,7 +331,7 @@ server.on('upgrade', (req, socket) => {
       const pupil=students.get(socket._studentId);
       if(pupil?.socket!==socket)return;
       if(process.env.THINKGROW_CLOUD_RUNTIME==='1')pupil.socket=null;
-      else students.delete(socket._studentId);
+      else{students.delete(socket._studentId);departed.set(socket._studentId,{...pupil,socket:null});}
       broadcastTeacher(JSON.stringify({ type: 'student_left', id: socket._studentId }));
     }
   });

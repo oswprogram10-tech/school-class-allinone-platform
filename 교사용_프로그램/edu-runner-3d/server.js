@@ -63,6 +63,32 @@ app.get('/api/health', (req, res) => {
   res.json(security.healthIdentity());
 });
 
+// Common results export (plan 3.2): only the teacher-PC runtime may read it.
+// One row per student per open room, newest room first.
+app.get('/api/results', (req, res) => {
+  security.sendResults(req, res, () => {
+    const list = [...rooms.values()].sort((a, b) => b.createdAt - a.createdAt).map(roomSnapshot);
+    const rows = [];
+    list.forEach(r => r.students.forEach(s => rows.push({
+      id: s.studentId, room: r.roomCode, map: r.title, name: s.nickname, correct: s.correct, total: r.total,
+      score: s.score, lives: s.lives, finished: s.finished, eliminated: s.eliminated, endReason: s.endReason || null,
+      connected: s.connected,
+    })));
+    return {
+      title: '에듀 러너 3D',
+      summary: { rooms: list.length, students: rows.length,
+        roomStates: Object.fromEntries(list.map(r => [r.roomCode, r.status])) },
+      columns: [
+        { key: 'room', label: '방' }, { key: 'map', label: '맵' }, { key: 'name', label: '닉네임' },
+        { key: 'correct', label: '맞힌 수' }, { key: 'total', label: '문제 수' }, { key: 'score', label: '점수' },
+        { key: 'finished', label: '완주' }, { key: 'endReason', label: '종료 사유' },
+      ],
+      rows,
+      detail: { weakQuestions: Object.fromEntries(list.map(r => [r.roomCode, r.weak])) },
+    };
+  });
+});
+
 io.engine.use((req, res, next) => {
   if (!security.gameAccess(req, res)) return;
   next();
