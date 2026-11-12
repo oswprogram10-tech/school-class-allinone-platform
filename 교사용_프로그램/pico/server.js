@@ -58,11 +58,42 @@ for (let i = 1; i <= sessionState.totalGroups; i++) {
   };
 }
 
+// 결과 내보내기용 참여 기록 (계획 3.2): 모둠을 떠난 학생도 이름을 남긴다.
+// participants[groupId] = Set(studentName)
+const participants = {};
+function noteParticipant(groupId, name) {
+  (participants[groupId] = participants[groupId] || new Set()).add(name);
+}
+
+// 공통 결과 내보내기: 모둠마다 한 줄.
+function exportResults() {
+  const rows = Object.values(sessionState.groups).map(g => {
+    const names = new Set([...(participants[g.groupId] || []), ...g.members.map(m => m.name)]);
+    return {
+      id: String(g.groupId), group: `${g.groupId}모둠`, members: [...names].join(' / '),
+      memberCount: names.size, cleared: g.clearedStages.length, currentStage: g.currentStage,
+      totalSeconds: Math.round(g.totalSeconds), status: g.status,
+      stages: g.clearedStages.map(s => ({ stageId: s.stageId, seconds: Math.round(s.rawSeconds) })),
+    };
+  }).filter(r => r.memberCount > 0 || r.cleared > 0);
+  return {
+    title: '피코 파크',
+    summary: { subject: sessionState.subject, grade: sessionState.grade, unitTitle: sessionState.unitTitle,
+      groups: rows.length, students: rows.reduce((n, r) => n + r.memberCount, 0) },
+    columns: [
+      { key: 'group', label: '모둠' }, { key: 'members', label: '참여 학생' }, { key: 'cleared', label: '클리어 단계 수' },
+      { key: 'currentStage', label: '현재 단계' }, { key: 'totalSeconds', label: '총 소요(초)' }, { key: 'status', label: '상태' },
+    ],
+    rows,
+  };
+}
+
 // 1. HTTP 서버 (대시보드 웹 서빙, 스튜디오 서빙 & CSV 리포트 API)
 const createServer=handler=>process.env.CLASSROOM_TLS_CERT?http.createServer(security.tlsOptions(),handler):http.createServer(handler);
 const server = createServer((req, res) => {
   if (!security.gameAccess(req,res)) return;
   if(req.method==='GET'&&req.url==='/api/health'){res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify(security.healthIdentity()));return;}
+  if(req.url==='/api/results'){security.sendResults(req,res,exportResults);return;}
   security.publicCors(req, res);
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -369,6 +400,7 @@ function handleMessage(ws, data) {
       const colorIdx = data.colorIndex || 0;
 
       studentClients.set(ws, { groupId: gid, studentName, colorIdx });
+      noteParticipant(gid, studentName);
 
       if (grp) {
         if (!grp.members.some(m => m.name === studentName)) {

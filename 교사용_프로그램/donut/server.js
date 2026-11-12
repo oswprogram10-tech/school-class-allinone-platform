@@ -35,6 +35,38 @@ function getLocalIPAddress() {
 
 const LOCAL_IP = getLocalIPAddress();
 
+// Students who left a room: kept only for the results export (plan 3.2).
+// departed[pin][studentId] = last known student record
+const departed = {};
+
+// Common results export: one row per student per room (newest room first).
+function exportResults() {
+  const rows = [];
+  const list = Object.values(rooms).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  for (const room of list) {
+    const seen = new Set();
+    const add = (s, present) => {
+      seen.add(s.id);
+      rows.push({ id: s.id, room: room.pin, name: s.name || '익명 학생', stage: s.stage || 1,
+        correct: s.correctCount || 0, wrong: s.wrongCount || 0, size: s.radius || 0,
+        connected: present && s.connected !== false });
+    };
+    Object.values(room.students || {}).forEach(s => add(s, true));
+    Object.values(departed[room.pin] || {}).forEach(s => { if (!seen.has(s.id)) add(s, false); });
+  }
+  return {
+    title: '도넛 카운티',
+    summary: { rooms: list.length, students: rows.length,
+      roomStates: Object.fromEntries(list.map(r => [r.pin, r.state])) },
+    columns: [
+      { key: 'room', label: '방' }, { key: 'name', label: '이름' }, { key: 'stage', label: '단계' },
+      { key: 'correct', label: '맞힌 수' }, { key: 'wrong', label: '틀린 수' }, { key: 'size', label: '도넛 크기' },
+      { key: 'connected', label: '접속 중' },
+    ],
+    rows,
+  };
+}
+
 // 정적 파일 MIME 타입 매핑
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -65,6 +97,7 @@ const createServer=handler=>process.env.CLASSROOM_TLS_CERT?http.createServer(sec
 const server = createServer((req, res) => {
   if (!security.gameAccess(req,res)) return;
   if(req.method==='GET'&&req.url==='/api/health'){res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify(security.healthIdentity()));return;}
+  if(req.url==='/api/results'){security.sendResults(req,res,exportResults);return;}
   security.publicCors(req, res);
   // CORS 헤더 설정
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
@@ -114,7 +147,10 @@ const server = createServer((req, res) => {
       if (role === 'student' && pin && rooms[pin]) {
         if(process.env.THINKGROW_CLOUD_RUNTIME==='1'){
           if(rooms[pin].students[clientId])rooms[pin].students[clientId].connected=false;
-        }else delete rooms[pin].students[clientId];
+        }else if(rooms[pin].students[clientId]){
+          (departed[pin]=departed[pin]||{})[clientId]={...rooms[pin].students[clientId]};
+          delete rooms[pin].students[clientId];
+        }
         broadcastToRoom(pin, 'room_updated', rooms[pin]);
       }
     });

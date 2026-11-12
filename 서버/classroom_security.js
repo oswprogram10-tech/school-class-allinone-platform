@@ -24,8 +24,9 @@ function proxyIdentity(req){
     // actual signed request target. Plain HTTP and upgrade requests use url.
     if(data.game!==gameId||data.instance!==instance||data.method!==req.method||data.path!==(req.originalUrl||req.url)
       ||data.expires<=Date.now()/1000||data.expires>Date.now()/1000+31
-      ||JSON.stringify(data.scope)!==JSON.stringify(gameScope)||!['teacher','student','health'].includes(data.role))return null;
+      ||JSON.stringify(data.scope)!==JSON.stringify(gameScope)||!['teacher','student','health','results'].includes(data.role))return null;
     if(data.role==='health'&&(req.method!=='GET'||req.url!=='/api/health'))return null;
+    if(data.role==='results'&&(req.method!=='GET'||req.url!=='/api/results'))return null;
     return data;
   }catch{return null;}
 }
@@ -35,6 +36,19 @@ function gameRequestAllowed(req){
 }
 function gameAccess(req,res){return gameRequestAllowed(req)||deny(res);}
 function healthIdentity(){return {gameId,instance,accessMode:gameScope?'class':'shared'};}
+// Results export (plan 3.2): only the teacher-PC runtime may read it, with a signed
+// short-lived "results" ticket. Browsers, teachers' cookies and students never can.
+const RESULTS_SCHEMA='thinkgrow.game-results/1';
+function resultsRequest(req){return req.method==='GET'&&req.url==='/api/results'&&proxyIdentity(req)?.role==='results';}
+function sendResults(req,res,build){
+  if(!resultsRequest(req))return deny(res);
+  let body;
+  try{body={schema:RESULTS_SCHEMA,...healthIdentity(),collectedAt:new Date().toISOString(),...build()};}
+  catch{res.writeHead(500,{'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify({error:'results unavailable'}));return false;}
+  res.writeHead(200,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});
+  res.end(JSON.stringify(body));
+  return true;
+}
 
 function sameOrigin(req) {
   return !req.headers.origin || req.headers.origin === `${req.socket.encrypted?'https':'http'}://${req.headers.host}`;
@@ -117,4 +131,4 @@ function tlsOptions() {
   if(Boolean(cert)!==Boolean(key))throw Error('Both TLS certificate and key must be configured');
   return cert&&key?{cert:fs.readFileSync(cert),key:fs.readFileSync(key),minVersion:'TLSv1.2'}:null;
 }
-module.exports = { sameOrigin, classroomOrigin, publicCors, localTeacher, validTeacher, requireTeacher, teacherPage, safeStaticFile, tlsOptions, gameAccess, gameRequestAllowed, healthIdentity, proxyIdentity };
+module.exports = { sameOrigin, classroomOrigin, publicCors, localTeacher, validTeacher, requireTeacher, teacherPage, safeStaticFile, tlsOptions, gameAccess, gameRequestAllowed, healthIdentity, proxyIdentity, resultsRequest, sendResults, RESULTS_SCHEMA };

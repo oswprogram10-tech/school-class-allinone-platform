@@ -264,3 +264,44 @@ test('game lesson: stop posts to the chosen game',async()=>{
   assert.ok(calls.indexOf('/api/games/synthetic-quiz/release')>calls.indexOf('/api/games/synthetic-quiz/stop'),'lesson end also frees the class link');
   assert.match(h.nodes.get('lessonMessage').textContent,/학생 화면의 게임도 닫힙니다/);
 });
+test('game results: save posts to the chosen game and refreshes the class list',async()=>{
+  const calls=[],h=harness(true,async(url,options)=>{calls.push({url,method:options&&options.method});
+    if(url==='/api/games/pico/results')return {ok:true,json:async()=>({title:'피코 파크',rowCount:3,truncated:false})};
+    return {ok:true,json:async()=>({results:[{id:'r1',gameId:'pico',title:'피코 파크',savedAt:1794500000,rowCount:3}]})};});
+  h.nodes.set('lessonGame',{value:'pico'});h.nodes.set('lessonClass',{value:'synthetic-class'});
+  await vm.runInContext('saveLessonResults()',h.context);
+  assert.deepEqual(calls.map(c=>c.url),['/api/games/pico/results','/api/games/results?class_id=synthetic-class']);
+  assert.equal(calls[0].method,'POST');
+  assert.match(h.nodes.get('lessonMessage').textContent,/결과 3줄을 저장했습니다/);
+  const items=h.nodes.get('lessonResultList').children;assert.equal(items.length,1);
+  assert.match(items[0].children[0].textContent,/피코 파크 · 3줄/);
+});
+test('game results: a refused save is reported, never as saved',async()=>{
+  const h=harness(true,async()=>({ok:false,status:409,json:async()=>({error:'이 게임은 결과를 저장하지 않습니다. (정적 게임)'})}));
+  h.nodes.set('lessonGame',{value:'shape-clippers'});
+  await vm.runInContext('saveLessonResults()',h.context);
+  assert.match(h.nodes.get('lessonMessage').textContent,/결과 저장 실패: 이 게임은 결과를 저장하지 않습니다/);
+});
+test('game results: a saved record renders as a text-only table',async()=>{
+  const record={id:'r1',gameId:'donut',title:'도넛 카운티',savedAt:1794500000,summary:{students:1,roomStates:{x:'ended'}},
+    columns:[{key:'name',label:'이름'},{key:'correct',label:'맞힌 수'},{key:'connected',label:'접속 중'}],
+    rows:[{id:'s1',name:'<img src=x>',correct:3,connected:false}]};
+  const h=harness(true,async()=>({ok:true,json:async()=>record}));
+  await vm.runInContext("showLessonResult('r1')",h.context);
+  const [heading,summary,table]=h.nodes.get('lessonResultView').children;
+  assert.match(heading.textContent,/도넛 카운티/);assert.equal(summary.textContent,'학생 수: 1');
+  assert.deepEqual(table.children[0].children.map(th=>th.textContent),['이름','맞힌 수','접속 중']);
+  assert.deepEqual(table.children[1].children.map(td=>td.textContent),['<img src=x>','3','아니요']);
+});
+test('game results: no class chosen asks for one without calling the server',async()=>{
+  const calls=[],h=harness(true,async(url)=>{calls.push(url);return {ok:true,json:async()=>({results:[]})};});
+  await vm.runInContext('loadLessonResults()',h.context);
+  assert.equal(calls.length,0);assert.match(h.nodes.get('lessonResultList').textContent,/학급을 고르면/);
+});
+test('game lesson: a server already running in shared mode explains how to relink, without stopping it',async()=>{
+  const calls=[],h=harness(true,async(url)=>{calls.push(url);return {ok:false,status:409,json:async()=>({error:'실행 중인 게임의 학급을 변경할 수 없습니다.'})};});
+  h.nodes.set('lessonGame',{value:'donut'});h.nodes.set('lessonClass',{value:'synthetic-class'});
+  await vm.runInContext('startLessonGame()',h.context);
+  assert.match(h.nodes.get('lessonMessage').textContent,/공유 모드.*수업 게임 종료/);
+  assert.deepEqual(calls,['/api/games/donut/start']);
+});
