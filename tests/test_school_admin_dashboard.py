@@ -595,6 +595,28 @@ class ProvisioningTests(unittest.TestCase):
         self.assertEqual(raised.exception.code, "ACCOUNT_ROLE_CONFLICT")
         self.assertFalse(self.db.collection("uidMappings").document("existing-operator-uid").get().exists)
 
+    def test_setup_email_is_sent_only_when_requested(self):
+        sent = []
+        self.identity._auth_request = lambda action, body: sent.append((action, body)) or {}
+        quiet = self.service.provision({"email": "quiet@example.invalid", "name": "관리자", "school_id": "school-a"})
+        self.assertEqual(quiet["setup_email_status"], "not_requested")
+        self.assertEqual(sent, [])
+        mailed = self.service.provision({"email": "Mailed@Example.invalid", "name": "관리자",
+                                         "school_id": "school-a", "send_setup_email": True})
+        self.assertEqual(mailed["setup_email_status"], "sent")
+        self.assertEqual(sent, [("sendOobCode", {"requestType": "PASSWORD_RESET",
+                                                 "email": "mailed@example.invalid"})])
+        self.assertTrue(mailed["setup_url"])
+
+    def test_setup_email_failure_still_issues_the_account(self):
+        def failing(action, body):
+            raise IdentityError("잠시 후 다시 시도해 주세요.", 429, "RATE_LIMITED")
+        self.identity._auth_request = failing
+        result = self.service.provision({"email": "busy@example.invalid", "name": "관리자",
+                                         "school_id": "school-a", "send_setup_email": True})
+        self.assertEqual((result["state"], result["setup_email_status"]), ("active", "failed"))
+        self.assertEqual(result["setup_link_status"], "ready")
+
     def test_retry_reuses_only_the_same_school_admin(self):
         payload = {"email": "repeat@example.invalid", "name": "관리자", "school_id": "school-a"}
         first = self.service.provision(payload)

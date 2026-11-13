@@ -558,7 +558,22 @@ class SchoolAdminProvisioningService:
             "state": "active",
             "setup_url": setup_url,
             "setup_link_status": "ready" if setup_url else "unavailable",
+            "setup_email_status": self._send_setup_email(email) if payload.get("send_setup_email") is True
+                                  else "not_requested",
         }
+
+    def _send_setup_email(self, email):
+        """Ask Firebase Auth to mail its own password-setup link to the new admin.
+
+        Firebase sends the message with the project's password-reset template,
+        so no mail server or extra service is needed. A failure is reported, not
+        raised: the account is already issued and the operator still has the link.
+        """
+        try:
+            self.identity._auth_request("sendOobCode", {"requestType": "PASSWORD_RESET", "email": email})
+            return "sent"
+        except Exception:
+            return "failed"
 
     def deactivate(self, payload):
         admin_id = _identifier(payload.get("admin_id"), "관리자 계정")
