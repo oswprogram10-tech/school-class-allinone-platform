@@ -63,6 +63,15 @@ def _school_projection(school_id, school_name, local_school):
     return {"school_id": school_id, "name": school_name, "status": "active"}
 
 
+SCHOOL_APPLICATION_FIELDS = {
+    "school_name": (120, "학교 이름을 확인해 주세요."),
+    "region": (80, "지역을 확인해 주세요."),
+    "applicant_name": (50, "신청자 이름을 확인해 주세요."),
+    "applicant_email": (254, "이메일 주소를 확인해 주세요."),
+}
+INSTITUTION_CODE_RE = re.compile(r"[0-9A-Za-z-]{1,40}")
+
+
 class SchoolEnrollmentService:
     """Implements teacher application, status, withdrawal and approved signup."""
 
@@ -182,6 +191,39 @@ class SchoolEnrollmentService:
                      < int(invite.get("max_uses", 0)))
         return {"school_name": school.get("name", "") if school else "",
                 "region": school.get("region", "") if school else "", "can_signup": bool(available)}
+
+    def submit_school_application(self, payload, remote_addr=""):
+        """Forward a school's request to use the service to the operator registry.
+
+        The applicant becomes the school administrator once an operator approves
+        the request. Nothing is stored here except digest-keyed rate-limit counters.
+        """
+        if self.admin is None:
+            raise IdentityError("지금은 학교 이용 신청을 받을 수 없습니다. 운영자에게 문의해 주세요.", 503,
+                                "ENROLLMENT_UNAVAILABLE")
+        if "password" in payload:
+            raise IdentityError("신청 단계에서는 비밀번호를 입력하지 않습니다.", 400, "PASSWORD_NOT_ALLOWED")
+        required = set(SCHOOL_APPLICATION_FIELDS)
+        if not required <= set(payload) <= required | {"institution_code"}:
+            raise IdentityError("요청 형식을 확인해 주세요.", 400, "INVALID_REQUEST")
+        clean = {}
+        for key, (limit, message) in SCHOOL_APPLICATION_FIELDS.items():
+            value = payload.get(key)
+            if not isinstance(value, str) or not value.strip() or len(value.strip()) > limit:
+                raise IdentityError(message, 400, "INVALID_REQUEST")
+            clean[key] = value.strip()
+        clean["applicant_email"] = clean["applicant_email"].casefold()
+        if not EMAIL_RE.fullmatch(clean["applicant_email"]):
+            raise IdentityError("이메일 주소를 확인해 주세요.", 400, "INVALID_REQUEST")
+        code = payload.get("institution_code")
+        if code not in (None, ""):
+            if not isinstance(code, str) or not INSTITUTION_CODE_RE.fullmatch(code.strip()):
+                raise IdentityError("학교 기관 코드는 영문·숫자로 40자 이내입니다.", 400, "INVALID_REQUEST")
+            clean["institution_code"] = code.strip()
+        self._rate_limit("school-application-ip", remote_addr, 5, 3600)
+        self._rate_limit("school-application-email", "", 3, 86400, _email_key(clean["applicant_email"]))
+        self.admin.submit_school_application(clean)
+        return {"status": "pending"}
 
     def submit_request(self, payload, remote_addr=""):
         self._require_registry_bridge()

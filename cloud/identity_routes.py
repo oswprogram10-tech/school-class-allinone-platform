@@ -15,7 +15,8 @@ def dispatch_identity_route(self, path, *, settings, identity_provider):
                       "/api/essay/class-roster", "/api/essay/class-login",
                       "/api/essay/logout", "/api/essay/account",
                       "/api/essay/signup-school-preview", "/api/essay/join-requests",
-                      "/api/essay/join-requests/status", "/api/essay/join-requests/withdraw"}
+                      "/api/essay/join-requests/status", "/api/essay/join-requests/withdraw",
+                      "/api/essay/school-applications"}
     if self.command != "POST" or path not in identity_posts:
         return False
     if self.headers.get("Origin", "") != settings.public_origin:
@@ -37,6 +38,8 @@ def dispatch_identity_route(self, path, *, settings, identity_provider):
             self.send_json(200, service.signup_school_preview(payload, remote_addr))
         elif path == "/api/essay/join-requests":
             self.send_json(202, service.submit_join_request(payload, remote_addr))
+        elif path == "/api/essay/school-applications":
+            self.send_json(202, service.submit_school_application(payload, remote_addr))
         elif path == "/api/essay/join-requests/status":
             self.send_json(200, service.public_join_request_status(payload, remote_addr))
         elif path == "/api/essay/join-requests/withdraw":

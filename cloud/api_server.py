@@ -53,6 +53,7 @@ MAINTENANCE_POST_ALLOWLIST = frozenset({
     "/api/essay/class-roster", "/api/essay/class-login",
     "/api/essay/signup-school-preview", "/api/essay/join-requests",
     "/api/essay/join-requests/status", "/api/essay/join-requests/withdraw",
+    "/api/essay/school-applications",
     "/api/essay/guardian/register", "/api/essay/guardian/login",
     "/api/essay/guardian/password-reset", "/api/essay/guardian/logout",
     "/api/essay/notifications/preferences", "/api/essay/notifications/push-unsubscribe",
@@ -423,7 +424,7 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                               "/api/essay/logout",
                               "/api/essay/account", "/api/essay/signup-school-preview",
                               "/api/essay/join-requests", "/api/essay/join-requests/status",
-                              "/api/essay/join-requests/withdraw"}
+                              "/api/essay/join-requests/withdraw", "/api/essay/school-applications"}
             setup_paths = {"/api/essay/teacher-setup", "/api/essay/teacher-setup-save",
                            "/api/essay/login-measurement", "/api/essay/policy", "/api/essay/policy-save",
                            "/api/essay/ai-settings"}
