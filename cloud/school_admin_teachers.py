@@ -1,4 +1,4 @@
-"""Teacher sign-up decisions and teacher deactivation by a school administrator.
+"""Teacher sign-up decisions, deactivation and reactivation by a school administrator.
 
 Teacher sign-up requests live in the school registry (the separately deployed
 admin API). A school administrator decides them here; this service verifies the
@@ -34,6 +34,10 @@ def _iso(value):
     if isinstance(value, datetime):
         return value.astimezone(timezone.utc).isoformat()
     return value if isinstance(value, str) else None
+
+
+def _exists(snapshot):
+    return snapshot.to_dict() if getattr(snapshot, "exists", False) else None
 
 
 class SchoolAdminTeacherService:
@@ -105,6 +109,37 @@ class SchoolAdminTeacherService:
         return {"request": self._request_view(result)}
 
     # ---------------------------------------------------------------- teachers
+    def _school_teacher(self, school_id, payload):
+        """Find a teacher of this school by ``teacher_id`` in the request body."""
+        teacher_id = payload.get("teacher_id") if isinstance(payload, dict) else None
+        if not isinstance(teacher_id, str) or not TEACHER_ID_RE.fullmatch(teacher_id):
+            raise IdentityError("교사를 찾을 수 없습니다.", 404, "TEACHER_NOT_FOUND")
+        membership_ref = self.db.collection("schoolMemberships").document(teacher_id)
+        membership = _exists(membership_ref.get())
+        if not membership or membership.get("school_id") != school_id:
+            raise IdentityError("이 학교의 교사를 찾을 수 없습니다.", 404, "TEACHER_NOT_FOUND")
+        teacher_ref = self.db.collection("teachers").document(teacher_id)
+        teacher = _exists(teacher_ref.get())
+        if not teacher:
+            raise IdentityError("이 학교의 교사를 찾을 수 없습니다.", 404, "TEACHER_NOT_FOUND")
+        uid = teacher.get("uid")
+        if not isinstance(uid, str) or not uid:
+            raise IdentityError("교사 계정 연결을 확인할 수 없습니다.", 409, "ACCOUNT_INACTIVE")
+        return teacher_id, membership_ref, membership, teacher_ref, teacher, uid
+
+    def _registry_membership(self, teacher_id, action, identity):
+        """Suspend or restore the registry membership (``action``: suspend|reactivate)."""
+        if self.bridge is not None:
+            try:
+                self.bridge.school_admin_post(f"/teachers/{teacher_id}/{action}", identity)
+            except IdentityError as error:
+                # A teacher linked before the registry existed has no registry
+                # membership; there is nothing to change there.
+                if error.status != 404:
+                    raise
+        elif getattr(getattr(self.identity, "settings", None), "mode", "") == "cloud":
+            self._require_bridge()
+
     def list_teachers(self, actor):
         identity = self._actor(actor)
         school_id = identity["school_id"]
@@ -136,36 +171,12 @@ class SchoolAdminTeacherService:
     def deactivate_teacher(self, actor, payload):
         identity = self._actor(actor)
         school_id = identity["school_id"]
-        teacher_id = (payload or {}).get("teacher_id") if isinstance(payload, dict) else None
-        if not isinstance(teacher_id, str) or not TEACHER_ID_RE.fullmatch(teacher_id):
-            raise IdentityError("교사를 찾을 수 없습니다.", 404, "TEACHER_NOT_FOUND")
-
-        membership_ref = self.db.collection("schoolMemberships").document(teacher_id)
-        membership_snapshot = membership_ref.get()
-        membership = membership_snapshot.to_dict() if getattr(membership_snapshot, "exists", False) else None
-        if not membership or membership.get("school_id") != school_id:
-            raise IdentityError("이 학교의 교사를 찾을 수 없습니다.", 404, "TEACHER_NOT_FOUND")
-        teacher_ref = self.db.collection("teachers").document(teacher_id)
-        teacher_snapshot = teacher_ref.get()
-        teacher = teacher_snapshot.to_dict() if getattr(teacher_snapshot, "exists", False) else None
-        if not teacher:
-            raise IdentityError("이 학교의 교사를 찾을 수 없습니다.", 404, "TEACHER_NOT_FOUND")
-        uid = teacher.get("uid")
-        if not isinstance(uid, str) or not uid:
-            raise IdentityError("교사 계정 연결을 확인할 수 없습니다.", 409, "ACCOUNT_INACTIVE")
+        teacher_id, membership_ref, membership, teacher_ref, teacher, uid = \
+            self._school_teacher(school_id, payload)
 
         # The registry is authoritative for school membership: suspend it first
         # so a failure here leaves the teacher untouched and the call retryable.
-        if self.bridge is not None:
-            try:
-                self.bridge.school_admin_post(f"/teachers/{teacher_id}/suspend", identity)
-            except IdentityError as error:
-                # A teacher linked before the registry existed has no registry
-                # membership; there is nothing to suspend there.
-                if error.status != 404:
-                    raise
-        elif getattr(getattr(self.identity, "settings", None), "mode", "") == "cloud":
-            self._require_bridge()
+        self._registry_membership(teacher_id, "suspend", identity)
 
         now = _now()
         mapping_ref = self.db.collection("uidMappings").document(uid)
@@ -195,3 +206,55 @@ class SchoolAdminTeacherService:
         self._audit(actor, "school_admin.teacher.deactivate", "teacher", teacher_id,
                     {"school_id": school_id})
         return {"teacher_id": teacher_id, "state": "inactive"}
+
+    def reactivate_teacher(self, actor, payload):
+        """Let a teacher this school deactivated sign in again.
+
+        Only a deactivation made by a school administrator is undone here. The
+        registry membership is restored first and the Firebase account is
+        enabled before the local records, so a failure at any step leaves the
+        teacher unable to sign in and the call can be retried.
+        """
+        identity = self._actor(actor)
+        school_id = identity["school_id"]
+        teacher_id, membership_ref, membership, teacher_ref, teacher, uid = \
+            self._school_teacher(school_id, payload)
+        if membership.get("state") == "active" and teacher.get("active") is True:
+            return {"teacher_id": teacher_id, "state": "active"}
+        if (membership.get("state") != "suspended"
+                or not str(teacher.get("deactivated_by") or "").startswith("school_admin:")):
+            raise IdentityError("학교 관리자가 비활성화한 교사만 다시 활성화할 수 있습니다.", 409,
+                                "TEACHER_NOT_REACTIVATABLE")
+
+        self._registry_membership(teacher_id, "reactivate", identity)
+        try:
+            self.identity.auth.update_user(uid, disabled=False, app=self.identity.app)
+        except Exception:
+            raise IdentityError("교사 계정을 다시 활성화하지 못했습니다. 다시 시도해 주세요.", 503,
+                                "IDENTITY_UNAVAILABLE") from None
+
+        now = _now()
+        mapping_ref = self.db.collection("uidMappings").document(uid)
+
+        @self.identity._transactional
+        def write(tx):
+            mapping = _exists(mapping_ref.get(transaction=tx))
+            if mapping and (mapping.get("role") != "teacher" or mapping.get("app_user_id") not in (None, teacher_id)):
+                raise IdentityError("교사 계정 역할을 확인할 수 없습니다.", 409, "ACCOUNT_ROLE_CONFLICT")
+            if mapping:
+                tx.update(mapping_ref, {"active": True, "updated_at": now})
+            tx.update(teacher_ref, {"active": True, "reactivated_at": now,
+                                    "reactivated_by": "school_admin:" + actor["id"],
+                                    "updated_at": now})
+            tx.update(membership_ref, {"state": "active", "updated_at": now})
+
+        try:
+            write(self.db.transaction())
+        except IdentityError:
+            raise
+        except Exception:
+            raise IdentityError("교사 계정을 다시 활성화하지 못했습니다. 다시 시도해 주세요.", 503,
+                                "IDENTITY_UNAVAILABLE") from None
+        self._audit(actor, "school_admin.teacher.reactivate", "teacher", teacher_id,
+                    {"school_id": school_id})
+        return {"teacher_id": teacher_id, "state": "active"}

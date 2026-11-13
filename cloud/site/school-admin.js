@@ -16,7 +16,8 @@
     teacherRequests: "/api/essay/school-admin/teacher-requests",
     teacherDecision: "/api/essay/school-admin/teacher-requests/decision",
     teachers: "/api/essay/school-admin/teachers",
-    teacherDeactivate: "/api/essay/school-admin/teachers/deactivate"
+    teacherDeactivate: "/api/essay/school-admin/teachers/deactivate",
+    teacherReactivate: "/api/essay/school-admin/teachers/reactivate"
   };
 
   var METRIC_LABELS = {
@@ -579,6 +580,26 @@
           }
         });
         actions.appendChild(button);
+      } else {
+        var restore = document.createElement("button");
+        restore.type = "button";
+        restore.className = "secondary";
+        restore.textContent = "다시 활성화";
+        restore.addEventListener("click", async function () {
+          if (!(await window.appConfirm(
+            row.name + " 교사를 다시 활성화할까요? 이 교사는 다시 로그인해 기존 학급을 쓸 수 있습니다.",
+            { title: "교사 다시 활성화", okLabel: "다시 활성화" }))) return;
+          restore.disabled = true;
+          try {
+            await postJson(ENDPOINTS.teacherReactivate, { teacher_id: row.teacher_id });
+            setStatus($("teacher-list-status"), row.name + " 교사를 다시 활성화했습니다.", "ok");
+            await loadTeachers();
+          } catch (error) {
+            restore.disabled = false;
+            setStatus($("teacher-list-status"), error.message, "error");
+          }
+        });
+        actions.appendChild(restore);
       }
       item.appendChild(actions);
       list.appendChild(item);
