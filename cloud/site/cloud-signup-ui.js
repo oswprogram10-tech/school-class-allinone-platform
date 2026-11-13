@@ -102,7 +102,7 @@
       currentRequest = credentials;
       applicationStatus = result;
       const labels = {
-        pending: '관리자 검토 대기 중', approved: '승인 완료 · 비밀번호를 설정해 가입을 완료할 수 있습니다',
+        pending: '학교 관리자 검토 대기 중', approved: '승인 완료 · 비밀번호를 설정해 가입을 완료할 수 있습니다',
         completing: '가입 처리 중', completed: '가입 완료 · 로그인할 수 있습니다', rejected: '신청 반려',
         withdrawn: '신청 취소됨', expired: '신청 또는 승인이 만료됨', revoked: '승인이 취소됨'
       };

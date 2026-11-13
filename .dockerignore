@@ -120,6 +120,7 @@
 !cloud/school_enrollment.py
 !cloud/school_admin.py
 !cloud/school_admin_routes.py
+!cloud/school_admin_teachers.py
 !cloud/server_game_gateway.js
 !cloud/run-server-game.template.yaml
 !서버/

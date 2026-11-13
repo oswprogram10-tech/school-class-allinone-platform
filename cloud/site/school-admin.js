@@ -12,7 +12,11 @@
     logout: "/api/essay/school-admin/logout",
     dashboard: "/api/essay/school-admin/dashboard",
     classDetail: "/api/essay/school-admin/class",
-    hosts: "/api/essay/school-admin/external-hosts"
+    hosts: "/api/essay/school-admin/external-hosts",
+    teacherRequests: "/api/essay/school-admin/teacher-requests",
+    teacherDecision: "/api/essay/school-admin/teacher-requests/decision",
+    teachers: "/api/essay/school-admin/teachers",
+    teacherDeactivate: "/api/essay/school-admin/teachers/deactivate"
   };
 
   var METRIC_LABELS = {
@@ -69,6 +73,8 @@
     $("roster-body").textContent = "";
     $("seat-grid").textContent = "";
     $("seat-groups").textContent = "";
+    $("teacher-request-list").textContent = "";
+    $("teacher-list").textContent = "";
     $("logout-button").hidden = true;
     $("school-label").hidden = true;
     $("school-label").textContent = "";
@@ -421,6 +427,175 @@
     });
   }
 
+  var REQUEST_STATUS_LABELS = {
+    pending: "승인 대기",
+    approved: "승인됨(가입 전)",
+    completed: "가입 완료",
+    rejected: "반려됨",
+    revoked: "승인 취소"
+  };
+
+  function shortDate(value) {
+    if (!value) return "";
+    var date = new Date(value);
+    return isNaN(date.getTime()) ? "" : date.toLocaleString("ko-KR");
+  }
+
+  function postJson(path, payload) {
+    return request(path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    });
+  }
+
+  function renderTeacherRequests(data) {
+    var list = $("teacher-request-list");
+    list.textContent = "";
+    var rows = Array.isArray(data.requests) ? data.requests : [];
+    if (!rows.length) {
+      var empty = document.createElement("p");
+      empty.className = "empty-state";
+      empty.textContent = (REQUEST_STATUS_LABELS[data.status] || "해당") + " 상태의 신청이 없습니다.";
+      list.appendChild(empty);
+      return;
+    }
+    rows.forEach(function (row) {
+      var item = document.createElement("div");
+      item.className = "host-row";
+      var info = document.createElement("div");
+      var name = document.createElement("strong");
+      name.textContent = (row.name || "이름 없음") + " · " + (row.email || "");
+      var meta = document.createElement("p");
+      meta.className = "host-meta";
+      meta.textContent = "신청: " + shortDate(row.created_at) +
+        (row.approval_expires_at && row.status === "approved" ? " · 가입 기한: " + shortDate(row.approval_expires_at) : "") +
+        (row.public_reason ? " · 사유: " + row.public_reason : "");
+      info.appendChild(name);
+      info.appendChild(meta);
+      item.appendChild(info);
+
+      var actions = document.createElement("div");
+      actions.className = "host-actions";
+      if (row.status === "pending") {
+        var reason = document.createElement("input");
+        reason.type = "text";
+        reason.maxLength = 500;
+        reason.placeholder = "반려 사유(선택, 신청자에게 표시)";
+        reason.setAttribute("aria-label", (row.name || "") + " 반려 사유");
+        actions.appendChild(teacherRequestButton("승인", "approve", row, null, ""));
+        actions.appendChild(reason);
+        actions.appendChild(teacherRequestButton("반려", "reject", row, reason, "secondary"));
+      } else if (row.status === "approved") {
+        actions.appendChild(teacherRequestButton("승인 취소", "revoke", row, null, "secondary"));
+      }
+      item.appendChild(actions);
+      list.appendChild(item);
+    });
+  }
+
+  function teacherRequestButton(label, decision, row, reasonInput, className) {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    if (className) button.className = className;
+    button.addEventListener("click", async function () {
+      if (decision === "revoke" && !(await window.appConfirm(
+        "이 교사의 가입 승인을 취소할까요? 아직 가입을 마치지 않은 경우에만 취소됩니다.",
+        { title: "승인 취소", okLabel: "승인 취소", danger: true }))) return;
+      button.disabled = true;
+      var payload = { request_id: row.request_id, decision: decision, expected_revision: row.revision };
+      if (reasonInput) payload.public_reason = reasonInput.value.trim();
+      try {
+        await postJson(ENDPOINTS.teacherDecision, payload);
+        setStatus($("teacher-request-status-text"),
+          decision === "approve" ? "가입 신청을 승인했습니다."
+            : decision === "reject" ? "가입 신청을 반려했습니다." : "승인을 취소했습니다.", "ok");
+        await loadTeacherRequests();
+      } catch (error) {
+        button.disabled = false;
+        setStatus($("teacher-request-status-text"), error.message, "error");
+      }
+    });
+    return button;
+  }
+
+  async function loadTeacherRequests() {
+    var status = $("teacher-request-status").value || "pending";
+    setStatus($("teacher-request-status-text"), "가입 신청을 불러오는 중입니다.", "");
+    try {
+      var data = await request(ENDPOINTS.teacherRequests + "?status=" + encodeURIComponent(status));
+      renderTeacherRequests(data);
+      setStatus($("teacher-request-status-text"), "", "");
+    } catch (error) {
+      $("teacher-request-list").textContent = "";
+      setStatus($("teacher-request-status-text"), error.message, "error");
+    }
+  }
+
+  function renderTeachers(data) {
+    var list = $("teacher-list");
+    list.textContent = "";
+    var rows = Array.isArray(data.teachers) ? data.teachers : [];
+    if (!rows.length) {
+      var empty = document.createElement("p");
+      empty.className = "empty-state";
+      empty.textContent = "이 학교에 소속된 교사가 없습니다.";
+      list.appendChild(empty);
+      return;
+    }
+    rows.forEach(function (row) {
+      var item = document.createElement("div");
+      item.className = "host-row";
+      var info = document.createElement("div");
+      var name = document.createElement("strong");
+      name.textContent = row.name + (row.email ? " · " + row.email : "");
+      var meta = document.createElement("p");
+      meta.className = "host-meta";
+      meta.textContent = row.state === "active" ? "활성"
+        : "비활성" + (row.deactivated_at ? " · " + shortDate(row.deactivated_at) : "");
+      info.appendChild(name);
+      info.appendChild(meta);
+      item.appendChild(info);
+      var actions = document.createElement("div");
+      actions.className = "host-actions";
+      if (row.state === "active") {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "secondary";
+        button.textContent = "비활성화";
+        button.addEventListener("click", async function () {
+          if (!(await window.appConfirm(
+            row.name + " 교사를 비활성화할까요? 이 교사는 로그인할 수 없게 됩니다. 학급과 학생 자료는 남습니다.",
+            { title: "교사 비활성화", okLabel: "비활성화", danger: true }))) return;
+          button.disabled = true;
+          try {
+            await postJson(ENDPOINTS.teacherDeactivate, { teacher_id: row.teacher_id });
+            setStatus($("teacher-list-status"), row.name + " 교사를 비활성화했습니다.", "ok");
+            await loadTeachers();
+          } catch (error) {
+            button.disabled = false;
+            setStatus($("teacher-list-status"), error.message, "error");
+          }
+        });
+        actions.appendChild(button);
+      }
+      item.appendChild(actions);
+      list.appendChild(item);
+    });
+  }
+
+  async function loadTeachers() {
+    setStatus($("teacher-list-status"), "교사 목록을 불러오는 중입니다.", "");
+    try {
+      renderTeachers(await request(ENDPOINTS.teachers));
+      setStatus($("teacher-list-status"), "", "");
+    } catch (error) {
+      $("teacher-list").textContent = "";
+      setStatus($("teacher-list-status"), error.message, "error");
+    }
+  }
+
   async function loadExternalHosts() {
     setStatus($("external-host-status"), "사이트 승인 목록을 불러오는 중입니다.", "");
     try {
@@ -486,6 +661,8 @@
       if (profile && profile.role === "school_admin") {
         showDashboard(profile);
         await loadDashboard();
+        await loadTeacherRequests();
+        await loadTeachers();
         await loadExternalHosts();
         return;
       }
@@ -514,6 +691,8 @@
       setStatus($("login-status"), "", "");
       showDashboard(profile);
       await loadDashboard();
+      await loadTeacherRequests();
+      await loadTeachers();
       await loadExternalHosts();
     } catch (error) {
       setStatus($("login-status"), error.message, "error");
@@ -545,6 +724,9 @@
       $("seat-groups").textContent = "";
     });
     $("external-host-refresh").addEventListener("click", loadExternalHosts);
+    $("teacher-request-refresh").addEventListener("click", loadTeacherRequests);
+    $("teacher-request-status").addEventListener("change", loadTeacherRequests);
+    $("teacher-list-refresh").addEventListener("click", loadTeachers);
     $("period-select").addEventListener("change", function (event) {
       var days = parseInt(event.target.value, 10);
       if (days === 7 || days === 28 || days === 90) {
