@@ -574,6 +574,9 @@ button.small {
   margin-top: 18px;
 }
 
+.class-detail-panel th,
+.class-detail-panel td { text-align: left; }
+
 .seat-grid {
   display: grid;
   gap: 6px;
