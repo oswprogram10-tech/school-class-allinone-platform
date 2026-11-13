@@ -1,6 +1,7 @@
 /* School administrator dashboard (B05).
- * Renders aggregate-only data from /api/essay/school-admin/*.
- * The client never receives or displays student names or individual records.
+ * Renders school and class counts from /api/essay/school-admin/*, and a
+ * read-only roster and seating plan for one class on request. No answers or
+ * individual learning records are requested or shown.
  */
 (function () {
   "use strict";
@@ -10,6 +11,7 @@
     login: "/api/essay/school-admin/login",
     logout: "/api/essay/school-admin/logout",
     dashboard: "/api/essay/school-admin/dashboard",
+    classDetail: "/api/essay/school-admin/class",
     hosts: "/api/essay/school-admin/external-hosts"
   };
 
@@ -18,20 +20,10 @@
     active_teachers: "활성 교사",
     active_students: "활성 학생",
     assignments_published: "게시 과제",
-    assignments_with_submissions: "제출 있는 과제",
-    submission_count: "제출 답안",
-    participating_students: "제출 학생",
-    game_events: "게임 활동 기록",
-    game_students: "게임 활동 학생"
+    game_events: "게임 활동 기록"
   };
 
-  var CLASS_COLUMNS = [
-    ["student_count", "학생 수"],
-    ["assignments_published", "게시 과제"],
-    ["submission_count", "제출 답안"],
-    ["participating_students", "제출 학생"],
-    ["game_events", "게임 활동 기록"]
-  ];
+  var CLASS_COLUMNS = ["student_count", "assignments_published", "game_events"];
 
   var state = {
     period: 28,
@@ -73,6 +65,10 @@
   function showLogin() {
     $("login-panel").hidden = false;
     $("dashboard").hidden = true;
+    $("class-detail").hidden = true;
+    $("roster-body").textContent = "";
+    $("seat-grid").textContent = "";
+    $("seat-groups").textContent = "";
     $("logout-button").hidden = true;
     $("school-label").hidden = true;
     $("school-label").textContent = "";
@@ -93,19 +89,19 @@
     return value.toLocaleString("ko-KR");
   }
 
-  function cell(value, suppressedLabel) {
-    var text = formatNumber(value);
-    return text === null ? (suppressedLabel || "표시 안 함") : text;
-  }
-
   function monthDay(value) {
     var date = new Date(value);
     if (isNaN(date.getTime())) return value || "";
     return (date.getMonth() + 1) + "/" + date.getDate();
   }
 
-  function renderMetrics(metrics, suppressedNames) {
-    suppressedNames = suppressedNames || [];
+  function withheldCell(td, title) {
+    td.textContent = "표시 안 함";
+    td.className = "is-suppressed";
+    td.title = title || "집계를 완전히 처리하지 못해 값을 표시하지 않습니다.";
+  }
+
+  function renderMetrics(metrics, definitions) {
     var grid = $("metric-grid");
     grid.textContent = "";
     Object.keys(METRIC_LABELS).forEach(function (key) {
@@ -118,14 +114,18 @@
       if (formatted === null) {
         detail.textContent = "표시 안 함";
         detail.className = "is-suppressed";
-        detail.title = suppressedNames.indexOf(key) >= 0
-          ? "보완 억제 또는 불완전한 집계로 값을 표시하지 않습니다."
-          : "집계 최소 인원 미만이라 값을 표시하지 않습니다.";
+        detail.title = "집계를 완전히 처리하지 못해 값을 표시하지 않습니다.";
       } else {
         detail.textContent = formatted;
       }
       wrapper.appendChild(term);
       wrapper.appendChild(detail);
+      if (definitions && definitions[key]) {
+        var note = document.createElement("dd");
+        note.className = "metric-note";
+        note.textContent = definitions[key];
+        wrapper.appendChild(note);
+      }
       grid.appendChild(wrapper);
     });
   }
@@ -136,54 +136,32 @@
     chart.textContent = "";
     body.textContent = "";
 
-    var max = 0;
+    var max = 1;
     trend.forEach(function (bucket) {
       if (typeof bucket.assignments_published === "number") {
         max = Math.max(max, bucket.assignments_published);
       }
-      if (typeof bucket.submission_count === "number") {
-        max = Math.max(max, bucket.submission_count);
-      }
     });
-    if (max === 0) max = 1;
 
     trend.forEach(function (bucket) {
-      var group = document.createElement("div");
-      group.className = "trend-group";
-
-      var bars = document.createElement("div");
-      bars.className = "trend-bars";
-
       var assignments = typeof bucket.assignments_published === "number"
         ? bucket.assignments_published : null;
-      var submissions = typeof bucket.submission_count === "number" ? bucket.submission_count : null;
 
-      var assignmentBar = document.createElement("div");
-      assignmentBar.className = "trend-bar assignment" +
-        (assignments ? "" : " is-empty");
-      assignmentBar.style.height = assignments === null
-        ? "2px"
-        : Math.max(2, Math.round((assignments / max) * 150)) + "px";
-      assignmentBar.title = assignments === null
-        ? "게시 과제: 집계 기준에 따라 표시하지 않음"
+      var group = document.createElement("div");
+      group.className = "trend-group";
+      var bars = document.createElement("div");
+      bars.className = "trend-bars";
+      var bar = document.createElement("div");
+      bar.className = "trend-bar assignment" + (assignments ? "" : " is-empty");
+      bar.style.height = assignments
+        ? Math.max(2, Math.round((assignments / max) * 150)) + "px" : "2px";
+      bar.title = assignments === null
+        ? "게시 과제: 집계를 완전히 처리하지 못해 표시하지 않음"
         : "게시 과제 " + assignments + "개";
-
-      var submissionBar = document.createElement("div");
-      submissionBar.className = "trend-bar submission" + (submissions ? "" : " is-empty");
-      submissionBar.style.height = submissions
-        ? Math.max(2, Math.round((submissions / max) * 150)) + "px"
-        : "2px";
-      submissionBar.title = submissions === null
-        ? "제출 답안: 집계 기준에 따라 표시하지 않음"
-        : "제출 답안 " + submissions + "건";
-
-      bars.appendChild(assignmentBar);
-      bars.appendChild(submissionBar);
-
+      bars.appendChild(bar);
       var label = document.createElement("span");
       label.className = "trend-label";
       label.textContent = monthDay(bucket.start);
-
       group.appendChild(bars);
       group.appendChild(label);
       chart.appendChild(group);
@@ -193,104 +171,59 @@
       range.textContent = monthDay(bucket.start) + " ~ " + monthDay(bucket.end);
       row.appendChild(range);
       var published = document.createElement("td");
-      if (assignments === null) {
-        published.textContent = "표시 안 함";
-        published.className = "is-suppressed";
-      } else {
-        published.textContent = String(assignments);
-      }
+      if (assignments === null) withheldCell(published);
+      else published.textContent = String(assignments);
       row.appendChild(published);
-      var submittedCell = document.createElement("td");
-      if (submissions === null) {
-        submittedCell.textContent = "표시 안 함";
-        submittedCell.className = "is-suppressed";
-      } else {
-        submittedCell.textContent = String(submissions);
-      }
-      row.appendChild(submittedCell);
       body.appendChild(row);
     });
 
-    var publishedKnown = trend.every(function (bucket) {
+    var known = trend.every(function (bucket) {
       return typeof bucket.assignments_published === "number";
     });
-    var totalAssignments = trend.reduce(function (sum, bucket) {
-      return sum + (typeof bucket.assignments_published === "number"
-        ? bucket.assignments_published : 0);
+    var total = trend.reduce(function (sum, bucket) {
+      return sum + (typeof bucket.assignments_published === "number" ? bucket.assignments_published : 0);
     }, 0);
-    var knownSubmissions = trend.filter(function (bucket) {
-      return typeof bucket.submission_count === "number";
-    }).reduce(function (sum, bucket) {
-      return sum + bucket.submission_count;
-    }, 0);
-    var hiddenBuckets = trend.filter(function (bucket) {
-      return typeof bucket.submission_count !== "number";
-    }).length;
+    $("trend-summary").textContent = known
+      ? "선택한 기간에 과제 " + total + "개를 게시했습니다."
+      : "선택한 기간의 게시 과제 수는 집계를 완전히 처리하지 못해 표시하지 않습니다.";
+  }
 
-    var summary;
-    if (!publishedKnown) {
-      summary = "선택한 기간의 과제·제출 수는 집계를 완전히 처리하지 못해 표시하지 않습니다.";
-    } else if (trend.length && trend.every(function (bucket) { return bucket.suppressed; })) {
-      summary = "선택한 기간에 과제 " + totalAssignments +
-        "개를 게시했습니다. 제출 수는 보완 억제 또는 불완전한 집계로 표시하지 않습니다.";
-    } else {
-      summary = "선택한 기간에 과제 " + totalAssignments + "개를 게시했고, " +
-        "표시 가능한 제출 답안은 " + knownSubmissions + "건입니다.";
-      if (hiddenBuckets) {
-        summary += " " + hiddenBuckets + "개 구간은 집계 기준에 따라 제출 수를 표시하지 않습니다.";
-      }
-    }
-    $("trend-summary").textContent = summary;
+  function className(row) {
+    var parts = [row.grade, row.section].filter(function (part) {
+      return typeof part === "string" && part.trim();
+    });
+    return (row.name || "학급") + (parts.length ? " (" + parts.join(" ") + ")" : "");
   }
 
   function renderClasses(classes) {
     var body = $("class-table-body");
     var empty = $("class-empty");
     body.textContent = "";
-    if (!classes.length) {
-      empty.hidden = false;
-      return;
-    }
-    empty.hidden = true;
+    empty.hidden = classes.length > 0;
     classes.forEach(function (row) {
       var tr = document.createElement("tr");
       var name = document.createElement("td");
-      var parts = [row.grade, row.section].filter(function (part) {
-        return typeof part === "string" && part.trim();
-      });
-      name.textContent = row.name + (parts.length ? " (" + parts.join(" ") + ")" : "");
+      name.textContent = className(row);
       tr.appendChild(name);
-      CLASS_COLUMNS.forEach(function (column) {
-        var key = column[0];
+      CLASS_COLUMNS.forEach(function (key) {
         var td = document.createElement("td");
         var formatted = formatNumber(row[key]);
-        if (formatted === null) {
-          // null means the server withheld the value (small group or an
-          // incomplete assignment scan); never render it as a real zero.
-          td.textContent = "표시 안 함";
-          td.className = "is-suppressed";
-          td.title = "집계 최소 인원 미만이거나 집계를 완전히 처리하지 못해 값을 표시하지 않습니다.";
-        } else {
-          td.textContent = formatted;
-        }
+        if (formatted === null) withheldCell(td);
+        else td.textContent = formatted;
         tr.appendChild(td);
       });
+      var actionCell = document.createElement("td");
+      var open = document.createElement("button");
+      open.type = "button";
+      open.className = "secondary small";
+      open.textContent = "보기";
+      open.setAttribute("aria-label", className(row) + " 명단과 좌석 보기");
+      open.addEventListener("click", function () {
+        loadClassDetail(row);
+      });
+      actionCell.appendChild(open);
+      tr.appendChild(actionCell);
       body.appendChild(tr);
-    });
-  }
-
-  function renderDefinitions(definitions) {
-    var list = $("definitions");
-    list.textContent = "";
-    Object.keys(definitions || {}).forEach(function (key) {
-      var wrapper = document.createElement("div");
-      var term = document.createElement("dt");
-      term.textContent = key === "trend" ? "추세(7일 구간)" : (METRIC_LABELS[key] || key);
-      var detail = document.createElement("dd");
-      detail.textContent = definitions[key];
-      wrapper.appendChild(term);
-      wrapper.appendChild(detail);
-      list.appendChild(wrapper);
     });
   }
 
@@ -301,39 +234,103 @@
       monthDay(period.start) + " ~ " + monthDay(period.end) +
       (data.generated_at ? " · " + new Date(data.generated_at).toLocaleString("ko-KR") + " 기준" : "");
 
-    var privacy = data.privacy || {};
-    var suppressed = Array.isArray(privacy.suppressed_metrics)
-      ? privacy.suppressed_metrics : [];
-    renderMetrics(data.metrics || {}, suppressed);
-    renderTrend(data.trend || []);
+    renderMetrics(data.metrics || {}, data.definitions || {});
     renderClasses(data.classes || []);
-    renderDefinitions(data.definitions || {});
+    renderTrend(data.trend || []);
 
     var completeness = $("completeness-note");
     var warnings = Array.isArray(data.warnings) ? data.warnings.filter(Boolean) : [];
-    if (completeness) {
-      if (warnings.length) {
-        completeness.textContent = warnings.join(" ");
-        completeness.hidden = false;
-      } else if (data.complete === false) {
-        completeness.textContent =
-          "일부 집계를 완전히 처리하지 못했습니다. 표시 안 함으로 표시된 값은 전체 통계가 아닙니다.";
-        completeness.hidden = false;
-      } else {
-        completeness.textContent = "";
-        completeness.hidden = true;
-      }
+    if (warnings.length) {
+      completeness.textContent = warnings.join(" ");
+      completeness.hidden = false;
+    } else {
+      completeness.textContent = "";
+      completeness.hidden = true;
     }
-
-    var note = privacy.note || "";
-    if (typeof privacy.hidden_class_count === "number" && privacy.hidden_class_count > 0) {
-      note += " 이번 집계에서 " + privacy.hidden_class_count + "개 학급이 이 기준으로 제외되었습니다.";
-    }
-    $("privacy-note").textContent = note ||
-      "학생 개인을 식별할 수 있는 값은 표시하지 않습니다.";
-
     $("disclaimer").textContent = data.disclaimer ||
       "게임 이용 기록은 출결·학습 성취·평가 결과가 아닙니다.";
+  }
+
+  function seatLabel(seat) {
+    return (seat.number !== "" && seat.number != null ? seat.number + "번 " : "") + seat.name;
+  }
+
+  function renderClassDetail(data) {
+    var room = data.class || {};
+    var students = Array.isArray(data.students) ? data.students : [];
+    $("class-detail-title").textContent = className(room) + " 명단과 좌석";
+    $("class-detail-meta").textContent = "학생 " + students.length + "명";
+
+    var body = $("roster-body");
+    body.textContent = "";
+    students.forEach(function (student) {
+      var tr = document.createElement("tr");
+      var number = document.createElement("td");
+      number.textContent = student.number !== "" && student.number != null ? String(student.number) : "-";
+      var name = document.createElement("td");
+      name.textContent = student.name;
+      tr.appendChild(number);
+      tr.appendChild(name);
+      body.appendChild(tr);
+    });
+
+    var grid = $("seat-grid");
+    var groups = $("seat-groups");
+    grid.textContent = "";
+    groups.textContent = "";
+    var seating = data.seating;
+    $("seating-empty").hidden = !!seating;
+    grid.hidden = !seating;
+    if (!seating) return;
+
+    var layout = seating.layout || { rows: 0, cols: 0, blocked: [] };
+    var blocked = {};
+    (layout.blocked || []).forEach(function (key) { blocked[key] = true; });
+    var bySeat = {};
+    (seating.seats || []).forEach(function (seat) { bySeat[seat.row + "-" + seat.col] = seat; });
+    grid.style.gridTemplateColumns = "repeat(" + layout.cols + ", minmax(64px, 1fr))";
+    for (var r = 1; r <= layout.rows; r += 1) {
+      for (var c = 1; c <= layout.cols; c += 1) {
+        var key = r + "-" + c;
+        var seatCell = document.createElement("div");
+        seatCell.setAttribute("role", "gridcell");
+        if (blocked[key]) {
+          seatCell.className = "seat is-blocked";
+          seatCell.textContent = "";
+          seatCell.setAttribute("aria-label", r + "행 " + c + "열 빈 자리");
+        } else if (bySeat[key]) {
+          seatCell.className = "seat";
+          seatCell.textContent = seatLabel(bySeat[key]);
+        } else {
+          seatCell.className = "seat is-empty";
+          seatCell.textContent = "-";
+          seatCell.setAttribute("aria-label", r + "행 " + c + "열 배정 없음");
+        }
+        grid.appendChild(seatCell);
+      }
+    }
+    (seating.groups || []).forEach(function (group) {
+      var item = document.createElement("li");
+      var title = document.createElement("strong");
+      title.textContent = group.name || "모둠";
+      item.appendChild(title);
+      item.appendChild(document.createTextNode(" " + (group.members || []).map(seatLabel).join(", ")));
+      groups.appendChild(item);
+    });
+  }
+
+  async function loadClassDetail(row) {
+    var panel = $("class-detail");
+    panel.hidden = false;
+    setStatus($("class-detail-status"), "명단을 불러오는 중입니다.", "");
+    try {
+      var data = await request(ENDPOINTS.classDetail + "?class_id=" + encodeURIComponent(row.id));
+      renderClassDetail(data);
+      setStatus($("class-detail-status"), "", "");
+      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (error) {
+      setStatus($("class-detail-status"), error.message, "error");
+    }
   }
 
   function hostText(value, fallback) {
@@ -541,6 +538,12 @@
     $("login-form").addEventListener("submit", handleLogin);
     $("logout-button").addEventListener("click", handleLogout);
     $("refresh-button").addEventListener("click", loadDashboard);
+    $("class-detail-close").addEventListener("click", function () {
+      $("class-detail").hidden = true;
+      $("roster-body").textContent = "";
+      $("seat-grid").textContent = "";
+      $("seat-groups").textContent = "";
+    });
     $("external-host-refresh").addEventListener("click", loadExternalHosts);
     $("period-select").addEventListener("change", function (event) {
       var days = parseInt(event.target.value, 10);

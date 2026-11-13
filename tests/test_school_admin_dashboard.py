@@ -1,8 +1,8 @@
 """Synthetic checks for B05 school-admin dashboard and provisioning.
 
 Every record is in memory. No Firebase project, school roster, or real account
-is read or written. The tests assert school isolation, aggregation thresholds,
-absence of student-level fields, and fail-closed provisioning.
+is read or written. The tests assert school isolation, the kept metrics,
+the read-only class roster and seating view, and fail-closed provisioning.
 """
 import copy
 import json
@@ -17,7 +17,6 @@ from cloud.identity import IdentityError
 from cloud.school_admin import (
     ACTIVITY_DISCLAIMER,
     METRIC_DEFINITIONS,
-    MIN_AGGREGATE_STUDENTS,
     SchoolAdminDashboardService,
     SchoolAdminProvisioningService,
 )
@@ -350,7 +349,7 @@ class DashboardTests(unittest.TestCase):
         school_b = self.service.dashboard(self.admin("admin-b", "school-b"), 28)
 
         self.assertEqual({row["name"] for row in school_a["classes"]},
-                         {"5학년 1반"})
+                         {"5학년 1반", "5학년 2반"})
         self.assertEqual({row["name"] for row in school_b["classes"]},
                          {"다른학교 1반"})
         encoded = json.dumps(school_a, ensure_ascii=False)
@@ -359,108 +358,48 @@ class DashboardTests(unittest.TestCase):
         for forbidden in ("student_id", "uid", "login", "answers"):
             self.assertNotIn(forbidden, encoded)
 
+    def test_only_kept_metrics_and_no_submission_reads(self):
+        reads = []
+        original = self.db.collection
+
+        def tracking(name):
+            reads.append(name)
+            return original(name)
+
+        with patch.object(self.db, "collection", side_effect=tracking):
+            month = self.service.dashboard(self.admin(), 28)
+        self.assertNotIn("answers", reads)
+        self.assertEqual(set(month["metrics"]), {
+            "active_classes", "active_teachers", "active_students",
+            "assignments_published", "game_events"})
+        self.assertEqual(set(month["classes"][0]), {
+            "id", "name", "grade", "section", "student_count",
+            "assignments_published", "game_events", "incomplete"})
+        self.assertEqual(set(month["trend"][0]), {"start", "end", "assignments_published"})
+        self.assertNotIn("privacy", month)
+
     def test_period_filters_assignments_and_reports_trend(self):
         week = self.service.dashboard(self.admin(), 7)
         month = self.service.dashboard(self.admin(), 28)
 
-        self.assertEqual(week["metrics"]["assignments_published"], 1)
-        self.assertEqual(week["metrics"]["assignments_with_submissions"], 1)
-        # One 3-student class is hidden, so school-wide person/event totals
-        # are withheld rather than exposed for subtraction.
         self.assertTrue(week["complete"])
-        self.assertTrue(week["privacy"]["complementary_suppression"])
-        self.assertIsNone(week["metrics"]["submission_count"])
-        self.assertIsNone(week["metrics"]["participating_students"])
-
+        self.assertEqual(week["metrics"]["assignments_published"], 1)
         self.assertEqual(month["metrics"]["assignments_published"], 2)
-        self.assertEqual(month["metrics"]["assignments_with_submissions"], 2)
-        self.assertIsNone(month["metrics"]["submission_count"])
-        self.assertIsNone(month["metrics"]["participating_students"])
-
         trend_total = sum(bucket["assignments_published"] for bucket in month["trend"])
         self.assertEqual(trend_total, month["metrics"]["assignments_published"])
-        self.assertTrue(all(bucket["submission_count"] is None for bucket in month["trend"]))
         self.assertEqual(len(month["trend"]), 4)
 
-    def test_small_class_is_hidden_from_table_but_counted(self):
+    def test_small_classes_are_listed_and_totals_are_exact(self):
         month = self.service.dashboard(self.admin(), 28)
-        self.assertEqual(month["privacy"]["min_group_size"], MIN_AGGREGATE_STUDENTS)
-        self.assertEqual(month["privacy"]["hidden_class_count"], 1)
         self.assertEqual(month["metrics"]["active_classes"], 2)
-        self.assertNotIn("5학년 2반", {row["name"] for row in month["classes"]})
-        # The 3-student class cannot be reconstructed from school totals:
-        # every school-wide person/event total is withheld.
-        self.assertIsNone(month["metrics"]["active_students"])
-        self.assertIsNone(month["metrics"]["submission_count"])
-        self.assertIsNone(month["metrics"]["participating_students"])
-        self.assertIsNone(month["metrics"]["game_events"])
-        self.assertIsNone(month["metrics"]["game_students"])
         self.assertEqual(month["metrics"]["active_teachers"], 5)
-        self.assertEqual(month["classes"][0]["student_count"], 5)
-        self.assertTrue(month["privacy"]["complementary_suppression"])
-        for name in ("active_students", "submission_count", "participating_students",
-                     "game_events", "game_students"):
-            self.assertIn(name, month["privacy"]["suppressed_metrics"])
-
-    def test_complementary_suppression_holds_for_multiple_hidden_classes(self):
-        db = MockFirestore()
-        now = seed_common(db)
-        identity = make_identity(db)
-        seed_class(db, "visible", "school-a", "공개반")
-        seed_class(db, "hidden-1", "school-a", "숨김1반")
-        seed_class(db, "hidden-2", "school-a", "숨김2반")
-        visible = seed_students(db, "visible", "visible", 5)
-        seed_students(db, "hidden-1", "hidden1", 3)
-        seed_students(db, "hidden-2", "hidden2", 2)
-        created = now - timedelta(days=1)
-        seed_assignment(db, "visible-assignment", "visible", created)
-        seed_answers(db, "visible-assignment", visible, submitted_at=created)
-        seed_games(db, "visible", visible, 5, created)
-        seed_games(db, "hidden-1", ["hidden1-0"], 3, created)
-
-        result = SchoolAdminDashboardService(identity).dashboard(
-            {"id": "admin-a", "role": "school_admin", "school_id": "school-a"}, 7)
-
-        # Counts and the identity of the public class remain visible, but no
-        # school-wide person/event number can be combined with them to solve
-        # for either hidden class (or their combined size).
-        self.assertEqual(result["privacy"]["hidden_class_count"], 2)
-        self.assertEqual(result["metrics"]["active_classes"], 3)
-        self.assertEqual([row["student_count"] for row in result["classes"]], [5])
-        for name in ("active_students", "submission_count", "participating_students",
-                     "game_events", "game_students"):
-            self.assertIsNone(result["metrics"][name], name)
-        self.assertTrue(all(bucket["submission_count"] is None for bucket in result["trend"]))
-        self.assertTrue(all(bucket["suppressed"] for bucket in result["trend"]))
-        self.assertTrue(result["privacy"]["complementary_suppression"])
-        self.assertTrue(result["complete"])
-
-    def test_person_and_event_cells_below_threshold_are_suppressed(self):
-        # Two submissions inside a five-student class must stay hidden.
-        db = MockFirestore()
-        now = seed_common(db)
-        identity = make_identity(db)
-        seed_class(db, "small-class", "school-a", "작은반")
-        students = seed_students(db, "small-class", "small", 5)
-        created = now - timedelta(days=1)
-        seed_assignment(db, "small-assignment", "small-class", created)
-        seed_answers(db, "small-assignment", students[:2], submitted_at=created)
-        seed_games(db, "small-class", students[:2], 2, created)
-
-        result = SchoolAdminDashboardService(identity).dashboard(
-            {"id": "admin-a", "role": "school_admin", "school_id": "school-a"}, 7)
-
-        self.assertIsNone(result["metrics"]["submission_count"])
-        self.assertIsNone(result["metrics"]["participating_students"])
-        self.assertIsNone(result["metrics"]["game_events"])
-        self.assertIsNone(result["metrics"]["game_students"])
-        row = result["classes"][0]
-        self.assertEqual(row["student_count"], 5)
-        self.assertEqual(row["assignments_published"], 1)
-        self.assertIsNone(row["submission_count"])
-        self.assertIsNone(row["participating_students"])
-        self.assertIsNone(row["game_events"])
-        self.assertTrue(row["suppressed"])
+        self.assertEqual(month["metrics"]["active_students"], 8)
+        self.assertEqual(month["metrics"]["game_events"], 9)
+        rows = {row["name"]: row for row in month["classes"]}
+        self.assertEqual(rows["5학년 2반"]["student_count"], 3)
+        self.assertEqual(rows["5학년 2반"]["game_events"], 3)
+        self.assertEqual(rows["5학년 1반"]["assignments_published"], 2)
+        self.assertEqual(rows["5학년 1반"]["id"], "class-a1")
 
     def test_pagination_reads_every_in_period_assignment(self):
         db = MockFirestore()
@@ -479,7 +418,6 @@ class DashboardTests(unittest.TestCase):
         # All five assignments are counted across pages; the small page size
         # must not behave like a scan cap.
         self.assertTrue(result["complete"])
-        self.assertEqual(result["privacy"]["hidden_class_count"], 0)
         self.assertEqual(result["metrics"]["assignments_published"], 5)
         self.assertEqual(sum(bucket["assignments_published"] for bucket in result["trend"]), 5)
 
@@ -500,18 +438,49 @@ class DashboardTests(unittest.TestCase):
         self.assertFalse(result["complete"])
         self.assertTrue(result["warnings"])
         self.assertIsNone(result["metrics"]["assignments_published"])
-        self.assertIsNone(result["metrics"]["assignments_with_submissions"])
-        self.assertIsNone(result["metrics"]["submission_count"])
-        self.assertIsNone(result["metrics"]["participating_students"])
         row = result["classes"][0]
         self.assertTrue(row["incomplete"])
-        self.assertTrue(row["suppressed"])
         self.assertIsNone(row["assignments_published"])
-        self.assertIsNone(row["submission_count"])
+        self.assertEqual(row["student_count"], 5)
         self.assertTrue(all(bucket["assignments_published"] is None for bucket in result["trend"]))
-        for name in ("assignments_published", "assignments_with_submissions",
-                     "submission_count", "participating_students"):
-            self.assertIn(name, result["privacy"]["suppressed_metrics"])
+
+    def test_class_detail_returns_roster_and_seating_read_only(self):
+        self.db.collection("seatingPlans").document("class-a1").set({
+            "layout": {"rows": 2, "cols": 3, "blocked": ["2-3"]},
+            "assignments": [{"student_id": "a1-0", "row": 1, "col": 1},
+                            {"student_id": "a1-1", "row": 1, "col": 2},
+                            {"student_id": "gone", "row": 2, "col": 1}],
+            "groups": [{"id": "g1", "name": "1모둠", "student_ids": ["a1-0", "a1-1", "gone"]}],
+            "updated_at": self.recent,
+        })
+        detail = self.service.class_detail(self.admin(), "class-a1")
+        self.assertEqual(detail["class"]["name"], "5학년 1반")
+        self.assertEqual([row["name"] for row in detail["students"]],
+                         [f"합성학생-a1-{index}" for index in range(5)])
+        self.assertEqual(detail["students"][0]["number"], "1")
+        seating = detail["seating"]
+        self.assertEqual(seating["layout"], {"rows": 2, "cols": 3, "blocked": ["2-3"]})
+        self.assertEqual([seat["name"] for seat in seating["seats"]],
+                         ["합성학생-a1-0", "합성학생-a1-1"])
+        self.assertEqual(len(seating["groups"][0]["members"]), 2)
+        encoded = json.dumps(detail, ensure_ascii=False)
+        for forbidden in ("student_id", "\"a1-0\"", "uid", "gone"):
+            self.assertNotIn(forbidden, encoded)
+        audits = [doc.to_dict() for doc in self.db.collection("auditLogs").stream()]
+        self.assertEqual([(row["action"], row["target_id"], row["actor_id"]) for row in audits],
+                         [("school_admin.class_detail.read", "class-a1", "admin-a")])
+
+    def test_class_detail_without_plan_and_school_isolation(self):
+        detail = self.service.class_detail(self.admin(), "class-a2")
+        self.assertIsNone(detail["seating"])
+        self.assertEqual(len(detail["students"]), 3)
+        for class_id in ("class-b1", "missing", "../x"):
+            with self.assertRaises(IdentityError) as raised:
+                self.service.class_detail(self.admin(), class_id)
+            self.assertIn(raised.exception.status, (400, 404))
+        with self.assertRaises(IdentityError) as raised:
+            self.service.class_detail({"id": "teacher-0", "role": "teacher"}, "class-a1")
+        self.assertEqual(raised.exception.code, "SCHOOL_ADMIN_REQUIRED")
 
     def test_historical_scan_cap_withholds_incomplete_totals(self):
         db = MockFirestore()

@@ -27,7 +27,7 @@
   <section class="panel login-panel" id="login-panel" aria-labelledby="login-title">
     <p class="eyebrow">학교 관리자</p>
     <h1 id="login-title">학교 학습 현황</h1>
-    <p class="login-copy">학교 단위로 승인된 관리자 계정만 이용할 수 있습니다. 학생 이름과 개별 학습 기록은 표시하지 않습니다.</p>
+    <p class="login-copy">학교 단위로 승인된 관리자 계정만 이용할 수 있습니다. 학급 명단과 좌석은 읽기 전용이며 개별 답안·학습 기록은 표시하지 않습니다.</p>
     <form id="login-form" class="form-stack" novalidate>
       <label for="login-email">이메일
         <input id="login-email" name="login" type="email" autocomplete="username" required maxlength="254">
@@ -62,61 +62,89 @@
     <p class="status" id="dashboard-status" role="status" aria-live="polite"></p>
     <p class="warning-note" id="completeness-note" role="status" aria-live="polite" hidden></p>
 
-    <div class="metric-grid" id="metric-grid" aria-label="학교 전체 요약 지표"></div>
+    <section class="panel overview-panel" aria-labelledby="overview-title">
+      <h2 id="overview-title" class="visually-hidden">학교 요약과 학급별 현황</h2>
+      <div class="metric-grid" id="metric-grid" aria-label="학교 전체 요약 지표"></div>
 
-    <p class="privacy-note" id="privacy-note"></p>
-
-    <section class="panel chart-panel" aria-labelledby="trend-title">
-      <div class="section-heading">
-        <div>
-          <h2 id="trend-title">과제 게시와 제출 추이</h2>
-          <p>과제를 게시한 주를 기준으로, 그 과제에 제출된 답안 수를 함께 표시합니다.</p>
+      <div class="overview-block">
+        <div class="section-heading">
+          <div>
+            <h3 id="class-title">학급별 현황</h3>
+            <p>학급을 고르면 학생 명단과 좌석 배치를 볼 수 있습니다. 명단과 좌석은 담임 교사만 고칠 수 있습니다.</p>
+          </div>
         </div>
-        <ul class="legend" aria-label="그래프 범례">
-          <li><span class="swatch swatch-assignment" aria-hidden="true"></span>게시 과제</li>
-          <li><span class="swatch swatch-submission" aria-hidden="true"></span>제출 답안</li>
-        </ul>
+        <div class="table-wrap">
+          <table>
+            <caption>학급별 학생 수·게시 과제·게임 활동 기록</caption>
+            <thead>
+              <tr>
+                <th scope="col">학급</th>
+                <th scope="col">학생 수</th>
+                <th scope="col">게시 과제</th>
+                <th scope="col">게임 활동 기록</th>
+                <th scope="col">명단·좌석</th>
+              </tr>
+            </thead>
+            <tbody id="class-table-body"></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="class-empty" hidden>활성 학급이 없습니다.</p>
       </div>
-      <figure class="trend-figure">
-        <figcaption id="trend-caption" class="visually-hidden">7일 구간별 과제 게시 수와 제출 답안 수 막대 그래프</figcaption>
-        <div class="trend-chart" id="trend-chart" role="img" aria-labelledby="trend-caption trend-summary"></div>
-        <p class="trend-summary" id="trend-summary"></p>
-      </figure>
-      <div class="table-wrap">
-        <table>
-          <caption>7일 구간별 과제·제출 집계</caption>
-          <thead>
-            <tr><th scope="col">구간</th><th scope="col">게시 과제</th><th scope="col">제출 답안</th></tr>
-          </thead>
-          <tbody id="trend-table-body"></tbody>
-        </table>
+
+      <div class="overview-block">
+        <div class="section-heading">
+          <div>
+            <h3 id="trend-title">주별 게시 과제</h3>
+            <p>과제를 게시한 날을 기준으로 7일씩 묶었습니다.</p>
+          </div>
+        </div>
+        <figure class="trend-figure">
+          <figcaption id="trend-caption" class="visually-hidden">7일 구간별 게시 과제 수 막대 그래프</figcaption>
+          <div class="trend-chart" id="trend-chart" role="img" aria-labelledby="trend-caption trend-summary"></div>
+          <p class="trend-summary" id="trend-summary"></p>
+        </figure>
+        <div class="table-wrap">
+          <table>
+            <caption>7일 구간별 게시 과제</caption>
+            <thead>
+              <tr><th scope="col">구간</th><th scope="col">게시 과제</th></tr>
+            </thead>
+            <tbody id="trend-table-body"></tbody>
+          </table>
+        </div>
       </div>
+
+      <p class="disclaimer" id="disclaimer"></p>
     </section>
 
-    <section class="panel class-panel" aria-labelledby="class-title">
+    <section class="panel class-detail-panel" id="class-detail" hidden aria-labelledby="class-detail-title">
       <div class="section-heading">
         <div>
-          <h2 id="class-title">학급별 집계</h2>
-          <p>활성 학생 5명 이상인 학급만 표시합니다. 학생 개인은 식별할 수 없습니다.</p>
+          <h2 id="class-detail-title">학급 명단과 좌석</h2>
+          <p id="class-detail-meta"></p>
+        </div>
+        <button class="secondary" type="button" id="class-detail-close">닫기</button>
+      </div>
+      <p class="status" id="class-detail-status" role="status" aria-live="polite"></p>
+      <p class="privacy-note">읽기 전용입니다. 열람 기록이 남습니다. 학생 명단과 좌석은 학교 업무에만 사용해 주세요.</p>
+      <div class="class-detail-grid">
+        <div>
+          <h3>학생 명단</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>번호와 이름</caption>
+              <thead><tr><th scope="col">번호</th><th scope="col">이름</th></tr></thead>
+              <tbody id="roster-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3>좌석 배치</h3>
+          <p class="empty-state" id="seating-empty" hidden>담임 교사가 저장한 좌석 배치가 없습니다.</p>
+          <div class="seat-grid" id="seat-grid" role="grid" aria-label="좌석 배치(교탁 쪽이 위)"></div>
+          <ul class="seat-groups" id="seat-groups"></ul>
         </div>
       </div>
-      <div class="table-wrap">
-        <table>
-          <caption>학급별 학생·과제·제출·게임 활동 집계</caption>
-          <thead>
-            <tr>
-              <th scope="col">학급</th>
-              <th scope="col">학생 수</th>
-              <th scope="col">게시 과제</th>
-              <th scope="col">제출 답안</th>
-              <th scope="col">제출 학생</th>
-              <th scope="col">게임 활동 기록</th>
-            </tr>
-          </thead>
-          <tbody id="class-table-body"></tbody>
-        </table>
-      </div>
-      <p class="empty-state" id="class-empty" hidden>표시할 수 있는 학급 집계가 없습니다.</p>
     </section>
 
     <section class="panel definitions-panel" aria-labelledby="external-host-title">
@@ -133,16 +161,11 @@
       <div id="external-host-active"></div>
     </section>
 
-    <section class="panel definitions-panel" aria-labelledby="definitions-title">
-      <h2 id="definitions-title">지표 정의와 이용 범위</h2>
-      <dl class="definitions" id="definitions"></dl>
-      <p class="disclaimer" id="disclaimer"></p>
-    </section>
   </section>
 </main>
 
 <footer>
-  <p>생각쑥쑥 학교 학습 현황 · 학생 개인 정보와 개별 답안은 제공하지 않습니다.</p>
+  <p>생각쑥쑥 학교 학습 현황 · 개별 답안과 학습 기록은 제공하지 않습니다.</p>
 </footer>
 
 <script src="/학생용_프로그램/app-dialog.js" defer></script>
