@@ -58,6 +58,9 @@ MAINTENANCE_POST_ALLOWLIST = frozenset({
     "/api/essay/guardian/password-reset", "/api/essay/guardian/logout",
     "/api/essay/notifications/preferences", "/api/essay/notifications/push-unsubscribe",
     "/api/essay/school-admin/login", "/api/essay/school-admin/logout",
+    # Teacher sign-up decisions are part of the signup flow, which stays open
+    # during a release (the signup probe approves its request in maintenance).
+    "/api/essay/school-admin/teacher-requests/decision",
     "/api/essay/teacher-setup", "/api/essay/teacher-setup-save", "/api/essay/login-measurement",
     "/api/essay/policy", "/api/essay/policy-save", "/api/essay/ai-settings",
     "/api/essay/backup-policy", "/api/essay/backup-policy-save",
