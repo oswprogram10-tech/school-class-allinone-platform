@@ -4,6 +4,7 @@ from urllib.parse import parse_qs, urlsplit
 from .internal_service_auth import require_admin_directory_service
 
 DASHBOARD_PATH = "/api/essay/school-admin/dashboard"
+CLASS_PATH = "/api/essay/school-admin/class"
 SESSION_PATH = "/api/essay/school-admin/session"
 LOGIN_PATH = "/api/essay/school-admin/login"
 LOGOUT_PATH = "/api/essay/school-admin/logout"
@@ -12,7 +13,7 @@ HOSTS_PATH = "/api/essay/school-admin/external-hosts"
 HOST_DECISION_PATH = "/api/essay/school-admin/external-hosts/decision"
 HOST_REVOKE_PATH = "/api/essay/school-admin/external-hosts/revoke"
 
-PUBLIC_PATHS = frozenset({DASHBOARD_PATH, SESSION_PATH, LOGIN_PATH, LOGOUT_PATH})
+PUBLIC_PATHS = frozenset({DASHBOARD_PATH, CLASS_PATH, SESSION_PATH, LOGIN_PATH, LOGOUT_PATH})
 HOST_PATHS = frozenset({HOSTS_PATH, HOST_DECISION_PATH, HOST_REVOKE_PATH})
 
 
@@ -64,10 +65,14 @@ def dispatch_school_admin_route(handler, path, *, settings, identity_provider,
         return False
     try:
         actor = identity_provider().session(handler.cookie_value())
+        query = parse_qs(urlsplit(handler.path).query)
         if path == SESSION_PATH:
             handler.send_json(200, actor)
+        elif path == CLASS_PATH:
+            class_id = query.get("class_id", [""])[0]
+            handler.send_json(200, dashboard_provider().class_detail(actor, class_id),
+                              headers=(("Cache-Control", "no-store"),))
         else:
-            query = parse_qs(urlsplit(handler.path).query)
             days = query.get("days", ["28"])[0]
             handler.send_json(200, dashboard_provider().dashboard(actor, days))
     except Exception as error:

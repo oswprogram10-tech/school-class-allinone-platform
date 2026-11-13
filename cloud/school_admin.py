@@ -1,29 +1,25 @@
 """School-unit administrator dashboard and account provisioning (B05).
 
-The dashboard intentionally exposes only school- and class-level aggregates.
-It never returns student names, student identifiers, individual answers, or
-individual learning records. Small classes are omitted from the class table and
-counted only as an aggregate number. All counts are derived from existing
-Firestore records; no metric is inferred from logins or game activity.
+The dashboard shows school- and class-level counts that need no student
+records beyond membership: classes, teachers, students, published assignments
+and game activity events. Submission and answer figures are not computed.
+A school administrator may open one class of their own school to read its
+roster (number and name) and the teacher's seating plan; that view is
+read-only, returns no student identifiers and is written to the audit log.
 """
 import hashlib
 import re
+import uuid
 from datetime import datetime, timedelta, timezone
 
+from . import class_roster
 from .identity import IdentityError
 from .admin_application_bridge import AdminApplicationBridge
 
 SCHOOL_ADMIN_MEMBERSHIPS = "schoolAdminMemberships"
 
-# A class is listed only when it has at least this many active students. The
-# same minimum hides school-level person counts that would describe a very
-# small group.
-MIN_AGGREGATE_STUDENTS = 5
-
 ALLOWED_PERIODS = (7, 28, 90)
 PUBLISHED_ASSIGNMENT_STATES = frozenset({"published", "active", "closed"})
-SUBMITTED_ASSIGNMENT_STATES = frozenset(
-    {"submitted", "resubmission_complete", "revision_allowed"})
 MAX_ASSIGNMENTS_SCANNED = 2000
 # Bound historical reads as well as in-period results. Legacy records can store
 # dates as strings, so a timestamp-only Firestore query could omit valid rows.
@@ -33,23 +29,6 @@ MAX_ASSIGNMENT_DOCUMENTS_SCANNED = 5000
 # above is a defensive bound on in-period assignments, not on historical rows:
 # every page is read so a class never turns into a silently truncated total.
 ASSIGNMENT_PAGE_SIZE = 500
-# School-wide person/event totals that can be reconstructed by subtracting the
-# published class rows from the school total. They are withheld whenever at
-# least one small class is hidden (complementary suppression).
-HIDDEN_CLASS_SUPPRESSED_METRICS = (
-    "active_students", "submission_count", "participating_students",
-    "game_events", "game_students",
-)
-INCOMPLETE_SCAN_SUPPRESSED_METRICS = (
-    "assignments_published", "assignments_with_submissions",
-    "submission_count", "participating_students",
-)
-# Metrics that describe people or events and are hidden below the minimum
-# group size. Assignment counts are not person-level and are not thresholded.
-MINIMUM_GROUP_METRICS = frozenset({
-    "active_teachers", "active_students", "submission_count",
-    "participating_students", "game_events", "game_students",
-})
 
 EMAIL_RE = re.compile(r"^[^@\s]{1,120}@[^@\s]{1,180}$")
 ADMIN_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,128}$")
@@ -102,13 +81,6 @@ def _period_days(value):
         raise IdentityError("집계 기간은 7일, 28일, 90일 중에서 선택해 주세요.", 400,
                             "INVALID_PERIOD")
     return days
-
-
-def _cell(value):
-    """Return a value only when it is at or above the aggregation minimum."""
-    if value is None or value < MIN_AGGREGATE_STUDENTS:
-        return None
-    return value
 
 
 def require_school_admin(identity_service, actor):
@@ -246,25 +218,18 @@ class SchoolAdminDashboardService:
             if len(rows) < page_size:
                 return
 
-    def _assignment_activity(self, class_id, start, end):
-        """Return in-period assignments, their submission facts, and a flag.
+    def _published_assignments(self, class_id, start, end):
+        """Return the publication dates of in-period assignments and a flag.
 
-        The date window is the assignment publication date. Submissions are
-        attributed to the publication week of their assignment so the trend
-        rows add up to the totals. Only server records are counted; no grade,
-        score, or learning judgement is derived.
-
-        The second return value is True when the defensive in-period scan cap
-        was reached. Callers must then withhold assignment/submission figures
-        instead of returning a partial number as if it were the whole class.
+        The second return value is True when the defensive scan cap was
+        reached. Callers must then withhold the assignment count instead of
+        returning a partial number as if it were the whole class.
         """
-        assignments = []
-        incomplete = False
+        created_dates = []
         scanned = 0
         for snapshot in self._assignment_snapshots(class_id):
             if scanned >= MAX_ASSIGNMENT_DOCUMENTS_SCANNED:
-                incomplete = True
-                break
+                return created_dates, True
             scanned += 1
             row = snapshot.to_dict() or {}
             if row.get("status") not in PUBLISHED_ASSIGNMENT_STATES:
@@ -272,47 +237,19 @@ class SchoolAdminDashboardService:
             created = _as_utc(row.get("created_at"))
             if not created or created < start or created > end:
                 continue
-            if len(assignments) >= MAX_ASSIGNMENTS_SCANNED:
-                incomplete = True
-                break
-            assignments.append((snapshot.id, created))
-        assignments.sort(key=lambda item: (item[1], item[0]))
-
-        facts = []
-        for assignment_id, created in assignments:
-            submissions = 0
-            student_ids = set()
-            for snapshot in self.db.collection("answers").where("assignment_id", "==", assignment_id).stream():
-                row = snapshot.to_dict() or {}
-                if row.get("submission_status") not in SUBMITTED_ASSIGNMENT_STATES:
-                    continue
-                if not row.get("submitted_at"):
-                    continue
-                submissions += 1
-                student_id = row.get("student_id")
-                if isinstance(student_id, str) and student_id:
-                    student_ids.add(student_id)
-            facts.append({
-                "assignment_id": assignment_id,
-                "created": created,
-                "submissions": submissions,
-                "student_ids": student_ids,
-            })
-        return facts, incomplete
+            if len(created_dates) >= MAX_ASSIGNMENTS_SCANNED:
+                return created_dates, True
+            created_dates.append(created)
+        return created_dates, False
 
     def _game_activity(self, class_id, start, end):
         events = 0
-        student_ids = set()
         for snapshot in self.db.collection("gameActivityLogs").where("class_id", "==", class_id).stream():
             row = snapshot.to_dict() or {}
             created = _as_utc(row.get("created_at"))
-            if not created or created < start or created > end:
-                continue
-            events += 1
-            student_id = row.get("student_id")
-            if isinstance(student_id, str) and student_id:
-                student_ids.add(student_id)
-        return events, student_ids
+            if created and start <= created <= end:
+                events += 1
+        return events
 
     # --------------------------------------------------------------- dashboard
     def dashboard(self, actor, days=28):
@@ -325,155 +262,137 @@ class SchoolAdminDashboardService:
         classes = self._active_classes(school_id)
         active_teachers = self._teacher_count(school_id)
 
-        class_rows = []
-        all_students = set()
-        participating = set()
-        game_students = set()
-        assignments_published = 0
-        assignments_with_submissions = 0
-        submission_count = 0
-        game_events = 0
-        hidden_classes = 0
-        incomplete = False
-        incomplete_classes = 0
-
         buckets = []
-        bucket_span = timedelta(days=7)
         cursor = start
         while cursor < now:
-            bucket_end = min(cursor + bucket_span, now)
-            buckets.append({"start": cursor, "end": bucket_end,
-                            "assignments_published": 0, "submission_count": 0})
+            bucket_end = min(cursor + timedelta(days=7), now)
+            buckets.append({"start": cursor, "end": bucket_end, "assignments_published": 0})
             cursor = bucket_end
 
-        def bucket_for(value):
-            for bucket in buckets:
-                if bucket["start"] <= value <= bucket["end"]:
-                    return bucket
-            return None
-
+        all_students = set()
+        assignments_published = 0
+        game_events = 0
+        incomplete_classes = 0
+        class_rows = []
         for room in classes:
             students = self._class_students(room["id"])
             all_students |= students
-            facts, class_incomplete = self._assignment_activity(room["id"], start, now)
-            if class_incomplete:
-                incomplete = True
-                incomplete_classes += 1
-            class_submissions = 0
-            class_students_submitted = set()
-            for fact in facts:
-                assignments_published += 1
-                submission_count += fact["submissions"]
-                class_submissions += fact["submissions"]
-                class_students_submitted |= fact["student_ids"]
-                if fact["submissions"]:
-                    assignments_with_submissions += 1
-                bucket = bucket_for(fact["created"])
-                if bucket is not None:
-                    bucket["assignments_published"] += 1
-                    bucket["submission_count"] += fact["submissions"]
-            participating |= class_students_submitted
-            events, event_students = self._game_activity(room["id"], start, now)
+            created_dates, class_incomplete = self._published_assignments(room["id"], start, now)
+            events = self._game_activity(room["id"], start, now)
             game_events += events
-            game_students |= event_students
-
-            if len(students) < MIN_AGGREGATE_STUDENTS:
-                hidden_classes += 1
-                continue
-            class_row = {
+            if class_incomplete:
+                incomplete_classes += 1
+            else:
+                assignments_published += len(created_dates)
+                for created in created_dates:
+                    for bucket in buckets:
+                        if bucket["start"] <= created <= bucket["end"]:
+                            bucket["assignments_published"] += 1
+                            break
+            class_rows.append({
+                "id": room["id"],
                 "name": room["name"],
                 "grade": room["grade"],
                 "section": room["section"],
                 "student_count": len(students),
-                "assignments_published": len(facts),
-                "submission_count": _cell(class_submissions),
-                "participating_students": _cell(len(class_students_submitted)),
-                "game_events": _cell(events),
+                "assignments_published": None if class_incomplete else len(created_dates),
+                "game_events": events,
                 "incomplete": class_incomplete,
-            }
-            if class_incomplete:
-                # A truncated scan is a lower bound, not a class total.
-                class_row.update({
-                    "assignments_published": None,
-                    "submission_count": None,
-                    "participating_students": None,
-                })
-            class_row["suppressed"] = any(value is None for value in (
-                class_row["assignments_published"], class_row["submission_count"],
-                class_row["participating_students"], class_row["game_events"]))
-            class_rows.append(class_row)
-
-        # Complementary suppression: if any class is hidden, a school-wide
-        # person/event total minus the published class rows would expose the
-        # hidden aggregate (and the exact size when only one class is hidden).
-        hidden = hidden_classes > 0
-        suppressed_metrics = []
-        if hidden:
-            suppressed_metrics.extend(HIDDEN_CLASS_SUPPRESSED_METRICS)
-        if incomplete:
-            suppressed_metrics.extend(INCOMPLETE_SCAN_SUPPRESSED_METRICS)
-        suppressed_metrics = tuple(dict.fromkeys(suppressed_metrics))
-
-        def metric(name, value):
-            if name in suppressed_metrics:
-                return None
-            return _cell(value) if name in MINIMUM_GROUP_METRICS else value
-
-        trend = []
-        for bucket in buckets:
-            bucket_suppressed = hidden or incomplete
-            trend.append({
-                "start": bucket["start"].isoformat(),
-                "end": bucket["end"].isoformat(),
-                "assignments_published": (None if incomplete
-                                          else bucket["assignments_published"]),
-                "submission_count": (None if bucket_suppressed
-                                     else _cell(bucket["submission_count"])),
-                "suppressed": bucket_suppressed,
             })
 
+        incomplete = incomplete_classes > 0
         warnings = []
-        if hidden:
-            warnings.append(
-                f"활성 학생 {MIN_AGGREGATE_STUDENTS}명 미만인 학급 {hidden_classes}개가 있어 "
-                "학교 전체 인원·제출·활동 합계와 추세 제출 수를 표시하지 않습니다. "
-                "공개 학급 값과의 차이로 숨긴 학급을 계산할 수 없게 하기 위한 조치입니다.")
         if incomplete:
             warnings.append(
                 f"과제 자료가 많은 학급 {incomplete_classes}개는 조회 상한에 도달해 "
-                "과제·제출 수를 표시하지 않습니다. 이 값은 전체 통계가 아닙니다.")
+                "게시 과제 수를 표시하지 않습니다. 학교 전체 게시 과제 수와 주별 추세도 "
+                "전체 통계가 아니므로 표시하지 않습니다.")
 
         return {
             "school": {"name": school.get("name") or "학교"},
             "period": {"days": days, "start": start.isoformat(), "end": now.isoformat()},
             "complete": not incomplete,
             "warnings": warnings,
-            "privacy": {
-                "min_group_size": MIN_AGGREGATE_STUDENTS,
-                "hidden_class_count": hidden_classes,
-                "complementary_suppression": hidden,
-                "suppressed_metrics": list(suppressed_metrics),
-                "note": (f"활성 학생이 {MIN_AGGREGATE_STUDENTS}명 미만인 학급은 학급 표에서 제외하고 "
-                         "개수만 합산합니다. 숨긴 학급이 있으면 학교 전체 인원·제출·활동 합계도 "
-                         "표시하지 않아 차이로 역산할 수 없게 합니다."),
-            },
             "metrics": {
                 "active_classes": len(classes),
-                "active_teachers": _cell(active_teachers),
-                "active_students": metric("active_students", len(all_students)),
-                "assignments_published": metric("assignments_published", assignments_published),
-                "assignments_with_submissions": metric("assignments_with_submissions",
-                                                       assignments_with_submissions),
-                "submission_count": metric("submission_count", submission_count),
-                "participating_students": metric("participating_students", len(participating)),
-                "game_events": metric("game_events", game_events),
-                "game_students": metric("game_students", len(game_students)),
+                "active_teachers": active_teachers,
+                "active_students": len(all_students),
+                "assignments_published": None if incomplete else assignments_published,
+                "game_events": game_events,
             },
-            "trend": trend,
+            "trend": [{
+                "start": bucket["start"].isoformat(),
+                "end": bucket["end"].isoformat(),
+                "assignments_published": None if incomplete else bucket["assignments_published"],
+            } for bucket in buckets],
             "classes": class_rows,
             "definitions": METRIC_DEFINITIONS,
             "disclaimer": ACTIVITY_DISCLAIMER,
             "generated_at": now.isoformat(),
+        }
+
+    # ------------------------------------------------------------ class detail
+    def class_detail(self, actor, class_id):
+        """Read-only roster and seating plan for one class of the admin's school.
+
+        Returns numbers, names and seat positions only: no student identifiers,
+        answers, points or notes. Every read is written to ``auditLogs``.
+        """
+        membership, _school = self._admin_membership(actor)
+        class_id = _identifier(class_id, "학급")
+        snapshot = self.db.collection("classes").document(class_id).get()
+        room = snapshot.to_dict() if getattr(snapshot, "exists", False) else None
+        if (not room or room.get("school_id") != membership["school_id"]
+                or room.get("active") is not True):
+            raise IdentityError("이 학교의 학급을 찾을 수 없습니다.", 404, "CLASS_NOT_FOUND")
+
+        roster = class_roster.active_roster(self.db, class_id)
+        by_id = {row["student_id"]: row for row in roster}
+        plan_snapshot = self.db.collection("seatingPlans").document(class_id).get()
+        plan = (plan_snapshot.to_dict() or {}) if getattr(plan_snapshot, "exists", False) else {}
+        seating = None
+        if plan:
+            layout = plan.get("layout") or {}
+            seats = []
+            for item in plan.get("assignments") or []:
+                if not isinstance(item, dict) or item.get("student_id") not in by_id:
+                    continue
+                student = by_id[item["student_id"]]
+                seats.append({"row": int(item.get("row") or 0), "col": int(item.get("col") or 0),
+                              "number": student.get("number", ""), "name": student["name"]})
+            seats.sort(key=lambda seat: (seat["row"], seat["col"]))
+            groups = []
+            for group in plan.get("groups") or []:
+                if not isinstance(group, dict):
+                    continue
+                members = [{"number": by_id[sid].get("number", ""), "name": by_id[sid]["name"]}
+                           for sid in group.get("student_ids") or [] if sid in by_id]
+                groups.append({"name": group.get("name") or "", "members": members})
+            seating = {
+                "layout": {
+                    "rows": int(layout.get("rows") or 5),
+                    "cols": int(layout.get("cols") or 6),
+                    "blocked": [key for key in layout.get("blocked") or [] if isinstance(key, str)],
+                },
+                "seats": seats,
+                "groups": groups,
+                "updated_at": _iso(plan.get("updated_at")),
+            }
+
+        self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+            "actor_id": actor["id"],
+            "actor_role": "school_admin",
+            "action": "school_admin.class_detail.read",
+            "target_type": "class",
+            "target_id": class_id,
+            "details": {"school_id": membership["school_id"], "student_count": len(roster)},
+            "created_at": datetime.now(timezone.utc),
+        })
+        return {
+            "class": {"id": class_id, "name": room.get("name") or "학급",
+                      "grade": room.get("grade") or "", "section": room.get("section") or ""},
+            "students": [{"number": row.get("number", ""), "name": row["name"]} for row in roster],
+            "seating": seating,
         }
 
 
@@ -481,13 +400,8 @@ METRIC_DEFINITIONS = {
     "active_classes": "집계 시점에 active=true이고 학교 ID가 관리자 소속 학교와 같은 학급 수",
     "active_teachers": "해당 학교의 schoolMemberships.state=active이고 teachers.active=true인 교사 수(중복 제거)",
     "active_students": "해당 학교 활성 학급의 active classMemberships와 active students 문서가 모두 확인된 학생 수(중복 제거)",
-    "assignments_published": "집계 기간에 created_at이 있고 상태가 published·active·closed인 과제 수",
-    "assignments_with_submissions": "위 과제 중 제출 기록이 한 건 이상 있는 과제 수",
-    "submission_count": "위 과제에 제출 시각과 제출 상태가 기록된 답안 수(성취 수준·점수 아님)",
-    "participating_students": "위 과제에 한 번 이상 제출한 학생 수(중복 제거)",
+    "assignments_published": "집계 기간에 created_at이 있고 상태가 published·active·closed인 과제 수. 주별 추세는 과제 게시일 기준 7일 구간",
     "game_events": "집계 기간 gameActivityLogs에 기록된 활동 이벤트 수(자기보고 기록, 출결·성취 아님)",
-    "game_students": "집계 기간 게임 활동 기록이 있는 학생 수(중복 제거)",
-    "trend": "과제 게시일 기준 7일 구간별 과제 수와 그 과제에 제출된 답안 수",
 }
 
 ACTIVITY_DISCLAIMER = ("게임 이용 기록은 학생이 남긴 활동 기록이며 출결·학습 성취·평가 결과로 "
