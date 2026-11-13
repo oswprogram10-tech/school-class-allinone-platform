@@ -257,11 +257,28 @@
     document.addEventListener('pointerdown', onOutside, true);
     document.body.append(root);
     updatePlace();
+    place.narrow = matchMedia('(max-width: 1100px)');
+    // Safari 13 이하 MediaQueryList에는 addEventListener가 없다
+    if (place.narrow.addEventListener) place.narrow.addEventListener('change', dockPlace); else place.narrow.addListener?.(dockPlace);
+    // 대시보드를 다시 그리면 위쪽 줄이 새로 만들어지므로 그때마다 다시 넣는다
+    place.observer = new MutationObserver(dockPlace);
+    place.observer.observe(document.body, { childList: true, subtree: true });
+    dockPlace();
+  }
+
+  /** 좁은 화면에서는 떠 있는 단추 대신 대시보드 위쪽 줄 안에, 넓은 화면에서는 body(오른쪽 위 고정)에 둔다 */
+  function dockPlace() {
+    if (!place) return;
+    const bar = place.narrow.matches ? document.querySelector('.teacher-hero-top') : null;
+    const parent = bar || document.body;
+    if (place.root.parentNode !== parent) parent.append(place.root);
   }
 
   function removePlace() {
     if (!place) return;
     document.removeEventListener('pointerdown', onOutside, true);
+    place.observer.disconnect();
+    if (place.narrow.removeEventListener) place.narrow.removeEventListener('change', dockPlace); else place.narrow.removeListener?.(dockPlace);
     place.root.remove();
     place = null;
   }

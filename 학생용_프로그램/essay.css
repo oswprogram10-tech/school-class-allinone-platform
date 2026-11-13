@@ -906,6 +906,10 @@ header.app-header {
   cursor: pointer;
 }
 .theme-toggle:hover { background: var(--tg-surface-2); }
+/* 좁은 화면에서 "어두운 화면"·"로그아웃"이 글자 중간에서 줄바꿈되지 않게: 단추는 한 줄, 이름이 먼저 줄어든다 */
+.header-user .theme-toggle,
+.header-user .logout-button { white-space: nowrap; flex: 0 0 auto; }
+.header-user .identity { flex: 0 1 auto; min-width: 0; }
 body.auth-view .app-header,
 body.auth-booting .app-header {
   display: block !important;
@@ -1100,6 +1104,9 @@ a { color: var(--accent); }
 @media (max-width: 460px) {
   .identity { max-width: 105px; }
   .nav-trigger { font-size: 0.9em; }
+}
+@media (max-width: 420px) {
+  .header-user .identity { display: none; }
 }
 @media print {
   header.app-header, .primary-nav, .header-user { display: none !important; }
