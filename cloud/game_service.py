@@ -193,6 +193,21 @@ SUBMISSION_TERMS_VERSION = "teacher-game-submission-v1"
 SUBMISSION_MAX_REASON_CHARS = 500
 SUBMISSION_MAX_REQUEST_BYTES = 70 * 1024 * 1024
 GAME_PACKAGE_REVIEWER_ENV = "THINKGROW_GAME_PACKAGE_REVIEWER_UIDS"
+
+
+class AdminReviewer(dict):
+    """A platform administrator reviewing game submissions from the admin site.
+
+    Only ``admin_game_review_routes`` builds one, after verifying the admin service's
+    OIDC token. A plain dict from a teacher session can never pass ``isinstance``.
+    """
+
+    def __init__(self, admin_uid):
+        if not isinstance(admin_uid, str) or not re.fullmatch(r"[A-Za-z0-9:_-]{1,128}", admin_uid):
+            raise IdentityError("관리자 계정 정보를 확인할 수 없습니다.", 400, "INVALID_REQUEST")
+        super().__init__(id="admin:" + admin_uid, role="platform_admin")
+        self.admin_uid = admin_uid
+        self.reviewer_uid = "admin:" + admin_uid
 GAME_STORAGE_QUOTA_ENV = "THINKGROW_GAME_STORAGE_QUOTA_BYTES"
 GAME_DAILY_DOWNLOAD_QUOTA_ENV = "THINKGROW_GAME_DAILY_DOWNLOAD_QUOTA_BYTES"
 DEFAULT_GAME_STORAGE_QUOTA_BYTES = 250 * 1024 * 1024
@@ -447,10 +462,24 @@ class GameService:
         return frozenset(part.strip() for part in raw.split(",") if part.strip())
 
     def _reviewer_uid(self, actor):
+        if isinstance(actor, AdminReviewer):
+            # Built only by the OIDC-authenticated admin-service route (admin_game_review_routes).
+            return actor.reviewer_uid
         uid = self._teacher_uid(actor)
         if uid not in self._reviewer_uids():
             raise IdentityError("게임 패키지 검토자 권한이 없습니다.", 403, "GAME_REVIEWER_REQUIRED")
         return uid
+
+    def _is_self_review(self, actor, doc):
+        """True when the reviewer is the submitter, by teacher id or by Firebase account."""
+        owner_id = doc.get("owner_id")
+        if owner_id == actor["id"]:
+            return True
+        if isinstance(actor, AdminReviewer) and owner_id:
+            owner = self.db.collection("teachers").document(str(owner_id)).get()
+            owner_uid = (owner.to_dict() or {}).get("uid") if owner.exists else None
+            return owner_uid == actor.admin_uid
+        return False
 
     def _is_reviewer(self, actor):
         try:
@@ -2804,8 +2833,24 @@ class GameService:
                                               reviewer_view=True))
         return {"submissions": rows, "reviewer": True}
 
+    REVIEW_LIST_STATUSES = ("pending_review", "approved", "rejected")
+
+    def list_submissions_for_review(self, actor, status="pending_review"):
+        """Reviewer list by status; approved rows let the admin site revoke an approval."""
+        self._reviewer_uid(actor)
+        if status not in self.REVIEW_LIST_STATUSES:
+            raise IdentityError("검토 목록 상태를 확인해 주세요.", 400, "INVALID_REQUEST")
+        rows = []
+        for snap in (self.db.collection("gameSubmissions")
+                     .where("status", "==", status)
+                     .order_by("created_at", direction="DESCENDING").limit(100).stream()):
+            rows.append(self._submission_view(actor, snap.id, snap.to_dict() or {},
+                                              reviewer_view=True))
+        return {"submissions": rows, "reviewer": True, "status": status}
+
     def get_submission(self, actor, submission_id):
-        self._teacher_uid(actor)
+        if not isinstance(actor, AdminReviewer):
+            self._teacher_uid(actor)
         snap, doc = self._load_submission(submission_id)
         owner = doc.get("owner_id") == actor["id"]
         reviewer = self._is_reviewer(actor)
@@ -3031,7 +3076,7 @@ class GameService:
     def approve_submission(self, actor, submission_id):
         reviewer_uid = self._reviewer_uid(actor)
         snap, doc = self._load_submission(submission_id)
-        if doc.get("owner_id") == actor["id"]:
+        if self._is_self_review(actor, doc):
             raise IdentityError("본인이 제출한 게임은 승인할 수 없습니다.", 403,
                                 "SUBMISSION_SELF_REVIEW_DENIED")
         if doc.get("status") != "pending_review":
@@ -3071,7 +3116,7 @@ class GameService:
             if not current or current.get("status") != "pending_review":
                 raise IdentityError("검토 대기 중인 제출물만 승인할 수 있습니다.", 409,
                                     "SUBMISSION_NOT_PENDING")
-            if current.get("owner_id") == actor["id"]:
+            if self._is_self_review(actor, current):
                 raise IdentityError("본인이 제출한 게임은 승인할 수 없습니다.", 403,
                                     "SUBMISSION_SELF_REVIEW_DENIED")
             for key in ("package_hash", "content_hash", "source_module_id", "version",
@@ -3115,7 +3160,7 @@ class GameService:
     def reject_submission(self, actor, submission_id, payload):
         reviewer_uid = self._reviewer_uid(actor)
         snap, doc = self._load_submission(submission_id)
-        if doc.get("owner_id") == actor["id"]:
+        if self._is_self_review(actor, doc):
             raise IdentityError("본인이 제출한 게임은 검토할 수 없습니다.", 403,
                                 "SUBMISSION_SELF_REVIEW_DENIED")
         if doc.get("status") != "pending_review":
@@ -3135,7 +3180,7 @@ class GameService:
             if not current or current.get("status") != "pending_review":
                 raise IdentityError("검토 대기 중인 제출물만 거절할 수 있습니다.", 409,
                                     "SUBMISSION_NOT_PENDING")
-            if current.get("owner_id") == actor["id"]:
+            if self._is_self_review(actor, current):
                 raise IdentityError("본인이 제출한 게임은 검토할 수 없습니다.", 403,
                                     "SUBMISSION_SELF_REVIEW_DENIED")
             transaction.update(snap.reference, {
@@ -3158,7 +3203,7 @@ class GameService:
     def revoke_submission(self, actor, submission_id, payload):
         reviewer_uid = self._reviewer_uid(actor)
         snap, doc = self._load_submission(submission_id)
-        if doc.get("owner_id") == actor["id"]:
+        if self._is_self_review(actor, doc):
             raise IdentityError("본인이 제출한 게임의 승인을 직접 철회할 수 없습니다.", 403,
                                 "SUBMISSION_SELF_REVIEW_DENIED")
         if doc.get("status") != "approved":
@@ -3178,7 +3223,7 @@ class GameService:
             if not current or current.get("status") != "approved":
                 raise IdentityError("승인된 제출물만 승인 철회할 수 있습니다.", 409,
                                     "SUBMISSION_NOT_APPROVED")
-            if current.get("owner_id") == actor["id"]:
+            if self._is_self_review(actor, current):
                 raise IdentityError("본인이 제출한 게임의 승인을 직접 철회할 수 없습니다.", 403,
                                     "SUBMISSION_SELF_REVIEW_DENIED")
             source_updates = {

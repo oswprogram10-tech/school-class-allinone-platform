@@ -115,6 +115,7 @@
 !cloud/site/cloud-classroom-diagnostics-ui.js
 !cloud/admin_application_bridge.py
 !cloud/admin_directory_routes.py
+!cloud/admin_game_review_routes.py
 !cloud/internal_service_auth.py
 !cloud/school_enrollment.py
 !cloud/school_admin.py
