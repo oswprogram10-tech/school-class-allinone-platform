@@ -1,0 +1,19 @@
+{
+  "source_version": "sites/schoolclassscorecheck/versions/f1fac629d9d085ca",
+  "paths": [
+    "/학생용_프로그램/essay.css"
+  ],
+  "files_published": true,
+  "paths_already_present": [
+    "/학생용_프로그램/essay.css"
+  ],
+  "version": "sites/schoolclassscorecheck/versions/bb514e8505839de2",
+  "release": "sites/schoolclassscorecheck/releases/1794614056563000",
+  "verified": true,
+  "mismatches": [],
+  "config_preserved": true,
+  "unrelated_files_preserved": true,
+  "sha256": {
+    "/학생용_프로그램/essay.css": "4286545f4bb75a5ec0c9a378db78d4d77e29f1db90836a52e3d53f7f0e6a51e9"
+  }
+}
