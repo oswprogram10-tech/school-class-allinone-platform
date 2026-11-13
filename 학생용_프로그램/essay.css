@@ -5893,9 +5893,8 @@ body.teacher-dock footer { max-width: none; padding: 0 40px 120px calc(max(300px
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background:
-    linear-gradient(90deg, rgba(10, 14, 28, .5) 0%, rgba(10, 14, 28, .16) 34%, transparent 60%),
-    linear-gradient(180deg, rgba(38, 62, 128, .7) 0%, rgba(78, 104, 160, .46) 48%, rgba(196, 132, 96, .58) 100%);
+  /* 들판(3D·사진) 위에는 왼쪽 글씨용 그늘만 깐다. 예전의 파랑→주황 하늘 색은 실제 날씨 색을 가려서 뺐다. */
+  background: linear-gradient(90deg, rgba(10, 14, 28, .5) 0%, rgba(10, 14, 28, .16) 34%, transparent 60%);
 }
 body:not(.teacher-meadow-on) .teacher-hero-sky {
   background:
@@ -6075,6 +6074,11 @@ body.dashboard-view .teacher-hero-status:hover { background: rgba(10, 12, 20, .5
 .teacher-hero-demo-eyebrow { margin: 0 0 6px; color: var(--dusk-sprout); font-family: var(--tg-mono, monospace); font-size: 12px; }
 .teacher-site-hero .teacher-hero-demo-title { margin: 0 0 6px; color: #fff; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
 .teacher-hero-demo-desc { margin: 0 0 22px; color: var(--dusk-ash); font-size: 14px; line-height: 1.55; word-break: keep-all; max-width: 640px; }
+/* 맑은 날 밝은 하늘 위에 바로 놓이는 구역 제목·설명도 읽히게 */
+body.teacher-meadow-on .teacher-hero-demo-eyebrow,
+body.teacher-meadow-on .teacher-site-hero .teacher-hero-demo-title,
+body.teacher-meadow-on .teacher-hero-demo-desc { text-shadow: 0 1px 2px rgba(0, 0, 0, .6), 0 0 14px rgba(0, 0, 0, .45); }
+body.teacher-meadow-on .teacher-hero-demo-desc { color: #e8e8e8; }
 
 /* Windows: one dark-glass product window per group; it rises in as it enters. */
 .teacher-hero-window {
