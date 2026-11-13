@@ -1122,8 +1122,12 @@ const statusNames={not_started:'미시작',draft:'작성 중',submitted:'제출 
 const status = value => statusNames[value] || value || '미시작';
 const assignmentStatus=value=>value==='draft'?'임시 저장':status(value);
 function localDate(value) { return value?new Date(value).toISOString():null; }
+// 온라인 서버는 과제 제목을 problem_title로만 보낸다(교실 서버는 title). 화면은 title을 읽으므로 맞춰 둔다.
+const withProblemTitles = rows => Array.isArray(rows)
+  ? rows.map(a => a && !a.title && a.problem_title ? {...a, title:a.problem_title} : a)
+  : rows;
 async function refresh() {
-  assignments = await api('assignments');
+  assignments = withProblemTitles(await api('assignments'));
   if(role==='teacher') {
     [classes,problems] = await Promise.all([api('classes'),api('problems')]);
     if(!classes.some(c=>c.id===classId)) classId = classes[0]?.id || '';
@@ -4791,7 +4795,7 @@ async function weeklyCalendarView(parent) {
     loading = true;
     errors = [];
     renderWeek();
-    const assignmentPromise = api('assignments');
+    const assignmentPromise = api('assignments').then(withProblemTitles);
     const taskPromise = role === 'teacher' ? loadClassScoped('general-tasks') : api('general-tasks');
     const announcementPromise = role === 'teacher' ? loadClassScoped('announcements') : api('announcements');
     const schedulePromise = api('schedules');
