@@ -41,6 +41,12 @@ class AccountSetupValidationTests(unittest.TestCase):
         self.assertTrue(maintenance_write_blocked(settings, "/api/essay/answer", "POST"))
         self.assertFalse(maintenance_write_blocked(settings, "/api/essay/backup-preview", "POST"))
         self.assertFalse(maintenance_write_blocked(settings, "/api/essay/answer", "GET"))
+        # A school admin can still decide teacher sign-ups (the release probe needs
+        # it); deactivating or reactivating teachers waits for the release.
+        self.assertFalse(maintenance_write_blocked(
+            settings, "/api/essay/school-admin/teacher-requests/decision", "POST"))
+        self.assertTrue(maintenance_write_blocked(
+            settings, "/api/essay/school-admin/teachers/deactivate", "POST"))
         with ThreadingHTTPServer(("127.0.0.1", 0), handler_for(settings)) as server:
             worker = threading.Thread(target=server.serve_forever, daemon=True)
             worker.start()

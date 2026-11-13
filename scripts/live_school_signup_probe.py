@@ -58,6 +58,8 @@ def _authorized_synthetic_school(name):
         or name.startswith("합성 운영검증 학교 20261105-")
         or name.startswith("합성 운영검증 학교 20261107-")
         or name.startswith("합성 운영검증 학교 20261108-")
+        or name.startswith("합성 운영검증 학교 20261114-")
+        or name.startswith("합성 운영검증 학교 20261115-")
         or name in {
             "합성 운영검증 학교 20261030-출시검증",
             "합성 운영검증 학교 20261031-PortOne-배포",
@@ -218,7 +220,8 @@ def _run_probe(args):
         expect("unapproved signup creates no Auth user", len(account("lookup", {"email": [email]}).get("users", [])), 0)
         print(json.dumps({"awaiting_admin_approval": True, "request_id": request_id, "synthetic_email": email}), flush=True)
         while True:
-            answer = input("Approve this exact synthetic request in the administrator UI, then enter CONTINUE (or CANCEL): ")
+            answer = input("Approve this exact synthetic request on the school administrator page "
+                           "(school-admin.html, 교사 가입 신청), then enter CONTINUE (or CANCEL): ")
             word = "".join(ch for ch in answer if ch.isascii() and ch.isalpha()).upper()
             if word.endswith("CANCEL"):
                 raise RuntimeError("Probe cancelled before approval completion")
