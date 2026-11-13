@@ -55,7 +55,7 @@ class DesignTokenTests(unittest.TestCase):
         pages = [
             "school-admin.html", "guardian.html", "notifications.html",
             "downloads.html", "marketplace.html", "offline-register.html",
-            "online-scope.html", "apps.html",
+            "online-scope.html", "apps.html", "school-apply.html",
         ]
         for page in pages:
             html = (ROOT / "cloud/site" / page).read_text(encoding="utf-8")

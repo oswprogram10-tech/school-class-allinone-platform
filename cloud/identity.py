@@ -717,6 +717,10 @@ class IdentityService:
         from .school_enrollment import SchoolEnrollmentService
         return SchoolEnrollmentService(self).submit_request(payload, remote_addr)
 
+    def submit_school_application(self, payload, remote_addr=""):
+        from .school_enrollment import SchoolEnrollmentService
+        return SchoolEnrollmentService(self).submit_school_application(payload, remote_addr)
+
     def public_join_request_status(self, payload, remote_addr=""):
         from .school_enrollment import SchoolEnrollmentService
         return SchoolEnrollmentService(self).public_status(payload, remote_addr)

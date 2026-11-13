@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>학교 이용 신청 | 생각쑥쑥</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/tokens.css">
+<script src="/학생용_프로그램/theme.js"></script>
+<link rel="stylesheet" href="/school-admin.css">
+<script defer src="/school-apply.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="topbar">
+  <a class="brand" href="/">생각쑥쑥</a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">어두운 화면</button>
+    <a class="secondary topbar-link" href="/school-admin.html">학교 관리자 로그인</a>
+  </div>
+</header>
+
+<main id="main" class="shell">
+  <section class="panel login-panel" aria-labelledby="apply-title">
+    <p class="eyebrow">학교 이용 신청</p>
+    <h1 id="apply-title">우리 학교 등록하기</h1>
+    <p class="login-copy">학교를 대표해 신청해 주세요. 운영자가 확인하고 승인하면 학교가 등록되고, 신청한 분이 학교 관리자가 됩니다. 학교 관리자는 소속 교사의 가입을 직접 승인합니다.</p>
+    <form id="apply-form" class="form-stack" novalidate>
+      <label for="apply-school">학교 이름
+        <input id="apply-school" name="school_name" type="text" autocomplete="organization" required maxlength="120">
+      </label>
+      <label for="apply-region">지역 (시·군·구)
+        <input id="apply-region" name="region" type="text" autocomplete="address-level2" required maxlength="80">
+      </label>
+      <label for="apply-code">학교 기관 코드 (선택)
+        <input id="apply-code" name="institution_code" type="text" inputmode="text" maxlength="40" pattern="[0-9A-Za-z\-]{1,40}">
+      </label>
+      <label for="apply-name">신청자 이름
+        <input id="apply-name" name="applicant_name" type="text" autocomplete="name" required maxlength="50">
+      </label>
+      <label for="apply-email">신청자 이메일
+        <input id="apply-email" name="applicant_email" type="email" autocomplete="email" required maxlength="254">
+      </label>
+      <button class="primary" type="submit" id="apply-submit">신청하기</button>
+      <p class="status" id="apply-status" role="status" aria-live="polite"></p>
+      <p class="form-help">비밀번호는 여기서 받지 않습니다. 승인되면 운영자가 학교 관리자 비밀번호 설정 링크를 이메일 주소로 따로 알려 드립니다. 신청 내용은 운영자 검토에만 씁니다.</p>
+    </form>
+  </section>
+</main>
+</body>
+</html>

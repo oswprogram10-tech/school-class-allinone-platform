@@ -32,6 +32,10 @@ class AdminApplicationBridge:
         """Teacher sign-up decisions and teacher suspension by a school admin."""
         return self._post_url(self.base_url + "/api/internal/school-admin" + path, payload)
 
+    def submit_school_application(self, payload):
+        """A school's request to use the service, decided by platform operators."""
+        return self._post_url(self.base_url + "/api/internal/school-applications", payload)
+
     def _post_url(self, url, payload):
         headers = {"Content-Type": "application/json", "Accept": "application/json"}
         token = self._authorization()
