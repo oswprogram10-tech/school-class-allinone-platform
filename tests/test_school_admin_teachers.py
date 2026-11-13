@@ -1,4 +1,4 @@
-"""School administrators decide teacher sign-ups and deactivate teachers.
+"""School administrators decide teacher sign-ups and deactivate or reactivate teachers.
 
 Synthetic in-memory records only. The school registry is a fake bridge that
 records what would be sent; no Firebase project or real account is touched.
@@ -164,6 +164,54 @@ class TeacherServiceTests(unittest.TestCase):
         self.assertEqual(raised.exception.code, "ACCOUNT_ROLE_CONFLICT")
         self.assertTrue(self.db.collection("teachers").document("teacher-x").get().to_dict()["active"])
 
+    def test_reactivate_restores_sign_in_for_a_teacher_this_school_deactivated(self):
+        self.service.deactivate_teacher(ADMIN, {"teacher_id": "teacher-x"})
+        result = self.service.reactivate_teacher(ADMIN, {"teacher_id": "teacher-x"})
+        self.assertEqual(result, {"teacher_id": "teacher-x", "state": "active"})
+        self.assertEqual(self.bridge.calls[-1], ("/teachers/teacher-x/reactivate",
+                                                 {"school_id": "school-a", "school_admin_id": "admin-a"}))
+        teacher = self.db.collection("teachers").document("teacher-x").get().to_dict()
+        self.assertTrue(teacher["active"])
+        self.assertEqual(teacher["reactivated_by"], "school_admin:admin-a")
+        self.assertTrue(self.db.collection("uidMappings").document("uid-teacher-x").get().to_dict()["active"])
+        self.assertEqual(self.db.collection("schoolMemberships").document("teacher-x").get().to_dict()["state"],
+                         "active")
+        self.assertFalse(self.identity.auth.disabled["uid-teacher-x"])
+        listed = {row["teacher_id"]: row["state"] for row in self.service.list_teachers(ADMIN)["teachers"]}
+        self.assertEqual(listed["teacher-x"], "active")
+        actions = [row.to_dict()["action"] for row in self.db.collection("auditLogs").stream()]
+        self.assertIn("school_admin.teacher.reactivate", actions)
+
+        calls = len(self.bridge.calls)
+        self.assertEqual(self.service.reactivate_teacher(ADMIN, {"teacher_id": "teacher-x"})["state"], "active")
+        self.assertEqual(len(self.bridge.calls), calls)
+
+    def test_reactivate_refuses_other_schools_and_other_deactivations(self):
+        self.service.deactivate_teacher(ADMIN, {"teacher_id": "teacher-x"})
+        other_admin = {"id": "admin-b", "role": "school_admin", "school_id": "school-b"}
+        with self.assertRaises(IdentityError) as raised:
+            self.service.reactivate_teacher(other_admin, {"teacher_id": "teacher-x"})
+        self.assertEqual(raised.exception.status, 404)
+
+        # A teacher turned off some other way is not revived from this screen.
+        self.db.collection("teachers").document("teacher-x").update({"deactivated_by": "teacher:self"})
+        with self.assertRaises(IdentityError) as raised:
+            self.service.reactivate_teacher(ADMIN, {"teacher_id": "teacher-x"})
+        self.assertEqual(raised.exception.code, "TEACHER_NOT_REACTIVATABLE")
+        self.assertFalse(self.db.collection("teachers").document("teacher-x").get().to_dict()["active"])
+        self.assertTrue(self.identity.auth.disabled["uid-teacher-x"])
+
+    def test_registry_failure_leaves_the_teacher_deactivated(self):
+        self.service.deactivate_teacher(ADMIN, {"teacher_id": "teacher-x"})
+        self.service.bridge = FakeBridge(error=IdentityError("연결 실패", 503, "ENROLLMENT_UNAVAILABLE"))
+        with self.assertRaises(IdentityError):
+            self.service.reactivate_teacher(ADMIN, {"teacher_id": "teacher-x"})
+        self.assertFalse(self.db.collection("teachers").document("teacher-x").get().to_dict()["active"])
+        self.assertTrue(self.identity.auth.disabled["uid-teacher-x"])
+        # A teacher with no registry membership (linked before the registry) is still restored.
+        self.service.bridge = FakeBridge(error=IdentityError("없음", 404, "APPLICATION_NOT_FOUND"))
+        self.assertEqual(self.service.reactivate_teacher(ADMIN, {"teacher_id": "teacher-x"})["state"], "active")
+
 
 class Handler(MockHandler):
     def read_json(self, **_kwargs):
@@ -189,6 +237,10 @@ class TeacherRouteTests(unittest.TestCase):
 
             def deactivate_teacher(self, actor, payload):
                 test.calls.append(("deactivate", payload))
+                return {}
+
+            def reactivate_teacher(self, actor, payload):
+                test.calls.append(("reactivate", payload))
                 return {}
 
         self.service = Service()
@@ -222,6 +274,16 @@ class TeacherRouteTests(unittest.TestCase):
 
         wrong_method = Handler("GET", "/api/essay/school-admin/teachers/deactivate")
         self.assertFalse(self.dispatch(wrong_method, "/api/essay/school-admin/teachers/deactivate"))
+
+        restore = Handler("POST", "/api/essay/school-admin/teachers/reactivate",
+                          headers={"Origin": "https://example.test"}, body={"teacher_id": "t"})
+        self.dispatch(restore, "/api/essay/school-admin/teachers/reactivate")
+        self.assertEqual(restore.status, 200)
+        self.assertEqual(self.calls[-1], ("reactivate", {"teacher_id": "t"}))
+        blocked_restore = Handler("POST", "/api/essay/school-admin/teachers/reactivate",
+                                  headers={"Origin": "https://evil.example"}, body={"teacher_id": "t"})
+        self.dispatch(blocked_restore, "/api/essay/school-admin/teachers/reactivate")
+        self.assertEqual(blocked_restore.status, 403)
 
 
 if __name__ == "__main__":

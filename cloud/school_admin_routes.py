@@ -16,11 +16,13 @@ TEACHER_REQUESTS_PATH = "/api/essay/school-admin/teacher-requests"
 TEACHER_DECISION_PATH = "/api/essay/school-admin/teacher-requests/decision"
 TEACHERS_PATH = "/api/essay/school-admin/teachers"
 TEACHER_DEACTIVATE_PATH = "/api/essay/school-admin/teachers/deactivate"
+TEACHER_REACTIVATE_PATH = "/api/essay/school-admin/teachers/reactivate"
 
 PUBLIC_PATHS = frozenset({DASHBOARD_PATH, CLASS_PATH, SESSION_PATH, LOGIN_PATH, LOGOUT_PATH})
 HOST_PATHS = frozenset({HOSTS_PATH, HOST_DECISION_PATH, HOST_REVOKE_PATH})
 TEACHER_READ_PATHS = frozenset({TEACHER_REQUESTS_PATH, TEACHERS_PATH})
-TEACHER_WRITE_PATHS = frozenset({TEACHER_DECISION_PATH, TEACHER_DEACTIVATE_PATH})
+TEACHER_WRITE_PATHS = frozenset({TEACHER_DECISION_PATH, TEACHER_DEACTIVATE_PATH,
+                                 TEACHER_REACTIVATE_PATH})
 
 
 def dispatch_school_admin_route(handler, path, *, settings, identity_provider,
@@ -90,7 +92,7 @@ def dispatch_school_admin_route(handler, path, *, settings, identity_provider,
 
 
 def _teachers(handler, path, *, settings, identity_provider, teachers_provider):
-    """Teacher sign-up decisions and teacher deactivation for one school."""
+    """Teacher sign-up decisions, deactivation and reactivation for one school."""
     if path in TEACHER_READ_PATHS and handler.command not in {"GET", "HEAD"}:
         return False
     if path in TEACHER_WRITE_PATHS and handler.command != "POST":
@@ -118,6 +120,8 @@ def _teachers(handler, path, *, settings, identity_provider, teachers_provider):
             result = service.list_teachers(actor)
         elif path == TEACHER_DECISION_PATH:
             result = service.decide_request(actor, payload)
+        elif path == TEACHER_REACTIVATE_PATH:
+            result = service.reactivate_teacher(actor, payload)
         else:
             result = service.deactivate_teacher(actor, payload)
         handler.send_json(200, result, headers=(("Cache-Control", "no-store"),))
