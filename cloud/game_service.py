@@ -39,6 +39,7 @@ from .game_package import (
     package_content_hash_from_files as _package_content_hash_from_files,
 )
 from . import local_compat
+from . import market_certificate
 from .rate_limiter import check_rate_limit, record_failed_attempt, clear_failed_attempts
 from .growth_timeline import KNOWN_GAMES as _KNOWN_GAMES
 
@@ -1646,6 +1647,7 @@ class GameService:
             "entry_file": share.get("entry_file"),
             "signature_status": share.get("signature_status", "not_present"),
             "local_compat": share.get("local_compat"),
+            "approval_certificate": share.get("approval_certificate"),
             "source_type": share.get("source_type"),
             "catalog_id": share.get("catalog_id"),
         }
@@ -2931,6 +2933,15 @@ class GameService:
     def _kind_int(value):
         return value if type(value) is int else 0
 
+    @staticmethod
+    def _market_cert_key():
+        """승인 증명서 key, or None when the operator has not configured one (plan P6)."""
+        try:
+            return market_certificate.signing_key()
+        except RuntimeError as exc:
+            raise IdentityError("마켓 승인 증명서 서명 키 설정이 올바르지 않습니다.", 503,
+                                "MARKET_CERT_KEY_MISCONFIGURED") from exc
+
     def _publish_approved_game_share(self, owner_id, submission_id, sub_doc, source_bytes,
                                     assessment, *, payload=None):
         if not self.bucket and not hasattr(self, "blobs"):
@@ -2978,6 +2989,11 @@ class GameService:
         share_id = _shared_game_id(owner_id, source_module_id, package_hash)
         archive_ref = f"game-shares/{share_id}/{package_hash}/"
         archive_path = archive_ref + "package.zip"
+        approval_certificate = market_certificate.issue(
+            share_id=share_id, game_id=source_module_id, version=version,
+            package_sha256=package_hash,
+            approved_at=(sub_doc.get("approval") or {}).get("approved_at"),
+            key=self._market_cert_key())
 
         if self.bucket is not None:
             archive_blob = self.bucket.blob(archive_path)
@@ -3021,6 +3037,7 @@ class GameService:
             "manifest": manifest_summary,
             "verification": verification,
             "local_compat": local_compat.check(source_bytes),
+            "approval_certificate": approval_certificate,
             "content_hash": assessment["content_hash"],
             "source_type": assessment["source_type"],
             "catalog_id": assessment.get("catalog_id"),
@@ -3066,6 +3083,7 @@ class GameService:
             raise IdentityError("검토 대기 중인 제출물만 승인할 수 있습니다.", 409,
                                 "SUBMISSION_NOT_PENDING")
         raw = self._read_submission_archive(snap.id, doc)
+        self._market_cert_key()  # fail before approval, not after, on a bad key setting
         assessment = self._approved_submission_assessment(
             snap.id, {**doc, "status": "approved",
                       "approval": {"submission_id": snap.id,

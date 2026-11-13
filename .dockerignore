@@ -35,6 +35,7 @@
 !cloud/minigame_service.py
 !cloud/game_package.py
 !cloud/local_compat.py
+!cloud/market_certificate.py
 !cloud/game_routes.py
 !cloud/game_content.py
 !cloud/game_content_routes.py

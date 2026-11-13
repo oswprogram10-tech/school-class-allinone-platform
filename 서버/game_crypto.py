@@ -176,3 +176,71 @@ def verify_package_signature(
     except RuntimeError as exc:
         return False, str(exc)
     return True, key_id
+
+
+# ---------------------------------------------------------------------------
+# 승인 증명서 (plan P6): the online marketplace signs what its reviewers approved.
+# ---------------------------------------------------------------------------
+# Marketplace-only public keys, separate from the project package-signing key above.
+# Empty until the operator creates the marketplace key and adds its public half here
+# (key id -> 32-byte public key hex). While empty every certificate is refused.
+MARKET_CERT_FORMAT = "thinkgrow-market-cert-1"
+TRUSTED_MARKET_CERT_KEYS = MappingProxyType({})
+MARKET_CERT_FIELDS = ("format", "key_id", "share_id", "game_id", "version", "package_sha256",
+                      "runtime_type", "approved_at")
+
+
+def market_certificate_payload_bytes(payload: dict) -> bytes:
+    """The exact signed bytes; must match ``cloud/market_certificate.canonical_payload``."""
+    return json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+
+
+def verify_market_certificate(
+    certificate,
+    package_bytes: bytes,
+    *,
+    expected_game_id: Optional[str] = None,
+    expected_version: Optional[str] = None,
+    trusted_keys: Optional[Dict[str, str]] = None,
+) -> Tuple[bool, str]:
+    """Check that the online service approved exactly these package bytes.
+
+    Returns ``(True, key_id)`` or ``(False, reason)``. Never raises on bad input.
+    """
+    keys = TRUSTED_MARKET_CERT_KEYS if trusted_keys is None else trusted_keys
+    if not isinstance(certificate, dict):
+        return False, "승인 증명서가 없습니다."
+    payload = certificate.get("payload")
+    signature_hex = certificate.get("signature")
+    if not isinstance(payload, dict) or not isinstance(signature_hex, str):
+        return False, "승인 증명서 형식이 올바르지 않습니다."
+    if set(payload) != set(MARKET_CERT_FIELDS) or not all(
+            isinstance(payload[name], str) and payload[name] for name in MARKET_CERT_FIELDS):
+        return False, "승인 증명서 항목이 올바르지 않습니다."
+    if payload["format"] != MARKET_CERT_FORMAT:
+        return False, f"지원하지 않는 승인 증명서 형식입니다: {payload['format']}"
+    if payload["runtime_type"] != "static":
+        return False, "승인 증명서는 정적 게임에만 발급됩니다."
+    key_id = payload["key_id"]
+    public_hex = keys.get(key_id)
+    if not isinstance(public_hex, str):
+        return False, f"신뢰할 수 없는 마켓 서명 키입니다: '{key_id}'"
+    try:
+        public_key = bytes.fromhex(public_hex)
+        signature = bytes.fromhex(signature_hex)
+    except ValueError:
+        return False, "승인 증명서 서명 형식이 올바르지 않습니다."
+    try:
+        if not ed25519_verify(signature, market_certificate_payload_bytes(payload), public_key):
+            return False, "승인 증명서 서명 검증에 실패했습니다."
+    except RuntimeError as exc:
+        return False, str(exc)
+    if not isinstance(package_bytes, (bytes, bytearray)):
+        return False, "확인할 패키지가 없습니다."
+    if hashlib.sha256(bytes(package_bytes)).hexdigest() != payload["package_sha256"]:
+        return False, "내려받은 패키지가 승인된 패키지와 다릅니다 (SHA-256 불일치)."
+    if expected_game_id is not None and payload["game_id"] != expected_game_id:
+        return False, "승인 증명서의 게임 ID가 패키지와 다릅니다."
+    if expected_version is not None and payload["version"] != expected_version:
+        return False, "승인 증명서의 버전이 패키지와 다릅니다."
+    return True, key_id
