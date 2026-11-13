@@ -118,6 +118,9 @@ body.teacher-meadow-on { background: transparent; }
 /* 배경 날씨 위치 단추 (teacher-meadow.js) — 대시보드 첫 화면에서만, 왼쪽 아래 */
 .meadow-place { position: fixed; left: var(--tg-space-3, 18px); bottom: var(--tg-space-3, 18px); z-index: 40; display: none; flex-direction: column-reverse; align-items: flex-start; gap: 8px; }
 body.teacher-meadow-on.dashboard-view .meadow-place { display: flex; }
+/* 1100px 이하: 화면에 떠 있으면 본문·학급 선택을 가리므로 대시보드 위쪽 줄(.teacher-hero-top) 안에 놓는다 (teacher-meadow.js dockPlace) */
+.teacher-hero-top > .meadow-place { position: static; flex-direction: column; align-items: flex-start; z-index: auto; }
+.teacher-hero-top > .meadow-place .meadow-place-panel { width: min(280px, calc(100vw - 48px)); }
 .meadow-place-toggle {
   display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px;
   border: 1px solid rgba(229, 229, 229, 0.3); border-radius: 9999px;
