@@ -33,6 +33,7 @@ from .identity_routes import dispatch_identity_route
 from .offline_device_routes import dispatch_offline_device_route
 from .oidc_provider import dispatch_oidc_route
 from .admin_directory_routes import dispatch_admin_directory_route
+from .admin_game_review_routes import dispatch_admin_game_review_route, PATH as ADMIN_GAME_REVIEW_PATH
 from .school_admin_routes import dispatch_school_admin_route
 from .external_link_routes import dispatch_external_link_route
 from .evaluation_materials_routes import dispatch_evaluation_materials_route
@@ -394,6 +395,10 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                 return
             if path == "/api/internal/admin/school-admins":
                 self.school_admin_route(path)
+                return
+            if path == ADMIN_GAME_REVIEW_PATH:
+                dispatch_admin_game_review_route(self, path, settings=settings,
+                                                 game_service_provider=game_service)
                 return
             if path == "/internal/backup/run-due":
                 try:
