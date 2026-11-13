@@ -1,0 +1,25 @@
+{
+  "source_version": "sites/schoolclassscorecheck/versions/bcf09021536480a8",
+  "paths": [
+    "/학생용_프로그램/essay.css",
+    "/학생용_프로그램/login-leaf.css",
+    "/학생용_프로그램/teacher-meadow.js"
+  ],
+  "files_published": true,
+  "paths_already_present": [
+    "/학생용_프로그램/essay.css",
+    "/학생용_프로그램/login-leaf.css",
+    "/학생용_프로그램/teacher-meadow.js"
+  ],
+  "version": "sites/schoolclassscorecheck/versions/75d114903143f23a",
+  "release": "sites/schoolclassscorecheck/releases/1794607006381000",
+  "verified": true,
+  "mismatches": [],
+  "config_preserved": true,
+  "unrelated_files_preserved": true,
+  "sha256": {
+    "/학생용_프로그램/essay.css": "8eff6235d32a417d92b44a8bb96bbce54aa0e70fd1602a4fcecbe1f5b8601c4f",
+    "/학생용_프로그램/login-leaf.css": "aaf6c88286b51da0d275600e2da1fafad702d40e8392b124a2dcfe8d1b1b4fcb",
+    "/학생용_프로그램/teacher-meadow.js": "df3c055dc7b8da3127a9af645d78f79e3eee1b9901b19e3875ac4d5b2199556b"
+  }
+}
