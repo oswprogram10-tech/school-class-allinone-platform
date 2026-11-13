@@ -37,6 +37,12 @@ async function call(path, body) {
   return data;
 }
 
+// 설치판 호환 (plan P5): same ZIP checked against the installed version's package rules.
+function localCompatText(local) {
+  if (!local || typeof local.compatible !== 'boolean') return '설치판 호환 확인 전';
+  return local.compatible ? '설치판 호환' : '설치판 설치 불가';
+}
+
 function popup(message, isError = false) {
   statusLine.textContent = message;
   statusLine.classList.toggle('error', isError);
@@ -448,6 +454,13 @@ function card(item) {
       ready.textContent = item.ready_to_run ? '온라인 실행 준비됨' : (item.not_ready_reason || '소스 패키지만 제공');
     }
     meta.append(ready);
+    if (item.runtime !== 'server') {
+      const local = document.createElement('span');
+      local.className = 'chip local-compat-chip';
+      local.textContent = localCompatText(item.local_compat);
+      if (item.local_compat && item.local_compat.reasons && item.local_compat.reasons[0]) local.title = item.local_compat.reasons[0];
+      meta.append(local);
+    }
   }
   if (item.payment_required) {
     const chip = document.createElement('span'); chip.className = 'chip payment-chip';
@@ -631,6 +644,10 @@ function renderDetail(detail) {
       ? '준비됨 — 설치 후 바로 온라인 실행할 수 있습니다.'
       : '소스 패키지만 제공 — 파일 수령과 온라인 실행은 별도이며 실행에는 승인된 실행 환경이 필요합니다.']);
     rows.push(['패키지', `${fmtBytes(detail.package_bytes)} · 파일 ${detail.file_count ?? '?'}개 · 해시 ${(detail.package_hash || '').slice(0, 16)}…`]);
+    if (detail.runtime !== 'server') {
+      const local = detail.local_compat;
+      rows.push(['설치판 호환', localCompatText(local) + (local && local.compatible === false && local.reasons && local.reasons[0] ? ` — ${local.reasons[0]}` : '')]);
+    }
   }
   if (detail.payment_required)
     rows.push(['이용 권한', detail.can_access ? `테스트 구매 완료 · ${won(detail.price_krw)}` : `테스트 구매 필요 · ${won(detail.price_krw)}`]);

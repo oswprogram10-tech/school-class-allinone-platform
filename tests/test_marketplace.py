@@ -717,6 +717,19 @@ class MarketplaceReviewFixTests(MarketplaceTestBase):
         self.assertEqual(len(ready["items"]), 1)
         self.assertEqual(len(source["items"]), 0)
 
+    def test_game_rows_carry_the_local_compat_verdict(self):
+        """설치판 호환 (P5): the stored verdict reaches the list; old snapshots show as unknown."""
+        compatible_id, record = self.seed_game_share(TEACHER_A, 1, package_bytes=self.zip_bytes())
+        self.seed_approved_submission(TEACHER_A, compatible_id, record)
+        verdict = {"compatible": False, "reasons": ["허용되지 않은 파일 형식입니다 (.mp4): a.mp4"], "rules": "local-1"}
+        self.db.collection("gameShares").document(compatible_id).update({"local_compat": verdict})
+        legacy_id, legacy = self.seed_game_share(TEACHER_A, 2, package_bytes=self.zip_bytes())
+        self.seed_approved_submission(TEACHER_A, legacy_id, legacy)
+        rows = {row["id"]: row for row in
+                self.market.search(TEACHER_B, {"type": ["game"], "page_size": ["10"]})["items"]}
+        self.assertEqual(rows[compatible_id]["local_compat"], verdict)
+        self.assertIsNone(rows[legacy_id]["local_compat"])
+
     def test_cursor_pagination_beyond_legacy_cap(self):
         # 620 problems exceed the previous per-request window; cursor pages must
         # still cover every document without gaps or duplicates.

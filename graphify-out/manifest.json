@@ -1755,9 +1755,9 @@
     "semantic_hash": "f9862c312a59e3c16938f1961ca46797"
   },
   "cloud/game_service.py": {
-    "mtime": 1794362052.0124068,
-    "seen": 1794365815.21235,
-    "ast_hash": "6f6e8b881b328bbeebc3dfadb6d6a0ed",
+    "mtime": 1794518245.0787497,
+    "seen": 1794519598.0564244,
+    "ast_hash": "58e81e7d39d059997b974399c2db8ab7",
     "semantic_hash": ""
   },
   "cloud/games_runtime.js": {
@@ -1875,9 +1875,9 @@
     "semantic_hash": "812990a5f35c4bfdaecc76813e0da53f"
   },
   "cloud/marketplace.py": {
-    "mtime": 1794362052.2078094,
-    "seen": 1794365815.21235,
-    "ast_hash": "4537cf8a1143fb4372f25d7ff0cb315d",
+    "mtime": 1794518252.38027,
+    "seen": 1794519598.06193,
+    "ast_hash": "e9c8233f07a607839fd0d3c48cac86b5",
     "semantic_hash": ""
   },
   "cloud/migration.py": {
@@ -2159,9 +2159,9 @@
     "semantic_hash": ""
   },
   "cloud/site/cloud-games.js": {
-    "mtime": 1794362053.62617,
-    "seen": 1794365815.2127316,
-    "ast_hash": "e8dfacf341daec5439c6d4b7ac137dbf",
+    "mtime": 1794518283.4257324,
+    "seen": 1794519598.0773885,
+    "ast_hash": "603c9e7f432b0e4aa19846f1344a0f0e",
     "semantic_hash": ""
   },
   "cloud/site/cloud-guardian-teacher-ui.js": {
@@ -2255,9 +2255,9 @@
     "semantic_hash": "974f8d8aa5c6ee8afd621797b923f4d5"
   },
   "cloud/site/marketplace.js": {
-    "mtime": 1794362054.17051,
-    "seen": 1794365815.2127316,
-    "ast_hash": "791b97d4183d5a32ddfe8470cac493ca",
+    "mtime": 1794518291.6609406,
+    "seen": 1794519598.0842204,
+    "ast_hash": "cf56841e5b861739e81f9134c8612a47",
     "semantic_hash": ""
   },
   "cloud/site/migration-connect.js": {
@@ -45918,10 +45918,10 @@
     "semantic_hash": ""
   },
   "tests/test_firebase_game_submissions.py": {
-    "mtime": 1794363116.1249835,
-    "seen": 1794365815.2299469,
-    "ast_hash": "d9482b46717a9416aac745742ed2f2c9",
-    "semantic_hash": "d9482b46717a9416aac745742ed2f2c9"
+    "mtime": 1794518450.7395875,
+    "seen": 1794519599.9362135,
+    "ast_hash": "2bd736b2e33bff553cc08a440afee3e5",
+    "semantic_hash": ""
   },
   "tests/test_firebase_inquiry.py": {
     "mtime": 1794363116.1363337,
@@ -46026,8 +46026,8 @@
     "semantic_hash": "457326d5fbb5d338dee5494415efdaea"
   },
   "tests/test_game_hub.js": {
-    "mtime": 1794512710.1330054,
-    "seen": 1794514468.205947,
+    "mtime": 1794518010.5206335,
+    "seen": 1794519599.942044,
     "ast_hash": "cdef9d0df0f4d7416fba9bc308bb2ae6",
     "semantic_hash": ""
   },
@@ -46158,9 +46158,9 @@
     "semantic_hash": ""
   },
   "tests/test_marketplace.py": {
-    "mtime": 1794363116.5443866,
-    "seen": 1794365815.2299469,
-    "ast_hash": "d3bad9dcbf929ccacc0eadd49f1c7c54",
+    "mtime": 1794518450.7365873,
+    "seen": 1794519599.9539247,
+    "ast_hash": "4fb058fb421625e2b03c1e5f52eef500",
     "semantic_hash": ""
   },
   "tests/test_marketplace_ui.js": {
@@ -47011,8 +47011,8 @@
     "semantic_hash": "3ff71b42e44612ddc549ada5e1bcb23e"
   },
   "\uad50\uc0ac\uc6a9_\ud504\ub85c\uadf8\ub7a8/game-hub.js": {
-    "mtime": 1794512710.1330054,
-    "seen": 1794514468.257737,
+    "mtime": 1794518010.5325322,
+    "seen": 1794519600.0267081,
     "ast_hash": "895cb6ccec423de688273c54527eacf6",
     "semantic_hash": ""
   },
@@ -47227,8 +47227,8 @@
     "semantic_hash": ""
   },
   "\uc11c\ubc84/game_api.py": {
-    "mtime": 1794512710.1297514,
-    "seen": 1794514468.2657404,
+    "mtime": 1794518010.5355487,
+    "seen": 1794519600.0433805,
     "ast_hash": "b8fa618df2bc6dc03a2114c77d18d929",
     "semantic_hash": ""
   },
@@ -47245,8 +47245,8 @@
     "semantic_hash": "6dafe0d0673085a36428f54e6185cb78"
   },
   "\uc11c\ubc84/game_gateway.py": {
-    "mtime": 1794512136.8217347,
-    "seen": 1794514468.2667403,
+    "mtime": 1794518010.5396638,
+    "seen": 1794519600.0443785,
     "ast_hash": "fcdf9ca724d984b12f31ffcfd75be8e5",
     "semantic_hash": ""
   },
@@ -47275,8 +47275,8 @@
     "semantic_hash": "a30ff745587833832be147af03f819f6"
   },
   "\uc11c\ubc84/game_runtime.py": {
-    "mtime": 1794512136.8183365,
-    "seen": 1794514468.2677405,
+    "mtime": 1794518010.5470898,
+    "seen": 1794519600.0453792,
     "ast_hash": "7043b37016477691f4753e9ce78ce0a7",
     "semantic_hash": ""
   },
@@ -47353,8 +47353,8 @@
     "semantic_hash": "a16437eccb3345b02bac0f65e456aeda"
   },
   "\uc11c\ubc84/start_server.py": {
-    "mtime": 1794512316.8631501,
-    "seen": 1794514468.2717443,
+    "mtime": 1794518010.5536706,
+    "seen": 1794519600.0504875,
     "ast_hash": "db9502e82b8462c5d2c2e5a7fcd774f1",
     "semantic_hash": ""
   },
@@ -54566,8 +54566,8 @@
     "semantic_hash": ""
   },
   "\uad50\uc0ac\uc6a9_\ud504\ub85c\uadf8\ub7a8/game-hub.html": {
-    "mtime": 1794512341.4013293,
-    "seen": 1794514468.5960348,
+    "mtime": 1794518010.5295105,
+    "seen": 1794519600.455652,
     "ast_hash": "eb37120a5706e3b5ce9352ece776bf47",
     "semantic_hash": ""
   },
@@ -130250,9 +130250,9 @@
     "semantic_hash": ""
   },
   "docs/maintenance/modules/game-runtime.md": {
-    "mtime": 1794512434.940779,
-    "seen": 1794514468.3719423,
-    "ast_hash": "96553e4df195ed154d26bc4a5f545be3",
+    "mtime": 1794518477.1489012,
+    "seen": 1794519600.1920345,
+    "ast_hash": "f1a8d50e488413be2b5f2bd25a30fbae",
     "semantic_hash": ""
   },
   "docs/maintenance/modules/learning-services.md": {
@@ -130370,21 +130370,33 @@
     "semantic_hash": ""
   },
   "\uc11c\ubc84/game_results.py": {
-    "mtime": 1794512306.9283981,
-    "seen": 1794514468.2677405,
+    "mtime": 1794518010.5438664,
+    "seen": 1794519600.0453792,
     "ast_hash": "837d64bb164e1a01733fb17ff391361f",
     "semantic_hash": ""
   },
   "tests/test_game_supervisor.py": {
-    "mtime": 1794512710.1330054,
-    "seen": 1794514468.208953,
+    "mtime": 1794518010.5233,
+    "seen": 1794519599.9458058,
     "ast_hash": "658f960d9df88d70d59977710b22c5f0",
     "semantic_hash": ""
   },
   "\uc11c\ubc84/game_supervisor.py": {
-    "mtime": 1794512306.9262614,
-    "seen": 1794514468.2677405,
+    "mtime": 1794518010.5500908,
+    "seen": 1794519600.0453792,
     "ast_hash": "b0032e832d4cef147db191ee640e7141",
+    "semantic_hash": ""
+  },
+  "cloud/local_compat.py": {
+    "mtime": 1794518225.7809298,
+    "seen": 1794519598.06193,
+    "ast_hash": "0eda82005985691d7db5821008e0c701",
+    "semantic_hash": ""
+  },
+  "tests/test_local_compat_parity.py": {
+    "mtime": 1794518338.1925287,
+    "seen": 1794519599.9539247,
+    "ast_hash": "6c27123c5351308908fc7df2bca88b62",
     "semantic_hash": ""
   },
   "apps/b21-school-operations/package-lock.json": {

@@ -11,6 +11,7 @@ function checkbox(id,text){const label=node('label');const input=node('input');i
 function fmtBytes(value){const n=Number(value);if(!Number.isFinite(n)||n<0)return '정보 없음';if(n<1024)return n+' B';if(n<1024*1024)return (n/1024).toFixed(1)+' KB';return (n/1024/1024).toFixed(1)+' MB';}
 function fmtDate(value){if(!value)return '';const date=new Date(value);return Number.isNaN(date.getTime())?String(value):date.toLocaleString('ko-KR');}
 function signatureText(value){if(value==='verified')return '프로젝트 서명 검증됨';if(value==='not_present')return '서명 없는 정적 패키지(기존 정적 모듈 계약)';if(value==='unavailable')return '서명 검증 도구 사용 불가';return '서명 확인 필요';}
+function localCompatText(local){if(!local||typeof local.compatible!=='boolean')return '설치판 호환 확인 전';return local.compatible?'설치판 호환':'설치판 설치 불가'+(local.reasons&&local.reasons[0]?' — '+local.reasons[0]:'');}
 function sourceText(value){if(value==='approved_catalog')return '승인 카탈로그 실제 내용과 일치';if(value==='trusted_signature')return '현재 신뢰 목록의 프로젝트 서명 검증 통과';if(value==='approved_submission')return '서버 검토자가 승인한 교사 제출 패키지';if(value==='teacher_submission')return '교사 제출(검토 필요)';return '검증 출처 정보 없음(기존 게시물)';}
 function statusText(value){if(value==='pending_review')return '검토 대기';if(value==='approved')return '승인됨';if(value==='rejected')return '거절됨';if(value==='revoked')return '승인 철회됨';return '상태 확인 필요';}
 function submissionStatusBadge(item) {
@@ -382,7 +383,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
    const box=gameCard(item.title||'제목 없음');
    box.append(node('p',[item.category,'버전 '+(item.version||'정보 없음'),item.published_at?'게시 '+fmtDate(item.published_at):null].filter(Boolean).join(' · ')));
    if(item.description)box.append(node('p',item.description));
-   const verification=node('details');verification.className='console-help';verification.append(node('summary','검증 요약'),node('p','검증: 정적 ZIP 구조·매니페스트·SHA-256 해시 확인 · '+sourceText(item.source_type)+' · '+signatureText(item.signature_status)+' · 파일 '+(item.file_count??'?')+'개 · '+fmtBytes(item.package_bytes)));box.append(verification);
+   const verification=node('details');verification.className='console-help';verification.append(node('summary','검증 요약'),node('p','검증: 정적 ZIP 구조·매니페스트·SHA-256 해시 확인 · '+sourceText(item.source_type)+' · '+signatureText(item.signature_status)+' · 파일 '+(item.file_count??'?')+'개 · '+fmtBytes(item.package_bytes)));box.append(verification);box.append(node('p',localCompatText(item.local_compat)));
    if(installedShares.has(item.id))box.append(node('p','이미 내 계정에 복사되어 있습니다.'));
    box.append(action('상세 내용과 검증 결과 보기',async()=>{await openShareDetail(item.id);}));
    if(item.is_owner)box.append(node('p','내가 게시한 게임입니다. 아래 “내가 공유한 게임”에서 철회할 수 있습니다.'));
@@ -578,6 +579,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
      preview.append(node('p','ZIP SHA-256: '+(item.package_hash||'정보 없음')+' · 정규화 콘텐츠 해시: '+(item.content_hash||'정보 없음')));
      preview.append(node('p','검증: ZIP 구조 '+(verification.zip_inspection==='passed'?'통과':'확인 필요')+' · 매니페스트 '+(verification.manifest_identity==='matched'?'일치':'확인 필요')+' · 시작 파일 '+(verification.entry_file==='present'?'존재':'확인 필요')));
      preview.append(node('p','검증 출처: '+sourceText(verification.source||item.source_type||'teacher_submission')+' · 서명: '+signatureText(item.signature_status)));
+     preview.append(node('p',localCompatText(item.local_compat)));
    }
    preview.append(node('p','검토 및 빌드 승인 전에는 설치하거나 실행할 수 없습니다.'));
    submit.disabled=!(item.valid !== false);
@@ -709,6 +711,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
     box.append(node('p','ZIP 구조: '+(verification.zip_inspection==='passed'?'통과':'확인 필요')+' · 매니페스트: '+(verification.manifest_identity==='matched'?'일치':'확인 필요')+' · 시작 파일: '+(verification.entry_file==='present'?'존재':'확인 필요')+' · ZIP 해시: '+(verification.sha256==='pinned'?'고정':'확인 필요')));
     const sourceValue=item.status==='approved'?'approved_submission':(verification.source||item.source_type);
     box.append(node('p','검증 출처: '+sourceText(sourceValue)+' · 서명: '+signatureText(item.signature_status)));
+    box.append(node('p',localCompatText(item.local_compat)));
   }
 
   if(item.rejection_reason||item.review?.reason)box.append(node('p','거절 사유: '+(item.rejection_reason||item.review?.reason)));
