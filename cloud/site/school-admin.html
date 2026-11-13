@@ -147,6 +147,40 @@
       </div>
     </section>
 
+    <section class="panel teacher-panel" aria-labelledby="teacher-request-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="teacher-request-title">교사 가입 신청</h2>
+          <p>학교 초대 코드로 가입을 신청한 교사를 승인하거나 반려합니다. 승인한 교사는 정해진 기간 안에 비밀번호를 정해 가입을 마칩니다.</p>
+        </div>
+        <div class="period-control">
+          <label for="teacher-request-status">상태</label>
+          <select id="teacher-request-status">
+            <option value="pending" selected>승인 대기</option>
+            <option value="approved">승인됨(가입 전)</option>
+            <option value="completed">가입 완료</option>
+            <option value="rejected">반려됨</option>
+            <option value="revoked">승인 취소</option>
+          </select>
+          <button class="secondary" type="button" id="teacher-request-refresh">새로고침</button>
+        </div>
+      </div>
+      <p class="status" id="teacher-request-status-text" role="status" aria-live="polite"></p>
+      <div id="teacher-request-list"></div>
+    </section>
+
+    <section class="panel teacher-panel" aria-labelledby="teacher-list-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="teacher-list-title">교사 목록</h2>
+          <p>비활성화하면 그 교사는 로그인할 수 없고 학교 소속이 끝납니다. 학급·학생·과제 자료는 지우지 않습니다.</p>
+        </div>
+        <button class="secondary" type="button" id="teacher-list-refresh">새로고침</button>
+      </div>
+      <p class="status" id="teacher-list-status" role="status" aria-live="polite"></p>
+      <div id="teacher-list"></div>
+    </section>
+
     <section class="panel definitions-panel" aria-labelledby="external-host-title">
       <div class="section-heading">
         <div>

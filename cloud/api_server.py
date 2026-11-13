@@ -197,7 +197,8 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                 self, path, settings=settings, identity_provider=identity,
                 dashboard_provider=services.school_admin,
                 provisioning_provider=services.school_admin_provisioning,
-                external_links_provider=services.external_links)
+                external_links_provider=services.external_links,
+                teachers_provider=services.school_admin_teachers)
 
         def guardian_route(self, path):
             return dispatch_guardian_route(

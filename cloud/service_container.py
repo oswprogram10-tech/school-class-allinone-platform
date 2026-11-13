@@ -43,6 +43,7 @@ class CloudServices:
         self._attendance = None
         self._school_admin = None
         self._school_admin_provisioning = None
+        self._school_admin_teachers = None
         self._external_links = None
         self._class_materials = None
 
@@ -255,6 +256,12 @@ class CloudServices:
             from .school_admin import SchoolAdminDashboardService
             return SchoolAdminDashboardService(self.identity())
         return self._get("_school_admin", create)
+
+    def school_admin_teachers(self):
+        def create():
+            from .school_admin_teachers import SchoolAdminTeacherService
+            return SchoolAdminTeacherService(self.identity())
+        return self._get("_school_admin_teachers", create)
 
     def school_admin_provisioning(self):
         def create():

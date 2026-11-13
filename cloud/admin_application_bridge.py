@@ -26,7 +26,13 @@ class AdminApplicationBridge:
                                 "ENROLLMENT_UNAVAILABLE") from None
 
     def post(self, path, payload):
-        url = self.root + path
+        return self._post_url(self.root + path, payload)
+
+    def school_admin_post(self, path, payload):
+        """Teacher sign-up decisions and teacher suspension by a school admin."""
+        return self._post_url(self.base_url + "/api/internal/school-admin" + path, payload)
+
+    def _post_url(self, url, payload):
         headers = {"Content-Type": "application/json", "Accept": "application/json"}
         token = self._authorization()
         if token:

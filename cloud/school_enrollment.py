@@ -488,7 +488,7 @@ class SchoolEnrollmentService:
             if request.get("status") == "completed":
                 raise IdentityError("이미 가입이 완료되었습니다. 로그인 화면으로 이동해 주세요.", 409, "REGISTRATION_COMPLETED")
             if request.get("status") not in {"approved", "completing"}:
-                raise IdentityError("관리자 승인 후 가입을 완료할 수 있습니다.", 403, "SIGNUP_APPROVAL_REQUIRED")
+                raise IdentityError("학교 관리자 승인 후 가입을 완료할 수 있습니다.", 403, "SIGNUP_APPROVAL_REQUIRED")
             if request.get("approval_revision") != approval_revision:
                 raise IdentityError("가입 승인 정보가 변경되었습니다. 신청 상태를 다시 확인해 주세요.", 409, "APPROVAL_REVISION_MISMATCH")
             if request.get("capacity_reserved") is not True:
