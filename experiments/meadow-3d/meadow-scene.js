@@ -25,9 +25,9 @@ export const WEATHER = {
 export const WEATHER_KEYS = Object.keys(WEATHER);
 
 const TIERS = {
-  high:   { grass: 60000, leaf: 1.0,  shadow: 2048, dpr: 2,    rain: 6000, snow: 4000, radial: 1 },
-  medium: { grass: 26000, leaf: 0.75, shadow: 1024, dpr: 1.5,  rain: 3000, snow: 2200, radial: 1 },
-  low:    { grass: 9000,  leaf: 0.5,  shadow: 0,    dpr: 1,    rain: 1400, snow: 1000, radial: 0 },
+  high:   { grass: 60000, leaf: 1.0,  shadow: 2048, dpr: 2,    rain: 6000, snow: 4000, radial: 1, cloudOct: 5 },
+  medium: { grass: 26000, leaf: 0.75, shadow: 1024, dpr: 1.5,  rain: 3000, snow: 2200, radial: 1, cloudOct: 4 },
+  low:    { grass: 9000,  leaf: 0.5,  shadow: 0,    dpr: 1,    rain: 1400, snow: 1000, radial: 0, cloudOct: 3 },
 };
 export const TIER_KEYS = Object.keys(TIERS);
 
@@ -209,20 +209,45 @@ function barkTexture() {
   return t;
 }
 
+// 뭉게구름 한 덩이: 바닥은 평평하고 위로 부푼 모양. 아래쪽을 회청색으로 구워 두고(날씨 구름 색과 곱해진다),
+// 작은 구멍으로 가장자리와 속을 깎아 솜털처럼 만든다.
 function cloudTexture(seed) {
-  const c = document.createElement('canvas');
-  c.width = 256; c.height = 128;
+  const W = 512, H = 256, c = document.createElement('canvas');
+  c.width = W; c.height = H;
   const x = c.getContext('2d');
   const r = mulberry32(seed);
-  for (let i = 0; i < 26; i++) {
-    const cx = 40 + r() * 176, cy = 70 + r() * 26 - (60 - Math.abs(cx - 128)) * 0.3, rad = 12 + r() * 24;
+  const base = H * 0.8;
+  const blob = (cx, cy, rad, stops) => {
     const g = x.createRadialGradient(cx, cy, 0, cx, cy, rad);
-    g.addColorStop(0, 'rgba(255,255,255,0.95)');
-    g.addColorStop(0.55, 'rgba(255,255,255,0.7)');
-    g.addColorStop(1, 'rgba(255,255,255,0)');
+    for (const [k, col] of stops) g.addColorStop(k, col);
     x.fillStyle = g;
     x.beginPath(); x.arc(cx, cy, rad, 0, Math.PI * 2); x.fill();
+  };
+  // 가운데가 높고 양 끝이 낮은 봉우리 몇 개
+  const lobes = 2 + Math.floor(r() * 3), ph = r() * 6;
+  for (let i = 0; i < 80; i++) {
+    const u = r();
+    const hump = Math.sin(u * Math.PI) * (0.7 + 0.3 * Math.sin(u * Math.PI * lobes * 2 + ph));
+    const rad = (12 + r() * 30) * (0.55 + 0.65 * hump);
+    const cx = W * (0.1 + 0.8 * u), cy = base - rad * 0.5 - r() * hump * H * 0.45;
+    const a = 0.55 + r() * 0.4;
+    blob(cx, cy, rad, [[0, `rgba(255,255,255,${a})`], [0.6, `rgba(255,255,255,${a * 0.7})`], [1, 'rgba(255,255,255,0)']]);
   }
+  x.globalCompositeOperation = 'destination-out';
+  for (let i = 0; i < 180; i++) {
+    const rad = 3 + r() * 10;
+    blob(r() * W, r() * H, rad, [[0, 'rgba(0,0,0,0.32)'], [1, 'rgba(0,0,0,0)']]);
+  }
+  // 바닥을 부드럽게 잘라 평평하게
+  const cut = x.createLinearGradient(0, base - 8, 0, base + 12);
+  cut.addColorStop(0, 'rgba(0,0,0,0)'); cut.addColorStop(1, 'rgba(0,0,0,1)');
+  x.fillStyle = cut; x.fillRect(0, base - 8, W, H - base + 8);
+  // 명암: 위는 흰색, 아래로 갈수록 회청색 (구름 모양 안에만 칠한다)
+  x.globalCompositeOperation = 'source-atop';
+  const sh = x.createLinearGradient(0, base - H * 0.62, 0, base);
+  sh.addColorStop(0, '#ffffff'); sh.addColorStop(0.5, '#eef1f5'); sh.addColorStop(1, '#a4aebd');
+  x.fillStyle = sh; x.fillRect(0, 0, W, H);
+  x.globalCompositeOperation = 'source-over';
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
@@ -364,16 +389,54 @@ export function createMeadowScene(canvas, opts = {}) {
   stars.renderOrder = -1;
   scene.add(stars);
 
+  // 높은 구름층: 하늘 평면에 노이즈(FBM) 구름을 그린다. 맑은 날엔 옅은 새털구름, 흐린 날엔 하늘 전체에 결이 생긴다.
+  // 해 쪽으로 옮긴 자리의 밀도로 두께를 어림해 그늘을 넣고, 해 가까운 얇은 가장자리는 밝게 한다.
+  const cloudLayer = new THREE.Mesh(new THREE.SphereGeometry(680, 48, 24), new THREE.ShaderMaterial({
+    uniforms: {
+      uTime: { value: 0 }, uSpeed: { value: 0 }, uCover: { value: 0 }, uOpacity: { value: 0 }, uOct: { value: 5 }, uFlash: { value: 0 },
+      uWindDir: U.uWindDir, uSunDir: { value: new THREE.Vector3(0, 1, 0) },
+      uCol: { value: new THREE.Color() }, uShade: { value: new THREE.Color() }, uHorizon: { value: new THREE.Color() }, uSunCol: { value: new THREE.Color() },
+    },
+    vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `
+      uniform float uTime; uniform float uSpeed; uniform float uCover; uniform float uOpacity; uniform float uOct; uniform float uFlash;
+      uniform vec3 uWindDir; uniform vec3 uSunDir; uniform vec3 uCol; uniform vec3 uShade; uniform vec3 uHorizon; uniform vec3 uSunCol;
+      varying vec3 vP;
+      ${GLSL_NOISE}
+      float fbm(vec2 p) {
+        float s = 0.0, a = 0.5;
+        for (int i = 0; i < 6; i++) { if (float(i) >= uOct) break; s += a * mNoise(p); p = p * 2.03 + vec2(17.1, 9.3); a *= 0.5; }
+        return s;
+      }
+      void main() {
+        vec3 d = normalize(vP);
+        if (d.y < 0.0) discard;
+        vec2 uv = d.xz / (d.y + 0.15) * 2.6 - uWindDir.xz * uTime * uSpeed;
+        float lo = mix(0.64, 0.2, uCover);
+        float a = smoothstep(lo, lo + 0.2, fbm(uv));
+        float thick = smoothstep(lo, lo + 0.42, fbm(uv + uSunDir.xz * 0.3));
+        vec3 c = mix(uCol, uShade, thick * 0.85);
+        c += uSunCol * pow(max(dot(d, uSunDir), 0.0), 6.0) * (1.0 - thick) * 0.7 + uFlash * vec3(0.75, 0.8, 1.0);
+        // 지평선 쪽은 늘어나 보이므로 지평선 색에 묻고 흐리게
+        c = mix(uHorizon, c, smoothstep(0.0, 0.25, d.y));
+        gl_FragColor = vec4(c, a * uOpacity * smoothstep(0.0, 0.08, d.y));
+        #include <colorspace_fragment>
+      }`,
+    side: THREE.BackSide, transparent: true, depthWrite: false, fog: false, toneMapped: false,
+  }));
+  cloudLayer.renderOrder = -0.5;
+  scene.add(cloudLayer);
+
   // 뭉게구름 (평면 그림 여러 장)
   const clouds = [];
   {
     const r = mulberry32(21);
-    const texs = [cloudTexture(1), cloudTexture(2), cloudTexture(3), cloudTexture(4)];
+    const texs = [1, 2, 3, 4, 5, 6].map(cloudTexture);
     for (let i = 0; i < 64; i++) {
-      const mat = new THREE.SpriteMaterial({ map: texs[i % 4], transparent: true, depthWrite: false, fog: false, opacity: 0, toneMapped: false });
+      const mat = new THREE.SpriteMaterial({ map: texs[i % texs.length], transparent: true, depthWrite: false, fog: false, opacity: 0, toneMapped: false });
       const sp = new THREE.Sprite(mat);
       const w = 50 + r() * 110;
-      sp.scale.set(w, w * (0.35 + r() * 0.15), 1);
+      sp.scale.set(w, w * (0.45 + r() * 0.15), 1);
       sp.userData = { ang: (r() - 0.5) * 2.6, dist: 300 + r() * 320, h: 20 + r() * r() * 230, order: r(), speed: 0.6 + r() * 0.8 };
       sp.renderOrder = 0;
       clouds.push(sp); scene.add(sp);
@@ -599,6 +662,7 @@ heroRest.lookAt(heroRest.position.clone().add(CLOSE.pos.clone().sub(perch).norma
     grass.count = t.grass;
     leaves.count = Math.floor(leafSpots.length * t.leaf);
     rain.setMax(t.rain); snowFx.setMax(t.snow);
+    cloudLayer.material.uniforms.uOct.value = t.cloudOct;
     const shadows = t.shadow > 0;
     renderer.shadowMap.enabled = shadows;
     sun.castShadow = shadows;
@@ -628,7 +692,7 @@ heroRest.lookAt(heroRest.position.clone().add(CLOSE.pos.clone().sub(perch).norma
     return { h, elev, dir };
   }
 
-  const tmpC = new THREE.Color();
+  const tmpC = new THREE.Color(), _cc = new THREE.Color(), _cv = new THREE.Vector3();
   function applyLook(dt) {
     const k = 1 - Math.exp(-dt * 1.6);
     for (const key of NUM_KEYS) cur[key] += (target[key] - cur[key]) * k;
@@ -679,6 +743,7 @@ heroRest.lookAt(heroRest.position.clone().add(CLOSE.pos.clone().sub(perch).norma
     if (goldK > 0) cloudCol.lerp(new THREE.Color('#ffd2a8'), goldK * 0.5 * clear);
     cloudCol.multiplyScalar(1 - nightK * 0.94);
     const speed = (0.004 + cur.wind * 0.02) * dt;
+    const rimK = dayK * clear;
     for (const sp of clouds) {
       const d = sp.userData;
       d.ang += speed * d.speed * (reduced ? 0.2 : 1);
@@ -686,9 +751,25 @@ heroRest.lookAt(heroRest.position.clone().add(CLOSE.pos.clone().sub(perch).norma
       sp.position.set(WIDE.pos.x + Math.sin(d.ang) * d.dist, d.h, WIDE.pos.z - Math.cos(d.ang) * d.dist);
       const show = M.smoothstep(cur.cover - d.order, -0.05, 0.12);
       sp.material.opacity = show * (0.75 + cur.dome * 0.2) * (1 - nightK * 0.5);
-      sp.material.color.copy(cloudCol);
+      // 해 쪽에 있는 구름은 가장자리로 빛이 비쳐 밝아진다
+      const rim = rimK > 0 ? Math.pow(Math.max(0, _cv.copy(sp.position).sub(cam.pos).normalize().dot(lightDir)), 6) * rimK : 0;
+      sp.material.color.copy(cloudCol).multiplyScalar(1 + rim * 0.45);
       sp.visible = sp.material.opacity > 0.01;
     }
+
+    // 높은 구름층: 흐린 날(구름층 1)엔 하늘을 덮고, 맑은 날엔 옅게. 안개 낀 날은 하늘이 뿌예서 뺀다.
+    const overK = M.smoothstep(cur.dome, 0.7, 1.0);
+    const cu = cloudLayer.material.uniforms;
+    cu.uTime.value = elapsed;
+    cu.uSpeed.value = (0.006 + cur.wind * 0.03) * (reduced ? 0.2 : 1);
+    cu.uCover.value = Math.min(1, cur.cover * 0.7 + overK * 0.35);
+    cu.uOpacity.value = (0.6 + 0.35 * overK) * (1 - M.smoothstep(cur.fogD, 0.025, 0.04)) * (1 - nightK * 0.3);
+    cu.uCol.value.copy(cloudCol);
+    cu.uShade.value.copy(cloudCol).multiplyScalar(0.62).lerp(_cc.set('#5b6878').multiplyScalar(1 - nightK * 0.9), 0.25);
+    cu.uHorizon.value.copy(scene.fog.color);
+    cu.uSunDir.value.copy(lightDir);
+    cu.uSunCol.value.copy(sun.color).multiplyScalar(rimK * 0.8);
+    cu.uFlash.value = flash * 0.5;
 
     rainbow.material.uniforms.uOpacity.value = cur.rainbow * dayK;
     rainbow.visible = cur.rainbow > 0.01;
