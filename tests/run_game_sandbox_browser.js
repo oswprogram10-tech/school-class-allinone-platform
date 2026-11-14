@@ -24,7 +24,9 @@ const ITEMS = ['cookie', 'parentDocument', 'localStorage', 'fetch'];
 const CASES = {
   content: '/api/games/probe/content/probe.html',
   play: '/play/probe/probe.html',
-  games: '/games/probe/probe.html'
+  games: '/games/probe/probe.html',
+  // No restricting headers: proves the probe itself can reach every item.
+  control: '/control/probe/probe.html'
 };
 
 // Windows Chrome spawns renderer/helper children; tear down the whole tree.
@@ -185,7 +187,8 @@ function cdp(wsUrl) {
     resources.servers = await startServers({
       content: contentHeaders(),
       play: hostingHeaders('/play/**'),
-      games: hostingHeaders('/games/**')
+      games: hostingHeaders('/games/**'),
+      control: {}
     });
     resources.chrome = await chromeLaunch();
     const targets = await (await fetch(`http://127.0.0.1:${resources.chrome.port}/json/list`)).json();
@@ -212,7 +215,10 @@ function cdp(wsUrl) {
         const reached = probes[name][item] === true;
         const gap = KNOWN_GAPS[`${name}:${item}`];
         let status;
-        if (reached && gap) status = `KNOWN GAP ${gap}`;
+        if (name === 'control') {
+          if (reached) status = 'ok (probe works)';
+          else { status = `FAIL control probe could not reach ${item}`; failures += 1; }
+        } else if (reached && gap) status = `KNOWN GAP ${gap}`;
         else if (reached) { status = 'FAIL open but required to be blocked'; failures += 1; }
         else if (gap) { status = `FAIL gap ${gap} is closed: remove known gap`; failures += 1; }
         else status = 'blocked';
@@ -221,7 +227,7 @@ function cdp(wsUrl) {
     }
     for (const key of Object.keys(KNOWN_GAPS)) {
       const [name, item] = key.split(':');
-      if (!CASES[name] || !ITEMS.includes(item)) { console.log('FAIL unknown KNOWN_GAPS key ' + key); failures += 1; }
+      if (!CASES[name] || name === 'control' || !ITEMS.includes(item)) { console.log('FAIL unknown KNOWN_GAPS key ' + key); failures += 1; }
     }
   } catch (error) {
     console.error('ERROR ' + (error && error.message || error));

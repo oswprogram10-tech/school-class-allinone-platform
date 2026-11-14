@@ -39,6 +39,20 @@ def parse_csp(value):
     return result
 
 
+def gap_status(status, body, *, closed, open_=(200,)):
+    """Classify a response for a known-gap test.
+
+    closed status -> return (test passes, so known_gap reports the gap closed);
+    open status -> AssertionError (known gap stays a skip);
+    anything else -> RuntimeError so a broken setup shows as an error, not a skip.
+    """
+    if status in closed:
+        return
+    if status in open_:
+        raise AssertionError(f"gap still open: status {status}")
+    raise RuntimeError(f"unexpected status {status}: {body!r}")
+
+
 def hosting_headers(source):
     """Headers for a hosting source: the global '**' rule overridden by the source rule.
 
@@ -79,6 +93,19 @@ class KnownGapDecoratorTests(unittest.TestCase):
         with self.assertRaises(AssertionError) as caught:
             check()
         self.assertIn("gap S9 is closed: remove @known_gap", str(caught.exception))
+
+
+class GapStatusTests(unittest.TestCase):
+    def test_closed_status_returns(self):
+        self.assertIsNone(gap_status(401, b"", closed=(401,)))
+
+    def test_open_status_is_assertion_error(self):
+        with self.assertRaises(AssertionError):
+            gap_status(200, b"", closed=(401,))
+
+    def test_other_status_is_runtime_error(self):
+        with self.assertRaises(RuntimeError):
+            gap_status(500, b"boom", closed=(401,))
 
 
 class ParseCspTests(unittest.TestCase):
@@ -251,24 +278,24 @@ class GameContentAccessEmulatorTests(GameEmulatorFixture, unittest.TestCase):
 
     @known_gap("S4", "content served without auth")
     def test_content_requires_login(self):
-        status, _, _ = self.content(self.game_a)
-        self.assertEqual(status, 401)
+        status, body, _ = self.content(self.game_a)
+        gap_status(status, body, closed=(401,))
 
     @known_gap("S4", "content not class-scoped")
     def test_content_is_class_scoped(self):
-        status, _, _ = self.content(self.game_a, self.student_out["cookie"])
-        self.assertIn(status, (403, 404))
+        status, body, _ = self.content(self.game_a, self.student_out["cookie"])
+        gap_status(status, body, closed=(403, 404))
 
     @known_gap("S5", "reviewer takedown does not stop installed copies")
     def test_reviewer_takedown_blocks_new_start(self):
         status, body, _ = self.call(f"/api/games/{self.game_b}/start", "POST",
                                     {"class_id": self.class_id}, cookie=self.receiver["cookie"])
-        self.assertIn(status, (403, 404, 409, 410), body)
+        gap_status(status, body, closed=(403, 404, 409, 410))
 
     @known_gap("S5", "reviewer takedown does not stop installed copies")
     def test_reviewer_takedown_blocks_content(self):
-        status, _, _ = self.content(self.game_b, self.student_in["cookie"])
-        self.assertIn(status, (403, 404, 409, 410))
+        status, body, _ = self.content(self.game_b, self.student_in["cookie"])
+        gap_status(status, body, closed=(403, 404, 409, 410))
 
 
 if __name__ == "__main__":
