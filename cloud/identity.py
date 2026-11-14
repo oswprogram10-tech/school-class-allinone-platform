@@ -388,6 +388,8 @@ class IdentityService:
             teacher_ref = self.db.collection("teachers").document(app_user_id)
             email_ref = self.db.collection("teacherEmails").document(_email_key(email))
             recovery_ref = self.db.collection("teacherRecovery").document(uid)
+            # New teachers add built-in games from the marketplace (see game_service).
+            library_ref = self.db.collection("teacherGameLibrary").document(app_user_id)
             transaction = self.db.transaction()
 
             @self._transactional
@@ -399,6 +401,8 @@ class IdentityService:
                 tx.create(email_ref, {"uid": uid, "active": True})
                 tx.create(recovery_ref, {"salt": salt, "code_hash": _password_hash(recovery_code, salt),
                                          "revision": 1, "created_at": created_at})
+                tx.set(library_ref, {"builtin_ids": [], "created_at": created_at.isoformat(),
+                                     "updated_at": created_at.isoformat()})
 
             create_profile(transaction)
         except Exception:

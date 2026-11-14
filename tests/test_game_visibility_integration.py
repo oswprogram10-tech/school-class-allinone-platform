@@ -470,6 +470,8 @@ class GameVisibilityIntegrationTests(MarketplaceTestBase):
         self.assertEqual(copy_res["copy"]["status"], "installed")
         self.assertTrue(copy_res["copy"]["runnable"])
         self.assertEqual(copy_res["assignment"]["assignment_status"], "published")
+        self.assertTrue(copy_res["visible_to_students"],
+                        "a published game reflection must not be reported as a draft")
         self.assertEqual(copy_res["assignment"]["class_id"], "class_b_static")
 
     # --------------------------------------------------------------------------
@@ -514,7 +516,8 @@ class GameVisibilityIntegrationTests(MarketplaceTestBase):
 
         # Now searchable in marketplace
         res = self.market.search(TEACHER_B, {"type": ["game"], "q": ["분수"]})
-        self.assertEqual(len(res["items"]), 1)
+        shared = [item for item in res["items"] if item.get("source_type") != "builtin"]
+        self.assertEqual(len(shared), 1)
 
     # --------------------------------------------------------------------------
     # 7. 게시 철회, 배포 철회, 거절된 자료는 새 조회·다운로드가 차단된다.

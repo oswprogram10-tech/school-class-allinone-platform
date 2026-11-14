@@ -310,6 +310,51 @@ BUILTIN_GAMES = {
     },
 }
 
+# Built-in games reach a teacher's game console through the marketplace.
+# ``teacherGameLibrary/{teacher_id}.builtin_ids`` lists the built-ins a teacher
+# has added. Accounts created before the library existed have no document and
+# keep every built-in; new accounts start with an empty document.
+TEACHER_GAME_LIBRARY = "teacherGameLibrary"
+BUILTIN_MARKET_PREFIX = "builtin-"
+BUILTIN_MARKET_PUBLISHED_AT = "2026-11-14T00:00:00+00:00"
+BUILTIN_MARKET_INFO = {
+    "question-quiz": ("교사가 준비한 문항 세트로 학급 전체가 함께 푸는 퀴즈 활동입니다.", "문항 활동"),
+    "class-goal": ("학생들이 문항을 풀며 학급 공동 목표를 함께 채우는 활동입니다.", "문항 활동"),
+    "drawer-sort": ("단어와 사물을 알맞은 서랍에 정리하는 게임입니다.", "브라우저 게임"),
+    "shape-clippers": ("도형을 잘라 맞추는 초등 수학 도형 퍼즐입니다.", "브라우저 게임"),
+    "edu-road": ("우리 고장의 길과 교통망을 설계하는 사회·실과 시뮬레이션입니다.", "브라우저 게임"),
+    "colorful-lab": ("마법 물감으로 과학 연구소를 되살리는 게임입니다.", "브라우저 게임"),
+    "alley8": ("학급 방을 열고 함께 하는 3D 루프 퍼즐 게임입니다.", "함께 하는 게임"),
+    "donut": ("학급 방을 열고 함께 하는 2.5D 물리 배틀 게임입니다.", "함께 하는 게임"),
+    "pico": ("학급 방을 열고 친구들과 협동하는 2D 액션 게임입니다.", "함께 하는 게임"),
+    "edu-runner-3d": ("학급 방을 열고 함께 하는 3D 달리기 게임입니다.", "함께 하는 게임"),
+    "eduworld-3d": ("학급 방을 열고 함께 하는 3D 게임입니다.", "함께 하는 게임"),
+    "fraction_blitz": ("제한 시간 안에 분수 계산 문제를 빠르게 푸는 게임입니다.", "브라우저 게임"),
+    "word_match": ("교과 핵심 개념과 뜻을 짝짓는 게임입니다.", "브라우저 게임"),
+}
+
+
+def builtin_market_id(game_id):
+    return BUILTIN_MARKET_PREFIX + game_id
+
+
+def builtin_game_from_market_id(market_id):
+    """Return the built-in game id for a marketplace id, or None."""
+    text = str(market_id or "")
+    if not text.startswith(BUILTIN_MARKET_PREFIX):
+        return None
+    game_id = text[len(BUILTIN_MARKET_PREFIX):]
+    return game_id if game_id in BUILTIN_GAMES else None
+
+
+def builtin_play_kind(spec):
+    if spec.get("content_mode"):
+        return "content"
+    if spec.get("runtime_type") in {"bundled-engine", "server"}:
+        return "together"
+    return "browser"
+
+
 PLACEHOLDER_CATALOG_REASON = "게임 콘텐츠가 아직 구현되지 않아 설치할 수 없습니다."
 
 APPROVED_CATALOG = [
@@ -689,6 +734,76 @@ class GameService:
                                 403, "MODULE_OWNER_REQUIRED")
         return module
 
+    # --------------------------------------------------------------------------
+    # Built-in game library (which built-ins appear in a teacher's console)
+    # --------------------------------------------------------------------------
+    def builtin_library_ids(self, actor):
+        """Built-in game ids in this teacher's console, in BUILTIN_GAMES order."""
+        snap = self.db.collection(TEACHER_GAME_LIBRARY).document(actor["id"]).get()
+        if not snap.exists:
+            # Accounts from before the library existed keep every built-in.
+            return list(BUILTIN_GAMES)
+        stored = (snap.to_dict() or {}).get("builtin_ids")
+        stored = set(stored) if isinstance(stored, list) else set()
+        return [game_id for game_id in BUILTIN_GAMES if game_id in stored]
+
+    def builtin_in_library(self, actor, game_id):
+        return game_id in self.builtin_library_ids(actor)
+
+    def _require_builtin_in_library(self, actor, game_id):
+        if game_id in BUILTIN_GAMES and not self.builtin_in_library(actor, game_id):
+            raise IdentityError("마켓플레이스에서 이 게임을 게임 관제실에 담은 뒤 수업을 열 수 있습니다.",
+                                409, "BUILTIN_NOT_IN_LIBRARY")
+
+    def set_builtin_in_library(self, actor, game_id, present):
+        """Add a built-in to (or remove it from) the teacher's game console."""
+        self._teacher_uid(actor)
+        game_id = _safe_id(game_id, "게임 ID")
+        if game_id not in BUILTIN_GAMES:
+            raise IdentityError("기본 제공 게임을 찾을 수 없습니다.", 404, "BUILTIN_GAME_NOT_FOUND")
+        if not present:
+            running = (self.db.collection("gameRooms")
+                       .where("teacher_id", "==", actor["id"])
+                       .where("game_id", "==", game_id)
+                       .where("status", "==", "running").limit(1).stream())
+            if any(True for _ in running):
+                raise IdentityError("진행 중인 학급 방을 먼저 닫은 뒤 관제실에서 뺄 수 있습니다.",
+                                    409, "GAME_ROOM_RUNNING")
+        current = set(self.builtin_library_ids(actor))
+        already = game_id in current
+        if present:
+            current.add(game_id)
+        else:
+            current.discard(game_id)
+        now_iso = datetime.now(timezone.utc).isoformat()
+        library_ref = self.db.collection(TEACHER_GAME_LIBRARY).document(actor["id"])
+        library_snap = library_ref.get()
+        created_at = ((library_snap.to_dict() or {}).get("created_at")
+                      if library_snap.exists else None) or now_iso
+        library_ref.set({
+            "builtin_ids": [key for key in BUILTIN_GAMES if key in current],
+            "created_at": created_at, "updated_at": now_iso,
+        })
+        return {"game_id": game_id, "in_library": bool(present),
+                "changed": already != bool(present),
+                "title": BUILTIN_GAMES[game_id]["title"]}
+
+    def builtin_catalog(self, actor, library=None):
+        """Every built-in with whether it is in this teacher's console."""
+        library = set(self.builtin_library_ids(actor) if library is None else library)
+        rows = []
+        for game_id, spec in BUILTIN_GAMES.items():
+            description, category = BUILTIN_MARKET_INFO.get(game_id, ("", ""))
+            rows.append({
+                "id": game_id, "market_id": builtin_market_id(game_id),
+                "title": spec["title"], "description": description, "category": category,
+                "runtime_type": spec.get("runtime_type", "static"),
+                "play_kind": builtin_play_kind(spec),
+                "content_mode": bool(spec.get("content_mode")),
+                "in_library": game_id in library,
+            })
+        return rows
+
     def get_status(self, actor, class_id=None):
         uid = self._teacher_uid(actor)
         if class_id:
@@ -701,9 +816,10 @@ class GameService:
         games_list = []
         installed_docs = {d.id: d.to_dict() for d in self.db.collection("gameModules").where("owner_id", "==", actor["id"]).stream()}
 
-        all_keys = list(BUILTIN_GAMES.keys())
+        library = self.builtin_library_ids(actor)
+        all_keys = list(library)
         for k in installed_docs:
-            if k not in all_keys:
+            if k not in all_keys and k not in BUILTIN_GAMES:
                 all_keys.append(k)
 
         for key in all_keys:
@@ -791,6 +907,7 @@ class GameService:
 
         return {
             "games": games_list,
+            "builtin_catalog": self.builtin_catalog(actor, library),
             "scopeMode": "multiple-classes-per-engine",
             "capabilities": {
                 "bundled_engine": engine_configured,
@@ -1186,6 +1303,7 @@ class GameService:
 
         if BUILTIN_GAMES.get(game_id, {}).get("content_mode"):
             raise IdentityError("문항 게임은 교사 문항 세트와 모드를 선택해 시작해 주세요.", 409, "CONTENT_SESSION_REQUIRED")
+        self._require_builtin_in_library(actor, game_id)
 
         if game_id not in BUILTIN_GAMES:
             module = self._owned_module(actor, game_id)

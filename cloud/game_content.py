@@ -195,6 +195,9 @@ class GameContentService:
         if game_id not in GAME_MODES:
             raise IdentityError("지원하지 않는 문항 게임 모드입니다.", 400, "GAME_MODE_UNSUPPORTED")
         teacher_id = self._teacher_class(actor, class_id)
+        if hasattr(self.games, "builtin_in_library") and not self.games.builtin_in_library(actor, game_id):
+            raise IdentityError("마켓플레이스에서 이 게임을 게임 관제실에 담은 뒤 수업을 열 수 있습니다.",
+                                409, "BUILTIN_NOT_IN_LIBRARY")
         set_ref = self.db.collection("gameContentSets").document(set_id)
         set_snap = set_ref.get()
         content_set = set_snap.to_dict() if set_snap.exists else None

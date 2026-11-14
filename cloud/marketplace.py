@@ -24,6 +24,15 @@ from .identity import IdentityError
 from .marketplace_payments import (has_active_entitlement, require_marketplace_access,
                                    test_price_krw)
 
+BUILTIN_GAME_VERSION = "1.0.0"
+
+
+def _game_assignment_visible(assignment):
+    """Game reflection assignments report ``assignment_status``, not ``status``."""
+    status = assignment.get("assignment_status") or assignment.get("status")
+    return status == "published"
+
+
 def shared_game_storage_prefix(share_id, package_hash):
     """Shared game ZIP location; mirrors the existing game-service storage contract."""
     if not re.fullmatch(r"[0-9a-f]{32}", str(share_id or "")):
@@ -195,6 +204,43 @@ class MarketplaceService:
                 or not self.games._share_submission_is_current(share)):
             return None
         return share
+
+    # ------------------------------------------------------- built-in games
+    @staticmethod
+    def _builtin_game_id(share_id):
+        from .game_service import builtin_game_from_market_id
+        return builtin_game_from_market_id(share_id)
+
+    @staticmethod
+    def _builtin_share(game_id):
+        from .game_service import BUILTIN_GAMES, BUILTIN_MARKET_INFO, BUILTIN_MARKET_PUBLISHED_AT
+        spec = BUILTIN_GAMES[game_id]
+        description, category = BUILTIN_MARKET_INFO.get(game_id, ("", ""))
+        tags = ["기본 제공"]
+        return {"title": spec["title"], "description": description, "category": category,
+                "subject": "", "grade_band": "", "unit": "", "tags": tags,
+                "review_status": "approved", "source_type": "builtin",
+                "published_at": BUILTIN_MARKET_PUBLISHED_AT,
+                "search_blob": search_blob_from_fields(spec["title"], description, "", "", "",
+                                                       tags, category)}
+
+    def _builtin_row(self, game_id, library):
+        from .game_service import BUILTIN_GAMES, builtin_market_id, builtin_play_kind
+        share = self._builtin_share(game_id)
+        return {
+            "type": "game", "id": builtin_market_id(game_id), "builtin_game_id": game_id,
+            "title": share["title"], "description": share["description"],
+            "subject": "", "grade_band": "", "category": share["category"],
+            "tags": list(share["tags"]), "runtime": "builtin",
+            "play_kind": builtin_play_kind(BUILTIN_GAMES[game_id]),
+            "source_type": "builtin", "ready_to_run": True, "is_published": True,
+            "can_download": False, "can_run": True, "not_ready_reason": None,
+            "version": BUILTIN_GAME_VERSION, "package_bytes": None, "file_count": None,
+            "published_at": share["published_at"], "is_owner": False, "content_sha256": "",
+            "fit": self._fit(share, "game"), "in_library": game_id in library,
+            "payment_required": False, "can_access": True, "purchase_available": False,
+            "price_krw": None, "payment_status": "free",
+        }
 
     @staticmethod
     def _blob(share):
@@ -772,7 +818,9 @@ class MarketplaceService:
                 return False
             if category and category not in normalize_search_text(row["category"]):
                 return False
-            if runtime and row["runtime"] != runtime:
+            if runtime and row["runtime"] != runtime and not (
+                    row["runtime"] == "builtin" and runtime == "static"
+                    and row.get("play_kind") == "browser"):
                 return False
             if ready == "ready" and not row["ready_to_run"]:
                 return False
@@ -849,6 +897,18 @@ class MarketplaceService:
             page.extend(mat_res.get("items", []))
             page.sort(key=lambda r: r.get("published_at") or r.get("created_at") or "", reverse=True)
             page = page[:page_size]
+        if (want_games and not q("cursor") and not qtype and not bundle
+                and not any(fit_filters.values())):
+            # Built-in games are a fixed set, listed once at the top of the first page.
+            # They carry no problem or classroom-fit metadata, so those filters skip them.
+            from .game_service import BUILTIN_GAMES
+            library = set(self.games.builtin_library_ids(actor))
+            builtin_rows = []
+            for game_id in BUILTIN_GAMES:
+                row = self._builtin_row(game_id, library)
+                if game_matches(row, self._builtin_share(game_id)):
+                    builtin_rows.append(row)
+            page = builtin_rows + page
         next_cursor = None
         returned_by_type = {
             key: [(row, pair) for entry_key, row, pair in returned if entry_key == key]
@@ -911,6 +971,12 @@ class MarketplaceService:
             detail.update(payment)
             return detail
         if kind == "game":
+            builtin_id = self._builtin_game_id(share_id)
+            if builtin_id:
+                detail = self._builtin_row(builtin_id, self.games.builtin_library_ids(actor))
+                detail["package"] = None
+                detail["problem_count"] = None
+                return detail
             share = self._game_share_doc(actor, str(share_id or ""))
             if share:
                 payment = self._payment_info(actor, kind, share_id, share)
@@ -1059,6 +1125,9 @@ class MarketplaceService:
             return {"data": data, "filename": filename, "content_type": content_type,
                     "sha256": digest, "size": len(data)}
 
+        if kind == "game" and self._builtin_game_id(share_id):
+            raise IdentityError("기본 제공 게임은 파일로 내려받지 않고 게임 관제실에 담아 사용합니다.",
+                                400, "BUILTIN_DOWNLOAD_UNSUPPORTED")
         if kind == "game":
             share = self._game_share_doc(actor, share_id)
             if share:
@@ -1978,7 +2047,51 @@ class MarketplaceService:
             "visible_to_students": (assignment.get("status") == "published"),
         }
 
+    def _copy_builtin_and_assign(self, actor, builtin_id, share_id, payload, job):
+        """Add a built-in game to the teacher's console, then assign a reflection."""
+        from .game_service import BUILTIN_GAMES
+        title = BUILTIN_GAMES[builtin_id]["title"]
+        if payload.get("source_version") and payload["source_version"] != BUILTIN_GAME_VERSION:
+            raise IdentityError("미리 본 자료 버전과 현재 게시 버전이 다릅니다. 새로 고쳐 주세요.",
+                                409, "VERSION_MISMATCH")
+        progress = job.get("progress") or {}
+        if not progress.get("module_id"):
+            self.games.set_builtin_in_library(actor, builtin_id, True)
+            progress = {"module_id": builtin_id,
+                        "source": {"title": title, "version": BUILTIN_GAME_VERSION,
+                                   "content_sha256": "", "source_module_id": builtin_id,
+                                   "source_type": "builtin"}}
+            self._set_copy_job(job["job_id"], progress=progress)
+        assignment = progress.get("assignment")
+        if not assignment:
+            assignment = self.learning.assign_game_reflection(actor, {
+                "class_id": payload.get("class_id"), "game_id": builtin_id,
+                "title": payload.get("title") or "게임에서 배운 점",
+                "prompt": payload.get("prompt") or "게임을 하면서 새롭게 알게 된 사실이나 친구와 협동한 경험을 적어 보세요.",
+                "starts_at": payload.get("starts_at"), "due_at": payload.get("due_at"),
+                "student_id": payload.get("student_id"),
+                "allow_late": payload.get("allow_late") is True,
+                "draft": payload.get("draft") is True,
+            })
+            progress["assignment"] = assignment
+            self._set_copy_job(job["job_id"], progress=progress)
+        return {
+            "type": "game", "share_id": share_id, "source": progress["source"],
+            "copy": {"module_id": builtin_id, "status": "installed", "runnable": True,
+                     "approval_basis": "builtin", "install_contract": "builtin_library"},
+            "assignment": assignment,
+            "review": {
+                "required": False, "draft": False, "forced_draft": False,
+                "source_status": "approved",
+                "message": "기본 제공 게임을 게임 관제실에 담고 성찰 활동을 학급에 배정했습니다.",
+            },
+            "visible_to_students": _game_assignment_visible(assignment),
+        }
+
     def _copy_game_and_assign(self, actor, teacher_id, share_id, payload, job, key):
+        builtin_id = self._builtin_game_id(share_id)
+        if builtin_id:
+            return self._copy_builtin_and_assign(actor, builtin_id, share_id, payload, job)
         share = self._game_share_doc(actor, share_id)
         server_source = None
         if not share:
@@ -2040,6 +2153,7 @@ class MarketplaceService:
                     "starts_at": payload.get("starts_at"), "due_at": payload.get("due_at"),
                     "student_id": payload.get("student_id"),
                     "allow_late": payload.get("allow_late") is True,
+                    "draft": payload.get("draft") is True,
                 })
                 progress["assignment"] = assignment
                 self._set_copy_job(job["job_id"], progress=progress)
@@ -2060,7 +2174,7 @@ class MarketplaceService:
                                 "배정했습니다. 수업 시작은 기존 게임 운영실의 실행 경로에서 "
                                 "이 설치 ID로 진행합니다."),
                 },
-                "visible_to_students": (assignment.get("status") == "published"),
+                "visible_to_students": _game_assignment_visible(assignment),
             }
 
         if not module_id:
@@ -2082,6 +2196,7 @@ class MarketplaceService:
                 "starts_at": payload.get("starts_at"), "due_at": payload.get("due_at"),
                 "student_id": payload.get("student_id"),
                 "allow_late": payload.get("allow_late") is True,
+                "draft": payload.get("draft") is True,
             })
             progress["assignment"] = assignment
             self._set_copy_job(job["job_id"], progress=progress)
@@ -2103,7 +2218,7 @@ class MarketplaceService:
                             "게임 사본을 설치했지만 승인 출처가 확인되지 않아 온라인 실행 "
                             "가능 여부를 보장하지 않습니다."),
             },
-            "visible_to_students": (assignment.get("status") == "published"),
+            "visible_to_students": _game_assignment_visible(assignment),
         }
 
     def copy_and_assign(self, actor, payload):

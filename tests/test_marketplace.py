@@ -59,6 +59,11 @@ def package_json(title, body="관찰 내용을 쓰세요.", attachments=None):
     return package
 
 
+def shared_only(items):
+    """Published shares only; the 13 built-in games are listed on every first page."""
+    return [item for item in items if item.get("source_type") != "builtin"]
+
+
 class MarketplaceTestBase(unittest.TestCase):
     def setUp(self):
         self.db = MockFirestore()
@@ -246,7 +251,7 @@ class MarketplaceApiWiringTests(MarketplaceTestBase):
         self.seed_approved_submission(TEACHER_A, game_id, game)
         status, payload = self.request("/api/marketplace/search?type=all")
         self.assertEqual(status, 200, payload)
-        self.assertEqual({(item["type"], item["id"]) for item in payload["items"]},
+        self.assertEqual({(item["type"], item["id"]) for item in shared_only(payload["items"])},
                          {("problem", problem_id), ("game", game_id)})
         for kind, share_id in (("problem", problem_id), ("game", game_id)):
             status, detail = self.request(f"/api/marketplace/item?type={kind}&id={share_id}")
@@ -319,7 +324,7 @@ class MarketplaceSearchTests(MarketplaceTestBase):
             if cursor:
                 query["cursor"] = [cursor]
             result = self.market.search(TEACHER_B, query)
-            for item in result["items"]:
+            for item in shared_only(result["items"]):
                 seen.append((item["type"], item["id"]))
             pages += 1
             cursor = result["next_cursor"]
@@ -347,7 +352,7 @@ class MarketplaceSearchTests(MarketplaceTestBase):
         self.assertTrue(all(item["problem_count"] == 1 for item in single["items"]))
         self.assertTrue(all(item["problem_count"] > 1 for item in bundled["items"]))
         games = self.market.search(TEACHER_B, {"type": ["game"], "runtime": ["static"], "page_size": ["50"]})
-        self.assertEqual(len(games["items"]), 1)
+        self.assertEqual(len(shared_only(games["items"])), 1)
 
     def test_legacy_documents_without_search_blob_stay_searchable(self):
         self.seed_problem_share(TEACHER_A, 1, stale_blob=True, description="빛의 직진 설명")
@@ -356,7 +361,7 @@ class MarketplaceSearchTests(MarketplaceTestBase):
 
     def test_owner_flag_and_role_requirements(self):
         self.seed_problem_share(TEACHER_A, 1)
-        rows = self.market.search(TEACHER_A, {"page_size": ["10"]})["items"]
+        rows = shared_only(self.market.search(TEACHER_A, {"page_size": ["10"]})["items"])
         self.assertTrue(rows[0]["is_owner"])
         rows_b = self.market.search(TEACHER_B, {"page_size": ["10"]})["items"]
         self.assertFalse(rows_b[0]["is_owner"])
@@ -706,7 +711,7 @@ class MarketplaceReviewFixTests(MarketplaceTestBase):
                 "updated_at": NOW - timedelta(minutes=index)})
         result = self.market.search(TEACHER_B, {"qtype": ["multiple_choice"], "page_size": ["10"]})
         self.assertEqual([item["title"] for item in result["items"]], ["유형 시험 2"])
-        all_rows = self.market.search(TEACHER_B, {"page_size": ["10"]})["items"]
+        all_rows = shared_only(self.market.search(TEACHER_B, {"page_size": ["10"]})["items"])
         self.assertEqual(len(all_rows), 3, "empty filter keeps every type")
 
     def test_ready_filter_changes_game_results(self):
@@ -714,7 +719,7 @@ class MarketplaceReviewFixTests(MarketplaceTestBase):
         self.seed_approved_submission(TEACHER_A, share_id, record)
         ready = self.market.search(TEACHER_B, {"type": ["game"], "ready": ["ready"], "page_size": ["10"]})
         source = self.market.search(TEACHER_B, {"type": ["game"], "ready": ["source"], "page_size": ["10"]})
-        self.assertEqual(len(ready["items"]), 1)
+        self.assertEqual(len(shared_only(ready["items"])), 1)
         self.assertEqual(len(source["items"]), 0)
 
     def test_game_rows_carry_the_local_compat_verdict(self):
@@ -1095,7 +1100,7 @@ class MarketplaceFitFilterTests(MarketplaceTestBase):
 
     def test_missing_metadata_is_reported_as_unknown_not_invented(self):
         share_id, _ = self.seed_problem_share(TEACHER_A, 7)
-        row = self.market.search(TEACHER_B, {"page_size": ["10"]})["items"][0]
+        row = shared_only(self.market.search(TEACHER_B, {"page_size": ["10"]})["items"])[0]
         fit = row["fit"]
         self.assertEqual(row["id"], share_id)
         self.assertEqual(fit["standards"], [])
@@ -1569,6 +1574,132 @@ class MarketplaceCopyAssignTests(MarketplaceTestBase):
         with self.assertRaises(IdentityError):
             self.market.copy_and_assign(TEACHER_A, self.payload(
                 share_id, "copy-noclass-1", class_id="other-class"))
+
+
+class MarketplaceBuiltinGameTests(MarketplaceTestBase):
+    """Built-in games are listed in the marketplace and added to a teacher's console."""
+
+    def new_teacher(self, teacher):
+        # Accounts created after the library exists start with an empty document.
+        self.db.collection("teacherGameLibrary").document(teacher["id"]).set(
+            {"builtin_ids": [], "created_at": NOW.isoformat()})
+
+    def console_builtins(self, teacher):
+        return [game["id"] for game in self.games.get_status(teacher)["games"] if game["is_builtin"]]
+
+    def builtin_rows(self, teacher, **filters):
+        query = {"page_size": ["50"]}
+        query.update({key: [value] for key, value in filters.items()})
+        return [row for row in self.market.search(teacher, query)["items"]
+                if row.get("source_type") == "builtin"]
+
+    def test_marketplace_lists_all_thirteen_builtin_games_once(self):
+        from cloud.game_service import BUILTIN_GAMES
+        self.assertEqual(len(BUILTIN_GAMES), 13)
+        rows = self.builtin_rows(TEACHER_B)
+        self.assertEqual([row["id"] for row in rows],
+                         ["builtin-" + game_id for game_id in BUILTIN_GAMES])
+        self.assertTrue(all(row["type"] == "game" and row["description"] for row in rows))
+        self.assertTrue(all(row["can_download"] is False for row in rows))
+        first = self.market.search(TEACHER_B, {"page_size": ["2"]})
+        if first["next_cursor"]:
+            later = self.market.search(TEACHER_B, {"page_size": ["2"], "cursor": [first["next_cursor"]]})
+            self.assertEqual(shared_only(later["items"]), later["items"],
+                             "built-in rows appear only on the first page")
+
+    def test_builtin_filters(self):
+        self.assertEqual(len(self.builtin_rows(TEACHER_B, type="game", runtime="static")), 6)
+        self.assertEqual(self.builtin_rows(TEACHER_B, type="game", runtime="server"), [])
+        self.assertEqual(self.builtin_rows(TEACHER_B, type="problem"), [])
+        self.assertEqual(self.builtin_rows(TEACHER_B, qtype="multiple_choice"), [])
+        self.assertEqual(self.builtin_rows(TEACHER_B, duration="unknown"), [])
+        found = self.builtin_rows(TEACHER_B, q="분수")
+        self.assertEqual([row["builtin_game_id"] for row in found], ["fraction_blitz"])
+
+    def test_existing_teacher_keeps_every_builtin_in_the_console(self):
+        from cloud.game_service import BUILTIN_GAMES
+        self.assertEqual(self.console_builtins(TEACHER_A), list(BUILTIN_GAMES))
+        self.assertTrue(all(row["in_library"] for row in self.builtin_rows(TEACHER_A)))
+
+    def test_new_teacher_adds_a_builtin_from_the_marketplace(self):
+        self.new_teacher(TEACHER_B)
+        self.seed_class(TEACHER_B, class_id="class_b")
+        self.assertEqual(self.console_builtins(TEACHER_B), [])
+        catalog = self.games.get_status(TEACHER_B)["builtin_catalog"]
+        self.assertEqual(len(catalog), 13)
+        self.assertFalse(any(row["in_library"] for row in catalog))
+        with self.assertRaises(IdentityError) as blocked:
+            self.games.start_game(TEACHER_B, "fraction_blitz", {"class_id": "class_b"})
+        self.assertEqual(blocked.exception.code, "BUILTIN_NOT_IN_LIBRARY")
+
+        detail = self.market.item(TEACHER_B, "game", "builtin-fraction_blitz")
+        self.assertFalse(detail["in_library"])
+        result = self.market.copy_and_assign(TEACHER_B, {
+            "type": "game", "id": "builtin-fraction_blitz", "reviewed": True,
+            "idempotency_key": "builtin-copy-1", "class_id": "class_b",
+            "source_version": detail["version"]})
+        self.assertFalse(result["duplicate"])
+        self.assertEqual(result["copy"]["module_id"], "fraction_blitz")
+        self.assertTrue(result["visible_to_students"])
+        self.assertEqual(self.console_builtins(TEACHER_B), ["fraction_blitz"])
+        assignment = self.db.collection("assignments").document(
+            result["assignment"]["assignment_id"]).get().to_dict()
+        self.assertEqual(assignment["class_id"], "class_b")
+        self.assertTrue(self.market.item(TEACHER_B, "game", "builtin-fraction_blitz")["in_library"])
+
+        repeated = self.market.copy_and_assign(TEACHER_B, {
+            "type": "game", "id": "builtin-fraction_blitz", "reviewed": True,
+            "idempotency_key": "builtin-copy-1", "class_id": "class_b",
+            "source_version": detail["version"]})
+        self.assertTrue(repeated["duplicate"])
+        self.assertEqual(repeated["assignment"]["assignment_id"],
+                         result["assignment"]["assignment_id"])
+
+    def test_draft_choice_keeps_the_game_reflection_hidden(self):
+        self.new_teacher(TEACHER_B)
+        self.seed_class(TEACHER_B, class_id="class_b")
+        result = self.market.copy_and_assign(TEACHER_B, {
+            "type": "game", "id": "builtin-word_match", "reviewed": True, "draft": True,
+            "idempotency_key": "builtin-draft-1", "class_id": "class_b"})
+        self.assertEqual(result["assignment"]["assignment_status"], "draft")
+        self.assertFalse(result["visible_to_students"])
+        assignment = self.db.collection("assignments").document(
+            result["assignment"]["assignment_id"]).get().to_dict()
+        self.assertEqual(assignment["status"], "draft")
+        self.assertEqual(self.console_builtins(TEACHER_B), ["word_match"])
+
+    def test_add_and_remove_without_assignment(self):
+        self.new_teacher(TEACHER_B)
+        added = self.games.set_builtin_in_library(TEACHER_B, "alley8", True)
+        self.assertTrue(added["changed"])
+        self.assertFalse(self.games.set_builtin_in_library(TEACHER_B, "alley8", True)["changed"])
+        self.games.set_builtin_in_library(TEACHER_B, "question-quiz", True)
+        self.assertEqual(self.console_builtins(TEACHER_B), ["question-quiz", "alley8"])
+        self.db.collection("gameRooms").document("alley8__class_b").set({
+            "game_id": "alley8", "class_id": "class_b", "teacher_id": TEACHER_B["id"],
+            "status": "running"})
+        with self.assertRaises(IdentityError) as running:
+            self.games.set_builtin_in_library(TEACHER_B, "alley8", False)
+        self.assertEqual(running.exception.code, "GAME_ROOM_RUNNING")
+        self.db.collection("gameRooms").document("alley8__class_b").update({"status": "stopped"})
+        self.games.set_builtin_in_library(TEACHER_B, "alley8", False)
+        self.assertEqual(self.console_builtins(TEACHER_B), ["question-quiz"])
+        with self.assertRaises(IdentityError) as unknown:
+            self.games.set_builtin_in_library(TEACHER_B, "not-a-game", True)
+        self.assertEqual(unknown.exception.code, "BUILTIN_GAME_NOT_FOUND")
+
+    def test_existing_teacher_can_remove_then_re_add(self):
+        from cloud.game_service import BUILTIN_GAMES
+        self.games.set_builtin_in_library(TEACHER_A, "donut", False)
+        self.assertNotIn("donut", self.console_builtins(TEACHER_A))
+        self.assertEqual(len(self.console_builtins(TEACHER_A)), 12)
+        self.games.set_builtin_in_library(TEACHER_A, "donut", True)
+        self.assertEqual(self.console_builtins(TEACHER_A), list(BUILTIN_GAMES))
+
+    def test_builtin_cannot_be_downloaded_as_a_file(self):
+        with self.assertRaises(IdentityError) as refused:
+            self.market.download(TEACHER_B, "game", "builtin-word_match")
+        self.assertEqual(refused.exception.code, "BUILTIN_DOWNLOAD_UNSUPPORTED")
 
 
 if __name__ == "__main__":

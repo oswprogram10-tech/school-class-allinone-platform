@@ -52,6 +52,7 @@
 .market-meta .fit-chip { background: var(--tg-accent-soft); color: var(--tg-accent-text); }
 .market-meta .fit-chip:first-of-type { background: var(--tg-surface-2); color: var(--tg-text-muted); }
 .market-meta .payment-chip { background: var(--tg-warning-soft); color: var(--tg-warning); font-weight: 700; }
+.market-meta .library-chip { background: var(--tg-accent-soft); color: var(--tg-accent-text); font-weight: 700; }
 .card-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 .card-foot .when { font-size: .78rem; color: var(--tg-text-muted); }
 .mine-tag { font-size: .75rem; color: var(--tg-accent-text); font-weight: 700; }
