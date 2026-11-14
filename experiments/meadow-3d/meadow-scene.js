@@ -27,7 +27,7 @@ export const WEATHER_KEYS = Object.keys(WEATHER);
 const TIERS = {
   high:   { grass: 60000, leaf: 1.0,  shadow: 2048, dpr: 2,    rain: 6000, snow: 4000, radial: 1, cloudOct: 5 },
   medium: { grass: 26000, leaf: 0.75, shadow: 1024, dpr: 1.5,  rain: 3000, snow: 2200, radial: 1, cloudOct: 4 },
-  low:    { grass: 9000,  leaf: 0.5,  shadow: 0,    dpr: 1,    rain: 1400, snow: 1000, radial: 0, cloudOct: 3 },
+  low:    { grass: 9000,  leaf: 0.4,  shadow: 0,    dpr: 1,    rain: 1400, snow: 1000, radial: 0, cloudOct: 3 },
 };
 export const TIER_KEYS = Object.keys(TIERS);
 
@@ -92,7 +92,8 @@ function patch(mat, U, kind) {
         float hk = clamp(ip.y / 12.0, 0.0, 1.0);
         vec3 wOff = uWindDir * (sin(uTime * 1.3 + ph) * 0.03 + uWind * (0.05 + 0.16 * gust) * (0.7 + 0.3 * sin(uTime * 3.1 + ph * 3.0))) * hk;
         wOff.y += sin(uTime * 1.7 + ph) * 0.015 * (0.4 + uWind);
-        transformed += transpose(wIM) * wOff * wInv * sc;
+        // 잎자루 끝(원점)은 가지에 붙어 있고 잎끝으로 갈수록 크게 흔들린다
+        transformed += transpose(wIM) * wOff * wInv * sc * (0.15 + 1.3 * position.y);
         transformed.z += sin(uTime * (5.0 + uWind * 9.0) + ph * 7.0) * 0.10 * (0.15 + uWind) * position.y;`;
     } else {
       wind = 'vH = 1.0;';
@@ -122,6 +123,20 @@ function patch(mat, U, kind) {
         outgoingLight += diffuseColor.rgb * uSunCol * vec3(1.15, 1.1, 0.55) * back * 0.32 * smoothstep(0.15, 1.0, vH) * vShade * (1.0 - uSnow);
         #include <opaque_fragment>`);
     }
+    if (kind === 'leaf') {
+      // 잎: 해를 등지고 보면 빛이 비쳐 연두색으로 밝아지고(투과), 앞면엔 약한 윤기(젖으면 더), 뒷면은 더 연하다
+      sh.fragmentShader = 'uniform vec3 uSunDir; uniform vec3 uSunCol;\n' + sh.fragmentShader
+        .replace('#include <color_fragment>', `#include <color_fragment>
+        if (!gl_FrontFacing) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11))) * vec3(1.05, 1.1, 0.85), 0.3) * 1.15;`)
+        .replace('#include <opaque_fragment>', `
+        vec3 sunV = normalize((viewMatrix * vec4(uSunDir, 0.0)).xyz);
+        vec3 viewV = normalize(vViewPosition);
+        float back = pow(max(dot(-viewV, sunV), 0.0), 3.0);
+        float thru = max(dot(-normal, sunV), 0.0);
+        outgoingLight += diffuseColor.rgb * uSunCol * vec3(0.8, 1.05, 0.4) * (back * 0.3 + thru * 0.07) * (1.0 - uSnow);
+        outgoingLight += uSunCol * pow(max(dot(normal, normalize(sunV + viewV)), 0.0), 28.0) * (0.05 + 0.2 * uWet) * (1.0 - uSnow);
+        #include <opaque_fragment>`);
+    }
     const snowExpr = {
       ground: 'uSnow',
       grass: 'uSnow * (0.55 + 0.4 * vH)',
@@ -138,20 +153,143 @@ function patch(mat, U, kind) {
 }
 
 // ---- 모양 만들기 ----------------------------------------------------------------
+// 잎 한 장: 잎 텍스처(가로:세로 1:2)를 붙이는 판. 원점 = 잎자루 끝(가지에 붙는 점), +y = 잎끝, +z = 잎 앞면.
+// 잎맥을 따라 살짝 V자로 접히고 끝으로 갈수록 아래로 처진다. 잎 모양은 텍스처의 투명도로 자른다.
 function leafGeometry() {
-  const s = new THREE.Shape();
-  s.moveTo(0, 0);
-  s.bezierCurveTo(0.22, 0.12, 0.26, 0.55, 0.0, 1.0);
-  s.bezierCurveTo(-0.26, 0.55, -0.22, 0.12, 0, 0);
-  const g = new THREE.ShapeGeometry(s, 6);
-  // 살짝 오목하게 휘어 평면 느낌을 줄인다
+  const g = new THREE.PlaneGeometry(0.5, 1, 2, 2);
+  g.translate(0, 0.5, 0);
   const p = g.attributes.position;
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i), y = p.getY(i);
-    p.setZ(i, x * x * 0.9 + Math.sin(y * Math.PI) * 0.05);
+    p.setZ(i, Math.abs(x) * 0.5 * M.smoothstep(y, 0.1, 0.35) - 0.14 * y * y);
   }
   g.computeVertexNormals();
   return g;
+}
+
+// 날아와 앉는 내 잎: 더 촘촘한 판(8×16)에 가장자리 물결. 비행 중에는 heroShape로 휘고 오므린다.
+function heroLeafGeometry() {
+  const g = new THREE.PlaneGeometry(0.5, 1, 8, 16);
+  g.translate(0, 0.5, 0);
+  const p = g.attributes.position, base = new Float32Array(p.count);
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), ax = Math.abs(x) / 0.25;
+    base[i] = Math.abs(x) * 0.5 * M.smoothstep(y, 0.1, 0.35) - 0.14 * y * y
+      + 0.012 * Math.sin(y * 31 + Math.sign(x) * 1.7) * M.smoothstep(ax, 0.25, 0.6) * M.smoothstep(y, 0.15, 0.3);
+    p.setZ(i, base[i]);
+  }
+  g.userData.baseZ = base;
+  g.computeVertexNormals();
+  return g;
+}
+// bend: 잎끝이 앞(+)·뒤(-)로 휨, cup: 잎 양옆이 오므라듦
+function heroShape(g, bend, cup) {
+  const p = g.attributes.position, base = g.userData.baseZ;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i);
+    p.setZ(i, base[i] + bend * y * y + cup * x * x * 4 * y);
+  }
+  p.needsUpdate = true;
+  g.computeVertexNormals();
+}
+
+// 잎 텍스처: 위가 잎끝, 아래 10%가 잎자루. 보통 잎은 밝은 중간톤이라 잎마다 다른 인스턴스 색이 곱해진다.
+// 잎맥은 밝게, 가장자리는 어둡게, 가장자리에 잔 톱니. 같은 잎맥으로 요철(노멀) 지도도 만든다.
+// hero(내 잎): 2배 해상도, 실제 초록으로 칠하고 곁맥 사이 그물맥과 밝은 테두리까지 그린다.
+function leafTextures(hero = false) {
+  const sc = hero ? 2 : 1, W = 256 * sc, H = 512 * sc, PET = 0.1;
+  const r = mulberry32(hero ? 23 : 17);
+  const canvas = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
+  const cc = canvas(), hc = canvas();
+  const x = cc.getContext('2d'), hx = hc.getContext('2d', { willReadFrequently: true });
+  const cx = W / 2, by = H * (1 - PET), L = by - H * 0.015;
+  const half = (t) => { // t: 0 잎밑 → 1 잎끝, 달걀꼴에 끝이 뾰족
+    const w = Math.pow(Math.sin(Math.PI * Math.pow(t, 0.75)), 0.85) * (1 - 0.25 * t);
+    return W * 0.33 * w * (t > 0.05 ? 1 - 0.05 * Math.abs(Math.sin(t * 44)) : 1);
+  };
+  const outline = (ctx) => {
+    ctx.beginPath(); ctx.moveTo(cx, by);
+    for (let i = 1; i <= 90 * sc; i++) { const t = i / (90 * sc); ctx.lineTo(cx + half(t), by - t * L); }
+    for (let i = 90 * sc - 1; i >= 0; i--) { const t = i / (90 * sc); ctx.lineTo(cx - half(t), by - t * L); }
+    ctx.closePath();
+  };
+  // 그물맥(내 잎만): 잎 안쪽의 짧은 선 조각들. 색과 요철 지도에 같은 선을 쓴다.
+  const net = [];
+  if (hero) {
+    while (net.length < 1400) {
+      const t = 0.04 + r() * 0.92, w = half(t) * 0.92, px = cx + (r() * 2 - 1) * w, py = by - t * L;
+      const a = r() * Math.PI, l = (5 + r() * 9) * sc * 0.6;
+      net.push([px, py, px + Math.cos(a) * l, py + Math.sin(a) * l]);
+    }
+  }
+  // 잎맥: 가운데 굵은 맥 + 양쪽으로 잎끝을 향해 휘는 곁맥
+  const veins = (ctx, mid, side, style, netStyle) => {
+    ctx.strokeStyle = style; ctx.lineCap = 'round';
+    for (let i = 0; i < 6; i++) { // 가운데 맥은 끝으로 갈수록 가늘게
+      ctx.lineWidth = mid * sc * (1 - i / 7);
+      ctx.beginPath(); ctx.moveTo(cx, by - L * i / 6 + 1); ctx.lineTo(cx, by - L * (i + 1) / 6 * 0.97); ctx.stroke();
+    }
+    for (let k = 0; k < 9; k++) {
+      const t0 = 0.07 + k * 0.095, t1 = Math.min(0.97, t0 + 0.15 + k * 0.004);
+      for (const s of [-1, 1]) {
+        const j = Math.sin(k * 12.9 + s * 3.1) * 0.01; // 색과 요철 지도에서 같은 자리
+        ctx.lineWidth = side * sc * (1 - k * 0.06);
+        ctx.beginPath();
+        ctx.moveTo(cx, by - (t0 + j) * L);
+        ctx.quadraticCurveTo(cx + s * half(t0) * 0.5, by - (t0 + 0.04 + j) * L, cx + s * half(t1) * 0.9, by - (t1 + j) * L);
+        ctx.stroke();
+      }
+    }
+    if (net.length) {
+      ctx.strokeStyle = netStyle; ctx.lineWidth = 0.8 * sc;
+      ctx.beginPath();
+      for (const [a, b, c2, d2] of net) { ctx.moveTo(a, b); ctx.lineTo(c2, d2); }
+      ctx.stroke();
+    }
+  };
+  // 색
+  x.save(); outline(x); x.clip();
+  const g = x.createLinearGradient(0, by, 0, by - L);
+  if (hero) { g.addColorStop(0, '#79c23f'); g.addColorStop(0.45, '#64b032'); g.addColorStop(1, '#4e962a'); } else { g.addColorStop(0, '#e2ebd2'); g.addColorStop(0.5, '#d6e3c8'); g.addColorStop(1, '#c9d8bb'); }
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  if (hero) { // 가운데 맥 둘레는 밝고 가장자리 쪽은 짙게
+    const side = x.createLinearGradient(cx - W * 0.33, 0, cx + W * 0.33, 0);
+    side.addColorStop(0, 'rgba(20,60,10,0.28)'); side.addColorStop(0.5, 'rgba(230,255,170,0.14)'); side.addColorStop(1, 'rgba(20,60,10,0.28)');
+    x.fillStyle = side; x.fillRect(0, 0, W, H);
+  }
+  for (let i = 0; i < 260 * sc; i++) { // 얼룩
+    x.fillStyle = r() < 0.5 ? 'rgba(255,255,225,0.07)' : 'rgba(60,80,30,0.07)';
+    x.beginPath(); x.arc(r() * W, r() * H, (3 + r() * 12) * sc, 0, Math.PI * 2); x.fill();
+  }
+  outline(x); x.lineWidth = 16 * sc; x.strokeStyle = hero ? 'rgba(25,60,12,0.4)' : 'rgba(60,80,35,0.28)'; x.stroke(); // 가장자리 어둡게
+  veins(x, 5, 2.2, hero ? 'rgba(220,245,165,0.85)' : 'rgba(250,250,210,0.75)', 'rgba(205,240,150,0.22)');
+  if (hero) { outline(x); x.lineWidth = 2.4 * sc; x.strokeStyle = 'rgba(215,240,160,0.45)'; x.stroke(); } // 얇고 밝은 잎 테두리
+  x.restore();
+  // 잎자루
+  x.fillStyle = hero ? '#8fb04c' : '#cfc58f';
+  // 멀리서도(밉맵) 투명 처리에 사라지지 않게 넉넉히 굵게
+  x.beginPath(); x.moveTo(cx - 7 * sc, H); x.lineTo(cx - 4 * sc, by + 4 * sc); x.lineTo(cx + 4 * sc, by + 4 * sc); x.lineTo(cx + 7 * sc, H); x.closePath(); x.fill();
+  // 요철: 잎맥은 살짝 파인 홈
+  hx.fillStyle = '#808080'; hx.fillRect(0, 0, W, H);
+  hx.filter = `blur(${1.2 * sc}px)`;
+  veins(hx, 6, 2.8, '#4a4a4a', '#6c6c6c');
+  hx.filter = 'none';
+  const src = hx.getImageData(0, 0, W, H).data, out = hx.createImageData(W, H), d = out.data;
+  const hAt = (px, py) => src[(Math.min(H - 1, Math.max(0, py)) * W + Math.min(W - 1, Math.max(0, px))) * 4] / 255;
+  const k = 3 * sc;
+  for (let py = 0; py < H; py++) {
+    for (let px = 0; px < W; px++) {
+      // 캔버스 y는 아래로, 텍스처 v는 위로 → v 방향 기울기는 위-아래
+      const nx = -(hAt(px + 1, py) - hAt(px - 1, py)) * k, ny = -(hAt(px, py - 1) - hAt(px, py + 1)) * k;
+      const l = Math.hypot(nx, ny, 1), o = (py * W + px) * 4;
+      d[o] = (nx / l * 0.5 + 0.5) * 255; d[o + 1] = (ny / l * 0.5 + 0.5) * 255; d[o + 2] = (1 / l * 0.5 + 0.5) * 255; d[o + 3] = 255;
+    }
+  }
+  hx.putImageData(out, 0, 0);
+  const map = new THREE.CanvasTexture(cc);
+  map.colorSpace = THREE.SRGBColorSpace;
+  const normal = new THREE.CanvasTexture(hc);
+  return { map, normal };
 }
 
 // 풀잎: 앞(+z)으로 살짝 휜 띠, 끝은 뾰족. 법선을 폭 방향 바깥으로 기울여 둥근 잎처럼 보이게 하되
@@ -274,7 +412,7 @@ function buildTree(seed, radialHigh) {
       const q = p.clone().addScaledVector(d, len / nSeg);
       segs.push({ a: p, b: q, ra: M.lerp(r0, r1, i / nSeg) * (depth === 0 && i === 0 ? 1.35 : 1), rb: M.lerp(r0, r1, (i + 1) / nSeg) });
       p = q; pts.push(q.clone());
-      if (depth >= 3) twigs.push({ pos: q.clone(), dir: d.clone(), depth });
+      if (depth >= 2) twigs.push({ pos: q.clone(), dir: d.clone(), depth });
     }
     if (depth >= MAX || r1 < 0.035) { tips.push({ pos: p.clone(), dir: d.clone(), depth, r: r1 }); return; }
     const kids = depth === 0 ? 5 : (depth < 3 ? 3 : 2) + (rand() < 0.45 ? 1 : 0);
@@ -531,33 +669,117 @@ export function createMeadowScene(canvas, opts = {}) {
     return _ap.addScaledVector(_ab, -t).length() < 0.42 + t * 0.35;
   }
 
-  // 잎
+  // 잔가지와 잎: 가지 끝마다 가늘어지는 잔가지 몇 개를 뻗고, 잎자루를 잔가지 양옆에 번갈아(어긋나기) 단다.
+  // 가지 끝 근처 잎은 작게(어린 잎). 확대 장면 시선을 가리는 잔가지·잎은 뺀다.
   const leafGeo = leafGeometry();
-  const leafSpots = [];
+  const leafTex = leafTextures();
+  leafTex.map.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+  const leafSpots = [], sprigGeos = [];
   {
     const r = mulberry32(31);
-    const dummy = new THREE.Object3D(), c = new THREE.Color(), n = new THREE.Vector3();
-    const add = (center, dir, count, spread, size) => {
-      for (let i = 0; i < count; i++) {
-        const off = new THREE.Vector3(r() - 0.5, r() - 0.5, r() - 0.5).multiplyScalar(spread * 2).addScaledVector(dir, spread * 0.4 * r());
-        dummy.position.copy(center).add(off);
-        if (blocksView(toWorld(dummy.position))) continue;
-        n.copy(off).normalize().addScaledVector(dir, 0.5); n.y += 0.6; n.normalize();
-        dummy.lookAt(dummy.position.clone().add(n));
-        dummy.rotateZ(r() * Math.PI * 2);
-        dummy.rotateX((r() - 0.5) * 0.8);
-        dummy.scale.setScalar(size * (0.75 + r() * 0.5));
-        dummy.updateMatrix();
-        const lum = 0.3 + 0.16 * M.clamp((dummy.position.y - 4) / 10, 0, 1) + r() * 0.1;
-        c.setHSL(0.21 + r() * 0.06, 0.6 + r() * 0.2, lum);
-        leafSpots.push({ m: dummy.matrix.clone(), c: c.clone(), k: r() });
-      }
+    const dummy = new THREE.Object3D(), c = new THREE.Color();
+    const UP = new THREE.Vector3(0, 1, 0), X = new THREE.Vector3(), Z = new THREE.Vector3(), basis = new THREE.Matrix4();
+    const rq = new THREE.Quaternion(), rm = new THREE.Matrix4(), mid = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1);
+    const rv = () => new THREE.Vector3(r() - 0.5, r() - 0.5, r() - 0.5);
+    const perp = (d) => new THREE.Vector3().crossVectors(d, Math.abs(d.y) > 0.9 ? new THREE.Vector3(1, 0, 0) : UP).normalize();
+    const twig = (a, b, ra, rb) => {
+      mid.addVectors(a, b).multiplyScalar(0.5);
+      if (blocksView(toWorld(mid)) || blocksView(toWorld(b))) return false;
+      const dir = new THREE.Vector3().subVectors(b, a), len = dir.length();
+      const g = new THREE.CylinderGeometry(rb, ra, len + ra, 4, 1, true);
+      rq.setFromUnitVectors(UP, dir.divideScalar(len));
+      g.applyMatrix4(rm.compose(mid, rq, one));
+      const uv = g.attributes.uv;
+      for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 0.25, uv.getY(i) * len / 1.6);
+      sprigGeos.push(g);
+      return true;
     };
-    for (const t of tree.tips) add(t.pos, t.dir, 46, 0.85, 0.44);
-    for (const t of tree.twigs) add(t.pos, t.dir, 14, 0.6, 0.4);
+    const H = new THREE.Vector3();
+    // 수관(잎이 모인 덩어리)의 가운데와 평균 반지름: 안쪽 잎일수록 그늘져 어둡게 해 부피감을 준다
+    const crownC = tree.tips.reduce((a, t) => a.add(t.pos), new THREE.Vector3()).divideScalar(tree.tips.length);
+    const crownR = tree.tips.reduce((a, t) => a + t.pos.distanceTo(crownC), 0) / tree.tips.length;
+    const LS = 1.15; // 잎 크기 배율
+    const leaf = (at, axis, sign, size, young) => {
+      // 잎 방향: 잔가지 양옆(수평)으로 번갈아 나와 잔가지 끝 쪽으로 비스듬히 뻗고 살짝 위로 든다.
+      // 잎면은 하늘을 본다. sign 0 = 잔가지 끝의 잎(잔가지 방향 그대로).
+      H.crossVectors(axis, UP);
+      if (H.lengthSq() < 0.02) H.copy(perp(axis));
+      H.normalize().multiplyScalar(sign).addScaledVector(UP, sign ? 0.2 + r() * 0.15 : 0.15);
+      const ld = H.clone().addScaledVector(axis, sign ? 0.55 + r() * 0.3 : 1).addScaledVector(rv(), 0.12).normalize();
+      if (ld.dot(axis) < 0.2) ld.addScaledVector(axis, 0.2 - ld.dot(axis)).normalize(); // 잔가지 뒤로 꺾이거나 가로지르지 않게
+      Z.copy(UP).addScaledVector(rv(), 0.15);
+      Z.addScaledVector(ld, -Z.dot(ld));
+      if (Z.lengthSq() < 1e-4) Z.copy(perp(ld));
+      Z.normalize();
+      X.crossVectors(ld, Z);
+      basis.makeBasis(X, ld, Z);
+      dummy.position.copy(at);
+      dummy.quaternion.setFromRotationMatrix(basis);
+      const s = size * (0.85 + r() * 0.3) * (1 - 0.4 * young * young);
+      dummy.scale.setScalar(s);
+      dummy.updateMatrix();
+      if (blocksView(toWorld(at.clone().addScaledVector(ld, s * 0.55)))) return;
+      const inner = 0.7 + 0.3 * M.smoothstep(at.distanceTo(crownC) / crownR, 0.35, 1.0);
+      const lum = (0.33 + 0.14 * M.clamp((at.y - 4) / 10, 0, 1) + r() * 0.1 + young * 0.06) * inner;
+      c.setHSL(0.235 + r() * 0.05 - young * 0.015, 0.5 + r() * 0.2, lum);
+      leafSpots.push({ m: dummy.matrix.clone(), c: c.clone(), k: r() });
+    };
+    const sprig = (start, dir, len, r0, size) => {
+      const n = 3, step = len / n, d = dir.clone().normalize(), p = start.clone(), pts = [p.clone()], dirs = [];
+      for (let i = 0; i < n; i++) {
+        d.addScaledVector(rv(), 0.3); d.y -= 0.05; d.normalize();
+        const q = p.clone().addScaledVector(d, step);
+        if (!twig(p, q, M.lerp(r0, 0.011, i / n), M.lerp(r0, 0.011, (i + 1) / n))) break;
+        dirs.push(d.clone()); p.copy(q); pts.push(q.clone());
+      }
+      if (!dirs.length) return 0;
+      const total = dirs.length * step, at = new THREE.Vector3();
+      let sign = r() < 0.5 ? 1 : -1;
+      for (let s = 0.06 + r() * 0.05; s < total - 0.03; s += 0.09 + r() * 0.03) {
+        const i = Math.min(dirs.length - 1, Math.floor(s / step));
+        at.copy(pts[i]).lerp(pts[i + 1], s / step - i);
+        leaf(at, dirs[i], sign, size, s / total);
+        sign = -sign; // 어긋나기: 왼쪽·오른쪽 번갈아
+      }
+      // 끝눈 자리의 어린 잎
+      const last = dirs[dirs.length - 1];
+      leaf(pts[pts.length - 1], last, 0, size * 0.8, 1);
+      return dirs.length;
+    };
+    for (const t of tree.tips) {
+      const r0 = Math.min(t.r, 0.03);
+      if (!sprig(t.pos, t.dir, 0.75 + r() * 0.3, r0 * 0.9, 0.58 * LS)) {
+        // 확대 장면 앞이라 잔가지를 못 뻗은 가지 끝은 짧게 가늘어지며 끝난다(잘린 단면 대신)
+        const capLen = t.r * 2.2;
+        const cap = new THREE.CylinderGeometry(t.r * 0.3, t.r, capLen, 6, 1, false);
+        cap.applyMatrix4(rm.compose(t.pos.clone().addScaledVector(t.dir, capLen * 0.5 - t.r * 0.2), rq.setFromUnitVectors(UP, t.dir), one));
+        sprigGeos.push(cap);
+      }
+      const u = perp(t.dir), v = new THREE.Vector3().crossVectors(t.dir, u);
+      for (let k = 0; k < 7; k++) {
+        const a = k * 0.9 + r() * 0.6;
+        const side = u.clone().multiplyScalar(Math.cos(a)).addScaledVector(v, Math.sin(a));
+        const s0 = t.pos.clone().addScaledVector(t.dir, -0.08 - r() * 0.4);
+        sprig(s0, t.dir.clone().multiplyScalar(0.6).addScaledVector(side, 0.85).addScaledVector(UP, 0.15), 0.6 + r() * 0.35, Math.max(0.02, r0 * 0.75), 0.55 * LS);
+      }
+    }
+    for (const t of tree.twigs) {
+      const a0 = r() * Math.PI * 2;
+      for (let k = 0; k < 3; k++) {
+        const side = perp(t.dir).applyAxisAngle(t.dir, a0 + k * 2.09 + (r() - 0.5));
+        sprig(t.pos, t.dir.clone().multiplyScalar(0.5).addScaledVector(side, 0.9), 0.5 + r() * 0.3, 0.022, 0.52 * LS);
+      }
+    }
   }
+  // 잔가지는 어린 가지라 줄기보다 밝은 올리브 갈색으로, 잎 사이에서도 보이게 한다
+  const sprigs = new THREE.Mesh(mergeGeometries(sprigGeos), patch(new THREE.MeshLambertMaterial({ map: barkMap, color: 0xc9b98a, emissive: 0x1c180e }), U, 'bark'));
+  sprigGeos.forEach((g) => g.dispose());
+  sprigs.castShadow = true; sprigs.receiveShadow = true;
+  treeGroup.add(sprigs);
   leafSpots.sort((a, b) => a.k - b.k); // 단계별로 앞쪽 n개만 써도 고르게 줄어들게
-  const leafMat = patch(new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, emissive: 0x16300a }), U, 'leaf');
+  const leafMat = patch(new THREE.MeshLambertMaterial({
+    map: leafTex.map, normalMap: leafTex.normal, alphaTest: 0.5, side: THREE.DoubleSide, emissive: 0x16300a,
+  }), U, 'leaf');
   const leaves = new THREE.InstancedMesh(leafGeo, leafMat, leafSpots.length);
   leafSpots.forEach((s, i) => { leaves.setMatrixAt(i, s.m); leaves.setColorAt(i, s.c); });
   leaves.castShadow = true; leaves.receiveShadow = true;
@@ -565,16 +787,28 @@ export function createMeadowScene(canvas, opts = {}) {
   treeGroup.add(leaves);
 
   // 날아와 앉는 잎 (내 잎)
-  const heroLeaf = new THREE.Mesh(leafGeo, new THREE.MeshLambertMaterial({ color: 0x8ee063, emissive: 0x2a6a18, side: THREE.DoubleSide }));
+  // 내 잎은 확대 장면 한가운데로 날아오므로 전용 고해상도 텍스처와 촘촘한 모양을 쓴다
+  const heroTex = leafTextures(true);
+  heroTex.map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const heroGeo = heroLeafGeometry();
+  const heroLeaf = new THREE.Mesh(heroGeo, patch(new THREE.MeshLambertMaterial({
+    map: heroTex.map, normalMap: heroTex.normal, alphaTest: 0.5, emissive: 0x10300a, side: THREE.DoubleSide,
+  }), U, 'leaf'));
   heroLeaf.scale.setScalar(0.6);
   heroLeaf.visible = false;
   heroLeaf.castShadow = true;
   scene.add(heroLeaf);
+  // 내 잎이 앉은 모습: 잎자루 끝을 가지의 카메라 쪽 겉면에 붙이고, 잎몸은 가지 끝 쪽으로 비스듬히
+  // 아래로 늘어뜨린다(아래에서 올려다보는 확대 카메라에 가지에 가리지 않고 잎 앞면이 보인다).
   const heroRest = new THREE.Object3D();
-  heroRest.position.copy(perch).add(new THREE.Vector3(0, 0.07, 0));
-  // 확대 카메라 쪽으로 잎면이 보이게 기울여 앉힌다
-heroRest.lookAt(heroRest.position.clone().add(CLOSE.pos.clone().sub(perch).normalize().add(new THREE.Vector3(0, 0.6, 0))));
-  heroRest.rotateZ(Math.atan2(landingDir.x, landingDir.z));
+  {
+    const toCam = CLOSE.pos.clone().sub(perch);
+    const side = toCam.clone().addScaledVector(landingDir, -toCam.dot(landingDir)).normalize(); // 가지에 수직인 카메라 쪽
+    heroRest.position.copy(perch).addScaledVector(side, landing.r * 1.15);
+    const ld = landingDir.clone().multiplyScalar(0.7).add(new THREE.Vector3(0, -0.6, 0)).addScaledVector(side, 0.35).normalize();
+    const face = toCam.normalize().addScaledVector(ld, -toCam.dot(ld)).normalize();
+    heroRest.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3().crossVectors(ld, face), ld, face));
+  }
 
   // 잔디
   const bladeMat = patch(new THREE.MeshLambertMaterial({ vertexColors: true }), U, 'grass');
@@ -616,7 +850,7 @@ heroRest.lookAt(heroRest.position.clone().add(CLOSE.pos.clone().sub(perch).norma
 
   // 날리는 잎 (강풍)
   const LOOSE = 70;
-  const loose = new THREE.InstancedMesh(leafGeo, new THREE.MeshLambertMaterial({ color: 0x5f8f35, side: THREE.DoubleSide }), LOOSE);
+  const loose = new THREE.InstancedMesh(leafGeo, new THREE.MeshLambertMaterial({ map: leafTex.map, alphaTest: 0.5, color: 0x7a9f48, side: THREE.DoubleSide }), LOOSE);
   const looseState = [];
   {
     const r = mulberry32(51);
@@ -922,9 +1156,12 @@ heroRest.lookAt(heroRest.position.clone().add(CLOSE.pos.clone().sub(perch).norma
     const tumble = (1 - e) * (1 - e);
     const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.sin(k * 11) * 1.1 * tumble, k * 9 * tumble, Math.cos(k * 8) * 0.9 * tumble));
     heroLeaf.quaternion.copy(heroRest.quaternion).multiply(q);
-    // 앉는 순간 살짝 눌렸다 펴짐
-    const settle = k > 0.88 ? Math.sin((k - 0.88) / 0.12 * Math.PI) * 0.12 : 0;
-    heroLeaf.scale.set(0.6, 0.6 * (1 - settle), 0.6);
+    // 날아오는 동안 바람을 받아 잎끝이 앞뒤로 휘청이고 양옆이 오므라졌다 펴진다.
+    // 앉는 순간에는 잎끝이 한 번 아래로 눌렸다 돌아온다.
+    const air = 1 - e;
+    const settle = k > 0.86 ? Math.sin((k - 0.86) / 0.14 * Math.PI) : 0;
+    heroShape(heroGeo, Math.sin(k * 17) * 0.2 * air - settle * 0.14, (0.5 + 0.5 * Math.sin(k * 13 + 1)) * 0.16 * air + settle * 0.05);
+    heroLeaf.scale.setScalar(0.6);
   }
 
   function runAnim(dt) {
@@ -1038,7 +1275,7 @@ heroRest.lookAt(heroRest.position.clone().add(CLOSE.pos.clone().sub(perch).norma
       scene.traverse((o) => {
         o.geometry?.dispose();
         const ms = Array.isArray(o.material) ? o.material : o.material ? [o.material] : [];
-        for (const m of ms) { m.map?.dispose(); m.dispose(); }
+        for (const m of ms) { m.map?.dispose(); m.normalMap?.dispose(); m.dispose(); }
       });
       barkMap.dispose();
       renderer.dispose();
