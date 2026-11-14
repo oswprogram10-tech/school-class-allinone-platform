@@ -56,22 +56,36 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 
 // ---- 셰이더 덧붙이기: 바람·눈·젖음 -------------------------------------------
+// 풀 바람 물결용 값 노이즈
+const GLSL_NOISE = `
+  float mHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float mNoise(vec2 p) {
+    vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f);
+    return mix(mix(mHash(i), mHash(i + vec2(1.0, 0.0)), u.x), mix(mHash(i + vec2(0.0, 1.0)), mHash(i + vec2(1.0, 1.0)), u.x), u.y);
+  }
+`;
+
 function patch(mat, U, kind) {
   mat.customProgramCacheKey = () => 'meadow-' + kind;
   mat.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
-    sh.vertexShader = 'uniform float uTime; uniform float uWind; uniform vec3 uWindDir; uniform float uSnow; varying float vUp; varying float vH;\n' + sh.vertexShader;
+    const grassVert = kind === 'grass' ? 'uniform vec2 uTreeXZ; varying vec3 vWPos; varying float vShade;\n' + GLSL_NOISE : '';
+    sh.vertexShader = 'uniform float uTime; uniform float uWind; uniform vec3 uWindDir; uniform float uSnow; varying float vUp; varying float vH;\n' + grassVert + sh.vertexShader;
     let wind = '';
     if (kind === 'grass') {
       wind = `
         float h = position.y; vH = h;
         float ph = ip.x * 0.31 + ip.z * 0.17;
-        float gust = 0.5 + 0.5 * sin(uTime * 0.9 - ip.x * 0.06 + sin(uTime * 0.3) * 2.0);
-        float sway = (0.10 + uWind * (0.35 + 0.65 * gust)) * (0.65 + 0.35 * sin(uTime * 2.3 + ph));
+        // 바람 방향으로 흘러가는 노이즈 = 들판을 지나가는 돌풍 물결
+        vec2 flow = uWindDir.xz * uTime * (1.2 + uWind * 3.0);
+        float gust = smoothstep(0.2, 0.85, mNoise((ip.xz - flow) * 0.06) * 0.7 + mNoise((ip.xz - flow) * 0.21) * 0.3);
+        float sway = (0.08 + uWind * (0.25 + 0.9 * gust)) * (0.75 + 0.25 * sin(uTime * 2.3 + ph));
         vec3 wOff = uWindDir * sway * h * h;
-        transformed += transpose(wIM) * wOff / sc;
+        transformed += transpose(wIM) * wOff * wInv * sc;
         transformed.y -= sway * sway * h * 0.35;
-        transformed.y *= 1.0 - 0.65 * uSnow;`;
+        transformed.y *= 1.0 - 0.65 * uSnow;
+        // 나무 그늘 안에서는 역광 투과를 줄인다
+        vShade = smoothstep(3.5, 9.0, distance(ip.xz, uTreeXZ)) * (0.35 + 0.65 * mHash(ip.xz * 1.37));`;
     } else if (kind === 'leaf') {
       wind = `
         vH = 1.0;
@@ -80,7 +94,7 @@ function patch(mat, U, kind) {
         float hk = clamp(ip.y / 12.0, 0.0, 1.0);
         vec3 wOff = uWindDir * (sin(uTime * 1.3 + ph) * 0.03 + uWind * (0.05 + 0.16 * gust) * (0.7 + 0.3 * sin(uTime * 3.1 + ph * 3.0))) * hk;
         wOff.y += sin(uTime * 1.7 + ph) * 0.015 * (0.4 + uWind);
-        transformed += transpose(wIM) * wOff / sc;
+        transformed += transpose(wIM) * wOff * wInv * sc;
         transformed.z += sin(uTime * (5.0 + uWind * 9.0) + ph * 7.0) * 0.10 * (0.15 + uWind) * position.y;`;
     } else {
       wind = 'vH = 1.0;';
@@ -88,13 +102,28 @@ function patch(mat, U, kind) {
     sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `
       vec3 transformed = vec3(position);
       #ifdef USE_INSTANCING
-        mat3 wIM = mat3(instanceMatrix); vec3 ip = (modelMatrix * instanceMatrix[3]).xyz; float sc = length(wIM[0]);
+        // 바람(월드) → 모델 좌표: 풀은 폭만 늘린 비균등 크기라 축마다 크기를 나눈다 (균등 크기면 예전 식과 같다)
+        mat3 wIM = mat3(instanceMatrix); vec3 ip = (modelMatrix * instanceMatrix[3]).xyz; float sc = length(wIM[1]);
+        vec3 wInv = 1.0 / vec3(dot(wIM[0], wIM[0]), dot(wIM[1], wIM[1]), dot(wIM[2], wIM[2]));
         vUp = normalize(mat3(modelMatrix) * (wIM * objectNormal)).y;
       #else
-        mat3 wIM = mat3(1.0); vec3 ip = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz; float sc = 1.0;
+        mat3 wIM = mat3(1.0); vec3 ip = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz; float sc = 1.0; vec3 wInv = vec3(1.0);
         vUp = normalize(mat3(modelMatrix) * objectNormal).y;
       #endif
       ${wind}`);
+    if (kind === 'grass') {
+      sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+        #ifdef USE_INSTANCING
+          vWPos = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz;
+        #else
+          vWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
+        #endif`);
+      // 역광 투과: 해를 마주 보는 쪽에서 보면 풀잎 끝이 노랗게 비친다
+      sh.fragmentShader = 'uniform vec3 uSunDir; uniform vec3 uSunCol; varying vec3 vWPos; varying float vShade;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `
+        float back = pow(max(dot(normalize(vWPos - cameraPosition), uSunDir), 0.0), 4.0);
+        outgoingLight += diffuseColor.rgb * uSunCol * vec3(1.15, 1.1, 0.55) * back * 0.32 * smoothstep(0.15, 1.0, vH) * vShade * (1.0 - uSnow);
+        #include <opaque_fragment>`);
+    }
     const snowExpr = {
       ground: 'uSnow',
       grass: 'uSnow * (0.55 + 0.4 * vH)',
@@ -127,19 +156,24 @@ function leafGeometry() {
   return g;
 }
 
+// 풀잎: 앞(+z)으로 살짝 휜 띠, 끝은 뾰족. 법선을 폭 방향 바깥으로 기울여 둥근 잎처럼 보이게 하되
+// 땅과 빛이 어긋나지 않도록 위쪽 성분을 크게 둔다. 뿌리 쪽은 어둡게(그늘).
 function bladeGeometry() {
-  const seg = 4, pos = [], col = [], nor = [], idx = [];
+  const seg = 5, pos = [], col = [], nor = [], idx = [];
+  const n = new THREE.Vector3();
+  const normal = (side, t) => n.set(side * 0.5, -0.36 * t, 1).normalize().add(new THREE.Vector3(0, 1.1, 0)).normalize();
   for (let i = 0; i <= seg; i++) {
-    const t = i / seg, w = 0.045 * (1 - t * 0.85);
-    const c = M.lerp(0.32, 1.05, t);
+    const t = i / seg, w = 0.05 * (1 - Math.pow(t, 1.4) * 0.85), z = 0.18 * t * t;
+    const c = M.lerp(0.24, 1.05, Math.pow(t, 0.8));
     if (i < seg) {
-      pos.push(-w, t, 0, w, t, 0);
+      pos.push(-w, t, z, w, t, z);
       col.push(c * 0.95, c, c * 0.85, c * 0.95, c, c * 0.85);
-      nor.push(0, 1, 0.25, 0, 1, 0.25);
+      normal(-1, t); nor.push(n.x, n.y, n.z);
+      normal(1, t); nor.push(n.x, n.y, n.z);
     } else {
-      pos.push(0, 1, 0);
+      pos.push(0, 1, z);
       col.push(c * 0.95, c, c * 0.85);
-      nor.push(0, 1, 0.25);
+      normal(0, t); nor.push(n.x, n.y, n.z);
     }
   }
   for (let i = 0; i < seg - 1; i++) {
@@ -282,10 +316,14 @@ export function createMeadowScene(canvas, opts = {}) {
   const U = {
     uTime: { value: 0 }, uWind: { value: 0.3 }, uWindDir: { value: new THREE.Vector3(1, 0, 0.25).normalize() },
     uSnow: { value: 0 }, uWet: { value: 0 },
+    uSunDir: { value: new THREE.Vector3(0, 1, 0) }, uSunCol: { value: new THREE.Color(0, 0, 0) }, uTreeXZ: { value: new THREE.Vector2() },
   };
 
   const noise = new ImprovedNoise();
   const TREE = new THREE.Vector3(-9, 0, -6);
+  U.uTreeXZ.value.set(TREE.x, TREE.z);
+  // 마른 풀 얼룩: 풀과 땅이 같은 값을 써서 풀 사이로 보이는 땅 색이 맞는다
+  const dryAt = (x, z) => M.smoothstep(noise.noise(x * 0.06, 5.3, z * 0.06), 0.1, 0.45);
   const heightAt = (x, z) => {
     const d = Math.hypot(x - TREE.x, z - TREE.z);
     const flat = M.smoothstep(d, 5, 35);
@@ -377,7 +415,8 @@ export function createMeadowScene(canvas, opts = {}) {
       const x = p.getX(i), z = p.getZ(i);
       p.setY(i, heightAt(x, z));
       const n = noise.noise(x * 0.03, 9.1, z * 0.03) * 0.5 + 0.5;
-      c.setHSL(0.26 + n * 0.04, 0.58, 0.3 + n * 0.1);
+      const dry = dryAt(x, z);
+      c.setHSL(0.26 + n * 0.04 - dry * 0.06, 0.58 - dry * 0.12, 0.3 + n * 0.1 + dry * 0.04);
       col.push(c.r, c.g, c.b);
     }
     groundGeo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
@@ -496,11 +535,17 @@ heroRest.lookAt(heroRest.position.clone().add(CLOSE.pos.clone().sub(perch).norma
       }
       if (Math.hypot(x - TREE.x, z - TREE.z) < 1.2) { i--; continue; }
       dummy.position.set(x, heightAt(x, z) - 0.02, z);
-      dummy.rotation.set((r() - 0.5) * 0.35, r() * Math.PI, (r() - 0.5) * 0.35);
-      dummy.scale.setScalar(0.32 + r() * 0.42);
+      // 앞면만 그리므로 잎면을 카메라 쪽(±63°)으로 돌린다. 예전엔 반대로 선 절반이 보이지 않았다.
+      const yaw = Math.atan2(WIDE.pos.x - x, WIDE.pos.z - z) + (r() - 0.5) * 2.2;
+      dummy.rotation.set((r() - 0.5) * 0.35, yaw, (r() - 0.5) * 0.35);
+      // 멀수록 폭을 넓혀 빈틈을 줄인다(멀리서는 개수가 적다)
+      const s = 0.32 + r() * 0.42, far = Math.hypot(x - WIDE.pos.x, z - WIDE.pos.z);
+      dummy.scale.set(s * (1 + Math.min(far, 60) * 0.012), s, s);
       dummy.updateMatrix();
       grass.setMatrixAt(i, dummy.matrix);
-      c.setHSL(0.26 + r() * 0.05, 0.55 + r() * 0.2, 0.36 + r() * 0.12);
+      // 마른 풀 얼룩과 짙은 풀 얼룩
+      const dry = dryAt(x, z), lush = M.smoothstep(-noise.noise(x * 0.11, 7.7, z * 0.11), 0.15, 0.5);
+      c.setHSL(0.26 + r() * 0.04 - dry * 0.07, 0.55 + r() * 0.15 - dry * 0.12 + lush * 0.05, 0.36 + r() * 0.1 + dry * 0.05 - lush * 0.06);
       grass.setColorAt(i, c);
     }
   }
@@ -620,6 +665,8 @@ heroRest.lookAt(heroRest.position.clone().add(CLOSE.pos.clone().sub(perch).norma
     sun.color.set('#fff4e6').lerp(tmpC.set('#ffb070'), goldK * 0.8);
     if (!useSun) sun.color.set('#9db4ff');
     sun.intensity = useSun ? cur.sun * dayK : 0.35 * nightK * clear;
+    U.uSunDir.value.copy(lightDir);
+    U.uSunCol.value.copy(sun.color).multiplyScalar(sun.intensity);
     hemi.color.copy(cur.hemiSky).lerp(tmpC.set('#1b2a4a'), nightK);
     hemi.groundColor.set('#5a6a3a').lerp(tmpC.set('#0b1208'), nightK);
     hemi.intensity = cur.hemi * (0.18 + 0.82 * dayK) + flash * 3.2;
