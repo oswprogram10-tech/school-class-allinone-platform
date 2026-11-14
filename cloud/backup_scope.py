@@ -84,6 +84,8 @@ COLLECTION_RULES = (
                    note="salt+hash+revision only; the recovery code itself is never stored"),
     CollectionRule("teacherSetups", ((DOC_OWNER, None),)),
     CollectionRule("teacherPolicies", ((DOC_OWNER, None),)),
+    CollectionRule("teacherGameLibrary", ((DOC_OWNER, None),),
+                   note="built-in games the teacher added to the game console; ids only"),
     CollectionRule("teacherAIAccounts", ((DOC_OWNER, None),), privacy="encrypted_secret",
                    note="AES-GCM ciphertext+nonce and owner AAD only; the master key stays in Secret Manager"),
     # Owner-keyed work products.
@@ -523,7 +525,7 @@ KNOWN_COLLECTIONS = (
     "teacherCollections", "teacherCollectionItems", "marketplaceCopyJobs",
     "marketplacePaymentOrders", "marketplaceEntitlements", "marketplacePaymentActiveOrders",
     "marketplacePaymentWebhooks",
-    "teacherPolicies", "teacherRecovery", "teachers", "teacherSetups",
+    "teacherPolicies", "teacherRecovery", "teachers", "teacherSetups", "teacherGameLibrary",
     "teacherVoiceFeedbacks", "uidMappings", "inquiryActivities", "inquiryExitTickets",
     "inquiryFiles", "inquiryGroupHistory", "inquiryGroupMembers", "inquiryGroupReflections",
     "inquiryGroups", "inquirySharedNotes", "inquiryTeacherNotes",
