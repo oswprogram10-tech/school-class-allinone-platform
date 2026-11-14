@@ -1,9 +1,10 @@
 // 들판 위 큰 나무 3D 장면 (시험판). 나중에 학생용_프로그램/meadow-scene.js 로 옮겨 쓴다.
-// 외부 모델·텍스처 없이 코드로만 만든다: 나무(절차적 생성), 잔디(인스턴싱 + 바람), 하늘(Sky), 날씨 효과.
+// 외부 모델·텍스처 없이 코드로만 만든다: 나무(절차적 생성), 잔디(인스턴싱 + 바람), 하늘(Sky), 날씨 효과,
+// 나무 앞 소품(바위·그루터기·들꽃), 먼 나무 줄, 땅 무늬.
 import * as THREE from 'three';
 import { Sky } from 'three/addons/objects/Sky.js';
 import { ImprovedNoise } from 'three/addons/math/ImprovedNoise.js';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const { MathUtils: M } = THREE;
 const C = (hex) => new THREE.Color(hex);
@@ -110,6 +111,14 @@ function patch(mat, U, kind) {
         vUp = normalize(mat3(modelMatrix) * objectNormal).y;
       #endif
       ${wind}`);
+    if (kind === 'ground') {
+      // 땅 무늬: 월드 좌표로 두 크기의 무늬를 겹쳐 되풀이가 눈에 띄지 않게 하고, 멀어지면 흐려 지글거림을 막는다
+      sh.vertexShader = 'varying vec2 vGW;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+        vGW = (modelMatrix * vec4(transformed, 1.0)).xz;`);
+      sh.fragmentShader = 'uniform sampler2D uGroundTex; varying vec2 vGW;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+        vec3 gd = texture2D(uGroundTex, vGW * 0.23).rgb * texture2D(uGroundTex, vGW * 0.037 + 0.41).rgb * 4.0;
+        diffuseColor.rgb *= mix(gd, vec3(1.0), smoothstep(40.0, 260.0, distance(vGW, cameraPosition.xz)) * 0.75 + 0.25 * uSnow);`);
+    }
     if (kind === 'grass') {
       sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
         #ifdef USE_INSTANCING
@@ -142,8 +151,10 @@ function patch(mat, U, kind) {
       grass: 'uSnow * (0.55 + 0.4 * vH)',
       leaf: 'uSnow * (0.35 + 0.5 * smoothstep(0.05, 0.8, abs(vUp)))',
       bark: 'uSnow * 0.9 * smoothstep(0.25, 0.75, vUp)',
+      rock: 'uSnow * smoothstep(0.15, 0.6, vUp)',
+      far: 'uSnow * (0.25 + 0.55 * smoothstep(0.1, 0.8, vUp))',
     }[kind];
-    const wetK = { ground: 0.38, grass: 0.32, leaf: 0.12, bark: 0.4 }[kind];
+    const wetK = { ground: 0.38, grass: 0.32, leaf: 0.12, bark: 0.4, rock: 0.45, far: 0.15 }[kind];
     sh.fragmentShader = 'uniform float uSnow; uniform float uWet; varying float vUp; varying float vH;\n' + sh.fragmentShader.replace('#include <color_fragment>', `
       #include <color_fragment>
       diffuseColor.rgb *= 1.0 - ${wetK.toFixed(2)} * uWet;
@@ -441,7 +452,7 @@ function cloudTexture(seed) {
 // rAt(u, h, off): u는 0→1 진행, h는 시작부터 길이, off는 둘레 방향 단위 벡터. flatY: 단면 세로 납작함(뿌리).
 // 법선은 실제 표면(판뿌리 불룩함 포함)에서 계산하고, 둘레 끝과 처음은 같은 법선을 쓴다.
 const TUBE_X = new THREE.Vector3(1, 0, 0), TUBE_Y = new THREE.Vector3(0, 1, 0);
-function tubeGeometry(points, rings, radial, rAt, { flatY = 1, uSpan = 1, tileH = 2 } = {}) {
+function tubeGeometry(points, rings, radial, rAt, { flatY = 1, uSpan = 1, tileH = 2, cap = true } = {}) {
   const curve = new THREE.CatmullRomCurve3(points, false, 'centripetal');
   const L = curve.getLength();
   const P = [], C = [], T = [], V = [];
@@ -465,21 +476,23 @@ function tubeGeometry(points, rings, radial, rAt, { flatY = 1, uSpan = 1, tileH 
     }
     P.push(row); C.push(c); T.push(t); V.push(u * L / tileH);
   }
-  // 끝을 뾰족하게 닫는 꼭짓점 줄
-  const tipP = C[rings - 1].clone().addScaledVector(T[rings - 1], endR * 0.9);
-  P.push(new Array(radial + 1).fill(tipP)); C.push(tipP); T.push(T[rings - 1]); V.push(V[rings - 1] + endR * 0.9 / tileH);
-  const R = P.length, cols = radial + 1;
+  // 끝을 오므려 닫는 꼭짓점 줄(cap=false면 열어 둔다: 그루터기처럼 따로 뚜껑을 덮을 때)
+  if (cap) {
+    const tipP = C[rings - 1].clone().addScaledVector(T[rings - 1], endR * 0.9);
+    P.push(new Array(radial + 1).fill(tipP)); C.push(tipP); T.push(T[rings - 1]); V.push(V[rings - 1] + endR * 0.9 / tileH);
+  }
+  const R = P.length, cols = radial + 1, lastRing = cap ? R - 2 : R - 1;
   const pos = new Float32Array(R * cols * 3), nrm = new Float32Array(R * cols * 3), uv = new Float32Array(R * cols * 2);
   const a = new THREE.Vector3(), b = new THREE.Vector3(), nn = new THREE.Vector3();
   for (let i = 0; i < R; i++) {
     for (let j = 0; j < cols; j++) {
       const k = i * cols + j, p = P[i][j];
       pos.set([p.x, p.y, p.z], k * 3);
-      if (i === R - 1) nn.copy(T[i]);
+      if (cap && i === R - 1) nn.copy(T[i]);
       else {
         const jm = j === 0 ? radial - 1 : j - 1, jp = j === radial ? 1 : j + 1;
         a.subVectors(P[i][jp], P[i][jm]);
-        b.subVectors(P[Math.min(i + 1, R - 2)][j], P[Math.max(i - 1, 0)][j]);
+        b.subVectors(P[Math.min(i + 1, lastRing)][j], P[Math.max(i - 1, 0)][j]);
         nn.crossVectors(a, b);
         if (nn.lengthSq() < 1e-12) nn.subVectors(p, C[i]);
         nn.normalize();
@@ -501,6 +514,150 @@ function tubeGeometry(points, rings, radial, rAt, { flatY = 1, uSpan = 1, tileH 
   g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
   g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
   g.setIndex(idx);
+  return g;
+}
+
+// 땅 무늬(곱하는 값, 0.5 = 그대로): 흙이 비치는 자리, 짙은 풀 그늘, 밝고 어두운 풀 조각, 잔돌. 끝이 이어지는 반복 무늬.
+function groundTexture() {
+  const S = 256, r = mulberry32(11);
+  const c = document.createElement('canvas');
+  c.width = c.height = S;
+  const x = c.getContext('2d');
+  x.fillStyle = 'rgb(128,128,128)'; x.fillRect(0, 0, S, S);
+  const wrapped = (draw) => { for (const ox of [-S, 0, S]) for (const oy of [-S, 0, S]) { x.save(); x.translate(ox, oy); draw(); x.restore(); } };
+  const blob = (px, py, rad, rgb, a) => wrapped(() => {
+    const g = x.createRadialGradient(px, py, 0, px, py, rad);
+    g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},0)`);
+    x.fillStyle = g; x.fillRect(px - rad, py - rad, rad * 2, rad * 2);
+  });
+  for (let i = 0; i < 26; i++) blob(r() * S, r() * S, 14 + r() * 34, '158,122,86', 0.5); // 흙
+  for (let i = 0; i < 30; i++) blob(r() * S, r() * S, 10 + r() * 30, '92,108,74', 0.4); // 짙은 풀 그늘
+  x.lineCap = 'round';
+  for (let i = 0; i < 1400; i++) { // 풀 조각
+    const px = r() * S, py = r() * S, a = r() * Math.PI, l = 2 + r() * 6, light = r() < 0.55;
+    wrapped(() => {
+      x.strokeStyle = light ? 'rgba(150,172,112,0.55)' : 'rgba(82,98,62,0.5)'; x.lineWidth = 1 + r() * 0.8;
+      x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(a) * l, py + Math.sin(a) * l); x.stroke();
+    });
+  }
+  for (let i = 0; i < 70; i++) { // 잔돌
+    const px = r() * S, py = r() * S, w = 1 + r() * 2.2;
+    wrapped(() => { x.fillStyle = 'rgba(176,170,156,0.7)'; x.beginPath(); x.ellipse(px, py, w, w * 0.7, r() * 3, 0, Math.PI * 2); x.fill(); });
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = 4;
+  return t;
+}
+
+// 바위: 노이즈로 울퉁불퉁한 공을 눌러 땅에 반쯤 묻는다. 위쪽엔 이끼, 아래쪽은 흙물 든 짙은 색.
+function rockGeometry(seed, noise) {
+  let g = new THREE.IcosahedronGeometry(1, 3);
+  g.deleteAttribute('normal'); g.deleteAttribute('uv');
+  g = mergeVertices(g);
+  const p = g.attributes.position, v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i);
+    // 큰 덩어리 + 각진 결(접힌 노이즈) + 잔 요철
+    const n = noise.noise(v.x * 1.2 + seed, v.y * 1.2, v.z * 1.2) * 0.34
+      - Math.abs(noise.noise(v.x * 2.6, v.y * 2.6 + seed, v.z * 2.6)) * 0.22 + noise.noise(v.x * 7, v.y * 7, v.z * 7 + seed) * 0.04;
+    v.multiplyScalar(1 + n);
+    v.y *= 0.6;
+    if (v.y < -0.1) v.y = -0.1 + (v.y + 0.1) * 0.35; // 바닥은 평평하게(땅에 묻힘)
+    p.setXYZ(i, v.x, v.y, v.z);
+  }
+  g.computeVertexNormals();
+  const nr = g.attributes.normal, col = [], c = new THREE.Color(), moss = new THREE.Color(0.3, 0.38, 0.17), dirt = new THREE.Color(0.24, 0.21, 0.17);
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i);
+    const k = noise.noise(v.x * 4 + seed, v.y * 4, v.z * 4);
+    c.setRGB(0.5 + k * 0.1, 0.49 + k * 0.1, 0.47 + k * 0.09);
+    c.lerp(moss, M.smoothstep(nr.getY(i) + noise.noise(v.x * 2.1, v.z * 2.1, seed) * 0.6, 0.7, 1.0) * 0.6);
+    c.lerp(dirt, M.smoothstep(-v.y, -0.15, 0.05) * 0.6);
+    col.push(c.r, c.g, c.b);
+  }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  return g;
+}
+
+// 그루터기 윗면: 나이테와 갈라진 금
+function stumpTopTexture() {
+  const S = 128, r = mulberry32(5);
+  const c = document.createElement('canvas');
+  c.width = c.height = S;
+  const x = c.getContext('2d');
+  x.fillStyle = '#a8865e'; x.fillRect(0, 0, S, S);
+  for (let i = 30; i > 0; i--) {
+    x.strokeStyle = i % 2 ? 'rgba(110,78,48,0.55)' : 'rgba(190,160,118,0.35)'; x.lineWidth = 1 + r();
+    x.beginPath();
+    for (let a = 0; a <= 64; a++) {
+      const t = a / 64 * Math.PI * 2, rr = i * 2.1 * (1 + Math.sin(t * 3 + i) * 0.03);
+      x.lineTo(64 + Math.cos(t) * rr, 64 + Math.sin(t) * rr);
+    }
+    x.stroke();
+  }
+  x.strokeStyle = 'rgba(55,38,24,0.8)'; x.lineWidth = 1.5;
+  for (let i = 0; i < 5; i++) { const a = r() * 6.28; x.beginPath(); x.moveTo(64 + Math.cos(a) * 8, 64 + Math.sin(a) * 8); x.lineTo(64 + Math.cos(a + 0.1) * 60, 64 + Math.sin(a + 0.1) * 60); x.stroke(); }
+  x.strokeStyle = '#4a3420'; x.lineWidth = 6; x.beginPath(); x.arc(64, 64, 61, 0, Math.PI * 2); x.stroke(); // 껍질 테
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+// 들꽃 판(가로:세로 1:2) 네 가지를 한 그림에: 데이지, 미나리아재비, 토끼풀꽃, 초롱꽃. 줄기와 잎을 함께 그린다.
+function flowerTexture() {
+  const W = 256, H = 128, r = mulberry32(19);
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  x.lineCap = 'round';
+  const stem = (cx, top) => {
+    x.strokeStyle = '#4f7a2a'; x.lineWidth = 2.6;
+    x.beginPath(); x.moveTo(cx, H); x.quadraticCurveTo(cx + 3, (H + top) / 2, cx, top); x.stroke();
+    x.fillStyle = '#5c8a31';
+    for (const s of [-1, 1]) { x.beginPath(); x.ellipse(cx + s * 7, H - 30 - s * 8, 8, 3, s * 0.6, 0, Math.PI * 2); x.fill(); }
+  };
+  const petals = (cx, cy, n, len, w, fill) => {
+    x.fillStyle = fill;
+    for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; x.beginPath(); x.ellipse(cx + Math.cos(a) * len * 0.55, cy + Math.sin(a) * len * 0.45, len * 0.55, w, a, 0, Math.PI * 2); x.fill(); }
+  };
+  // 0 데이지
+  stem(32, 28); petals(32, 26, 13, 15, 3.4, '#f7f6ef'); x.fillStyle = '#e8b51e'; x.beginPath(); x.arc(32, 26, 5, 0, Math.PI * 2); x.fill();
+  // 1 미나리아재비(노랑)
+  stem(96, 34); petals(96, 32, 5, 12, 6, '#f4cc1d'); x.fillStyle = '#d99a12'; x.beginPath(); x.arc(96, 32, 3.5, 0, Math.PI * 2); x.fill();
+  // 2 토끼풀꽃(분홍빛 흰 공)
+  stem(160, 36);
+  for (let i = 0; i < 40; i++) { const a = r() * 6.28, d = r() * 10; x.fillStyle = r() < 0.5 ? '#f1e7ef' : '#e2bcd3'; x.beginPath(); x.ellipse(160 + Math.cos(a) * d, 30 + Math.sin(a) * d * 0.8, 3, 1.6, a, 0, Math.PI * 2); x.fill(); }
+  // 3 초롱꽃(보라, 고개 숙인 종 셋)
+  stem(224, 22);
+  x.fillStyle = '#7a62c4';
+  for (const [dx, dy] of [[-9, 30], [7, 24], [-2, 44]]) { x.beginPath(); x.moveTo(224 + dx - 5, 18 + dy); x.quadraticCurveTo(224 + dx, 4 + dy, 224 + dx + 5, 18 + dy); x.lineTo(224 + dx + 6, 22 + dy); x.lineTo(224 + dx - 6, 22 + dy); x.closePath(); x.fill(); }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+// 먼 나무: 둥근 잎 덩어리 두세 개 + 짧은 줄기. 안개 속 실루엣이라 면이 적어도 된다.
+function farTreeGeometry() {
+  const parts = [];
+  const paint = (g, rgb) => {
+    g = g.index ? g.toNonIndexed() : g;
+    g.deleteAttribute('uv');
+    const n = g.attributes.position.count, col = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) col.set(rgb, i * 3);
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    return g;
+  };
+  const trunk = new THREE.CylinderGeometry(0.1, 0.16, 1.4, 5);
+  trunk.translate(0, 0.7, 0);
+  parts.push(paint(trunk, [0.24, 0.19, 0.14]));
+  for (const [ox, oy, oz, s] of [[0, 1.9, 0, 1], [0.6, 1.55, 0.15, 0.72]]) {
+    const b = new THREE.IcosahedronGeometry(s, 1);
+    b.scale(1, 0.9, 1); b.translate(ox, oy, oz);
+    parts.push(paint(b, [0.22, 0.3, 0.16]));
+  }
+  const g = mergeGeometries(parts);
+  g.computeVertexNormals();
   return g;
 }
 
@@ -602,6 +759,7 @@ export function createMeadowScene(canvas, opts = {}) {
     uTime: { value: 0 }, uWind: { value: 0.3 }, uWindDir: { value: new THREE.Vector3(1, 0, 0.25).normalize() },
     uSnow: { value: 0 }, uWet: { value: 0 },
     uSunDir: { value: new THREE.Vector3(0, 1, 0) }, uSunCol: { value: new THREE.Color(0, 0, 0) }, uTreeXZ: { value: new THREE.Vector2() },
+    uGroundTex: { value: null },
   };
 
   const noise = new ImprovedNoise();
@@ -745,9 +903,44 @@ export function createMeadowScene(canvas, opts = {}) {
     groundGeo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
     groundGeo.computeVertexNormals();
   }
+  U.uGroundTex.value = groundTexture();
   const ground = new THREE.Mesh(groundGeo, patch(new THREE.MeshLambertMaterial({ vertexColors: true }), U, 'ground'));
   ground.receiveShadow = true;
   scene.add(ground);
+
+  // 카메라 기준 방향: 앞(fwd)·오른쪽(right). 소품과 먼 나무를 화면에 보이는 자리에 둔다.
+  const fwd = WIDE.look.clone().sub(WIDE.pos).setY(0).normalize();
+  const right = new THREE.Vector3(-fwd.z, 0, fwd.x);
+  const camSpot = (depth, lat) => WIDE.pos.clone().addScaledVector(fwd, depth).addScaledVector(right, lat).setY(0);
+
+  // 먼 나무 줄: 지평선 언덕 위 숲 덩어리와 생울타리. 안개에 묻혀 깊이감을 준다.
+  const farMax = 340;
+  const farTrees = new THREE.InstancedMesh(farTreeGeometry(), patch(new THREE.MeshLambertMaterial({ vertexColors: true }), U, 'far'), farMax);
+  {
+    const r = mulberry32(73), dummy = new THREE.Object3D(), c = new THREE.Color();
+    let n = 0, guard = 0;
+    while (n < farMax && guard++ < 40000) {
+      const a = (r() - 0.5) * 2.3, d = 230 + r() * 170;
+      const ca = Math.cos(a), sa = Math.sin(a);
+      const x = WIDE.pos.x + (fwd.x * ca - fwd.z * sa) * d, z = WIDE.pos.z + (fwd.x * sa + fwd.z * ca) * d;
+      if (Math.abs(x) > 440 || Math.abs(z) > 440) continue;
+      // 숲 덩어리(저주파 노이즈)와 가는 생울타리(노이즈 등고선) 자리에만 심는다
+      const grove = noise.noise(x * 0.012, 3.3, z * 0.012), hedge = Math.abs(noise.noise(x * 0.006, 8.8, z * 0.006));
+      if (!(grove > 0.18 || hedge < 0.025)) continue;
+      const s = 2.6 + r() * 2.8;
+      dummy.position.set(x, heightAt(x, z) - 0.6, z);
+      dummy.rotation.set(0, r() * 6.28, 0);
+      dummy.scale.set(s * (0.9 + r() * 0.4), s * (0.85 + r() * 0.5), s * (0.9 + r() * 0.4));
+      dummy.updateMatrix();
+      farTrees.setMatrixAt(n, dummy.matrix);
+      c.setHSL(0.25 + r() * 0.07, 0.2 + r() * 0.15, 0.62 + r() * 0.25);
+      farTrees.setColorAt(n, c);
+      n++;
+    }
+    farTrees.count = n;
+    farTrees.userData.n = n;
+  }
+  scene.add(farTrees);
 
   // 나무
   const tierStart = opts.tier && opts.tier !== 'auto' ? opts.tier : guessTier();
@@ -935,13 +1128,45 @@ export function createMeadowScene(canvas, opts = {}) {
     heroRest.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3().crossVectors(ld, face), ld, face));
   }
 
+  // 나무 앞 소품: 바위 몇 개와 오래된 그루터기. 풀이 그 자리를 비켜 나게 자리를 먼저 정한다.
+  const rocks = [
+    { at: camSpot(11.2, -5.4), s: [1.8, 2.2, 1.5], yaw: 0.6 },
+    { at: camSpot(9.6, -3.5), s: [1.0, 1.4, 0.95], yaw: 2.1 },
+    { at: camSpot(12.6, -3.9), s: [0.6, 0.7, 0.6], yaw: 4.0 },
+    { at: camSpot(17.5, 2.4), s: [1.0, 1.0, 0.95], yaw: 1.2 },
+  ];
+  const stumpAt = camSpot(13.4, -1.4);
+  const keepOut = [...rocks.map((k) => ({ x: k.at.x, z: k.at.z, r: Math.max(k.s[0], k.s[2]) * 0.9 })), { x: stumpAt.x, z: stumpAt.z, r: 0.75 }];
+  {
+    const rockMat = patch(new THREE.MeshLambertMaterial({ vertexColors: true }), U, 'rock');
+    rocks.forEach((k, i) => {
+      const m = new THREE.Mesh(rockGeometry(i * 7.3 + 1, noise), rockMat);
+      m.position.set(k.at.x, heightAt(k.at.x, k.at.z), k.at.z);
+      m.scale.set(...k.s); m.rotation.y = k.yaw;
+      m.castShadow = true; m.receiveShadow = true;
+      scene.add(m);
+    });
+    // 그루터기: 껍질 옆면(나무와 같은 껍질) + 나이테 윗면
+    const sr = 0.58, sh = 0.8, y0 = heightAt(stumpAt.x, stumpAt.z);
+    const side = tubeGeometry([new THREE.Vector3(0, -0.25, 0), new THREE.Vector3(0.01, sh * 0.5, 0), new THREE.Vector3(0.02, sh, 0)], 6, 12,
+      (u, h, off) => sr * (1.25 - 0.25 * u) * (1 + 0.06 * Math.sin(Math.atan2(off.z, off.x) * 5)), { uSpan: 2, tileH: 1.6, cap: false });
+    const stump = new THREE.Mesh(side, patch(new THREE.MeshLambertMaterial({ map: barkMap, normalMap: bark.normal, color: 0xd8ccb8, emissive: 0x1a140e }), U, 'bark'));
+    const top = new THREE.Mesh(new THREE.CircleGeometry(sr * 1.02, 20).rotateX(-Math.PI / 2), patch(new THREE.MeshLambertMaterial({ map: stumpTopTexture() }), U, 'bark'));
+    top.position.set(0.02, sh, 0);
+    stump.add(top);
+    stump.position.set(stumpAt.x, y0, stumpAt.z);
+    stump.rotation.y = 0.8;
+    stump.castShadow = true; stump.receiveShadow = true; top.receiveShadow = true;
+    scene.add(stump);
+  }
+  const blocked = (x, z) => keepOut.some((k) => Math.hypot(x - k.x, z - k.z) < k.r);
+
   // 잔디
   const bladeMat = patch(new THREE.MeshLambertMaterial({ vertexColors: true }), U, 'grass');
   const maxGrass = TIERS.high.grass;
   const grass = new THREE.InstancedMesh(bladeGeometry(), bladeMat, maxGrass);
   {
     const r = mulberry32(41), dummy = new THREE.Object3D(), c = new THREE.Color();
-    const fwd = WIDE.look.clone().sub(WIDE.pos).setY(0).normalize();
     for (let i = 0; i < maxGrass; i++) {
       let x, z;
       if (i % 7 === 0) { // 나무 둘레
@@ -953,7 +1178,7 @@ export function createMeadowScene(canvas, opts = {}) {
         x = WIDE.pos.x + (fwd.x * ca - fwd.z * sa) * d;
         z = WIDE.pos.z + (fwd.x * sa + fwd.z * ca) * d;
       }
-      if (Math.hypot(x - TREE.x, z - TREE.z) < 1.2) { i--; continue; }
+      if (Math.hypot(x - TREE.x, z - TREE.z) < 1.2 || blocked(x, z)) { i--; continue; }
       dummy.position.set(x, heightAt(x, z) - 0.02, z);
       // 앞면만 그리므로 잎면을 카메라 쪽(±63°)으로 돌린다. 예전엔 반대로 선 절반이 보이지 않았다.
       const yaw = Math.atan2(WIDE.pos.x - x, WIDE.pos.z - z) + (r() - 0.5) * 2.2;
@@ -972,6 +1197,45 @@ export function createMeadowScene(canvas, opts = {}) {
   grass.receiveShadow = true;
   grass.frustumCulled = false;
   scene.add(grass);
+
+  // 들꽃: 나무 앞 바위 둘레와 들판 곳곳에 덤불로 모여 핀다. 풀과 같은 바람에 흔들린다.
+  const flowerTex = flowerTexture();
+  flowerTex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+  const flowerMat = patch(new THREE.MeshLambertMaterial({ map: flowerTex, alphaTest: 0.5, side: THREE.DoubleSide }), U, 'grass');
+  const FLOWER_MAX = 720;
+  const flowers = [0, 1, 2, 3].map((k) => {
+    const g = new THREE.PlaneGeometry(0.5, 1);
+    g.translate(0, 0.5, 0);
+    const uv = g.attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setX(i, (k + uv.getX(i)) / 4);
+    const m = new THREE.InstancedMesh(g, flowerMat, FLOWER_MAX / 4);
+    m.frustumCulled = false; m.receiveShadow = true;
+    m.userData.n = 0;
+    scene.add(m);
+    return m;
+  });
+  {
+    const r = mulberry32(57), dummy = new THREE.Object3D(), c = new THREE.Color();
+    const clumps = [[8.6, -3.4], [10.2, -5.8], [6.8, -2.6], [12.8, -2.4], [14.6, 2.9], [7, 2.2], [18, -0.8], [22, 5.5], [26, -4], [11, 6.5], [32, 9], [36, -1], [5.4, -4.8], [16.5, -6.2]]
+      .map(([dp, lt], i) => ({ at: camSpot(dp, lt), rad: 0.9 + (i % 3) * 0.5, kind: [0, 1, 0, 2, 3, 1, 0, 2, 1, 0, 3, 2, 1, 0][i] }));
+    for (let i = 0; i < FLOWER_MAX * 3 && flowers.reduce((a, m) => a + m.userData.n, 0) < FLOWER_MAX; i++) {
+      const cl = clumps[i % clumps.length];
+      const a = r() * Math.PI * 2, d = Math.sqrt(r()) * cl.rad;
+      const x = cl.at.x + Math.cos(a) * d, z = cl.at.z + Math.sin(a) * d;
+      if (blocked(x, z) || Math.hypot(x - TREE.x, z - TREE.z) < 2) continue;
+      const kind = r() < 0.7 ? cl.kind : Math.floor(r() * 4), m = flowers[kind];
+      if (m.userData.n >= FLOWER_MAX / 4) continue;
+      const s = 0.48 + r() * 0.26;
+      dummy.position.set(x, heightAt(x, z) - 0.02, z);
+      dummy.rotation.set((r() - 0.5) * 0.25, Math.atan2(WIDE.pos.x - x, WIDE.pos.z - z) + (r() - 0.5) * 1.6, (r() - 0.5) * 0.25);
+      dummy.scale.set(s, s * (0.85 + r() * 0.4), s);
+      dummy.updateMatrix();
+      m.setMatrixAt(m.userData.n, dummy.matrix);
+      c.setScalar(1.15 + r() * 0.2); // 노출이 낮은 장면이라 꽃은 조금 밝게
+      m.setColorAt(m.userData.n, c);
+      m.userData.n++;
+    }
+  }
 
   // 날리는 잎 (강풍)
   const LOOSE = 70;
@@ -1020,6 +1284,8 @@ export function createMeadowScene(canvas, opts = {}) {
     renderer.setPixelRatio(Math.min(devicePixelRatio, t.dpr));
     grass.count = t.grass;
     leaves.count = Math.floor(leafSpots.length * t.leaf);
+    farTrees.count = Math.floor(farTrees.userData.n * t.leaf);
+    for (const m of flowers) m.count = Math.floor(m.userData.n * t.grass / TIERS.high.grass);
     rain.setMax(t.rain); snowFx.setMax(t.snow);
     cloudLayer.material.uniforms.uOct.value = t.cloudOct;
     const shadows = t.shadow > 0;
@@ -1403,6 +1669,7 @@ export function createMeadowScene(canvas, opts = {}) {
         for (const m of ms) { m.map?.dispose(); m.normalMap?.dispose(); m.dispose(); }
       });
       barkMap.dispose();
+      U.uGroundTex.value.dispose();
       renderer.dispose();
     },
   };
