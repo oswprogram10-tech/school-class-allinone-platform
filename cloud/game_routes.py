@@ -5,6 +5,12 @@ provided by the existing API handler and are deliberately kept unchanged.
 """
 from urllib.parse import parse_qs, urlsplit
 
+# Fixed response headers for game content served from /api/games/{id}/content/*.
+GAME_CONTENT_HEADERS = (
+    ("Content-Security-Policy", "sandbox allow-scripts allow-forms"),
+    ("Cache-Control", "no-store"),
+)
+
 
 def dispatch_game_route(handler, path, *, settings, identity_provider, game_service_provider, engine_provider, server_game_service_provider=None):
     if not (path.startswith("/api/games") or path.startswith("/api/game-modules")):
@@ -148,8 +154,8 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                 handler.send_response(200)
                 handler.send_header("Content-Type", content_type)
                 handler.send_header("Content-Length", str(len(data)))
-                handler.send_header("Content-Security-Policy", "sandbox allow-scripts allow-forms")
-                handler.send_header("Cache-Control", "no-store")
+                for header_name, header_value in GAME_CONTENT_HEADERS:
+                    handler.send_header(header_name, header_value)
                 handler.end_headers()
                 if handler.command != "HEAD":
                     handler.wfile.write(data)
