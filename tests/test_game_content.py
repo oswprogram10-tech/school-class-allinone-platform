@@ -127,11 +127,11 @@ class GameContentTests(unittest.TestCase):
     def make_set(self):
         return self.svc.create_set(self.teacher, {"class_id": "c1", "title": "시험 문항", "problem_ids": [p["id"] for p in self.problems[:6]]})
 
-    def start(self, game_id):
+    def start(self, mode="quiz"):
         content_set = self.make_set()
-        result = self.svc.start(self.teacher, {"class_id": "c1", "set_id": content_set["id"], "game_id": game_id,
-                                               "goal_target": 6 if game_id == "class-goal" else 6})
-        room = self.db.collection("gameRooms").document(f"{game_id}__c1")
+        result = self.svc.start(self.teacher, {"class_id": "c1", "set_id": content_set["id"], "game_id": "question-quiz",
+                                               "mode": mode, "goal_target": 6})
+        room = self.db.collection("gameRooms").document("question-quiz__c1")
         room.update({"participants": {"s1": {"name": "학생1"}}})
         return content_set, result
 
@@ -189,9 +189,12 @@ class GameContentTests(unittest.TestCase):
         self.assertEqual(self.db.collection("gameContentSets").rows, {})
 
     def test_all_six_types_are_server_graded_in_both_modes_without_key_leaks(self):
-        for game_id in ("question-quiz", "class-goal"):
-            with self.subTest(game_id=game_id):
-                content_set, started = self.start(game_id)
+        game_id = "question-quiz"
+        for mode in ("quiz", "class_goal"):
+            with self.subTest(mode=mode):
+                content_set, started = self.start(mode)
+                self.assertEqual(started["game_id"], game_id)
+                self.assertEqual(started["mode"], mode)
                 for index, original in enumerate(self.problems[:6]):
                     run = self.svc.run(self.student, game_id, "c1")
                     question = run["question"]
@@ -213,7 +216,8 @@ class GameContentTests(unittest.TestCase):
                     self.assertTrue(replay.get("idempotent_replay"))
                     self.assertEqual(replay["student_score"], result["student_score"])
                 final = self.svc.run(self.student, game_id, "c1")
-                if game_id == "question-quiz":
+                self.assertEqual(final["mode"], mode)
+                if mode == "quiz":
                     self.assertTrue(final["completed"])
                 else:
                     self.assertEqual(final["class_progress"], 6)
@@ -221,7 +225,7 @@ class GameContentTests(unittest.TestCase):
                     self.assertEqual(self.db.collection("gameContentSessions").document(started["session_id"]).get().to_dict()["status"], "completed")
 
     def test_client_score_wrong_shape_replay_conflict_and_solve_cap(self):
-        _, started = self.start("question-quiz")
+        _, started = self.start("quiz")
         run = self.svc.run(self.student, "question-quiz", "c1")
         with self.assertRaises(IdentityError):
             self.svc.submit_answer(self.student, {"class_id": "c1", "game_id": "question-quiz", "problem_id": "q-tf", "request_id": "request_000", "answer": {"selected": True}, "score": 999})
@@ -240,7 +244,7 @@ class GameContentTests(unittest.TestCase):
         self.assertEqual(remaining["attempts_used"], 0)
 
     def test_student_membership_revocation_and_cross_class_are_denied(self):
-        _, started = self.start("question-quiz")
+        _, started = self.start("quiz")
         with self.assertRaises(IdentityError):
             self.svc.run({"id": "s1", "role": "student"}, "question-quiz", "c2")
         self.db.collection("classMemberships").document("c1__s1").update({"active": False})
@@ -248,7 +252,7 @@ class GameContentTests(unittest.TestCase):
             self.svc.run(self.student, "question-quiz", "c1")
 
     def test_teacher_can_stop_only_supported_content_mode(self):
-        _, started = self.start("question-quiz")
+        _, started = self.start("quiz")
         result = self.svc.stop(self.teacher, {"class_id": "c1", "game_id": "question-quiz"})
         self.assertEqual(result["status"], "stopped")
         self.assertEqual(result["game_id"], "question-quiz")
@@ -258,7 +262,7 @@ class GameContentTests(unittest.TestCase):
     def test_release_frees_content_scope_for_another_class(self):
         from cloud.game_service import GameService
 
-        _, started = self.start("question-quiz")
+        _, started = self.start("quiz")
         games = GameService.__new__(GameService)
         games.db = self.db
         games._verify_class_access = lambda actor, class_id, required_role="any", action="read": self.identity.authorize_teacher_class(
@@ -278,6 +282,45 @@ class GameContentTests(unittest.TestCase):
         next_set = self.svc.create_set(self.teacher, {"class_id": "c2", "title": "두 번째 학급", "problem_ids": ["q-tf"]})
         next_room = self.svc.start(self.teacher, {"class_id": "c2", "set_id": next_set["id"], "game_id": "question-quiz"})
         self.assertEqual(next_room["class_id"], "c2")
+
+
+    def test_one_game_two_modes_and_legacy_class_goal_requests(self):
+        content_set = self.make_set()
+        quiz = self.svc.start(self.teacher, {"class_id": "c1", "set_id": content_set["id"]})
+        self.assertEqual((quiz["game_id"], quiz["mode"], quiz["goal_target"]), ("question-quiz", "quiz", None))
+        self.assertEqual(self.svc.teacher_session(self.teacher, "c1", "question-quiz")["session"]["mode"], "quiz")
+
+        # Opening the other mode replaces the class's single room and closes the old session.
+        goal = self.svc.start(self.teacher, {"class_id": "c1", "set_id": content_set["id"],
+                                             "game_id": "question-quiz", "mode": "class_goal", "goal_target": 4})
+        self.assertEqual((goal["mode"], goal["goal_target"]), ("class_goal", 4))
+        self.assertEqual(self.db.collection("gameContentSessions").document(quiz["session_id"]).get().to_dict()["status"], "stopped")
+        room = self.db.collection("gameRooms").document("question-quiz__c1").get().to_dict()
+        self.assertEqual((room["content_session_id"], room["content_mode"]), (goal["session_id"], "class_goal"))
+        self.assertFalse(self.db.collection("gameRooms").document("class-goal__c1").get().exists)
+
+        # An older client that still sends the mode as its own game id lands in the same game.
+        legacy = self.svc.start(self.teacher, {"class_id": "c1", "set_id": content_set["id"], "game_id": "class-goal", "goal_target": 2})
+        self.assertEqual((legacy["game_id"], legacy["mode"], legacy["goal_target"]), ("question-quiz", "class_goal", 2))
+        for bad in ({"game_id": "class-goal", "mode": "quiz"}, {"mode": "team"}, {"mode": ["quiz"]}, {"game_id": "word_match"}):
+            with self.subTest(bad=bad), self.assertRaises(IdentityError) as error:
+                self.svc.start(self.teacher, {"class_id": "c1", "set_id": content_set["id"], **bad})
+            self.assertEqual(error.exception.code, "GAME_MODE_UNSUPPORTED")
+
+    def test_running_legacy_class_goal_room_still_plays_as_class_goal(self):
+        content_set = self.make_set()
+        self.db.collection("gameContentSessions").document("legacy-session").set({
+            "id": "legacy-session", "set_id": content_set["id"], "owner_id": "t1", "class_id": "c1",
+            "game_id": "class-goal", "status": "running", "goal_target": 1, "team_progress": 0,
+            "question_count": 6, "created_at": "2026-11-01T00:00:00+00:00"})
+        self.db.collection("gameRooms").document("class-goal__c1").set({
+            "game_id": "class-goal", "class_id": "c1", "teacher_id": "t1", "room_code": "4321", "status": "running",
+            "participants": {"s1": {"name": "학생1"}}, "content_session_id": "legacy-session"})
+        run = self.svc.run(self.student, "class-goal", "c1")
+        self.assertEqual(run["mode"], "class_goal")
+        result = self.svc.submit_answer(self.student, {"class_id": "c1", "game_id": "class-goal", "problem_id": "q-tf",
+                                                       "request_id": "request_legacy", "answer": {"selected": True}})
+        self.assertTrue(result["goal_completed"])
 
 
 class GameContentRetentionScopeTests(unittest.TestCase):

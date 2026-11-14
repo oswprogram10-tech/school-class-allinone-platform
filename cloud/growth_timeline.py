@@ -452,6 +452,8 @@ class GrowthTimelineService:
                 continue
             game_id = session.get("game_id", "question-quiz")
             game_title = KNOWN_GAMES.get(game_id, ("문항 게임", "학습활동"))[0]
+            if session.get("mode") == "class_goal":
+                game_title = KNOWN_GAMES["class-goal"][0]
             solved = progress.get("solved") is True
             score = int(progress.get("score", 0))
             max_score = int(progress.get("max_score", 0))

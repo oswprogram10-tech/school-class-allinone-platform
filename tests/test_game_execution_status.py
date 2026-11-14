@@ -71,7 +71,7 @@ class GameExecutionStatusTests(unittest.TestCase):
         data = self._status({})
         games = {game["id"]: game for game in data["games"]}
         expected = {
-            "question-quiz": "content-game", "class-goal": "content-game",
+            "question-quiz": "content-game",
             "drawer-sort": "static", "shape-clippers": "static",
             "edu-road": "static", "colorful-lab": "static",
             "fraction_blitz": "static", "word_match": "static",

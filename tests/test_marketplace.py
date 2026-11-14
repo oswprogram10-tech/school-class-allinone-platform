@@ -60,7 +60,7 @@ def package_json(title, body="관찰 내용을 쓰세요.", attachments=None):
 
 
 def shared_only(items):
-    """Published shares only; the 13 built-in games are listed on every first page."""
+    """Published shares only; the 12 built-in games are listed on every first page."""
     return [item for item in items if item.get("source_type") != "builtin"]
 
 
@@ -1593,9 +1593,10 @@ class MarketplaceBuiltinGameTests(MarketplaceTestBase):
         return [row for row in self.market.search(teacher, query)["items"]
                 if row.get("source_type") == "builtin"]
 
-    def test_marketplace_lists_all_thirteen_builtin_games_once(self):
+    def test_marketplace_lists_all_twelve_builtin_games_once(self):
         from cloud.game_service import BUILTIN_GAMES
-        self.assertEqual(len(BUILTIN_GAMES), 13)
+        self.assertEqual(len(BUILTIN_GAMES), 12)
+        self.assertNotIn("class-goal", BUILTIN_GAMES, "class goal is a mode of question-quiz")
         rows = self.builtin_rows(TEACHER_B)
         self.assertEqual([row["id"] for row in rows],
                          ["builtin-" + game_id for game_id in BUILTIN_GAMES])
@@ -1626,7 +1627,7 @@ class MarketplaceBuiltinGameTests(MarketplaceTestBase):
         self.seed_class(TEACHER_B, class_id="class_b")
         self.assertEqual(self.console_builtins(TEACHER_B), [])
         catalog = self.games.get_status(TEACHER_B)["builtin_catalog"]
-        self.assertEqual(len(catalog), 13)
+        self.assertEqual(len(catalog), 12)
         self.assertFalse(any(row["in_library"] for row in catalog))
         with self.assertRaises(IdentityError) as blocked:
             self.games.start_game(TEACHER_B, "fraction_blitz", {"class_id": "class_b"})
@@ -1688,11 +1689,20 @@ class MarketplaceBuiltinGameTests(MarketplaceTestBase):
             self.games.set_builtin_in_library(TEACHER_B, "not-a-game", True)
         self.assertEqual(unknown.exception.code, "BUILTIN_GAME_NOT_FOUND")
 
+    def test_console_that_held_class_goal_now_holds_question_quiz(self):
+        self.new_teacher(TEACHER_B)
+        self.db.collection("teacherGameLibrary").document(TEACHER_B["id"]).set(
+            {"builtin_ids": ["class-goal", "word_match"], "created_at": "2026-11-14T00:00:00+00:00"})
+        self.assertEqual(self.console_builtins(TEACHER_B), ["question-quiz", "word_match"])
+        self.games.set_builtin_in_library(TEACHER_B, "donut", True)
+        stored = self.db.collection("teacherGameLibrary").document(TEACHER_B["id"]).get().to_dict()["builtin_ids"]
+        self.assertEqual(stored, ["question-quiz", "donut", "word_match"])
+
     def test_existing_teacher_can_remove_then_re_add(self):
         from cloud.game_service import BUILTIN_GAMES
         self.games.set_builtin_in_library(TEACHER_A, "donut", False)
         self.assertNotIn("donut", self.console_builtins(TEACHER_A))
-        self.assertEqual(len(self.console_builtins(TEACHER_A)), 12)
+        self.assertEqual(len(self.console_builtins(TEACHER_A)), len(BUILTIN_GAMES) - 1)
         self.games.set_builtin_in_library(TEACHER_A, "donut", True)
         self.assertEqual(self.console_builtins(TEACHER_A), list(BUILTIN_GAMES))
 
