@@ -307,13 +307,25 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
   }
   const activeCount=activeGrid.childElementCount;document.getElementById('active-room-count').textContent=activeCount+'개';
   if(!activeCount){const empty=node('p',roomClassId?'열린 게임 방이 없습니다. 아래에서 게임 방을 열어 주세요.':'학급을 선택하면 해당 학급의 열린 방을 확인할 수 있습니다.');empty.className='empty-state';activeGrid.append(empty);}
-  if(!grid.childElementCount)grid.append(node('p',available.length?'사용 가능한 게임은 위의 열린 방에서 운영 중입니다.':'아직 실행할 수 있는 게임이 없습니다. 게임 탐색에서 게임을 추가해 주세요.'));
+  if(!grid.childElementCount)grid.append(node('p',available.length?'사용 가능한 게임은 위의 열린 방에서 운영 중입니다.':'아직 실행할 수 있는 게임이 없습니다. 마켓플레이스나 게임 탐색에서 게임을 담아 주세요.'));
  }
  function renderBuiltinDiscovery(){
   const target=document.getElementById('builtin-catalog');target.replaceChildren();
-  for(const game of (status.games||[]).filter(item=>item.is_builtin&&browseMatch(item))){
-   const box=gameCard(game.title||game.id);box.append(node('p',game.content_mode?'교사가 준비한 문항으로 진행하는 활동입니다.':(['bundled-engine','server'].includes(game.runtime_type)?'학급 방을 열고 함께 하는 게임입니다.':'브라우저에서 실행하는 기본 제공 게임입니다.')));
-   box.append(action('수업에서 사용',async()=>{window.GameConsoleUI.activate('operation',true);document.getElementById('console-game-'+game.id)?.scrollIntoView({block:'center'});}));target.append(box);
+  const builtins=status.builtin_catalog||(status.games||[]).filter(item=>item.is_builtin).map(item=>({...item,in_library:true}));
+  for(const game of builtins.filter(item=>browseMatch(item))){
+   const box=gameCard(game.title||game.id);box.append(node('p',game.description||(game.content_mode?'교사가 준비한 문항으로 진행하는 활동입니다.':(['bundled-engine','server'].includes(game.runtime_type)?'학급 방을 열고 함께 하는 게임입니다.':'브라우저에서 실행하는 기본 제공 게임입니다.'))));
+   const state=node('p',game.in_library?'게임 관제실에 담겨 있습니다.':'아직 게임 관제실에 담지 않았습니다.');state.className='game-meta';box.append(state);
+   if(game.in_library){
+    box.append(action('수업에서 사용',async()=>{window.GameConsoleUI.activate('operation',true);document.getElementById('console-game-'+game.id)?.scrollIntoView({block:'center'});}));
+    box.append(action('관제실에서 빼기',async()=>{
+     if(!await appConfirm('「'+(game.title||game.id)+'」을(를) 게임 관제실에서 뺄까요? 마켓플레이스에서 다시 담을 수 있습니다.',{okLabel:'빼기'}))return;
+     await call('/api/games/'+encodeURIComponent(game.id)+'/library-remove',{});note('게임 관제실에서 뺐습니다.');await refreshStatus();
+    }));
+   }else{
+    box.append(action('관제실에 담기',async()=>{await call('/api/games/'+encodeURIComponent(game.id)+'/library-add',{});note('게임 관제실에 담았습니다. 수업 운영에서 학급 방을 열 수 있습니다.');await refreshStatus();}));
+    const market=node('a','마켓플레이스에서 보기');market.href='/marketplace.html';box.append(market);
+   }
+   target.append(box);
   }
   if(!target.childElementCount)target.append(node('p','검색 조건에 맞는 기본 제공 게임이 없습니다.'));
  }

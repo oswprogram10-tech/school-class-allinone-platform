@@ -384,6 +384,14 @@ function fitChips(item) {
 const MATERIAL_SUBTYPES = {
   pdf: 'PDF', hwp: '한글 파일', ppt: 'PPT', video: '동영상', audio: '음악', app: '애플리케이션'
 };
+const BUILTIN_PLAY_LABELS = {
+  browser: '브라우저 게임', together: '함께 하는 게임', content: '문항 활동'
+};
+const BUILTIN_PLAY_NOTES = {
+  browser: '학생이 브라우저에서 바로 실행합니다.',
+  together: '교사가 게임 관제실에서 학급 방을 열면 학생이 함께 참여합니다.',
+  content: '교사가 준비한 문항 세트로 진행합니다.'
+};
 const APP_KINDS = {
   web: '웹 앱', installer: '설치형 실행 파일'
 };
@@ -435,7 +443,15 @@ function card(item) {
       meta.append(revChip);
     }
   }
-  if (item.type === 'game') {
+  if (item.type === 'game' && item.source_type === 'builtin') {
+    // The category chip above already names the play style.
+    for (const text of [item.in_library ? '게임 관제실에 담김' : '게임 관제실에 아직 없음']) {
+      const chip = document.createElement('span');
+      chip.className = 'chip' + (item.in_library ? ' library-chip' : '');
+      chip.textContent = text;
+      meta.append(chip);
+    }
+  } else if (item.type === 'game') {
     const pubChip = document.createElement('span');
     pubChip.className = 'chip';
     pubChip.textContent = '공개 게시됨';
@@ -467,12 +483,12 @@ function card(item) {
     chip.textContent = item.can_access ? '테스트 구매 완료' : `테스트 가격 ${won(item.price_krw)}`;
     meta.append(chip);
   }
-  for (const text of fitChips(item)) {
+  if (item.source_type !== 'builtin') for (const text of fitChips(item)) {
     const chip = document.createElement('span'); chip.className = 'chip fit-chip'; chip.textContent = text; meta.append(chip);
   }
   const foot = document.createElement('div'); foot.className = 'card-foot';
   const when = document.createElement('span'); when.className = 'when';
-  when.textContent = `v${item.version || '?'} · ${fmtDate(item.published_at)}` + (item.type === 'problem' && item.problem_count > 1 ? ` · ${item.problem_count}문항` : '');
+  when.textContent = item.source_type === 'builtin' ? '생각쑥쑥 기본 제공' : `v${item.version || '?'} · ${fmtDate(item.published_at)}` + (item.type === 'problem' && item.problem_count > 1 ? ` · ${item.problem_count}문항` : '');
   const open = document.createElement('button'); open.type = 'button'; open.className = 'pill pill-ghost';
   open.textContent = '상세 보기';
   open.addEventListener('click', () => openDetail(item.id, item.type));
@@ -590,8 +606,42 @@ function reviewLabel(detail) {
   return REVIEW_LABELS[((detail.fit || {}).review || {}).status] || '검토 확인 불가';
 }
 
+function renderBuiltinDetail(detail) {
+  const head = document.createElement('p');
+  head.textContent = '게임 · 생각쑥쑥 기본 제공';
+  const meta = document.createElement('dl');
+  const rows = [['제목', detail.title], ['설명', detail.description],
+    ['실행 방식', (BUILTIN_PLAY_LABELS[detail.play_kind] || '기본 제공 게임') + ' — ' + (BUILTIN_PLAY_NOTES[detail.play_kind] || '')],
+    ['게임 관제실', detail.in_library ? '이미 담겨 있습니다. 게임 관제실에서 바로 수업을 열 수 있습니다.'
+      : '아직 담지 않았습니다. 담으면 게임 관제실의 수업 운영 목록에 나타납니다.'],
+    ['이용 범위', '생각쑥쑥이 제공하는 게임입니다. 파일 다운로드 없이 게임 관제실에서 실행합니다.']];
+  for (const [key, value] of rows) {
+    if (!value) continue;
+    const dt = document.createElement('dt'); dt.textContent = key;
+    const dd = document.createElement('dd'); dd.textContent = value;
+    meta.append(dt, dd);
+  }
+  const actions = document.createElement('div'); actions.className = 'dialog-actions';
+  if (detail.in_library) {
+    const link = document.createElement('a');
+    link.className = 'pill pill-solid'; link.href = '/cloud-games.html';
+    link.textContent = '게임 관제실 열기';
+    actions.append(link);
+  } else {
+    actions.append(actionButton('게임 관제실에 담기', true, async () => {
+      await call('/api/games/' + encodeURIComponent(detail.builtin_game_id) + '/library-add', {});
+      popup('게임 관제실에 담았습니다. 수업 운영 목록에서 확인하세요.');
+      await search(true);
+      await openDetail(detail.id, detail.type, { writeUrl: false });
+    }));
+  }
+  actions.append(actionButton(detail.in_library ? '학급에 성찰 활동 배정' : '담고 바로 배정', false, async () => openCopy(detail)));
+  detailBody.append(head, meta, actions);
+}
+
 function renderDetail(detail) {
   detailBody.replaceChildren();
+  if (detail.type === 'game' && detail.source_type === 'builtin') { renderBuiltinDetail(detail); return; }
   const isProblem = detail.type === 'problem';
   const isMaterial = detail.type === 'class_material';
   const head = document.createElement('p');

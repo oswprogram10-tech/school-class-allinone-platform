@@ -746,6 +746,9 @@ class SchoolEnrollmentService:
             transaction.create(mapping_ref, {"app_user_id": teacher_id, "role": "teacher", "active": True,
                                              "created_at": now})
             transaction.create(teacher_ref, teacher)
+            # New teachers add built-in games from the marketplace (see game_service).
+            transaction.set(self.db.collection("teacherGameLibrary").document(teacher_id),
+                            {"builtin_ids": [], "created_at": _iso(now), "updated_at": _iso(now)})
             transaction.create(email_ref, {"uid": candidate_uid, "active": True})
             transaction.create(recovery_ref, {"salt": recovery_salt,
                                                "code_hash": _password_hash(recovery_code, recovery_salt),

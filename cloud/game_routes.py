@@ -53,7 +53,7 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                 or (len(parts) == 4 and parts[3] == "inspect")
                 or (len(parts) == 5 and parts[4] in {"approve", "reject", "revoke", "install", "publish-share", "withdraw-share"})
             ))
-            or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"start", "stop", "release", "join", "sync", "leave", "rollback", "uninstall", "engine-ticket", "mini-score"})
+            or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"start", "stop", "release", "join", "sync", "leave", "rollback", "uninstall", "engine-ticket", "mini-score", "library-add", "library-remove"})
         )
     else:
         matched = False
@@ -312,6 +312,10 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                     result = svc.uninstall_module(actor, game_id, payload)
                 elif action == "engine-ticket":
                     result = engine_provider().issue(actor, game_id, payload, handler.cookie_value())
+                elif action == "library-add":
+                    result = svc.set_builtin_in_library(actor, game_id, True)
+                elif action == "library-remove":
+                    result = svc.set_builtin_in_library(actor, game_id, False)
                 else:
                     return False
                 handler.send_json(200, result)

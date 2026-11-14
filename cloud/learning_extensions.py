@@ -5783,7 +5783,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 "assignment_status": assignment_status,
                 "problem_id": prob_id, "class_id": class_id,
                 "starts_at": starts_at, "due_at": due_at,
-                "student_id": student_id, "assignment_status": "published"}
+                "student_id": student_id}
 
     def get_ai_promise(self, actor, class_id):
         class_id = _safe_id(class_id, "학급")
