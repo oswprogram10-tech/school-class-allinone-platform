@@ -328,25 +328,71 @@ function bladeGeometry() {
   return g;
 }
 
+// 나무껍질: 세로로 길게 굽이치는 골(어두움)과 그 사이 껍질 판(밝음), 판을 가로지르는 잔금.
+// 높이 지도 하나로 색과 노멀맵을 함께 만들고, 가로·세로 끝이 이어지게(반복 무늬) 그린다.
 function barkTexture() {
-  const c = document.createElement('canvas');
-  c.width = 256; c.height = 512;
-  const x = c.getContext('2d');
-  x.fillStyle = '#4a3a2c'; x.fillRect(0, 0, 256, 512);
+  const W = 256, H = 512;
   const r = mulberry32(7);
-  for (let i = 0; i < 420; i++) {
-    const px = r() * 256, w = 2 + r() * 7, l = 30 + r() * 160, py = r() * 512;
-    const v = Math.floor(40 + r() * 70);
-    x.fillStyle = `rgba(${v + 20},${v + 8},${v - 6},${0.25 + r() * 0.45})`;
-    x.fillRect(px, py, w, l);
-    x.fillStyle = `rgba(20,14,10,${0.25 + r() * 0.35})`;
-    x.fillRect(px + w, py + r() * 20, 1 + r() * 2, l * 0.8);
+  const hc = document.createElement('canvas');
+  hc.width = W; hc.height = H;
+  const hx = hc.getContext('2d', { willReadFrequently: true });
+  hx.fillStyle = '#a0a0a0'; hx.fillRect(0, 0, W, H);
+  // 가장자리를 넘는 선은 반대편에도 그려 이음매가 없게
+  const wrapped = (draw) => { for (const ox of [-W, 0, W]) for (const oy of [-H, 0, H]) { hx.save(); hx.translate(ox, oy); draw(); hx.restore(); } };
+  hx.lineCap = 'round'; hx.lineJoin = 'round';
+  // 껍질 판의 밝은 결
+  for (let i = 0; i < 260; i++) {
+    const x0 = r() * W, y0 = r() * H, l = 20 + r() * 70, w = 2 + r() * 5, v = 150 + Math.floor(r() * 70);
+    wrapped(() => { hx.fillStyle = `rgba(${v},${v},${v},0.35)`; hx.fillRect(x0, y0, w, l); });
   }
-  const t = new THREE.CanvasTexture(c);
-  t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.repeat.set(2, 1);
-  return t;
+  // 굵은 골: 세로로 굽이치며 위아래가 이어진다(주기 H)
+  for (let i = 0; i < 18; i++) {
+    const x0 = (i + r() * 0.7) / 18 * W, ph = r() * Math.PI * 2, f = 1 + (i % 3), amp = 4 + r() * 8, w = 4 + r() * 6, a = 0.7 + r() * 0.3;
+    const pts = [];
+    for (let y = 0; y <= H; y += 8) pts.push([x0 + Math.sin(y / H * Math.PI * 2 * f + ph) * amp + Math.sin(y / H * Math.PI * 2 * (f + 2) + ph * 2) * amp * 0.4, y]);
+    wrapped(() => {
+      hx.strokeStyle = `rgba(25,25,25,${a})`; hx.lineWidth = w;
+      hx.beginPath(); pts.forEach(([px, py], k) => (k ? hx.lineTo(px, py) : hx.moveTo(px, py))); hx.stroke();
+    });
+  }
+  // 판을 비스듬히 가르는 잔금
+  for (let i = 0; i < 240; i++) {
+    const x0 = r() * W, y0 = r() * H, dx = (r() - 0.5) * 30, dy = 6 + r() * 30, w = 1.5 + r() * 2.5;
+    wrapped(() => { hx.strokeStyle = 'rgba(40,40,40,0.55)'; hx.lineWidth = w; hx.beginPath(); hx.moveTo(x0, y0); hx.lineTo(x0 + dx, y0 + dy); hx.stroke(); });
+  }
+  // 살짝 흐리게 해 골 가장자리를 둥글린다
+  const tmp = document.createElement('canvas'); tmp.width = W; tmp.height = H;
+  const tx = tmp.getContext('2d');
+  tx.filter = 'blur(1.6px)';
+  for (const ox of [-W, 0, W]) for (const oy of [-H, 0, H]) tx.drawImage(hc, ox, oy);
+  hx.clearRect(0, 0, W, H); hx.drawImage(tmp, 0, 0);
+  const src = hx.getImageData(0, 0, W, H).data;
+  const hAt = (px, py) => src[(((py % H) + H) % H * W + ((px % W) + W) % W) * 4] / 255;
+  // 색: 골은 짙은 밤색, 판은 회갈색. 큰 얼룩으로 밝고 어두운 자리를 섞는다.
+  const cc = document.createElement('canvas'); cc.width = W; cc.height = H;
+  const cx = cc.getContext('2d');
+  const col = cx.createImageData(W, H), c = col.data;
+  const nc = document.createElement('canvas'); nc.width = W; nc.height = H;
+  const nx2 = nc.getContext('2d');
+  const nor = nx2.createImageData(W, H), n = nor.data;
+  const K = 6;
+  for (let py = 0; py < H; py++) {
+    for (let px = 0; px < W; px++) {
+      const h = hAt(px, py), o = (py * W + px) * 4;
+      const t = M.smoothstep(h, 0.22, 0.7);
+      const blot = 0.92 + 0.08 * Math.sin(px / W * Math.PI * 4 + Math.sin(py / H * Math.PI * 6) * 1.5) * Math.sin(py / H * Math.PI * 4);
+      c[o] = (44 + 96 * t) * blot; c[o + 1] = (37 + 89 * t) * blot; c[o + 2] = (31 + 77 * t) * blot; c[o + 3] = 255;
+      const gx = -(hAt(px + 1, py) - hAt(px - 1, py)) * K, gy = -(hAt(px, py - 1) - hAt(px, py + 1)) * K;
+      const l = Math.hypot(gx, gy, 1);
+      n[o] = (gx / l * 0.5 + 0.5) * 255; n[o + 1] = (gy / l * 0.5 + 0.5) * 255; n[o + 2] = (1 / l * 0.5 + 0.5) * 255; n[o + 3] = 255;
+    }
+  }
+  cx.putImageData(col, 0, 0);
+  nx2.putImageData(nor, 0, 0);
+  const map = new THREE.CanvasTexture(cc), normal = new THREE.CanvasTexture(nc);
+  for (const t of [map, normal]) t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  map.colorSpace = THREE.SRGBColorSpace;
+  return { map, normal };
 }
 
 // 뭉게구름 한 덩이: 바닥은 평평하고 위로 부푼 모양. 아래쪽을 회청색으로 구워 두고(날씨 구름 색과 곱해진다),
@@ -393,15 +439,83 @@ function cloudTexture(seed) {
   return t;
 }
 
-// 나무: 가지를 재귀로 뻗고 끝에 잎 뭉치를 단다 (같은 씨앗이면 같은 나무)
+// 가지 하나를 이음매 없는 관으로 만든다. 중심선(곡선)을 따라 고리를 놓고 반지름을 매끈하게 줄이며, 끝은 짧게 오므려 닫는다.
+// rAt(u, h, off): u는 0→1 진행, h는 시작부터 길이, off는 둘레 방향 단위 벡터. flatY: 단면 세로 납작함(뿌리).
+// 법선은 실제 표면(판뿌리 불룩함 포함)에서 계산하고, 둘레 끝과 처음은 같은 법선을 쓴다.
+const TUBE_X = new THREE.Vector3(1, 0, 0), TUBE_Y = new THREE.Vector3(0, 1, 0);
+function tubeGeometry(points, rings, radial, rAt, { flatY = 1, uSpan = 1, tileH = 2 } = {}) {
+  const curve = new THREE.CatmullRomCurve3(points, false, 'centripetal');
+  const L = curve.getLength();
+  const P = [], C = [], T = [], V = [];
+  const N = new THREE.Vector3(), q = new THREE.Quaternion();
+  let prev = null, endR = 0;
+  for (let i = 0; i < rings; i++) {
+    const u = i / (rings - 1);
+    const c = curve.getPointAt(u), t = curve.getTangentAt(u).normalize();
+    if (!prev) N.crossVectors(t, Math.abs(t.y) > 0.9 ? TUBE_X : TUBE_Y).normalize();
+    else { q.setFromUnitVectors(prev, t); N.applyQuaternion(q).normalize(); }
+    prev = t;
+    const B = new THREE.Vector3().crossVectors(t, N);
+    const row = [];
+    for (let j = 0; j <= radial; j++) {
+      const a = (j % radial) / radial * Math.PI * 2;
+      const off = N.clone().multiplyScalar(Math.cos(a)).addScaledVector(B, Math.sin(a));
+      const rr = rAt(u, u * L, off);
+      if (i === rings - 1) endR = Math.max(endR, rr);
+      off.y *= flatY;
+      row.push(c.clone().addScaledVector(off, rr));
+    }
+    P.push(row); C.push(c); T.push(t); V.push(u * L / tileH);
+  }
+  // 끝을 뾰족하게 닫는 꼭짓점 줄
+  const tipP = C[rings - 1].clone().addScaledVector(T[rings - 1], endR * 0.9);
+  P.push(new Array(radial + 1).fill(tipP)); C.push(tipP); T.push(T[rings - 1]); V.push(V[rings - 1] + endR * 0.9 / tileH);
+  const R = P.length, cols = radial + 1;
+  const pos = new Float32Array(R * cols * 3), nrm = new Float32Array(R * cols * 3), uv = new Float32Array(R * cols * 2);
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), nn = new THREE.Vector3();
+  for (let i = 0; i < R; i++) {
+    for (let j = 0; j < cols; j++) {
+      const k = i * cols + j, p = P[i][j];
+      pos.set([p.x, p.y, p.z], k * 3);
+      if (i === R - 1) nn.copy(T[i]);
+      else {
+        const jm = j === 0 ? radial - 1 : j - 1, jp = j === radial ? 1 : j + 1;
+        a.subVectors(P[i][jp], P[i][jm]);
+        b.subVectors(P[Math.min(i + 1, R - 2)][j], P[Math.max(i - 1, 0)][j]);
+        nn.crossVectors(a, b);
+        if (nn.lengthSq() < 1e-12) nn.subVectors(p, C[i]);
+        nn.normalize();
+        if (nn.dot(b.subVectors(p, C[i])) < 0) nn.negate();
+      }
+      nrm.set([nn.x, nn.y, nn.z], k * 3);
+      uv.set([j / radial * uSpan, V[i]], k * 2);
+    }
+  }
+  const idx = [];
+  for (let i = 0; i < R - 1; i++) {
+    for (let j = 0; j < radial; j++) {
+      const k = i * cols + j, kn = k + cols;
+      idx.push(k, k + 1, kn, k + 1, kn + 1, kn);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  return g;
+}
+
+// 나무: 가지를 재귀로 뻗는다 (같은 씨앗이면 같은 나무). 잎은 장면에서 가지 끝·잔가지 자리에 따로 단다.
 function buildTree(seed, radialHigh) {
   const rand = mulberry32(seed);
-  const segs = [], tips = [], twigs = [];
+  const branches = [], tips = [], twigs = [];
   const MAX = 5;
   const Y = new THREE.Vector3(0, 1, 0);
   const rv = () => new THREE.Vector3(rand() - 0.5, rand() - 0.5, rand() - 0.5);
 
-  function grow(start, dir, len, r0, depth) {
+  // 뼈대(가지 위치·방향·굵기)는 예전과 같은 난수 순서로 만든다 → 나무 모양은 그대로, 겉모습만 바뀐다
+  function grow(start, dir, len, r0, depth, parentR = 0) {
     const nSeg = depth < 2 ? 4 : 3;
     const r1 = r0 * 0.6;
     const pts = [start.clone()];
@@ -412,10 +526,10 @@ function buildTree(seed, radialHigh) {
       d.y += depth === 0 ? 0.04 : depth < 3 ? -0.035 : 0.05;
       d.normalize();
       const q = p.clone().addScaledVector(d, len / nSeg);
-      segs.push({ a: p, b: q, ra: M.lerp(r0, r1, i / nSeg) * (depth === 0 && i === 0 ? 1.35 : 1), rb: M.lerp(r0, r1, (i + 1) / nSeg) });
       p = q; pts.push(q.clone());
       if (depth >= 2) twigs.push({ pos: q.clone(), dir: d.clone(), depth });
     }
+    branches.push({ pts, r0, r1, depth, parentR, nSeg });
     if (depth >= MAX || r1 < 0.035) { tips.push({ pos: p.clone(), dir: d.clone(), depth, r: r1 }); return; }
     const kids = depth === 0 ? 5 : (depth < 3 ? 3 : 2) + (rand() < 0.45 ? 1 : 0);
     const u = new THREE.Vector3().crossVectors(d, Math.abs(d.y) > 0.9 ? new THREE.Vector3(1, 0, 0) : Y).normalize();
@@ -430,34 +544,44 @@ function buildTree(seed, radialHigh) {
       const cd = d.clone().multiplyScalar(Math.cos(spread)).addScaledVector(side, Math.sin(spread));
       cd.y += 0.14; cd.normalize();
       const cl = len * (depth === 0 ? 0.64 : 0.72) * (0.8 + 0.4 * rand());
-      grow(s, cd, cl, M.lerp(r0, r1, t) * 0.68, depth + 1);
+      grow(s, cd, cl, M.lerp(r0, r1, t) * 0.68, depth + 1, M.lerp(r0, r1, t));
     }
   }
   grow(new THREE.Vector3(0, -0.3, 0), new THREE.Vector3(0.06, 1, 0.02).normalize(), 6.8, 1.0, 0);
-  // 뿌리 퍼짐
-  for (let i = 0; i < 7; i++) {
-    const a = i / 7 * Math.PI * 2 + rand() * 0.4;
-    const out = new THREE.Vector3(Math.cos(a), -0.32, Math.sin(a)).normalize();
-    const s = new THREE.Vector3(Math.cos(a) * 0.45, 0.9, Math.sin(a) * 0.45);
-    segs.push({ a: s, b: s.clone().addScaledVector(out, 2.6), ra: 0.42, rb: 0.08 });
-  }
+  // 뿌리 방향
+  const roots = [];
+  for (let i = 0; i < 7; i++) roots.push(i / 7 * Math.PI * 2 + rand() * 0.4);
 
+  // 둘레 길이에 맞춰 껍질 무늬를 몇 번 두를지 정한다(무늬 한 칸 가로 약 1.25, 세로는 그 두 배)
+  const tiling = (r) => { const circ = Math.PI * 2 * r, uSpan = Math.max(1, Math.round(circ / 1.25)); return { uSpan, tileH: circ / uSpan * 2 }; };
   const geos = [];
-  const q = new THREE.Quaternion(), m = new THREE.Matrix4(), dirV = new THREE.Vector3(), mid = new THREE.Vector3();
-  for (const sg of segs) {
-    dirV.subVectors(sg.b, sg.a);
-    const len = dirV.length(); dirV.divideScalar(len);
-    const radial = sg.ra > 0.3 ? (radialHigh ? 14 : 10) : sg.ra > 0.1 ? 7 : 5;
-    const g = new THREE.CylinderGeometry(sg.rb, sg.ra, len + sg.ra * 0.5, radial, 1, true);
-    q.setFromUnitVectors(Y, dirV);
-    mid.addVectors(sg.a, sg.b).multiplyScalar(0.5);
-    g.applyMatrix4(m.compose(mid, q, new THREE.Vector3(1, 1, 1)));
-    // v 좌표를 길이에 맞춰 늘려 껍질 무늬가 늘어지지 않게
-    const uv = g.attributes.uv;
-    for (let i = 0; i < uv.count; i++) uv.setY(i, uv.getY(i) * len / 1.6);
-    geos.push(g);
+  // 밑동: 땅 가까이 넓게 퍼지고, 뿌리가 나가는 쪽으로 판뿌리처럼 불룩하다
+  const trunkR = (off, y) => {
+    const ang = Math.atan2(off.z, off.x);
+    let s = 0;
+    for (const a of roots) s += Math.pow(Math.max(0, Math.cos(ang - a)), 10);
+    return 1 + 0.45 * Math.exp(-Math.max(0, y) / 1.1) + 0.75 * s * Math.exp(-Math.max(0, y) / 0.9);
+  };
+  for (const br of branches) {
+    const { pts, r0, r1, depth, parentR, nSeg } = br;
+    const radial = r0 > 0.3 ? (radialHigh ? 16 : 12) : r0 > 0.1 ? 8 : r0 > 0.05 ? 6 : 5;
+    const rings = nSeg * (depth === 0 ? 6 : depth < 2 ? 4 : depth < 4 ? 2 : 1) + 1;
+    // 줄기에서 갈라지는 곳(가지가 껍질을 뚫고 나오는 자리)은 부풀어 매끈하게 이어진다
+    const exit = parentR * 1.15;
+    const rAt = depth === 0
+      ? (u, h, off) => M.lerp(r0, r1, u) * trunkR(off, h - 0.3)
+      : (u, h) => M.lerp(r0, r1, u) * (1 + 0.3 * Math.exp(-Math.max(0, h - exit) / (r0 * 1.2)));
+    geos.push(tubeGeometry(pts, rings, radial, rAt, tiling(r0)));
   }
-  return { geometry: mergeGeometries(geos), tips, twigs };
+  // 뿌리: 줄기 속에서 나와 땅으로 비스듬히 파고드는 납작한 관
+  for (const a of roots) {
+    const c = Math.cos(a), s = Math.sin(a);
+    const pts = [[0.25, 1.4], [0.95, 0.6], [1.9, 0.2], [2.9, 0.02], [3.6, -0.3]].map(([d, y]) => new THREE.Vector3(c * d, y, s * d));
+    geos.push(tubeGeometry(pts, 12, radialHigh ? 8 : 6, (u) => M.lerp(0.55, 0.06, Math.pow(u, 0.7)), { flatY: 0.55, uSpan: 2, tileH: 2.4 }));
+  }
+  const geometry = mergeGeometries(geos);
+  geos.forEach((g) => g.dispose());
+  return { geometry, tips, twigs };
 }
 
 // ---- 장면 만들기 ----------------------------------------------------------------
@@ -630,8 +754,9 @@ export function createMeadowScene(canvas, opts = {}) {
   // 나무
   const tierStart = opts.tier && opts.tier !== 'auto' ? opts.tier : guessTier();
   const tree = buildTree(opts.seed ?? 20261108, TIERS[tierStart].radial);
-  const barkMap = barkTexture();
-  const trunk = new THREE.Mesh(tree.geometry, patch(new THREE.MeshLambertMaterial({ map: barkMap, bumpMap: barkMap, bumpScale: 2.5, color: 0xf0e2cc, emissive: 0x1a140e }), U, 'bark'));
+  const bark = barkTexture();
+  const barkMap = bark.map;
+  const trunk = new THREE.Mesh(tree.geometry, patch(new THREE.MeshLambertMaterial({ map: barkMap, normalMap: bark.normal, color: 0xe6dccd, emissive: 0x1a140e }), U, 'bark'));
   trunk.castShadow = true; trunk.receiveShadow = true;
   const treeGroup = new THREE.Group();
   treeGroup.position.copy(TREE);
