@@ -73,6 +73,8 @@ class CompletionIntegrationTests(unittest.TestCase):
         identity=IdentityService(self.settings); db=identity.db
         bridge=EngineBridge(identity,GameService(identity),EvaluationMaterialsService(identity))
         actor=identity.session(student["cookie"])
+        status,added,_=self.call("/api/games/alley8/library-add","POST",{},teacher["cookie"])
+        self.assertEqual(status,200,added)
         status,started,_=self.call("/api/games/alley8/start","POST",{"class_id":room["id"]},teacher["cookie"])
         self.assertEqual(status,200,started)
         self.addCleanup(self.clean_engine,room["id"])

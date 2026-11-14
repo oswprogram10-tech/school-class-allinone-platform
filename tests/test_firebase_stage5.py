@@ -174,6 +174,12 @@ class FirebaseStage5Tests(unittest.TestCase):
         teacher["cookie"] = cookie
         return teacher
 
+    def add_builtin(self, teacher, game_id):
+        """New teachers start with an empty console; add the built-in game first."""
+        status, data, _ = self.call(f"/api/games/{game_id}/library-add", "POST", {}, cookie=teacher["cookie"])
+        self.assertEqual(status, 200, data)
+        self.assertTrue(data["in_library"], data)
+
     def create_class(self, teacher, name="합성 5학년 1반"):
         status, data, _ = self.call(
             "/api/essay/class", "POST",
@@ -381,6 +387,7 @@ class FirebaseStage5Tests(unittest.TestCase):
             base = "/api/games/" + game
             self.created_scopes.append(f"{game}__{cls['id']}")
             self.created_rooms.append(game + "__" + cls["id"])
+            self.add_builtin(teacher, game)
             code, room, _ = self.call(base + "/start", "POST", {"class_id": cls["id"]}, cookie=teacher["cookie"])
             self.assertEqual(code, 200, room)
             query = "?class_id=" + cls["id"]
@@ -469,6 +476,7 @@ class FirebaseStage5Tests(unittest.TestCase):
             base = "/api/games/" + game
             self.created_scopes.append(f"{game}__{cls['id']}")
             self.created_rooms.append(game + "__" + cls["id"])
+            self.add_builtin(teacher, game)
             code, room, _ = self.call(base + "/start", "POST", {"class_id": cls["id"]}, cookie=teacher["cookie"])
             self.assertEqual(code, 200, room)
             code, joined, _ = self.call(base + "/join", "POST",
@@ -858,6 +866,8 @@ class FirebaseStage5Tests(unittest.TestCase):
         self.created_scopes.extend((f"{game_id}__{c1['id']}", f"{game_id}__{c2['id']}"))
         self.created_rooms.append(f"{game_id}__{c1['id']}")
         self.created_rooms.append(f"{game_id}__{c2['id']}")
+        self.add_builtin(t1, game_id)
+        self.add_builtin(t2, game_id)
 
         # 1. Teacher 1 starts alley8 in Class 1
         status, start1, _ = self.call(
@@ -952,6 +962,7 @@ class FirebaseStage5Tests(unittest.TestCase):
         game_id = "pico"
         self.created_scopes.append(f"{game_id}__{c1['id']}")
         self.created_rooms.append(f"{game_id}__{c1['id']}")
+        self.add_builtin(t1, game_id)
 
         # 1. Start room
         status, started, _ = self.call(

@@ -522,7 +522,7 @@ class FirebaseAccountSetupTests(unittest.TestCase):
             if not teacher.exists:
                 continue
             uid = teacher.to_dict()["uid"]
-            for collection in ("teacherSetups", "teacherPolicies", "teacherAIAccounts", "teachers"):
+            for collection in ("teacherSetups", "teacherPolicies", "teacherAIAccounts", "teacherGameLibrary", "teachers"):
                 ref = self.identity.db.collection(collection).document(owner); ref.delete()
                 self.assertFalse(ref.get().exists)
             for collection in ("uidMappings", "teacherRecovery"):
