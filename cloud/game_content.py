@@ -21,8 +21,17 @@ from .question_types import QuestionValidationError, auto_grade_answer, validate
 AUTOGRADED_TYPES = (
     "true_false", "multiple_choice", "matching", "ordering", "short_answer", "fill_in_blank",
 )
+CONTENT_GAME_ID = "question-quiz"
+# One question game, two modes chosen when the room opens.
+MODES = {
+    "quiz": {"title": "개인전", "summary": "학생마다 점수와 진행을 따로 기록합니다."},
+    "class_goal": {"title": "학급 공동 목표", "summary": "한 학생이 한 문항당 1회씩 학급 목표에 기여합니다."},
+}
+# "class-goal" was a separate game before the two were merged. Rooms and records
+# that already carry that id keep working; new rooms always use CONTENT_GAME_ID.
+LEGACY_GAME_MODES = {"class-goal": "class_goal"}
 GAME_MODES = {
-    "question-quiz": {"mode": "quiz", "title": "공통 문항 퀴즈"},
+    CONTENT_GAME_ID: {"mode": "quiz", "title": "공통 문항 퀴즈"},
     "class-goal": {"mode": "class_goal", "title": "학급 공동 목표"},
 }
 MAX_QUESTIONS = 30
@@ -56,10 +65,11 @@ class GameContentService:
 
     def capabilities(self):
         return {
+            "game_id": CONTENT_GAME_ID,
             "modes": {
-                game_id: {"title": spec["title"], "mode": spec["mode"],
-                          "question_types": list(AUTOGRADED_TYPES), "essay": False}
-                for game_id, spec in GAME_MODES.items()
+                mode: {"title": spec["title"], "summary": spec["summary"],
+                       "question_types": list(AUTOGRADED_TYPES), "essay": False}
+                for mode, spec in MODES.items()
             },
             "unsupported": {"essay": "서술형은 자동 정오 보상 대상으로 사용하지 않습니다."},
             "scoring": "서버 채점 결과만 반영하며 공식 성적이나 학급 경제와 연결하지 않습니다.",
@@ -187,13 +197,19 @@ class GameContentService:
         return sorted(rows, key=lambda row: str(row.get("created_at") or ""), reverse=True)
 
     def start(self, actor, payload):
-        if not isinstance(payload, dict) or set(payload) - {"class_id", "set_id", "game_id", "goal_target"}:
+        if not isinstance(payload, dict) or set(payload) - {"class_id", "set_id", "game_id", "mode", "goal_target"}:
             raise IdentityError("게임 시작 정보를 확인해 주세요.", 400, "INVALID_REQUEST")
         class_id = _safe_id(payload.get("class_id"), "학급 ID")
         set_id = _safe_id(payload.get("set_id"), "문항 세트 ID")
-        game_id = _safe_id(payload.get("game_id"), "게임 모드")
-        if game_id not in GAME_MODES:
+        requested_game = _safe_id(payload.get("game_id", CONTENT_GAME_ID), "게임 ID")
+        if requested_game != CONTENT_GAME_ID and requested_game not in LEGACY_GAME_MODES:
+            raise IdentityError("지원하지 않는 문항 게임입니다.", 400, "GAME_MODE_UNSUPPORTED")
+        # Older clients sent the mode as a separate game id ("class-goal").
+        mode = payload.get("mode", LEGACY_GAME_MODES.get(requested_game, "quiz"))
+        if not isinstance(mode, str) or mode not in MODES or (requested_game in LEGACY_GAME_MODES and mode != LEGACY_GAME_MODES[requested_game]):
             raise IdentityError("지원하지 않는 문항 게임 모드입니다.", 400, "GAME_MODE_UNSUPPORTED")
+        game_id = CONTENT_GAME_ID
+        class_goal = mode == "class_goal"
         teacher_id = self._teacher_class(actor, class_id)
         if hasattr(self.games, "builtin_in_library") and not self.games.builtin_in_library(actor, game_id):
             raise IdentityError("마켓플레이스에서 이 게임을 게임 관제실에 담은 뒤 수업을 열 수 있습니다.",
@@ -208,7 +224,7 @@ class GameContentService:
             raise IdentityError("학급 목표는 1~10000 사이의 정수여야 합니다.", 400, "INVALID_REQUEST")
         roster = list(self.db.collection("classMemberships").where("class_id", "==", class_id).stream())
         roster_size = sum(1 for member in roster if (member.to_dict() or {}).get("active") is True)
-        if game_id == "class-goal" and target > max(1, roster_size) * len(content_set.get("items", [])):
+        if class_goal and target > max(1, roster_size) * len(content_set.get("items", [])):
             raise IdentityError("목표가 가능한 총 기여 수보다 큽니다. 모든 학생이 문항별 1회씩 기여할 수 있는 범위로 설정해 주세요.", 400, "GOAL_TARGET_UNREACHABLE")
 
         scope_ref = self.db.collection("gameScopes").document(f"{game_id}__{class_id}")
@@ -230,20 +246,20 @@ class GameContentService:
             tx.set(scope_ref, {"game_id": game_id, "class_id": class_id, "teacher_id": teacher_id, "updated_at": now})
             tx.set(session_ref, {
                 "id": session_id, "set_id": set_id, "owner_id": teacher_id, "class_id": class_id,
-                "game_id": game_id, "mode": GAME_MODES[game_id]["mode"], "status": "running",
-                "goal_target": target if game_id == "class-goal" else None, "team_progress": 0,
+                "game_id": game_id, "mode": mode, "status": "running",
+                "goal_target": target if class_goal else None, "team_progress": 0,
                 "question_count": len(content_set["items"]), "created_at": now, "updated_at": now,
             })
             tx.set(room_ref, {
                 "game_id": game_id, "class_id": class_id, "teacher_id": teacher_id,
                 "room_code": room_code, "status": "running", "state": {}, "participants": {},
-                "content_session_id": session_id, "created_at": now, "updated_at": now,
+                "content_session_id": session_id, "content_mode": mode, "created_at": now, "updated_at": now,
             })
 
         persist(transaction)
         return {"success": True, "game_id": game_id, "class_id": class_id,
                 "session_id": session_id, "room_code": room_code, "status": "running",
-                "mode": GAME_MODES[game_id]["mode"], "goal_target": target if game_id == "class-goal" else None}
+                "mode": mode, "goal_target": target if class_goal else None}
 
     def stop(self, actor, payload):
         if not isinstance(payload, dict) or set(payload) != {"class_id", "game_id"}:
@@ -282,6 +298,13 @@ class GameContentService:
         return room_ref, room, session_ref, session, content_set
 
     @staticmethod
+    def _session_mode(session):
+        mode = session.get("mode")
+        if mode in MODES:
+            return mode
+        return LEGACY_GAME_MODES.get(session.get("game_id"), "quiz")
+
+    @staticmethod
     def _progress_id(session_id, student_id, problem_id):
         return _digest(session_id, student_id, problem_id)
 
@@ -304,7 +327,7 @@ class GameContentService:
             score += int(state.get("score", 0))
         response = {
             "session_id": session["id"], "game_id": game_id, "class_id": class_id,
-            "mode": session["mode"], "question_index": solved + 1,
+            "mode": self._session_mode(session), "question_index": solved + 1,
             "question_count": len(content_set.get("items", [])), "student_score": score,
             "student_solved": solved, "attempts_used": attempts_used, "attempt_limit": MAX_ATTEMPTS,
             "class_progress": int(session.get("team_progress", 0)),
@@ -369,6 +392,7 @@ class GameContentService:
             raise IdentityError("이 세션에 포함되지 않은 문항입니다.", 403, "QUESTION_NOT_IN_SESSION")
         answer = payload.get("answer")
         self._validate_answer(item["question_type"], answer)
+        class_goal = self._session_mode(session) == "class_goal"
         fingerprint = hashlib.sha256(json.dumps(answer, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
         try:
             grade = auto_grade_answer(
@@ -430,7 +454,7 @@ class GameContentService:
                 "problem_id": problem_id, "question_type": item["question_type"],
                 "subject": item.get("subject", ""), "attempts": attempts + 1,
                 "solved": solved, "score": new_score, "max_score": answer_grade["max_score"],
-                "team_contributed": bool(progress.get("team_contributed") or (game_id == "class-goal" and solved)),
+                "team_contributed": bool(progress.get("team_contributed") or (class_goal and solved)),
                 "updated_at": now,
             }
             result = {"accepted": True, "is_correct": solved, "score": answer_grade["score"],
@@ -444,7 +468,7 @@ class GameContentService:
                 **answer_grade, "attempt_number": attempts + 1, "created_at": now, "result": result,
             })
             tx.set(progress_ref, progress_document)
-            if game_id == "class-goal" and solved and not progress.get("team_contributed"):
+            if class_goal and solved and not progress.get("team_contributed"):
                 new_team_progress = int(current_session.get("team_progress", 0)) + 1
                 session_update = {"team_progress": new_team_progress, "updated_at": now}
                 room_update = {"updated_at": now}
@@ -474,7 +498,8 @@ class GameContentService:
         if not session or session.get("class_id") != class_id:
             return {"session": None}
         summary = {key: session.get(key) for key in
-                   ("id", "set_id", "class_id", "game_id", "mode", "status", "goal_target", "team_progress", "question_count", "created_at", "completed_at")}
+                   ("id", "set_id", "class_id", "game_id", "status", "goal_target", "team_progress", "question_count", "created_at", "completed_at")}
+        summary["mode"] = self._session_mode(session)
         summary["room_code"] = room_data.get("room_code")
         summary["participant_count"] = len((room_data.get("participants") or {}))
         return {"session": summary}

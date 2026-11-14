@@ -509,14 +509,16 @@ async function selectValue(session, selector, value) {
 
 // Teacher starts a content-game room from the real teacher page and returns the
 // 4-digit room code. No API shortcut is used for the start action.
-async function startContentRoom(session, origin, classId, setId, gameId, goalTarget) {
+// question-quiz is one game; `mode` ('quiz' | 'class_goal') is picked on the teacher page.
+async function startContentRoom(session, origin, classId, setId, mode, goalTarget) {
+  const gameId = 'question-quiz ' + mode;
   await session.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
   await session.send('Page.navigate', { url: origin + '/game-content-teacher.html?class_id=' + encodeURIComponent(classId) });
   await session.waitFor("document.readyState==='complete' && !document.getElementById('workspace').hidden", gameId + ' content teacher workspace', 30000);
   await session.waitFor("!!document.querySelector('#set-select option[value=" + JSON.stringify(setId) + "]')", gameId + ' content set option', 30000);
-  if (!await selectValue(session, '#mode', gameId)) fail(gameId + ': mode select not found');
+  if (!await selectValue(session, '#mode', mode)) fail(gameId + ': mode select not found');
   if (!await selectValue(session, '#set-select', setId)) fail(gameId + ': content set select not found');
-  if (gameId === 'class-goal') await selectValue(session, '#goal-target', String(goalTarget));
+  if (mode === 'class_goal') await selectValue(session, '#goal-target', String(goalTarget));
   await sleep(300);
   await session.evaluate("document.getElementById('start').click()");
   await session.waitFor("!document.getElementById('room').hidden", gameId + ' content room shown', 20000);
@@ -531,9 +533,8 @@ async function stopContentFromTeacherUi(session, origin, classId, gameId) {
   await session.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
   await session.send('Page.navigate', { url: origin + '/game-content-teacher.html?class_id=' + encodeURIComponent(classId) });
   await session.waitFor("document.readyState==='complete' && !document.getElementById('workspace').hidden", gameId + ' stop teacher workspace', 30000);
-  if (!await selectValue(session, '#mode', gameId)) fail(gameId + ': stop mode select not found');
-  await session.waitFor("document.getElementById('mode').value===" + JSON.stringify(gameId)
-    + " && !document.getElementById('room').hidden && !document.getElementById('stop').hidden",
+  // The class has one question-quiz room whatever its mode, so no mode needs selecting to stop it.
+  await session.waitFor("!document.getElementById('room').hidden && !document.getElementById('stop').hidden",
   gameId + ' stop control visible', 20000);
   const clicked = await session.evaluate("(()=>{const button=document.getElementById('stop');"
     + "if(button.hidden||button.disabled)return 'not-ready';button.click();return 'clicked';})()");
@@ -748,7 +749,7 @@ async function playContentMode(session, ctx, mode) {
     setId, specs, setSession } = ctx;
 
   await setSession(teacherCookie, 'teacher');
-  const roomCode = await startContentRoom(session, origin, classId, setId, mode.id, mode.goal);
+  const roomCode = await startContentRoom(session, origin, classId, setId, mode.mode, mode.goal);
   record('content ' + mode.id + ': teacher page starts a room for the six-type synthetic set (code ' + roomCode + ')');
 
   // Student A: wrong, empty/malformed, retry, duplicate-request evidence,
@@ -930,7 +931,7 @@ async function playContentMode(session, ctx, mode) {
   const sessionSummary = await contentSession(origin, teacherCookie, mode.id, classId);
   if (!sessionSummary) fail(mode.id + ': teacher session summary missing');
   if (sessionSummary.participant_count !== 2) fail(mode.id + ': participant_count=' + sessionSummary.participant_count);
-  if (mode.id === 'class-goal') {
+  if (mode.mode === 'class_goal') {
     if (Number(sessionSummary.team_progress) !== specs.length * 2) {
       fail(mode.id + ': team_progress=' + sessionSummary.team_progress);
     }
@@ -1354,8 +1355,9 @@ function buildContentSpecs() {
     expectApiError(rejected, 403, 'CLASS_ACCESS_DENIED', 'student content-start bypass');
 
     const contentResults = {};
-    for (const mode of [{ id: 'question-quiz', goal: null }, { id: 'class-goal', goal: contentSpecs.length * 2 }]) {
-      contentResults[mode.id] = await playContentMode(session, {
+    for (const mode of [{ id: 'question-quiz', mode: 'quiz', goal: null },
+      { id: 'question-quiz', mode: 'class_goal', goal: contentSpecs.length * 2 }]) {
+      contentResults[mode.mode] = await playContentMode(session, {
         origin, classId, secondaryClassId, teacherCookie, studentCookie, secondStudentCookie,
         setId: contentSetId, specs: contentSpecs, setSession
       }, mode);

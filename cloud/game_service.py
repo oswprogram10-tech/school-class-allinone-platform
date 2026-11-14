@@ -253,11 +253,6 @@ BUILTIN_GAMES = {
         "student_path": "/game-content-student.html", "teacher_path": "/game-content-teacher.html",
         "is_builtin": True, "content_mode": True,
     },
-    "class-goal": {
-        "id": "class-goal", "title": "학급 공동 목표", "runtime_type": "content-game",
-        "student_path": "/game-content-student.html", "teacher_path": "/game-content-teacher.html",
-        "is_builtin": True, "content_mode": True,
-    },
     **{key: {"id": key, "title": title, "runtime_type": "static",
              "student_path": f"/play/{key}/index.html", "teacher_path": None, "is_builtin": True}
        for key, title in (("drawer-sort", "서랍 정리"), ("shape-clippers", "도형 자르기"),
@@ -315,11 +310,13 @@ BUILTIN_GAMES = {
 # has added. Accounts created before the library existed have no document and
 # keep every built-in; new accounts start with an empty document.
 TEACHER_GAME_LIBRARY = "teacherGameLibrary"
+# Built-in ids that were folded into another built-in. A console that held the
+# old id now holds the game it became ("class-goal" is a mode of question-quiz).
+MERGED_BUILTIN_IDS = {"class-goal": "question-quiz"}
 BUILTIN_MARKET_PREFIX = "builtin-"
 BUILTIN_MARKET_PUBLISHED_AT = "2026-11-14T00:00:00+00:00"
 BUILTIN_MARKET_INFO = {
-    "question-quiz": ("교사가 준비한 문항 세트로 학급 전체가 함께 푸는 퀴즈 활동입니다.", "문항 활동"),
-    "class-goal": ("학생들이 문항을 풀며 학급 공동 목표를 함께 채우는 활동입니다.", "문항 활동"),
+    "question-quiz": ("교사가 준비한 문항 세트로 푸는 퀴즈입니다. 방을 열 때 개인전 또는 학급 공동 목표 모드를 고릅니다.", "문항 활동"),
     "drawer-sort": ("단어와 사물을 알맞은 서랍에 정리하는 게임입니다.", "브라우저 게임"),
     "shape-clippers": ("도형을 잘라 맞추는 초등 수학 도형 퍼즐입니다.", "브라우저 게임"),
     "edu-road": ("우리 고장의 길과 교통망을 설계하는 사회·실과 시뮬레이션입니다.", "브라우저 게임"),
@@ -744,7 +741,7 @@ class GameService:
             # Accounts from before the library existed keep every built-in.
             return list(BUILTIN_GAMES)
         stored = (snap.to_dict() or {}).get("builtin_ids")
-        stored = set(stored) if isinstance(stored, list) else set()
+        stored = {MERGED_BUILTIN_IDS.get(game_id, game_id) for game_id in stored} if isinstance(stored, list) else set()
         return [game_id for game_id in BUILTIN_GAMES if game_id in stored]
 
     def builtin_in_library(self, actor, game_id):
