@@ -24,6 +24,10 @@
  *  - 대시보드에서는 장면의 자동 성능 단계가 멈추므로(30fps 제한) 여기서 3초마다 프레임을 보고 단계를 낮춘다.
  *    확인용으로 주소에 ?meadow-tier=high|medium|low 를 붙이면 그 단계로 고정하고 자동 조정을 하지 않는다.
  *  - 설정의 '배경 움직임'(setPreference)과 고대비 전환은 로그인한 채로 곧바로 반영한다.
+ *
+ * 창유리 날씨 효과: 대시보드 배경으로 내릴 때만 world.setGlass(true) (전환 중에는 켜지 않는다).
+ * 대시보드 첫 화면(body.dashboard-view) 카드 위에는 createCardGlass 가 방울을 살짝 얹는다(2D 캔버스 .meadow-card-glass).
+ * 새 호출은 모두 ?. 로 부른다: 장면 모듈이 옛것이거나 가짜여도 깨지지 않는다.
  */
 (function () {
   'use strict';
@@ -43,6 +47,8 @@
     ['전북', 63, 89], ['전남', 51, 67], ['경북', 87, 106], ['경남', 91, 77], ['제주', 53, 38]];
   const PHOTO_DIR = '/학생용_프로그램/meadow-photos/';
   const WATCH_MS = 3000;
+  // 카드 방울을 얹을 곳: 대시보드 첫 화면의 히어로 창과 그 아래 카드 묶음
+  const CARD_SELECTOR = '.teacher-hero-window, #workspace .teacher-hero-more > :is(.dashboard-intro, section.card, .dashboard-split, .setup-callout)';
   const WEATHER_LABELS = { sunny: '맑음', partly_cloudy: '구름 조금', overcast: '흐림', light_rain: '약한 비', heavy_rain: '강한 비',
     thunderstorm: '뇌우', fog: '안개', windy: '강풍', snow: '눈', rainbow: '무지개' };
 
@@ -59,6 +65,9 @@
   let watchTimer = 0;
   let slowCount = 0;
   let starting = false;
+  let cardGlass = null;      // 카드 위 물방울 (createCardGlass)
+  let cardCanvas = null;
+  let cardObserver = null;
 
   function savedLocation() {
     try {
@@ -115,6 +124,7 @@
     if (photo && weather) setPhoto(weather.preset);
     if (!world || !weather) return;
     world.setWeather(weather.preset, { instant, wind: typeof weather.wind_level === 'number' ? weather.wind_level : null });
+    cardGlass?.setWeather?.(weather.preset, typeof weather.wind_level === 'number' ? weather.wind_level : null);
   }
 
   function startWeatherRefresh() {
@@ -156,6 +166,54 @@
     return modulePromise;
   }
 
+  // ---- 카드 위 물방울 ----
+  /** 대시보드 첫 화면에서 보이는 카드들의 뷰포트 사각형. 위쪽 고정 줄(.teacher-hero-top) 아래로 스크롤된 부분은 clipTop 으로 잘라 낸다 */
+  function cardRects() {
+    if (!document.body.classList.contains('dashboard-view')) return [];
+    const vw = innerWidth, vh = innerHeight;
+    const clipTop = document.querySelector('.teacher-hero-top')?.getBoundingClientRect().bottom || 0;
+    const rects = [];
+    document.querySelectorAll(CARD_SELECTOR).forEach((el, i) => {
+      const b = el.getBoundingClientRect();
+      if (b.width <= 0 || b.height <= 0 || b.bottom <= 0 || b.top >= vh || b.right <= 0 || b.left >= vw) return;
+      rects.push({ key: i, x: b.left, y: b.top, w: b.width, h: b.height, r: 24, clipTop });
+    });
+    return rects;
+  }
+
+  /** 대시보드 배경이 내려와 있고 첫 화면(dashboard-view)이며 고대비가 아닐 때만 돌린다 */
+  function syncCardGlass() {
+    const body = document.body;
+    cardGlass?.setRunning?.(!!(dashboardReady && canvas?.classList.contains('is-background')
+      && body.classList.contains('dashboard-view') && !body.classList.contains('theme-high-contrast')));
+  }
+
+  function buildCardGlass(mod) {
+    if (cardGlass || !world || typeof mod?.createCardGlass !== 'function') return;
+    try {
+      cardCanvas = document.createElement('canvas');
+      cardCanvas.className = 'meadow-card-glass';
+      cardCanvas.setAttribute('aria-hidden', 'true');
+      document.body.append(cardCanvas);
+      cardGlass = mod.createCardGlass(cardCanvas, { getRects: cardRects, reduced: pref() !== 'on' || matchMedia('(prefers-reduced-motion: reduce)').matches });
+      if (lastWeather) cardGlass?.setWeather?.(lastWeather.preset, typeof lastWeather.wind_level === 'number' ? lastWeather.wind_level : null);
+      cardObserver = new MutationObserver(syncCardGlass);
+      cardObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    } catch (error) {
+      console.warn('카드 물방울을 만들지 못했습니다.', error);
+      removeCardGlass();
+    }
+  }
+
+  function removeCardGlass() {
+    cardObserver?.disconnect();
+    cardGlass?.dispose?.();
+    cardCanvas?.remove();
+    cardObserver = null;
+    cardGlass = null;
+    cardCanvas = null;
+  }
+
   function ensureWorld(mod) {
     if (world) return world;
     canvas = document.createElement('canvas');
@@ -171,6 +229,7 @@
       canvas = null;
       world = null;
     }
+    buildCardGlass(mod);
     return world;
   }
 
@@ -308,6 +367,7 @@
 
   function removeWorld() {
     clearInterval(watchTimer);
+    removeCardGlass();
     if (world) world.dispose();
     canvas?.remove();
     world = null;
@@ -367,7 +427,9 @@
       canvas.classList.remove('is-intro');
       canvas.classList.add('is-background');
       world?.setFpsCap(DASHBOARD_FPS);
-      if (pref() === 'still') world?.setPaused(true);
+      if (pref() === 'still') { world?.setPaused(true); cardGlass?.setReduced?.(true); }
+      world?.setGlass?.(true); // 창유리 효과는 배경으로 내릴 때부터 (전환 중에는 끈 채로)
+      syncCardGlass();
       startWatch();
     } else {
       showPhoto();
@@ -472,6 +534,7 @@
       try { localStorage.setItem(PREF_KEY, value); } catch (e) { /* 저장 못 해도 지금 화면에는 적용 */ }
       if (value === 'off') { teardown(); return; }
       world?.setPaused(value !== 'on');
+      cardGlass?.setReduced?.(value !== 'on' || matchMedia('(prefers-reduced-motion: reduce)').matches);
       if (dashboardReady) startBackground();
     },
     preference: pref,

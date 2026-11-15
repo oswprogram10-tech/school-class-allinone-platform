@@ -26,9 +26,9 @@ export const WEATHER = {
 export const WEATHER_KEYS = Object.keys(WEATHER);
 
 const TIERS = {
-  high:   { grass: 60000, leaf: 1.0,  shadow: 2048, dpr: 2,    rain: 6000, snow: 4000, radial: 1, cloudOct: 5 },
-  medium: { grass: 26000, leaf: 0.75, shadow: 1024, dpr: 1.5,  rain: 3000, snow: 2200, radial: 1, cloudOct: 4 },
-  low:    { grass: 9000,  leaf: 0.4,  shadow: 0,    dpr: 1,    rain: 1400, snow: 1000, radial: 0, cloudOct: 3 },
+  high:   { grass: 60000, leaf: 1.0,  shadow: 2048, dpr: 2,    rain: 6000, snow: 4000, radial: 1, cloudOct: 5, glass: 'refract', glassDrops: 420, glassFlakes: 160 },
+  medium: { grass: 26000, leaf: 0.75, shadow: 1024, dpr: 1.5,  rain: 3000, snow: 2200, radial: 1, cloudOct: 4, glass: 'overlay', glassDrops: 260, glassFlakes: 100 },
+  low:    { grass: 9000,  leaf: 0.4,  shadow: 0,    dpr: 1,    rain: 1400, snow: 1000, radial: 0, cloudOct: 3, glass: 'off', glassDrops: 0, glassFlakes: 0 },
 };
 export const TIER_KEYS = Object.keys(TIERS);
 
@@ -49,6 +49,303 @@ function mulberry32(seed) {
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
+}
+
+// ---- 창유리 물방울·눈송이 시뮬레이션 (three에 의존하지 않는 순수 2D 값) ----------------
+// 방식: codrops/RainEffect 와 같은 "물 지도" 접근(방울을 작은 2D 캔버스에 법선·두께로 그려 두고 화면 합성 때 굴절).
+// 코드는 가져오지 않고 방식만 참고해 처음부터 썼다(라이선스가 분명하지 않음). 배경 합성(createMeadowScene)과 카드 방울(createCardGlass)이 함께 쓴다.
+// 길이는 시뮬레이션 픽셀(= CSS 픽셀 × scale). dt는 초. 난수는 seed로 결정되고 step 안에서만 소비한다.
+class GlassDrops {
+  constructor({ seed = 1, maxDrops = 420, maxFlakes = 160, scale = 0.5, density = 1, sizeMin = 2, sizeMax = 8, bigChance = 0.04,
+    slideAt = 6.5, slideChance = 0, maxSlideFrac = 0, snowMin = 8, snowMax = 20, snowTopBias = 0, areaClamp = [0.5, 2.2], minCount = 0 } = {}) {
+    this.rand = mulberry32(seed);
+    Object.assign(this, { maxDrops, maxFlakes, scale, density, sizeMin, sizeMax, bigChance, slideAt, slideChance, maxSlideFrac, snowMin, snowMax, snowTopBias, areaClamp, minCount });
+    this.cw = 0; this.ch = 0; this.w = 0; this.h = 0;
+    this.drops = []; this.flakes = []; this.streaks = [];
+    this.dropAcc = 0; this.flakeAcc = 0; this.stillKey = null;
+  }
+
+  static makeCanvas(w, h) {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    return c;
+  }
+
+  /** 미리 그린 스프라이트: 물방울 8단계 두께(반구 법선)와 눈송이 모양 4가지 */
+  static sprites() {
+    if (GlassDrops._sp) return GlassDrops._sp;
+    const N = 64, mk = GlassDrops.makeCanvas;
+    const water = mk(N * 16, N), wx = water.getContext('2d'), img = wx.createImageData(N, N);
+    for (let b = 0; b < 16; b++) { // B 채널 = 반지름(CSS px)/16: 합성 셰이더가 굴절 오프셋을 방울 반지름에 비례시킨다
+      const thick = Math.round((b + 1) / 16 * 255);
+      for (let y = 0; y < N; y++) {
+        for (let x = 0; x < N; x++) {
+          const dx = (x + 0.5 - N / 2) / (N / 2), dy = (y + 0.5 - N / 2) / (N / 2), d = Math.hypot(dx, dy), i = (y * N + x) * 4;
+          img.data[i] = Math.round(128 + 127 * dx * Math.min(1, 1 / Math.max(d, 1)));
+          img.data[i + 1] = Math.round(128 + 127 * dy * Math.min(1, 1 / Math.max(d, 1)));
+          img.data[i + 2] = thick;
+          img.data[i + 3] = d >= 1 ? 0 : Math.round(255 * Math.min(1, (1 - d) * 10));
+        }
+      }
+      wx.putImageData(img, b * N, 0);
+    }
+    const flake = mk(N * 4, N), fx = flake.getContext('2d');
+    const hex = (r) => { fx.beginPath(); for (let a = 0; a < 6; a++) { const t = a * Math.PI / 3; fx.lineTo(Math.cos(t) * r, Math.sin(t) * r); } fx.closePath(); };
+    fx.strokeStyle = '#fff'; fx.fillStyle = '#fff'; fx.lineCap = 'round'; fx.lineJoin = 'round';
+    for (let v = 0; v < 4; v++) {
+      fx.save();
+      fx.translate(v * N + N / 2, N / 2);
+      if (v === 0) { // 가지 달린 별
+        fx.lineWidth = 3.2;
+        for (let a = 0; a < 6; a++) {
+          fx.save(); fx.rotate(a * Math.PI / 3);
+          fx.beginPath(); fx.moveTo(0, 0); fx.lineTo(28, 0);
+          for (const [p, l] of [[12, 9], [20, 6]]) { fx.moveTo(p, 0); fx.lineTo(p + l * 0.6, l * 0.8); fx.moveTo(p, 0); fx.lineTo(p + l * 0.6, -l * 0.8); }
+          fx.stroke(); fx.restore();
+        }
+      } else if (v === 1) { // 6갈래 별 + 육각 가운데
+        fx.lineWidth = 4;
+        for (let a = 0; a < 6; a++) {
+          fx.save(); fx.rotate(a * Math.PI / 3);
+          fx.beginPath(); fx.moveTo(0, 0); fx.lineTo(24, 0); fx.stroke();
+          fx.beginPath(); fx.arc(26, 0, 3.4, 0, Math.PI * 2); fx.fill(); fx.restore();
+        }
+        fx.lineWidth = 3; hex(9); fx.stroke();
+      } else if (v === 2) { // 뭉친 송이
+        for (const [px, py, pr] of [[0, 0, 12], [-12, -6, 9], [11, -8, 9], [-8, 11, 9], [12, 9, 8], [0, -15, 7]]) { fx.beginPath(); fx.arc(px, py, pr, 0, Math.PI * 2); fx.fill(); }
+      } else { // 육각 판
+        fx.globalAlpha = 0.55; hex(21); fx.fill(); fx.globalAlpha = 1;
+        fx.lineWidth = 3; hex(21); fx.stroke(); hex(11); fx.stroke();
+        fx.beginPath(); for (let a = 0; a < 6; a++) { fx.moveTo(0, 0); fx.lineTo(Math.cos(a * Math.PI / 3) * 21, Math.sin(a * Math.PI / 3) * 21); } fx.stroke();
+      }
+      fx.restore();
+    }
+    const shade = mk(N * 4, N), sx = shade.getContext('2d'); // 눈송이 그림자(옅은 푸른색) 판
+    sx.drawImage(flake, 0, 0); sx.globalCompositeOperation = 'source-in'; sx.fillStyle = 'rgb(140,180,225)'; sx.fillRect(0, 0, N * 4, N);
+    GlassDrops._sp = { water, flake, shade, N };
+    return GlassDrops._sp;
+  }
+
+  /** CSS 크기가 바뀌면 시뮬레이션 크기도 바꾸고 기존 방울은 비율대로 옮긴다. scale을 바꾸면 CSS 크기는 그대로 둔다. */
+  resize(cssW, cssH, scale = this.scale) {
+    const w = Math.max(1, Math.round(cssW * scale)), h = Math.max(1, Math.round(cssH * scale));
+    if (this.w && (w !== this.w || h !== this.h || scale !== this.scale)) {
+      const fx = w / this.w, fy = h / this.h, fr = scale / this.scale;
+      for (const d of this.drops) { d.x *= fx; d.y *= fy; d.sx *= fx; d.sy *= fy; d.r *= fr; d.ev *= fr * fr; d.nextBead *= fr; d.trail *= fr; d.vy *= fr; d.travel *= fr; d.maxTravel *= fy; }
+      for (const f of this.flakes) { f.x *= fx; f.y *= fy; f.s *= fr; }
+      for (const s of this.streaks) { s.x0 *= fx; s.x1 *= fx; s.y0 *= fy; s.y1 *= fy; s.w *= fr; }
+    }
+    this.cw = cssW; this.ch = cssH; this.scale = scale; this.w = w; this.h = h;
+  }
+
+  clear() { this.drops.length = 0; this.flakes.length = 0; this.streaks.length = 0; this.dropAcc = 0; this.flakeAcc = 0; this.stillKey = null; }
+  empty() { return !this.drops.length && !this.flakes.length && !this.streaks.length; }
+  count() { return { drops: this.drops.length, flakes: this.flakes.length }; }
+  _areaF() { return Math.min(this.areaClamp[1], Math.max(this.areaClamp[0], this.cw * this.ch / (1280 * 720))); }
+  _gap() { return (7 + this.rand() * 9) * this.scale; }
+
+  _make(x, y, rCss, slide) {
+    const r = rCss * this.scale, life = (8 + this.rand() * 12) * Math.sqrt(Math.max(1, rCss / 3));
+    return { x, y, r, vy: 0, slide: !!slide, trail: 0, nextBead: this._gap(), age: 0, ev: r * r / life, travel: 0,
+      maxTravel: this.maxSlideFrac > 0 ? this.maxSlideFrac * this.h : Infinity, pause: 0, sx: x, sy: y, dead: false };
+  }
+
+  /** 겹친 두 방울: 면적을 더해 큰 쪽 위치에 하나로. 이긴 쪽을 돌려주고 진 쪽은 dead */
+  _merge(a, b) {
+    const win = a.r >= b.r ? a : b, lose = win === a ? b : a;
+    win.r = Math.sqrt(a.r * a.r + b.r * b.r);
+    win.ev = a.ev + b.ev;
+    if (!win.slide && win.r / this.scale > this.slideAt) { win.slide = true; win.sx = win.x; win.sy = win.y; }
+    lose.dead = true;
+    return win;
+  }
+
+  _spawnDrop(rain) {
+    const r = this.rand, big = r() < this.bigChance * rain;
+    const rc = big ? 9 + r() * 6 : this.sizeMin + (this.sizeMax - this.sizeMin) * Math.pow(r(), 1.4);
+    const d = this._make(r() * this.w, r() * this.h, rc, rc > this.slideAt);
+    if (this.slideChance > 0 && !d.slide && r() < this.slideChance) d.slide = true;
+    for (let i = 0; i < this.drops.length; i++) {
+      const e = this.drops[i];
+      if (e.slide || Math.hypot(e.x - d.x, e.y - d.y) >= (e.r + d.r) * 0.85) continue;
+      if (this._merge(e, d) === d) { this.drops[i] = d; d.dead = false; }
+      return;
+    }
+    this.drops.push(d);
+  }
+
+  _spawnFlake() {
+    const r = this.rand, k = this.scale;
+    const s = (this.snowMin + (this.snowMax - this.snowMin) * Math.pow(r(), 0.9)) * k;
+    const top = r() < this.snowTopBias, y = (top ? 0.35 : 1) * r() * this.h;
+    this.flakes.push({ x: r() * this.w, y, s, rot: r() * Math.PI * 2, sprite: Math.floor(r() * 4), stay: 3 + r() * 4, melt: 0, meltDur: 2 + r(), began: false });
+  }
+
+  /** 움직임 줄이기·정지: 정해진 수만큼 흩뿌려 두고 그대로 둔다 */
+  _layout(rain, snow, spawn) {
+    this.clear();
+    this.stillKey = rain.toFixed(2) + '|' + snow.toFixed(2);
+    if (!spawn) return;
+    const r = this.rand, k = this.scale, area = this._areaF() * this.density;
+    const nd = rain > 0.02 ? Math.round(Math.min(this.maxDrops * 0.6, Math.max(this.minCount, 120 * Math.pow(rain, 1.1) * area))) : 0;
+    for (let i = 0; i < nd; i++) {
+      const rc = r() < this.bigChance * rain ? 9 + r() * 6 : this.sizeMin + (this.sizeMax - this.sizeMin) * Math.pow(r(), 1.4);
+      const d = this._make(r() * this.w, r() * this.h, rc, false);
+      this.drops.push(d);
+      if (rc >= 4 && this.slideChance === 0 && r() < 0.15) { // 흐르다 멈춘 자국: 구불구불, 위로 갈수록 가늘고 옅게, 중간중간 끊겨 잔방울
+        const len = Math.min(30 + r() * 90, 0.2 * this.ch), n = Math.max(2, Math.round(len / 9));
+        let x = d.x, y = d.y;
+        for (let j = 0; j < n; j++) {
+          const f = j / n, nx = x + (r() - 0.5) * 3 * k, ny = y - 9 * k;
+          if (r() < 0.22) this.drops.push(this._make(nx, ny, 0.9 + r() * 0.9, false)); // 끊긴 자리의 잔방울
+          else this.streaks.push({ x0: nx, y0: ny, x1: x, y1: y, w: Math.min(2, Math.max(1, rc * 0.3)) * (1 - 0.55 * f) * k, life: 0.85 * (1 - 0.6 * f) });
+          x = nx; y = ny;
+        }
+      }
+    }
+    const nf = snow > 0.02 ? Math.round(Math.min(this.maxFlakes * 0.6, Math.max(this.minCount, 48 * snow * area))) : 0;
+    for (let i = 0; i < nf; i++) {
+      const s = (this.snowMin + (this.snowMax - this.snowMin) * Math.pow(r(), 0.9)) * k, top = r() < this.snowTopBias;
+      this.flakes.push({ x: r() * this.w, y: (top ? 0.35 : 1) * r() * this.h, s, rot: r() * Math.PI * 2, sprite: Math.floor(r() * 4), stay: 1e9, melt: 0, meltDur: 3, began: false });
+    }
+  }
+
+  /** rain 0~2, snow 0~1, wind 0~1. still면 위치를 고정, spawn=false면 새로 만들지 않음 */
+  step(dt, { rain = 0, snow = 0, wind = 0, still = false, spawn = true } = {}) {
+    if (!(this.w > 0)) return;
+    dt = Math.min(Math.max(dt, 0), 0.1);
+    if (still) {
+      const key = rain.toFixed(2) + '|' + snow.toFixed(2);
+      if (key !== this.stillKey || (!spawn && !this.empty())) this._layout(rain, snow, spawn);
+      return;
+    }
+    this.stillKey = null;
+    const k = this.scale, area = this._areaF() * this.density;
+    if (spawn && rain > 0.02) {
+      this.dropAcc += 3.5 * Math.pow(rain, 1.32) * area * dt;
+      for (let n = 0; this.dropAcc >= 1 && n < 12; n++) { this.dropAcc -= 1; this._spawnDrop(rain); }
+      this.dropAcc = Math.min(this.dropAcc, 1);
+    }
+    if (spawn && snow > 0.02) {
+      this.flakeAcc += 6.5 * snow * area * dt;
+      for (let n = 0; this.flakeAcc >= 1 && n < 6; n++) { this.flakeAcc -= 1; if (this.flakes.length < this.maxFlakes) this._spawnFlake(); }
+      this.flakeAcc = Math.min(this.flakeAcc, 1);
+    }
+
+    // 눈송이: 머문다 → 녹기 시작하며 그 자리에 물방울 → 사라진다
+    const fl = this.flakes;
+    for (let i = fl.length - 1; i >= 0; i--) {
+      const f = fl[i];
+      if (!f.began) {
+        f.stay -= dt;
+        if (f.stay <= 0) { f.began = true; this.drops.push(this._make(f.x, f.y, 2.5 + 0.2 * f.s / k, false)); }
+      } else {
+        f.melt += dt / f.meltDur;
+        if (f.melt >= 1) fl.splice(i, 1);
+      }
+    }
+
+    // 방울: 정지한 것은 마르고, 흐르는 것은 흘러 내려간다
+    const dr = this.drops, evMul = rain > 0.02 ? 1 : 2, tilt = Math.tan(Math.min(1, Math.max(0, wind)) * 0.349);
+    const minA = (0.8 * k) * (0.8 * k), stopR = (this.slideAt > 50 ? 0.8 : 3) * k;
+    for (let i = dr.length - 1; i >= 0; i--) {
+      const d = dr[i];
+      if (d.dead) continue;
+      d.age += dt;
+      if (!d.slide) {
+        const a = d.r * d.r - d.ev * evMul * dt;
+        if (a <= minA) d.dead = true; else d.r = Math.sqrt(a);
+        continue;
+      }
+      if (d.pause > 0) { d.pause -= dt; d.vy *= Math.max(0, 1 - dt * 8); }
+      else {
+        d.vy += ((14 + 9 * d.r / k) * k * (0.6 + 0.8 * this.rand()) - d.vy) * Math.min(1, dt * 5);
+        if (this.rand() < dt * 0.9) d.pause = 0.08 + this.rand() * 0.45;
+      }
+      const dy = d.vy * dt, dx = dy * tilt + (this.rand() - 0.5) * 0.25 * dy;
+      d.x += dx; d.y += dy; d.travel += dy; d.trail += dy;
+      if (Math.hypot(d.x - d.sx, d.y - d.sy) >= 9 * k) {
+        if (this.streaks.length >= 160) this.streaks.shift();
+        if (this.rand() < 0.2) this.drops.push(this._make(d.x, d.y - d.r, 0.9 + this.rand() * 0.9, false)); // 끊김: 작은 잔방울로 이어진다
+        else this.streaks.push({ x0: d.sx, y0: d.sy, x1: d.x, y1: d.y, w: Math.min(2, Math.max(1, d.r / k * 0.3)) * k, life: 1 });
+        d.sx = d.x; d.sy = d.y;
+      }
+      if (d.trail >= d.nextBead) {
+        d.trail = 0; d.nextBead = this._gap();
+        const br = (1 + this.rand() * 1.5) * k;
+        if (d.r > br * 1.3) {
+          dr.push(this._make(d.x + (this.rand() - 0.5) * d.r * 0.6, d.y - (d.r + br) * 0.95, br / k, false));
+          d.r = Math.sqrt(Math.max(0, d.r * d.r - br * br));
+        }
+      }
+      for (let j = 0; j < dr.length; j++) {
+        const o = dr[j];
+        if (o === d || o.dead || Math.hypot(o.x - d.x, o.y - d.y) >= (o.r + d.r) * 0.85) continue;
+        if (!o.slide) { d.r = Math.sqrt(d.r * d.r + o.r * o.r * 0.9); o.dead = true; }
+        else if (this._merge(d, o) === o) break;
+      }
+      if (d.dead) continue;
+      if (d.travel >= d.maxTravel || d.r < stopR) { d.slide = false; d.vy = 0; }
+      if (d.y - d.r > this.h || d.x - d.r > this.w || d.x + d.r < 0) d.dead = true;
+    }
+    let n = 0;
+    for (let i = 0; i < dr.length; i++) if (!dr[i].dead) dr[n++] = dr[i];
+    dr.length = n;
+    while (dr.length > this.maxDrops) { // 가장 작은(흐르는 것은 마지막까지 남김)·오래된 것부터
+      let mi = 0, mv = Infinity;
+      for (let i = 0; i < dr.length; i++) { const v = dr[i].r + (dr[i].slide ? 1e3 : 0) - dr[i].age * 0.001; if (v < mv) { mv = v; mi = i; } }
+      dr.splice(mi, 1);
+    }
+    if (fl.length > this.maxFlakes) fl.splice(0, fl.length - this.maxFlakes);
+    const st = this.streaks;
+    for (let i = st.length - 1; i >= 0; i--) { st[i].life -= dt / 0.9; if (st[i].life <= 0) st.splice(i, 1); }
+  }
+
+  /** 물 지도(R·G = 법선 x·y, B = 두께, A = 덮임)와 눈 지도(흰 송이)를 그린다. 둘 다 시뮬레이션 크기 */
+  draw(waterCtx, snowCtx, snowScale = this.scale) {
+    const k = this.scale, S = (this.drops.length || this.flakes.length) ? GlassDrops.sprites() : null;
+    if (waterCtx) {
+      waterCtx.clearRect(0, 0, this.w, this.h);
+      waterCtx.lineCap = 'round';
+      for (const s of this.streaks) { // 물줄기 자국: 양옆이 살짝 솟은 가는 선
+        const b = Math.round(255 * 0.15 * (0.4 + 0.6 * s.life)), lw = Math.max(0.8, s.w * 0.6 * (0.5 + 0.5 * s.life)), o = lw * 0.55;
+        waterCtx.lineWidth = lw;
+        waterCtx.strokeStyle = `rgb(25,128,${b})`; waterCtx.beginPath(); waterCtx.moveTo(s.x0 - o, s.y0); waterCtx.lineTo(s.x1 - o, s.y1); waterCtx.stroke();
+        waterCtx.strokeStyle = `rgb(231,128,${b})`; waterCtx.beginPath(); waterCtx.moveTo(s.x0 + o, s.y0); waterCtx.lineTo(s.x1 + o, s.y1); waterCtx.stroke();
+      }
+      if (S) {
+        const N = S.N;
+        for (let pass = 0; pass < 2; pass++) { // 정지한 방울 먼저, 흐르는 방울을 위에
+          for (const d of this.drops) {
+            if (d.slide !== (pass === 1)) continue;
+            const rr = Math.max(d.r, 0.8), b = Math.min(15, Math.max(0, Math.floor(d.r / k)));
+            if (d.slide) {
+              waterCtx.drawImage(S.water, b * N, 0, N, N, d.x - rr * 0.5, d.y - rr * 3.1, rr, rr * 2.2);
+              waterCtx.drawImage(S.water, b * N, 0, N, N, d.x - rr, d.y - rr * 1.15, rr * 2, rr * 2.5);
+            } else waterCtx.drawImage(S.water, b * N, 0, N, N, d.x - rr, d.y - rr, rr * 2, rr * 2);
+          }
+        }
+      }
+    }
+    if (snowCtx) {
+      const q = snowScale / k; // 눈 지도는 물 지도와 따로 더 큰 배율로 그린다(시뮬레이션 좌표는 그대로)
+      snowCtx.clearRect(0, 0, this.cw * snowScale + 1, this.ch * snowScale + 1);
+      if (S && this.flakes.length) {
+        const N = S.N;
+        for (const f of this.flakes) {
+          const a = 1 - f.melt, sz = Math.max(2, f.s * q * (1 - 0.45 * f.melt)), c = Math.cos(f.rot), s = Math.sin(f.rot), al = a * a * (3 - 2 * a);
+          snowCtx.globalAlpha = al * 0.4; // 유리 위 얼음 느낌: 아래 오른쪽으로 옅은 푸른 그림자
+          snowCtx.setTransform(c, s, -s, c, f.x * q + sz * 0.1, f.y * q + sz * 0.13);
+          snowCtx.drawImage(S.shade, f.sprite * N, 0, N, N, -sz / 2, -sz / 2, sz, sz);
+          snowCtx.globalAlpha = al;
+          snowCtx.setTransform(c, s, -s, c, f.x * q, f.y * q);
+          snowCtx.drawImage(S.flake, f.sprite * N, 0, N, N, -sz / 2, -sz / 2, sz, sz);
+        }
+        snowCtx.setTransform(1, 0, 0, 1, 0, 0);
+        snowCtx.globalAlpha = 1;
+      }
+    }
+  }
 }
 
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -752,6 +1049,7 @@ export function createMeadowScene(canvas, opts = {}) {
   renderer.toneMappingExposure = 0.55;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.info.autoReset = false; // 유리 합성까지 한 프레임의 그리기 횟수로 센다 (drawFrame 에서 reset)
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, 16 / 9, 0.05, 3000);
@@ -1271,6 +1569,190 @@ export function createMeadowScene(canvas, opts = {}) {
   let elapsed = 0, lastRender = 0;
   const stats = { fps: 0, frames: 0, acc: 0, measureFrames: 0, measureAcc: 0 };
 
+  // ---- 창유리 날씨 효과: 물 지도(GlassDrops) → 화면 합성 (setGlass(true) 전에는 꺼져 있다) ----
+  // high 'refract': 장면을 렌더 타깃에 그린 뒤 물 지도로 굴절시켜 화면에 그린다. medium 'overlay': 장면을 그린 뒤 투명 사각형 한 장을 얹는다. low 'off'.
+  // 방울·송이·서리가 하나도 없으면 합성을 통째로 건너뛰고 renderer.render 한 번만 한다(맑은 날 비용 0).
+  const GLASS_VERT = 'varying vec2 vUv;\nvoid main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
+  const GLASS_FRAG = `
+    uniform sampler2D uWater, uSnow;
+    #ifdef REFRACT
+    uniform sampler2D uScene;
+    #endif
+    uniform vec2 uRefr, uRes, uLight2;
+    uniform float uGlass, uFrost, uLight;
+    varying vec2 vUv;
+    vec4 acc;
+    const mat2 rot = mat2(0.8, -0.6, 0.6, 0.8);
+    void over(vec3 c, float a) { acc.rgb = c * a + acc.rgb * (1.0 - a); acc.a = a + acc.a * (1.0 - a); }
+    float hash(vec2 p) { vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
+    float vnoise(vec2 p) {
+      vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+      return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+    }
+    void main() {
+      vec4 w = texture2D(uWater, vUv);
+      float cov = w.a, th = w.b;
+      vec2 n = (w.rg * 2.0 - 1.0) * vec2(1.0, -1.0) * step(0.001, cov);
+      float frost = 0.0, frostK = 1.0;
+      vec2 fj = vec2(0.0);
+      if (uFrost > 0.0) {
+        // 가장자리에서 안쪽으로 뻗는 성긴 깃털: 가장자리를 따라서는 촘촘하고 안쪽으로는 길게 늘인 회전 값 노이즈(격자가 보이지 않게)
+        vec2 px = vUv * uRes, q = min(px, uRes - px);
+        float wd = 0.10 * min(uRes.x, uRes.y), m = 0.0;
+        for (int e = 0; e < 2; e++) {
+          float ed = e == 0 ? q.x : q.y, al = e == 0 ? px.y : px.x;
+          vec2 c = rot * vec2(al / 7.0, ed / 34.0) + float(e) * 11.0;
+          float f = vnoise(c) * 0.55 + vnoise(rot * c * 2.1 + 5.0) * 0.3 + vnoise(rot * rot * c * 4.3 + 9.0) * 0.15;
+          m = max(m, clamp(1.0 - ed / wd + (f - 0.5) * 1.1, 0.0, 1.0));
+        }
+        frost = smoothstep(0.0, 0.9, m);
+        frostK = clamp(0.7 + (vnoise(rot * px / 5.0 + 3.0) - 0.5) * 0.7, 0.4, 1.1);
+        fj = (vec2(vnoise(px / 17.0), vnoise(px / 13.0 + 7.0)) - 0.5) * 0.010 * frost;
+      }
+    #ifdef REFRACT
+      vec2 uv = clamp(vUv - n * th * 16.0 * cov * uRefr + fj, 0.001, 0.999); // 방울 안은 반지름에 비례해 뒤집혀 비친다
+      vec3 base = texture2D(uScene, uv).rgb; // 렌더 타깃에는 이미 톤 매핑·sRGB 변환까지 끝난 색이 들어 있다
+      if (frost > 0.0) { // 서리 부분은 장면이 살짝 흐려진다(근처 몇 점 평균)
+        vec2 bd = vec2(1.0) * frost * 3.5 / uRes;
+        base = (base * 2.0 + texture2D(uScene, clamp(uv + vec2(bd.x, 0.0), 0.001, 0.999)).rgb + texture2D(uScene, clamp(uv - vec2(bd.x, 0.0), 0.001, 0.999)).rgb
+          + texture2D(uScene, clamp(uv + vec2(0.0, bd.y), 0.001, 0.999)).rgb + texture2D(uScene, clamp(uv - vec2(0.0, bd.y), 0.001, 0.999)).rgb) / 6.0;
+      }
+      float inner = cov * (1.0 - smoothstep(0.5, 1.0, length(n)));
+      base = mix(base, clamp((base - 0.5) * 1.18 + 0.5, 0.0, 1.0), inner); // 방울 안 장면은 약간 대비를 올린다
+      acc = vec4(base, 1.0);
+    #else
+      acc = vec4(0.0);
+    #endif
+      float rim = smoothstep(0.5, 1.0, length(n));
+      float drop = smoothstep(0.12, 0.2, th); // 물줄기 자국(얇은 B)은 테두리·반사광을 빼고 굴절만
+      over(vec3(0.0, 0.01, 0.03), rim * cov * (0.4 + 0.6 * drop) * (0.42 + 0.36 * clamp(-n.y * 1.3, 0.0, 1.0)) * uGlass); // 아래쪽 테두리가 더 어둡다
+      over(vec3(1.0), cov * (1.0 - rim) * 0.05 * uGlass * drop);
+      vec3 n3 = normalize(vec3(n, sqrt(max(0.0, 1.0 - dot(n, n)))));
+      vec3 L = normalize(vec3(mix(vec2(-0.45, 0.55), uLight2, 0.3), 0.6)); // 위·왼쪽 반사광(해 방향을 조금 섞음)
+      float spec = pow(max(dot(n3, normalize(L + vec3(0.0, 0.0, 1.0))), 0.0), 70.0) * cov * drop;
+      over(vec3(1.0, 0.99, 0.96), clamp(spec * (0.6 + 0.6 * uLight) * 1.6, 0.0, 1.0));
+      over(vec3(1.0), cov * (1.0 - drop) * clamp(-n.x, 0.0, 1.0) * 0.5 * uGlass); // 물줄기 자국: 빛 쪽 가장자리가 밝다
+      vec4 sn = texture2D(uSnow, vUv);
+      over(sn.rgb, sn.a * 0.96);
+      over(vec3(0.9, 0.94, 0.98), frost * uFrost * frostK * 1.6);
+      gl_FragColor = acc;
+    }`;
+  const glass = { on: false, force: false, mode: 'off', sim: null, wc: null, sc: null, wx: null, sx: null, wTex: null, sTex: null,
+    mat: null, matMode: '', quad: null, scene: null, cam: null, rt: null, frost: 0, active: false, hadFlakes: false, ms: 0, snowScale: 1, tick: 0 };
+  const _gv = new THREE.Vector3(), _gs = new THREE.Vector2();
+
+  function releaseGlass() {
+    glass.rt?.dispose(); glass.rt = null;
+    glass.mat?.dispose(); glass.mat = null; glass.matMode = '';
+    glass.quad?.geometry.dispose(); glass.quad = null; glass.scene = null; glass.cam = null;
+    glass.wTex?.dispose(); glass.sTex?.dispose(); glass.wTex = glass.sTex = null;
+    glass.wc = glass.sc = glass.wx = glass.sx = null;
+    glass.sim?.clear(); glass.sim = null;
+    glass.mode = 'off'; glass.frost = 0; glass.active = false; glass.hadFlakes = false;
+  }
+
+  function buildGlass() {
+    const t = TIERS[tier];
+    let mode = t.glass;
+    if (mode === 'refract' && !(renderer.extensions.has('EXT_color_buffer_float') || renderer.extensions.has('EXT_color_buffer_half_float'))) mode = 'overlay';
+    if (mode === 'off') { releaseGlass(); return; }
+    glass.mode = mode;
+    if (!glass.sim) {
+      glass.sim = new GlassDrops({ seed: 20261114, maxDrops: t.glassDrops, maxFlakes: t.glassFlakes });
+      glass.wc = document.createElement('canvas'); glass.sc = document.createElement('canvas');
+      glass.wx = glass.wc.getContext('2d'); glass.sx = glass.sc.getContext('2d');
+      const tex = (c) => { const x = new THREE.CanvasTexture(c); x.generateMipmaps = false; x.minFilter = x.magFilter = THREE.LinearFilter; x.colorSpace = THREE.NoColorSpace; return x; };
+      glass.wTex = tex(glass.wc); glass.sTex = tex(glass.sc);
+      glass.scene = new THREE.Scene();
+      glass.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    }
+    glass.sim.maxDrops = t.glassDrops; glass.sim.maxFlakes = t.glassFlakes;
+    if (glass.matMode !== mode) {
+      glass.mat?.dispose();
+      if (glass.quad) { glass.scene.remove(glass.quad); glass.quad.geometry.dispose(); }
+      const refract = mode === 'refract';
+      glass.mat = new THREE.ShaderMaterial({
+        vertexShader: GLASS_VERT, fragmentShader: GLASS_FRAG, defines: refract ? { REFRACT: '' } : {},
+        uniforms: { uWater: { value: glass.wTex }, uSnow: { value: glass.sTex }, uScene: { value: null }, uRefr: { value: new THREE.Vector2() }, uRes: { value: new THREE.Vector2(1, 1) },
+          uLight2: { value: new THREE.Vector2(0.3, 0.6) }, uGlass: { value: 1 }, uFrost: { value: 0 }, uLight: { value: 0.5 } },
+        depthTest: false, depthWrite: false, toneMapped: false,
+        transparent: !refract, premultipliedAlpha: !refract, blending: refract ? THREE.NoBlending : THREE.NormalBlending,
+      });
+      glass.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), glass.mat);
+      glass.quad.frustumCulled = false;
+      glass.scene.add(glass.quad);
+      glass.matMode = mode;
+    }
+    if (mode === 'refract' && !glass.rt) {
+      glass.rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
+      // three r170은 렌더 타깃에 그릴 때 톤 매핑·sRGB 변환을 하지 않는다(화면에 그릴 때만 한다). 합성 셰이더 끝에서 한 번에 하면
+      // 반투명(구름층·비·눈) 섞임이 선형 공간에서 일어나 하늘이 뿌옇게 달라진다(측정: 평균 14단계, 구름이 옅어짐).
+      // 그래서 타깃을 화면과 똑같이 취급하게 한다: isXRRenderTarget 표시를 달면 three가 재질마다 톤 매핑과 texture.colorSpace(sRGB) 변환을
+      // 그대로 적용한다. 합성 셰이더는 이미 인코딩된 색을 읽어 그 위에 효과만 얹는다. three를 올리면 이 가정을 다시 확인할 것.
+      glass.rt.isXRRenderTarget = true;
+      glass.rt.texture.colorSpace = THREE.SRGBColorSpace;
+      glass.mat.uniforms.uScene.value = glass.rt.texture;
+    } else if (mode !== 'refract' && glass.rt) { glass.rt.dispose(); glass.rt = null; }
+    sizeGlass();
+  }
+
+  /** 화면 크기가 바뀔 때: 물 지도(CSS 크기 × 0.5, 긴 변 최대 960)와 렌더 타깃(그리기 버퍼 크기) */
+  function sizeGlass() {
+    if (!glass.sim) return;
+    const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
+    glass.sim.resize(w, h, Math.min(0.75, 1280 / Math.max(w, h)));
+    glass.snowScale = Math.min(1, 1600 / Math.max(w, h));
+    const sw = glass.sim.w, sh = glass.sim.h;
+    const nw = Math.round(w * glass.snowScale), nh = Math.round(h * glass.snowScale);
+    if (glass.wc.width !== sw || glass.wc.height !== sh) { glass.wc.width = sw; glass.wc.height = sh; glass.wTex.dispose(); }
+    if (glass.sc.width !== nw || glass.sc.height !== nh) { glass.sc.width = nw; glass.sc.height = nh; glass.sTex.dispose(); }
+    if (glass.rt) { // 메모리 상한: 렌더 타깃은 2560×1440 픽셀 수 이하(더 크면 비율을 유지해 줄이고 합성이 늘려 그린다)
+      renderer.getDrawingBufferSize(_gs);
+      const cut = Math.min(1, Math.sqrt(2560 * 1440 / (_gs.x * _gs.y)));
+      glass.rt.setSize(Math.max(1, Math.round(_gs.x * cut)), Math.max(1, Math.round(_gs.y * cut)));
+    }
+    const u = glass.mat.uniforms;
+    u.uRes.value.set(w, h);
+    u.uRefr.value.set(2.2 / w, 2.2 / h); // 방울 반지름 1px당 굴절 오프셋(CSS px). 반지름의 약 2.2배
+  }
+
+  /** 장면 그리기 + (효과가 있을 때만) 유리 합성. 맑은 날은 renderer.render 한 번 */
+  function drawFrame(dt) {
+    renderer.info.reset();
+    const sim = glass.sim;
+    if (!glass.on || glass.mode === 'off' || !sim) { glass.active = false; renderer.render(scene, camera); return; }
+    const t0 = performance.now();
+    const still = reduced || paused, rainV = still ? target.rain : cur.rain, snowV = still ? target.snow : cur.snow;
+    sim.step(dt, { rain: rainV, snow: snowV, wind: cur.wind, still });
+    const frostT = Math.min(1, snowV) * 0.35;
+    glass.frost += (frostT - glass.frost) * (still ? 1 : 1 - Math.exp(-dt * 0.18));
+    if (frostT === 0 && glass.frost < 0.004) glass.frost = 0;
+    glass.active = glass.force || !sim.empty() || glass.frost > 0;
+    if (glass.active) {
+      const flakes = sim.flakes.length > 0;
+      sim.draw(glass.wx, glass.sx, glass.snowScale);
+      glass.wTex.needsUpdate = true;
+      glass.tick ^= 1; // 눈 지도는 큰 그림이라 한 프레임 걸러 올린다(still 은 매번)
+      if ((flakes && (glass.tick === 0 || still)) || (glass.hadFlakes && !flakes) || glass.force) glass.sTex.needsUpdate = true;
+      glass.hadFlakes = flakes;
+    }
+    glass.ms += (performance.now() - t0 - glass.ms) * 0.1;
+    if (!glass.active) { renderer.render(scene, camera); return; }
+    const refract = glass.mode === 'refract';
+    if (refract) { renderer.setRenderTarget(glass.rt); renderer.render(scene, camera); renderer.setRenderTarget(null); }
+    else renderer.render(scene, camera);
+    const u = glass.mat.uniforms;
+    u.uGlass.value = Math.min(1, 0.55 + 0.45 * Math.max(Math.min(rainV, 1), snowV));
+    u.uFrost.value = glass.frost;
+    u.uLight.value = Math.min(1, 0.15 + sun.intensity / 3);
+    _gv.copy(U.uSunDir.value).transformDirection(camera.matrixWorldInverse);
+    if (Math.hypot(_gv.x, _gv.y) > 0.05) u.uLight2.value.set(_gv.x, _gv.y).normalize(); else u.uLight2.value.set(0.3, 0.6);
+    const ac = renderer.autoClear;
+    renderer.autoClear = refract ? ac : false;
+    renderer.render(glass.scene, glass.cam);
+    renderer.autoClear = ac;
+  }
+
   function guessTier() {
     const mem = navigator.deviceMemory || 8, cores = navigator.hardwareConcurrency || 8;
     const mobile = /Android|iPhone|iPad/i.test(navigator.userAgent);
@@ -1297,6 +1779,7 @@ export function createMeadowScene(canvas, opts = {}) {
     }
     grass.receiveShadow = tier === 'high';
     scene.traverse((o) => { if (o.material && o.material.needsUpdate !== undefined && o.isMesh) o.material.needsUpdate = true; });
+    if (glass.on) buildGlass(); else releaseGlass();
     resize();
   }
 
@@ -1305,6 +1788,7 @@ export function createMeadowScene(canvas, opts = {}) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    sizeGlass();
   }
 
   function sunState() {
@@ -1588,7 +2072,7 @@ export function createMeadowScene(canvas, opts = {}) {
     if (!anim && !reduced) camera.position.add(new THREE.Vector3(parallax.x * 0.5, parallax.y * 0.2, 0));
     camera.lookAt(cam.look);
     if (camera.fov !== cam.fov) { camera.fov = cam.fov; camera.updateProjectionMatrix(); }
-    renderer.render(scene, camera);
+    drawFrame(dt);
 
     // 프레임 재기 + 자동 단계
     stats.frames++; stats.acc += dtRaw;
@@ -1605,7 +2089,8 @@ export function createMeadowScene(canvas, opts = {}) {
   }
 
   function info() {
-    return { fps: stats.fps, tier, weather: weatherKey, hour: sunState().h, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, autoTier };
+    return { fps: stats.fps, tier, weather: weatherKey, hour: sunState().h, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, autoTier,
+      glass: { mode: glass.on ? glass.mode : 'off', drops: glass.sim ? glass.sim.drops.length : 0, flakes: glass.sim ? glass.sim.flakes.length : 0, active: glass.active, ms: glass.ms } };
   }
 
   function loopState() {
@@ -1640,6 +2125,12 @@ export function createMeadowScene(canvas, opts = {}) {
     setTier(t) { if (t === 'auto') { autoTier = true; stats.measureFrames = 0; stats.measureAcc = 0; return; } autoTier = false; tier = t; applyTier(); if (paused) frame(); },
     setFpsCap(n) { fpsCap = n || 0; },
     setPaused(p) { paused = !!p; loopState(); },
+    /** 창유리 효과(물방울·눈송이·서리) 켜기/끄기. 기본은 꺼짐. force: 효과가 없어도 합성 경로를 그대로 탄다(확인용) */
+    setGlass(on, { force = false } = {}) {
+      glass.on = !!on; glass.force = glass.on && !!force;
+      try { if (glass.on) buildGlass(); else releaseGlass(); } catch (e) { console.warn('창유리 효과를 켜지 못했습니다.', e); glass.on = false; releaseGlass(); }
+      if (paused) frame();
+    },
     setView(v) { anim = null; const s = v === 'close' ? CLOSE : WIDE; setCam(s, s, 0); heroLeaf.visible = v === 'close' ? false : heroLeaf.visible; if (paused) frame(); },
     /** 전환 건너뛰기: 바로 전체 장면, 잎은 가지에 앉은 상태 */
     skip() {
@@ -1668,9 +2159,119 @@ export function createMeadowScene(canvas, opts = {}) {
         const ms = Array.isArray(o.material) ? o.material : o.material ? [o.material] : [];
         for (const m of ms) { m.map?.dispose(); m.normalMap?.dispose(); m.dispose(); }
       });
+      releaseGlass();
       barkMap.dispose();
       U.uGroundTex.value.dispose();
       renderer.dispose();
+    },
+  };
+}
+
+// ---- 대시보드 카드 위 물방울·눈송이 ("살짝만") ------------------------------------------
+// 3D 장면과 따로 쓰는 2D 캔버스. 카드마다 GlassDrops 하나(카드 좌표계라 스크롤해도 카드와 함께 움직인다).
+// getRects(): [{ key?, x, y, w, h, r, clipTop? }] 뷰포트 CSS px (프레임마다 부른다). key가 있으면 스크롤로 카드가 보였다 사라져도 같은 방울을 유지한다.
+// clipTop 위쪽(고정된 윗줄 아래)은 그리지 않는다.
+// 비·눈이 아니고 방울이 모두 사라졌거나, 카드가 없거나, 화면이 가려지면 루프를 멈춘다(카드가 없을 때만 1초마다 다시 살핀다).
+export function createCardGlass(canvas, { getRects, reduced = false } = {}) {
+  const ctx = canvas.getContext('2d');
+  const st = { rain: 0, snow: 0, wind: 0, running: false, reduced: !!reduced, raf: 0, idle: 0, last: 0, sims: new Map(), sig: '', dirty: true };
+  const makeSim = (i) => new GlassDrops({ seed: 101 + i, maxDrops: 70, maxFlakes: 40, scale: 1, density: 0.22, sizeMin: 1.5, sizeMax: 4.5, bigChance: 0,
+    slideAt: 99, slideChance: 0.15, maxSlideFrac: 0.3, snowMin: 5, snowMax: 10, snowTopBias: 0.65, areaClamp: [0, 6], minCount: 8 });
+
+  function clearAll() { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); st.sig = ''; }
+  const shouldRun = () => st.running && !document.hidden;
+  function wake() { if (st.raf || !shouldRun()) return; st.last = 0; st.raf = requestAnimationFrame(tick); }
+  function stopLoop() { if (st.raf) cancelAnimationFrame(st.raf); st.raf = 0; if (st.idle) clearTimeout(st.idle); st.idle = 0; }
+
+  function roundRect(x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawCard(sim, rc) {
+    ctx.save();
+    roundRect(rc.x, rc.y, rc.w, rc.h, rc.r ?? 24); ctx.clip();
+    if (rc.clipTop > rc.y) { ctx.beginPath(); ctx.rect(rc.x, rc.clipTop, rc.w, rc.h); ctx.clip(); }
+    ctx.translate(rc.x, rc.y);
+    for (const d of sim.drops) {
+      const r = Math.max(d.r, 0.6);
+      if (d.slide) { ctx.fillStyle = 'rgba(255,255,255,0.07)'; ctx.fillRect(d.x - r * 0.3, d.y - r * 3.2, r * 0.6, r * 3.2); }
+      ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.beginPath(); ctx.arc(d.x, d.y + r * 0.2, r, 0, Math.PI); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.lineWidth = 0.5; ctx.beginPath(); ctx.arc(d.x, d.y, r, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.beginPath(); ctx.arc(d.x - r * 0.35, d.y - r * 0.35, Math.max(0.5, r * 0.28), 0, Math.PI * 2); ctx.fill();
+    }
+    if (sim.flakes.length) {
+      const S = GlassDrops.sprites();
+      for (const f of sim.flakes) {
+        const sz = Math.max(2, f.s * (1 - 0.45 * f.melt));
+        ctx.save(); ctx.globalAlpha = 0.6 * (1 - f.melt); ctx.translate(f.x, f.y); ctx.rotate(f.rot);
+        ctx.drawImage(S.flake, f.sprite * S.N, 0, S.N, S.N, -sz / 2, -sz / 2, sz, sz);
+        ctx.restore();
+      }
+    }
+    ctx.restore();
+  }
+
+  function tick(ts) {
+    st.raf = 0;
+    if (!shouldRun()) { clearAll(); return; }
+    if (!st.last) st.last = ts - 34;
+    const elapsed = ts - st.last;
+    if (elapsed < 1000 / 30 - 2) { st.raf = requestAnimationFrame(tick); return; }
+    st.last = ts;
+    const rects = getRects?.() || [], active = st.rain > 0.02 || st.snow > 0.02;
+    if (!rects.length || (!active && [...st.sims.values()].every((s) => s.empty()))) {
+      clearAll(); st.sims.clear();
+      if (!rects.length && active) st.idle = setTimeout(() => { st.idle = 0; wake(); }, 1000);
+      return;
+    }
+    const dt = Math.min(elapsed / 1000, 0.1);
+    const cur = rects.map((rc, i) => {
+      const key = rc.key ?? i;
+      let sim = st.sims.get(key);
+      if (!sim) { sim = makeSim(st.sims.size); st.sims.set(key, sim); }
+      if (sim.cw !== rc.w || sim.ch !== rc.h) sim.resize(rc.w, rc.h);
+      sim.step(dt, { rain: st.rain, snow: st.snow, wind: st.wind, still: st.reduced });
+      return sim;
+    });
+    const sig = rects.map((rc) => `${Math.round(rc.x)},${Math.round(rc.y)},${Math.round(rc.w)},${Math.round(rc.h)},${Math.round(rc.clipTop || 0)}`).join('|');
+    if (!st.reduced || sig !== st.sig || st.dirty) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5), W = Math.round(innerWidth * dpr), H = Math.round(innerHeight * dpr);
+      if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      rects.forEach((rc, i) => drawCard(cur[i], rc));
+      st.sig = sig; st.dirty = false;
+    }
+    st.raf = requestAnimationFrame(tick);
+  }
+
+  const onVis = () => { if (document.hidden) stopLoop(); else wake(); };
+  document.addEventListener('visibilitychange', onVis);
+
+  return {
+    /** preset: WEATHER 키. 비(약한 비 1, 강한 비·뇌우 2)·눈(1)만 방울이 생긴다. wind: 0~1 실제 풍속(없으면 날씨 기본값) */
+    setWeather(preset, wind = null) {
+      const w = WEATHER[preset] || WEATHER.sunny;
+      st.rain = w.rain; st.snow = w.snow; st.wind = Math.max(w.wind, typeof wind === 'number' ? wind : 0); st.dirty = true;
+      for (const s of st.sims.values()) s.stillKey = null;
+      wake();
+    },
+    setRunning(on) {
+      st.running = !!on;
+      if (st.running) wake(); else { stopLoop(); clearAll(); st.sims.clear(); }
+    },
+    setReduced(on) { st.reduced = !!on; st.dirty = true; for (const s of st.sims.values()) s.stillKey = null; wake(); },
+    dispose() {
+      stopLoop(); st.running = false; st.sims.clear();
+      document.removeEventListener('visibilitychange', onVis);
+    },
+    info() {
+      let drops = 0, flakes = 0;
+      for (const s of st.sims.values()) { drops += s.drops.length; flakes += s.flakes.length; }
+      return { running: st.running, loop: !!st.raf, cards: st.sims.size, drops, flakes, reduced: st.reduced };
     },
   };
 }
