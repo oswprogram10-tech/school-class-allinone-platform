@@ -10,7 +10,7 @@ Adheres to Cloud Run stateless constraints:
   history isolated while preserving legacy source-id rows.
 - Atomic module installation with previous-version rollback.
 """
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import hashlib
 import hmac
 import io
@@ -123,6 +123,39 @@ def _module_content_url(module_id, path):
     if not candidate or any(part in {"", ".", ".."} or ":" in part for part in parts):
         candidate = "index.html"
     return f"/api/games/{module_id}/content/{quote(candidate, safe='/')}"
+
+
+GAME_CONTENT_GRANTS = "gameContentGrants"
+GAME_CONTENT_GRANT_SECONDS = 2 * 60 * 60
+GAME_REVOKED_MESSAGE = "검토 결과 이 게임의 사용이 중단되었습니다."
+_GRANT_TOKEN_RE = re.compile(r"[A-Za-z0-9_-]{16,64}")
+
+
+def _module_grant_url(module_id, token, path):
+    """Content URL that carries the grant token as a path segment.
+
+    The content response is CSP-sandboxed (opaque origin), so session cookies are
+    not sent with sub-requests; relative assets follow this path prefix instead.
+    """
+    plain = _module_content_url(module_id, path)
+    prefix = f"/api/games/{module_id}/content/"
+    return f"{prefix}g/{token}/{plain[len(prefix):]}"
+
+
+def _grant_doc_id(token):
+    return hashlib.sha256(token.encode("utf-8")).hexdigest()
+
+
+def _parse_content_grant_path(subpath):
+    """Split 'g/{token}/{file}' into (token, file); raise 401 when absent/invalid."""
+    clean = unquote(subpath).replace("\\", "/").lstrip("/")
+    parts = clean.split("/")
+    if parts[0] != "g" or len(parts) < 3 or not parts[1]:
+        raise IdentityError("게임 파일을 열려면 입장권이 필요합니다.", 401, "CONTENT_GRANT_REQUIRED")
+    token = parts[1]
+    if not _GRANT_TOKEN_RE.fullmatch(token):
+        raise IdentityError("입장권이 올바르지 않습니다.", 401, "CONTENT_GRANT_INVALID")
+    return token, "/".join(parts[2:])
 
 
 def _module_storage_prefix(module_id, module_doc):
@@ -712,6 +745,76 @@ class GameService:
         else:
             raise IdentityError("유효한 역할이 아닙니다.", 403, "CLASS_ACCESS_DENIED")
 
+    def _moderation_block(self, module_doc, tx=None):
+        """True when this copy came from a share a reviewer took down after a report."""
+        shared_from = (module_doc or {}).get("shared_from")
+        share_id = shared_from.get("share_id") if isinstance(shared_from, dict) else None
+        if not share_id:
+            return False
+        snap = self.db.collection("gameShares").document(share_id).get(transaction=tx)
+        share = snap.to_dict() if snap.exists else None
+        return bool(share and share.get("status") == "withdrawn"
+                    and share.get("withdrawn_reason") == "moderated_report")
+
+    def _open_room(self, game_id, class_id):
+        """Room document data when the class has a running room for this game."""
+        room_ref = self.db.collection("gameRooms").document(f"{game_id}__{class_id}")
+        snap = room_ref.get()
+        if not snap.exists:
+            raise IdentityError("진행 중인 게임 룸을 찾을 수 없습니다.", 404, "ROOM_NOT_FOUND")
+        data = snap.to_dict()
+        if data.get("status") != "running":
+            raise IdentityError("게임이 종료되었습니다.", 400, "ROOM_STOPPED")
+        return data
+
+    def issue_content_grant(self, actor, game_id, payload):
+        if not isinstance(actor, dict) or not actor.get("id"):
+            raise IdentityError("로그인이 필요합니다.", 401, "AUTH_REQUIRED")
+        payload = payload if isinstance(payload, dict) else {}
+        game_id = _safe_id(game_id, "게임 ID")
+        if game_id in BUILTIN_GAMES:
+            raise IdentityError("이 게임은 입장권이 필요하지 않습니다.", 400, "CONTENT_GRANT_UNSUPPORTED")
+        role = actor.get("role")
+        if role == "teacher":
+            module = self._owned_module(actor, game_id)
+        elif role == "student":
+            snap = self.db.collection("gameModules").document(game_id).get()
+            module = snap.to_dict() if snap.exists else None
+            if not module:
+                raise IdentityError("설치된 모듈을 찾을 수 없습니다.", 404, "MODULE_NOT_FOUND")
+        else:
+            raise IdentityError("유효한 역할이 아닙니다.", 403, "CLASS_ACCESS_DENIED")
+        if module.get("runtime_type") == "server":
+            raise IdentityError("서버 게임은 입장권이 필요하지 않습니다.", 400, "CONTENT_GRANT_UNSUPPORTED")
+        if module.get("status") != "installed":
+            raise IdentityError("설치된 모듈을 찾을 수 없습니다.", 404, "MODULE_NOT_FOUND")
+        if self._moderation_block(module):
+            raise IdentityError(GAME_REVOKED_MESSAGE, 403, "GAME_REVOKED")
+
+        class_id = payload.get("class_id")
+        if role == "student":
+            class_id = _safe_id(class_id, "학급 ID")
+            self._verify_class_access(actor, class_id, action="read")
+            self._open_room(game_id, class_id)
+        elif class_id:
+            class_id = _safe_id(class_id, "학급 ID")
+            self._verify_class_access(actor, class_id, required_role="teacher", action="read")
+        else:
+            class_id = None
+
+        token = secrets.token_urlsafe(24)
+        now = datetime.now(timezone.utc)
+        expires_at = (now + timedelta(seconds=GAME_CONTENT_GRANT_SECONDS)).isoformat()
+        self.db.collection(GAME_CONTENT_GRANTS).document(_grant_doc_id(token)).set({
+            "module_id": game_id, "actor_id": actor["id"], "role": role, "class_id": class_id,
+            "created_at": now.isoformat(), "expires_at": expires_at,
+        })
+        endpoints = module.get("endpoints") or {}
+        entry = endpoints.get("student") or module.get("entry_file")
+        if role == "teacher" and payload.get("view") == "teacher" and endpoints.get("teacher"):
+            entry = endpoints["teacher"]
+        return {"path": _module_grant_url(game_id, token, entry), "expires_at": expires_at}
+
     def _generate_room_code(self):
         return f"{secrets.randbelow(9000) + 1000}"
 
@@ -862,6 +965,8 @@ class GameService:
             scope_matches_class = bool(class_id and scope_data and scope_data.get("class_id") == class_id)
             is_owned = bool(scope_matches_class and scope_data.get("teacher_id") == actor["id"])
             module_status = "built-in" if spec else (installed.get("status", "installed") if installed else "not-installed")
+            if installed and not spec and module_status == "installed" and self._moderation_block(installed):
+                module_status = "revoked"
             previous_version = installed.get("previous_version") if installed and module_status == "installed" else None
             has_rollback = False
             if previous_version and previous_version != installed.get("version"):
@@ -951,6 +1056,8 @@ class GameService:
                 module_snap = self.db.collection("gameModules").document(gid).get()
                 module_doc = module_snap.to_dict() if module_snap.exists else {}
                 if not module_snap.exists or module_doc.get("status") != "installed":
+                    continue
+                if self._moderation_block(module_doc):
                     continue
                 title = module_doc.get("name") or gid
                 path = _module_content_url(
@@ -1325,6 +1432,8 @@ class GameService:
                 current_module = self._owned_module(actor, game_id, tx=transaction)
                 if current_module.get("status") != "installed":
                     raise IdentityError("설치된 게임만 열 수 있습니다.", 409, "MODULE_NOT_INSTALLED")
+                if self._moderation_block(current_module, tx=transaction):
+                    raise IdentityError(GAME_REVOKED_MESSAGE, 403, "GAME_REVOKED")
                 if current_module.get("runtime_type") == "server":
                     runtime_snapshot = {key: current_module.get(key) for key in (
                         "id", "runtime_type", "owner_id", "source_module_id", "submission_id", "version",
@@ -1435,13 +1544,11 @@ class GameService:
         check_rate_limit(self.db, rate_key, error_message="게임 참여 코드 입력 시도 횟수를 초과했습니다. 잠시 후 다시 시도해 주세요.")
 
         room_ref = self.db.collection("gameRooms").document(f"{game_id}__{class_id}")
-        snap = room_ref.get()
-        if not snap.exists:
-            raise IdentityError("진행 중인 게임 룸을 찾을 수 없습니다.", 404, "ROOM_NOT_FOUND")
-
-        data = snap.to_dict()
-        if data.get("status") != "running":
-            raise IdentityError("게임이 종료되었습니다.", 400, "ROOM_STOPPED")
+        data = self._open_room(game_id, class_id)
+        if game_id not in BUILTIN_GAMES:
+            module_snap = self.db.collection("gameModules").document(game_id).get()
+            if module_snap.exists and self._moderation_block(module_snap.to_dict() or {}):
+                raise IdentityError(GAME_REVOKED_MESSAGE, 403, "GAME_REVOKED")
 
         if not _timing_safe_match(room_code, data.get("room_code", "")):
             record_failed_attempt(self.db, rate_key)
@@ -3601,10 +3708,19 @@ class GameService:
 
     def serve_module_content(self, game_id, subpath, *, record_download=True):
         game_id = _safe_id(game_id, "모듈 ID")
-        clean_path = unquote(subpath).replace("\\", "/").lstrip("/")
+        token, clean_path = _parse_content_grant_path(subpath)
+        clean_path = clean_path.replace("\\", "/").lstrip("/")
         parts = clean_path.split("/")
         if any(p in {".", ".."} or ":" in p for p in parts):
             raise IdentityError("유효하지 않은 파일 경로입니다.", 400, "INVALID_PATH")
+        grant_snap = self.db.collection(GAME_CONTENT_GRANTS).document(_grant_doc_id(token)).get()
+        grant = grant_snap.to_dict() if grant_snap.exists else None
+        try:
+            expired = not grant or datetime.fromisoformat(grant["expires_at"]) <= datetime.now(timezone.utc)
+        except (KeyError, TypeError, ValueError):
+            expired = True
+        if expired or grant.get("module_id") != game_id:
+            raise IdentityError("입장권이 만료되었거나 올바르지 않습니다.", 401, "CONTENT_GRANT_INVALID")
 
         if not self.bucket:
             raise IdentityError("스토리지 서비스가 준비되지 않았습니다.", 503, "STORAGE_UNAVAILABLE")
@@ -3612,6 +3728,8 @@ class GameService:
         if not module_snap.exists or (module_snap.to_dict() or {}).get("status") != "installed":
             raise IdentityError("설치된 모듈을 찾을 수 없습니다.", 404, "MODULE_NOT_FOUND")
         module_doc = module_snap.to_dict() or {}
+        if self._moderation_block(module_doc):
+            raise IdentityError(GAME_REVOKED_MESSAGE, 403, "GAME_REVOKED")
         blob = self.bucket.blob(_module_storage_prefix(game_id, module_doc) + clean_path)
         if not blob.exists():
             raise IdentityError("요청한 모듈 파일을 찾을 수 없습니다.", 404, "FILE_NOT_FOUND")

@@ -5,6 +5,12 @@ provided by the existing API handler and are deliberately kept unchanged.
 """
 from urllib.parse import parse_qs, urlsplit
 
+# Fixed response headers for game content served from /api/games/{id}/content/*.
+GAME_CONTENT_HEADERS = (
+    ("Content-Security-Policy", "sandbox allow-scripts allow-forms"),
+    ("Cache-Control", "no-store"),
+)
+
 
 def dispatch_game_route(handler, path, *, settings, identity_provider, game_service_provider, engine_provider, server_game_service_provider=None):
     if not (path.startswith("/api/games") or path.startswith("/api/game-modules")):
@@ -53,7 +59,7 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                 or (len(parts) == 4 and parts[3] == "inspect")
                 or (len(parts) == 5 and parts[4] in {"approve", "reject", "revoke", "install", "publish-share", "withdraw-share"})
             ))
-            or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"start", "stop", "release", "join", "sync", "leave", "rollback", "uninstall", "engine-ticket", "mini-score", "library-add", "library-remove"})
+            or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"start", "stop", "release", "join", "sync", "leave", "rollback", "uninstall", "engine-ticket", "mini-score", "content-grant", "library-add", "library-remove"})
         )
     else:
         matched = False
@@ -148,8 +154,8 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                 handler.send_response(200)
                 handler.send_header("Content-Type", content_type)
                 handler.send_header("Content-Length", str(len(data)))
-                handler.send_header("Content-Security-Policy", "sandbox allow-scripts allow-forms")
-                handler.send_header("Cache-Control", "no-store")
+                for header_name, header_value in GAME_CONTENT_HEADERS:
+                    handler.send_header(header_name, header_value)
                 handler.end_headers()
                 if handler.command != "HEAD":
                     handler.wfile.write(data)
@@ -302,6 +308,8 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                 elif action == "join":
                     client_ip = handler.client_address[0] if handler.client_address else "local"
                     result = svc.join_room(actor, game_id, payload, client_ip=client_ip)
+                elif action == "content-grant":
+                    result = svc.issue_content_grant(actor, game_id, payload)
                 elif action == "sync":
                     result = svc.sync_room(actor, game_id, payload)
                 elif action == "leave":

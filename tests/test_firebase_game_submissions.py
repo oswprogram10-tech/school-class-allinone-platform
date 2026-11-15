@@ -14,6 +14,10 @@ import uuid
 import zipfile
 
 from cloud.api_server import ThreadingHTTPServer, handler_for
+try:
+    from game_emulator_fixture import content_via_grant
+except ImportError:
+    from tests.game_emulator_fixture import content_via_grant
 from cloud.config import Settings
 from cloud.identity import IdentityService, _email_key
 from cloud.game_service import GAME_PACKAGE_REVIEWER_ENV, GameService, _shared_game_id
@@ -505,15 +509,14 @@ class GameSubmissionEmulatorTests(unittest.TestCase):
         self.assertEqual(status, 200, still_installed)
         self.assertTrue(any(row["id"] == install_id and row["module_status"] == "installed"
                             for row in still_installed["games"]))
-        status, content, _ = self.call(f"/api/games/{install_id}/content/index.html",
-                                       cookie=owner["cookie"])
+        status, content, _ = content_via_grant(self.call, install_id, owner)
         self.assertEqual(status, 200)
         status, other_status, _ = self.call("/api/games/status", cookie=other["cookie"])
         self.assertEqual(status, 200, other_status)
         other_row = next(row for row in other_status["games"] if row["id"] == copied["module_id"])
         self.assertEqual(other_row["module_status"], "installed")
-        status, other_content, _ = self.call(
-            f"/api/games/{copied['module_id']}/content/index.html", cookie=other["cookie"])
+        status, other_content, _ = content_via_grant(
+            self.call, copied["module_id"], other)
         self.assertEqual(status, 200)
         status, republish, _ = self.publish(owner, install_id)
         self.assertEqual(status, 409, republish)

@@ -140,13 +140,14 @@ async function unusedPort() {
       const request=route.request(),path=new URL(request.url()).pathname;let body={success:true};
       if(path.endsWith('/participation'))body={games:[{id:'quiz-cards',title:'플래시 퀴즈 카드',path:'/api/games/quiz-cards/content/index.html',class_id:'mock-class',runtime_type:'static'}]};
       else if(path.endsWith('/join'))customJoin=request.postDataJSON();
-      else if(path==='/api/games/quiz-cards/content/index.html')return route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><h1>합성 설치 게임 콘텐츠</h1>'});
+      else if(path.endsWith('/content-grant'))body={path:'/api/games/quiz-cards/content/g/mockmockmockmockmock/index.html'};
+      else if(path==='/api/games/quiz-cards/content/g/mockmockmockmockmock/index.html')return route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><h1>합성 설치 게임 콘텐츠</h1>'});
       return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(body)});
     });
     await installedStudent.goto(origin+'/game-entry.html#game=quiz-cards&class_id=mock-class&room_code=5678');
     await installedStudent.getByRole('heading',{name:'플래시 퀴즈 카드'}).waitFor();
     await installedStudent.getByRole('button',{name:'게임에 입장하기'}).click();
-    await installedStudent.waitForURL(url=>new URL(url).pathname==='/api/games/quiz-cards/content/index.html');
+    await installedStudent.waitForURL(url=>new URL(url).pathname==='/api/games/quiz-cards/content/g/mockmockmockmockmock/index.html');
     assert.deepEqual(customJoin,{class_id:'mock-class',room_code:'5678'});await installedStudent.close();
     for (const id of ['drawer-sort', 'shape-clippers', 'edu-road', 'colorful-lab']) {
       const errors = [];
