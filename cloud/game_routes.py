@@ -59,7 +59,7 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                 or (len(parts) == 4 and parts[3] == "inspect")
                 or (len(parts) == 5 and parts[4] in {"approve", "reject", "revoke", "install", "publish-share", "withdraw-share"})
             ))
-            or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"start", "stop", "release", "join", "sync", "leave", "rollback", "uninstall", "engine-ticket", "mini-score", "library-add", "library-remove"})
+            or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"start", "stop", "release", "join", "sync", "leave", "rollback", "uninstall", "engine-ticket", "mini-score", "content-grant", "library-add", "library-remove"})
         )
     else:
         matched = False
@@ -308,6 +308,8 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                 elif action == "join":
                     client_ip = handler.client_address[0] if handler.client_address else "local"
                     result = svc.join_room(actor, game_id, payload, client_ip=client_ip)
+                elif action == "content-grant":
+                    result = svc.issue_content_grant(actor, game_id, payload)
                 elif action == "sync":
                     result = svc.sync_room(actor, game_id, payload)
                 elif action == "leave":

@@ -234,8 +234,7 @@ class GameSharingEmulatorTests(GameEmulatorFixture, unittest.TestCase):
         self.assertEqual(status, 403, cross_rollback)
         self.assertEqual(cross_rollback.get("code"), "MODULE_OWNER_REQUIRED")
 
-        status, content1, headers1 = self.call(f"/api/games/{local3a}/content/index.html",
-                                               cookie=t3["cookie"])
+        status, content1, headers1 = self.content_via_grant(local3a, t3)
         self.assertEqual(status, 200)
         self.assertIn("assets/game.js", content1.decode("utf-8") if isinstance(content1, bytes) else content1)
         self.assertIn("sandbox", headers1.get("Content-Security-Policy", ""))
@@ -372,15 +371,14 @@ class GameSharingEmulatorTests(GameEmulatorFixture, unittest.TestCase):
         row = next(row for row in status2["games"] if row["id"] == local_id)
         self.assertEqual(row["module_status"], "installed")
         self.assertEqual(row["shared_share_id"], share_id)
-        status, content, _ = self.call(f"/api/games/{local_id}/content/index.html",
-                                       cookie=student2["cookie"])
-        self.assertEqual(status, 200)
-        self.assertIn("assets/game.js", content.decode("utf-8") if isinstance(content, bytes) else content)
         self.scopes.append(local_id)
         self.rooms.append(f"{local_id}__{class2['id']}")
         status, room, _ = self.call(f"/api/games/{local_id}/start", "POST",
                                     {"class_id": class2["id"]}, cookie=t2["cookie"])
         self.assertEqual(status, 200, room)
+        status, content, _ = self.content_via_grant(local_id, student2, class_id=class2["id"])
+        self.assertEqual(status, 200)
+        self.assertIn("assets/game.js", content.decode("utf-8") if isinstance(content, bytes) else content)
         status, joined, _ = self.call(f"/api/games/{local_id}/join", "POST",
                                       {"class_id": class2["id"], "room_code": room["room_code"]},
                                       cookie=student2["cookie"])
@@ -486,8 +484,7 @@ class GameSharingEmulatorTests(GameEmulatorFixture, unittest.TestCase):
         restored = admin.collection("gameModules").document(local_id).get().to_dict()
         self.assertEqual(restored["version"], "1.0.0")
         self.assertEqual(restored["owner_id"], t2["id"])
-        status, content, _ = self.call(f"/api/games/{local_id}/content/index.html",
-                                       cookie=t2["cookie"])
+        status, content, _ = self.content_via_grant(local_id, t2)
         self.assertEqual(status, 200)
         self.assertIn("첫 버전", content.decode("utf-8") if isinstance(content, bytes) else content)
         self.assertEqual(admin.collection("gameModules").document(source_install_id).get().to_dict()["version"],
@@ -599,8 +596,7 @@ class GameSharingEmulatorTests(GameEmulatorFixture, unittest.TestCase):
         self.assertEqual(status, 200, status2)
         row2 = next(row for row in status2["games"] if row["id"] == install2)
         self.assertEqual(row2["module_status"], "installed")
-        status, content2, _ = self.call(f"/api/games/{install2}/content/index.html",
-                                        cookie=t2["cookie"])
+        status, content2, _ = self.content_via_grant(install2, t2)
         self.assertEqual(status, 200)
         status, state2_after, _ = self.call(f"/api/games/{install2}/state?class_id={class2['id']}",
                                             cookie=t2["cookie"])
@@ -836,21 +832,20 @@ class GameSharingEmulatorTests(GameEmulatorFixture, unittest.TestCase):
         self.assertEqual(status, 200, installed)
         install_id = installed["module_id"]
         self.modules.append(install_id)
-        content_path = f"/api/games/{install_id}/content/index.html"
 
         with mock.patch.dict(os.environ, {GAME_DAILY_DOWNLOAD_QUOTA_ENV: "1"}):
-            status, blocked, _ = self.call(content_path, cookie=teacher["cookie"])
+            status, blocked, _ = self.content_via_grant(install_id, teacher)
         self.assertEqual(status, 429, blocked)
         self.assertEqual(blocked.get("code"), "GAME_DAILY_DOWNLOAD_QUOTA_EXCEEDED")
 
         with mock.patch.dict(os.environ, {GAME_DAILY_DOWNLOAD_QUOTA_ENV: "100000"}):
-            status, body, _ = self.call(content_path, cookie=teacher["cookie"])
+            status, body, _ = self.content_via_grant(install_id, teacher)
         self.assertEqual(status, 200)
         self.assertIn("quota content", body.decode("utf-8"))
         downloaded = len(body)
 
         with mock.patch.dict(os.environ, {GAME_DAILY_DOWNLOAD_QUOTA_ENV: str(downloaded)}):
-            status, blocked_again, _ = self.call(content_path, cookie=teacher["cookie"])
+            status, blocked_again, _ = self.content_via_grant(install_id, teacher)
             self.assertEqual(status, 429, blocked_again)
             self.assertEqual(blocked_again.get("code"), "GAME_DAILY_DOWNLOAD_QUOTA_EXCEEDED")
             status, usage, _ = self.call("/api/games/usage", cookie=teacher["cookie"])

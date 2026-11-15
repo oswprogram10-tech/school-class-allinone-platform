@@ -91,6 +91,24 @@ def _package(module_id, version="1.0.0", name=None, body="공유 게임", signat
     return base64.b64encode(buffer.getvalue()).decode("ascii")
 
 
+def content_via_grant(call, game_id, actor, subpath="index.html", class_id=None):
+    """Fetch uploaded-game content the way the app does: get a grant, then use its path.
+
+    `call` is a test class's call(path, method, payload, cookie) helper. The grant
+    must be issued (200); the file request itself carries no cookie, only the
+    token in the path. Returns the file request's (status, body, headers).
+    """
+    payload = {"class_id": class_id} if class_id else {}
+    status, grant, _ = call(f"/api/games/{game_id}/content-grant", "POST", payload, cookie=actor["cookie"])
+    if status != 200:
+        raise AssertionError(f"content-grant failed: {status} {grant!r}")
+    marker = f"/api/games/{game_id}/content/g/"
+    if not grant["path"].startswith(marker):
+        raise AssertionError(f"unexpected grant path {grant['path']!r}")
+    token = grant["path"][len(marker):].split("/")[0]
+    return call(f"{marker}{token}/{subpath}")
+
+
 class GameEmulatorFixture:
     """Mixin with emulator setup and helpers. Combine with unittest.TestCase."""
 
@@ -355,3 +373,6 @@ class GameEmulatorFixture:
                     continue
                 target.writestr(info, source.read(info))
         return base64.b64encode(output.getvalue()).decode("ascii")
+
+    def content_via_grant(self, game_id, actor, subpath="index.html", class_id=None):
+        return content_via_grant(self.call, game_id, actor, subpath, class_id)

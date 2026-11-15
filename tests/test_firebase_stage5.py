@@ -38,6 +38,10 @@ import zipfile
 
 from cloud import game_package
 from cloud.api_server import ThreadingHTTPServer, handler_for
+try:
+    from game_emulator_fixture import content_via_grant
+except ImportError:
+    from tests.game_emulator_fixture import content_via_grant
 from cloud.config import Settings
 from cloud.identity import IdentityError, _digest, _email_key
 from 서버.game_crypto import create_package_signature, ed25519_publickey
@@ -1232,8 +1236,7 @@ class FirebaseStage5Tests(unittest.TestCase):
         self.assertEqual(owned_modules, [install_id])
 
         # 5. Static module content serving with CSP sandbox
-        status, html_content, headers = self.call(f"/api/games/{install_id}/content/index.html",
-                                                  cookie=t1["cookie"])
+        status, html_content, headers = content_via_grant(self.call, install_id, t1)
         self.assertEqual(status, 200)
         content_str = html_content if isinstance(html_content, str) else html_content.decode("utf-8")
         self.assertIn("플래시 퀴즈 카드", content_str)
@@ -1243,7 +1246,7 @@ class FirebaseStage5Tests(unittest.TestCase):
         self.assertIn("no-store", headers.get("Cache-Control", ""))
 
         # 6. Path traversal in content serving is blocked
-        status, bad_path_res, _ = self.call(f"/api/games/{install_id}/content/../secret.txt", cookie=t1["cookie"])
+        status, bad_path_res, _ = content_via_grant(self.call, install_id, t1, "../secret.txt")
         self.assertIn(status, {400, 404})
 
         # 7. Check status in game list
@@ -1294,7 +1297,7 @@ class FirebaseStage5Tests(unittest.TestCase):
         self.assertTrue(upgraded_module["has_rollback"])
 
         # Served content now reflects v2.0
-        status, v2_html, _ = self.call(f"/api/games/{install_id}/content/index.html", cookie=t1["cookie"])
+        status, v2_html, _ = content_via_grant(self.call, install_id, t1)
         self.assertEqual(status, 200)
         v2_str = v2_html if isinstance(v2_html, str) else v2_html.decode("utf-8")
         self.assertIn("v2.0 업그레이드", v2_str)
@@ -1359,7 +1362,7 @@ class FirebaseStage5Tests(unittest.TestCase):
         self.assertEqual(staging_error.exception.code, "STORAGE_STAGING_FAILED")
         active_doc = admin.db.collection("gameModules").document(install_id).get().to_dict()
         self.assertEqual(active_doc["version"], "2.0.0")
-        status, still_v2, _ = self.call(f"/api/games/{install_id}/content/index.html", cookie=t1["cookie"])
+        status, still_v2, _ = content_via_grant(self.call, install_id, t1)
         self.assertEqual(status, 200)
         self.assertIn("v2.0 업그레이드", still_v2 if isinstance(still_v2, str) else still_v2.decode("utf-8"))
 
@@ -1379,7 +1382,7 @@ class FirebaseStage5Tests(unittest.TestCase):
         self.assertEqual(restored_doc["package_hash"], first_module_doc["package_hash"])
 
         # Served content is restored to v1.0.0
-        status, v1_restored_html, _ = self.call(f"/api/games/{install_id}/content/index.html", cookie=t1["cookie"])
+        status, v1_restored_html, _ = content_via_grant(self.call, install_id, t1)
         self.assertEqual(status, 200)
         v1_str = v1_restored_html if isinstance(v1_restored_html, str) else v1_restored_html.decode("utf-8")
         self.assertIn("플래시 퀴즈 카드 (학생용)", v1_str)

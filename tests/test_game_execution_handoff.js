@@ -42,3 +42,12 @@ test('student surfaces always offer a return route', () => {
   assert.match(serverEntry, /href="\/학생용_프로그램\/essay\.html"/);
   assert.match(serverEntry, /href="\/game-entry\.html"/);
 });
+
+test('uploaded static games are entered through a content grant after join', () => {
+  const source = read('cloud/site/game-entry.js');
+  const join = source.indexOf("'/join'");
+  const grant = source.indexOf("'/content-grant'");
+  assert.ok(join > 0 && grant > join, 'content-grant must be requested after join');
+  assert.match(source, /selected\.path\.startsWith\('\/api\/games\/'\)/);
+  assert.match(source, /location\.replace\(localModulePath\(grant\)\)/);
+});

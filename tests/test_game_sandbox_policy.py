@@ -23,6 +23,8 @@ except ImportError:
     )
 
 from cloud.game_routes import GAME_CONTENT_HEADERS
+from cloud.game_service import GameService, _parse_content_grant_path
+from cloud.identity import IdentityError
 
 ROOT = Path(__file__).resolve().parents[1]
 FIREBASE_JSON = ROOT / "cloud" / "firebase.json"
@@ -176,14 +178,87 @@ class ContentRouteHeaderTests(unittest.TestCase):
         self.assertTrue(self.csp().get("frame-ancestors"))
 
 
+class ContentGrantPathTests(unittest.TestCase):
+    def test_valid_path_splits_token_and_file(self):
+        token = "a" * 32
+        self.assertEqual(_parse_content_grant_path(f"g/{token}/assets/game.js"), (token, "assets/game.js"))
+
+    def test_missing_grant_segment_is_required_error(self):
+        for subpath in ("index.html", "assets/game.js", "", "x/abc/index.html", "g", "g/onlytoken"):
+            with self.assertRaises(IdentityError) as caught:
+                _parse_content_grant_path(subpath)
+            self.assertEqual((caught.exception.status, caught.exception.code), (401, "CONTENT_GRANT_REQUIRED"), subpath)
+
+    def test_empty_token_is_required_error(self):
+        with self.assertRaises(IdentityError) as caught:
+            _parse_content_grant_path("g//index.html")
+        self.assertEqual(caught.exception.code, "CONTENT_GRANT_REQUIRED")
+
+    def test_malformed_token_is_invalid_error(self):
+        for token in ("short", "..", "a" * 65, "a" * 20 + "%2e"):
+            with self.assertRaises(IdentityError) as caught:
+                _parse_content_grant_path(f"g/{token}/index.html")
+            self.assertEqual(caught.exception.code, "CONTENT_GRANT_INVALID", token)
+
+    def test_dot_dot_stays_in_file_part_for_the_later_path_check(self):
+        self.assertEqual(_parse_content_grant_path(f"g/{'b' * 24}/../secret.txt"), ("b" * 24, "../secret.txt"))
+
+
+class _FakeSnap:
+    def __init__(self, data):
+        self.exists = data is not None
+        self._data = data
+
+    def to_dict(self):
+        return self._data
+
+
+class _FakeDb:
+    def __init__(self, shares):
+        self.shares = shares
+
+    def collection(self, name):
+        assert name == "gameShares"
+        return self
+
+    def document(self, doc_id):
+        self.doc_id = doc_id
+        return self
+
+    def get(self, transaction=None):
+        return _FakeSnap(self.shares.get(self.doc_id))
+
+
+class ModerationBlockTests(unittest.TestCase):
+    def block(self, module, shares):
+        service = GameService.__new__(GameService)
+        service.db = _FakeDb(shares)
+        return service._moderation_block(module)
+
+    def test_only_moderated_withdrawal_blocks(self):
+        module = {"shared_from": {"share_id": "s1"}}
+        self.assertTrue(self.block(module, {"s1": {"status": "withdrawn", "withdrawn_reason": "moderated_report"}}))
+        self.assertFalse(self.block(module, {"s1": {"status": "withdrawn"}}))
+        self.assertFalse(self.block(module, {"s1": {"status": "withdrawn", "withdrawn_reason": None}}))
+        self.assertFalse(self.block(module, {"s1": {"status": "published", "withdrawn_reason": "moderated_report"}}))
+        self.assertFalse(self.block(module, {}))
+
+    def test_non_shared_copy_is_never_blocked(self):
+        self.assertFalse(self.block({}, {}))
+        self.assertFalse(self.block({"shared_from": None}, {}))
+        self.assertFalse(self.block({"shared_from": {}}, {}))
+
+
 @unittest.skipUnless(EMULATOR_SETTINGS is not None, EMULATOR_REASON)
 class GameContentAccessEmulatorTests(GameEmulatorFixture, unittest.TestCase):
-    """Auth, class scope and revocation of /api/games/{id}/content/*.
+    """Grant-gated content, class scope and revocation of /api/games/{id}/content/*.
 
-    Fixtures are prepared once per class. Game A (never withdrawn) serves the
-    access tests; game B is taken down by a reviewer during preparation and
-    serves the revocation tests. Preparation uses plain asserts outside
-    known_gap so a broken setup errors instead of looking like an open gap.
+    Fixtures are prepared once per class:
+    - game A: never withdrawn, room open (access tests)
+    - game B: room open and a student grant issued, then a reviewer takes the share
+      down (moderated); serves the revocation tests
+    - game C: the owner withdraws the share themselves (must keep working)
+    Preparation uses plain asserts so a broken setup errors instead of looking like a gap.
     """
 
     @classmethod
@@ -215,9 +290,12 @@ class GameContentAccessEmulatorTests(GameEmulatorFixture, unittest.TestCase):
         class_in = prep.create_class(receiver)
         class_out = prep.create_class(outsider)
         cls.receiver = receiver
+        cls.outsider = outsider
         cls.class_id = class_in["id"]
+        cls.other_class_id = class_out["id"]
         cls.student_in = prep.create_student(receiver, class_in["id"])
         cls.student_out = prep.create_student(outsider, class_out["id"])
+        cls.admin = IdentityService(cls.settings)
 
         def share_and_copy(label):
             source = f"gate-{label}-{uuid.uuid4().hex[:8]}"
@@ -234,68 +312,167 @@ class GameContentAccessEmulatorTests(GameEmulatorFixture, unittest.TestCase):
             prep.modules.append(copied["module_id"])
             return published["id"], copied["module_id"]
 
+        def open_room(game_id):
+            prep.scopes.append(game_id)
+            prep.rooms.append(f"{game_id}__{cls.class_id}")
+            status, room, _ = prep.call(f"/api/games/{game_id}/start", "POST",
+                                        {"class_id": cls.class_id}, cookie=receiver["cookie"])
+            prep.assertEqual(status, 200, room)
+            return room["room_code"]
+
         _, cls.game_a = share_and_copy("a")
         share_b, cls.game_b = share_and_copy("b")
-        prep.scopes.extend([cls.game_a, cls.game_b])
-        prep.rooms.extend([f"{cls.game_a}__{cls.class_id}", f"{cls.game_b}__{cls.class_id}"])
+        share_c, cls.game_c = share_and_copy("c")
+        open_room(cls.game_a)
+        cls.room_code_b = open_room(cls.game_b)
+        open_room(cls.game_c)
 
-        for game_id in (cls.game_a, cls.game_b):
-            status, _, _ = prep.call(f"/api/games/{game_id}/content/index.html",
-                                     cookie=cls.student_in["cookie"])
-            prep.assertEqual(status, 200)
+        # A grant for B issued before the takedown must stop working afterwards.
+        status, grant, _ = prep.call(f"/api/games/{cls.game_b}/content-grant", "POST",
+                                     {"class_id": cls.class_id}, cookie=cls.student_in["cookie"])
+        prep.assertEqual(status, 200, grant)
+        cls.early_grant_b = grant["path"]
+        status, _, _ = prep.call(cls.early_grant_b)
+        prep.assertEqual(status, 200)
+
         status, submitted, _ = prep.call(
             f"/api/games/shares/{share_b}/report", "POST",
             {"reason": "합성 신고: 샌드박스 점검용 게시 중단"}, cookie=reporter["cookie"])
         prep.assertEqual(status, 200, submitted)
         prep.reports.append(submitted["id"])
-        reviewer_uid = IdentityService(cls.settings).db.collection("teachers").document(
-            reviewer["id"]).get().to_dict()["uid"]
+        reviewer_uid = cls.admin.db.collection("teachers").document(reviewer["id"]).get().to_dict()["uid"]
         with mock.patch.dict(os.environ, {GAME_PACKAGE_REVIEWER_ENV: reviewer_uid}):
             status, decision, _ = prep.call(
                 f"/api/games/reports/{submitted['id']}/review", "POST",
                 {"decision": "withdrawn", "note": "합성 검토 결과 게시 중단"}, cookie=reviewer["cookie"])
         prep.assertEqual(status, 200, decision)
         prep.assertEqual(decision["status"], "withdrawn")
-        prep.assertEqual(prep._share_doc(share_b).to_dict()["status"], "withdrawn")
+        prep.assertEqual(prep._share_doc(share_b).to_dict()["withdrawn_reason"], "moderated_report")
+
+        # The owner withdrawing their own share is intended to leave copies working.
+        status, withdrawn, _ = prep.call("/api/games/shares/withdraw", "POST",
+                                         {"id": share_c}, cookie=owner["cookie"])
+        prep.assertEqual(status, 200, withdrawn)
+        prep.assertNotEqual(prep._share_doc(share_c).to_dict().get("withdrawn_reason"), "moderated_report")
 
     def setUp(self):
         # Fixtures are class-level; the mixin's per-test lists and cleanup are not needed.
         pass
 
-    def content(self, game_id, cookie=None):
-        return self.call(f"/api/games/{game_id}/content/index.html", cookie=cookie)
+    def grant(self, game_id, actor, class_id=None):
+        payload = {"class_id": class_id} if class_id else {}
+        return self.call(f"/api/games/{game_id}/content-grant", "POST", payload, cookie=actor["cookie"])
 
     def test_response_csp_matches_declared_headers(self):
-        status, _, headers = self.content(self.game_a, self.student_in["cookie"])
+        status, _, headers = self.content_via_grant(self.game_a, self.student_in, class_id=self.class_id)
         self.assertEqual(status, 200)
         for name, value in GAME_CONTENT_HEADERS:
             self.assertEqual(headers.get(name), value)
 
-    def test_same_class_student_can_load_content(self):
-        status, body, _ = self.content(self.game_a, self.student_in["cookie"])
+    def test_content_without_grant_is_401_even_with_session_cookie(self):
+        for cookie in (None, self.student_in["cookie"], self.receiver["cookie"]):
+            status, body, _ = self.call(f"/api/games/{self.game_a}/content/index.html", cookie=cookie)
+            self.assertEqual(status, 401, body)
+            self.assertEqual(body.get("code"), "CONTENT_GRANT_REQUIRED")
+
+    def test_same_class_student_gets_grant_and_files(self):
+        status, body, _ = self.content_via_grant(self.game_a, self.student_in, class_id=self.class_id)
         self.assertEqual(status, 200)
         self.assertIn(b"assets/game.js", body)
+        status, script, _ = self.content_via_grant(
+            self.game_a, self.student_in, "assets/game.js", class_id=self.class_id)
+        self.assertEqual(status, 200)
+        self.assertIn(b"sharedSynthetic", script)
 
-    @known_gap("S4", "content served without auth")
-    def test_content_requires_login(self):
-        status, body, _ = self.content(self.game_a)
-        gap_status(status, body, closed=(401,))
+    def test_other_class_student_cannot_get_grant(self):
+        status, body, _ = self.grant(self.game_a, self.student_out, self.class_id)
+        self.assertEqual(status, 403, body)
+        # Their own class has no open room for this game.
+        status, body, _ = self.grant(self.game_a, self.student_out, self.other_class_id)
+        self.assertEqual(status, 404, body)
+        status, body, _ = self.grant(self.game_a, self.student_out)
+        self.assertEqual(status, 400, body)
 
-    @known_gap("S4", "content not class-scoped")
-    def test_content_is_class_scoped(self):
-        status, body, _ = self.content(self.game_a, self.student_out["cookie"])
-        gap_status(status, body, closed=(403, 404))
+    def test_grant_requires_login_and_owner_teacher(self):
+        status, body, _ = self.call(f"/api/games/{self.game_a}/content-grant", "POST", {})
+        self.assertEqual(status, 401, body)
+        status, body, _ = self.grant(self.game_a, self.outsider)
+        self.assertEqual(status, 403, body)
+        self.assertEqual(body.get("code"), "MODULE_OWNER_REQUIRED")
 
-    @known_gap("S5", "reviewer takedown does not stop installed copies")
+    def test_grant_for_builtin_game_is_unsupported(self):
+        status, body, _ = self.grant("drawer-sort", self.receiver)
+        self.assertEqual(status, 400, body)
+        self.assertEqual(body.get("code"), "CONTENT_GRANT_UNSUPPORTED")
+
+    def test_grant_is_stored_hashed_and_bound_to_its_module(self):
+        status, grant, _ = self.grant(self.game_a, self.student_in, self.class_id)
+        self.assertEqual(status, 200, grant)
+        marker = f"/api/games/{self.game_a}/content/g/"
+        token = grant["path"][len(marker):].split("/")[0]
+        import hashlib
+        docs = self.admin.db.collection("gameContentGrants")
+        self.assertFalse(docs.document(token).get().exists)
+        stored = docs.document(hashlib.sha256(token.encode("utf-8")).hexdigest()).get().to_dict()
+        self.assertEqual(stored["module_id"], self.game_a)
+        self.assertEqual(stored["role"], "student")
+        self.assertEqual(stored["class_id"], self.class_id)
+        # The same token must not open another module.
+        status, body, _ = self.call(f"/api/games/{self.game_c}/content/g/{token}/index.html")
+        self.assertEqual(status, 401, body)
+        self.assertEqual(body.get("code"), "CONTENT_GRANT_INVALID")
+
+    def test_expired_grant_is_401(self):
+        status, grant, _ = self.grant(self.game_a, self.student_in, self.class_id)
+        self.assertEqual(status, 200, grant)
+        marker = f"/api/games/{self.game_a}/content/g/"
+        token = grant["path"][len(marker):].split("/")[0]
+        import hashlib
+        from datetime import datetime, timedelta, timezone
+        self.admin.db.collection("gameContentGrants").document(
+            hashlib.sha256(token.encode("utf-8")).hexdigest()).update(
+            {"expires_at": (datetime.now(timezone.utc) - timedelta(seconds=1)).isoformat()})
+        status, body, _ = self.call(grant["path"])
+        self.assertEqual(status, 401, body)
+        self.assertEqual(body.get("code"), "CONTENT_GRANT_INVALID")
+
     def test_reviewer_takedown_blocks_new_start(self):
         status, body, _ = self.call(f"/api/games/{self.game_b}/start", "POST",
                                     {"class_id": self.class_id}, cookie=self.receiver["cookie"])
-        gap_status(status, body, closed=(403, 404, 409, 410))
+        self.assertEqual(status, 403, body)
+        self.assertEqual(body.get("code"), "GAME_REVOKED")
 
-    @known_gap("S5", "reviewer takedown does not stop installed copies")
-    def test_reviewer_takedown_blocks_content(self):
-        status, body, _ = self.content(self.game_b, self.student_in["cookie"])
-        gap_status(status, body, closed=(403, 404, 409, 410))
+    def test_reviewer_takedown_blocks_join_and_grants(self):
+        status, body, _ = self.call(f"/api/games/{self.game_b}/join", "POST",
+                                    {"class_id": self.class_id, "room_code": self.room_code_b},
+                                    cookie=self.student_in["cookie"])
+        self.assertEqual(status, 403, body)
+        self.assertEqual(body.get("code"), "GAME_REVOKED")
+        status, body, _ = self.grant(self.game_b, self.student_in, self.class_id)
+        self.assertEqual(status, 403, body)
+        self.assertEqual(body.get("code"), "GAME_REVOKED")
+        status, body, _ = self.grant(self.game_b, self.receiver)
+        self.assertEqual(status, 403, body)
+
+    def test_reviewer_takedown_blocks_grant_issued_before_it(self):
+        status, body, _ = self.call(self.early_grant_b)
+        self.assertEqual(status, 403, body)
+        self.assertEqual(body.get("code"), "GAME_REVOKED")
+
+    def test_reviewer_takedown_shows_revoked_in_teacher_status(self):
+        status, listing, _ = self.call(f"/api/games/status?class_id={self.class_id}",
+                                       cookie=self.receiver["cookie"])
+        self.assertEqual(status, 200, listing)
+        rows = {row["id"]: row for row in listing["games"]}
+        self.assertEqual(rows[self.game_b]["module_status"], "revoked")
+        self.assertEqual(rows[self.game_a]["module_status"], "installed")
+
+    def test_owner_self_withdrawal_keeps_copy_working(self):
+        status, body, _ = self.content_via_grant(self.game_c, self.student_in, class_id=self.class_id)
+        self.assertEqual(status, 200)
+        self.assertIn(b"assets/game.js", body)
+        status, body, _ = self.content_via_grant(self.game_c, self.receiver)
+        self.assertEqual(status, 200)
 
 
 if __name__ == "__main__":

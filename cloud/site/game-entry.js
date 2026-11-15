@@ -46,6 +46,12 @@
    location.replace('/game-server-entry.html');
    return;
   }
+  if(typeof selected?.path==='string'&&selected.path.startsWith('/api/games/')){
+   // Uploaded static game: files need a short-lived path grant (sandboxed pages cannot send cookies).
+   const grant=await api('games/'+encodeURIComponent(id)+'/content-grant',{class_id:classId});
+   location.replace(localModulePath(grant));
+   return;
+  }
   const target=new URL(localModulePath(selected),location.origin);
   if(id==='fraction_blitz'||id==='word_match')target.searchParams.set('class_id',classId);
   location.replace(target.pathname+target.search);
