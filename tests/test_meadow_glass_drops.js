@@ -89,7 +89,7 @@ test('snow: flakes stay, melt into a drop at their spot, then vanish', () => {
       assert.ok(g.drops.length > before - 5);
       const near = g.drops.some((d) => Math.hypot(d.x - sawMelt.x, d.y - sawMelt.y) < 1.5);
       assert.ok(near, 'a drop appears where the flake started to melt');
-      assert.ok(Math.abs(g.drops.find((d) => Math.hypot(d.x - sawMelt.x, d.y - sawMelt.y) < 1.5).r - sawMelt.s * 0.3) < 0.01);
+      assert.ok(Math.abs(g.drops.find((d) => Math.hypot(d.x - sawMelt.x, d.y - sawMelt.y) < 1.5).r - (2.5 + 0.2 * sawMelt.s / g.scale) * g.scale) < 0.01);
     }
   }
   assert.ok(sawMelt, 'a flake started to melt');
