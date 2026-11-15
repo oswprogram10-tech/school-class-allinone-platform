@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>들판 나무 3D 시험판</title>
 <link rel="stylesheet" href="./meadow.css">
+<style>
+  /* 카드 방울 확인용 가짜 카드 (실제 앱은 .teacher-hero-more 안의 카드) */
+  .fake-card { position: fixed; z-index: 2; left: clamp(16px, 5vw, 72px); width: min(560px, calc(100vw - 32px)); height: 150px; border-radius: 24px; background: rgba(18, 20, 24, 0.52); border: 1px solid rgba(255, 255, 255, 0.14); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); pointer-events: none; }
+  .fake-card[hidden] { display: none; }
+  #card-glass { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 3; pointer-events: none; }
+</style>
 <script type="importmap">
 { "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
 </script>
@@ -18,6 +24,9 @@
   <h1>오늘 수업,<br>여기서 시작해요</h1>
   <p class="desc">과제를 내고, 학생 글을 확인하고, 평가 결과를 한곳에서 봐요.</p>
 </section>
+<div class="fake-card" id="fake-card-1" style="top: 56vh" hidden></div>
+<div class="fake-card" id="fake-card-2" style="top: calc(56vh + 170px)" hidden></div>
+<canvas id="card-glass" aria-hidden="true" hidden></canvas>
 <div id="bloom" aria-hidden="true"></div>
 <div id="fallback" hidden><p>이 기기에서는 3D를 그릴 수 없어 사진 배경으로 보여요.</p></div>
 
@@ -49,6 +58,7 @@
     </fieldset>
     <label class="check"><input type="checkbox" id="dash-mode"> 대시보드 모드 (30fps)</label>
     <label class="check"><input type="checkbox" id="motion-off"> 배경 움직임 끄기</label>
+    <label class="check"><input type="checkbox" id="glass-on" checked> 창유리 효과</label>
     <label class="check"><input type="checkbox" id="dash-on"> 대시보드 글자 얹어보기</label>
     <label class="check"><input type="checkbox" id="fallback-on"> 사진 대체 화면 보기</label>
     <label class="field">사진 겹쳐 비교 <output id="photo-out">0%</output>
