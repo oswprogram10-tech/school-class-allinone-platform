@@ -194,9 +194,15 @@ class GlassDrops {
       const rc = r() < this.bigChance * rain ? 9 + r() * 6 : this.sizeMin + (this.sizeMax - this.sizeMin) * Math.pow(r(), 1.4);
       const d = this._make(r() * this.w, r() * this.h, rc, false);
       this.drops.push(d);
-      if (rc > 4.5 && this.slideChance === 0) { // 흐르다 멈춘 자국
-        const len = (20 + r() * 50) * k;
-        this.streaks.push({ x0: d.x, y0: d.y - len, x1: d.x, y1: d.y, w: Math.min(2, Math.max(1, rc * 0.3)) * k, life: 0.85 });
+      if (rc >= 4 && this.slideChance === 0 && r() < 0.15) { // 흐르다 멈춘 자국: 구불구불, 위로 갈수록 가늘고 옅게, 중간중간 끊겨 잔방울
+        const len = Math.min(30 + r() * 90, 0.2 * this.ch), n = Math.max(2, Math.round(len / 9));
+        let x = d.x, y = d.y;
+        for (let j = 0; j < n; j++) {
+          const f = j / n, nx = x + (r() - 0.5) * 3 * k, ny = y - 9 * k;
+          if (r() < 0.22) this.drops.push(this._make(nx, ny, 0.9 + r() * 0.9, false)); // 끊긴 자리의 잔방울
+          else this.streaks.push({ x0: nx, y0: ny, x1: x, y1: y, w: Math.min(2, Math.max(1, rc * 0.3)) * (1 - 0.55 * f) * k, life: 0.85 * (1 - 0.6 * f) });
+          x = nx; y = ny;
+        }
       }
     }
     const nf = snow > 0.02 ? Math.round(Math.min(this.maxFlakes * 0.6, Math.max(this.minCount, 48 * snow * area))) : 0;
@@ -262,7 +268,8 @@ class GlassDrops {
       d.x += dx; d.y += dy; d.travel += dy; d.trail += dy;
       if (Math.hypot(d.x - d.sx, d.y - d.sy) >= 9 * k) {
         if (this.streaks.length >= 160) this.streaks.shift();
-        this.streaks.push({ x0: d.sx, y0: d.sy, x1: d.x, y1: d.y, w: Math.min(2, Math.max(1, d.r / k * 0.3)) * k, life: 1 });
+        if (this.rand() < 0.2) this.drops.push(this._make(d.x, d.y - d.r, 0.9 + this.rand() * 0.9, false)); // 끊김: 작은 잔방울로 이어진다
+        else this.streaks.push({ x0: d.sx, y0: d.sy, x1: d.x, y1: d.y, w: Math.min(2, Math.max(1, d.r / k * 0.3)) * k, life: 1 });
         d.sx = d.x; d.sy = d.y;
       }
       if (d.trail >= d.nextBead) {
@@ -293,7 +300,7 @@ class GlassDrops {
     }
     if (fl.length > this.maxFlakes) fl.splice(0, fl.length - this.maxFlakes);
     const st = this.streaks;
-    for (let i = st.length - 1; i >= 0; i--) { st[i].life -= dt / 2.5; if (st[i].life <= 0) st.splice(i, 1); }
+    for (let i = st.length - 1; i >= 0; i--) { st[i].life -= dt / 0.9; if (st[i].life <= 0) st.splice(i, 1); }
   }
 
   /** 물 지도(R·G = 법선 x·y, B = 두께, A = 덮임)와 눈 지도(흰 송이)를 그린다. 둘 다 시뮬레이션 크기 */
@@ -303,7 +310,7 @@ class GlassDrops {
       waterCtx.clearRect(0, 0, this.w, this.h);
       waterCtx.lineCap = 'round';
       for (const s of this.streaks) { // 물줄기 자국: 양옆이 살짝 솟은 가는 선
-        const b = Math.round(255 * 0.15 * (0.4 + 0.6 * s.life)), lw = Math.max(1, s.w * 0.6), o = lw * 0.55;
+        const b = Math.round(255 * 0.15 * (0.4 + 0.6 * s.life)), lw = Math.max(0.8, s.w * 0.6 * (0.5 + 0.5 * s.life)), o = lw * 0.55;
         waterCtx.lineWidth = lw;
         waterCtx.strokeStyle = `rgb(25,128,${b})`; waterCtx.beginPath(); waterCtx.moveTo(s.x0 - o, s.y0); waterCtx.lineTo(s.x1 - o, s.y1); waterCtx.stroke();
         waterCtx.strokeStyle = `rgb(231,128,${b})`; waterCtx.beginPath(); waterCtx.moveTo(s.x0 + o, s.y0); waterCtx.lineTo(s.x1 + o, s.y1); waterCtx.stroke();
@@ -1577,8 +1584,9 @@ export function createMeadowScene(canvas, opts = {}) {
     uniform float uGlass, uFrost, uLight;
     varying vec2 vUv;
     vec4 acc;
+    const mat2 rot = mat2(0.8, -0.6, 0.6, 0.8);
     void over(vec3 c, float a) { acc.rgb = c * a + acc.rgb * (1.0 - a); acc.a = a + acc.a * (1.0 - a); }
-    float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    float hash(vec2 p) { vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
     float vnoise(vec2 p) {
       vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
       return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
@@ -1590,13 +1598,18 @@ export function createMeadowScene(canvas, opts = {}) {
       float frost = 0.0, frostK = 1.0;
       vec2 fj = vec2(0.0);
       if (uFrost > 0.0) {
-        vec2 q = min(vUv, 1.0 - vUv) * uRes;
-        float nz = vnoise(vUv * uRes / 26.0) * 0.55 + vnoise(vUv * uRes / 9.0) * 0.45;
-        float cr = abs(vnoise(vUv * uRes / 4.0) - 0.5) * 2.0 + abs(vnoise(vUv * uRes / 2.3 + 3.0) - 0.5) * 1.2; // 결정 같은 잔무늬
-        frost = clamp(1.0 - min(q.x, q.y) / (0.15 * min(uRes.x, uRes.y)) + (nz - 0.5) * 1.0, 0.0, 1.0);
-        frost = frost * frost * (3.0 - 2.0 * frost);
-        frostK = clamp(0.55 + cr * 0.45, 0.0, 1.2);
-        fj = (vec2(nz, vnoise(vUv * uRes / 11.0 + 7.0)) - 0.5) * 0.012 * frost;
+        // 가장자리에서 안쪽으로 뻗는 성긴 깃털: 가장자리를 따라서는 촘촘하고 안쪽으로는 길게 늘인 회전 값 노이즈(격자가 보이지 않게)
+        vec2 px = vUv * uRes, q = min(px, uRes - px);
+        float wd = 0.10 * min(uRes.x, uRes.y), m = 0.0;
+        for (int e = 0; e < 2; e++) {
+          float ed = e == 0 ? q.x : q.y, al = e == 0 ? px.y : px.x;
+          vec2 c = rot * vec2(al / 7.0, ed / 34.0) + float(e) * 11.0;
+          float f = vnoise(c) * 0.55 + vnoise(rot * c * 2.1 + 5.0) * 0.3 + vnoise(rot * rot * c * 4.3 + 9.0) * 0.15;
+          m = max(m, clamp(1.0 - ed / wd + (f - 0.5) * 1.1, 0.0, 1.0));
+        }
+        frost = smoothstep(0.0, 0.9, m);
+        frostK = clamp(0.7 + (vnoise(rot * px / 5.0 + 3.0) - 0.5) * 0.7, 0.4, 1.1);
+        fj = (vec2(vnoise(px / 17.0), vnoise(px / 13.0 + 7.0)) - 0.5) * 0.010 * frost;
       }
     #ifdef REFRACT
       vec2 uv = clamp(vUv - n * th * 16.0 * cov * uRefr + fj, 0.001, 0.999); // 방울 안은 반지름에 비례해 뒤집혀 비친다
@@ -1623,7 +1636,7 @@ export function createMeadowScene(canvas, opts = {}) {
       over(vec3(1.0), cov * (1.0 - drop) * clamp(-n.x, 0.0, 1.0) * 0.5 * uGlass); // 물줄기 자국: 빛 쪽 가장자리가 밝다
       vec4 sn = texture2D(uSnow, vUv);
       over(sn.rgb, sn.a * 0.96);
-      over(vec3(0.9, 0.94, 0.98), frost * uFrost * frostK * 1.05);
+      over(vec3(0.9, 0.94, 0.98), frost * uFrost * frostK * 1.6);
       gl_FragColor = acc;
     }`;
   const glass = { on: false, force: false, mode: 'off', sim: null, wc: null, sc: null, wx: null, sx: null, wTex: null, sTex: null,
@@ -1713,7 +1726,7 @@ export function createMeadowScene(canvas, opts = {}) {
     const t0 = performance.now();
     const still = reduced || paused, rainV = still ? target.rain : cur.rain, snowV = still ? target.snow : cur.snow;
     sim.step(dt, { rain: rainV, snow: snowV, wind: cur.wind, still });
-    const frostT = Math.min(1, snowV) * 0.55;
+    const frostT = Math.min(1, snowV) * 0.35;
     glass.frost += (frostT - glass.frost) * (still ? 1 : 1 - Math.exp(-dt * 0.18));
     if (frostT === 0 && glass.frost < 0.004) glass.frost = 0;
     glass.active = glass.force || !sim.empty() || glass.frost > 0;
