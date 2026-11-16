@@ -38,6 +38,7 @@ from .game_package import (
     package_content_hash as _package_content_hash,
     package_content_hash_from_files as _package_content_hash_from_files,
 )
+from . import game_scanning
 from . import local_compat
 from . import market_certificate
 from .rate_limiter import check_rate_limit, record_failed_attempt, clear_failed_attempts
@@ -2240,6 +2241,9 @@ class GameService:
                                     "SHARED_GAME_SOURCE_APPROVAL_REQUIRED")
         else:
             assessment = self._assess_package_source(source_bytes)
+            # No reviewer-approved submission backs this copy, so scan it here.
+            self._scan_game_bytes(actor, source_bytes, stage="upload",
+                                  target_type="game_module", target_id=module_id)
         inspection = assessment["inspection"]
         manifest = inspection.get("manifest") or {}
         runtime = manifest.get("runtime") or {}
@@ -2740,6 +2744,44 @@ class GameService:
     # --------------------------------------------------------------------------
     # Teacher-authored package submission and independent review
     # --------------------------------------------------------------------------
+    def _record_game_scan(self, actor_id, target_type, target_id, report):
+        """Audit one scan outcome (verdict and per-tool status only, never findings)."""
+        if report.get("verdict") == "skipped":
+            return
+        try:
+            self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
+                "actor_id": actor_id, "action": "game_scan",
+                "target_type": target_type, "target_id": target_id,
+                "details": {"stage": report.get("stage"), "verdict": report.get("verdict"),
+                            "package_sha256": report.get("package_sha256"),
+                            "tools": {name: tool.get("status")
+                                      for name, tool in (report.get("tools") or {}).items()}},
+                "created_at": datetime.now(timezone.utc).isoformat(),
+            })
+        except Exception:
+            pass  # the scan decision stands even if the audit write fails
+
+    def _scan_game_bytes(self, actor, source_bytes, *, stage, target_type, target_id=None,
+                         blocked_status=400):
+        """Scan raw package bytes and refuse blocked or unscannable packages.
+
+        ``unavailable`` is a refusal, never a pass. Returns the stored report.
+        """
+        report = game_scanning.scan_package(source_bytes, stage=stage, settings=self.settings)
+        verdict = report.get("verdict")
+        if verdict not in {"clean", "skipped"}:
+            self._record_game_scan(actor["id"], target_type,
+                                   target_id or str(report.get("package_sha256") or ""), report)
+        if verdict == "blocked":
+            tool, rule = game_scanning.blocking_reason(report)
+            raise IdentityError(
+                f"악성코드 검사에서 차단되었습니다 ({tool}: {rule or '검사 결과'}).",
+                blocked_status, "GAME_SCAN_BLOCKED")
+        if verdict not in {"clean", "skipped"}:
+            raise IdentityError("악성코드 검사를 사용할 수 없어 처리할 수 없습니다. 잠시 후 다시 시도해 주세요.",
+                                503, "GAME_SCAN_UNAVAILABLE")
+        return report
+
     def _inspect_submission_bytes(self, source):
         """Inspect a teacher submission without treating it as approved yet."""
         inspection = self.inspect_package(source)
@@ -2900,9 +2942,11 @@ class GameService:
             "reviewer_view": bool(reviewer_view),
             "installable": bool(is_owner and status == "approved" and doc.get("approval")),
             "can_review": bool(reviewer_view and status == "pending_review" and not is_owner),
+            "scan_status": game_scanning.scan_status(doc.get("scan_report")),
         }
         if detail:
             item["package"] = {
+                "scan_report": doc.get("scan_report") or {},
                 "manifest": doc.get("manifest", {}),
                 "files": doc.get("files", []),
                 "files_truncated": bool(doc.get("files_truncated")),
@@ -2939,6 +2983,9 @@ class GameService:
                     raise IdentityError("다른 계정의 이관 게임 제출과 충돌했습니다.", 409, "MIGRATION_CONFLICT")
                 return self._submission_view(actor, existing.id, doc, detail=True)
         data = self._inspect_submission_bytes(payload)
+        # Scan before anything is written to Storage.
+        scan_report = self._scan_game_bytes(actor, data["source_bytes"], stage="upload",
+                                            target_type="game_package")
         if not self.bucket:
             raise IdentityError("모듈 파일 스토리지가 준비되지 않았습니다.", 503, "STORAGE_UNAVAILABLE")
         submission_id = "sub-" + uuid.uuid4().hex
@@ -2997,6 +3044,7 @@ class GameService:
             "signature_key_id": data["signature_key_id"],
             "verification": data["verification"],
             "local_compat": data["local_compat"],
+            "scan_report": {"upload": scan_report},
             "storage_layout": "submission-archive-v1",
             "storage_prefix": prefix,
             "archive_object": archive_path,
@@ -3033,6 +3081,7 @@ class GameService:
                         "content_hash": data["content_hash"]},
             "created_at": now_iso,
         })
+        self._record_game_scan(actor["id"], "game_submission", submission_id, scan_report)
         return self._submission_view(actor, submission_id, doc, detail=True)
 
     def list_my_submissions(self, actor):
@@ -3317,6 +3366,11 @@ class GameService:
                                    "archive_generation": doc.get("archive_generation"),
                                    "reviewer_uid": reviewer_uid,
                                    "approved_at": "pending"}}, raw)
+        # Re-scan the verified archive with current definitions plus GuardDog and
+        # retire.js; a blocked or unscannable package is never approved.
+        review_report = self._scan_game_bytes(actor, raw, stage="review",
+                                              target_type="game_submission", target_id=snap.id,
+                                              blocked_status=409)
         now_iso = datetime.now(timezone.utc).isoformat()
         approval = {
             "submission_id": snap.id,
@@ -3350,9 +3404,11 @@ class GameService:
                 "status": "approved", "reviewer_uid": reviewer_uid,
                 "reviewed_at": now_iso, "rejection_reason": None,
                 "approval": approval, "updated_at": now_iso,
+                "scan_report": {**(current.get("scan_report") or {}), "review": review_report},
             })
 
         _mark_approved(self.db.transaction())
+        self._record_game_scan(actor["id"], "game_submission", snap.id, review_report)
         self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
             "actor_id": actor["id"], "action": "game_submission_approve",
             "target_type": "game_submission", "target_id": snap.id,
@@ -3362,7 +3418,8 @@ class GameService:
         })
         updated = {**doc, "status": "approved", "reviewer_uid": reviewer_uid,
                    "reviewed_at": now_iso, "approval": approval, "updated_at": now_iso,
-                   "rejection_reason": None}
+                   "rejection_reason": None,
+                   "scan_report": {**(doc.get("scan_report") or {}), "review": review_report}}
         if doc.get("visibility") == "public" and doc.get("rights_confirmed") is True:
             share_record = self._publish_approved_game_share(
                 doc["owner_id"], snap.id, updated, raw, assessment
@@ -3592,6 +3649,12 @@ class GameService:
             legacy_same_content = (
                 self._installed_archive_content_hash(install_id, initial_doc) == content_hash)
 
+        if (assessment_override is None and isinstance(payload, dict)
+                and "package_base64" in payload and not requested_catalog):
+            # Direct upload of new bytes (catalog installs and approved-submission
+            # installs are already pinned by hash and are not rescanned).
+            self._scan_game_bytes(actor, source_bytes, stage="upload",
+                                  target_type="game_module", target_id=install_id)
         self._enforce_game_storage_quota(actor, install_id, version, package_hash, len(source_bytes))
         version_prefix = self._stage_package_bytes(
             install_id, version, package_hash, source_bytes, entry_file)
