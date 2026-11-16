@@ -132,7 +132,10 @@ async function unusedPort() {
     await loggedStudent.goto(origin+'/game-entry.html#game=drawer-sort&class_id=mock-class&room_code=1234');
     await loggedStudent.getByRole('button',{name:'게임에 입장하기'}).waitFor();
     await loggedStudent.getByRole('button',{name:'게임에 입장하기'}).click();
-    await loggedStudent.waitForURL(url=>decodeURIComponent(new URL(url).pathname)==='/play/drawer-sort/index.html');
+    // Static games open inside the student play shell (it watches the room); the game path never enters the address bar.
+    await loggedStudent.waitForURL(url=>new URL(url).pathname==='/game-play.html');
+    await loggedStudent.waitForFunction(()=>document.getElementById('game-frame')?.getAttribute('src')==='/play/drawer-sort/index.html');
+    assert.equal(new URL(loggedStudent.url()).search+new URL(loggedStudent.url()).hash,'');
     await loggedStudent.close();
     const installedStudent=await context.newPage();let customJoin=null;
     await installedStudent.route('**/api/essay/session',route=>route.fulfill({status:200,contentType:'application/json',body:'{"id":"synthetic-student","role":"student","name":"합성 학생"}'}));
@@ -147,7 +150,9 @@ async function unusedPort() {
     await installedStudent.goto(origin+'/game-entry.html#game=quiz-cards&class_id=mock-class&room_code=5678');
     await installedStudent.getByRole('heading',{name:'플래시 퀴즈 카드'}).waitFor();
     await installedStudent.getByRole('button',{name:'게임에 입장하기'}).click();
-    await installedStudent.waitForURL(url=>new URL(url).pathname==='/api/games/quiz-cards/content/g/mockmockmockmockmock/index.html');
+    await installedStudent.waitForURL(url=>new URL(url).pathname==='/game-play.html');
+    await installedStudent.waitForFunction(()=>document.getElementById('game-frame')?.getAttribute('src')==='/api/games/quiz-cards/content/g/mockmockmockmockmock/index.html');
+    assert.equal(new URL(installedStudent.url()).search+new URL(installedStudent.url()).hash,'','Admission path must not enter the address bar');
     assert.deepEqual(customJoin,{class_id:'mock-class',room_code:'5678'});await installedStudent.close();
     for (const id of ['drawer-sort', 'shape-clippers', 'edu-road', 'colorful-lab']) {
       const errors = [];
