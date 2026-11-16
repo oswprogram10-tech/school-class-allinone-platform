@@ -49,10 +49,22 @@
   if(typeof selected?.path==='string'&&selected.path.startsWith('/api/games/')){
    // Uploaded static game: files need a short-lived path grant (sandboxed pages cannot send cookies).
    const grant=await api('games/'+encodeURIComponent(id)+'/content-grant',{class_id:classId});
-   location.replace(localModulePath(grant));
+   openGame(localModulePath(grant));
    return;
   }
-  const target=new URL(localModulePath(selected),location.origin);
+  openGame(localModulePath(selected));
+ }
+ // Static games run inside the student shell, which watches the room and removes the game when the teacher closes it.
+ // The path (it may hold an admission token) goes through sessionStorage, never the address bar.
+ function openGame(path){
+  const shellable=path.startsWith('/games/')||path.startsWith('/play/')||path.startsWith('/api/games/');
+  if(shellable){
+   try{
+    sessionStorage.setItem('thinkgrow.playTarget',JSON.stringify({game_id:id,class_id:classId,path,title:selected?.title||''}));
+    location.replace('/game-play.html');return;
+   }catch{}
+  }
+  const target=new URL(path,location.origin);
   if(id==='fraction_blitz'||id==='word_match')target.searchParams.set('class_id',classId);
   location.replace(target.pathname+target.search);
  }

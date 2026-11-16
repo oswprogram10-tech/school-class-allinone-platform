@@ -14,7 +14,7 @@ from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit
 
 from .identity import IdentityError, _digest, _timestamp
-from .game_service import _safe_id
+from .game_service import _safe_id, _room_live
 
 ENGINES = {
     "alley8": {"teacher": "/teacher/", "student": "/student/"},
@@ -127,6 +127,11 @@ class EngineBridge:
         if (not row or (_timestamp(row.get("expires_at")) or 0) <= time.time()
                 or row.get("game_id") != payload.get("game_id")):
             raise IdentityError("게임 입장이 만료되었습니다.", 401, "ENGINE_AUTH_REQUIRED")
+        if row.get("role") == "student":
+            # Cheap cached check first: a closed or restarted room ends student sessions.
+            running, _ = _room_live(self.db, row.get("game_id"), row.get("class_id"), row.get("run_id"))
+            if not running:
+                raise IdentityError("선생님이 게임을 종료했습니다.", 403, "ROOM_STOPPED")
         return self._public_context(row, self._actor(row))
 
     def lease(self, payload):

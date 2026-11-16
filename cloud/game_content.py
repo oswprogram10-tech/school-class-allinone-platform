@@ -14,6 +14,7 @@ import re
 import uuid
 
 from .identity import IdentityError
+from .game_service import _clear_room_cache
 from .assessment_data import student_problem
 from .question_types import QuestionValidationError, auto_grade_answer, validate_question_config
 
@@ -256,7 +257,10 @@ class GameContentService:
                 "content_session_id": session_id, "content_mode": mode, "created_at": now, "updated_at": now,
             })
 
-        persist(transaction)
+        try:
+            persist(transaction)
+        finally:
+            _clear_room_cache(f"{game_id}__{class_id}")
         return {"success": True, "game_id": game_id, "class_id": class_id,
                 "session_id": session_id, "room_code": room_code, "status": "running",
                 "mode": mode, "goal_target": target if class_goal else None}
