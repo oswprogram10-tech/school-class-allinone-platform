@@ -46,7 +46,7 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
             or (share_path and len(parts) in {3, 4})
             or (submission_path and len(parts) in {3, 4})
             or (len(parts) >= 5 and parts[0] == "api" and parts[1] == "games" and parts[3] == "content")
-            or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"state", "room-status", "data", "status", "mini-session", "mini-scores"})
+            or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"state", "room-status", "data", "status", "versions", "mini-session", "mini-scores"})
         )
     elif is_post:
         matched = (
@@ -59,7 +59,7 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                 or (len(parts) == 4 and parts[3] == "inspect")
                 or (len(parts) == 5 and parts[4] in {"approve", "reject", "revoke", "install", "publish-share", "withdraw-share"})
             ))
-            or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"start", "stop", "release", "join", "sync", "leave", "rollback", "uninstall", "engine-ticket", "mini-score", "content-grant", "library-add", "library-remove"})
+            or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"start", "stop", "release", "join", "sync", "leave", "rollback", "version", "uninstall", "engine-ticket", "mini-score", "content-grant", "library-add", "library-remove"})
         )
     else:
         matched = False
@@ -174,6 +174,9 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                 elif action == "data":
                     result = svc.get_module_data(actor, game_id)
                     handler.send_json(200, result)
+                    return True
+                elif action == "versions":
+                    handler.send_json(200, svc.list_module_versions(actor, game_id))
                     return True
                 elif action == "status":
                     class_id = query.get("class_id", [None])[0]
@@ -320,6 +323,8 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                     result = svc.leave_room(actor, game_id, payload)
                 elif action == "rollback":
                     result = svc.rollback_module(actor, game_id, payload)
+                elif action == "version":
+                    result = svc.set_module_version(actor, game_id, payload)
                 elif action == "uninstall":
                     result = svc.uninstall_module(actor, game_id, payload)
                 elif action == "engine-ticket":
