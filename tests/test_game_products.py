@@ -60,7 +60,9 @@ class ProductTestBase(MarketplaceTestBase):
     def setUp(self):
         super().setUp()
         gs._clear_room_cache()
+        gs._clear_pointer_cache()
         self.addCleanup(gs._clear_room_cache)
+        self.addCleanup(gs._clear_pointer_cache)
         self.bucket = ArtifactBucket()
         self.games.bucket = self.bucket
         self.games.blobs = {}
@@ -357,6 +359,41 @@ class ProductVersionTests(ProductTestBase):
         self.start(TEACHER_B, CLASS_B, installed)  # reopening resolves the older version
         again = self.games.issue_content_grant(STUDENT, installed, {"class_id": CLASS_B})
         self.assertIn("첫 판", self.serve(installed, again["path"]))
+
+    def test_version_state_is_cached_for_content_requests_and_a_revoke_still_cuts_at_once(self):
+        from test_firebase_learning_extensions import MockDocumentReference
+        sub_id, share_id = self.release("mod-cache", "1.0.0", body="캐시")
+        installed = self.install_share(TEACHER_B, share_id)["install_id"]
+        self.start(TEACHER_B, CLASS_B, installed)
+        grant = self.games.issue_content_grant(STUDENT, installed, {"class_id": CLASS_B})
+        original = MockDocumentReference.get
+        reads = []
+
+        def counting(ref, transaction=None):
+            if ref.col_ref.name == "gameVersions":
+                reads.append(ref.id)
+            return original(ref, transaction=transaction)
+        with mock.patch.object(MockDocumentReference, "get", counting):
+            gs._clear_pointer_cache()
+            self.assertIn("캐시", self.serve(installed, grant["path"]))
+            self.assertIn("캐시", self.serve(installed, grant["path"]))
+            self.assertEqual(len(reads), 1, "two requests inside the TTL read the version once")
+            self.revoke(sub_id)
+            reads.clear()
+            with self.assertRaises(IdentityError) as error:
+                self.serve(installed, grant["path"])
+            self.assertEqual(error.exception.code, "GAME_REVOKED")
+
+    def test_transaction_reads_bypass_the_cache(self):
+        _, share_id = self.release("mod-bypass", "1.0.0")
+        installed = self.install_share(TEACHER_B, share_id)["install_id"]
+        doc = self.module(installed)
+        gs._resolve_pointer(self.db, doc, full=False)  # warms the cache
+        pid = gs._product_id("t_cloud_1", "mod-bypass")
+        self.db.collection("gameVersions").document(f"{pid}__1.0.0").update({"status": "revoked"})
+        gs._resolve_pointer(self.db, doc, full=False)  # still cached: outside a transaction
+        with self.assertRaises(IdentityError):
+            gs._resolve_pointer(self.db, doc, tx=self.db.transaction(), full=False)
 
     # 7
     def test_revoking_the_only_approved_version_blocks_every_pointer_install(self):

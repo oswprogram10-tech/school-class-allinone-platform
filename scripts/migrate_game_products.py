@@ -202,6 +202,8 @@ def run(service, apply=False):
     products = _migrate_submissions(service, apply, report, plan)
     _settle_products(service, apply, report, products)
     _migrate_modules(service, apply, report, plan)
+    if apply:
+        gs._clear_pointer_cache()
     return report
 
 

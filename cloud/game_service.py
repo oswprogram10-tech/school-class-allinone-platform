@@ -286,11 +286,60 @@ def _extract_package_files(source_bytes, entry_file):
     return files
 
 
-def _resolve_pointer(db, module_doc, tx=None):
-    """Version document a product-pointer install currently points at.
+# Short in-process cache of product/version state, like the room cache above: one
+# Firestore read per record per TTL instead of one per content request or poll.
+# Anything this process changes (approve, reject, revoke, version choice, migration)
+# clears it, so a revocation made here takes effect at once. Reads inside a
+# transaction never use it.
+POINTER_CACHE_SECONDS = 5.0
+POINTER_CACHE_MAX = 1024
+_pointer_cache = {}
+_pointer_lock = threading.Lock()
+
+
+def _clear_pointer_cache():
+    with _pointer_lock:
+        _pointer_cache.clear()
+
+
+def _pointer_cached(db, kind, doc_id, loader, tx=None):
+    if tx is not None:
+        return loader()
+    key = (id(db), kind, doc_id)
+    now = time.monotonic()
+    with _pointer_lock:
+        hit = _pointer_cache.get(key)
+        if hit and hit[0] > now:
+            return hit[1]
+    value = loader()
+    with _pointer_lock:
+        if len(_pointer_cache) >= POINTER_CACHE_MAX and key not in _pointer_cache:
+            for old in [k for k, v in _pointer_cache.items() if v[0] <= now]:
+                del _pointer_cache[old]
+            while len(_pointer_cache) >= POINTER_CACHE_MAX:
+                _pointer_cache.pop(next(iter(_pointer_cache)))
+        _pointer_cache[key] = (now + POINTER_CACHE_SECONDS, value)
+    return value
+
+
+def _version_state(db, version_id, tx=None):
+    """``{status, artifact_prefix, product_id, version}`` of a version, or None. Cached."""
+    def load():
+        snap = db.collection(GAME_VERSIONS).document(version_id).get(transaction=tx)
+        row = snap.to_dict() if snap.exists else None
+        if not row:
+            return None
+        return {key: row.get(key) for key in ("status", "artifact_prefix", "product_id", "version")}
+    return _pointer_cached(db, "version", version_id, load, tx)
+
+
+def _resolve_pointer(db, module_doc, tx=None, full=True):
+    """Version a product-pointer install currently points at.
 
     ``latest`` follows the product's newest approved version, ``pinned`` the
     chosen one. A missing, unapproved or revoked version is 403 GAME_REVOKED.
+    ``full=False`` returns only the cached state (``id`` plus the fields of
+    ``_version_state``); ``full=True`` returns the whole version document.
     """
     def revoked():
         return IdentityError(GAME_REVOKED_MESSAGE, 403, "GAME_REVOKED")
@@ -307,15 +356,21 @@ def _resolve_pointer(db, module_doc, tx=None):
             raise revoked()
         version_id = _version_doc_id(product_id, pinned)
     else:
-        product_snap = db.collection(GAME_PRODUCTS).document(product_id).get(transaction=tx)
-        product = product_snap.to_dict() if product_snap.exists else None
-        version_id = (product or {}).get("latest_version_id")
+        def load_latest():
+            product_snap = db.collection(GAME_PRODUCTS).document(product_id).get(transaction=tx)
+            return (product_snap.to_dict() or {}).get("latest_version_id") if product_snap.exists else None
+        version_id = _pointer_cached(db, "product", product_id, load_latest, tx)
         if not isinstance(version_id, str) or not version_id:
             raise revoked()
+    state = _version_state(db, version_id, tx)
+    if (not state or state.get("status") != "approved"
+            or state.get("product_id") != product_id or not state.get("artifact_prefix")):
+        raise revoked()
+    if not full:
+        return {**state, "id": version_id}
     version_snap = db.collection(GAME_VERSIONS).document(version_id).get(transaction=tx)
     version = version_snap.to_dict() if version_snap.exists else None
-    if (not version or version.get("status") != "approved"
-            or version.get("product_id") != product_id or not version.get("artifact_prefix")):
+    if not version or version.get("status") != "approved":
         raise revoked()
     return {**version, "id": version_snap.id}
 
@@ -889,7 +944,7 @@ class GameService:
         approved, or its copy came from a share a reviewer took down after a report."""
         if _is_pointer(module_doc):
             try:
-                _resolve_pointer(self.db, module_doc, tx)
+                _resolve_pointer(self.db, module_doc, tx, full=False)
             except IdentityError as exc:
                 if exc.code == "GAME_REVOKED":
                     return True
@@ -996,8 +1051,7 @@ class GameService:
         if not isinstance(content_version, dict) or not content_version.get("version_id"):
             return {"version_id": fallback_version["id"],
                     "artifact_prefix": fallback_version["artifact_prefix"]}
-        snap = self.db.collection(GAME_VERSIONS).document(content_version["version_id"]).get()
-        version = snap.to_dict() if snap.exists else None
+        version = _version_state(self.db, content_version["version_id"])
         if (not version or version.get("status") != "approved"
                 or version.get("artifact_prefix") != content_version.get("artifact_prefix")):
             raise IdentityError(GAME_REVOKED_MESSAGE, 403, "GAME_REVOKED")
@@ -1900,9 +1954,8 @@ class GameService:
             if (module_snap.exists and _is_pointer(module_snap.to_dict())
                     and isinstance(data.get("content_version"), dict)):
                 # A fallback to an older version must not keep a room on a revoked one.
-                version_snap = self.db.collection(GAME_VERSIONS).document(
-                    str(data["content_version"].get("version_id"))).get()
-                if not version_snap.exists or (version_snap.to_dict() or {}).get("status") != "approved":
+                version_state = _version_state(self.db, str(data["content_version"].get("version_id")))
+                if not version_state or version_state.get("status") != "approved":
                     raise IdentityError(GAME_REVOKED_MESSAGE, 403, "GAME_REVOKED")
         if role == "student":
             mine = (data.get("participants") or {}).get(actor["id"])
@@ -3818,6 +3871,7 @@ class GameService:
                     **latest})
 
         _mark_approved(self.db.transaction())
+        _clear_pointer_cache()
         self._record_game_scan(actor["id"], "game_submission", snap.id, review_report)
         self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
             "actor_id": actor["id"], "action": "game_submission_approve",
@@ -3888,6 +3942,7 @@ class GameService:
                                                  "updated_at": now_iso})
 
         _mark_rejected(self.db.transaction())
+        _clear_pointer_cache()
         self.db.collection("auditLogs").document(uuid.uuid4().hex).set({
             "actor_id": actor["id"], "action": "game_submission_reject",
             "target_type": "game_submission", "target_id": snap.id,
@@ -3965,6 +4020,7 @@ class GameService:
                         "updated_at": now_iso})
 
         _mark_revoked(self.db.transaction())
+        _clear_pointer_cache()
         revoked_shares = 0
         for share in (self.db.collection("gameShares")
                       .where("source_submission_id", "==", snap.id).stream()):
@@ -4467,12 +4523,10 @@ class GameService:
             # was issued before the revocation.
             content_version = grant.get("content_version")
             if not isinstance(content_version, dict) or not content_version.get("version_id"):
-                resolved = _resolve_pointer(self.db, module_doc)
+                resolved = _resolve_pointer(self.db, module_doc, full=False)
                 content_version = {"version_id": resolved["id"],
                                    "artifact_prefix": resolved["artifact_prefix"]}
-            version_snap = self.db.collection(GAME_VERSIONS).document(
-                str(content_version["version_id"])).get()
-            version_doc = version_snap.to_dict() if version_snap.exists else None
+            version_doc = _version_state(self.db, str(content_version["version_id"]))
             artifact_prefix = (version_doc or {}).get("artifact_prefix")
             if (not version_doc or version_doc.get("status") != "approved"
                     or not artifact_prefix or artifact_prefix != content_version.get("artifact_prefix")):
@@ -4697,6 +4751,7 @@ class GameService:
             return changes["product_ref"], target
 
         ref, target = self._module_commit(actor, _switch)
+        _clear_pointer_cache()
         return {
             "success": True, "module_id": game_id, "follow": ref["follow"],
             "pinned_version": ref["pinned_version"],

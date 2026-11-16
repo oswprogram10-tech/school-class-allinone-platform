@@ -136,6 +136,11 @@ def validate_restore_target(target):
     return candidate
 
 
+def _external_module_row(row):
+    """Module rows backed up as documents only: server games and product pointers."""
+    return row.get("runtime_type") == "server" or row.get("storage_layout") == "product-pointer-v1"
+
+
 def _now():
     return datetime.now(timezone.utc)
 
@@ -981,7 +986,7 @@ class BackupService:
         for collection in ("gameModules", "gameModuleBackups", "gameShares", "gameSubmissions"):
             owned_rows = list(self._where_in(collection, "owner_id", [owner_id]))
             if collection in {"gameModules", "gameModuleBackups"}:
-                external_module_documents[collection] = sorted(row.id for row in owned_rows if (row.to_dict() or {}).get("runtime_type") == "server")
+                external_module_documents[collection] = sorted(row.id for row in owned_rows if _external_module_row(row.to_dict() or {}))
             sources = {row.id: self._module_package_source(collection, row.id, row.to_dict() or {})
                        for row in owned_rows if row.id not in external_module_documents.get(collection, [])}
             if sources:
@@ -2421,6 +2426,8 @@ class BackupService:
                     elif collection in {"gameModules", "gameModuleBackups"} and document.get("runtime_type") == "server":
                         document = {**document, "backup_original_status": document.get("status"),
                                     "status": "requires_operator_deployment"}
+                    elif collection in {"gameModules", "gameModuleBackups"} and _external_module_row(document):
+                        pass  # a product pointer carries no package; the document goes back as it was
                     elif collection in {"gameModules", "gameModuleBackups", "gameShares", "gameSubmissions"}:
                         document = {**document, **restored_module_media[(collection, ident)]}
                     ref = self.db.collection(target).document(ident)
@@ -2488,7 +2495,7 @@ class BackupService:
         for collection in ("gameModules", "gameModuleBackups", "gameShares", "gameSubmissions"):
             rows = records.get(collection, {})
             external_ids = set(scope.get("external_module_documents", {}).get(collection, []))
-            actual_external = {ident for ident, row in rows.items() if collection in {"gameModules", "gameModuleBackups"} and row.get("runtime_type") == "server"}
+            actual_external = {ident for ident, row in rows.items() if collection in {"gameModules", "gameModuleBackups"} and _external_module_row(row)}
             if external_ids != actual_external:
                 return False
             package_media = {entry["id"]: entry for entry in manifest.get("media", [])
