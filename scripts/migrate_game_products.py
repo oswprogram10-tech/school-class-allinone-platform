@@ -167,7 +167,8 @@ def _migrate_modules(service, apply, report, plan):
             section["already_migrated"] += 1
             continue
         if (not module.get("submission_id") and not module.get("shared_from")) or module.get("legacy_private"):
-            section["catalog_copies" if module.get("source_type") == "approved_catalog"
+            section["catalog_copies" if (module.get("source_type") == "approved_catalog"
+                                       or module.get("catalog_id"))
                     else "legacy_private"] += 1
         submission_id = module.get("submission_id")
         shared_from = module.get("shared_from") if isinstance(module.get("shared_from"), dict) else {}

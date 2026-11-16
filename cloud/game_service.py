@@ -1243,6 +1243,7 @@ class GameService:
             legacy_private = bool(
                 installed and not spec and installed.get("runtime_type", "static") == "static"
                 and not is_pointer and installed.get("source_type") != "approved_catalog"
+                and not installed.get("catalog_id")  # old catalog copies may lack source_type
                 and (installed.get("legacy_private")
                      or (not installed.get("submission_id") and not installed.get("shared_from"))))
             shared_from = installed.get("shared_from") if installed else None
