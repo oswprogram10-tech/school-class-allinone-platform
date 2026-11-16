@@ -133,7 +133,7 @@ class GameHostingArtifactTests(unittest.TestCase):
 
     def test_managed_hosting_includes_game_entry_surfaces(self):
         for name in ("cloud-games.html", "cloud-games.js", "game-entry.html", "game-entry.js",
-                     "game-server-entry.html", "game-server-entry.js",
+                     "game-server-entry.html", "game-server-entry.js", "game-play.html", "game-play.js",
                      "game-content-teacher.html", "game-content-student.html",
                      "game_sdk.js", "game-gateway.js"):
             self.assertTrue((self.public / name).is_file(), name)

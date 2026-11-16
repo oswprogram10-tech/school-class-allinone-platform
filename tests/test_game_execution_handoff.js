@@ -49,5 +49,49 @@ test('uploaded static games are entered through a content grant after join', () 
   const grant = source.indexOf("'/content-grant'");
   assert.ok(join > 0 && grant > join, 'content-grant must be requested after join');
   assert.match(source, /selected\.path\.startsWith\('\/api\/games\/'\)/);
-  assert.match(source, /location\.replace\(localModulePath\(grant\)\)/);
+  assert.match(source, /openGame\(localModulePath\(grant\)\)/);
+});
+
+test('static games start through the play shell with the path in sessionStorage, never the URL', () => {
+  const source = read('cloud/site/game-entry.js');
+  assert.match(source, /sessionStorage\.setItem\('thinkgrow\.playTarget',JSON\.stringify\(\{game_id:id,class_id:classId,path,title/);
+  assert.match(source, /location\.replace\('\/game-play\.html'\)/);
+  // Both static branches (uploaded grant and bundled /games, /play) use the same helper.
+  assert.match(source, /openGame\(localModulePath\(grant\)\)/);
+  assert.match(source, /openGame\(localModulePath\(selected\)\)/);
+  assert.doesNotMatch(source, /game-play\.html[?#]/);
+  // Quiz, engine and server-game routes are untouched.
+  assert.match(source, /location\.replace\(target\.pathname\+target\.search\);return;/);
+  assert.match(source, /location\.replace\('\/game-server-entry\.html'\)/);
+});
+
+test('play shell checks the path prefix, watches room-status and removes the iframe on a close signal', () => {
+  const html = read('cloud/site/game-play.html');
+  const source = read('cloud/site/game-play.js');
+  assert.match(html, /<iframe id="game-frame"[^>]*allow="fullscreen; autoplay"/);
+  assert.doesNotMatch(html, /<iframe[^>]*sandbox/);
+  assert.match(html, /<section id="play-ended" role="alert" hidden>/);
+  assert.match(html, /href="\/학생용_프로그램\/essay\.html"/);
+  assert.match(source, /startsWith\('\/games\/'\)/);
+  assert.match(source, /startsWith\('\/play\/'\)/);
+  assert.match(source, /'\/api\/games\/'\+gameId\+'\/content\/g\/'/);
+  assert.match(source, /\/room-status\?class_id=/);
+  assert.match(source, /cache:'no-store'/);
+  assert.match(source, /POLL_MS=10000/);
+  assert.match(source, /visibilitychange/);
+  assert.match(source, /frame\.remove\(\)/);
+  for (const code of ['ROOM_NOT_FOUND', 'ROOM_NOT_JOINED', 'GAME_REVOKED', 'ROOM_STOPPED']) assert.match(source, new RegExp(code));
+  // The key must outlive a reload; it is removed only when the game ends.
+  assert.doesNotMatch(source, /getItem\(KEY\)[^;]*removeItem/);
+  assert.match(source, /function finish[\s\S]*clearTarget\(\)/);
+});
+
+test('quiz student screen watches the room and ignores a completed class goal', () => {
+  const source = read('cloud/site/cloud-game-content-student.js');
+  assert.match(source, /room-status\?class_id=/);
+  assert.match(source, /POLL_MS=10000/);
+  assert.match(source, /body\.status==='stopped'/);
+  assert.doesNotMatch(source, /status==='completed'/);
+  assert.match(source, /선생님이 게임을 종료했습니다\. 이미 제출한 답은 저장되어 있습니다\./);
+  assert.match(source, /visibilitychange/);
 });

@@ -46,7 +46,7 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
             or (share_path and len(parts) in {3, 4})
             or (submission_path and len(parts) in {3, 4})
             or (len(parts) >= 5 and parts[0] == "api" and parts[1] == "games" and parts[3] == "content")
-            or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"state", "data", "status", "mini-session", "mini-scores"})
+            or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"state", "room-status", "data", "status", "mini-session", "mini-scores"})
         )
     elif is_post:
         matched = (
@@ -166,6 +166,10 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                     class_id = query.get("class_id", [""])[0]
                     result = svc.get_room_state(actor, game_id, class_id)
                     handler.send_json(200, result)
+                    return True
+                elif action == "room-status":
+                    class_id = query.get("class_id", [""])[0]
+                    handler.send_json(200, svc.get_room_status(actor, game_id, class_id))
                     return True
                 elif action == "data":
                     result = svc.get_module_data(actor, game_id)

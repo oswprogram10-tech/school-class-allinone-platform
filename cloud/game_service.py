@@ -131,6 +131,51 @@ GAME_CONTENT_GRANT_SECONDS = 2 * 60 * 60
 GAME_REVOKED_MESSAGE = "검토 결과 이 게임의 사용이 중단되었습니다."
 _GRANT_TOKEN_RE = re.compile(r"[A-Za-z0-9_-]{16,64}")
 
+# Short in-process cache of room status for the student "is my game still open?"
+# checks. One Firestore read per room per TTL instead of one per student poll.
+ROOM_LIVE_CACHE_SECONDS = 5.0
+ROOM_LIVE_CACHE_MAX = 512
+_room_live_cache = {}
+_room_live_lock = threading.Lock()
+
+
+def _clear_room_cache(doc_id=None):
+    """Drop one room (doc id ``{game_id}__{class_id}``) or every room from the cache."""
+    with _room_live_lock:
+        if doc_id is None:
+            _room_live_cache.clear()
+        else:
+            _room_live_cache.pop(doc_id, None)
+
+
+def _room_live(db, game_id, class_id, run_id=None):
+    """(running, room_run_id) for a room, cached for a few seconds.
+
+    ``run_id`` given: running is also False when the room now belongs to another run.
+    A missing room counts as not running.
+    """
+    doc_id = f"{game_id}__{class_id}"
+    now = time.monotonic()
+    with _room_live_lock:
+        hit = _room_live_cache.get(doc_id)
+        if hit and hit[0] <= now:
+            hit = None
+    if hit is not None:
+        status, room_run_id = hit[1], hit[2]
+    else:
+        snap = db.collection("gameRooms").document(doc_id).get()
+        data = (snap.to_dict() or {}) if snap.exists else {}
+        status, room_run_id = data.get("status"), data.get("run_id")
+        with _room_live_lock:
+            if len(_room_live_cache) >= ROOM_LIVE_CACHE_MAX and doc_id not in _room_live_cache:
+                for key in [k for k, v in _room_live_cache.items() if v[0] <= now]:
+                    del _room_live_cache[key]
+                while len(_room_live_cache) >= ROOM_LIVE_CACHE_MAX:
+                    _room_live_cache.pop(next(iter(_room_live_cache)))
+            _room_live_cache[doc_id] = (now + ROOM_LIVE_CACHE_SECONDS, status, room_run_id)
+    running = status == "running" and (run_id is None or run_id == room_run_id)
+    return running, room_run_id
+
 
 def _module_grant_url(module_id, token, path):
     """Content URL that carries the grant token as a path segment.
@@ -793,10 +838,11 @@ class GameService:
             raise IdentityError(GAME_REVOKED_MESSAGE, 403, "GAME_REVOKED")
 
         class_id = payload.get("class_id")
+        grant_run_id = None
         if role == "student":
             class_id = _safe_id(class_id, "학급 ID")
             self._verify_class_access(actor, class_id, action="read")
-            self._open_room(game_id, class_id)
+            grant_run_id = self._open_room(game_id, class_id).get("run_id")
         elif class_id:
             class_id = _safe_id(class_id, "학급 ID")
             self._verify_class_access(actor, class_id, required_role="teacher", action="read")
@@ -809,6 +855,7 @@ class GameService:
         self.db.collection(GAME_CONTENT_GRANTS).document(_grant_doc_id(token)).set({
             "module_id": game_id, "actor_id": actor["id"], "role": role, "class_id": class_id,
             "created_at": now.isoformat(), "expires_at": expires_at,
+            **({"run_id": grant_run_id} if role == "student" and grant_run_id else {}),
         })
         endpoints = module.get("endpoints") or {}
         entry = endpoints.get("student") or module.get("entry_file")
@@ -1470,7 +1517,10 @@ class GameService:
             })
 
         transaction = self.db.transaction()
-        _execute_start(transaction)
+        try:
+            _execute_start(transaction)
+        finally:
+            _clear_room_cache(f"{game_id}__{class_id}")
 
         spec = BUILTIN_GAMES.get(game_id, {})
         return {
@@ -1495,6 +1545,7 @@ class GameService:
 
         now_iso = datetime.now(timezone.utc).isoformat()
         room_ref.update({"status": "stopped", "updated_at": now_iso})
+        _clear_room_cache(f"{game_id}__{class_id}")
         content_session_id = (snap.to_dict() or {}).get("content_session_id")
         if content_session_id:
             self.db.collection("gameContentSessions").document(content_session_id).update(
@@ -1525,6 +1576,7 @@ class GameService:
         if room_snap.exists:
             now_iso = datetime.now(timezone.utc).isoformat()
             room_ref.update({"status": "stopped", "updated_at": now_iso})
+            _clear_room_cache(f"{game_id}__{class_id}")
             content_session_id = (room_snap.to_dict() or {}).get("content_session_id")
             if content_session_id:
                 self.db.collection("gameContentSessions").document(content_session_id).update(
@@ -1625,6 +1677,9 @@ class GameService:
         actor_id = actor["id"]
 
         if role == "student":
+            # 0. A closed room stops students that are already playing (teacher sync is unaffected).
+            if data.get("status") != "running":
+                raise IdentityError("게임이 종료되었습니다.", 400, "ROOM_STOPPED")
             # 1. Student MUST be joined
             if actor_id not in participants:
                 raise IdentityError("게임 룸에 먼저 입장(join)해야 합니다.", 403, "ROOM_NOT_JOINED")
@@ -1666,6 +1721,25 @@ class GameService:
             "participants": participants,
             "status": data.get("status"),
         }
+
+    def get_room_status(self, actor, game_id, class_id):
+        """Room status only, for the student shell's periodic "still open?" check."""
+        class_id = _safe_id(class_id, "학급 ID")
+        role = self._verify_class_access(actor, class_id, action="read")
+        game_id = _safe_id(game_id, "게임 ID")
+        snap = self.db.collection("gameRooms").document(f"{game_id}__{class_id}").get()
+        if not snap.exists:
+            raise IdentityError("게임 룸을 찾을 수 없습니다.", 404, "ROOM_NOT_FOUND")
+        data = snap.to_dict() or {}
+        if game_id not in BUILTIN_GAMES:
+            module_snap = self.db.collection("gameModules").document(game_id).get()
+            if module_snap.exists and self._moderation_block(module_snap.to_dict() or {}):
+                raise IdentityError(GAME_REVOKED_MESSAGE, 403, "GAME_REVOKED")
+        if role == "student":
+            mine = (data.get("participants") or {}).get(actor["id"])
+            if not isinstance(mine, dict) or mine.get("run_id") != data.get("run_id"):
+                raise IdentityError("게임 룸에 먼저 입장(join)해야 합니다.", 403, "ROOM_NOT_JOINED")
+        return {"status": data.get("status")}
 
     def get_room_state(self, actor, game_id, class_id):
         class_id = _safe_id(class_id, "학급 ID")
@@ -3785,6 +3859,10 @@ class GameService:
             expired = True
         if expired or grant.get("module_id") != game_id:
             raise IdentityError("입장권이 만료되었거나 올바르지 않습니다.", 401, "CONTENT_GRANT_INVALID")
+        if grant.get("role") == "student":
+            running, _ = _room_live(self.db, game_id, grant.get("class_id"), grant.get("run_id"))
+            if not running:
+                raise IdentityError("게임이 종료되었습니다.", 403, "ROOM_STOPPED")
 
         if not self.bucket:
             raise IdentityError("스토리지 서비스가 준비되지 않았습니다.", 503, "STORAGE_UNAVAILABLE")
@@ -3946,6 +4024,7 @@ class GameService:
             room = room_snap.to_dict() or {}
             if room.get("status") == "running":
                 room_snap.reference.update({"status": "stopped", "updated_at": now_iso})
+                _clear_room_cache(room_snap.id)
             content_session_id = room.get("content_session_id")
             if content_session_id:
                 self.db.collection("gameContentSessions").document(content_session_id).update(
