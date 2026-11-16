@@ -206,7 +206,7 @@ class ClamAvTests(unittest.TestCase):
             self.assertEqual(installer_security.clamscan_directory(self.root)["status"], "unavailable")
 
     def test_semaphore_wait_timeout_is_unavailable_and_slot_is_released_after(self):
-        self.assertTrue(installer_security._GAME_SCAN_SLOT.acquire(timeout=1))
+        self.assertTrue(installer_security._SCAN_SLOT.acquire(timeout=1))
         try:
             with mock.patch.object(installer_security, "GAME_SCAN_WAIT_SECONDS", 0.05):
                 started = time.time()
@@ -215,7 +215,7 @@ class ClamAvTests(unittest.TestCase):
             self.assertEqual(report["status"], "unavailable")
             self.assertEqual([c for c, _ in self.commands if "-r" in c], [])
         finally:
-            installer_security._GAME_SCAN_SLOT.release()
+            installer_security._SCAN_SLOT.release()
         self.assertEqual(self.run_with(0)["status"], "clean")
         # An exception inside the scan must not leak the slot either.
         with mock.patch.object(installer_security, "_run", side_effect=OSError("boom")):
@@ -231,8 +231,39 @@ class ClamAvTests(unittest.TestCase):
         self.assertFalse(installer_security._clamav_database_ready(self.db)[0])
         self.assertEqual(installer_security._clamav_database_ready(self.db / "missing"), (False, None))
 
-    def test_game_slot_is_separate_from_the_installer_slot(self):
-        self.assertIsNot(installer_security._GAME_SCAN_SLOT, installer_security._SCAN_SLOT)
+    def test_games_and_installers_share_one_clamscan_slot(self):
+        """Two clamscan processes (~1.1 GiB each) would exhaust a 2 GiB instance."""
+        self.assertFalse(hasattr(installer_security, "_GAME_SCAN_SLOT"))
+        # An installer check holding the slot makes a game scan wait, then fail closed.
+        self.assertTrue(installer_security._SCAN_SLOT.acquire(timeout=1))
+        try:
+            with mock.patch.object(installer_security, "GAME_SCAN_WAIT_SECONDS", 0.05):
+                report = self.run_with(0)
+            self.assertEqual(report["status"], "unavailable")
+            self.assertEqual([c for c, _ in self.commands if "-r" in c], [])
+        finally:
+            installer_security._SCAN_SLOT.release()
+        # A game scan holding the slot makes verify_installer report scanner_unavailable.
+        ca = Path(self.temp.name) / "ca.pem"
+        ca.write_text("x", encoding="utf-8")
+        verifier = Path(self.temp.name) / "osslsigncode"
+        verifier.write_text("x", encoding="utf-8")
+
+        def tool(name):
+            return {"THINKGROW_CLAMSCAN": "/usr/bin/clamscan",
+                    "THINKGROW_OSSLSIGNCODE": str(verifier)}.get(name)
+
+        def verify():
+            with mock.patch.dict(os.environ, {"THINKGROW_CODE_SIGNING_CA": str(ca)}),                     mock.patch.object(installer_security, "_tool", side_effect=tool),                     mock.patch.object(installer_security, "_run", return_value=Completed(0)):
+                return installer_security.verify_installer(b"synthetic", ".exe")
+
+        self.assertEqual(verify(), ("valid_signed", "clean"))
+        self.assertTrue(installer_security._SCAN_SLOT.acquire(timeout=1))
+        try:
+            self.assertEqual(verify(), ("valid_signed", "scanner_unavailable"))
+        finally:
+            installer_security._SCAN_SLOT.release()
+        self.assertEqual(verify(), ("valid_signed", "clean"))
 
 
 @unittest.skipUnless(YARA_AVAILABLE, YARA_REASON)
@@ -623,12 +654,23 @@ class VerdictTests(unittest.TestCase):
         base.update(statuses)
         return {name: {"status": status} for name, status in base.items()}
 
-    def test_unavailable_beats_everything_fail_closed(self):
+    def test_unavailable_beats_clean_and_warnings_fail_closed(self):
         for name in ("clamav", "yara_x", "guarddog", "retire"):
             self.assertEqual(game_scanning.compute_verdict("review", self.tools(**{name: "unavailable"})),
                              "unavailable", name)
         self.assertEqual(game_scanning.compute_verdict(
-            "review", self.tools(clamav="malicious", retire="unavailable")), "unavailable")
+            "review", self.tools(yara_x="warn", retire="unavailable")), "unavailable")
+
+    def test_firm_evidence_blocks_even_when_another_tool_is_unavailable(self):
+        self.assertEqual(game_scanning.compute_verdict(
+            "review", self.tools(clamav="malicious", retire="unavailable")), "blocked")
+        self.assertEqual(game_scanning.compute_verdict(
+            "upload", {"clamav": {"status": "unavailable"}, "yara_x": {"status": "blocked"}}), "blocked")
+        self.assertEqual(game_scanning.compute_verdict(
+            "review", self.tools(retire="vulnerable", guarddog="unavailable")), "blocked")
+        # retire evidence only counts in the review stage
+        self.assertEqual(game_scanning.compute_verdict(
+            "upload", {"clamav": {"status": "unavailable"}, "retire": {"status": "vulnerable"}}), "unavailable")
 
     def test_blocking_statuses(self):
         self.assertEqual(game_scanning.compute_verdict("upload", self.tools(clamav="malicious")), "blocked")
@@ -866,7 +908,8 @@ class GameServiceWiringTests(unittest.TestCase):
         self.assertEqual(listing["scan_status"], {"upload": "clean", "review": None})
         self.assertNotIn("package", listing)
         scans = self.audit_scans()
-        self.assertEqual(scans[-1]["target_id"], view["id"])
+        self.assertEqual(len(scans), 1)  # recorded once, with the new submission id
+        self.assertEqual(scans[0]["target_id"], view["id"])
 
     def test_skipped_report_is_stored_but_not_audited(self):
         self.patch_scan(upload=report_for("upload", "skipped"))
@@ -952,6 +995,10 @@ class GameServiceWiringTests(unittest.TestCase):
         result = self.games.install_module(self.gv.TEACHER_A, self.signed_install_payload("mod-scan-install-ok"))
         self.assertEqual(len(calls), 1)
         self.assertTrue(result.get("id") or result.get("install_id"))
+        scans = self.audit_scans()
+        self.assertEqual(len(scans), 1)
+        self.assertEqual((scans[0]["details"]["verdict"], scans[0]["target_type"]), ("clean", "game_module"))
+        self.assertEqual(scans[0]["target_id"], result.get("install_id") or result.get("id"))
         self.assertTrue(any(name.endswith("__package.zip") for name in self.bucket.files))
         with self.assertRaises(IdentityError):  # catalog items are not installable here; still no scan
             self.games.install_module(self.gv.TEACHER_A, {"catalog_id": "quiz-cards"})
@@ -962,6 +1009,13 @@ class GameServiceWiringTests(unittest.TestCase):
         installed = self.games.install_module(self.gv.TEACHER_A, self.signed_install_payload("mod-scan-share"))
         module_id = installed.get("install_id") or installed.get("id")
         self.assertEqual(len(calls), 1)
+        self.patch_scan(upload=CLEAN_UPLOAD)
+        self.games.publish_game_share(self.gv.TEACHER_A, {
+            "module_id": module_id, "rights_confirmed": True, "privacy_reviewed": True})
+        clean_audits = [a for a in self.audit_scans() if a["target_id"] == module_id]
+        self.assertEqual(len(clean_audits), 2)  # the install scan and the publish scan, once each
+        self.db.collection("gameShares").document(
+            next(iter(self.db.collection("gameShares").stream())).id).delete()
         self.patch_scan(upload=BLOCKED_UPLOAD)
         with self.assertRaises(IdentityError) as caught:
             self.games.publish_game_share(self.gv.TEACHER_A, {

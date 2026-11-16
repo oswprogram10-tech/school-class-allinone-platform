@@ -2762,14 +2762,14 @@ class GameService:
             pass  # the scan decision stands even if the audit write fails
 
     def _scan_game_bytes(self, actor, source_bytes, *, stage, target_type, target_id=None,
-                         blocked_status=400):
+                         blocked_status=400, audit_clean=True):
         """Scan raw package bytes and refuse blocked or unscannable packages.
 
         ``unavailable`` is a refusal, never a pass. Returns the stored report.
         """
         report = game_scanning.scan_package(source_bytes, stage=stage, settings=self.settings)
         verdict = report.get("verdict")
-        if verdict not in {"clean", "skipped"}:
+        if verdict != "skipped" and (verdict != "clean" or audit_clean):
             self._record_game_scan(actor["id"], target_type,
                                    target_id or str(report.get("package_sha256") or ""), report)
         if verdict == "blocked":
@@ -2984,8 +2984,9 @@ class GameService:
                 return self._submission_view(actor, existing.id, doc, detail=True)
         data = self._inspect_submission_bytes(payload)
         # Scan before anything is written to Storage.
+        # A clean result is audited once below, when the submission id exists.
         scan_report = self._scan_game_bytes(actor, data["source_bytes"], stage="upload",
-                                            target_type="game_package")
+                                            target_type="game_package", audit_clean=False)
         if not self.bucket:
             raise IdentityError("모듈 파일 스토리지가 준비되지 않았습니다.", 503, "STORAGE_UNAVAILABLE")
         submission_id = "sub-" + uuid.uuid4().hex
@@ -3370,7 +3371,7 @@ class GameService:
         # retire.js; a blocked or unscannable package is never approved.
         review_report = self._scan_game_bytes(actor, raw, stage="review",
                                               target_type="game_submission", target_id=snap.id,
-                                              blocked_status=409)
+                                              blocked_status=409, audit_clean=False)
         now_iso = datetime.now(timezone.utc).isoformat()
         approval = {
             "submission_id": snap.id,

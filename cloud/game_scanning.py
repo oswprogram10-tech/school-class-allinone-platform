@@ -387,14 +387,16 @@ def _scan_retire(directory):
 # ---------------------------------------------------------------------------
 def compute_verdict(stage, tools):
     """Apply the fail-closed combination rules to per-tool statuses."""
-    if any(tool.get("status") == "unavailable" for tool in tools.values()):
-        return "unavailable"
+    # Firm evidence wins even when another tool is down, so the uploader is told
+    # the file was rejected instead of being invited to retry the same file.
     if tools.get("clamav", {}).get("status") == "malicious":
         return "blocked"
     if tools.get("yara_x", {}).get("status") == "blocked":
         return "blocked"
     if stage == "review" and tools.get("retire", {}).get("status") == "vulnerable":
         return "blocked"
+    if any(tool.get("status") == "unavailable" for tool in tools.values()):
+        return "unavailable"
     return "clean"
 
 

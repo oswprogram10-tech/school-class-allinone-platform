@@ -15,9 +15,9 @@ import threading
 
 POLICY = 2
 _SCAN_SLOT = threading.BoundedSemaphore(1)
-# Game packages use their own slot so a slow game scan cannot starve installer
-# verification (and the reverse).
-_GAME_SCAN_SLOT = threading.BoundedSemaphore(1)
+# One clamscan at a time for installers AND games: each loads the full signature
+# database (about 1.1 GiB), and the service runs in a 2 GiB instance, so two at
+# once would exhaust memory. Only the wait differs (installers 1 s, games 60 s).
 CLAMAV_MAX_AGE_SECONDS = 48 * 3600
 GAME_SCAN_WAIT_SECONDS = 60
 GAME_SCAN_TIMEOUT_SECONDS = 300
@@ -76,7 +76,7 @@ def clamscan_directory(path):
         if not scanner or not ready:
             return report
         report["version"] = _clamav_version(scanner)
-        if not _GAME_SCAN_SLOT.acquire(timeout=GAME_SCAN_WAIT_SECONDS):
+        if not _SCAN_SLOT.acquire(timeout=GAME_SCAN_WAIT_SECONDS):
             return report
         try:
             result = _run([scanner, "-r", "--no-summary", "--infected", "--alert-exceeds-max=yes",
@@ -84,7 +84,7 @@ def clamscan_directory(path):
                            "--database=" + str(database), str(root)],
                           timeout=GAME_SCAN_TIMEOUT_SECONDS)
         finally:
-            _GAME_SCAN_SLOT.release()
+            _SCAN_SLOT.release()
     except (OSError, subprocess.SubprocessError):
         return report
     if result.returncode == 0:
