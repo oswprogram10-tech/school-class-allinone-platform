@@ -1242,8 +1242,9 @@ class GameService:
                 has_rollback = backup.exists
             legacy_private = bool(
                 installed and not spec and installed.get("runtime_type", "static") == "static"
+                and not is_pointer and installed.get("source_type") != "approved_catalog"
                 and (installed.get("legacy_private")
-                     or (not is_pointer and not installed.get("submission_id") and not installed.get("shared_from"))))
+                     or (not installed.get("submission_id") and not installed.get("shared_from"))))
             shared_from = installed.get("shared_from") if installed else None
             shared_share_id = shared_from.get("share_id") if isinstance(shared_from, dict) else None
 
@@ -4526,7 +4527,8 @@ class GameService:
             "previous_version": None if outcome.get("already_installed") else doc_data.get("previous_version"),
             "already_installed": bool(outcome.get("already_installed")),
             "submission_id": (extra_fields or {}).get("submission_id"),
-            **({"legacy_private": True} if assessment_override is None else {}),
+            **({"legacy_private": True} if (assessment_override is None
+                                           and assessment["source_type"] != "approved_catalog") else {}),
         }
 
     def serve_module_content(self, game_id, subpath, *, record_download=True):

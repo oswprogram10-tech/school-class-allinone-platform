@@ -45,7 +45,10 @@ python -B scripts/migrate_game_products.py
 | `modules.already_migrated` | 이미 포인터인 설치 수 | |
 | `submissions.skipped`, `modules.skipped` | 건너뛸 항목과 이유(`reason`)별 수 | 이유별로 훑어보기. 예: `not_from_a_submission`, `installed_version_differs_from_submission`, `submission_not_migrated`, `not_installed`, `submission_record_incomplete` |
 | `shares.legacy_without_submission` | 제출 없이 올라간 예전 방식 공유(`source_submission_id` 없음)의 수와 id | 이 공유에서 설치한 복사본은 이전되지 않고 그대로 남습니다 |
-| `modules.legacy_private` | 제출 없이 직접 올린 정적 설치본 수 | 이 설치본도 그대로 남습니다 |
+| `modules.legacy_private` | 제출 없이 직접 올린(신뢰 서명 등) 정적 설치본 수 | 이 설치본도 그대로 남습니다 |
+| `modules.catalog_copies` | 운영자 승인 카탈로그에서 설치한 정적 복사본 수 | 이번 이전 대상이 아닙니다. 예전 방식 복사본 그대로 둡니다(나중 카드에서 정리) |
+
+카탈로그에서 설치한 게임은 이번 이전 대상이 아니며 예전 방식 복사본 그대로 둡니다(나중 카드에서 정리). 교사 화면에도 "예전 방식 설치본" 표시가 붙지 않습니다.
 
 `skipped`는 오류가 아니라 "이번에 옮기지 않는다"는 뜻입니다. 이유가 예상 밖이면 `--apply` 전에 멈추고 원인을 확인하세요.
 

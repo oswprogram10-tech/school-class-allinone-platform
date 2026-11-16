@@ -560,6 +560,7 @@ function button(root,label){const found=root.querySelectorAll('button').find(ite
     ptr('ptr-2',{follow:'latest',pinned_version:null,latest_version:'1.0.0'}),
     ptr('ptr-3',{follow:'pinned',pinned_version:'1.0.0',latest_version:null,module_status:'revoked'}),
     {id:'old-1',source_module_id:'old-1',title:'옛 복사 게임',is_builtin:false,module_status:'installed',version:'1.0.0',runtime_type:'static',studentPath:'/x',shared:true,shared_share_id:'s-old'},
+    {id:'cat-1',source_module_id:'cat-1',title:'카탈로그 설치 게임',is_builtin:false,module_status:'installed',version:'1.0.0',runtime_type:'static',studentPath:'/z',source_type:'approved_catalog',catalog_id:'cat-x'},
     {id:'old-2',source_module_id:'old-2',title:'직접 올린 게임',is_builtin:false,module_status:'installed',version:'1.0.0',runtime_type:'static',studentPath:'/y',legacy_private:true},
   ]};
   vp.state.ptrVersions=[{version:'1.0.0',approved_at:'2026-11-01T00:00:00+00:00',file_count:3},{version:'1.1.0',approved_at:'2026-11-10T00:00:00+00:00',file_count:4}];
@@ -578,6 +579,7 @@ function button(root,label){const found=root.querySelectorAll('button').find(ite
   button(p3,'버전 관리');
   assert.match(cardOf('옛 복사 게임').textContent,/독립 설치본으로 저장되어 있습니다/);
   assert.equal(cardOf('옛 복사 게임').querySelectorAll('button').some(item=>item.textContent==='버전 관리'),false);
+  assert.doesNotMatch(cardOf('카탈로그 설치 게임').textContent,/예전 방식/);
   assert.match(cardOf('직접 올린 게임').textContent,/예전 방식 설치본\(내 계정 전용 사본\)/);
   assert.equal(cardOf('직접 올린 게임').querySelectorAll('button').some(item=>item.textContent==='버전 관리'),false);
 

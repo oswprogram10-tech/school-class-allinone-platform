@@ -167,7 +167,8 @@ def _migrate_modules(service, apply, report, plan):
             section["already_migrated"] += 1
             continue
         if (not module.get("submission_id") and not module.get("shared_from")) or module.get("legacy_private"):
-            section["legacy_private"] += 1
+            section["catalog_copies" if module.get("source_type") == "approved_catalog"
+                    else "legacy_private"] += 1
         submission_id = module.get("submission_id")
         shared_from = module.get("shared_from") if isinstance(module.get("shared_from"), dict) else {}
         if not submission_id and shared_from.get("share_id"):
@@ -247,7 +248,7 @@ def run(service, apply=False):
         "submissions": {"to_migrate": 0, "already_migrated": 0, "migrated": 0, "skipped": []},
         "products": {"to_migrate": 0, "already_migrated": 0, "migrated": 0},
         "modules": {"to_migrate": 0, "already_migrated": 0, "migrated": 0, "legacy_private": 0,
-                    "skipped": []},
+                    "catalog_copies": 0, "skipped": []},
     }
     plan = {"version_owner": {}, "by_submission": {}}
     products = _migrate_submissions(service, apply, report, plan)

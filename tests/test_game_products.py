@@ -536,6 +536,22 @@ class ProductVersionTests(ProductTestBase):
         rows = {g["id"]: g for g in self.games.get_status(TEACHER_A)["games"]}
         self.assertNotIn("legacy_private", rows[copy_install])
 
+    def test_catalog_install_is_not_legacy_private_but_trusted_signature_is(self):
+        def install(module_id, source_type, catalog_id):
+            raw = gv.make_static_zip(module_id, body="설치")
+            with mock.patch.object(self.games, "_assess_package_source", return_value={
+                    "inspection": self.games.inspect_package({"package_base64": base64.b64encode(raw).decode()}),
+                    "content_hash": gs._package_content_hash(raw), "source_type": source_type,
+                    "catalog_id": catalog_id, "signature_status": "verified", "signature_key_id": None}):
+                return self.games.install_module(TEACHER_A, {"package_base64": base64.b64encode(raw).decode()})
+        catalog = install("mod-cat-st", "approved_catalog", "cat-x")
+        signed = install("mod-sig-st", "trusted_signature", None)
+        self.assertNotIn("legacy_private", catalog)
+        self.assertTrue(signed["legacy_private"])
+        rows = {g["id"]: g for g in self.games.get_status(TEACHER_A)["games"]}
+        self.assertNotIn("legacy_private", rows[catalog["install_id"]])
+        self.assertIs(rows[signed["install_id"]].get("legacy_private"), True)
+
     def test_status_latest_version_is_none_when_nothing_is_approved(self):
         sub_id, share_id = self.release("mod-st-none", "1.0.0")
         installed = self.install_share(TEACHER_B, share_id)["install_id"]
@@ -689,7 +705,11 @@ class MigrationScriptTests(ProductTestBase):
         self.db.collection("gameModules").document("direct-1").set({
             "id": "direct-1", "owner_id": "t_cloud_1", "status": "installed", "runtime_type": "static",
             "storage_layout": "versioned", "version": "1.0.0", "name": "직접 올림"})
+        self.db.collection("gameModules").document("cat-1").set({
+            "id": "cat-1", "owner_id": "t_cloud_1", "status": "installed", "runtime_type": "static",
+            "storage_layout": "versioned", "version": "1.0.0", "source_type": "approved_catalog"})
         report = migrate.run(self.games, apply=False)
+        self.assertEqual(report["modules"]["catalog_copies"], 1)
         legacy = report["shares"]["legacy_without_submission"]
         self.assertEqual(legacy["count"], 1)
         self.assertEqual(legacy["ids"], ["share-old"])
