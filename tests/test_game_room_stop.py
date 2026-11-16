@@ -93,6 +93,9 @@ class FakeIdentity:
         self.db = db
         self.settings = None
 
+    def authorize_student_class(self, student_id, class_id):
+        return None
+
     def authorize_teacher_class(self, uid, class_id, action="read", subject=None, roster=False):
         cls = self.db.collection("classes").document(class_id).get()
         if not cls.exists or cls.to_dict().get("owner_id") != uid:
@@ -321,51 +324,17 @@ class ContentGrantTests(unittest.TestCase):
         self.assertNotIn("run_id", self.db.rows["gameContentGrants"][gs._grant_doc_id(token)])
 
 
-class EngineAuthorizeTests(unittest.TestCase):
-    def setUp(self):
-        _clear_room_cache()
-        self.addCleanup(_clear_room_cache)
-        self.db, self.svc = build_world(game_id="alley8")
-        self.bridge = EngineBridge(FakeIdentity(self.db), self.svc)
-        self.actor_patch = mock.patch.object(
-            EngineBridge, "_actor", lambda _self, row: {"id": row["actor_id"], "name": "이름", "engine_room_code": "1234"})
-        self.actor_patch.start()
-        self.addCleanup(self.actor_patch.stop)
+class EngineRoomCheckPinTest(unittest.TestCase):
+    """EngineBridge already refuses students of a closed room (authorize -> _actor -> _scope); keep it that way."""
 
-    def session(self, role="student", run_id="run-1"):
-        secret = secrets.token_urlsafe(32)
-        self.db.put("engineSessions", _digest(secret), {
-            "actor_id": "s1" if role == "student" else "t1", "role": role, "uid": "u", "auth_time": 1,
-            "game_id": "alley8", "class_id": "c1", "run_id": run_id,
-            "expires_at": datetime.now(timezone.utc) + timedelta(hours=1)})
-        return {"session": secret, "game_id": "alley8", "runtime_id": "rt1"}
-
-    def test_student_session_passes_while_running(self):
-        self.assertEqual(self.bridge.authorize(self.session())["role"], "student")
-
-    def test_student_session_is_refused_when_closed_and_lease_follows(self):
-        request = self.session()
-        self.svc.stop_game(TEACHER, "alley8", {"class_id": "c1"})
-        for call in (self.bridge.authorize, self.bridge.lease):
-            with self.assertRaises(IdentityError) as error:
-                call(request)
-            self.assertEqual((error.exception.status, error.exception.code, str(error.exception)),
-                             (403, "ROOM_STOPPED", "선생님이 게임을 종료했습니다."))
-
-    def test_student_session_from_an_older_run_is_refused_after_reopen(self):
-        request = self.session(run_id="run-1")
-        self.db.rows["gameRooms"]["alley8__c1"].update(run_id="run-2", status="running")
-        _clear_room_cache()
+    def test_closed_room_refuses_a_student_engine_session(self):
+        db, svc = build_world(game_id="alley8")
+        bridge = EngineBridge(FakeIdentity(db), svc)
+        self.assertEqual(bridge._scope(S1, "alley8", "c1")["run_id"], "run-1")
+        svc.stop_game(TEACHER, "alley8", {"class_id": "c1"})
         with self.assertRaises(IdentityError) as error:
-            self.bridge.authorize(request)
-        self.assertEqual(error.exception.code, "ROOM_STOPPED")
-
-    def test_teacher_session_never_takes_the_new_branch(self):
-        request = self.session(role="teacher")
-        self.assertEqual(self.bridge.authorize(request)["role"], "teacher")
-        self.svc.stop_game(TEACHER, "alley8", {"class_id": "c1"})
-        # The teacher path is unchanged: the existing _actor/_scope room check (patched out here) decides.
-        self.assertEqual(self.bridge.authorize(request)["role"], "teacher")
+            bridge._scope(S1, "alley8", "c1")
+        self.assertEqual((error.exception.status, error.exception.code), (409, "ENGINE_ROOM_CLOSED"))
 
 
 # ---------------------------------------------------------------------------
@@ -486,11 +455,11 @@ class RoomStopEmulatorTests(GameEmulatorFixture, unittest.TestCase):
         self.assertEqual(self.call("/api/games/alley8/stop", "POST", {"class_id": class_id}, teacher["cookie"])[0], 200)
         with self.assertRaises(IdentityError) as error:
             bridge.authorize(request)
-        self.assertEqual(error.exception.code, "ROOM_STOPPED")
+        self.assertEqual(error.exception.code, "ENGINE_ROOM_CLOSED")
         self.start(teacher, class_id, "alley8")
         with self.assertRaises(IdentityError) as error:
             bridge.authorize(request)
-        self.assertEqual(error.exception.code, "ROOM_STOPPED")
+        self.assertEqual(error.exception.code, "ENGINE_SESSION_REVOKED")
 
 
 if __name__ == "__main__":

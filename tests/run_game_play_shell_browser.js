@@ -97,6 +97,9 @@ function startServer(state) {
       if (body === null) return send(status, 'text/html', '<html>captive portal</html>');
       return send(status, 'application/json', JSON.stringify(body));
     }
+    if (url.pathname === '/games/probe/exit.html') return send(200, 'text/html; charset=utf-8', '<a id="x" href="/%ED%95%99%EC%83%9D%EC%9A%A9_%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8/essay.html?z=1">exit</a><script>setTimeout(()=>document.getElementById("x").click(),100)</script>');
+    if (url.pathname === '/games/probe/wander.html') return send(200, 'text/html; charset=utf-8', '<script>location.href="/other-page?q=1"</script>');
+    if (url.pathname === '/other-page') return send(200, 'text/html; charset=utf-8', 'other same-origin page');
     if (url.pathname.startsWith('/games/') || url.pathname.startsWith('/api/games/')) {
       return send(200, 'text/html; charset=utf-8', '<!doctype html><meta charset="utf-8"><title>probe game</title><p id="g">game running</p>');
     }
@@ -219,6 +222,18 @@ function startServer(state) {
     await sleep(600);
     s = await snapshot();
     check(!s.iframe && s.errorShown, 'no playTarget: error shown, no iframe');
+
+    // 5b. in-frame navigation: only the learning-space link goes to the top window; anything else ends the game.
+    await open({ ...game, path: '/games/probe/exit.html' }, 'running');
+    await sleep(900);
+    const liftedPath = await session.evaluate('location.pathname + location.search');
+    check(/essay\.html$/.test(liftedPath) && !/game-play/.test(liftedPath), 'learning-space link lifts to top window without query: ' + liftedPath);
+    await open({ ...game, path: '/games/probe/wander.html' }, 'running');
+    await sleep(900);
+    s = await snapshot();
+    check(s.path === '/game-play.html' && !s.iframe && s.endedShown && s.endedText === '게임 화면을 벗어났습니다. 학생 배움터에서 다시 열어 주세요.' && s.stored === null, 'other same-origin path ends the game, top window stays');
+    const wanderHits = await hits(); await sleep(800);
+    check((await hits()) === wanderHits, 'left frame: room checks stopped');
 
     // 6. grant path accepted for its own game only; mini-games get class_id appended.
     await open({ ...game, path: '/api/games/probe/content/g/abcdefghijklmnop1234/index.html' }, 'running');

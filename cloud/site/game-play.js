@@ -2,6 +2,7 @@
 // Student game shell: runs a static game in one full-page iframe and takes it away
 // as soon as the teacher closes the room. Only an explicit "closed" answer from the
 // server ends the game; network errors, 5xx, 401 and 429 never do.
+// Differs from the card: a 200 without a string status (e.g. a captive-portal page) keeps the game running.
 (()=>{
  const KEY='thinkgrow.playTarget',POLL_MS=10000;
  const ID_RE=/^[A-Za-z0-9_-]{1,128}$/;
@@ -52,7 +53,7 @@
   ended=true;clearTimeout(timer);timer=null;
   frame.remove();clearTarget();
   document.getElementById('play-ended-message').textContent=reason==='revoked'
-   ?'검토 결과 이 게임의 사용이 중단되었습니다.':'선생님이 게임을 종료했습니다.';
+   ?'검토 결과 이 게임의 사용이 중단되었습니다.':reason==='left'?'게임 화면을 벗어났습니다. 학생 배움터에서 다시 열어 주세요.':'선생님이 게임을 종료했습니다.';
   show('play-ended');
  }
  async function tick(){
@@ -76,13 +77,16 @@
   tick();
  });
 
- // The in-game "back to the learning space" link navigates the frame itself; lift it to the top window.
+ // The injected "back to the learning space" link navigates the frame itself. Only that one exact path is lifted to the
+ // top window (no query); any other same-origin page the frame wandered to (untrusted game code) ends the game instead.
+ const EXIT_PATHS=new Set(['/학생용_프로그램/essay.html',encodeURI('/학생용_프로그램/essay.html')]);
  frame.addEventListener('load',()=>{
   if(ended)return;
   let loc;try{loc=frame.contentWindow.location;if(!loc||loc.origin!==location.origin)return;}catch{return;}
   const path=loc.pathname;
   if(path.startsWith('/games/')||path.startsWith('/play/')||path.startsWith('/api/games/'))return;
-  clearTarget();location.replace(path+loc.search);
+  if(EXIT_PATHS.has(path)){clearTarget();location.replace('/학생용_프로그램/essay.html');return;}
+  finish('left');
  });
 
  function start(){
