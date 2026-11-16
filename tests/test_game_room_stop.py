@@ -284,7 +284,9 @@ class ContentGrantTests(unittest.TestCase):
     def grant(self, role, class_id="c1", run_id=None, expires=3600):
         token = secrets.token_urlsafe(24)
         row = {"module_id": "mod1", "actor_id": "x", "role": role, "class_id": class_id,
-               "expires_at": (NOW + timedelta(seconds=expires)).isoformat()}
+               # Taken at grant time, not import time: in the full suite this class
+               # can run more than an hour after the module was imported.
+               "expires_at": (datetime.now(timezone.utc) + timedelta(seconds=expires)).isoformat()}
         if run_id:
             row["run_id"] = run_id
         self.db.put("gameContentGrants", gs._grant_doc_id(token), row)
