@@ -46,10 +46,11 @@ COPY --from=scanners /opt/retire /opt/retire
 ENV THINKGROW_GUARDDOG=/opt/guarddog/bin/guarddog THINKGROW_NODE=/usr/local/bin/node \
     THINKGROW_RETIRE=/opt/retire/node_modules/retire/lib/cli.js \
     THINKGROW_RETIRE_REPO=/opt/retire/jsrepository.json
-COPY cloud/ /app/cloud/
-RUN sed -i 's/\r$//' /app/cloud/security-entrypoint.sh
+# Layer order: rarely changed, large layers first (Python deps, the 3 GB eduworld
+# assets, engine builds), the often-edited cloud/ code last, so a code-only change
+# reuses every layer above it instead of re-copying and re-exporting gigabytes.
+COPY cloud/requirements.txt /app/cloud/requirements.txt
 RUN pip install --no-cache-dir --disable-pip-version-check -r /app/cloud/requirements.txt
-COPY version.json /app/version.json
 COPY ["experiments/eduworld-3d-prototype/", "/app/experiments/eduworld-3d-prototype/"]
 COPY --from=games /usr/local/bin/node /usr/local/bin/node
 COPY --from=games /app/ /app/
@@ -61,6 +62,9 @@ COPY ["학생용_프로그램/pico/", "/app/학생용_프로그램/pico/"]
 COPY ["서버/classroom_security.js", "/app/서버/classroom_security.js"]
 COPY ["게임_서버/game_gateway.js", "/app/게임_서버/game_gateway.js"]
 COPY ["교사용_프로그램/qrcode.min.js", "/app/교사용_프로그램/qrcode.min.js"]
+COPY version.json /app/version.json
+COPY cloud/ /app/cloud/
+RUN sed -i 's/\r$//' /app/cloud/security-entrypoint.sh
 RUN mkdir -p /tmp/tg-entry-check \
     && printf '#!/bin/sh\nexit 0\n' > /tmp/tg-entry-check/freshclam \
     && chmod +x /tmp/tg-entry-check/freshclam \
