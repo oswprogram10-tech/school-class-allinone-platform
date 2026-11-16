@@ -49,8 +49,12 @@ def _content_digest(items):
     return digest.digest()
 
 
-def _zip_content_items(archive):
-    """Yield safe, regular ZIP members except the root package.sig."""
+def _safe_zip_entries(archive):
+    """Yield ``(path, ZipInfo)`` for safe regular ZIP files, including package.sig.
+
+    Shared by signature hashing and malware scanning so both apply one set of
+    path rules. Unsafe paths, links, encrypted entries and duplicates raise.
+    """
     seen = set()
     for info in archive.infolist():
         path = info.filename.replace("\\", "/").rstrip("/")
@@ -67,6 +71,12 @@ def _zip_content_items(archive):
         if path in seen:
             raise ValueError("duplicate package path")
         seen.add(path)
+        yield path, info
+
+
+def _zip_content_items(archive):
+    """Yield safe, regular ZIP members except the root package.sig."""
+    for path, info in _safe_zip_entries(archive):
         if path == "package.sig":
             continue
         yield path.encode("utf-8"), archive.read(info)

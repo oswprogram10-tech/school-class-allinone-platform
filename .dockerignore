@@ -230,6 +230,9 @@
 !cloud/offline_roles.py
 
 !cloud/installer_security.py
+!cloud/game_scanning.py
+!cloud/scan_rules/
+!cloud/scan_rules/game_js.yar
 !cloud/app_converter.py
 !cloud/converter_cloud.py
 !cloud/conversion_worker.py
