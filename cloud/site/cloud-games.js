@@ -6,6 +6,43 @@ async function call(path,body){const r=await fetch(path,body===undefined?{cache:
 function action(label,fn,className=''){const b=node('button',label);b.type='button';b.className=className;b.onclick=async()=>{if(b.disabled)return;b.disabled=true;try{await fn();}catch(e){note(e.message);}finally{b.disabled=false;}};return b;}
 function gameCover(title){const cover=node('div',title);cover.className='game-cover';cover.setAttribute('aria-hidden','true');return cover;}
 function gameCard(title){const box=node('section');box.className='card game-tile';box.append(gameCover(title),node('h3',title));return box;}
+function isPointerInstall(game){return game.follow==='latest'||game.follow==='pinned';}
+function versionSummary(game){
+ if(game.module_status==='revoked')return '이 버전은 검토 결과 사용이 중단되었습니다. 다른 승인 버전을 고르거나 최신 버전 따라가기를 선택해 주세요.';
+ if(game.follow==='latest')return '최신 승인 버전을 따라갑니다 · 지금 버전 '+(game.version||'확인 필요');
+ return '버전 '+(game.pinned_version||'확인 필요')+'에 고정되어 있습니다';
+}
+function versionPanel(game,afterApply){
+ const radioName='ver-'+game.id;
+ const panel=node('div');panel.className='version-panel';panel.hidden=true;
+ panel.setAttribute('role','group');panel.setAttribute('aria-label',(game.title||game.id)+' 버전 관리');
+ const fill=data=>{
+  const versions=Array.isArray(data.versions)?data.versions:[];
+  if(!versions.length){panel.replaceChildren(node('p','선택할 수 있는 승인 버전이 없습니다.'));return;}
+  const inputs=[];
+  const row=(value,text,checked)=>{const label=node('label');label.className='version-option';const input=node('input');input.type='radio';input.name=radioName;input.value=value;input.checked=checked;inputs.push(input);label.append(input,node('span',text));return label;};
+  panel.replaceChildren(row('latest','항상 최신 승인 버전 (권장)',data.follow==='latest'));
+  for(const item of versions){
+   const date=item.approved_at?fmtDate(item.approved_at):'';
+   panel.append(row(item.version,'버전 '+item.version+(date?' · '+date:'')+' · 파일 '+(Number.isFinite(Number(item.file_count))?Number(item.file_count):0)+'개',data.follow==='pinned'&&data.pinned_version===item.version));
+  }
+  panel.append(action('적용',async()=>{
+   const chosen=inputs.find(input=>input.checked);
+   if(!chosen){note('적용할 버전을 선택해 주세요.');return;}
+   await call('/api/games/'+encodeURIComponent(game.id)+'/version',chosen.value==='latest'?{follow:'latest'}:{pin:chosen.value});
+   await afterApply();note('버전 설정을 바꿨습니다.');
+  }));
+ };
+ const toggle=action('버전 관리',async()=>{
+  if(!panel.hidden){panel.hidden=true;toggle.setAttribute('aria-expanded','false');return;}
+  panel.hidden=false;toggle.setAttribute('aria-expanded','true');
+  panel.replaceChildren(node('p','버전 목록을 불러오는 중입니다.'));
+  try{fill(await call('/api/games/'+encodeURIComponent(game.id)+'/versions'));}
+  catch(e){panel.hidden=true;toggle.setAttribute('aria-expanded','false');throw e;}
+ });
+ toggle.setAttribute('aria-expanded','false');
+ return {toggle,panel};
+}
 function roomUrl(gameId,classId,roomCode){const url=new URL('/game-entry.html',location.origin);url.hash=new URLSearchParams({game:gameId,class_id:classId,room_code:roomCode}).toString();return url;}
 function checkbox(id,text){const label=node('label');const input=node('input');input.type='checkbox';input.id=id;label.append(input,node('span',' '+text));return {label,input};}
 function fmtBytes(value){const n=Number(value);if(!Number.isFinite(n)||n<0)return '정보 없음';if(n<1024)return n+' B';if(n<1024*1024)return (n/1024).toFixed(1)+' KB';return (n/1024/1024).toFixed(1)+' MB';}
@@ -334,7 +371,14 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
   const owned=new Map((status.games||[]).filter(g=>!g.is_builtin).map(g=>[g.source_module_id||g.id,g]));
   for(const game of (status.games||[]).filter(g=>!g.is_builtin)){
    const box=gameCard(game.title||game.id);box.append(node('p','상태: '+(game.module_status||'확인 필요')+(game.version?' · 버전 '+game.version:'')));
-   if(game.module_status==='installed'&&!game.is_builtin)box.append(node('p',game.shared?'공유 받은 게임입니다. 내 계정의 독립 설치본으로 저장되어 있습니다.':'내 계정에 설치된 게임입니다. 학급 방을 열어 학생에게 QR을 나눠 줄 수 있습니다.'));
+   const pointer=isPointerInstall(game);
+   if(pointer){
+    const line=node('p',versionSummary(game));line.className='game-meta version-line';box.append(line);
+    if(game.follow==='pinned'&&game.latest_version&&game.latest_version!==game.pinned_version){const fresh=node('p','새 버전 '+game.latest_version+'이 있습니다.');fresh.className='game-meta version-new';box.append(fresh);}
+   }
+   if(game.legacy_private)box.append(node('p','예전 방식 설치본(내 계정 전용 사본)'));
+   if(game.module_status==='installed'&&!game.is_builtin)box.append(node('p',game.shared?(pointer?'공유 받은 게임입니다. 승인된 공용 파일을 함께 씁니다.':'공유 받은 게임입니다. 내 계정의 독립 설치본으로 저장되어 있습니다.'):'내 계정에 설치된 게임입니다. 학급 방을 열어 학생에게 QR을 나눠 줄 수 있습니다.'));
+   if(pointer){const manager=versionPanel(game,refreshStatus);box.append(manager.toggle,manager.panel);}
    if(game.has_rollback&&game.previous_version){box.append(action('이전 버전으로 복원 · '+game.previous_version,async()=>{if(!await appConfirm('이전 버전으로 복원할까요? 현재 버전은 복구할 수 있도록 보존됩니다.',{okLabel:'복원'}))return;const prefix=game.runtime_type==='server'?'/api/games/server-submissions/':'/api/games/';await call(prefix+encodeURIComponent(game.id)+'/rollback',{target_version:game.previous_version});await refreshStatus();note('이전 버전으로 복원했습니다.');}));}
    if(game.module_status==='installed'&&!game.is_builtin)box.append(action('내 설치본 제거',async()=>{
     if(!await appConfirm(game.shared?'내 계정의 공유 사본을 설치 목록에서 제거할까요? 공유 자료와 다른 교사의 설치본은 삭제되지 않습니다.':'내 계정의 설치본을 설치 목록에서 제거할까요? 복원용 기록은 서버에 보존됩니다.',{okLabel:'제거',danger:true}))return;

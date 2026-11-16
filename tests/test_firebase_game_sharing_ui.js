@@ -254,6 +254,8 @@ function harness(options={}){
         reviewed_at:'2026-10-20T02:05:00+00:00',can_review:false};
       return {ok:true,status:200,json:async()=>state.submissionDetails['sub-pending']};
     }
+    if(action==='/api/games/ptr-1/versions')return {ok:true,status:200,json:async()=>({module_id:'ptr-1',follow:'pinned',pinned_version:'1.0.0',versions:state.ptrVersions||[]})};
+    if(action==='/api/games/ptr-1/version'){state.versionPosts=[...(state.versionPosts||[]),data];return {ok:true,status:200,json:async()=>({success:true})};}
     if(action==='/api/games/install-catalog-1/start')return {ok:true,status:200,json:async()=>({success:true,room_code:'4321',status:'running'})};
     if(action==='/api/games/install-catalog-1/uninstall')return {ok:true,status:200,json:async()=>({success:true,module_id:'install-catalog-1',data_kept:true})};
     if(action==='/api/games/shares')return {ok:true,status:200,json:async()=>({shares:state.shares})};
@@ -546,5 +548,64 @@ function button(root,label){const found=root.querySelectorAll('button').find(ite
   assert.equal(general.ids.get('share-report-review-section').hidden,true,'non-reviewers do not get a share-report console');
   assert.ok(general.ids.get('submission-form').querySelector('#gameSubmissionFile'));
   assert.equal(general.calls.some(call=>call.action==='/api/games/submissions/review'),false);
+
+  // GAME-P2: version picker. Only pointer installs get it; radio names are per game.
+  assert.match(consoleSource,/\/versions'/);assert.match(consoleSource,/\/version'/);
+  assert.match(consoleSource,/'ver-'\+game\.id/,'radio name must differ per game');
+  assert.doesNotMatch(consoleSource,/innerHTML/,'cloud-games.js must not use innerHTML');
+  const vp=harness();
+  const ptr=(id,extra)=>({id,source_module_id:id,title:'포인터 '+id,is_builtin:false,module_status:'installed',version:'1.0.0',runtime_type:'static',studentPath:'/api/games/'+id+'/content/index.html',shared:true,shared_share_id:'s-'+id,...extra});
+  vp.state.status={games:[
+    ptr('ptr-1',{follow:'pinned',pinned_version:'1.0.0',latest_version:'1.1.0'}),
+    ptr('ptr-2',{follow:'latest',pinned_version:null,latest_version:'1.0.0'}),
+    ptr('ptr-3',{follow:'pinned',pinned_version:'1.0.0',latest_version:null,module_status:'revoked'}),
+    {id:'old-1',source_module_id:'old-1',title:'옛 복사 게임',is_builtin:false,module_status:'installed',version:'1.0.0',runtime_type:'static',studentPath:'/x',shared:true,shared_share_id:'s-old'},
+    {id:'old-2',source_module_id:'old-2',title:'직접 올린 게임',is_builtin:false,module_status:'installed',version:'1.0.0',runtime_type:'static',studentPath:'/y',legacy_private:true},
+  ]};
+  vp.state.ptrVersions=[{version:'1.0.0',approved_at:'2026-11-01T00:00:00+00:00',file_count:3},{version:'1.1.0',approved_at:'2026-11-10T00:00:00+00:00',file_count:4}];
+  vm.runInContext(consoleSource,vp.context,{filename:'cloud-games.js'});
+  await settle();
+  const installedGrid=vp.ids.get('installed');
+  const cardOf=title=>installedGrid.children.find(card=>card.textContent.includes(title));
+  const p1=cardOf('포인터 ptr-1');
+  assert.match(p1.textContent,/버전 1\.0\.0에 고정되어 있습니다/);
+  assert.match(p1.textContent,/새 버전 1\.1\.0이 있습니다/);
+  assert.match(p1.textContent,/공유 받은 게임입니다\. 승인된 공용 파일을 함께 씁니다\./);
+  assert.doesNotMatch(p1.textContent,/독립 설치본/);
+  assert.match(cardOf('포인터 ptr-2').textContent,/최신 승인 버전을 따라갑니다 · 지금 버전 1\.0\.0/);
+  const p3=cardOf('포인터 ptr-3');
+  assert.match(p3.textContent,/이 버전은 검토 결과 사용이 중단되었습니다/);
+  button(p3,'버전 관리');
+  assert.match(cardOf('옛 복사 게임').textContent,/독립 설치본으로 저장되어 있습니다/);
+  assert.equal(cardOf('옛 복사 게임').querySelectorAll('button').some(item=>item.textContent==='버전 관리'),false);
+  assert.match(cardOf('직접 올린 게임').textContent,/예전 방식 설치본\(내 계정 전용 사본\)/);
+  assert.equal(cardOf('직접 올린 게임').querySelectorAll('button').some(item=>item.textContent==='버전 관리'),false);
+
+  const open1=button(p1,'버전 관리');
+  await open1.onclick();await settle();
+  assert.ok(vp.calls.some(call=>call.action==='/api/games/ptr-1/versions'&&call.data===undefined));
+  const radios=p1.querySelectorAll('input');
+  assert.equal(radios.length,3);
+  assert.ok(radios.every(input=>input.type==='radio'&&input.name==='ver-ptr-1'));
+  assert.equal(cardOf('포인터 ptr-2').querySelectorAll('input').length,0,'closed panels have no radios until opened');
+  assert.deepEqual(radios.map(input=>input.checked),[false,true,false],'the pinned version is preselected');
+  assert.match(p1.textContent,/항상 최신 승인 버전 \(권장\)/);
+  assert.match(p1.textContent,/버전 1\.1\.0 · .* · 파일 4개/);
+  radios[0].checked=true;radios[1].checked=false;
+  await button(p1,'적용').onclick();await settle();
+  assert.deepEqual(vp.state.versionPosts,[{follow:'latest'}]);
+  assert.match(vp.ids.get('notice').textContent,/버전 설정을 바꿨습니다\./);
+  // choosing a version posts the pin
+  await button(cardOf('포인터 ptr-1'),'버전 관리').onclick();await settle();
+  const again=cardOf('포인터 ptr-1').querySelectorAll('input');
+  again[2].checked=true;again[1].checked=false;
+  await button(cardOf('포인터 ptr-1'),'적용').onclick();await settle();
+  assert.deepEqual(vp.state.versionPosts.at(-1),{pin:'1.1.0'});
+  // no approved versions: a message and no apply button
+  vp.state.ptrVersions=[];
+  const closed=cardOf('포인터 ptr-1');
+  await button(closed,'버전 관리').onclick();await settle();
+  assert.match(closed.textContent,/선택할 수 있는 승인 버전이 없습니다\./);
+  assert.equal(closed.querySelectorAll('button').some(item=>item.textContent==='적용'),false);
   console.log(JSON.stringify({gameSharingUi:'ok',checks:20}));
 })().catch(error=>{console.error(error.stack);process.exitCode=1;});

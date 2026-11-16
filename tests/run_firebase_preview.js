@@ -254,16 +254,21 @@ async function unusedPort() {
     });
     let quizInstalled=false,engineConfigured=false,engineStart=null,engineTicket=null,engineLaunch=null;const activeGameRooms=new Map(),quizInstallId='install-quiz-1';
     const catalogItem={id:'quiz-cards',name:'플래시 퀴즈 카드',version:'1.0.0',author:'합성 카탈로그',category:'종합 퀴즈',description:'합성 시험용 정적 게임',runtime_type:'static',signature_status:'static',can_install:true,requires_operator_approval:false,persists_data:false,transports:['http'],endpoints:{student:'/index.html'}};
+    let pointerShown=false,pointerFollow='pinned',pointerPinned='1.0.0',versionPost=null;const pointerId='ptr-install-1';
+    const pointerGame=()=>({id:pointerId,install_id:pointerId,source_module_id:'ptr-game',title:'공용 파일 게임',is_builtin:false,module_status:'installed',version:pointerFollow==='latest'?'1.1.0':pointerPinned,follow:pointerFollow,pinned_version:pointerFollow==='pinned'?pointerPinned:null,latest_version:'1.1.0',previous_version:null,has_rollback:false,runtime_type:'static',studentPath:'/api/games/'+pointerId+'/content/index.html',shared:true,shared_share_id:'share-ptr',running:false,room_code:null});
     const statusGames=()=>[
       {id:'drawer-sort',title:'서랍 정리',is_builtin:true,module_status:'built-in',runtime_type:'static',studentPath:'/play/drawer-sort/index.html',running:activeGameRooms.has('drawer-sort'),room_code:activeGameRooms.get('drawer-sort')||null},
       {id:'alley8',title:'8번 골목',is_builtin:true,module_status:'built-in',runtime_type:'bundled-engine',engine_configured:engineConfigured,studentPath:'/play/alley8/student/',running:activeGameRooms.has('alley8'),room_code:activeGameRooms.get('alley8')||null},
-      ...(quizInstalled?[{id:quizInstallId,install_id:quizInstallId,source_module_id:'quiz-cards',title:'플래시 퀴즈 카드',is_builtin:false,module_status:'installed',version:'1.0.0',previous_version:null,has_rollback:false,runtime_type:'static',studentPath:'/api/games/'+quizInstallId+'/content/index.html',running:activeGameRooms.has(quizInstallId),room_code:activeGameRooms.get(quizInstallId)||null}]:[])
+      ...(quizInstalled?[{id:quizInstallId,install_id:quizInstallId,source_module_id:'quiz-cards',title:'플래시 퀴즈 카드',is_builtin:false,module_status:'installed',version:'1.0.0',previous_version:null,has_rollback:false,runtime_type:'static',studentPath:'/api/games/'+quizInstallId+'/content/index.html',running:activeGameRooms.has(quizInstallId),room_code:activeGameRooms.get(quizInstallId)||null}]:[]),
+      ...(pointerShown?[pointerGame()]:[]),
     ];
     await page.route('**/api/games/**',async route=>{
       const url=new URL(route.request().url()),path=url.pathname;let data={success:true};
       if(path==='/api/games/catalog')data={catalog:[catalogItem]};
       else if(path==='/api/games/status')data={games:statusGames(),scopeMode:'multiple-classes-per-engine'};
       else if(path==='/api/games/install'){quizInstalled=true;data={success:true,module_id:quizInstallId,install_id:quizInstallId,source_module_id:'quiz-cards',version:'1.0.0',status:'installed'};}
+      else if(path==='/api/games/'+pointerId+'/versions')data={module_id:pointerId,follow:pointerFollow,pinned_version:pointerFollow==='pinned'?pointerPinned:null,versions:[{version:'1.0.0',approved_at:'2026-11-01T00:00:00Z',file_count:3},{version:'1.1.0',approved_at:'2026-11-10T00:00:00Z',file_count:4}]};
+      else if(path==='/api/games/'+pointerId+'/version'){versionPost=route.request().postDataJSON();if(versionPost.follow==='latest')pointerFollow='latest';else{pointerFollow='pinned';pointerPinned=versionPost.pin;}data={success:true};}
       else if(path.endsWith('/start')){const id=path.split('/').at(-2),code=id===quizInstallId?'5678':'1234';if(id==='alley8')engineStart=route.request().postDataJSON();activeGameRooms.set(id,code);data={success:true,room_code:code,status:'running'};}
       else if(path.endsWith('/engine-ticket')){engineTicket=route.request().postDataJSON();data={launch_url:'https://engine.example/teacher',token:'synthetic-engine-ticket'};}
       await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(data)});
@@ -273,6 +278,31 @@ async function unusedPort() {
     await page.getByRole('button',{name:'내 계정에 설치',exact:true}).click();
     await page.getByText('이미 설치되어 있습니다.',{exact:true}).waitFor();
     assert.equal(await page.locator('#installed').getByText('상태: installed · 버전 1.0.0',{exact:true}).count(),1,'Only this teacher’s installation should be shown');
+    // GAME-P2: version picker on a pointer install.
+    pointerShown=true;await page.getByRole('tab',{name:'내 게임',exact:true}).click();
+    await page.evaluate(()=>document.getElementById('game-status-refresh').click());
+    const pointerCard=page.locator('#installed .card').filter({has:page.getByRole('heading',{name:'공용 파일 게임',exact:true})});
+    await pointerCard.getByText('버전 1.0.0에 고정되어 있습니다',{exact:true}).waitFor();
+    await pointerCard.getByText('새 버전 1.1.0이 있습니다.',{exact:true}).waitFor();
+    await pointerCard.getByText('공유 받은 게임입니다. 승인된 공용 파일을 함께 씁니다.',{exact:true}).waitFor();
+    const dismissNotice=async()=>{const close=page.locator('#notice-dismiss');if(await close.isVisible())await close.click();};
+    await dismissNotice();
+    await pointerCard.getByRole('button',{name:'버전 관리',exact:true}).click();
+    await pointerCard.getByLabel('항상 최신 승인 버전 (권장)').waitFor();
+    assert.equal(await pointerCard.locator('input[type=radio]').count(),3,'latest option plus two approved versions');
+    assert.equal(await pointerCard.getByLabel('버전 1.0.0',{exact:false}).isChecked(),true,'the pinned version is preselected');
+    const previousViewport=page.viewportSize();
+    await page.setViewportSize({width:360,height:800});
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'no horizontal scroll at 360px');
+    if(previousViewport)await page.setViewportSize(previousViewport);
+    await pointerCard.getByLabel('항상 최신 승인 버전 (권장)').check();
+    await dismissNotice();
+    await pointerCard.getByRole('button',{name:'적용',exact:true}).click();
+    await pointerCard.getByText('최신 승인 버전을 따라갑니다 · 지금 버전 1.1.0',{exact:true}).waitFor();
+    assert.deepEqual(versionPost,{follow:'latest'});
+    pointerShown=false;
+    await page.evaluate(()=>document.getElementById('game-status-refresh').click());
+    await pointerCard.waitFor({state:'detached'});
     await page.getByRole('tab',{name:'수업 운영',exact:true}).click();
     const builtInCard=page.locator('#games .card').filter({has:page.getByRole('heading',{name:'서랍 정리',exact:true})});
     await builtInCard.getByRole('button',{name:'학급 방 열기 · QR/코드 만들기'}).click();

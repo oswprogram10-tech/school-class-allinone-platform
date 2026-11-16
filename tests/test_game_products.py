@@ -507,6 +507,45 @@ class ProductVersionTests(ProductTestBase):
         self.assertEqual(error.exception.code, "GAME_STORAGE_QUOTA_EXCEEDED")
 
 
+    def test_status_shows_latest_version_for_pointers_and_marks_only_direct_copies_legacy_private(self):
+        _, share_1 = self.release("mod-st", "1.0.0")
+        installed = self.install_share(TEACHER_B, share_1)["install_id"]
+        self.release("mod-st", "1.1.0", body="둘째")
+        self.games.set_module_version(TEACHER_B, installed, {"pin": "1.0.0"})
+        gs._clear_pointer_cache()
+        row = [g for g in self.games.get_status(TEACHER_B)["games"] if g["id"] == installed][0]
+        self.assertEqual((row["follow"], row["pinned_version"], row["version"], row["latest_version"]),
+                         ("pinned", "1.0.0", "1.0.0", "1.1.0"))
+        self.assertNotIn("legacy_private", row)
+
+        raw = gv.make_static_zip("mod-direct-st", body="직접")
+        with mock.patch.object(self.games, "_assess_package_source", return_value={
+                "inspection": self.games.inspect_package({"package_base64": base64.b64encode(raw).decode()}),
+                "content_hash": gs._package_content_hash(raw), "source_type": "trusted_signature",
+                "catalog_id": None, "signature_status": "verified", "signature_key_id": None}):
+            direct = self.games.install_module(TEACHER_A, {"package_base64": base64.b64encode(raw).decode()})
+        rows = {g["id"]: g for g in self.games.get_status(TEACHER_A)["games"]}
+        self.assertIs(rows[direct["install_id"]].get("legacy_private"), True)
+        self.assertNotIn("latest_version", rows[direct["install_id"]])
+
+        sub_id, _ = self.release("mod-old-st", "1.0.0")
+        pid = gs._product_id("t_cloud_1", "mod-old-st")
+        self.db.collection("gameVersions").document(f"{pid}__1.0.0").delete()
+        self.db.collection("gameSubmissions").document(sub_id).update({"product_id": None, "version_id": None})
+        copy_install = self.games.install_submission(TEACHER_A, sub_id, {"reviewed": True})["install_id"]
+        rows = {g["id"]: g for g in self.games.get_status(TEACHER_A)["games"]}
+        self.assertNotIn("legacy_private", rows[copy_install])
+
+    def test_status_latest_version_is_none_when_nothing_is_approved(self):
+        sub_id, share_id = self.release("mod-st-none", "1.0.0")
+        installed = self.install_share(TEACHER_B, share_id)["install_id"]
+        self.revoke(sub_id)
+        gs._clear_pointer_cache()
+        row = [g for g in self.games.get_status(TEACHER_B)["games"] if g["id"] == installed][0]
+        self.assertIsNone(row["latest_version"])
+        self.assertEqual(row["module_status"], "revoked")
+
+
 class MigrationScriptTests(ProductTestBase):
     def legacy_world(self):
         """An approved, shared and installed game as it was before products existed."""
@@ -583,6 +622,119 @@ class MigrationScriptTests(ProductTestBase):
         with self.assertRaises(IdentityError) as error:
             gs._resolve_pointer(self.db, self.module(installed))
         self.assertEqual(error.exception.code, "GAME_REVOKED")
+
+    def test_apply_keeps_the_old_fields_in_legacy_copy(self):
+        sub_id, installed, own, pid = self.legacy_world()
+        before = {m: self.module(m) for m in (installed, own)}
+        migrate.run(self.games, apply=True)
+        for module_id, old in before.items():
+            copy_ = self.module(module_id)["legacy_copy"]
+            expected = {k: old[k] for k in migrate.LEGACY_COPY_FIELDS if k in old}
+            self.assertEqual(copy_, expected)
+            self.assertEqual(copy_["storage_layout"], "versioned")
+            self.assertIn("storage_prefix", copy_)
+            self.assertIn("package_bytes", copy_)
+
+    def test_revert_dry_run_writes_nothing_and_counts(self):
+        self.legacy_world()
+        migrate.run(self.games, apply=True)
+        before = self.snapshot()
+        report = migrate.revert(self.games, apply=False)
+        self.assertEqual(self.snapshot(), before)
+        self.assertEqual(report["mode"], "revert-dry-run")
+        self.assertEqual((report["modules"]["to_revert"], report["modules"]["reverted"]), (2, 0))
+
+    def test_revert_apply_restores_the_old_documents_and_serves_from_the_old_path(self):
+        sub_id, installed, own, pid = self.legacy_world()
+        before = {m: self.module(m) for m in (installed, own)}
+        migrate.run(self.games, apply=True)
+        report = migrate.revert(self.games, apply=True)
+        self.assertEqual((report["modules"]["to_revert"], report["modules"]["reverted"]), (2, 2))
+        for module_id, old in before.items():
+            now = self.module(module_id)
+            for key in ("product_ref", "migrated_from_layout", "migrated_at", "legacy_copy"):
+                self.assertNotIn(key, now)
+            self.assertEqual(now, old)
+        self.assertTrue(self.version_doc("mod-mig", "1.0.0"), "products and versions stay")
+        grant = self.games.issue_content_grant(TEACHER_B, installed, {})
+        self.assertIn("옛 설치", self.serve(installed, grant["path"]))
+        again = migrate.revert(self.games, apply=True)
+        self.assertEqual((again["modules"]["to_revert"], again["modules"]["reverted"]), (0, 0))
+        # and it can be migrated again
+        self.assertEqual(migrate.run(self.games, apply=True)["modules"]["migrated"], 2)
+
+    def test_revert_skips_pointers_without_legacy_copy(self):
+        sub_id, installed, own, pid = self.legacy_world()
+        migrate.run(self.games, apply=True)
+        doc = self.module(installed)
+        doc.pop("legacy_copy")
+        self.db.collection("gameModules").document(installed).set(doc)
+        report = migrate.revert(self.games, apply=True)
+        self.assertEqual(report["modules"]["skipped"], [{"id": installed, "reason": "no_legacy_copy"}])
+        self.assertEqual(report["modules"]["reverted"], 1)
+        self.assertEqual(self.module(installed)["storage_layout"], "product-pointer-v1")
+
+    def test_revert_ignores_pointers_that_were_never_migrated(self):
+        _, share_id = self.release("mod-fresh", "1.0.0")
+        installed = self.install_share(TEACHER_B, share_id)["install_id"]
+        before = self.snapshot()
+        report = migrate.revert(self.games, apply=True)
+        self.assertEqual((report["modules"]["to_revert"], report["modules"]["skipped"]), (0, []))
+        self.assertEqual(self.snapshot(), before)
+        self.assertEqual(self.module(installed)["storage_layout"], "product-pointer-v1")
+
+    def test_report_counts_legacy_shares_and_private_installs(self):
+        self.legacy_world()
+        self.db.collection("gameShares").document("share-old").set({"id": "share-old", "status": "published"})
+        self.db.collection("gameModules").document("direct-1").set({
+            "id": "direct-1", "owner_id": "t_cloud_1", "status": "installed", "runtime_type": "static",
+            "storage_layout": "versioned", "version": "1.0.0", "name": "직접 올림"})
+        report = migrate.run(self.games, apply=False)
+        legacy = report["shares"]["legacy_without_submission"]
+        self.assertEqual(legacy["count"], 1)
+        self.assertEqual(legacy["ids"], ["share-old"])
+        self.assertEqual(report["modules"]["legacy_private"], 1)
+        self.assertNotIn("직접 올림", json.dumps(report, ensure_ascii=False))
+
+    def test_writing_to_a_real_project_needs_a_matching_project_confirm(self):
+        from cloud import identity
+        for argv in (["--apply"], ["--apply", "--project-confirm", "proj-b"],
+                     ["--revert", "--apply"], ["--revert", "--apply", "--project-confirm", "proj-b"]):
+            with mock.patch.dict(os.environ, {"GCLOUD_PROJECT": "proj-a"}), \
+                    mock.patch.object(identity, "IdentityService",
+                                      side_effect=AssertionError("client built")) as built, \
+                    mock.patch.object(migrate, "run") as run, mock.patch.object(migrate, "revert") as rev:
+                os.environ.pop("FIRESTORE_EMULATOR_HOST", None)
+                self.assertEqual(migrate.main(argv), 2, argv)
+                built.assert_not_called()
+                run.assert_not_called()
+                rev.assert_not_called()
+
+    def test_matching_project_confirm_and_dry_runs_go_through(self):
+        from cloud import identity
+        for argv, target in ((["--apply", "--project-confirm", "proj-a"], "run"),
+                             ([], "run"), (["--revert"], "revert"),
+                             (["--revert", "--apply", "--project-confirm", "proj-a"], "revert")):
+            with mock.patch.dict(os.environ, {"GCLOUD_PROJECT": "proj-a"}), \
+                    mock.patch.object(identity, "IdentityService"), \
+                    mock.patch.object(gs, "GameService"), \
+                    mock.patch("cloud.config.Settings"), \
+                    mock.patch.object(migrate, "run", return_value={"ok": 1}) as run, \
+                    mock.patch.object(migrate, "revert", return_value={"ok": 2}) as rev:
+                os.environ.pop("FIRESTORE_EMULATOR_HOST", None)
+                self.assertEqual(migrate.main(argv), 0, argv)
+                called = {"run": run, "revert": rev}[target]
+                called.assert_called_once()
+                self.assertEqual(called.call_args.kwargs["apply"], "--apply" in argv)
+
+    def test_emulator_host_needs_no_project_confirm(self):
+        from cloud import identity
+        with mock.patch.dict(os.environ, {"FIRESTORE_EMULATOR_HOST": "127.0.0.1:8080"}), \
+                mock.patch.object(identity, "IdentityService"), mock.patch.object(gs, "GameService"), \
+                mock.patch("cloud.config.Settings"), \
+                mock.patch.object(migrate, "run", return_value={}) as run:
+            self.assertEqual(migrate.main(["--apply"]), 0)
+            run.assert_called_once()
 
     def test_refuses_to_run_without_an_explicit_target(self):
         with mock.patch.dict(os.environ, {}, clear=False):
