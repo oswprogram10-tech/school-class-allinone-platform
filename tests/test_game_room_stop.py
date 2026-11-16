@@ -354,6 +354,8 @@ class RoomStopEmulatorTests(GameEmulatorFixture, unittest.TestCase):
         other = self.create_student(teacher, room["id"], name="합성 학생 둘", number="02")
         self.rooms.append(f"{game_id}__{room['id']}")
         self.scopes.append(f"{game_id}__{room['id']}")
+        if game_id in gs.BUILTIN_GAMES:  # built-ins must be in the teacher's console before a room opens
+            self.assertEqual(self.call(f"/api/games/{game_id}/library-add", "POST", {}, teacher["cookie"])[0], 200)
         return teacher, room["id"], student, other
 
     def start(self, teacher, class_id, game_id="fraction_blitz"):
@@ -459,7 +461,8 @@ class RoomStopEmulatorTests(GameEmulatorFixture, unittest.TestCase):
         self.start(teacher, class_id, "alley8")
         with self.assertRaises(IdentityError) as error:
             bridge.authorize(request)
-        self.assertEqual(error.exception.code, "ENGINE_SESSION_REVOKED")
+        # The restart clears participants, so the room scope check fails first.
+        self.assertEqual(error.exception.code, "ROOM_NOT_JOINED")
 
 
 if __name__ == "__main__":
