@@ -2522,6 +2522,12 @@ class GameService:
                 raise IdentityError("승인된 제출물만 마켓플레이스에 공개할 수 있습니다.", 409, "SUBMISSION_NOT_APPROVED")
             raw = self._read_submission_archive(snap.id, sub_doc)
             assessment = self._approved_submission_assessment(snap.id, sub_doc, raw)
+            # Revoked while the package was being checked: write nothing.
+            _, latest_doc = self._load_submission(snap.id)
+            if (latest_doc.get("status") != "approved"
+                    or latest_doc.get("approval") != sub_doc.get("approval")):
+                raise IdentityError("승인이 철회되었거나 변경된 제출물은 공개할 수 없습니다.", 409,
+                                    "SHARED_GAME_SOURCE_APPROVAL_REQUIRED")
             share_record = self._publish_approved_game_share(
                 actor["id"], snap.id, sub_doc, raw, assessment, payload=payload)
             now_iso = datetime.now(timezone.utc).isoformat()
@@ -2546,8 +2552,17 @@ class GameService:
         if module.get("runtime_type") != "static":
             raise IdentityError("정적 게임 모듈만 공유할 수 있습니다.", 400, "UNSUPPORTED_RUNTIME_TYPE")
         if _is_pointer(module):
-            raise IdentityError("제품 버전으로 설치된 게임은 설치본에서 직접 공유할 수 없습니다. 제출 화면에서 공개해 주세요.",
-                                409, "SHARED_GAME_SOURCE_UNAVAILABLE")
+            # A pointer install has no files of its own: publish from the approved
+            # submission it came from, which must be this teacher's own.
+            origin_id = module.get("submission_id")
+            origin = None
+            if isinstance(origin_id, str) and origin_id:
+                origin_snap = self.db.collection("gameSubmissions").document(origin_id).get()
+                origin = origin_snap.to_dict() if origin_snap.exists else None
+            if not origin or origin.get("owner_id") != actor["id"]:
+                raise IdentityError("이 설치본은 본인의 승인된 제출물에서 온 것이 아니라 직접 공유할 수 없습니다.",
+                                    409, "SHARED_GAME_SOURCE_UNAVAILABLE")
+            return self.publish_game_share(actor, {**payload, "submission_id": origin_id})
         shared_from = module.get("shared_from") if isinstance(module.get("shared_from"), dict) else {}
         source_module_id = module.get("source_module_id") or module_id
         if shared_from.get("share_id"):
