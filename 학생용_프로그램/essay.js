@@ -3326,9 +3326,9 @@ async function openAIAuthoringModal(parent, editorCallback, current = () => ({gr
   dialog.append(header);
   let goCurriculumBtn = null;
   if (noCurriculum) {
-    const warn = el('div', null, {className: 'ai-authoring-warning', role: 'alert', style: 'background:#fff7ed; border:1px solid #fdba74; border-radius:8px; padding:12px; margin-bottom:12px;'});
+    const warn = el('div', null, {className: 'ai-authoring-warning', role: 'alert'});
     goCurriculumBtn = button('교육과정 자료 등록하러 가기', () => { dismiss(); render('curriculum'); });
-    add(warn, el('p', '교육과정 자료가 없어 지금은 문항 초안을 만들 수 없습니다. 먼저 성취기준이 담긴 교육과정 자료를 등록해 주세요.', {style: 'margin:0 0 8px; font-weight:600;'}), goCurriculumBtn);
+    add(warn, el('p', '교육과정 자료가 없어 지금은 문항 초안을 만들 수 없습니다. 먼저 성취기준이 담긴 교육과정 자료를 등록해 주세요.', {className: 'ai-authoring-warning-text'}), goCurriculumBtn);
     dialog.append(warn);
   }
 
