@@ -22,7 +22,7 @@ async function main(){
   await teacher.addInitScript(origin=>{if(window.origin===origin)localStorage.setItem('thinkgrow-meadow','off');},base);
   const page=await login(teacher,fixture.teacher,'teacher');await page.getByRole('button',{name:'임시 저장하고 나중에 설정',exact:true}).click();
   await page.getByText('입력한 설정을 임시 저장했습니다. 대시보드의 \'설정 이어서 하기\'에서 이어서 설정할 수 있습니다.',{exact:true}).waitFor();
-  await openTeacherMenuItem(page,'수업 자료','교육과정 자료');await page.getByRole('heading',{name:'성취기준 검색',exact:true}).waitFor();
+  await openTeacherMenuItem(page,'수업 자료','교육과정 자료');await page.getByRole('heading',{name:'교육과정 자료',exact:true}).waitFor();assert.equal(await page.getByRole('heading',{name:'성취기준 검색',exact:true}).count(),0,'empty state hides the search card');await page.getByRole('button',{name:'예시 파일 받기',exact:true}).waitFor();
   await page.getByText('책임은 전적으로 등록한 교사에게 있습니다.',{exact:false}).waitFor();
   const document={format:'think-grow-curriculum/v1',release:{title:'공식 자료가 아닌 합성 카탈로그',edition:'synthetic-browser-1',source_title:'합성 시험 원문',source_url:'https://example.org/synthetic',source_file_sha256:'a'.repeat(64),license_name:'합성 문구',license_url:'https://example.org/license',review_note:'비공개 합성 검수 메모'},
     standards:[{code:'SYN-BROWSER-01',body:'실험에서 살펴본 근거를 설명하는 합성 기준',subject:'과학',grade_band:'합성 학년군',content_area:'관찰',source_location:'합성 1쪽'}]};
@@ -32,7 +32,7 @@ async function main(){
   assert(await importButton.isDisabled(),'import stays disabled until both acknowledgements are checked');
   await page.locator('input[name=catalogReviewed]').check();assert(await importButton.isDisabled(),'content review alone is insufficient');
   await page.locator('input[name=catalogResponsibility]').check();assert(!await importButton.isDisabled(),'teacher responsibility acknowledgement enables import');
-  await importButton.click();await page.getByText('교육과정 자료를 저장했습니다.',{exact:true}).waitFor();
+  await importButton.click();await page.getByText('교육과정 자료를 저장했습니다.',{exact:true}).waitFor();await page.getByRole('heading',{name:'성취기준 검색',exact:true}).waitFor();
   const catalog=await api(teacher,'curriculum');assert.equal(catalog.total,1);report.checks.push('teacher previews and explicitly imports a provenance-bearing synthetic catalog');
   await openTeacherMenuItem(page,'수업 자료','문제은행·출제');
   for(const [key,value] of Object.entries({title:'브라우저 이중 기준 문항',subject:'과학',grade:'5',unit:'합성 단원'}))await page.locator('input[name='+key+']').fill(value);

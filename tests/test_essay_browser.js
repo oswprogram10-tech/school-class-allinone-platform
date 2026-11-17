@@ -1853,6 +1853,8 @@ test('A05 curriculum import clearly assigns teacher responsibility and requires 
   const initialText=all(parent).map(n=>n.textContent).join(' ');
   assert.match(initialText,/교육과정 파일은 교사가 직접 준비해야 합니다/);
   assert.match(initialText,/책임은 전적으로 등록한 교사에게 있습니다/);
+  assert.ok(all(parent).some(n=>n.tagName==='BUTTON'&&n.textContent==='예시 파일 받기'),'empty state offers the example file');
+  assert.ok(!all(parent).some(n=>n.tagName==='H2'&&['성취기준 검색','가져온 개정판'].includes(n.textContent)),'empty state hides the catalog and search cards');
   const file=all(parent).find(n=>n.tagName==='INPUT'&&n.name==='curriculumFile');
   const document={format:'think-grow-curriculum/v1',release:{title:'합성 자료',edition:'합성판'},standards:[]};
   file.files=[{size:Buffer.byteLength(JSON.stringify(document)),text:async()=>JSON.stringify(document)}];
@@ -1869,6 +1871,17 @@ test('A05 curriculum import clearly assigns teacher responsibility and requires 
   responsibility.checked=true;responsibility.onchange();assert.equal(save.disabled,false);
   await save.onclick();
   assert.equal(imports.length,1);assert.equal(imports[0].reviewed,true);
+});
+
+test('Curriculum view shows the search and catalog cards once a release exists',async()=>{
+  const h=harness(async()=>({ok:true,json:async()=>({})}),async()=>({ok:true,json:async()=>[]}),'teacher');
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../학생용_프로그램/essay-curriculum.js'),'utf8'),h.context);
+  h.context.URLSearchParams=URLSearchParams;
+  h.context.fetch=async()=>({ok:true,json:async()=>({releases:[{id:'r1',archived:false,document:{title:'합성 자료',edition:'합성판'}}],standards:[],total:0,next_offset:null})});
+  const parent=new Element('div');h.context.testParent=parent;
+  await vm.runInContext('curriculumView(testParent)',h.context);
+  const headings=all(parent).filter(n=>n.tagName==='H2').map(n=>n.textContent);
+  assert.ok(headings.includes('성취기준 검색')&&headings.includes('가져온 개정판'));
 });
 
 // UI-PLT-06: teacher work views show lists first, fold creation forms, and keep
