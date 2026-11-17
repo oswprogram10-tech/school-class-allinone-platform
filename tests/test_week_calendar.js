@@ -304,6 +304,27 @@ test('A03 teacher timetable and dated game/inquiry schedules render inside the c
   assert.equal(nodes(h, 'schedule-editor')[0].hidden, false);
 });
 
+test('H teacher schedule editor keeps each label attached to its own input', async () => {
+  const h = await openCalendar({ role: 'teacher', classes: [{ id: 'c1', name: '1반' }] });
+  const editor = nodes(h, 'schedule-editor')[0];
+  const expected = {
+    schedule_class_id: '학급', schedule_kind: '종류', schedule_title: '제목·과목', schedule_weekday: '요일',
+    schedule_period: '교시', schedule_start_time: '시작 시각', schedule_end_time: '종료 시각',
+    schedule_starts_at: '날짜·시작 시각', schedule_ends_at: '날짜·종료 시각(선택)',
+    schedule_activity_id: '연결 활동 ID(선택)', schedule_notes: '메모(선택)',
+  };
+  const inputs = all(editor).filter(node => ['INPUT', 'TEXTAREA', 'SELECT'].includes(node.tagName));
+  Object.entries(expected).forEach(([name, label]) => {
+    const input = inputs.find(node => node.name === name);
+    assert.ok(input, name);
+    assert.equal(input.parentElement.tagName, 'LABEL', name);
+    assert.ok(input.parentElement.textContent.startsWith(label), name + ' label');
+  });
+  const order = all(editor).filter(node => node.tagName === 'LABEL').map(node => node.textContent.slice(0, 2));
+  assert.equal(all(editor).find(node => node.tagName === 'H3').textContent, '시간표·활동 일정 등록');
+  assert.ok(order.length >= 11);
+});
+
 test('A03 student calendar is read-only and never shows another class schedule', async () => {
   const h = await openCalendar({
     role: 'student',

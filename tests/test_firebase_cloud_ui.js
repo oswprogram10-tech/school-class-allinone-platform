@@ -622,6 +622,37 @@ async function test(name,fn){await fn();checkNames.push(name);}
     assert.doesNotMatch(page,/innerHTML/);
     assert.doesNotMatch(page,/<script[^>]+src=/);
   });
+  await test('H course design: game select keeps unknown ids, subject/grade datalists, button emphasis',async()=>{
+    const h=harness();
+    h.set('lesson-templates',[{id:'plan1',title:'물의 상태',subject:'과학',grade_band:'3~4',overview:'관찰 수업',unit_count:1,session_count:1,has_course:true,revision:2}]);
+    h.set('course-offerings',{offerings:[]});
+    h.set('lesson-template-detail',{id:'plan1',title:'물의 상태',overview:'관찰 수업',revision:3,units:[
+      {id:'u1',title:'1단원',sessions:[{id:'s1',title:'1차시',goal:'',items:[{kind:'game',game_id:'legacy_game'}]}]}]});
+    h.set('lesson-template-materials',{problems:[],activities:[],notice:''});
+    h.set('curriculum',{standards:[]});
+    await h.run('coursesView(mount)');
+    assert.equal(h.field('course_new_subject').list,'course-new-subject-options');
+    assert.equal(h.field('course_new_grade').list,'course-new-grade-options');
+    const listValues=id=>h.mount.querySelectorAll('datalist').find(d=>d.id===id).children.map(o=>o.value);
+    assert.ok(listValues('course-new-subject-options').includes('과학'));
+    assert.deepEqual(listValues('course-new-grade-options'),['초등 1~2학년','초등 3~4학년','초등 5~6학년','중학교 1~3학년','고등학교']);
+    await h.click('수업 설계 열기');
+    const kind=h.field('course_kind');kind.value='game';kind.onchange();
+    const game=h.field('course_game_id');
+    assert.equal(game.tagName,'select');
+    const ids=game.children.map(o=>o.value);
+    assert.deepEqual(ids,['','alley8','donut','pico','runner','fraction_blitz','legacy_game']);
+    game.value='donut';
+    const secondary=label=>h.mount.querySelectorAll('button').filter(b=>b.textContent===label);
+    ['위로','아래로','단원 삭제','차시 삭제','삭제'].forEach(label=>{
+      const found=secondary(label);assert.ok(found.length,label);
+      found.forEach(b=>assert.equal(b.className,'secondary',label));
+    });
+    ['단원 추가','차시 추가','수업 설계 저장'].forEach(label=>{
+      const found=secondary(label);assert.ok(found.length,label);
+      found.forEach(b=>assert.equal(b.className,'button-primary',label));
+    });
+  });
   await test('B08 course design: teacher orders units/sessions and publishes to a class; student sees only provable assignment progress',async()=>{
     const h=harness();
     let saved=null, published=null;

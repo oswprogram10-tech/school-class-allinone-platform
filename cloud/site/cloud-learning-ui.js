@@ -4,6 +4,8 @@
 const CloudLearningUI = (() => {
   const rawApi = api;
   const list = value => Array.isArray(value) ? value : [];
+  const COURSE_GAME_OPTIONS = [['alley8', '8번 골목 (alley8)'], ['donut', '도넛 마스터 (donut)'], ['pico', '피코 탐험대 (pico)'], ['runner', '에듀 러너 3D (runner)'], ['fraction_blitz', '분수 대작전 (기본)']];
+  const COURSE_GRADE_BAND_OPTIONS = ['초등 1~2학년', '초등 3~4학년', '초등 5~6학년', '중학교 1~3학년', '고등학교'];
   const query = (action, values) => action + '?' + new URLSearchParams(values);
   const can = action => {
     const room = classes.find(c => c.id === classId);
@@ -705,7 +707,7 @@ const CloudLearningUI = (() => {
         const gBox = card(parent, '게임 연계 성찰 과제 배포 — "생각 한 스푼"');
         empty(gBox, '미니게임 활동 후 배운 개념이나 협동 경험을 기록하는 성찰 글쓰기 과제를 학급에 배포합니다.');
         const gameSelect = field(gBox, '연계 게임', 'gameRefId', '', 'select');
-        [['alley8', '8번 골목 (alley8)'], ['donut', '도넛 마스터 (donut)'], ['pico', '피코 탐험대 (pico)'], ['runner', '에듀 러너 3D (runner)'], ['fraction_blitz', '분수 대작전 (기본)']].forEach(([k, l]) => option(gameSelect, k, l));
+        COURSE_GAME_OPTIONS.forEach(([k, l]) => option(gameSelect, k, l));
         const gTitle = field(gBox, '과제 제목', 'gameRefTitle', '생각 한 스푼 — 게임에서 배운 점');
         const gPrompt = field(gBox, '성찰 질문', 'gameRefPrompt', '게임을 하면서 새롭게 알게 된 사실이나 친구와 협동한 경험을 적어 보세요.', 'textarea');
         gBox.append(button('학급에 "생각 한 스푼" 과제 배포', async () => {
@@ -771,6 +773,13 @@ const CloudLearningUI = (() => {
     const newTitle=field(createBox,'수업 이름','course_new_title','');
     const newSubject=field(createBox,'교과 (선택)','course_new_subject','');
     const newGrade=field(createBox,'학년군 (선택)','course_new_grade','');
+    newSubject.setAttribute('list','course-new-subject-options');
+    newGrade.setAttribute('list','course-new-grade-options');
+    const subjectChoices=el('datalist',null,{id:'course-new-subject-options'});
+    SUBJECT_OPTIONS.forEach(value=>subjectChoices.append(el('option',null,{value})));
+    const gradeChoices=el('datalist',null,{id:'course-new-grade-options'});
+    COURSE_GRADE_BAND_OPTIONS.forEach(value=>gradeChoices.append(el('option',null,{value})));
+    createBox.append(subjectChoices,gradeChoices);
     createBox.append(button('수업 만들기',async()=>{
       if(!newTitle.value.trim()) throw new Error('수업 이름을 입력해 주세요.');
       const result=await api('course-plan-create',{
@@ -912,7 +921,13 @@ const CloudLearningUI = (() => {
             const select=field(refBox,'탐구 활동','course_activity','','select'); activityOptions(select,'');
             readRef=()=>select.value?{kind:'inquiry',activity_id:select.value}:null;
           }else if(kind.value==='game'){
-            const game=field(refBox,'게임 ID','course_game_id','');
+            const game=field(refBox,'게임','course_game_id','','select');
+            option(game,'','게임을 선택하세요');
+            COURSE_GAME_OPTIONS.forEach(([id,label])=>option(game,id,label));
+            const knownGames=new Set(COURSE_GAME_OPTIONS.map(([id])=>id));
+            units.forEach(unit=>list(unit.sessions).forEach(session=>list(session.items).forEach(existing=>{
+              if(existing.kind==='game'&&existing.game_id&&!knownGames.has(existing.game_id)){knownGames.add(existing.game_id);option(game,existing.game_id,existing.game_id);}
+            })));
             const reflection=field(refBox,'성찰 문제 (선택)','course_reflection','','select'); problemOptions(reflection,'',true);
             readRef=()=>{
               if(!game.value.trim())return null;
@@ -949,9 +964,9 @@ const CloudLearningUI = (() => {
           unitTitle.oninput=()=>{unit.title=unitTitle.value;dirty=true;};
           const unitTools=el('div',null,{className:'toolbar'});
           unitTools.append(
-            button('위로',()=>{if(unitIndex>0){units.splice(unitIndex-1,0,units.splice(unitIndex,1)[0]);dirty=true;renderUnits();}}),
-            button('아래로',()=>{if(unitIndex<units.length-1){units.splice(unitIndex+1,0,units.splice(unitIndex,1)[0]);dirty=true;renderUnits();}}),
-            button('단원 삭제',async()=>{if(!await appConfirm('이 단원과 차시 구성을 삭제할까요? 저장 전에는 서버에 반영되지 않습니다.',{okLabel:'삭제',danger:true}))return;units.splice(unitIndex,1);dirty=true;renderUnits();})
+            button('위로',()=>{if(unitIndex>0){units.splice(unitIndex-1,0,units.splice(unitIndex,1)[0]);dirty=true;renderUnits();}},true),
+            button('아래로',()=>{if(unitIndex<units.length-1){units.splice(unitIndex+1,0,units.splice(unitIndex,1)[0]);dirty=true;renderUnits();}},true),
+            button('단원 삭제',async()=>{if(!await appConfirm('이 단원과 차시 구성을 삭제할까요? 저장 전에는 서버에 반영되지 않습니다.',{okLabel:'삭제',danger:true}))return;units.splice(unitIndex,1);dirty=true;renderUnits();},true)
           );
           unitCard.append(unitTools);
           const sessionsBox=el('div'); unitCard.append(sessionsBox);
@@ -964,9 +979,9 @@ const CloudLearningUI = (() => {
             sessionGoal.oninput=()=>{session.goal=sessionGoal.value;dirty=true;};
             const tools=el('div',null,{className:'toolbar'});
             tools.append(
-              button('위로',()=>{if(sessionIndex>0){unit.sessions.splice(sessionIndex-1,0,unit.sessions.splice(sessionIndex,1)[0]);dirty=true;renderUnits();}}),
-              button('아래로',()=>{if(sessionIndex<unit.sessions.length-1){unit.sessions.splice(sessionIndex+1,0,unit.sessions.splice(sessionIndex,1)[0]);dirty=true;renderUnits();}}),
-              button('차시 삭제',async()=>{if(!await appConfirm('이 차시를 삭제할까요?',{okLabel:'삭제',danger:true}))return;unit.sessions.splice(sessionIndex,1);dirty=true;renderUnits();})
+              button('위로',()=>{if(sessionIndex>0){unit.sessions.splice(sessionIndex-1,0,unit.sessions.splice(sessionIndex,1)[0]);dirty=true;renderUnits();}},true),
+              button('아래로',()=>{if(sessionIndex<unit.sessions.length-1){unit.sessions.splice(sessionIndex+1,0,unit.sessions.splice(sessionIndex,1)[0]);dirty=true;renderUnits();}},true),
+              button('차시 삭제',async()=>{if(!await appConfirm('이 차시를 삭제할까요?',{okLabel:'삭제',danger:true}))return;unit.sessions.splice(sessionIndex,1);dirty=true;renderUnits();},true)
             );
             sessionCard.append(tools);
             const itemsBox=card(sessionCard,'연결된 자료');
@@ -974,7 +989,7 @@ const CloudLearningUI = (() => {
             (session.items||[]).forEach((item,itemIndex)=>{
               const itemRow=el('div',null,{className:'toolbar'});
               itemRow.append(el('p',itemSummary(item)));
-              itemRow.append(button('삭제',()=>{session.items.splice(itemIndex,1);dirty=true;renderUnits();}));
+              itemRow.append(button('삭제',()=>{session.items.splice(itemIndex,1);dirty=true;renderUnits();},true));
               itemsBox.append(itemRow);
             });
             addItemBuilder(sessionCard,session);
@@ -984,13 +999,13 @@ const CloudLearningUI = (() => {
             unit.sessions=unit.sessions||[];
             unit.sessions.push({id:'',title:newSessionTitle.value.trim()||'새 차시',items:[]});
             dirty=true;renderUnits();
-          },true));
+          }));
         });
         const newUnitTitle=field(unitsBox,'새 단원 이름','course_new_unit','');
         unitsBox.append(button('단원 추가',()=>{
           units.push({id:'',title:newUnitTitle.value.trim()||'새 단원',sessions:[]});
           dirty=true;renderUnits();
-        },true));
+        }));
         stateLine.textContent=dirty?'저장하지 않은 변경이 있습니다.':'저장된 상태입니다.';
       }
 
@@ -1003,7 +1018,7 @@ const CloudLearningUI = (() => {
         units=JSON.parse(JSON.stringify(list(detail.units)));
         dirty=false;renderUnits();
         notice('수업 설계를 저장했습니다. 학급에 공개하면 학생 화면에 반영됩니다.');
-      },true));
+      }));
       renderUnits();
       panel.scrollIntoView({behavior:'smooth',block:'start'});
     }
