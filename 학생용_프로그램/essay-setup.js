@@ -1,7 +1,7 @@
 'use strict';
 // Teacher preferences are account-scoped; readiness is explicitly self-reported.
 let teacherSetup=null;
-const setupPolicyLabels=[['purpose','수집·이용 목적'],['items','처리할 개인정보 항목'],['retention','개인정보 보유 기간'],['contact','열람·정정·삭제 문의 담당자/연락 창구'],['deletion_procedure','삭제 요청·승인·처리 절차'],['backup_retention','백업 보유 기간·별도 보관 절차'],['consent_procedure','학교에 필요한 동의·확인 절차'],['confirmation_note','정책 확인 근거 (학교 안내·담당자 확인 등)']];
+// setupPolicyLabels lives in essay-extra.js, which both the teacher and student bundles load.
 async function onboardingView(parent) {
   teacherSetup=await api('teacher-setup');const savedSetup=teacherSetup,doc=savedSetup.document;
   const box=card(parent,savedSetup.completed?'내 운영 설정':'처음 사용하기 · 교사 개인 운영 설정');

@@ -7,21 +7,21 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    .quest-page{display:grid;gap:18px}.quest-card{padding:20px;border:1px solid #dfe7ec;border-radius:14px;background:#fff}
-    .quest-card h2,.quest-card h3{margin:0 0 8px}.quest-help{color:#687985;line-height:1.65;font-size:13px}
-    .quest-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.quest-page label{display:grid;gap:6px;font-size:13px;font-weight:650;color:#455762}
-    .quest-page input,.quest-page select,.quest-page textarea{min-height:38px;border:1px solid #d7e0e6;border-radius:8px;padding:8px 10px;font:inherit;background:#fff;color:#243440}
+    .quest-page{display:grid;gap:18px}.quest-card{padding:20px}
+    .quest-card h2,.quest-card h3{margin:0 0 8px}.quest-help{color:var(--muted);line-height:1.65;font-size:13px}
+    .quest-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.quest-page label{display:grid;gap:6px;font-size:13px;font-weight:650;color:var(--ink)}
+    .quest-page input,.quest-page select,.quest-page textarea{min-height:38px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;background:var(--surface);color:var(--ink)}
     .quest-nodes-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));gap:16px;margin-top:14px}
-    .quest-node-box{padding:14px;border:2px solid #e2e8f0;border-radius:12px;background:#f8fafc;position:relative}
-    .quest-node-start{border-color:#3b82f6;background:#eff6ff}
-    .quest-node-terminal{border-color:#10b981;background:#ecfdf5}
+    .quest-node-box{padding:14px;border:2px solid var(--line);border-radius:12px;background:var(--surface-muted);position:relative}
+    .quest-node-start{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+    .quest-node-terminal{border-color:#10b981;background:rgba(16,185,129,.14)}
     .quest-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600}
     .quest-badge-start{background:#3b82f6;color:#fff}
     .quest-badge-end{background:#10b981;color:#fff}
     .quest-choices-list{display:grid;gap:8px;margin-top:10px}
-    .quest-choice-item{padding:8px 10px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+    .quest-choice-item{padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;font-size:13px;display:flex;justify-content:space-between;align-items:center}
     .quest-choice-correct{border-left:4px solid #10b981}
-    .quest-choice-branch{font-size:11px;color:#64748b}
+    .quest-choice-branch{font-size:11px;color:var(--muted)}
     .quest-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
     .quest-notice{padding:12px 14px;border-radius:9px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;font-size:13px;line-height:1.6}
     .quest-player-card{padding:24px;border:2px solid #6366f1;border-radius:16px;background:#fff;box-shadow:0 4px 12px rgba(99,102,241,0.08);max-width:700px;margin:0 auto}
@@ -40,6 +40,12 @@
   const activeClasses = () => (Array.isArray(classes) ? classes.filter(item => item.active !== false) : []);
   const safeList = value => Array.isArray(value) ? value : [];
 
+  // el(tag, text, props) takes props as its 3rd argument, so a control has to be appended.
+  function labelled(text, control) {
+    const wrap = el('label', text);
+    wrap.append(control);
+    return wrap;
+  }
   function section(parent, title, description) {
     const box = card(parent, title);
     if (description) box.append(el('p', description, {className:'quest-help'}));
@@ -127,7 +133,7 @@
     const searchControls = el('div', null, {className:'quest-controls', style:'margin-bottom:12px;'});
     const searchInput = el('input', null, {type:'search', placeholder:'자료명 또는 교과 검색'});
     const searchBtn = button('검색', () => loadShared(searchInput.value));
-    searchControls.append(el('label', '검색어', searchInput), searchBtn);
+    searchControls.append(labelled('검색어', searchInput), searchBtn);
     sharedCard.append(searchControls);
 
     const sharedListDiv = el('div', null, {style:'display:grid;gap:12px;'});
@@ -148,7 +154,7 @@
       }
 
       materials.forEach(m => {
-        const item = el('div', null, {className:'quest-node-box', style:'display:flex;justify-content:space-between;align-items:center;background:#fff;'});
+        const item = el('div', null, {className:'quest-node-box', style:'display:flex;justify-content:space-between;align-items:center;background:var(--surface);'});
         const info = el('div', null);
         info.append(el('strong', m.title, {style:'font-size:15px;'}),
                     el('p', `[${m.subject}] 카드 ${m.nodes_count}개 | ${m.is_shared ? '공유 중' : '비공개'} | 개정 ${m.revision}판`,
@@ -187,7 +193,7 @@
       }
 
       shared.forEach(s => {
-        const item = el('div', null, {className:'quest-node-box', style:'display:flex;justify-content:space-between;align-items:center;background:#fff;'});
+        const item = el('div', null, {className:'quest-node-box', style:'display:flex;justify-content:space-between;align-items:center;background:var(--surface);'});
         const info = el('div', null);
         info.append(el('strong', s.title, {style:'font-size:15px;'}),
                     el('p', `[${s.subject}] 카드 ${s.nodes_count}개 | 작성자: ${s.owner_id}`,
@@ -213,7 +219,7 @@
         style:'position:fixed;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;'
       });
       const box = el('div', null, {
-        style:'background:#fff;border-radius:14px;padding:24px;width:100%;max-width:850px;max-height:90vh;overflow-y:auto;display:grid;gap:14px;'
+        style:'background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:24px;width:100%;max-width:850px;max-height:90vh;overflow-y:auto;display:grid;gap:14px;'
       });
       modal.append(box);
 
@@ -249,9 +255,9 @@
       const subjectInput = el('input', null, {value: data.subject || '과학'});
       const descInput = el('textarea', null, {value: data.description || '', rows: 2, placeholder:'탐구 상황과 목표 설명'});
 
-      box.append(el('label', '자료 제목', titleInput));
-      box.append(el('label', '교과', subjectInput));
-      box.append(el('label', '자료 설명', descInput));
+      box.append(labelled('자료 제목', titleInput));
+      box.append(labelled('교과', subjectInput));
+      box.append(labelled('자료 설명', descInput));
 
       const nodesSection = el('div', null, {style:'display:grid;gap:12px;margin-top:10px;'});
       nodesSection.append(el('h3', '카드 및 분기 구성 (최대 30개)'));
@@ -337,7 +343,7 @@
         style:'position:fixed;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;'
       });
       const box = el('div', null, {
-        style:'background:#fff;border-radius:14px;padding:24px;width:100%;max-width:480px;display:grid;gap:14px;'
+        style:'background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:24px;width:100%;max-width:480px;display:grid;gap:14px;'
       });
       modal.append(box);
 
@@ -346,7 +352,7 @@
 
       const sel = el('select', null);
       rooms.forEach(r => sel.append(el('option', r.name || r.id, {value: r.id})));
-      box.append(el('label', '배정할 학급 선택', sel));
+      box.append(labelled('배정할 학급 선택', sel));
 
       const footer = el('div', null, {className:'quest-actions', style:'justify-content:flex-end;margin-top:12px;'});
       footer.append(button('취소', () => modal.remove()));
@@ -377,10 +383,10 @@
     classRooms.forEach(room => roomSelect.append(el('option', room.name || room.id, {value: room.id})));
     if (classId && classRooms.some(r => r.id === classId)) roomSelect.value = classId;
 
-    controls.append(el('label', '내 학급', roomSelect));
+    controls.append(labelled('내 학급', roomSelect));
 
     const matInput = el('input', null, {placeholder:'퀘스트 자료 ID (선생님 제공)', style:'width:220px;'});
-    controls.append(el('label', '퀘스트 코드/ID', matInput));
+    controls.append(labelled('퀘스트 코드/ID', matInput));
 
     const startBtn = button('퀘스트 입장', () => loadQuestPlay());
     controls.append(startBtn);

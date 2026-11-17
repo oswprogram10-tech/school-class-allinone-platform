@@ -4,12 +4,12 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    .attendance-page{display:grid;gap:18px}.attendance-card{padding:20px;border:1px solid #dfe7ec;border-radius:14px;background:#fff}
-    .attendance-card h2,.attendance-card h3{margin:0 0 8px}.attendance-help{color:#687985;line-height:1.65;font-size:13px}
-    .attendance-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.attendance-page label{display:grid;gap:6px;font-size:13px;font-weight:650;color:#455762}
-    .attendance-page input,.attendance-page select{min-height:40px;border:1px solid #d7e0e6;border-radius:8px;padding:9px 11px;font:inherit;background:#fff;color:#243440}
-    .attendance-list{display:grid;gap:8px;margin-top:14px}.attendance-row{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:12px;align-items:center;padding:9px 11px;border:1px solid #edf1f3;border-radius:9px;background:#fbfdfe}
-    .attendance-row strong{font-size:14px}.attendance-row small{display:block;color:#74848e;font-weight:400}.attendance-row select{width:100%}
+    .attendance-page{display:grid;gap:18px}.attendance-card{padding:20px}
+    .attendance-card h2,.attendance-card h3{margin:0 0 8px}.attendance-help{color:var(--muted);line-height:1.65;font-size:13px}
+    .attendance-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.attendance-page label{display:grid;gap:6px;font-size:13px;font-weight:650;color:var(--ink)}
+    .attendance-page input,.attendance-page select{min-height:40px;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:inherit;background:var(--surface);color:var(--ink)}
+    .attendance-list{display:grid;gap:8px;margin-top:14px}.attendance-row{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:12px;align-items:center;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--surface-muted)}
+    .attendance-row strong{font-size:14px}.attendance-row small{display:block;color:var(--muted);font-weight:400}.attendance-row select{width:100%}
     .attendance-notice{padding:12px 14px;border-radius:9px;background:#fff8e8;border:1px solid #f0dfb5;color:#6d5a2f;font-size:13px;line-height:1.6}
     .attendance-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
     @media(max-width:640px){.attendance-row{grid-template-columns:1fr}.attendance-card{padding:16px}}
@@ -34,12 +34,12 @@
       beforeNavigate = async()=>{};
       cleanup(); cleanup=()=>{};
     } catch (error) { showError(error); return; }
-    setNavContext('수업하기','오늘 출결 참고');
+    setNavContext(group, label);
     const root = $('workspace');
     if (!root) return;
     root.replaceChildren();
     const context = el('div', null, {className:'page-context'});
-    context.append(el('span','수업하기'),el('span','/',{className:'context-separator'}),el('strong','오늘 출결 참고'));
+    context.append(el('span',navContext.group),el('span','/',{className:'context-separator'}),el('strong',navContext.label));
     const content = el('div', null, {className:'utility-view attendance-page'});
     add(root, context, content);
     await renderAttendance(content);
@@ -51,7 +51,7 @@
   }
 
   function card(parent,title,description) {
-    const section=el('section',null,{className:'attendance-card'});
+    const section=el('section',null,{className:'card attendance-card'});
     section.append(el('h2',title));
     if(description)section.append(el('p',description,{className:'attendance-help'}));
     parent.append(section);return section;

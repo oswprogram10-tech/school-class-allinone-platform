@@ -187,7 +187,7 @@ const CloudLearningUI = (() => {
     });
     await section(aiHost, '학교 개인정보 안내', async box => {
       const policy = await api('policy');
-      for (const key of ['purpose','items','retention','contact','deletion_procedure','backup_retention','consent_procedure','notice']) if (policy[key]) box.append(el('p', policy[key]));
+      { const list = policyNoticeList(policy); if (list) box.append(list); }
       empty(box, policy.approved?'학교 정책 확인 기록이 있습니다.':'학교 정책이 아직 확정되지 않았습니다.');
       box.append(button('학교 정책 확인·수정', () => render('setup'), true));
     });
@@ -230,7 +230,7 @@ const CloudLearningUI = (() => {
   async function studentPrivacy(parent) {
     await beforeNavigate(); beforeNavigate = async () => {}; cleanup(); parent.replaceChildren();
     const box = card(parent, '개인정보 안내·내 요청'), policy = await api('policy');
-    for (const key of ['purpose','items','retention','contact','deletion_procedure','backup_retention','consent_procedure','notice']) if (policy[key]) box.append(el('p', policy[key]));
+    { const list = policyNoticeList(policy); if (list) box.append(list); }
     if (!policy.approved) empty(box, '학교 정책이 아직 확정되지 않았습니다. 선생님에게 문의해 주세요.');
     const rooms = await api('memberships'), room = field(box, '소속 학급', 'privacyClass', '', 'select');
     rooms.forEach(c => option(room, c.id, c.name));

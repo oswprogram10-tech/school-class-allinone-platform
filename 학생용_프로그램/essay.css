@@ -6635,3 +6635,8 @@ body.teacher-work-view #workspace .assignment-bundle-card .assignment-main h3 { 
 .grade-position { margin: 0 0 8px; font-size: 13px; }
 .grade-level-guide { margin: 4px 0 12px; font-size: 13px; color: var(--tg-text-muted); }
 .grade-level-guide ul { margin: 4px 0 0; padding-left: 20px; }
+
+/* 학교 개인정보 안내: 이름 / 값 목록 */
+.policy-list { display: grid; gap: 4px; margin: 8px 0 14px; }
+.policy-list dt { margin: 10px 0 0; font-weight: 700; color: var(--ink); }
+.policy-list dd { margin: 0; color: var(--ink); line-height: 1.65; overflow-wrap: anywhere; white-space: pre-wrap; }

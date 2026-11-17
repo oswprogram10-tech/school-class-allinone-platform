@@ -32,6 +32,12 @@
   const activeClasses = () => (Array.isArray(classes) ? classes.filter(item => item.active !== false) : []);
   const safeList = value => Array.isArray(value) ? value : [];
 
+  // el(tag, text, props) takes props as its 3rd argument, so a control has to be appended.
+  function labelled(text, control) {
+    const wrap = el('label', text);
+    wrap.append(control);
+    return wrap;
+  }
   function section(parent, title, description) {
     const box = card(parent, title);
     if (description) box.append(el('p', description, {className:'tutor-help'}));
@@ -119,7 +125,7 @@
     rooms.forEach(r => option(roomSelect, r.id, r.name));
     if (classId && rooms.some(r => r.id === classId)) roomSelect.value = classId;
 
-    controls.append(el('label', '학급', roomSelect));
+    controls.append(labelled('학급', roomSelect));
     pickerBox.append(controls);
 
     note(root, '안전 및 개인정보 보호: 학생 실명과 학번은 AI 프롬프트에 전송되지 않으며, 대화 기록은 교사 검토 목적으로 학급 내 보존되고 언제든 즉시 삭제할 수 있습니다.');
