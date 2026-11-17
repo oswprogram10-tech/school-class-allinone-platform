@@ -246,9 +246,10 @@ class PlaySessionTests(SdkBridgeBase):
         self.assertEqual((latest["sdk_major"], latest["permissions"], latest["game_version"]), (None, [], "1.1.0"))
 
     def test_built_in_game_has_no_sdk(self):
-        db_room = self.db.collection("gameRooms").document(f"drawer-sort__{CLASS_B}")
+        # An engine game (the product built-ins run only from a pinned product version since T5).
+        db_room = self.db.collection("gameRooms").document(f"pico__{CLASS_B}")
         db_room.set({"status": "running", "run_id": "run-b", "participants": {STUDENT["id"]: {"name": "합성 학생", "run_id": "run-b"}}})
-        info = self.games.get_play_session(STUDENT, "drawer-sort", CLASS_B)
+        info = self.games.get_play_session(STUDENT, "pico", CLASS_B)
         self.assertEqual((info["sdk_major"], info["permissions"], info["game_version"]), (None, [], None))
 
 

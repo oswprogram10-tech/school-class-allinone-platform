@@ -236,37 +236,8 @@ async function qrLogin(ctx, student, lesson) {
     assert.equal(await forbiddenViewer.locator('canvas[data-rendered=true]').count(), 0);
     await forbiddenViewer.close();
     checked('inquiry join and real PDF/PPTX uploads; PPTX text presentation; PDF canvas ink rendered; raw sandbox preserved; foreign viewer denied');
-    current = 'mini-game real play and retry';
-    for (const game of ['fraction_blitz', 'word_match']) {
-      const room = await api(a, '/api/games/' + game + '/start', {class_id: fixture.classes.a.id});
-      const play = await student.newPage();
-      if(game === 'fraction_blitz') await play.clock.install();
-      await play.goto(fixture.origin + '/game-entry.html#' + new URLSearchParams({game, class_id: fixture.classes.a.id, room_code: room.room_code}));
-      await play.getByRole('button', {name: '게임에 입장하기'}).click();
-      await play.locator('#startScreen button:not([disabled])').waitFor();
-      await play.locator('#startScreen button').click();
-      await eventually(async () => (await api(a, '/api/games/' + game + '/mini-scores?class_id=' + fixture.classes.a.id)).scores.length === 1, 'mini start saved');
-      if (game === 'fraction_blitz') {
-        await play.locator('.choice-btn').first().click();
-        await play.clock.runFor(65000);
-      } else {
-        const ids = await play.locator('#grid .tile').evaluateAll(tiles => [...new Set(tiles.map(tile => tile.dataset.id))]);
-        // Real UI/network failure, not a fulfilled fake server response.
-        await student.setOffline(true);
-        const pair = play.locator('.tile[data-id="' + ids[0] + '"]'); await pair.nth(0).click(); await pair.nth(1).click();
-        await play.getByRole('button', {name: '저장 재시도', exact: true}).waitFor();
-        await student.setOffline(false); await play.getByRole('button', {name: '저장 재시도', exact: true}).click();
-        for (const id of ids.slice(1)) { const match = play.locator('.tile[data-id="' + id + '"]'); await match.nth(0).click(); await match.nth(1).click(); }
-      }
-      await play.locator('#endScreen').waitFor({state: 'visible'});
-      await play.getByText('서버 저장 완료 · 학생 기기 보고 점수이며 공식 평가 점수가 아닙니다.', {exact: true}).waitFor();
-      const scores = await api(a, '/api/games/' + game + '/mini-scores?class_id=' + fixture.classes.a.id);
-      assert.equal(scores.scores[0].status, 'finished'); assert.equal(scores.official_grade, false);
-      await api(b, '/api/games/' + game + '/mini-scores?class_id=' + fixture.classes.a.id, undefined, 403);
-      await play.screenshot({path: prefix + '-' + game + '-finished.png', fullPage: true});
-      await play.close(); await api(a, '/api/games/' + game + '/release', {class_id: fixture.classes.a.id});
-    }
-    checked('both mini-games played/finished in Chromium; actual offline retry; online scores stored and teacher-isolated');
+    // GAME-T5: the cookie mini-game SDK (fraction_blitz/word_match start/play/mini-scores) is gone; the two games run as
+    // platform products and are covered by the product tests (test_game_builtin_products, run_game_package_browser).
     current = 'anonymous vote and roulette';
     await ta.goto(fixture.origin + '/vote.html');
     await ta.locator('[name=title]').fill('Stage2 합성 투표'); await ta.locator('[name=options]').fill('사과\n배');

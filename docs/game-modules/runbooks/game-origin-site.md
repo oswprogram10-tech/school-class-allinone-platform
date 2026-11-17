@@ -7,11 +7,11 @@
 
 | 사이트 | 내용 | 바뀌는 점 |
 |---|---|---|
-| 앱 사이트 `schoolclassscorecheck` | 지금과 같음 (`/play/**`, `/games/**` 복사본 포함) | 없음. T단계에서 복사본을 지움 |
-| 게임 사이트 `games-<프로젝트>` (새로 만듦) | 정적 게임 4개(drawer-sort, shape-clippers, edu-road, colorful-lab)만 `/play/<게임>/…` | 강한 CSP, 앱 쿠키·앱 화면 없음 |
+| 앱 사이트 `schoolclassscorecheck` | 앱 화면과 API. 기본 게임 복사본(`/play/<4개>/**`, `/games/**`)과 옛 쿠키 SDK(`/game_sdk.js`)는 T5에서 지웠습니다 | 복사본 없음 |
+| 게임 사이트 `games-<프로젝트>` (새로 만듦) | **`404.html` 하나만**(스크립트 없음, "게임 주소가 올바르지 않습니다."). 게임 콘텐츠는 `/api/games/*/content/**` rewrite로 API가 내보냅니다 | 강한 CSP, 앱 쿠키·앱 화면 없음 |
 
 - 게임 사이트 파일은 `python scripts/firebase_prepare.py`가 `dist/firebase/games-hosting/`에 따로 만듭니다.
-  앱 페이지·앱 스크립트는 들어가지 않습니다(빌드가 검사함).
+  이제 이 폴더에는 `404.html` 한 개만 있고(T5 전에는 정적 게임 복사본과 helper 스크립트가 있었습니다), 앱 페이지·앱 스크립트는 들어가지 않습니다(빌드와 테스트가 검사함).
 - 게임 사이트 응답 헤더(모든 경로):
   - `Content-Security-Policy: sandbox allow-scripts allow-forms; default-src 'self' data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; frame-ancestors <앱 출처>; object-src 'none'; base-uri 'none'`
   - `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Cache-Control: no-cache`
@@ -21,8 +21,7 @@
   셸이 게임에 답할 때도 대상 출처를 지정할 수 없어 `'*'`로 보내므로, 답에는 세션 같은 오래가는 비밀을 넣지 않고 짧은 실행 토큰만 넣습니다.
 - 게임 사이트 응답의 `Access-Control-Allow-Origin: *`은 빼면 안 됩니다. 출처가 `null`인 페이지에서 게임 자신의
   `<script type="module" crossorigin>`이 CORS 요청이 되어, 이 헤더가 없으면 게임이 실행되지 않습니다(테스트가 확인함).
-- 학생 실행 화면(`game-play.html`)은 **아직 앱의 `/play/**`를 띄웁니다.** 게임 사이트로 바꾸는 것은 S2(실행 셸 + 실행 토큰)에서 합니다.
-  그래서 지금 게임 사이트를 배포해도 학생 화면은 바뀌지 않습니다.
+- 학생 실행 화면(`game-play.html`)은 게임 제품(업로드 게임과 기본 게임 6개)의 콘텐츠 경로만 띄웁니다. 게임 사이트 주소가 설정되어 있으면 그 주소로, 아니면 앱 출처에서 같은 강한 CSP로 띄웁니다.
 
 ## 설정 파일 하나: `cloud/game_origin.json`
 
@@ -94,8 +93,8 @@ python scripts/game_origin.py --check
 ## 5. curl로 헤더 확인
 
 ```powershell
-curl.exe -sI https://<게임 사이트 ID>.web.app/play/drawer-sort/index.html
-curl.exe -sI https://<게임 사이트 ID>.web.app/thinkgrow-game-exit.js
+curl.exe -sI https://<게임 사이트 ID>.web.app/404.html
+curl.exe -s -o NUL -w "%{http_code}`n" https://<게임 사이트 ID>.web.app/play/drawer-sort/index.html
 ```
 
 확인할 것:
@@ -109,9 +108,9 @@ curl.exe -sI https://<게임 사이트 ID>.web.app/thinkgrow-game-exit.js
   curl.exe -s -o NUL -w "%{http_code}`n" https://<게임 사이트 ID>.web.app/학생용_프로그램/essay.html
   curl.exe -s -o NUL -w "%{http_code}`n" https://<게임 사이트 ID>.web.app/game_sdk.js
   ```
-- 앱 사이트는 그대로인지: `curl.exe -sI https://schoolclassscorecheck.web.app/play/drawer-sort/index.html`의 CSP가 배포 전과 같음.
+- 앱 사이트에 복사본이 없는지: `curl.exe -s -o NUL -w "%{http_code}`n" https://schoolclassscorecheck.web.app/play/drawer-sort/index.html`가 **404**여야 합니다(`/games/fraction_blitz/index.html`, `/game_sdk.js`도 404).
 
-브라우저 확인(선택): 게임 사이트의 `/play/drawer-sort/index.html`을 직접 열어 게임이 뜨는지, 개발자 도구 콘솔에 CSP 위반이 게임 동작을 막지 않는지 봅니다.
+브라우저 확인(선택): 학급에서 기본 게임 하나를 열고 학생 화면이 게임 사이트에서 뜨는지, 개발자 도구 콘솔에 CSP 위반이 게임 동작을 막지 않는지 봅니다.
 외부 글꼴(Google Fonts)은 새 CSP에서 막혀 기본 글꼴로 보일 수 있습니다(T단계에서 글꼴을 패키지에 넣음).
 
 ## 업로드 게임 콘텐츠도 게임 사이트에서 (GAME-TP)
@@ -136,7 +135,7 @@ curl.exe -sI https://<게임 사이트 ID>.web.app/thinkgrow-game-exit.js
 - 게임 사이트만 되돌리기: Firebase 콘솔 → Hosting → 게임 사이트 → **출시 기록**에서 이전 버전의 메뉴 → **롤백**.
   (Firebase CLI 15.19.1에는 롤백 명령이 없어 콘솔에서 합니다.)
 - 게임 사이트를 아예 내리기: `firebase.cmd hosting:disable --site <게임 사이트 ID> --project schoolclassscorecheck`
-  → 그 주소가 404가 됩니다. 앱 사이트와 학생 화면은 영향 없음(S2 전까지 앱 `/play/**`를 씀).
+  → 그 주소가 404가 됩니다. 앱 사이트는 영향 없지만, 게임 사이트 주소를 쓰는 제품 게임은 앱 출처 경로로 돕니다(`game-origin-config.mjs`가 null일 때와 같음).
 - 앱 사이트 배포 뒤 문제가 생기면: 앱 사이트 출시 기록에서 이전 버전으로 롤백. 이번 변경은 앱 사이트 내용을 바꾸지 않습니다.
 - 설정 되돌리기: 이 PR을 되돌리면(`git revert`) `firebase.production.json`이 사이트 하나짜리로 돌아갑니다. 게임 사이트 자체는 콘솔에 남으니 필요하면 위 `hosting:disable`.
 

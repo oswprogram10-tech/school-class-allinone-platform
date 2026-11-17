@@ -64,7 +64,7 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
             or (share_path and len(parts) in {3, 4})
             or (submission_path and len(parts) in {3, 4})
             or (len(parts) >= 5 and parts[0] == "api" and parts[1] == "games" and parts[3] == "content")
-            or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"state", "room-status", "data", "status", "versions", "mini-session", "mini-scores", "play-session", "sdk-results"})
+            or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"state", "room-status", "data", "status", "versions", "play-session", "sdk-results"})
         )
     elif is_post:
         matched = (
@@ -77,7 +77,7 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                 or (len(parts) == 4 and parts[3] == "inspect")
                 or (len(parts) == 5 and parts[4] in {"approve", "reject", "revoke", "install", "publish-share", "withdraw-share"})
             ))
-            or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"start", "stop", "release", "join", "sync", "leave", "rollback", "version", "uninstall", "engine-ticket", "mini-score", "content-grant", "library-add", "library-remove", "sdk-progress", "sdk-result"})
+            or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"start", "stop", "release", "join", "sync", "leave", "rollback", "version", "uninstall", "engine-ticket", "content-grant", "library-add", "library-remove", "sdk-progress", "sdk-result"})
         )
     else:
         matched = False
@@ -94,21 +94,6 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                 actor = None
 
         svc = game_service_provider()
-
-        if len(parts) == 4 and parts[3] in {"mini-session", "mini-scores", "mini-score"}:
-            from .minigame_service import MiniGameService
-            mini = MiniGameService(identity_provider(), svc)
-            if is_get and parts[3] in {"mini-session", "mini-scores"}:
-                method = mini.session if parts[3] == "mini-session" else mini.scores
-                handler.send_json(200, method(actor, parts[2], query.get("class_id", [None])[0]))
-                return True
-            if handler.headers.get("Origin") != settings.public_origin:
-                handler.send_json(403, {"error": "허용된 웹 주소에서만 요청할 수 있습니다.", "code": "ORIGIN_REJECTED"})
-                return True
-            payload = handler.read_json(max_bytes=8 * 1024)
-            if payload is not None:
-                handler.send_json(200, mini.submit(actor, parts[2], payload))
-            return True
 
         if handler.command in {"GET", "HEAD"}:
             if norm_path == "/api/games/reports":

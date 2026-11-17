@@ -15,7 +15,7 @@ from cloud.game_service import (
     APPROVED_CATALOG, BUILTIN_GAMES, PLACEHOLDER_CATALOG_REASON, GameService,
 )
 from cloud.identity import IdentityError
-from scripts.firebase_prepare import inject_game_exit, prepare
+from scripts.firebase_prepare import prepare
 
 try:
     from tests.test_firebase_learning_extensions import MockFirestore, MockIdentityService
@@ -79,8 +79,13 @@ class GameExecutionStatusTests(unittest.TestCase):
             "edu-runner-3d": "bundled-engine", "eduworld-3d": "bundled-engine",
         }
         self.assertEqual({key: games[key]["runtime_type"] for key in expected}, expected)
+        # T5: the six product built-ins have no copy; without a published product they list no path ("preparing").
+        product_games = {"drawer-sort", "shape-clippers", "edu-road", "colorful-lab", "fraction_blitz", "word_match"}
         for key in expected:
-            self.assertTrue(str(games[key]["studentPath"]).startswith("/"))
+            if key in product_games:
+                self.assertIsNone(games[key]["studentPath"], key)
+            else:
+                self.assertTrue(str(games[key]["studentPath"]).startswith("/"), key)
         self.assertEqual(set(BUILTIN_GAMES), set(expected))
 
     def test_static_preview_sources_exist_and_are_servable_paths(self):
@@ -115,27 +120,18 @@ class GameHostingArtifactTests(unittest.TestCase):
     def tearDownClass(cls):
         cls.temp.cleanup()
 
-    def test_exit_link_injection_is_idempotent_and_never_invents_a_body(self):
-        page = b'<!doctype html><html><body class="g"><div id="root"></div></body></html>'
-        once = inject_game_exit(page)
-        self.assertEqual(once.count(b'id="thinkgrow-game-exit"'), 1)
-        self.assertEqual(inject_game_exit(once), once)
-        self.assertIn('href="/학생용_프로그램/essay.html"', once.decode("utf-8"))
-        self.assertEqual(inject_game_exit(b'<p>fragment</p>'), b'<p>fragment</p>')
-
-    def test_every_static_game_artifact_has_a_return_route(self):
-        pages = sorted(self.public.glob("play/*/index.html")) + sorted(self.public.glob("games/*/index.html"))
-        self.assertGreaterEqual(len(pages), 6)
-        for page in pages:
-            data = page.read_bytes()
-            self.assertIn(b'id="thinkgrow-game-exit"', data, page)
-            self.assertIn(b'!=="console"', data, page)
+    def test_no_game_copy_or_old_sdk_is_built(self):
+        # T5: the built-in games run as platform products; Hosting carries no copy of them.
+        self.assertFalse((self.public / "play").exists())
+        self.assertFalse((self.public / "games").exists())
+        self.assertFalse((self.public / "game_sdk.js").exists())
+        self.assertFalse((self.public / "game-sdk-cloud.js").exists())
 
     def test_managed_hosting_includes_game_entry_surfaces(self):
         for name in ("cloud-games.html", "cloud-games.js", "game-entry.html", "game-entry.js",
                      "game-server-entry.html", "game-server-entry.js", "game-play.html", "game-play.js",
                      "game-content-teacher.html", "game-content-student.html",
-                     "game_sdk.js", "game-gateway.js"):
+                     "game-gateway.js"):
             self.assertTrue((self.public / name).is_file(), name)
         self.assertGreater(self.result["files"], 300)
         self.assertFalse(self.result["production_ready"])

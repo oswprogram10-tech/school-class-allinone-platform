@@ -32,7 +32,6 @@
 !cloud/evaluation_materials.py
 !cloud/vote_service.py
 !cloud/game_service.py
-!cloud/minigame_service.py
 !cloud/game_package.py
 !cloud/local_compat.py
 !cloud/market_certificate.py

@@ -57,7 +57,7 @@
  // Static games run inside the student shell, which watches the room and removes the game when the teacher closes it.
  // The path (it may hold an admission token) goes through sessionStorage, never the address bar.
  function openGame(path){
-  const shellable=path.startsWith('/games/')||path.startsWith('/play/')||path.startsWith('/api/games/');
+  const shellable=path.startsWith('/api/games/');
   if(shellable){
    try{
     sessionStorage.setItem('thinkgrow.playTarget',JSON.stringify({game_id:id,class_id:classId,path,title:selected?.title||''}));
@@ -65,7 +65,6 @@
    }catch{}
   }
   const target=new URL(path,location.origin);
-  if((id==='fraction_blitz'||id==='word_match')&&path.startsWith('/games/'))target.searchParams.set('class_id',classId);
   location.replace(target.pathname+target.search);
  }
  join.addEventListener('submit',event=>{event.preventDefault();const button=join.querySelector('button');button.disabled=true;launch().catch(error=>note(error.message)).finally(()=>{button.disabled=false;});});

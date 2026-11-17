@@ -126,17 +126,12 @@ class RealPackageTests(unittest.TestCase):
         with zipfile.ZipFile(self.output / "firebase-hosting.zip") as archive:
             names = set(archive.namelist())
             self.assertIn("firebase/hosting/index.html", names)
-            self.assertIn("firebase/hosting/game_sdk.js", names)
-            sdk = archive.read("firebase/hosting/game_sdk.js")
-            self.assertIn(b"mini-score", sdk)
-            self.assertNotIn(b"localhost", sdk)
-            self.assertNotIn(b"/api/game/score", sdk)
-            self.assertNotIn(b"STD-01", sdk)
+            # T5: no old mini-game SDK and no built-in game copies in either site.
+            self.assertNotIn("firebase/hosting/game_sdk.js", names)
+            self.assertFalse(any(x.startswith(("firebase/hosting/play/", "firebase/hosting/games/")) for x in names))
             self.assertIn("firebase.production.json", names)
-            self.assertIn("firebase/games-hosting/play/drawer-sort/index.html", names)
-            self.assertIn("firebase/games-hosting/thinkgrow-game-exit.js", names)
-            self.assertFalse(any(x.startswith("firebase/games-hosting/") and not x.startswith(
-                ("firebase/games-hosting/play/", "firebase/games-hosting/thinkgrow-")) for x in names))
+            self.assertEqual({x for x in names if x.startswith("firebase/games-hosting/")},
+                             {"firebase/games-hosting/404.html"})
             self.assertNotIn("firebase/hosting/교사용_프로그램/vote/public/index.html", names)
             self.assertFalse(any(x.startswith(("operator/", "config/", "cloud/")) for x in names))
             self.assertFalse(any(x.endswith((".py", ".db", ".sqlite3")) for x in names))
@@ -148,7 +143,7 @@ class RealPackageTests(unittest.TestCase):
             self.assertIn("cloud/service_container.py", archive.getnames())
             self.assertIn("cloud/inquiry_routes.py", archive.getnames())
             self.assertIn("cloud/game_package.py", archive.getnames())
-            self.assertIn("cloud/minigame_service.py", archive.getnames())
+            self.assertNotIn("cloud/minigame_service.py", archive.getnames())
             self.assertEqual(set(archive.getnames()), set(rows))
             for member in archive.getmembers():
                 self.assertTrue(member.isfile())

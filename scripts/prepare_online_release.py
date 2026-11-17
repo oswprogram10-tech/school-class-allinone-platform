@@ -29,7 +29,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts import firebase_deploy
-from scripts.firebase_prepare import prepare, web_files, STATIC_MODULES, SECRET_PATTERN
+from scripts.firebase_prepare import prepare, web_files, SECRET_PATTERN
 from scripts import game_origin
 
 CONFIG_FILES = ("cloud/firestore.rules", "cloud/firestore.indexes.json", "cloud/storage.rules",
@@ -104,22 +104,16 @@ def safe_file(root, name):
 
 def hosting_inputs(root):
     names = set()
-    for folder in ("교사용_프로그램", "학생용_프로그램", "게임_서버/games", "cloud/site"):
+    for folder in ("교사용_프로그램", "학생용_프로그램", "cloud/site"):
         for source, relative in web_files(root / folder):
             if folder in {"교사용_프로그램", "학생용_프로그램"} and relative.parts[0] == "edu-runner-3d":
                 continue
             if folder == "교사용_프로그램" and relative.parts[0] == "vote":
                 continue
             names.add(source.relative_to(root).as_posix())
-    for module_id in STATIC_MODULES:
-        directory = root / "서버/installed_modules" / module_id
-        names.add((directory / "manifest.json").relative_to(root).as_posix())
-        names.update(source.relative_to(root).as_posix() for source, _ in web_files(directory))
     names.add("게임_서버/game_gateway.js")
-    # Game site (plan S1/S3): its config and the helper scripts it serves.
+    # Game site (plan S1/S3): its config. The site itself carries only a generated 404.html (T5).
     names.add("cloud/game_origin.json")
-    names.update("cloud/game-origin/" + name for name in game_origin.HELPER_SCRIPTS)
-    names.add("cloud/site/game-sdk-cloud.js")
     names.update(path.relative_to(root).as_posix() for path in (root / "cloud/site/vendor/pdfjs").rglob("LICENSE*.txt"))
     return names
 
@@ -388,17 +382,15 @@ def create_bundle(root, output):
                         "Container build, API runtime, feature-level regressions and live checks are separate gates."],
     }
     report["checks"].update(runtime_checks)
-    sdk = selected["cloud/site/game-sdk-cloud.js"]
-    score_endpoint = b"/api/game/score"
+    # T5: the built-in games run as platform products; no game copy or old mini-game SDK may ship.
     known_gaps = []
-    if score_endpoint in sdk and not any(score_endpoint in data for name, data in server.items() if name.endswith(".py")):
-        known_gaps.append("분수·어휘 미니게임 SDK의 /api/game/score 저장 경로가 현재 온라인 API에 없습니다. 온라인 점수 기록 연동이 필요합니다.")
-    if b"localhost:8001" in sdk:
-        known_gaps.append("미니게임 SDK에 교사 PC판 localhost:8001 재시도가 남아 있습니다. 온라인 게시 전 클라우드용 처리가 필요합니다.")
-    if b"mini-score" not in sdk or "cloud/minigame_service.py" not in server or b'"mini-score"' not in server.get("cloud/game_routes.py", b""):
-        known_gaps.append("미니게임 온라인 SDK·점수 API·서버 모듈의 패키지 연결을 확인하지 못했습니다.")
+    leftovers = sorted(name for name in list(selected) + list(server)
+                       if name.startswith(("게임_서버/games/", "서버/installed_modules/", "cloud/game-origin/"))
+                       or name in {"cloud/site/game-sdk-cloud.js", "cloud/minigame_service.py"})
+    if leftovers:
+        known_gaps.append("기본 게임 복사본이나 옛 미니게임 SDK가 패키지에 남아 있습니다: " + ", ".join(leftovers))
     report["known_runtime_gaps"] = known_gaps
-    report["checks"]["legacy_minigame_cloud_compatibility"] = "blocked" if known_gaps else "static_contract_passed_runtime_not_certified"
+    report["checks"]["builtin_game_copies_absent"] = "blocked" if known_gaps else "passed"
     (operator / "preparation-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     files = {"hosting": hosting_manifest["files"], "cloud_run": [fingerprint(n, d) for n, d in server.items()],
              "source_inputs": [fingerprint(n, d) for n, d in sorted(selected.items())],

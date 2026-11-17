@@ -120,14 +120,6 @@ class FirebaseFoundationTests(unittest.TestCase):
         self.assertIn(b'id="login-form"', body)
         self.assertNotIn("로그인 화면으로 이동하고 있습니다".encode(), body)
 
-    def test_static_game_sandbox_and_ephemeral_storage_are_preserved(self):
-        status, headers, body = self.request("/play/drawer-sort/index.html")
-        self.assertEqual(status, 200)
-        self.assertIn("sandbox allow-scripts allow-forms", headers["Content-Security-Policy"])
-        self.assertNotIn("allow-same-origin", headers["Content-Security-Policy"])
-        self.assertIn(b'Object.defineProperty(window,"localStorage"', body)
-        self.assertEqual(headers["Access-Control-Allow-Origin"], "*")
-
     def test_built_artifact_excludes_server_files_manifests_and_credentials(self):
         manifest = json.loads((self.output / "build-manifest.json").read_text(encoding="utf-8"))
         names = {entry["path"] for entry in manifest["files"]}
