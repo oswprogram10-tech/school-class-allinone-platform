@@ -38,7 +38,7 @@
       ]
     },
     {
-      "site": "games-<프로젝트>",
+      "site": "games-schoolclassscorecheck",
       "public": "dist/firebase/games-hosting",
       "ignore": ["firebase*.json", "**/.*", "**/node_modules/**"],
       "rewrites": [

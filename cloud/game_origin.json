@@ -2,7 +2,7 @@
   "comment": "게임 전용 출처(S1/S3) 설정. 값을 바꾼 뒤 `python scripts/game_origin.py --write`로 firebase.production.json·cloud/firebase.json을 다시 만든다. 절차는 docs/game-modules/runbooks/game-origin-site.md.",
   "production": {
     "app_site": "schoolclassscorecheck",
-    "game_site": "games-<프로젝트>",
+    "game_site": "games-schoolclassscorecheck",
     "app_origins": ["https://schoolclassscorecheck.web.app"]
   },
   "local": {
