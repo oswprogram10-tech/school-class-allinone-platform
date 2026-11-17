@@ -20,11 +20,38 @@ function curriculumTeacherResponsibilityNotice(){
   return notice;
 }
 
+const CURRICULUM_EXAMPLE=/*CURRICULUM_EXAMPLE_START*/{
+  "format":"think-grow-curriculum/v1",
+  "release":{
+    "title":"예시 파일 · 공식 자료 아님",
+    "edition":"예시판",
+    "source_title":"예시 파일입니다. 실제 교육과정 원문을 직접 확인해 바꿔 쓰세요.",
+    "source_url":"https://www.moe.go.kr/",
+    "source_file_sha256":"0000000000000000000000000000000000000000000000000000000000000000",
+    "license_name":"예시 파일(실제 이용 조건으로 바꿔 쓰세요)",
+    "license_url":"https://www.moe.go.kr/",
+    "review_note":"형식을 보여 주는 예시 파일입니다. 실제 자료를 올리기 전에 출처, 개정판, 이용 조건을 직접 검수해 이 칸을 바꿔 쓰세요."
+  },
+  "standards":[
+    {"code":"[예시01]","body":"성취기준 본문이 들어가는 칸입니다. 실제 교육과정 원문의 문장을 직접 확인해 옮겨 적으세요.","subject":"예시 교과","grade_band":"예시 학년군","content_area":"예시 영역","source_location":"원문 몇 쪽인지 적는 칸"},
+    {"code":"[예시02]","body":"코드는 개정판 안에서 겹치지 않게 적고, 파일 하나에는 1개에서 500개까지 담을 수 있습니다.","subject":"예시 교과","grade_band":"예시 학년군","content_area":"예시 영역","source_location":"원문 몇 쪽인지 적는 칸"},
+    {"code":"[예시03]","body":"교과, 학년군, 영역은 문제 출제 화면에서 성취기준을 찾을 때 쓰는 분류입니다.","subject":"예시 교과","grade_band":"예시 학년군","content_area":"예시 영역","source_location":"원문 몇 쪽인지 적는 칸"}
+  ]
+}/*CURRICULUM_EXAMPLE_END*/;
+function downloadCurriculumExample(){
+  const url=URL.createObjectURL(new Blob([JSON.stringify(CURRICULUM_EXAMPLE,null,2)],{type:'application/json'}));
+  const link=el('a',null,{href:url,download:'curriculum-example.json'});document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
 async function curriculumView(parent){
+  const initial=await api('curriculum');
+  const hasReleases=Array.isArray(initial.releases)&&initial.releases.length>0;
   const box=card(parent,'교육과정 자료');
   add(box,el('p','검수한 자료를 가져오면 문제 출제 화면에서 성취기준을 검색하고 연결할 수 있습니다.'),
     curriculumTeacherResponsibilityNotice(),
     el('a','교육부 교육과정 원문 안내',{href:'https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&boardSeq=93458&lev=0&m=0404',target:'_blank',rel:'noopener noreferrer'}));
+  box.append(button('예시 파일 받기',downloadCurriculumExample,true));
   const file=field(box,'검수용 교육과정 파일 (JSON, 180KB 이내)','curriculumFile','','file');file.accept='.json,application/json';
   const area=el('div');box.append(area);let preview=null;
   file.onchange=()=>{preview=null;area.replaceChildren();};
@@ -50,21 +77,21 @@ async function curriculumView(parent){
     const updateSaveState=()=>{save.disabled=!(reviewed.checked&&responsibility.checked);};
     reviewed.onchange=responsibility.onchange=updateSaveState;updateSaveState();area.append(save);
   }));
+  if(!hasReleases)return;
   const list=card(parent,'성취기준 검색'),query=field(list,'코드·원문·내용 요소','catalogQuery'),subject=field(list,'교과 (정확한 이름)','catalogSubject'),grade=field(list,'학년군 (자료의 이름)','catalogGrade');
   const release=field(list,'개정판','catalogRelease','','select');option(release,'','전체 개정판');
-  const rows=el('div');list.append(rows);const initial=await api('curriculum');
+  const rows=el('div');list.append(rows);
   initial.releases.filter(r=>!r.archived).forEach(r=>option(release,r.id,r.document.title+' · '+r.document.edition));
   const catalogList=card(box,'가져온 개정판');initial.releases.forEach(r=>{const row=el('div');add(row,el('p',r.document.title+' · '+r.document.edition+' · '+(r.archived?'보관됨':'사용 중')),
     el('p','자료 상태: '+curriculumStatusText(r.document),{className:'curriculum-status'+(curriculumStatusWarning(r.document)?' is-warning':'')}),
     button(r.archived?'이 개정판 다시 사용':'이 개정판 보관',async()=>{if(!await appConfirm('이미 배포한 과제는 유지됩니다. 교육과정 자료의 사용 상태를 바꿀까요?',{okLabel:r.archived?'다시 사용':'보관'}))return;await api('curriculum-archive',{id:r.id,archived:!r.archived});await curriculumViewReload();},true));catalogList.append(row);});
-  if(!initial.releases.length)empty(rows,'아직 가져온 교육과정 자료가 없습니다. 원문을 검수한 파일을 먼저 저장해 주세요.');
-  async function search(offset=0){const result=await api('curriculum?'+new URLSearchParams({query:query.value,subject:subject.value,grade_band:grade.value,release_id:release.value,offset:String(offset)}));
+    async function search(offset=0){const result=await api('curriculum?'+new URLSearchParams({query:query.value,subject:subject.value,grade_band:grade.value,release_id:release.value,offset:String(offset)}));
     rows.replaceChildren(el('p','총 '+result.total+'개 · '+(result.total?offset+1:0)+'번째부터'));
     result.standards.forEach(s=>{const row=card(rows,s.code+' · '+s.subject+' · '+s.grade_band);add(row,el('p',s.body),el('p',s.content_area+' · '+s.release.edition+' · '+s.source_location),el('p','자료 상태: '+curriculumStatusText(s.release),{className:'curriculum-status'+(curriculumStatusWarning(s.release)?' is-warning':'')}));});
     if(offset)rows.append(button('이전 100개',()=>search(Math.max(0,offset-100)),true));
     if(result.next_offset!==null)rows.append(button('다음 100개',()=>search(result.next_offset),true));
   }
-  list.append(button('성취기준 검색',()=>search()));if(initial.releases.length)await search();
+  list.append(button('성취기준 검색',()=>search()));await search();
   async function curriculumViewReload(){parent.replaceChildren();await curriculumView(parent);}
 }
 
