@@ -2502,8 +2502,8 @@ class GameService:
             student_id = actor["id"]
             if student_id in participants:
                 if game_id in {"fraction_blitz", "word_match"}:
-                    # Preserve ordered score progress across leave/rejoin. A
-                    # leave disables mini-session access until a new code join.
+                    # Keep the participant (and its SDK record) across leave/rejoin; a leave only
+                    # stamps left_at until a new code join.
                     now_iso = datetime.now(timezone.utc).isoformat()
                     room_ref.update({f"participants.{student_id}.left_at": now_iso, "updated_at": now_iso})
                     return {"success": True, "left": True}

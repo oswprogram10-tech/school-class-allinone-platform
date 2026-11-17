@@ -371,7 +371,11 @@ class FirebaseStage5Tests(unittest.TestCase):
     # =========================================================================
 
     def test_old_minigame_sdk_routes_are_gone(self):
-        """GAME-T5: the cookie mini-game SDK has no server path any more; the built-in games run as products."""
+        """GAME-T5: the cookie mini-game SDK has no server path any more; the built-in games run as products.
+
+        Nothing is routed for them: the API answers its generic "not connected" 503 (CLOUD_MIGRATION_PENDING)
+        for any /api/ path without a handler, whoever asks and with whatever cookie. Never 200/401/403.
+        """
         teacher = self.register_teacher("mini-gone")
         cls = self.create_class(teacher)
         student = self.create_student(teacher, cls["id"])
@@ -380,9 +384,11 @@ class FirebaseStage5Tests(unittest.TestCase):
             query = "?class_id=" + cls["id"]
             for cookie in (None, teacher["cookie"], student["cookie"]):
                 kwargs = {"cookie": cookie} if cookie else {}
-                self.assertEqual(self.call(base + "/mini-session" + query, **kwargs)[0], 404)
-                self.assertEqual(self.call(base + "/mini-scores" + query, **kwargs)[0], 404)
-                self.assertEqual(self.call(base + "/mini-score", "POST", {"class_id": cls["id"]}, **kwargs)[0], 404)
+                for status, body, _ in (
+                        self.call(base + "/mini-session" + query, **kwargs),
+                        self.call(base + "/mini-scores" + query, **kwargs),
+                        self.call(base + "/mini-score", "POST", {"class_id": cls["id"]}, **kwargs)):
+                    self.assertEqual((status, body.get("code")), (503, "CLOUD_MIGRATION_PENDING"))
 
     def test_independent_poll_creation_options_and_status_controls(self):
         """Teacher creates poll, rotates join code, toggles results, closes, and reopens."""
