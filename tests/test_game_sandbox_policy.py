@@ -7,6 +7,8 @@ Emulator tests use demo-think-grow only and synthetic accounts.
 import json
 import os
 from pathlib import Path
+import re
+import tempfile
 import unittest
 from unittest import mock
 import uuid
@@ -25,9 +27,11 @@ except ImportError:
 from cloud.game_routes import GAME_CONTENT_HEADERS
 from cloud.game_service import GameService, _parse_content_grant_path
 from cloud.identity import IdentityError
+from scripts import game_origin
 
 ROOT = Path(__file__).resolve().parents[1]
 FIREBASE_JSON = ROOT / "cloud" / "firebase.json"
+PRODUCTION_JSON = ROOT / "firebase.production.json"
 FORBIDDEN_SANDBOX_TOKENS = ("allow-same-origin", "allow-top-navigation", "allow-popups-to-escape-sandbox")
 
 
@@ -55,12 +59,17 @@ def gap_status(status, body, *, closed, open_=(200,)):
     raise RuntimeError(f"unexpected status {status}: {body!r}")
 
 
-def hosting_headers(source):
+def hosting_headers(source, path=FIREBASE_JSON, site="app"):
     """Headers for a hosting source: the global '**' rule overridden by the source rule.
 
+    `site` picks the app site or the game site (plan S1) entry of the Firebase config.
     Returns None when no rule for `source` exists.
     """
-    rules = json.loads(FIREBASE_JSON.read_text(encoding="utf-8"))["hosting"]["headers"]
+    config = json.loads(path.read_text(encoding="utf-8"))
+    entry = game_origin.app_hosting(config) if site == "app" else game_origin.game_hosting(config)
+    if entry is None:
+        return None
+    rules = entry.get("headers", [])
     merged, found = {}, False
     for wanted in ("**", source):
         for rule in rules:
@@ -142,15 +151,158 @@ class HostingHeaderPolicyTests(unittest.TestCase):
     def test_play_frame_ancestors_is_self(self):
         self.assertEqual(self.play_csp().get("frame-ancestors"), ["'self'"])
 
-    @known_gap("S3", "play default-src allows unsafe-inline")
+    # The app keeps its /play/** and /games/** copies until stage T moves the games to the
+    # game site (GameOriginHeaderTests); these two holes close by deleting those copies.
+    @known_gap("T", "app /play/** copy allows unsafe-inline until stage T removes it")
     def test_play_default_src_has_no_unsafe_inline(self):
         self.assertNotIn("'unsafe-inline'", self.play_csp().get("default-src", []))
 
-    @known_gap("S1", "/games/** served same-origin without sandbox")
+    @known_gap("T", "/games/** (fraction_blitz, word_match) stays same-origin until stage T and the SDK")
     def test_games_route_is_sandboxed(self):
         headers = hosting_headers("/games/**")
         self.assertIsNotNone(headers, "no /games/** rule")
         self.assertIn("sandbox", parse_csp(headers["content-security-policy"]))
+
+
+class GameOriginHeaderTests(unittest.TestCase):
+    """Plan S1/S3: the separate game site and its strong CSP, in both Firebase configs."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.config = game_origin.load_config()
+
+    def headers(self, kind):
+        path = PRODUCTION_JSON if kind == "production" else FIREBASE_JSON
+        headers = hosting_headers("**", path, site="game")
+        self.assertIsNotNone(headers, f"no game site entry in {path.name}")
+        return headers
+
+    def test_firebase_configs_match_game_origin_config(self):
+        self.assertEqual(game_origin.sync(write=False), [],
+                         "run: python scripts/game_origin.py --write")
+
+    def test_game_site_is_separate_from_app_site(self):
+        for kind, path in (("production", PRODUCTION_JSON), ("local", FIREBASE_JSON)):
+            config = json.loads(path.read_text(encoding="utf-8"))
+            app, game = game_origin.app_hosting(config), game_origin.game_hosting(config)
+            self.assertNotEqual(app["site"], game["site"])
+            self.assertEqual(game["site"], self.config[kind]["game_site"])
+            self.assertTrue(game["public"].endswith("/games-hosting"))
+            self.assertFalse(game.get("rewrites"), "the game site must not reach the API")
+
+    def test_sandbox_is_exactly_scripts_and_forms(self):
+        for kind in game_origin.TARGETS:
+            csp = parse_csp(self.headers(kind)["content-security-policy"])
+            self.assertEqual(sorted(csp["sandbox"]), ["allow-forms", "allow-scripts"], kind)
+
+    def test_strong_csp_directives(self):
+        for kind in game_origin.TARGETS:
+            csp = parse_csp(self.headers(kind)["content-security-policy"])
+            self.assertEqual(csp["default-src"], ["'self'", "data:", "blob:"], kind)
+            self.assertEqual(csp["script-src"], ["'self'"], kind)
+            self.assertEqual(csp["style-src"], ["'self'", "'unsafe-inline'"], kind)
+            self.assertEqual(csp["connect-src"], ["'none'"], kind)
+            self.assertEqual(csp["object-src"], ["'none'"], kind)
+            self.assertEqual(csp["base-uri"], ["'none'"], kind)
+
+    def test_frame_ancestors_is_only_the_configured_app_origins(self):
+        for kind in game_origin.TARGETS:
+            values = parse_csp(self.headers(kind)["content-security-policy"])["frame-ancestors"]
+            self.assertEqual(values, self.config[kind]["app_origins"], kind)
+            for token in values:
+                self.assertNotIn(token, ("'self'", "*", "http:", "https:"))
+        production = parse_csp(self.headers("production")["content-security-policy"])["frame-ancestors"]
+        self.assertTrue(all(origin.startswith("https://") for origin in production))
+        self.assertFalse(set(production) & set(self.config["local"]["app_origins"]))
+
+    def test_companion_headers(self):
+        for kind in game_origin.TARGETS:
+            headers = self.headers(kind)
+            self.assertEqual(headers["x-content-type-options"], "nosniff")
+            self.assertEqual(headers["referrer-policy"], "no-referrer")
+            # A sandboxed page has origin "null": without this, the game's own
+            # <script type="module" crossorigin> is a failed CORS request and never runs.
+            self.assertEqual(headers["access-control-allow-origin"], "*")
+
+    def test_config_rejects_bad_origins_and_shared_site(self):
+        base = json.loads(game_origin.CONFIG.read_text(encoding="utf-8"))
+        bad = [("production", "app_origins", ["http://schoolclassscorecheck.web.app"]),
+               ("production", "app_origins", ["https://schoolclassscorecheck.web.app/"]),
+               ("production", "app_origins", ["*"]),
+               ("local", "app_origins", []),
+               ("production", "game_site", "schoolclassscorecheck")]
+        with tempfile.TemporaryDirectory() as directory:
+            for kind, key, value in bad:
+                config = json.loads(json.dumps(base))
+                config[kind][key] = value
+                path = Path(directory) / "game_origin.json"
+                path.write_text(json.dumps(config), encoding="utf-8")
+                with self.assertRaises(ValueError, msg=(kind, key, value)):
+                    game_origin.load_config(path)
+
+
+class GameOriginBuildTests(unittest.TestCase):
+    """The game site public dir holds only static games and its helper scripts."""
+
+    @classmethod
+    def setUpClass(cls):
+        from scripts.firebase_prepare import STATIC_MODULES, prepare
+        cls.static_modules = STATIC_MODULES
+        cls.temp = tempfile.TemporaryDirectory()
+        cls.result = prepare(ROOT, Path(cls.temp.name) / "firebase")
+        cls.games = Path(cls.result["games_output"])
+        cls.app = Path(cls.result["output"])
+        cls.names = sorted(path.relative_to(cls.games).as_posix() for path in cls.games.rglob("*") if path.is_file())
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.temp.cleanup()
+
+    def test_only_static_games_and_helpers(self):
+        self.assertTrue(self.names)
+        for name in self.names:
+            if name in game_origin.HELPER_SCRIPTS:
+                continue
+            parts = name.split("/")
+            self.assertEqual(parts[0], "play", name)
+            self.assertIn(parts[1], self.static_modules, name)
+        for module_id in self.static_modules:
+            self.assertIn(f"play/{module_id}/index.html", self.names)
+        self.assertEqual(set(game_origin.HELPER_SCRIPTS) - set(self.names), set())
+
+    def test_no_app_files_on_the_game_site(self):
+        app_only = {path.relative_to(self.app).as_posix() for path in self.app.rglob("*") if path.is_file()}
+        app_only -= {name for name in app_only if name.startswith("play/")}
+        self.assertFalse(app_only & set(self.names))
+        for name in ("game_sdk.js", "game-gateway.js", "index.html", "game-play.html"):
+            self.assertNotIn(name, self.names)
+
+    def test_game_pages_have_no_inline_scripts(self):
+        for name in self.names:
+            if not name.endswith(".html"):
+                continue
+            page = (self.games / name).read_text(encoding="utf-8-sig")
+            for tag in re.findall(r"<script\b[^>]*>", page, flags=re.I):
+                self.assertRegex(tag, r"\ssrc=", f"inline script in {name}")
+            self.assertIn('<script src="/thinkgrow-storage-shim.js"></script>', page)
+            self.assertIn('<script src="/thinkgrow-game-exit.js"></script>', page)
+            first_app = self.config_app_origin()
+            self.assertIn(f'href="{first_app}/학생용_프로그램/essay.html"', page)
+
+    def test_exit_script_lists_app_origins(self):
+        script = (self.games / "thinkgrow-game-exit.js").read_text(encoding="utf-8")
+        self.assertNotIn(game_origin.APP_ORIGINS_TOKEN, script)
+        self.assertIn(json.dumps(game_origin.all_app_origins(game_origin.load_config())), script)
+
+    def test_app_copy_is_unchanged(self):
+        # The app keeps its inline-script copies under /play/** until stage T.
+        page = (self.app / "play/drawer-sort/index.html").read_text(encoding="utf-8-sig")
+        self.assertIn('id="thinkgrow-game-exit" href="/학생용_프로그램/essay.html"', page)
+        self.assertIn("Object.defineProperty(window,\"localStorage\"", page)
+
+    @staticmethod
+    def config_app_origin():
+        return game_origin.load_config()["production"]["app_origins"][0]
 
 
 class ContentRouteHeaderTests(unittest.TestCase):
