@@ -2086,7 +2086,9 @@ class GameService:
 
     def _sdk_student_context(self, actor, game_id, class_id, *, run_id=None, check_run=False, permission=None):
         """Common checks of the student SDK calls. Returns (room_ref, room_data, sdk_info)."""
-        if isinstance(actor, dict) and actor.get("role") == "teacher":
+        if not isinstance(actor, dict) or not actor.get("id"):
+            raise IdentityError("로그인이 필요합니다.", 401, "AUTH_REQUIRED")
+        if actor.get("role") == "teacher":
             raise IdentityError("학생만 사용할 수 있습니다.", 403, "STUDENT_ONLY")
         class_id = _safe_id(class_id, "학급 ID")
         game_id = _safe_id(game_id, "게임 ID")
@@ -2181,6 +2183,8 @@ class GameService:
 
     def get_sdk_results(self, actor, game_id, class_id):
         """Teacher view of the progress and results students' devices reported for the current run."""
+        if not isinstance(actor, dict) or not actor.get("id"):
+            raise IdentityError("로그인이 필요합니다.", 401, "AUTH_REQUIRED")
         class_id = _safe_id(class_id, "학급 ID")
         game_id = _safe_id(game_id, "게임 ID")
         self._verify_class_access(actor, class_id, required_role="teacher", action="read")

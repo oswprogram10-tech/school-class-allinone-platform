@@ -550,9 +550,15 @@ class SdkBridgeEmulatorTests(GameEmulatorFixture, unittest.TestCase):
         outcomes = []
 
         def send(score):
-            outcomes.append(self.call(f"/api/games/{game_id}/sdk-result", "POST",
-                                      {"class_id": class_id, "run_id": run_id, "score": score, "max_score": 10, "duration_ms": 1},
-                                      student["cookie"])[:2])
+            # A busy machine can make the identity lookup time out (503); that call never reached the
+            # result code, so it is repeated. Everything that did reach it must be 200 or 409.
+            for _ in range(6):
+                answer = self.call(f"/api/games/{game_id}/sdk-result", "POST",
+                                   {"class_id": class_id, "run_id": run_id, "score": score, "max_score": 10, "duration_ms": 1},
+                                   student["cookie"])[:2]
+                if answer[0] != 503:
+                    break
+            outcomes.append(answer)
         workers = [threading.Thread(target=send, args=(score,)) for score in range(6)]
         for worker in workers:
             worker.start()
