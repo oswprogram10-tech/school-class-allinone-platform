@@ -220,7 +220,7 @@ function start(){
  }
  try{history.replaceState(null,'','/game-play.html');}catch{}
  let src=target.path;
- if(target.game_id==='fraction_blitz'||target.game_id==='word_match')src+='?class_id='+encodeURIComponent(target.class_id);
+ if((target.game_id==='fraction_blitz'||target.game_id==='word_match')&&target.path.startsWith('/games/'))src+='?class_id='+encodeURIComponent(target.class_id);
  frame.title=typeof target.title==='string'&&target.title?target.title:'게임';
  frame.hidden=false;
  const remote=gameSiteSource(target.path,target.game_id);

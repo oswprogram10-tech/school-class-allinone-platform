@@ -622,6 +622,47 @@ BUILTIN_GAMES = {
     },
 }
 
+# Built-in games that can run from a platform product (the same package route as an
+# uploaded game). ``gamePlatform/builtinProducts.owner_id`` names the teacher account
+# that published them; only scripts/builtin_products.py writes that document.
+# Without a published, approved product a built-in keeps running from its copy.
+BUILTIN_PRODUCT_SOURCES = {
+    "drawer-sort": "tg-drawer-sort", "shape-clippers": "tg-shape-clippers",
+    "edu-road": "tg-edu-road", "colorful-lab": "tg-colorful-lab",
+    "fraction_blitz": "tg-fraction-blitz", "word_match": "tg-word-match",
+}
+BUILTIN_PRODUCT_CONFIG_COLLECTION = "gamePlatform"
+BUILTIN_PRODUCT_CONFIG_DOC = "builtinProducts"
+
+
+def _builtin_product_module(db, game_id, tx=None):
+    """Virtual pointer install of a built-in game's platform product, or None.
+
+    None means "run the copy": no configured publisher, no product, or no approved
+    version. A Firestore read failure is raised, never turned into the copy.
+    """
+    source = BUILTIN_PRODUCT_SOURCES.get(game_id)
+    if source is None:
+        return None
+    config = db.collection(BUILTIN_PRODUCT_CONFIG_COLLECTION).document(BUILTIN_PRODUCT_CONFIG_DOC).get(transaction=tx)
+    owner_id = (config.to_dict() or {}).get("owner_id") if config.exists else None
+    if not isinstance(owner_id, str) or not owner_id.strip():
+        return None
+    module = {
+        "id": game_id, "status": "installed", "storage_layout": PRODUCT_POINTER_LAYOUT,
+        "product_ref": {"product_id": _product_id(owner_id.strip(), source), "follow": "latest"},
+        "runtime_type": "static", "name": BUILTIN_GAMES[game_id]["title"],
+        "source_module_id": game_id, "builtin_product": True,
+    }
+    try:
+        _resolve_pointer(db, module, tx, full=False)
+    except IdentityError as exc:
+        if exc.code == "GAME_REVOKED":
+            return None
+        raise
+    return module
+
+
 # Built-in games reach a teacher's game console through the marketplace.
 # ``teacherGameLibrary/{teacher_id}.builtin_ids`` lists the built-ins a teacher
 # has added. Accounts created before the library existed have no document and
@@ -1081,7 +1122,7 @@ class GameService:
         payload = payload if isinstance(payload, dict) else {}
         game_id = _safe_id(game_id, "게임 ID")
         if game_id in BUILTIN_GAMES:
-            raise IdentityError("이 게임은 입장권이 필요하지 않습니다.", 400, "CONTENT_GRANT_UNSUPPORTED")
+            return self._issue_builtin_content_grant(actor, game_id, payload)
         role = actor.get("role")
         if role == "teacher":
             module = self._owned_module(actor, game_id)
@@ -1123,15 +1164,8 @@ class GameService:
             content_version = {"version_id": pointer_version["id"],
                                "artifact_prefix": pointer_version["artifact_prefix"]}
 
-        token = secrets.token_urlsafe(24)
-        now = datetime.now(timezone.utc)
-        expires_at = (now + timedelta(seconds=GAME_CONTENT_GRANT_SECONDS)).isoformat()
-        self.db.collection(GAME_CONTENT_GRANTS).document(_grant_doc_id(token)).set({
-            "module_id": game_id, "actor_id": actor["id"], "role": role, "class_id": class_id,
-            "created_at": now.isoformat(), "expires_at": expires_at,
-            **({"run_id": grant_run_id} if role == "student" and grant_run_id else {}),
-            **({"content_version": content_version} if content_version else {}),
-        })
+        token, expires_at = self._store_content_grant(
+            game_id, actor, role, class_id, grant_run_id, content_version)
         if content_version:
             # The version the grant is bound to decides which entry file to open.
             entry_source = pointer_version
@@ -1146,6 +1180,98 @@ class GameService:
         if role == "teacher" and payload.get("view") == "teacher" and endpoints.get("teacher"):
             entry = endpoints["teacher"]
         return {"path": _module_grant_url(game_id, token, entry), "expires_at": expires_at}
+
+    def _store_content_grant(self, game_id, actor, role, class_id, grant_run_id, content_version):
+        token = secrets.token_urlsafe(24)
+        now = datetime.now(timezone.utc)
+        expires_at = (now + timedelta(seconds=GAME_CONTENT_GRANT_SECONDS)).isoformat()
+        self.db.collection(GAME_CONTENT_GRANTS).document(_grant_doc_id(token)).set({
+            "module_id": game_id, "actor_id": actor["id"], "role": role, "class_id": class_id,
+            "created_at": now.isoformat(), "expires_at": expires_at,
+            **({"run_id": grant_run_id} if role == "student" and grant_run_id else {}),
+            **({"content_version": content_version} if content_version else {}),
+        })
+        return token, expires_at
+
+    def _issue_builtin_content_grant(self, actor, game_id, payload):
+        """Admission ticket of a built-in game that runs from its platform product.
+
+        A student gets the version the room was opened with; a room opened from the
+        copy (no pinned version) and any built-in without a product stay unsupported.
+        """
+        unsupported = IdentityError("이 게임은 입장권이 필요하지 않습니다.", 400, "CONTENT_GRANT_UNSUPPORTED")
+        if game_id not in BUILTIN_PRODUCT_SOURCES:
+            raise unsupported
+        role = actor.get("role")
+        class_id = payload.get("class_id")
+        grant_run_id = None
+        if role == "student":
+            class_id = _safe_id(class_id, "학급 ID")
+            self._verify_class_access(actor, class_id, action="read")
+            try:
+                room = self._open_room(game_id, class_id)
+            except IdentityError:
+                if _builtin_product_module(self.db, game_id) is None:
+                    raise unsupported
+                raise
+            if self._builtin_product_version(game_id, room) is None:
+                raise unsupported
+            content_version = self._room_content_version(room, None)
+            grant_run_id = room.get("run_id")
+        elif role == "teacher":
+            virtual = _builtin_product_module(self.db, game_id)
+            if virtual is None:
+                raise unsupported
+            self._require_builtin_in_library(actor, game_id)
+            if class_id:
+                class_id = _safe_id(class_id, "학급 ID")
+                self._verify_class_access(actor, class_id, required_role="teacher", action="read")
+            else:
+                class_id = None
+            resolved = _resolve_pointer(self.db, virtual, full=False)
+            content_version = {"version_id": resolved["id"], "artifact_prefix": resolved["artifact_prefix"]}
+        else:
+            raise IdentityError("유효한 역할이 아닙니다.", 403, "CLASS_ACCESS_DENIED")
+        token, expires_at = self._store_content_grant(
+            game_id, actor, role, class_id, grant_run_id, content_version)
+        entry = self._version_entry_file(content_version["version_id"])
+        return {"path": _module_grant_url(game_id, token, entry), "expires_at": expires_at}
+
+    def _version_entry_file(self, version_id):
+        snap = self.db.collection(GAME_VERSIONS).document(str(version_id)).get()
+        row = snap.to_dict() if snap.exists else None
+        row = row or {}
+        return (row.get("endpoints") or {}).get("student") or row.get("entry_file")
+
+    def _builtin_product_version(self, game_id, room=None):
+        """Version id a built-in runs from, or None to use its copy.
+
+        A running room decides by the version it was opened with; with no running
+        room (teacher preview, list before opening) the configured product decides.
+        """
+        if game_id not in BUILTIN_PRODUCT_SOURCES:
+            return None
+        if isinstance(room, dict):
+            pinned = room.get("content_version")
+            if isinstance(pinned, dict) and pinned.get("version_id"):
+                return str(pinned["version_id"])
+            return None
+        virtual = _builtin_product_module(self.db, game_id)
+        if virtual is None:
+            return None
+        try:
+            return _resolve_pointer(self.db, virtual, full=False)["id"]
+        except IdentityError as exc:
+            if exc.code == "GAME_REVOKED":
+                return None
+            raise
+
+    def _builtin_student_path(self, game_id, room=None):
+        """Student path of a built-in: its product content path or the copy's path."""
+        version_id = self._builtin_product_version(game_id, room)
+        if version_id is None:
+            return BUILTIN_GAMES[game_id]["student_path"]
+        return _module_content_url(game_id, self._version_entry_file(version_id))
 
     def _room_content_version(self, room, fallback_version):
         """Version a running room was opened with, if it is still approved.
@@ -1288,7 +1414,15 @@ class GameService:
                 # Legacy rows were keyed directly by the manifest/source id.
                 source_module_id = key
             if spec:
-                student_path = spec["student_path"]
+                # A built-in that runs from its platform product lists the product
+                # path; the running room (not today's setting) decides while one is open.
+                running_room = None
+                if class_id and key in BUILTIN_PRODUCT_SOURCES:
+                    status_room_snap = self.db.collection("gameRooms").document(f"{key}__{class_id}").get()
+                    status_room = status_room_snap.to_dict() if status_room_snap.exists else None
+                    if status_room and status_room.get("status") == "running":
+                        running_room = status_room
+                student_path = self._builtin_student_path(key, running_room)
                 teacher_path = spec.get("teacher_path")
             elif installed:
                 endpoints = installed.get("endpoints", {})
@@ -1428,7 +1562,7 @@ class GameService:
             spec = BUILTIN_GAMES.get(gid)
             if spec:
                 title = spec["title"]
-                path = spec["student_path"]
+                path = self._builtin_student_path(gid, data)
                 runtime_type = spec.get("runtime_type", "static")
             else:
                 module_snap = self.db.collection("gameModules").document(gid).get()
@@ -1800,6 +1934,8 @@ class GameService:
         room_code = self._generate_room_code()
         run_id = secrets.token_urlsafe(18)
 
+        started = {}
+
         @transactional
         def _execute_start(transaction):
             runtime_snapshot = None
@@ -1826,6 +1962,21 @@ class GameService:
                     source = self.db.collection("serverGameSubmissions").document(current_module["submission_id"]).get(transaction=transaction)
                     if not source.exists or (source.to_dict() or {}).get("status") != "deployed":
                         raise IdentityError("이 게임의 실행 승인이 철회되었습니다.", 403, "GAME_REVOKED")
+
+            else:
+                virtual = _builtin_product_module(self.db, game_id, transaction)
+                if virtual is not None:
+                    # Same as a pointer install: the room keeps this version.
+                    try:
+                        opened = _resolve_pointer(self.db, virtual, transaction)
+                    except IdentityError as exc:
+                        if exc.code != "GAME_REVOKED":
+                            raise
+                        opened = None  # revoked between the two reads: run the copy
+                    if opened is not None:
+                        content_version = {"version_id": opened["id"],
+                                           "artifact_prefix": opened["artifact_prefix"]}
+            started["content_version"] = content_version
 
             # A new room code/run invalidates all participants and sessions
             # from the previous run in this classroom.
@@ -1861,6 +2012,10 @@ class GameService:
             _clear_room_cache(f"{game_id}__{class_id}")
 
         spec = BUILTIN_GAMES.get(game_id, {})
+        student_path = spec.get("student_path")
+        pinned = started.get("content_version")
+        if game_id in BUILTIN_GAMES and pinned:
+            student_path = _module_content_url(game_id, self._version_entry_file(pinned["version_id"]))
         return {
             "success": True,
             "game_id": game_id,
@@ -1868,7 +2023,7 @@ class GameService:
             "room_code": room_code,
             "status": "running",
             "teacherPath": spec.get("teacher_path"),
-            "studentPath": spec.get("student_path"),
+            "studentPath": student_path,
         }
 
     def stop_game(self, actor, game_id, payload):
@@ -1940,6 +2095,8 @@ class GameService:
             module_snap = self.db.collection("gameModules").document(game_id).get()
             if module_snap.exists and self._moderation_block(module_snap.to_dict() or {}):
                 raise IdentityError(GAME_REVOKED_MESSAGE, 403, "GAME_REVOKED")
+        else:
+            self._assert_room_not_revoked(game_id, data)
 
         if not _timing_safe_match(room_code, data.get("room_code", "")):
             record_failed_attempt(self.db, rate_key)
@@ -1969,6 +2126,11 @@ class GameService:
                           "joined_at": old.get("joined_at") or now_iso, "last_seen_at": now_iso,
                           "state": old.get("state", {}), "mini_progress": old.get("mini_progress", {})
                           if old.get("run_id") == current.get("run_id") else {}}
+                if old.get("run_id") == current.get("run_id"):
+                    # A product game's SDK record survives coming back into the same run.
+                    for key in ("sdk_progress", "sdk_result"):
+                        if isinstance(old.get(key), dict):
+                            player[key] = old[key]
                 tx.update(room_ref, {f"participants.{student_id}": player, "updated_at": now_iso})
                 return {**current.get("participants", {}), student_id: player}
             participants = join_mini(self.db.transaction())
@@ -2085,6 +2247,13 @@ class GameService:
     def _assert_room_not_revoked(self, game_id, room_data):
         """403 GAME_REVOKED when the installed copy or the room's pinned version was taken down."""
         if game_id in BUILTIN_GAMES:
+            pinned = room_data.get("content_version") if game_id in BUILTIN_PRODUCT_SOURCES else None
+            if isinstance(pinned, dict) and pinned.get("version_id"):
+                # The room runs from a product version: if it was taken down the room
+                # stops; it never falls back to the copy.
+                version_state = _version_state(self.db, str(pinned["version_id"]))
+                if not version_state or version_state.get("status") != "approved":
+                    raise IdentityError(GAME_REVOKED_MESSAGE, 403, "GAME_REVOKED")
             return
         module_snap = self.db.collection("gameModules").document(game_id).get()
         if module_snap.exists and self._moderation_block(module_snap.to_dict() or {}):
@@ -2101,12 +2270,19 @@ class GameService:
     # the postMessage SDK. Everything lives in the room document under
     # participants.{student}.sdk_progress / sdk_result; no collection is added.
     # --------------------------------------------------------------------------
-    def _sdk_info(self, game_id):
+    def _sdk_info(self, game_id, room_data=None):
         """``{sdk_major, sdk_permissions, version}`` of the installed copy (pointer installs
-        use the version they currently point at). Built-in games have no SDK."""
+        use the version they currently point at). Built-in games have no SDK, except one
+        running from its platform product: that is the version its room was opened with."""
         none = {"sdk_major": None, "sdk_permissions": [], "version": None}
         if game_id in BUILTIN_GAMES:
-            return none
+            version_id = self._builtin_product_version(game_id, room_data or {})
+            state = _version_state(self.db, version_id) if version_id else None
+            if not state:
+                return none
+            return {"sdk_major": _sdk_major_value(state.get("sdk_major")),
+                    "sdk_permissions": _sdk_permission_list(state.get("sdk_permissions")),
+                    "version": state.get("version") if isinstance(state.get("version"), str) else None}
         snap = self.db.collection("gameModules").document(game_id).get()
         module = snap.to_dict() if snap.exists else None
         if not module:
@@ -2141,7 +2317,7 @@ class GameService:
         self._assert_room_not_revoked(game_id, data)
         if check_run and run_id != data.get("run_id"):
             raise IdentityError("게임이 다시 시작되었습니다. 화면을 새로 열어 주세요.", 409, "RUN_CHANGED")
-        info = self._sdk_info(game_id)
+        info = self._sdk_info(game_id, data)
         if permission is not None and (info["sdk_major"] is None or permission not in info["sdk_permissions"]):
             raise IdentityError("이 게임은 해당 기능을 사용할 수 없습니다.", 403, "PERMISSION_DENIED")
         return room_ref, data, info
@@ -4821,17 +4997,27 @@ class GameService:
 
         if not self.bucket:
             raise IdentityError("스토리지 서비스가 준비되지 않았습니다.", 503, "STORAGE_UNAVAILABLE")
-        module_snap = self.db.collection("gameModules").document(game_id).get()
-        if not module_snap.exists or (module_snap.to_dict() or {}).get("status") != "installed":
-            raise IdentityError("설치된 모듈을 찾을 수 없습니다.", 404, "MODULE_NOT_FOUND")
-        module_doc = module_snap.to_dict() or {}
-        if self._moderation_block(module_doc):
-            raise IdentityError(GAME_REVOKED_MESSAGE, 403, "GAME_REVOKED")
-        if _is_pointer(module_doc):
+        builtin_product = game_id in BUILTIN_GAMES
+        if builtin_product:
+            # A built-in game's grant carries the version its room (or the teacher
+            # preview) was bound to; the setting itself is not read again.
+            module_doc = {"id": game_id, "status": "installed", "builtin_product": True}
+            if game_id not in BUILTIN_PRODUCT_SOURCES or not isinstance(grant.get("content_version"), dict):
+                raise IdentityError("설치된 모듈을 찾을 수 없습니다.", 404, "MODULE_NOT_FOUND")
+        else:
+            module_snap = self.db.collection("gameModules").document(game_id).get()
+            if not module_snap.exists or (module_snap.to_dict() or {}).get("status") != "installed":
+                raise IdentityError("설치된 모듈을 찾을 수 없습니다.", 404, "MODULE_NOT_FOUND")
+            module_doc = module_snap.to_dict() or {}
+            if self._moderation_block(module_doc):
+                raise IdentityError(GAME_REVOKED_MESSAGE, 403, "GAME_REVOKED")
+        if builtin_product or _is_pointer(module_doc):
             # Checked on every request: a revoked version stops even a grant that
             # was issued before the revocation.
             content_version = grant.get("content_version")
             if not isinstance(content_version, dict) or not content_version.get("version_id"):
+                if builtin_product:
+                    raise IdentityError(GAME_REVOKED_MESSAGE, 403, "GAME_REVOKED")
                 resolved = _resolve_pointer(self.db, module_doc, full=False)
                 content_version = {"version_id": resolved["id"],
                                    "artifact_prefix": resolved["artifact_prefix"]}
@@ -4848,7 +5034,8 @@ class GameService:
             raise IdentityError("요청한 모듈 파일을 찾을 수 없습니다.", 404, "FILE_NOT_FOUND")
 
         data = blob.download_as_bytes()
-        if record_download:
+        if record_download and not builtin_product:
+            # Platform-published built-ins are not charged to a teacher's daily quota.
             owner_id = module_doc.get("owner_id")
             if not isinstance(owner_id, str) or not owner_id:
                 raise IdentityError("설치 게임의 소유자를 확인할 수 없습니다.", 503, "GAME_OWNER_UNKNOWN")
