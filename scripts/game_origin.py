@@ -24,11 +24,7 @@ TARGETS = {
 }
 ORIGIN = re.compile(r"^(https?)://[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?(?::[0-9]{1,5})?$")
 SITE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
-# The helper scripts that replace the app copy's inline scripts on the game origin.
-HELPER_SCRIPTS = {"thinkgrow-storage-shim.js", "thinkgrow-game-exit.js"}
-HELPER_SOURCE = Path("cloud") / "game-origin"
 APP_CONFIG_NAME = "game-origin-config.mjs"
-APP_ORIGINS_TOKEN = "/*THINKGROW_APP_ORIGINS*/[]"
 
 
 def load_config(path=CONFIG):
@@ -176,21 +172,6 @@ def _compact(value, indent=0):
 
 def dump(firebase_config):
     return _compact(firebase_config) + "\n"
-
-
-def helper_script(name, config, root=ROOT):
-    """Bytes of a game-origin helper script, with the app origin list filled in."""
-    if name not in HELPER_SCRIPTS:
-        raise ValueError("Unknown game-origin helper script: " + name)
-    path = Path(root) / HELPER_SOURCE / name
-    if path.is_symlink():
-        raise ValueError("Linked game-origin helper refused")
-    source = path.read_text(encoding="utf-8")
-    if name == "thinkgrow-game-exit.js":
-        if source.count(APP_ORIGINS_TOKEN) != 1:
-            raise ValueError("Build patch anchor missing: game exit app origins")
-        source = source.replace(APP_ORIGINS_TOKEN, json.dumps(all_app_origins(config)))
-    return source.encode("utf-8")
 
 
 def app_config_module(config):

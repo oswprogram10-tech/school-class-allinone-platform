@@ -14,8 +14,6 @@ import {GAME_ORIGIN} from '/game-origin-config.mjs';
 const KEY='thinkgrow.playTarget',POLL_MS=10000,SESSION_TIMEOUT_MS=8000,END_GRACE_MS=250;
 const ID_RE=/^[A-Za-z0-9_-]{1,128}$/;
 const ESSAY_PATH='/학생용_프로그램/essay.html';
-// Only these built-in static games are served from the game site; everything else stays on the app origin.
-const GAME_SITE_IDS=new Set(['drawer-sort','shape-clippers','edu-road','colorful-lab']);
 const frame=document.getElementById('game-frame');
 let target=null,timer=null,checking=false,ended=false;
 let core=null,session=null,sessionDone=null,queue=Promise.resolve(),endCounter=0;
@@ -28,7 +26,7 @@ function readTarget(){
 }
 function clearTarget(){try{sessionStorage.removeItem(KEY);}catch{}}
 
-// Same-origin pathname under a game prefix; no query, hash, backslash or dot segments.
+// Same-origin pathname of a game product's content (an uploaded or built-in product game); no query, hash, backslash or dot segments.
 function safePath(path,gameId){
  if(typeof path!=='string'||!path.startsWith('/')||path.startsWith('//'))return false;
  if(/[?#\\]/.test(path))return false;
@@ -37,7 +35,7 @@ function safePath(path,gameId){
  if(decoded.split('/').some(part=>part==='..'||part==='.'))return false;
  let url;try{url=new URL(path,location.origin);}catch{return false;}
  if(url.origin!==location.origin||url.search||url.hash)return false;
- return path.startsWith('/games/')||path.startsWith('/play/')||path.startsWith('/api/games/'+gameId+'/content/g/');
+ return path.startsWith('/api/games/'+gameId+'/content/g/');
 }
 function show(id){for(const name of ['play-ended','play-error'])document.getElementById(name).hidden=name!==id;}
 function fail(message){
@@ -68,15 +66,12 @@ function gameOrigin(){
  if(url.origin!==GAME_ORIGIN||url.pathname!=='/'||url.search||url.hash||url.username||url.password)return null;
  return url.origin;
 }
-// Full game-site address for a built-in static game path or an uploaded game's content path, or null (then the game
-// runs on the app origin as before). The game site forwards only /api/games/*/content/** to the API.
+// Full game-site address for a game product's content path, or null (then the game runs on the app origin). The game site forwards only /api/games/*/content/** to the API.
 function gameSiteSource(path,gameId){
  const origin=gameOrigin();
  if(!origin)return null;
  if(typeof path==='string'&&path.startsWith('/api/games/'+gameId+'/content/g/'))return origin+path;
- const match=/^\/play\/([^/]+)\//.exec(path);
- if(!match||!GAME_SITE_IDS.has(match[1]))return null;
- return origin+path;
+ return null;
 }
 function sendToGame(message){
  try{if(frame.contentWindow)frame.contentWindow.postMessage(message,'*');}catch{}
@@ -125,7 +120,7 @@ frame.addEventListener('load',()=>{
  if(ended)return;
  let loc;try{loc=frame.contentWindow.location;if(!loc||loc.origin!==location.origin)return;}catch{return;}
  const path=loc.pathname;
- if(path.startsWith('/games/')||path.startsWith('/play/')||path.startsWith('/api/games/'))return;
+ if(path.startsWith('/api/games/'))return;
  if(EXIT_PATHS.has(path)){clearTarget();location.replace(ESSAY_PATH);return;}
  finish('left');
 });
@@ -220,7 +215,6 @@ function start(){
  }
  try{history.replaceState(null,'','/game-play.html');}catch{}
  let src=target.path;
- if((target.game_id==='fraction_blitz'||target.game_id==='word_match')&&target.path.startsWith('/games/'))src+='?class_id='+encodeURIComponent(target.class_id);
  frame.title=typeof target.title==='string'&&target.title?target.title:'게임';
  frame.hidden=false;
  const remote=gameSiteSource(target.path,target.game_id);

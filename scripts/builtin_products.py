@@ -2,18 +2,19 @@
 
 Six built-in games (drawer-sort, shape-clippers, edu-road, colorful-lab,
 fraction_blitz, word_match) can run from products published by one platform
-teacher account instead of their copies under /play and /games. Which account is
+teacher account. Since GAME-T5 there is no copy to fall back to: without a published,
+approved product a built-in cannot be opened ("preparing"). Which account is
 the publisher is the ``owner_id`` of the Firestore document
 ``gamePlatform/builtinProducts``; this script is the only thing that writes it.
 
     --status                                  read only: owner and, per game, product id,
                                               newest approved version, sdk fields, and whether
-                                              the game runs from the product or the copy
+                                              the game runs from the product or is preparing
     --set-owner <teacher id> --project-confirm <project>
                                               write the owner (the teacher must exist);
                                               prints the current and the new value first
-    --clear-owner --project-confirm <project> remove the setting: every built-in runs from
-                                              its copy again
+    --clear-owner --project-confirm <project> remove the setting: the six built-ins can no
+                                              longer be opened (there is no copy any more)
 
 The teacher id is the id of the account document in ``teachers`` (the id the app
 uses as ``owner_id`` of a product), not a Firebase Auth uid.
@@ -38,7 +39,7 @@ from cloud import game_service as gs  # noqa: E402
 from cloud.identity import IdentityError  # noqa: E402
 
 USES_PRODUCT = "제품 사용"
-USES_COPY = "복사본 사용"
+NOT_RUNNABLE = "준비 중(실행 불가)"
 
 
 def _config_ref(db):
@@ -52,7 +53,7 @@ def read_config(db):
 
 def _game_row(db, owner_id, game_id, source):
     row = {"game_id": game_id, "source_module_id": source, "product_id": None,
-           "latest_version": None, "sdk_major": None, "sdk_permissions": [], "mode": USES_COPY}
+           "latest_version": None, "sdk_major": None, "sdk_permissions": [], "mode": NOT_RUNNABLE}
     if not owner_id:
         return row
     product_id = gs._product_id(owner_id, source)
@@ -89,7 +90,7 @@ def status(service):
 
 
 def format_status(report):
-    lines = [f"publisher owner_id: {report['owner_id'] or '(not set: every built-in runs from its copy)'}"]
+    lines = [f"publisher owner_id: {report['owner_id'] or '(not set: the six built-ins cannot be opened)'}"]
     if report.get("updated_at"):
         lines.append(f"updated: {report['updated_at']} by {report.get('updated_by')}")
     lines.append(f"{'game':<16} {'product id':<36} {'approved':<10} {'sdk':<4} mode")
@@ -166,7 +167,7 @@ def main(argv=None):
     action.add_argument("--status", action="store_true", help="show the publisher and each game (read only)")
     action.add_argument("--set-owner", metavar="TEACHER_ID", help="set the platform publisher account")
     action.add_argument("--clear-owner", action="store_true",
-                        help="remove the setting; every built-in runs from its copy")
+                        help="remove the setting; the six built-ins can no longer be opened (no copy to fall back to)")
     parser.add_argument("--project-confirm", default=None, metavar="PROJECT_ID",
                         help="required for writes on a real project; must equal GCLOUD_PROJECT")
     parser.add_argument("--json", action="store_true", help="print the status as JSON")
@@ -190,6 +191,8 @@ def main(argv=None):
         result = set_owner(service, args.set_owner)
     else:
         print(f"current: {json.dumps(current, ensure_ascii=False)}")
+        print("WARNING: clearing the owner makes all six built-in games (drawer-sort, shape-clippers, edu-road, "
+              "colorful-lab, fraction_blitz, word_match) unable to open: there is no copy to fall back to (GAME-T5).")
         print("new: (cleared)")
         result = clear_owner(service)
     if result.get("error"):

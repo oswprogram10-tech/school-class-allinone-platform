@@ -136,9 +136,6 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
             self.send_header("Referrer-Policy", "no-referrer")
             if "content-security-policy" in custom_map:
                 self.send_header(*custom_map["content-security-policy"])
-            elif unquote(urlsplit(self.path).path).startswith("/play/"):
-                self.send_header("Access-Control-Allow-Origin", "*")
-                self.send_header("Content-Security-Policy", "sandbox allow-scripts allow-forms; default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self'; frame-ancestors 'self'")
             else:
                 self.send_header("Content-Security-Policy", "frame-ancestors 'self'; object-src 'none'; base-uri 'self'")
             for name, value in headers:
