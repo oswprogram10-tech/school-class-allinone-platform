@@ -7,11 +7,11 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    .tutor-page{display:grid;gap:18px}.tutor-card{padding:20px;border:1px solid #dfe7ec;border-radius:14px;background:#fff}
-    .tutor-card h2,.tutor-card h3{margin:0 0 8px}.tutor-help{color:#687985;line-height:1.65;font-size:13px}
-    .tutor-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.tutor-page label{display:grid;gap:6px;font-size:13px;font-weight:650;color:#455762}
-    .tutor-page input,.tutor-page select,.tutor-page textarea{min-height:38px;border:1px solid #d7e0e6;border-radius:8px;padding:8px 10px;font:inherit;background:#fff;color:#243440}
-    .tutor-chat-box{display:grid;gap:12px;max-height:460px;overflow-y:auto;padding:16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px}
+    .tutor-page{display:grid;gap:18px}.tutor-card{padding:20px}
+    .tutor-card h2,.tutor-card h3{margin:0 0 8px}.tutor-help{color:var(--muted);line-height:1.65;font-size:13px}
+    .tutor-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.tutor-page label{display:grid;gap:6px;font-size:13px;font-weight:650;color:var(--ink)}
+    .tutor-page input,.tutor-page select,.tutor-page textarea{min-height:38px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;background:var(--surface);color:var(--ink)}
+    .tutor-chat-box{display:grid;gap:12px;max-height:460px;overflow-y:auto;padding:16px;background:var(--surface-muted);border:1px solid var(--line);border-radius:12px}
     .tutor-msg{max-width:85%;padding:12px 16px;border-radius:14px;line-height:1.6;font-size:14px}
     .tutor-msg-tutor{align-self:start;background:#fff;border:1px solid #e2e8f0;color:#1e293b;border-bottom-left-radius:4px}
     .tutor-msg-student{align-self:end;background:#0284c7;color:#fff;border-bottom-right-radius:4px}
@@ -20,11 +20,11 @@
     .tutor-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600}
     .tutor-badge-active{background:#e8f5e9;color:#2e7d32}
     .tutor-badge-paused{background:#fff3e0;color:#b26a00}
-    .tutor-badge-closed{background:#f1f5f9;color:#64748b}
+    .tutor-badge-closed{background:var(--surface-muted);color:var(--muted)}
     .tutor-notice{padding:12px 14px;border-radius:9px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;font-size:13px;line-height:1.6}
     .tutor-warning{padding:12px 14px;border-radius:9px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:13px;line-height:1.6}
     .tutor-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-    .tutor-reflection-box{margin-top:16px;padding:16px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px}
+    .tutor-reflection-box{margin-top:16px;padding:16px;background:rgba(34,197,94,.12);border:1px solid var(--line);border-radius:12px}
     @media(max-width:760px){.tutor-card{padding:16px}.tutor-msg{max-width:92%}}
   `;
   document.head?.append(style);
@@ -32,6 +32,12 @@
   const activeClasses = () => (Array.isArray(classes) ? classes.filter(item => item.active !== false) : []);
   const safeList = value => Array.isArray(value) ? value : [];
 
+  // el(tag, text, props) takes props as its 3rd argument, so a control has to be appended.
+  function labelled(text, control) {
+    const wrap = el('label', text);
+    wrap.append(control);
+    return wrap;
+  }
   function section(parent, title, description) {
     const box = card(parent, title);
     if (description) box.append(el('p', description, {className:'tutor-help'}));
@@ -119,7 +125,7 @@
     rooms.forEach(r => option(roomSelect, r.id, r.name));
     if (classId && rooms.some(r => r.id === classId)) roomSelect.value = classId;
 
-    controls.append(el('label', '학급', roomSelect));
+    controls.append(labelled('학급', roomSelect));
     pickerBox.append(controls);
 
     note(root, '안전 및 개인정보 보호: 학생 실명과 학번은 AI 프롬프트에 전송되지 않으며, 대화 기록은 교사 검토 목적으로 학급 내 보존되고 언제든 즉시 삭제할 수 있습니다.');

@@ -1,4 +1,13 @@
 'use strict';
+const setupPolicyLabels=[['purpose','수집·이용 목적'],['items','처리할 개인정보 항목'],['retention','개인정보 보유 기간'],['contact','열람·정정·삭제 문의 담당자/연락 창구'],['deletion_procedure','삭제 요청·승인·처리 절차'],['backup_retention','백업 보유 기간·별도 보관 절차'],['consent_procedure','학교에 필요한 동의·확인 절차'],['confirmation_note','정책 확인 근거 (학교 안내·담당자 확인 등)']];
+// 학교 개인정보 안내는 입력칸(essay-setup.js)과 같은 이름표를 붙여 "이름 / 값" 목록으로 보여 준다.
+const policyViewKeys=['purpose','items','retention','contact','deletion_procedure','backup_retention','consent_procedure','notice'];
+function policyNoticeList(policy){
+  const names=new Map(setupPolicyLabels);names.set('notice','학교 안내');
+  const list=el('dl',null,{className:'policy-list'});
+  policyViewKeys.forEach(key=>{if(!policy||!policy[key])return;list.append(el('dt',names.get(key)||key),el('dd',policy[key]));});
+  return list.children.length?list:null;
+}
 // Extension screens use text nodes only; AI drafts never publish automatically.
 function renderAttachments(parent,attachments,assignmentId,problemId) {
   if(!attachments.length)return;
@@ -750,7 +759,7 @@ async function operationsView(parent, groups) {
 }
 async function studentPrivacyView(parent) {
   await beforeNavigate();beforeNavigate=async()=>{};cleanup();parent.replaceChildren();const policy=await api('policy'),box=card(parent,'개인정보 안내');
-  ['purpose','items','retention','contact','deletion_procedure','backup_retention','consent_procedure','notice'].forEach(k=>{if(policy[k])box.append(el('p',policy[k]));});if(!policy.approved)empty(box,'학교 정책이 아직 확정되지 않았습니다. 담당 선생님에게 문의해 주세요.');
+  {const list=policyNoticeList(policy);if(list)box.append(list);}if(!policy.approved)empty(box,'학교 정책이 아직 확정되지 않았습니다. 담당 선생님에게 문의해 주세요.');
   const cls=field(box,'소속 학급','privacyClass','','select');(await api('memberships')).forEach(c=>option(cls,c.id,c.name));
   const kind=field(box,'요청 종류','kind','','select');[['access','열람'],['correction','정정'],['deletion','삭제 요청']].forEach(([v,label])=>option(kind,v,label));const body=field(box,'요청 내용 (불필요한 개인정보는 입력하지 마세요)','body','','textarea');
   add(box,button('담당 선생님에게 요청 접수',async()=>{await api('privacy-request',{class_id:cls.value,kind:kind.value,body:body.value});await studentPrivacyView(parent);notice('요청을 접수했습니다. 삭제가 즉시 실행되는 것은 아닙니다.');},true),button('과제 목록',()=>render(),true));
