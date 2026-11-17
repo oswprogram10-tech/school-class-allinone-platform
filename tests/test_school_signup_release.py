@@ -123,7 +123,9 @@ class ReleaseTests(unittest.TestCase):
         self.assertTrue(_authorized_synthetic_school("합성 운영검증 학교 20261107-반로그인"))
         self.assertTrue(_authorized_synthetic_school("합성 운영검증 학교 20261108-날씨배경"))
         self.assertTrue(_authorized_synthetic_school("합성 운영검증 학교 20261114-학교관리자"))
+        self.assertTrue(_authorized_synthetic_school("합성 운영검증 학교 20261118-게임플랫폼"))
         self.assertFalse(_authorized_synthetic_school("합성 운영검증 학교 20261113-학교관리자"))
+        self.assertFalse(_authorized_synthetic_school("합성 운영검증 학교 20261117-게임플랫폼"))
         self.assertFalse(_authorized_synthetic_school("시범학교"))
         self.assertFalse(_authorized_synthetic_school("합성 운영검증 학교 20261101-기타"))
 
