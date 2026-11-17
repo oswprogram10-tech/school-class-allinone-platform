@@ -17,10 +17,18 @@
 
 1. 게임 저장소에서 패키지를 만듭니다: `npm run package -- --all`.
 2. 플랫폼 게시자로 쓸 교사 계정으로 zip 6개를 제출합니다(공개 여부는 비공개로 충분).
-3. 관리자가 검토하고 승인합니다.
+   - 제출 화면: 교사 화면 → "마켓플레이스(문항·게임 검색·공유)" → "게임 관제실"(`/cloud-games.html`) → "교사 제작 게임 제출". 정적 ZIP, 비공개로 하나씩 올립니다.
+3. 관리자가 관리 콘솔 "게임 검토" 탭에서 승인합니다.
+   - 검토자는 `games.review` 권한이 있는 관리 콘솔 관리자이며, **게시자 교사 계정과 다른 Firebase 계정**이어야 합니다(같으면 본인 제출로 거부됩니다).
+   - 관리 콘솔은 첫 화면에서 학교·가입 요청 목록을 함께 불러오므로, 검토 전용 관리자에게도 지금은 `schools.read`, `join_requests.read`가 필요합니다.
+   - 게시자 교사 id는 Firestore `(default)` 데이터베이스의 `gameSubmissions` 문서 `owner_id`에서 확인합니다(`source_module_id`로 필터).
 4. 상태를 확인합니다. 6개 모두 승인 버전이 보여야 합니다.
+   - 운영 프로젝트에 붙으려면 **운영 모드 설정 세 개**가 모두 필요합니다. `THINKGROW_ENV`가 없으면 에뮬레이터 모드로 시작해 "Local execution requires a demo- project"로 멈춥니다. PowerShell 창을 새로 열 때마다 다시 설정합니다.
+   - 운영 모드는 Google 기본 인증 정보(ADC)로 Firestore에 붙습니다. 이 컴퓨터에서 처음이면 `gcloud auth application-default login`을 먼저 한 번 실행합니다.
    ```powershell
+   $env:THINKGROW_ENV = "cloud"
    $env:GCLOUD_PROJECT = "<프로젝트 id>"
+   $env:THINKGROW_PUBLIC_ORIGIN = "https://<프로젝트 id>.web.app"
    python -B scripts/builtin_products.py --status
    ```
    - 게시자를 정하기 전에는 `owner_id`가 비어 있어 6개 모두 "복사본 사용"으로 나옵니다. 이 단계에서는 게시자로 쓸 계정의 제품이 올라갔는지만 확인하려면 5번의 `--set-owner`를 먼저 하고 6번처럼 확인한 뒤, 이상하면 7번으로 되돌립니다.
