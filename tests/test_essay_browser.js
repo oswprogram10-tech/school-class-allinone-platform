@@ -2614,3 +2614,110 @@ test('Assignment deploy: bundle title shows only with two or more problems, and 
   await buttonNamed(h, '빼기').onclick();
   assert.equal(titleLabel.hidden, true);
 });
+
+// ASSIGN-UI-G: grading screen, bulk publish, legend, bundle grouping.
+async function reportHarness({ students, publishFail = [], permission = true } = {}) {
+  const publishCalls = [];
+  const report = {
+    assignment: { id: 'a1', title: '증발', due_at: null },
+    problem: { id: 'p1', title: '증발 원리', body: '설명', model_answer: '모범', evaluation_mode: 'score',
+      rubrics: [
+        { id: 'r1', label: '핵심 개념', max_score: 4, description: '입자', level_guide: { 0: '근거 없음', 4: '명확함', 2: '부분' } },
+        { id: 'r2', label: '표현', max_score: 3, description: '문장', level_guide: JSON.stringify({ 3: '정확함', 1: '' }) },
+        { id: 'r3', label: '태도', max_score: 2, description: '참여', level_guide: {} },
+      ] },
+    students,
+  };
+  const h = problemBankHarness({ handler: (url, body) => {
+    if (url.includes('/submissions')) return report;
+    if (url.includes('/history')) return [];
+    if (url.includes('/publish')) {
+      publishCalls.push(body.grading_id);
+      if (publishFail.includes(body.grading_id)) throw new Error('fail');
+      return { ok: true };
+    }
+    return undefined;
+  } });
+  const confirms = [];
+  h.context.appConfirm = async (m, o) => { confirms.push(m); return true; };
+  if (!permission) h.context.selectedClassPermission = () => false;
+  h.context.__report = report;
+  return { h, report, publishCalls, confirms };
+}
+const reportStudents = () => [
+  { student_id: 's1', number: 1, name: '가', submission_status: 'submitted', grading_status: 'graded', version: { id: 'v1', body: 'a' }, grade: { id: 'g1' } },
+  { student_id: 's2', number: 2, name: '나', submission_status: 'submitted', grading_status: 'graded', version: { id: 'v2', body: 'b' }, grade: { id: 'g2' } },
+  { student_id: 's3', number: 3, name: '다', submission_status: 'submitted', grading_status: 'ungraded', version: { id: 'v3', body: 'c' }, grade: null },
+  { student_id: 's4', number: 4, name: '라', submission_status: 'not_started', grading_status: null, version: null, grade: null },
+];
+
+test('Report: legend shows counts and bulk publish publishes only graded students after confirming', async () => {
+  const { h, publishCalls, confirms } = await reportHarness({ students: reportStudents() });
+  await vm.runInContext("openReport($('workspace'),'a1')", h.context);
+  const legend = all(h.elements.workspace).find(n => (n.className || '') === 'report-progress-legend');
+  assert.ok(legend);
+  assert.deepEqual(all(legend).filter(n => n.textContent).map(n => n.textContent), ['제출 3명', '미제출 1명', '채점 대기 1명']);
+  const bulk = buttonNamed(h, '결과 한꺼번에 공개');
+  assert.equal(bulk.disabled, false);
+  await bulk.onclick();
+  assert.equal(confirms.length, 1);
+  assert.ok(confirms[0].includes('2명'));
+  assert.deepEqual(publishCalls, ['g1', 'g2']);
+  assert.ok(h.elements.notice.textContent.includes('2명의 결과를 공개했습니다'));
+});
+
+test('Report: bulk publish keeps going after a failure and reports names', async () => {
+  const { h, publishCalls } = await reportHarness({ students: reportStudents(), publishFail: ['g1'] });
+  await vm.runInContext("openReport($('workspace'),'a1')", h.context);
+  await buttonNamed(h, '결과 한꺼번에 공개').onclick();
+  assert.deepEqual(publishCalls, ['g1', 'g2']);
+  assert.equal(h.elements.notice.textContent, '1명 공개, 1명 실패: 가');
+});
+
+test('Report: bulk publish is disabled with no graded students or without publish permission', async () => {
+  const none = reportStudents().map(s => ({ ...s, grading_status: s.version ? 'ungraded' : null, grade: null }));
+  const a = await reportHarness({ students: none });
+  await vm.runInContext("openReport($('workspace'),'a1')", a.h.context);
+  assert.equal(buttonNamed(a.h, '결과 한꺼번에 공개').disabled, true);
+  const b = await reportHarness({ students: reportStudents(), permission: false });
+  await vm.runInContext("openReport($('workspace'),'a1')", b.h.context);
+  assert.equal(buttonNamed(b.h, '결과 한꺼번에 공개').disabled, true);
+});
+
+test('Grade screen: title with problem, n / m position, level guide details and no emoji badge', async () => {
+  const students = reportStudents();
+  students[1].grade = { id: 'g2', auto_graded: true, scores: {} };
+  const { h, report } = await reportHarness({ students });
+  h.context.__student = report.students[1];
+  await vm.runInContext("gradeView($('workspace'),__report,__student)", h.context);
+  const nodes = all(h.elements.workspace);
+  assert.ok(nodes.some(n => n.tagName === 'H2' && n.textContent === '증발 원리 · 나'));
+  assert.ok(nodes.some(n => (n.className || '').includes('grade-position') && n.textContent === '제출 2 / 3번째'));
+  const guides = nodes.filter(n => (n.className || '') === 'grade-level-guide');
+  assert.equal(guides.length, 2, 'the criterion with an empty guide has none');
+  const items = g => all(g).filter(n => n.tagName === 'LI').map(n => n.textContent);
+  assert.deepEqual(items(guides[0]), ['4점: 명확함', '2점: 부분', '0점: 근거 없음']);
+  assert.deepEqual(items(guides[1]), ['3점: 정확함']);
+  const badge = nodes.find(n => (n.className || '').includes('grade-auto-badge'));
+  assert.equal(badge.textContent, '자동 채점 결과가 들어 있습니다. 확인한 뒤 채점 완료·공개를 해 주세요.');
+});
+
+test('Assignment list: a bundle becomes one card with a row per problem; singles stay as they were', async () => {
+  const h = problemBankHarness({ handler: url => (url.includes('students') ? [] : undefined) });
+  h.context.__a = [
+    { id: 'x2', class_id: 'c1', title: '둘째', state: 'published', bundle: { id: 'b1', title: '묶음 과제', position: 1 } },
+    { id: 's1', class_id: 'c1', title: '단일', state: 'published' },
+    { id: 'x1', class_id: 'c1', title: '첫째', state: 'published', bundle: { id: 'b1', title: '묶음 과제', position: 0 } },
+  ];
+  vm.runInContext("classId='c1';classes=[{id:'c1',name:'5-2',owner:true}];assignments=__a;problems=[];", h.context);
+  await vm.runInContext("assignmentView($('workspace'))", h.context);
+  const nodes = all(h.elements.workspace);
+  const bundles = nodes.filter(n => (n.className || '').includes('assignment-bundle-card'));
+  assert.equal(bundles.length, 1);
+  assert.equal(all(bundles[0]).filter(n => n.dataset?.assignmentId).map(n => n.dataset.assignmentId).join(), 'x1,x2');
+  assert.ok(all(bundles[0]).some(n => n.tagName === 'H3' && n.textContent === '묶음 과제 · 2문항'));
+  assert.ok(all(bundles[0]).some(n => n.tagName === 'H3' && n.textContent === '1번 · 첫째'));
+  assert.equal(nodes.filter(n => n.dataset?.assignmentId).length, 3);
+  assert.equal(buttonCount(nodes), 3);
+  function buttonCount(list) { return list.filter(n => n.tagName === 'BUTTON' && n.textContent === '제출 현황·채점').length; }
+});
