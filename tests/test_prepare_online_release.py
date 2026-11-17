@@ -115,9 +115,14 @@ class RealPackageTests(unittest.TestCase):
 
     def test_zip_public_directory_and_rules_have_separate_destinations(self):
         config = json.loads((self.output / "firebase.production.json").read_text(encoding="utf-8"))
-        self.assertEqual(config["hosting"]["site"], "schoolclassscorecheck")
-        self.assertEqual(config["hosting"]["public"], "firebase/hosting")
+        app_site, game_site = config["hosting"]
+        self.assertEqual(app_site["site"], "schoolclassscorecheck")
+        self.assertEqual(app_site["public"], "firebase/hosting")
+        self.assertEqual(game_site["public"], "firebase/games-hosting")
         self.assertNotIn("firestore", config)
+        guide = (self.output / "UPLOAD-GUIDE.md").read_text(encoding="utf-8")
+        self.assertIn("--only hosting:schoolclassscorecheck ", guide)
+        self.assertNotIn("--only hosting --config", guide)
         with zipfile.ZipFile(self.output / "firebase-hosting.zip") as archive:
             names = set(archive.namelist())
             self.assertIn("firebase/hosting/index.html", names)
@@ -128,6 +133,10 @@ class RealPackageTests(unittest.TestCase):
             self.assertNotIn(b"/api/game/score", sdk)
             self.assertNotIn(b"STD-01", sdk)
             self.assertIn("firebase.production.json", names)
+            self.assertIn("firebase/games-hosting/play/drawer-sort/index.html", names)
+            self.assertIn("firebase/games-hosting/thinkgrow-game-exit.js", names)
+            self.assertFalse(any(x.startswith("firebase/games-hosting/") and not x.startswith(
+                ("firebase/games-hosting/play/", "firebase/games-hosting/thinkgrow-")) for x in names))
             self.assertNotIn("firebase/hosting/교사용_프로그램/vote/public/index.html", names)
             self.assertFalse(any(x.startswith(("operator/", "config/", "cloud/")) for x in names))
             self.assertFalse(any(x.endswith((".py", ".db", ".sqlite3")) for x in names))

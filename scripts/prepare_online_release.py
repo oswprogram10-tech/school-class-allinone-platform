@@ -30,6 +30,7 @@ if str(ROOT) not in sys.path:
 
 from scripts import firebase_deploy
 from scripts.firebase_prepare import prepare, web_files, STATIC_MODULES, SECRET_PATTERN
+from scripts import game_origin
 
 CONFIG_FILES = ("cloud/firestore.rules", "cloud/firestore.indexes.json", "cloud/storage.rules",
                 "cloud/run-service.template.yaml", "cloud/runtime-policy.example.json",
@@ -115,6 +116,9 @@ def hosting_inputs(root):
         names.add((directory / "manifest.json").relative_to(root).as_posix())
         names.update(source.relative_to(root).as_posix() for source, _ in web_files(directory))
     names.add("게임_서버/game_gateway.js")
+    # Game site (plan S1/S3): its config and the helper scripts it serves.
+    names.add("cloud/game_origin.json")
+    names.update("cloud/game-origin/" + name for name in game_origin.HELPER_SCRIPTS)
     names.add("cloud/site/game-sdk-cloud.js")
     names.update(path.relative_to(root).as_posix() for path in (root / "cloud/site/vendor/pdfjs").rglob("LICENSE*.txt"))
     return names
@@ -319,6 +323,8 @@ def create_bundle(root, output):
     built = prepare(root, output / "firebase")
     hosting_manifest = json.loads((output / "firebase/build-manifest.json").read_text(encoding="utf-8"))
     validate_hosting(output / "firebase/hosting", hosting_manifest["files"])
+    games_public = "firebase/" + hosting_manifest["games_public"]
+    validate_hosting(output / games_public, hosting_manifest["games_files"])
     backend = output / "cloud-run/source"
     for name, data in server.items():
         target = backend / name
@@ -326,7 +332,12 @@ def create_bundle(root, output):
         target.write_bytes(data)
     runtime_checks = validate_local_runtime(output, server, hosting_manifest["files"])
     config = json.loads(selected["firebase.production.json"])
-    config["hosting"]["public"] = "firebase/hosting"
+    origin_config = game_origin.load_config(root / "cloud/game_origin.json")
+    app_site = game_origin.app_hosting(config, origin_config)
+    app_site["public"] = "firebase/hosting"
+    game_site = game_origin.game_hosting(config, origin_config)
+    if game_site is not None:
+        game_site["public"] = games_public
     (output / "firebase.production.json").write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for name in CONFIG_FILES:
         target = output / "config" / PurePosixPath(name).name
@@ -343,6 +354,9 @@ def create_bundle(root, output):
         for row in hosting_manifest["files"]:
             name = "firebase/hosting/" + row["path"]
             archive.write(output / name, name)
+        for row in hosting_manifest["games_files"]:
+            name = games_public + "/" + row["path"]
+            archive.write(output / name, name)
         archive.write(output / "firebase.production.json", "firebase.production.json")
     with zipfile.ZipFile(output / "firebase-hosting.zip") as archive:
         if archive.testzip() is not None:
@@ -357,8 +371,11 @@ def create_bundle(root, output):
     report = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "status": "prepared_locally", "deployment_performed": False, "production_ready": False,
-        "project": config["hosting"]["site"], "provenance": provenance, "local_inventory": inventory,
+        "project": app_site["site"], "provenance": provenance, "local_inventory": inventory,
         "hosting": {"files": built["files"], "bytes": built["bytes"], "public_directory": "firebase/hosting"},
+        "game_hosting": {"site": game_site["site"] if game_site else None,
+                         "site_ready": bool(game_site) and game_origin.game_site_ready(origin_config),
+                         "files": built["games_files"], "bytes": built["games_bytes"], "public_directory": games_public},
         "cloud_run": {"files": len(server), "bytes": sum(map(len, server.values())),
                       "entrypoint": "node cloud/games_runtime.js", "dockerfile": "cloud/Dockerfile"},
         "checks": {"explicit_source_selection": "passed", "python_syntax_and_internal_imports": "passed",
@@ -389,6 +406,7 @@ def create_bundle(root, output):
     (operator / "package-manifest.json").write_text(json.dumps(files, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     guide = ["# 온라인 업로드 준비본", "", "상태: 로컬 파일 분류와 정적 배포 점검 완료. 실제 업로드·배포는 실행하지 않았습니다.", "",
              f"- Firebase Hosting: {built['files']}개, {built['bytes']:,}바이트. firebase-hosting.zip",
+             f"- 게임 사이트(게임 출처): {built['games_files']}개, {built['games_bytes']:,}바이트. {games_public} (같은 ZIP)",
              f"- Cloud Run 소스: {len(server)}개, {sum(map(len, server.values())):,}바이트. cloud-run-source.tar.gz",
              "- config/: 규칙·인덱스·서버 환경 템플릿. 운영자가 별도로 검토할 파일입니다.",
              "- operator/: 로컬 분류표, 출처·변경 목록, SHA-256, 검증 범위. 웹 공개·서버 업로드 대상이 아닙니다.", "",
@@ -404,7 +422,10 @@ def create_bundle(root, output):
               "2. cloud-run/source를 빌드 컨텍스트로, cloud/Dockerfile로 이미지를 빌드하고 컨테이너 실행을 확인합니다.",
               "3. 기존 서비스 설정·Secret Manager 참조를 유지한 채 검증된 이미지를 Cloud Run에 반영합니다.",
               "4. 이 준비본 폴더에서 아래 Hosting 명령을 실행합니다. ZIP 파일 자체를 사이트에 올리지 않습니다.", "", "```powershell",
-              "firebase.cmd deploy --only hosting --config firebase.production.json --project schoolclassscorecheck", "```", "",
+              f"firebase.cmd deploy --only hosting:{app_site['site']} --config firebase.production.json --project schoolclassscorecheck",
+              "```", "",
+              "   게임 사이트는 docs/game-modules/runbooks/game-origin-site.md 순서대로 따로 배포합니다"
+              + ("." if game_origin.game_site_ready(origin_config) else " (사이트 ID가 아직 자리표시자라 지금은 배포할 수 없음)."), "",
               "5. 브라우저에서 로그인·학생 QR·평가·게임·함께 탐구실·첨부·백업 등 실제 기능을 확인합니다.",
               "6. 규칙·인덱스 변경이 필요한 경우에만 firebase.data-rules.json과 config/를 별도로 검토·반영합니다.", "",
               "Firebase Hosting에는 공개 웹 파일만 올라갑니다. 서버 소스·운영 분류표·SQLite·백업·키를 올리지 않습니다.",

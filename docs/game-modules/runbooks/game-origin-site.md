@@ -1,0 +1,125 @@
+# 게임 전용 사이트(게임 출처) 만들기·배포·되돌리기
+
+대상: 계획서 `docs/game-modules/game-platform-plan-2026-11-15.md` S1(게임 전용 출처)·S3(강한 CSP).
+코드와 설정은 저장소에 준비되어 있습니다. **사이트 만들기와 배포는 사용자가 직접** 합니다.
+
+## 무엇이 바뀌나
+
+| 사이트 | 내용 | 바뀌는 점 |
+|---|---|---|
+| 앱 사이트 `schoolclassscorecheck` | 지금과 같음 (`/play/**`, `/games/**` 복사본 포함) | 없음. T단계에서 복사본을 지움 |
+| 게임 사이트 `games-<프로젝트>` (새로 만듦) | 정적 게임 4개(drawer-sort, shape-clippers, edu-road, colorful-lab)만 `/play/<게임>/…` | 강한 CSP, 앱 쿠키·앱 화면 없음 |
+
+- 게임 사이트 파일은 `python scripts/firebase_prepare.py`가 `dist/firebase/games-hosting/`에 따로 만듭니다.
+  앱 페이지·앱 스크립트는 들어가지 않습니다(빌드가 검사함).
+- 게임 사이트 응답 헤더(모든 경로):
+  - `Content-Security-Policy: sandbox allow-scripts allow-forms; default-src 'self' data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; frame-ancestors <앱 출처>; object-src 'none'; base-uri 'none'`
+  - `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Cache-Control: no-cache`
+  - `Access-Control-Allow-Origin: *` (샌드박스 페이지는 출처가 `null`이라, 게임 자신의 `type="module" crossorigin` 스크립트를 받으려면 필요)
+- 학생 실행 화면(`game-play.html`)은 **아직 앱의 `/play/**`를 띄웁니다.** 게임 사이트로 바꾸는 것은 S2(실행 셸 + 실행 토큰)에서 합니다.
+  그래서 지금 게임 사이트를 배포해도 학생 화면은 바뀌지 않습니다.
+
+## 설정 파일 하나: `cloud/game_origin.json`
+
+```json
+"production": {
+  "app_site": "schoolclassscorecheck",
+  "game_site": "games-<프로젝트>",
+  "app_origins": ["https://schoolclassscorecheck.web.app"]
+},
+"local": { "app_site": "demo-think-grow", "game_site": "games-demo-think-grow",
+           "app_origins": ["http://127.0.0.1:5100", "http://localhost:5100"] }
+```
+
+- `app_origins`: 게임을 iframe으로 띄울 수 있는 앱 주소(`frame-ancestors`). 맨 앞 값은 게임의 "← 학생 배움터" 버튼이 돌아갈 기본 주소입니다.
+- 값을 바꾸면 반드시 아래 명령으로 두 Firebase 설정을 다시 만듭니다. 손으로 `firebase*.json`의 헤더를 고치지 않습니다.
+
+```powershell
+python scripts/game_origin.py --write
+python scripts/game_origin.py --check
+```
+
+`--check`는 설정과 두 파일이 어긋나면 실패합니다(테스트도 같은 검사를 함).
+
+## 1. Firebase 콘솔에서 게임 사이트 만들기
+
+1. Firebase 콘솔 → 프로젝트 `schoolclassscorecheck` → **Hosting** → 아래쪽 **고급** 영역의 **다른 사이트 추가**.
+2. 사이트 ID 입력. 권장: `games-<프로젝트 ID>` 형태 (예: `games-schoolclassscorecheck`).
+   - 사이트 ID는 전 세계에서 하나뿐이어야 해서, 이미 쓰이고 있으면 콘솔이 거절합니다. 그때는 다른 이름(`games-…-2` 등)을 고릅니다.
+   - 이 단계에서는 아무것도 배포되지 않습니다. 새 사이트 주소는 `https://<사이트 ID>.web.app`입니다.
+3. 커스텀 도메인은 쓰지 않습니다(게임 출처는 `*.web.app`으로 충분).
+
+> CLI로 만들 수도 있습니다: `firebase.cmd hosting:sites:create <사이트 ID> --project schoolclassscorecheck`
+
+## 2. 사이트 ID(대상) 설정
+
+`firebase.production.json`의 게임 항목은 `site` 값으로 사이트를 고릅니다(따로 `firebase target:apply`는 필요 없음).
+
+1. `cloud/game_origin.json`의 `production.game_site`를 1단계에서 만든 사이트 ID로 바꿉니다.
+2. `python scripts/game_origin.py --write` → `firebase.production.json`의 게임 항목 `site`가 바뀝니다.
+3. 자리표시자(`games-<프로젝트>`)가 남아 있으면 게임 사이트 배포 명령이 실패합니다(의도된 안전장치).
+
+## 3. 앱 출처 값 설정
+
+- 지금 앱 주소는 `https://schoolclassscorecheck.web.app` 하나입니다(`firebaseapp.com` 주소는 앱이 `web.app`으로 옮겨 보냄).
+- 커스텀 도메인을 추가했다면 `production.app_origins`에 `https://…` 형태로 **출처만**(경로·끝 `/` 없이) 추가하고 `--write`를 다시 실행합니다.
+- 로컬 미리보기 출처(`local.app_origins`)는 에뮬레이터 앱 사이트(포트 5100)용이며, 운영 설정에는 들어가지 않습니다.
+
+## 4. 빌드와 배포 순서
+
+1. 변경 확인 (로컬):
+   ```powershell
+   python scripts/game_origin.py --check
+   $env:PYTHONUTF8=1; python -B -m unittest discover -s tests -p test_game_sandbox_policy.py
+   node tests/run_game_sandbox_browser.js
+   ```
+2. 빌드: `python scripts/firebase_prepare.py` → `dist/firebase/hosting`(앱) + `dist/firebase/games-hosting`(게임).
+   온라인 준비본(`scripts/prepare_online_release.py`)을 쓰면 준비본 폴더의 `firebase/games-hosting`과 `firebase.production.json`을 씁니다.
+3. **게임 사이트 먼저** 배포 (앱은 아직 게임 사이트를 쓰지 않으므로 학생 화면에 영향 없음):
+   ```powershell
+   firebase.cmd deploy --only hosting:<게임 사이트 ID> --config firebase.production.json --project schoolclassscorecheck
+   ```
+4. 5장의 curl 확인을 통과한 뒤에만 앱 사이트를 배포합니다. 앱 사이트 배포는 이제 **사이트를 지정**합니다:
+   ```powershell
+   firebase.cmd deploy --only hosting:schoolclassscorecheck --config firebase.production.json --project schoolclassscorecheck
+   ```
+   `--only hosting`만 쓰면 두 사이트가 함께 배포되니, 습관적으로 사이트를 붙입니다.
+5. S2(실행 셸이 게임 사이트를 띄우도록 전환)는 별도 PR·별도 배포입니다.
+
+## 5. curl로 헤더 확인
+
+```powershell
+curl.exe -sI https://<게임 사이트 ID>.web.app/play/drawer-sort/index.html
+curl.exe -sI https://<게임 사이트 ID>.web.app/thinkgrow-game-exit.js
+```
+
+확인할 것:
+- `HTTP/… 200`
+- `content-security-policy:`가 위 값과 같고, `sandbox allow-scripts allow-forms`로 시작하며 `allow-same-origin`이 **없음**
+- `frame-ancestors https://schoolclassscorecheck.web.app` (설정한 앱 출처만)
+- `connect-src 'none'`, `script-src 'self'`
+- `x-content-type-options: nosniff`, `referrer-policy: no-referrer`
+- 앱 페이지가 없는지: 아래는 **404**여야 합니다.
+  ```powershell
+  curl.exe -s -o NUL -w "%{http_code}`n" https://<게임 사이트 ID>.web.app/학생용_프로그램/essay.html
+  curl.exe -s -o NUL -w "%{http_code}`n" https://<게임 사이트 ID>.web.app/game_sdk.js
+  ```
+- 앱 사이트는 그대로인지: `curl.exe -sI https://schoolclassscorecheck.web.app/play/drawer-sort/index.html`의 CSP가 배포 전과 같음.
+
+브라우저 확인(선택): 게임 사이트의 `/play/drawer-sort/index.html`을 직접 열어 게임이 뜨는지, 개발자 도구 콘솔에 CSP 위반이 게임 동작을 막지 않는지 봅니다.
+외부 글꼴(Google Fonts)은 새 CSP에서 막혀 기본 글꼴로 보일 수 있습니다(T단계에서 글꼴을 패키지에 넣음).
+
+## 6. 되돌리기
+
+- 게임 사이트만 되돌리기: Firebase 콘솔 → Hosting → 게임 사이트 → **출시 기록**에서 이전 버전의 메뉴 → **롤백**.
+  (Firebase CLI 15.19.1에는 롤백 명령이 없어 콘솔에서 합니다.)
+- 게임 사이트를 아예 내리기: `firebase.cmd hosting:disable --site <게임 사이트 ID> --project schoolclassscorecheck`
+  → 그 주소가 404가 됩니다. 앱 사이트와 학생 화면은 영향 없음(S2 전까지 앱 `/play/**`를 씀).
+- 앱 사이트 배포 뒤 문제가 생기면: 앱 사이트 출시 기록에서 이전 버전으로 롤백. 이번 변경은 앱 사이트 내용을 바꾸지 않습니다.
+- 설정 되돌리기: 이 PR을 되돌리면(`git revert`) `firebase.production.json`이 사이트 하나짜리로 돌아갑니다. 게임 사이트 자체는 콘솔에 남으니 필요하면 위 `hosting:disable`.
+
+## 7. 로컬 에뮬레이터
+
+- `cloud/firebase.json`도 사이트 두 개입니다. 에뮬레이터는 앱 사이트를 `http://127.0.0.1:5100`, 게임 사이트를 그 다음 빈 포트(보통 `http://127.0.0.1:5105`)에 띄웁니다.
+- 게임 사이트의 `frame-ancestors`는 로컬 앱 출처(`127.0.0.1:5100`, `localhost:5100`)만 허용합니다.
+- `node tests/run_game_sandbox_browser.js`는 에뮬레이터 없이, 앱 출처와 게임 출처를 서로 다른 로컬 포트로 띄워 같은 헤더로 확인합니다.

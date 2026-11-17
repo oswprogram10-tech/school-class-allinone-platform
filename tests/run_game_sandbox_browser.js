@@ -2,31 +2,47 @@
 // Headless Chrome (CDP) check of what a game page can reach from inside its iframe.
 // Local synthetic servers only; no Firebase project, account, or deployment is used.
 // Response headers come from the real sources: cloud.game_routes.GAME_CONTENT_HEADERS
-// and cloud/firebase.json. Open holes are listed in KNOWN_GAPS (step id per hole);
-// a listed hole that is now blocked fails with "remove known gap".
-// If a game origin is split from the app origin (S1+), update this script with it.
+// and cloud/firebase.json (app site entry and game site entry, plan S1/S3).
+// Open holes are listed in KNOWN_GAPS (step id per hole); a listed hole that is now
+// blocked fails with "remove known gap".
+//
+// Origins: the parent page and the app-site cases share one local "app" server. The game
+// site cases run on a second local server (another port = another origin), like the real
+// game site. Its frame-ancestors lists the local emulator app origins from
+// cloud/game_origin.json; the gameOrigin case swaps exactly those for this run's app
+// origin, and gameOriginForeign keeps them unchanged so the frame must be refused.
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), os = require('node:os');
 const { spawn, spawnSync } = require('node:child_process');
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-// Filled from the first real run: only holes that were actually open.
+// Filled from real runs: only holes that were actually open.
+// S3: the API content route (cloud/game_routes.py GAME_CONTENT_HEADERS) has no
+//     connect-src/script-src yet; that file belongs to the content-route work.
+// T:  the app copies under /play/** and /games/** stay on the app origin until the
+//     games move to the game site (stage T); fraction_blitz/word_match also need the SDK.
 const KNOWN_GAPS = {
   'content:fetch': 'S3',
-  'games:cookie': 'S1',
-  'games:parentDocument': 'S1',
-  'games:localStorage': 'S1',
-  'games:fetch': 'S1'
+  'content:inlineScript': 'S3',
+  'play:inlineScript': 'T',
+  'games:cookie': 'T',
+  'games:parentDocument': 'T',
+  'games:localStorage': 'T',
+  'games:fetch': 'T',
+  'games:inlineScript': 'T'
 };
 
 const ROOT = path.resolve(__dirname, '..');
 const CHROME = process.env.THINKGROW_CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const ITEMS = ['cookie', 'parentDocument', 'localStorage', 'fetch'];
+const ITEMS = ['cookie', 'parentDocument', 'localStorage', 'fetch', 'inlineScript'];
+// server: which local server answers; expect: 'report' (frame loads) or 'refused' (frame-ancestors).
 const CASES = {
-  content: '/api/games/probe/content/probe.html',
-  play: '/play/probe/probe.html',
-  games: '/games/probe/probe.html',
+  content: { server: 'app', path: '/api/games/probe/content/probe.html', expect: 'report' },
+  play: { server: 'app', path: '/play/probe/probe.html', expect: 'report' },
+  games: { server: 'app', path: '/games/probe/probe.html', expect: 'report' },
+  gameOrigin: { server: 'game', path: '/play/probe/probe.html', expect: 'report' },
+  gameOriginForeign: { server: 'game', path: '/play/foreign/probe.html', expect: 'refused' },
   // No restricting headers: proves the probe itself can reach every item.
-  control: '/control/probe/probe.html'
+  control: { server: 'app', path: '/control/probe/probe.html', expect: 'report' }
 };
 
 // Windows Chrome spawns renderer/helper children; tear down the whole tree.
@@ -47,8 +63,19 @@ function contentHeaders() {
   return Object.fromEntries(JSON.parse(run.stdout.trim()));
 }
 
-function hostingHeaders(source) {
-  const rules = JSON.parse(fs.readFileSync(path.join(ROOT, 'cloud', 'firebase.json'), 'utf8')).hosting.headers;
+const ORIGIN_CONFIG = JSON.parse(fs.readFileSync(path.join(ROOT, 'cloud', 'game_origin.json'), 'utf8'));
+
+function hostingEntry(kind) {
+  const hosting = JSON.parse(fs.readFileSync(path.join(ROOT, 'cloud', 'firebase.json'), 'utf8')).hosting;
+  const entries = Array.isArray(hosting) ? hosting : [hosting];
+  const isGame = entry => String(entry.public || '').replace(/\/$/, '').endsWith('/' + ORIGIN_CONFIG.game_public);
+  const found = entries.filter(entry => (kind === 'game') === isGame(entry));
+  if (found.length !== 1) throw Error(`cloud/firebase.json needs exactly one ${kind} hosting entry`);
+  return found[0];
+}
+
+function hostingHeaders(kind, source) {
+  const rules = hostingEntry(kind).headers || [];
   const merged = {};
   for (const wanted of ['**', source]) {
     for (const rule of rules) {
@@ -62,52 +89,99 @@ function hostingHeaders(source) {
   return merged;
 }
 
-// The probe runs inside the game iframe and reports what it could reach.
+// The game site headers with frame-ancestors moved from the emulator app origins to `appOrigin`.
+function gameHeadersFor(appOrigin) {
+  const headers = hostingHeaders('game', '**');
+  const key = Object.keys(headers).find(name => name.toLowerCase() === 'content-security-policy');
+  if (!key) throw Error('game site has no Content-Security-Policy');
+  const expected = 'frame-ancestors ' + ORIGIN_CONFIG.local.app_origins.join(' ');
+  const parts = headers[key].split(';').map(part => part.trim());
+  const index = parts.indexOf(expected);
+  if (index < 0) throw Error('game site frame-ancestors is not the local app origins: ' + headers[key]);
+  parts[index] = 'frame-ancestors ' + appOrigin;
+  return { ...headers, [key]: parts.join('; ') };
+}
+
+// The probe page: one inline script (must be blocked under script-src 'self') and the
+// probe itself as a file, so it still runs where inline scripts are refused.
 const PROBE_HTML = (caseName, otherOrigin) => `<!doctype html><meta charset="utf-8"><title>probe</title>
-<script>
-(async () => {
-  const result = { case: ${JSON.stringify(caseName)} };
+<script>window.__inlineRan = true;</script>
+<script src="probe.js" data-case="${caseName}" data-other="${otherOrigin}"></script>`;
+
+const PROBE_JS = `(async () => {
+  const me = document.currentScript;
+  const result = { case: me.dataset.case };
+  result.inlineScript = window.__inlineRan === true;
   try { result.cookie = document.cookie.includes('probe=parent'); } catch { result.cookie = false; }
   try { result.parentDocument = typeof parent.document.title === 'string'; } catch { result.parentDocument = false; }
   try { localStorage.setItem('probe', '1'); result.localStorage = true; } catch { result.localStorage = false; }
   try {
-    const response = await fetch(${JSON.stringify(otherOrigin + '/ping')}, { cache: 'no-store' });
+    const response = await fetch(me.dataset.other + '/ping', { cache: 'no-store' });
     result.fetch = response.ok;
   } catch { result.fetch = false; }
   parent.postMessage(result, '*');
 })();
-</script>`;
+`;
 
-function startServers(headersByCase) {
+function probeHandler(cases, headersByCase, otherOrigin) {
+  return (req, res) => {
+    const url = new URL(req.url, 'http://127.0.0.1');
+    for (const [name, item] of cases) {
+      const dir = item.path.slice(0, item.path.lastIndexOf('/') + 1);
+      if (url.pathname === item.path) {
+        res.writeHead(200, { ...headersByCase[name], 'Content-Type': 'text/html; charset=utf-8' });
+        res.end(PROBE_HTML(name, otherOrigin));
+        return true;
+      }
+      if (url.pathname === dir + 'probe.js') {
+        res.writeHead(200, { ...headersByCase[name], 'Content-Type': 'text/javascript; charset=utf-8' });
+        res.end(PROBE_JS);
+        return true;
+      }
+    }
+    return false;
+  };
+}
+
+async function startServers() {
   const listen = server => new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(server.address().port)));
   // "Other origin": a different port that answers CORS with * so only CSP can block the fetch.
   const other = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'text/plain', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' });
     res.end('pong');
   });
-  return listen(other).then(otherPort => {
-    const otherOrigin = 'http://127.0.0.1:' + otherPort;
-    const parent = http.createServer((req, res) => {
-      const url = new URL(req.url, 'http://127.0.0.1');
-      if (url.pathname === '/') {
-        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Set-Cookie': 'probe=parent; Path=/', 'Cache-Control': 'no-store' });
-        res.end(`<!doctype html><meta charset="utf-8"><title>parent</title><script>
+  const otherOrigin = 'http://127.0.0.1:' + await listen(other);
+  // Ports first, handlers after: the game site headers name the app origin.
+  let appHandler = null, gameHandler = null;
+  const app = http.createServer((req, res) => appHandler(req, res));
+  const game = http.createServer((req, res) => gameHandler(req, res));
+  const appPort = await listen(app), gamePort = await listen(game);
+  const appOrigin = 'http://127.0.0.1:' + appPort, gameOrigin = 'http://127.0.0.1:' + gamePort;
+  const headersByCase = {
+    content: contentHeaders(),
+    play: hostingHeaders('app', '/play/**'),
+    games: hostingHeaders('app', '/games/**'),
+    gameOrigin: gameHeadersFor(appOrigin),
+    gameOriginForeign: hostingHeaders('game', '**'),
+    control: {}
+  };
+  const byServer = server => Object.entries(CASES).filter(([, item]) => item.server === server);
+  const appProbes = probeHandler(byServer('app'), headersByCase, otherOrigin);
+  const gameProbes = probeHandler(byServer('game'), headersByCase, otherOrigin);
+  appHandler = (req, res) => {
+    const url = new URL(req.url, 'http://127.0.0.1');
+    if (url.pathname === '/') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Set-Cookie': 'probe=parent; Path=/', 'Cache-Control': 'no-store' });
+      res.end(`<!doctype html><meta charset="utf-8"><title>parent</title><script>
 window.__probe = {};
 addEventListener('message', event => { if (event.data && event.data.case) window.__probe[event.data.case] = event.data; });
-</script>${Object.entries(CASES).map(([name, p]) => `<iframe src="${p}"></iframe>`).join('')}`);
-        return;
-      }
-      for (const [name, p] of Object.entries(CASES)) {
-        if (url.pathname === p) {
-          res.writeHead(200, { ...headersByCase[name], 'Content-Type': 'text/html; charset=utf-8' });
-          res.end(PROBE_HTML(name, otherOrigin));
-          return;
-        }
-      }
-      res.writeHead(404); res.end();
-    });
-    return listen(parent).then(parentPort => ({ other, parent, parentPort }));
-  });
+</script>${Object.values(CASES).map(item => `<iframe src="${item.server === 'game' ? gameOrigin : ''}${item.path}"></iframe>`).join('')}`);
+      return;
+    }
+    if (!appProbes(req, res)) { res.writeHead(404); res.end(); }
+  };
+  gameHandler = (req, res) => { if (!gameProbes(req, res)) { res.writeHead(404); res.end(); } };
+  return { other, app, game, appPort };
 }
 
 function chromeLaunch() {
@@ -166,7 +240,7 @@ function cdp(wsUrl) {
     cleaned = true;
     try { resources.session?.close(); } catch {}
     killProcessTree(resources.chrome?.child);
-    for (const server of [resources.servers?.parent, resources.servers?.other]) {
+    for (const server of [resources.servers?.app, resources.servers?.game, resources.servers?.other]) {
       try { server?.closeAllConnections?.(); server?.close(); } catch {}
     }
     if (resources.chrome?.profile) {
@@ -184,12 +258,7 @@ function cdp(wsUrl) {
   watchdog.unref?.();
   let failures = 0;
   try {
-    resources.servers = await startServers({
-      content: contentHeaders(),
-      play: hostingHeaders('/play/**'),
-      games: hostingHeaders('/games/**'),
-      control: {}
-    });
+    resources.servers = await startServers();
     resources.chrome = await chromeLaunch();
     const targets = await (await fetch(`http://127.0.0.1:${resources.chrome.port}/json/list`)).json();
     const page = targets.find(item => item.type === 'page');
@@ -199,35 +268,46 @@ function cdp(wsUrl) {
     await session.opened;
     await session.send('Page.enable');
     await session.send('Runtime.enable');
-    await session.send('Page.navigate', { url: 'http://127.0.0.1:' + resources.servers.parentPort + '/' });
+    await session.send('Page.navigate', { url: 'http://127.0.0.1:' + resources.servers.appPort + '/' });
 
     let probes = {};
+    const reporting = Object.keys(CASES).filter(name => CASES[name].expect === 'report');
     const started = Date.now();
     while (Date.now() - started < 20000) {
       try { probes = await session.evaluate('window.__probe || {}'); } catch {}
-      if (Object.keys(CASES).every(name => probes[name])) break;
+      if (reporting.every(name => probes[name])) break;
       await sleep(200);
     }
-    console.log('case     item            reached  status');
-    for (const name of Object.keys(CASES)) {
+    // Refused frames never report; give them the same chance a slow frame would have had.
+    await sleep(1500);
+    try { probes = await session.evaluate('window.__probe || {}'); } catch {}
+    console.log('case               item            reached  status');
+    for (const [name, item] of Object.entries(CASES)) {
+      if (item.expect === 'refused') {
+        if (probes[name]) { console.log(`FAIL ${name}: frame loaded although frame-ancestors excludes this app origin`); failures += 1; }
+        else console.log(`${name.padEnd(18)} ${'frame'.padEnd(15)} ${'false'.padEnd(8)} refused (frame-ancestors)`);
+        continue;
+      }
       if (!probes[name]) { console.log(`FAIL ${name}: probe reported nothing`); failures += 1; continue; }
-      for (const item of ITEMS) {
-        const reached = probes[name][item] === true;
-        const gap = KNOWN_GAPS[`${name}:${item}`];
+      for (const probeItem of ITEMS) {
+        const reached = probes[name][probeItem] === true;
+        const gap = KNOWN_GAPS[`${name}:${probeItem}`];
         let status;
         if (name === 'control') {
           if (reached) status = 'ok (probe works)';
-          else { status = `FAIL control probe could not reach ${item}`; failures += 1; }
+          else { status = `FAIL control probe could not reach ${probeItem}`; failures += 1; }
         } else if (reached && gap) status = `KNOWN GAP ${gap}`;
         else if (reached) { status = 'FAIL open but required to be blocked'; failures += 1; }
         else if (gap) { status = `FAIL gap ${gap} is closed: remove known gap`; failures += 1; }
         else status = 'blocked';
-        console.log(`${name.padEnd(8)} ${item.padEnd(15)} ${String(reached).padEnd(8)} ${status}`);
+        console.log(`${name.padEnd(18)} ${probeItem.padEnd(15)} ${String(reached).padEnd(8)} ${status}`);
       }
     }
     for (const key of Object.keys(KNOWN_GAPS)) {
-      const [name, item] = key.split(':');
-      if (!CASES[name] || name === 'control' || !ITEMS.includes(item)) { console.log('FAIL unknown KNOWN_GAPS key ' + key); failures += 1; }
+      const [name, probeItem] = key.split(':');
+      if (!CASES[name] || name === 'control' || CASES[name].expect !== 'report' || !ITEMS.includes(probeItem)) {
+        console.log('FAIL unknown KNOWN_GAPS key ' + key); failures += 1;
+      }
     }
   } catch (error) {
     console.error('ERROR ' + (error && error.message || error));

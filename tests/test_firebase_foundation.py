@@ -56,13 +56,22 @@ class FirebaseFoundationTests(unittest.TestCase):
         self.assertEqual(headers["Cache-Control"], "no-store")
 
     def test_production_routes_never_leak_into_demo_configuration(self):
-        local = json.loads((ROOT / "cloud/firebase.json").read_text(encoding="utf-8"))
-        production = json.loads((ROOT / "firebase.production.json").read_text(encoding="utf-8"))
-        self.assertFalse(local["hosting"].get("rewrites"))
-        self.assertEqual(production["hosting"]["site"], "schoolclassscorecheck")
-        self.assertEqual((ROOT / production["hosting"]["public"]).resolve(),
-                         (ROOT / "cloud" / local["hosting"]["public"]).resolve())
-        rewrites = production["hosting"]["rewrites"]
+        from scripts.game_origin import app_hosting, game_hosting
+        local_config = json.loads((ROOT / "cloud/firebase.json").read_text(encoding="utf-8"))
+        production_config = json.loads((ROOT / "firebase.production.json").read_text(encoding="utf-8"))
+        local, production = app_hosting(local_config), app_hosting(production_config)
+        self.assertFalse(local.get("rewrites"))
+        self.assertEqual(production["site"], "schoolclassscorecheck")
+        self.assertEqual((ROOT / production["public"]).resolve(),
+                         (ROOT / "cloud" / local["public"]).resolve())
+        # The game site serves static files only: no API, no Cloud Run, same build output in both configs.
+        local_games, production_games = game_hosting(local_config), game_hosting(production_config)
+        for games in (local_games, production_games):
+            self.assertFalse(games.get("rewrites"))
+            self.assertFalse(games.get("redirects"))
+        self.assertEqual((ROOT / production_games["public"]).resolve(),
+                         (ROOT / "cloud" / local_games["public"]).resolve())
+        rewrites = production["rewrites"]
         # The offline device API is a separate service; its route must precede the /api/** catch-all.
         self.assertEqual(rewrites[0], {"source": "/api/offline/**",
                                        "run": {"serviceId": "thinkgrow-offline-api", "region": "us-central1"}})
