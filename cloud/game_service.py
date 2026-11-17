@@ -323,13 +323,16 @@ def _pointer_cached(db, kind, doc_id, loader, tx=None):
 
 
 def _version_state(db, version_id, tx=None):
-    """``{status, artifact_prefix, product_id, version}`` of a version, or None. Cached."""
+    """``{status, artifact_prefix, product_id, version, sdk_major, sdk_permissions}`` of a version, or None. Cached."""
     def load():
         snap = db.collection(GAME_VERSIONS).document(version_id).get(transaction=tx)
         row = snap.to_dict() if snap.exists else None
         if not row:
             return None
-        return {key: row.get(key) for key in ("status", "artifact_prefix", "product_id", "version")}
+        state = {key: row.get(key) for key in ("status", "artifact_prefix", "product_id", "version")}
+        state["sdk_major"] = _sdk_major_value(row.get("sdk_major"))
+        state["sdk_permissions"] = _sdk_permission_list(row.get("sdk_permissions"))
+        return state
     return _pointer_cached(db, "version", version_id, load, tx)
 
 
@@ -471,6 +474,59 @@ def _share_permissions(manifest):
         "allowed_roles": [role for role in ("teacher", "student")
                           if role in (raw.get("allowed_roles") or [])],
     }
+
+
+SDK_PERMISSION_NAMES = ("result", "progress", "save")
+SDK_PROGRESS_MIN_GAP_SECONDS = 0.9
+SDK_PROGRESS_STAGE_MAX = 64
+SDK_SCORE_LIMIT = 1_000_000
+SDK_DURATION_LIMIT_MS = 86_400_000
+SDK_COUNT_LIMIT = 10_000
+
+
+def _sdk_major_value(raw):
+    """Integer SDK major (1..999) from a manifest ``sdk`` value, else None."""
+    if isinstance(raw, bool):
+        return None
+    if isinstance(raw, int):
+        value = raw
+    elif isinstance(raw, str) and re.fullmatch(r"[1-9][0-9]{0,2}", raw):
+        value = int(raw)
+    else:
+        return None
+    return value if 1 <= value <= 999 else None
+
+
+def _sdk_permission_list(raw):
+    """result/progress/save entries of a manifest permission list, without duplicates."""
+    if not isinstance(raw, list):
+        return []
+    found = []
+    for item in raw:
+        if isinstance(item, str) and item in SDK_PERMISSION_NAMES and item not in found:
+            found.append(item)
+    return found
+
+
+def _sdk_utcnow():
+    return datetime.now(timezone.utc)
+
+
+def _sdk_number(value, label, *, minimum=0, maximum=SDK_SCORE_LIMIT, exclusive_min=False, integer=False):
+    bad = IdentityError(f"{label} 값이 올바르지 않습니다.", 400, "INVALID_PAYLOAD")
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise bad
+    if isinstance(value, float) and (value != value or value in (float("inf"), float("-inf"))):
+        raise bad
+    if integer and not isinstance(value, int):
+        raise bad
+    if value > maximum or (value <= minimum if exclusive_min else value < minimum):
+        raise bad
+    return value
+
+
+def _sdk_alias(run_id, student_id):
+    return "플레이어-" + hashlib.sha256(f"{run_id}:{student_id}".encode("utf-8")).hexdigest()[:4]
 
 
 BUILTIN_GAMES = {
@@ -1185,6 +1241,7 @@ class GameService:
             installed = installed_docs.get(key)
 
             title = spec["title"] if spec else (installed.get("name") if installed else key)
+            sdk_major = None
             installed_shared = installed.get("shared_from") if installed and isinstance(
                 installed.get("shared_from"), dict) else {}
             source_module_id = spec["id"] if spec else (
@@ -1206,8 +1263,11 @@ class GameService:
                         endpoints = pointed.get("endpoints") or endpoints
                         installed = {**installed, "entry_file": pointed.get("entry_file"),
                                      "version": pointed.get("version")}
+                        sdk_major = _sdk_major_value(pointed.get("sdk_major"))
                     except IdentityError:
                         pass  # revoked: module_status below says so
+                else:
+                    sdk_major = _sdk_major_value(installed.get("sdk_major"))
                 student_path = _module_content_url(key, endpoints.get("student") or installed.get("entry_file"))
                 teacher_endpoint = endpoints.get("teacher")
                 teacher_path = _module_content_url(key, teacher_endpoint) if teacher_endpoint else None
@@ -1273,6 +1333,7 @@ class GameService:
                 "source_type": installed.get("source_type") if installed else None,
                 "catalog_id": installed.get("catalog_id") if installed else None,
                 "content_mode": bool(spec and spec.get("content_mode")),
+                "sdk_major": sdk_major,
                 # The share id is a non-owner-derived snapshot id; it lets the UI
                 # mark an installed copy without exposing the publisher's id.
                 "shared": bool(shared_share_id),
@@ -1878,6 +1939,7 @@ class GameService:
             participants = join_mini(self.db.transaction())
             return {"success": True, "game_id": game_id, "class_id": class_id,
                     "room_code": data["room_code"], "state": data.get("state", {}), "participants": participants}
+        previous = participants.get(student_id, {})
         participants[student_id] = {
             "name": student_name,
             "run_id": data.get("run_id"),
@@ -1887,6 +1949,11 @@ class GameService:
             "last_seen_at": now_iso,
             "state": participants.get(student_id, {}).get("state") or {},
         }
+        if previous.get("run_id") == data.get("run_id"):
+            # Coming back into the same run must not give a second result chance.
+            for key in ("sdk_progress", "sdk_result"):
+                if isinstance(previous.get(key), dict):
+                    participants[student_id][key] = previous[key]
 
         # Updating the whole roster loses other pupils when several join at once.
         # The actor ID is generated by this service (never supplied by the client).
@@ -1973,21 +2040,180 @@ class GameService:
         if not snap.exists:
             raise IdentityError("게임 룸을 찾을 수 없습니다.", 404, "ROOM_NOT_FOUND")
         data = snap.to_dict() or {}
-        if game_id not in BUILTIN_GAMES:
-            module_snap = self.db.collection("gameModules").document(game_id).get()
-            if module_snap.exists and self._moderation_block(module_snap.to_dict() or {}):
-                raise IdentityError(GAME_REVOKED_MESSAGE, 403, "GAME_REVOKED")
-            if (module_snap.exists and _is_pointer(module_snap.to_dict())
-                    and isinstance(data.get("content_version"), dict)):
-                # A fallback to an older version must not keep a room on a revoked one.
-                version_state = _version_state(self.db, str(data["content_version"].get("version_id")))
-                if not version_state or version_state.get("status") != "approved":
-                    raise IdentityError(GAME_REVOKED_MESSAGE, 403, "GAME_REVOKED")
+        self._assert_room_not_revoked(game_id, data)
         if role == "student":
             mine = (data.get("participants") or {}).get(actor["id"])
             if not isinstance(mine, dict) or mine.get("run_id") != data.get("run_id"):
                 raise IdentityError("게임 룸에 먼저 입장(join)해야 합니다.", 403, "ROOM_NOT_JOINED")
         return {"status": data.get("status")}
+
+    def _assert_room_not_revoked(self, game_id, room_data):
+        """403 GAME_REVOKED when the installed copy or the room's pinned version was taken down."""
+        if game_id in BUILTIN_GAMES:
+            return
+        module_snap = self.db.collection("gameModules").document(game_id).get()
+        if module_snap.exists and self._moderation_block(module_snap.to_dict() or {}):
+            raise IdentityError(GAME_REVOKED_MESSAGE, 403, "GAME_REVOKED")
+        if (module_snap.exists and _is_pointer(module_snap.to_dict())
+                and isinstance(room_data.get("content_version"), dict)):
+            # A fallback to an older version must not keep a room on a revoked one.
+            version_state = _version_state(self.db, str(room_data["content_version"].get("version_id")))
+            if not version_state or version_state.get("status") != "approved":
+                raise IdentityError(GAME_REVOKED_MESSAGE, 403, "GAME_REVOKED")
+
+    # --------------------------------------------------------------------------
+    # SDK bridge (plan R): the student shell relays what a game reports through
+    # the postMessage SDK. Everything lives in the room document under
+    # participants.{student}.sdk_progress / sdk_result; no collection is added.
+    # --------------------------------------------------------------------------
+    def _sdk_info(self, game_id):
+        """``{sdk_major, sdk_permissions, version}`` of the installed copy (pointer installs
+        use the version they currently point at). Built-in games have no SDK."""
+        none = {"sdk_major": None, "sdk_permissions": [], "version": None}
+        if game_id in BUILTIN_GAMES:
+            return none
+        snap = self.db.collection("gameModules").document(game_id).get()
+        module = snap.to_dict() if snap.exists else None
+        if not module:
+            return none
+        if _is_pointer(module):
+            source = _resolve_pointer(self.db, module, full=False)
+        else:
+            source = module
+        return {"sdk_major": _sdk_major_value(source.get("sdk_major")),
+                "sdk_permissions": _sdk_permission_list(source.get("sdk_permissions")),
+                "version": source.get("version") if isinstance(source.get("version"), str) else None}
+
+    def _sdk_student_context(self, actor, game_id, class_id, *, run_id=None, check_run=False, permission=None):
+        """Common checks of the student SDK calls. Returns (room_ref, room_data, sdk_info)."""
+        if not isinstance(actor, dict) or not actor.get("id"):
+            raise IdentityError("로그인이 필요합니다.", 401, "AUTH_REQUIRED")
+        if actor.get("role") == "teacher":
+            raise IdentityError("학생만 사용할 수 있습니다.", 403, "STUDENT_ONLY")
+        class_id = _safe_id(class_id, "학급 ID")
+        game_id = _safe_id(game_id, "게임 ID")
+        self._verify_class_access(actor, class_id, action="read")
+        room_ref = self.db.collection("gameRooms").document(f"{game_id}__{class_id}")
+        snap = room_ref.get()
+        if not snap.exists:
+            raise IdentityError("게임 룸을 찾을 수 없습니다.", 404, "ROOM_NOT_FOUND")
+        data = snap.to_dict() or {}
+        if data.get("status") != "running":
+            raise IdentityError("게임이 종료되었습니다.", 400, "ROOM_STOPPED")
+        mine = (data.get("participants") or {}).get(actor["id"])
+        if not isinstance(mine, dict) or mine.get("run_id") != data.get("run_id"):
+            raise IdentityError("게임 룸에 먼저 입장(join)해야 합니다.", 403, "ROOM_NOT_JOINED")
+        self._assert_room_not_revoked(game_id, data)
+        if check_run and run_id != data.get("run_id"):
+            raise IdentityError("게임이 다시 시작되었습니다. 화면을 새로 열어 주세요.", 409, "RUN_CHANGED")
+        info = self._sdk_info(game_id)
+        if permission is not None and (info["sdk_major"] is None or permission not in info["sdk_permissions"]):
+            raise IdentityError("이 게임은 해당 기능을 사용할 수 없습니다.", 403, "PERMISSION_DENIED")
+        return room_ref, data, info
+
+    def get_play_session(self, actor, game_id, class_id):
+        """What the shell needs to start the SDK bridge. No name, student id, session or ticket."""
+        room_ref, data, info = self._sdk_student_context(actor, game_id, class_id)
+        return {"run_id": data.get("run_id"), "alias": _sdk_alias(data.get("run_id"), actor["id"]),
+                "game_version": info["version"], "sdk_major": info["sdk_major"],
+                "permissions": info["sdk_permissions"]}
+
+    def save_sdk_progress(self, actor, game_id, payload):
+        payload = payload if isinstance(payload, dict) else {}
+        room_ref, data, info = self._sdk_student_context(
+            actor, game_id, payload.get("class_id"), run_id=payload.get("run_id"), check_run=True, permission="progress")
+        value = _sdk_number(payload.get("value"), "진행도", minimum=0, maximum=1)
+        stage = payload.get("stage")
+        if stage is not None and (not isinstance(stage, str) or len(stage) > SDK_PROGRESS_STAGE_MAX):
+            raise IdentityError("진행 단계 값이 올바르지 않습니다.", 400, "INVALID_PAYLOAD")
+        sid = actor["id"]
+        now = _sdk_utcnow()
+        last = ((data.get("participants") or {}).get(sid) or {}).get("sdk_progress")
+        if isinstance(last, dict) and last.get("run_id") == data.get("run_id"):
+            try:
+                last_at = datetime.fromisoformat(str(last.get("at")))
+            except ValueError:
+                last_at = None
+            if last_at is not None and 0 <= (now - last_at).total_seconds() < SDK_PROGRESS_MIN_GAP_SECONDS:
+                return {"success": True, "saved": False, "throttled": True}
+        room_ref.update({f"participants.{sid}.sdk_progress": {
+            "value": value, "stage": stage or "", "run_id": data.get("run_id"), "at": now.isoformat()}})
+        return {"success": True, "saved": True}
+
+    def save_sdk_result(self, actor, game_id, payload):
+        payload = payload if isinstance(payload, dict) else {}
+        room_ref, data, info = self._sdk_student_context(
+            actor, game_id, payload.get("class_id"), run_id=payload.get("run_id"), check_run=True, permission="result")
+        score = _sdk_number(payload.get("score"), "점수", minimum=0, maximum=SDK_SCORE_LIMIT)
+        max_score = _sdk_number(payload.get("max_score"), "만점", minimum=0, maximum=SDK_SCORE_LIMIT, exclusive_min=True)
+        duration = _sdk_number(payload.get("duration_ms"), "걸린 시간", minimum=0, maximum=SDK_DURATION_LIMIT_MS, integer=True)
+        correct = total = None
+        if payload.get("correct") is not None:
+            correct = _sdk_number(payload.get("correct"), "맞힌 수", minimum=0, maximum=SDK_COUNT_LIMIT, integer=True)
+        if payload.get("total") is not None:
+            total = _sdk_number(payload.get("total"), "문항 수", minimum=0, maximum=SDK_COUNT_LIMIT, integer=True)
+        if score > max_score:
+            raise IdentityError("점수가 만점보다 큽니다.", 400, "INVALID_PAYLOAD")
+        if correct is not None and total is not None and correct > total:
+            raise IdentityError("맞힌 수가 문항 수보다 큽니다.", 400, "INVALID_PAYLOAD")
+        sid = actor["id"]
+        run_id = data.get("run_id")
+        now_iso = _sdk_utcnow().isoformat()
+        result_doc = {"score": score, "max_score": max_score, "correct": correct, "total": total,
+                      "duration_ms": duration, "run_id": run_id, "game_version": info["version"], "at": now_iso}
+        from google.cloud.firestore import transactional
+
+        @transactional
+        def _save(transaction):
+            current = room_ref.get(transaction=transaction).to_dict() or {}
+            if current.get("status") != "running":
+                raise IdentityError("게임이 종료되었습니다.", 400, "ROOM_STOPPED")
+            mine = (current.get("participants") or {}).get(sid)
+            if not isinstance(mine, dict) or mine.get("run_id") != current.get("run_id"):
+                raise IdentityError("게임 룸에 먼저 입장(join)해야 합니다.", 403, "ROOM_NOT_JOINED")
+            if current.get("run_id") != run_id:
+                raise IdentityError("게임이 다시 시작되었습니다. 화면을 새로 열어 주세요.", 409, "RUN_CHANGED")
+            previous = mine.get("sdk_result")
+            if isinstance(previous, dict) and previous.get("run_id") == run_id:
+                raise IdentityError("이번 판의 결과는 이미 저장되었습니다.", 409, "ALREADY_SUBMITTED")
+            transaction.update(room_ref, {f"participants.{sid}.sdk_result": result_doc, "updated_at": now_iso})
+
+        _save(self.db.transaction())
+        return {"success": True, "saved": True}
+
+    def get_sdk_results(self, actor, game_id, class_id):
+        """Teacher view of the progress and results students' devices reported for the current run."""
+        if not isinstance(actor, dict) or not actor.get("id"):
+            raise IdentityError("로그인이 필요합니다.", 401, "AUTH_REQUIRED")
+        class_id = _safe_id(class_id, "학급 ID")
+        game_id = _safe_id(game_id, "게임 ID")
+        self._verify_class_access(actor, class_id, required_role="teacher", action="read")
+        snap = self.db.collection("gameRooms").document(f"{game_id}__{class_id}").get()
+        if not snap.exists:
+            raise IdentityError("게임 룸을 찾을 수 없습니다.", 404, "ROOM_NOT_FOUND")
+        data = snap.to_dict() or {}
+        run_id = data.get("run_id")
+        rows = []
+        for entry in (data.get("participants") or {}).values():
+            if not isinstance(entry, dict) or entry.get("run_id") != run_id:
+                continue
+            progress = entry.get("sdk_progress") if isinstance(entry.get("sdk_progress"), dict) else {}
+            result = entry.get("sdk_result") if isinstance(entry.get("sdk_result"), dict) else {}
+            has_progress = progress.get("run_id") == run_id
+            has_result = result.get("run_id") == run_id
+            rows.append({
+                "name": str(entry.get("name") or "학생")[:80],
+                "progress": progress.get("value") if has_progress else None,
+                "stage": progress.get("stage") if has_progress else None,
+                "score": result.get("score") if has_result else None,
+                "max_score": result.get("max_score") if has_result else None,
+                "correct": result.get("correct") if has_result else None,
+                "total": result.get("total") if has_result else None,
+                "status": "finished" if has_result else "playing",
+            })
+        rows.sort(key=lambda row: row["name"])
+        return {"success": True, "game_id": game_id, "class_id": class_id, "results": rows,
+                "score_source": "student_device_report", "official_grade": False}
 
     def get_room_state(self, actor, game_id, class_id):
         class_id = _safe_id(class_id, "학급 ID")
@@ -2211,7 +2437,9 @@ class GameService:
         manifest = manifest if isinstance(manifest, dict) else {}
         return {"endpoints": _share_endpoints(manifest),
                 "transports": _share_transports(manifest),
-                "permissions": _share_permissions(manifest)}
+                "permissions": _share_permissions(manifest),
+                "sdk_major": _sdk_major_value(manifest.get("sdk")),
+                "sdk_permissions": _sdk_permission_list(manifest.get("permissions"))}
 
     @staticmethod
     def _new_product_doc(owner_id, source_module_id, product_id, title, category, now_iso):
@@ -4436,6 +4664,8 @@ class GameService:
             "endpoints": manifest.get("endpoints", {}),
             "transports": manifest.get("transports", ["http"]),
             "permissions": manifest.get("permissions", {}),
+            "sdk_major": _sdk_major_value(manifest.get("sdk")),
+            "sdk_permissions": _sdk_permission_list(manifest.get("permissions")),
             "is_builtin": False,
             "status": "installed",
             "package_hash": package_hash,

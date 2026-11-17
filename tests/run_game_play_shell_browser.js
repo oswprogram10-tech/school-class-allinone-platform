@@ -84,7 +84,13 @@ function startServer(state) {
     const url = new URL(req.url, 'http://127.0.0.1');
     const send = (status, type, body) => { res.writeHead(status, { 'Content-Type': type, 'Cache-Control': 'no-store' }); res.end(body); };
     if (url.pathname === '/game-play.html') return send(200, 'text/html; charset=utf-8', fs.readFileSync(path.join(ROOT, 'cloud/site/game-play.html')));
-    if (url.pathname === '/game-play.js') return send(200, 'application/javascript', fs.readFileSync(path.join(ROOT, 'cloud/site/game-play.js')));
+    if (url.pathname === '/game-play.js') return send(200, 'text/javascript', fs.readFileSync(path.join(ROOT, 'cloud/site/game-play.js')));
+    // The build writes this file; with the placeholder game site id it is null and the shell behaves as before.
+    if (url.pathname === '/game-origin-config.mjs') return send(200, 'text/javascript', 'export const GAME_ORIGIN = null;\n');
+    // The shell is an ES module and imports the SDK rules from the same site.
+    if (url.pathname === '/game-shell-core.mjs' || /^\/game-sdk\/[a-z0-9-]+\.mjs$/.test(url.pathname)) {
+      return send(200, 'text/javascript', fs.readFileSync(path.join(ROOT, 'cloud/site', url.pathname)));
+    }
     if (url.pathname === '/seed.html') {
       const target = JSON.parse(url.searchParams.get('t'));
       return send(200, 'text/html; charset=utf-8', `<meta charset="utf-8"><script>sessionStorage.setItem('thinkgrow.playTarget', ${JSON.stringify(JSON.stringify(target))});location.replace('/game-play.html');</script>`);

@@ -1,0 +1,87 @@
+{
+  "protocol": "thinkgrow",
+  "major": 1,
+  "sdkVersion": "1.0.0",
+  "envelope": "envelope.schema.json",
+  "limits": {
+    "maxStateBytes": 32768,
+    "maxMessageBytes": 65536,
+    "progressIntervalMs": 1000,
+    "defaultTimeoutMs": 5000,
+    "readyTimeoutMs": 10000
+  },
+  "messages": {
+    "ready": {
+      "from": "game",
+      "reply": true,
+      "permission": null,
+      "schema": "ready.schema.json",
+      "replyData": "start-info.schema.json"
+    },
+    "progress": {
+      "from": "game",
+      "reply": true,
+      "permission": "progress",
+      "schema": "progress.schema.json",
+      "replyData": "ack-data.schema.json"
+    },
+    "result": {
+      "from": "game",
+      "reply": true,
+      "permission": "result",
+      "schema": "result.schema.json",
+      "replyData": "ack-data.schema.json"
+    },
+    "save": {
+      "from": "game",
+      "reply": true,
+      "permission": "save",
+      "schema": "save.schema.json",
+      "replyData": "ack-data.schema.json"
+    },
+    "load": {
+      "from": "game",
+      "reply": true,
+      "permission": "save",
+      "schema": "load.schema.json",
+      "replyData": "load-data.schema.json"
+    },
+    "error": {
+      "from": "game",
+      "reply": true,
+      "permission": null,
+      "schema": "error.schema.json",
+      "replyData": "ack-data.schema.json"
+    },
+    "exit": {
+      "from": "game",
+      "reply": false,
+      "permission": null,
+      "schema": "exit.schema.json"
+    },
+    "reply": {
+      "from": "shell",
+      "reply": false,
+      "permission": null,
+      "schema": "reply.schema.json"
+    },
+    "pause": {
+      "from": "shell",
+      "reply": false,
+      "permission": null,
+      "schema": "pause.schema.json"
+    },
+    "resume": {
+      "from": "shell",
+      "reply": false,
+      "permission": null,
+      "schema": "resume.schema.json"
+    },
+    "end": {
+      "from": "shell",
+      "reply": false,
+      "permission": null,
+      "schema": "end.schema.json"
+    }
+  }
+}

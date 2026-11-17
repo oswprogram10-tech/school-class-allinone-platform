@@ -24,4 +24,13 @@
     return;
   }
   link.href = app + '/학생용_프로그램/essay.html';
+  // Framed by the student shell: ask the shell to leave (it checks that this window is its game frame).
+  // Opened directly as the top window, the link works as before.
+  link.addEventListener('click', function (event) {
+    if (window.parent === window) return;
+    event.preventDefault();
+    try {
+      window.parent.postMessage({ sdk: 'thinkgrow', v: 1, id: 'exit-link', type: 'exit', payload: { reason: 'quit' } }, '*');
+    } catch (error) { window.location.href = link.href; }
+  });
 })();

@@ -254,6 +254,7 @@ async function unusedPort() {
     });
     let quizInstalled=false,engineConfigured=false,engineStart=null,engineTicket=null,engineLaunch=null;const activeGameRooms=new Map(),quizInstallId='install-quiz-1';
     const catalogItem={id:'quiz-cards',name:'플래시 퀴즈 카드',version:'1.0.0',author:'합성 카탈로그',category:'종합 퀴즈',description:'합성 시험용 정적 게임',runtime_type:'static',signature_status:'static',can_install:true,requires_operator_approval:false,persists_data:false,transports:['http'],endpoints:{student:'/index.html'}};
+    let sdkShown=false;const sdkId='sdk-game-1';
     let pointerShown=false,pointerFollow='pinned',pointerPinned='1.0.0',versionPost=null;const pointerId='ptr-install-1';
     const pointerGame=()=>({id:pointerId,install_id:pointerId,source_module_id:'ptr-game',title:'공용 파일 게임',is_builtin:false,module_status:'installed',version:pointerFollow==='latest'?'1.1.0':pointerPinned,follow:pointerFollow,pinned_version:pointerFollow==='pinned'?pointerPinned:null,latest_version:'1.1.0',previous_version:null,has_rollback:false,runtime_type:'static',studentPath:'/api/games/'+pointerId+'/content/index.html',shared:true,shared_share_id:'share-ptr',running:false,room_code:null});
     const statusGames=()=>[
@@ -261,6 +262,7 @@ async function unusedPort() {
       {id:'alley8',title:'8번 골목',is_builtin:true,module_status:'built-in',runtime_type:'bundled-engine',engine_configured:engineConfigured,studentPath:'/play/alley8/student/',running:activeGameRooms.has('alley8'),room_code:activeGameRooms.get('alley8')||null},
       ...(quizInstalled?[{id:quizInstallId,install_id:quizInstallId,source_module_id:'quiz-cards',title:'플래시 퀴즈 카드',is_builtin:false,module_status:'installed',version:'1.0.0',previous_version:null,has_rollback:false,runtime_type:'static',studentPath:'/api/games/'+quizInstallId+'/content/index.html',running:activeGameRooms.has(quizInstallId),room_code:activeGameRooms.get(quizInstallId)||null}]:[]),
       ...(pointerShown?[pointerGame()]:[]),
+      ...(sdkShown?[{id:sdkId,install_id:sdkId,source_module_id:'sdk-game',title:'SDK 시험 게임',is_builtin:false,module_status:'installed',version:'1.0.0',previous_version:null,has_rollback:false,runtime_type:'static',sdk_major:1,studentPath:'/api/games/'+sdkId+'/content/index.html',running:activeGameRooms.has(sdkId),room_code:activeGameRooms.get(sdkId)||null}]:[]),
     ];
     await page.route('**/api/games/**',async route=>{
       const url=new URL(route.request().url()),path=url.pathname;let data={success:true};
@@ -269,7 +271,8 @@ async function unusedPort() {
       else if(path==='/api/games/install'){quizInstalled=true;data={success:true,module_id:quizInstallId,install_id:quizInstallId,source_module_id:'quiz-cards',version:'1.0.0',status:'installed'};}
       else if(path==='/api/games/'+pointerId+'/versions')data={module_id:pointerId,follow:pointerFollow,pinned_version:pointerFollow==='pinned'?pointerPinned:null,versions:[{version:'1.0.0',approved_at:'2026-11-01T00:00:00Z',file_count:3},{version:'1.1.0',approved_at:'2026-11-10T00:00:00Z',file_count:4}]};
       else if(path==='/api/games/'+pointerId+'/version'){versionPost=route.request().postDataJSON();if(versionPost.follow==='latest')pointerFollow='latest';else{pointerFollow='pinned';pointerPinned=versionPost.pin;}data={success:true};}
-      else if(path.endsWith('/start')){const id=path.split('/').at(-2),code=id===quizInstallId?'5678':'1234';if(id==='alley8')engineStart=route.request().postDataJSON();activeGameRooms.set(id,code);data={success:true,room_code:code,status:'running'};}
+      else if(path==='/api/games/'+sdkId+'/sdk-results')data={success:true,results:[{name:'합성 학생',progress:1,stage:'끝',score:3,max_score:5,correct:3,total:5,status:'finished'},{name:'다른 학생',progress:0.4,stage:'문제 2',score:null,max_score:null,correct:null,total:null,status:'playing'}],score_source:'student_device_report',official_grade:false};
+      else if(path.endsWith('/start')){const id=path.split('/').at(-2),code=id===quizInstallId?'5678':id===sdkId?'9012':'1234';if(id==='alley8')engineStart=route.request().postDataJSON();activeGameRooms.set(id,code);data={success:true,room_code:code,status:'running'};}
       else if(path.endsWith('/engine-ticket')){engineTicket=route.request().postDataJSON();data={launch_url:'https://engine.example/teacher',token:'synthetic-engine-ticket'};}
       await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(data)});
     });
@@ -319,6 +322,20 @@ async function unusedPort() {
     assert.equal(await roomDialog.locator('canvas').count(),1,'Installed game QR must render');
     const moduleLink=await roomDialog.getByRole('link',{name:'학생 참여 링크'}).getAttribute('href');assert.match(new URL(moduleLink).hash,/game=install-quiz-1/);
     await roomDialog.getByRole('button',{name:'닫기',exact:true}).click();
+    // GAME-S2R: only an SDK game's room menu offers the result view (textContent only).
+    assert.equal(await page.getByRole('button',{name:'게임 결과 새로 보기',exact:true}).count(),0,'no result view without an SDK game');
+    sdkShown=true;await page.evaluate(()=>document.getElementById('game-status-refresh').click());
+    const sdkCard=page.locator('#games .card').filter({has:page.getByRole('heading',{name:'SDK 시험 게임',exact:true})});
+    await sdkCard.getByRole('button',{name:'학급 방 열기 · QR/코드 만들기'}).click();
+    await roomDialog.waitFor();await roomDialog.getByRole('button',{name:'닫기',exact:true}).click();
+    const sdkActive=page.locator('#active-games .card').filter({has:page.getByRole('heading',{name:'SDK 시험 게임',exact:true})});
+    await sdkActive.locator('summary').click();
+    assert.equal(await page.getByRole('button',{name:'게임 결과 새로 보기',exact:true}).count(),1,'exactly the SDK game offers it');
+    await sdkActive.getByRole('button',{name:'게임 결과 새로 보기',exact:true}).click();
+    await sdkActive.getByText('학생 기기에서 보고한 게임 결과입니다. 공식 평가 성적이 아닙니다.',{exact:true}).waitFor();
+    await sdkActive.getByText('합성 학생 · 3/5점 · 3/5문항 · 완료',{exact:true}).waitFor();
+    await sdkActive.getByText('다른 학생 · 점수 없음 · 문항 기록 없음 · 진행 중 40%',{exact:true}).waitFor();
+    sdkShown=false;
     const unconfiguredEngine=page.locator('#games .card').filter({has:page.getByRole('heading',{name:'8번 골목',exact:true})});
     await unconfiguredEngine.getByText('실행할 수 없습니다: 이 서버에 번들 게임 실행 환경(THINKGROW_ENGINE_ORIGIN·THINKGROW_ENGINE_BRIDGE_SECRET)이 설정되지 않았습니다.',{exact:true}).waitFor();
     assert.equal(await unconfiguredEngine.getByRole('button',{name:'학급 방 열기 · QR/코드 만들기'}).count(),0);

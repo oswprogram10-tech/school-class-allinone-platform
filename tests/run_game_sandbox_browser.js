@@ -11,6 +11,15 @@
 // game site. Its frame-ancestors lists the local emulator app origins from
 // cloud/game_origin.json; the gameOrigin case swaps exactly those for this run's app
 // origin, and gameOriginForeign keeps them unchanged so the frame must be refused.
+//
+// Student shell scenarios (GAME-S2R): after the probe matrix the same Chrome opens the real built
+// shell (game-play.html/.js, game-shell-core.mjs, game-sdk/*) on the app origin with
+// /game-origin-config.mjs pointing at the game port, against fake APIs:
+//   - an SDK test game (tests/fixtures/sdk-game, game-site headers) runs ready -> progress -> result
+//     inside a sandboxed iframe; the sdk-result request body, a refused second result, ignored
+//     messages from a foreign window, and the end message before the frame is removed are checked;
+//   - the built game-site drawer-sort loads sandboxed and its "back to the learning space" link
+//     takes the top window to the learning space.
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), os = require('node:os');
 const { spawn, spawnSync } = require('node:child_process');
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -143,7 +152,189 @@ function probeHandler(cases, headersByCase, otherOrigin) {
   };
 }
 
-async function startServers() {
+// ---- student shell scenarios ------------------------------------------------------------------
+const FIXTURE_DIR = path.join(ROOT, 'tests', 'fixtures', 'sdk-game');
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png' };
+const shellState = { room: 'running', session: 'sdk', progress: [], results: [], roomHits: 0, gameServed: [] };
+
+// The real build (scripts/firebase_prepare.py) into a temp dir: app hosting files and the game site.
+function buildSite() {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'thinkgrow-shellbuild-'));
+  const dest = path.join(root, 'firebase');
+  const run = spawnSync(process.env.PYTHON || 'python', ['-X', 'utf8', 'scripts/firebase_prepare.py', '--output', dest],
+    { cwd: ROOT, encoding: 'utf8', windowsHide: true, env: { ...process.env, PYTHONUTF8: '1' } });
+  if (run.status !== 0) throw Error('site build failed: ' + run.stderr);
+  return { root, hosting: path.join(dest, 'hosting'), games: path.join(dest, 'games-hosting') };
+}
+
+function serveFile(res, file, headers = {}) {
+  let data;
+  try { data = fs.readFileSync(file); } catch { res.writeHead(404); res.end(); return; }
+  res.writeHead(200, { ...headers, 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' });
+  res.end(data);
+}
+
+function inside(base, relative) {
+  const file = path.resolve(base, '.' + path.sep + relative.split('/').join(path.sep));
+  return file.startsWith(path.resolve(base) + path.sep) ? file : null;
+}
+
+function shellApp(req, res, ctx) {
+  const url = new URL(req.url, 'http://127.0.0.1');
+  const pathname = url.pathname;
+  const send = (status, type, body) => { res.writeHead(status, { 'Content-Type': type, 'Cache-Control': 'no-store' }); res.end(body); };
+  if (['/game-play.html', '/game-play.js', '/game-shell-core.mjs'].includes(pathname) || /^\/game-sdk\/[a-z0-9-]+\.mjs$/.test(pathname)) {
+    serveFile(res, path.join(ctx.build.hosting, pathname), { 'Cache-Control': 'no-store' });
+    return true;
+  }
+  if (pathname === '/game-origin-config.mjs') {
+    send(200, 'text/javascript', 'export const GAME_ORIGIN = ' + JSON.stringify(ctx.gameOrigin) + ';\n');
+    return true;
+  }
+  if (pathname === '/shell-seed.html') {
+    const target = JSON.parse(url.searchParams.get('t'));
+    send(200, 'text/html; charset=utf-8', `<meta charset="utf-8"><script>sessionStorage.setItem('thinkgrow.playTarget', ${JSON.stringify(JSON.stringify(target))});location.replace('/game-play.html');</script>`);
+    return true;
+  }
+  if (decodeURIComponent(pathname) === '/학생용_프로그램/essay.html') {
+    send(200, 'text/html; charset=utf-8', '<!doctype html><meta charset="utf-8"><title>essay</title><p id="essay">학생 배움터</p>');
+    return true;
+  }
+  if (pathname === '/__shell/mode') {
+    for (const key of ['room', 'session']) if (url.searchParams.get(key)) shellState[key] = url.searchParams.get(key);
+    if (url.searchParams.get('reset')) { shellState.progress = []; shellState.results = []; shellState.roomHits = 0; shellState.gameServed = []; }
+    send(200, 'text/plain', 'ok');
+    return true;
+  }
+  if (pathname === '/__shell/state') { send(200, 'application/json', JSON.stringify(shellState)); return true; }
+  const api = /^\/api\/games\/([A-Za-z0-9_-]+)\/(play-session|room-status|sdk-progress|sdk-result)$/.exec(pathname);
+  if (!api) return false;
+  const [, , action] = api;
+  if (action === 'room-status') { shellState.roomHits += 1; send(200, 'application/json', JSON.stringify({ status: shellState.room })); return true; }
+  if (action === 'play-session') {
+    const sdk = shellState.session === 'sdk';
+    send(200, 'application/json', JSON.stringify({ run_id: 'run-sdk-1', alias: '플레이어-ab12', game_version: '1.0.0',
+      sdk_major: sdk ? 1 : null, permissions: sdk ? ['result', 'progress', 'save'] : [] }));
+    return true;
+  }
+  let body = '';
+  req.on('data', chunk => { body += chunk; });
+  req.on('end', () => {
+    let parsed = null; try { parsed = JSON.parse(body); } catch {}
+    (action === 'sdk-progress' ? shellState.progress : shellState.results).push(parsed);
+    send(200, 'application/json', JSON.stringify({ success: true, saved: true }));
+  });
+  return true;
+}
+
+// Game site: the real built game files, except colorful-lab which is the SDK test game fixture.
+function shellGame(req, res, ctx) {
+  const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
+  const headers = { ...ctx.headers };
+  let file;
+  if (pathname.startsWith('/play/colorful-lab/')) {
+    const name = pathname.slice('/play/colorful-lab/'.length) || 'index.html';
+    file = inside(FIXTURE_DIR, name);
+  } else {
+    file = inside(ctx.build.games, pathname.endsWith('/') ? pathname + 'index.html' : pathname);
+  }
+  if (!file || !fs.existsSync(file) || !fs.statSync(file).isFile()) return false;
+  shellState.gameServed.push(pathname);
+  serveFile(res, file, headers);
+  return true;
+}
+
+async function runShellScenarios(session, servers, check) {
+  const appBase = 'http://127.0.0.1:' + servers.appPort, gameBase = servers.gameOrigin;
+  await session.send('Emulation.setDeviceMetricsOverride', { width: 1000, height: 700, deviceScaleFactor: 1, mobile: false });
+  // Top frame only: the 10 s room check runs every 200 ms; frames inside keep real timers.
+  await session.send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => {
+    if (window.parent !== window) return;
+    const real = window.setTimeout; window.setTimeout = (fn, ms, ...rest) => real(fn, ms === 10000 ? 200 : ms, ...rest);
+    window.__probes = [];
+    addEventListener('message', event => { if (event.data && event.data.probe === 'sdk-game') window.__probes.push(event.data); });
+  })();` });
+  const mode = query => fetch(appBase + '/__shell/mode?' + query);
+  const state = async () => (await fetch(appBase + '/__shell/state')).json();
+  const open = async target => {
+    await session.send('Page.navigate', { url: appBase + '/shell-seed.html?t=' + encodeURIComponent(JSON.stringify(target)) });
+  };
+  const waitFor = async (predicate, ms = 15000) => {
+    const t0 = Date.now();
+    while (Date.now() - t0 < ms) { try { if (await predicate()) return true; } catch {} await sleep(150); }
+    return false;
+  };
+  const probes = () => session.evaluate('window.__probes || []');
+  const frameInfo = () => session.evaluate(`(() => { const f = document.getElementById('game-frame'); return f ? { src: f.getAttribute('src'), sandbox: f.getAttribute('sandbox') } : null; })()`);
+
+  // 1. SDK game on the game site: ready -> progress -> result, sandboxed.
+  await mode('reset=1&room=running&session=sdk');
+  await open({ game_id: 'sdkgame', class_id: 'class1', path: '/play/colorful-lab/index.html', title: 'SDK 시험' });
+  check(await waitFor(async () => (await probes()).some(item => item.phase === 'flow')), 'sdk game: flow finished and reported');
+  const info = await frameInfo();
+  check(info && info.src === gameBase + '/play/colorful-lab/index.html', 'sdk game: iframe src is the game origin: ' + (info && info.src));
+  check(info && info.sandbox === 'allow-scripts allow-forms', 'sdk game: iframe sandbox is "allow-scripts allow-forms"');
+  check((await state()).gameServed.includes('/play/colorful-lab/index.html'), 'sdk game: the page was fetched from the game origin server');
+  const flow = (await probes()).find(item => item.phase === 'flow');
+  const step = name => (flow ? flow.log : []).find(entry => entry.step === name) || {};
+  const ready = step('ready');
+  check(ready.info && ready.info.runId === 'run-sdk-1' && ready.info.alias === '플레이어-ab12' && ready.info.lang === 'ko' && ready.info.mode === 'play'
+    && JSON.stringify(ready.info.permissions) === '["result","progress","save"]' && ready.info.shellMajor === 1, 'sdk game: start info from the server');
+  check(!JSON.stringify(ready.info || {}).match(/cookie|ticket|grant|token|session/i), 'sdk game: start info carries no session or ticket field');
+  check(step('progress').data && !step('progress').error, 'sdk game: progress acknowledged');
+  check(step('result').data && step('result').data.saved === true, 'sdk game: result acknowledged as saved');
+  const second = step('second-result').reply;
+  check(second && second.payload && second.payload.ok === false && second.payload.error.code === 'ALREADY_SUBMITTED', 'sdk game: a second result is refused by the shell (ALREADY_SUBMITTED)');
+  check(second && second.origin === appBase, 'sdk game: shell replies come from the app origin as seen by the sandboxed game');
+  check(step('save').error === 'NOT_AVAILABLE' && step('load').error === 'NOT_AVAILABLE', 'sdk game: save/load answer NOT_AVAILABLE');
+  let seen = await state();
+  check(seen.results.length === 1, 'sdk game: exactly one sdk-result request reached the API (' + seen.results.length + ')');
+  check(JSON.stringify(seen.results[0]) === JSON.stringify({ class_id: 'class1', run_id: 'run-sdk-1', score: 3, max_score: 5, duration_ms: 1234, correct: 3, total: 5 }),
+    'sdk game: sdk-result body: ' + JSON.stringify(seen.results[0]));
+  check(seen.progress.length === 1 && seen.progress[0].value === 0.5 && seen.progress[0].stage === 'half' && seen.progress[0].run_id === 'run-sdk-1', 'sdk game: sdk-progress body');
+
+  // 2. A message from any other window is ignored (a same-origin srcdoc frame stands in for it).
+  await session.evaluate(`(() => {
+    window.__foreignReplies = [];
+    const frame = document.createElement('iframe');
+    frame.srcdoc = '<script>addEventListener("message", e => parent.__foreignReplies.push(e.data));'
+      + 'parent.postMessage({sdk:"thinkgrow",v:1,id:"evil1",type:"progress",payload:{value:0.99,stage:"evil"}}, "*");'
+      + 'parent.postMessage({sdk:"thinkgrow",v:1,id:"evil2",type:"result",payload:{score:5,maxScore:5,durationMs:1}}, "*");'
+      + 'parent.postMessage({sdk:"thinkgrow",v:1,id:"evil3",type:"exit",payload:{reason:"quit"}}, "*");<\\/script>';
+    document.body.append(frame);
+  })()`);
+  await sleep(1500);
+  seen = await state();
+  check(!seen.progress.some(item => item && item.stage === 'evil') && seen.results.length === 1, 'foreign window: its progress/result never reach the API');
+  check((await session.evaluate('window.__foreignReplies.length')) === 0, 'foreign window: it gets no reply');
+  check((await session.evaluate('location.pathname')) === '/game-play.html', 'foreign window: its quit message does not move the top window');
+
+  // 3. The room closes: the game gets "end", then the frame goes away and the notice shows.
+  await mode('room=stopped');
+  check(await waitFor(async () => (await session.evaluate(`!document.getElementById('game-frame')`))), 'room closed: iframe removed');
+  const endText = await session.evaluate(`document.getElementById('play-ended-message').textContent`);
+  check(endText === '선생님이 게임을 종료했습니다.', 'room closed: notice shown');
+  const endProbe = (await probes()).find(item => item.phase === 'end');
+  const endStep = endProbe && endProbe.log.find(entry => entry.step === 'end');
+  check(!!endStep && endStep.payload && endStep.payload.reason === 'teacher', 'room closed: the game received the end message (reason teacher) before the frame was removed');
+
+  // 4. Built game-site drawer-sort: sandboxed, no SDK, and its learning-space link leaves through the shell.
+  await mode('reset=1&room=running&session=none');
+  await open({ game_id: 'drawer-sort', class_id: 'class1', path: '/play/drawer-sort/index.html', title: '서랍 정리' });
+  check(await waitFor(async () => (await state()).gameServed.includes('/play/drawer-sort/index.html')), 'drawer-sort: the page was fetched from the game origin server');
+  const drawer = await frameInfo();
+  check(drawer && drawer.sandbox === 'allow-scripts allow-forms' && drawer.src === gameBase + '/play/drawer-sort/index.html', 'drawer-sort: sandboxed iframe on the game origin');
+  check(await waitFor(async () => (await state()).gameServed.includes('/thinkgrow-game-exit.js')), 'drawer-sort: its exit helper script loaded (page not blocked by frame-ancestors or CSP)');
+  await sleep(1000);
+  for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) {
+    await session.send('Input.dispatchMouseEvent', { type, x: 50, y: 667, button: 'left', clickCount: type === 'mouseMoved' ? 0 : 1 });
+  }
+  const left = await waitFor(async () => decodeURIComponent(await session.evaluate('location.pathname')) === '/학생용_프로그램/essay.html');
+  check(left, 'drawer-sort: the learning-space link takes the top window to essay.html');
+}
+
+async function startServers(build) {
   const listen = server => new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(server.address().port)));
   // "Other origin": a different port that answers CORS with * so only CSP can block the fetch.
   const other = http.createServer((req, res) => {
@@ -168,8 +359,10 @@ async function startServers() {
   const byServer = server => Object.entries(CASES).filter(([, item]) => item.server === server);
   const appProbes = probeHandler(byServer('app'), headersByCase, otherOrigin);
   const gameProbes = probeHandler(byServer('game'), headersByCase, otherOrigin);
+  const shellCtx = { build, gameOrigin, headers: headersByCase.gameOrigin };
   appHandler = (req, res) => {
     const url = new URL(req.url, 'http://127.0.0.1');
+    if (url.pathname !== '/' && shellApp(req, res, shellCtx)) return;
     if (url.pathname === '/') {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Set-Cookie': 'probe=parent; Path=/', 'Cache-Control': 'no-store' });
       res.end(`<!doctype html><meta charset="utf-8"><title>parent</title><script>
@@ -180,8 +373,12 @@ addEventListener('message', event => { if (event.data && event.data.case) window
     }
     if (!appProbes(req, res)) { res.writeHead(404); res.end(); }
   };
-  gameHandler = (req, res) => { if (!gameProbes(req, res)) { res.writeHead(404); res.end(); } };
-  return { other, app, game, appPort };
+  gameHandler = (req, res) => {
+    if (gameProbes(req, res)) return;
+    if (shellGame(req, res, shellCtx)) return;
+    res.writeHead(404); res.end();
+  };
+  return { other, app, game, appPort, gameOrigin };
 }
 
 function chromeLaunch() {
@@ -233,7 +430,7 @@ function cdp(wsUrl) {
 }
 
 (async () => {
-  const resources = { servers: null, chrome: null, session: null };
+  const resources = { servers: null, chrome: null, session: null, build: null };
   let cleaned = false;
   const cleanup = async () => {
     if (cleaned) return;
@@ -243,6 +440,7 @@ function cdp(wsUrl) {
     for (const server of [resources.servers?.app, resources.servers?.game, resources.servers?.other]) {
       try { server?.closeAllConnections?.(); server?.close(); } catch {}
     }
+    if (resources.build?.root) { try { fs.rmSync(resources.build.root, { recursive: true, force: true }); } catch {} }
     if (resources.chrome?.profile) {
       for (let attempt = 0; attempt < 6; attempt += 1) {
         await sleep(300);
@@ -254,11 +452,12 @@ function cdp(wsUrl) {
   const watchdog = setTimeout(() => {
     console.error('SANDBOX BROWSER FAIL timed out; cleaning up only this run');
     cleanup().finally(() => process.exit(1));
-  }, Number(process.env.THINKGROW_BROWSER_TIMEOUT_MS || 120000));
+  }, Number(process.env.THINKGROW_BROWSER_TIMEOUT_MS || 300000));
   watchdog.unref?.();
   let failures = 0;
   try {
-    resources.servers = await startServers();
+    resources.build = buildSite();
+    resources.servers = await startServers(resources.build);
     resources.chrome = await chromeLaunch();
     const targets = await (await fetch(`http://127.0.0.1:${resources.chrome.port}/json/list`)).json();
     const page = targets.find(item => item.type === 'page');
@@ -309,6 +508,10 @@ function cdp(wsUrl) {
         console.log('FAIL unknown KNOWN_GAPS key ' + key); failures += 1;
       }
     }
+    await runShellScenarios(session, resources.servers, (ok, label) => {
+      console.log((ok ? 'ok   ' : 'FAIL ') + label);
+      if (!ok) failures += 1;
+    });
   } catch (error) {
     console.error('ERROR ' + (error && error.message || error));
     failures += 1;

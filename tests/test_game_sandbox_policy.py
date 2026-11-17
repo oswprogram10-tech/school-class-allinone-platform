@@ -294,6 +294,49 @@ class GameOriginBuildTests(unittest.TestCase):
         self.assertNotIn(game_origin.APP_ORIGINS_TOKEN, script)
         self.assertIn(json.dumps(game_origin.all_app_origins(game_origin.load_config())), script)
 
+    def test_app_site_gets_the_generated_game_origin_config(self):
+        config = game_origin.load_config()
+        self.assertNotIn(game_origin.APP_CONFIG_NAME, self.names, "the config belongs to the app site only")
+        text = (self.app / game_origin.APP_CONFIG_NAME).read_text(encoding="utf-8")
+        wanted = "null" if not game_origin.game_site_ready(config) else json.dumps(
+            f"https://{config['production']['game_site']}.web.app")
+        self.assertIn(f"export const GAME_ORIGIN = {wanted};", text)
+        self.assertFalse((ROOT / "cloud" / "site" / game_origin.APP_CONFIG_NAME).exists(), "no source copy: the build makes it")
+
+    def test_config_module_for_a_real_site_id(self):
+        config = json.loads(json.dumps(game_origin.load_config()))
+        config["production"]["game_site"] = "games-synthetic-1"
+        text = game_origin.app_config_module(config).decode("utf-8")
+        self.assertIn('export const GAME_ORIGIN = "https://games-synthetic-1.web.app";', text)
+        config["production"]["game_site"] = game_origin.PLACEHOLDER_SITE
+        self.assertIn("export const GAME_ORIGIN = null;", game_origin.app_config_module(config).decode("utf-8"))
+
+    def test_shell_frames_the_game_site_sandboxed_and_checks_the_message_source(self):
+        shell = (self.app / "game-play.js").read_text(encoding="utf-8")
+        html = (self.app / "game-play.html").read_text(encoding="utf-8")
+        self.assertIn("import {GAME_ORIGIN} from '/game-origin-config.mjs';", shell)
+        self.assertIn("setAttribute('sandbox','allow-scripts allow-forms')", shell)
+        for token in FORBIDDEN_SANDBOX_TOKENS:
+            self.assertNotIn(token, shell)
+            self.assertNotIn(token, html)
+        self.assertIn("event.source!==frame.contentWindow", shell)
+        self.assertNotIn("event.origin", shell)
+        # The shell frames exactly the built-in static games on the game site.
+        ids = re.search(r"GAME_SITE_IDS=new Set\(\[([^\]]*)\]\)", shell)
+        self.assertIsNotNone(ids)
+        self.assertEqual(set(re.findall(r"'([a-z-]+)'", ids.group(1))), set(self.static_modules))
+        # The page itself keeps its attribute-free iframe: uploaded games stay as they are.
+        self.assertNotRegex(html, r"<iframe[^>]*sandbox")
+
+    def test_exit_link_asks_the_framing_shell_to_leave(self):
+        script = (self.games / "thinkgrow-game-exit.js").read_text(encoding="utf-8")
+        self.assertIn("window.parent === window", script)
+        self.assertIn("preventDefault()", script)
+        self.assertIn("{ sdk: 'thinkgrow', v: 1, id: 'exit-link', type: 'exit', payload: { reason: 'quit' } }", script)
+        # The console link variant returns before the click handler is attached.
+        self.assertLess(script.index("return=console") if "return=console" in script else script.index("'console'"),
+                        script.index("addEventListener('click'"))
+
     def test_app_copy_is_unchanged(self):
         # The app keeps its inline-script copies under /play/** until stage T.
         page = (self.app / "play/drawer-sort/index.html").read_text(encoding="utf-8-sig")
