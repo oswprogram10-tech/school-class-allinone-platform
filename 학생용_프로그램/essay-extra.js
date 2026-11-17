@@ -104,7 +104,7 @@ async function renderHelpRequestsCard(parent, assignmentId, classId) {
 
 async function anonymousDisplayPanel(parent, assignmentId, classId) {
   if (!assignmentId || !classId) return;
-  const box = card(parent, '익명 답안 비교·큰 화면 (A10)');
+  const box = card(parent, '익명 답안 비교·큰 화면');
   box.append(el('p', '제출한 답안을 이름·ID·점수·피드백 없이 익명으로 비교하고, 만료되는 읽기 전용 큰 화면 링크를 만듭니다. 답안 내용 자체에 이름이 드러날 수 있으니 큰 화면에 내보내기 전에 확인하세요.', { className: 'muted' }));
   let candidates = [], limits = {}, expiryNotice = '', warnings = [];
   try {
@@ -833,7 +833,7 @@ async function generalTasksView(parent) {
   const annForm=card(parent,'새 알림장 작성');
   const annTitle=field(annForm,'알림장 제목','annTitle');
   const annContent=field(annForm,'알림장 내용','annContent','','textarea');
-  const annRecheck=field(annForm,'내용 수정 시 학생 다시 확인 필수 (require_recheck)','annRecheck','','checkbox');
+  const annRecheck=field(annForm,'내용을 고치면 학생이 다시 확인하게 하기','annRecheck','','checkbox');
   async function submitAnn(status){
     const payload={
       class_id:classId,

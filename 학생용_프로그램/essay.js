@@ -4743,6 +4743,7 @@ async function weeklyCalendarView(parent) {
   }
   const editorHeading = el('h3','시간표·활동 일정 등록');
   const editorHelp = el('p','시간표는 요일·교시가 매주 반복됩니다. 게임·탐구·활동 일정은 실제 날짜와 시각을 입력해야 저장됩니다. 저장하지 않은 값은 미정으로 남습니다.',{className:'week-calendar-note'});
+  add(editor,editorHeading,editorHelp);
   const editorClass = field(editor,'학급','schedule_class_id','','select');
   const editorKind = field(editor,'종류','schedule_kind','','select');
   [['timetable','시간표'],['game','게임 일정'],['inquiry','탐구 일정'],['activity','활동 일정']]
@@ -4760,13 +4761,14 @@ async function weeklyCalendarView(parent) {
   const editorStartsAt = field(datedFields,'날짜·시작 시각','schedule_starts_at','','datetime-local');
   const editorEndsAt = field(datedFields,'날짜·종료 시각(선택)','schedule_ends_at','','datetime-local');
   const editorActivity = field(datedFields,'연결 활동 ID(선택)','schedule_activity_id');
+  add(editor,timetableFields,datedFields);
   const editorNotes = field(editor,'메모(선택)','schedule_notes','','textarea');
   const editorActions = el('div',null,{className:'schedule-editor-actions'});
   const saveScheduleButton = button('일정 저장',() => saveSchedule(), true);
   const cancelScheduleButton = button('입력 취소',() => resetScheduleEditor(), true);
   const deleteScheduleButton = button('이 일정 삭제',() => deleteSchedule(), true);
   add(editorActions,saveScheduleButton,cancelScheduleButton,deleteScheduleButton);
-  add(editor,editorHeading,editorHelp,editorClass,editorKind,editorName,timetableFields,datedFields,editorNotes,editorActions);
+  add(editor,editorActions);
   if (role !== 'teacher') editor.replaceChildren();
 
   function refreshScheduleClassOptions() {
