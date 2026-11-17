@@ -37,6 +37,7 @@ from .game_package import (
     inspect_package_signature as _inspect_package_signature,
     package_content_hash as _package_content_hash,
     package_content_hash_from_files as _package_content_hash_from_files,
+    package_inline_script_findings as _package_inline_script_findings,
 )
 from . import game_scanning
 from . import local_compat
@@ -411,6 +412,40 @@ def _share_path(value, default=""):
     if any(part in {"", ".", ".."} or ":" in part for part in parts):
         return default
     return candidate
+
+
+def _manifest_runtime(manifest):
+    """Normalise ``runtime`` for submit and install: ``{"type", "entry_file"}``.
+
+    A manifest without ``runtime`` (game-repository format) is static. The entry
+    file may come from ``runtime.entry_file`` and/or top-level ``entry``; if both
+    are given they must agree.
+    """
+    manifest = manifest if isinstance(manifest, dict) else {}
+    runtime = manifest.get("runtime")
+    if runtime is None:
+        runtime = {}
+    elif not isinstance(runtime, dict):
+        raise IdentityError("manifest의 runtime 형식이 올바르지 않습니다.", 400, "INVALID_MANIFEST")
+    candidates = []
+    for value in (runtime.get("entry_file"), manifest.get("entry")):
+        if value is None:
+            continue
+        if not isinstance(value, str):
+            raise IdentityError("모듈 시작 파일 경로가 올바르지 않습니다.", 400, "INVALID_ENTRY_FILE")
+        candidates.append(value.replace("\\", "/").lstrip("/"))
+    if len(set(candidates)) > 1:
+        raise IdentityError("runtime.entry_file과 entry가 서로 다릅니다.", 400, "INVALID_ENTRY_FILE")
+    runtime_type = runtime.get("type")
+    return {"type": "static" if runtime_type is None else runtime_type,
+            "entry_file": candidates[0] if candidates else "index.html"}
+
+
+def _require_no_inline_script(source_bytes):
+    for path, found in _package_inline_script_findings(source_bytes):
+        raise IdentityError(
+            f"인라인 스크립트는 쓸 수 없습니다(파일: {path}). 스크립트는 .js 파일로 빼 주세요. {found[0]}",
+            400, "INLINE_SCRIPT_NOT_ALLOWED")
 
 
 SHARED_GAME_TERMS_VERSION = "teacher-classroom-game-reuse-v1"
@@ -2892,10 +2927,10 @@ class GameService:
                                   target_type="game_module", target_id=module_id)
         inspection = assessment["inspection"]
         manifest = inspection.get("manifest") or {}
-        runtime = manifest.get("runtime") or {}
-        entry_file = _share_path(runtime.get("entry_file") or "index.html", "index.html")
+        runtime = _manifest_runtime(manifest)
+        entry_file = _share_path(runtime["entry_file"], "index.html")
         if (manifest.get("id") != source_module_id or str(manifest.get("version") or "") != version
-                or runtime.get("type") != "static" or entry_file != (
+                or runtime["type"] != "static" or entry_file != (
                     str(module.get("entry_file") or "index.html").replace("\\", "/").lstrip("/"))):
             raise IdentityError("설치본 ZIP의 매니페스트가 현재 모듈 정보와 다릅니다.", 409,
                                 "SHARED_GAME_SOURCE_MISMATCH")
@@ -3238,10 +3273,10 @@ class GameService:
             assessment = self._assess_package_source(source_bytes)
         inspection = assessment["inspection"]
         manifest = inspection.get("manifest") or {}
-        runtime = manifest.get("runtime") or {}
-        entry_file = _share_path(runtime.get("entry_file") or "index.html", "index.html")
+        runtime = _manifest_runtime(manifest)
+        entry_file = _share_path(runtime["entry_file"], "index.html")
         if (manifest.get("id") != source_module_id or str(manifest.get("version") or "") != version
-                or runtime.get("type") != "static"
+                or runtime["type"] != "static"
                 or entry_file != share.get("entry_file")
                 or share.get("package_bytes") not in (None, len(source_bytes))
                 or share.get("file_count") not in (None, inspection.get("file_count"))
@@ -3446,15 +3481,16 @@ class GameService:
             raise IdentityError("모듈 ID가 제출 가능한 길이를 초과했습니다.", 400, "INVALID_MODULE_ID")
         if source_module_id in BUILTIN_GAMES:
             raise IdentityError("내장 게임 ID는 제출할 수 없습니다.", 400, "BUILTIN_CANNOT_BE_REPLACED")
-        runtime = manifest.get("runtime") or {}
-        if runtime.get("type") != "static":
+        runtime = _manifest_runtime(manifest)
+        if runtime["type"] != "static":
             raise IdentityError("정적 웹 모듈만 제출할 수 있습니다.", 400, "UNSUPPORTED_RUNTIME_TYPE")
         version = str(manifest.get("version") or "1.0.0").strip()
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.+_-]{0,63}", version):
             raise IdentityError("모듈 버전 형식이 올바르지 않습니다.", 400, "INVALID_MODULE_VERSION")
-        entry_file = _share_path(runtime.get("entry_file") or "index.html", "index.html")
-        if entry_file != str(runtime.get("entry_file") or "index.html").replace("\\", "/").lstrip("/"):
+        entry_file = _share_path(runtime["entry_file"], "index.html")
+        if entry_file != runtime["entry_file"]:
             raise IdentityError("모듈 시작 파일 경로가 올바르지 않습니다.", 400, "INVALID_ENTRY_FILE")
+        _require_no_inline_script(raw_source)
         signature = _inspect_package_signature(raw_source, trusted_keys=self.trusted_keys)
         if signature["status"] == "invalid":
             raise IdentityError("패키지 서명이 유효하지 않습니다: "
@@ -4604,7 +4640,8 @@ class GameService:
         if source_module_id in BUILTIN_GAMES:
             raise IdentityError("내장 게임 ID는 교체할 수 없습니다.", 400, "BUILTIN_CANNOT_BE_REPLACED")
 
-        runtime_type = manifest.get("runtime", {}).get("type", "static")
+        runtime_info = _manifest_runtime(manifest)
+        runtime_type = runtime_info["type"]
         if runtime_type != "static":
             raise IdentityError(
                 "클라우드 실행 환경에서는 정적 웹 모듈(static)만 설치할 수 있습니다.",
@@ -4618,8 +4655,7 @@ class GameService:
             raise IdentityError("모듈 버전 형식이 올바르지 않습니다.", 400, "INVALID_MODULE_VERSION")
         package_hash = inspection["sha256"]
         content_hash = assessment["content_hash"]
-        entry_file = str(manifest.get("runtime", {}).get("entry_file") or "index.html")
-        entry_file = entry_file.replace("\\", "/").lstrip("/")
+        entry_file = runtime_info["entry_file"]
         entry_parts = entry_file.split("/")
         if not entry_file or any(part in {"", ".", ".."} or ":" in part for part in entry_parts):
             raise IdentityError("모듈 시작 파일 경로가 올바르지 않습니다.", 400, "INVALID_ENTRY_FILE")
@@ -4642,6 +4678,7 @@ class GameService:
                 and "package_base64" in payload and not requested_catalog):
             # Direct upload of new bytes (catalog installs and approved-submission
             # installs are already pinned by hash and are not rescanned).
+            _require_no_inline_script(source_bytes)
             self._scan_game_bytes(actor, source_bytes, stage="upload",
                                   target_type="game_module", target_id=install_id)
         self._enforce_game_storage_quota(actor, install_id, version, package_hash, len(source_bytes))

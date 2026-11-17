@@ -68,10 +68,12 @@ function gameOrigin(){
  if(url.origin!==GAME_ORIGIN||url.pathname!=='/'||url.search||url.hash||url.username||url.password)return null;
  return url.origin;
 }
-// Full game-site address for a built-in static game path, or null (then the game runs on the app origin as before).
-function gameSiteSource(path){
+// Full game-site address for a built-in static game path or an uploaded game's content path, or null (then the game
+// runs on the app origin as before). The game site forwards only /api/games/*/content/** to the API.
+function gameSiteSource(path,gameId){
  const origin=gameOrigin();
  if(!origin)return null;
+ if(typeof path==='string'&&path.startsWith('/api/games/'+gameId+'/content/g/'))return origin+path;
  const match=/^\/play\/([^/]+)\//.exec(path);
  if(!match||!GAME_SITE_IDS.has(match[1]))return null;
  return origin+path;
@@ -221,7 +223,7 @@ function start(){
  if(target.game_id==='fraction_blitz'||target.game_id==='word_match')src+='?class_id='+encodeURIComponent(target.class_id);
  frame.title=typeof target.title==='string'&&target.title?target.title:'게임';
  frame.hidden=false;
- const remote=gameSiteSource(target.path);
+ const remote=gameSiteSource(target.path,target.game_id);
  if(remote){
   // A separate origin with no same-origin power: scripts and forms only.
   frame.setAttribute('sandbox','allow-scripts allow-forms');

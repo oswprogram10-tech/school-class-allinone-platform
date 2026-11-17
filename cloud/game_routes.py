@@ -3,13 +3,31 @@
 Authentication, request parsing, JSON/error responses, and service behavior are
 provided by the existing API handler and are deliberately kept unchanged.
 """
+import re
 from urllib.parse import parse_qs, urlsplit
 
-# Fixed response headers for game content served from /api/games/{id}/content/*.
-GAME_CONTENT_HEADERS = (
-    ("Content-Security-Policy", "sandbox allow-scripts allow-forms"),
-    ("Cache-Control", "no-store"),
-)
+_ORIGIN = re.compile(r"^https?://[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?(?::[0-9]{1,5})?$")
+
+
+def game_content_headers(app_origin):
+    """Response headers for uploaded game content under /api/games/{id}/content/*.
+
+    The same strong policy as the game site: opaque-origin sandbox, own-file scripts only,
+    no network from the game. ``frame-ancestors`` is the app origin; a value that is not a
+    plain http(s) origin falls back to ``'none'`` (the safe side).
+    """
+    origin = app_origin if isinstance(app_origin, str) and _ORIGIN.fullmatch(app_origin) else "'none'"
+    csp = ("sandbox allow-scripts allow-forms; default-src 'self' data: blob:; script-src 'self'; "
+           "style-src 'self' 'unsafe-inline'; connect-src 'none'; "
+           f"frame-ancestors {origin}; object-src 'none'; base-uri 'none'")
+    return (
+        ("Content-Security-Policy", csp),
+        ("Cache-Control", "no-store"),
+        ("X-Content-Type-Options", "nosniff"),
+        ("Referrer-Policy", "no-referrer"),
+        # The sandboxed page has an opaque origin, so its module scripts are CORS requests.
+        ("Access-Control-Allow-Origin", "*"),
+    )
 
 
 def dispatch_game_route(handler, path, *, settings, identity_provider, game_service_provider, engine_provider, server_game_service_provider=None):
@@ -154,7 +172,7 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                 handler.send_response(200)
                 handler.send_header("Content-Type", content_type)
                 handler.send_header("Content-Length", str(len(data)))
-                for header_name, header_value in GAME_CONTENT_HEADERS:
+                for header_name, header_value in game_content_headers(settings.public_origin):
                     handler.send_header(header_name, header_value)
                 handler.end_headers()
                 if handler.command != "HEAD":

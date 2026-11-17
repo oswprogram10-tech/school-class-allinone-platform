@@ -90,12 +90,33 @@ def game_headers(app_origins):
     ]}]
 
 
-def game_entry(config, kind):
+CONTENT_REWRITE_SOURCE = "/api/games/*/content/**"
+API_REWRITE_SOURCE = "/api/**"
+
+
+def content_rewrites(app_entry):
+    """The game site's only Cloud Run rewrite (production): uploaded game content.
+
+    The ``run`` target is copied from the app site's ``/api/**`` rewrite so the service name is
+    written once. Uploaded game content is served by the API under a path-embedded grant, so the
+    game site can forward just that path and the sandboxed page stays on the game origin.
+    """
+    for rewrite in app_entry.get("rewrites") or []:
+        if isinstance(rewrite, dict) and rewrite.get("source") == API_REWRITE_SOURCE and "run" in rewrite:
+            return [{"source": CONTENT_REWRITE_SOURCE, "run": rewrite["run"]}]
+    raise ValueError(f"The app Hosting entry has no {API_REWRITE_SOURCE} run rewrite to copy")
+
+
+def game_entry(config, kind, app_entry=None):
     _, prefix = TARGETS[kind]
     section = config[kind]
-    return {"site": section["game_site"], "public": prefix + config["game_public"],
-            "ignore": ["firebase*.json", "**/.*", "**/node_modules/**"],
-            "headers": game_headers(section["app_origins"])}
+    entry = {"site": section["game_site"], "public": prefix + config["game_public"],
+             "ignore": ["firebase*.json", "**/.*", "**/node_modules/**"]}
+    # Only the production site has a Cloud Run to forward to; the local emulators run the API separately.
+    if kind == "production":
+        entry["rewrites"] = content_rewrites(app_entry)
+    entry["headers"] = game_headers(section["app_origins"])
+    return entry
 
 
 def hosting_entries(firebase_config):
@@ -133,7 +154,7 @@ def render(firebase_config, config, kind):
     result = dict(firebase_config)
     app = dict(app_hosting(firebase_config, config))
     app = {"site": config[kind]["app_site"], **{k: v for k, v in app.items() if k != "site"}}
-    result["hosting"] = [app, game_entry(config, kind)]
+    result["hosting"] = [app, game_entry(config, kind, app)]
     return result
 
 
@@ -199,7 +220,11 @@ if __name__ == "__main__":
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--write", action="store_true")
     args = parser.parse_args()
-    changed = sync(write=args.write)
+    try:
+        changed = sync(write=args.write)
+    except ValueError as error:
+        print(f"error: {error}")
+        sys.exit(2)
     if args.write:
         print("updated: " + ", ".join(changed) if changed else "already up to date")
     elif changed:
