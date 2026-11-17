@@ -2666,6 +2666,24 @@ test('Report: legend shows counts and bulk publish publishes only graded student
   assert.ok(h.elements.notice.textContent.includes('2명의 결과를 공개했습니다'));
 });
 
+test('Report: bulk publish ignores a second click and redraws while it is running', async () => {
+  const { h, publishCalls } = await reportHarness({ students: reportStudents() });
+  await vm.runInContext("openReport($('workspace'),'a1')", h.context);
+  const bulk = buttonNamed(h, '결과 한꺼번에 공개');
+  const original = h.context.fetch;
+  let release;
+  const gate = new Promise(r => { release = r; });
+  h.context.fetch = async (url, options) => { if (url.includes('/publish')) await gate; return original(url, options); };
+  const first = bulk.onclick();
+  await tick();
+  assert.equal(bulk.disabled, true);
+  assert.equal(bulk.textContent, '공개하는 중…');
+  await bulk.onclick();
+  release();
+  await first;
+  assert.deepEqual(publishCalls, ['g1', 'g2']);
+});
+
 test('Report: bulk publish keeps going after a failure and reports names', async () => {
   const { h, publishCalls } = await reportHarness({ students: reportStudents(), publishFail: ['g1'] });
   await vm.runInContext("openReport($('workspace'),'a1')", h.context);

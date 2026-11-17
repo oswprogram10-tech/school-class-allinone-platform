@@ -3786,12 +3786,16 @@ async function openReport(parent,id,preset='') {
   filterBar.append(filters,button('현황 새로고침',()=>openReport(parent,id),true));
   box.append(filterBar);
   const bulkBar=el('div',null,{className:'report-bulk-bar'});
+  let bulkRunning=false;
   const bulkPublish=button('결과 한꺼번에 공개',async()=>{
+    if(bulkRunning)return;
     const targets=rows.filter(s=>s.grading_status==='graded'&&s.grade?.id);
     if(!targets.length)return;
     if(!await appConfirm('채점 완료한 '+targets.length+'명의 결과를 학생에게 공개할까요? 공개 뒤에는 학생이 점수와 피드백을 볼 수 있습니다.',{okLabel:'공개하기'}))return;
     const failed=[];let done=0;
-    for(const s of targets){try{await api('publish',{grading_id:s.grade.id});done+=1;}catch(error){failed.push(s.name);}}
+    bulkRunning=true;bulkPublish.disabled=true;bulkPublish.textContent='공개하는 중…';
+    try{for(const s of targets){try{await api('publish',{grading_id:s.grade.id});done+=1;}catch(error){failed.push(s.name);}}}
+    finally{bulkRunning=false;bulkPublish.textContent='결과 한꺼번에 공개';}
     await openReport(parent,id,preset);
     notice(failed.length?done+'명 공개, '+failed.length+'명 실패: '+failed.join(', '):done+'명의 결과를 공개했습니다.');
   },true);
@@ -3819,7 +3823,7 @@ async function openReport(parent,id,preset='') {
     legendSubmitted.textContent='제출 '+submittedRows.length+'명';
     legendMissing.textContent='미제출 '+(rows.length-submittedRows.length)+'명';
     legendPending.textContent='채점 대기 '+pendingRows.length+'명';
-    bulkPublish.disabled=!canPublish||!rows.some(s=>s.grading_status==='graded'&&s.grade?.id);
+    bulkPublish.disabled=bulkRunning||!canPublish||!rows.some(s=>s.grading_status==='graded'&&s.grade?.id);
     summary.textContent='전체 '+rows.length+'명 · 제출 '+submittedRows.length+'명 · 마감 '+stamp(report.assignment.due_at);
     list.replaceChildren();
     rows.filter(s=>(s.name+' '+s.number).includes(search.value)&&(!preset||(preset==='missing'?!['submitted','resubmission_complete'].includes(s.submission_status):['submitted','resubmission_complete'].includes(s.submission_status)&&(preset!=='pending'||['ungraded','grading'].includes(s.grading_status||'ungraded'))))&&(!submission.value||(s.submission_status||'not_started')===submission.value)&&(!grading.value||(s.grading_status||'ungraded')===grading.value)).sort((a,b)=>sort.value==='submitted'?String(a.submitted_at||'9999').localeCompare(String(b.submitted_at||'9999')):sort.value==='ungraded'?(Number(['graded','published'].includes(a.grading_status))-Number(['graded','published'].includes(b.grading_status))||Number(a.number||9999)-Number(b.number||9999)):Number(a.number||9999)-Number(b.number||9999)).forEach(s=>{
