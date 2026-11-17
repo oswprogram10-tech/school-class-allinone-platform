@@ -559,7 +559,10 @@ const CloudLearningUI = (() => {
         await api('ai-promise-save',{class_id:classId,rules:rules.value.split('\n').map(r => r.trim()).filter(Boolean)}); notice('학급 약속을 저장했습니다.');
       })); else rules.readOnly=true;
     });
-    const packages=card(parent,'문제 공유 패키지');
+  };
+  // Defined as a global (not declared elsewhere) so essay.js can detect it with typeof; absent in the LAN bundle.
+  globalThis.problemShareSections=async function(parent) {
+    const fold=foldCard(parent,'공유·내보내기'),packages=card(fold,'파일로 내보내기·가져오기');
     empty(packages,'내보내기는 문제·기준·학습 연결을 담습니다. 문제 본문과 예시 답안에 개인정보가 없는지 직접 확인하세요. 가져온 학습 연결과 비계는 다시 검토·승인해야 합니다.');
     const problems=await api('problems'),select=field(packages,'내보낼 문제','exportProblemSelect','','select'); problems.forEach(problem => option(select,problem.id,problem.title));
     packages.append(button('선택한 문제 패키지 다운로드',async () => {
@@ -580,9 +583,12 @@ const CloudLearningUI = (() => {
       qtiInfo.replaceChildren();list(info.warnings).forEach(text=>qtiInfo.append(el('p',text)));
       notice('QTI 3.0 패키지를 내보냈습니다. LMS 가져오기 호환성은 검증되지 않았습니다.');
     },true));
-    const input=field(packages,'패키지 JSON','pkgJson','','textarea'),preview=el('div'); packages.append(preview); let proposed=null;
+    const fileInput=field(packages,'패키지 파일 (.json, 1MB 이하)','pkgFile','','file');
+    fileInput.accept='.json,application/json';
+    const paste=el('details'),pasteSummary=el('summary','직접 붙여넣기'); paste.append(pasteSummary);
+    const input=field(paste,'패키지 JSON','pkgJson','','textarea'),preview=el('div'); packages.append(paste,preview); let proposed=null;
     input.oninput=() => { proposed=null; preview.replaceChildren(); };
-    packages.append(button('패키지 무결성 검증 및 미리보기',async () => {
+    const previewPackage=async () => {
       proposed=null; preview.replaceChildren(); const source=input.value,result=await api('package-preview',{package:JSON.parse(source)});
       if(input.value!==source) throw new Error('입력이 바뀌었습니다. 다시 미리보기해 주세요.'); proposed=result;
       add(preview,el('h3',result.title+' · '+result.subject),el('p','평가 기준 '+result.rubrics_count+'개 · 학습 연결 '+(result.has_learning_spec?'있음':'없음')));
@@ -591,10 +597,17 @@ const CloudLearningUI = (() => {
         if(!proposed||proposed!==result||input.value!==source||!reviewed.checked) throw new Error('현재 입력의 미리보기와 검토 확인이 필요합니다.');
         await api('package-import',{package:result.package,preview_hash:result.preview_hash,reviewed:true}); proposed=null; preview.replaceChildren(); await refresh(); notice('문제를 가져왔습니다. 학습 연결과 비계를 다시 검토해 주세요.');
       }));
-    },true));
-    const shareBox=card(parent,'교사 문제 자료실 (온라인 공유)');
+    };
+    fileInput.onchange=() => Promise.resolve().then(async () => {
+      const file=fileInput.files&&fileInput.files[0]; if(!file) return;
+      if(file.size>1024*1024) { fileInput.value=''; throw new Error('패키지 파일은 1MB 이하만 가져올 수 있습니다.'); }
+      input.value=await file.text(); await previewPackage();
+    }).catch(showError);
+    packages.append(button('패키지 무결성 검증 및 미리보기',previewPackage,true));
+    const shareBox=card(fold,'교사 자료실 공유');
     if(new URLSearchParams(location.search).get('marketplace-share')==='problem'){
       history.replaceState(null,'',location.pathname);
+      fold.open=true;
       setTimeout(()=>{shareBox.scrollIntoView({behavior:'smooth',block:'start'});shareBox.classList.add('highlight-target');},150);
     }
     empty(shareBox,'내 문제를 교사 로그인 사용자에게 공유하고, 다른 교사의 자료는 내용을 검토한 뒤 내 문제은행으로 복사합니다. 학생에게 직접 공개되는 기능은 아닙니다.');
@@ -640,8 +653,8 @@ const CloudLearningUI = (() => {
       await api('problem-share-publish',{...publishPayload,...metadata,rights_confirmed:true,privacy_reviewed:true,
         description:shareDesc.value,tags});
       notice(problemIds.length===1?'문제를 교사 자료실에 게시했습니다.':'문제 묶음을 교사 자료실에 게시했습니다. 로그인한 교사만 열람할 수 있습니다.');
-      await render('templates');
-    },true));
+      await render('problems');
+    }));
     const catalog=card(shareBox,'공유 중인 교사 문제');
     const search=field(catalog,'제목·교과·학년·단원 검색','problemShareSearch','','search'),itemRows=[];
     const shared=await api('problem-shares');
@@ -671,13 +684,13 @@ const CloudLearningUI = (() => {
           if(!reviewed.checked) throw new Error('문제 내용과 이용 범위를 검토한 뒤 확인해 주세요.');
           await api('package-import',{package:checked.package,preview_hash:checked.preview_hash,reviewed:true,share_id:item.id});
           notice(checked.question_count?'문제 묶음을 내 문제은행에 복사했습니다. 각 문제의 학습 연결과 비계는 다시 검토해 주세요.':'문제를 내 문제은행에 복사했습니다. 학습 연결과 비계는 다시 검토해 주세요.');
-          await refresh(); await render('templates');
+          await refresh(); await render('problems');
         },true));
       },true));
       if(item.is_owner) row.append(button('내 공유 자료 게시 철회',async()=>{
         if(!await appConfirm('자료실에서 더 이상 보이지 않게 할까요? 보존과 되돌림을 위해 기록은 삭제하지 않습니다.',{okLabel:'철회하기',danger:true})) return;
-        await api('problem-share-withdraw',{id:item.id}); notice('공유를 철회했습니다. 원본 문제와 백업 기록은 유지됩니다.'); await render('templates');
-      }));
+        await api('problem-share-withdraw',{id:item.id}); notice('공유를 철회했습니다. 원본 문제와 백업 기록은 유지됩니다.'); await render('problems');
+      },true));
     });
     search.oninput=()=>{
       const term=search.value.trim().toLocaleLowerCase('ko-KR');
