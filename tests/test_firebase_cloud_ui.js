@@ -627,7 +627,7 @@ async function test(name,fn){await fn();checkNames.push(name);}
     h.set('lesson-templates',[{id:'plan1',title:'물의 상태',subject:'과학',grade_band:'3~4',overview:'관찰 수업',unit_count:1,session_count:1,has_course:true,revision:2}]);
     h.set('course-offerings',{offerings:[]});
     h.set('lesson-template-detail',{id:'plan1',title:'물의 상태',overview:'관찰 수업',revision:3,units:[
-      {id:'u1',title:'1단원',sessions:[{id:'s1',title:'1차시',goal:'',items:[{kind:'game',game_id:'legacy_game'}]}]}]});
+      {id:'u1',title:'1단원',sessions:[{id:'s1',title:'1차시',goal:'',items:[{kind:'game',game_id:'runner'}]}]}]});
     h.set('lesson-template-materials',{problems:[],activities:[],notice:''});
     h.set('curriculum',{standards:[]});
     await h.run('coursesView(mount)');
@@ -641,7 +641,7 @@ async function test(name,fn){await fn();checkNames.push(name);}
     const game=h.field('course_game_id');
     assert.equal(game.tagName,'select');
     const ids=game.children.map(o=>o.value);
-    assert.deepEqual(ids,['','alley8','donut','pico','runner','fraction_blitz','legacy_game']);
+    assert.deepEqual(ids,['','alley8','donut','pico','edu-runner-3d','fraction_blitz','runner']);
     game.value='donut';
     const secondary=label=>h.mount.querySelectorAll('button').filter(b=>b.textContent===label);
     ['위로','아래로','단원 삭제','차시 삭제','삭제'].forEach(label=>{
