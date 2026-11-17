@@ -5,7 +5,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const read = file => fs.readFileSync(file, 'utf8');
+// Normalise CRLF so the slicing below works on Windows checkouts too.
+const read = file => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
 
 // Minimal DOM: enough to build screens and inspect the result.
 class Node {
