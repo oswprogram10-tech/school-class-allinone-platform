@@ -210,6 +210,8 @@ body.theme-high-contrast .traffic-light-btn.active {
 .voice-input-card { margin-top: 14px; background: var(--tg-surface-2); }
 .voice-input-card button.recording { background: var(--tg-danger); color: var(--tg-surface); animation: pulse 1.5s infinite; }
 @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
+.ai-authoring-head { gap: 12px; }
+.ai-authoring-head button { white-space: nowrap; flex-shrink: 0; }
 .ai-authoring-warning { background: var(--tg-warning-soft); border: 1px solid var(--tg-warning); color: var(--tg-text); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
 .ai-authoring-warning-text { margin: 0 0 8px; font-weight: 600; }
 .privacy-disclaimer-box { background: var(--tg-warning-soft); border: 1px solid var(--tg-warning); border-radius: 8px; padding: 10px; margin-bottom: 12px; }

@@ -3322,7 +3322,7 @@ async function openAIAuthoringModal(parent, editorCallback, current = () => ({gr
   dialog.style.maxHeight = '90vh';
   dialog.style.overflowY = 'auto';
 
-  const header = el('div', null, {style: 'display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; border-bottom:1px solid #e2e8f0; padding-bottom:8px;'});
+  const header = el('div', null, {className: 'ai-authoring-head', style: 'display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; border-bottom:1px solid #e2e8f0; padding-bottom:8px;'});
   header.append(el('h2', 'AI로 문항 초안 만들기'), button('닫기', () => dismiss(), true));
   dialog.append(header);
   let goCurriculumBtn = null;
