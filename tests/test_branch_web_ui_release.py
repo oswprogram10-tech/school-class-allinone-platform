@@ -75,7 +75,7 @@ class FakeClient:
         return {'config': {'c': 1}}
 
 
-def run_publish(removed, live_reader):
+def run_publish(removed, live_reader, exclude_ignored=False):
     from scripts import publish_school_admin_pages as m
     source = {'/a': 'h1', '/play/drawer-sort/i.html': 'h2', '/game_sdk.js': 'h3'}
     client = FakeClient()
@@ -85,7 +85,8 @@ def run_publish(removed, live_reader):
     def fake_files(c, n):
         if n == 'before':
             return source
-        return {p: h for p, h in source.items() if p not in removed} | {'/b': new_hash}
+        kept = source if exclude_ignored else {p: h for p, h in source.items() if p not in removed}
+        return kept | {'/b': new_hash}
 
     report = Path(tempfile.mkdtemp()) / 'r.json'
     with mock.patch.object(m, 'files', fake_files), mock.patch.object(m, 'wait', lambda c, op: {'name': name}), \
@@ -99,6 +100,7 @@ def run_publish(removed, live_reader):
             error = exc
     clone = next(b for p, mt, b in client.calls if p.endswith(':clone'))
     data = json.loads(report.read_text(encoding='utf-8')) if report.exists() else None
+    run_publish.finalized = any(mt == 'PATCH' for p, mt, b in client.calls)
     return clone, data, error
 
 
@@ -124,6 +126,14 @@ class PublishRemovedTests(unittest.TestCase):
         self.assertFalse(clone['finalize'])
         for key in ('removed_paths', 'removed_verified', 'removed_still_served'):
             self.assertNotIn(key, report)
+
+    def test_exclude_not_applied_stops_before_finalize(self):
+        # If Hosting ignores the exclude filter, the clone still holds the retired files:
+        # publication must stop before the version is finalized or released.
+        clone, report, error = run_publish(('/game_sdk.js',), live_404, exclude_ignored=True)
+        self.assertIn('Unrelated Hosting file changed', str(error))
+        self.assertFalse(run_publish.finalized)
+        self.assertIsNone(report)
 
     def test_still_served_raises_after_report(self):
         clone, report, error = run_publish(('/game_sdk.js',), lambda path: b'B' if path == '/b' else b'old')
