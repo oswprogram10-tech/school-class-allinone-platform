@@ -9,8 +9,9 @@ let classroomDiagnosisView, classroomDiagnosticStudentHome;
 let coursesView;
 let cleanup = () => {};
 // Shared by the problem editor and the AI drafting dialog. Stored values stay plain text.
-const GRADE_OPTIONS = [['1','초1'],['2','초2'],['3','초3'],['4','초4'],['5','초5'],['6','초6'],['7','중1'],['8','중2'],['9','중3'],['10','고1'],['11','고2'],['12','고3']];
-const SUBJECT_OPTIONS = ['국어','수학','사회','과학','영어','도덕','실과','체육','음악','미술','바른 생활','슬기로운 생활','즐거운 생활','역사','기술·가정','정보','한문','한국사','통합사회','통합과학'];
+// ThinkGrow is an elementary-school app: grades 1~6 only.
+const GRADE_OPTIONS = [['1','초1'],['2','초2'],['3','초3'],['4','초4'],['5','초5'],['6','초6']];
+const SUBJECT_OPTIONS = ['국어','수학','사회','과학','영어','도덕','실과','체육','음악','미술','바른 생활','슬기로운 생활','즐거운 생활'];
 let beforeNavigate=async()=>{},reportFilter='',resumeSession=false;
 // Navigation lifecycle. A view registers beforeNavigate (save or stop its work;
 // throwing keeps the user on the view) and cleanup (timers, listeners). View
@@ -3343,11 +3344,11 @@ async function openAIAuthoringModal(parent, editorCallback, current = () => ({gr
     {className: 'muted'}));
 
   const formBox = el('div', null, {className: 'ai-authoring-form'});
-  const GRADE_BAND_OPTIONS = ['초등 1~2학년', '초등 3~4학년', '초등 5~6학년', '중학교 1~3학년', '고등학교'];
+  const GRADE_BAND_OPTIONS = ['초등 1~2학년', '초등 3~4학년', '초등 5~6학년'];
   const bandOfGrade = g => {
     const n = parseInt(g, 10);
-    if (!(n >= 1 && n <= 12)) return '';
-    return n <= 2 ? GRADE_BAND_OPTIONS[0] : n <= 4 ? GRADE_BAND_OPTIONS[1] : n <= 6 ? GRADE_BAND_OPTIONS[2] : n <= 9 ? GRADE_BAND_OPTIONS[3] : GRADE_BAND_OPTIONS[4];
+    if (!(n >= 1 && n <= 6)) return '';
+    return n <= 2 ? GRADE_BAND_OPTIONS[0] : n <= 4 ? GRADE_BAND_OPTIONS[1] : GRADE_BAND_OPTIONS[2];
   };
   let editing = {grade: '', subject: ''};
   try { editing = current() || editing; } catch { /* editor not open */ }

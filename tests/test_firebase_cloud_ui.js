@@ -635,7 +635,7 @@ async function test(name,fn){await fn();checkNames.push(name);}
     assert.equal(h.field('course_new_grade').list,'course-new-grade-options');
     const listValues=id=>h.mount.querySelectorAll('datalist').find(d=>d.id===id).children.map(o=>o.value);
     assert.ok(listValues('course-new-subject-options').includes('과학'));
-    assert.deepEqual(listValues('course-new-grade-options'),['초등 1~2학년','초등 3~4학년','초등 5~6학년','중학교 1~3학년','고등학교']);
+    assert.deepEqual(listValues('course-new-grade-options'),['초등 1~2학년','초등 3~4학년','초등 5~6학년']);
     await h.click('수업 설계 열기');
     const kind=h.field('course_kind');kind.value='game';kind.onchange();
     const game=h.field('course_game_id');

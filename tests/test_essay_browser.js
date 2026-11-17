@@ -1764,13 +1764,13 @@ test('AI Authoring UI: grade band and subject are prefilled from the problem bei
   await openNewProblem(h);
   const grade = all(h.elements.workspace).find(n => n.name === 'grade');
   const subj = all(h.elements.workspace).find(n => n.name === 'subject');
-  grade.value = '7'; subj.value = '수학';
+  grade.value = '5'; subj.value = '수학';
   await aiOpenBtn(h).onclick();
   const modal = all(h.elements.workspace).find(n => (n.className || '').includes('ai-authoring-modal'));
-  assert.equal(all(modal).find(n => n.name === 'authoringGradeBand').value, '중학교 1~3학년');
+  assert.equal(all(modal).find(n => n.name === 'authoringGradeBand').value, '초등 5~6학년');
   assert.equal(all(modal).find(n => n.name === 'authoringSubject').value, '수학');
   const lists = all(modal).filter(n => n.tagName === 'DATALIST');
-  assert.ok(lists.some(n => n.children.length === 5), 'five grade bands');
+  assert.ok(lists.some(n => n.children.length === 3), 'three elementary grade bands');
   assert.ok(lists.some(n => n.children.some(o => o.value === '수학')));
   // Without an open editor the previous defaults remain.
   const h2 = aiModalHarness(payload);
@@ -2407,7 +2407,7 @@ test('Problem bank: editor order, grade list, subject datalist and save row butt
   assert.deepEqual([...positions].sort((a, b) => a - b), positions, 'fields follow the planned order');
   const grade = all(h.elements.workspace).find(n => n.name === 'grade');
   assert.equal(grade.tagName, 'SELECT');
-  assert.deepEqual(grade.children.map(o => o.value), ['', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']);
+  assert.deepEqual(grade.children.map(o => o.value), ['', '1', '2', '3', '4', '5', '6']);
   assert.deepEqual(grade.children.map(o => o.textContent).slice(1, 4), ['초1', '초2', '초3']);
   const datalist = all(h.elements.workspace).find(n => n.tagName === 'DATALIST');
   assert.ok(datalist && datalist.children.some(o => o.value === '과학'));
