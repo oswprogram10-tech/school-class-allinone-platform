@@ -339,6 +339,21 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
       if(!data.scores?.length)scores.append(node('p','현재 방에 저장된 점수가 없습니다.'));
      }),scores);
     }
+    if(Number.isInteger(game.sdk_major)){
+     const sdkResults=node('div');sdkResults.setAttribute('aria-live','polite');sdkResults.className='sdk-results';
+     more.append(action('게임 결과 새로 보기',async()=>{
+      const data=await call('/api/games/'+encodeURIComponent(game.id)+'/sdk-results?class_id='+encodeURIComponent(roomClassId));
+      sdkResults.replaceChildren(node('p','학생 기기에서 보고한 게임 결과입니다. 공식 평가 성적이 아닙니다.'));
+      for(const item of data.results||[]){
+       const done=item.status==='finished';
+       const points=done&&Number.isFinite(item.score)&&Number.isFinite(item.max_score)?item.score+'/'+item.max_score+'점':'점수 없음';
+       const counts=done&&Number.isFinite(item.correct)&&Number.isFinite(item.total)?item.correct+'/'+item.total+'문항':'문항 기록 없음';
+       const percent=Number.isFinite(item.progress)?' '+Math.round(item.progress*100)+'%':'';
+       sdkResults.append(node('p',item.name+' · '+points+' · '+counts+' · '+(done?'완료':'진행 중'+percent)));
+      }
+      if(!data.results?.length)sdkResults.append(node('p','현재 방에 저장된 결과가 없습니다.'));
+     }),sdkResults);
+    }
    }
    (active?activeGrid:grid).append(box);
   }

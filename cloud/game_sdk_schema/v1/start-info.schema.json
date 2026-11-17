@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "reply data of ready: start info. No real name, student number or e-mail.",
+  "type": "object",
+  "required": [
+    "runId",
+    "alias",
+    "lang",
+    "mode",
+    "config",
+    "permissions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "runId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    "alias": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "lang": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$"
+    },
+    "mode": {
+      "enum": [
+        "play",
+        "practice",
+        "preview"
+      ]
+    },
+    "config": {
+      "type": "object",
+      "x-maxJsonBytes": 8192
+    },
+    "permissions": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 3,
+      "items": {
+        "enum": [
+          "result",
+          "progress",
+          "save"
+        ]
+      }
+    },
+    "gameId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,31}$"
+    },
+    "gameVersion": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "shellMajor": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 999
+    }
+  }
+}

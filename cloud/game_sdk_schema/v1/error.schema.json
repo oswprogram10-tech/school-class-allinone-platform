@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "game -> shell: game error, already scrubbed of personal data",
+  "type": "object",
+  "required": [
+    "sdk",
+    "v",
+    "id",
+    "type",
+    "payload"
+  ],
+  "additionalProperties": false,
+  "x-maxJsonBytes": 65536,
+  "properties": {
+    "sdk": {
+      "const": "thinkgrow"
+    },
+    "v": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    "type": {
+      "const": "error"
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "code",
+        "message"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]{1,40}$"
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "where": {
+          "type": "string",
+          "maxLength": 80
+        }
+      }
+    }
+  }
+}

@@ -86,6 +86,26 @@ test('play shell checks the path prefix, watches room-status and removes the ifr
   assert.match(source, /function finish[\s\S]*clearTarget\(\)/);
 });
 
+test('play shell is a module that takes SDK messages only from the game frame and never trusts event.origin', () => {
+  const html = read('cloud/site/game-play.html');
+  const source = read('cloud/site/game-play.js');
+  assert.match(html, /<script type="module" src="\/game-play\.js"><\/script>/);
+  assert.doesNotMatch(html, /<script defer/);
+  assert.match(source, /^import \{[^}]*\} from '\/game-shell-core\.mjs';/m);
+  assert.match(source, /event\.source!==frame\.contentWindow/);
+  assert.doesNotMatch(source, /event\.origin/);
+  assert.match(source, /postMessage\(message,'\*'\)/);
+  assert.match(source, /sdk-progress/);
+  assert.match(source, /sdk-result/);
+  assert.match(source, /play-session/);
+  // No session, ticket, real name or student id is put into start info or replies.
+  const start = source.slice(source.indexOf('startInfo:'), source.indexOf('startInfo:') + 260);
+  assert.doesNotMatch(start, /cookie|grant|ticket|name|student/i);
+  // The shell never sends pause/resume yet; end goes out only before a close/revoke removal.
+  assert.doesNotMatch(source, /type:'pause'|type:'resume'/);
+  assert.match(source, /type:'end'/);
+});
+
 test('quiz student screen watches the room and ignores a completed class goal', () => {
   const source = read('cloud/site/cloud-game-content-student.js');
   assert.match(source, /room-status\?class_id=/);

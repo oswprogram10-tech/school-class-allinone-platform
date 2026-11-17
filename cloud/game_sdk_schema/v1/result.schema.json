@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "game -> shell: final result, once per run (permission: result)",
+  "type": "object",
+  "required": [
+    "sdk",
+    "v",
+    "id",
+    "type",
+    "payload"
+  ],
+  "additionalProperties": false,
+  "x-maxJsonBytes": 65536,
+  "properties": {
+    "sdk": {
+      "const": "thinkgrow"
+    },
+    "v": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    "type": {
+      "const": "result"
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "score",
+        "maxScore",
+        "durationMs"
+      ],
+      "additionalProperties": false,
+      "description": "The shell must also check score <= maxScore and correct <= total; JSON Schema cannot compare fields.",
+      "properties": {
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "maxScore": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000000
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 86400000
+        },
+        "correct": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      }
+    }
+  }
+}

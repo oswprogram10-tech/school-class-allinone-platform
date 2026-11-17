@@ -1,2 +1,4 @@
 START.bat text eol=crlf
 *.sh text eol=lf
+cloud/game_sdk_schema/** text eol=lf
+cloud/site/game-sdk/** text eol=lf
