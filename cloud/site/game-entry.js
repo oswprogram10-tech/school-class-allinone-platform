@@ -65,7 +65,7 @@
    }catch{}
   }
   const target=new URL(path,location.origin);
-  if(id==='fraction_blitz'||id==='word_match')target.searchParams.set('class_id',classId);
+  if((id==='fraction_blitz'||id==='word_match')&&path.startsWith('/games/'))target.searchParams.set('class_id',classId);
   location.replace(target.pathname+target.search);
  }
  join.addEventListener('submit',event=>{event.preventDefault();const button=join.querySelector('button');button.disabled=true;launch().catch(error=>note(error.message)).finally(()=>{button.disabled=false;});});
