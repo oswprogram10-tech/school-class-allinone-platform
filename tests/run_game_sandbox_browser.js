@@ -432,26 +432,29 @@ function cdp(wsUrl) {
   const socket = new WebSocket(wsUrl);
   let nextId = 0;
   const pending = new Map();
+  const listeners = [];
   socket.onmessage = event => {
     let message; try { message = JSON.parse(event.data); } catch { return; }
+    if (message.method) listeners.forEach(listener => listener(message));
     if (message.id && pending.has(message.id)) {
       const { resolve, reject } = pending.get(message.id); pending.delete(message.id);
       if (message.error) reject(Error(message.error.message)); else resolve(message.result);
     }
   };
   const opened = new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = () => reject(Error('CDP socket failed')); });
-  const send = (method, params = {}) => new Promise((resolve, reject) => {
-    const id = ++nextId; pending.set(id, { resolve, reject }); socket.send(JSON.stringify({ id, method, params }));
+  // sessionId: talk to a child target attached with Target.setAutoAttach (flatten), e.g. an out-of-process iframe.
+  const send = (method, params = {}, sessionId) => new Promise((resolve, reject) => {
+    const id = ++nextId; pending.set(id, { resolve, reject }); socket.send(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) }));
   });
   const evaluate = async expression => {
     const result = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
     if (result.exceptionDetails) throw Error(result.exceptionDetails.text || 'Evaluation failed');
     return result.result.value;
   };
-  return { opened, send, evaluate, close: () => socket.close() };
+  return { opened, send, evaluate, on: listener => listeners.push(listener), close: () => socket.close() };
 }
 
-(async () => {
+async function main() {
   const resources = { servers: null, chrome: null, session: null, build: null };
   let cleaned = false;
   const cleanup = async () => {
@@ -543,4 +546,9 @@ function cdp(wsUrl) {
   }
   console.log(failures ? 'SANDBOX BROWSER FAIL' : 'SANDBOX BROWSER OK');
   process.exit(failures ? 1 : 0);
-})();
+}
+
+if (require.main === module) main();
+
+// Shared with tests/run_game_package_browser.js.
+module.exports = { ROOT, MIME, shellState, buildSite, contentHeaders, gameHeadersFor, shellApp, serveFile, inside, chromeLaunch, cdp, killProcessTree, sleep };
