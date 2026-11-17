@@ -2577,6 +2577,21 @@ test('Problem bank: 과제로 내기 on a list row and 저장 후 과제 내기 
   assert.deepEqual(JSON.parse(JSON.stringify(captured)), ['assignments', { problemId: 'p_new' }]);
 });
 
+test('Problem bank: 저장 후 과제 내기 on an edited problem hands over the new version id the server returns', async () => {
+  // Saving an existing problem archives it and stores a new version under a new id.
+  const h = problemBankHarness({ handler: (url, body) => (body?.problem ? { id: 'p2_v2' } : url.includes('students') ? [] : undefined) });
+  h.context.__list = ASSIGN_PROBLEMS;
+  vm.runInContext("classId='c1';classes=[{id:'c1',name:'5-2',owner:true}];assignments=[];problems=__list;", h.context);
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  const editButtons = all(h.elements.workspace).filter(n => n.tagName === 'BUTTON' && n.textContent === '수정');
+  await editButtons[1].onclick();
+  let captured = null;
+  h.context.refresh = async () => {};
+  h.context.render = async view => { captured = [view, vm.runInContext('assignPreset', h.context)]; };
+  await buttonNamed(h, '저장 후 과제 내기').onclick();
+  assert.deepEqual(JSON.parse(JSON.stringify(captured)), ['assignments', { problemId: 'p2_v2' }]);
+});
+
 test('Assignment deploy: problem search hides non-matching options but keeps the selected one', async () => {
   const { byName } = await assignDeployHarness();
   const search = byName('problemSearch');

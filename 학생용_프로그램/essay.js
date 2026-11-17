@@ -3300,7 +3300,8 @@ async function problemView(parent) {
       await refresh();await render('problems');
       if(attachProblem){showError(new Error('문제는 저장했습니다. '+attachProblem));return false;}
       notice('문제를 저장했습니다. 이미 배포된 문제와 평가 기준은 유지됩니다.');
-      return id||saved?.id||true;
+      // Saving an existing problem stores a new version under a new id, so prefer the server's id.
+      return saved?.id||id||true;
     }
   }
   if(typeof problemShareSections==='function')await problemShareSections(parent);
