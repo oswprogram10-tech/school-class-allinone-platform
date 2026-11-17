@@ -156,3 +156,11 @@ test('teacher footer is written for teachers; the student page keeps its own wor
   assert.match(teacher, /<footer>학생 답안과 평가 결과는 해당 학생과 담당 교사만 볼 수 있습니다\. 개인정보 처리 문의는 학교 개인정보 담당자에게 해 주세요\.<\/footer>/);
   assert.match(read('학생용_프로그램/essay.html'), /<footer>답안과 평가 결과는 본인과 담당 선생님만/);
 });
+
+test('teacher login note and tutoring module use teacher wording and theme tokens', () => {
+  assert.ok(!read('교사용_프로그램/essay.html').includes('본인과 담당 선생님만'));
+  assert.match(read('교사용_프로그램/essay.html'), /login-privacy">학생 답안과 평가 결과는 해당 학생과 담당 교사만/);
+  const source = read('cloud/site/cloud-ai-tutoring-ui.js');
+  const css = source.slice(source.indexOf('style.textContent = `'), source.indexOf('`;'));
+  for (const color of ['#687985', '#455762', '#243440', '#d7e0e6', '#dfe7ec']) assert.ok(!css.includes(color), color);
+});
