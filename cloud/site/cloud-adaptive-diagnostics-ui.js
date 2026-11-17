@@ -8,6 +8,7 @@
 
   const style = document.createElement('style');
   style.textContent = `
+    body[data-role="teacher"].teacher-app-view{--adaptive-warn:#ff9a8f}
     .adaptive-page{display:grid;gap:18px}.adaptive-card{padding:20px;border:1px solid var(--tg-line,#dfe7ec);border-radius:14px;background:var(--tg-surface,#fff);color:var(--tg-text,#243440)}
     .adaptive-card h2,.adaptive-card h3{margin:0 0 8px}.adaptive-help{color:var(--tg-text-muted,#687985);line-height:1.65;font-size:13px}
     .adaptive-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.adaptive-page label{display:grid;gap:6px;font-size:13px;font-weight:650;color:var(--tg-text-muted,#455762)}
@@ -36,13 +37,13 @@
     .adaptive-subcard{margin-top:16px;padding-top:14px;border-top:1px solid var(--tg-line,#edf1f3)}
     .adaptive-subcard h3{font-size:15px}
     .adaptive-pick-list{display:grid;gap:6px;max-height:280px;overflow-y:auto;margin-top:10px;padding:2px}
-    .adaptive-pick-row{display:flex;flex-direction:row;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--tg-line,#edf1f3);border-radius:8px;font-weight:500}
-    .adaptive-pick-row input{min-height:0;width:18px;height:18px}
+    .adaptive-page label.adaptive-pick-row{display:flex;flex-direction:row;align-items:center;gap:10px;margin:0;padding:8px 10px;border:1px solid var(--tg-line,#edf1f3);border-radius:8px;font-weight:500}
+    .adaptive-page label.adaptive-pick-row input{flex:0 0 auto;min-height:0;width:18px;height:18px;margin:0}.adaptive-page label.adaptive-pick-row span{flex:1 1 auto;min-width:0}
     .adaptive-chosen-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--tg-line,#edf1f3);border-radius:8px;margin-top:6px;font-size:13px}
     .adaptive-node-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;align-items:end;padding:10px;border:1px solid var(--tg-line,#edf1f3);border-radius:8px;margin-top:8px}
-    .adaptive-missing{color:#b42318;font-size:13px;line-height:1.6;margin:0}
+    .adaptive-missing{color:var(--adaptive-warn,#b42318);font-size:13px;line-height:1.6;margin:0}
     .adaptive-save-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
-    .adaptive-empty{display:grid;gap:10px;justify-items:start}
+    .adaptive-empty{display:grid;gap:10px;justify-items:start}.adaptive-empty[hidden]{display:none}
     @media(max-width:760px){.adaptive-card{padding:16px}.adaptive-table th,.adaptive-table td{padding:8px}}
   `;
   document.head?.append(style);
@@ -204,7 +205,7 @@
     return typeof problems !== 'undefined' && Array.isArray(problems) ? problems : [];
   }
 
-  async function openPathEditor(host, detail, onSaved) {
+  async function openPathEditor(host, detail, onSaved, onClose) {
     host.replaceChildren();
     const editing = !!detail;
     const draft = editing ? draftFromDetail(detail) : emptyDraft();
@@ -393,7 +394,7 @@
       const payload = buildPayload(draft, editing ? detail.id : '', detail?.revision);
       const saved = await api('adaptive-path-save', payload);
       await onSaved(saved);
-    }), button('닫기', () => host.replaceChildren(), true), missingBox);
+    }), button('닫기', () => { host.replaceChildren(); if (onClose) onClose(); }, true), missingBox);
     box.append(saveRow);
 
     drawStandards(); drawProblems(); refreshMissing();
@@ -425,6 +426,7 @@
 
     const pathSelect = el('select');
     safeList(paths).forEach(p => option(pathSelect, p.id, p.title + ' (' + (p.subject || '일반') + ')'));
+    if (!safeList(paths).length) { option(pathSelect, '', '아직 없음'); pathSelect.disabled = true; }
     if (selectPathId && safeList(paths).some(p => p.id === selectPathId)) pathSelect.value = selectPathId;
 
     controls.append(
@@ -441,22 +443,25 @@
     };
     const pathButtons = el('div', null, {className:'adaptive-actions', style:'margin-top:12px;'});
     const hasPaths = safeList(paths).length > 0;
-    pathButtons.append(button('진단 경로 만들기', () => openPathEditor(editorHost, null, savedAndReload), hasPaths));
+    let emptyBox = null;
+    const editorOpened = open => { if (emptyBox) emptyBox.hidden = open; };
+    const openCreate = async () => { await openPathEditor(editorHost, null, savedAndReload, () => editorOpened(false)); editorOpened(true); };
+    pathButtons.append(button('진단 경로 만들기', openCreate, hasPaths));
     if (hasPaths) {
       pathButtons.append(button('선택한 경로 수정', async () => {
         const detail = await api('adaptive-path-detail?path_id=' + encodeURIComponent(pathSelect.value));
-        await openPathEditor(editorHost, detail, savedAndReload);
+        await openPathEditor(editorHost, detail, savedAndReload, () => editorOpened(false));
       }, true));
     }
     pickerBox.append(pathButtons);
     root.append(editorHost);
 
     if (!hasPaths) {
-      const emptyBox = card(root, '아직 진단 경로가 없습니다');
+      emptyBox = card(root, '아직 진단 경로가 없습니다');
       emptyBox.classList.add('adaptive-card', 'adaptive-empty');
       emptyBox.append(
-        el('p', '아직 진단 경로가 없습니다. 진단 경로를 만들면 학급에 배정할 수 있습니다.', {className:'adaptive-help'}),
-        button('진단 경로 만들기', () => openPathEditor(editorHost, null, savedAndReload)));
+        el('p', '진단 경로를 만들면 학급에 배정할 수 있습니다.', {className:'adaptive-help'}),
+        button('진단 경로 만들기', openCreate));
       return;
     }
 

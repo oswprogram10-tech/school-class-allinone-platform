@@ -133,7 +133,7 @@ test('no el(label, text, control) call that would drop its control remains', () 
 test('teacher screen offers create/edit buttons and the empty state leads to create', () => {
   assert.ok(source.includes('진단 경로 만들기'));
   assert.ok(source.includes('선택한 경로 수정'));
-  assert.ok(source.includes('아직 진단 경로가 없습니다. 진단 경로를 만들면 학급에 배정할 수 있습니다.'));
+  assert.ok(source.includes('진단 경로를 만들면 학급에 배정할 수 있습니다.'));
   assert.ok(source.includes("api('adaptive-path-save', payload)"));
   assert.ok(source.includes("'adaptive-path-detail?path_id='"));
   assert.ok(!source.includes('(Teacher Gate)'));
