@@ -15,6 +15,7 @@ import argparse
 from datetime import datetime
 import json
 from pathlib import Path
+import re
 import sys
 import urllib.parse
 
@@ -27,6 +28,17 @@ from scripts.publish_teacher_offline_marker import MARKER
 
 REPORT = ROOT / 'docs/branch-web-ui-hosting-release-2026-11-05.json'
 RESERVED = '/__/'
+# Paths the branch build removed on purpose (T5). Engine games under /play/ are served by Cloud Run.
+RETIRED_PATTERNS = (
+    r'^/play/(drawer-sort|shape-clippers|edu-road|colorful-lab)/',
+    r'^/games/',
+    r'^/game_sdk\.js$',
+)
+RETIRED = [re.compile(pattern) for pattern in RETIRED_PATTERNS]
+
+
+def retired(path):
+    return any(pattern.search(path) for pattern in RETIRED)
 OFFLINE_MARKER_PARTS = (
     "s.version?.input_mode==='student_offline'",
     "'설치판 오프라인 제출'",
@@ -56,14 +68,19 @@ def check_branch(branch):
 
 
 def select(branch, live_paths, read):
-    missing = sorted(p for p in live_paths if p not in branch and not p.startswith(RESERVED))
+    back = sorted(p for p in branch if retired(p))
+    if back:
+        raise RuntimeError('Retired path is back in the branch build: ' + ', '.join(back[:10]))
+    live_only = sorted(p for p in live_paths if p not in branch and not p.startswith(RESERVED))
+    missing = [p for p in live_only if not retired(p)]
     if missing:
         raise RuntimeError('Live files the branch no longer builds: ' + ', '.join(missing[:10]))
+    removed = live_only
     assets = {}
     for path, data in branch.items():
         if path not in live_paths or not same_text(read(path), data):
             assets[path] = data
-    return assets
+    return assets, removed
 
 
 def main():
@@ -78,10 +95,11 @@ def main():
     client = Client()
     before = active(client)
     live_paths = set(files(client, before['name']))
-    assets = select(branch, live_paths, lambda path: read_live(urllib.parse.quote(path)))
+    assets, removed = select(branch, live_paths, lambda path: read_live(urllib.parse.quote(path)))
     print(json.dumps({'build': str(output), 'new': sorted(p for p in assets if p not in live_paths),
-                      'changed': sorted(p for p in assets if p in live_paths)}, ensure_ascii=False))
-    publish_assets(assets, args.report, args.message, args.publish, client=client, before=before)
+                      'changed': sorted(p for p in assets if p in live_paths),
+                      'removed': removed}, ensure_ascii=False))
+    publish_assets(assets, args.report, args.message, args.publish, client=client, before=before, removed=removed)
 
 
 if __name__ == '__main__':
