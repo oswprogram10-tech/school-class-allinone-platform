@@ -3,6 +3,7 @@ const $ = id => document.getElementById(id);
 const role = document.body.dataset.role;
 let user, classes = [], problems = [], assignments = [], classId = '', currentView = 'dashboard';
 let offlineSession=false;
+let assignPreset=null;
 let activeAnswerEditor=null;
 let classroomDiagnosisView, classroomDiagnosticStudentHome;
 let coursesView;
@@ -2897,7 +2898,7 @@ async function problemView(parent) {
     const row=el('div',null,{className:'card problem-row'}),main=el('div',null,{className:'problem-row-main'});
     main.append(el('strong',p.title),el('p',[p.subject,p.grade?p.grade+'학년':'',p.unit].filter(Boolean).join(' · '),{className:'muted'}));
     const actions=el('div',null,{className:'problem-row-actions'});
-    actions.append(button('수정',()=>editor(p),true));
+    actions.append(button('수정',()=>editor(p),true),button('과제로 내기',()=>{assignPreset={problemId:p.id};return render('assignments');},true));
     const archive=button('보관',async()=>{if(!await appConfirm('문제를 문제은행에서 보관할까요? 기존 배포·답안은 유지됩니다.',{okLabel:'보관'}))return;await api('problem-archive',{problem_id:p.id});await refresh();await render('problems');},true);
     archive.className+=' danger-action';actions.append(archive);
     add(row,main,actions);results.append(row);
@@ -3278,7 +3279,7 @@ async function problemView(parent) {
     const more=el('details',null,{className:'problem-more-actions'});more.append(el('summary','더보기'));
     const moreBody2=el('div',null,{className:'problem-more-body'});more.append(moreBody2);
     add(moreBody2,button('임시 저장',draft,true),button('미리보기',()=>{notice(fields.body.value+'\n총점: '+rubricFields.reduce((n,r)=>n+Number(r.score.value),0)+(learning?.enabled()?'\n학생용 기준:\n'+rubricFields.map(r=>r.studentDescription.value).join('\n'):''));},true),button('새 문제로 복제',async()=>save(null),true));
-    add(saveRow,button('문제 저장',async()=>save(p.id)),button('저장 후 과제 내기',async()=>{if(await save(p.id)!==false)await render('assignments');},true),more);
+    add(saveRow,button('문제 저장',async()=>save(p.id)),button('저장 후 과제 내기',async()=>{const saved=await save(p.id);if(saved){assignPreset={problemId:typeof saved==='string'?saved:''};await render('assignments');}},true),more);
     editorBox.append(saveRow);
     editorBox.scrollIntoView?.({block:'start'});
     fields.title.focus?.();
@@ -3299,7 +3300,7 @@ async function problemView(parent) {
       await refresh();await render('problems');
       if(attachProblem){showError(new Error('문제는 저장했습니다. '+attachProblem));return false;}
       notice('문제를 저장했습니다. 이미 배포된 문제와 평가 기준은 유지됩니다.');
-      return true;
+      return id||saved?.id||true;
     }
   }
   if(typeof problemShareSections==='function')await problemShareSections(parent);
@@ -3698,7 +3699,13 @@ async function openAIAuthoringModal(parent, editorCallback, current = () => ({gr
   document.body.classList?.add('credential-modal-open');
   (goCurriculumBtn || gradeBand).focus?.();
 }
+function problemOptionLabel(p){
+  const grade=p.grade?String(p.grade):'';
+  const gradeName=grade?(GRADE_OPTIONS.find(([k])=>k===grade)||[grade,grade])[1]:'';
+  return p.title+(p.subject?' · '+p.subject:'')+(gradeName?' · '+gradeName:'');
+}
 async function assignmentView(parent) {
+  const preset=assignPreset;assignPreset=null;
   if(!classId){const only=foldCard(parent,'새 과제 배포',true);empty(only,'학급을 먼저 선택해 주세요.');return;}
   const list=card(parent,'과제·제출 현황'),classAssignments=assignments.filter(a=>a.class_id===classId);
   if(!classAssignments.length)empty(list,'아직 배포한 과제가 없습니다. 아래에서 새 과제를 배포해 주세요.');
@@ -3719,15 +3726,30 @@ async function assignmentView(parent) {
     const end=button('종료',()=>change(a.id,'ended'),true);end.className+=' danger-action';more.append(end);
     add(item,main,actions,more);list.append(item);
   });
-  const box=foldCard(parent,'새 과제 배포',!classAssignments.length);
-  const problem=field(box,'배포 문제','problem','','select');problems.forEach(p=>option(problem,p.id,p.title));
+  const box=foldCard(parent,'새 과제 배포',!classAssignments.length||!!preset);
+  const students=await api('students?class_id='+classId);
+  const finder=field(box,'문제 찾기 (제목·교과·학년)','problemSearch');
+  const problem=field(box,'1번 문항','problem','','select');problems.forEach(p=>option(problem,p.id,problemOptionLabel(p)));
+  const ordered=[],orderBox=el('div');box.append(orderBox);
+  const bundleFold=el('details',null,{className:'assign-bundle-fold'});bundleFold.append(el('summary','문항 더 넣기'));
+  const bundleBody=el('div',null,{className:'assign-bundle-body'});bundleFold.append(bundleBody);box.append(bundleFold);
+  const extra=field(bundleBody,'추가 문항','extra','','select');problems.forEach(p=>option(extra,p.id,problemOptionLabel(p)));
+  bundleBody.append(button('문항 넣기',()=>{if(!extra.value||extra.value===problem.value||ordered.includes(extra.value))throw new Error('이미 선택한 문항입니다.');ordered.push(extra.value);drawOrder();},true));
+  const bundleTitle=field(box,'여러 문항 과제 제목','bundleTitle');
   const target=field(box,'대상','target','','select');option(target,'','학급 전체');
-  (await api('students?class_id='+classId)).forEach(s=>option(target,s.id,s.number+' '+s.name));
+  students.forEach(s=>option(target,s.id,s.number+' '+s.name));
   const starts=field(box,'시작일 (비워 두면 즉시 시작)','starts','','datetime-local'),due=field(box,'마감일 (선택)','due','','datetime-local'),late=field(box,'마감 후 제출 허용','late','', 'checkbox');
-  const bundleTitle=field(box,'여러 문항 과제 제목','bundleTitle'),extra=field(box,'추가 문항 선택','extra','','select');problems.forEach(p=>option(extra,p.id,p.title));const ordered=[],orderBox=el('div');box.append(orderBox);
-  function drawOrder(){orderBox.replaceChildren();ordered.forEach((id,i)=>{const row=el('div',null,{className:'toolbar'});add(row,el('span',(i+2)+'번 · '+problems.find(p=>p.id===id)?.title),button('위로',()=>{if(i>0){[ordered[i-1],ordered[i]]=[ordered[i],ordered[i-1]];drawOrder();}},true),button('아래로',()=>{if(i+1<ordered.length){[ordered[i],ordered[i+1]]=[ordered[i+1],ordered[i]];drawOrder();}},true),button('빼기',()=>{ordered.splice(i,1);drawOrder();},true));orderBox.append(row);});}
-  box.append(button('선택 문항 추가',()=>{if(extra.value===problem.value||ordered.includes(extra.value))throw new Error('이미 선택한 문항입니다.');ordered.push(extra.value);drawOrder();},true));
-  async function deploy(draft=false){const selected=[problem.value,...ordered];const total=selected.reduce((n,id)=>n+(problems.find(p=>p.id===id)?.rubrics||[]).reduce((s,r)=>s+r.max_score,0),0);if(!draft&&!await appConfirm('총 '+selected.length+'문항 · 총점 '+total+'점으로 배포할까요?',{okLabel:'배포하기'}))return;const payload={class_id:classId,problem_id:problem.value,student_id:target.value||null,starts_at:localDate(starts.value),due_at:localDate(due.value),allow_late:late.checked,draft};if(ordered.length){payload.title=bundleTitle.value;payload.problem_ids=selected;await api('bundle',payload);}else await api('assignment',payload);await refresh();await render('assignments');notice(draft?'배포 초안을 저장했습니다.':'문제를 배포했습니다.');}
+  function drawOrder(){orderBox.replaceChildren();ordered.forEach((id,i)=>{const row=el('div',null,{className:'toolbar'});add(row,el('span',(i+2)+'번 · '+problems.find(p=>p.id===id)?.title),button('위로',()=>{if(i>0){[ordered[i-1],ordered[i]]=[ordered[i],ordered[i-1]];drawOrder();}},true),button('아래로',()=>{if(i+1<ordered.length){[ordered[i],ordered[i+1]]=[ordered[i+1],ordered[i]];drawOrder();}},true),button('빼기',()=>{ordered.splice(i,1);drawOrder();},true));orderBox.append(row);});
+    if(ordered.length)bundleFold.open=true;
+    if(bundleTitle.parentElement)bundleTitle.parentElement.hidden=!ordered.length;}
+  drawOrder();
+  const filterOptions=()=>{const q=finder.value.trim().toLowerCase();[problem,extra].forEach(select=>[...select.children].forEach(o=>{o.hidden=!!q&&!String(o.textContent).toLowerCase().includes(q)&&o.value!==select.value;}));};
+  finder.oninput=filterOptions;
+  if(preset?.problemId){
+    if(problems.some(p=>p.id===preset.problemId)){problem.value=preset.problemId;box.scrollIntoView?.({block:'start'});target.focus?.();}
+    else notice('고른 문제를 찾지 못했습니다. 목록에서 다시 골라 주세요.');
+  }
+  async function deploy(draft=false){if(ordered.length&&!bundleTitle.value.trim())throw new Error('여러 문항 과제 제목을 입력해 주세요.');const selected=[problem.value,...ordered];const total=selected.reduce((n,id)=>n+(problems.find(p=>p.id===id)?.rubrics||[]).reduce((s,r)=>s+r.max_score,0),0);if(!draft&&!await appConfirm('총 '+selected.length+'문항 · 총점 '+total+'점으로 배포할까요?',{okLabel:'배포하기'}))return;const payload={class_id:classId,problem_id:problem.value,student_id:target.value||null,starts_at:localDate(starts.value),due_at:localDate(due.value),allow_late:late.checked,draft};if(ordered.length){payload.title=bundleTitle.value;payload.problem_ids=selected;await api('bundle',payload);}else await api('assignment',payload);await refresh();await render('assignments');notice(draft?'배포 초안을 저장했습니다.':'문제를 배포했습니다.');}
   add(box,button('배포 임시 저장',()=>deploy(true),true),button('배포 확정',()=>deploy()));
   if(typeof selectedClassPermission==='function'&&!selectedClassPermission('assign')){
     box.querySelectorAll('input,select,button').forEach(e=>e.disabled=true);

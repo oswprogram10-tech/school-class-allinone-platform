@@ -269,7 +269,7 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     report.stages.push('P1 question creation, rubric template and protected attachment through teacher UI');
     await openTeacherMenuItem(teacher,'과제·평가','과제 내기·채점');
     await openFoldCard(teacher,'새 과제 배포');
-    await teacher.locator('select[name=problem]').selectOption({label:'경험 설명하기'});await teacher.locator('select[name=target]').selectOption(fixture.students[0].id);
+    const problemValue=await teacher.locator('select[name=problem] option',{hasText:'경험 설명하기'}).first().getAttribute('value');await teacher.locator('select[name=problem]').selectOption(problemValue);await teacher.locator('select[name=target]').selectOption(fixture.students[0].id);
     await teacher.getByRole('button',{name:'배포 확정',exact:true}).click();await teacher.locator('#app-dialog').getByRole('button',{name:'배포하기',exact:true}).click();await teacher.getByText('문제를 배포했습니다.',{exact:true}).waitFor();
     const extendedAssignment=(await json(teacherContext,'assignments')).find(a=>a.title==='경험 설명하기');assert(extendedAssignment);
     await student.page.reload();await openAnswer(student.page,'경험 설명하기');

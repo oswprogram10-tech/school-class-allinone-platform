@@ -2523,3 +2523,94 @@ test('Problem bank: shared sections hook is called when the online script define
   const h2 = problemBankHarness();
   await assert.doesNotReject(vm.runInContext("problemView($('workspace'))", h2.context));
 });
+
+// ASSIGN-UI-F: problem bank to deployment in one flow, search, labels, bundle layout.
+const ASSIGN_PROBLEMS = [
+  { id: 'p1', title: '증발 원리', subject: '과학', grade: '5', rubrics: [{ max_score: 4 }] },
+  { id: 'p2', title: '글쓰기 경험', subject: '국어', grade: '3', rubrics: [{ max_score: 5 }] },
+  { id: 'p3', title: '옛 문제', subject: '', grade: '5-6학년군', rubrics: [{ max_score: 3 }] },
+];
+async function assignDeployHarness({ preset = null, list = ASSIGN_PROBLEMS } = {}) {
+  const h = problemBankHarness({ handler: url => (url.includes('students') ? [] : undefined) });
+  h.context.__list = list;
+  vm.runInContext("classId='c1';classes=[{id:'c1',name:'5-2',owner:true}];assignments=[];problems=__list;", h.context);
+  if (preset) { h.context.__preset = preset; vm.runInContext('assignPreset=__preset;', h.context); }
+  await vm.runInContext("assignmentView($('workspace'))", h.context);
+  const byName = name => all(h.elements.workspace).find(n => n.name === name);
+  return { h, byName };
+}
+
+test('Assignment deploy: option labels carry subject and grade', async () => {
+  const { byName } = await assignDeployHarness();
+  const labels = byName('problem').children.map(o => o.textContent);
+  assert.deepEqual(labels, ['증발 원리 · 과학 · 초5', '글쓰기 경험 · 국어 · 초3', '옛 문제 · 5-6학년군']);
+  assert.deepEqual(byName('extra').children.map(o => o.textContent), labels);
+});
+
+test('Assignment deploy: preset problem opens the fold and selects it; a missing one gives a notice', async () => {
+  const { h, byName } = await assignDeployHarness({ preset: { problemId: 'p2' } });
+  assert.equal(foldDetails(h.elements.workspace, '새 과제 배포').open, true);
+  assert.equal(byName('problem').value, 'p2');
+  assert.equal(vm.runInContext('assignPreset', h.context), null, 'preset is consumed');
+  const missing = await assignDeployHarness({ preset: { problemId: 'gone' } });
+  assert.notEqual(missing.byName('problem').value, 'gone');
+  assert.ok(missing.h.elements.notice.textContent.includes('고른 문제를 찾지 못했습니다'));
+});
+
+test('Problem bank: 과제로 내기 on a list row and 저장 후 과제 내기 hand the problem to the deploy fold', async () => {
+  const h = problemBankHarness({ handler: (url, body) => (body?.problem ? { id: 'p_new' } : url.includes('students') ? [] : undefined) });
+  h.context.__list = ASSIGN_PROBLEMS;
+  vm.runInContext("classId='c1';classes=[{id:'c1',name:'5-2',owner:true}];assignments=[];problems=__list;", h.context);
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  const rowButtons = all(h.elements.workspace).filter(n => n.tagName === 'BUTTON' && n.textContent === '과제로 내기');
+  assert.equal(rowButtons.length, 3);
+  let captured = null;
+  h.context.render = async view => { captured = [view, vm.runInContext('assignPreset', h.context)]; };
+  await rowButtons[1].onclick();
+  assert.deepEqual(JSON.parse(JSON.stringify(captured)), ['assignments', { problemId: 'p2' }]);
+  captured = null;
+  await openNewProblem(h);
+  const title = all(h.elements.workspace).find(n => n.name === 'title');
+  title.value = '새 문제';
+  h.context.refresh = async () => {};
+  await buttonNamed(h, '저장 후 과제 내기').onclick();
+  assert.deepEqual(JSON.parse(JSON.stringify(captured)), ['assignments', { problemId: 'p_new' }]);
+});
+
+test('Assignment deploy: problem search hides non-matching options but keeps the selected one', async () => {
+  const { byName } = await assignDeployHarness();
+  const search = byName('problemSearch');
+  byName('problem').value = 'p1';
+  search.value = '국어';
+  search.oninput();
+  const hidden = sel => byName(sel).children.map(o => !!o.hidden);
+  assert.deepEqual(hidden('problem'), [false, false, true], 'selected option stays visible, non-matching hidden');
+  assert.deepEqual(hidden('extra'), [true, false, true]);
+  search.value = '';
+  search.oninput();
+  assert.deepEqual(hidden('problem'), [false, false, false]);
+});
+
+test('Assignment deploy: bundle title shows only with two or more problems, and a missing title is rejected', async () => {
+  const { h, byName } = await assignDeployHarness();
+  const titleLabel = byName('bundleTitle').parentElement;
+  assert.equal(titleLabel.hidden, true);
+  const addExtra = buttonNamed(h, '문항 넣기');
+  assert.ok(addExtra);
+  assert.equal(buttonNamed(h, '선택 문항 추가'), undefined);
+  byName('extra').value = 'p2';
+  await addExtra.onclick();
+  assert.equal(titleLabel.hidden, false);
+  const fold = all(h.elements.workspace).find(n => (n.className || '').includes('assign-bundle-fold'));
+  assert.equal(fold.open, true);
+  const calls = [];
+  const original = h.context.fetch;
+  h.context.fetch = async (url, options) => { calls.push(url); return original(url, options); };
+  let shown = null;
+  h.context.showError = e => { shown = e.message; };
+  await buttonNamed(h, '배포 확정').onclick();
+  assert.equal(shown, '여러 문항 과제 제목을 입력해 주세요.');
+  assert.equal(calls.some(u => u.includes('bundle')), false);
+  await buttonNamed(h, '빼기').onclick();
+  assert.equal(titleLabel.hidden, true);
+});

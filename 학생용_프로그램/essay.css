@@ -5407,11 +5407,13 @@ body.teacher-work-view #workspace .problem-editor-head h2 { margin: 0; }
 body.teacher-work-view #workspace .problem-editor-head > button { margin: 0; }
 body.teacher-work-view #workspace .problem-fold,
 body.teacher-work-view #workspace .problem-archive-fold,
+body.teacher-work-view #workspace .assign-bundle-fold,
 body.teacher-work-view #workspace .problem-more-actions {
   margin: var(--tg-space-2) 0;
 }
 body.teacher-work-view #workspace .problem-fold-body,
 body.teacher-work-view #workspace .problem-archive-body,
+body.teacher-work-view #workspace .assign-bundle-body,
 body.teacher-work-view #workspace .problem-more-body {
   padding-top: var(--tg-space-1);
 }
