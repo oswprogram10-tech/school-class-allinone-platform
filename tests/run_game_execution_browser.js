@@ -29,7 +29,7 @@ const typeOf = name => /\.css$/i.test(name) ? 'text/css' : /\.js$/i.test(name) ?
   : /\.png$/i.test(name) ? 'image/png' : /\.(woff2?|ttf)$/i.test(name) ? 'font/woff2'
   : /\.(glb|gltf)$/i.test(name) ? 'model/gltf-binary' : 'application/octet-stream';
 
-const state = { engineConfigured: false, serverEnabled: false, statusCalls: 0, role: 'teacher' };
+const state = { engineConfigured: false, serverEnabled: false, statusCalls: 0, role: 'teacher', grantCalls: [] };
 
 function statusPayload() {
   return {
@@ -39,7 +39,7 @@ function statusPayload() {
       { id: 'eduworld-3d', title: 'EduWorld 3D', runtime_type: 'bundled-engine', is_builtin: true,
         studentPath: '/play/eduworld-3d/student.html', engine_configured: state.engineConfigured, running: false },
       { id: 'drawer-sort', title: '서랍 정리', runtime_type: 'static', is_builtin: true,
-        studentPath: '/play/drawer-sort/index.html', running: false },
+        studentPath: '/api/games/drawer-sort/content/index.html', running: false },
       { id: 'question-quiz', title: '공통 문항 퀴즈', runtime_type: 'content-game', is_builtin: true,
         content_mode: true, studentPath: '/game-content-student.html', running: false },
       { id: 'server-demo', title: '승인 서버 게임', runtime_type: 'server', is_builtin: false,
@@ -66,11 +66,7 @@ function staticFile(req, res) {
   if (!target.startsWith(HOSTING + path.sep) || !fs.existsSync(target) || !fs.statSync(target).isFile()) {
     res.writeHead(404, { 'Content-Type': 'text/plain' }); res.end('not found'); return;
   }
-  res.writeHead(200, { 'Content-Type': typeOf(target) + '; charset=utf-8', 'Cache-Control': 'no-store',
-    ...(pathname.startsWith('/play/') ? {
-      'Content-Security-Policy': "sandbox allow-scripts allow-forms; default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self'; frame-ancestors 'self'",
-      'Access-Control-Allow-Origin': '*'
-    } : {}) });
+  res.writeHead(200, { 'Content-Type': typeOf(target) + '; charset=utf-8', 'Cache-Control': 'no-store' });
   fs.createReadStream(target).pipe(res);
 }
 
@@ -80,6 +76,15 @@ function startMock() {
       const url = new URL(req.url, 'http://127.0.0.1');
       if (url.pathname === '/api/essay/session') return json(res, { id: 'synthetic-' + state.role, role: state.role, name: '합성 ' + state.role });
       if (url.pathname === '/api/essay/classes') return json(res, [{ id: 'c1', name: '합성 학급' }]);
+      if (url.pathname === '/api/games/drawer-sort/content-grant' && req.method === 'POST') {
+        let body = '';
+        req.on('data', chunk => { body += chunk; });
+        req.on('end', () => {
+          state.grantCalls.push(body);
+          json(res, { path: '/api/games/drawer-sort/content/g/mockmockmockmockmock/index.html', expires_at: '2099-01-01T00:00:00+00:00' });
+        });
+        return;
+      }
       if (url.pathname === '/api/games/status') { state.statusCalls += 1; return json(res, statusPayload()); }
       if (url.pathname === '/api/games/usage') return json(res, { storage_bytes: 0, storage_limit_bytes: 1, daily_download_bytes: 0, daily_download_limit_bytes: 1 });
       if (url.pathname === '/api/games/report') return json(res, { scope_note: '합성 리포트', games: [] });
@@ -234,9 +239,18 @@ async function verifyStudentHub(session, label) {
     if (staticState !== '실행 준비') fail('static game state was ' + staticState);
     record('static game remains independently runnable');
 
-    const preview = await session.evaluate("(()=>{const a=[...document.querySelectorAll('#console-game-drawer-sort a')].find(x=>x.textContent==='게임 미리 열기');return a&&{href:a.getAttribute('href'),target:a.getAttribute('target'),rel:a.getAttribute('rel')}})()");
-    if (!preview || !preview.href.includes('return=console') || !preview.href.includes('class_id=c1') || preview.target !== '_blank' || preview.rel !== 'noopener') fail('preview link: ' + JSON.stringify(preview));
-    record('teacher preview opens a separate tab with a console return route');
+    // GAME-T5: a built-in product game previews like an uploaded game: the teacher's admission ticket, then its content in a new tab.
+    await session.evaluate("window.__opened=[];window.open=(...args)=>{window.__opened.push(args);return null;}");
+    const previewButton = await session.evaluate("(()=>{const b=[...document.querySelectorAll('#console-game-drawer-sort button')].find(x=>x.textContent==='게임 미리 열기');return !!b})()");
+    if (!previewButton) fail('preview button missing');
+    if (await session.evaluate("[...document.querySelectorAll('#console-game-drawer-sort a')].some(x=>x.textContent==='게임 미리 열기')")) fail('old copy preview link is still shown');
+    await session.evaluate("[...document.querySelectorAll('#console-game-drawer-sort button')].find(x=>x.textContent==='게임 미리 열기').click()");
+    await session.waitFor("window.__opened.length===1", 'preview window opened');
+    const opened = await session.evaluate('window.__opened[0]');
+    if (opened[0] !== '/api/games/drawer-sort/content/g/mockmockmockmockmock/index.html' || opened[1] !== '_blank' || opened[2] !== 'noopener') fail('preview open args: ' + JSON.stringify(opened));
+    if (JSON.parse(state.grantCalls[0]).class_id !== 'c1') fail('preview ticket was requested without the class: ' + state.grantCalls[0]);
+    if (opened[0].includes('return=')) fail('preview path still carries the old return=console query');
+    record('teacher preview of a built-in game uses the admission ticket and opens a separate tab');
 
     await session.evaluate("document.getElementById('tab-explore').click()");
     await session.waitFor("!document.getElementById('panel-explore').hidden && document.getElementById('catalog').textContent.includes('플래시 퀴즈 카드')", 'placeholder catalog');
@@ -251,35 +265,7 @@ async function verifyStudentHub(session, label) {
     if (!state.statusCalls) fail('status was not re-fetched');
     record('retry re-reads the server capability and clears the blocked state');
 
-    // The exit anchor is injected directly after <body> and rewritten by the
-    // immediately following inline script. Element existence alone can observe
-    // the transient default (student) href while the parser is mid-document, so
-    // wait for the final document plus the exact expected href.
-    await session.send('Page.navigate', { url: origin + '/play/drawer-sort/index.html?return=console&class_id=c1' });
-    await session.waitFor("document.readyState==='complete' && location.pathname==='/play/drawer-sort/index.html'"
-      + " && document.getElementById('thinkgrow-game-exit')?.getAttribute('href')==='/cloud-games.html?class_id=c1'",
-      'static console return link');
-    const exitHref = await session.evaluate("document.getElementById('thinkgrow-game-exit').getAttribute('href')");
-    if (exitHref !== '/cloud-games.html?class_id=c1') fail('console exit href was ' + exitHref);
-    record('static game exposes a teacher return link to the console');
-
-    await session.evaluate("document.getElementById('thinkgrow-game-exit').click()");
-    await session.waitFor("location.pathname==='/cloud-games.html' && !!document.querySelector('#console-game-alley8')", 'sandboxed console return');
-    record('sandboxed static game link actually returns to the console');
-
-    await session.send('Page.navigate', { url: origin + '/games/fraction_blitz/index.html' });
-    await session.waitFor("document.readyState==='complete' && location.pathname==='/games/fraction_blitz/index.html'"
-      + " && document.getElementById('thinkgrow-game-exit')?.getAttribute('href')==='/학생용_프로그램/essay.html'",
-      'minigame student return link');
-    const studentHref = await session.evaluate("document.getElementById('thinkgrow-game-exit').getAttribute('href')");
-    if (studentHref !== '/학생용_프로그램/essay.html') fail('student exit href was ' + studentHref);
-    record('minigame exposes a default student exit route');
-
     state.role = 'student';
-    await session.evaluate("document.getElementById('thinkgrow-game-exit').click()");
-    await verifyStudentHub(session, 'minigame');
-    record('minigame exit actually returns a student session to the student hub');
-
     await session.send('Emulation.setDeviceMetricsOverride', { width: 820, height: 1180, deviceScaleFactor: 1, mobile: true });
     await session.send('Page.navigate', { url: origin + '/game-content-student.html?game_id=question-quiz&class_id=c1' });
     await session.waitFor("document.readyState==='complete' && !!document.querySelector('header nav a')", 'content student page');

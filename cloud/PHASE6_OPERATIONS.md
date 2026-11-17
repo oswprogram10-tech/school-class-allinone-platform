@@ -42,10 +42,9 @@
 ### 2.2 패키징 및 보안 격리 구조
 
 1. **정적 4종 모듈의 패키징**:
-   - `dist/` 산출물과 `manifest.json`(`runtime.type: "static"`, `storage.persists_data: false`)이 `서버/installed_modules/<id>/`에 패키징되어 있음.
-   - `scripts/firebase_prepare.py`가 이를 `dist/firebase/hosting/play/<id>/`로 번들링하며, HTML `<head>`에 `STORAGE_SHIM` 스크립트를 주입하여 브라우저 `localStorage`를 메모리 Map으로 격리함.
-   - `cloud/firebase.json`의 `/play/**` 헤더 규칙을 통해 엄격한 Content Security Policy(CSP) 샌드박스가 적용됨:
-     `sandbox allow-scripts allow-forms; default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self'; frame-ancestors 'self'`
+   - (GAME-T5에서 바뀜) 정적 4종과 `fraction_blitz`, `word_match`는 더 이상 Hosting에 복사본(`/play/<id>/`, `/games/`)으로 올라가지 않습니다. 게임 저장소의 패키지(`tg-*`)를 플랫폼 제품으로 게시해 업로드 게임과 같은 경로(입장권 → 게임 사이트 sandbox)로 돌립니다. 절차는 `docs/game-modules/runbooks/builtin-products.md`.
+   - `서버/installed_modules/<id>/`의 원본은 LAN(설치판) 앱이 그대로 쓰며, 클라우드 빌드(`scripts/firebase_prepare.py`)는 복사하지 않습니다.
+   - 업로드·제품 게임의 CSP 샌드박스는 API 콘텐츠 경로의 헤더(`cloud/game_routes.py`)와 게임 사이트 설정(`scripts/game_origin.py`)이 정합니다.
 2. **`edu-runner-3d`의 클라우드 마이그레이션 방안**:
    - **방안 1 (Firestore 룸 API 통합, 권장)**: Phase 5에서 구현한 Firestore 기반 단일 학급 엔진 바인딩 룸 API(`cloud/game_service.py`, `/api/games/*`)를 활용하여 클라이언트 통신을 전환하고 프론트엔드 자산만 정적 모듈로 서빙.
    - **방안 2 (독립 컨테이너 분리)**: Cloud Run에 WebSockets 활성화, 세션 어피니티, Cloud SQL 또는 Cloud Storage 영구 볼륨을 구성하여 별도의 Stateful 컨테이너 서비스로 배포.

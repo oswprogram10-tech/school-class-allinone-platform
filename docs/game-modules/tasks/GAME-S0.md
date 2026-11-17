@@ -34,6 +34,7 @@
 - `/play/**`: CSP에 `sandbox` 지시어가 있고 그 토큰에 `allow-same-origin`·`allow-top-navigation`·`allow-popups-to-escape-sandbox`가 없다. `connect-src`가 있고 값에 `*`·`http:`·`https:`가 없다. `frame-ancestors 'self'`. → 통과해야 함.
 - `/play/**`: `default-src`에 `'unsafe-inline'`이 없다 → `@known_gap("S3", "play default-src allows unsafe-inline")`.
 - `/games/**` 규칙이 있고 CSP에 `sandbox`가 있다 → `@known_gap("S1", "/games/** served same-origin without sandbox")`.
+- (GAME-T5: T 알려진 구멍 두 개는 복사본과 그 헤더 규칙을 지워서 닫혔다. 이 테스트들은 이제 앱 설정에 `/play/**`·`/games/**` 규칙이 없다는 단언이다.)
 - CSP 파서는 작은 함수 `parse_csp(value) -> dict[str, list[str]]`로 이 파일 안에 둔다(지시어 소문자, `;` 분리). 단위 테스트 2개 포함.
 
 **3-2. `ContentRouteHeaderTests` (에뮬레이터 불필요)** — `cloud.game_routes.GAME_CONTENT_HEADERS`(5번에서 만듦)를 확인.

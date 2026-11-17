@@ -1,10 +1,15 @@
 'use strict';
 // Live loopback E2E: real cloud API on demo Firebase emulators + prepared Hosting
 // artifact + headless Chrome. Teacher starts a static game room, a synthetic
-// student logs in, joins by room code, loads the game, the teacher stops the
-// room, and the console report shows the participation record. For four static
-// games it also performs real pointer/keyboard gameplay and checks that the
-// game state/canvas actually changed, so a render-only page cannot pass.
+// student logs in, joins by room code, the student shell loads the game, the
+// teacher stops the room, and the console report shows the participation record.
+//
+// GAME-T5: the six built-in games have no Hosting copy any more; they run as platform
+// products (gamePlatform/builtinProducts + tg-* products must be published first, see
+// docs/game-modules/runbooks/builtin-products.md). The old copy gameplay (pointer/keyboard
+// play of /play/** pages and the cookie mini-game SDK) is gone, so this run checks the shell
+// path (/game-play.html -> product content under /api/games/<id>/content/g/...) instead.
+// Not run in this change: it needs the published products.
 //
 // Only demo-think-grow emulators and synthetic accounts are used. No production
 // project, real student data, deployment, or external network call is made.
@@ -105,10 +110,6 @@ function startHosting(setApiPort) {
         res.writeHead(404, { 'Content-Type': 'text/plain' }); res.end('not found'); return;
       }
       const headers = { 'Content-Type': typeOf(target) + '; charset=utf-8', 'Cache-Control': 'no-cache' };
-      if (pathname.startsWith('/play/')) {
-        headers['Content-Security-Policy'] = "sandbox allow-scripts allow-forms; default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self'; frame-ancestors 'self'";
-        headers['Access-Control-Allow-Origin'] = '*';
-      }
       res.writeHead(200, headers);
       fs.createReadStream(target).pipe(res);
     });
@@ -203,306 +204,6 @@ function cdp(wsUrl) {
   return { opened, send, evaluate, waitFor, close: () => socket.close() };
 }
 
-async function pressKey(session, key, code, keyCode, text) {
-  await session.send('Input.dispatchKeyEvent', {
-    type: 'keyDown', key, code, windowsVirtualKeyCode: keyCode, nativeVirtualKeyCode: keyCode,
-    ...(text === undefined ? {} : { text })
-  });
-  await sleep(40);
-  await session.send('Input.dispatchKeyEvent', {
-    type: 'keyUp', key, code, windowsVirtualKeyCode: keyCode, nativeVirtualKeyCode: keyCode
-  });
-}
-
-async function mouseClick(session, point) {
-  await session.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: point.x, y: point.y, button: 'none', buttons: 0 });
-  await session.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: point.x, y: point.y, button: 'left', buttons: 1, clickCount: 1 });
-  await sleep(40);
-  await session.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: point.x, y: point.y, button: 'left', buttons: 0, clickCount: 1 });
-}
-
-async function mouseDrag(session, from, to, steps = 12, probeName) {
-  await session.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: from.x, y: from.y, button: 'none', buttons: 0 });
-  await session.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: from.x, y: from.y, button: 'left', buttons: 1, clickCount: 1 });
-  // Let React commit draggingItemId and attach the window-level move/up
-  // listeners before the first move event.
-  await sleep(250);
-  for (let step = 1; step <= steps; step += 1) {
-    const x = from.x + ((to.x - from.x) * step) / steps;
-    const y = from.y + ((to.y - from.y) * step) / steps;
-    await session.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y, button: 'left', buttons: 1 });
-    await sleep(40);
-  }
-  // The drop handler reads the latest position from React state, so give the
-  // final move one commit before releasing.
-  await sleep(250);
-  let release = { x: to.x, y: to.y };
-  if (probeName) {
-    // Some items carry a pointer offset inside their SVG hit area. Measure the
-    // item's actual center and compensate so the drop happens over the target
-    // drawer instead of a few dozen pixels away.
-    for (let adjust = 0; adjust < 5; adjust += 1) {
-      const probe = await session.evaluate(`(()=>{const el=[...document.querySelectorAll('div.cursor-grab')].find(node=>(node.textContent||'').trim()===${JSON.stringify(probeName)});if(!el)return null;const rect=el.getBoundingClientRect();return {x:rect.left+rect.width/2,y:rect.top+rect.height/2};})()`);
-      if (!probe) break;
-      const dx = probe.x - to.x;
-      const dy = probe.y - to.y;
-      if (Math.abs(dx) < 2 && Math.abs(dy) < 2) break;
-      release = { x: release.x - dx, y: release.y - dy };
-      await session.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: release.x, y: release.y, button: 'left', buttons: 1 });
-      await sleep(200);
-    }
-  }
-  await session.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: release.x, y: release.y, button: 'left', buttons: 0, clickCount: 1 });
-}
-
-// Touch drag mirrors a real student tablet: pointer-down/move/up are delivered
-// as touch events (React onTouchStart + window touchmove/touchend), not mouse
-// events. Coordinates are CSS pixels after the page's viewport emulation.
-async function touchDrag(session, from, to, steps = 12, probeName) {
-  const points = (x, y) => [{ x, y, radiusX: 2, radiusY: 2, force: 1, id: 1 }];
-  await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: points(from.x, from.y) });
-  // Let React commit draggingItemId and attach the window-level touch listeners
-  // before the first move event.
-  await sleep(250);
-  for (let step = 1; step <= steps; step += 1) {
-    const x = from.x + ((to.x - from.x) * step) / steps;
-    const y = from.y + ((to.y - from.y) * step) / steps;
-    await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: points(x, y) });
-    await sleep(40);
-  }
-  await sleep(250);
-  let release = { x: to.x, y: to.y };
-  if (probeName) {
-    for (let adjust = 0; adjust < 5; adjust += 1) {
-      const probe = await session.evaluate(`(()=>{const el=[...document.querySelectorAll('div.cursor-grab')].find(node=>(node.textContent||'').trim()===${JSON.stringify(probeName)});if(!el)return null;const rect=el.getBoundingClientRect();return {x:rect.left+rect.width/2,y:rect.top+rect.height/2};})()`);
-      if (!probe) break;
-      const dx = probe.x - to.x;
-      const dy = probe.y - to.y;
-      if (Math.abs(dx) < 2 && Math.abs(dy) < 2) break;
-      release = { x: release.x - dx, y: release.y - dy };
-      await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: points(release.x, release.y) });
-      await sleep(200);
-    }
-  }
-  await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-}
-
-// Pixel hash of a drawing canvas. Sparse sampling keeps the payload small while
-// still detecting that real painting/cutting changed the surface.
-async function canvasHash(session, index = 0) {
-  return session.evaluate(`(()=>{
-    const canvas=document.querySelectorAll('canvas')[${index}];
-    if(!canvas)return 'missing';
-    const ctx=canvas.getContext('2d');
-    if(!ctx)return 'no-context';
-    try{
-      const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
-      let hash=2166136261;
-      for(let i=0;i<data.length;i+=7){hash^=data[i];hash=Math.imul(hash,16777619);}
-      return (hash>>>0).toString(16)+':'+data.length;
-    }catch(error){return 'error:'+error.message;}
-  })()`);
-}
-
-async function drawerState(session) {
-  return session.evaluate(`(()=>{
-    const items=[...document.querySelectorAll('div.cursor-grab')].map(el=>{
-      const rect=el.getBoundingClientRect();
-      return {name:(el.textContent||'').trim(),x:rect.left+rect.width/2,y:rect.top+rect.height/2};
-    });
-    const containers=[...document.querySelectorAll('div.rounded-3xl.border-4')].map(el=>{
-      const badge=[...el.querySelectorAll('span')].find(span=>/^\\d+\\s*\\/\\s*\\d+$/.test((span.textContent||'').trim()));
-      if(!badge)return null;
-      const rect=el.getBoundingClientRect();
-      const parts=badge.textContent.trim().split('/');
-      return {label:(el.textContent||'').trim(),x:rect.left+rect.width/2,y:rect.top+rect.height/2,count:Number(parts[0]),cap:Number(parts[1])};
-    }).filter(Boolean);
-    return {items,containers,modal:document.body.textContent.includes('다음 스테이지로')};
-  })()`);
-}
-
-// drawer-sort starts on its teacher dashboard. Enter a stage, then drag each
-// unsnapped item into a matching drawer until the stage-clear card appears.
-async function playDrawerSort(session) {
-  const tagByLabel = {
-    '각얼음': '고체', '나무 블록': '고체',
-    '비커 속 파란 물': '액체', '우유팩': '액체',
-    '공기 주머니': '기체', '헬륨 풍선': '기체'
-  };
-  // Verify real student-tablet input at the actual student viewport. The game
-  // maps touch coordinates through the rect of its fixed 1920x1080 stage; the
-  // stage must not flex-shrink or a drag moves at the wrong speed here.
-  await session.send('Emulation.setDeviceMetricsOverride', { width: 820, height: 1180, deviceScaleFactor: 1, mobile: true });
-  await session.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
-  await sleep(500);
-  const entered = await session.evaluate(`(()=>{
-    const button=[...document.querySelectorAll('button')].find(el=>(el.textContent||'').includes('스테이지 시작'));
-    if(!button)return false;
-    button.click();
-    return true;
-  })()`);
-  if (!entered) fail('drawer-sort: stage start button not found');
-  await session.waitFor("document.querySelectorAll('div.cursor-grab').length>=3", 'drawer-sort items', 15000);
-
-  // The 1920x1080 stage only exists once the stage view is entered.
-  const stageBox = await session.evaluate(`(()=>{
-    const stage=[...document.querySelectorAll('div')].find(el=>{
-      const style=getComputedStyle(el);
-      return style.width==='1920px'&&style.height==='1080px';
-    });
-    if(!stage)return null;
-    const rect=stage.getBoundingClientRect();
-    return {width:rect.width,height:rect.height,flexShrink:getComputedStyle(stage).flexShrink};
-  })()`);
-  if (!stageBox) fail('drawer-sort: fixed 1920x1080 stage not found at tablet width');
-  if (Number(stageBox.flexShrink) !== 0) fail('drawer-sort: stage flex-shrink is ' + stageBox.flexShrink + ', so touch mapping will be wrong');
-  const scale = 820 / 1920;
-  if (Math.abs(stageBox.width - 820) > 3 || Math.abs(stageBox.height - 1080 * scale) > 3) {
-    fail('drawer-sort: scaled stage rect ' + stageBox.width + 'x' + stageBox.height
-      + ' does not match the tablet viewport');
-  }
-
-  const initial = await drawerState(session);
-  const names = new Set(initial.items.map(item => item.name));
-  if (names.size < 3) fail('drawer-sort: expected item labels, got ' + JSON.stringify(initial.items));
-  if (initial.containers.length < 2) fail('drawer-sort: drawer containers not found');
-  const placed = new Set();
-
-  for (let guard = 0; guard < 24 && placed.size < names.size; guard += 1) {
-    const state = await drawerState(session);
-    if (state.modal) break;
-    const item = state.items.find(candidate => !placed.has(candidate.name));
-    if (!item) break;
-    const available = state.containers.filter(container => container.count < container.cap);
-    const preferredLabel = tagByLabel[item.name];
-    const preferred = available.find(container => preferredLabel && container.label.includes(preferredLabel));
-    const candidates = preferred ? [preferred, ...available.filter(container => container !== preferred)] : available;
-    if (!candidates.length) fail('drawer-sort: every drawer is full before all items were placed');
-
-    let placedNow = false;
-    for (const container of candidates) {
-      await touchDrag(session, item, container, 10, item.name);
-      await sleep(500);
-      const after = await drawerState(session);
-      const updated = after.containers.find(candidate =>
-        Math.hypot(candidate.x - container.x, candidate.y - container.y) < 2);
-      if (updated && updated.count > container.count) {
-        placed.add(item.name);
-        placedNow = true;
-        break;
-      }
-      if (after.modal) break;
-      const refreshed = after.items.find(candidate => candidate.name === item.name);
-      if (refreshed) { item.x = refreshed.x; item.y = refreshed.y; }
-    }
-    if (!placedNow && !(await drawerState(session)).modal) {
-      const stateNow = await drawerState(session);
-      fail('drawer-sort: item could not be placed into any matching drawer by touch: ' + item.name
-        + ' state=' + JSON.stringify(stateNow));
-    }
-  }
-  await session.waitFor("document.body.textContent.includes('다음 스테이지로')", 'drawer-sort stage clear', 10000);
-  await session.send('Emulation.setTouchEmulationEnabled', { enabled: false });
-  await sleep(300);
-  return 'touch drag at 820x1180 placed ' + placed.size + '/' + names.size + ' items, stage-clear shown';
-}
-
-// shape-clippers moves the active piece with the keyboard and cuts with Space.
-async function playShapeClippers(session) {
-  await session.waitFor("!!document.querySelector('canvas')", 'shape-clippers canvas', 15000);
-  await sleep(400);
-  const selected = await session.evaluate(`(()=>{
-    const button=[...document.querySelectorAll('button')].find(el=>(el.textContent||'').includes('네모니 조작'));
-    if(!button)return false;
-    button.click();
-    return true;
-  })()`);
-  if (!selected) fail('shape-clippers: Nemoni control selector not found');
-  await sleep(250);
-  const before = await canvasHash(session, 0);
-  if (!/^[0-9a-f]+:/.test(before)) fail('shape-clippers: canvas hash unavailable: ' + before);
-  for (let step = 0; step < 10; step += 1) await pressKey(session, 'd', 'KeyD', 68, 'd');
-  await sleep(400);
-  const moved = await canvasHash(session, 0);
-  if (moved === before) fail('shape-clippers: canvas did not change after keyboard movement');
-  let cutKey = 'Space';
-  await pressKey(session, ' ', 'Space', 32, ' ');
-  await sleep(500);
-  let cut = await canvasHash(session, 0);
-  if (cut === moved) {
-    cutKey = 'F';
-    await pressKey(session, 'f', 'KeyF', 70, 'f');
-    await sleep(500);
-    cut = await canvasHash(session, 0);
-  }
-  if (cut === moved) fail('shape-clippers: canvas did not change after the cut action');
-  return 'movement and ' + cutKey + ' cut changed the canvas';
-}
-
-// edu-road starts a stage immediately. Select the road tool and place a tile.
-async function playEduRoad(session) {
-  await session.waitFor("!!document.querySelector('canvas') && document.querySelectorAll('footer button').length>=3", 'edu-road canvas', 15000);
-  await sleep(400);
-  const selected = await session.evaluate(`(()=>{
-    const button=[...document.querySelectorAll('footer button')].find(el=>(el.textContent||'').includes('도로'));
-    if(!button)return false;
-    button.click();
-    return true;
-  })()`);
-  if (!selected) fail('edu-road: road tool button not found');
-  const roadCount = () => session.evaluate(`(()=>{
-    const button=[...document.querySelectorAll('footer button')].find(el=>(el.textContent||'').includes('도로'));
-    if(!button)return null;
-    const spans=[...button.querySelectorAll('span')];
-    const value=Number((spans[spans.length-1]?.textContent||'').trim());
-    return Number.isFinite(value)?value:null;
-  })()`);
-  const before = await roadCount();
-  if (!Number.isFinite(before)) fail('edu-road: road-tile counter not found');
-  const rect = await session.evaluate(`(()=>{const rect=document.querySelector('canvas').getBoundingClientRect();return {left:rect.left,top:rect.top,width:rect.width,height:rect.height};})()`);
-  let after = before;
-  for (const fy of [0.25, 0.4, 0.55, 0.7, 0.85]) {
-    for (const fx of [0.25, 0.4, 0.55, 0.7, 0.85]) {
-      if (after < before) break;
-      await mouseClick(session, { x: rect.left + rect.width * fx, y: rect.top + rect.height * fy });
-      await sleep(120);
-      after = await roadCount();
-      if (!Number.isFinite(after)) fail('edu-road: road-tile counter disappeared');
-    }
-    if (after < before) break;
-  }
-  if (!(after < before)) fail('edu-road: no clickable empty tile decreased the road-tile count (started at ' + before + ')');
-  return 'road tile placed via toolbar click and canvas pointer (' + before + ' -> ' + after + ')';
-}
-
-// colorful-lab paints onto a dedicated visual canvas from pointer input on the
-// composited canvas. Select a palette brush and drag across the paint surface.
-async function playColorfulLab(session) {
-  await session.waitFor("document.querySelectorAll('canvas').length>=2 && !!document.querySelector('.lab-btn')", 'colorful-lab canvas', 15000);
-  await sleep(400);
-  const brushChosen = await session.evaluate(`(()=>{const button=[...document.querySelectorAll('.lab-btn')].find(el=>(el.textContent||'').includes('물감'));if(!button)return false;button.click();return true;})()`);
-  if (!brushChosen) fail('colorful-lab: palette brush button not found');
-  await sleep(250);
-  const before = await canvasHash(session, 0);
-  if (!/^[0-9a-f]+:/.test(before)) fail('colorful-lab: paint canvas hash unavailable: ' + before);
-  const rect = await session.evaluate(`(()=>{const rect=document.querySelectorAll('canvas')[1].getBoundingClientRect();return {x:rect.left+rect.width/2,y:rect.top+rect.height/2,width:rect.width,height:rect.height};})()`);
-  await mouseDrag(session, { x: rect.x - rect.width * 0.12, y: rect.y - rect.height * 0.1 },
-    { x: rect.x + rect.width * 0.12, y: rect.y + rect.height * 0.1 }, 14);
-  await sleep(400);
-  const after = await canvasHash(session, 0);
-  if (after === before) fail('colorful-lab: paint canvas did not change after a palette-driven stroke');
-  return 'palette selection and pointer stroke changed the paint canvas';
-}
-
-async function playStaticGame(session, gameId) {
-  if (gameId === 'drawer-sort') return playDrawerSort(session);
-  if (gameId === 'shape-clippers') return playShapeClippers(session);
-  if (gameId === 'edu-road') return playEduRoad(session);
-  if (gameId === 'colorful-lab') return playColorfulLab(session);
-  return null;
-}
-
-// Sets a <select> value and fires change so the page's own listeners run.
 async function selectValue(session, selector, value) {
   return session.evaluate(`(()=>{const el=document.querySelector(${JSON.stringify(selector)});if(!el)return false;el.value=${JSON.stringify(value)};el.dispatchEvent(new Event('change',{bubbles:true}));return true;})()`);
 }
@@ -1203,12 +904,12 @@ function buildContentSpecs() {
     record('real API + Hosting: teacher console loads the synthetic class');
 
     const staticGames = [
-      { id: 'drawer-sort', path: '/play/drawer-sort/index.html', render: '#root' },
-      { id: 'shape-clippers', path: '/play/shape-clippers/index.html', render: '#root' },
-      { id: 'edu-road', path: '/play/edu-road/index.html', render: '#root' },
-      { id: 'colorful-lab', path: '/play/colorful-lab/index.html', render: '#root' },
-      { id: 'fraction_blitz', path: '/games/fraction_blitz/index.html', render: '#startScreen', mini: 'fraction' },
-      { id: 'word_match', path: '/games/word_match/index.html', render: '#grid', mini: 'word' }
+      { id: 'drawer-sort' },
+      { id: 'shape-clippers' },
+      { id: 'edu-road' },
+      { id: 'colorful-lab' },
+      { id: 'fraction_blitz' },
+      { id: 'word_match' }
     ];
     const roomCodes = {};
     let denialChecked = false;
@@ -1235,42 +936,11 @@ function buildContentSpecs() {
       const joinLabel = await session.evaluate("document.getElementById('game-title').textContent");
       if (!joinLabel) fail('student join page has no game title for ' + game.id);
       await session.evaluate("document.querySelector('#join button').click()");
-      await session.waitFor('location.pathname===' + JSON.stringify(game.path), game.id + ' navigation');
-      try {
-        await session.waitFor("!!document.querySelector('" + game.render + "')", game.id + ' render', 30000);
-      } catch (error) {
-        console.error('DEBUG ' + await session.evaluate("document.title + '|' + location.href + '|ready=' + document.readyState + '|root=' + !!document.querySelector('#root') + '|children=' + document.body.children.length + '|len=' + document.documentElement.outerHTML.length"));
-        throw error;
-      }
-      if (game.mini) {
-        await session.waitFor("document.querySelector('aside[role=\"status\"]')?.textContent.includes('온라인 게임 연결 완료')", game.id + ' online session', 30000);
-        await session.evaluate("document.querySelector('#startScreen button').click()");
-        if (game.mini === 'fraction') {
-          await session.waitFor("document.querySelector('#choicesGrid button')", game.id + ' question', 15000);
-          await session.evaluate("document.querySelector('#choicesGrid button').click()");
-        } else {
-          await session.waitFor("document.querySelectorAll('#grid .tile').length>=2", game.id + ' tiles', 15000);
-          await session.evaluate(`(()=>{const tiles=[...document.querySelectorAll('#grid .tile')];for(const a of tiles){const b=tiles.find(x=>x!==a&&x.dataset.id===a.dataset.id&&x.dataset.type!==a.dataset.type);if(b){a.click();b.click();return 'paired';}}return 'no-pair';})()`);
-        }
-        await session.waitFor("document.querySelector('aside[role=\"status\"]')?.textContent.includes('서버가 확인해 저장했습니다')", game.id + ' verified answer', 20000);
-      } else {
-        await session.waitFor("document.querySelector('#root') && document.querySelector('#root').childElementCount>0", game.id + ' render', 30000);
-      }
-      const gameplay = await playStaticGame(session, game.id);
-      if (gameplay) record(game.id + ': actual gameplay verified (' + gameplay + ')');
-      if (!await session.evaluate("!!document.getElementById('thinkgrow-game-exit')")) fail('student game exit link missing for ' + game.id);
+      await session.waitFor("location.pathname==='/game-play.html'", game.id + ' student shell');
+      await session.waitFor("(document.getElementById('game-frame')?.getAttribute('src')||'').includes('/api/games/" + game.id + "/content/g/')", game.id + ' product content in the shell', 30000);
       const overflow = await session.evaluate('document.documentElement.scrollWidth - window.innerWidth');
       if (overflow > 2) fail(game.id + ' overflows tablet width by ' + overflow + 'px');
-      record(game.id + ': student login + room-code join loads the real game and a safe tablet exit');
-
-      if (game.id === 'drawer-sort' || game.id === 'fraction_blitz') {
-        await session.waitFor("document.readyState==='complete'"
-          + " && document.getElementById('thinkgrow-game-exit')?.getAttribute('href')==='/학생용_프로그램/essay.html'",
-        game.id + ' student return href');
-        await session.evaluate("document.getElementById('thinkgrow-game-exit').click()");
-        await verifyStudentHub(session, game.id);
-        record(game.id + ': student clicks the real exit link and lands on the student hub with the same session');
-      }
+      record(game.id + ': student login + room-code join opens the product in the student shell and fits the tablet');
 
       if (!denialChecked) {
         await session.send('Page.navigate', { url: origin + '/cloud-games.html?class_id=' + encodeURIComponent(classId) });
@@ -1302,12 +972,7 @@ function buildContentSpecs() {
       if (!reportGame) fail('report API omitted ' + game.id);
       const joined = (reportGame.participation?.students || []).some(row => row.student_id === studentA.id);
       if (!joined) fail('participation record missing for ' + game.id);
-      if (game.mini) {
-        if (reportGame.record_kind !== 'server_checked_answers') fail('unexpected record kind for ' + game.id + ': ' + reportGame.record_kind);
-        const checked = reportGame.server_checked_answers || {};
-        if (checked.server_checked !== true || !(checked.answer_count >= 1)) fail('server-checked answer missing for ' + game.id);
-        if (!reportGame.sources.includes('activity_log')) fail('device score log missing for ' + game.id);
-      } else if (reportGame.record_kind !== 'participation') {
+      if (reportGame.record_kind !== 'participation') {
         fail('unexpected record kind for ' + game.id + ': ' + reportGame.record_kind);
       }
       if (!reportText.includes(reportGame.title)) fail('report card title missing for ' + game.id);

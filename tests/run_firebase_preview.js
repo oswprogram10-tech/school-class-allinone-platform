@@ -125,8 +125,12 @@ async function unusedPort() {
     await noStudentSession.close();
     const loggedStudent=await context.newPage();
     await loggedStudent.route('**/api/essay/session',route=>route.fulfill({status:200,contentType:'application/json',body:'{"id":"synthetic-student","role":"student","name":"합성 학생"}'}));
+    // GAME-T5: a built-in game runs as a platform product, so it opens through the same admission ticket as an uploaded game.
     await loggedStudent.route('**/api/games/**',route=>{
-      const path=new URL(route.request().url()).pathname;const body=path.endsWith('/participation')?{games:[{id:'drawer-sort',title:'서랍 정리',path:'/play/drawer-sort/index.html',class_id:'mock-class',runtime_type:'static'}]}:{success:true};
+      const path=new URL(route.request().url()).pathname;let body={success:true};
+      if(path.endsWith('/participation'))body={games:[{id:'drawer-sort',title:'서랍 정리',path:'/api/games/drawer-sort/content/index.html',class_id:'mock-class',runtime_type:'static'}]};
+      else if(path.endsWith('/content-grant'))body={path:'/api/games/drawer-sort/content/g/mockmockmockmockmock/index.html'};
+      else if(path==='/api/games/drawer-sort/content/g/mockmockmockmockmock/index.html')return route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><h1>합성 기본 게임 제품</h1>'});
       return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(body)});
     });
     await loggedStudent.goto(origin+'/game-entry.html#game=drawer-sort&class_id=mock-class&room_code=1234');
@@ -134,7 +138,7 @@ async function unusedPort() {
     await loggedStudent.getByRole('button',{name:'게임에 입장하기'}).click();
     // Static games open inside the student play shell (it watches the room); the game path never enters the address bar.
     await loggedStudent.waitForURL(url=>new URL(url).pathname==='/game-play.html');
-    await loggedStudent.waitForFunction(()=>document.getElementById('game-frame')?.getAttribute('src')==='/play/drawer-sort/index.html');
+    await loggedStudent.waitForFunction(()=>document.getElementById('game-frame')?.getAttribute('src')==='/api/games/drawer-sort/content/g/mockmockmockmockmock/index.html');
     assert.equal(new URL(loggedStudent.url()).search+new URL(loggedStudent.url()).hash,'');
     await loggedStudent.close();
     const installedStudent=await context.newPage();let customJoin=null;
@@ -154,17 +158,12 @@ async function unusedPort() {
     await installedStudent.waitForFunction(()=>document.getElementById('game-frame')?.getAttribute('src')==='/api/games/quiz-cards/content/g/mockmockmockmockmock/index.html');
     assert.equal(new URL(installedStudent.url()).search+new URL(installedStudent.url()).hash,'','Admission path must not enter the address bar');
     assert.deepEqual(customJoin,{class_id:'mock-class',room_code:'5678'});await installedStudent.close();
-    for (const id of ['drawer-sort', 'shape-clippers', 'edu-road', 'colorful-lab']) {
-      const errors = [];
-      const onError = error => errors.push(error.message);
-      page.on('pageerror', onError);
-      await page.goto(origin + '/play/' + id + '/index.html');
-      await page.locator('#root > *').first().waitFor({timeout: 15000});
-      assert.equal(await page.evaluate(() => window.origin), 'null', 'Module must keep opaque-origin isolation');
-      assert(await page.evaluate(() => { localStorage.setItem('foundation-check', 'yes'); return localStorage.getItem('foundation-check') === 'yes'; }));
-      assert.deepEqual(errors, [], id + ': browser execution failed');
-      page.off('pageerror', onError);
-      report.games.push({id, rendered: true, opaqueOrigin: true, ephemeralStorage: true});
+    // GAME-T5: Hosting no longer carries the built-in game copies or the old cookie SDK.
+    for (const copy of ['/play/drawer-sort/index.html', '/play/shape-clippers/index.html', '/play/edu-road/index.html', '/play/colorful-lab/index.html',
+      '/games/fraction_blitz/index.html', '/games/word_match/index.html', '/game_sdk.js']) {
+      const response = await page.request.get(origin + copy);
+      assert.equal(response.status(), 404, copy + ' must not exist on Hosting');
+      report.games.push({path: copy, status: 404});
     }
     const onboardingErrors=[], calls=[];
     const setup={document:{school:'',devices:{pc:1,phone:0,chromebook:0,tablet:0},
@@ -258,7 +257,7 @@ async function unusedPort() {
     let pointerShown=false,pointerFollow='pinned',pointerPinned='1.0.0',versionPost=null;const pointerId='ptr-install-1';
     const pointerGame=()=>({id:pointerId,install_id:pointerId,source_module_id:'ptr-game',title:'공용 파일 게임',is_builtin:false,module_status:'installed',version:pointerFollow==='latest'?'1.1.0':pointerPinned,follow:pointerFollow,pinned_version:pointerFollow==='pinned'?pointerPinned:null,latest_version:'1.1.0',previous_version:null,has_rollback:false,runtime_type:'static',studentPath:'/api/games/'+pointerId+'/content/index.html',shared:true,shared_share_id:'share-ptr',running:false,room_code:null});
     const statusGames=()=>[
-      {id:'drawer-sort',title:'서랍 정리',is_builtin:true,module_status:'built-in',runtime_type:'static',studentPath:'/play/drawer-sort/index.html',running:activeGameRooms.has('drawer-sort'),room_code:activeGameRooms.get('drawer-sort')||null},
+      {id:'drawer-sort',title:'서랍 정리',is_builtin:true,module_status:'built-in',runtime_type:'static',studentPath:'/api/games/drawer-sort/content/index.html',running:activeGameRooms.has('drawer-sort'),room_code:activeGameRooms.get('drawer-sort')||null},
       {id:'alley8',title:'8번 골목',is_builtin:true,module_status:'built-in',runtime_type:'bundled-engine',engine_configured:engineConfigured,studentPath:'/play/alley8/student/',running:activeGameRooms.has('alley8'),room_code:activeGameRooms.get('alley8')||null},
       ...(quizInstalled?[{id:quizInstallId,install_id:quizInstallId,source_module_id:'quiz-cards',title:'플래시 퀴즈 카드',is_builtin:false,module_status:'installed',version:'1.0.0',previous_version:null,has_rollback:false,runtime_type:'static',studentPath:'/api/games/'+quizInstallId+'/content/index.html',running:activeGameRooms.has(quizInstallId),room_code:activeGameRooms.get(quizInstallId)||null}]:[]),
       ...(pointerShown?[pointerGame()]:[]),

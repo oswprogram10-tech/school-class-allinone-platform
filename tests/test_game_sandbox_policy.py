@@ -131,37 +131,25 @@ class ParseCspTests(unittest.TestCase):
 
 
 class HostingHeaderPolicyTests(unittest.TestCase):
-    def play_csp(self):
-        headers = hosting_headers("/play/**")
-        self.assertIsNotNone(headers, "no /play/** rule")
-        return parse_csp(headers["content-security-policy"])
+    """T5: the built-in games run as platform products, so the app site has no game copies to sandbox.
 
-    def test_play_is_sandboxed_without_escape_tokens(self):
-        csp = self.play_csp()
-        self.assertIn("sandbox", csp)
-        for token in FORBIDDEN_SANDBOX_TOKENS:
-            self.assertNotIn(token, csp["sandbox"])
+    The two holes that stage T had to close (the /play/** copy allowing unsafe-inline, and the
+    same-origin /games/** copy) are closed by deleting those copies and their header rules.
+    """
 
-    def test_play_connect_src_is_restricted(self):
-        csp = self.play_csp()
-        self.assertIn("connect-src", csp)
-        for token in csp["connect-src"]:
-            self.assertNotIn(token, ("*", "http:", "https:"))
+    def test_app_has_no_play_or_games_header_rule(self):
+        for path in (FIREBASE_JSON, PRODUCTION_JSON):
+            for source in ("/play/**", "/games/**"):
+                self.assertIsNone(hosting_headers(source, path), f"{path.name} still has a {source} rule")
 
-    def test_play_frame_ancestors_is_self(self):
-        self.assertEqual(self.play_csp().get("frame-ancestors"), ["'self'"])
-
-    # The app keeps its /play/** and /games/** copies until stage T moves the games to the
-    # game site (GameOriginHeaderTests); these two holes close by deleting those copies.
-    @known_gap("T", "app /play/** copy allows unsafe-inline until stage T removes it")
-    def test_play_default_src_has_no_unsafe_inline(self):
-        self.assertNotIn("'unsafe-inline'", self.play_csp().get("default-src", []))
-
-    @known_gap("T", "/games/** (fraction_blitz, word_match) stays same-origin until stage T and the SDK")
-    def test_games_route_is_sandboxed(self):
-        headers = hosting_headers("/games/**")
-        self.assertIsNotNone(headers, "no /games/** rule")
-        self.assertIn("sandbox", parse_csp(headers["content-security-policy"]))
+    def test_no_game_copy_route_in_either_firebase_config(self):
+        for path in (FIREBASE_JSON, PRODUCTION_JSON):
+            config = json.loads(path.read_text(encoding="utf-8"))
+            for entry in game_origin.hosting_entries(config):
+                sources = [rule["source"] for rule in entry.get("headers", [])]
+                sources += [rewrite["source"] for rewrite in entry.get("rewrites", [])]
+                for source in sources:
+                    self.assertFalse(source.startswith(("/play/", "/games/")), (path.name, source))
 
 
 class GameOriginHeaderTests(unittest.TestCase):
@@ -247,57 +235,36 @@ class GameOriginHeaderTests(unittest.TestCase):
 
 
 class GameOriginBuildTests(unittest.TestCase):
-    """The game site public dir holds only static games and its helper scripts."""
+    """The game site public dir holds one script-free 404.html; neither site carries game copies (T5)."""
 
     @classmethod
     def setUpClass(cls):
-        from scripts.firebase_prepare import STATIC_MODULES, prepare
-        cls.static_modules = STATIC_MODULES
+        from scripts.firebase_prepare import prepare
         cls.temp = tempfile.TemporaryDirectory()
         cls.result = prepare(ROOT, Path(cls.temp.name) / "firebase")
         cls.games = Path(cls.result["games_output"])
         cls.app = Path(cls.result["output"])
         cls.names = sorted(path.relative_to(cls.games).as_posix() for path in cls.games.rglob("*") if path.is_file())
+        cls.app_names = sorted(path.relative_to(cls.app).as_posix() for path in cls.app.rglob("*") if path.is_file())
 
     @classmethod
     def tearDownClass(cls):
         cls.temp.cleanup()
 
-    def test_only_static_games_and_helpers(self):
-        self.assertTrue(self.names)
-        for name in self.names:
-            if name in game_origin.HELPER_SCRIPTS:
-                continue
-            parts = name.split("/")
-            self.assertEqual(parts[0], "play", name)
-            self.assertIn(parts[1], self.static_modules, name)
-        for module_id in self.static_modules:
-            self.assertIn(f"play/{module_id}/index.html", self.names)
-        self.assertEqual(set(game_origin.HELPER_SCRIPTS) - set(self.names), set())
+    def test_game_site_has_only_a_404_page(self):
+        self.assertEqual(self.names, ["404.html"])
 
-    def test_no_app_files_on_the_game_site(self):
-        app_only = {path.relative_to(self.app).as_posix() for path in self.app.rglob("*") if path.is_file()}
-        app_only -= {name for name in app_only if name.startswith("play/")}
-        self.assertFalse(app_only & set(self.names))
-        for name in ("game_sdk.js", "game-gateway.js", "index.html", "game-play.html"):
-            self.assertNotIn(name, self.names)
+    def test_game_site_404_page_has_no_script(self):
+        page = (self.games / "404.html").read_text(encoding="utf-8")
+        self.assertNotRegex(page, r"(?i)<script|<iframe|\son[a-z]+\s*=|javascript:")
+        self.assertIn("게임 주소가 올바르지 않습니다.", page)
 
-    def test_game_pages_have_no_inline_scripts(self):
-        for name in self.names:
-            if not name.endswith(".html"):
-                continue
-            page = (self.games / name).read_text(encoding="utf-8-sig")
-            for tag in re.findall(r"<script\b[^>]*>", page, flags=re.I):
-                self.assertRegex(tag, r"\ssrc=", f"inline script in {name}")
-            self.assertIn('<script src="/thinkgrow-storage-shim.js"></script>', page)
-            self.assertIn('<script src="/thinkgrow-game-exit.js"></script>', page)
-            first_app = self.config_app_origin()
-            self.assertIn(f'href="{first_app}/학생용_프로그램/essay.html"', page)
-
-    def test_exit_script_lists_app_origins(self):
-        script = (self.games / "thinkgrow-game-exit.js").read_text(encoding="utf-8")
-        self.assertNotIn(game_origin.APP_ORIGINS_TOKEN, script)
-        self.assertIn(json.dumps(game_origin.all_app_origins(game_origin.load_config())), script)
+    def test_app_site_has_no_game_copies_or_old_sdk(self):
+        for name in self.app_names:
+            self.assertFalse(name.startswith(("play/", "games/")), name)
+        self.assertNotIn("game_sdk.js", self.app_names)
+        self.assertNotIn("game-sdk-cloud.js", self.app_names)
+        # The engine bundles run on Cloud Run (cloud/games_runtime.js), never from Hosting.
 
     def test_app_site_gets_the_generated_game_origin_config(self):
         config = game_origin.load_config()
@@ -326,10 +293,9 @@ class GameOriginBuildTests(unittest.TestCase):
             self.assertNotIn(token, html)
         self.assertIn("event.source!==frame.contentWindow", shell)
         self.assertNotIn("event.origin", shell)
-        # The shell frames exactly the built-in static games on the game site.
-        ids = re.search(r"GAME_SITE_IDS=new Set\(\[([^\]]*)\]\)", shell)
-        self.assertIsNotNone(ids)
-        self.assertEqual(set(re.findall(r"'([a-z-]+)'", ids.group(1))), set(self.static_modules))
+        # Only game product content is framed; there is no per-game allow list or copy path any more.
+        self.assertNotIn("GAME_SITE_IDS", shell)
+        self.assertNotIn("/play/", shell)
         # The page itself keeps its attribute-free iframe; the sandbox attribute is set from script.
         self.assertNotRegex(html, r"<iframe[^>]*sandbox")
 
@@ -342,25 +308,6 @@ class GameOriginBuildTests(unittest.TestCase):
         self.assertLess(body.index("if(!origin)return null;"), body.index("/content/g/"))
         # The sandbox attribute is only ever set together with the remote source.
         self.assertEqual(shell.count("setAttribute('sandbox'"), 1)
-
-    def test_exit_link_asks_the_framing_shell_to_leave(self):
-        script = (self.games / "thinkgrow-game-exit.js").read_text(encoding="utf-8")
-        self.assertIn("window.parent === window", script)
-        self.assertIn("preventDefault()", script)
-        self.assertIn("{ sdk: 'thinkgrow', v: 1, id: 'exit-link', type: 'exit', payload: { reason: 'quit' } }", script)
-        # The console link variant returns before the click handler is attached.
-        self.assertLess(script.index("return=console") if "return=console" in script else script.index("'console'"),
-                        script.index("addEventListener('click'"))
-
-    def test_app_copy_is_unchanged(self):
-        # The app keeps its inline-script copies under /play/** until stage T.
-        page = (self.app / "play/drawer-sort/index.html").read_text(encoding="utf-8-sig")
-        self.assertIn('id="thinkgrow-game-exit" href="/학생용_프로그램/essay.html"', page)
-        self.assertIn("Object.defineProperty(window,\"localStorage\"", page)
-
-    @staticmethod
-    def config_app_origin():
-        return game_origin.load_config()["production"]["app_origins"][0]
 
 
 class ContentRouteHeaderTests(unittest.TestCase):
@@ -632,9 +579,14 @@ class GameContentAccessEmulatorTests(GameEmulatorFixture, unittest.TestCase):
         self.assertEqual(body.get("code"), "MODULE_OWNER_REQUIRED")
 
     def test_grant_for_builtin_game_is_unsupported(self):
-        status, body, _ = self.grant("drawer-sort", self.receiver)
+        # Engine games run from their own runtime: no admission ticket.
+        status, body, _ = self.grant("pico", self.receiver)
         self.assertEqual(status, 400, body)
         self.assertEqual(body.get("code"), "CONTENT_GRANT_UNSUPPORTED")
+        # The six product built-ins have no copy: without a published product the ticket is refused (T5).
+        status, body, _ = self.grant("drawer-sort", self.receiver)
+        self.assertEqual(status, 409, body)
+        self.assertEqual(body.get("code"), "BUILTIN_PRODUCT_UNAVAILABLE")
 
     def test_grant_is_stored_hashed_and_bound_to_its_module(self):
         status, grant, _ = self.grant(self.game_a, self.student_in, self.class_id)

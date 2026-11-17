@@ -1,4 +1,8 @@
-"""Built-in games served from their platform products (GAME-T4).
+"""Built-in games served from their platform products (GAME-T4; GAME-T5 removed the copies).
+
+Since T5 the six built-ins run only from a product: without a published, approved product
+a new room is refused (BUILTIN_PRODUCT_UNAVAILABLE), and a room opened before T5 (no pinned
+version) must be opened again (GAME_ROOM_REOPEN_REQUIRED).
 
 Two parts:
 - Synthetic unit tests on the in-memory Firestore/Storage doubles used by the other game
@@ -37,7 +41,8 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import builtin_products as script  # noqa: E402
 
 SOURCES = gs.BUILTIN_PRODUCT_SOURCES
-COPY_PATHS = {game_id: gs.BUILTIN_GAMES[game_id]["student_path"] for game_id in SOURCES}
+UNAVAILABLE = (409, "BUILTIN_PRODUCT_UNAVAILABLE")
+REOPEN = (409, "GAME_ROOM_REOPEN_REQUIRED")
 TEACHER_C = {"id": "t_normal", "role": "teacher", "name": "일반 교사"}
 
 
@@ -76,6 +81,31 @@ class BuiltinProductBase(SdkBridgeBase):
         data = self.games.get_participation({**STUDENT, "class_id": CLASS_B})
         return [g["path"] for g in data["games"] if g["id"] == game_id][0]
 
+    def legacy_room(self, game_id):
+        """A running room opened before T5 from a Hosting copy: it has no ``content_version``."""
+        self.install_id = game_id
+        self.db.collection("gameRooms").document(f"{game_id}__{CLASS_B}").set({
+            "game_id": game_id, "class_id": CLASS_B, "teacher_id": TEACHER_B["id"], "room_code": "1234",
+            "run_id": "legacy-run", "status": "running", "state": {}, "participants": {},
+            "runtime_snapshot": None, "created_at": "2026-11-17T00:00:00+00:00",
+            "updated_at": "2026-11-17T00:00:00+00:00"})
+        self.db.collection("gameScopes").document(f"{game_id}__{CLASS_B}").set({
+            "game_id": game_id, "class_id": CLASS_B, "teacher_id": TEACHER_B["id"]})
+        gs._clear_room_cache()
+
+    def assert_needs_reopen(self, game_id):
+        """Every student path of a pre-T5 room asks for a new room; the teacher can still stop it."""
+        self.join()
+        self.assertEqual(self.error_of(self.games.issue_content_grant, STUDENT, game_id, {"class_id": CLASS_B}), REOPEN)
+        self.assertEqual(self.error_of(self.games.get_room_status, STUDENT, game_id, CLASS_B), REOPEN)
+        self.assertEqual(self.error_of(self.games.get_play_session, STUDENT, game_id, CLASS_B), REOPEN)
+        self.assertEqual(self.error_of(self.games.save_sdk_result, STUDENT, game_id, self.result_payload()), REOPEN)
+        with mock.patch.object(gs, "check_rate_limit"):
+            self.assertEqual(self.error_of(self.games.join_room, STUDENT, game_id,
+                                           {"class_id": CLASS_B, "room_code": "1234"}), REOPEN)
+        self.assertIsNone(self.student_list_path(game_id))
+        self.assertIsNone(self.listed(game_id)["studentPath"])
+
     def grant_for(self, game_id, actor=STUDENT, class_id=CLASS_B):
         return self.games.issue_content_grant(actor, game_id, {"class_id": class_id} if class_id else {})
 
@@ -86,37 +116,34 @@ class BuiltinProductBase(SdkBridgeBase):
         return self.error_of(call, *args)
 
 
-class NoProductFallbackTests(BuiltinProductBase):
-    """Nothing published: the six built-ins keep running from their copies exactly as before."""
+class NoProductUnavailableTests(BuiltinProductBase):
+    """Nothing published: the six built-ins cannot be opened (there is no copy to fall back to)."""
 
-    def assert_runs_from_copy(self, game_id):
-        self.assertEqual(self.listed(game_id)["studentPath"], COPY_PATHS[game_id])
-        started = self.start(TEACHER_B, CLASS_B, game_id)
-        self.assertEqual((started["status"], started["studentPath"]), ("running", COPY_PATHS[game_id]))
-        gs._clear_room_cache()
-        self.assertNotIn("content_version", self.room_doc(game_id))
-        self.assertEqual(self.student_list_path(game_id), COPY_PATHS[game_id])
-        self.assertEqual(self.listed(game_id)["studentPath"], COPY_PATHS[game_id])
+    def assert_unavailable(self, game_id):
+        self.assertIsNone(self.listed(game_id)["studentPath"])
+        self.assertEqual(self.error_of(self.games.start_game, TEACHER_B, game_id, {"class_id": CLASS_B}), UNAVAILABLE)
+        self.assertFalse(self.db.collection("gameRooms").document(f"{game_id}__{CLASS_B}").get().exists)
+        self.assertEqual(self.error_of(self.games.issue_content_grant, TEACHER_B, game_id, {}), UNAVAILABLE)
+        self.assertEqual(self.error_of(self.games.issue_content_grant, TEACHER_B, game_id, {"class_id": CLASS_B}),
+                         UNAVAILABLE)
         self.assertEqual(self.error_of(self.games.issue_content_grant, STUDENT, game_id, {"class_id": CLASS_B}),
-                         (400, "CONTENT_GRANT_UNSUPPORTED"))
-        self.assertEqual(self.error_of(self.games.issue_content_grant, TEACHER_B, game_id, {}),
-                         (400, "CONTENT_GRANT_UNSUPPORTED"))
-        self.db.collection("gameRooms").document(f"{game_id}__{CLASS_B}").update(
-            {f"participants.{STUDENT['id']}": {"name": STUDENT["name"], "run_id": self.room_doc(game_id)["run_id"]}})
-        self.assertEqual(self.games.get_room_status(STUDENT, game_id, CLASS_B), {"status": "running"})
-        info = self.games.get_play_session(STUDENT, game_id, CLASS_B)
-        self.assertEqual((info["sdk_major"], info["permissions"], info["game_version"]), (None, [], None))
-        self.stop(TEACHER_B, CLASS_B, game_id)
+                         UNAVAILABLE)
 
-    def test_no_setting_document_runs_every_builtin_from_its_copy(self):
+    def test_unavailable_message_is_the_card_text(self):
+        with self.assertRaises(IdentityError) as raised:
+            self.games.start_game(TEACHER_B, "drawer-sort", {"class_id": CLASS_B})
+        self.assertEqual(str(raised.exception), "기본 게임을 준비 중입니다. 잠시 뒤 다시 시도해 주세요.")
+
+    def test_no_setting_document_refuses_every_builtin(self):
         self.assertEqual(sorted(SOURCES), sorted(
             ["drawer-sort", "shape-clippers", "edu-road", "colorful-lab", "fraction_blitz", "word_match"]))
         for game_id in SOURCES:
             with self.subTest(game_id):
                 self.assertIsNone(gs._builtin_product_module(self.db, game_id))
-                self.assert_runs_from_copy(game_id)
+                self.assertNotIn("student_path", gs.BUILTIN_GAMES[game_id])
+                self.assert_unavailable(game_id)
 
-    def test_setting_without_a_product_or_without_an_approved_version_runs_the_copy(self):
+    def test_setting_without_a_product_or_without_an_approved_version_refuses(self):
         self.set_owner("t_cloud_1")  # configured, but nothing published
         for game_id in SOURCES:
             self.assertIsNone(gs._builtin_product_module(self.db, game_id), game_id)
@@ -125,7 +152,18 @@ class NoProductFallbackTests(BuiltinProductBase):
         gs._clear_pointer_cache()
         for game_id in SOURCES:
             with self.subTest(game_id):
-                self.assert_runs_from_copy(game_id)
+                self.assert_unavailable(game_id)
+
+    def test_a_room_opened_before_t5_must_be_opened_again(self):
+        for game_id in SOURCES:
+            with self.subTest(game_id):
+                self.legacy_room(game_id)
+                self.assert_needs_reopen(game_id)
+                # The teacher's stop still works, and then the room is gone for everyone.
+                self.assertEqual(self.stop(TEACHER_B, CLASS_B, game_id)["status"], "stopped")
+                gs._clear_room_cache()
+                # A game still open on a student's screen learns that the room closed.
+                self.assertEqual(self.games.get_room_status(STUDENT, game_id, CLASS_B), {"status": "stopped"})
 
     def test_pending_submission_is_not_a_product_version(self):
         self.set_owner("t_cloud_1")
@@ -135,7 +173,7 @@ class NoProductFallbackTests(BuiltinProductBase):
             "package_base64": base64.b64encode(raw).decode("ascii")})
         gs._clear_pointer_cache()
         self.assertIsNone(gs._builtin_product_module(self.db, "word_match"))
-        self.assert_runs_from_copy("word_match")
+        self.assert_unavailable("word_match")
 
     def test_blank_or_malformed_owner_is_treated_as_no_setting(self):
         self.release_product("drawer-sort")
@@ -153,7 +191,7 @@ class NoProductFallbackTests(BuiltinProductBase):
                              (400, "CONTENT_GRANT_UNSUPPORTED"))
         self.assertEqual(self.listed("alley8")["studentPath"], "/play/alley8/student/")
 
-    def test_a_read_failure_is_raised_not_turned_into_the_copy(self):
+    def test_a_read_failure_is_raised_not_turned_into_unavailable(self):
         class Boom:
             def collection(self, name):
                 raise RuntimeError("synthetic firestore outage")
@@ -179,7 +217,7 @@ class ProductFlowTests(BuiltinProductBase):
     def test_list_path_room_pin_content_and_sdk_result(self):
         product_path = "/api/games/drawer-sort/content/index.html"
         self.assertEqual(self.listed("drawer-sort")["studentPath"], product_path)
-        self.assertEqual(self.listed("shape-clippers")["studentPath"], COPY_PATHS["shape-clippers"])
+        self.assertIsNone(self.listed("shape-clippers")["studentPath"], "no product: preparing, no path")
         started = self.start(TEACHER_B, CLASS_B, "drawer-sort")
         self.assertEqual(started["studentPath"], product_path)
         gs._clear_room_cache()
@@ -228,7 +266,7 @@ class ProductFlowTests(BuiltinProductBase):
             self.games.serve_module_content("drawer-sort", grant["path"][len(marker):])
         record.assert_not_called()
 
-    def test_revoking_cuts_the_open_room_and_a_new_room_runs_the_copy(self):
+    def test_revoking_cuts_the_open_room_and_a_new_room_is_refused(self):
         sub_id = self.db.collection("gameVersions").document(
             self.version_doc("tg-drawer-sort", "1.0.0")["id"]).get().to_dict()["submission_id"]
         self.open("drawer-sort")
@@ -247,13 +285,20 @@ class ProductFlowTests(BuiltinProductBase):
                          (403, "GAME_REVOKED"))
         self.stop(TEACHER_B, CLASS_B, "drawer-sort")
         gs._clear_room_cache()
-        started = self.start(TEACHER_B, CLASS_B, "drawer-sort")
-        self.assertEqual(started["studentPath"], COPY_PATHS["drawer-sort"])
-        gs._clear_room_cache()
-        self.assertNotIn("content_version", self.room_doc("drawer-sort"))
-        self.assertEqual(self.student_list_path("drawer-sort"), COPY_PATHS["drawer-sort"])
-        self.assertEqual(self.error_of(self.games.issue_content_grant, STUDENT, "drawer-sort", {"class_id": CLASS_B}),
-                         (400, "CONTENT_GRANT_UNSUPPORTED"))
+        # No copy to fall back to: the next room, the teacher preview and the ticket are refused.
+        self.assertEqual(self.error_of(self.games.start_game, TEACHER_B, "drawer-sort", {"class_id": CLASS_B}), UNAVAILABLE)
+        self.assertIsNone(self.listed("drawer-sort")["studentPath"])
+        self.assertEqual(self.error_of(self.games.issue_content_grant, TEACHER_B, "drawer-sort", {}), UNAVAILABLE)
+        self.assertEqual(self.room_doc("drawer-sort")["status"], "stopped")
+
+    def test_an_older_approved_version_opens_again_after_the_newest_is_revoked(self):
+        self.release_product("drawer-sort", "1.1.0")
+        newest = self.db.collection("gameVersions").document(
+            self.version_doc("tg-drawer-sort", "1.1.0")["id"]).get().to_dict()["submission_id"]
+        self.revoke(newest)
+        gs._clear_pointer_cache()
+        room = self.open("drawer-sort")
+        self.assertEqual(room["content_version"]["version_id"], self.version_doc("tg-drawer-sort", "1.0.0")["id"])
 
     def test_a_newer_approved_version_is_used_by_new_rooms_only(self):
         room = self.open("drawer-sort")
@@ -278,7 +323,9 @@ class ProductFlowTests(BuiltinProductBase):
         self.assertTrue(self.db.collection(gs.GAME_PRODUCTS).document(
             gs._product_id("t_cloud_2", "tg-shape-clippers")).get().exists)
         self.assertIsNone(gs._builtin_product_module(self.db, "shape-clippers"))
-        self.assertEqual(self.listed("shape-clippers")["studentPath"], COPY_PATHS["shape-clippers"])
+        self.assertIsNone(self.listed("shape-clippers")["studentPath"])
+        self.assertEqual(self.error_of(self.games.start_game, TEACHER_B, "shape-clippers", {"class_id": CLASS_B}),
+                         UNAVAILABLE)
         # pointing the setting at that teacher is what would switch it, and only for that teacher's product
         self.set_owner("t_cloud_2")
         self.assertIsNotNone(gs._builtin_product_module(self.db, "shape-clippers"))
@@ -295,21 +342,18 @@ class ProductFlowTests(BuiltinProductBase):
         self.assertEqual(self.room_doc("drawer-sort")["content_version"], room["content_version"])
         self.stop(TEACHER_B, CLASS_B, "drawer-sort")
         gs._clear_room_cache()
-        self.assertEqual(self.start(TEACHER_B, CLASS_B, "drawer-sort")["studentPath"], COPY_PATHS["drawer-sort"])
-        gs._clear_room_cache()
-        self.assertNotIn("content_version", self.room_doc("drawer-sort"))
-        self.assertEqual(self.student_list_path("drawer-sort"), COPY_PATHS["drawer-sort"])
+        self.assertEqual(self.error_of(self.games.start_game, TEACHER_B, "drawer-sort", {"class_id": CLASS_B}), UNAVAILABLE)
 
-    def test_a_room_opened_from_the_copy_stays_on_the_copy_when_a_product_appears(self):
-        self.clear_owner()
-        self.start(TEACHER_B, CLASS_B, "drawer-sort")
+    def test_a_room_opened_before_t5_stays_unusable_even_with_a_product(self):
+        self.legacy_room("drawer-sort")
+        self.assert_needs_reopen("drawer-sort")
+        self.assertEqual(self.games._sdk_info("drawer-sort", self.room_doc("drawer-sort"))["sdk_major"], None)
+        # Opening it again pins the product version.
+        self.stop(TEACHER_B, CLASS_B, "drawer-sort")
         gs._clear_room_cache()
-        self.set_owner("t_cloud_1")
-        self.assertEqual(self.student_list_path("drawer-sort"), COPY_PATHS["drawer-sort"])
-        self.assertEqual(self.listed("drawer-sort")["studentPath"], COPY_PATHS["drawer-sort"])
-        self.assertEqual(self.error_of(self.games.issue_content_grant, STUDENT, "drawer-sort", {"class_id": CLASS_B}),
-                         (400, "CONTENT_GRANT_UNSUPPORTED"))
-        self.assertIsNone(self.games.get_play_session.__self__._sdk_info("drawer-sort", self.room_doc("drawer-sort"))["sdk_major"])
+        room = self.open("drawer-sort")
+        self.assertEqual(room["content_version"]["version_id"], self.version_doc("tg-drawer-sort", "1.0.0")["id"])
+        self.assertEqual(self.student_list_path("drawer-sort"), "/api/games/drawer-sort/content/index.html")
 
     def test_a_grant_without_a_pinned_version_or_for_other_builtins_serves_nothing(self):
         self.open("drawer-sort")
@@ -344,41 +388,40 @@ class ProductFlowTests(BuiltinProductBase):
                          (409, "ALREADY_SUBMITTED"))
 
 
-class ClassIdQueryTests(unittest.TestCase):
-    """The old cookie SDK's class_id query is added to the copy paths only."""
+class OldCopyPathsGoneTests(unittest.TestCase):
+    """The student pages know only product content paths (and the engine routes), not the copies."""
 
     def read(self, name):
         with open(os.path.join(ROOT, "cloud", "site", name), encoding="utf-8") as handle:
             return handle.read()
 
-    def test_entry_and_shell_add_class_id_only_for_games_copies(self):
+    def test_entry_and_shell_have_no_copy_path_or_class_id_query(self):
         entry = self.read("game-entry.js")
         play = self.read("game-play.js")
-        self.assertIn("(id==='fraction_blitz'||id==='word_match')&&path.startsWith('/games/')", entry)
-        self.assertIn("(target.game_id==='fraction_blitz'||target.game_id==='word_match')&&target.path.startsWith('/games/')", play)
-        self.assertNotIn("if(id==='fraction_blitz'||id==='word_match')", entry)
-        self.assertNotIn("if(target.game_id==='fraction_blitz'||target.game_id==='word_match')", play)
+        self.assertIn("const shellable=path.startsWith('/api/games/');", entry)
+        self.assertNotIn("'/games/'", entry)
+        self.assertNotIn("'/play/'", entry)
+        self.assertNotIn("searchParams.set('class_id',classId)", entry.split("function openGame")[1])
+        for token in ("'/games/'", "'/play/'", "GAME_SITE_IDS", "fraction_blitz", "word_match"):
+            self.assertNotIn(token, play)
 
-    def test_node_check_of_the_path_rule(self):
-        import shutil
-        import subprocess
-        node = shutil.which("node")
-        if not node:
-            self.skipTest("node is not installed")
-        code = (
-            "const f=(id,path)=>(id==='fraction_blitz'||id==='word_match')&&path.startsWith('/games/');"
-            "console.log(JSON.stringify([f('fraction_blitz','/games/fraction_blitz/index.html'),"
-            "f('word_match','/api/games/word_match/content/g/tok/index.html'),"
-            "f('drawer-sort','/games/x/index.html')]))")
-        out = subprocess.run([node, "-e", code], capture_output=True, text=True, check=True).stdout
-        self.assertEqual(json.loads(out), [True, False, False])
+    def test_engine_games_still_leave_through_the_engine_ticket(self):
+        entry = self.read("game-entry.js")
+        self.assertIn("const engines=new Set(['alley8','donut','pico','edu-runner-3d','eduworld-3d']);", entry)
+        self.assertIn("'/engine-ticket'", entry)
+
+    def test_the_console_has_no_old_minigame_scores_button(self):
+        console = self.read("cloud-games.js")
+        self.assertNotIn("mini-scores", console)
+        self.assertNotIn("return','console'", console)
+        self.assertIn("'/content-grant'", console)
 
 
 class ScriptTests(BuiltinProductBase):
     def test_status_before_and_after_a_publisher_is_set(self):
         report = script.status(self.games)
         self.assertIsNone(report["owner_id"])
-        self.assertEqual([row["mode"] for row in report["games"]], [script.USES_COPY] * 6)
+        self.assertEqual([row["mode"] for row in report["games"]], [script.NOT_RUNNABLE] * 6)
         self.assertEqual([row["game_id"] for row in report["games"]], list(SOURCES))
         self.release_product("drawer-sort", "1.0.0", permissions=("result",))
         self.release_product("word_match", "1.2.0")
@@ -391,7 +434,7 @@ class ScriptTests(BuiltinProductBase):
                           rows["drawer-sort"]["product_id"]),
                          (script.USES_PRODUCT, "1.0.0", 1, ["result"], gs._product_id("t_cloud_1", "tg-drawer-sort")))
         self.assertEqual(rows["word_match"]["latest_version"], "1.2.0")
-        self.assertEqual(rows["edu-road"]["mode"], script.USES_COPY)
+        self.assertEqual(rows["edu-road"]["mode"], script.NOT_RUNNABLE)
         text = script.format_status(report)
         self.assertIn("t_cloud_1", text)
         self.assertIn(script.USES_PRODUCT, text)
@@ -425,7 +468,8 @@ class ScriptTests(BuiltinProductBase):
         cleared = script.clear_owner(self.games)
         self.assertEqual((cleared["previous"]["owner_id"], cleared["new"]), ("t_cloud_1", None))
         self.assertIsNone(script.read_config(self.db))
-        self.assertEqual(self.listed("drawer-sort")["studentPath"], COPY_PATHS["drawer-sort"])
+        self.assertIsNone(self.listed("drawer-sort")["studentPath"])
+        self.assertEqual(self.error_of(self.games.start_game, TEACHER_B, "drawer-sort", {"class_id": CLASS_B}), UNAVAILABLE)
         self.assertFalse(script.clear_owner(self.games)["written"])
 
     def test_writing_to_a_real_project_needs_a_matching_project_confirm(self):
@@ -455,7 +499,10 @@ class ScriptTests(BuiltinProductBase):
             self.assertEqual(script.read_config(self.db)["owner_id"], "t_cloud_1")
             self.assertEqual(script.main(["--set-owner", "s_cloud_1", "--project-confirm", "proj-a"]), 2)
             self.assertEqual(script.read_config(self.db)["owner_id"], "t_cloud_1")
-            self.assertEqual(script.main(["--clear-owner", "--project-confirm", "proj-a"]), 0)
+            with mock.patch("sys.stdout", new_callable=io.StringIO) as printed:
+                self.assertEqual(script.main(["--clear-owner", "--project-confirm", "proj-a"]), 0)
+            self.assertIn("WARNING", printed.getvalue())
+            self.assertIn("unable to open", printed.getvalue())
             self.assertIsNone(script.read_config(self.db))
 
     def test_refuses_to_run_without_an_explicit_target(self):
@@ -567,19 +614,18 @@ class BuiltinProductEmulatorTests(GameEmulatorFixture, unittest.TestCase):
             status, added, _ = self.call(f"/api/games/{game_id}/library-add", "POST", {},
                                          cookie=classroom_teacher["cookie"])
             self.assertEqual(status, 200, added)
-            # No setting yet: the copy path and no admission ticket.
+            # No setting yet: no path, no room, no admission ticket (there is no copy any more).
             status, listing, _ = self.call(f"/api/games/status?class_id={room['id']}", cookie=classroom_teacher["cookie"])
             self.assertEqual(status, 200, listing)
             row = [g for g in listing["games"] if g["id"] == game_id][0]
-            self.assertEqual(row["studentPath"], COPY_PATHS[game_id])
-            status, started, _ = self.call(f"/api/games/{game_id}/start", "POST", {"class_id": room["id"]},
+            self.assertIsNone(row["studentPath"])
+            status, refused, _ = self.call(f"/api/games/{game_id}/start", "POST", {"class_id": room["id"]},
                                            cookie=classroom_teacher["cookie"])
-            self.assertEqual((status, started["studentPath"]), (200, COPY_PATHS[game_id]), started)
+            self.assertEqual((status, refused.get("code")), UNAVAILABLE, refused)
+            self.assertEqual(refused.get("error"), "기본 게임을 준비 중입니다. 잠시 뒤 다시 시도해 주세요.")
             status, denied, _ = self.call(f"/api/games/{game_id}/content-grant", "POST", {"class_id": room["id"]},
-                                          cookie=student["cookie"])
-            self.assertEqual((status, denied.get("code")), (400, "CONTENT_GRANT_UNSUPPORTED"))
-            self.call(f"/api/games/{game_id}/stop", "POST", {"class_id": room["id"]}, cookie=classroom_teacher["cookie"])
-            gs._clear_room_cache()
+                                          cookie=classroom_teacher["cookie"])
+            self.assertEqual((status, denied.get("code")), UNAVAILABLE, denied)
 
             # Publish the product, set the publisher, open a new room.
             submission_id = self._publish(publisher, "", game_id, raw)
@@ -615,7 +661,7 @@ class BuiltinProductEmulatorTests(GameEmulatorFixture, unittest.TestCase):
             self.assertEqual(status, 200, results)
             self.assertEqual([(r["score"], r["status"]) for r in results["results"]], [(4, "finished")])
 
-            # Revoking cuts the open room; the next room falls back to the copy.
+            # Revoking cuts the open room; the next room is refused (no copy to fall back to).
             status, revoked, _ = self.call(f"/api/games/submissions/{submission_id}/revoke", "POST",
                                            {"reason": "합성 철회"}, cookie=reviewer["cookie"])
             self.assertEqual(status, 200, revoked)
@@ -626,9 +672,9 @@ class BuiltinProductEmulatorTests(GameEmulatorFixture, unittest.TestCase):
             self.assertEqual((status, body.get("code")), (403, "GAME_REVOKED"))
             self.call(f"/api/games/{game_id}/stop", "POST", {"class_id": room["id"]}, cookie=classroom_teacher["cookie"])
             gs._clear_room_cache()
-            status, started, _ = self.call(f"/api/games/{game_id}/start", "POST", {"class_id": room["id"]},
+            status, refused, _ = self.call(f"/api/games/{game_id}/start", "POST", {"class_id": room["id"]},
                                            cookie=classroom_teacher["cookie"])
-            self.assertEqual((status, started["studentPath"]), (200, COPY_PATHS[game_id]), started)
+            self.assertEqual((status, refused.get("code")), UNAVAILABLE, refused)
 
     def test_drawer_sort_product_flow_with_a_synthetic_package(self):
         self._run_flow("drawer-sort", _product_zip("tg-drawer-sort", body="서랍 제품 첫 판"), "서랍 제품 첫 판")

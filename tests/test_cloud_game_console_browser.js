@@ -22,7 +22,7 @@ const rooms={c1:{alley8:true},c2:{}};
 const builtins=[
  {id:'alley8',title:'8번 골목',runtime_type:'bundled-engine',is_builtin:true,engine_configured:true},
  {id:'eduworld-3d',title:'EduWorld 3D',runtime_type:'bundled-engine',is_builtin:true,engine_configured:true},
- {id:'fraction_blitz',title:'분수 번개',runtime_type:'static',is_builtin:true,studentPath:'/student-preview'},
+ {id:'fraction_blitz',title:'분수 번개',runtime_type:'static',is_builtin:true,studentPath:'/api/games/fraction_blitz/content/index.html'},
  {id:'question-quiz',title:'공통 문항 퀴즈',runtime_type:'content-game',is_builtin:true,content_mode:true}
 ];
 const installed=[{id:'word-match-copy',title:'낱말 짝 맞추기',source_module_id:'word-match',runtime_type:'static',module_status:'installed',version:'1.0',shared:true,shared_share_id:'owned-share',has_rollback:true,previous_version:'0.9'}];
@@ -50,7 +50,7 @@ async function api(route){
  else if(p.endsWith('/engine-ticket'))value={token:'synthetic-token',launch_url:origin+'/mock-engine-launch'};
  else if(p.match(/^\/api\/games\/[^/]+\/(start|stop|release)$/)){
   const [,id,action]=p.match(/^\/api\/games\/([^/]+)\/(start|stop|release)$/);assert.ok(['c1','c2'].includes(data.class_id));rooms[data.class_id][id]=action==='start';
- }else if(p.endsWith('/mini-scores'))value={scores:[]};
+ }
  await route.fulfill({status:code,contentType:'application/json',body:JSON.stringify(value)});
 }
 (async()=>{

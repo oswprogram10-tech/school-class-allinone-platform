@@ -3,8 +3,8 @@
 // Local synthetic servers only; no Firebase project, account, or deployment is used.
 // Response headers come from the real sources: cloud.game_routes.game_content_headers(app origin)
 // and cloud/firebase.json (app site entry and game site entry, plan S1/S3).
-// Open holes are listed in KNOWN_GAPS (step id per hole); a listed hole that is now
-// blocked fails with "remove known gap".
+// Open holes would be listed in KNOWN_GAPS (step id per hole); a listed hole that is now
+// blocked fails with "remove known gap". None are open since GAME-T5.
 //
 // Origins: the parent page and the app-site cases share one local "app" server. The game
 // site cases run on a second local server (another port = another origin), like the real
@@ -18,24 +18,16 @@
 //   - an SDK test game (tests/fixtures/sdk-game, game-site headers) runs ready -> progress -> result
 //     inside a sandboxed iframe; the sdk-result request body, a refused second result, ignored
 //     messages from a foreign window, and the end message before the frame is removed are checked;
-//   - the built game-site drawer-sort loads sandboxed and its "back to the learning space" link
-//     takes the top window to the learning space.
+//   - the built sites carry no game copy any more (GAME-T5): the app has no /play/** or /games/**,
+//     the game site answers 404 for them and holds only its 404.html.
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), os = require('node:os');
 const { spawn, spawnSync } = require('node:child_process');
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 // Filled from real runs: only holes that were actually open.
-// (S3 is closed: the API content route now sends the same strong policy as the game site.)
-// T:  the app copies under /play/** and /games/** stay on the app origin until the
-//     games move to the game site (stage T); fraction_blitz/word_match also need the SDK.
-const KNOWN_GAPS = {
-  'play:inlineScript': 'T',
-  'games:cookie': 'T',
-  'games:parentDocument': 'T',
-  'games:localStorage': 'T',
-  'games:fetch': 'T',
-  'games:inlineScript': 'T'
-};
+// S3 is closed (the API content route sends the same strong policy as the game site) and T is closed
+// (GAME-T5 deleted the app copies under /play/** and /games/**), so nothing is open.
+const KNOWN_GAPS = {};
 
 const ROOT = path.resolve(__dirname, '..');
 const CHROME = process.env.THINKGROW_CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
@@ -43,10 +35,8 @@ const ITEMS = ['cookie', 'parentDocument', 'localStorage', 'fetch', 'inlineScrip
 // server: which local server answers; expect: 'report' (frame loads) or 'refused' (frame-ancestors).
 const CASES = {
   content: { server: 'app', path: '/api/games/probe/content/probe.html', expect: 'report' },
-  play: { server: 'app', path: '/play/probe/probe.html', expect: 'report' },
-  games: { server: 'app', path: '/games/probe/probe.html', expect: 'report' },
-  gameOrigin: { server: 'game', path: '/play/probe/probe.html', expect: 'report' },
-  gameOriginForeign: { server: 'game', path: '/play/foreign/probe.html', expect: 'refused' },
+  gameOrigin: { server: 'game', path: '/probe/probe.html', expect: 'report' },
+  gameOriginForeign: { server: 'game', path: '/foreign/probe.html', expect: 'refused' },
   // No restricting headers: proves the probe itself can reach every item.
   control: { server: 'app', path: '/control/probe/probe.html', expect: 'report' }
 };
@@ -225,14 +215,14 @@ function shellApp(req, res, ctx) {
   return true;
 }
 
-// Game site: the real built game files, except colorful-lab which is the SDK test game fixture.
+// Game site: the real built files (only 404.html now) and, for uploaded or product game content, the SDK test game fixture.
 function shellGame(req, res, ctx) {
   const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
   const headers = { ...ctx.headers };
   let file;
   // Uploaded game content, forwarded by the game site to the API (/api/games/*/content/**); the real
   // content-route headers (grant token in the path) with the SDK test game fixture as the body.
-  const upload = /^\/api\/games\/sdkup\/content\/g\/tok[0-9a-f]{20}\/(.*)$/.exec(pathname);
+  const upload = /^\/api\/games\/(?:sdkup|sdkgame)\/content\/g\/tok[0-9a-f]{20}\/(.*)$/.exec(pathname);
   if (upload) {
     file = inside(FIXTURE_DIR, upload[1] || 'index.html');
     if (!file || !fs.existsSync(file) || !fs.statSync(file).isFile()) return false;
@@ -240,12 +230,7 @@ function shellGame(req, res, ctx) {
     serveFile(res, file, { ...ctx.contentHeaders });
     return true;
   }
-  if (pathname.startsWith('/play/colorful-lab/')) {
-    const name = pathname.slice('/play/colorful-lab/'.length) || 'index.html';
-    file = inside(FIXTURE_DIR, name);
-  } else {
-    file = inside(ctx.build.games, pathname.endsWith('/') ? pathname + 'index.html' : pathname);
-  }
+  file = inside(ctx.build.games, pathname.endsWith('/') ? pathname + 'index.html' : pathname);
   if (!file || !fs.existsSync(file) || !fs.statSync(file).isFile()) return false;
   shellState.gameServed.push(pathname);
   serveFile(res, file, headers);
@@ -275,14 +260,14 @@ async function runShellScenarios(session, servers, check) {
   const probes = () => session.evaluate('window.__probes || []');
   const frameInfo = () => session.evaluate(`(() => { const f = document.getElementById('game-frame'); return f ? { src: f.getAttribute('src'), sandbox: f.getAttribute('sandbox') } : null; })()`);
 
-  // 1. SDK game on the game site: ready -> progress -> result, sandboxed.
+  // 1. SDK game (a product's content path) on the game site: ready -> progress -> result, sandboxed.
   await mode('reset=1&room=running&session=sdk');
-  await open({ game_id: 'sdkgame', class_id: 'class1', path: '/play/colorful-lab/index.html', title: 'SDK 시험' });
+  await open({ game_id: 'sdkgame', class_id: 'class1', path: SDKGAME_PATH, title: 'SDK 시험' });
   check(await waitFor(async () => (await probes()).some(item => item.phase === 'flow')), 'sdk game: flow finished and reported');
   const info = await frameInfo();
-  check(info && info.src === gameBase + '/play/colorful-lab/index.html', 'sdk game: iframe src is the game origin: ' + (info && info.src));
+  check(info && info.src === gameBase + SDKGAME_PATH, 'sdk game: iframe src is the game origin: ' + (info && info.src));
   check(info && info.sandbox === 'allow-scripts allow-forms', 'sdk game: iframe sandbox is "allow-scripts allow-forms"');
-  check((await state()).gameServed.includes('/play/colorful-lab/index.html'), 'sdk game: the page was fetched from the game origin server');
+  check((await state()).gameServed.includes(SDKGAME_PATH), 'sdk game: the page was fetched from the game origin server');
   const flow = (await probes()).find(item => item.phase === 'flow');
   const step = name => (flow ? flow.log : []).find(entry => entry.step === name) || {};
   const ready = step('ready');
@@ -326,19 +311,19 @@ async function runShellScenarios(session, servers, check) {
   const endStep = endProbe && endProbe.log.find(entry => entry.step === 'end');
   check(!!endStep && endStep.payload && endStep.payload.reason === 'teacher', 'room closed: the game received the end message (reason teacher) before the frame was removed');
 
-  // 4. Built game-site drawer-sort: sandboxed, no SDK, and its learning-space link leaves through the shell.
-  await mode('reset=1&room=running&session=none');
-  await open({ game_id: 'drawer-sort', class_id: 'class1', path: '/play/drawer-sort/index.html', title: '서랍 정리' });
-  check(await waitFor(async () => (await state()).gameServed.includes('/play/drawer-sort/index.html')), 'drawer-sort: the page was fetched from the game origin server');
-  const drawer = await frameInfo();
-  check(drawer && drawer.sandbox === 'allow-scripts allow-forms' && drawer.src === gameBase + '/play/drawer-sort/index.html', 'drawer-sort: sandboxed iframe on the game origin');
-  check(await waitFor(async () => (await state()).gameServed.includes('/thinkgrow-game-exit.js')), 'drawer-sort: its exit helper script loaded (page not blocked by frame-ancestors or CSP)');
-  await sleep(1000);
-  for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) {
-    await session.send('Input.dispatchMouseEvent', { type, x: 50, y: 667, button: 'left', clickCount: type === 'mouseMoved' ? 0 : 1 });
+  // 4. No game copy on either site (GAME-T5): the app build has no play/ or games/ or game_sdk.js, and the game
+  //    site holds exactly one script-free 404.html that answers anything that is not product content.
+  const listing = dir => fs.existsSync(dir) ? fs.readdirSync(dir) : [];
+  const appTop = listing(servers.build.hosting);
+  check(!appTop.includes('play') && !appTop.includes('games') && !appTop.includes('game_sdk.js'), 'no copy: the app build has no play/, games/ or game_sdk.js');
+  const siteFiles = fs.readdirSync(servers.build.games, { recursive: true }).filter(name => fs.statSync(path.join(servers.build.games, name)).isFile());
+  check(JSON.stringify(siteFiles) === '["404.html"]', 'no copy: the game site build holds only 404.html: ' + JSON.stringify(siteFiles));
+  check(!/<script|<iframe/i.test(fs.readFileSync(path.join(servers.build.games, '404.html'), 'utf8')), 'no copy: 404.html has no script');
+  for (const copy of ['/play/drawer-sort/index.html', '/games/fraction_blitz/index.html', '/game_sdk.js']) {
+    check((await fetch(gameBase + copy)).status === 404, 'no copy: the game site answers 404 for ' + copy);
+    check((await fetch(appBase + copy)).status === 404, 'no copy: the app answers 404 for ' + copy);
   }
-  const left = await waitFor(async () => decodeURIComponent(await session.evaluate('location.pathname')) === '/학생용_프로그램/essay.html');
-  check(left, 'drawer-sort: the learning-space link takes the top window to essay.html');
+  check((await fetch(gameBase + '/404.html')).status === 200, 'no copy: the game site serves its 404.html');
 
   // 5. Uploaded game content (grant path) is framed from the game origin, sandboxed, with the strong
   //    content-route headers; the SDK flow reaches the fake API like for a built-in game.
@@ -355,6 +340,7 @@ async function runShellScenarios(session, servers, check) {
 }
 
 const UPLOAD_PATH = '/api/games/sdkup/content/g/tok0123456789abcdef0123/index.html';
+const SDKGAME_PATH = '/api/games/sdkgame/content/g/tok0123456789abcdef0123/index.html';
 
 async function startServers(build) {
   const listen = server => new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(server.address().port)));
@@ -372,8 +358,6 @@ async function startServers(build) {
   const appOrigin = 'http://127.0.0.1:' + appPort, gameOrigin = 'http://127.0.0.1:' + gamePort;
   const headersByCase = {
     content: contentHeaders(appOrigin),
-    play: hostingHeaders('app', '/play/**'),
-    games: hostingHeaders('app', '/games/**'),
     gameOrigin: gameHeadersFor(appOrigin),
     gameOriginForeign: hostingHeaders('game', '**'),
     control: {}
@@ -400,7 +384,7 @@ addEventListener('message', event => { if (event.data && event.data.case) window
     if (shellGame(req, res, shellCtx)) return;
     res.writeHead(404); res.end();
   };
-  return { other, app, game, appPort, gameOrigin };
+  return { other, app, game, appPort, gameOrigin, build };
 }
 
 function chromeLaunch() {
