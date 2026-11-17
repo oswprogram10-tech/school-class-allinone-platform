@@ -4,8 +4,10 @@ import base64
 import hashlib
 import io
 import json
+import re
 import stat
 import zipfile
+from html.parser import HTMLParser
 
 from .identity import IdentityError
 
@@ -112,6 +114,96 @@ def package_content_hash_from_files(files):
         content = raw_content.encode("utf-8") if isinstance(raw_content, str) else bytes(raw_content)
         items.append((path.encode("utf-8"), content))
     return _content_digest(items).hex()
+
+
+_DATA_SCRIPT_TYPES = {"application/json", "application/ld+json"}
+_URL_ATTRS = {"href", "src", "action", "formaction"}
+
+
+class _InlineScriptParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.findings = []
+        self._script = None  # (has_src, is_data, text parts) while inside <script>
+
+    def _add(self, message):
+        if message not in self.findings:
+            self.findings.append(message)
+
+    def handle_starttag(self, tag, attrs):
+        values = {}
+        for name, value in attrs:
+            name = (name or "").lower()
+            values.setdefault(name, value or "")
+            if name.startswith("on"):
+                self._add(f"이벤트 속성({name})을 쓸 수 없습니다.")
+            elif name in _URL_ATTRS:
+                compact = re.sub(r"\s+", "", value or "").lower()
+                if compact.startswith("javascript:"):
+                    self._add("javascript: 주소를 쓸 수 없습니다.")
+        if tag == "script":
+            kind = values.get("type", "").strip().lower().split(";")[0].strip()
+            self._script = ("src" in values and bool(values["src"].strip()),
+                            kind in _DATA_SCRIPT_TYPES, [])
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag == "script":
+            self.handle_endtag(tag)
+
+    def handle_data(self, data):
+        if self._script is not None:
+            self._script[2].append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self._script is not None:
+            has_src, is_data, parts = self._script
+            self._script = None
+            if not has_src and not is_data and "".join(parts).strip():
+                self._add("인라인 <script> 코드를 쓸 수 없습니다.")
+
+    def finish(self):
+        self.close()
+        if self._script is not None:
+            self.handle_endtag("script")
+
+
+def inline_script_findings(path, data):
+    """Return short Korean problem sentences for inline script in an HTML file.
+
+    Only ``.html``/``.htm`` files are inspected. The strong CSP on uploaded game
+    content (``script-src 'self'``) blocks inline code, so such packages are
+    refused at submission. A parser failure is itself a finding.
+    """
+    if not str(path).lower().endswith((".html", ".htm")):
+        return []
+    try:
+        try:
+            text = bytes(data).decode("utf-8-sig")
+        except UnicodeDecodeError:
+            text = bytes(data).decode("utf-8-sig", errors="replace")
+        parser = _InlineScriptParser()
+        parser.feed(text)
+        parser.finish()
+        return list(parser.findings)
+    except Exception:
+        return ["HTML을 해석할 수 없어 인라인 스크립트 여부를 확인하지 못했습니다."]
+
+
+def package_inline_script_findings(source_bytes):
+    """Return ``[(path, [findings...])]`` for every HTML file in a ZIP package."""
+    result = []
+    try:
+        with zipfile.ZipFile(io.BytesIO(source_bytes)) as archive:
+            for path, info in _safe_zip_entries(archive):
+                if not path.lower().endswith((".html", ".htm")):
+                    continue
+                found = inline_script_findings(path, archive.read(info))
+                if found:
+                    result.append((path, found))
+    except (ValueError, zipfile.BadZipFile):
+        result.append(("(zip)", ["패키지를 읽을 수 없어 인라인 스크립트 여부를 확인하지 못했습니다."]))
+    return result
 
 
 def inspect_package_signature(source_bytes, *, trusted_keys=None):
