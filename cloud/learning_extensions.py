@@ -459,6 +459,19 @@ BUILTIN_W32_TEMPLATE = {
 }
 
 
+def _created_at_sort_key(row):
+    """Sort key for newest-first lists: documents without a usable created_at sort last."""
+    value = row.get("created_at")
+    try:
+        if hasattr(value, "timestamp"):
+            return (1, float(value.timestamp()))
+        if isinstance(value, str) and value:
+            return (1, datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp())
+    except (TypeError, ValueError, OverflowError, OSError):
+        pass
+    return (0, 0.0)
+
+
 class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
     """Manages Phase 4 educational extensions, classroom operations, and student feedback."""
 
@@ -3155,14 +3168,17 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         if actor.get("role") == "teacher":
             teacher_id = self._teacher(actor)
             activities = []
-            query = (self.db.collection("videoActivities")
-                     .where("owner_id", "==", teacher_id)
-                     .order_by("created_at", direction="DESCENDING").limit(50))
-            for snap in query.stream():
+            # Single-field filter only: a composite owner_id+created_at index is not
+            # deployed, so sort newest-first in Python. Missing or odd created_at last.
+            rows = []
+            for snap in self.db.collection("videoActivities").where("owner_id", "==", teacher_id).stream():
                 doc = snap.to_dict() or {}
                 doc["id"] = snap.id
+                rows.append(doc)
+            rows.sort(key=_created_at_sort_key, reverse=True)
+            for doc in rows[:50]:
                 count = sum(1 for _ in self.db.collection("videoResponses")
-                            .where("activity_id", "==", snap.id).stream())
+                            .where("activity_id", "==", doc["id"]).stream())
                 activities.append(self._video_summary(doc, "teacher", response_count=count))
             return {"role": "teacher", "activities": activities}
         student_id = self._student(actor)
@@ -3975,11 +3991,12 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         doc, role, _ = self._lesson_template_access(actor, template_id)
         current = int((doc or {}).get("revision") or 1)
         revisions = []
-        query = (self.db.collection("lessonTemplateRevisions")
-                 .where("template_id", "==", template_id)
-                 .order_by("revision", direction="DESCENDING").limit(50))
-        for snap in query.stream():
-            item = snap.to_dict() or {}
+        # Single-field filter only (no composite index); sort and cap in Python.
+        rows = [(snap, snap.to_dict() or {}) for snap in self.db.collection("lessonTemplateRevisions")
+                .where("template_id", "==", template_id).stream()]
+        rows.sort(key=lambda pair: int(pair[1].get("revision") or 0)
+                  if isinstance(pair[1].get("revision"), (int, float)) else 0, reverse=True)
+        for snap, item in rows[:50]:
             teacher = self.db.collection("teachers").document(item.get("edited_by", "")).get()
             item["editor_name"] = (teacher.to_dict() or {}).get("name", "") if teacher.exists else ""
             item["created_at"] = _iso(item.get("created_at"))
@@ -4067,9 +4084,11 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             template_id = _text(template_id, "수업 템플릿 ID", 128)
             query = query.where("template_id", "==", template_id)
         runs = []
-        for snap in query.order_by("created_at", direction="DESCENDING").limit(20).stream():
-            runs.append(lesson_flows.run_list_entry(
-                snap.to_dict() or {}, snap.id, datetime.now(timezone.utc)))
+        # Equality filters only (no composite index); newest 20 chosen in Python.
+        rows = [(snap.id, snap.to_dict() or {}) for snap in query.stream()]
+        rows.sort(key=lambda pair: _created_at_sort_key(pair[1]), reverse=True)
+        for run_id, row in rows[:20]:
+            runs.append(lesson_flows.run_list_entry(row, run_id, datetime.now(timezone.utc)))
         return {"runs": runs}
 
     def _lesson_flow_stale(self, value):
