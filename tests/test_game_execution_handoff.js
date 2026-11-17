@@ -30,9 +30,11 @@ test('teacher console exposes concrete environment reasons, retry, and a safe pr
   assert.match(source, /THINKGROW_SERVER_GAMES_ENABLED/);
   assert.match(source, /실행 환경 다시 확인/);
   assert.match(source, /실행 환경 미설정/);
-  assert.match(source, /previewUrl\.searchParams\.set\('return','console'\)/);
-  assert.match(source, /preview\.target='_blank'/);
-  assert.match(source, /preview\.rel='noopener'/);
+  // GAME-T5: a built-in product game previews through the teacher's admission ticket, not a Hosting copy.
+  assert.match(source, /'\/content-grant'/);
+  assert.match(source, /window\.open\(grant\.path,'_blank','noopener'\)/);
+  assert.doesNotMatch(source, /return','console'/);
+  assert.doesNotMatch(source, /mini-scores/);
 });
 
 test('student surfaces always offer a return route', () => {
@@ -56,7 +58,7 @@ test('static games start through the play shell with the path in sessionStorage,
   const source = read('cloud/site/game-entry.js');
   assert.match(source, /sessionStorage\.setItem\('thinkgrow\.playTarget',JSON\.stringify\(\{game_id:id,class_id:classId,path,title/);
   assert.match(source, /location\.replace\('\/game-play\.html'\)/);
-  // Both static branches (uploaded grant and bundled /games, /play) use the same helper.
+  // Both static branches (a product's grant path and a direct path) use the same helper.
   assert.match(source, /openGame\(localModulePath\(grant\)\)/);
   assert.match(source, /openGame\(localModulePath\(selected\)\)/);
   assert.doesNotMatch(source, /game-play\.html[?#]/);
@@ -72,8 +74,9 @@ test('play shell checks the path prefix, watches room-status and removes the ifr
   assert.doesNotMatch(html, /<iframe[^>]*sandbox/);
   assert.match(html, /<section id="play-ended" role="alert" hidden>/);
   assert.match(html, /href="\/학생용_프로그램\/essay\.html"/);
-  assert.match(source, /startsWith\('\/games\/'\)/);
-  assert.match(source, /startsWith\('\/play\/'\)/);
+  // GAME-T5: only product content paths (no /games/ or /play/ copies).
+  assert.doesNotMatch(source, /startsWith\('\/games\/'\)/);
+  assert.doesNotMatch(source, /startsWith\('\/play\/'\)/);
   assert.match(source, /'\/api\/games\/'\+gameId\+'\/content\/g\/'/);
   assert.match(source, /\/room-status\?class_id=/);
   assert.match(source, /cache:'no-store'/);
@@ -84,6 +87,26 @@ test('play shell checks the path prefix, watches room-status and removes the ifr
   // The key must outlive a reload; it is removed only when the game ends.
   assert.doesNotMatch(source, /getItem\(KEY\)[^;]*removeItem/);
   assert.match(source, /function finish[\s\S]*clearTarget\(\)/);
+});
+
+test('play shell is a module that takes SDK messages only from the game frame and never trusts event.origin', () => {
+  const html = read('cloud/site/game-play.html');
+  const source = read('cloud/site/game-play.js');
+  assert.match(html, /<script type="module" src="\/game-play\.js"><\/script>/);
+  assert.doesNotMatch(html, /<script defer/);
+  assert.match(source, /^import \{[^}]*\} from '\/game-shell-core\.mjs';/m);
+  assert.match(source, /event\.source!==frame\.contentWindow/);
+  assert.doesNotMatch(source, /event\.origin/);
+  assert.match(source, /postMessage\(message,'\*'\)/);
+  assert.match(source, /sdk-progress/);
+  assert.match(source, /sdk-result/);
+  assert.match(source, /play-session/);
+  // No session, ticket, real name or student id is put into start info or replies.
+  const start = source.slice(source.indexOf('startInfo:'), source.indexOf('startInfo:') + 260);
+  assert.doesNotMatch(start, /cookie|grant|ticket|name|student/i);
+  // The shell never sends pause/resume yet; end goes out only before a close/revoke removal.
+  assert.doesNotMatch(source, /type:'pause'|type:'resume'/);
+  assert.match(source, /type:'end'/);
 });
 
 test('quiz student screen watches the room and ignores a completed class goal', () => {

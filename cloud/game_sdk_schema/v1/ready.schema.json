@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "game -> shell: hello; the reply data is start-info",
+  "type": "object",
+  "required": [
+    "sdk",
+    "v",
+    "id",
+    "type",
+    "payload"
+  ],
+  "additionalProperties": false,
+  "x-maxJsonBytes": 65536,
+  "properties": {
+    "sdk": {
+      "const": "thinkgrow"
+    },
+    "v": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    "type": {
+      "const": "ready"
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "sdkVersion"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sdkVersion": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+(-[A-Za-z0-9.]+)?$"
+        }
+      }
+    }
+  }
+}

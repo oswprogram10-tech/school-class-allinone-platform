@@ -125,8 +125,12 @@ async function unusedPort() {
     await noStudentSession.close();
     const loggedStudent=await context.newPage();
     await loggedStudent.route('**/api/essay/session',route=>route.fulfill({status:200,contentType:'application/json',body:'{"id":"synthetic-student","role":"student","name":"합성 학생"}'}));
+    // GAME-T5: a built-in game runs as a platform product, so it opens through the same admission ticket as an uploaded game.
     await loggedStudent.route('**/api/games/**',route=>{
-      const path=new URL(route.request().url()).pathname;const body=path.endsWith('/participation')?{games:[{id:'drawer-sort',title:'서랍 정리',path:'/play/drawer-sort/index.html',class_id:'mock-class',runtime_type:'static'}]}:{success:true};
+      const path=new URL(route.request().url()).pathname;let body={success:true};
+      if(path.endsWith('/participation'))body={games:[{id:'drawer-sort',title:'서랍 정리',path:'/api/games/drawer-sort/content/index.html',class_id:'mock-class',runtime_type:'static'}]};
+      else if(path.endsWith('/content-grant'))body={path:'/api/games/drawer-sort/content/g/mockmockmockmockmock/index.html'};
+      else if(path==='/api/games/drawer-sort/content/g/mockmockmockmockmock/index.html')return route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><h1>합성 기본 게임 제품</h1>'});
       return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(body)});
     });
     await loggedStudent.goto(origin+'/game-entry.html#game=drawer-sort&class_id=mock-class&room_code=1234');
@@ -134,7 +138,7 @@ async function unusedPort() {
     await loggedStudent.getByRole('button',{name:'게임에 입장하기'}).click();
     // Static games open inside the student play shell (it watches the room); the game path never enters the address bar.
     await loggedStudent.waitForURL(url=>new URL(url).pathname==='/game-play.html');
-    await loggedStudent.waitForFunction(()=>document.getElementById('game-frame')?.getAttribute('src')==='/play/drawer-sort/index.html');
+    await loggedStudent.waitForFunction(()=>document.getElementById('game-frame')?.getAttribute('src')==='/api/games/drawer-sort/content/g/mockmockmockmockmock/index.html');
     assert.equal(new URL(loggedStudent.url()).search+new URL(loggedStudent.url()).hash,'');
     await loggedStudent.close();
     const installedStudent=await context.newPage();let customJoin=null;
@@ -154,17 +158,12 @@ async function unusedPort() {
     await installedStudent.waitForFunction(()=>document.getElementById('game-frame')?.getAttribute('src')==='/api/games/quiz-cards/content/g/mockmockmockmockmock/index.html');
     assert.equal(new URL(installedStudent.url()).search+new URL(installedStudent.url()).hash,'','Admission path must not enter the address bar');
     assert.deepEqual(customJoin,{class_id:'mock-class',room_code:'5678'});await installedStudent.close();
-    for (const id of ['drawer-sort', 'shape-clippers', 'edu-road', 'colorful-lab']) {
-      const errors = [];
-      const onError = error => errors.push(error.message);
-      page.on('pageerror', onError);
-      await page.goto(origin + '/play/' + id + '/index.html');
-      await page.locator('#root > *').first().waitFor({timeout: 15000});
-      assert.equal(await page.evaluate(() => window.origin), 'null', 'Module must keep opaque-origin isolation');
-      assert(await page.evaluate(() => { localStorage.setItem('foundation-check', 'yes'); return localStorage.getItem('foundation-check') === 'yes'; }));
-      assert.deepEqual(errors, [], id + ': browser execution failed');
-      page.off('pageerror', onError);
-      report.games.push({id, rendered: true, opaqueOrigin: true, ephemeralStorage: true});
+    // GAME-T5: Hosting no longer carries the built-in game copies or the old cookie SDK.
+    for (const copy of ['/play/drawer-sort/index.html', '/play/shape-clippers/index.html', '/play/edu-road/index.html', '/play/colorful-lab/index.html',
+      '/games/fraction_blitz/index.html', '/games/word_match/index.html', '/game_sdk.js']) {
+      const response = await page.request.get(origin + copy);
+      assert.equal(response.status(), 404, copy + ' must not exist on Hosting');
+      report.games.push({path: copy, status: 404});
     }
     const onboardingErrors=[], calls=[];
     const setup={document:{school:'',devices:{pc:1,phone:0,chromebook:0,tablet:0},
@@ -254,17 +253,25 @@ async function unusedPort() {
     });
     let quizInstalled=false,engineConfigured=false,engineStart=null,engineTicket=null,engineLaunch=null;const activeGameRooms=new Map(),quizInstallId='install-quiz-1';
     const catalogItem={id:'quiz-cards',name:'플래시 퀴즈 카드',version:'1.0.0',author:'합성 카탈로그',category:'종합 퀴즈',description:'합성 시험용 정적 게임',runtime_type:'static',signature_status:'static',can_install:true,requires_operator_approval:false,persists_data:false,transports:['http'],endpoints:{student:'/index.html'}};
+    let sdkShown=false;const sdkId='sdk-game-1';
+    let pointerShown=false,pointerFollow='pinned',pointerPinned='1.0.0',versionPost=null;const pointerId='ptr-install-1';
+    const pointerGame=()=>({id:pointerId,install_id:pointerId,source_module_id:'ptr-game',title:'공용 파일 게임',is_builtin:false,module_status:'installed',version:pointerFollow==='latest'?'1.1.0':pointerPinned,follow:pointerFollow,pinned_version:pointerFollow==='pinned'?pointerPinned:null,latest_version:'1.1.0',previous_version:null,has_rollback:false,runtime_type:'static',studentPath:'/api/games/'+pointerId+'/content/index.html',shared:true,shared_share_id:'share-ptr',running:false,room_code:null});
     const statusGames=()=>[
-      {id:'drawer-sort',title:'서랍 정리',is_builtin:true,module_status:'built-in',runtime_type:'static',studentPath:'/play/drawer-sort/index.html',running:activeGameRooms.has('drawer-sort'),room_code:activeGameRooms.get('drawer-sort')||null},
+      {id:'drawer-sort',title:'서랍 정리',is_builtin:true,module_status:'built-in',runtime_type:'static',studentPath:'/api/games/drawer-sort/content/index.html',running:activeGameRooms.has('drawer-sort'),room_code:activeGameRooms.get('drawer-sort')||null},
       {id:'alley8',title:'8번 골목',is_builtin:true,module_status:'built-in',runtime_type:'bundled-engine',engine_configured:engineConfigured,studentPath:'/play/alley8/student/',running:activeGameRooms.has('alley8'),room_code:activeGameRooms.get('alley8')||null},
-      ...(quizInstalled?[{id:quizInstallId,install_id:quizInstallId,source_module_id:'quiz-cards',title:'플래시 퀴즈 카드',is_builtin:false,module_status:'installed',version:'1.0.0',previous_version:null,has_rollback:false,runtime_type:'static',studentPath:'/api/games/'+quizInstallId+'/content/index.html',running:activeGameRooms.has(quizInstallId),room_code:activeGameRooms.get(quizInstallId)||null}]:[])
+      ...(quizInstalled?[{id:quizInstallId,install_id:quizInstallId,source_module_id:'quiz-cards',title:'플래시 퀴즈 카드',is_builtin:false,module_status:'installed',version:'1.0.0',previous_version:null,has_rollback:false,runtime_type:'static',studentPath:'/api/games/'+quizInstallId+'/content/index.html',running:activeGameRooms.has(quizInstallId),room_code:activeGameRooms.get(quizInstallId)||null}]:[]),
+      ...(pointerShown?[pointerGame()]:[]),
+      ...(sdkShown?[{id:sdkId,install_id:sdkId,source_module_id:'sdk-game',title:'SDK 시험 게임',is_builtin:false,module_status:'installed',version:'1.0.0',previous_version:null,has_rollback:false,runtime_type:'static',sdk_major:1,studentPath:'/api/games/'+sdkId+'/content/index.html',running:activeGameRooms.has(sdkId),room_code:activeGameRooms.get(sdkId)||null}]:[]),
     ];
     await page.route('**/api/games/**',async route=>{
       const url=new URL(route.request().url()),path=url.pathname;let data={success:true};
       if(path==='/api/games/catalog')data={catalog:[catalogItem]};
       else if(path==='/api/games/status')data={games:statusGames(),scopeMode:'multiple-classes-per-engine'};
       else if(path==='/api/games/install'){quizInstalled=true;data={success:true,module_id:quizInstallId,install_id:quizInstallId,source_module_id:'quiz-cards',version:'1.0.0',status:'installed'};}
-      else if(path.endsWith('/start')){const id=path.split('/').at(-2),code=id===quizInstallId?'5678':'1234';if(id==='alley8')engineStart=route.request().postDataJSON();activeGameRooms.set(id,code);data={success:true,room_code:code,status:'running'};}
+      else if(path==='/api/games/'+pointerId+'/versions')data={module_id:pointerId,follow:pointerFollow,pinned_version:pointerFollow==='pinned'?pointerPinned:null,versions:[{version:'1.0.0',approved_at:'2026-11-01T00:00:00Z',file_count:3},{version:'1.1.0',approved_at:'2026-11-10T00:00:00Z',file_count:4}]};
+      else if(path==='/api/games/'+pointerId+'/version'){versionPost=route.request().postDataJSON();if(versionPost.follow==='latest')pointerFollow='latest';else{pointerFollow='pinned';pointerPinned=versionPost.pin;}data={success:true};}
+      else if(path==='/api/games/'+sdkId+'/sdk-results')data={success:true,results:[{name:'합성 학생',progress:1,stage:'끝',score:3,max_score:5,correct:3,total:5,status:'finished'},{name:'다른 학생',progress:0.4,stage:'문제 2',score:null,max_score:null,correct:null,total:null,status:'playing'}],score_source:'student_device_report',official_grade:false};
+      else if(path.endsWith('/start')){const id=path.split('/').at(-2),code=id===quizInstallId?'5678':id===sdkId?'9012':'1234';if(id==='alley8')engineStart=route.request().postDataJSON();activeGameRooms.set(id,code);data={success:true,room_code:code,status:'running'};}
       else if(path.endsWith('/engine-ticket')){engineTicket=route.request().postDataJSON();data={launch_url:'https://engine.example/teacher',token:'synthetic-engine-ticket'};}
       await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(data)});
     });
@@ -273,6 +280,31 @@ async function unusedPort() {
     await page.getByRole('button',{name:'내 계정에 설치',exact:true}).click();
     await page.getByText('이미 설치되어 있습니다.',{exact:true}).waitFor();
     assert.equal(await page.locator('#installed').getByText('상태: installed · 버전 1.0.0',{exact:true}).count(),1,'Only this teacher’s installation should be shown');
+    // GAME-P2: version picker on a pointer install.
+    pointerShown=true;await page.getByRole('tab',{name:'내 게임',exact:true}).click();
+    await page.evaluate(()=>document.getElementById('game-status-refresh').click());
+    const pointerCard=page.locator('#installed .card').filter({has:page.getByRole('heading',{name:'공용 파일 게임',exact:true})});
+    await pointerCard.getByText('버전 1.0.0에 고정되어 있습니다',{exact:true}).waitFor();
+    await pointerCard.getByText('새 버전 1.1.0이 있습니다.',{exact:true}).waitFor();
+    await pointerCard.getByText('공유 받은 게임입니다. 승인된 공용 파일을 함께 씁니다.',{exact:true}).waitFor();
+    const dismissNotice=async()=>{const close=page.locator('#notice-dismiss');if(await close.isVisible())await close.click();};
+    await dismissNotice();
+    await pointerCard.getByRole('button',{name:'버전 관리',exact:true}).click();
+    await pointerCard.getByLabel('항상 최신 승인 버전 (권장)').waitFor();
+    assert.equal(await pointerCard.locator('input[type=radio]').count(),3,'latest option plus two approved versions');
+    assert.equal(await pointerCard.getByLabel('버전 1.0.0',{exact:false}).isChecked(),true,'the pinned version is preselected');
+    const previousViewport=page.viewportSize();
+    await page.setViewportSize({width:360,height:800});
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'no horizontal scroll at 360px');
+    if(previousViewport)await page.setViewportSize(previousViewport);
+    await pointerCard.getByLabel('항상 최신 승인 버전 (권장)').check();
+    await dismissNotice();
+    await pointerCard.getByRole('button',{name:'적용',exact:true}).click();
+    await pointerCard.getByText('최신 승인 버전을 따라갑니다 · 지금 버전 1.1.0',{exact:true}).waitFor();
+    assert.deepEqual(versionPost,{follow:'latest'});
+    pointerShown=false;
+    await page.evaluate(()=>document.getElementById('game-status-refresh').click());
+    await pointerCard.waitFor({state:'detached'});
     await page.getByRole('tab',{name:'수업 운영',exact:true}).click();
     const builtInCard=page.locator('#games .card').filter({has:page.getByRole('heading',{name:'서랍 정리',exact:true})});
     await builtInCard.getByRole('button',{name:'학급 방 열기 · QR/코드 만들기'}).click();
@@ -289,6 +321,20 @@ async function unusedPort() {
     assert.equal(await roomDialog.locator('canvas').count(),1,'Installed game QR must render');
     const moduleLink=await roomDialog.getByRole('link',{name:'학생 참여 링크'}).getAttribute('href');assert.match(new URL(moduleLink).hash,/game=install-quiz-1/);
     await roomDialog.getByRole('button',{name:'닫기',exact:true}).click();
+    // GAME-S2R: only an SDK game's room menu offers the result view (textContent only).
+    assert.equal(await page.getByRole('button',{name:'게임 결과 새로 보기',exact:true}).count(),0,'no result view without an SDK game');
+    sdkShown=true;await page.evaluate(()=>document.getElementById('game-status-refresh').click());
+    const sdkCard=page.locator('#games .card').filter({has:page.getByRole('heading',{name:'SDK 시험 게임',exact:true})});
+    await sdkCard.getByRole('button',{name:'학급 방 열기 · QR/코드 만들기'}).click();
+    await roomDialog.waitFor();await roomDialog.getByRole('button',{name:'닫기',exact:true}).click();
+    const sdkActive=page.locator('#active-games .card').filter({has:page.getByRole('heading',{name:'SDK 시험 게임',exact:true})});
+    await sdkActive.locator('summary').click();
+    assert.equal(await page.getByRole('button',{name:'게임 결과 새로 보기',exact:true}).count(),1,'exactly the SDK game offers it');
+    await sdkActive.getByRole('button',{name:'게임 결과 새로 보기',exact:true}).click();
+    await sdkActive.getByText('학생 기기에서 보고한 게임 결과입니다. 공식 평가 성적이 아닙니다.',{exact:true}).waitFor();
+    await sdkActive.getByText('합성 학생 · 3/5점 · 3/5문항 · 완료',{exact:true}).waitFor();
+    await sdkActive.getByText('다른 학생 · 점수 없음 · 문항 기록 없음 · 진행 중 40%',{exact:true}).waitFor();
+    sdkShown=false;
     const unconfiguredEngine=page.locator('#games .card').filter({has:page.getByRole('heading',{name:'8번 골목',exact:true})});
     await unconfiguredEngine.getByText('실행할 수 없습니다: 이 서버에 번들 게임 실행 환경(THINKGROW_ENGINE_ORIGIN·THINKGROW_ENGINE_BRIDGE_SECRET)이 설정되지 않았습니다.',{exact:true}).waitFor();
     assert.equal(await unconfiguredEngine.getByRole('button',{name:'학급 방 열기 · QR/코드 만들기'}).count(),0);

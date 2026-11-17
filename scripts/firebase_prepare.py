@@ -10,37 +10,15 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:  # also run directly as `python scripts/firebase_prepare.py`
     sys.path.insert(0, str(ROOT))
 from 서버.essay_bundle_manifest import essay_script_paths  # noqa: E402  (shared with the LAN server)
+from scripts import game_origin  # noqa: E402  (game site config, plan S1/S3)
 WEB_EXTENSIONS = {".html", ".js", ".mjs", ".css", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico", ".woff", ".woff2", ".ttf", ".pfb", ".bcmap", ".wasm", ".mp3", ".wav", ".ogg", ".glb", ".gltf"}
 PRIVATE_PARTS = {"node_modules", "data", "prisma", "test", "tests", "dist", "source_games", "__pycache__", "client"}
 PRIVATE_NAMES = {"server.js", "package.json", "package-lock.json", "manifest.json", "package.sig"}
-STATIC_MODULES = ("drawer-sort", "shape-clippers", "edu-road", "colorful-lab")
+GAME_SITE_NOT_FOUND = (
+    '<!doctype html>\n<html lang="ko">\n<head><meta charset="utf-8">'
+    '<meta name="viewport" content="width=device-width,initial-scale=1"><title>게임 주소 오류</title></head>\n'
+    '<body><p>게임 주소가 올바르지 않습니다.</p></body>\n</html>\n').encode("utf-8")
 SECRET_PATTERN = re.compile(rb"sk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{32,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----")
-STORAGE_SHIM = ('<script>(function(){const values=new Map();const storage={'
-    'getItem:k=>values.has(String(k))?values.get(String(k)):null,'
-    'setItem:(k,v)=>values.set(String(k),String(v)),'
-    'removeItem:k=>values.delete(String(k)),clear:()=>values.clear(),'
-    'key:i=>Array.from(values.keys())[i]??null};'
-    'Object.defineProperty(storage,"length",{get:()=>values.size});'
-    'Object.defineProperty(window,"localStorage",{configurable:true,value:storage});'
-    '})();</script>')
-GAME_EXIT = ('<a id="thinkgrow-game-exit" href="/학생용_프로그램/essay.html" '
-    'style="position:fixed;z-index:2147483647;bottom:12px;left:12px;display:inline-flex;'
-    'align-items:center;min-height:42px;padding:0 15px;border:1px solid rgba(255,255,255,.25);'
-    'border-radius:12px;background:#172033;color:#fff;font:600 14px/1.2 system-ui,sans-serif;'
-    'text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.24)" '
-    'aria-label="게임을 나가고 학생 배움터로 돌아가기">← 학생 배움터</a>'
-    '<script>(function(){var params;try{params=new URLSearchParams(location.search);}catch(error){return;}'
-    'if(params.get("return")!=="console")return;'
-    'var link=document.getElementById("thinkgrow-game-exit");if(!link)return;'
-    'var classId=params.get("class_id");link.href="/cloud-games.html"+(classId?"?class_id="+encodeURIComponent(classId):"");'
-    'link.textContent="← 게임 관제실";link.setAttribute("aria-label","게임 관제실로 돌아가기");})();</script>')
-
-
-def inject_game_exit(data):
-    if b'id="thinkgrow-game-exit"' in data:
-        return data
-    return re.sub(rb"<body(?:\s[^>]*)?>", lambda match: match.group(0) + GAME_EXIT.encode("utf-8"),
-                  data, count=1, flags=re.I)
 
 
 def web_files(directory):
@@ -229,6 +207,8 @@ def prepare(root, output):
     if output == root or output in root.parents or (output.is_relative_to(root) and output.relative_to(root).parts[0] != "dist"):
         raise ValueError("Generated in-project hosting files must be inside dist/")
     public = output / "hosting"
+    origin_config = game_origin.load_config(root / "cloud" / "game_origin.json")
+    games_public = output / origin_config["game_public"]
     marker = output / "build-manifest.json"
     previous = None
     if output.exists() and any(output.iterdir()):
@@ -237,20 +217,22 @@ def prepare(root, output):
         previous = json.loads(marker.read_text(encoding="utf-8"))
         if previous.get("generated_by") != "think-grow-firebase-prepare-v1" or previous.get("source_root") != str(root):
             raise ValueError("Existing build belongs to another source")
-        if public.is_symlink():
-            raise ValueError("Symlink public directory refused")
-        allowed_previous = {item["path"] for item in previous["files"]}
-        for path in public.rglob("*"):
-            if path.is_symlink() or (path.is_file() and path.relative_to(public).as_posix() not in allowed_previous):
-                raise ValueError("Unmanaged file in public directory; build refused")
+        for directory, key in ((public, "files"), (games_public, "games_files")):
+            if directory.is_symlink():
+                raise ValueError("Symlink public directory refused")
+            allowed_previous = {item["path"] for item in previous.get(key, [])}
+            for path in directory.rglob("*"):
+                if path.is_symlink() or (path.is_file() and path.relative_to(directory).as_posix() not in allowed_previous):
+                    raise ValueError("Unmanaged file in public directory; build refused")
     entries = {}
+    game_entries = {}
 
-    def add(name, data):
+    def add(name, data, target=entries):
         if SECRET_PATTERN.search(data):
             raise ValueError("Possible credential in public asset; build refused")
-        if name in entries:
+        if name in target:
             raise ValueError("Duplicate public asset")
-        entries[name] = data
+        target[name] = data
 
     teacher_entry_page = None
     for folder in ("교사용_프로그램", "학생용_프로그램"):
@@ -294,25 +276,13 @@ def prepare(root, output):
             if path.suffix == ".html":
                 data = canonical_cloud_page(data)
             add(folder + "/" + relative.as_posix(), data)
-    for path, relative in web_files(root / "게임_서버" / "games"):
-        data = path.read_bytes()
-        if path.suffix == ".html":
-            data = inject_game_exit(data)
-        add("games/" + relative.as_posix(), data)
-    for module_id in STATIC_MODULES:
-        directory = root / "서버" / "installed_modules" / module_id
-        manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8-sig"))
-        if manifest.get("runtime", {}).get("type") != "static" or manifest.get("storage", {}).get("persists_data", True):
-            raise ValueError("Public preview accepts only non-persistent static modules")
-        for path, relative in web_files(directory):
-            data = path.read_bytes()
-            if path.suffix == ".html":
-                data = re.sub(b"<head\\s*>", lambda match: match.group(0) + STORAGE_SHIM.encode("utf-8"), data, count=1, flags=re.I)
-                data = inject_game_exit(data)
-            add("play/" + module_id + "/" + relative.as_posix(), data)
+    # The built-in games run as platform products now (T5): neither site carries game copies.
+    # The game site only answers 404 for anything that is not a product content path.
+    add("404.html", GAME_SITE_NOT_FOUND, game_entries)
+    if (root / "cloud" / "site" / game_origin.APP_CONFIG_NAME).exists():
+        raise ValueError(game_origin.APP_CONFIG_NAME + " is generated by the build; remove it from cloud/site")
+    add(game_origin.APP_CONFIG_NAME, game_origin.app_config_module(origin_config))
     for path, relative in web_files(root / "cloud" / "site"):
-        if relative.as_posix() == "game-sdk-cloud.js":
-            continue  # Added explicitly below as game_sdk.js.
         # cloud/site/index.html is the public home page and becomes the Hosting root.
         add(relative.as_posix(), canonical_cloud_page(path.read_bytes()) if path.suffix == ".html" else path.read_bytes())
     # The download catalog is public metadata; other arbitrary JSON remains excluded.
@@ -333,37 +303,36 @@ def prepare(root, output):
     if teacher_entry_page is None:
         raise ValueError("Teacher entry page is missing from the Hosting build")
     add("game-gateway.js", (root / "게임_서버" / "game_gateway.js").read_bytes())
-    add("game_sdk.js", (root / "cloud/site/game-sdk-cloud.js").read_bytes())
     for teacher, folder in ((True, "교사용_프로그램"), (False, "학생용_프로그램")):
         add(folder + "/essay-app.js", essay_bundle(root, teacher))
-    # Check Vite module entry assets before producing a deployable directory.
-    for name, data in entries.items():
-        if name.startswith("play/") and name.endswith(".html"):
-            for reference in re.findall(rb'(?:src|href)="(\./[^"?#]+)', data):
-                target = str(Path(name).parent.joinpath(reference.decode("utf-8"))).replace("\\", "/")
-                if target not in entries:
-                    raise ValueError("Static game references a missing public asset: " + target)
     output.mkdir(parents=True, exist_ok=True)
-    public.mkdir(exist_ok=True)
-    if previous:
-        old_files = {item["path"] for item in previous["files"]}
-        for name in old_files - entries.keys():
-            target = (public / name).resolve()
-            if not target.is_relative_to(public.resolve()):
-                raise ValueError("Invalid previous artifact path")
-            if target.is_file():
-                target.unlink()  # Only this builder's obsolete, generated files.
-    for name, data in sorted(entries.items()):
-        target = public / name
-        if target.is_symlink() or not target.resolve().is_relative_to(public.resolve()):
-            raise ValueError("Public output path escaped managed build directory")
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(data)
+    for directory, files, key in ((public, entries, "files"), (games_public, game_entries, "games_files")):
+        directory.mkdir(exist_ok=True)
+        if previous:
+            old_files = {item["path"] for item in previous.get(key, [])}
+            for name in old_files - files.keys():
+                target = (directory / name).resolve()
+                if not target.is_relative_to(directory.resolve()):
+                    raise ValueError("Invalid previous artifact path")
+                if target.is_file():
+                    target.unlink()  # Only this builder's obsolete, generated files.
+        for name, data in sorted(files.items()):
+            target = directory / name
+            if target.is_symlink() or not target.resolve().is_relative_to(directory.resolve()):
+                raise ValueError("Public output path escaped managed build directory")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+
+    def rows(files):
+        return [{"path": name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+                for name, data in sorted(files.items())]
     manifest = {"generated_by": "think-grow-firebase-prepare-v1", "source_root": str(root),
                 "stage": "problem-bank-foundation", "production_ready": False,
-                "files": [{"path": name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()} for name, data in sorted(entries.items())]}
+                "files": rows(entries), "games_public": origin_config["game_public"], "games_files": rows(game_entries)}
     marker.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return {"output": str(public), "files": len(entries), "bytes": sum(map(len, entries.values())), "production_ready": False}
+    return {"output": str(public), "files": len(entries), "bytes": sum(map(len, entries.values())), "production_ready": False,
+            "games_output": str(games_public), "games_files": len(game_entries),
+            "games_bytes": sum(map(len, game_entries.values()))}
 
 
 if __name__ == "__main__":

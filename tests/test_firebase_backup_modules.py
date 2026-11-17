@@ -115,6 +115,38 @@ class ModuleBackupScopeTests(unittest.TestCase):
         self.assertEqual(self.db.data[f"serverGameSubmissions/{source_id}"], source)
         self.assertEqual(self.db.data[f"gameModules/{module['id']}"], module)
 
+    def test_product_pointer_installs_back_up_as_documents_only(self):
+        from cloud import game_service as gs
+        pointer = {"id": "install-pointer", "owner_id": "t1", "version": "1.0.0", "status": "installed",
+                   "runtime_type": "static", "storage_layout": "product-pointer-v1",
+                   "package_hash": "a" * 64, "entry_file": "index.html",
+                   "product_ref": {"product_id": "prd-x", "follow": "latest", "pinned_version": None}}
+        self.db.collection("gameModules").document(pointer["id"]).set(pointer)
+        run_id, manifest = self.complete()  # the legacy versioned install is still packaged
+        self.assertEqual(manifest["scope"]["external_module_documents"]["gameModules"], [pointer["id"]])
+        packaged = {item["id"] for item in manifest["media"] if item["collection"] == "gameModules"}
+        self.assertEqual(packaged, {"owned"})
+        self.assertIn(pointer["id"], self.records(manifest)["gameModules"])
+        report = self.service.rehearse_restore(self.actor, {"run_id": run_id, "target_namespace": "pointer",
+                                                           "cleanup": False})
+        self.assertTrue(report["verified"], report)
+        restored = self.db.data[f"reh_pointer__gameModules/{pointer['id']}"]
+        self.assertEqual(restored["storage_layout"], "product-pointer-v1")
+        self.assertEqual(restored["status"], "installed")
+        self.assertNotIn("backup_package_object", restored)
+        self.assertEqual(restored["product_ref"], pointer["product_ref"])
+        self.assertEqual(self.db.data[f"gameModules/{pointer['id']}"], pointer)
+        # Whether it still runs is decided at run time from the version records.
+        version = {"id": "prd-x__1.0.0", "product_id": "prd-x", "status": "revoked", "artifact_prefix": "p/"}
+        self.db.collection("gameProducts").document("prd-x").set({"latest_version_id": "prd-x__1.0.0"})
+        self.db.collection("gameVersions").document("prd-x__1.0.0").set(version)
+        with self.assertRaises(IdentityError) as error:
+            gs._resolve_pointer(self.db, restored)
+        self.assertEqual(error.exception.code, "GAME_REVOKED")
+        self.db.collection("gameVersions").document("prd-x__1.0.0").set({**version, "status": "approved"})
+        gs._clear_pointer_cache()
+        self.assertEqual(gs._resolve_pointer(self.db, restored)["status"], "approved")
+
     def test_game_share_reports_are_owned_and_daily_counters_are_operational_only(self):
         excluded = {rule.collection for rule in S.excluded_rules()}
         self.assertEqual(S.rule_for("gameShareReports").links, ((S.WHERE_TEACHER, "owner_id"),))

@@ -161,6 +161,8 @@ Content-Security-Policy: sandbox allow-scripts allow-forms;
 2. 나머지 정적 게임: shape-clippers, edu-road, colorful-lab.
 3. SDK를 쓰는 게임: fraction_blitz, word_match (같은 출처 쿠키 → postMessage 결과 통로로 교체).
 4. 6개가 모두 새 경로로 돌면 앱의 `/play/**`, `/games/**` 복사본과 `BUILTIN_GAMES`의 해당 항목을 제품 참조로 바꾼다.
+   - T4(코드): 플랫폼 게시자 계정의 승인된 제품이 있으면 기본 게임 6개가 제품 경로로 돌고, 없으면 복사본으로 돈다. 운영 절차는 `runbooks/builtin-products.md`. T5(복사본·옛 쿠키 SDK 삭제, S0의 T 알려진 구멍 닫기)는 운영에 제품 6개를 올린 뒤에 한다.
+   - T5 완료: 클라우드 Hosting의 `/play/<4개>/**`·`/games/**`·`/game_sdk.js`와 옛 미니게임 SDK 서버 경로를 지웠다. 기본 게임 6개는 제품으로만 돌고(제품이 없으면 `BUILTIN_PRODUCT_UNAVAILABLE`), 게임 사이트에는 `404.html`만 있다. LAN(설치판) 원본은 그대로다.
 
 ---
 

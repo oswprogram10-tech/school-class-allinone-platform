@@ -60,6 +60,7 @@ def _authorized_synthetic_school(name):
         or name.startswith("합성 운영검증 학교 20261108-")
         or name.startswith("합성 운영검증 학교 20261114-")
         or name.startswith("합성 운영검증 학교 20261115-")
+        or name.startswith("합성 운영검증 학교 20261118-")
         or name in {
             "합성 운영검증 학교 20261030-출시검증",
             "합성 운영검증 학교 20261031-PortOne-배포",

@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "reply data of progress, result, save and error",
+  "type": "object",
+  "x-maxJsonBytes": 4096
+}

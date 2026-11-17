@@ -66,6 +66,9 @@ function cdp(wsUrl) {
   return { opened, send, evaluate, close: () => socket.close() };
 }
 
+// Game content is served under a grant path of the product route; the old /games/** and /play/** copies are gone (GAME-T5).
+const GRANT = '/api/games/probe/content/g/abcdefghijklmnop1234/';
+
 // Test control: mode decides how /api/games/probe/room-status answers.
 const MODES = {
   running: [200, { status: 'running' }],
@@ -84,7 +87,13 @@ function startServer(state) {
     const url = new URL(req.url, 'http://127.0.0.1');
     const send = (status, type, body) => { res.writeHead(status, { 'Content-Type': type, 'Cache-Control': 'no-store' }); res.end(body); };
     if (url.pathname === '/game-play.html') return send(200, 'text/html; charset=utf-8', fs.readFileSync(path.join(ROOT, 'cloud/site/game-play.html')));
-    if (url.pathname === '/game-play.js') return send(200, 'application/javascript', fs.readFileSync(path.join(ROOT, 'cloud/site/game-play.js')));
+    if (url.pathname === '/game-play.js') return send(200, 'text/javascript', fs.readFileSync(path.join(ROOT, 'cloud/site/game-play.js')));
+    // The build writes this file; with the placeholder game site id it is null and the shell behaves as before.
+    if (url.pathname === '/game-origin-config.mjs') return send(200, 'text/javascript', 'export const GAME_ORIGIN = null;\n');
+    // The shell is an ES module and imports the SDK rules from the same site.
+    if (url.pathname === '/game-shell-core.mjs' || /^\/game-sdk\/[a-z0-9-]+\.mjs$/.test(url.pathname)) {
+      return send(200, 'text/javascript', fs.readFileSync(path.join(ROOT, 'cloud/site', url.pathname)));
+    }
     if (url.pathname === '/seed.html') {
       const target = JSON.parse(url.searchParams.get('t'));
       return send(200, 'text/html; charset=utf-8', `<meta charset="utf-8"><script>sessionStorage.setItem('thinkgrow.playTarget', ${JSON.stringify(JSON.stringify(target))});location.replace('/game-play.html');</script>`);
@@ -97,10 +106,10 @@ function startServer(state) {
       if (body === null) return send(status, 'text/html', '<html>captive portal</html>');
       return send(status, 'application/json', JSON.stringify(body));
     }
-    if (url.pathname === '/games/probe/exit.html') return send(200, 'text/html; charset=utf-8', '<a id="x" href="/%ED%95%99%EC%83%9D%EC%9A%A9_%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8/essay.html?z=1">exit</a><script>setTimeout(()=>document.getElementById("x").click(),100)</script>');
-    if (url.pathname === '/games/probe/wander.html') return send(200, 'text/html; charset=utf-8', '<script>location.href="/other-page?q=1"</script>');
+    if (url.pathname === GRANT + 'exit.html') return send(200, 'text/html; charset=utf-8', '<a id="x" href="/%ED%95%99%EC%83%9D%EC%9A%A9_%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8/essay.html?z=1">exit</a><script>setTimeout(()=>document.getElementById("x").click(),100)</script>');
+    if (url.pathname === GRANT + 'wander.html') return send(200, 'text/html; charset=utf-8', '<script>location.href="/other-page?q=1"</script>');
     if (url.pathname === '/other-page') return send(200, 'text/html; charset=utf-8', 'other same-origin page');
-    if (url.pathname.startsWith('/games/') || url.pathname.startsWith('/api/games/')) {
+    if (url.pathname.startsWith('/api/games/')) {
       return send(200, 'text/html; charset=utf-8', '<!doctype html><meta charset="utf-8"><title>probe game</title><p id="g">game running</p>');
     }
     return send(404, 'text/plain', 'not found');
@@ -173,13 +182,13 @@ function startServer(state) {
       while (Date.now() - t0 < ms) { if (await predicate()) return true; await sleep(100); }
       return false;
     };
-    const game = { game_id: 'probe', class_id: 'class1', path: '/games/probe/index.html', title: '시험 게임' };
+    const game = { game_id: 'probe', class_id: 'class1', path: GRANT + 'index.html', title: '시험 게임' };
 
     // 1. running keeps the iframe and keeps asking.
     await open(game, 'running');
     let s = await snapshot();
     check(s.iframe && s.path === '/game-play.html', 'running: iframe present at /game-play.html');
-    check(s.frameSrc === '/games/probe/index.html' && s.frameTitle === '시험 게임' && s.frameAllow === 'fullscreen; autoplay' && !s.frameSandbox, 'iframe attributes (title, allow, no sandbox yet)');
+    check(s.frameSrc === GRANT + 'index.html' && s.frameTitle === '시험 게임' && s.frameAllow === 'fullscreen; autoplay' && !s.frameSandbox, 'iframe attributes (title, allow, no sandbox yet)');
     check(await waitFor(async () => (await hits()) >= 3), 'room-status is polled repeatedly while running');
     check(/class_id=class1/.test(state.lastQuery), 'room-status carries class_id');
     s = await snapshot();
@@ -210,7 +219,8 @@ function startServer(state) {
     check(s.endedText === '검토 결과 이 게임의 사용이 중단되었습니다.', 'GAME_REVOKED: revoked message');
 
     // 5. unsafe or missing targets never create an iframe.
-    for (const bad of ['/games/probe/../x.html', '/games/probe/index.html?a=1', '/other/index.html', '//evil.test/games/x', '/api/games/other/content/g/tok/index.html', '/games/probe/%2e%2e/x.html', 'http://evil.test/games/x']) {
+    for (const bad of [GRANT + '../x.html', GRANT + 'index.html?a=1', '/other/index.html', '//evil.test/games/x', '/api/games/other/content/g/tok/index.html', GRANT + '%2e%2e/x.html', 'http://evil.test/games/x',
+      '/games/probe/index.html', '/play/drawer-sort/index.html', '/games/fraction_blitz/index.html']) {
       await open({ ...game, path: bad }, 'running');
       s = await snapshot();
       check(!s.iframe && s.errorShown && s.errorText === '안전한 게임 주소가 아닙니다.', 'rejects path ' + bad);
@@ -224,24 +234,21 @@ function startServer(state) {
     check(!s.iframe && s.errorShown, 'no playTarget: error shown, no iframe');
 
     // 5b. in-frame navigation: only the learning-space link goes to the top window; anything else ends the game.
-    await open({ ...game, path: '/games/probe/exit.html' }, 'running');
+    await open({ ...game, path: GRANT + 'exit.html' }, 'running');
     await sleep(900);
     const liftedPath = await session.evaluate('location.pathname + location.search');
     check(/essay\.html$/.test(liftedPath) && !/game-play/.test(liftedPath), 'learning-space link lifts to top window without query: ' + liftedPath);
-    await open({ ...game, path: '/games/probe/wander.html' }, 'running');
+    await open({ ...game, path: GRANT + 'wander.html' }, 'running');
     await sleep(900);
     s = await snapshot();
     check(s.path === '/game-play.html' && !s.iframe && s.endedShown && s.endedText === '게임 화면을 벗어났습니다. 학생 배움터에서 다시 열어 주세요.' && s.stored === null, 'other same-origin path ends the game, top window stays');
     const wanderHits = await hits(); await sleep(800);
     check((await hits()) === wanderHits, 'left frame: room checks stopped');
 
-    // 6. grant path accepted for its own game only; mini-games get class_id appended.
-    await open({ ...game, path: '/api/games/probe/content/g/abcdefghijklmnop1234/index.html' }, 'running');
+    // 6. grant path accepted for its own game only; no class_id is appended any more (old cookie SDK is gone).
+    await open({ ...game, path: GRANT + 'index.html' }, 'running');
     s = await snapshot();
-    check(s.iframe && s.frameSrc === '/api/games/probe/content/g/abcdefghijklmnop1234/index.html', 'own-game grant path accepted');
-    await open({ game_id: 'fraction_blitz', class_id: 'class1', path: '/games/fraction_blitz/index.html', title: 'x' }, 'running');
-    s = await snapshot();
-    check(s.iframe && s.frameSrc === '/games/fraction_blitz/index.html?class_id=class1', 'fraction_blitz gets ?class_id=');
+    check(s.iframe && s.frameSrc === GRANT + 'index.html', 'own-game grant path accepted, src has no query');
   } catch (error) {
     console.error('ERROR ' + (error && error.message || error));
     failures += 1;

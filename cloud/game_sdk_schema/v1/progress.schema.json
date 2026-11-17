@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "game -> shell: progress 0..1 (permission: progress)",
+  "type": "object",
+  "required": [
+    "sdk",
+    "v",
+    "id",
+    "type",
+    "payload"
+  ],
+  "additionalProperties": false,
+  "x-maxJsonBytes": 65536,
+  "properties": {
+    "sdk": {
+      "const": "thinkgrow"
+    },
+    "v": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    "type": {
+      "const": "progress"
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "stage": {
+          "type": "string",
+          "maxLength": 64
+        }
+      }
+    }
+  }
+}

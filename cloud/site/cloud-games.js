@@ -6,6 +6,43 @@ async function call(path,body){const r=await fetch(path,body===undefined?{cache:
 function action(label,fn,className=''){const b=node('button',label);b.type='button';b.className=className;b.onclick=async()=>{if(b.disabled)return;b.disabled=true;try{await fn();}catch(e){note(e.message);}finally{b.disabled=false;}};return b;}
 function gameCover(title){const cover=node('div',title);cover.className='game-cover';cover.setAttribute('aria-hidden','true');return cover;}
 function gameCard(title){const box=node('section');box.className='card game-tile';box.append(gameCover(title),node('h3',title));return box;}
+function isPointerInstall(game){return game.follow==='latest'||game.follow==='pinned';}
+function versionSummary(game){
+ if(game.module_status==='revoked')return '이 버전은 검토 결과 사용이 중단되었습니다. 다른 승인 버전을 고르거나 최신 버전 따라가기를 선택해 주세요.';
+ if(game.follow==='latest')return '최신 승인 버전을 따라갑니다 · 지금 버전 '+(game.version||'확인 필요');
+ return '버전 '+(game.pinned_version||'확인 필요')+'에 고정되어 있습니다';
+}
+function versionPanel(game,afterApply){
+ const radioName='ver-'+game.id;
+ const panel=node('div');panel.className='version-panel';panel.hidden=true;
+ panel.setAttribute('role','group');panel.setAttribute('aria-label',(game.title||game.id)+' 버전 관리');
+ const fill=data=>{
+  const versions=Array.isArray(data.versions)?data.versions:[];
+  if(!versions.length){panel.replaceChildren(node('p','선택할 수 있는 승인 버전이 없습니다.'));return;}
+  const inputs=[];
+  const row=(value,text,checked)=>{const label=node('label');label.className='version-option';const input=node('input');input.type='radio';input.name=radioName;input.value=value;input.checked=checked;inputs.push(input);label.append(input,node('span',text));return label;};
+  panel.replaceChildren(row('latest','항상 최신 승인 버전 (권장)',data.follow==='latest'));
+  for(const item of versions){
+   const date=item.approved_at?fmtDate(item.approved_at):'';
+   panel.append(row(item.version,'버전 '+item.version+(date?' · '+date:'')+' · 파일 '+(Number.isFinite(Number(item.file_count))?Number(item.file_count):0)+'개',data.follow==='pinned'&&data.pinned_version===item.version));
+  }
+  panel.append(action('적용',async()=>{
+   const chosen=inputs.find(input=>input.checked);
+   if(!chosen){note('적용할 버전을 선택해 주세요.');return;}
+   await call('/api/games/'+encodeURIComponent(game.id)+'/version',chosen.value==='latest'?{follow:'latest'}:{pin:chosen.value});
+   await afterApply();note('버전 설정을 바꿨습니다.');
+  }));
+ };
+ const toggle=action('버전 관리',async()=>{
+  if(!panel.hidden){panel.hidden=true;toggle.setAttribute('aria-expanded','false');return;}
+  panel.hidden=false;toggle.setAttribute('aria-expanded','true');
+  panel.replaceChildren(node('p','버전 목록을 불러오는 중입니다.'));
+  try{fill(await call('/api/games/'+encodeURIComponent(game.id)+'/versions'));}
+  catch(e){panel.hidden=true;toggle.setAttribute('aria-expanded','false');throw e;}
+ });
+ toggle.setAttribute('aria-expanded','false');
+ return {toggle,panel};
+}
 function roomUrl(gameId,classId,roomCode){const url=new URL('/game-entry.html',location.origin);url.hash=new URLSearchParams({game:gameId,class_id:classId,room_code:roomCode}).toString();return url;}
 function checkbox(id,text){const label=node('label');const input=node('input');input.type='checkbox';input.id=id;label.append(input,node('span',' '+text));return {label,input};}
 function fmtBytes(value){const n=Number(value);if(!Number.isFinite(n)||n<0)return '정보 없음';if(n<1024)return n+' B';if(n<1024*1024)return (n/1024).toFixed(1)+' KB';return (n/1024/1024).toFixed(1)+' MB';}
@@ -263,7 +300,8 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
   for(const game of available){
    const title=game.title||game.id,active=Boolean(roomClassId&&game.running),issue=environmentIssue(game);
    const box=node('section');box.className='card game-tile console-game';box.id='console-game-'+game.id;box.append(gameCover(title));
-   const state=node('span',active?'진행 중':issue?'실행 환경 미설정':'실행 준비');state.className='game-badge room-state'+(active?' is-live':issue?' is-blocked':'');box.append(state);
+   const preparing=!active&&!issue&&game.is_builtin&&!game.content_mode&&!['bundled-engine','server'].includes(game.runtime_type)&&!game.studentPath;
+   const state=node('span',active?'진행 중':issue?'실행 환경 미설정':preparing?'준비 중':'실행 준비');state.className='game-badge room-state'+(active?' is-live':issue||preparing?' is-blocked':'');box.append(state);
    const heading=node('h3',title);heading.className='game-title';box.append(heading);
    const meta=node('p',[game.is_builtin?'기본 제공':'내 설치 게임',game.content_mode?'문항 활동':(['bundled-engine','server'].includes(game.runtime_type)?'함께 하는 게임':'브라우저 게임'),game.version?'버전 '+game.version:null,active&&Number.isFinite(game.participant_count)?'참여 기록 '+game.participant_count+'명':null].filter(Boolean).join(' · '));meta.className='game-meta';box.append(meta);
    const buttons=node('div');buttons.className='game-actions';box.append(buttons);
@@ -284,7 +322,12 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
     },'primary'));
    }else buttons.append(node('p','게임 방을 만들려면 학급을 선택해 주세요.'));
    if(active&&game.room_code)buttons.append(action('QR · 참여 정보',async()=>{openRoomInfo(game);}));
-   if(game.is_builtin&&!game.content_mode&&game.runtime_type!=='bundled-engine'&&String(game.studentPath||'').startsWith('/')){const preview=node('a','게임 미리 열기');const previewUrl=new URL(game.studentPath,location.origin);previewUrl.searchParams.set('return','console');if(roomClassId)previewUrl.searchParams.set('class_id',roomClassId);preview.href=previewUrl.pathname+previewUrl.search;preview.target='_blank';preview.rel='noopener';more.append(preview);}
+   // A built-in product game previews like an uploaded game: the teacher's admission ticket opens its content (T5: no Hosting copy).
+   if(game.is_builtin&&!game.content_mode&&game.runtime_type!=='bundled-engine'&&String(game.studentPath||'').startsWith('/api/games/'))more.append(action('게임 미리 열기',async()=>{
+    const grant=await call('/api/games/'+encodeURIComponent(game.id)+'/content-grant',roomClassId?{class_id:roomClassId}:{});
+    if(typeof grant?.path!=='string'||!grant.path.startsWith('/api/games/'+game.id+'/content/g/'))throw Error('서버에서 안전한 게임 미리보기 주소를 확인하지 못했습니다.');
+    window.open(grant.path,'_blank','noopener');
+   }));
    if(roomClassId){
     if(active&&!game.content_mode)more.append(action('학급 방 다시 열기 · QR 새로 만들기',async()=>{
      if(!await appConfirm('참여 QR과 코드를 다시 발급할까요? 이전 참여 정보는 더 이상 사용할 수 없습니다.',{okLabel:'다시 발급',danger:true}))return;
@@ -293,14 +336,20 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
     }));
     if(active)more.append(action('방 닫기',async()=>{await call('/api/games/'+encodeURIComponent(game.id)+'/stop',{class_id:roomClassId});await refreshStatus();note('게임 방을 닫았습니다.');},'danger-action'));
     more.append(action('학급 연결 해제',async()=>{await call('/api/games/'+encodeURIComponent(game.id)+'/release',{class_id:roomClassId});await refreshStatus();note('학급 연결을 해제했습니다. 다음 시작에서 다른 학급을 선택할 수 있습니다.');},'danger-action'));
-    if(game.id==='fraction_blitz'||game.id==='word_match'){
-     const scores=node('div');scores.setAttribute('aria-live','polite');
-     more.append(action('미니게임 점수 새로 보기',async()=>{
-      const data=await call('/api/games/'+encodeURIComponent(game.id)+'/mini-scores?class_id='+encodeURIComponent(roomClassId));
-      scores.replaceChildren(node('p','학생 기기에서 보고한 활동 점수입니다. 서버 정답 검증이나 공식 평가 성적이 아닙니다.'));
-      for(const item of data.scores||[])scores.append(node('p',item.name+' · '+item.score+'점 · '+item.attempt+'회차 · '+(item.status==='finished'?'완료':'진행 중')));
-      if(!data.scores?.length)scores.append(node('p','현재 방에 저장된 점수가 없습니다.'));
-     }),scores);
+    if(Number.isInteger(game.sdk_major)){
+     const sdkResults=node('div');sdkResults.setAttribute('aria-live','polite');sdkResults.className='sdk-results';
+     more.append(action('게임 결과 새로 보기',async()=>{
+      const data=await call('/api/games/'+encodeURIComponent(game.id)+'/sdk-results?class_id='+encodeURIComponent(roomClassId));
+      sdkResults.replaceChildren(node('p','학생 기기에서 보고한 게임 결과입니다. 공식 평가 성적이 아닙니다.'));
+      for(const item of data.results||[]){
+       const done=item.status==='finished';
+       const points=done&&Number.isFinite(item.score)&&Number.isFinite(item.max_score)?item.score+'/'+item.max_score+'점':'점수 없음';
+       const counts=done&&Number.isFinite(item.correct)&&Number.isFinite(item.total)?item.correct+'/'+item.total+'문항':'문항 기록 없음';
+       const percent=Number.isFinite(item.progress)?' '+Math.round(item.progress*100)+'%':'';
+       sdkResults.append(node('p',item.name+' · '+points+' · '+counts+' · '+(done?'완료':'진행 중'+percent)));
+      }
+      if(!data.results?.length)sdkResults.append(node('p','현재 방에 저장된 결과가 없습니다.'));
+     }),sdkResults);
     }
    }
    (active?activeGrid:grid).append(box);
@@ -334,7 +383,14 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
   const owned=new Map((status.games||[]).filter(g=>!g.is_builtin).map(g=>[g.source_module_id||g.id,g]));
   for(const game of (status.games||[]).filter(g=>!g.is_builtin)){
    const box=gameCard(game.title||game.id);box.append(node('p','상태: '+(game.module_status||'확인 필요')+(game.version?' · 버전 '+game.version:'')));
-   if(game.module_status==='installed'&&!game.is_builtin)box.append(node('p',game.shared?'공유 받은 게임입니다. 내 계정의 독립 설치본으로 저장되어 있습니다.':'내 계정에 설치된 게임입니다. 학급 방을 열어 학생에게 QR을 나눠 줄 수 있습니다.'));
+   const pointer=isPointerInstall(game);
+   if(pointer){
+    const line=node('p',versionSummary(game));line.className='game-meta version-line';box.append(line);
+    if(game.follow==='pinned'&&game.latest_version&&game.latest_version!==game.pinned_version){const fresh=node('p','새 버전 '+game.latest_version+'이 있습니다.');fresh.className='game-meta version-new';box.append(fresh);}
+   }
+   if(game.legacy_private)box.append(node('p','예전 방식 설치본(내 계정 전용 사본)'));
+   if(game.module_status==='installed'&&!game.is_builtin)box.append(node('p',game.shared?(pointer?'공유 받은 게임입니다. 승인된 공용 파일을 함께 씁니다.':'공유 받은 게임입니다. 내 계정의 독립 설치본으로 저장되어 있습니다.'):'내 계정에 설치된 게임입니다. 학급 방을 열어 학생에게 QR을 나눠 줄 수 있습니다.'));
+   if(pointer){const manager=versionPanel(game,refreshStatus);box.append(manager.toggle,manager.panel);}
    if(game.has_rollback&&game.previous_version){box.append(action('이전 버전으로 복원 · '+game.previous_version,async()=>{if(!await appConfirm('이전 버전으로 복원할까요? 현재 버전은 복구할 수 있도록 보존됩니다.',{okLabel:'복원'}))return;const prefix=game.runtime_type==='server'?'/api/games/server-submissions/':'/api/games/';await call(prefix+encodeURIComponent(game.id)+'/rollback',{target_version:game.previous_version});await refreshStatus();note('이전 버전으로 복원했습니다.');}));}
    if(game.module_status==='installed'&&!game.is_builtin)box.append(action('내 설치본 제거',async()=>{
     if(!await appConfirm(game.shared?'내 계정의 공유 사본을 설치 목록에서 제거할까요? 공유 자료와 다른 교사의 설치본은 삭제되지 않습니다.':'내 계정의 설치본을 설치 목록에서 제거할까요? 복원용 기록은 서버에 보존됩니다.',{okLabel:'제거',danger:true}))return;

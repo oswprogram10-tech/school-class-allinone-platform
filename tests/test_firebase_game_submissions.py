@@ -41,6 +41,14 @@ EMULATOR_SETTINGS = _emulator_settings()
 EMULATOR_REASON = "Game submission tests require demo Auth+Firestore+Storage emulators"
 
 
+def content_via_grant_raw(call, game_id, actor):
+    """Grant (must be issued) and the file request; returns the file request's result."""
+    status, grant, _ = call(f"/api/games/{game_id}/content-grant", "POST", {}, cookie=actor["cookie"])
+    if status != 200:
+        return status, grant, None
+    return call(grant["path"])
+
+
 def _package(module_id, version="1.0.0", body="제출 게임", signature=None):
     manifest = {
         "schema_version": "1.0",
@@ -505,19 +513,21 @@ class GameSubmissionEmulatorTests(unittest.TestCase):
         status, copy_after, _ = self.call(f"/api/games/shares/{share_id}/install", "POST",
                                           {"reviewed": True}, cookie=other["cookie"])
         self.assertEqual(status, 409, copy_after)
+        # Installs are pointers to the approved version, so the revocation reaches them
+        # at once (before products, copies kept running).
         status, still_installed, _ = self.call("/api/games/status", cookie=owner["cookie"])
         self.assertEqual(status, 200, still_installed)
-        self.assertTrue(any(row["id"] == install_id and row["module_status"] == "installed"
+        self.assertTrue(any(row["id"] == install_id and row["module_status"] == "revoked"
                             for row in still_installed["games"]))
-        status, content, _ = content_via_grant(self.call, install_id, owner)
-        self.assertEqual(status, 200)
+        status, content, _ = content_via_grant_raw(self.call, install_id, owner)
+        self.assertEqual((status, content.get("code")), (403, "GAME_REVOKED"))
         status, other_status, _ = self.call("/api/games/status", cookie=other["cookie"])
         self.assertEqual(status, 200, other_status)
         other_row = next(row for row in other_status["games"] if row["id"] == copied["module_id"])
-        self.assertEqual(other_row["module_status"], "installed")
-        status, other_content, _ = content_via_grant(
-            self.call, copied["module_id"], other)
-        self.assertEqual(status, 200)
+        self.assertEqual(other_row["module_status"], "revoked")
+        status, other_content, _ = self.call(
+            f"/api/games/{copied['module_id']}/content-grant", "POST", {}, cookie=other["cookie"])
+        self.assertEqual((status, other_content.get("code")), (403, "GAME_REVOKED"))
         status, republish, _ = self.publish(owner, install_id)
         self.assertEqual(status, 409, republish)
 
@@ -584,12 +594,38 @@ class GameSubmissionEmulatorTests(unittest.TestCase):
         bucket = self._bucket()
         bucket.blob(doc["archive_object"]).upload_from_string(
             b"tampered submission zip", content_type="application/zip")
-        status, tampered_install, _ = self.install_submission(owner, submission_id)
+        # (a) With a product version the install uses the immutable artifact written at
+        # approval, so a changed submission zip neither blocks it nor reaches players.
+        status, installed, _ = self.install_submission(owner, submission_id)
+        self.assertEqual(status, 200, installed)
+        self.modules.append(installed["module_id"])
+        status, body, _ = content_via_grant(self.call, installed["module_id"], owner)
+        self.assertEqual(status, 200)
+        self.assertIn("제출 게임".encode("utf-8"), body)
+        self.assertNotIn(b"tampered submission zip", body)
+
+        # (b) A submission from before products (no version record) installs as a copy,
+        # which still checks the archive and refuses a tampered one.
+        legacy_source = f"hash-legacy-{uuid.uuid4().hex[:10]}"
+        status, legacy_created, _ = self.submit(owner, _package(legacy_source))
+        self.assertEqual(status, 200, legacy_created)
+        legacy_id = legacy_created["id"]
+        self.submissions.append(legacy_id)
+        status, legacy_approved, _ = self.call(
+            f"/api/games/submissions/{legacy_id}/approve", "POST", {}, cookie=reviewer["cookie"])
+        self.assertEqual(status, 200, legacy_approved)
+        legacy_doc = admin.collection("gameSubmissions").document(legacy_id).get().to_dict()
+        admin.collection("gameVersions").document(legacy_doc["version_id"]).delete()
+        admin.collection("gameProducts").document(legacy_doc["product_id"]).delete()
+        admin.collection("gameSubmissions").document(legacy_id).update({"product_id": None, "version_id": None})
+        bucket.blob(legacy_doc["archive_object"]).upload_from_string(
+            b"tampered submission zip", content_type="application/zip")
+        status, tampered_install, _ = self.install_submission(owner, legacy_id)
         self.assertEqual(status, 409, tampered_install)
         self.assertEqual(tampered_install.get("code"), "SUBMISSION_PACKAGE_TAMPERED")
 
-        # Restore a fresh valid archive and test an old approval hash mismatch.
-        status, fresh_created, _ = self.submit(owner, _package(source))
+        # A fresh valid submission (next version) tests an old approval hash mismatch.
+        status, fresh_created, _ = self.submit(owner, _package(source, version="1.0.1"))
         self.assertEqual(status, 200, fresh_created)
         fresh_id = fresh_created["id"]
         self.submissions.append(fresh_id)

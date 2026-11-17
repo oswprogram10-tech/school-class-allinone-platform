@@ -33,11 +33,13 @@ const report={origin,readOnly:true,physicalDevicesTested:0,schoolWifiTested:fals
   await page.locator('#login-form button:not([disabled])').waitFor();
   assert.equal(await page.locator('#register-form input[name=signup_invite]').count(),1);
   assert.equal(await page.locator('#login-form input[name=login]').getAttribute('type'),'email');
+  // GAME-T5: the built-in game copies are gone from Hosting; they run as platform products through the API.
   for(const id of ['drawer-sort','shape-clippers','edu-road','colorful-lab']){
-   await page.goto(origin+'/play/'+id+'/index.html');
-   await page.locator('#root > *').first().waitFor({timeout:20000});
-   assert.equal(await page.evaluate(()=>window.origin),'null');
-   report.games.push({id,rendered:true,opaqueOrigin:true});
+   assert.equal((await context.request.get(origin+'/play/'+id+'/index.html')).status(),404);
+   report.games.push({id,copyStatus:404});
+  }
+  for(const copy of ['/games/fraction_blitz/index.html','/games/word_match/index.html','/game_sdk.js']){
+   assert.equal((await context.request.get(origin+copy)).status(),404);
   }
   await page.goto(origin+'/cloud-games.html');
   await page.getByRole('heading',{name:'통합 게임 관제실',exact:true}).waitFor();

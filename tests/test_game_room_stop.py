@@ -128,7 +128,7 @@ S3 = {"id": "s3", "role": "student", "name": "다른학급"}
 NOW = datetime.now(timezone.utc)
 
 
-def build_world(status="running", run_id="run-1", game_id="fraction_blitz"):
+def build_world(status="running", run_id="run-1", game_id="alley8"):
     db = FakeDb()
     db.put("teachers", "t1", {"uid": "t1"})
     db.put("classes", "c1", {"owner_id": "t1", "active": True})
@@ -153,34 +153,34 @@ class RoomLiveCacheTests(unittest.TestCase):
 
     def test_second_check_reads_nothing_and_clear_forces_a_new_read(self):
         db, _ = build_world()
-        self.assertEqual(_room_live(db, "fraction_blitz", "c1"), (True, "run-1"))
-        self.assertEqual(_room_live(db, "fraction_blitz", "c1"), (True, "run-1"))
+        self.assertEqual(_room_live(db, "alley8", "c1"), (True, "run-1"))
+        self.assertEqual(_room_live(db, "alley8", "c1"), (True, "run-1"))
         self.assertEqual(db.room_reads(), 1)
-        _clear_room_cache("fraction_blitz__c1")
-        _room_live(db, "fraction_blitz", "c1")
+        _clear_room_cache("alley8__c1")
+        _room_live(db, "alley8", "c1")
         self.assertEqual(db.room_reads(), 2)
         _clear_room_cache()
-        _room_live(db, "fraction_blitz", "c1")
+        _room_live(db, "alley8", "c1")
         self.assertEqual(db.room_reads(), 3)
 
     def test_ttl_expires_after_five_seconds(self):
         db, _ = build_world()
         with mock.patch.object(gs.time, "monotonic", return_value=1000.0):
-            _room_live(db, "fraction_blitz", "c1")
+            _room_live(db, "alley8", "c1")
         with mock.patch.object(gs.time, "monotonic", return_value=1004.9):
-            _room_live(db, "fraction_blitz", "c1")
+            _room_live(db, "alley8", "c1")
         self.assertEqual(db.room_reads(), 1)
         with mock.patch.object(gs.time, "monotonic", return_value=1005.1):
-            _room_live(db, "fraction_blitz", "c1")
+            _room_live(db, "alley8", "c1")
         self.assertEqual(db.room_reads(), 2)
 
     def test_stopped_other_run_and_missing_room(self):
         db, _ = build_world(status="stopped")
-        self.assertEqual(_room_live(db, "fraction_blitz", "c1"), (False, "run-1"))
+        self.assertEqual(_room_live(db, "alley8", "c1"), (False, "run-1"))
         _clear_room_cache()
         db, _ = build_world()
-        self.assertEqual(_room_live(db, "fraction_blitz", "c1", "run-1"), (True, "run-1"))
-        self.assertEqual(_room_live(db, "fraction_blitz", "c1", "run-0"), (False, "run-1"))
+        self.assertEqual(_room_live(db, "alley8", "c1", "run-1"), (True, "run-1"))
+        self.assertEqual(_room_live(db, "alley8", "c1", "run-0"), (False, "run-1"))
         self.assertEqual(_room_live(db, "word_match", "c1"), (False, None))
 
     def test_size_is_capped_and_expired_entries_go_first(self):
@@ -196,19 +196,19 @@ class RoomLiveCacheTests(unittest.TestCase):
     def test_stop_release_and_start_drop_the_cached_room(self):
         db, svc = build_world()
         db.put("gameModules", "mod1", {})  # unused; start of a built-in needs no module
-        _room_live(db, "fraction_blitz", "c1")
+        _room_live(db, "alley8", "c1")
         self.assertEqual(db.room_reads(), 1)
-        svc.stop_game(TEACHER, "fraction_blitz", {"class_id": "c1"})
+        svc.stop_game(TEACHER, "alley8", {"class_id": "c1"})
         reads_after_stop = db.room_reads()
-        self.assertEqual(_room_live(db, "fraction_blitz", "c1"), (False, "run-1"))
+        self.assertEqual(_room_live(db, "alley8", "c1"), (False, "run-1"))
         self.assertEqual(db.room_reads(), reads_after_stop + 1, "stop must drop the cache entry")
         # release_game on a room that is running again.
-        db.put("gameRooms", "fraction_blitz__c1", {**db.rows["gameRooms"]["fraction_blitz__c1"], "status": "running"})
+        db.put("gameRooms", "alley8__c1", {**db.rows["gameRooms"]["alley8__c1"], "status": "running"})
         _clear_room_cache()
-        _room_live(db, "fraction_blitz", "c1")
-        svc.release_game(TEACHER, "fraction_blitz", {"class_id": "c1"})
+        _room_live(db, "alley8", "c1")
+        svc.release_game(TEACHER, "alley8", {"class_id": "c1"})
         before = db.room_reads()
-        self.assertEqual(_room_live(db, "fraction_blitz", "c1")[0], False)
+        self.assertEqual(_room_live(db, "alley8", "c1")[0], False)
         self.assertEqual(db.room_reads(), before + 1, "release must drop the cache entry")
 
 
@@ -219,36 +219,36 @@ class RoomStatusAndSyncTests(unittest.TestCase):
 
     def test_room_status_returns_only_status(self):
         db, svc = build_world()
-        result = svc.get_room_status(S1, "fraction_blitz", "c1")
+        result = svc.get_room_status(S1, "alley8", "c1")
         self.assertEqual(result, {"status": "running"})
         self.assertNotIn("1234", str(result))
         self.assertNotIn("학생", str(result))
-        self.assertEqual(svc.get_room_status(TEACHER, "fraction_blitz", "c1"), {"status": "running"})
+        self.assertEqual(svc.get_room_status(TEACHER, "alley8", "c1"), {"status": "running"})
 
     def test_room_status_denials(self):
         db, svc = build_world()
         with self.assertRaises(IdentityError) as error:  # same class, never joined this run (stale run_id)
-            svc.get_room_status(S2, "fraction_blitz", "c1")
+            svc.get_room_status(S2, "alley8", "c1")
         self.assertEqual((error.exception.status, error.exception.code), (403, "ROOM_NOT_JOINED"))
         with self.assertRaises(IdentityError) as error:  # other class
-            svc.get_room_status(S3, "fraction_blitz", "c1")
+            svc.get_room_status(S3, "alley8", "c1")
         self.assertEqual(error.exception.status, 403)
         with self.assertRaises(IdentityError) as error:
             svc.get_room_status(S1, "word_match", "c1")
         self.assertEqual((error.exception.status, error.exception.code), (404, "ROOM_NOT_FOUND"))
         with self.assertRaises(IdentityError) as error:
-            svc.get_room_status(None, "fraction_blitz", "c1")
+            svc.get_room_status(None, "alley8", "c1")
         self.assertEqual(error.exception.status, 401)
 
     def test_room_status_after_stop_and_restart(self):
         db, svc = build_world()
-        svc.stop_game(TEACHER, "fraction_blitz", {"class_id": "c1"})
-        self.assertEqual(svc.get_room_status(S1, "fraction_blitz", "c1"), {"status": "stopped"})
+        svc.stop_game(TEACHER, "alley8", {"class_id": "c1"})
+        self.assertEqual(svc.get_room_status(S1, "alley8", "c1"), {"status": "stopped"})
         # A new run (new code) leaves the earlier participant behind.
-        room = db.rows["gameRooms"]["fraction_blitz__c1"]
+        room = db.rows["gameRooms"]["alley8__c1"]
         room.update(status="running", run_id="run-2")
         with self.assertRaises(IdentityError) as error:
-            svc.get_room_status(S1, "fraction_blitz", "c1")
+            svc.get_room_status(S1, "alley8", "c1")
         self.assertEqual(error.exception.code, "ROOM_NOT_JOINED")
 
     def test_room_status_revoked_shared_copy(self):
@@ -261,13 +261,13 @@ class RoomStatusAndSyncTests(unittest.TestCase):
 
     def test_sync_room_stops_students_but_not_teachers(self):
         db, svc = build_world()
-        self.assertTrue(svc.sync_room(S1, "fraction_blitz", {"class_id": "c1", "participant_state": {"a": 1}})["success"])
-        svc.stop_game(TEACHER, "fraction_blitz", {"class_id": "c1"})
+        self.assertTrue(svc.sync_room(S1, "alley8", {"class_id": "c1", "participant_state": {"a": 1}})["success"])
+        svc.stop_game(TEACHER, "alley8", {"class_id": "c1"})
         with self.assertRaises(IdentityError) as error:
-            svc.sync_room(S1, "fraction_blitz", {"class_id": "c1", "participant_state": {"a": 2}})
+            svc.sync_room(S1, "alley8", {"class_id": "c1", "participant_state": {"a": 2}})
         self.assertEqual((error.exception.status, error.exception.code, str(error.exception)),
                          (400, "ROOM_STOPPED", "게임이 종료되었습니다."))
-        result = svc.sync_room(TEACHER, "fraction_blitz", {"class_id": "c1", "state_delta": {"b": 1}})
+        result = svc.sync_room(TEACHER, "alley8", {"class_id": "c1", "state_delta": {"b": 1}})
         self.assertEqual(result["status"], "stopped")
 
 
@@ -349,7 +349,7 @@ class RoomStopEmulatorTests(GameEmulatorFixture, unittest.TestCase):
         _clear_room_cache()
         self.addCleanup(_clear_room_cache)
 
-    def world(self, game_id="fraction_blitz"):
+    def world(self, game_id="alley8"):
         teacher = self.register_teacher("stop")
         room = self.create_class(teacher)
         student = self.create_student(teacher, room["id"], name="합성 학생 하나", number="01")
@@ -360,17 +360,17 @@ class RoomStopEmulatorTests(GameEmulatorFixture, unittest.TestCase):
             self.assertEqual(self.call(f"/api/games/{game_id}/library-add", "POST", {}, teacher["cookie"])[0], 200)
         return teacher, room["id"], student, other
 
-    def start(self, teacher, class_id, game_id="fraction_blitz"):
+    def start(self, teacher, class_id, game_id="alley8"):
         status, started, _ = self.call(f"/api/games/{game_id}/start", "POST", {"class_id": class_id}, teacher["cookie"])
         self.assertEqual(status, 200, started)
         return started
 
-    def join(self, student, class_id, code, game_id="fraction_blitz"):
+    def join(self, student, class_id, code, game_id="alley8"):
         status, joined, _ = self.call(f"/api/games/{game_id}/join", "POST",
                                       {"class_id": class_id, "room_code": code}, student["cookie"])
         self.assertEqual(status, 200, joined)
 
-    def room_status(self, actor, class_id, game_id="fraction_blitz"):
+    def room_status(self, actor, class_id, game_id="alley8"):
         return self.call(f"/api/games/{game_id}/room-status?class_id={class_id}", cookie=actor["cookie"])
 
     def test_room_status_for_joined_unjoined_and_other_class_students(self):
@@ -388,20 +388,20 @@ class RoomStopEmulatorTests(GameEmulatorFixture, unittest.TestCase):
         outside_class = self.create_class(outsider_teacher)
         outsider = self.create_student(outsider_teacher, outside_class["id"], name="합성 다른 학급")
         self.assertEqual(self.room_status(outsider, class_id)[0], 403)
-        status, _, _ = self.call(f"/api/games/fraction_blitz/room-status?class_id={class_id}")
+        status, _, _ = self.call(f"/api/games/alley8/room-status?class_id={class_id}")
         self.assertEqual(status, 401)
 
     def test_closing_the_room_reaches_a_joined_student_and_a_reopen_leaves_them_behind(self):
         teacher, class_id, student, _ = self.world()
         started = self.start(teacher, class_id)
         self.join(student, class_id, started["room_code"])
-        self.assertEqual(self.call(f"/api/games/fraction_blitz/stop", "POST", {"class_id": class_id}, teacher["cookie"])[0], 200)
+        self.assertEqual(self.call(f"/api/games/alley8/stop", "POST", {"class_id": class_id}, teacher["cookie"])[0], 200)
         status, body, _ = self.room_status(student, class_id)
         self.assertEqual((status, body), (200, {"status": "stopped"}))
-        status, body, _ = self.call("/api/games/fraction_blitz/sync", "POST",
+        status, body, _ = self.call("/api/games/alley8/sync", "POST",
                                     {"class_id": class_id, "participant_state": {"x": 1}}, student["cookie"])
         self.assertEqual((status, body.get("code")), (400, "ROOM_STOPPED"))
-        status, _, _ = self.call("/api/games/fraction_blitz/sync", "POST", {"class_id": class_id}, teacher["cookie"])
+        status, _, _ = self.call("/api/games/alley8/sync", "POST", {"class_id": class_id}, teacher["cookie"])
         self.assertEqual(status, 200)
         self.start(teacher, class_id)  # new run_id and code
         status, body, _ = self.room_status(student, class_id)

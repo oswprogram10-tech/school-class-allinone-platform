@@ -3,13 +3,31 @@
 Authentication, request parsing, JSON/error responses, and service behavior are
 provided by the existing API handler and are deliberately kept unchanged.
 """
+import re
 from urllib.parse import parse_qs, urlsplit
 
-# Fixed response headers for game content served from /api/games/{id}/content/*.
-GAME_CONTENT_HEADERS = (
-    ("Content-Security-Policy", "sandbox allow-scripts allow-forms"),
-    ("Cache-Control", "no-store"),
-)
+_ORIGIN = re.compile(r"^https?://[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?(?::[0-9]{1,5})?$")
+
+
+def game_content_headers(app_origin):
+    """Response headers for uploaded game content under /api/games/{id}/content/*.
+
+    The same strong policy as the game site: opaque-origin sandbox, own-file scripts only,
+    no network from the game. ``frame-ancestors`` is the app origin; a value that is not a
+    plain http(s) origin falls back to ``'none'`` (the safe side).
+    """
+    origin = app_origin if isinstance(app_origin, str) and _ORIGIN.fullmatch(app_origin) else "'none'"
+    csp = ("sandbox allow-scripts allow-forms; default-src 'self' data: blob:; script-src 'self'; "
+           "style-src 'self' 'unsafe-inline'; connect-src 'none'; "
+           f"frame-ancestors {origin}; object-src 'none'; base-uri 'none'")
+    return (
+        ("Content-Security-Policy", csp),
+        ("Cache-Control", "no-store"),
+        ("X-Content-Type-Options", "nosniff"),
+        ("Referrer-Policy", "no-referrer"),
+        # The sandboxed page has an opaque origin, so its module scripts are CORS requests.
+        ("Access-Control-Allow-Origin", "*"),
+    )
 
 
 def dispatch_game_route(handler, path, *, settings, identity_provider, game_service_provider, engine_provider, server_game_service_provider=None):
@@ -46,7 +64,7 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
             or (share_path and len(parts) in {3, 4})
             or (submission_path and len(parts) in {3, 4})
             or (len(parts) >= 5 and parts[0] == "api" and parts[1] == "games" and parts[3] == "content")
-            or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"state", "room-status", "data", "status", "mini-session", "mini-scores"})
+            or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"state", "room-status", "data", "status", "versions", "play-session", "sdk-results"})
         )
     elif is_post:
         matched = (
@@ -59,7 +77,7 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                 or (len(parts) == 4 and parts[3] == "inspect")
                 or (len(parts) == 5 and parts[4] in {"approve", "reject", "revoke", "install", "publish-share", "withdraw-share"})
             ))
-            or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"start", "stop", "release", "join", "sync", "leave", "rollback", "uninstall", "engine-ticket", "mini-score", "content-grant", "library-add", "library-remove"})
+            or (len(parts) == 4 and parts[0] == "api" and parts[1] == "games" and parts[3] in {"start", "stop", "release", "join", "sync", "leave", "rollback", "version", "uninstall", "engine-ticket", "content-grant", "library-add", "library-remove", "sdk-progress", "sdk-result"})
         )
     else:
         matched = False
@@ -76,21 +94,6 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                 actor = None
 
         svc = game_service_provider()
-
-        if len(parts) == 4 and parts[3] in {"mini-session", "mini-scores", "mini-score"}:
-            from .minigame_service import MiniGameService
-            mini = MiniGameService(identity_provider(), svc)
-            if is_get and parts[3] in {"mini-session", "mini-scores"}:
-                method = mini.session if parts[3] == "mini-session" else mini.scores
-                handler.send_json(200, method(actor, parts[2], query.get("class_id", [None])[0]))
-                return True
-            if handler.headers.get("Origin") != settings.public_origin:
-                handler.send_json(403, {"error": "허용된 웹 주소에서만 요청할 수 있습니다.", "code": "ORIGIN_REJECTED"})
-                return True
-            payload = handler.read_json(max_bytes=8 * 1024)
-            if payload is not None:
-                handler.send_json(200, mini.submit(actor, parts[2], payload))
-            return True
 
         if handler.command in {"GET", "HEAD"}:
             if norm_path == "/api/games/reports":
@@ -154,7 +157,7 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                 handler.send_response(200)
                 handler.send_header("Content-Type", content_type)
                 handler.send_header("Content-Length", str(len(data)))
-                for header_name, header_value in GAME_CONTENT_HEADERS:
+                for header_name, header_value in game_content_headers(settings.public_origin):
                     handler.send_header(header_name, header_value)
                 handler.end_headers()
                 if handler.command != "HEAD":
@@ -171,9 +174,20 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                     class_id = query.get("class_id", [""])[0]
                     handler.send_json(200, svc.get_room_status(actor, game_id, class_id))
                     return True
+                elif action == "play-session":
+                    class_id = query.get("class_id", [""])[0]
+                    handler.send_json(200, svc.get_play_session(actor, game_id, class_id))
+                    return True
+                elif action == "sdk-results":
+                    class_id = query.get("class_id", [""])[0]
+                    handler.send_json(200, svc.get_sdk_results(actor, game_id, class_id))
+                    return True
                 elif action == "data":
                     result = svc.get_module_data(actor, game_id)
                     handler.send_json(200, result)
+                    return True
+                elif action == "versions":
+                    handler.send_json(200, svc.list_module_versions(actor, game_id))
                     return True
                 elif action == "status":
                     class_id = query.get("class_id", [None])[0]
@@ -320,10 +334,16 @@ def dispatch_game_route(handler, path, *, settings, identity_provider, game_serv
                     result = svc.leave_room(actor, game_id, payload)
                 elif action == "rollback":
                     result = svc.rollback_module(actor, game_id, payload)
+                elif action == "version":
+                    result = svc.set_module_version(actor, game_id, payload)
                 elif action == "uninstall":
                     result = svc.uninstall_module(actor, game_id, payload)
                 elif action == "engine-ticket":
                     result = engine_provider().issue(actor, game_id, payload, handler.cookie_value())
+                elif action == "sdk-progress":
+                    result = svc.save_sdk_progress(actor, game_id, payload)
+                elif action == "sdk-result":
+                    result = svc.save_sdk_result(actor, game_id, payload)
                 elif action == "library-add":
                     result = svc.set_builtin_in_library(actor, game_id, True)
                 elif action == "library-remove":

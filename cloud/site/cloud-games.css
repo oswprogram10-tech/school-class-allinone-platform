@@ -147,3 +147,12 @@ body.game-console.theme-high-contrast { --console-base: #000; --console-ink: #ff
   .game-console :is(.card, button, .button, input, select, textarea, .empty-state, .console-dialog) { border: 1px solid ButtonText; box-shadow: none; }
   .game-console .console-tabs button[aria-selected="true"] { border-bottom: 3px solid Highlight; }
 }
+
+/* GAME-P2: teacher version picker inside an installed-game card */
+.game-console .version-panel { min-width: 0; margin: 8px 0 4px; padding: 12px; border-radius: 12px; box-shadow: var(--console-inset); }
+.game-console .version-panel[hidden] { display: none; }
+.game-console .version-panel p { margin: 4px 0; }
+.game-console .version-option { display: flex; align-items: flex-start; gap: 8px; margin: 6px 0; font-size: 13px; overflow-wrap: anywhere; }
+.game-console .version-option input { flex: none; margin: 3px 0 0; }
+.game-console .version-panel > button { margin-top: 8px; }
+.game-console .version-new { font-weight: 700; }

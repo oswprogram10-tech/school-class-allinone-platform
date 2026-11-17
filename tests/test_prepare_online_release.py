@@ -115,19 +115,23 @@ class RealPackageTests(unittest.TestCase):
 
     def test_zip_public_directory_and_rules_have_separate_destinations(self):
         config = json.loads((self.output / "firebase.production.json").read_text(encoding="utf-8"))
-        self.assertEqual(config["hosting"]["site"], "schoolclassscorecheck")
-        self.assertEqual(config["hosting"]["public"], "firebase/hosting")
+        app_site, game_site = config["hosting"]
+        self.assertEqual(app_site["site"], "schoolclassscorecheck")
+        self.assertEqual(app_site["public"], "firebase/hosting")
+        self.assertEqual(game_site["public"], "firebase/games-hosting")
         self.assertNotIn("firestore", config)
+        guide = (self.output / "UPLOAD-GUIDE.md").read_text(encoding="utf-8")
+        self.assertIn("--only hosting:schoolclassscorecheck ", guide)
+        self.assertNotIn("--only hosting --config", guide)
         with zipfile.ZipFile(self.output / "firebase-hosting.zip") as archive:
             names = set(archive.namelist())
             self.assertIn("firebase/hosting/index.html", names)
-            self.assertIn("firebase/hosting/game_sdk.js", names)
-            sdk = archive.read("firebase/hosting/game_sdk.js")
-            self.assertIn(b"mini-score", sdk)
-            self.assertNotIn(b"localhost", sdk)
-            self.assertNotIn(b"/api/game/score", sdk)
-            self.assertNotIn(b"STD-01", sdk)
+            # T5: no old mini-game SDK and no built-in game copies in either site.
+            self.assertNotIn("firebase/hosting/game_sdk.js", names)
+            self.assertFalse(any(x.startswith(("firebase/hosting/play/", "firebase/hosting/games/")) for x in names))
             self.assertIn("firebase.production.json", names)
+            self.assertEqual({x for x in names if x.startswith("firebase/games-hosting/")},
+                             {"firebase/games-hosting/404.html"})
             self.assertNotIn("firebase/hosting/교사용_프로그램/vote/public/index.html", names)
             self.assertFalse(any(x.startswith(("operator/", "config/", "cloud/")) for x in names))
             self.assertFalse(any(x.endswith((".py", ".db", ".sqlite3")) for x in names))
@@ -139,7 +143,7 @@ class RealPackageTests(unittest.TestCase):
             self.assertIn("cloud/service_container.py", archive.getnames())
             self.assertIn("cloud/inquiry_routes.py", archive.getnames())
             self.assertIn("cloud/game_package.py", archive.getnames())
-            self.assertIn("cloud/minigame_service.py", archive.getnames())
+            self.assertNotIn("cloud/minigame_service.py", archive.getnames())
             self.assertEqual(set(archive.getnames()), set(rows))
             for member in archive.getmembers():
                 self.assertTrue(member.isfile())
