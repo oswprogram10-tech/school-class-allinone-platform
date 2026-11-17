@@ -3283,6 +3283,7 @@ async function problemView(parent) {
     editorBox.scrollIntoView?.({block:'start'});
     fields.title.focus?.();
     async function save(id) {
+      notice('');
       const data=document();if(id)data.problem.id=id;else delete data.problem.id;
       if(!id&&p.id)data.clone_from=p.id;
       const queued=!id&&!p.id&&pendingAttachments?pendingAttachments.files():[];
@@ -3295,7 +3296,7 @@ async function problemView(parent) {
           catch(error){attachProblem='첨부 올리기에 실패했습니다('+item.name+'): '+(error.message||error)+' 문제는 저장했으니 다시 열어 첨부해 주세요.';break;}
         }
       }
-      await refresh();render('problems');
+      await refresh();await render('problems');
       if(attachProblem){showError(new Error('문제는 저장했습니다. '+attachProblem));return false;}
       notice('문제를 저장했습니다. 이미 배포된 문제와 평가 기준은 유지됩니다.');
       return true;
