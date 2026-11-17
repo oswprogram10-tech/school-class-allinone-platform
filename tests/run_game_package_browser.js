@@ -5,7 +5,7 @@
 //
 //   node tests/run_game_package_browser.js <package.zip> [--click "<button text>"]
 //
-// Checks: the iframe is sandboxed and comes from the game origin, #root inside the frame is not empty,
+// Checks: the iframe is sandboxed and comes from the game origin, the frame shows the game (#root or body),
 // the frame logs no CSP violation or error. With --click the named button is pressed in the frame; then a
 // sdk-result must reach the fake API and the shell must show "게임을 마쳤습니다.".
 // A screenshot goes to tmp/ (ignored by git) for later screen checks.
@@ -168,8 +168,9 @@ async function main() {
       if (result.exceptionDetails) throw Error(result.exceptionDetails.text || 'frame evaluation failed');
       return result.result.value;
     };
-    const rooted = await waitFor(async () => (await inFrame(`(document.getElementById('root') || {children: []}).children.length`)) > 0);
-    check(rooted, '#root inside the frame is not empty');
+    // A Vite game fills #root; a plain HTML game has no #root, so its body text must show.
+    const shown = `(() => { const root = document.getElementById('root'); if (root) return root.children.length > 0; return !!document.body && document.body.innerText.trim().length > 0; })()`;
+    check(await waitFor(async () => await inFrame(shown)), 'the frame shows the game (#root filled, or body text without #root)');
     await sleep(1500);
 
     // Screenshot of the opened game (before any click), for later screen checks.

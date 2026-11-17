@@ -4,7 +4,7 @@ submit -> scan -> review and approve -> install -> open a room -> student ticket
 -> play-session / sdk-progress / sdk-result -> teacher sdk-results -> revoke.
 
 The zip comes from the environment variable THINKGROW_GAME_PACKAGE (a path to a file made by
-`npm run package -- games/drawer-sort` in the games repository). Without it the whole module is
+`npm run package -- games/<folder>` in the games repository, any game). Without it the whole module is
 skipped, so the app's CI never depends on the games repository. The emulator tests also need
 the demo Auth+Firestore+Storage emulators.
 Only synthetic data; the scan tools are fakes.
@@ -32,7 +32,7 @@ PACKAGE_ENV = "THINKGROW_GAME_PACKAGE"
 PACKAGE_PATH = os.environ.get(PACKAGE_ENV, "").strip()
 SKIP_REASON = f"set {PACKAGE_ENV} to a package zip from the games repository to run this"
 
-# What the game sends when the student has cleared 3 of its 10 stages (stars 1, 2 and 1).
+# A result as a game would send it (the app does not check it against the game's own rules).
 RESULT = {"score": 4, "max_score": 20, "correct": 3, "total": 10, "duration_ms": 95000}
 
 FAKE_TOOLS = {
@@ -174,24 +174,27 @@ class GamePackageEmulatorTests(GameEmulatorFixture, unittest.TestCase):
         base = grant["path"].rsplit("/", 1)[0]
         status, html, headers = self.call(grant["path"])
         self.assertEqual(status, 200)
-        page = html.decode("utf-8")
-        self.assertIn('<div id="root">', page)
-        self.assertIsNone(re.search(r"<script(?![^>]*\bsrc=)", page), "no inline script in the served page")
         csp = headers["Content-Security-Policy"]
         self.assertEqual(csp, dict(game_content_headers(self.settings.public_origin))["Content-Security-Policy"])
         self.assertIn("script-src 'self';", csp)
         self.assertIn("connect-src 'none'", csp)
         self.assertEqual(headers["Cache-Control"], "no-store")
-        bundle = re.search(r'src="\./(assets/[^"]+\.js)"', page)
-        self.assertIsNotNone(bundle, page)
-        status, js, js_headers = self.call(f"{base}/{bundle.group(1)}")
-        self.assertEqual(status, 200)
-        self.assertEqual(js_headers["Content-Security-Policy"], csp)
-        self.assertIn(b"thinkgrow-game-sdk.js", js)
-        status, sdk_js, sdk_headers = self.call(f"{base}/thinkgrow-game-sdk.js")
-        self.assertEqual(status, 200)
-        self.assertEqual(sdk_headers["Content-Security-Policy"], csp)
-        self.assertIn(b"submitResult", sdk_js)
+        # Every file of the zip comes back unchanged, under the same headers. Nothing here depends
+        # on how the game is built (Vite bundle or plain files).
+        with zipfile.ZipFile(io.BytesIO(package_bytes())) as archive:
+            files = {name: archive.read(name) for name in archive.namelist() if not name.endswith("/")}
+        self.assertEqual(html, files["index.html"])
+        self.assertIsNone(re.search(r"<script(?![^>]*\bsrc=)", html.decode("utf-8")), "no inline script in the served page")
+        for name, data in sorted(files.items()):
+            if name in ("index.html", "manifest.json"):
+                continue
+            status, body, file_headers = self.call(f"{base}/{name}")
+            self.assertEqual(status, 200, name)
+            self.assertEqual(body, data, name)
+            self.assertEqual(file_headers["Content-Security-Policy"], csp, name)
+        self.assertIn(b"submitResult", files["thinkgrow-game-sdk.js"])
+        scripts = [data for name, data in files.items() if name.endswith(".js") and name != "thinkgrow-game-sdk.js"]
+        self.assertTrue(any(b"thinkgrow-game-sdk.js" in data for data in scripts), "the game loads the packaged SDK")
 
         # 6. play-session -> sdk-progress -> sdk-result, then the teacher sees it.
         status, info, _ = self.call(f"/api/games/{game_id}/play-session?class_id={class_id}", cookie=student["cookie"])
@@ -221,7 +224,7 @@ class GamePackageEmulatorTests(GameEmulatorFixture, unittest.TestCase):
         self.assertEqual(revoked["status"], "revoked")
         status, blocked, _ = self.call(grant["path"])
         self.assertEqual((status, blocked.get("code")), (403, "GAME_REVOKED"), "the old ticket must stop working")
-        status, blocked, _ = self.call(f"{base}/{bundle.group(1)}")
+        status, blocked, _ = self.call(f"{base}/thinkgrow-game-sdk.js")
         self.assertEqual((status, blocked.get("code")), (403, "GAME_REVOKED"))
         status, new_grant = self.grant_path(game_id, other, class_id)
         self.assertEqual((status, new_grant.get("code")), (403, "GAME_REVOKED"))
