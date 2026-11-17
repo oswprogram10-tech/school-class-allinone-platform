@@ -1534,6 +1534,7 @@ test('AI Authoring UI: open modal -> search standards -> inspect masked PII prev
       return {
         ok: true,
         json: async () => ({
+          releases: [{ id: 'rel1', archived: false, document: { title: '교육과정', edition: '2022' } }],
           standards: [
             { id: 'std_mock_1', code: '4과05-01', body: '증발 현상을 설명할 수 있다.', subject: '과학', grade_band: '초등 3~4학년' }
           ]
@@ -1607,7 +1608,7 @@ test('AI Authoring UI: open modal -> search standards -> inspect masked PII prev
   await vm.runInContext("problemView($('workspace'))", h.context);
 
   // 2. Click the AI Authoring button
-  const authoringBtn = all(h.elements.workspace).find(n => n.tagName === 'BUTTON' && n.textContent.includes('AI 문항 저작'));
+  const authoringBtn = all(h.elements.workspace).find(n => n.tagName === 'BUTTON' && n.textContent.includes('AI로 문항 초안 만들기'));
   assert.ok(authoringBtn, 'AI authoring modal open button should be present in problemView');
   await authoringBtn.onclick();
 
@@ -1695,6 +1696,91 @@ test('AI Authoring UI: open modal -> search standards -> inspect masked PII prev
   assert.equal(qTypeField.value, 'short_answer');
 });
 
+function aiModalHarness(curriculumPayload) {
+  const h = harness(async () => ({ ok: true, json: async () => ({}) }), null, 'teacher');
+  const classes = new Set();
+  h.context.document.body.classList = {add: c => classes.add(c), remove: c => classes.delete(c), contains: c => classes.has(c), toggle: (c, on) => { if (on === undefined) on = !classes.has(c); if (on) classes.add(c); else classes.delete(c); return on; }};
+  h.context.fetch = async (url) => {
+    if (url.includes('curriculum')) return { ok: true, json: async () => curriculumPayload };
+    return { ok: true, json: async () => [] };
+  };
+  h.classes = classes;
+  return h;
+}
+const aiOpenBtn = h => all(h.elements.workspace).find(n => n.tagName === 'BUTTON' && n.textContent === 'AI로 문항 초안 만들기');
+const aiBackdrop = h => all(h.elements.workspace).find(n => (n.className || '').includes('ai-authoring-backdrop'));
+
+test('AI Authoring UI: the dialog sits inside a backdrop, closes on backdrop click or Esc and restores the page', async () => {
+  const h = aiModalHarness({ releases: [{ id: 'r1', archived: false, document: { title: 't', edition: 'e' } }], standards: [] });
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  assert.ok(!all(h.elements.workspace).some(n => /\(4A\)|[\u{1F916}\u{1F50D}\u{1F4CB}\u{1F504}]/u.test(n.textContent || '')), 'no dev tag or emoji in the problem bank view');
+  await aiOpenBtn(h).onclick();
+  const backdrop = aiBackdrop(h);
+  assert.ok(backdrop, 'backdrop exists');
+  const dialog = backdrop.children.find(n => (n.className || '').includes('ai-authoring-modal'));
+  assert.ok(dialog, 'dialog is a child of the backdrop');
+  assert.ok(h.classes.has('credential-modal-open'));
+  assert.ok(all(dialog).some(n => n.tagName === 'H2' && n.textContent === 'AI로 문항 초안 만들기'));
+  // A click that did not start on the backdrop itself must not close it.
+  backdrop.onclick({ target: dialog });
+  assert.ok(aiBackdrop(h));
+  let prevented = false;
+  dialog.onkeydown({ key: 'Escape', preventDefault() { prevented = true; } });
+  assert.ok(prevented);
+  assert.equal(aiBackdrop(h), undefined);
+  assert.equal(h.classes.has('credential-modal-open'), false, 'body class removed on close');
+  await aiOpenBtn(h).onclick();
+  const again = aiBackdrop(h);
+  again.onclick({ target: again });
+  assert.equal(aiBackdrop(h), undefined);
+  assert.equal(h.classes.has('credential-modal-open'), false);
+});
+
+test('AI Authoring UI: without in-use curriculum data the buttons are disabled and a register button goes to the curriculum view', async () => {
+  const h = aiModalHarness({ releases: [{ id: 'r1', archived: true, document: { title: 't', edition: 'e' } }], standards: [] });
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  await aiOpenBtn(h).onclick();
+  const modal = all(h.elements.workspace).find(n => (n.className || '').includes('ai-authoring-modal'));
+  assert.ok(all(modal).some(n => (n.textContent || '').includes('교육과정 자료가 없어 지금은 문항 초안을 만들 수 없습니다. 먼저 성취기준이 담긴 교육과정 자료를 등록해 주세요.')));
+  const search = all(modal).find(n => n.tagName === 'BUTTON' && n.textContent.includes('성취기준 조회'));
+  const step1 = all(modal).find(n => n.tagName === 'BUTTON' && n.textContent.includes('1단계'));
+  assert.equal(search.disabled, true);
+  assert.equal(step1.disabled, true);
+  const go = all(modal).find(n => n.tagName === 'BUTTON' && n.textContent === '교육과정 자료 등록하러 가기');
+  assert.ok(go);
+  assert.ok((go.className || '').includes('button-primary'));
+  assert.ok(all(modal).some(n => (n.className || '').includes('ai-authoring-history-list')), 'history area still shown');
+  const navigated = [];
+  h.context.render = async v => { navigated.push(v); };
+  await go.onclick();
+  assert.deepEqual(navigated, ['curriculum']);
+  assert.equal(aiBackdrop(h), undefined);
+});
+
+test('AI Authoring UI: grade band and subject are prefilled from the problem being edited and offer lists', async () => {
+  const payload = { releases: [{ id: 'r1', archived: false, document: { title: 't', edition: 'e' } }], standards: [] };
+  const h = aiModalHarness(payload);
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  await openNewProblem(h);
+  const grade = all(h.elements.workspace).find(n => n.name === 'grade');
+  const subj = all(h.elements.workspace).find(n => n.name === 'subject');
+  grade.value = '7'; subj.value = '수학';
+  await aiOpenBtn(h).onclick();
+  const modal = all(h.elements.workspace).find(n => (n.className || '').includes('ai-authoring-modal'));
+  assert.equal(all(modal).find(n => n.name === 'authoringGradeBand').value, '중학교 1~3학년');
+  assert.equal(all(modal).find(n => n.name === 'authoringSubject').value, '수학');
+  const lists = all(modal).filter(n => n.tagName === 'DATALIST');
+  assert.ok(lists.some(n => n.children.length === 5), 'five grade bands');
+  assert.ok(lists.some(n => n.children.some(o => o.value === '수학')));
+  // Without an open editor the previous defaults remain.
+  const h2 = aiModalHarness(payload);
+  await vm.runInContext("problemView($('workspace'))", h2.context);
+  await aiOpenBtn(h2).onclick();
+  const modal2 = all(h2.elements.workspace).find(n => (n.className || '').includes('ai-authoring-modal'));
+  assert.equal(all(modal2).find(n => n.name === 'authoringGradeBand').value, '초등 3~4학년');
+  assert.equal(all(modal2).find(n => n.name === 'authoringSubject').value, '과학');
+});
+
 test('AI Authoring UI: teacher unlinked draft history listing, load, and deletion', async () => {
   const requests = [];
   let deletedJobId = null;
@@ -1762,7 +1848,7 @@ test('AI Authoring UI: teacher unlinked draft history listing, load, and deletio
   };
 
   await vm.runInContext("problemView($('workspace'))", h.context);
-  const openModalBtn = all(h.elements.workspace).find(n => n.tagName === 'BUTTON' && n.textContent.includes('성취기준 AI 문항 저작'));
+  const openModalBtn = all(h.elements.workspace).find(n => n.tagName === 'BUTTON' && n.textContent.includes('AI로 문항 초안 만들기'));
   assert.ok(openModalBtn);
   await openModalBtn.onclick();
 

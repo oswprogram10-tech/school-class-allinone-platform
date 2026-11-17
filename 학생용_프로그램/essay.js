@@ -2876,7 +2876,7 @@ async function problemView(parent) {
   list.append(topActions);
   let currentFields=null;
   topActions.append(button('새 문제 만들기',()=>editor()));
-  topActions.append(button('🤖 성취기준 AI 문항 저작 (4A)', () => openAIAuthoringModal(parent, editor, () => (!editorBox.hidden&&currentFields)?{grade:currentFields.grade.value,subject:currentFields.subject.value}:{grade:'',subject:''}), true));
+  topActions.append(button('AI로 문항 초안 만들기', () => openAIAuthoringModal(parent, editor, () => (!editorBox.hidden&&currentFields)?{grade:currentFields.grade.value,subject:currentFields.subject.value}:{grade:'',subject:''}), true));
   if(drafts.length){
     const draftRow=el('div',null,{className:'problem-list-actions problem-draft-actions'});
     drafts.forEach(d=>draftRow.append(button('임시저장 불러오기 · '+(d.document.problem?.title||'제목 없음'),()=>editor({...d.document.problem,rubrics:d.document.rubrics,learning:d.document.learning}),true)));
@@ -3308,15 +3308,29 @@ async function openAIAuthoringModal(parent, editorCallback, current = () => ({gr
   notice('');
   const root = $('workspace') || parent;
   const previousFocus = document.activeElement;
-  const backdrop = el('div', null, {className: 'credential-modal-backdrop'});
-  const dialog = el('section', null, {className: 'credential-modal ai-authoring-modal', role: 'dialog', ariaModal: 'true', ariaLabel: '성취기준 기반 AI 문항 저작'});
+  // The standards are required (the server rejects drafts without them), so
+  // check up front whether any in-use curriculum release exists.
+  let noCurriculum = false;
+  try {
+    const rel = await api('curriculum');
+    noCurriculum = Array.isArray(rel?.releases) && !rel.releases.some(r => !r.archived);
+  } catch { noCurriculum = false; }
+  const backdrop = el('div', null, {className: 'credential-modal-backdrop ai-authoring-backdrop'});
+  const dialog = el('section', null, {className: 'credential-modal ai-authoring-modal', role: 'dialog', ariaModal: 'true', ariaLabel: 'AI로 문항 초안 만들기', tabIndex: -1});
   dialog.style.maxWidth = '850px';
   dialog.style.maxHeight = '90vh';
   dialog.style.overflowY = 'auto';
 
   const header = el('div', null, {style: 'display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; border-bottom:1px solid #e2e8f0; padding-bottom:8px;'});
-  header.append(el('h2', '🤖 성취기준 기반 AI 문항 저작 (4A)'), button('✕ 닫기', () => dismiss(), true));
+  header.append(el('h2', 'AI로 문항 초안 만들기'), button('닫기', () => dismiss(), true));
   dialog.append(header);
+  let goCurriculumBtn = null;
+  if (noCurriculum) {
+    const warn = el('div', null, {className: 'ai-authoring-warning', role: 'alert', style: 'background:#fff7ed; border:1px solid #fdba74; border-radius:8px; padding:12px; margin-bottom:12px;'});
+    goCurriculumBtn = button('교육과정 자료 등록하러 가기', () => { dismiss(); render('curriculum'); });
+    add(warn, el('p', '교육과정 자료가 없어 지금은 문항 초안을 만들 수 없습니다. 먼저 성취기준이 담긴 교육과정 자료를 등록해 주세요.', {style: 'margin:0 0 8px; font-weight:600;'}), goCurriculumBtn);
+    dialog.append(warn);
+  }
 
   const intro = el('p', '선생님이 검수한 공식 국가 교육과정 성취기준과 수업·탐구 자료를 기반으로 7가지 문항 초안을 생성합니다. 생성된 문항은 미발행 초안(draft)으로 편집기에 연동되며, 교사의 최종 점검을 거쳐야 배포할 수 있습니다.', {className: 'muted'});
   dialog.append(intro);
@@ -3326,8 +3340,23 @@ async function openAIAuthoringModal(parent, editorCallback, current = () => ({gr
     {className: 'muted'}));
 
   const formBox = el('div', null, {className: 'ai-authoring-form'});
-  const gradeBand = field(formBox, '학년군', 'authoringGradeBand', '초등 3~4학년', 'text');
-  const subject = field(formBox, '교과', 'authoringSubject', '과학', 'text');
+  const GRADE_BAND_OPTIONS = ['초등 1~2학년', '초등 3~4학년', '초등 5~6학년', '중학교 1~3학년', '고등학교'];
+  const bandOfGrade = g => {
+    const n = parseInt(g, 10);
+    if (!(n >= 1 && n <= 12)) return '';
+    return n <= 2 ? GRADE_BAND_OPTIONS[0] : n <= 4 ? GRADE_BAND_OPTIONS[1] : n <= 6 ? GRADE_BAND_OPTIONS[2] : n <= 9 ? GRADE_BAND_OPTIONS[3] : GRADE_BAND_OPTIONS[4];
+  };
+  let editing = {grade: '', subject: ''};
+  try { editing = current() || editing; } catch { /* editor not open */ }
+  const gradeBand = field(formBox, '학년군', 'authoringGradeBand', bandOfGrade(editing.grade) || '초등 3~4학년', 'text');
+  const subject = field(formBox, '교과', 'authoringSubject', (editing.subject || '').trim() || '과학', 'text');
+  gradeBand.setAttribute('list', 'ai-authoring-gradeband-options');
+  subject.setAttribute('list', 'ai-authoring-subject-options');
+  const bandList = el('datalist', null, {id: 'ai-authoring-gradeband-options'});
+  GRADE_BAND_OPTIONS.forEach(v => bandList.append(el('option', null, {value: v})));
+  const subjectOptionList = el('datalist', null, {id: 'ai-authoring-subject-options'});
+  SUBJECT_OPTIONS.forEach(v => subjectOptionList.append(el('option', null, {value: v})));
+  formBox.append(bandList, subjectOptionList);
 
   const qTypeField = field(formBox, '문항 유형', 'authoringQType', '', 'select');
   [
@@ -3405,8 +3434,13 @@ async function openAIAuthoringModal(parent, editorCallback, current = () => ({gr
     }
   }
   stdSearchInput.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); searchStandards(); } };
-  stdSection.append(button('성취기준 조회하기', searchStandards, true));
-  searchStandards();
+  const stdSearchBtn = button('성취기준 조회하기', searchStandards, true);
+  stdSection.append(stdSearchBtn);
+  if (noCurriculum) {
+    stdSearchBtn.disabled = true;
+    stdSearchInput.disabled = true;
+    stdSearchResults.replaceChildren(el('p', '등록된 교육과정 자료가 없어 성취기준을 조회할 수 없습니다.', {className: 'muted'}));
+  } else searchStandards();
 
   // Source text & Requirements
   const sourceText = field(formBox, '제시문 / 탐구 활동 자료 (외부 AI 분석용 데이터)', 'authoringSource', '', 'textarea');
@@ -3424,7 +3458,7 @@ async function openAIAuthoringModal(parent, editorCallback, current = () => ({gr
   const resultBox = card(dialog, '2단계: AI 문항 초안 결과 (Drafts)');
   resultBox.hidden = true;
 
-  const previewBtn = button('🔍 1단계: 전송 데이터 및 개인정보 검토하기', async () => {
+  const previewBtn = button('1단계: 전송 데이터 및 개인정보 검토하기', async () => {
     if (selectedStandards.size === 0) {
       throw Error('연결할 성취기준을 하나 이상 선택해 주세요.');
     }
@@ -3457,15 +3491,15 @@ async function openAIAuthoringModal(parent, editorCallback, current = () => ({gr
 
     const inspectCard = el('div', null, {style: 'margin:10px 0; border:1px solid #cbd5e1; border-radius:6px; padding:10px; background:#fff;'});
     add(inspectCard,
-      el('h4', '📄 전송될 참고 자료 (개인정보 마스킹 완료)', {style: 'margin-bottom:6px;'}),
+      el('h4', '전송될 참고 자료 (개인정보 마스킹 완료)', {style: 'margin-bottom:6px;'}),
       el('pre', maskedSource, {className: 'ai-authoring-masked-source', style: 'max-height:140px; overflow-y:auto; background:#f8fafc; padding:8px; border-radius:4px; font-size:12px; white-space:pre-wrap; border:1px solid #e2e8f0;'}),
-      el('h4', '📋 전송될 교사 요구사항', {style: 'margin-top:10px; margin-bottom:6px;'}),
+      el('h4', '전송될 교사 요구사항', {style: 'margin-top:10px; margin-bottom:6px;'}),
       el('pre', maskedRequirements, {className: 'ai-authoring-masked-reqs', style: 'max-height:100px; overflow-y:auto; background:#f8fafc; padding:8px; border-radius:4px; font-size:12px; white-space:pre-wrap; border:1px solid #e2e8f0;'})
     );
 
     const guideCard = el('div', null, {style: 'background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:10px; margin:8px 0; font-size:13px; line-height:1.6;'});
     add(guideCard,
-      el('strong', '🛡️ 개인정보 보호 및 프롬프트 인젝션 방어 안내:'),
+      el('strong', '개인정보 보호 및 프롬프트 인젝션 방어 안내:'),
       el('p', `• 학생 개인정보 마스킹: ${redactionNotice}`),
       el('p', '• 제시문 및 요구사항 텍스트는 프롬프트 지시문이 아닌 비실행 분석 데이터로 격리되어 AI에 전달됩니다.'),
       el('p', `• 예상 토큰 사용량: 약 ${(prev.estimate && prev.estimate.total_tokens) || 0} 토큰 (추정치 - 실제 생성 시 실제 사용량으로 기록됩니다).`)
@@ -3481,7 +3515,7 @@ async function openAIAuthoringModal(parent, editorCallback, current = () => ({gr
 
     const agreeCheck = field(previewBox, '위 전송 데이터(마스킹된 지문 및 요구사항), 검수된 성취기준 및 개인정보 마스킹 결과를 확인하였으며 AI 문항 초안 생성을 요청합니다.', 'aiAuthoringAgree', '', 'checkbox');
 
-    previewBox.append(button('✨ 2단계: AI 문항 초안 생성 요청하기', async () => {
+    previewBox.append(button('2단계: AI 문항 초안 생성 요청하기', async () => {
       if (!agreeCheck.checked) {
         throw Error('전송 데이터 및 개인정보 검토 확인 체크박스에 동의해 주세요.');
       }
@@ -3501,7 +3535,7 @@ async function openAIAuthoringModal(parent, editorCallback, current = () => ({gr
 
       resultBox.replaceChildren();
       resultBox.append(
-        el('h3', `🎉 AI 문항 초안 생성 완료 (${gen.count}개)`),
+        el('h3', `AI 문항 초안 생성 완료 (${gen.count}개)`),
         el('p', `토큰 사용량: ${gen.usage.total_tokens || 0} 토큰 ${gen.usage.is_estimate ? '(추정치)' : '(실제 사용량)'}`, {className: 'muted'}),
         el('p', '※ 생성된 문항은 발행되지 않은 작성 중(draft) 초안입니다. [편집기에 불러오기]를 눌러 교사가 내용을 검토·수정하고, 문제 저장 후 교육과정 점검표를 확인해야 배포할 수 있습니다.', {style: 'color:#047857; font-weight:600;'})
       );
@@ -3521,7 +3555,7 @@ async function openAIAuthoringModal(parent, editorCallback, current = () => ({gr
           ansBox
         );
 
-        itemCard.append(button('📝 이 초안을 문제 편집기에 불러와 검토·저장하기', () => {
+        itemCard.append(button('이 초안을 문제 편집기에 불러와 검토·저장하기', () => {
           dismiss();
           editorCallback(item);
           notice(`AI 문항 초안(${item.title})을 문제 편집기에 불러왔습니다. 내용과 기준을 검토한 후 [문제 저장]을 눌러주세요.`);
@@ -3532,10 +3566,11 @@ async function openAIAuthoringModal(parent, editorCallback, current = () => ({gr
     }));
   });
 
+  if (noCurriculum) previewBtn.disabled = true;
   dialog.append(previewBtn);
 
   // History & Management Section for Teacher
-  const historyCard = card(dialog, '📋 이전 AI 저작 이력 및 초안 관리');
+  const historyCard = card(dialog, '이전 AI 저작 이력 및 초안 관리');
   add(historyCard, el('p', '학급 미연결 초안은 여기서 직접 삭제할 수 있습니다. 학급 연결 초안은 보존 정책의 승인된 삭제 절차로만 삭제할 수 있으며, 이력에서 다시 불러오는 것은 가능합니다.', {className: 'muted'}));
 
   const historyList = el('div', null, {className: 'ai-authoring-history-list', style: 'margin-top:8px; max-height:220px; overflow-y:auto; border:1px solid #e2e8f0; border-radius:6px; padding:6px; background:#fff;'});
@@ -3569,7 +3604,7 @@ async function openAIAuthoringModal(parent, editorCallback, current = () => ({gr
             if (detail && detail.items && detail.items.length) {
               resultBox.hidden = false;
               resultBox.replaceChildren(
-                el('h3', `🎉 AI 문항 초안 불러오기 완료 (${detail.items.length}개)`),
+                el('h3', `AI 문항 초안 불러오기 완료 (${detail.items.length}개)`),
                 el('p', `생성 일시: ${stamp(detail.created_at)} · 유형: ${detail.question_type}`, {className: 'muted'})
               );
               detail.items.forEach((item, index) => {
@@ -3583,7 +3618,7 @@ async function openAIAuthoringModal(parent, editorCallback, current = () => ({gr
                   el('p', `유형: ${item.question_type} · 성취기준: ` + (item.learning?.standards || []).map(s => s.code).join(', ')),
                   bodyBox,
                   ansBox,
-                  button('📝 이 초안을 문제 편집기에 불러와 검토·저장하기', () => {
+                  button('이 초안을 문제 편집기에 불러와 검토·저장하기', () => {
                     dismiss();
                     editorCallback(item);
                     notice(`AI 문항 초안(${item.title})을 문제 편집기에 불러왔습니다. 내용과 기준을 검토한 후 [문제 저장]을 눌러주세요.`);
@@ -3627,20 +3662,40 @@ async function openAIAuthoringModal(parent, editorCallback, current = () => ({gr
     }
   }
 
-  add(historyCard, button('🔄 저작 이력 새로고침', loadHistory, true), historyList);
+  add(historyCard, button('저작 이력 새로고침', loadHistory, true), historyList);
   loadHistory();
 
   function dismiss() {
     backdrop.remove();
-    dialog.remove();
+    document.body.classList?.remove('credential-modal-open');
     if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
   }
 
-  backdrop.onclick = dismiss;
-  dialog.onkeydown = (e) => { if (e.key === 'Escape') dismiss(); };
+  backdrop.onclick = (e) => { if (e.target === backdrop) dismiss(); };
+  dialog.onkeydown = (e) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      dismiss();
+      return;
+    }
+    if (e.key !== 'Tab') return;
+    const focusable = Array.from(dialog.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+    if (!focusable.length) {
+      e.preventDefault();
+      dialog.focus?.();
+    } else if (e.shiftKey && document.activeElement === focusable[0]) {
+      e.preventDefault();
+      focusable[focusable.length - 1].focus();
+    } else if (!e.shiftKey && document.activeElement === focusable[focusable.length - 1]) {
+      e.preventDefault();
+      focusable[0].focus();
+    }
+  };
 
-  root.append(backdrop, dialog);
-  gradeBand.focus();
+  backdrop.append(dialog);
+  root.append(backdrop);
+  document.body.classList?.add('credential-modal-open');
+  (goCurriculumBtn || gradeBand).focus?.();
 }
 async function assignmentView(parent) {
   if(!classId){const only=foldCard(parent,'새 과제 배포',true);empty(only,'학급을 먼저 선택해 주세요.');return;}
