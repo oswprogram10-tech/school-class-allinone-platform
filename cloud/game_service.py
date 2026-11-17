@@ -333,6 +333,24 @@ def _version_state(db, version_id, tx=None):
     return _pointer_cached(db, "version", version_id, load, tx)
 
 
+def _latest_product_version_id(db, product_id, tx=None):
+    def load_latest():
+        product_snap = db.collection(GAME_PRODUCTS).document(product_id).get(transaction=tx)
+        return (product_snap.to_dict() or {}).get("latest_version_id") if product_snap.exists else None
+    return _pointer_cached(db, "product", product_id, load_latest, tx)
+
+
+def _latest_approved_version(db, product_id):
+    """Newest approved version string of a product (cached reads), or None."""
+    version_id = _latest_product_version_id(db, product_id)
+    if not isinstance(version_id, str) or not version_id:
+        return None
+    state = _version_state(db, version_id)
+    if (not state or state.get("status") != "approved" or state.get("product_id") != product_id):
+        return None
+    return state.get("version")
+
+
 def _resolve_pointer(db, module_doc, tx=None, full=True):
     """Version a product-pointer install currently points at.
 
@@ -356,10 +374,7 @@ def _resolve_pointer(db, module_doc, tx=None, full=True):
             raise revoked()
         version_id = _version_doc_id(product_id, pinned)
     else:
-        def load_latest():
-            product_snap = db.collection(GAME_PRODUCTS).document(product_id).get(transaction=tx)
-            return (product_snap.to_dict() or {}).get("latest_version_id") if product_snap.exists else None
-        version_id = _pointer_cached(db, "product", product_id, load_latest, tx)
+        version_id = _latest_product_version_id(db, product_id, tx)
         if not isinstance(version_id, str) or not version_id:
             raise revoked()
     state = _version_state(db, version_id, tx)
@@ -1225,6 +1240,12 @@ class GameService:
             if previous_version and previous_version != installed.get("version"):
                 backup = self.db.collection("gameModuleBackups").document(f"{key}__{previous_version}").get()
                 has_rollback = backup.exists
+            legacy_private = bool(
+                installed and not spec and installed.get("runtime_type", "static") == "static"
+                and not is_pointer and installed.get("source_type") != "approved_catalog"
+                and not installed.get("catalog_id")  # old catalog copies may lack source_type
+                and (installed.get("legacy_private")
+                     or (not installed.get("submission_id") and not installed.get("shared_from"))))
             shared_from = installed.get("shared_from") if installed else None
             shared_share_id = shared_from.get("share_id") if isinstance(shared_from, dict) else None
 
@@ -1261,6 +1282,11 @@ class GameService:
                 **({"follow": (installed.get("product_ref") or {}).get("follow"),
                     "pinned_version": (installed.get("product_ref") or {}).get("pinned_version")}
                    if is_pointer else {}),
+                **({"latest_version": _latest_approved_version(
+                        self.db, (installed.get("product_ref") or {}).get("product_id"))
+                    if isinstance((installed.get("product_ref") or {}).get("product_id"), str) else None}
+                   if is_pointer else {}),
+                **({"legacy_private": True} if legacy_private else {}),
             })
 
         return {
@@ -4502,7 +4528,8 @@ class GameService:
             "previous_version": None if outcome.get("already_installed") else doc_data.get("previous_version"),
             "already_installed": bool(outcome.get("already_installed")),
             "submission_id": (extra_fields or {}).get("submission_id"),
-            **({"legacy_private": True} if assessment_override is None else {}),
+            **({"legacy_private": True} if (assessment_override is None
+                                           and assessment["source_type"] != "approved_catalog") else {}),
         }
 
     def serve_module_content(self, game_id, subpath, *, record_download=True):

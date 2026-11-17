@@ -17,6 +17,13 @@ It only reads game records (submissions, shares, modules, products, versions). I
 never reads or prints student names, answers or other class data, and the report
 lists ids and counts only.
 
+Safety (GAME-P2)
+- ``--apply`` keeps the old per-copy fields it removes in the pointer's ``legacy_copy``.
+- ``--revert`` (dry run unless ``--apply`` is also given) restores those old documents from
+  ``legacy_copy``. Products, versions and shared artifacts are left in place.
+- Writing to a real project (``--apply`` without ``FIRESTORE_EMULATOR_HOST``) needs
+  ``--project-confirm <project id>`` equal to ``GCLOUD_PROJECT``; otherwise exit code 2.
+
 It runs only against the Firebase emulator (``FIRESTORE_EMULATOR_HOST``) or when
 ``GCLOUD_PROJECT`` is set explicitly.
 """
@@ -35,6 +42,9 @@ from cloud import game_service as gs  # noqa: E402
 from cloud.identity import IdentityError  # noqa: E402
 
 MIGRATED_STATUSES = ("approved", "revoked")
+LEGACY_COPY_FIELDS = ("storage_layout", "storage_prefix", "package_bytes", "package_hash",
+                      "version", "entry_file", "endpoints")
+REVERT_DROP_FIELDS = ("product_ref", "migrated_from_layout", "migrated_at", "legacy_copy")
 
 
 def _skip(report, section, doc_id, reason):
@@ -156,6 +166,10 @@ def _migrate_modules(service, apply, report, plan):
         if gs._is_pointer(module):
             section["already_migrated"] += 1
             continue
+        if (not module.get("submission_id") and not module.get("shared_from")) or module.get("legacy_private"):
+            section["catalog_copies" if (module.get("source_type") == "approved_catalog"
+                                       or module.get("catalog_id"))
+                    else "legacy_private"] += 1
         submission_id = module.get("submission_id")
         shared_from = module.get("shared_from") if isinstance(module.get("shared_from"), dict) else {}
         if not submission_id and shared_from.get("share_id"):
@@ -179,7 +193,9 @@ def _migrate_modules(service, apply, report, plan):
             continue
         pointer = {key: value for key, value in module.items()
                    if key not in {"storage_prefix", "package_bytes"}}
+        legacy_copy = {key: module[key] for key in LEGACY_COPY_FIELDS if key in module}
         pointer.update({
+            "legacy_copy": legacy_copy,
             "storage_layout": gs.PRODUCT_POINTER_LAYOUT,
             "product_ref": {"product_id": target["product_id"], "follow": "pinned",
                             "pinned_version": target["version"]},
@@ -190,18 +206,56 @@ def _migrate_modules(service, apply, report, plan):
         section["migrated"] += 1
 
 
+def _count_legacy_shares(service, report):
+    ids = sorted(snap.id for snap in service.db.collection("gameShares").stream()
+                 if not (snap.to_dict() or {}).get("source_submission_id"))
+    report["shares"]["legacy_without_submission"] = {"count": len(ids), "ids": ids}
+
+
+def revert(service, apply=False):
+    """Restore pre-migration module documents from ``legacy_copy``; count-only report."""
+    report = {
+        "mode": "revert-apply" if apply else "revert-dry-run",
+        "modules": {"to_revert": 0, "reverted": 0, "skipped": []},
+        "kept": "products, versions and shared artifacts are left in place (reused by a later migration)",
+    }
+    for snap in service.db.collection("gameModules").stream():
+        module = snap.to_dict() or {}
+        if not gs._is_pointer(module) or not module.get("migrated_from_layout"):
+            continue
+        legacy = module.get("legacy_copy")
+        if not isinstance(legacy, dict) or not legacy:
+            _skip(report, "modules", snap.id, "no_legacy_copy")
+            continue
+        report["modules"]["to_revert"] += 1
+        if not apply:
+            continue
+        restored = {key: value for key, value in module.items() if key not in REVERT_DROP_FIELDS}
+        restored.update(legacy)
+        if "storage_layout" not in legacy:
+            restored.pop("storage_layout", None)
+        service.db.collection("gameModules").document(snap.id).set(restored)
+        report["modules"]["reverted"] += 1
+    if apply:
+        gs._clear_pointer_cache()
+    return report
+
+
 def run(service, apply=False):
     """Plan (and with ``apply`` perform) the migration; returns a count-only report."""
     report = {
         "mode": "apply" if apply else "dry-run",
+        "shares": {},
         "submissions": {"to_migrate": 0, "already_migrated": 0, "migrated": 0, "skipped": []},
         "products": {"to_migrate": 0, "already_migrated": 0, "migrated": 0},
-        "modules": {"to_migrate": 0, "already_migrated": 0, "migrated": 0, "skipped": []},
+        "modules": {"to_migrate": 0, "already_migrated": 0, "migrated": 0, "legacy_private": 0,
+                    "catalog_copies": 0, "skipped": []},
     }
     plan = {"version_owner": {}, "by_submission": {}}
     products = _migrate_submissions(service, apply, report, plan)
     _settle_products(service, apply, report, products)
     _migrate_modules(service, apply, report, plan)
+    _count_legacy_shares(service, report)
     if apply:
         gs._clear_pointer_cache()
     return report
@@ -215,17 +269,36 @@ def _require_explicit_target():
     return False
 
 
+def _confirm_real_project(project_confirm):
+    """True unless this would write to a real project without a matching confirmation."""
+    if os.environ.get("FIRESTORE_EMULATOR_HOST"):
+        return True
+    project = os.environ.get("GCLOUD_PROJECT")
+    if project and project_confirm == project:
+        return True
+    print("Refusing to write: pass --project-confirm <project id> equal to GCLOUD_PROJECT "
+          "when writing to a real project.", file=sys.stderr)
+    return False
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--apply", action="store_true",
                         help="write the changes (default is a dry run that writes nothing)")
+    parser.add_argument("--revert", action="store_true",
+                        help="restore pre-migration module documents from legacy_copy "
+                             "(dry run unless --apply is also given)")
+    parser.add_argument("--project-confirm", default=None, metavar="PROJECT_ID",
+                        help="required with --apply on a real project; must equal GCLOUD_PROJECT")
     args = parser.parse_args(argv)
     if not _require_explicit_target():
+        return 2
+    if args.apply and not _confirm_real_project(args.project_confirm):
         return 2
     from cloud.config import Settings
     from cloud.identity import IdentityService
     service = gs.GameService(IdentityService(Settings.load()))
-    report = run(service, apply=args.apply)
+    report = revert(service, apply=args.apply) if args.revert else run(service, apply=args.apply)
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0
 
