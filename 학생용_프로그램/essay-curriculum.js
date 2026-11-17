@@ -49,9 +49,11 @@ async function curriculumView(parent){
   const hasReleases=Array.isArray(initial.releases)&&initial.releases.length>0;
   const box=card(parent,'교육과정 자료');
   add(box,el('p','검수한 자료를 가져오면 문제 출제 화면에서 성취기준을 검색하고 연결할 수 있습니다.'),
-    curriculumTeacherResponsibilityNotice(),
-    el('a','교육부 교육과정 원문 안내',{href:'https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&boardSeq=93458&lev=0&m=0404',target:'_blank',rel:'noopener noreferrer'}));
-  box.append(button('예시 파일 받기',downloadCurriculumExample,true));
+    curriculumTeacherResponsibilityNotice());
+  const links=el('div',null,{className:'actions'});
+  links.append(el('a','교육부 교육과정 원문 안내',{href:'https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&boardSeq=93458&lev=0&m=0404',target:'_blank',rel:'noopener noreferrer'}),
+    button('예시 파일 받기',downloadCurriculumExample,true));
+  box.append(links);
   const file=field(box,'검수용 교육과정 파일 (JSON, 180KB 이내)','curriculumFile','','file');file.accept='.json,application/json';
   const area=el('div');box.append(area);let preview=null;
   file.onchange=()=>{preview=null;area.replaceChildren();};
