@@ -254,7 +254,11 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     report.stages.push('CSV readable rubric names and class output');
     // Synthetic P1 teacher/student UI workflow; never call external AI.
     await openTeacherMenuItem(teacher,'수업 자료','문제은행·출제');
-    for(const [name,value] of Object.entries({title:'경험 설명하기',grade:'5',subject:'국어',unit:'1단원',label:'근거 설명',templateName:'국어 설명 기준'}))await teacher.locator('#workspace input[name='+name+']').fill(value);
+    await teacher.getByRole('button',{name:'새 문제 만들기',exact:true}).click();
+    await teacher.locator('#workspace select[name=grade]').selectOption('5');
+    for(const [name,value] of Object.entries({title:'경험 설명하기',subject:'국어',unit:'1단원',label:'근거 설명'}))await teacher.locator('#workspace input[name='+name+']').fill(value);
+    await teacher.locator('#workspace summary',{hasText:'기준 불러오기·저장'}).click();
+    await teacher.locator('#workspace input[name=templateName]').fill('국어 설명 기준');
     await teacher.locator('#workspace textarea[name=body]').fill('경험과 그 이유를 설명하세요.');
     await teacher.getByRole('button',{name:'현재 기준을 템플릿으로 저장',exact:true}).click();
     await teacher.getByText('템플릿을 저장했습니다. 다시 열면 선택할 수 있습니다.',{exact:true}).waitFor();

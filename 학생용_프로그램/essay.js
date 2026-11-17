@@ -7,6 +7,9 @@ let activeAnswerEditor=null;
 let classroomDiagnosisView, classroomDiagnosticStudentHome;
 let coursesView;
 let cleanup = () => {};
+// Shared by the problem editor and the AI drafting dialog. Stored values stay plain text.
+const GRADE_OPTIONS = [['1','초1'],['2','초2'],['3','초3'],['4','초4'],['5','초5'],['6','초6'],['7','중1'],['8','중2'],['9','중3'],['10','고1'],['11','고2'],['12','고3']];
+const SUBJECT_OPTIONS = ['국어','수학','사회','과학','영어','도덕','실과','체육','음악','미술','바른 생활','슬기로운 생활','즐거운 생활','역사','기술·가정','정보','한문','한국사','통합사회','통합과학'];
 let beforeNavigate=async()=>{},reportFilter='',resumeSession=false;
 // Navigation lifecycle. A view registers beforeNavigate (save or stop its work;
 // throwing keeps the user on the view) and cleanup (timers, listeners). View
@@ -232,8 +235,8 @@ function teacherNavGroups(){
       ] : []),
       // Course design exists only online; the local classroom server has no screen for it.
       ...(typeof coursesView==='function' ? [{view:'courses', label:'수업 설계·학급 공개', description:'수업→단원→차시 구성과 학급 공개'}] : []),
-      {view:'templates', label:'수업 템플릿·AI 약속', description:'수업 흐름 템플릿, 학급 AI 약속, 문제 공유'},
-      {view:'problems', label:'문제은행·출제', description:'문항과 평가 기준 관리'},
+      {view:'templates', label:'수업 템플릿·AI 약속', description:'수업 흐름 템플릿, 학급 AI 약속'},
+      {view:'problems', label:'문제은행·출제', description:'문항·평가 기준 관리, 공유·내보내기'},
       {view:'curriculum', label:'교육과정 자료', description:'성취기준과 교육과정 자료'}
     ]},
     { id:'class', label:'우리 반', items:[
@@ -1146,7 +1149,7 @@ async function start({animateLogin = false, loginStartedAt = null, recordLogin =
   if(role==='student'&&offlineReady()){syncOfflineDrafts().catch(()=>{});refreshOfflineCourses().catch(()=>{});}
   if(role==='teacher'&&typeof onboardingView==='function'){teacherSetup=await api('teacher-setup');if(!teacherSetup.completed&&!teacherSetup.revision)currentView='setup';}
   if(role==='student'&&currentView==='dashboard')currentView='student-start';
-  if(role==='teacher'&&currentView!=='setup'&&new URLSearchParams(location.search).get('marketplace-share')==='problem'&&(typeof lessonTemplatesView==='function'))currentView='templates';
+  if(role==='teacher'&&currentView!=='setup'&&new URLSearchParams(location.search).get('marketplace-share')==='problem'&&(typeof problemShareSections==='function'))currentView='problems';
   await render();
   const readyAt=typeof performance==='object'&&typeof performance.now==='function'?performance.now():null;
   if(recordLogin&&role==='teacher'&&loginStartedAt!==null&&readyAt!==null){
@@ -2869,8 +2872,25 @@ async function problemView(parent) {
   const drafts=await api('drafts');
   const templates=await api('library?kind=rubric');
   const list=card(parent,'문제은행'),filterBar=el('div',null,{className:'problem-filters'});
+  const topActions=el('div',null,{className:'problem-list-actions'});
+  list.append(topActions);
+  let currentFields=null;
+  topActions.append(button('새 문제 만들기',()=>editor()));
+  topActions.append(button('🤖 성취기준 AI 문항 저작 (4A)', () => openAIAuthoringModal(parent, editor, () => (!editorBox.hidden&&currentFields)?{grade:currentFields.grade.value,subject:currentFields.subject.value}:{grade:'',subject:''}), true));
+  if(drafts.length){
+    const draftRow=el('div',null,{className:'problem-list-actions problem-draft-actions'});
+    drafts.forEach(d=>draftRow.append(button('임시저장 불러오기 · '+(d.document.problem?.title||'제목 없음'),()=>editor({...d.document.problem,rubrics:d.document.rubrics,learning:d.document.learning}),true)));
+    list.append(draftRow);
+  }
   const search=field(filterBar,'제목·교과·학년·단원 검색','search');
-  const gradeFilter=field(filterBar,'학년 분류','gradeFilter'),subjectFilter=field(filterBar,'교과 분류','subjectFilter'),unitFilter=field(filterBar,'단원 분류','unitFilter');
+  // Classification filters pick from the values the saved problems actually use.
+  const gradeLabel=v=>(GRADE_OPTIONS.find(([k])=>k===v)||[v,v])[1];
+  const gradeRank=v=>{const i=GRADE_OPTIONS.findIndex(([k])=>k===v);return i<0?GRADE_OPTIONS.length:i;};
+  const subjectRank=v=>{const i=SUBJECT_OPTIONS.indexOf(v);return i<0?SUBJECT_OPTIONS.length:i;};
+  const usedValues=key=>[...new Set(problems.map(p=>String(p[key]??'')).filter(Boolean))];
+  const gradeFilter=field(filterBar,'학년 분류','gradeFilter','','select'),subjectFilter=field(filterBar,'교과 분류','subjectFilter','','select'),unitFilter=field(filterBar,'단원 분류','unitFilter');
+  option(gradeFilter,'','전체');usedValues('grade').sort((x,y)=>gradeRank(x)-gradeRank(y)||x.localeCompare(y,'ko')).forEach(v=>option(gradeFilter,v,gradeLabel(v)));
+  option(subjectFilter,'','전체');usedValues('subject').sort((x,y)=>subjectRank(x)-subjectRank(y)||x.localeCompare(y,'ko')).forEach(v=>option(subjectFilter,v,v));
   list.append(filterBar);
   const results=el('div',null,{className:'problem-results'}); list.append(results);
   const draw=()=>{results.replaceChildren();problems.filter(p=>[p.title,p.subject,p.grade,p.unit].join(' ').includes(search.value)&&(!gradeFilter.value||String(p.grade)===gradeFilter.value)&&p.subject.includes(subjectFilter.value)&&String(p.unit||'').includes(unitFilter.value)).forEach(p=>{
@@ -2883,19 +2903,49 @@ async function problemView(parent) {
     add(row,main,actions);results.append(row);
   });};
   search.oninput=gradeFilter.oninput=subjectFilter.oninput=unitFilter.oninput=draw;draw();
-  list.append(button('보관된 문제·이전 버전',async()=>{const old=await api('archived-problems');const archive=card(parent,'보관된 문제');old.forEach(p=>add(archive,el('p',p.title+' · 버전 '+p.version),button('복원',async()=>{await api('problem-archive',{problem_id:p.id,restore:true});await refresh();await render('problems');},true)));},true));
-  const editorBox=card(parent,'문제 출제');
+  // Archived problems load once, the first time the fold opens, and never add a second card.
+  const archiveFold=el('details',null,{className:'problem-archive-fold'});
+  archiveFold.append(el('summary','보관된 문제·이전 버전'));
+  const archiveBody=el('div',null,{className:'problem-archive-body'});archiveFold.append(archiveBody);
+  let archiveLoaded=false,archiveLoading=false;
+  archiveFold.ontoggle=()=>{
+    if(!archiveFold.open||archiveLoaded||archiveLoading)return;
+    archiveLoading=true;
+    Promise.resolve().then(async()=>{
+      const old=await api('archived-problems');
+      archiveBody.replaceChildren();
+      if(!old.length)empty(archiveBody,'보관된 문제가 없습니다.');
+      old.forEach(p=>add(archiveBody,el('p',p.title+' · 버전 '+p.version),button('복원',async()=>{await api('problem-archive',{problem_id:p.id,restore:true});await refresh();await render('problems');},true)));
+      archiveLoaded=true;
+    }).catch(showError).finally(()=>{archiveLoading=false;});
+  };
+  list.append(archiveFold);
+  const editorBox=card(parent,'문제 출제');editorBox.className+=' problem-editor-card';editorBox.hidden=true;
+  function fold(parent,title,open=false){
+    const details=el('details',null,{className:'problem-fold'});details.open=!!open;
+    details.append(el('summary',title));
+    const body=el('div',null,{className:'problem-fold-body'});details.append(body);parent.append(details);
+    return body;
+  }
   function editor(p={}) {
-    editorBox.replaceChildren(el('h2',p.id?'문제 수정 (배포 기록 유지)':'새 문제'));
-    const fields={};
-    [['title','제목','text'],['grade','학년','text'],['subject','교과','text'],['unit','단원','text'],['body','문제 내용','textarea'],['model_answer','모범 답안 (교사만 열람)','textarea'],['hint','학생용 힌트 (입력하면 공개)','textarea']].forEach(([key,label,type])=>fields[key]=field(editorBox,label,key,p[key]||'',type));
-    fields.teacher_memo=field(editorBox,'교사용 메모 (학생 비공개)','teacher_memo',p.teacher_memo||'','textarea');
-    fields.show_hint=field(editorBox,'학생에게 힌트 공개','show_hint','', 'checkbox');fields.show_hint.checked=p.show_hint!==false&&p.show_hint!==0;
-    fields.char_limit=field(editorBox,'글자 수 제한 (비우면 제한 없음)','char_limit',p.char_limit||'', 'number');fields.char_limit.min=1;fields.char_limit.max=50000;
-    fields.evaluation_mode=field(editorBox,'평가 방식','evaluation_mode','','select');
-    [['score','점수형'],['level','수준형'],['feedback','서술 피드백형']].forEach(([v,label])=>option(fields.evaluation_mode,v,label));
-    fields.evaluation_mode.value=p.evaluation_mode||'score';
-
+    editorBox.hidden=false;
+    const head=el('div',null,{className:'problem-editor-head'});
+    head.append(el('h2',p.id?'문제 수정 (배포 기록 유지)':'새 문제'),button('닫기',()=>{editorBox.hidden=true;editorBox.replaceChildren();currentFields=null;},true));
+    editorBox.replaceChildren(head);
+    const fields={};currentFields=fields;
+    // 1. Basic information.
+    fields.title=field(editorBox,'제목','title',p.title||'');
+    fields.grade=field(editorBox,'학년','grade','','select');
+    option(fields.grade,'','선택 안 함');GRADE_OPTIONS.forEach(([v,label])=>option(fields.grade,v,label));
+    const savedGrade=p.grade===undefined||p.grade===null?'':String(p.grade);
+    if(savedGrade&&!GRADE_OPTIONS.some(([v])=>v===savedGrade))option(fields.grade,savedGrade,savedGrade);
+    fields.grade.value=savedGrade;
+    fields.subject=field(editorBox,'교과 (목록에서 고르거나 직접 입력)','subject',p.subject||'');
+    const subjectListId='problem-subject-options';
+    fields.subject.setAttribute('list',subjectListId);
+    const subjectList=el('datalist',null,{id:subjectListId});SUBJECT_OPTIONS.forEach(s=>subjectList.append(el('option',null,{value:s})));editorBox.append(subjectList);
+    fields.unit=field(editorBox,'단원','unit',p.unit||'');
+    // 2. Question type and points (the type box holds the points field).
     fields.question_type=field(editorBox,'문항 유형','question_type','','select');
     [['essay','서술형·논술형 (기본)'],['true_false','진위형 (O/X)'],['multiple_choice','선다형 (단일 선택)'],['matching','연결형'],['ordering','배열형'],['short_answer','단답형'],['fill_in_blank','괄호형 빈칸']].forEach(([v,label])=>option(fields.question_type,v,label));
     fields.question_type.value=p.question_type||'essay';
@@ -3114,6 +3164,19 @@ async function problemView(parent) {
     fields.question_type.onchange = () => { drawQTypeEditor(); };
     drawQTypeEditor();
 
+    // 3. Question body, then the folded extras.
+    fields.body=field(editorBox,'문제 내용','body',p.body||'','textarea');
+    const answerBody=fold(editorBox,'답안·힌트·메모',!!(p.model_answer||p.hint||p.teacher_memo));
+    fields.model_answer=field(answerBody,'모범 답안 (교사만 열람)','model_answer',p.model_answer||'','textarea');
+    fields.hint=field(answerBody,'학생용 힌트 (입력하면 공개)','hint',p.hint||'','textarea');
+    fields.show_hint=field(answerBody,'학생에게 힌트 공개','show_hint','', 'checkbox');fields.show_hint.checked=p.show_hint!==false&&p.show_hint!==0;
+    fields.teacher_memo=field(answerBody,'교사용 메모 (학생 비공개)','teacher_memo',p.teacher_memo||'','textarea');
+    const moreBody=fold(editorBox,'더 많은 설정',!!p.char_limit||(!!p.evaluation_mode&&p.evaluation_mode!=='score'));
+    fields.char_limit=field(moreBody,'글자 수 제한 (비우면 제한 없음)','char_limit',p.char_limit||'', 'number');fields.char_limit.min=1;fields.char_limit.max=50000;
+    fields.evaluation_mode=field(moreBody,'평가 방식','evaluation_mode','','select');
+    [['score','점수형'],['level','수준형'],['feedback','서술 피드백형']].forEach(([v,label])=>option(fields.evaluation_mode,v,label));
+    fields.evaluation_mode.value=p.evaluation_mode||'score';
+
     const learning=typeof learningEditor==='function'?learningEditor(editorBox,p,()=>fields.subject.value):null;
     const rubricBox=el('div');editorBox.append(el('h3','평가 기준'),rubricBox);
     const rubricFields=[];
@@ -3128,16 +3191,19 @@ async function problemView(parent) {
       row.append(button('항목 제거',()=>{rubricFields.splice(rubricFields.indexOf(item),1);row.remove();learning?.invalidate();},true));rubricBox.append(row);
     }
     (p.rubrics?.length?p.rubrics:[{}]).forEach(rubric);
-    const template=field(editorBox,'평가 기준 템플릿','template','','select');option(template,'','선택하세요');templates.forEach(t=>option(template,t.id,t.title));
-    editorBox.append(button('템플릿 적용',()=>{const selected=templates.find(t=>t.id===template.value);if(!selected)return;rubricFields.splice(0);rubricBox.replaceChildren();selected.document.rubrics.forEach(rubric);if(selected.document.evaluation_mode)fields.evaluation_mode.value=selected.document.evaluation_mode;learning?.invalidate();},true));
-    if(learning){const stages=field(editorBox,'단계별 기준 예시','rubricStages','','select');option(stages,'3','3단계 · 0~2점');option(stages,'4','4단계 · 0~3점');
-      editorBox.append(button('단계별 예시 적용',async()=>{if(!learning.enabled())throw Error('학생용 쉬운 기준 사용을 먼저 선택해 주세요.');if(!await appConfirm('작성 중인 평가 항목을 단계별 예시로 바꿀까요? 저장된 과제는 유지됩니다.',{okLabel:'바꾸기'}))return;
+    editorBox.append(button('평가 항목 추가',()=>{rubric();learning?.invalidate();},true));
+    const toolsBody=fold(editorBox,'기준 불러오기·저장');
+    const template=field(toolsBody,'평가 기준 템플릿','template','','select');option(template,'','선택하세요');templates.forEach(t=>option(template,t.id,t.title));
+    toolsBody.append(button('템플릿 적용',()=>{const selected=templates.find(t=>t.id===template.value);if(!selected)return;rubricFields.splice(0);rubricBox.replaceChildren();selected.document.rubrics.forEach(rubric);if(selected.document.evaluation_mode)fields.evaluation_mode.value=selected.document.evaluation_mode;learning?.invalidate();},true));
+    if(learning){const stages=field(toolsBody,'단계별 기준 예시','rubricStages','','select');option(stages,'3','3단계 · 0~2점');option(stages,'4','4단계 · 0~3점');
+      toolsBody.append(button('단계별 예시 적용',async()=>{if(!learning.enabled())throw Error('학생용 쉬운 기준 사용을 먼저 선택해 주세요.');if(!await appConfirm('작성 중인 평가 항목을 단계별 예시로 바꿀까요? 저장된 과제는 유지됩니다.',{okLabel:'바꾸기'}))return;
         const count=Number(stages.value),guide=count===3?{'0':'확인할 수 있는 근거가 아직 없음','1':'근거 또는 설명 중 일부를 확인함','2':'근거와 설명의 연결을 확인함'}:{'0':'확인할 수 있는 근거가 아직 없음','1':'근거를 제시함','2':'근거와 설명을 연결함','3':'근거와 설명의 연결이 분명하고 한계도 살펴봄'};
         rubricFields.splice(0);rubricBox.replaceChildren();rubric({label:'근거로 설명하기',description:'수업 목표에 맞는 관찰 가능한 판단 근거로 수정하세요.',student_description:'내가 살펴본 것과 내 생각을 연결해 설명해 보아요.',max_score:count-1,level_guide:guide});fields.evaluation_mode.value='score';learning.invalidate();
       },true));}
-    const templateName=field(editorBox,'템플릿 이름','templateName');
-    editorBox.append(button('현재 기준을 템플릿으로 저장',async()=>{const d=document();await api('library-save',{kind:'rubric',title:templateName.value,document:{rubrics:d.rubrics,evaluation_mode:d.problem.evaluation_mode}});notice('템플릿을 저장했습니다. 다시 열면 선택할 수 있습니다.');},true));
-    if(typeof attachmentEditor==='function')attachmentEditor(editorBox,p);
+    const templateName=field(toolsBody,'템플릿 이름','templateName');
+    toolsBody.append(button('현재 기준을 템플릿으로 저장',async()=>{const d=document();await api('library-save',{kind:'rubric',title:templateName.value,document:{rubrics:d.rubrics,evaluation_mode:d.problem.evaluation_mode}});notice('템플릿을 저장했습니다. 다시 열면 선택할 수 있습니다.');},true));
+    // New problems queue their attachments; they upload right after the first save returns an id.
+    const pendingAttachments=typeof attachmentEditor==='function'?attachmentEditor(editorBox,p):null;
     function document(){
       const problem=Object.fromEntries(Object.entries(fields).map(([k,e])=>[k,e.value]));
       if(p.id)problem.id=p.id;
@@ -3208,21 +3274,37 @@ async function problemView(parent) {
       return data;
     }
     async function draft(){await api('problem-draft',{key:p.id||'new',document:document()});notice('문제 초안을 서버에 저장했습니다.');}
-    add(editorBox,button('평가 항목 추가',()=>{rubric();learning?.invalidate();},true),button('임시 저장',draft,true),button('미리보기',()=>{notice(fields.body.value+'\n총점: '+rubricFields.reduce((n,r)=>n+Number(r.score.value),0)+(learning?.enabled()?'\n학생용 기준:\n'+rubricFields.map(r=>r.studentDescription.value).join('\n'):''));},true),
-      button('문제 저장',async()=>save(p.id)),button('저장 후 배포',async()=>{await save(p.id);await render('assignments');},true),button('새 문제로 복제',async()=>save(null),true));
+    const saveRow=el('div',null,{className:'problem-save-row'});
+    const more=el('details',null,{className:'problem-more-actions'});more.append(el('summary','더보기'));
+    const moreBody2=el('div',null,{className:'problem-more-body'});more.append(moreBody2);
+    add(moreBody2,button('임시 저장',draft,true),button('미리보기',()=>{notice(fields.body.value+'\n총점: '+rubricFields.reduce((n,r)=>n+Number(r.score.value),0)+(learning?.enabled()?'\n학생용 기준:\n'+rubricFields.map(r=>r.studentDescription.value).join('\n'):''));},true),button('새 문제로 복제',async()=>save(null),true));
+    add(saveRow,button('문제 저장',async()=>save(p.id)),button('저장 후 과제 내기',async()=>{if(await save(p.id)!==false)await render('assignments');},true),more);
+    editorBox.append(saveRow);
+    editorBox.scrollIntoView?.({block:'start'});
+    fields.title.focus?.();
     async function save(id) {
       const data=document();if(id)data.problem.id=id;else delete data.problem.id;
       if(!id&&p.id)data.clone_from=p.id;
-      await api('problem',data);
-      await refresh();render('problems');notice('문제를 저장했습니다. 이미 배포된 문제와 평가 기준은 유지됩니다.');
+      const queued=!id&&!p.id&&pendingAttachments?pendingAttachments.files():[];
+      const saved=await api('problem',data);
+      let attachProblem='';
+      if(queued.length){
+        if(!saved||!saved.id)attachProblem='저장 응답에 문제 번호가 없어 첨부를 올리지 못했습니다. 문제를 다시 열어 첨부해 주세요.';
+        else for(const item of queued){
+          try{await api('attachment-add',{problem_id:saved.id,name:item.name,mime:item.mime,base64:item.base64});}
+          catch(error){attachProblem='첨부 올리기에 실패했습니다('+item.name+'): '+(error.message||error)+' 문제는 저장했으니 다시 열어 첨부해 주세요.';break;}
+        }
+      }
+      await refresh();render('problems');
+      if(attachProblem){showError(new Error('문제는 저장했습니다. '+attachProblem));return false;}
+      notice('문제를 저장했습니다. 이미 배포된 문제와 평가 기준은 유지됩니다.');
+      return true;
     }
   }
-  drafts.forEach(d=>list.append(button('임시저장 불러오기 · '+(d.document.problem?.title||'제목 없음'),()=>editor({...d.document.problem,rubrics:d.document.rubrics,learning:d.document.learning}),true)));
-  list.append(button('🤖 성취기준 AI 문항 저작 (4A)', () => openAIAuthoringModal(parent, editor), true));
-  editor();
+  if(typeof problemShareSections==='function')await problemShareSections(parent);
 }
 
-async function openAIAuthoringModal(parent, editorCallback) {
+async function openAIAuthoringModal(parent, editorCallback, current = () => ({grade: '', subject: ''})) {
   notice('');
   const root = $('workspace') || parent;
   const previousFocus = document.activeElement;

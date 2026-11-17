@@ -45,6 +45,11 @@ class Element {
   }
 }
 function all(root) {return [root,...root.children.filter(n=>n instanceof Element).flatMap(all)];}
+async function openNewProblem(h) {
+  const btn=all(h.elements.workspace).find(n=>n.tagName==='BUTTON'&&n.textContent==='새 문제 만들기');
+  assert.ok(btn,'새 문제 만들기 button');
+  await btn.onclick();
+}
 function harness(saveRequest,readRequest,role='student',leadingButton=false) {
   const elements={}; ['notice','workspace','auth','identity','logout','login-form','register-form','recovery-form'].forEach(id=>{
     elements[id]=new Element('div');
@@ -687,6 +692,7 @@ test('Question Types UI: teacher editor dynamically switches config forms for al
     return { ok: true, json: async () => [] };
   };
   await vm.runInContext("problemView($('workspace'))", h.context);
+  await openNewProblem(h);
   const selects = all(h.elements.workspace).filter(n => n.name === 'question_type');
   assert.equal(selects.length, 1);
   const qSelect = selects[0];
@@ -893,6 +899,7 @@ test('Question Types UI: editor serializes matching pairs and converts fill_in_b
 
   // 1. Matching editor serialization
   await vm.runInContext("problemView($('workspace'))", h.context);
+  await openNewProblem(h);
   const qSelect = all(h.elements.workspace).find(n => n.name === 'question_type');
   assert.ok(qSelect);
   qSelect.value = 'matching';
@@ -914,7 +921,9 @@ test('Question Types UI: editor serializes matching pairs and converts fill_in_b
 
   // 2. Fill in blank token insertion and conversion
   savedData = null;
+  h.elements.workspace.replaceChildren();
   await vm.runInContext("problemView($('workspace'))", h.context);
+  await openNewProblem(h);
   const qSelect2 = all(h.elements.workspace).find(n => n.name === 'question_type');
   assert.ok(qSelect2);
   qSelect2.value = 'fill_in_blank';
@@ -948,6 +957,7 @@ test('Question Types UI: matching draft then save preserves pair text and genera
   };
 
   await vm.runInContext("problemView($('workspace'))", h.context);
+  await openNewProblem(h);
   const qSelect = all(h.elements.workspace).find(n => n.name === 'question_type');
   qSelect.value = 'matching';
   qSelect.onchange();
@@ -2245,4 +2255,172 @@ test('W2 navigation: a view that replaces its cleanup gets the previous one run 
   assert.equal(h.calls().filter(call=>call==='old-cleanup').length,1);
   await vm.runInContext("navigateTo('/next')",h.context);
   assert.equal(h.calls().filter(call=>call==='old-cleanup').length,1);
+});
+
+function problemBankHarness(extra = {}) {
+  const requests = [];
+  const h = harness(async () => ({ ok: true, json: async () => ({}) }), null, 'teacher');
+  h.requests = requests;
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../학생용_프로그램/essay-extra.js'),'utf8'),h.context);
+  h.context.fetch = async (url, options) => {
+    const body = options?.body ? JSON.parse(options.body) : null;
+    requests.push({ url, body });
+    if (extra.handler) {
+      const handled = await extra.handler(url, body);
+      if (handled !== undefined) return { ok: true, json: async () => handled };
+    }
+    return { ok: true, json: async () => [] };
+  };
+  return h;
+}
+const buttonNamed = (h, text) => all(h.elements.workspace).find(n => n.tagName === 'BUTTON' && n.textContent === text);
+const tick = () => new Promise(r => setImmediate(r));
+
+test('Problem bank: opens as a list; the editor stays hidden until a new problem or edit is chosen', async () => {
+  const h = problemBankHarness();
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  const editorBox = all(h.elements.workspace).find(n => (n.className || '').includes('problem-editor-card'));
+  assert.ok(editorBox);
+  assert.equal(editorBox.hidden, true);
+  assert.equal(all(editorBox).some(n => n.name === 'title'), false);
+  assert.equal(buttonNamed(h, '문제 저장'), undefined);
+  assert.ok(buttonNamed(h, '새 문제 만들기'));
+  let scrolled = 0, focused = 0;
+  editorBox.scrollIntoView = () => { scrolled += 1; };
+  await openNewProblem(h);
+  assert.equal(scrolled, 1, 'opening the editor scrolls to it');
+  const titleInput = all(editorBox).find(n => n.name === 'title');
+  assert.equal(typeof titleInput.focus, 'undefined', 'harness inputs lack focus; optional call must not throw');
+  assert.equal(editorBox.hidden, false);
+  assert.ok(all(editorBox).some(n => n.name === 'title'));
+  await buttonNamed(h, '닫기').onclick();
+  assert.equal(editorBox.hidden, true);
+});
+
+test('Problem bank: editor order, grade list, subject datalist and save row buttons', async () => {
+  const h = problemBankHarness();
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  await openNewProblem(h);
+  const names = all(h.elements.workspace).filter(n => ['INPUT', 'SELECT', 'TEXTAREA'].includes(n.tagName) && n.name).map(n => n.name);
+  const order = ['title', 'grade', 'subject', 'unit', 'question_type', 'body', 'model_answer', 'hint', 'teacher_memo', 'char_limit', 'evaluation_mode'];
+  const positions = order.map(name => names.indexOf(name));
+  assert.ok(positions.every(i => i >= 0), 'all problem fields exist');
+  assert.deepEqual([...positions].sort((a, b) => a - b), positions, 'fields follow the planned order');
+  const grade = all(h.elements.workspace).find(n => n.name === 'grade');
+  assert.equal(grade.tagName, 'SELECT');
+  assert.deepEqual(grade.children.map(o => o.value), ['', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']);
+  assert.deepEqual(grade.children.map(o => o.textContent).slice(1, 4), ['초1', '초2', '초3']);
+  const datalist = all(h.elements.workspace).find(n => n.tagName === 'DATALIST');
+  assert.ok(datalist && datalist.children.some(o => o.value === '과학'));
+  assert.equal(all(h.elements.workspace).find(n => n.name === 'subject').list, datalist.id);
+  assert.ok(buttonNamed(h, '문제 저장'));
+  assert.ok(buttonNamed(h, '저장 후 과제 내기'));
+  const more = all(h.elements.workspace).find(n => n.tagName === 'DETAILS' && n.children[0]?.textContent === '더보기');
+  assert.ok(more);
+  const inMore = all(more).filter(n => n.tagName === 'BUTTON').map(n => n.textContent);
+  assert.deepEqual(inMore, ['임시 저장', '미리보기', '새 문제로 복제']);
+  const primaries = all(buttonNamed(h, '문제 저장').parentElement).filter(n => n.tagName === 'BUTTON' && n.className === 'button-primary');
+  assert.equal(primaries.length, 1);
+});
+
+test('Problem bank: a stored grade that is not in the list is kept in the editor and saved unchanged', async () => {
+  const odd = { id: 'p_odd', title: '옛 문제', subject: '과학', grade: '5-6학년군', unit: '', body: '내용', question_type: 'essay', rubrics: [{ label: '근거', max_score: 4 }] };
+  const h = problemBankHarness({ handler: (url, body) => (body?.problem ? { id: 'p_new' } : undefined) });
+  h.context.__odd = odd;
+  vm.runInContext('problems = [__odd];', h.context);
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  await buttonNamed(h, '수정').onclick();
+  const grade = all(h.elements.workspace).find(n => n.name === 'grade');
+  assert.equal(grade.value, '5-6학년군');
+  assert.ok(grade.children.some(o => o.value === '5-6학년군'));
+  await buttonNamed(h, '문제 저장').onclick();
+  const saved = h.requests.find(r => r.body?.problem);
+  assert.equal(saved.body.problem.grade, '5-6학년군');
+  assert.equal(saved.body.problem.id, 'p_odd');
+});
+
+test('Problem bank: grade and subject filters list only stored values and still narrow the results', async () => {
+  const rows = [
+    { id: 'a', title: '가', subject: '과학', grade: '5', unit: '', rubrics: [] },
+    { id: 'b', title: '나', subject: '국어', grade: '3', unit: '', rubrics: [] },
+    { id: 'c', title: '다', subject: '과학', grade: '5', unit: '', rubrics: [] },
+  ];
+  const h = problemBankHarness();
+  h.context.__rows = rows;
+  vm.runInContext('problems = __rows;', h.context);
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  const gradeFilter = all(h.elements.workspace).find(n => n.name === 'gradeFilter');
+  const subjectFilter = all(h.elements.workspace).find(n => n.name === 'subjectFilter');
+  assert.equal(gradeFilter.tagName, 'SELECT');
+  assert.deepEqual(gradeFilter.children.map(o => o.value), ['', '3', '5']);
+  assert.deepEqual(subjectFilter.children.map(o => o.value), ['', '국어', '과학']);
+  const rowCount = () => all(h.elements.workspace).filter(n => (n.className || '').split(' ').includes('problem-row')).length;
+  assert.equal(rowCount(), 3);
+  subjectFilter.value = '과학';
+  gradeFilter.value = '5';
+  gradeFilter.oninput();
+  assert.equal(rowCount(), 2);
+});
+
+test('Problem bank: opening the archived fold twice loads once and never adds a second card', async () => {
+  const h = problemBankHarness({ handler: url => (url.includes('archived-problems') ? [{ id: 'old1', title: '보관 문제', version: 2 }] : undefined) });
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  const fold = all(h.elements.workspace).find(n => n.tagName === 'DETAILS' && n.children[0]?.textContent === '보관된 문제·이전 버전');
+  assert.ok(fold);
+  const cards = () => all(h.elements.workspace).filter(n => (n.className || '').split(' ').includes('card') && n.tagName === 'SECTION').length;
+  const before = cards();
+  fold.open = true; fold.ontoggle(); await tick(); await tick();
+  fold.open = false; fold.ontoggle();
+  fold.open = true; fold.ontoggle(); await tick(); await tick();
+  assert.equal(h.requests.filter(r => r.url.includes('archived-problems')).length, 1);
+  assert.equal(cards(), before);
+  assert.equal(all(fold).filter(n => n.tagName === 'BUTTON' && n.textContent === '복원').length, 1);
+});
+
+test('Problem bank: files chosen for a new problem upload through attachment-add after the first save returns an id', async () => {
+  const h = problemBankHarness({ handler: (url, body) => (body?.problem ? { id: 'p_created' } : body?.base64 ? { id: 'att1', name: body.name } : undefined) });
+  h.context.FileReader = class { readAsDataURL(f) { this.result = 'data:text/plain;base64,' + Buffer.from(f.text).toString('base64'); Promise.resolve().then(() => this.onload()); } };
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  await openNewProblem(h);
+  assert.equal(all(h.elements.workspace).some(n => n.textContent === '첨부는 문제를 저장한 뒤 다시 열어 추가하세요.'), false);
+  const file = all(h.elements.workspace).find(n => n.name === 'attachment');
+  assert.ok(file, 'a new problem can already choose files');
+  file.files = [{ name: '참고.txt', type: 'text/plain', size: 12, text: '가상 참고자료' }];
+  file.onchange(); await tick(); await tick();
+  assert.ok(all(h.elements.workspace).some(n => (n.textContent || '').startsWith('참고.txt')));
+  all(h.elements.workspace).find(n => n.name === 'title').value = '첨부 시험';
+  all(h.elements.workspace).find(n => n.name === 'subject').value = '과학';
+  all(h.elements.workspace).find(n => n.name === 'body').value = '본문';
+  await buttonNamed(h, '문제 저장').onclick();
+  const posts = h.requests.filter(r => r.body);
+  assert.equal(posts[0].url.endsWith('/problem'), true);
+  assert.equal(posts[1].url.endsWith('/attachment-add'), true);
+  assert.equal(posts[1].body.problem_id, 'p_created');
+  assert.equal(posts[1].body.name, '참고.txt');
+  assert.equal(Buffer.from(posts[1].body.base64, 'base64').toString('utf8'), '가상 참고자료');
+});
+
+test('Problem bank: a failed attachment upload keeps the saved problem and does not retry the save', async () => {
+  const h = problemBankHarness({ handler: (url, body) => { if (body?.problem) return { id: 'p_created' }; if (body?.base64) throw Error('용량 초과'); return undefined; } });
+  h.context.FileReader = class { readAsDataURL() { this.result = 'data:text/plain;base64,QQ=='; Promise.resolve().then(() => this.onload()); } };
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  await openNewProblem(h);
+  const file = all(h.elements.workspace).find(n => n.name === 'attachment');
+  file.files = [{ name: 'a.txt', type: 'text/plain', size: 1 }];
+  file.onchange(); await tick(); await tick();
+  all(h.elements.workspace).find(n => n.name === 'title').value = 'T';
+  all(h.elements.workspace).find(n => n.name === 'subject').value = '과학';
+  all(h.elements.workspace).find(n => n.name === 'body').value = 'B';
+  await buttonNamed(h, '문제 저장').onclick();
+  assert.equal(h.requests.filter(r => r.body?.problem).length, 1);
+  assert.equal(h.requests.filter(r => r.body?.base64).length, 1);
+});
+
+test('Problem bank: shared sections hook is called when the online script defines it', async () => {
+  const h = problemBankHarness();
+  vm.runInContext('var __shared = 0; function problemShareSections(parent){ __shared += 1; }', h.context);
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  assert.equal(vm.runInContext('__shared', h.context), 1);
+  const h2 = problemBankHarness();
+  await assert.doesNotReject(vm.runInContext("problemView($('workspace'))", h2.context));
 });

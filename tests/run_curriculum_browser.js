@@ -35,8 +35,12 @@ async function main(){
   await importButton.click();await page.getByText('교육과정 자료를 저장했습니다.',{exact:true}).waitFor();
   const catalog=await api(teacher,'curriculum');assert.equal(catalog.total,1);report.checks.push('teacher previews and explicitly imports a provenance-bearing synthetic catalog');
   await openTeacherMenuItem(page,'수업 자료','문제은행·출제');
-  for(const [key,value] of Object.entries({title:'브라우저 이중 기준 문항',subject:'과학',grade:'5',unit:'합성 단원'}))await page.locator('input[name='+key+']').fill(value);
-  await page.locator('textarea[name=body]').fill('관찰한 내용과 생각을 연결해 설명하세요.');await page.locator('textarea[name=model_answer]').fill('비공개 정답 문자열');
+  await page.getByRole('button',{name:'새 문제 만들기',exact:true}).click();
+  await page.locator('select[name=grade]').selectOption('5');
+  for(const [key,value] of Object.entries({title:'브라우저 이중 기준 문항',subject:'과학',unit:'합성 단원'}))await page.locator('input[name='+key+']').fill(value);
+  await page.locator('textarea[name=body]').fill('관찰한 내용과 생각을 연결해 설명하세요.');
+  await page.locator('summary',{hasText:'답안·힌트·메모'}).click();await page.locator('textarea[name=model_answer]').fill('비공개 정답 문자열');
+  await page.locator('summary',{hasText:'기준 불러오기·저장'}).click();
   await page.locator('input[name=learningEnabled]').check();await page.getByRole('button',{name:'단계별 예시 적용',exact:true}).click();
   const templateDialog=page.locator('#app-dialog');await templateDialog.getByText('작성 중인 평가 항목을 단계별 예시로 바꿀까요? 저장된 과제는 유지됩니다.',{exact:true}).waitFor();await templateDialog.getByRole('button',{name:'바꾸기',exact:true}).click();
   await page.locator('textarea[name=description]').fill('비공개 교사용 판단 기준');
@@ -44,7 +48,7 @@ async function main(){
   const reviewKeys=['alignment','language','evidence','fairness'];for(const key of reviewKeys)await page.locator('input[name=review_'+key+']').check();
   await page.locator('textarea[name=body]').fill('관찰한 근거와 자신의 생각을 연결해 설명하세요.');for(const key of reviewKeys)assert(!await page.locator('input[name=review_'+key+']').isChecked());
   for(const key of reviewKeys)await page.locator('input[name=review_'+key+']').check();
-  await page.getByRole('button',{name:'임시 저장',exact:true}).click();await page.getByText('문제 초안을 서버에 저장했습니다.',{exact:true}).waitFor();
+  await page.locator('summary',{hasText:'더보기'}).click();await page.getByRole('button',{name:'임시 저장',exact:true}).click();await page.getByText('문제 초안을 서버에 저장했습니다.',{exact:true}).waitFor();
   await openTeacherMenuItem(page,'수업 자료','문제은행·출제');await page.getByRole('button',{name:'임시저장 불러오기 · 브라우저 이중 기준 문항',exact:true}).click();
   assert(await page.locator('input[name=learningEnabled]').isChecked());await page.getByText('SYN-BROWSER-01 · 실험에서 살펴본 근거를 설명하는 합성 기준',{exact:true}).waitFor();
   await page.getByRole('button',{name:'문제 저장',exact:true}).click();await page.getByText('문제를 저장했습니다. 이미 배포된 문제와 평가 기준은 유지됩니다.',{exact:true}).waitFor();

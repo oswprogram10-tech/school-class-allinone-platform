@@ -17,15 +17,48 @@ function renderAttachments(parent,attachments,assignmentId,problemId) {
     }
   });parent.append(box);
 }
+function readAttachmentFile(f) {
+  if(f.size>2*1024*1024)throw Error('첨부는 2MB 이내입니다.');
+  return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=()=>reject(Error('파일을 읽지 못했습니다.'));reader.readAsDataURL(f);}).then(base64=>({
+    name:f.name,size:f.size,base64,
+    mime:f.type||({png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',pdf:'application/pdf',txt:'text/plain'}[f.name.split('.').at(-1).toLowerCase()]||'')
+  }));
+}
+// A problem without an id cannot hold attachments yet. Queue the chosen files and
+// return a handle; the caller uploads them with attachment-add once the save returns an id.
+function pendingAttachmentEditor(parent) {
+  const queue=[];
+  const file=field(parent,'참고 자료 (PNG/JPEG/PDF/TXT, 파일당 2MB·문제당 5개)','attachment','','file');file.accept='.png,.jpg,.jpeg,.pdf,.txt';file.multiple=true;
+  const note=el('p','고른 파일은 문제를 저장할 때 이어서 올라갑니다.',{className:'muted'});
+  const listBox=el('div',null,{className:'attachment-pending'});
+  parent.append(note,listBox);
+  function draw() {
+    listBox.replaceChildren();
+    queue.forEach(item=>{
+      const row=el('div',null,{className:'attachment-pending-row'});
+      row.append(el('span',item.name+' · '+Math.max(1,Math.round(item.size/1024))+'KB'),button('빼기',()=>{queue.splice(queue.indexOf(item),1);draw();},true));
+      listBox.append(row);
+    });
+  }
+  file.onchange=()=>Promise.resolve().then(async()=>{
+    const chosen=Array.from(file.files||[]);
+    try{
+      for(const f of chosen){
+        if(queue.length>=5)throw Error('첨부는 문제당 5개까지입니다.');
+        queue.push(await readAttachmentFile(f));
+      }
+    }finally{file.value='';draw();}
+  }).catch(showError);
+  return {files:()=>queue.slice()};
+}
 function attachmentEditor(parent,problem) {
   renderAttachments(parent,problem.attachments||[],undefined,problem.id);
-  if(!problem.id){empty(parent,'첨부는 문제를 저장한 뒤 다시 열어 추가하세요.');return;}
+  if(!problem.id)return pendingAttachmentEditor(parent);
   const file=field(parent,'참고 자료 (PNG/JPEG/PDF/TXT, 파일당 2MB·문제당 5개)','attachment','','file');file.accept='.png,.jpg,.jpeg,.pdf,.txt';
   parent.append(button('선택한 자료 첨부',async()=>{
-    const f=file.files[0];if(!f)throw Error('파일을 선택해 주세요.');if(f.size>2*1024*1024)throw Error('첨부는 2MB 이내입니다.');
-    const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=()=>reject(Error('파일을 읽지 못했습니다.'));reader.readAsDataURL(f);});
-    const mime=f.type||({png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',pdf:'application/pdf',txt:'text/plain'}[f.name.split('.').at(-1).toLowerCase()]||'');
-    const a=await api('attachment-add',{problem_id:problem.id,name:f.name,mime,base64});renderAttachments(parent,[{...a,mime}],undefined,problem.id);file.value='';await refresh();notice('첨부했습니다. 이미 배포된 과제의 첨부는 바꾸지 않습니다. 새 배포에 반영됩니다.');
+    const f=file.files[0];if(!f)throw Error('파일을 선택해 주세요.');
+    const {name,mime,base64}=await readAttachmentFile(f);
+    const a=await api('attachment-add',{problem_id:problem.id,name,mime,base64});renderAttachments(parent,[{...a,mime}],undefined,problem.id);file.value='';await refresh();notice('첨부했습니다. 이미 배포된 과제의 첨부는 바꾸지 않습니다. 새 배포에 반영됩니다.');
   },true));
 }
 async function compareView(parent,assignmentId,studentId) {

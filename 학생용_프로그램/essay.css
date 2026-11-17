@@ -5382,6 +5382,58 @@ body.teacher-work-view #workspace .problem-row-actions {
 }
 body.teacher-work-view #workspace .problem-row-actions > button { margin: 0; }
 
+body.teacher-work-view #workspace .problem-list-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 var(--tg-space-2);
+}
+body.teacher-work-view #workspace .problem-list-actions > button { margin: 0; }
+#workspace .problem-editor-card[hidden] { display: none !important; }
+body.teacher-work-view #workspace .problem-editor-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+body.teacher-work-view #workspace .problem-editor-head h2 { margin: 0; }
+body.teacher-work-view #workspace .problem-editor-head > button { margin: 0; }
+body.teacher-work-view #workspace .problem-fold,
+body.teacher-work-view #workspace .problem-archive-fold,
+body.teacher-work-view #workspace .problem-more-actions {
+  margin: var(--tg-space-2) 0;
+}
+body.teacher-work-view #workspace .problem-fold-body,
+body.teacher-work-view #workspace .problem-archive-body,
+body.teacher-work-view #workspace .problem-more-body {
+  padding-top: var(--tg-space-1);
+}
+body.teacher-work-view #workspace .problem-more-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+body.teacher-work-view #workspace .problem-more-body > button { margin: 0; }
+body.teacher-work-view #workspace .problem-save-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: var(--tg-space-3);
+}
+body.teacher-work-view #workspace .problem-save-row > button { margin: 0; }
+body.teacher-work-view #workspace .problem-save-row > .problem-more-actions { margin: 0; flex-basis: 100%; }
+body.teacher-work-view #workspace .attachment-pending-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+body.teacher-work-view #workspace .attachment-pending-row > button { margin: 0; }
+
 /* Dangerous actions */
 body.teacher-work-view #workspace button.secondary.danger-action {
   color: var(--tg-danger);
