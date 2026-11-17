@@ -11,6 +11,17 @@
 
 2026-10-22 이전 배포 기록: Cloud Run 활성 리비전 `think-grow-api-00027-q4s`, 이미지 digest `sha256:94895ce5994e69034a582a302e9f4024172a671ea5697dfc07e57b993c4b732f`; Firebase Hosting 출시 `1792609251624000` (UTC `2026-10-21T19:00:51.624Z`, KST `2026-10-22 04:00:51`). 배포 소스는 GitHub `main` 커밋 `90d3bbf`이다. 서버형 게임은 계속 비활성 상태다.
 
+## 2026-11-18 게임 플랫폼(T1–T4)·게임 사이트 배포
+
+- 배포 소스: `main` `1e227d45`. 전체 로컬 CI는 돌리지 않고 배포했다(사용자 결정). "교사 앱 기능 정리" 작업은 들어 있지 않다.
+- 교사 API: `think-grow-api-00081-9n5` (점검 `00080-k69`, 되돌림 `00079-qv2`). 합성 학교 가입 검증 63개 통과, 합성 문서 14개 정리 확인 ([기록](../docs/live-school-signup-release-2026-11-18.json)).
+- 게임 사이트: `games-schoolclassscorecheck.web.app` 새로 배포. 모든 응답에 `sandbox allow-scripts allow-forms`(same-origin 없음), `frame-ancestors https://schoolclassscorecheck.web.app`, `connect-src 'none'`, `nosniff`, `no-referrer`. 게임 내용은 `/api/games/*/content/**`로만 API에 연결되고 그 밖의 경로는 404.
+- 교사 화면 Hosting: 버전 `a62833aef9e5037c` (원본 `bb514e8505839de2`, 경로 17개 중 새로 올린 6개), `/game-origin-config.mjs`가 게임 사이트 주소를 가리킨다 ([기록](../docs/releases/branch-web-ui-hosting-release-2026-11-18.json)).
+- 다음 배포 때 주의:
+  - 합성 학교의 **학교 관리자를 확인(probe) 전에 지정**해 둔다. 점검 중에는 관리자 지정이 막혀 있어(`cloud/school_admin_routes.py`), 확인을 취소하고 다시 배포해야 했다.
+  - 디스크가 느리면 `firebase-tools`를 처음 불러오는 데 45초를 넘겨 배포 스크립트의 토큰 단계가 시간 초과로 끝난다. 같은 명령을 한 번 더 실행하면 된다.
+  - 게임 사이트는 앱 화면보다 먼저 배포한다(`/game-origin-config.mjs`가 그 주소를 가리킴).
+
 ## 2026-11-04 수업 자료·앱 변환·설치판 연결 배포
 
 - API `think-grow-api-00063-bct`, 이미지 `sha256:9d9cd99c1798a93a913ee9ad56fd79a93978fcb387e138991d3cb34e99c57c00`를 활성화했다. 정상 관리자 화면의 합성 가입 승인과 직접/Hosting 경로의 로그인·검색·접근 차단·세션 철회 등 63개 검사를 통과하고 합성 Auth·학교·초대·신청 자료를 정리했다. [실운영 검증](../docs/live-school-signup-release-2026-11-04.json).
