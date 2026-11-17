@@ -220,6 +220,9 @@ class GameOriginHeaderTests(unittest.TestCase):
             headers = self.headers(kind)
             self.assertEqual(headers["x-content-type-options"], "nosniff")
             self.assertEqual(headers["referrer-policy"], "no-referrer")
+            # A sandboxed page has origin "null": without this, the game's own
+            # <script type="module" crossorigin> is a failed CORS request and never runs.
+            self.assertEqual(headers["access-control-allow-origin"], "*")
 
     def test_config_rejects_bad_origins_and_shared_site(self):
         base = json.loads(game_origin.CONFIG.read_text(encoding="utf-8"))

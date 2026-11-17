@@ -16,6 +16,11 @@
   - `Content-Security-Policy: sandbox allow-scripts allow-forms; default-src 'self' data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; frame-ancestors <앱 출처>; object-src 'none'; base-uri 'none'`
   - `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Cache-Control: no-cache`
   - `Access-Control-Allow-Origin: *` (샌드박스 페이지는 출처가 `null`이라, 게임 자신의 `type="module" crossorigin` 스크립트를 받으려면 필요)
+- 샌드박스 페이지(`allow-same-origin` 없음)는 출처가 항상 `"null"`입니다. 그래서 S2·R의 실행 셸은 게임이 보낸 `postMessage`를
+  `event.origin`으로 확인할 수 **없고**, `event.source === iframe.contentWindow`(자기가 띄운 iframe인지)로 확인해야 합니다.
+  셸이 게임에 답할 때도 대상 출처를 지정할 수 없어 `'*'`로 보내므로, 답에는 세션 같은 오래가는 비밀을 넣지 않고 짧은 실행 토큰만 넣습니다.
+- 게임 사이트 응답의 `Access-Control-Allow-Origin: *`은 빼면 안 됩니다. 출처가 `null`인 페이지에서 게임 자신의
+  `<script type="module" crossorigin>`이 CORS 요청이 되어, 이 헤더가 없으면 게임이 실행되지 않습니다(테스트가 확인함).
 - 학생 실행 화면(`game-play.html`)은 **아직 앱의 `/play/**`를 띄웁니다.** 게임 사이트로 바꾸는 것은 S2(실행 셸 + 실행 토큰)에서 합니다.
   그래서 지금 게임 사이트를 배포해도 학생 화면은 바뀌지 않습니다.
 
