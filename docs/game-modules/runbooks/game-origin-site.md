@@ -114,6 +114,23 @@ curl.exe -sI https://<게임 사이트 ID>.web.app/thinkgrow-game-exit.js
 브라우저 확인(선택): 게임 사이트의 `/play/drawer-sort/index.html`을 직접 열어 게임이 뜨는지, 개발자 도구 콘솔에 CSP 위반이 게임 동작을 막지 않는지 봅니다.
 외부 글꼴(Google Fonts)은 새 CSP에서 막혀 기본 글꼴로 보일 수 있습니다(T단계에서 글꼴을 패키지에 넣음).
 
+## 업로드 게임 콘텐츠도 게임 사이트에서 (GAME-TP)
+
+- 게임 사이트(운영 설정 `firebase.production.json`의 게임 항목)에 rewrite가 **하나** 있습니다:
+  `/api/games/*/content/**` → 앱 사이트 `/api/**`와 같은 Cloud Run 서비스. 서비스 이름은 `scripts/game_origin.py`가 앱 사이트 `/api/**` rewrite에서 복사하므로 `--write`만 다시 실행하면 따라갑니다(못 찾으면 오류로 끝남).
+  - 게임 사이트는 이 경로**만** API로 넘깁니다. 그 밖의 `/api/**`는 게임 사이트에서 404입니다.
+  - 콘텐츠는 쿠키가 아니라 경로 안의 입장권(grant)으로 확인하므로, 게임 사이트 출처에서 불러도 됩니다.
+  - 로컬 `cloud/firebase.json`에는 넣지 않습니다(로컬에는 Cloud Run이 없음).
+- 실행 셸(`game-play.js`)은 게임 사이트 주소가 정해져 있으면(`GAME_ORIGIN`이 null이 아니면) 업로드 게임도 `<게임 사이트>/api/games/<id>/content/g/<입장권>/…`로 `sandbox="allow-scripts allow-forms"` iframe에 띄웁니다. 주소가 없으면 지금처럼 앱 출처에서 띄웁니다.
+- 콘텐츠 응답 헤더(`cloud/game_routes.py` `game_content_headers`)는 게임 사이트와 같은 강한 정책입니다:
+  `sandbox allow-scripts allow-forms; default-src 'self' data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; frame-ancestors <앱 출처>; object-src 'none'; base-uri 'none'`
+  (`frame-ancestors`는 서버 설정 `public_origin`. 형식이 틀리면 `'none'`).
+- **주의: 이미 승인된 업로드 게임 중 인라인 스크립트(`<script>코드</script>`, `onclick=`, `javascript:`)가 있는 것은 이 배포 뒤 돌지 않습니다.**
+  강한 CSP가 인라인 코드를 막기 때문입니다. 새로 제출·설치하는 패키지는 인라인 스크립트가 있으면 `INLINE_SCRIPT_NOT_ALLOWED`(400)로 거부되지만,
+  이미 승인된 버전과 설치본은 다시 검사하지 않습니다. 해당 제작자에게 스크립트를 `.js` 파일로 빼서 **다시 올리도록** 안내해야 합니다.
+- 배포 확인: 입장권 경로를 하나 받아 `curl.exe -sI https://<게임 사이트 ID>.web.app/api/games/<게임 ID>/content/g/<입장권>/index.html`로
+  위 CSP와 `frame-ancestors https://schoolclassscorecheck.web.app`을 확인합니다.
+
 ## 6. 되돌리기
 
 - 게임 사이트만 되돌리기: Firebase 콘솔 → Hosting → 게임 사이트 → **출시 기록**에서 이전 버전의 메뉴 → **롤백**.

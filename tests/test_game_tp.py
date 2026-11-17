@@ -9,7 +9,10 @@ import io
 import json
 import os
 import sys
+from pathlib import Path
+import tempfile
 import unittest
+from unittest import mock
 import uuid
 import zipfile
 
@@ -17,10 +20,16 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from cloud.game_package import inline_script_findings, package_inline_script_findings
+from cloud.game_routes import game_content_headers
 from cloud.game_service import _manifest_runtime, GameService
 from cloud.identity import IdentityError
 
+from cloud import game_package
+from game_emulator_fixture import TEST_KEY_ID, TEST_SEED, TEST_TRUSTED_KEYS
+from 서버.game_crypto import create_package_signature
 import test_firebase_game_submissions as submissions_module
+
+ROOT = Path(__file__).resolve().parents[1]
 
 EMULATOR_SETTINGS = submissions_module.EMULATOR_SETTINGS
 EMULATOR_REASON = submissions_module.EMULATOR_REASON
@@ -146,6 +155,23 @@ def bare_package(module_id, index_html, version="1.0.0", extra=None):
     return base64.b64encode(buffer.getvalue()).decode("ascii")
 
 
+def signed_package(module_id, index_html):
+    """The bare package plus a package.sig from the synthetic test key."""
+    raw = base64.b64decode(bare_package(module_id, index_html))
+    with tempfile.TemporaryDirectory(dir=ROOT) as folder_name:
+        folder = Path(folder_name)
+        with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+            archive.extractall(folder)
+        create_package_signature(folder, TEST_SEED, TEST_KEY_ID)
+        signature = (folder / "package.sig").read_text(encoding="utf-8")
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(io.BytesIO(raw)) as source, zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as target:
+        for info in source.infolist():
+            target.writestr(info, source.read(info))
+        target.writestr("package.sig", signature)
+    return base64.b64encode(buffer.getvalue()).decode("ascii")
+
+
 GOOD_HTML = "<!doctype html><h1>tp</h1><script src='game.js'></script>"
 
 
@@ -189,6 +215,18 @@ class GameTpEmulatorTests(submissions_module.GameSubmissionEmulatorTests):
         status, body, headers = self.call(grant["path"])
         self.assertEqual(status, 200)
         self.assertIn(b"tp", body)
+        csp = headers["Content-Security-Policy"]
+        self.assertEqual(csp, dict(game_content_headers(self.settings.public_origin))["Content-Security-Policy"])
+        self.assertIn("script-src 'self';", csp)
+        self.assertNotIn("unsafe-inline", [p for p in csp.split(";") if "script-src" in p][0])
+        self.assertIn("connect-src 'none'", csp)
+        self.assertIn(f"frame-ancestors {self.settings.public_origin};", csp)
+        self.assertEqual(headers["Cache-Control"], "no-store")
+        self.assertEqual(headers["X-Content-Type-Options"], "nosniff")
+        self.assertEqual(headers["Access-Control-Allow-Origin"], "*")
+        status, _, js_headers = self.call(grant["path"].rsplit("/", 1)[0] + "/game.js")
+        self.assertEqual(status, 200)
+        self.assertEqual(js_headers["Content-Security-Policy"], csp)
 
     def test_inline_script_package_is_refused_at_submission_and_direct_install(self):
         owner = self.register_teacher("tp-inline")
@@ -200,9 +238,14 @@ class GameTpEmulatorTests(submissions_module.GameSubmissionEmulatorTests):
             self.assertEqual(status, 400, refused)
             self.assertEqual(refused.get("code"), "INLINE_SCRIPT_NOT_ALLOWED", refused)
             self.assertIn("index.html", refused.get("error", "") + refused.get("message", ""))
-        status, refused, _ = self.install(owner, bare_package(source, "<script>x()</script>"))
-        self.assertEqual(status, 400, refused)
-        self.assertEqual(refused.get("code"), "INLINE_SCRIPT_NOT_ALLOWED")
+        # A direct install needs a trusted signature, so sign the package for this check.
+        with mock.patch.object(game_package, "TRUSTED_PACKAGE_SIGNING_KEYS", TEST_TRUSTED_KEYS):
+            status, refused, _ = self.install(owner, signed_package(source, "<script>x()</script>"))
+            self.assertEqual(status, 400, refused)
+            self.assertEqual(refused.get("code"), "INLINE_SCRIPT_NOT_ALLOWED")
+            status, installed, _ = self.install(owner, signed_package(source, GOOD_HTML))
+            self.assertEqual(status, 200, installed)
+            self.modules.append(installed["module_id"])
         status, nested, _ = self.submit(owner, bare_package(
             source, GOOD_HTML, extra={"sub/page.html": "<p onclick='x()'>"}))
         self.assertEqual((status, nested.get("code")), (400, "INLINE_SCRIPT_NOT_ALLOWED"))

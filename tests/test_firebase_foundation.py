@@ -64,11 +64,15 @@ class FirebaseFoundationTests(unittest.TestCase):
         self.assertEqual(production["site"], "schoolclassscorecheck")
         self.assertEqual((ROOT / production["public"]).resolve(),
                          (ROOT / "cloud" / local["public"]).resolve())
-        # The game site serves static files only: no API, no Cloud Run, same build output in both configs.
+        # The game site serves static files; production forwards only uploaded game content
+        # (/api/games/*/content/**) to the same Cloud Run service as the app's /api/**. Same build output.
         local_games, production_games = game_hosting(local_config), game_hosting(production_config)
         for games in (local_games, production_games):
-            self.assertFalse(games.get("rewrites"))
             self.assertFalse(games.get("redirects"))
+        self.assertFalse(local_games.get("rewrites"))
+        api_run = next(r["run"] for r in production["rewrites"] if r["source"] == "/api/**")
+        self.assertEqual(production_games["rewrites"],
+                         [{"source": "/api/games/*/content/**", "run": api_run}])
         self.assertEqual((ROOT / production_games["public"]).resolve(),
                          (ROOT / "cloud" / local_games["public"]).resolve())
         rewrites = production["rewrites"]

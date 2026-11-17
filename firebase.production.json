@@ -41,6 +41,12 @@
       "site": "games-<프로젝트>",
       "public": "dist/firebase/games-hosting",
       "ignore": ["firebase*.json", "**/.*", "**/node_modules/**"],
+      "rewrites": [
+        {
+          "source": "/api/games/*/content/**",
+          "run": {"serviceId": "think-grow-api", "region": "us-central1"}
+        }
+      ],
       "headers": [
         {
           "source": "**",

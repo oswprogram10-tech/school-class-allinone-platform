@@ -1,7 +1,7 @@
 'use strict';
 // Headless Chrome (CDP) check of what a game page can reach from inside its iframe.
 // Local synthetic servers only; no Firebase project, account, or deployment is used.
-// Response headers come from the real sources: cloud.game_routes.GAME_CONTENT_HEADERS
+// Response headers come from the real sources: cloud.game_routes.game_content_headers(app origin)
 // and cloud/firebase.json (app site entry and game site entry, plan S1/S3).
 // Open holes are listed in KNOWN_GAPS (step id per hole); a listed hole that is now
 // blocked fails with "remove known gap".
@@ -25,13 +25,10 @@ const { spawn, spawnSync } = require('node:child_process');
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 // Filled from real runs: only holes that were actually open.
-// S3: the API content route (cloud/game_routes.py GAME_CONTENT_HEADERS) has no
-//     connect-src/script-src yet; that file belongs to the content-route work.
+// (S3 is closed: the API content route now sends the same strong policy as the game site.)
 // T:  the app copies under /play/** and /games/** stay on the app origin until the
 //     games move to the game site (stage T); fraction_blitz/word_match also need the SDK.
 const KNOWN_GAPS = {
-  'content:fetch': 'S3',
-  'content:inlineScript': 'S3',
   'play:inlineScript': 'T',
   'games:cookie': 'T',
   'games:parentDocument': 'T',
@@ -64,11 +61,11 @@ function killProcessTree(child) {
   try { child.kill('SIGTERM'); } catch {}
 }
 
-function contentHeaders() {
+function contentHeaders(appOrigin) {
   const run = spawnSync('python', ['-c',
-    'import json;from cloud.game_routes import GAME_CONTENT_HEADERS as h;print(json.dumps(h))'],
+    'import json,sys;from cloud.game_routes import game_content_headers as h;print(json.dumps(h(sys.argv[1])))', appOrigin],
   { cwd: ROOT, encoding: 'utf8', windowsHide: true });
-  if (run.status !== 0) throw Error('could not read GAME_CONTENT_HEADERS: ' + run.stderr);
+  if (run.status !== 0) throw Error('could not read game_content_headers: ' + run.stderr);
   return Object.fromEntries(JSON.parse(run.stdout.trim()));
 }
 
@@ -233,6 +230,16 @@ function shellGame(req, res, ctx) {
   const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
   const headers = { ...ctx.headers };
   let file;
+  // Uploaded game content, forwarded by the game site to the API (/api/games/*/content/**); the real
+  // content-route headers (grant token in the path) with the SDK test game fixture as the body.
+  const upload = /^\/api\/games\/sdkup\/content\/g\/tok[0-9a-f]{20}\/(.*)$/.exec(pathname);
+  if (upload) {
+    file = inside(FIXTURE_DIR, upload[1] || 'index.html');
+    if (!file || !fs.existsSync(file) || !fs.statSync(file).isFile()) return false;
+    shellState.gameServed.push(pathname);
+    serveFile(res, file, { ...ctx.contentHeaders });
+    return true;
+  }
   if (pathname.startsWith('/play/colorful-lab/')) {
     const name = pathname.slice('/play/colorful-lab/'.length) || 'index.html';
     file = inside(FIXTURE_DIR, name);
@@ -332,7 +339,22 @@ async function runShellScenarios(session, servers, check) {
   }
   const left = await waitFor(async () => decodeURIComponent(await session.evaluate('location.pathname')) === '/학생용_프로그램/essay.html');
   check(left, 'drawer-sort: the learning-space link takes the top window to essay.html');
+
+  // 5. Uploaded game content (grant path) is framed from the game origin, sandboxed, with the strong
+  //    content-route headers; the SDK flow reaches the fake API like for a built-in game.
+  await mode('reset=1&room=running&session=sdk');
+  await open({ game_id: 'sdkup', class_id: 'class1', path: UPLOAD_PATH, title: '업로드 게임' });
+  check(await waitFor(async () => (await probes()).some(item => item.phase === 'flow')), 'uploaded game: flow finished and reported');
+  const upload = await frameInfo();
+  check(upload && upload.src === gameBase + UPLOAD_PATH, 'uploaded game: iframe src is the game origin: ' + (upload && upload.src));
+  check(upload && upload.sandbox === 'allow-scripts allow-forms', 'uploaded game: iframe sandbox is "allow-scripts allow-forms"');
+  const served = (await state()).gameServed;
+  check(served.includes(UPLOAD_PATH) && served.includes(UPLOAD_PATH.replace('index.html', 'game.js')), 'uploaded game: page and script came from the game origin server');
+  seen = await state();
+  check(seen.results.length === 1 && seen.results[0].run_id === 'run-sdk-1' && seen.progress.length === 1, 'uploaded game: ready -> progress -> result reached the fake API');
 }
+
+const UPLOAD_PATH = '/api/games/sdkup/content/g/tok0123456789abcdef0123/index.html';
 
 async function startServers(build) {
   const listen = server => new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(server.address().port)));
@@ -349,7 +371,7 @@ async function startServers(build) {
   const appPort = await listen(app), gamePort = await listen(game);
   const appOrigin = 'http://127.0.0.1:' + appPort, gameOrigin = 'http://127.0.0.1:' + gamePort;
   const headersByCase = {
-    content: contentHeaders(),
+    content: contentHeaders(appOrigin),
     play: hostingHeaders('app', '/play/**'),
     games: hostingHeaders('app', '/games/**'),
     gameOrigin: gameHeadersFor(appOrigin),
@@ -359,7 +381,7 @@ async function startServers(build) {
   const byServer = server => Object.entries(CASES).filter(([, item]) => item.server === server);
   const appProbes = probeHandler(byServer('app'), headersByCase, otherOrigin);
   const gameProbes = probeHandler(byServer('game'), headersByCase, otherOrigin);
-  const shellCtx = { build, gameOrigin, headers: headersByCase.gameOrigin };
+  const shellCtx = { build, gameOrigin, headers: headersByCase.gameOrigin, contentHeaders: headersByCase.content };
   appHandler = (req, res) => {
     const url = new URL(req.url, 'http://127.0.0.1');
     if (url.pathname !== '/' && shellApp(req, res, shellCtx)) return;
