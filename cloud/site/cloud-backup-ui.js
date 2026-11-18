@@ -41,7 +41,7 @@ async function cloudBackupPanel(parent){
  enabled.addEventListener('change',syncCloseBackup);syncCloseBackup();
  helpNote(box,'켜면 수업 종료 직후 내 계정 자료를 백업합니다.','백업이 길어지거나 잠시 실패하면 서버가 이어서 처리합니다. 수업별 상태는 우리 반 → 공동 교사·수업 기록에서 확인할 수 있습니다. 정책이 미확정이면 실행하지 않습니다.');
  const schedule=policy.schedule||{};
- empty(box,'아래 자동 백업 주기·시각은 내 계정에만 적용됩니다. 서버 점검은 자주 돌아도 내가 정한 현지 시각 이후 그 기간에 한 번만 실행합니다.');
+ empty(box,'아래 자동 백업 주기·시각은 내 계정에만 적용됩니다. 정한 한국 시각이 지난 뒤 첫 점검 때 그 기간에 한 번만 실행합니다.');
  const cadence=field(box,'자동 백업 주기','cloudBackupCadence','','select');
  [['daily','매일 1회'],['weekly','매주 1회']].forEach(([v,t])=>option(cadence,v,t));
  cadence.value=schedule.cadence==='weekly'?'weekly':'daily';
@@ -72,7 +72,7 @@ async function cloudBackupPanel(parent){
  const schoolNote=field(box,'학교 확인 담당 역할·문서 등 근거','cloudBackupSchoolNote',policy.school_confirmation.source||'','textarea');
  helpNote(box,'학교 확인 상태와 근거는 내가 임의로 승인을 만들 수 없습니다.','확인을 철회하면 자동 백업이 즉시 중단됩니다. 개인정보 처리 근거와 학교 확인이 모두 확인 상태이고 보유 기간·근거가 확정되어야 자동 백업과 백업 생성을 사용할 수 있습니다.');
  let createButton=null;
- const status=()=>{const current=policy.schedule||{},kst=backupScheduleToKst(current);state.textContent=policy.schedulable?'정책이 확인되었습니다. 자동 백업은 '+(current.cadence==='weekly'?'매주 '+BACKUP_WEEKDAY_NAMES[kst.weekday]:'매일')+' '+kstTimeLabel(kst.time_of_day)+'(한국 시간) 이후 첫 점검에 한 번 실행됩니다. 실행 결과는 아래 기록에서 확인하세요.':'미확정 정책: 자동 백업과 백업 생성을 사용하지 않습니다.';};status();
+ const status=()=>{const current=policy.schedule||{},kst=backupScheduleToKst(current);state.textContent=policy.schedulable?'정책이 확인되었습니다. 자동 백업은 '+(current.cadence==='weekly'?'매주 '+BACKUP_WEEKDAY_NAMES[kst.weekday]:'매일')+' 한국 시간 '+kstTimeLabel(kst.time_of_day)+' 이후 첫 점검에 한 번 실행됩니다. 실행 결과는 아래 기록에서 확인하세요.':'미확정 정책: 자동 백업과 백업 생성을 사용하지 않습니다.';};status();
  box.append(button('내 백업 정책 저장',async()=>{
   policy=await api('backup-policy-save',{revision:policy.revision,enabled:enabled.checked,backup_on_lesson_close:closeBackup.checked,
    schedule:{cadence:cadence.value,timezone:'UTC+09:00',time_of_day:timeOfDay.value,weekday:weekday.value},

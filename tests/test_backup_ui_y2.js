@@ -78,7 +78,7 @@ test('settings form: no timezone select, 24 hours, UTC value shown in Korean tim
   assert.equal(time.value, '00:00');
   assert.equal(fields.cloudBackupWeekday.value, 'tue');
   const status = walk(box).find(n => n.tag === 'p' && n.role === 'status');
-  assert.match(status.textContent, /매주 화요일 오전 0시\(자정\)\(한국 시간\)/);
+  assert.match(status.textContent, /매주 화요일 한국 시간 오전 0시\(자정\) 이후/);
   await buttons.find(b => b.text === '내 백업 정책 저장').click();
   const save = calls.find(c => c.action === 'backup-policy-save');
   assert.equal(save.body.schedule.timezone, 'UTC+09:00');
