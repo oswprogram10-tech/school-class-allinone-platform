@@ -97,7 +97,7 @@
       link.setAttribute('referrerpolicy', 'no-referrer');
       action.append(link);
       action.append(el(doc, 'p',
-        '새 탭에서 열립니다. 앱 화면에서 ThinkGrow로 로그인하면 계정을 확인한 뒤 앱으로 돌아옵니다. 이용 권한은 각 앱에서 별도로 확인합니다.',
+        '새 탭에서 열립니다. 앱 화면에서 생각쑥쑥으로 로그인하면 계정을 확인한 뒤 앱으로 돌아옵니다. 이용 권한은 각 앱에서 별도로 확인합니다.',
         'app-action-note'));
     } else if (status === 'paused') {
       const button = el(doc, 'button', '일시 중지', 'app-open app-open-disabled');

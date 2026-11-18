@@ -181,7 +181,7 @@ function response(status, body) {
     assert.equal(all(card, 'button').length, 0);
     assert.match(card.textContent, /이용 대상/);
     assert.match(card.textContent, /시험 앱/);
-    assert.match(card.textContent, /ThinkGrow로 로그인/);
+    assert.match(card.textContent, /생각쑥쑥으로 로그인/);
     assert.match(card.textContent, /앱으로 돌아옵니다/);
     assert.doesNotMatch(card.textContent, /별도로 로그인해야 하며/);
   });
