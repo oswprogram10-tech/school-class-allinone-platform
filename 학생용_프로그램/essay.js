@@ -899,14 +899,8 @@ async function openUtilityPanel(kind, group, label){
     showError(error);
     return;
   }
-  setNavContext(group, label);
-  const root = $('workspace');
-  if(!root) return;
-  root.replaceChildren();
-  const context = el('div', null, {className:'page-context'});
-  context.append(el('span',navContext.group),el('span','/',{className:'context-separator'}),el('strong',navContext.label));
-  const content = el('div', null, {className:'utility-view'});
-  add(root, context, content);
+  const content = mountUtilityShell(group, label, {classPicker: kind !== 'settings'});
+  if(!content) return;
   if(kind === 'settings' && typeof renderViewSettingsPanel === 'function') renderViewSettingsPanel(content);
   else if(kind === 'picture' && typeof studentPicturePasswordView === 'function') await studentPicturePasswordView(content);
   else if(kind === 'portfolio' && typeof studentPortfolioView === 'function') await studentPortfolioView(content);
@@ -1125,6 +1119,87 @@ function empty(parent, message) { parent.append(el('p',message,{className:'muted
 function stamp(value) { return value?new Date(value).toLocaleString('ko-KR'):'—'; }
 const statusNames={not_started:'미시작',draft:'작성 중',submitted:'제출 완료',resubmission_complete:'재제출 완료',revision_allowed:'수정 가능',ungraded:'미채점',grading:'채점 중',graded:'채점 완료',published:'결과 공개',active:'진행 중',scheduled:'배포 예정',closed:'마감',ended:'종료'};
 const status = value => statusNames[value] || value || '미시작';
+// Shared utility-screen frame. Every "extra" screen (class points, seating, ...) can call
+// mountUtilityShell() to get the same path + class picker bar as the regular screens.
+// Callers run leaveCurrentView() first; this function does not.
+const CLASS_CHANGE_EVENT='thinkgrow:classchange';
+// Single place that changes classId. Emits one event only when the value really changes;
+// silent:true is for default-fitting inside refresh().
+function setClassId(id, {silent=false}={}){
+  const next=id||'';
+  const changed=next!==classId;
+  classId=next;
+  const select=typeof document!=='undefined'?document.querySelector?.('.class-picker select'):null;
+  if(select&&select.value!==classId)select.value=classId;
+  if(changed&&!silent&&typeof document!=='undefined'&&typeof document.dispatchEvent==='function'&&typeof CustomEvent==='function'){
+    document.dispatchEvent(new CustomEvent(CLASS_CHANGE_EVENT,{detail:{classId}}));
+  }
+}
+function buildPageContext(extraClass=''){
+  const context=el('div',null,{className:('page-context '+extraClass).trim()});
+  context.append(el('span',navContext.group),el('span','/',{className:'context-separator'}),el('strong',navContext.label));
+  return context;
+}
+// onClassChange runs after classId was updated (default: full render of the current view).
+function buildWorkspaceToolbar({classPicker=true, onClassChange}={}){
+  const top=el('div',null,{className:'workspace-toolbar'});
+  top.append(buildPageContext());
+  if(!classPicker)return top;
+  const select=el('select',null,{'ariaLabel':'학급 선택'});
+  option(select,'','학급을 선택해 주세요'); classes.forEach(c=>option(select,c.id,c.name)); select.value=classId;
+  const after=onClassChange||(()=>render());
+  select.onchange=async()=>{try{await beforeNavigate();setClassId(select.value);await after();}catch(error){select.value=classId;showError(error);}};
+  const picker=el('label',null,{className:'class-picker'});
+  picker.append(el('span','학급',{className:'class-picker-label'}),select);
+  top.append(picker);
+  return top;
+}
+function mountUtilityShell(group,label,{classPicker=true,className=''}={}){
+  setNavContext(group,label);
+  const root=$('workspace');
+  if(!root)return null;
+  root.replaceChildren();
+  if(role==='student'){
+    root.append(buildPageContext());
+  }else{
+    // A utility screen redraws itself on thinkgrow:classchange; the whole view is not rendered again.
+    root.append(buildWorkspaceToolbar({classPicker,onClassChange:()=>{}}));
+  }
+  const content=el('div',null,{className:('utility-view '+className).trim()});
+  root.append(content);
+  return content;
+}
+// Shared helpers for utility screens (same shapes the cloud modules use locally).
+function section(parent,title,description){
+  const box=card(parent,title);
+  if(description)box.append(el('p',description,{className:'utility-help'}));
+  return box;
+}
+function labelled(text,control){
+  const wrap=el('label',null,{className:'utility-field'});
+  wrap.append(el('span',text),control);
+  return wrap;
+}
+// short is always visible; long (string or array of strings) sits behind a "자세히" fold.
+function helpNote(parent,short,long){
+  const box=el('div',null,{className:'utility-help'});
+  box.append(el('p',short));
+  const paragraphs=(Array.isArray(long)?long:[long]).filter(t=>typeof t==='string'&&t);
+  if(paragraphs.length){
+    const details=el('details');
+    details.append(el('summary','자세히'));
+    paragraphs.forEach(t=>details.append(el('p',t)));
+    box.append(details);
+  }
+  parent.append(box);
+  return box;
+}
+const extraStatusNames={complete:'완료',completed:'완료',failed:'실패',pending:'대기',running:'진행 중',stale:'중단됨',queued:'대기',cancelled:'취소됨',skipped:'건너뜀',ok:'정상',error:'오류',disabled:'꺼짐',enabled:'켜짐'};
+function statusText(value){
+  if(!value)return '미시작';
+  return Object.prototype.hasOwnProperty.call(statusNames,value)?statusNames[value]
+    :Object.prototype.hasOwnProperty.call(extraStatusNames,value)?extraStatusNames[value]:'알 수 없음';
+}
 const assignmentStatus=value=>value==='draft'?'임시 저장':status(value);
 function localDate(value) { return value?new Date(value).toISOString():null; }
 // 온라인 서버는 과제 제목을 problem_title로만 보낸다(교실 서버는 title). 화면은 title을 읽으므로 맞춰 둔다.
@@ -1135,7 +1210,7 @@ async function refresh() {
   assignments = withProblemTitles(await api('assignments'));
   if(role==='teacher') {
     [classes,problems] = await Promise.all([api('classes'),api('problems')]);
-    if(!classes.some(c=>c.id===classId)) classId = classes[0]?.id || '';
+    if(!classes.some(c=>c.id===classId)) setClassId(classes[0]?.id || '', {silent:true});
   }
 }
 async function start({animateLogin = false, loginStartedAt = null, recordLogin = false, focusAfter = false} = {}) {
@@ -1503,15 +1578,7 @@ async function render(view=currentView) {
     else studentHome(root);
     return;
   }
-  const top=el('div',null,{className:'workspace-toolbar'});
-  const context=el('div',null,{className:'page-context'});
-  context.append(el('span',navContext.group),el('span','/',{className:'context-separator'}),el('strong',navContext.label));
-  const select=el('select',null,{'ariaLabel':'학급 선택'});
-  option(select,'','학급을 선택해 주세요'); classes.forEach(c=>option(select,c.id,c.name)); select.value=classId;
-  select.onchange=async()=>{try{await beforeNavigate();classId=select.value;await render();}catch(error){select.value=classId;showError(error);}};
-  const picker=el('label',null,{className:'class-picker'});
-  picker.append(el('span','학급',{className:'class-picker-label'}),select);
-  add(top,context,picker); root.append(top);
+  root.append(buildWorkspaceToolbar());
   const layout=el('div',null,{className:'layout'}),content=el('div',null,{className:'workspace-content'});
   add(layout,content);root.append(layout);
   document.body?.classList?.toggle('teacher-work-view', role==='teacher' && ['classes','problems','assignments','records','setup'].includes(view));
@@ -1862,11 +1929,7 @@ async function dashboard(parent) {
     return result;
   }
   function openDashboardReport(a){
-    classId=a.class_id;
-    if(typeof document!=='undefined'&&document.querySelector){
-      const picker=document.querySelector('.class-picker select');
-      if(picker)picker.value=classId;
-    }
+    setClassId(a.class_id);
     return openReport(parent,a.id);
   }
   function addBarLine(row,label,segments,total,ariaLabel){
@@ -2115,7 +2178,7 @@ async function dashboard(parent) {
           groupBox.append(el('p',`확정된 서술 피드백 ${formatNumber(sample)}명 · 점수 합산 없음`,{className:'dashboard-result-feedback'}));
         }
         const actions=el('div',null,{className:'dashboard-result-actions'});
-        actions.append(button('학습 분석에서 보기',async()=>{classId=room.id;const select=document.querySelector?.('.class-picker select');if(select)select.value=classId;await render('statistics');},true));
+        actions.append(button('학습 분석에서 보기',async()=>{setClassId(room.id);await render('statistics');},true));
         groupBox.append(actions);classBox.append(groupBox);
       });
       learningBody.append(classBox);
@@ -2290,11 +2353,7 @@ async function dashboard(parent) {
     actionExpanded=false;renderActionCenter();
   }
   function openActionItem(item){
-    classId=item.classId;
-    if(typeof document!=='undefined'&&document.querySelector){
-      const picker=document.querySelector('.class-picker select');
-      if(picker)picker.value=classId;
-    }
+    setClassId(item.classId);
     if(item.category==='general'){
       if(typeof openTaskRecordsModal==='function')return openTaskRecordsModal(parent,item.taskId);
       return render('tasks');
@@ -2683,7 +2742,7 @@ async function classView(parent) {
   const classForm=open=>{
     const form=foldCard(parent,'새 학급 만들기',open);
     const name=field(form,'학급명','name'),grade=field(form,'학년','grade'),section=field(form,'반','section');
-    form.append(button('학급 저장',async()=>{const r=await api('class',{name:name.value,grade:grade.value,section:section.value});classId=r.id;await refresh();render('classes');notice('학급을 만들었습니다.');}));
+    form.append(button('학급 저장',async()=>{const r=await api('class',{name:name.value,grade:grade.value,section:section.value});setClassId(r.id);await refresh();render('classes');notice('학급을 만들었습니다.');}));
   };
   const readRosterRow=s=>{
     const row=el('div',null,{className:'card roster-row'}),main=el('div',null,{className:'roster-main'});

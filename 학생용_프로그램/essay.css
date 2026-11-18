@@ -1065,6 +1065,16 @@ a { color: var(--accent); }
 .stats-grid .stat-card { border-radius: 8px; box-shadow: none; }
 .utility-view { min-width: 0; }
 .utility-view > h2:first-child { margin-top: 0; }
+/* Shared utility-screen shape (X1). Theme tokens only, so meadow on/off and high contrast stay readable. */
+.utility-field { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; font-size: 13px; font-weight: 700; color: var(--tg-text); }
+.utility-view input, .utility-view select, .utility-view textarea { min-height: 38px; border: 1px solid var(--tg-line); background: var(--tg-surface); color: var(--tg-text); }
+.utility-view input[type=checkbox], .utility-view input[type=radio] { min-height: 0; }
+.utility-help { margin: 6px 0 12px; color: var(--tg-text-muted); font-size: var(--tg-text-sm); line-height: 1.6; }
+.utility-help p { margin: 0 0 6px; }
+.utility-help details { margin-top: 4px; }
+.utility-help summary { cursor: pointer; color: var(--tg-accent-text); font-weight: 700; }
+.utility-help details[open] summary { margin-bottom: 6px; }
+.utility-notice { padding: var(--tg-space-2); border-radius: var(--tg-radius-sm); background: var(--tg-accent-soft); color: var(--tg-text); border: 1px solid var(--tg-line); }
 .student-context { margin: 0 0 14px; }
 @media (max-width: 1100px) {
   .header-inner {
