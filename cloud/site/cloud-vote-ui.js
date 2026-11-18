@@ -50,7 +50,7 @@
     .vote-view .vote-options{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}
     .vote-view .vote-option{display:grid;gap:4px}
     .vote-view .vote-option-head{display:flex;justify-content:space-between;gap:12px}
-    .vote-view .vote-bar{height:10px;border-radius:var(--tg-radius-pill);background:var(--tg-surface-2);overflow:hidden}
+    .vote-view .vote-bar{height:10px;border-radius:var(--tg-radius-pill);background:color-mix(in srgb, var(--tg-text) 14%, transparent);overflow:hidden}
     .vote-view .vote-bar > span{display:block;height:100%;background:var(--tg-accent)}
     .vote-view .vote-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
     .vote-view .vote-roulette{display:grid;justify-items:center;gap:12px}
