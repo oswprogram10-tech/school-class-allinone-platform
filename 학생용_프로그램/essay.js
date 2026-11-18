@@ -3442,7 +3442,7 @@ async function openAIAuthoringModal(parent, editorCallback, current = () => ({gr
   formBox.append(bandList, subjectOptionList);
 
   const qTypeField = field(formBox, '문항 유형', 'authoringQType', '', 'select');
-  [
+  const questionTypeOptions = [
     ['essay', '서술형'],
     ['true_false', '진위형 (O/X)'],
     ['multiple_choice', '선다형 (객관식)'],
@@ -3450,7 +3450,9 @@ async function openAIAuthoringModal(parent, editorCallback, current = () => ({gr
     ['ordering', '배열형 (순서 맞추기)'],
     ['short_answer', '단답형'],
     ['fill_in_blank', '괄호형 빈칸 채우기']
-  ].forEach(([val, label]) => option(qTypeField, val, label));
+  ];
+  const questionTypeName = value => (questionTypeOptions.find(([v]) => v === value) || [])[1] || value || '문항';
+  questionTypeOptions.forEach(([val, label]) => option(qTypeField, val, label));
   qTypeField.value = 'short_answer';
 
   const difficultyField = field(formBox, '난이도', 'authoringDifficulty', '', 'select');
@@ -3590,7 +3592,7 @@ async function openAIAuthoringModal(parent, editorCallback, current = () => ({gr
 
     previewBox.replaceChildren(
       el('h3', '전송 데이터 및 마스킹 검토'),
-      el('p', `교과: ${prev.data.subject} · 학년군: ${prev.data.grade_band} · 유형: ${prev.data.question_type} · 난이도: ${prev.data.difficulty} · 문항 수: ${prev.data.count}개`),
+      el('p', `교과: ${prev.data.subject} · 학년군: ${prev.data.grade_band} · 유형: ${questionTypeName(prev.data.question_type)} · 난이도: ${prev.data.difficulty} · 문항 수: ${prev.data.count}개`),
       el('p', `연결된 성취기준 (${standardsList.length}개): ` + standardsList.map(s => `[${s.code}] ${s.body}`).join(' / ')),
       inspectCard,
       guideCard
@@ -3671,7 +3673,7 @@ async function openAIAuthoringModal(parent, editorCallback, current = () => ({gr
         const row = el('div', null, {className: 'ai-authoring-history-row', style: 'display:flex; justify-content:space-between; align-items:center; padding:6px; border-bottom:1px solid #f1f5f9; font-size:13px;'});
         const info = el('div', null);
         add(info,
-          el('strong', `[${j.question_type || '문항'}] ${j.count || 1}개 문항 (${j.status ? statusText(j.status) : '완료'}) `),
+          el('strong', `[${questionTypeName(j.question_type)}] ${j.count || 1}개 문항 (${j.status ? statusText(j.status) : '완료'}) `),
           el('span', stamp(j.created_at), {className: 'muted', style: 'font-size:12px; margin-left:6px;'})
         );
         const actionBox = el('div', null, {style: 'display:flex; gap:6px;'});

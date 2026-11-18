@@ -1864,7 +1864,7 @@ test('AI Authoring UI: teacher unlinked draft history listing, load, and deletio
   assert.ok(historyList, 'History list container must be rendered');
   const historyRow = all(historyList).find(n => (n.className || '').includes('ai-authoring-history-row'));
   assert.ok(historyRow, 'History row for job_hist_1 must be rendered');
-  assert.ok(all(historyRow).some(n => (n.textContent || '').includes('short_answer')));
+  assert.ok(all(historyRow).some(n => (n.textContent || '').includes('단답형')));
   const historyRows = all(historyList).filter(n => (n.className || '').includes('ai-authoring-history-row'));
   const linkedRow = historyRows.find(row => all(row).some(n => (n.textContent || '').includes('보존 정책 승인 절차로만 삭제')));
   assert.ok(linkedRow, 'Class-linked history row must be rendered');

@@ -9,7 +9,7 @@
     const box = card(parent, room.name + ' · 학교급·학년·학기');
     parent.prepend(box);
     box.append(el('p', room.academic_revision ? '교사가 확인해 저장한 학년 정보입니다.' : '학년 정보 미확인 · 학교급·학년·학기를 선택하고 저장해 주세요.'));
-    box.append(el('p', '대표 교사가 직접 관리합니다. 중학교 전환 지원은 초6 2학기 또는 중1 1학기로 확인된 본인 학급 학생만 연결합니다. 진급하거나 학기가 바뀌면 다시 확인해 주세요.'));
+    box.append(el('p', '대표 교사가 직접 관리합니다. 초6 진학 준비는 초6 2학기 또는 중1 1학기로 확인된 본인 학급 학생만 연결합니다. 진급하거나 학기가 바뀌면 다시 확인해 주세요.'));
     const level = field(box, '학교급', 'academicSchoolLevel', '', 'select');
     option(level, '', '선택해 주세요'); option(level, 'elementary', '초등학교'); option(level, 'middle', '중학교');
     level.value = room.school_level || '';
