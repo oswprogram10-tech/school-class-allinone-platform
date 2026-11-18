@@ -7,38 +7,48 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    .showcase-page{display:grid;gap:18px}.showcase-card{padding:20px;border:1px solid #dfe7ec;border-radius:14px;background:#fff}
-    .showcase-card h2,.showcase-card h3{margin:0 0 8px}.showcase-help{color:#687985;line-height:1.65;font-size:13px}
-    .showcase-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.showcase-page label{display:grid;gap:6px;font-size:13px;font-weight:650;color:#455762}
-    .showcase-page input,.showcase-page select,.showcase-page textarea{min-height:38px;border:1px solid #d7e0e6;border-radius:8px;padding:8px 10px;font:inherit;background:#fff;color:#243440}
+    .showcase-page{display:grid;gap:18px}
     .showcase-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));gap:16px;margin-top:14px}
-    .showcase-item-card{padding:18px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;display:grid;gap:10px;box-shadow:0 2px 6px rgba(0,0,0,0.03)}
-    .showcase-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600}
-    .showcase-badge-published{background:#dcfce7;color:#166534}
-    .showcase-badge-draft{background:#f1f5f9;color:#64748b}
-    .showcase-badge-hidden{background:#fee2e2;color:#991b1b}
-    .showcase-badge-pending{background:#fef3c7;color:#92400e}
-    .showcase-badge-approved{background:#e0f2fe;color:#075985}
-    .showcase-comments-box{display:grid;gap:10px;margin-top:12px;padding:14px;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0}
-    .showcase-comment-row{padding:10px 12px;border-radius:8px;background:#fff;border:1px solid #e2e8f0;font-size:13px;line-height:1.5}
-    .showcase-comment-pending{background:#fffbeb;border-color:#fde68a}
+    .showcase-item-card{padding:18px;border:1px solid var(--tg-line);border-radius:var(--tg-radius-sm);background:var(--tg-surface);color:var(--tg-text);display:grid;gap:10px;box-shadow:var(--tg-shadow)}
+    .showcase-item-head{display:flex;justify-content:space-between;align-items:center}
+    .showcase-item-title{font-size:16px}
+    .showcase-item-by{margin:0;font-weight:600}
+    .showcase-item-preview{font-size:14px;color:var(--tg-text);margin:4px 0;white-space:pre-wrap;line-height:1.6}
+    .showcase-item-note{font-size:12px;color:var(--tg-accent-text);background:var(--tg-accent-soft);padding:6px 10px;border-radius:6px}
+    .showcase-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid var(--tg-line)}
+    .showcase-badge-published,.showcase-badge-approved{background:var(--tg-accent-soft);color:var(--tg-accent-text)}
+    .showcase-badge-draft{background:var(--tg-surface-2);color:var(--tg-text-muted)}
+    .showcase-badge-hidden{background:var(--tg-danger-soft);color:var(--tg-danger)}
+    .showcase-badge-pending{background:var(--tg-warning-soft);color:var(--tg-warning)}
+    .showcase-comments-box{display:grid;gap:10px;margin-top:12px;padding:14px;background:var(--tg-surface-2);border-radius:var(--tg-radius-sm);border:1px solid var(--tg-line)}
+    .showcase-comment-row{padding:10px 12px;border-radius:8px;background:var(--tg-surface);color:var(--tg-text);border:1px solid var(--tg-line);font-size:13px;line-height:1.5}
+    .showcase-comment-pending{background:var(--tg-warning-soft);border-color:var(--tg-warning)}
+    .showcase-comment-head{display:flex;justify-content:space-between;margin-bottom:4px}
+    .showcase-comment-text{color:var(--tg-text);margin-bottom:6px}
+    .showcase-comment-advice{font-size:11px;color:var(--tg-warning);margin-top:4px}
     .showcase-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
-    .showcase-notice{padding:12px 14px;border-radius:9px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;font-size:13px;line-height:1.6}
-    @media(max-width:760px){.showcase-card{padding:16px}.showcase-grid{grid-template-columns:1fr}}
+    .showcase-actions-tight{margin-top:6px}
+    .showcase-actions-end{justify-content:flex-end}
+    .showcase-modal{position:fixed;inset:0;background:color-mix(in srgb, var(--tg-text) 50%, transparent);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px}
+    .showcase-modal-box{background:var(--tg-surface);color:var(--tg-text);border:1px solid var(--tg-line);border-radius:var(--tg-radius);padding:24px;width:100%;display:grid;gap:14px}
+    .showcase-modal-box.wide{max-width:700px;max-height:90vh;overflow-y:auto}
+    .showcase-modal-box.mid{max-width:650px;max-height:90vh;overflow-y:auto}
+    .showcase-modal-box.narrow{max-width:550px}
+    .showcase-modal-box input,.showcase-modal-box select,.showcase-modal-box textarea{min-height:38px;border:1px solid var(--tg-line);border-radius:8px;padding:8px 10px;font:inherit;background:var(--tg-surface);color:var(--tg-text)}
+    .showcase-detail-body{padding:14px;background:var(--tg-surface-2);border:1px solid var(--tg-line);border-radius:var(--tg-radius-sm);white-space:pre-wrap;line-height:1.7}
+    .showcase-preview{white-space:pre-wrap;max-height:220px;overflow:auto}
+    .showcase-modal-box h3{margin-top:10px}
+    .showcase-comment-input{display:grid;gap:8px;margin-top:8px}
+    .showcase-comment-submit{display:flex;justify-content:flex-end}
+    @media(max-width:760px){.showcase-grid{grid-template-columns:1fr}}
   `;
   document.head?.append(style);
 
   const activeClasses = () => (Array.isArray(classes) ? classes.filter(item => item.active !== false) : []);
   const safeList = value => Array.isArray(value) ? value : [];
 
-  function section(parent, title, description) {
-    const box = card(parent, title);
-    if (description) box.append(el('p', description, {className:'showcase-help'}));
-    return box;
-  }
-
   function note(parent, message) {
-    const box = el('div', message, {className:'showcase-notice'});
+    const box = el('div', message, {className:'utility-notice'});
     parent.append(box);
     return box;
   }
@@ -78,23 +88,16 @@
   const baseOpenPanel = openUtilityPanel;
   openUtilityPanel = async function openShowcaseUtilityPanel(kind, group, label) {
     if (kind !== 'class-showcase') return baseOpenPanel(kind, group, label);
-    try {
-      await beforeNavigate();
-      beforeNavigate = async()=>{};
-      cleanup(); cleanup=()=>{};
-    } catch (error) { showError(error); return; }
-    setNavContext(group, label);
-    const root = $('workspace');
-    if (!root) return;
-    root.replaceChildren();
-    const context = el('div', null, {className:'page-context'});
-    context.append(el('span', navContext.group), el('span', '/', {className:'context-separator'}),
-                   el('strong', navContext.label));
-    const content = el('div', null, {className:'utility-view showcase-page'});
-    add(root, context, content);
+    try { await leaveCurrentView(); } catch (error) { showError(error); return; }
+    const content = mountUtilityShell(group, label, {className: 'showcase-page'});
+    if (!content) return;
     try {
       if (role === 'student') await renderStudent(content);
-      else await renderTeacher(content);
+      else {
+        await renderTeacher(content);
+        const stop = watchClassChange(content, () => openUtilityPanel(kind, group, label));
+        const own = cleanup; cleanup = () => { stop(); own(); };
+      }
     } catch (error) {
       showError(error);
       empty(content, error.message || '작품 전시실을 불러오지 못했습니다.');
@@ -110,15 +113,11 @@
       return;
     }
 
-    const pickerBox = section(root, '학급 작품 전시 및 댓글 관리');
-    const controls = el('div', null, {className:'showcase-controls'});
-    const classId = window.selectedClassId || rooms[0].id;
-    const roomSelect = el('select', null);
-    rooms.forEach(room => roomSelect.append(el('option', room.name || room.id, {value: room.id})));
-    if (classId && rooms.some(r => r.id === classId)) roomSelect.value = classId;
-
-    controls.append(add(el('label', '학급 선택'), roomSelect));
-    pickerBox.append(controls);
+    if (!classId || !rooms.some(room => room.id === classId)) {
+      empty(root, '위쪽에서 학급을 골라 주세요.');
+      return;
+    }
+    const roomId = classId;
 
     note(root, '전시 및 댓글 원칙: 교사가 선정한 작품만 해당 학급에 공개되며, 학생 댓글은 교사의 사전 승인을 거친 뒤 게시됩니다. 외부 공개, 좋아요, 인기순위 경쟁은 일체 지원하지 않습니다.');
 
@@ -127,14 +126,12 @@
     gridSection.append(gridDiv);
 
     const actBox = el('div', null, {className:'showcase-actions'});
-    actBox.append(button('새 전시 작품 선정·등록', () => showCreateWorkModal(roomSelect.value), true));
+    actBox.append(button('새 전시 작품 선정·등록', () => showCreateWorkModal(roomId), true));
     gridSection.append(actBox);
-
-    roomSelect.addEventListener('change', () => loadItems());
 
     async function loadItems() {
       gridDiv.replaceChildren();
-      const cId = roomSelect.value;
+      const cId = roomId;
       if (!cId) return;
 
       let items = [];
@@ -146,7 +143,7 @@
       }
 
       if (!items.length) {
-        gridDiv.append(el('p', '전시 중인 작품이 없습니다. 훌륭한 학생 작품을 선정해 보세요.', {className:'showcase-help'}));
+        gridDiv.append(el('p', '전시 중인 작품이 없습니다. 훌륭한 학생 작품을 선정해 보세요.', {className:'utility-help'}));
         return;
       }
 
@@ -157,20 +154,20 @@
         const badgeText = item.status === 'published' ? '학급 공개' : (item.status === 'hidden' ? '숨김' : '초안');
         const badge = el('span', badgeText, {className: 'showcase-badge ' + badgeClass});
 
-        itemCard.append(add(el('div', null, {style:'display:flex;justify-content:space-between;align-items:center;'}),
-          el('strong', item.title, {style:'font-size:16px;'}),
+        itemCard.append(add(el('div', null, {className:'showcase-item-head'}),
+          el('strong', item.title, {className:'showcase-item-title'}),
           badge
         ));
 
-        itemCard.append(el('p', `작성 학생: ${item.student_name}`, {className:'showcase-help', style:'margin:0;font-weight:600;'}));
+        itemCard.append(el('p', `작성 학생: ${item.student_name}`, {className:'utility-help showcase-item-by'}));
         if (item.content_preview) {
-          itemCard.append(el('p', item.content_preview + '...', {style:'font-size:14px;color:#334155;margin:4px 0;white-space:pre-wrap;'}));
+          itemCard.append(el('p', item.content_preview + '...', {className:'showcase-item-preview'}));
         }
         if (item.teacher_note) {
-          itemCard.append(el('div', `선생님 말씀: ${item.teacher_note}`, {style:'font-size:12px;color:#1e40af;background:#eff6ff;padding:6px 10px;border-radius:6px;'}));
+          itemCard.append(el('div', `선생님 말씀: ${item.teacher_note}`, {className:'showcase-item-note'}));
         }
 
-        const actions = el('div', null, {className:'showcase-actions', style:'margin-top:6px;'});
+        const actions = el('div', null, {className:'showcase-actions showcase-actions-tight'});
         actions.append(button('상세 및 댓글 검토', () => showDetailModal(cId, item.id)));
 
         const nextStatus = item.status === 'published' ? 'hidden' : 'published';
@@ -190,12 +187,8 @@
 
     // Modal: Detail & Comment Moderation
     async function showDetailModal(cId, showcaseId) {
-      const modal = el('div', null, {
-        style:'position:fixed;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;'
-      });
-      const box = el('div', null, {
-        style:'background:#fff;border-radius:14px;padding:24px;width:100%;max-width:700px;max-height:90vh;overflow-y:auto;display:grid;gap:14px;'
-      });
+      const modal = el('div', null, {className:'showcase-modal'});
+      const box = el('div', null, {className:'showcase-modal-box wide'});
       modal.append(box);
 
       let detail = null;
@@ -208,14 +201,12 @@
       }
 
       box.append(el('h2', detail.title));
-      box.append(el('p', `작성자: ${detail.student_name} | 상태: ${detail.status === 'published' ? '공개 중' : detail.status}`, {className:'showcase-help'}));
+      box.append(el('p', `작성자: ${detail.student_name} | 상태: ${detail.status === 'published' ? '공개 중' : statusText(detail.status)}`, {className:'utility-help'}));
 
-      const contentBox = el('div', detail.content_text, {
-        style:'padding:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;white-space:pre-wrap;line-height:1.7;'
-      });
+      const contentBox = el('div', detail.content_text, {className:'showcase-detail-body'});
       box.append(contentBox);
 
-      box.append(el('h3', '학생 댓글 및 승인 관리', {style:'margin-top:10px;'}));
+      box.append(el('h3', '학생 댓글 및 승인 관리'));
       const commentsDiv = el('div', null, {className:'showcase-comments-box'});
       box.append(commentsDiv);
 
@@ -223,7 +214,7 @@
         commentsDiv.replaceChildren();
         const comments = safeList(detail.comments);
         if (!comments.length) {
-          commentsDiv.append(el('p', '작성된 댓글이 없습니다.', {className:'showcase-help'}));
+          commentsDiv.append(el('p', '작성된 댓글이 없습니다.', {className:'utility-help'}));
           return;
         }
 
@@ -231,17 +222,17 @@
           const row = el('div', null, {
             className: 'showcase-comment-row ' + (c.status === 'pending' ? 'showcase-comment-pending' : '')
           });
-          const head = el('div', null, {style:'display:flex;justify-content:space-between;margin-bottom:4px;'});
+          const head = el('div', null, {className:'showcase-comment-head'});
           head.append(el('strong', `${c.author_name} (${c.author_role === 'teacher' ? '교사' : '학생'})`));
 
-          const statusBadge = el('span', c.status === 'approved' ? '승인됨' : (c.status === 'pending' ? '승인 대기' : c.status), {
+          const statusBadge = el('span', c.status === 'approved' ? '승인됨' : (c.status === 'pending' ? '승인 대기' : statusText(c.status)), {
             className: 'showcase-badge ' + (c.status === 'approved' ? 'showcase-badge-approved' : 'showcase-badge-pending')
           });
           head.append(statusBadge);
           row.append(head);
-          row.append(el('div', c.content, {style:'color:#1e293b;margin-bottom:6px;'}));
+          row.append(el('div', c.content, {className:'showcase-comment-text'}));
 
-          const modActions = el('div', null, {className:'showcase-actions', style:'margin-top:6px;'});
+          const modActions = el('div', null, {className:'showcase-actions showcase-actions-tight'});
           if (c.status === 'pending') {
             modActions.append(button('승인 (공개)', async () => {
               try {
@@ -282,7 +273,7 @@
 
       renderComments();
 
-      const footer = el('div', null, {className:'showcase-actions', style:'justify-content:flex-end;margin-top:14px;'});
+      const footer = el('div', null, {className:'showcase-actions showcase-actions-end'});
       footer.append(button('닫기', () => modal.remove()));
       box.append(footer);
 
@@ -291,19 +282,15 @@
 
     // Modal: Create Work
     async function showCreateWorkModal(cId) {
-      const modal = el('div', null, {
-        style:'position:fixed;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;'
-      });
-      const box = el('div', null, {
-        style:'background:#fff;border-radius:14px;padding:24px;width:100%;max-width:550px;display:grid;gap:14px;'
-      });
+      const modal = el('div', null, {className:'showcase-modal'});
+      const box = el('div', null, {className:'showcase-modal-box narrow'});
       modal.append(box);
 
       box.append(el('h2', '새 전시 작품 선정 및 등록'));
 
       const stuInput = el('select', null, {name:'showcaseStudent'});
       const workInput = el('select', null, {name:'showcaseWork'});
-      const preview = el('pre', '학생을 선택한 뒤 작품을 불러와 주세요.', {style:'white-space:pre-wrap;max-height:220px;overflow:auto;'});
+      const preview = el('pre', '학생을 선택한 뒤 작품을 불러와 주세요.', {className:'showcase-preview'});
       let reviewedWork = '';
       let reviewedDigest = '';
       const noteInput = el('textarea', null, {rows: 2, placeholder:'교사 추천 코멘트 (예: 관찰 근거가 매우 뛰어난 작품입니다)'});
@@ -314,9 +301,9 @@
 
       option(stuInput, '', '학생을 선택해 주세요');
       option(workInput, '', '작품을 선택해 주세요');
-      box.append(add(el('label', '학생 선택'), stuInput));
-      box.append(add(el('label', '성장 기록의 작품'), workInput));
-      box.append(el('p', '성장 기록의 글이 있는 답안 작품을 선택합니다. 공개할 내용을 확인한 뒤 저장해 주세요.', {className:'showcase-help'}));
+      box.append(labelled('학생 선택', stuInput));
+      box.append(labelled('성장 기록의 작품', workInput));
+      box.append(el('p', '성장 기록의 글이 있는 답안 작품을 선택합니다. 공개할 내용을 확인한 뒤 저장해 주세요.', {className:'utility-help'}));
       box.append(button('학생 작품 불러오기', async () => {
         reviewedWork = ''; reviewedDigest = '';
         workInput.replaceChildren(); option(workInput, '', '작품을 선택해 주세요');
@@ -345,12 +332,12 @@
         } catch (error) { showError(error); }
       };
       box.append(preview);
-      box.append(add(el('label', '선생님 추천 말씀'), noteInput));
-      box.append(add(el('label', '전시 상태'), selStatus));
+      box.append(labelled('선생님 추천 말씀', noteInput));
+      box.append(labelled('전시 상태', selStatus));
       const students = await api('students?class_id=' + encodeURIComponent(cId));
       safeList(students).forEach(student => option(stuInput, student.id, (student.number || '') + ' ' + (student.name || '학생')));
 
-      const footer = el('div', null, {className:'showcase-actions', style:'justify-content:flex-end;margin-top:10px;'});
+      const footer = el('div', null, {className:'showcase-actions showcase-actions-end'});
       footer.append(button('취소', () => modal.remove()));
       footer.append(button('저장', async () => {
         try {
@@ -384,7 +371,7 @@
     const header = section(root, '우리 반 작품 전시실', '선생님이 공개해 주신 우리 반 친구들의 멋진 작품을 감상하고 격려의 댓글을 남겨보세요.');
     const classPicker = el('select', null, {name:'showcaseClass'});
     rooms.forEach(room => option(classPicker, room.id, room.name || '학급'));
-    header.append(add(el('label', '학급 선택'), classPicker));
+    header.append(labelled('학급 선택', classPicker));
     classPicker.onchange = () => { classId = classPicker.value; loadStudentShowcase().catch(showError); };
     note(root, '따뜻한 배움 공간: 내가 남긴 댓글은 선생님의 확인(승인)을 거친 후에 우리 반 친구들에게 보입니다. 타인을 비난하거나 상처 주는 말은 삼가주세요.');
 
@@ -408,22 +395,22 @@
       }
 
       if (!items.length) {
-        gridDiv.append(el('p', '현재 전시 중인 작품이 없습니다.', {className:'showcase-help'}));
+        gridDiv.append(el('p', '현재 전시 중인 작품이 없습니다.', {className:'utility-help'}));
         return;
       }
 
       items.forEach(item => {
         const itemCard = el('div', null, {className:'showcase-item-card'});
-        itemCard.append(el('strong', item.title, {style:'font-size:16px;color:#1e1b4b;'}));
-        itemCard.append(el('p', `작성: ${item.student_name}`, {className:'showcase-help', style:'margin:0;font-weight:600;'}));
+        itemCard.append(el('strong', item.title, {className:'showcase-item-title'}));
+        itemCard.append(el('p', `작성: ${item.student_name}`, {className:'utility-help showcase-item-by'}));
         if (item.content_preview) {
-          itemCard.append(el('p', item.content_preview + '...', {style:'font-size:14px;color:#334155;margin:4px 0;line-height:1.6;'}));
+          itemCard.append(el('p', item.content_preview + '...', {className:'showcase-item-preview'}));
         }
         if (item.teacher_note) {
-          itemCard.append(el('div', `선생님 말씀: ${item.teacher_note}`, {style:'font-size:12px;color:#1e40af;background:#eff6ff;padding:6px 10px;border-radius:6px;'}));
+          itemCard.append(el('div', `선생님 말씀: ${item.teacher_note}`, {className:'showcase-item-note'}));
         }
 
-        const actions = el('div', null, {className:'showcase-actions', style:'margin-top:6px;'});
+        const actions = el('div', null, {className:'showcase-actions showcase-actions-tight'});
         actions.append(button('작품 감상 및 댓글 쓰기', () => showStudentDetailModal(classId, item.id), true));
         itemCard.append(actions);
 
@@ -433,12 +420,8 @@
 
     // Modal: Student Detail View & Write Comment
     async function showStudentDetailModal(cId, showcaseId) {
-      const modal = el('div', null, {
-        style:'position:fixed;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;'
-      });
-      const box = el('div', null, {
-        style:'background:#fff;border-radius:14px;padding:24px;width:100%;max-width:650px;max-height:90vh;overflow-y:auto;display:grid;gap:14px;'
-      });
+      const modal = el('div', null, {className:'showcase-modal'});
+      const box = el('div', null, {className:'showcase-modal-box mid'});
       modal.append(box);
 
       let detail = null;
@@ -451,14 +434,12 @@
       }
 
       box.append(el('h2', detail.title));
-      box.append(el('p', `작성자: ${detail.student_name}`, {className:'showcase-help'}));
+      box.append(el('p', `작성자: ${detail.student_name}`, {className:'utility-help'}));
 
-      const contentBox = el('div', detail.content_text, {
-        style:'padding:16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;white-space:pre-wrap;line-height:1.75;font-size:15px;'
-      });
+      const contentBox = el('div', detail.content_text, {className:'showcase-detail-body'});
       box.append(contentBox);
 
-      box.append(el('h3', '친구들의 생각과 응원', {style:'margin-top:10px;'}));
+      box.append(el('h3', '친구들의 생각과 응원'));
       const commentsDiv = el('div', null, {className:'showcase-comments-box'});
       box.append(commentsDiv);
 
@@ -466,7 +447,7 @@
         commentsDiv.replaceChildren();
         const comments = safeList(detail.comments);
         if (!comments.length) {
-          commentsDiv.append(el('p', '아직 등록된 댓글이 없습니다. 첫 응원의 말을 남겨보세요!', {className:'showcase-help'}));
+          commentsDiv.append(el('p', '아직 등록된 댓글이 없습니다. 첫 응원의 말을 남겨보세요!', {className:'utility-help'}));
           return;
         }
 
@@ -474,15 +455,15 @@
           const row = el('div', null, {
             className: 'showcase-comment-row ' + (c.status === 'pending' ? 'showcase-comment-pending' : '')
           });
-          const head = el('div', null, {style:'display:flex;justify-content:space-between;margin-bottom:4px;'});
+          const head = el('div', null, {className:'showcase-comment-head'});
           head.append(el('strong', c.author_name));
           if (c.status === 'pending') {
             head.append(el('span', '선생님 확인 중', {className:'showcase-badge showcase-badge-pending'}));
           }
           row.append(head);
-          row.append(el('div', c.content, {style:'color:#1e293b;'}));
+          row.append(el('div', c.content, {className:'showcase-comment-text'}));
           if (c.teacher_moderation_note) {
-            row.append(el('div', `선생님 조언: ${c.teacher_moderation_note}`, {style:'font-size:11px;color:#b45309;margin-top:4px;'}));
+            row.append(el('div', `선생님 조언: ${c.teacher_moderation_note}`, {className:'showcase-comment-advice'}));
           }
           commentsDiv.append(row);
         });
@@ -491,7 +472,7 @@
       renderComments();
 
       // Comment input
-      const inputSection = el('div', null, {style:'display:grid;gap:8px;margin-top:8px;'});
+      const inputSection = el('div', null, {className:'showcase-comment-input'});
       const textarea = el('textarea', null, {rows: 2, placeholder:'작품에 대한 생각이나 따뜻한 격려의 말을 적어보세요 (최대 300자)'});
       inputSection.append(textarea);
 
@@ -520,10 +501,10 @@
         finally { submitBtn.disabled = false; }
       }, true);
 
-      inputSection.append(add(el('div', null, {style:'display:flex;justify-content:flex-end;'}), submitBtn));
+      inputSection.append(add(el('div', null, {className:'showcase-comment-submit'}), submitBtn));
       box.append(inputSection);
 
-      const footer = el('div', null, {className:'showcase-actions', style:'justify-content:flex-end;margin-top:10px;'});
+      const footer = el('div', null, {className:'showcase-actions showcase-actions-end'});
       footer.append(button('닫기', () => modal.remove()));
       box.append(footer);
 

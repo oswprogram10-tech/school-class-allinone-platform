@@ -28,6 +28,13 @@ const {chromium} = require('playwright');
         window.showError = error => { errors.push(error.message); $('notice').textContent=error.message; };
         window.beforeNavigate = async()=>{}; window.cleanup=()=>{};
         window.setNavContext = (group,label)=>{window.navContext={group,label};}; window.renderPrimaryNav=()=>{};
+        // X2: shared shell helpers that essay.js provides in the real app (minimal stand-ins).
+        window.classId = 'c1'; window.leaveCurrentView = async()=>{};
+        window.mountUtilityShell = (group,label,{className=''}={}) => { setNavContext(group,label); const root=$('workspace'); root.replaceChildren(); const content=el('div',null,{className:('utility-view '+className).trim()}); root.append(content); return content; };
+        window.watchClassChange = () => () => {};
+        window.section = (parent,title,description) => { const box=card(parent,title); if(description)box.append(el('p',description,{className:'utility-help'})); return box; };
+        window.labelled = (text,control) => { const wrap=el('label',null,{className:'utility-field'}); wrap.append(el('span',text),control); return wrap; };
+        window.statusText = value => value || '';
         window.teacherNavGroups=()=>[{id:'learn',items:[]},{id:'live',items:[]}];
         window.studentNavGroups=()=>[{id:'student-records',items:[]}];
         window.openUtilityPanel=async()=>{}; window.render=async()=>{window.openedHome=true;};

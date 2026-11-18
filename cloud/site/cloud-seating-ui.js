@@ -10,29 +10,26 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    .seating-page{display:grid;gap:18px}.seating-card{padding:20px;border:1px solid #dfe7ec;border-radius:14px;background:#fff}
-    .seating-card h2,.seating-card h3{margin:0 0 8px}.seating-help{color:#687985;line-height:1.65;font-size:13px}
-    .seating-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.seating-page label{display:grid;gap:6px;font-size:13px;font-weight:650;color:#455762}
-    .seating-page input,.seating-page select{min-height:40px;border:1px solid #d7e0e6;border-radius:8px;padding:9px 11px;font:inherit;background:#fff;color:#243440}
+    .seating-page{display:grid;gap:18px}
+    .seating-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
     .seating-page input[type=checkbox]{min-height:auto;width:18px;height:18px}
     .seating-inline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
     .seating-grid{display:grid;gap:8px;margin-top:14px;overflow:auto;padding-bottom:4px}
-    .seating-seat{display:grid;gap:6px;min-height:86px;padding:10px;border:1px solid #e4ebef;border-radius:10px;background:#fbfdfe}
-    .seating-seat.is-blocked{background:#f4f6f7;border-style:dashed;color:#8a979f}
-    .seating-seat.is-taken{background:#eef6fa;border-color:#bcd8e5}
-    .seating-seat-label{font-size:12px;color:#71828c}.seating-seat strong{font-size:14px;color:#243440}
-    .seating-list{display:grid;gap:8px;margin-top:12px}.seating-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid #edf1f3;border-radius:9px;background:#fbfdfe}
-    .seating-row small{display:block;color:#74848e;font-weight:400;line-height:1.5}
-    .seating-roster-row{display:grid;grid-template-columns:minmax(120px,1fr) 160px 170px;gap:10px;align-items:center;padding:9px 10px;border-bottom:1px solid #edf1f3;font-size:13px}
-    .seating-notice{padding:12px 14px;border-radius:9px;background:#fff8e8;border:1px solid #f0dfb5;color:#6d5a2f;font-size:13px;line-height:1.6}
+    .seating-seat{display:grid;gap:6px;min-height:86px;padding:10px;border:1px solid var(--tg-line);border-radius:var(--tg-radius-sm);background:var(--tg-surface);color:var(--tg-text)}
+    .seating-seat.is-blocked{background:var(--tg-surface-2);border-style:dashed;color:var(--tg-text-muted)}
+    .seating-seat.is-taken{background:var(--tg-accent-soft);border-color:var(--tg-accent)}
+    .seating-seat-label{font-size:12px;color:var(--tg-text-muted)}.seating-seat strong{font-size:14px;color:inherit}
+    .seating-list{display:grid;gap:8px;margin-top:12px}.seating-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--tg-line);border-radius:9px;background:var(--tg-surface-2);color:var(--tg-text)}
+    .seating-row small{display:block;color:var(--tg-text-muted);font-weight:400;line-height:1.5}
+    .seating-roster-row{display:grid;grid-template-columns:minmax(120px,1fr) 160px 170px;gap:10px;align-items:center;padding:9px 10px;border-bottom:1px solid var(--tg-line);font-size:13px}
     .seating-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-    .seating-history-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 10px;border-bottom:1px solid #edf1f3;font-size:13px}
+    .seating-history-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 10px;border-bottom:1px solid var(--tg-line);font-size:13px}
     .seating-student-seat{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
-    .seating-student-seat div{padding:16px 20px;border-radius:12px;background:#f3f8fb;min-width:150px}
-    .seating-student-seat strong{display:block;font-size:26px;color:#1f5568}.seating-student-seat span{font-size:12px;color:#5e707a}
-    .seating-chip{display:inline-block;padding:2px 8px;border-radius:999px;background:#eef4f7;font-size:12px;color:#41545f}
-    @media(max-width:760px){.seating-row,.seating-roster-row,.seating-history-row{grid-template-columns:1fr}.seating-card{padding:16px}}
-    @media print{.seating-tools,.seating-actions,.seating-notice{display:none!important}.seating-card{break-inside:avoid;border:0;padding:0}.seating-grid{break-inside:avoid}}
+    .seating-student-seat div{padding:16px 20px;border-radius:var(--tg-radius-sm);background:var(--tg-accent-soft);color:var(--tg-text);min-width:150px}
+    .seating-student-seat strong{display:block;font-size:26px;color:var(--tg-accent-text)}.seating-student-seat span{font-size:12px;color:var(--tg-text-muted)}
+    .seating-chip{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--tg-surface-2);font-size:12px;color:var(--tg-text-muted)}
+    @media(max-width:760px){.seating-row,.seating-roster-row,.seating-history-row{grid-template-columns:1fr}}
+    @media print{.seating-tools,.seating-actions,.seating-page .utility-notice{display:none!important}.seating-grid{break-inside:avoid}}
   `;
   document.head?.append(style);
 
@@ -58,13 +55,8 @@
     };
   };
 
-  function section(parent, title, description) {
-    const box = card(parent, title);
-    if (description) box.append(el('p', description, {className:'seating-help'}));
-    return box;
-  }
   function note(parent, message) {
-    const box = el('div', message, {className:'seating-notice'});
+    const box = el('div', message, {className:'utility-notice'});
     parent.append(box);
     return box;
   }
@@ -72,12 +64,6 @@
     const input = el('input', null, {type:'checkbox'});
     input.checked = checked === true;
     return input;
-  }
-  function labelled(parent, label, control) {
-    const wrap = el('label', label);
-    wrap.append(control);
-    parent.append(wrap);
-    return control;
   }
   function numberInput(value, min, max) {
     const input = el('input', null, {type:'number', min:String(min), max:String(max), value:String(value)});
@@ -123,23 +109,16 @@
   const baseOpenPanel = openUtilityPanel;
   openUtilityPanel = async function openSeatingUtilityPanel(kind, group, label) {
     if (kind !== 'seating') return baseOpenPanel(kind, group, label);
-    try {
-      await beforeNavigate();
-      beforeNavigate = async()=>{};
-      cleanup(); cleanup=()=>{};
-    } catch (error) { showError(error); return; }
-    setNavContext(group, label);
-    const root = $('workspace');
-    if (!root) return;
-    root.replaceChildren();
-    const context = el('div', null, {className:'page-context'});
-    context.append(el('span', navContext.group), el('span', '/', {className:'context-separator'}),
-                   el('strong', navContext.label));
-    const content = el('div', null, {className:'utility-view seating-page'});
-    add(root, context, content);
+    try { await leaveCurrentView(); } catch (error) { showError(error); return; }
+    const content = mountUtilityShell(group, label, {className: 'seating-page'});
+    if (!content) return;
     try {
       if (role === 'student') await renderStudent(content);
-      else await renderTeacher(content);
+      else {
+        await renderTeacher(content);
+        const stop = watchClassChange(content, () => openUtilityPanel(kind, group, label));
+        const own = cleanup; cleanup = () => { stop(); own(); };
+      }
     } catch (error) {
       showError(error);
       empty(content, error.message || '자리 배치 화면을 불러오지 못했습니다.');
@@ -155,25 +134,19 @@
       box.append(button('학급·학생 관리', () => render('classes'), true));
       return;
     }
-    const picker = section(root, '학급 선택', '학급별로 좌석표와 모둠을 따로 저장합니다.');
-    const controls = el('div', null, {className:'seating-controls'});
-    picker.append(controls);
-    const select = el('select');
-    option(select, '', '학급을 선택하세요');
-    for (const room of rooms) option(select, room.id, room.name || '학급');
-    select.value = rooms.some(room => room.id === classId) ? classId : '';
-    labelled(controls, '학급', select);
+    if (!classId || !rooms.some(room => room.id === classId)) {
+      empty(root, '위쪽에서 학급을 골라 주세요.');
+      return;
+    }
     const body = el('div', null, {className:'seating-body'});
     root.append(body);
-    let current = select.value;
+    const current = classId;
     let token = 0;
-    select.onchange = () => { current = select.value; draw(); };
     await draw();
 
     async function draw() {
       const mine = ++token;
       body.replaceChildren();
-      if (!current) { empty(body, '학급을 선택해 주세요.'); return; }
       let state;
       try { state = await api(seatQuery(current)); }
       catch (error) { showError(error); empty(body, error.message || '좌석표를 불러오지 못했습니다.'); return; }
@@ -222,8 +195,8 @@
       rowsInput.setAttribute('aria-label', '좌석 행 수');
       const colsInput = numberInput(draft.layout.cols, 1, 12);
       colsInput.setAttribute('aria-label', '좌석 열 수');
-      labelled(controls, '행', rowsInput);
-      labelled(controls, '열', colsInput);
+      controls.append(labelled('행', rowsInput));
+      controls.append(labelled('열', colsInput));
       controls.append(button('격자 적용', () => {
         const rows = Math.min(12, Math.max(1, Number(rowsInput.value) || 1));
         const cols = Math.min(12, Math.max(1, Number(colsInput.value) || 1));
@@ -425,7 +398,7 @@
 
     function drawHistory(parent) {
       const box = section(parent, '최근 배치 기록', '최근 10개 배치까지 되돌릴 수 있습니다. 기록에는 좌석·모둠과 저장 시각만 남고 행동·성격 메모는 없습니다.');
-      const current = el('p', `현재 버전 ${Number(state.revision) || 0}`, {className:'seating-help'});
+      const current = el('p', `현재 버전 ${Number(state.revision) || 0}`, {className:'utility-help'});
       box.append(current);
       const history = safeList(state.history);
       if (!history.length) { empty(box, '아직 이전 배치 기록이 없습니다.'); return; }

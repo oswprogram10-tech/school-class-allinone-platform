@@ -9,23 +9,20 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    .points-page{display:grid;gap:18px}.points-card{padding:20px;border:1px solid #dfe7ec;border-radius:14px;background:#fff}
-    .points-card h2,.points-card h3{margin:0 0 8px}.points-help{color:#687985;line-height:1.65;font-size:13px}
-    .points-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.points-page label{display:grid;gap:6px;font-size:13px;font-weight:650;color:#455762}
-    .points-page input,.points-page select,.points-page textarea{min-height:40px;border:1px solid #d7e0e6;border-radius:8px;padding:9px 11px;font:inherit;background:#fff;color:#243440}
+    .points-page{display:grid;gap:18px}
     .points-page textarea{min-height:72px;resize:vertical}.points-page input[type=checkbox]{min-height:auto;width:18px;height:18px}
+    .points-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
     .points-inline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-    .points-list{display:grid;gap:8px;margin-top:12px}.points-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid #edf1f3;border-radius:9px;background:#fbfdfe}
-    .points-row small{display:block;color:#74848e;font-weight:400;line-height:1.5}
+    .points-list{display:grid;gap:8px;margin-top:12px}.points-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--tg-line);border-radius:9px;background:var(--tg-surface-2);color:var(--tg-text)}
+    .points-row small{display:block;color:var(--tg-text-muted);font-weight:400;line-height:1.5}
     .points-balance{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0 0}
-    .points-balance div{padding:12px 14px;border-radius:10px;background:#f3f8fb;min-width:120px}
-    .points-balance strong{display:block;font-size:22px;color:#1f5568}.points-balance span{font-size:12px;color:#5e707a}
-    .points-notice{padding:12px 14px;border-radius:9px;background:#fff8e8;border:1px solid #f0dfb5;color:#6d5a2f;font-size:13px;line-height:1.6}
-    .points-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.points-danger{color:#8a2b2b}
-    .points-table{display:grid;gap:6px;margin-top:12px}.points-table-row{display:grid;grid-template-columns:minmax(0,1fr) 90px 90px 110px auto;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid #edf1f3;font-size:13px}
-    .points-chip{display:inline-block;padding:2px 8px;border-radius:999px;background:#eef4f7;font-size:12px;color:#41545f}
+    .points-balance div{padding:12px 14px;border-radius:10px;background:var(--tg-accent-soft);color:var(--tg-text);min-width:120px}
+    .points-balance strong{display:block;font-size:22px;color:var(--tg-accent-text)}.points-balance span{font-size:12px;color:var(--tg-text-muted)}
+    .points-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.points-danger{color:var(--tg-danger)}
+    .points-table{display:grid;gap:6px;margin-top:12px}.points-table-row{display:grid;grid-template-columns:minmax(0,1fr) 90px 90px 110px auto;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--tg-line);font-size:13px}
+    .points-chip{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--tg-surface-2);font-size:12px;color:var(--tg-text-muted)}
     .points-student{display:grid;gap:6px}.points-student label{display:flex;align-items:center;gap:8px;font-weight:500}
-    @media(max-width:720px){.points-row,.points-table-row{grid-template-columns:1fr}.points-card{padding:16px}}
+    @media(max-width:720px){.points-row,.points-table-row{grid-template-columns:1fr}}
   `;
   document.head?.append(style);
 
@@ -39,24 +36,13 @@
     if (typeof uuid === 'string' && uuid) return uuid.replace(/-/g, '');
     return Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
   };
-  const statusLabel = value => ({pending:'교사 확인 대기',approved:'교환 완료',rejected:'반려·환급',cancelled:'학생 취소·환급'})[value] || value || '상태 확인';
-  const kindLabel = value => ({award:'적립',request_hold:'교환 신청 보류',request_refund:'환급',redemption:'교환 확정',reversal:'적립 정정'})[value] || value || '기록';
+  const statusLabel = value => ({pending:'교사 확인 대기',approved:'교환 완료',rejected:'반려·환급',cancelled:'학생 취소·환급'})[value] || statusText(value);
+  const kindLabel = value => ({award:'적립',request_hold:'교환 신청 보류',request_refund:'환급',redemption:'교환 확정',reversal:'적립 정정'})[value] || '기록';
 
-  function section(parent, title, description) {
-    const box = card(parent, title);
-    if (description) box.append(el('p', description, {className:'points-help'}));
-    return box;
-  }
   function note(parent, message) {
-    const box = el('div', message, {className:'points-notice'});
+    const box = el('div', message, {className:'utility-notice'});
     parent.append(box);
     return box;
-  }
-  function labelled(parent, label, control) {
-    const wrap = el('label', label);
-    wrap.append(control);
-    parent.append(wrap);
-    return control;
   }
   function pointsSelect(selected) {
     const select = el('select');
@@ -97,22 +83,16 @@
   const baseOpenPanel = openUtilityPanel;
   openUtilityPanel = async function openPointsUtilityPanel(kind, group, label) {
     if (kind !== 'points') return baseOpenPanel(kind, group, label);
-    try {
-      await beforeNavigate();
-      beforeNavigate = async()=>{};
-      cleanup(); cleanup=()=>{};
-    } catch (error) { showError(error); return; }
-    setNavContext(group, label);
-    const root = $('workspace');
-    if (!root) return;
-    root.replaceChildren();
-    const context = el('div', null, {className:'page-context'});
-    context.append(el('span',navContext.group),el('span','/',{className:'context-separator'}),el('strong',navContext.label));
-    const content = el('div', null, {className:'utility-view points-page'});
-    add(root, context, content);
+    try { await leaveCurrentView(); } catch (error) { showError(error); return; }
+    const content = mountUtilityShell(group, label, {className: 'points-page'});
+    if (!content) return;
     try {
       if (role === 'student') await renderStudent(content);
-      else await renderTeacher(content);
+      else {
+        await renderTeacher(content);
+        const stop = watchClassChange(content, () => openUtilityPanel(kind, group, label));
+        const own = cleanup; cleanup = () => { stop(); own(); };
+      }
     } catch (error) {
       showError(error);
       empty(content, error.message || '상점 화면을 불러오지 못했습니다.');
@@ -128,25 +108,19 @@
       box.append(button('학급·학생 관리', () => render('classes'), true));
       return;
     }
-    const picker = section(root, '학급 선택');
-    const controls = el('div', null, {className:'points-controls'});
-    picker.append(controls);
-    const select = el('select');
-    option(select, '', '학급을 선택하세요');
-    for (const room of rooms) option(select, room.id, room.name || '학급');
-    select.value = rooms.some(room => room.id === classId) ? classId : '';
-    labelled(controls, '학급', select);
+    if (!classId || !rooms.some(room => room.id === classId)) {
+      empty(root, '위쪽에서 학급을 골라 주세요.');
+      return;
+    }
     const body = el('div', null, {className:'points-body'});
     root.append(body);
-    let current = select.value;
+    const current = classId;
     let token = 0;
-    select.onchange = () => { current = select.value; draw(); };
     await draw();
 
     async function draw() {
       const mine = ++token;
       body.replaceChildren();
-      if (!current) { empty(body, '학급을 선택해 주세요.'); return; }
       let state;
       try { state = await api(classQuery(current)); }
       catch (error) { showError(error); empty(body, error.message || '상점 상태를 불러오지 못했습니다.'); return; }
@@ -230,7 +204,7 @@
     const controls = el('div', null, {className:'points-controls'});
     const behavior = el('select');
     for (const item of behaviors) option(behavior, item.id, item.label + ' · ' + item.points + '점');
-    labelled(controls, '긍정 행동', behavior);
+    controls.append(labelled('긍정 행동', behavior));
     box.append(controls);
     const roster = el('div', null, {className:'points-student'});
     const boxes = new Map();
@@ -311,7 +285,7 @@
     const stock = el('input', null, {type:'number', min:'0', max:'999', placeholder:'없음'});
     stock.setAttribute('aria-label', '새 보상 학급 재고');
     for (const [text, input] of [['비용(점)', cost], ['1인 한도', limit], ['학급 재고', stock]]) {
-      const wrap = el('label', text); wrap.append(input); numbers.append(wrap);
+      numbers.append(labelled(text, input));
     }
     form.append(title, description, numbers);
     form.append(button('보상 추가', async () => {
@@ -403,7 +377,7 @@
 
   async function drawLedger(box, classIdValue, studentId, studentName, before) {
     if (!before) box.replaceChildren();
-    const status = el('p', '기록을 불러오는 중입니다.', {className:'points-help'});
+    const status = el('p', '기록을 불러오는 중입니다.', {className:'utility-help'});
     if (!before) box.append(status);
     const params = {class_id: classIdValue, limit: '20'};
     if (studentId) params.student_id = studentId;

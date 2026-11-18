@@ -1169,6 +1169,16 @@ function mountUtilityShell(group,label,{classPicker=true,className=''}={}){
   root.append(content);
   return content;
 }
+// Calls fn(classId) on thinkgrow:classchange while `content` is still on screen.
+// Removes itself once the screen is gone, so a module never redraws a screen the teacher left.
+function watchClassChange(content, fn){
+  const handler = event => {
+    if(!content || !content.isConnected){ document.removeEventListener(CLASS_CHANGE_EVENT, handler); return; }
+    Promise.resolve().then(() => fn(event?.detail?.classId ?? classId)).catch(showError);
+  };
+  if(typeof document !== 'undefined' && typeof document.addEventListener === 'function') document.addEventListener(CLASS_CHANGE_EVENT, handler);
+  return () => document.removeEventListener?.(CLASS_CHANGE_EVENT, handler);
+}
 // Shared helpers for utility screens (same shapes the cloud modules use locally).
 function section(parent,title,description){
   const box=card(parent,title);

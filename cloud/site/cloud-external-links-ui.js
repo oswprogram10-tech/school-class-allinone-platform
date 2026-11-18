@@ -10,23 +10,20 @@
   const style = document.createElement('style');
   style.textContent = `
     .external-links{display:grid;gap:12px}
-    .external-links .x-help{color:#687985;line-height:1.65;font-size:13px;margin:0}
-    .external-links .x-warning{padding:11px 13px;border-radius:9px;background:#fff8e8;border:1px solid #f0dfb5;color:#6d5a2f;font-size:13px;line-height:1.6;margin:0}
     .external-links .x-list{display:grid;gap:10px;margin-top:6px}
-    .external-links .x-row{display:grid;gap:8px;padding:12px 14px;border:1px solid #e3eaee;border-radius:10px;background:#fbfdfe}
+    .external-links .x-row{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--tg-line);border-radius:var(--tg-radius-sm);background:var(--tg-surface-2);color:var(--tg-text)}
     .external-links .x-row-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    .external-links .x-title{font-weight:750;color:#20333f}
-    .external-links .x-meta{color:#6c7d88;font-size:12.5px;line-height:1.55}
-    .external-links .x-host{display:inline-block;padding:2px 8px;border-radius:999px;background:#eef4f7;color:#3d5663;font-size:12px}
+    .external-links .x-title{font-weight:750;color:var(--tg-text)}
+    .external-links .x-meta{color:var(--tg-text-muted);font-size:12.5px;line-height:1.55}
+    .external-links .x-host{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--tg-accent-soft);color:var(--tg-accent-text);font-size:12px}
     .external-links .x-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-    .external-links .x-form{display:grid;gap:10px;padding:12px 14px;border:1px dashed #cfdbe2;border-radius:10px;background:#fcfeff}
-    .external-links .x-form label{display:grid;gap:5px;font-size:12.5px;font-weight:650;color:#455762}
-    .external-links .x-form input,.external-links .x-form textarea{min-height:38px;border:1px solid #d7e0e6;border-radius:8px;padding:8px 10px;font:inherit;background:#fff}
+    .external-links .x-form{display:grid;gap:10px;padding:12px 14px;border:1px dashed var(--tg-line-strong);border-radius:var(--tg-radius-sm);background:var(--tg-surface);color:var(--tg-text)}
+    .external-links .x-form input,.external-links .x-form textarea{min-height:38px;border:1px solid var(--tg-line);border-radius:8px;padding:8px 10px;font:inherit;background:var(--tg-surface);color:var(--tg-text)}
     .external-links .x-form textarea{min-height:62px;resize:vertical}
     .external-links .x-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
     .external-links .x-chips{display:flex;gap:6px;flex-wrap:wrap}
-    .external-links .x-empty{color:#6c7d88;font-size:13px}
-    .external-links button.x-danger{color:#8a2b2b}
+    .external-links .x-empty{color:var(--tg-text-muted);font-size:13px}
+    .external-links button.x-danger{color:var(--tg-danger)}
   `;
   document.head?.append(style);
 
@@ -37,20 +34,14 @@
   const studentQuery = classId => 'external-links-student?' + new URLSearchParams({class_id: classId}).toString();
 
   function help(parent, message) {
-    const p = el('p', message, {className:'x-help'});
+    const p = el('p', message, {className:'utility-help'});
     parent.append(p);
     return p;
   }
   function warning(parent, message) {
-    const p = el('p', message, {className:'x-warning'});
+    const p = el('p', message, {className:'utility-notice'});
     parent.append(p);
     return p;
-  }
-  function labelled(parent, label, control) {
-    const wrap = el('label', label);
-    wrap.append(control);
-    parent.append(wrap);
-    return control;
   }
   // Reserve a same-origin blank window during the click gesture. The real URL
   // only arrives after the server re-checks membership, expiry, revocation and
@@ -187,11 +178,11 @@
     daysInput.value = String(state.default_expiry_days || 1);
     const noticeInput = el('textarea', null, {name:'externalLinkNotice', maxlength:'300'});
     let editing = null;
-    labelled(grid, '제목 (80자 이내)', titleInput);
-    labelled(grid, 'HTTPS 주소', urlInput);
-    labelled(grid, '이용 기간 (일)', daysInput);
+    grid.append(labelled('제목 (80자 이내)', titleInput));
+    grid.append(labelled('HTTPS 주소', urlInput));
+    grid.append(labelled('이용 기간 (일)', daysInput));
     form.append(grid);
-    labelled(form, '학생 안내문 (300자 이내)', noticeInput);
+    form.append(labelled('학생 안내문 (300자 이내)', noticeInput));
     help(form, '제목·주소·안내문·만료는 모두 필수입니다. 주소의 호스트가 학교 승인 목록과 정확히 일치해야 합니다.');
     const actions = el('div', null, {className:'x-actions'});
     const save = button('링크 저장', async () => {
@@ -242,10 +233,10 @@
     help(hostForm, '주소 전체가 아니라 사이트의 호스트 이름만 입력하세요. 예: classroom.google.com. 학교 관리자가 승인하면 같은 학교의 모든 학급에서 쓸 수 있습니다.');
     const hostGrid = el('div', null, {className:'x-grid'});
     const hostInput = el('input', null, {type:'text', name:'externalHostName', maxlength:'253', placeholder:'classroom.google.com'});
-    labelled(hostGrid, '사이트 호스트', hostInput);
+    hostGrid.append(labelled('사이트 호스트', hostInput));
     hostForm.append(hostGrid);
     const purposeInput = el('textarea', null, {name:'externalHostPurpose', maxlength:'300'});
-    labelled(hostForm, '사용 목적 (10자 이상)', purposeInput);
+    hostForm.append(labelled('사용 목적 (10자 이상)', purposeInput));
     hostForm.append(button('승인 요청 보내기', async () => {
       try {
         const result = await api('external-links-host-request', {
@@ -319,10 +310,10 @@
     await loadStudentLinks(body, selected);
   }
 
-  async function loadStudentLinks(root, selectedClassId) {
+  async function loadStudentLinks(root, studentClassId) {
     root.replaceChildren();
     empty(root, '외부 수업 링크를 불러오는 중입니다.');
-    const state = await api(studentQuery(selectedClassId));
+    const state = await api(studentQuery(studentClassId));
     root.replaceChildren();
     const links = safeList(state.links);
     if (!links.length) {
@@ -348,14 +339,14 @@
           }
           try {
             const opened = await api('external-links-open', {
-              class_id: selectedClassId, link_id: link.id});
+              class_id: studentClassId, link_id: link.id});
             if (!navigateExternalWindow(pending, opened.url)) {
               throw new Error('외부 사이트 주소를 열지 못했습니다. 다시 시도해 주세요.');
             }
           } catch (error) {
             try { pending.close(); } catch (_) { /* already closed */ }
             showError(error);
-            await loadStudentLinks(root, selectedClassId).catch(() => {});
+            await loadStudentLinks(root, studentClassId).catch(() => {});
           }
         }, true));
         row.append(actions);

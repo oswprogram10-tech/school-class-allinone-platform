@@ -57,7 +57,10 @@ function makeEnv({ role = 'teacher', classId = 'c1' } = {}) {
   const doc = {
     createElement: tag => new Node(tag),
     querySelector: sel => workspace.find(sel),
-    dispatchEvent: e => { events.push(e); return true; },
+    listeners: [],
+    addEventListener(type, fn) { this.listeners.push({ type, fn }); },
+    removeEventListener(type, fn) { this.listeners = this.listeners.filter(l => !(l.type === type && l.fn === fn)); },
+    dispatchEvent(e) { events.push(e); this.listeners.filter(l => l.type === e.type).forEach(l => l.fn(e)); return true; },
   };
   const calls = { render: 0, errors: [] };
   const ctx = {
@@ -74,13 +77,13 @@ function makeEnv({ role = 'teacher', classId = 'c1' } = {}) {
   vm.createContext(ctx);
   const code = [
     'el', 'add', 'option', 'card', 'setNavContext', 'setClassId', 'buildPageContext',
-    'buildWorkspaceToolbar', 'mountUtilityShell', 'section', 'labelled', 'helpNote', 'statusText',
+    'buildWorkspaceToolbar', 'mountUtilityShell', 'watchClassChange', 'section', 'labelled', 'helpNote', 'statusText',
   ].map(cutFunction).join('\n') + '\n' +
     cutLine('const statusNames=') + '\n' + cutLine('const extraStatusNames=') + '\n' + cutLine('const CLASS_CHANGE_EVENT=') + '\n' +
-    'this.setClassId=setClassId;this.getClassId=()=>classId;this.mountUtilityShell=mountUtilityShell;' +
+    'this.setClassId=setClassId;this.getClassId=()=>classId;this.mountUtilityShell=mountUtilityShell;this.watchClassChange=watchClassChange;' +
     'this.helpNote=helpNote;this.statusText=statusText;this.section=section;this.labelled=labelled;';
   vm.runInContext(code, ctx);
-  return { ctx, workspace, events, calls };
+  return { ctx, workspace, events, calls, doc };
 }
 
 test('setClassId: one event only when the value changes', () => {
@@ -206,4 +209,49 @@ test('all classId writers go through setClassId', () => {
   assert.equal(writers.length, 2, writers.join('\n'));
   assert.ok(writers.some(l => l.includes('let user')));
   assert.ok(writers.some(l => l.trim() === 'classId=next;'));
+});
+
+const tick = () => new Promise(resolve => setTimeout(resolve, 0));
+
+test('watchClassChange: calls fn once with the new class while connected', async () => {
+  const { ctx, doc } = makeEnv();
+  const content = { isConnected: true };
+  const seen = [];
+  ctx.watchClassChange(content, id => seen.push(id));
+  ctx.setClassId('c2');
+  await tick();
+  assert.deepEqual(seen, ['c2']);
+  assert.equal(doc.listeners.length, 1);
+});
+
+test('watchClassChange: a detached screen is not redrawn and the listener is removed', async () => {
+  const { ctx, doc } = makeEnv();
+  const content = { isConnected: false };
+  const seen = [];
+  ctx.watchClassChange(content, id => seen.push(id));
+  assert.equal(doc.listeners.length, 1);
+  ctx.setClassId('c2');
+  await tick();
+  assert.deepEqual(seen, []);
+  assert.equal(doc.listeners.length, 0);
+});
+
+test('watchClassChange: the returned function removes the listener', async () => {
+  const { ctx, doc } = makeEnv();
+  const content = { isConnected: true };
+  const seen = [];
+  const stop = ctx.watchClassChange(content, id => seen.push(id));
+  stop();
+  assert.equal(doc.listeners.length, 0);
+  ctx.setClassId('c2');
+  await tick();
+  assert.deepEqual(seen, []);
+});
+
+test('watchClassChange: a failing fn is reported through showError', async () => {
+  const { ctx, calls } = makeEnv();
+  ctx.watchClassChange({ isConnected: true }, () => { throw new Error('boom'); });
+  ctx.setClassId('c2');
+  await tick();
+  assert.equal(calls.errors.length, 1);
 });

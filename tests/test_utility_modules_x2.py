@@ -1,0 +1,74 @@
+"""X2: utility modules use the shared shell, one class picker, theme tokens only."""
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "cloud" / "site"
+
+# X2a files. X2b adds the remaining six.
+MODULE_FILES = [
+    "cloud-class-focus-ui.js",
+    "cloud-class-points-ui.js",
+    "cloud-class-showcase-ui.js",
+    "cloud-external-links-ui.js",
+    "cloud-seating-ui.js",
+]
+# external-links hangs off classView/studentHome and has no openUtilityPanel wrapper.
+NO_UTILITY_PANEL = {"cloud-external-links-ui.js"}
+
+HEX = re.compile(r"#[0-9a-fA-F]{3,8}\b")
+RGB = re.compile(r"\brgba?\(")
+
+
+def read(name):
+    return (SITE / name).read_text(encoding="utf-8")
+
+
+class UtilityModulesX2(unittest.TestCase):
+    def test_files_exist(self):
+        for name in MODULE_FILES:
+            self.assertTrue((SITE / name).is_file(), name)
+
+    def test_no_selected_class_id(self):
+        for name in MODULE_FILES:
+            self.assertEqual(read(name).count("selectedClassId"), 0, name)
+
+    def test_no_fixed_colors(self):
+        for name in MODULE_FILES:
+            source = read(name)
+            self.assertEqual(HEX.findall(source), [], name)
+            self.assertEqual(RGB.findall(source), [], name)
+
+    def test_no_local_shared_helpers(self):
+        for name in MODULE_FILES:
+            source = read(name)
+            self.assertNotIn("function section(", source, name)
+            self.assertNotIn("function labelled(", source, name)
+
+    def test_old_tokens_not_used(self):
+        for name in MODULE_FILES:
+            source = read(name)
+            self.assertNotRegex(source, r"var\(--(surface|ink)\b", name)
+
+    def test_open_panel_uses_shell_and_class_watch(self):
+        for name in MODULE_FILES:
+            if name in NO_UTILITY_PANEL:
+                continue
+            source = read(name)
+            self.assertIn("mountUtilityShell(", source, name)
+            self.assertIn("watchClassChange(", source, name)
+            self.assertIn("leaveCurrentView()", source, name)
+            self.assertNotIn("beforeNavigate = async", source, name)
+
+    def test_no_own_class_select_in_teacher_view(self):
+        for name in MODULE_FILES:
+            if name in NO_UTILITY_PANEL:
+                continue
+            source = read(name)
+            self.assertNotIn("roomSelect", source, name)
+            self.assertIn("위쪽에서 학급을 골라 주세요.", source, name)
+
+
+if __name__ == "__main__":
+    unittest.main()
