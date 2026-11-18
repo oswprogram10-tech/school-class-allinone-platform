@@ -230,7 +230,7 @@ function response(status, body) {
   await test('guardian state explains that guardian access is undecided', () => {
     const { page, api } = load({ autoIds: ['apps-list'] });
     api.renderGuardian(page, page.elements['apps-list'], { role: 'guardian', name: '합성 보호자' });
-    assert.match(page.elements['apps-list'].textContent, /보호자 접근 권한은 결정되지 않아/);
+    assert.match(page.elements['apps-list'].textContent, /보호자 계정으로는 아직 이용할 수 있는 앱이 없습니다/);
     assert.match(page.elements['apps-list'].textContent, /합성 보호자/);
     assert.equal(all(page.elements['apps-list'], 'article').length, 0);
   });
@@ -256,7 +256,7 @@ function response(status, body) {
     assert.equal(cards.length, 1);
     assert.equal(cards[0].getAttribute('data-app-id'), 'b22-transition-support');
     assert.equal(all(cards[0], 'a')[0].getAttribute('href'), 'https://b22-transition-support-hsadavgjkq-uc.a.run.app/');
-    assert.match(cards[0].textContent, /중학교 전환 지원/);
+    assert.match(cards[0].textContent, /초6 진학 준비/);
     assert.match(cards[0].textContent, /초등학교 6학년 2학기/);
   });
 
@@ -431,24 +431,26 @@ function response(status, body) {
     assert.equal(all(h.page.elements['apps-list'], 'button').length, 1);
   });
 
-  await test('cloud launcher adds a single apps group without duplicating it', () => {
+  await test('cloud launcher puts the teacher link at the end of prepare and keeps the student group', () => {
     const context = vm.createContext({ console });
     context.window = context;
     let teacherCalls = 0, studentCalls = 0;
-    context.teacherNavGroups = () => { teacherCalls += 1; return [{ id: 'learn', items: [] }]; };
+    context.teacherNavGroups = () => { teacherCalls += 1; return [{ id: 'prepare', items: [{ view: 'problems' }] }]; };
     context.studentNavGroups = () => { studentCalls += 1; return [{ id: 'student-records', items: [] }]; };
     vm.runInContext(fs.readFileSync(path.join(root, 'cloud/site/cloud-app-launcher-ui.js'), 'utf8'), context);
     const teacher = vm.runInContext('teacherNavGroups()', context);
     const student = vm.runInContext('studentNavGroups()', context);
-    for (const groups of [teacher, student]) {
-      const apps = groups.filter(group => group.id === 'apps');
-      assert.equal(apps.length, 1);
-      assert.deepEqual(Array.from(apps[0].items, item => item.href), ['/apps.html']);
-      assert.match(apps[0].items[0].label, /앱 목록/);
-    }
+    assert.equal(teacher.some(group => group.id === 'apps'), false);
+    const prepare = teacher.find(group => group.id === 'prepare');
+    assert.equal(prepare.items[prepare.items.length - 1].href, '/apps.html');
+    assert.equal(prepare.items[prepare.items.length - 1].label, '앱 목록');
+    assert.equal(prepare.items[prepare.items.length - 1].description, '학교에서 함께 쓰는 다른 앱 열기');
+    const apps = student.filter(group => group.id === 'apps');
+    assert.equal(apps.length, 1);
+    assert.deepEqual(Array.from(apps[0].items, item => item.href), ['/apps.html']);
     assert.equal(teacherCalls, 1);
     assert.equal(studentCalls, 1);
-    assert.equal(vm.runInContext('teacherNavGroups().filter(g=>g.id==="apps").length', context), 1);
+    assert.equal(vm.runInContext('teacherNavGroups().find(g=>g.id==="prepare").items.filter(i=>i.href==="/apps.html").length', context), 1);
   });
 
   await test('cloud launcher no-ops when LAN nav functions are absent', () => {
@@ -470,11 +472,26 @@ function response(status, body) {
     const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
     assert.doesNotMatch(main, /apps-catalog\.js|docs\/app-integration-contract\.md|<code>/);
     assert.match(main, /로그인 후 이용할 수 있는 앱/);
-    assert.match(main, /준비 상태는 위 앱 카드에서 확인할 수 있습니다/);
-    assert.match(main, /앱이 이용 가능 상태가 되면 앱 화면에서 <strong>ThinkGrow로 로그인<\/strong>/);
+    assert.doesNotMatch(main, /앱 준비 상태/);
     assert.doesNotMatch(main, /자동 로그인\(SSO\)은 <strong>연결되지 않았습니다<\/strong>/);
     assert.doesNotMatch(main, /별도로 로그인해야 할 수 있습니다/);
-    assert.match(main, /이용 권한이 자동으로 부여되지는 않습니다/);
+    assert.match(html, /이용 권한이 자동으로 생기지는 않으며/);
+  });
+
+  await test('X3: no B21/B22 codes or fixed colors on the app list screens', () => {
+    const strip = text => text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/<!--[\s\S]*?-->/g, '');
+    for (const name of ['apps.html', 'apps.js', 'apps.css', 'cloud-app-launcher-ui.js']) {
+      const text = strip(fs.readFileSync(path.join(root, 'cloud/site', name), 'utf8'));
+      assert.doesNotMatch(text, /B2[12]/, name);
+    }
+    // The catalog keeps a `code` data field (tests and servers read it); no other line may carry a code.
+    const catalog = strip(fs.readFileSync(path.join(root, 'cloud/site/apps-catalog.js'), 'utf8'));
+    for (const line of catalog.split(/\r?\n/)) if (!/^\s*code: 'B2[12]',$/.test(line)) assert.doesNotMatch(line, /B2[12]/, line);
+    const css = strip(fs.readFileSync(path.join(root, 'cloud/site/apps.css'), 'utf8'));
+    assert.doesNotMatch(css, /#[0-9a-fA-F]{3,8}|rgba?\(/);
+    const html = fs.readFileSync(path.join(root, 'cloud/site/apps.html'), 'utf8');
+    assert.match(html, /교사 화면으로 돌아가기/);
+    assert.doesNotMatch(html, /학생 화면<\/a>/);
   });
 
   await test('hosting prepare keeps the app files and bundles the cloud launcher', () => {

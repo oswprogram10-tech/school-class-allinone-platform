@@ -267,7 +267,7 @@ function teacherNavGroups(){
 const TEACHER_NAV_LAYOUT = {
   live:['calendar','diagnostics','u:class-focus','inquiry.html','videos','#cloud-game-link','#cloud-vote-link','./'],
   learn:['assignments','tasks','u:adaptive-diagnostics','u:ai-tutoring'],
-  prepare:['#marketplace-link','courses','templates','problems','curriculum','u:interactive-materials'],
+  prepare:['#marketplace-link','courses','templates','problems','curriculum','u:interactive-materials','/apps.html'],
   class:['classes','u:seating','u:attendance','u:wellbeing','u:points','u:class-showcase','u:guardian-sharing','foundation'],
   records:['statistics','stage4'],
   settings:['setup','records','/notifications.html','u:settings','paper-card-scan.html']
@@ -1679,7 +1679,7 @@ function teacherSiteHero(parent){
   }
   function paintWindow(group, win){
     const dock = el('div', null, {className:'teacher-hero-dock'});
-    group.items.slice(0, 8).forEach(item => {
+    group.items.forEach(item => {
       const tool = el('button', null, {type:'button', className:'teacher-hero-dock-item'});
       tool.setAttribute('aria-label', item.label + (item.description ? ' — ' + item.description : ''));
       tool.title = item.description || item.label;
@@ -1698,27 +1698,28 @@ function teacherSiteHero(parent){
     win.replaceChildren(dock, summary);
   }
   // One section per menu group, then the program overview the rest of the dashboard fills.
+  // The program overview (`more`) comes first; the group intros sit in one closed fold below it.
+  const groupsFold = el('details', null, {className:'teacher-hero-groups'});
+  groupsFold.append(el('summary', '메뉴별 바로가기', {className:'teacher-hero-groups-summary'}));
   const sections = groups.map((group, index) => {
     const section = el('article', null, {className:'teacher-hero-section', id:`teacher-hero-section-${group.id}`});
     section.setAttribute('aria-labelledby', `teacher-hero-section-title-${group.id}`);
     const win = el('div', null, {className:'teacher-hero-window'});
-    section.append(el('p', String(index + 1).padStart(2, '0') + ' · ' + group.label, {className:'teacher-hero-demo-eyebrow'}),
+    section.append(el('p', group.label, {className:'teacher-hero-demo-eyebrow'}),
       el('h3', group.label, {id:`teacher-hero-section-title-${group.id}`, className:'teacher-hero-demo-title'}),
       el('p', TEACHER_HERO_COPY[group.id] || '', {className:'teacher-hero-demo-desc'}), win);
-    panel.append(section);
+    groupsFold.append(section);
     return {section, win, group};
   });
-  const moreIndex = sections.length;
-  const moreHead = el('p', String(moreIndex + 1).padStart(2, '0') + ' · 전체 현황', {className:'teacher-hero-demo-eyebrow'});
-  more.append(moreHead);
-  panel.append(more);
-  const targets = sections.map(entry => entry.section).concat(more);
-  const labels = groups.map(group => group.label).concat('전체 현황');
+  panel.append(more, groupsFold);
+  const targets = [more].concat(sections.map(entry => entry.section));
+  const labels = ['지금 할 일'].concat(groups.map(group => group.label));
   const rowButtons = labels.map((label, index) => {
-    const row = el('button', null, {type:'button', className:'teacher-hero-row', id:`teacher-hero-row-${groups[index]?.id || 'more'}`});
+    const row = el('button', null, {type:'button', className:'teacher-hero-row', id:`teacher-hero-row-${index ? groups[index - 1].id : 'more'}`});
     row.setAttribute('aria-controls', targets[index].id);
-    row.append(el('span', label, {className:'teacher-hero-row-label'}), el('span', String(index + 1).padStart(2, '0'), {className:'teacher-hero-row-num'}));
+    row.append(el('span', label, {className:'teacher-hero-row-label'}));
     row.onclick = () => {
+      if(index > 0) groupsFold.open = true;
       const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       targets[index].scrollIntoView?.({behavior: reduce ? 'auto' : 'smooth', block:'start'});
     };
@@ -1747,7 +1748,12 @@ function teacherSiteHero(parent){
     if(typeof window === 'undefined') return;
     const line = window.innerHeight * 0.35;
     let index = 0;
-    targets.forEach((target, i) => { if(target.getBoundingClientRect && target.getBoundingClientRect().top <= line) index = i; });
+    // A group inside the closed fold has no box; it is never the active one.
+    targets.forEach((target, i) => {
+      if(!target.getBoundingClientRect) return;
+      const rect = target.getBoundingClientRect();
+      if(rect.height > 0 && rect.top <= line) index = i;
+    });
     setActive(index);
     const box = hero.getBoundingClientRect ? hero.getBoundingClientRect() : null;
     if(box && hero.style){
@@ -1882,6 +1888,8 @@ async function dashboard(parent) {
   const actionCard=card(parent,'지금 처리할 일','01 · 처리 대기열');
   dashboardNote(actionCard,'처리할 일과 도움 요청을 모았습니다.','현재 진행 중인 서술형 과제와 게시된 일반 과제에서 교사가 처리할 수 있는 항목, 그리고 학급별 도움 요청을 한 목록에 모았습니다. 과제 마감일과 교사가 처리하지 못한 채 기다린 시간은 서로 다른 기준이므로 각각 따로 표시하며, 정렬 기준도 선택할 수 있습니다. 도움 요청은 요청 학생·활동·요청 시각·처리 상태를 표시하고 이 화면에서 확인·지원 완료로 처리할 수 있습니다.');
   const actionBody=el('div');actionBody.setAttribute('aria-live','polite');actionCard.append(actionBody);
+  // In the teacher hero the to-do card leads, so it is inside the first screen (the intro and summary follow it).
+  if(hero)parent.prepend(actionCard);
 
   const split=el('div',null,{className:'dashboard-split'});
   parent.append(split);
@@ -1893,8 +1901,8 @@ async function dashboard(parent) {
   dashboardNote(learningCard,'확정된 평가의 그룹별 결과입니다.','확정된 평가만 표시합니다. 서버가 같은 문제·평가 방식·루브릭으로 묶은 그룹별 결과이며, 서로 다른 그룹이나 평가 방식을 합산하지 않습니다. 개별 학생 이름과 점수는 개요에 표시하지 않습니다.');
   const learningBody=el('div');learningCard.append(learningBody);
 
-  const readinessCard=card(parent,'운영 준비 상태','04 · 운영');
-  dashboardNote(readinessCard,'저장한 준비 상태와 계정 설정입니다.','교사가 저장한 자가 보고와 현재 계정 설정입니다. 실제 학교망 검사·35명 동시 접속 시험·학교 승인을 대신하지 않습니다.');
+  const readinessCard=card(parent,'처음 설정 남은 일','04 · 설정');
+  dashboardNote(readinessCard,'처음 한 번 해 두면 좋은 설정입니다.','선생님이 직접 확인하고 저장한 내용입니다. 학교에서 따로 받아야 하는 승인은 학교 안내를 따라 주세요.');
   const readinessBody=el('div');readinessCard.append(readinessBody);
 
   const featureCard=card(parent,'기능 영역','05 · 바로가기');
@@ -2202,24 +2210,26 @@ async function dashboard(parent) {
     if(!setup||typeof setup!=='object'||!setup.document||typeof setup.document!=='object'){
       showDashboardError(readinessBody,'운영 설정 상태를 불러오지 못했습니다. 설정 화면에서 현재 저장 상태를 확인해 주세요.');
       const actions=el('div',null,{className:'dashboard-inline-actions'});
-      actions.append(button('운영 설정 열기',()=>render('setup'),true));readinessBody.append(actions);return;
+      actions.append(button('설정 열기',()=>render('setup'),true));readinessBody.append(actions);return;
     }
-    const doc=setup.document||{},policy=setup.policy||{},measure=setup.measurements||{};
-    const testLabels={not_tested:'미시험',passed:'교사 확인 기록 있음 (자가 보고)',needs_attention:'보완 필요'};
+    const doc=setup.document||{},policy=setup.policy||{};
+    const testLabels={not_tested:'아직 안 함',passed:'확인함',needs_attention:'다시 확인 필요'};
     const device=doc.device_test||{},network=doc.network||{};
     const items=[];
-    items.push(['개인 설정',setup.completed?'저장됨':'설정 중',setup.completed?'교사 계정에 저장된 개인 운영 설정':'아직 저장 완료되지 않은 설정','neutral']);
-    items.push(['실물 기기 확인',testLabels[device.status]||'미시험',device.status==='passed'&&device.date?`${device.date} 직접 확인 기록 · 자가 보고`:'실제 기기 시험을 자동 인증하지 않습니다',device.status==='passed'?'ok':device.status==='needs_attention'?'warn':'neutral']);
-    items.push(['학교망 확인',testLabels[network.status]||'미시험',network.status==='passed'?`${network.tested_devices||0}대 직접 확인 기록 · 자가 보고`:'학교망 승인·성능 시험을 자동 인증하지 않습니다',network.status==='passed'?'ok':network.status==='needs_attention'?'warn':'neutral']);
-    items.push(['개인정보 정책',policy.approved?'교사 확인 기록 있음':'미확정',policy.approved?'정책 확인 기록 · 학교 승인과는 별개':'보유·삭제 정책이 아직 확정되지 않았습니다',policy.approved?'ok':'warn']);
-    items.push(['로그인 측정',measure.count?`최근 ${formatNumber(measure.count)}회 · p95 ${(Number(measure.p95_ms)/1000).toFixed(2)}초`:'측정 기록 없음',measure.count?'교사 브라우저에서 측정한 기록':'로그인 후 다음 측정에서 기록됩니다','neutral']);
-    items.push(['35명 동시 접속',setup.school_35_device_verified?'검증 기록 있음':'미검증',setup.school_35_device_verified?'서버가 확인한 기록':'자가 보고와 별도로 학교·기기 시험이 필요합니다','warn']);
+    items.push(['개인 설정',setup.completed?'저장함':'설정 중',setup.completed?'내 계정에 저장되어 있습니다.':'설정 화면에서 내용을 채우고 저장해 주세요.',setup.completed?'ok':'neutral']);
+    items.push(['실물 기기 확인',testLabels[device.status]||'아직 안 함',device.status==='passed'&&device.date?`확인함 · ${device.date}`:'학생이 쓰는 기기에서 한 번 열어 보고 "확인함"으로 저장해 주세요.',device.status==='passed'?'ok':device.status==='needs_attention'?'warn':'neutral']);
+    items.push(['학교망 확인',testLabels[network.status]||'아직 안 함',network.status==='passed'?`확인함${network.date?' · '+network.date:''}`:'학교 와이파이에서 한 번 열어 보고 "확인함"으로 저장해 주세요.',network.status==='passed'?'ok':network.status==='needs_attention'?'warn':'neutral']);
+    items.push(['개인정보 정책',policy.approved?'확인함':'아직 안 함',policy.approved?'정책을 확인했습니다.':'학생 기록을 얼마나 보관할지 정해 저장해 주세요.',policy.approved?'ok':'warn']);
+    if(items.every(([,,,tone])=>tone==='ok')){
+      readinessBody.replaceChildren(el('p','처음 설정을 모두 마쳤습니다.',{className:'readiness-summary'}));
+      return;
+    }
     const toneCounts={ok:0,warn:0,neutral:0};
     const grid=el('div',null,{className:'readiness-grid'});
     items.forEach(([label,value,detail,tone])=>{
       toneCounts[tone]=(toneCounts[tone]||0)+1;
       const item=el('div',null,{className:'readiness-item is-'+tone});
-      const valueNode=el('span',value,{className:'readiness-value'+(label==='로그인 측정'?' is-mono':'')});
+      const valueNode=el('span',value,{className:'readiness-value'});
       item.append(el('span',label,{className:'readiness-label'}),valueNode,el('span',detail,{className:'readiness-detail'}));
       grid.append(item);
     });
@@ -2237,8 +2247,8 @@ async function dashboard(parent) {
     });
     readinessBody.replaceChildren(summary,segments,grid);
     const actions=el('div',null,{className:'dashboard-inline-actions'});
-    actions.append(button('운영 설정 열기',()=>render('setup'),true));readinessBody.append(actions);
-    readinessBody.append(el('p','표시된 확인 기록은 교사가 입력한 자가 보고입니다. 실제 시스템 검사·학교 승인 완료로 해석하지 마세요. API 키와 비밀값은 표시하지 않습니다.',{className:'dashboard-chart-hint'}));
+    actions.append(button('설정 열기',()=>render('setup'),true));readinessBody.append(actions);
+    readinessBody.append(el('p','표시된 내용은 선생님이 직접 확인해 저장한 기록입니다. 학교 승인은 학교 안내를 따라 주세요.',{className:'dashboard-chart-hint'}));
   }
   const actionLabels={grading:'채점 대기',missing:'미제출',general:'일반 과제 확인',peer:'동료 피드백 검토',help:'도움 요청'};
   const actionKeys=['grading','missing','general','peer','help'];

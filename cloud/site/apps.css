@@ -1,4 +1,4 @@
-/* B21/B22 앱 목록 — tokens.css의 --tg-* 토큰만 사용한다. */
+/* 앱 목록 — tokens.css의 --tg-* 토큰만 사용한다. 머리글·카드는 교사 앱과 같은 모양이다. */
 
 :root {
   /* Legacy names kept for older rules; each points at a shared token. */
@@ -63,31 +63,52 @@ h1, h2, h3, p { word-break: keep-all; overflow-wrap: anywhere; }
 }
 .skip-link:focus { top: 12px; }
 
-.topbar {
-  display: flex;
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--tg-surface);
+  border-bottom: 1px solid var(--tg-line);
+}
+.header-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  max-width: var(--page-max);
+  gap: 24px;
+  width: 100%;
+  max-width: 1440px;
+  min-height: 64px;
   margin: 0 auto;
-  padding: 20px 24px;
+  padding: 0 28px;
 }
 .brand {
-  font-weight: 800;
-  font-size: 20px;
-  letter-spacing: -0.01em;
-  text-decoration: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 9px;
+  min-height: 44px;
+  padding: 8px 0;
   color: var(--tg-text);
-}
-.topnav { display: flex; flex-wrap: wrap; gap: 6px; }
-.topnav a {
-  padding: 7px 12px;
-  border-radius: var(--tg-radius-pill);
-  color: var(--tg-text-muted);
-  font-size: 14px;
   text-decoration: none;
+  white-space: nowrap;
 }
-.topnav a:hover { background: var(--tg-surface-2); color: var(--tg-text); }
+.brand-name { font-size: 22px; line-height: 1.2; font-weight: 750; letter-spacing: -0.7px; }
+.brand-context { color: var(--tg-text-muted); font-size: 12px; font-weight: 500; }
+.header-actions { display: flex; align-items: center; gap: 8px; }
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--tg-space-3);
+  border: 1px solid var(--tg-accent);
+  border-radius: var(--tg-radius-pill);
+  background: var(--tg-accent);
+  color: var(--tg-on-accent);
+  font-size: var(--tg-text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.back-button:hover { filter: brightness(1.06); }
 
 .shell {
   max-width: var(--page-max);
@@ -125,8 +146,8 @@ h1, h2, h3, p { word-break: keep-all; overflow-wrap: anywhere; }
   padding: 24px;
   background: var(--tg-surface);
   border: 1px solid var(--tg-line);
-  border-radius: var(--tg-radius);
-  box-shadow: var(--tg-shadow);
+  border-radius: var(--tg-radius-sm);
+  box-shadow: none;
 }
 .panel-head {
   display: flex;
@@ -157,22 +178,16 @@ h1, h2, h3, p { word-break: keep-all; overflow-wrap: anywhere; }
   flex-direction: column;
   gap: 10px;
   padding: 20px;
-  background: var(--tg-surface-2);
+  background: var(--tg-surface);
   border: 1px solid var(--tg-line);
-  border-radius: var(--tg-radius);
+  border-radius: var(--tg-radius-sm);
+  box-shadow: none;
 }
 .app-card-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-}
-.app-code {
-  margin: 0 0 2px;
-  color: var(--tg-text-muted);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
 }
 .app-card h3 { margin: 0; font-size: 19px; letter-spacing: -0.01em; color: var(--tg-text); }
 .app-summary { margin: 0; color: var(--tg-text); font-size: 15px; }
@@ -278,9 +293,6 @@ h1, h2, h3, p { word-break: keep-all; overflow-wrap: anywhere; }
   color: var(--tg-on-accent);
 }
 
-.note-panel p { margin: 0 0 10px; color: var(--tg-text-muted); font-size: 15px; }
-.note-panel p:last-child { margin-bottom: 0; }
-
 .noscript-note {
   max-width: var(--page-max);
   margin: 0 auto 40px;
@@ -289,7 +301,10 @@ h1, h2, h3, p { word-break: keep-all; overflow-wrap: anywhere; }
 }
 
 @media (max-width: 560px) {
-  .topbar { align-items: flex-start; flex-direction: column; padding: 16px 18px; }
+  .header-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; padding: 8px 16px; }
+  .header-spacer { display: none; }
+  .header-actions { grid-column: 1 / -1; flex-wrap: wrap; }
+  .back-button { min-height: 40px; }
   .shell { padding: 0 16px 48px; }
   .panel { padding: 18px; }
   .app-grid { grid-template-columns: 1fr; }

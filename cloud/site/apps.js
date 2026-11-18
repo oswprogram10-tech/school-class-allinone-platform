@@ -1,5 +1,5 @@
 'use strict';
-// B21/B22 app entry screen. It reads only the current same-origin session and
+// App entry screen. It reads only the current same-origin session and
 // renders the explicit catalog in apps-catalog.js. It never stores tokens, never
 // puts identity in the URL, and never treats this list as an authorization
 // decision: each app must re-check access on its own server.
@@ -66,7 +66,6 @@
 
     const head = el(doc, 'div', null, 'app-card-head');
     const titleBox = el(doc, 'div');
-    titleBox.append(el(doc, 'p', app.code || app.id || '', 'app-code'));
     titleBox.append(el(doc, 'h3', app.name || '이름 없는 앱'));
     const badge = el(doc, 'span', STATUS_LABELS[status], 'app-status app-status-' + status);
     head.append(titleBox, badge);
@@ -129,7 +128,7 @@
     const list = eligibleApps(apps, role);
     if (!list.length) {
       root.append(el(doc, 'p',
-        '이 계정으로 지금 이용할 수 있는 앱이 없습니다. B21은 학교 관리자 권한이 확인된 계정에만 표시되며, 교직원 권한 위임은 아직 연결되지 않았습니다.',
+        '이 계정으로 지금 이용할 수 있는 앱이 없습니다.',
         'empty-state'));
       return;
     }
@@ -158,7 +157,7 @@
     root.replaceChildren();
     const box = el(doc, 'div', null, 'empty-state');
     box.append(el(doc, 'p',
-      '보호자 계정으로는 아직 이용할 수 있는 앱이 없습니다. B22의 보호자 접근 권한은 결정되지 않아 추가하지 않았습니다.'));
+      '보호자 계정으로는 아직 이용할 수 있는 앱이 없습니다.'));
     if (user && user.name) box.append(el(doc, 'p', user.name + ' 님으로 로그인되어 있습니다.', 'muted'));
     root.append(box);
   }
@@ -221,6 +220,14 @@
     return parts.join(' · ');
   }
 
+  // The header button goes back to the teacher screen unless the session is a student's.
+  function setBackLink(doc, href, text) {
+    const link = doc.getElementById('apps-back');
+    if (!link) return;
+    link.setAttribute('href', href);
+    link.textContent = text;
+  }
+
   async function init() {
     const doc = document;
     const list = doc.getElementById('apps-list');
@@ -232,6 +239,7 @@
     if (resolved.state === 'signed_in') {
       const user = resolved.user;
       if (identity) identity.textContent = identityText(user);
+      if (user.role === 'student') setBackLink(doc, '/학생용_프로그램/essay.html', '학생 화면으로 돌아가기');
       if (user.role === 'guardian') {
         if (status) status.textContent = '보호자 계정으로 로그인되어 있습니다.';
         renderGuardian(doc, list, user);

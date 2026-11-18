@@ -6094,7 +6094,6 @@ body.dashboard-view .teacher-hero-row.is-active::before {
   border-radius: 2px;
   background: var(--dusk-sprout);
 }
-.teacher-hero-row-num { font-family: var(--tg-mono, monospace); font-size: 12px; opacity: .75; }
 
 /* Right: the page scrolls here; a dashed ruler marks the edge, a thin bar stays on top. */
 .teacher-hero-right { position: relative; min-width: 0; border-left: 1px dashed var(--dusk-hair); }
@@ -6161,7 +6160,7 @@ body.dashboard-view .teacher-hero-status:hover { background: rgba(10, 12, 20, .5
   font-weight: 500;
 }
 .teacher-hero-top .class-picker-label { white-space: nowrap; }
-.teacher-hero-panel { padding: 48px 40px 160px; }
+.teacher-hero-panel { padding: 20px 40px 160px; }
 .teacher-hero-section { min-height: 78vh; padding-bottom: 56px; scroll-margin-top: 72px; }
 .teacher-hero-demo-eyebrow { margin: 0 0 6px; color: var(--dusk-sprout); font-family: var(--tg-mono, monospace); font-size: 12px; }
 .teacher-site-hero .teacher-hero-demo-title { margin: 0 0 6px; color: #fff; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
@@ -6251,7 +6250,22 @@ body.dashboard-view .teacher-hero-dock-item:hover { transform: translateY(-2px);
 
 /* The program overview cards live in the last section of the right column. */
 .teacher-hero-more { scroll-margin-top: 72px; }
-.teacher-hero-more > .teacher-hero-demo-eyebrow { margin-bottom: 14px; }
+/* Menu-group intros sit in one closed fold under the overview. */
+.teacher-hero-groups { margin-top: 32px; }
+.teacher-hero-groups-summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--dusk-hair-strong);
+  border-radius: 9999px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.teacher-hero-groups[open] > .teacher-hero-groups-summary { margin-bottom: 28px; }
+.teacher-hero-groups-summary:hover { background: rgba(255, 255, 255, .08); }
 /* Same dark-glass look as the windows above: the overview cards read their colors from
    tokens, so the tokens are re-pointed here (aliases too, since :root resolves them). */
 body.dashboard-view #workspace .teacher-hero-more {
