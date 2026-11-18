@@ -8,8 +8,10 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -26,17 +28,21 @@ def publish_pages(names,report_path,message,publish,entry_page,entry_refs):
     if any(ref not in page for ref in entry_refs):raise RuntimeError('Missing page entry')
     publish_assets(assets,report_path,message,publish)
 
-def publish_assets(assets,report_path,message,publish,client=None,before=None,require_present=False):
+def publish_assets(assets,report_path,message,publish,client=None,before=None,require_present=False,removed=()):
     """Clone the live Hosting version and replace or add only the given path->bytes assets."""
     client=client or Client();before=before or active(client)
     source_files=files(client,before['name'])
     if require_present and any(path not in source_files for path in assets):
         raise RuntimeError('Expected Hosting path is missing from the live version')
+    if removed and any(path not in source_files for path in removed):
+        raise RuntimeError('Removed Hosting path is missing from the live version')
     report={'source_version':before['name'],'paths':sorted(assets),'files_published':False,
             'paths_already_present':sorted(path for path in assets if path in source_files)}
+    if removed:report['removed_paths']=sorted(removed)
     if not publish:print(json.dumps(report));return
-    version=wait(client,client.request(HOST,'/v1beta1/'+SITE+'/versions:clone','POST',
-        {'sourceVersion':before['name'],'finalize':False}))
+    body={'sourceVersion':before['name'],'finalize':False}
+    if removed:body['exclude']={'regexes':['^'+re.escape(path)+'$' for path in sorted(removed)]}
+    version=wait(client,client.request(HOST,'/v1beta1/'+SITE+'/versions:clone','POST',body))
     name=version.get('name') or version.get('version',{}).get('name')
     if not name or not name.startswith(SITE+'/versions/'):raise RuntimeError('Unexpected cloned version')
     if client.request(HOST,'/v1beta1/'+name).get('config')!=before.get('config'):
@@ -52,7 +58,8 @@ def publish_assets(assets,report_path,message,publish,client=None,before=None,re
         if digest not in by_hash:raise RuntimeError('Unexpected upload hash')
         client.request(upload.hostname,upload.path.rstrip('/')+'/'+digest,'POST',
                        raw=by_hash[digest],content_type='application/octet-stream')
-    if files(client,name)!={**source_files,**hashes}:raise RuntimeError('Unrelated Hosting file changed')
+    expected={**{p:h for p,h in source_files.items() if p not in removed},**hashes} if removed else {**source_files,**hashes}
+    if files(client,name)!=expected:raise RuntimeError('Unrelated Hosting file changed')
     client.request(HOST,'/v1beta1/'+name+'?updateMask=status','PATCH',{'status':'FINALIZED'})
     if active(client)['name']!=before['name']:raise RuntimeError('Concurrent release; publication cancelled')
     release=client.request(HOST,'/v1beta1/'+SITE+'/releases?'+urllib.parse.urlencode({'versionName':name}),
@@ -63,12 +70,22 @@ def publish_assets(assets,report_path,message,publish,client=None,before=None,re
             if read_live(urllib.parse.quote(path))==data:break
             time.sleep(2)
         else:mismatches.append(path)
+    still_served=[]
+    for path in sorted(removed):
+        for attempt in range(5):
+            try:read_live(urllib.parse.quote(path))
+            except urllib.error.HTTPError as error:
+                if error.code==404:break
+            time.sleep(2)
+        else:still_served.append(path)
     report.update(version=name,release=release['name'],files_published=True,verified=not mismatches,
                   mismatches=mismatches,config_preserved=True,unrelated_files_preserved=True,
                   sha256={path:hashlib.sha256(data).hexdigest() for path,data in assets.items()})
+    if removed:report.update(removed_verified=not still_served,removed_still_served=still_served)
     report_path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report))
     if mismatches:raise RuntimeError('Published bytes differ from verified source')
+    if still_served:raise RuntimeError('Removed paths are still served: '+', '.join(still_served))
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
