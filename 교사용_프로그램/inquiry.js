@@ -53,6 +53,11 @@
   }
 
   // Colors that come from the server (group color, slide text color) are used only when they are plain hex values.
+  function cssEscape(value) {
+    const text = String(value == null ? '' : value);
+    return typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(text) : text.replace(/["\\]/g, '\\$&');
+  }
+
   function safeColor(value) {
     return typeof value === 'string' && /^#[0-9a-fA-F]{3,8}$/.test(value) ? value : '';
   }
@@ -635,6 +640,11 @@
     if (currentClassId() && classes.some((c) => c.id === currentClassId())) formSel.value = currentClassId();
   }
 
+  const QUESTION_TYPE_LABELS = {
+    essay: '서술형', true_false: '진위형', multiple_choice: '선다형', matching: '연결형',
+    ordering: '배열형', short_answer: '단답형', fill_in_blank: '빈칸 채우기',
+  };
+
   async function loadAvailableResources() {
     try {
       availableResources = await api('/api/inquiry/available-resources');
@@ -645,7 +655,7 @@
         (availableResources.quizzes || []).forEach((q) => {
           const opt = document.createElement('option');
           opt.value = q.id;
-          opt.textContent = `[${q.question_type || '서술형'}] ${q.title}`;
+          opt.textContent = `[${QUESTION_TYPE_LABELS[q.question_type] || '문항'}] ${q.title}`;
           quizSel.appendChild(opt);
         });
       }
@@ -849,7 +859,7 @@
             .map(
               (m) => `
             <span class="group-member-tag">
-              ${m.number ? `(${m.number}번)` : ''} ${escapeHtml(m.display_name)}
+              ${m.number ? `(${escapeHtml(String(m.number))}번)` : ''} ${escapeHtml(m.display_name)}
               <span class="role-badge role-${escapeHtml(String(m.role || '').replace(/\s+/g, '_'))}">${escapeHtml(m.role)}</span>
             </span>`
             )
@@ -955,14 +965,14 @@
       gCard.querySelector('.btn-save-note')?.addEventListener('click', async (e) => {
         const btn = e.target;
         const gId = btn.getAttribute('data-group-id');
-        const textarea = gCard.querySelector(`.teacher-note-input[data-group-id="${gId}"]`);
+        const textarea = gCard.querySelector(`.teacher-note-input[data-group-id="${cssEscape(gId)}"]`);
         await saveTeacherNote(gId, textarea.value);
       });
 
       gCard.querySelector('.btn-save-mission-score')?.addEventListener('click', async (e) => {
         const btn = e.target;
         const gId = btn.getAttribute('data-group-id');
-        const inputEl = gCard.querySelector(`.teacher-mission-score-input[data-group-id="${gId}"]`);
+        const inputEl = gCard.querySelector(`.teacher-mission-score-input[data-group-id="${cssEscape(gId)}"]`);
         await saveTeacherMissionScore(gId, inputEl?.value);
       });
 
@@ -1099,7 +1109,7 @@
         method: 'POST',
         body: JSON.stringify({ activity_id: currentActivityId, status }),
       });
-      notice(`활동 상태가 '${status}'(으)로 변경되었습니다.`);
+      notice(`활동 상태가 '${(STATUS_LABELS[status] || { text: '알 수 없음' }).text}'(으)로 변경되었습니다.`);
       await refreshWorkspaceSummary();
     } catch (err) {
       notice(err.message, true);
@@ -1376,7 +1386,7 @@
       const card = document.createElement('div');
       card.className = 'inq-history-item';
 
-      const typeLabel = typeLabels[item.snapshot_type] || `${item.snapshot_type || '편성 이력'}`;
+      const typeLabel = typeLabels[item.snapshot_type] || '편성 이력';
       const timeStr = item.created_at ? new Date(item.created_at).toLocaleString() : '-';
 
       const groups = item.snapshot?.groups || [];
@@ -1992,7 +2002,7 @@
           const teacherConfirmed = Boolean(m.teacher_confirmed);
 
           tr.innerHTML = `
-            <td>${m.number || m.student_number || '-'}</td>
+            <td>${escapeHtml(String(m.number || m.student_number || '-'))}</td>
             <td><strong>${escapeHtml(m.display_name || m.student_name || sId)}</strong></td>
             <td><span class="chip">${escapeHtml(homeG?.name || m.home_group_id || '-')}</span></td>
             <td><strong>${escapeHtml(topic?.title || m.topic_id || '-')}</strong></td>
