@@ -1136,6 +1136,29 @@ body.theme-high-contrast {
   --nav-hover: #222;
   --focus: #ffff00;
   --accent: #ffff00;
+  /* Token-based screens (utility screens, cloud modules) read --tg-*, so high contrast
+     re-points those too. Without this they keep the light defaults: dark text on black. */
+  --tg-bg: #000;
+  --tg-surface: #111;
+  --tg-surface-2: #1b1b1b;
+  --tg-text: #fff;
+  --tg-text-muted: #ddd;
+  --tg-line: #fff;
+  --tg-line-strong: #ffff00;
+  --tg-accent: #ffff00;
+  --tg-on-accent: #000;
+  --tg-accent-text: #ffff00;
+  --tg-accent-soft: #222;
+  --tg-spark-text: #ffff00;
+  --tg-danger: #ff8a7d;
+  --tg-danger-soft: #2a0f0d;
+  --tg-warning: #ffd75c;
+  --tg-warning-soft: #2a2008;
+  --tg-focus: #ffff00;
+  --tg-shadow: none;
+  --chart-done: #00e676;
+  --chart-pending: #ffd75c;
+  --chart-miss: #9e9e9e;
 }
 body.theme-high-contrast .app-header,
 body.theme-high-contrast #workspace,

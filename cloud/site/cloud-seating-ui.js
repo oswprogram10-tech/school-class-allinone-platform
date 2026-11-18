@@ -10,7 +10,7 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    .seating-page{display:grid;gap:18px}
+    .seating-page{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
     .seating-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
     .seating-page input[type=checkbox]{min-height:auto;width:18px;height:18px}
     .seating-inline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
