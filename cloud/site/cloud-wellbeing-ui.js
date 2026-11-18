@@ -12,28 +12,28 @@
   const style = document.createElement('style');
   style.textContent = `
     .wb-page{display:grid;gap:18px}.wb-card{padding:20px}
-    .wb-card h2,.wb-card h3{margin:0 0 8px}.wb-help{color:var(--muted);line-height:1.65;font-size:13px}
-    .wb-warning{padding:12px 14px;border-radius:9px;background:#fff8e8;border:1px solid #f0dfb5;color:#6d5a2f;font-size:13px;line-height:1.6}
-    .wb-notice{padding:12px 14px;border-radius:9px;background:var(--surface-muted);border:1px solid var(--line);color:var(--ink);font-size:13px;line-height:1.6}
-    .wb-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface-muted)}
-    .wb-row small{display:block;color:var(--muted);font-weight:400;line-height:1.5}
-    .wb-row.is-attention{border-color:#e8b7a5;background:rgba(232,120,80,.14)}.wb-list{display:grid;gap:8px;margin-top:12px}
-    .wb-page label{display:grid;gap:6px;font-size:13px;font-weight:650;color:var(--ink)}
-    .wb-page input,.wb-page select,.wb-page textarea{width:100%;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:inherit;background:var(--surface);color:var(--ink)}
+    .wb-card h2,.wb-card h3{margin:0 0 8px}
+    .utility-notice.wb-warning{background:var(--tg-warning-soft);border-color:var(--tg-warning)}
+    .wb-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--tg-line);border-radius:9px;background:var(--tg-surface-2)}
+    .wb-row small{display:block;color:var(--tg-text-muted);font-weight:400;line-height:1.5}
+    .wb-row.is-attention{border-color:var(--tg-danger);background:color-mix(in srgb, var(--tg-danger) 14%, var(--tg-surface))}.wb-list{display:grid;gap:8px;margin-top:12px}
+    .wb-page label{display:grid;gap:6px;font-size:13px;font-weight:650;color:var(--tg-text)}
+    .wb-page input,.wb-page select,.wb-page textarea{width:100%;min-height:40px;border:1px solid var(--tg-line);border-radius:8px;padding:9px 11px;font:inherit;background:var(--tg-surface);color:var(--tg-text)}
     .wb-page textarea{min-height:100px;resize:vertical;line-height:1.6}.wb-page input[type=checkbox]{width:18px;min-height:18px}
     .wb-inline{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.wb-inline>*{min-width:170px}
-    .wb-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.wb-chip{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--surface-muted);font-size:12px;color:var(--ink)}
-    .wb-chip.attention{background:#fde9e1;color:#8a3d25}.wb-chip.open{background:#eaf5ee;color:#2f6a44}
-    .wb-history{display:grid;gap:8px;margin-top:12px}.wb-history-row{padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface-muted)}
-    .wb-history-row p{margin:4px 0;line-height:1.55;overflow-wrap:anywhere}.wb-history-row .wb-meta{color:var(--muted);font-size:12px}
-    .wb-emotions{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.wb-emotion{display:flex!important;grid-template-columns:none!important;align-items:center;gap:7px!important;padding:9px 12px;border:1px solid var(--line);border-radius:9px;font-weight:500!important;background:var(--surface)}
-    .wb-emotion input{width:17px;min-height:17px}.wb-emotion.is-selected{border-color:var(--line);background:var(--surface-muted)}
-    .wb-student-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.wb-stat{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}.wb-stat div{padding:12px 16px;border-radius:10px;background:var(--surface-muted);min-width:120px}
-    .wb-stat strong{display:block;font-size:22px;color:var(--ink)}.wb-stat span{font-size:12px;color:var(--muted)}
-    .wb-guardian-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:13px}
-    .wb-guardian-row p{margin:3px 0;color:var(--muted);font-size:12px}.wb-empty{padding:12px;border-radius:9px;background:var(--surface-muted);color:var(--muted);font-size:13px}
-    .wb-subpanel{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+    .wb-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.wb-chip{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--tg-surface-2);font-size:12px;color:var(--tg-text)}
+    .wb-chip.attention{background:var(--tg-danger-soft);color:var(--tg-danger)}.wb-chip.open{background:var(--tg-accent-soft);color:var(--tg-accent-text)}
+    .wb-history{display:grid;gap:8px;margin-top:12px}.wb-history-row{padding:10px 12px;border:1px solid var(--tg-line);border-radius:9px;background:var(--tg-surface-2)}
+    .wb-history-row p{margin:4px 0;line-height:1.55;overflow-wrap:anywhere}.wb-history-row .wb-meta{color:var(--tg-text-muted);font-size:12px}
+    .wb-emotions{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.wb-emotion{display:flex!important;grid-template-columns:none!important;align-items:center;gap:7px!important;padding:9px 12px;border:1px solid var(--tg-line);border-radius:9px;font-weight:500!important;background:var(--tg-surface)}
+    .wb-emotion input{width:17px;min-height:17px}.wb-emotion.is-selected{border-color:var(--tg-line);background:var(--tg-surface-2)}
+    .wb-student-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.wb-stat{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}.wb-stat div{padding:12px 16px;border-radius:10px;background:var(--tg-surface-2);min-width:120px}
+    .wb-stat strong{display:block;font-size:22px;color:var(--tg-text)}.wb-stat span{font-size:12px;color:var(--tg-text-muted)}
+    .wb-guardian-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--tg-line);font-size:13px}
+    .wb-guardian-row p{margin:3px 0;color:var(--tg-text-muted);font-size:12px}.wb-empty{padding:12px;border-radius:9px;background:var(--tg-surface-2);color:var(--tg-text-muted);font-size:13px}
+    .wb-subpanel{margin-top:14px;padding:14px;border:1px solid var(--tg-line);border-radius:10px;background:var(--tg-surface)}
     @media(max-width:760px){.wb-row,.wb-guardian-row{grid-template-columns:1fr}.wb-card{padding:16px}}
+      .wb-class-note{margin:0 0 8px}
   `;
   document.head?.append(style);
 
@@ -45,27 +45,21 @@
   const classesOf = () => (Array.isArray(classes) ? classes.filter(item => item.active !== false) : []);
   const qs = values => '?' + new URLSearchParams(values).toString();
 
-  function section(parent, title, description) {
-    const box = card(parent, title);
-    if (description) box.append(el('p', description, {className:'wb-help'}));
-    return box;
-  }
   function note(parent, message, warning = false) {
-    const box = el('div', message, {className:warning ? 'wb-warning' : 'wb-notice'});
+    const box = el('div', message, {className:warning ? 'utility-notice wb-warning' : 'utility-notice'});
     parent.append(box);
     return box;
   }
-  function labelled(parent, label, control) {
-    const wrap = el('label', label);
-    wrap.append(control);
-    parent.append(wrap);
+  // Appends the shared label to parent and hands back the control (many call sites need it).
+  function fieldIn(parent, label, control) {
+    parent.append(labelled(label, control));
     return control;
   }
   function selectOf(parent, label, rows, value, labelOf) {
     const select = el('select');
     for (const row of rows) option(select, row.value ?? row, labelOf ? labelOf(row) : (row.label ?? row));
     if (value !== undefined && value !== null) select.value = value;
-    return labelled(parent, label, select);
+    return fieldIn(parent, label, select);
   }
   function checkOf(parent, label, checked) {
     const wrap = el('label', null, {className:'wb-emotion'});
@@ -78,9 +72,9 @@
   function badge(text, kind = '') {
     return el('span', text, {className:'wb-chip' + (kind ? ' ' + kind : '')});
   }
-  function classSelector(parent, rows, selected, onChange) {
-    if (rows.length <= 1 && selected) {
-      const info = el('p', classText(rows[0] || {name:'학급'}), {className:'wb-help'});
+  function classSelector(parent, rows, selected, onChange, force = false) {
+    if (!force && rows.length <= 1 && selected) {
+      const info = el('p', classText(rows[0] || {name:'학급'}), {className:'utility-help'});
       parent.append(info);
       return null;
     }
@@ -93,6 +87,16 @@
   function initialClassId(rows) {
     const current = typeof classId !== 'undefined' ? classId : '';
     return rows.some(row => row.class_id === current) ? current : rows[0].class_id;
+  }
+  // 'global': every listed class is in the top-bar list, so the top-bar class is used.
+  // 'local': some listed class is not in the top-bar list; keep a picker, default to the top-bar class.
+  // 'none': global mode but the top-bar class is not in the list.
+  function teacherClassMode(rows, known, current) {
+    const knownIds = new Set(safeList(known).map(item => item.id));
+    if (rows.some(row => !knownIds.has(row.class_id))) {
+      return {mode:'local', selected: rows.some(row => row.class_id === current) ? current : rows[0].class_id};
+    }
+    return rows.some(row => row.class_id === current) ? {mode:'global', selected: current} : {mode:'none', selected: ''};
   }
   const classText = row => row.name || '학급';
 
@@ -123,24 +127,18 @@
   const baseOpenPanel = openUtilityPanel;
   openUtilityPanel = async function openWellbeingUtilityPanel(kind, group, label) {
     if (kind !== 'wellbeing' && kind !== 'wellbeing-checkin') return baseOpenPanel(kind, group, label);
-    try {
-      await beforeNavigate();
-      beforeNavigate = async()=>{};
-      cleanup(); cleanup=()=>{};
-    } catch (error) { showError(error); return; }
-    setNavContext(group, label);
-    const root = $('workspace');
-    if (!root) return;
-    root.replaceChildren();
-    const context = el('div', null, {className:'page-context'});
-    context.append(el('span', navContext.group), el('span', '/', {className:'context-separator'}),
-                   el('strong', navContext.label));
-    const content = el('div', null, {className:'utility-view wb-page'});
-    add(root, context, content);
+    try { await leaveCurrentView(); } catch (error) { showError(error); return; }
+    const content = mountUtilityShell(group, label, {className: 'wb-page'});
+    if (!content) return;
     try {
       if (kind === 'wellbeing-checkin') await renderStudent(content);
-      else await renderTeacher(content, {kind});
+      else {
+        await renderTeacher(content, {kind});
+        const stop = watchClassChange(content, () => openUtilityPanel(kind, group, label));
+        const own = cleanup; cleanup = () => { stop(); own(); };
+      }
     } catch (error) { showError(error); }
+    renderPrimaryNav();
   };
 
   // ---------------------------------------------------------------- student view
@@ -206,11 +204,11 @@
 
     const retention = section(root, '보관 안내', '감정 체크인은 지원 목적에만 쓰며 필수 학습·평가·포인트에 영향을 주지 않습니다.');
     if (data.retention?.expires_on) {
-      retention.append(el('p', '이 학급 기록은 ' + data.retention.expires_on + '까지 보관되며, 그 이후 첫 웰빙 접속 때 삭제됩니다.', {className:'wb-help'}));
+      retention.append(el('p', '이 학급 기록은 ' + data.retention.expires_on + '까지 보관되며, 그 이후 첫 웰빙 접속 때 삭제됩니다.', {className:'utility-help'}));
     } else {
-      retention.append(el('p', '담임 선생님이 학기 종료일을 정하면 그로부터 30일이 지난 뒤 첫 웰빙 접속 때 삭제됩니다.', {className:'wb-help'}));
+      retention.append(el('p', '담임 선생님이 학기 종료일을 정하면 그로부터 30일이 지난 뒤 첫 웰빙 접속 때 삭제됩니다.', {className:'utility-help'}));
     }
-    retention.append(el('p', '선생님의 확인 필요 표시와 지원 메모는 학생 화면에 표시되지 않습니다.', {className:'wb-help'}));
+    retention.append(el('p', '선생님의 확인 필요 표시와 지원 메모는 학생 화면에 표시되지 않습니다.', {className:'utility-help'}));
     retention.append(button('개인정보 안내·내 요청', () => render('privacy'), true));
 
     const history = section(root, '최근 14일 내 기록');
@@ -235,16 +233,26 @@
     if (!rows.length) {
       root.replaceChildren();
       const box = section(root, '마음 체크인·지원', '담임 학급이 없거나 지원 담당자로 허용된 학급이 없습니다.');
-      box.append(el('p', '학급 담당 교사가 지원 담당자로 허용하면 이 화면에서 해당 학급의 마음 지원 기록을 볼 수 있습니다.', {className:'wb-help'}));
+      box.append(el('p', '학급 담당 교사가 지원 담당자로 허용하면 이 화면에서 해당 학급의 마음 지원 기록을 볼 수 있습니다.', {className:'utility-help'}));
       return;
     }
-    const selected = state.classId || options.classId || initialClassId(rows);
+    // Rows the top-bar picker does not know (support-granted classes) keep a picker on this screen.
+    const mode = teacherClassMode(rows, classes, classId);
+    if (mode.mode === 'none') {
+      root.replaceChildren();
+      empty(root, '위쪽에서 학급을 골라 주세요.');
+      return;
+    }
+    const selected = mode.mode === 'local' ? (state.classId || options.classId || mode.selected) : mode.selected;
     root.replaceChildren();
-    const selectorCard = section(root, '학급 선택',
-      '담임 교사는 자기 학급을, 지원 담당자는 학급 담당 교사가 허용한 학급만 봅니다.');
-    classSelector(selectorCard, rows, selected, async value => {
-      await renderTeacher(root, options, {classId:value});
-    });
+    if (mode.mode === 'local') {
+      const selectorCard = section(root, '학급 선택',
+        '담임 교사는 자기 학급을, 지원 담당자는 학급 담당 교사가 허용한 학급만 봅니다.');
+      selectorCard.append(el('p', '지원 담당으로 허용된 학급도 있어 이 화면에서 학급을 따로 고릅니다.', {className:'utility-help wb-class-note'}));
+      classSelector(selectorCard, rows, selected, async value => {
+        await renderTeacher(root, options, {classId:value});
+      }, true);
+    }
     const data = await api('wellbeing-state' + qs({class_id:selected}));
     const head = section(root, data.class_name || '마음 체크인·지원');
     note(head, data.notice || '교사가 직접 확인한 기록만 모읍니다.');
@@ -301,18 +309,18 @@
     const box = section(root, '보관·삭제', '학기 종료일을 정하면 그로부터 30일이 지난 뒤 첫 웰빙 접속 때 감정 체크인·지원 기록·보호자 요약을 지웁니다.');
     const retention = data.retention || {};
     if (retention.expires_on) {
-      box.append(el('p', '보관 만료일: ' + retention.expires_on + (retention.expired ? ' (보관 기간 종료·다음 접속 때 삭제)' : ''), {className:'wb-help'}));
+      box.append(el('p', '보관 만료일: ' + retention.expires_on + (retention.expired ? ' (보관 기간 종료·다음 접속 때 삭제)' : ''), {className:'utility-help'}));
     } else {
-      box.append(el('p', '아직 학기 종료일이 정해지지 않았습니다.', {className:'wb-help'}));
+      box.append(el('p', '아직 학기 종료일이 정해지지 않았습니다.', {className:'utility-help'}));
     }
     if (data.role !== 'owner') {
-      box.append(el('p', '보관 기간 설정과 즉시 삭제는 학급 담당 교사만 할 수 있습니다.', {className:'wb-help'}));
+      box.append(el('p', '보관 기간 설정과 즉시 삭제는 학급 담당 교사만 할 수 있습니다.', {className:'utility-help'}));
       return;
     }
     const row = el('div', null, {className:'wb-inline'});
     const date = el('input', null, {type:'date', name:'wb-semester-end'});
     date.value = retention.semester_end || '';
-    labelled(row, '학기 종료일', date);
+    fieldIn(row, '학기 종료일', date);
     box.append(row);
     const actions = el('div', null, {className:'wb-actions'});
     actions.append(button('보관 기간 저장', async () => {
@@ -348,7 +356,7 @@
         const noteInput = el('input', null, {name:'wb-attention-note-' + row.id, maxLength:'200',
           placeholder:'확인 메모 (선택)'});
         noteInput.value = row.attention_note || '';
-        labelled(flagWrap, '확인 메모', noteInput);
+        fieldIn(flagWrap, '확인 메모', noteInput);
         flagWrap.append(button('표시 저장', async () => {
           await api('wellbeing-flag', {class_id:classId, checkin_id:row.id,
             needs_attention:flag.checked, note:noteInput.value.trim()});
@@ -364,7 +372,7 @@
     const caseRow = detail.case || {};
     const caseCard = el('div', null, {className:'wb-subpanel'});
     caseCard.append(el('h3', '지원 기록'));
-    caseCard.append(el('p', '지원 내용과 다음 단계만 적습니다. 진단명·위험 점수는 저장하지 않습니다.', {className:'wb-help'}));
+    caseCard.append(el('p', '지원 내용과 다음 단계만 적습니다. 진단명·위험 점수는 저장하지 않습니다.', {className:'utility-help'}));
     const grid = el('div');
     const status = selectOf(grid, '지원 상태', [
       {value:'open', label:'지원 중'}, {value:'monitoring', label:'지켜보는 중'}, {value:'closed', label:'종료'}],
@@ -375,13 +383,13 @@
       {value:'other', label:'기타 지원'}], caseRow.support_type || 'monitoring');
     const summary = el('textarea', null, {name:'wb-case-summary', maxLength:'1000', rows:'4'});
     summary.value = caseRow.summary || '';
-    labelled(grid, '지원 내용', summary);
+    fieldIn(grid, '지원 내용', summary);
     const next = el('input', null, {name:'wb-case-next', maxLength:'300'});
     next.value = caseRow.next_step || '';
-    labelled(grid, '다음 단계', next);
+    fieldIn(grid, '다음 단계', next);
     const follow = el('input', null, {type:'date', name:'wb-case-follow'});
     follow.value = caseRow.follow_up_date || '';
-    labelled(grid, '다음 확인일', follow);
+    fieldIn(grid, '다음 확인일', follow);
     caseCard.append(grid);
     const actions = el('div', null, {className:'wb-actions'});
     actions.append(button('지원 기록 저장', async () => {
@@ -429,7 +437,7 @@
     }
     const row = el('div', null, {className:'wb-inline'});
     const login = el('input', null, {type:'email', name:'wb-grant-login', placeholder:'지원 담당 교사 이메일'});
-    labelled(row, '교사 이메일', login);
+    fieldIn(row, '교사 이메일', login);
     box.append(row);
     box.append(button('지원 담당자로 허용', async () => {
       if (!login.value.trim()) { notice('지원 담당 교사 이메일을 입력해 주세요.', true); return; }
@@ -466,12 +474,12 @@
     end.value = today.toISOString().slice(0, 10);
     const before = new Date(today.getTime() - 13 * 86400000);
     start.value = before.toISOString().slice(0, 10);
-    labelled(dates, '시작일', start);
-    labelled(dates, '종료일', end);
+    fieldIn(dates, '시작일', start);
+    fieldIn(dates, '종료일', end);
     form.append(dates);
     const summary = el('textarea', null, {name:'wb-guardian-summary', maxLength:'1000', rows:'4',
       placeholder:'이 기간의 지원 내용과 가정에서 함께할 점을 선생님이 직접 작성해 주세요.'});
-    labelled(form, '보호자에게 보낼 요약', summary);
+    fieldIn(form, '보호자에게 보낼 요약', summary);
     const ack = checkOf(form, '학생의 감정 체크인 원문이 아닌, 선생님이 작성한 요약임을 확인했습니다.', false);
     box.append(form);
     box.append(button('보호자에게 요약 공유', async () => {

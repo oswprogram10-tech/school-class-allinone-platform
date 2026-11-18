@@ -7,53 +7,52 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    .quest-page{display:grid;gap:18px}.quest-card{padding:20px}
-    .quest-card h2,.quest-card h3{margin:0 0 8px}.quest-help{color:var(--muted);line-height:1.65;font-size:13px}
-    .quest-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.quest-page label{display:grid;gap:6px;font-size:13px;font-weight:650;color:var(--ink)}
-    .quest-page input,.quest-page select,.quest-page textarea{min-height:38px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;background:var(--surface);color:var(--ink)}
+    .quest-page{display:grid;gap:18px}
+    .quest-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
     .quest-nodes-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));gap:16px;margin-top:14px}
-    .quest-node-box{padding:14px;border:2px solid var(--line);border-radius:12px;background:var(--surface-muted);position:relative}
-    .quest-node-start{border-color:#3b82f6;background:rgba(59,130,246,.14)}
-    .quest-node-terminal{border-color:#10b981;background:rgba(16,185,129,.14)}
+    .quest-node-box{padding:14px;border:2px solid var(--tg-line);border-radius:var(--tg-radius-sm);background:var(--tg-surface-2);color:var(--tg-text);position:relative}
+    .quest-node-start{border-color:var(--tg-accent);background:color-mix(in srgb, var(--tg-accent) 14%, var(--tg-surface))}
+    .quest-node-terminal{border-color:var(--chart-done);background:color-mix(in srgb, var(--chart-done) 14%, var(--tg-surface))}
     .quest-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600}
-    .quest-badge-start{background:#3b82f6;color:#fff}
-    .quest-badge-end{background:#10b981;color:#fff}
+    .quest-badge-start{background:var(--tg-accent);color:var(--tg-on-accent)}
+    .quest-badge-end{background:var(--chart-done);color:var(--tg-on-accent)}
+    .quest-badge-id{background:var(--tg-surface-2);color:var(--tg-text-muted);border:1px solid var(--tg-line)}
+    .quest-row{display:flex;justify-content:space-between;align-items:center;background:var(--tg-surface)}
+    .quest-badges{display:flex;gap:6px;margin-bottom:6px}
+    .quest-node-body{margin:6px 0;max-height:60px;overflow:hidden}
     .quest-choices-list{display:grid;gap:8px;margin-top:10px}
-    .quest-choice-item{padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;font-size:13px;display:flex;justify-content:space-between;align-items:center}
-    .quest-choice-correct{border-left:4px solid #10b981}
-    .quest-choice-branch{font-size:11px;color:var(--muted)}
+    .quest-choice-item{padding:8px 10px;background:var(--tg-surface);border:1px solid var(--tg-line);border-radius:8px;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+    .quest-choice-correct{border-left:4px solid var(--chart-done)}
+    .quest-choice-branch{font-size:11px;color:var(--tg-text-muted)}
     .quest-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
-    .quest-notice{padding:12px 14px;border-radius:9px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;font-size:13px;line-height:1.6}
-    .quest-player-card{padding:24px;border:2px solid #6366f1;border-radius:16px;background:#fff;box-shadow:0 4px 12px rgba(99,102,241,0.08);max-width:700px;margin:0 auto}
-    .quest-player-title{font-size:20px;font-weight:700;color:#1e1b4b;margin-bottom:12px}
-    .quest-player-body{font-size:16px;line-height:1.75;color:#334155;margin-bottom:20px;white-space:pre-wrap}
+    .quest-actions-end{justify-content:flex-end}
+    .quest-list{display:grid;gap:12px;margin-top:12px}
+    .quest-modal{position:fixed;inset:0;background:color-mix(in srgb, var(--tg-text) 50%, transparent);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px}
+    .quest-modal-box{background:var(--tg-surface);color:var(--tg-text);border:1px solid var(--tg-line);border-radius:var(--tg-radius);padding:24px;width:100%;display:grid;gap:14px}
+    .quest-modal-box.wide{max-width:850px;max-height:90vh;overflow-y:auto}
+    .quest-modal-box.narrow{max-width:480px}
+    .quest-modal-box input,.quest-modal-box select,.quest-modal-box textarea{min-height:38px;border:1px solid var(--tg-line);border-radius:8px;padding:8px 10px;font:inherit;background:var(--tg-surface);color:var(--tg-text)}
+    .quest-code-input{width:220px}
+    .quest-error{color:var(--tg-danger)}
+    .quest-player-area{margin-top:16px}
+    .quest-player-card{padding:24px;border:2px solid var(--tg-accent);border-radius:var(--tg-radius);background:var(--tg-surface);color:var(--tg-text);box-shadow:var(--tg-shadow);max-width:700px;margin:0 auto}
+    .quest-player-title{font-size:20px;font-weight:700;color:var(--tg-text);margin-bottom:12px}
+    .quest-player-body{font-size:16px;line-height:1.75;color:var(--tg-text);margin-bottom:20px;white-space:pre-wrap}
     .quest-player-choices{display:grid;gap:12px}
-    .quest-player-choice-btn{min-height:52px;padding:14px 18px;border:2px solid #e2e8f0;border-radius:12px;background:#f8fafc;font-size:15px;font-weight:600;color:#1e293b;text-align:left;cursor:pointer;transition:all 0.15s ease}
-    .quest-player-choice-btn:hover,.quest-player-choice-btn:focus{border-color:#6366f1;background:#eef2ff;outline:none}
-    .quest-feedback-box{padding:14px 18px;border-radius:12px;margin-top:16px;font-size:14px;line-height:1.6}
-    .quest-feedback-correct{background:#dcfce7;border:1px solid #86efac;color:#166534}
-    .quest-feedback-incorrect{background:#fef3c7;border:1px solid #fde047;color:#854d0e}
-    @media(max-width:760px){.quest-card{padding:16px}.quest-player-card{padding:18px}}
+    .quest-player-choice-btn{min-height:52px;padding:14px 18px;border:2px solid var(--tg-line);border-radius:var(--tg-radius-sm);background:var(--tg-surface-2);font-size:15px;font-weight:600;color:var(--tg-text);text-align:left;cursor:pointer;transition:all 0.15s ease}
+    .quest-player-choice-btn:hover,.quest-player-choice-btn:focus{border-color:var(--tg-accent);background:var(--tg-accent-soft);outline:none}
+    .quest-feedback-box{padding:14px 18px;border-radius:var(--tg-radius-sm);margin-top:16px;font-size:14px;line-height:1.6}
+    .quest-feedback-correct{background:var(--tg-accent-soft);border:1px solid var(--tg-accent);color:var(--tg-accent-text)}
+    .quest-feedback-incorrect{background:var(--tg-warning-soft);border:1px solid var(--tg-warning);color:var(--tg-warning)}
+    @media(max-width:760px){.quest-player-card{padding:18px}}
   `;
   document.head?.append(style);
 
   const activeClasses = () => (Array.isArray(classes) ? classes.filter(item => item.active !== false) : []);
   const safeList = value => Array.isArray(value) ? value : [];
 
-  // el(tag, text, props) takes props as its 3rd argument, so a control has to be appended.
-  function labelled(text, control) {
-    const wrap = el('label', text);
-    wrap.append(control);
-    return wrap;
-  }
-  function section(parent, title, description) {
-    const box = card(parent, title);
-    if (description) box.append(el('p', description, {className:'quest-help'}));
-    return box;
-  }
-
   function note(parent, message) {
-    const box = el('div', message, {className:'quest-notice'});
+    const box = el('div', message, {className:'utility-notice'});
     parent.append(box);
     return box;
   }
@@ -93,23 +92,16 @@
   const baseOpenPanel = openUtilityPanel;
   openUtilityPanel = async function openInteractiveUtilityPanel(kind, group, label) {
     if (kind !== 'interactive-materials') return baseOpenPanel(kind, group, label);
-    try {
-      await beforeNavigate();
-      beforeNavigate = async()=>{};
-      cleanup(); cleanup=()=>{};
-    } catch (error) { showError(error); return; }
-    setNavContext(group, label);
-    const root = $('workspace');
-    if (!root) return;
-    root.replaceChildren();
-    const context = el('div', null, {className:'page-context'});
-    context.append(el('span', navContext.group), el('span', '/', {className:'context-separator'}),
-                   el('strong', navContext.label));
-    const content = el('div', null, {className:'utility-view quest-page'});
-    add(root, context, content);
+    try { await leaveCurrentView(); } catch (error) { showError(error); return; }
+    const content = mountUtilityShell(group, label, {className: 'quest-page'});
+    if (!content) return;
     try {
       if (role === 'student') await renderStudent(content);
-      else await renderTeacher(content);
+      else {
+        await renderTeacher(content);
+        const stop = watchClassChange(content, () => openUtilityPanel(kind, group, label));
+        const own = cleanup; cleanup = () => { stop(); own(); };
+      }
     } catch (error) {
       showError(error);
       empty(content, error.message || '인터랙티브 제작기 화면을 불러오지 못했습니다.');
@@ -122,7 +114,7 @@
     note(root, '자료 제작 원칙: 분기형 탐구 카드를 생성하고 연결하여 학급에 배정합니다. 공유된 자료는 교사 자료실에서 무료로 사본 복제(Clone)하여 수정할 수 있으며 일체의 유료 과금은 발생하지 않습니다.');
 
     const myCard = section(root, '내 인터랙티브 퀘스트 목록');
-    const myListDiv = el('div', null, {style:'display:grid;gap:12px;margin-top:12px;'});
+    const myListDiv = el('div', null, {className:'quest-list'});
     myCard.append(myListDiv);
 
     const actBox = el('div', null, {className:'quest-actions'});
@@ -149,16 +141,16 @@
         return;
       }
       if (!materials.length) {
-        myListDiv.append(el('p', '작성된 인터랙티브 자료가 없습니다. 새 퀘스트를 만들어 보세요.', {className:'quest-help'}));
+        myListDiv.append(el('p', '작성된 인터랙티브 자료가 없습니다. 새 퀘스트를 만들어 보세요.', {className:'utility-help'}));
         return;
       }
 
       materials.forEach(m => {
-        const item = el('div', null, {className:'quest-node-box', style:'display:flex;justify-content:space-between;align-items:center;background:var(--surface);'});
+        const item = el('div', null, {className:'quest-node-box quest-row'});
         const info = el('div', null);
         info.append(el('strong', m.title, {style:'font-size:15px;'}),
                     el('p', `[${m.subject}] 카드 ${m.nodes_count}개 | ${m.is_shared ? '공유 중' : '비공개'} | 개정 ${m.revision}판`,
-                       {className:'quest-help', style:'margin:4px 0 0;'}));
+                       {className:'utility-help', style:'margin:4px 0 0;'}));
 
         const actions = el('div', null, {className:'quest-actions', style:'margin:0;'});
         actions.append(button('편집', () => showAuthorModal(m.id)));
@@ -188,16 +180,16 @@
         return;
       }
       if (!shared.length) {
-        sharedListDiv.append(el('p', '검색된 공유 자료가 없습니다.', {className:'quest-help'}));
+        sharedListDiv.append(el('p', '검색된 공유 자료가 없습니다.', {className:'utility-help'}));
         return;
       }
 
       shared.forEach(s => {
-        const item = el('div', null, {className:'quest-node-box', style:'display:flex;justify-content:space-between;align-items:center;background:var(--surface);'});
+        const item = el('div', null, {className:'quest-node-box quest-row'});
         const info = el('div', null);
         info.append(el('strong', s.title, {style:'font-size:15px;'}),
                     el('p', `[${s.subject}] 카드 ${s.nodes_count}개 | 작성자: ${s.owner_id}`,
-                       {className:'quest-help', style:'margin:4px 0 0;'}));
+                       {className:'utility-help', style:'margin:4px 0 0;'}));
 
         const actions = el('div', null, {className:'quest-actions', style:'margin:0;'});
         actions.append(button('내 자료로 사본 복제', async () => {
@@ -215,12 +207,8 @@
 
     // Modal: Authoring Editor
     async function showAuthorModal(materialId) {
-      const modal = el('div', null, {
-        style:'position:fixed;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;'
-      });
-      const box = el('div', null, {
-        style:'background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:24px;width:100%;max-width:850px;max-height:90vh;overflow-y:auto;display:grid;gap:14px;'
-      });
+      const modal = el('div', null, {className:'quest-modal'});
+      const box = el('div', null, {className:'quest-modal-box wide'});
       modal.append(box);
 
       box.append(el('h2', materialId ? '인터랙티브 퀘스트 편집' : '새 인터랙티브 퀘스트 제작'));
@@ -273,14 +261,14 @@
             className: 'quest-node-box ' + (isStart ? 'quest-node-start' : (n.is_terminal ? 'quest-node-terminal' : ''))
           });
 
-          const badges = el('div', null, {style:'display:flex;gap:6px;margin-bottom:6px;'});
+          const badges = el('div', null, {className:'quest-badges'});
           if (isStart) badges.append(el('span', '시작 카드', {className:'quest-badge quest-badge-start'}));
           if (n.is_terminal) badges.append(el('span', '종료 카드', {className:'quest-badge quest-badge-end'}));
-          badges.append(el('span', `ID: ${n.id}`, {className:'quest-badge', style:'background:#cbd5e1;color:#334155;'}));
+          badges.append(el('span', `ID: ${n.id}`, {className:'quest-badge quest-badge-id'}));
           nodeCard.append(badges);
 
           nodeCard.append(el('strong', n.title));
-          nodeCard.append(el('p', n.body, {className:'quest-help', style:'margin:6px 0;max-height:60px;overflow:hidden;'}));
+          nodeCard.append(el('p', n.body, {className:'utility-help quest-node-body'}));
 
           const choiceList = el('div', null, {className:'quest-choices-list'});
           (n.choices || []).forEach(c => {
@@ -339,22 +327,18 @@
         appAlert('배정 가능한 활성 학급이 없습니다.');
         return;
       }
-      const modal = el('div', null, {
-        style:'position:fixed;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;'
-      });
-      const box = el('div', null, {
-        style:'background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:24px;width:100%;max-width:480px;display:grid;gap:14px;'
-      });
+      const modal = el('div', null, {className:'quest-modal'});
+      const box = el('div', null, {className:'quest-modal-box narrow'});
       modal.append(box);
 
       box.append(el('h2', '퀘스트 학급 배정'));
-      box.append(el('p', `'${materialTitle}' 자료를 학급에 배정합니다. 배정 시점의 복사본(스냅샷)이 생성되어 학생들의 풀이가 안전하게 보호됩니다.`, {className:'quest-help'}));
+      box.append(el('p', `'${materialTitle}' 자료를 학급에 배정합니다. 배정 시점의 복사본(스냅샷)이 생성되어 학생들의 풀이가 안전하게 보호됩니다.`, {className:'utility-help'}));
 
       const sel = el('select', null);
       rooms.forEach(r => sel.append(el('option', r.name || r.id, {value: r.id})));
       box.append(labelled('배정할 학급 선택', sel));
 
-      const footer = el('div', null, {className:'quest-actions', style:'justify-content:flex-end;margin-top:12px;'});
+      const footer = el('div', null, {className:'quest-actions quest-actions-end'});
       footer.append(button('취소', () => modal.remove()));
       footer.append(button('배정하기', async () => {
         try {
@@ -378,14 +362,14 @@
     const controls = el('div', null, {className:'quest-controls'});
 
     const classRooms = activeClasses();
-    const classId = window.selectedClassId || (classRooms[0] ? classRooms[0].id : '');
+    const startClass = classRooms.some(r => r.id === classId) ? classId : (classRooms[0] ? classRooms[0].id : '');
     const roomSelect = el('select', null);
     classRooms.forEach(room => roomSelect.append(el('option', room.name || room.id, {value: room.id})));
-    if (classId && classRooms.some(r => r.id === classId)) roomSelect.value = classId;
+    if (startClass) roomSelect.value = startClass;
 
     controls.append(labelled('내 학급', roomSelect));
 
-    const matInput = el('input', null, {placeholder:'퀘스트 자료 ID (선생님 제공)', style:'width:220px;'});
+    const matInput = el('input', null, {placeholder:'퀘스트 자료 ID (선생님 제공)', className:'quest-code-input'});
     controls.append(labelled('퀘스트 코드/ID', matInput));
 
     const startBtn = button('퀘스트 입장', () => loadQuestPlay());
@@ -393,7 +377,7 @@
 
     pickerBox.append(controls);
 
-    const playerArea = el('div', null, {style:'margin-top:16px;'});
+    const playerArea = el('div', null, {className:'quest-player-area'});
     root.append(playerArea);
 
     async function loadQuestPlay() {
@@ -401,7 +385,7 @@
       const cId = roomSelect.value;
       const mId = matInput.value.trim();
       if (!cId || !mId) {
-        playerArea.append(el('p', '학급과 퀘스트 ID를 입력해 주세요.', {className:'quest-help'}));
+        playerArea.append(el('p', '학급과 퀘스트 ID를 입력해 주세요.', {className:'utility-help'}));
         return;
       }
 
@@ -409,7 +393,7 @@
       try {
         playState = await api(`interactive-material-play?class_id=${encodeURIComponent(cId)}&material_id=${encodeURIComponent(mId)}`);
       } catch (err) {
-        playerArea.append(el('p', err.message || '퀘스트를 불러올 수 없습니다.', {style:'color:#dc2626;'}));
+        playerArea.append(el('p', err.message || '퀘스트를 불러올 수 없습니다.', {className:'quest-error'}));
         return;
       }
 
@@ -426,7 +410,7 @@
 
       const playerCard = el('div', null, {className:'quest-player-card'});
       playerCard.append(el('div', `탐구 진행: ${state.visited_count}번째 카드 | 시도 횟수: ${state.attempts_count}회`,
-                           {className:'quest-help', style:'margin-bottom:8px;font-weight:600;'}));
+                           {className:'utility-help', style:'margin-bottom:8px;font-weight:600;'}));
 
       playerCard.append(el('h2', node.title, {className:'quest-player-title'}));
       if (node.body) {

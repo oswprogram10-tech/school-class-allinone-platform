@@ -7,45 +7,38 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    .tutor-page{display:grid;gap:18px}.tutor-card{padding:20px}
-    .tutor-card h2,.tutor-card h3{margin:0 0 8px}.tutor-help{color:var(--muted);line-height:1.65;font-size:13px}
-    .tutor-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.tutor-page label{display:grid;gap:6px;font-size:13px;font-weight:650;color:var(--ink)}
-    .tutor-page input,.tutor-page select,.tutor-page textarea{min-height:38px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;background:var(--surface);color:var(--ink)}
-    .tutor-chat-box{display:grid;gap:12px;max-height:460px;overflow-y:auto;padding:16px;background:var(--surface-muted);border:1px solid var(--line);border-radius:12px}
+    .tutor-page{display:grid;gap:18px}
+    .tutor-chat-box{display:grid;gap:12px;max-height:460px;overflow-y:auto;padding:16px;background:var(--tg-surface-2);color:var(--tg-text);border:1px solid var(--tg-line);border-radius:var(--tg-radius-sm)}
     .tutor-msg{max-width:85%;padding:12px 16px;border-radius:14px;line-height:1.6;font-size:14px}
-    .tutor-msg-tutor{align-self:start;background:#fff;border:1px solid #e2e8f0;color:#1e293b;border-bottom-left-radius:4px}
-    .tutor-msg-student{align-self:end;background:#0284c7;color:#fff;border-bottom-right-radius:4px}
+    .tutor-msg-tutor{align-self:start;background:var(--tg-surface);border:1px solid var(--tg-line);color:var(--tg-text);border-bottom-left-radius:4px}
+    .tutor-msg-student{align-self:end;background:var(--tg-accent);color:var(--tg-on-accent);border-bottom-right-radius:4px}
     .tutor-chat-input{display:flex;gap:10px;margin-top:12px}
     .tutor-chat-input textarea{flex:1;min-height:60px;resize:vertical}
     .tutor-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600}
-    .tutor-badge-active{background:#e8f5e9;color:#2e7d32}
-    .tutor-badge-paused{background:#fff3e0;color:#b26a00}
-    .tutor-badge-closed{background:var(--surface-muted);color:var(--muted)}
-    .tutor-notice{padding:12px 14px;border-radius:9px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;font-size:13px;line-height:1.6}
-    .tutor-warning{padding:12px 14px;border-radius:9px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:13px;line-height:1.6}
+    .tutor-badge-active{background:var(--tg-accent-soft);color:var(--tg-accent-text)}
+    .tutor-badge-paused{background:var(--tg-warning-soft);color:var(--tg-warning)}
+    .tutor-badge-closed{background:var(--tg-surface-2);color:var(--tg-text-muted)}
+    .utility-notice.tutor-warning{background:var(--tg-warning-soft);border-color:var(--tg-warning)}
     .tutor-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-    .tutor-reflection-box{margin-top:16px;padding:16px;background:rgba(34,197,94,.12);border:1px solid var(--line);border-radius:12px}
-    @media(max-width:760px){.tutor-card{padding:16px}.tutor-msg{max-width:92%}}
+    .tutor-reflection-box{margin-top:16px;padding:16px;background:var(--tg-accent-soft);color:var(--tg-text);border:1px solid var(--tg-line);border-radius:var(--tg-radius-sm)}
+    .tutor-list{display:grid;gap:12px;margin-top:12px}
+    .tutor-mt-12{margin-top:12px}
+    .tutor-act-row{padding:14px;border:1px solid var(--tg-line);border-radius:var(--tg-radius-sm);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+    .tutor-act-title{font-size:15px;margin-left:6px}
+    .tutor-act-meta{font-size:12px;color:var(--tg-text-muted);margin-top:4px}
+    .tutor-turns{font-size:12px;color:var(--tg-text-muted);margin-top:6px}
+    .tutor-reflection-input{width:100%;min-height:80px}
+    .tutor-danger{color:var(--tg-danger)}
+    .tutor-hidden{display:none}
+    @media(max-width:760px){.tutor-msg{max-width:92%}}
   `;
   document.head?.append(style);
 
   const activeClasses = () => (Array.isArray(classes) ? classes.filter(item => item.active !== false) : []);
   const safeList = value => Array.isArray(value) ? value : [];
 
-  // el(tag, text, props) takes props as its 3rd argument, so a control has to be appended.
-  function labelled(text, control) {
-    const wrap = el('label', text);
-    wrap.append(control);
-    return wrap;
-  }
-  function section(parent, title, description) {
-    const box = card(parent, title);
-    if (description) box.append(el('p', description, {className:'tutor-help'}));
-    return box;
-  }
-
   function note(parent, message, isWarning=false) {
-    const box = el('div', message, {className: isWarning ? 'tutor-warning' : 'tutor-notice'});
+    const box = el('div', message, {className: isWarning ? 'utility-notice tutor-warning' : 'utility-notice'});
     parent.append(box);
     return box;
   }
@@ -85,23 +78,16 @@
   const baseOpenPanel = openUtilityPanel;
   openUtilityPanel = async function openTutoringUtilityPanel(kind, group, label) {
     if (kind !== 'ai-tutoring') return baseOpenPanel(kind, group, label);
-    try {
-      await beforeNavigate();
-      beforeNavigate = async()=>{};
-      cleanup(); cleanup=()=>{};
-    } catch (error) { showError(error); return; }
-    setNavContext(group, label);
-    const root = $('workspace');
-    if (!root) return;
-    root.replaceChildren();
-    const context = el('div', null, {className:'page-context'});
-    context.append(el('span', navContext.group), el('span', '/', {className:'context-separator'}),
-                   el('strong', navContext.label));
-    const content = el('div', null, {className:'utility-view tutor-page'});
-    add(root, context, content);
+    try { await leaveCurrentView(); } catch (error) { showError(error); return; }
+    const content = mountUtilityShell(group, label, {className: 'tutor-page'});
+    if (!content) return;
     try {
       if (role === 'student') await renderStudent(content);
-      else await renderTeacher(content);
+      else {
+        await renderTeacher(content);
+        const stop = watchClassChange(content, () => openUtilityPanel(kind, group, label));
+        const own = cleanup; cleanup = () => { stop(); own(); };
+      }
     } catch (error) {
       showError(error);
       empty(content, error.message || 'AI 튜터 화면을 불러오지 못했습니다.');
@@ -118,35 +104,33 @@
       return;
     }
 
-    const pickerBox = section(root, '학급 선택 및 AI 튜터링 관리',
+    if (!classId || !rooms.some(r => r.id === classId)) {
+      empty(root, '위쪽에서 학급을 골라 주세요.');
+      return;
+    }
+    const roomId = classId;
+    section(root, 'AI 튜터링 관리',
       '교사가 학습 주제와 대화 한도(최대 10턴)를 정하고, 정답 대행을 차단하는 3단계 소크라테스식 발문으로 학생의 사고를 유도합니다.');
-    const controls = el('div', null, {className:'tutor-controls'});
-    const roomSelect = el('select');
-    rooms.forEach(r => option(roomSelect, r.id, r.name));
-    if (classId && rooms.some(r => r.id === classId)) roomSelect.value = classId;
-
-    controls.append(labelled('학급', roomSelect));
-    pickerBox.append(controls);
 
     note(root, '안전 및 개인정보 보호: 학생 실명과 학번은 AI 프롬프트에 전송되지 않으며, 대화 기록은 교사 검토 목적으로 학급 내 보존되고 언제든 즉시 삭제할 수 있습니다.');
 
     const actCard = section(root, '개설된 튜터링 활동 목록');
-    const actListDiv = el('div', null, {style:'display:grid;gap:12px;margin-top:12px;'});
+    const actListDiv = el('div', null, {className:'tutor-list'});
     actCard.append(actListDiv);
 
     // Create activity button
-    const createBtnBox = el('div', null, {className:'tutor-actions', style:'margin-top:12px;'});
-    createBtnBox.append(button('새 AI 튜터링 활동 만들기', () => showCreateModal(roomSelect.value), true));
+    const createBtnBox = el('div', null, {className:'tutor-actions tutor-mt-12'});
+    createBtnBox.append(button('새 AI 튜터링 활동 만들기', () => showCreateModal(roomId), true));
     actCard.append(createBtnBox);
 
     const sessionCard = section(root, '학생 참여 및 대화·성찰 검토');
-    const sessionListDiv = el('div', null, {style:'margin-top:12px;'});
+    const sessionListDiv = el('div', null, {className:'tutor-mt-12'});
     sessionCard.append(sessionListDiv);
 
     async function loadActivities() {
       actListDiv.replaceChildren();
       sessionListDiv.replaceChildren();
-      const cId = roomSelect.value;
+      const cId = roomId;
       if (!cId) return;
 
       let activities = [];
@@ -163,16 +147,14 @@
       }
 
       activities.forEach(act => {
-        const row = el('div', null, {
-          style: 'padding:14px;border:1px solid #e2e8f0;border-radius:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;'
-        });
+        const row = el('div', null, {className:'tutor-act-row'});
         const info = el('div');
         const badgeClass = act.status === 'active' ? 'tutor-badge-active' : (act.status === 'paused' ? 'tutor-badge-paused' : 'tutor-badge-closed');
         const badgeText = act.status === 'active' ? '진행 중' : (act.status === 'paused' ? '일시 중지' : '종료됨');
         info.append(
           el('span', badgeText, {className: 'tutor-badge ' + badgeClass}),
-          el('strong', ' ' + act.title, {style:'font-size:15px;margin-left:6px;'}),
-          el('div', '주제: ' + act.topic + ' · 최대 대화 한도: ' + act.max_turns + '턴', {style:'font-size:12px;color:#64748b;margin-top:4px;'})
+          el('strong', ' ' + act.title, {className:'tutor-act-title'}),
+          el('div', '주제: ' + act.topic + ' · 최대 대화 한도: ' + act.max_turns + '턴', {className:'tutor-act-meta'})
         );
         row.append(info);
 
@@ -298,7 +280,6 @@
       } catch (e) { showError(e); }
     }
 
-    roomSelect.addEventListener('change', loadActivities);
     await loadActivities();
   }
 
@@ -330,7 +311,7 @@
     const chatContainer = el('div', null, {className:'tutor-chat-box'});
     mainBox.append(chatContainer);
 
-    const turnCounter = el('div', '대화 진행 중...', {style:'font-size:12px;color:#64748b;margin-top:6px;'});
+    const turnCounter = el('div', '대화 진행 중...', {className:'tutor-turns'});
     mainBox.append(turnCounter);
 
     const inputArea = el('div', null, {className:'tutor-chat-input'});
@@ -339,10 +320,10 @@
     inputArea.append(textarea, sendBtn);
     mainBox.append(inputArea);
 
-    const reflectionArea = el('div', null, {className:'tutor-reflection-box', style:'display:none;'});
+    const reflectionArea = el('div', null, {className:'tutor-reflection-box tutor-hidden'});
     reflectionArea.append(el('h3', '오늘의 배움 성찰'));
-    reflectionArea.append(el('p', 'AI 튜터와 대화하며 새롭게 알게 된 점이나 스스로 해결한 방법을 적어보세요.', {className:'tutor-help'}));
-    const refTextarea = el('textarea', null, {style:'width:100%;min-height:80px;'});
+    reflectionArea.append(el('p', 'AI 튜터와 대화하며 새롭게 알게 된 점이나 스스로 해결한 방법을 적어보세요.', {className:'utility-help'}));
+    const refTextarea = el('textarea', null, {className:'tutor-reflection-input'});
     reflectionArea.append(refTextarea);
     reflectionArea.append(button('배움 성찰 제출하고 마치기', onSubmitReflection, true));
     mainBox.append(reflectionArea);
@@ -354,7 +335,7 @@
         session = await api('ai-tutoring-session-start', {activity_id: act.id});
       } catch (err) {
         if (err.code === 'AI_PROMISE_REQUIRED') {
-          chatContainer.append(el('p', 'AI 튜터를 이용하기 전에 먼저 학급의 "AI 약속"을 확인하고 서약해야 합니다.', {style:'color:#dc2626;'}));
+          chatContainer.append(el('p', 'AI 튜터를 이용하기 전에 먼저 학급의 "AI 약속"을 확인하고 서약해야 합니다.', {className:'tutor-danger'}));
           inputArea.style.display = 'none';
           return;
         }

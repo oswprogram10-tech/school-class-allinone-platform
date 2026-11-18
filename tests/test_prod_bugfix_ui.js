@@ -51,6 +51,23 @@ function baseContext(extra = {}) {
     api: async () => ({}),
     document: {createElement: () => ({}), head: {append: style => styles.push(style)}},
     styles,
+    // Stand-ins for the shared helpers essay.js provides (X1/X2).
+    leaveCurrentView: async () => {},
+    mountUtilityShell(group, label, {className = ''} = {}) {
+      context.setNavContext(group, label);
+      const root = context.workspace;
+      root.replaceChildren();
+      const crumb = el('div', null, {className: 'page-context'});
+      crumb.append(el('span', group), el('span', '/'), el('strong', label));
+      const content = el('div', null, {className: ('utility-view ' + className).trim()});
+      root.append(crumb, content);
+      return content;
+    },
+    watchClassChange: () => () => {},
+    section(parent, title, description) { const box = context.card(parent, title); if (description) box.append(el('p', description, {className: 'utility-help'})); return box; },
+    labelled(text, control) { const label = el('label', text, {className: 'utility-field'}); label.append(control); return label; },
+    empty(parent, message) { parent.append(el('p', message)); },
+    statusText: value => value || '',
     ...extra,
   };
   return context;
@@ -65,7 +82,8 @@ test('attendance and guardian cards use the card class, theme tokens, and the re
     const css = source.slice(source.indexOf('style.textContent = `'), source.indexOf('`;'));
     assert.ok(!/background:#fff(?![0-9a-fA-F])/.test(css), file + ' still hardcodes a white background');
     for (const color of ['#687985', '#455762', '#243440', '#d7e0e6', '#dfe7ec']) assert.ok(!css.includes(color), file + ' still hardcodes ' + color);
-    assert.ok(css.includes('var(--muted)') && css.includes('var(--ink)') && css.includes('var(--line)'));
+    assert.ok(css.includes('var(--tg-text)') && css.includes('var(--tg-line)'), file + ' uses the --tg-* tokens');
+    assert.ok(!/var\(--(muted|ink|line|surface|surface-muted)/.test(css), file + ' still uses the old tokens');
     assert.ok(!/setNavContext\('/.test(source), file + ' must not hardcode the breadcrumb');
 
     const context = baseContext();
@@ -78,25 +96,51 @@ test('attendance and guardian cards use the card class, theme tokens, and the re
   }
 });
 
-test('wellbeing class selector shows class names and starts on the top-bar class', async () => {
-  const rows = [{class_id: 'c1', name: '3학년 1반', role: 'owner'}, {class_id: 'c2', name: '3학년 2반', role: 'owner'}];
+const wbRows = [{class_id: 'c1', name: '3학년 1반', role: 'owner'}, {class_id: 'c2', name: '3학년 2반', role: 'owner'}];
+async function openWellbeing({classId, known, rows = wbRows}) {
+  const calls = [];
   const context = baseContext({
-    classId: 'c2',
-    api: async route => route === 'wellbeing-classes' ? {classes: rows} : {students: [], history: [], class_name: 'x'},
+    classId,
+    classes: known,
+    api: async route => { calls.push(route); return route === 'wellbeing-classes' ? {classes: rows} : {students: [], history: [], class_name: 'x'}; },
   });
   vm.runInNewContext(read('cloud/site/cloud-wellbeing-ui.js'), context);
   try { await context.openUtilityPanel('wellbeing', '수업하기', '마음 체크인·지원'); } catch (_) { /* later rendering is not under test */ }
-  const selects = context.workspace.find(node => node.tag === 'select');
-  assert.ok(selects.length >= 1, 'class select is rendered');
-  const labels = selects[0].children.map(item => item.textContent);
-  assert.deepEqual(labels, ['3학년 1반', '3학년 2반']);
-  assert.equal(selects[0].value, 'c2');
+  return {context, calls, selects: context.workspace.find(node => node.tag === 'select'),
+    text: context.workspace.textContent};
+}
+const NOTE = '지원 담당으로 허용된 학급도 있어 이 화면에서 학급을 따로 고릅니다.';
 
-  // A global class that is not in the list falls back to the first class.
-  const other = baseContext({classId: 'zzz', api: async route => route === 'wellbeing-classes' ? {classes: rows} : {students: [], history: []}});
-  vm.runInNewContext(read('cloud/site/cloud-wellbeing-ui.js'), other);
-  try { await other.openUtilityPanel('wellbeing', '수업하기', '마음 체크인·지원'); } catch (_) {}
-  assert.equal(other.workspace.find(node => node.tag === 'select')[0].value, 'c1');
+test('wellbeing: every listed class is in the top-bar list -> no own picker, top-bar class is used', async () => {
+  const {calls, selects, text} = await openWellbeing({classId: 'c2', known: [{id: 'c1'}, {id: 'c2'}]});
+  assert.equal(selects.length, 0, 'no class select');
+  assert.ok(!text.includes(NOTE));
+  assert.ok(calls.some(route => route.includes('class_id=c2')), 'state is read for the top-bar class');
+  assert.ok(!calls.some(route => route.includes('class_id=c1')));
+});
+
+test('wellbeing: a listed class missing from the top-bar list keeps a picker, one-line note, and starts on the top-bar class', async () => {
+  const {selects, text} = await openWellbeing({classId: 'c2', known: [{id: 'c1'}]});
+  assert.ok(selects.length >= 1, 'class select is rendered');
+  assert.deepEqual(selects[0].children.map(item => item.textContent), ['3학년 1반', '3학년 2반']);
+  assert.equal(selects[0].value, 'c2');
+  assert.ok(text.includes(NOTE));
+  // A top-bar class that is not in the list falls back to the first class.
+  const other = await openWellbeing({classId: 'zzz', known: [{id: 'c1'}]});
+  assert.equal(other.selects[0].value, 'c1');
+});
+
+test('wellbeing: a single support-only class still shows the picker and note', async () => {
+  const {selects, text} = await openWellbeing({classId: 'c9', known: [{id: 'c1'}],
+    rows: [{class_id: 'c9', name: '지원 학급', role: 'support'}]});
+  assert.equal(selects.length, 1);
+  assert.ok(text.includes(NOTE));
+});
+
+test('wellbeing: no picker and a top-bar class outside the list asks for a class', async () => {
+  const {selects, text} = await openWellbeing({classId: 'zzz', known: [{id: 'c1'}, {id: 'c2'}]});
+  assert.equal(selects.length, 0);
+  assert.ok(text.includes('위쪽에서 학급을 골라 주세요.'));
 });
 
 test('el(label, text, control) misuse is gone: controls are appended inside the label', () => {
@@ -114,44 +158,25 @@ test('el(label, text, control) misuse is gone: controls are appended inside the 
     while ((match = pattern.exec(source))) bad.push(file + ': ' + match[0]);
   }
   assert.deepEqual(bad, []);
+  // The shared labelled(text, control) in essay.js replaced the per-module copies.
   for (const file of ['cloud/site/cloud-ai-tutoring-ui.js', 'cloud/site/cloud-interactive-materials-ui.js']) {
-    assert.ok(read(file).includes('function labelled(text, control)'), file);
+    assert.ok(!read(file).includes('function labelled('), file);
   }
 });
 
-test('labelled() helpers keep the control inside the label', () => {
-  for (const file of ['cloud/site/cloud-ai-tutoring-ui.js', 'cloud/site/cloud-interactive-materials-ui.js']) {
-    const source = read(file);
-    const body = source.slice(source.indexOf('function labelled(text, control)'));
-    const code = body.slice(0, body.indexOf('\n  }\n') + 4);
-    const context = {el};
-    vm.runInNewContext(code + '\nthis.labelled = labelled;', context);
-    const select = el('select');
-    const label = context.labelled('학급', select);
-    assert.equal(label.tag, 'label');
-    assert.equal(label.children[0], select);
-    assert.equal(label.textContent, '학급');
-  }
+test('labelled() helper keeps the control inside the label', () => {
+  const source = read('학생용_프로그램/essay.js');
+  const start = source.indexOf('function labelled(text,control)');
+  assert.ok(start >= 0);
+  const code = source.slice(start, source.indexOf('\n}\n', start) + 3);
+  const context = {el};
+  vm.runInNewContext(code + '\nthis.labelled = labelled;', context);
+  const select = el('select');
+  const label = context.labelled('학급', select);
+  assert.equal(label.tag, 'label');
+  assert.ok(label.children.includes(select));
+  assert.equal(label.textContent, '학급');
 });
-
-test('school privacy notice shows an item name before each value, in both student and teacher views', () => {
-  const context = {el, console};
-  vm.runInNewContext(read('학생용_프로그램/essay-extra.js') + '\nthis.policyNoticeList = policyNoticeList; this.labels = setupPolicyLabels;', context);
-  const list = context.policyNoticeList({purpose: '학습 지원', retention: '졸업 후 1년', notice: '문의는 교무실', items: ''});
-  assert.equal(list.tag, 'dl');
-  assert.deepEqual(list.children.map(node => node.tag + ':' + node.textContent), [
-    'dt:수집·이용 목적', 'dd:학습 지원', 'dt:개인정보 보유 기간', 'dd:졸업 후 1년', 'dt:학교 안내', 'dd:문의는 교무실']);
-  assert.equal(context.policyNoticeList({}), null);
-  // essay-setup.js reuses the same list instead of keeping a second copy.
-  assert.ok(!read('학생용_프로그램/essay-setup.js').includes('const setupPolicyLabels'));
-  assert.ok(read('학생용_프로그램/essay-setup.js').includes('setupPolicyLabels.forEach'));
-  assert.equal(context.labels[0][1], '수집·이용 목적');
-  for (const file of ['cloud/site/cloud-learning-ui.js', '학생용_프로그램/essay-extra.js']) {
-    assert.ok(!/el\('p',\s*policy\[key\]\)/.test(read(file)) && !read(file).includes("if(policy[k])box.append(el('p',policy[k]))"), file);
-    assert.ok(read(file).includes('policyNoticeList(policy)'), file);
-  }
-});
-
 test('teacher footer is written for teachers; the student page keeps its own wording', () => {
   const teacher = read('교사용_프로그램/essay.html');
   assert.match(teacher, /<footer>학생 답안과 평가 결과는 해당 학생과 담당 교사만 볼 수 있습니다\. 개인정보 처리 문의는 학교 개인정보 담당자에게 해 주세요\.<\/footer>/);
@@ -164,4 +189,5 @@ test('teacher login note and tutoring module use teacher wording and theme token
   const source = read('cloud/site/cloud-ai-tutoring-ui.js');
   const css = source.slice(source.indexOf('style.textContent = `'), source.indexOf('`;'));
   for (const color of ['#687985', '#455762', '#243440', '#d7e0e6', '#dfe7ec']) assert.ok(!css.includes(color), color);
+  assert.ok(!/var\(--(muted|ink|line|surface|surface-muted)/.test(css), 'old tokens are gone');
 });

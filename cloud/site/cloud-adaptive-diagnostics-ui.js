@@ -8,40 +8,40 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    body[data-role="teacher"].teacher-app-view{--adaptive-warn:#ff9a8f}
-    .adaptive-page{display:grid;gap:18px}.adaptive-card{padding:20px;border:1px solid var(--tg-line,#dfe7ec);border-radius:14px;background:var(--tg-surface,#fff);color:var(--tg-text,#243440)}
-    .adaptive-card h2,.adaptive-card h3{margin:0 0 8px}.adaptive-help{color:var(--tg-text-muted,#687985);line-height:1.65;font-size:13px}
-    .adaptive-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.adaptive-page label{display:grid;gap:6px;font-size:13px;font-weight:650;color:var(--tg-text-muted,#455762)}
-    .adaptive-page input,.adaptive-page select,.adaptive-page textarea{min-height:38px;border:1px solid var(--tg-line-strong,#d7e0e6);border-radius:8px;padding:8px 10px;font:inherit;background:var(--tg-surface,#fff);color:var(--tg-text,#243440)}
+    .adaptive-page{display:grid;gap:18px}.adaptive-card{padding:20px;border:1px solid var(--tg-line);border-radius:14px;background:var(--tg-surface);color:var(--tg-text)}
+    .adaptive-card h2,.adaptive-card h3{margin:0 0 8px}
+    .adaptive-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
     .adaptive-table-wrap{overflow-x:auto;margin-top:14px}
     .adaptive-table{width:100%;border-collapse:collapse;font-size:13px}
-    .adaptive-table th,.adaptive-table td{padding:10px 12px;border-bottom:1px solid var(--tg-line,#edf1f3);text-align:left}
-    .adaptive-table th{background:var(--tg-surface-2,#f8fafb);color:var(--tg-text-muted,#475965);font-weight:650}
+    .adaptive-table th,.adaptive-table td{padding:10px 12px;border-bottom:1px solid var(--tg-line);text-align:left}
+    .adaptive-table th{background:var(--tg-surface-2);color:var(--tg-text-muted);font-weight:650}
     .adaptive-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600}
-    .badge-remedial{background:#fff3e0;color:#b26a00}
-    .badge-advanced{background:#e8f5e9;color:#2e7d32}
-    .badge-pending{background:#f3f4f6;color:#4b5563}
-    .badge-approved{background:#e0f2fe;color:#0369a1}
-    .badge-dismissed{background:#fef2f2;color:#991b1b}
-    .adaptive-reason{font-size:12px;color:var(--tg-text-muted,#556975);line-height:1.45;margin-top:4px}
-    .adaptive-notice{padding:12px 14px;border-radius:9px;background:#f0f9ff;border:1px solid #bae6fd;color:#0369a1;font-size:13px;line-height:1.6}
+    .badge-remedial{background:var(--tg-warning-soft);color:var(--tg-warning)}
+    .badge-advanced{background:var(--tg-accent-soft);color:var(--tg-accent-text)}
+    .badge-pending{background:var(--tg-surface-2);color:var(--tg-text-muted)}
+    .badge-approved{background:var(--tg-accent-soft);color:var(--tg-accent-text)}
+    .badge-dismissed{background:var(--tg-danger-soft);color:var(--tg-danger)}
+    .adaptive-reason{font-size:12px;color:var(--tg-text-muted);line-height:1.45;margin-top:4px}
     .adaptive-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-    .adaptive-student-box{padding:18px;border-radius:12px;background:var(--tg-surface-2,#f8fafc);border:1px solid var(--tg-line,#e2e8f0);margin-top:12px}
+    .adaptive-student-box{padding:18px;border-radius:12px;background:var(--tg-surface-2);border:1px solid var(--tg-line);margin-top:12px}
     .adaptive-concept-list{display:grid;gap:8px;margin-top:10px}
-    .adaptive-concept-item{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--tg-surface,#fff);border:1px solid var(--tg-line,#edf2f7);border-radius:8px}
+    .adaptive-concept-item{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--tg-surface);border:1px solid var(--tg-line);border-radius:8px}
 
-    .adaptive-editor{border-color:var(--tg-accent,#38c98a)}
+    .adaptive-editor{border-color:var(--tg-accent)}
     .adaptive-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
     .adaptive-form-grid .wide{grid-column:1/-1}
     .adaptive-form-grid textarea{min-height:70px}
-    .adaptive-subcard{margin-top:16px;padding-top:14px;border-top:1px solid var(--tg-line,#edf1f3)}
+    .adaptive-subcard{margin-top:16px;padding-top:14px;border-top:1px solid var(--tg-line)}
     .adaptive-subcard h3{font-size:15px}
     .adaptive-pick-list{display:grid;gap:6px;max-height:280px;overflow-y:auto;margin-top:10px;padding:2px}
-    .adaptive-page label.adaptive-pick-row{display:flex;flex-direction:row;align-items:center;gap:10px;margin:0;padding:8px 10px;border:1px solid var(--tg-line,#edf1f3);border-radius:8px;font-weight:500}
+    .adaptive-page label.adaptive-pick-row{display:flex;flex-direction:row;align-items:center;gap:10px;margin:0;padding:8px 10px;border:1px solid var(--tg-line);border-radius:8px;font-weight:500}
     .adaptive-page label.adaptive-pick-row input{flex:0 0 auto;min-height:0;width:18px;height:18px;margin:0}.adaptive-page label.adaptive-pick-row span{flex:1 1 auto;min-width:0}
-    .adaptive-chosen-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--tg-line,#edf1f3);border-radius:8px;margin-top:6px;font-size:13px}
-    .adaptive-node-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;align-items:end;padding:10px;border:1px solid var(--tg-line,#edf1f3);border-radius:8px;margin-top:8px}
-    .adaptive-missing{color:var(--adaptive-warn,#b42318);font-size:13px;line-height:1.6;margin:0}
+    .adaptive-chosen-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--tg-line);border-radius:8px;margin-top:6px;font-size:13px}
+    .adaptive-node-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;align-items:end;padding:10px;border:1px solid var(--tg-line);border-radius:8px;margin-top:8px}
+    .adaptive-missing{color:var(--tg-danger);font-size:13px;line-height:1.6;margin:0}
+    .adaptive-mt-12{margin-top:12px}.adaptive-mb-12{margin-bottom:12px}
+    .adaptive-muted{color:var(--tg-text-muted)}.adaptive-info{color:var(--tg-accent-text);font-size:12px;font-weight:600}
+    .adaptive-student-msg{line-height:1.6;color:var(--tg-text)}.adaptive-student-title{font-weight:650;margin-top:8px;font-size:15px;color:var(--tg-accent-text)}.adaptive-student-note{margin-top:6px;font-size:13px;color:var(--tg-text-muted)}
     .adaptive-save-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
     .adaptive-empty{display:grid;gap:10px;justify-items:start}.adaptive-empty[hidden]{display:none}
     @media(max-width:760px){.adaptive-card{padding:16px}.adaptive-table th,.adaptive-table td{padding:8px}}
@@ -51,14 +51,8 @@
   const activeClasses = () => (Array.isArray(classes) ? classes.filter(item => item.active !== false) : []);
   const safeList = value => Array.isArray(value) ? value : [];
 
-  function section(parent, title, description) {
-    const box = card(parent, title);
-    if (description) box.append(el('p', description, {className:'adaptive-help'}));
-    return box;
-  }
-
   function note(parent, message) {
-    const box = el('div', message, {className:'adaptive-notice'});
+    const box = el('div', message, {className:'utility-notice'});
     parent.append(box);
     return box;
   }
@@ -98,23 +92,16 @@
   const baseOpenPanel = openUtilityPanel;
   openUtilityPanel = async function openAdaptiveUtilityPanel(kind, group, label) {
     if (kind !== 'adaptive-diagnostics') return baseOpenPanel(kind, group, label);
-    try {
-      await beforeNavigate();
-      beforeNavigate = async()=>{};
-      cleanup(); cleanup=()=>{};
-    } catch (error) { showError(error); return; }
-    setNavContext(group, label);
-    const root = $('workspace');
-    if (!root) return;
-    root.replaceChildren();
-    const context = el('div', null, {className:'page-context'});
-    context.append(el('span', navContext.group), el('span', '/', {className:'context-separator'}),
-                   el('strong', navContext.label));
-    const content = el('div', null, {className:'utility-view adaptive-page'});
-    add(root, context, content);
+    try { await leaveCurrentView(); } catch (error) { showError(error); return; }
+    const content = mountUtilityShell(group, label, {className: 'adaptive-page'});
+    if (!content) return;
     try {
       if (role === 'student') await renderStudent(content);
-      else await renderTeacher(content);
+      else {
+        await renderTeacher(content);
+        const stop = watchClassChange(content, () => openUtilityPanel(kind, group, label));
+        const own = cleanup; cleanup = () => { stop(); own(); };
+      }
     } catch (error) {
       showError(error);
       empty(content, error.message || '적응형 진단 화면을 불러오지 못했습니다.');
@@ -125,12 +112,8 @@
   // ------------------------------------------------------------ Path editor
   // el(tag, text, props) treats its third argument as props, so a control can
   // never be passed as a child: build the label first, then append the control.
-  function labelled(text, control, extraClass) {
-    const label = el('label', text);
-    if (extraClass) label.className = extraClass;
-    label.append(control);
-    return label;
-  }
+  // Global labelled(text, control) returns the label; extra classes go on it afterwards.
+  const wide = label => { label.classList.add('wide'); return label; };
 
   const SUBJECTS = ['국어', '수학', '사회', '과학', '영어', '도덕', '실과', '체육', '음악', '미술',
                     '바른 생활', '슬기로운 생활', '즐거운 생활'];
@@ -195,7 +178,7 @@
     return payload;
   }
 
-  globalThis.adaptivePathEditor = {SUBJECTS, GRADE_BANDS, LIMITS, emptyDraft, draftFromDetail, missingItems, buildPayload, labelled};
+  globalThis.adaptivePathEditor = {SUBJECTS, GRADE_BANDS, LIMITS, emptyDraft, draftFromDetail, missingItems, buildPayload, wide};
 
   async function loadProblemBank() {
     try {
@@ -223,7 +206,7 @@
 
     const box = card(host, editing ? '진단 경로 수정' : '진단 경로 만들기');
     box.classList.add('adaptive-editor');
-    box.append(el('p', '학생에게 낼 진단 문항과 성취기준을 정하면, 결과에 따라 보충·심화 문항을 추천할 수 있습니다.', {className: 'adaptive-help'}));
+    box.append(el('p', '학생에게 낼 진단 문항과 성취기준을 정하면, 결과에 따라 보충·심화 문항을 추천할 수 있습니다.', {className: 'utility-help'}));
 
     const missingBox = el('p', null, {className: 'adaptive-missing'});
     const refreshMissing = () => { missingBox.textContent = missingItems(draft).join(' '); };
@@ -244,15 +227,15 @@
     const descInput = el('textarea', null, {maxLength: LIMITS.description, value: draft.description, placeholder: '이 진단 경로를 언제 쓰는지 간단히 적어 두세요. (선택)'});
     descInput.oninput = () => { draft.description = descInput.value; refreshMissing(); };
     const grid = el('div', null, {className: 'adaptive-form-grid'});
-    grid.append(labelled('제목 (필수, 100자 이하)', titleInput, 'wide'), labelled('교과', subjectSelect),
-                labelled('학년군', gradeSelect), labelled('설명 (선택, 500자 이하)', descInput, 'wide'));
+    grid.append(wide(labelled('제목 (필수, 100자 이하)', titleInput)), labelled('교과', subjectSelect),
+                labelled('학년군', gradeSelect), wide(labelled('설명 (선택, 500자 이하)', descInput)));
     box.append(grid);
 
     // --- standards
     const nodeHosts = {};
     const stdBox = el('div', null, {className: 'adaptive-subcard'});
     stdBox.append(el('h3', '성취기준 연결 (1~20개)'));
-    const stdCount = el('p', null, {className: 'adaptive-help'});
+    const stdCount = el('p', null, {className: 'utility-help'});
     const chosenStd = el('div');
     const stdResults = el('div');
     const redrawNodes = () => { drawNodes('remedial_nodes'); drawNodes('advanced_nodes'); };
@@ -285,7 +268,7 @@
           const row = el('div', null, {className: 'adaptive-chosen-row'});
           row.append(el('span', sd.code + ' · ' + (sd.grade_band || '') + ' · ' + sd.body));
           if (sd.release?.review_status === 'unverified') {
-            row.append(el('span', '검수 전 자료라 연결할 수 없습니다. 교육과정 자료 메뉴에서 먼저 확인해 주세요.', {className: 'adaptive-help'}));
+            row.append(el('span', '검수 전 자료라 연결할 수 없습니다. 교육과정 자료 메뉴에서 먼저 확인해 주세요.', {className: 'utility-help'}));
           } else {
             row.append(button('이 기준 연결', () => {
               if (draft.standards.some(x => x.id === sd.id)) return;
@@ -305,7 +288,7 @@
     // --- diagnostic problems
     const probBox = el('div', null, {className: 'adaptive-subcard'});
     probBox.append(el('h3', '진단 문항 고르기 (1~30개)'));
-    const probCount = el('p', null, {className: 'adaptive-help'});
+    const probCount = el('p', null, {className: 'utility-help'});
     const probFilter = el('input', null, {type: 'text', placeholder: '제목이나 교과로 걸러 보기'});
     const probList = el('div', null, {className: 'adaptive-pick-list'});
     const showProbCount = () => { probCount.textContent = draft.diagnostic_problem_ids.length + '개 선택됨 (최대 ' + LIMITS.problems + '개)'; };
@@ -372,7 +355,7 @@
     function nodeSection(key, title, help) {
       const details = el('details', null, {className: 'adaptive-subcard'});
       details.open = draft[key].length > 0;
-      details.append(el('summary', title), el('p', help, {className: 'adaptive-help'}));
+      details.append(el('summary', title), el('p', help, {className: 'utility-help'}));
       nodeHosts[key] = el('div');
       details.append(nodeHosts[key], button('줄 추가', () => {
         if (draft[key].length >= LIMITS.nodes) throw Error('최대 ' + LIMITS.nodes + '개까지 넣을 수 있습니다.');
@@ -416,13 +399,15 @@
       paths = [];
     }
 
-    const pickerBox = section(root, '학급 및 진단 경로 선택',
+    if (!classId || !rooms.some(r => r.id === classId)) {
+      empty(root, '위쪽에서 학급을 골라 주세요.');
+      return;
+    }
+    const roomId = classId;
+
+    const pickerBox = section(root, '진단 경로 선택',
       '문항별 성취기준과 난이도 근거를 바탕으로 추천된 다음 학습 단계를 교사가 직접 검토하고 승인합니다.');
     const controls = el('div', null, {className:'adaptive-controls'});
-
-    const roomSelect = el('select');
-    rooms.forEach(r => option(roomSelect, r.id, r.name));
-    if (classId && rooms.some(r => r.id === classId)) roomSelect.value = classId;
 
     const pathSelect = el('select');
     safeList(paths).forEach(p => option(pathSelect, p.id, p.title + ' (' + (p.subject || '일반') + ')'));
@@ -430,7 +415,6 @@
     if (selectPathId && safeList(paths).some(p => p.id === selectPathId)) pathSelect.value = selectPathId;
 
     controls.append(
-      labelled('학급', roomSelect),
       labelled('진단 경로', pathSelect)
     );
     pickerBox.append(controls);
@@ -441,7 +425,7 @@
       await renderTeacher(root, saved?.id);
       notice('진단 경로를 저장했습니다.');
     };
-    const pathButtons = el('div', null, {className:'adaptive-actions', style:'margin-top:12px;'});
+    const pathButtons = el('div', null, {className:'adaptive-actions adaptive-mt-12'});
     const hasPaths = safeList(paths).length > 0;
     let emptyBox = null;
     const editorOpened = open => { if (emptyBox) emptyBox.hidden = open; };
@@ -460,7 +444,7 @@
       emptyBox = card(root, '아직 진단 경로가 없습니다');
       emptyBox.classList.add('adaptive-card', 'adaptive-empty');
       emptyBox.append(
-        el('p', '진단 경로를 만들면 학급에 배정할 수 있습니다.', {className:'adaptive-help'}),
+        el('p', '진단 경로를 만들면 학급에 배정할 수 있습니다.', {className:'utility-help'}),
         button('진단 경로 만들기', openCreate));
       return;
     }
@@ -468,11 +452,11 @@
     const mainCard = section(root, '진단 현황 및 추천 검토',
       '학생 진단 결과에 따른 추천 사유가 투명하게 제공됩니다. 교사가 확인 후 [승인]해야 학생에게 개별 과제가 배정됩니다.');
 
-    const topBtns = el('div', null, {className:'adaptive-actions', style:'margin-bottom:12px;'});
+    const topBtns = el('div', null, {className:'adaptive-actions adaptive-mb-12'});
     topBtns.append(button('학생 응답 동기화 및 추천 새로고침', async () => {
       try {
         const res = await api('adaptive-path-sync', {
-          class_id: roomSelect.value,
+          class_id: roomId,
           path_id: pathSelect.value,
         });
         notice(res.synced_students + '명의 학생 진단 결과를 동기화했습니다.');
@@ -484,7 +468,7 @@
       if (!await appConfirm('선택한 학급 학생들에게 이 진단 경로의 평가 문항을 배정할까요?', { okLabel: '배정하기' })) return;
       try {
         const res = await api('adaptive-path-launch', {
-          class_id: roomSelect.value,
+          class_id: roomId,
           path_id: pathSelect.value,
         });
         notice(res.student_count + '명에게 진단 문항을 배정했습니다.');
@@ -498,7 +482,7 @@
 
     async function loadState() {
       tableWrap.replaceChildren();
-      const cId = roomSelect.value;
+      const cId = roomId;
       const pId = pathSelect.value;
       if (!cId || !pId) return;
 
@@ -554,7 +538,7 @@
             tdEvidence.append(el('div', evText));
           });
         } else {
-          tdEvidence.append(el('span', '응답 대기', {style:'color:var(--tg-text-muted,#8a979f);'}));
+          tdEvidence.append(el('span', '응답 대기', {className:'adaptive-muted'}));
         }
         tr.append(tdEvidence);
 
@@ -568,7 +552,7 @@
           tdRec.append(el('div', rec.suggested_title, {style:'font-weight:600;margin-top:2px;'}));
           tdRec.append(el('div', rec.reason, {className:'adaptive-reason'}));
         } else {
-          tdRec.append(el('span', '진단 후 산출 예정', {style:'color:var(--tg-text-muted,#8a979f);'}));
+          tdRec.append(el('span', '진단 후 산출 예정', {className:'adaptive-muted'}));
         }
         tr.append(tdRec);
 
@@ -626,9 +610,9 @@
             } catch (err) { showError(err); }
           }));
         } else if (decStatus === 'approved' || decStatus === 'modified') {
-          actBox.append(el('span', '배정 완료', {style:'color:#0284c7;font-size:12px;'}));
+          actBox.append(el('span', '배정 완료', {className:'adaptive-info'}));
         } else {
-          actBox.append(el('span', '—', {style:'color:var(--tg-text-muted,#8a979f);'}));
+          actBox.append(el('span', '—', {className:'adaptive-muted'}));
         }
         tdActions.append(actBox);
         tr.append(tdActions);
@@ -639,7 +623,6 @@
       tableWrap.append(table);
     }
 
-    roomSelect.addEventListener('change', loadState);
     pathSelect.addEventListener('change', loadState);
     await loadState();
   }
@@ -680,15 +663,15 @@
     const next = state.next_activity || {};
     const studentBox = el('div', null, {className:'adaptive-student-box'});
     const statusHead = el('h3', next.status === 'ready' ? '다음에 해결할 배움 과제' : '배움 진행 상황');
-    const msg = el('p', next.message || '', {style:'line-height:1.6;color:#334155;'});
+    const msg = el('p', next.message || '', {className:'adaptive-student-msg'});
     studentBox.append(statusHead, msg);
 
     if (next.status === 'ready') {
       if (next.title) {
-        studentBox.append(el('div', '과제명: ' + next.title, {style:'font-weight:650;margin-top:8px;font-size:15px;color:#0369a1;'}));
+        studentBox.append(el('div', '과제명: ' + next.title, {className:'adaptive-student-title'}));
       }
       if (next.teacher_note) {
-        studentBox.append(el('div', '선생님 말씀: ' + next.teacher_note, {style:'margin-top:6px;font-size:13px;color:var(--tg-text-muted,#475569);'}));
+        studentBox.append(el('div', '선생님 말씀: ' + next.teacher_note, {className:'adaptive-student-note'}));
       }
       studentBox.append(button('과제 하러 가기', () => render('student-home'), true));
     } else {
@@ -704,7 +687,7 @@
       concepts.forEach(c => {
         const item = el('div', null, {className:'adaptive-concept-item'});
         item.append(el('strong', c.concept_code));
-        item.append(el('span', c.status_label, {style:'color:#0284c7;font-size:12px;font-weight:600;'}));
+        item.append(el('span', c.status_label, {className:'adaptive-info'}));
         listDiv.append(item);
       });
       conceptCard.append(listDiv);
