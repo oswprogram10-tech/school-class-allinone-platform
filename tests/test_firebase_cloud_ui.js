@@ -424,8 +424,8 @@ async function test(name,fn){await fn();checkNames.push(name);}
     h.run('problems=[{id:"p1",title:"보충 문제",subject:"과학",rubrics:[{id:"r1",max_score:5}]}]');
     await h.run('statisticsView(mount)');
     const text=()=>h.mount.textContent;
-    assert.match(text(),/문항 선택 분포 · 같은 문항 버전/);
-    assert.match(text(),/문항 버전 v123 · 응답 3명 · 응답 없음 1명 · 선택지 밖 응답 1명/);
+    assert.match(text(),/문항 선택 분포 · 같은 문항\(수정본 포함\)/);
+    assert.match(text(),/응답 3명 · 응답 없음 1명 · 선택지 밖 응답 1명/);
     assert.match(text(),/이산화탄소/);
     assert.match(text(),/2명 · 66\.7%/);
     assert.match(text(),/정답/);
@@ -488,7 +488,7 @@ async function test(name,fn){await fn();checkNames.push(name);}
     await h.run('statisticsView(mount)');
     const text=()=>h.mount.textContent;
     const summaryText=()=>h.nodes('section.choice-distribution').map(node=>node.textContent).join(' ');
-    assert.match(text(),/문항 응답 요약 · 같은 문항 버전/);
+    assert.match(text(),/문항 응답 요약 · 같은 문항\(수정본 포함\)/);
     assert.match(text(),/낙타/);assert.match(text(),/정답 연결 1명/);assert.match(text(),/사막.*오답/);
     assert.match(text(),/알 → 올챙이 → 개구리/);assert.match(text(),/정답 순서/);assert.match(text(),/위치별 선택 보기/);
     assert.match(text(),/기준 답안과 일치/);assert.match(text(),/교사 검토 필요/);assert.match(text(),/학생 이름은 표시하지 않습니다/);

@@ -1482,7 +1482,7 @@ test('Classroom Toolkit UI: student receiver shows focus guide, auto-clears on e
   const badge = all(h.body).find(n => n.id === 'toolkit-student-badge');
   assert.equal(badge.hidden, false);
   const badgeTimer = all(badge).find(n => (n.className || '').includes('toolkit-badge-timer'));
-  assert.equal(badgeTimer.textContent, '⏱️ 01:30');
+  assert.equal(badgeTimer.textContent, '남은 시간 01:30');
 
   // Pure display helpers.
   assert.equal(T.formatClock(90), '01:30');
@@ -1913,7 +1913,7 @@ test('Teacher Pilot UI: A06 per-student evidence separates submitted/confirmed/p
   assert.ok(text.includes('학생별·기간별 근거'));
   assert.ok(text.includes('김하나')&&text.includes('이둘')&&text.includes('박셋'));
   assert.ok(text.includes('제출')&&text.includes('교사 확인')&&text.includes('공개된 평가'));
-  assert.ok(text.includes('v2'),'current answer version is shown without exposing the answer body');
+  assert.ok(text.includes('2회'),'current answer version is shown without exposing the answer body');
   assert.ok(text.includes('이 카드의 학생·기간 필터는 아래 학생별 근거 목록에만 적용됩니다'));
   assert.equal(all(h.elements.workspace).filter(n=>n.tagName==='BUTTON'&&n.textContent==='과제·답안 열기').length,3,'each evidence row links to its assignment');
   const who=all(h.elements.workspace).find(n=>n.tagName==='SELECT'&&n.name==='evidenceStudent');
@@ -1947,8 +1947,8 @@ test('A05 curriculum import clearly assigns teacher responsibility and requires 
   const parent=new Element('div');h.context.testParent=parent;
   await vm.runInContext('curriculumView(testParent)',h.context);
   const initialText=all(parent).map(n=>n.textContent).join(' ');
-  assert.match(initialText,/교육과정 파일은 교사가 직접 준비해야 합니다/);
-  assert.match(initialText,/책임은 전적으로 등록한 교사에게 있습니다/);
+  assert.match(initialText,/교육과정 파일은 교사가 직접 준비해야 하며/);
+  assert.match(initialText,/책임은 등록한 교사에게 있습니다/);
   assert.ok(all(parent).some(n=>n.tagName==='BUTTON'&&n.textContent==='예시 파일 받기'),'empty state offers the example file');
   assert.ok(!all(parent).some(n=>n.tagName==='H2'&&['성취기준 검색','가져온 개정판'].includes(n.textContent)),'empty state hides the catalog and search cards');
   const file=all(parent).find(n=>n.tagName==='INPUT'&&n.name==='curriculumFile');
@@ -1957,7 +1957,7 @@ test('A05 curriculum import clearly assigns teacher responsibility and requires 
   file.onchange();
   await all(parent).find(n=>n.tagName==='BUTTON'&&n.textContent==='파일 미리보기').onclick();
   const previewText=all(parent).map(n=>n.textContent).join(' ');
-  assert.equal((previewText.match(/책임은 전적으로 등록한 교사에게 있습니다/g)||[]).length,2,
+  assert.equal((previewText.match(/책임은 등록한 교사에게 있습니다/g)||[]).length,2,
     'the teacher responsibility notice appears in the page and preview');
   const save=all(parent).find(n=>n.tagName==='BUTTON'&&n.textContent==='검수한 교육과정 저장');
   assert.equal(save.disabled,true);

@@ -15,8 +15,8 @@ function curriculumStatusWarning(release){
 }
 function curriculumTeacherResponsibilityNotice(){
   const notice=el('aside',null,{className:'curriculum-teacher-responsibility',role:'note'});
-  add(notice,el('strong','교사가 직접 준비·등록하는 자료입니다.'),
-    el('p','교육과정 파일은 교사가 직접 준비해야 합니다. 원문 출처·현행 개정판·내용 정확성·이용 권리를 직접 확인해야 하며, 자료의 등록과 수업 사용에 대한 책임은 전적으로 등록한 교사에게 있습니다. 앱은 자료의 공식성·정확성·이용 권리를 인증하지 않습니다.'));
+  add(notice,el('strong','교사가 직접 준비·등록하는 자료입니다.'));
+  helpNote(notice,'교육과정 파일은 교사가 직접 준비해야 하며, 자료의 등록과 수업 사용에 대한 책임은 등록한 교사에게 있습니다.','원문 출처·현행 개정판·내용 정확성·이용 권리를 직접 확인해야 합니다. 앱은 자료의 공식성·정확성·이용 권리를 인증하지 않습니다.');
   return notice;
 }
 
@@ -54,13 +54,13 @@ async function curriculumView(parent){
   links.append(el('a','교육부 교육과정 원문 안내',{href:'https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&boardSeq=93458&lev=0&m=0404',target:'_blank',rel:'noopener noreferrer'}),
     button('예시 파일 받기',downloadCurriculumExample,true));
   box.append(links);
-  const file=field(box,'검수용 교육과정 파일 (JSON, 180KB 이내)','curriculumFile','','file');file.accept='.json,application/json';
+  const file=field(box,'검수용 교육과정 파일 (.json, 180KB 이내)','curriculumFile','','file');file.accept='.json,application/json';
   const area=el('div');box.append(area);let preview=null;
   file.onchange=()=>{preview=null;area.replaceChildren();};
   box.append(button('파일 미리보기',async()=>{
     preview=null;area.replaceChildren();const chosen=file.files?.[0];if(!chosen)throw Error('교육과정 파일을 선택해 주세요.');
     if(chosen.size>180000)throw Error('교육과정 파일은 180KB 이내로 나누어 주세요.');
-    let value;try{value=JSON.parse(await chosen.text());}catch{throw Error('교육과정 파일을 읽지 못했습니다. JSON 형식을 확인해 주세요.');}
+    let value;try{value=JSON.parse(await chosen.text());}catch{throw Error('교육과정 파일을 읽지 못했습니다. 파일 형식을 확인해 주세요.');}
     const proposed=await api('curriculum-preview',{package:value});preview=proposed;
     const r=proposed.package.release;
     add(area,el('h3',r.title+' · '+r.edition),el('p',proposed.count+'개 성취기준 · '+r.source_title),el('p',proposed.notice),
@@ -118,7 +118,7 @@ function learningEditor(parent,p,getSubject){
     if(found.next_offset!==null)empty(results,'처음 100개를 표시했습니다. 검색어를 좁혀 주세요.');
   },true));
   // W15 Writing Scaffold Editor
-  const scaffoldBox = card(panel, '💡 글쓰기 비계 설정');
+  const scaffoldBox = card(panel, '글쓰기 비계 설정');
   const scWords = field(scaffoldBox, '핵심 낱말 (쉼표로 구분)', 'scaffoldWords', (p.learning?.scaffold?.keywords || []).join(', '));
   const scGraphic = field(scaffoldBox, '생각 정리 틀', 'scaffoldGraphic', p.learning?.scaffold?.graphic_organizer || '[관찰] → [까닭] → [결론]', 'text');
   const scStarters = field(scaffoldBox, '문장 시작 도우미 (한 줄에 하나씩)', 'scaffoldStarters', (p.learning?.scaffold?.sentence_starters || []).join('\n'), 'textarea');

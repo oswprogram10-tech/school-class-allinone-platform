@@ -317,7 +317,7 @@ async function lessonFlowEditor(parent, template) {
     return step.game_id + (step.reflection_problem_id ? ' · ' + problemTitle(step.reflection_problem_id) : ' · 새 성찰 문제');
   };
 
-  const panel = card(parent, '수업 흐름 저장·재실행 (A04) — ' + template.title);
+  const panel = card(parent, '수업 흐름 저장·재실행 — ' + template.title);
   panel.append(el('p', '도입 질문 → 탐구 → 게임 성찰처럼 이미 만든 자료를 순서대로 묶어 저장하고, 다른 학급에서 같은 순서로 다시 배정합니다. 원본 문제·탐구 활동·게임은 바뀌지 않습니다.', { className: 'muted' }));
   panel.append(el('p', materials.notice || '내 자료와 이 수업자료 소유자가 공유한 자료만 표시합니다.', { className: 'muted' }));
 
@@ -412,7 +412,7 @@ async function lessonFlowEditor(parent, template) {
   function renderRunResult(result) {
     resultBox.replaceChildren();
     const summary = card(resultBox, result.replayed ? '이미 처리한 실행입니다' : '재실행 결과');
-    summary.append(el('p', '상태: ' + (statusLabels[result.status] || result.status)));
+    summary.append(el('p', '상태: ' + (statusLabels[result.status] || statusText(result.status))));
     (result.steps || []).forEach((step, index) => {
       const row = card(summary, (index + 1) + '. ' + (kindLabels[step.kind] || step.kind) + (step.label ? ' · ' + step.label : ''));
       row.append(el('p', step.status === 'created' ? '완료'
@@ -463,7 +463,7 @@ async function lessonFlowEditor(parent, template) {
 // A17 Co-teacher lesson-material workspace (edit + share + revision history)
 // -----------------------------------------------------------------------------
 async function lessonTemplateEditPanel(parent, template) {
-  const panel = card(parent, '수업자료 편집 (A17) — ' + template.title);
+  const panel = card(parent, '수업자료 편집 — ' + template.title);
   panel.append(el('p', '제목과 개요를 수정합니다. 저장할 때 확인한 버전과 서버의 최신 버전이 다르면 저장을 멈추고 최신 내용을 다시 불러오도록 안내합니다.', { className: 'muted' }));
   const body = el('div');
   panel.append(body);
@@ -512,7 +512,7 @@ async function lessonTemplateEditPanel(parent, template) {
 }
 
 async function lessonTemplateCollabPanel(parent, template) {
-  const panel = card(parent, '공동 편집자·버전 기록 (A17) — ' + template.title);
+  const panel = card(parent, '공동 편집자·버전 기록 — ' + template.title);
   panel.append(el('p', '공유 권한은 소유 교사만 바꿀 수 있습니다. 공동 편집자는 같은 자료를 편집할 수 있고, 모든 저장은 이전 내용을 버전으로 남깁니다. 학생에게 공개되는 피드백이나 메시지 기능은 없습니다.', { className: 'muted' }));
   const body = el('div');
   panel.append(body, button('닫기', () => panel.remove(), true));
@@ -600,7 +600,7 @@ async function lessonTemplateCollabPanel(parent, template) {
 // W32 Lesson Templates, Shared Packages & Game Reflection View
 // -----------------------------------------------------------------------------
 async function lessonTemplatesView(parent) {
-  const box = card(parent, '📚 3차시 수업 템플릿 · 공유 패키지 관리');
+  const box = card(parent, '3차시 수업 템플릿 · 공유 패키지 관리');
   box.append(el('p', '3차시 연속 수업 모델(관찰 → 설명 문장 고쳐 쓰기 → 조건 비교 및 성찰), 학급 AI 약속, 문제 공유 패키지를 관리합니다.'));
 
   // 1. Lesson Templates Section
@@ -611,8 +611,8 @@ async function lessonTemplatesView(parent) {
 
   list.forEach(t => {
     const cardItem = card(grid, t.title);
-    const roleText = t.is_builtin ? '⭐ 기본 탑재 템플릿'
-      : t.role === 'editor' ? '🤝 공동 편집' : '✏️ 내가 만든 자료';
+    const roleText = t.is_builtin ? '기본 탑재 템플릿'
+      : t.role === 'editor' ? '공동 편집' : '내가 만든 자료';
     add(cardItem,
       el('p', roleText + ' · ' + t.subject + ' (' + t.grade_band + ') · 버전 ' + (t.revision || 1)
         + (t.owner_name ? ' · 소유 교사 ' + t.owner_name : '')),
@@ -623,12 +623,12 @@ async function lessonTemplatesView(parent) {
         detail.sessions.forEach(s => {
           const sBox = card(modal, s.title);
           add(sBox,
-            el('p', '🎯 학습 목표: ' + s.goal),
-            el('p', '❓ 도입 질문: ' + s.intro_question),
-            el('p', '📦 준비물: ' + s.materials),
+            el('p', '학습 목표: ' + s.goal),
+            el('p', '도입 질문: ' + s.intro_question),
+            el('p', '준비물: ' + s.materials),
             el('h4', '학생 활동:'),
             el('ul', s.student_activities.map(a => el('li', a))),
-            el('p', '💡 비계 도움: ' + s.scaffold_hints.join(' / '))
+            el('p', '비계 도움: ' + s.scaffold_hints.join(' / '))
           );
         });
         if (detail.ai_promise) {
@@ -646,16 +646,16 @@ async function lessonTemplatesView(parent) {
       }, true)
     );
     if (!t.is_builtin) {
-      cardItem.append(button('수업 흐름 저장·재실행 (A04)', () => lessonFlowEditor(tplBox, t), true));
-      cardItem.append(button('제목·개요 편집 (A17)', () => lessonTemplateEditPanel(tplBox, t), true));
-      cardItem.append(button('공동 편집자·버전 기록 (A17)', () => lessonTemplateCollabPanel(tplBox, t), true));
+      cardItem.append(button('수업 흐름 저장·재실행', () => lessonFlowEditor(tplBox, t), true));
+      cardItem.append(button('제목·개요 편집', () => lessonTemplateEditPanel(tplBox, t), true));
+      cardItem.append(button('공동 편집자·버전 기록', () => lessonTemplateCollabPanel(tplBox, t), true));
     } else {
       cardItem.append(el('p', '기본 템플릿은 복제한 뒤 수업 흐름을 저장할 수 있습니다.', { className: 'muted' }));
     }
   });
 
   // 2. Shared Problem Package Export / Import (W09)
-  const pkgBox = card(parent, '📦 문제 공유 패키지 가져오기 및 내보내기');
+  const pkgBox = card(parent, '문제 공유 패키지 가져오기 및 내보내기');
   pkgBox.append(el('p', '학생 개인정보와 채점 결과를 엄격히 제외한 생각쑥쑥 문제 공유 패키지(think-grow-package/v1)를 가져오거나 내보냅니다.'));
 
   const qTypeLabels = {
@@ -670,7 +670,7 @@ async function lessonTemplatesView(parent) {
 
   // Export Section
   const expDiv = el('div', null, { style: 'margin: 12px 0;' });
-  expDiv.append(el('h3', '문제 내보내기 (JSON 파일)'));
+  expDiv.append(el('h3', '문제 내보내기 (공유 파일)'));
   const allProblems = await api('problems');
   const probSelect = field(expDiv, '내보낼 문제 선택', 'exportProblemSelect', '', 'select');
   allProblems.forEach(p => {
@@ -694,7 +694,7 @@ async function lessonTemplatesView(parent) {
   // Import Section
   const impDiv = el('div', null, { style: 'margin: 20px 0; border-top: 1px solid var(--line); padding-top: 14px;' });
   impDiv.append(el('h3', '문제 패키지 가져오기'));
-  const jsonArea = field(impDiv, '패키지 JSON 붙여넣기', 'pkgJson', '', 'textarea');
+  const jsonArea = field(impDiv, '공유 파일 내용 붙여넣기', 'pkgJson', '', 'textarea');
   const previewArea = el('div');
   impDiv.append(previewArea);
 
@@ -732,7 +732,7 @@ async function lessonTemplatesView(parent) {
 // 과제·평가 → 과제 내기·채점 instead of the lesson-template library.
 async function gameReflectionAssignPanel(parent) {
   if (classId) {
-    const gameRefBox = card(parent, '🎮 게임 연계 성찰 과제 배포 — "생각 한 스푼"');
+    const gameRefBox = card(parent, '게임 연계 성찰 과제 배포 — "생각 한 스푼"');
     gameRefBox.append(el('p', '미니게임 활동 후 배운 개념이나 협동 경험을 기록하는 성찰 글쓰기 과제를 학급에 배포합니다.'));
     const gTitle = field(gameRefBox, '과제 제목', 'gameRefTitle', '생각 한 스푼 — 분수 게임에서 배운 점');
     const gPrompt = field(gameRefBox, '성찰 질문', 'gameRefPrompt', '게임을 하면서 분수의 크기를 비교할 때 어떤 방법을 사용했는지 적어 보세요.', 'textarea');

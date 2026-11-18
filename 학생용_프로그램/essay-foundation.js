@@ -4,7 +4,7 @@ function selectedClassPermission(action) {
   return room?.owner!==false||room.permissions.includes(action);
 }
 async function foundationView(parent) {
-  const backupLabel=value=>({saved:'저장 완료',saving:'저장 중',failed:'실패',pending:'대기'}[value]||value);
+  const backupLabel=value=>({saved:'저장 완료',saving:'저장 중',failed:'실패',pending:'대기'}[value]||statusText(value));
   const labels={read:'열람',assign:'배포·기한·재제출',grade:'채점',publish:'결과 공개',export:'CSV 다운로드',analyze:'학습 분석',game:'게임 관리 (전체 교과 권한만 가능)'};
   if(!classId){empty(parent,'학급을 먼저 선택하세요.');return;}
   const room=classes.find(c=>c.id===classId);

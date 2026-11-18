@@ -152,7 +152,7 @@
 
   function mountTeacherPanel() {
     if (document.getElementById('toolkit-launcher')) return;
-    var launcher = el('button', '🧰 수업 도구', { type: 'button', id: 'toolkit-launcher', className: 'toolkit-launcher' });
+    var launcher = el('button', '수업 도구', { type: 'button', id: 'toolkit-launcher', className: 'toolkit-launcher' });
     launcher.onclick = function () { toggle(); };
     document.body.append(launcher);
 
@@ -188,7 +188,7 @@
 
   function timerSection() {
     var box = el('section', null, { className: 'toolkit-section' });
-    box.append(el('h3', '⏱️ 타이머'));
+    box.append(el('h3', '타이머'));
     box.append(el('p', '서버 종료 시각 기준입니다. 화면 갱신은 서버에 기록하지 않습니다.', { className: 'muted small' }));
     var input = el('input', null, { type: 'number', min: 1, max: 86400, value: 5, className: 'toolkit-minutes' });
     var row = el('div', null, { className: 'toolkit-row' });
@@ -217,7 +217,7 @@
 
   function focusSection() {
     var box = el('section', null, { className: 'toolkit-section' });
-    box.append(el('h3', '📣 집중 안내'));
+    box.append(el('h3', '집중 안내'));
     box.append(el('p', '지원 페이지의 학생 화면에 일시적으로 표시됩니다. 소리 없이도 동작합니다.', { className: 'muted small' }));
     var message = el('input', null, { type: 'text', maxlength: 200, placeholder: '예: 지금부터 설명을 듣습니다.' });
     var scope = el('select', null, {});
@@ -255,7 +255,7 @@
 
   function pickerSection() {
     var box = el('section', null, { className: 'toolkit-section' });
-    box.append(el('h3', '🎲 학생 뽑기'));
+    box.append(el('h3', '학생 뽑기'));
     box.append(el('p', '현재 활성 명단에서 뽑습니다. 결과는 교사만 확인하고 반영 시점도 교사가 정합니다.', { className: 'muted small' }));
     var result = el('div', null, { className: 'toolkit-pick-result muted' });
     var list = el('div', null, { className: 'toolkit-roster' });
@@ -292,7 +292,7 @@
 
   function boardSection() {
     var box = el('section', null, { className: 'toolkit-section' });
-    box.append(el('h3', '✏️ 간단 판서'));
+    box.append(el('h3', '간단 판서'));
     box.append(el('p', '교사 전용입니다. 학생 카메라·마이크는 사용하지 않으며 저장한 판서는 다시 열어도 유지됩니다.', { className: 'muted small' }));
     var color = el('select', null, {});
     ['#1f2937', '#dc2626', '#2563eb', '#15803d', '#d97706', '#7c3aed'].forEach(function (c) { color.append(el('option', c, { value: c })); });
@@ -390,7 +390,10 @@
   function scopeSection() {
     var box = el('section', null, { className: 'toolkit-section' });
     box.append(el('h3', '지원 범위'));
-    box.append(el('p', '집중 안내는 평가실·함께 탐구실 학생 화면에 선택한 페이지 범위대로 표시됩니다. 학생 게임 화면은 기존 게이트웨이·어댑터·iframe sandbox 경계를 그대로 유지하므로 아직 연동되지 않았고, 선택 메뉴의 게임 항목도 비활성화되어 있습니다.', { className: 'muted small' }));
+    var scopeShort = '집중 안내는 평가실·함께 탐구실 학생 화면에 선택한 페이지 범위대로 표시됩니다.';
+    var scopeLong = '학생 게임 화면은 외부 도구를 생각쑥쑥 안에서 안전하게 분리해 열기 때문에 아직 연동되지 않았고, 선택 메뉴의 게임 항목도 비활성화되어 있습니다.';
+    if (typeof helpNote === 'function') helpNote(box, scopeShort, scopeLong);
+    else box.append(el('p', scopeShort + ' ' + scopeLong, { className: 'muted small' }));
     return box;
   }
 
@@ -491,7 +494,7 @@
     var badge = el('div', null, { id: 'toolkit-student-badge', className: 'toolkit-student-badge' });
     badge.hidden = true;
     var badgeTimer = el('span', null, { className: 'toolkit-badge-timer' });
-    var soundBtn = button('🔔 알림음', function () { toggleAudio(soundBtn); }, true);
+    var soundBtn = button('알림음 켜기', function () { toggleAudio(soundBtn); }, true);
     add(badge, badgeTimer, soundBtn);
     document.body.append(badge);
 
@@ -500,7 +503,7 @@
 
   function toggleAudio(btn) {
     state.audioEnabled = !state.audioEnabled;
-    btn.textContent = state.audioEnabled ? '🔕 알림음 끄기' : '🔔 알림음';
+    btn.textContent = state.audioEnabled ? '알림음 끄기' : '알림음 켜기';
     if (state.audioEnabled) { try { state.audioCtx = state.audioCtx || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { /* optional */ } }
   }
   function chime() {
@@ -541,8 +544,8 @@
       receiverRefs.badge.hidden = !show;
       if (show) {
         receiverRefs.badgeTimer.textContent = activeTimer.state === 'paused'
-          ? '⏸️ ' + formatClock(activeTimer.remaining_seconds)
-          : '⏱️ ' + formatClock(liveSecondsLeft(activeTimer, elapsedMs));
+          ? '멈춤 ' + formatClock(activeTimer.remaining_seconds)
+          : '남은 시간 ' + formatClock(liveSecondsLeft(activeTimer, elapsedMs));
       }
     }
   }

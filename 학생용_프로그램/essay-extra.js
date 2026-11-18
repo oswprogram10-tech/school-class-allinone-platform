@@ -186,7 +186,7 @@ async function anonymousDisplayPanel(parent, assignmentId, classId) {
     const labels = { active: '진행 중', expired: '만료', revoked: '종료' };
     items.forEach(item => {
       const row = el('div', null, { className: 'anonymous-session' });
-      row.append(el('p', (item.title || '익명 답안') + ' · ' + (labels[item.status] || item.status)
+      row.append(el('p', (item.title || '익명 답안') + ' · ' + (labels[item.status] || statusText(item.status))
         + ' · 답안 ' + (item.card_count || 0) + '개 · 만료 ' + stamp(item.expires_at)));
       if (item.status === 'active') {
         row.append(button('이 큰 화면 세션 종료', async () => {
@@ -251,7 +251,7 @@ function videoClock(seconds) {
 }
 
 async function videoActivityView(parent) {
-  const box = card(parent, '영상 질문 활동 (A11)');
+  const box = card(parent, '영상 질문 활동');
   box.append(el('p', '선생님이 사용 권한을 확인한 HTTPS 영상 주소에 시간 위치별 질문을 붙입니다. 학생은 질문 위치로 이동해 직접 답하고, 스스로 적은 영상 위치만 저장됩니다. 시청 시간은 이해도로 판정하지 않습니다.', { className: 'muted' }));
   if (!classId) { empty(box, '학급을 선택해 주세요.'); return; }
   const listBox = el('div'); box.append(listBox);
@@ -418,15 +418,21 @@ async function gradeExtras(parent,box,report,student,feedback,fields,level) {
   await aiBox(parent,{kind:'grade',assignment_id:report.assignment.id,student_id:student.student_id},'AI 채점 보조',apply,modified);
   await aiBox(parent,{kind:'recommend',assignment_id:report.assignment.id,student_id:student.student_id},'맞춤 보충 문제 추천');
 }
+const privacyKindNames={access:'열람',correction:'정정',deletion:'삭제 요청'};
+const privacyStatusNames={pending:'접수됨',reviewing:'검토 중',approved:'승인',rejected:'반려',completed:'처리 완료'};
+const privacyStatusName=value=>Object.prototype.hasOwnProperty.call(privacyStatusNames,value)?privacyStatusNames[value]:statusText(value);
+const aiKindNames={grade:'AI 채점 보조',recommend:'맞춤 보충 문제 추천',misconceptions:'학급 공통 오개념 제안'};
+const aiProposalStateNames={ready:'검토 대기',reviewing:'검토 중',accepted:'수락됨',modified:'수정해 적용됨',reviewed:'검토 완료',rejected:'반려됨',failed:'실패'};
+const aiProposalState=value=>Object.prototype.hasOwnProperty.call(aiProposalStateNames,value)?aiProposalStateNames[value]:statusText(value);
 async function aiBox(parent,payload,title,onApplied,modified) {
   const details=el('details');details.append(el('summary',title+' (교사 검토 필요)'));parent.append(details);
-  empty(details,'실제 답안 전송은 학교 정책·서버 활성화·API 키/모델 설정 후 가능합니다. AI는 오류가 있을 수 있으며 자동 확정/공개하지 않습니다.');
+  empty(details,'실제 답안 전송은 학교 정책·서버 활성화·AI 연결 설정 후 가능합니다. AI는 오류가 있을 수 있으며 자동 확정/공개하지 않습니다.');
   const previewBox=el('div'),resultBox=el('div');add(details,previewBox,resultBox);let preview;
   const load=async()=>{
     resultBox.replaceChildren();const proposals=await api('ai-proposals?assignment_id='+payload.assignment_id);
     proposals.filter(p=>p.kind===payload.kind&&(!payload.student_id||p.student_id===payload.student_id)).forEach(p=>{
-      const row=card(resultBox,p.kind+' · '+p.state);add(row,el('p','모델 '+p.model+' · '+stamp(p.created_at)),el('p',p.error||''));
-      if(p.result){row.append(el('pre',JSON.stringify(p.result,null,2)));}
+      const row=card(resultBox,(aiKindNames[p.kind]||'AI 제안')+' · '+aiProposalState(p.state));add(row,el('p','모델 '+p.model+' · '+stamp(p.created_at)),el('p',p.error||''));
+      if(p.result){const raw=el('details');raw.append(el('summary','제안 내용 자세히 보기'),el('pre',JSON.stringify(p.result,null,2)));row.append(raw);}
       if(p.state!=='ready')return;
       async function review(action,extra={}){await beforeNavigate();beforeNavigate=async()=>{};await api('ai-review',{id:p.id,action,...extra});if(onApplied&&action!=='reject')await onApplied();else await load();notice('AI 제안을 검토했습니다. 점수 확정·공개는 별도로 해 주세요.');}
       if(payload.kind==='grade'){
@@ -439,9 +445,9 @@ async function aiBox(parent,payload,title,onApplied,modified) {
     });
   };
   add(details,button('전송 내용 미리보기',async()=>{
-    preview=await api('ai-preview',payload);previewBox.replaceChildren(el('p',preview.warning),el('pre',JSON.stringify(preview.data,null,2)));
+    preview=await api('ai-preview',payload);const sent=el('details');sent.append(el('summary','실제로 보낼 자료 확인'),el('pre',JSON.stringify(preview.data,null,2)));previewBox.replaceChildren(el('p',preview.warning),sent);
     const approved=field(previewBox,'개인 식별정보와 외부 전송 승인 범위를 확인했습니다.','reviewed','','checkbox');let requestId=crypto.randomUUID();
-    previewBox.append(button('확인한 내용으로 AI 제안 요청',async()=>{if(!approved.checked)throw Error('개인정보 확인을 먼저 해 주세요.');const r=await api('ai-propose',{...payload,preview_hash:preview.hash,reviewed:true,request_id:requestId});await load();if(r.state==='failed'){requestId=crypto.randomUUID();throw Error(r.error);}notice('AI 요청 상태: '+r.state+' · 제안을 교사가 검토해 주세요.');},true));
+    previewBox.append(button('확인한 내용으로 AI 제안 요청',async()=>{if(!approved.checked)throw Error('개인정보 확인을 먼저 해 주세요.');const r=await api('ai-propose',{...payload,preview_hash:preview.hash,reviewed:true,request_id:requestId});await load();if(r.state==='failed'){requestId=crypto.randomUUID();throw Error(r.error);}notice('AI 요청 상태: '+aiProposalState(r.state)+' · 제안을 교사가 검토해 주세요.');},true));
   },true),button('이전 제안·검토 이력 불러오기',load,true));
 }
 function renderChoiceDistribution(parent,group) {
@@ -449,11 +455,11 @@ function renderChoiceDistribution(parent,group) {
   const format=data.format||((data.question_type==='multiple_choice'||data.question_type==='true_false')?'single_choice':'unsupported');
   const box=el('section',null,{className:'choice-distribution'});
   const version=data.version_key||group.version_key||'';
-  box.append(el('h3',format==='single_choice'?'문항 선택 분포 · 같은 문항 버전':'문항 응답 요약 · 같은 문항 버전'));
+  box.append(el('h3',format==='single_choice'?'문항 선택 분포 · 같은 문항(수정본 포함)':'문항 응답 요약 · 같은 문항(수정본 포함)'));
   const unrecognizedLabel=format==='single_choice'?'선택지 밖 응답':'저장 형식과 맞지 않는 응답';
-  box.append(el('p','문항 버전 '+(version||'기록 없음')+' · 응답 '+Number(data.response_count||0)+'명 · 응답 없음 '+Number(data.non_response_count||0)+'명'+(data.unrecognized_count?(' · '+unrecognizedLabel+' '+Number(data.unrecognized_count)+'명'):''),{className:'choice-summary'}));
+  box.append(el('p','응답 '+Number(data.response_count||0)+'명 · 응답 없음 '+Number(data.non_response_count||0)+'명'+(data.unrecognized_count?(' · '+unrecognizedLabel+' '+Number(data.unrecognized_count)+'명'):''),{className:'choice-summary'}));
   box.append(el('p','교사 확인 완료 '+Number(data.graded_count||0)+'명 · 결과 공개 '+Number(data.published_count||0)+'명 · 미채점 '+Number(data.ungraded_count||0)+'명',{className:'choice-status-counts'}));
-  box.append(el('p',data.note||'같은 문항 버전의 최신 제출 응답만 집계합니다. 응답하지 않은 제출은 분포에서 제외하며 진단명을 자동으로 만들지 않습니다.',{className:'muted'}));
+  box.append(el('p',data.note||'같은 문항(수정본 포함)의 최신 제출 응답만 집계합니다. 응답하지 않은 제출은 분포에서 제외하며 진단명을 자동으로 만들지 않습니다.',{className:'muted'}));
   if(Number(data.excluded_inactive_count||0)>0)box.append(el('p','현재 활성 학급 구성원이 아닌 제출 '+Number(data.excluded_inactive_count)+'건은 분포와 대상 목록에서 제외했습니다.',{className:'muted'}));
   const appendChoiceLine=(container,label,count,share,badge)=>{
     const row=el('div',null,{className:'choice-format-choice'});
@@ -634,7 +640,7 @@ async function statisticsView(parent) {
         group.rubrics.forEach(r=>section.append(el('p',r.label+' 평균 '+(samples.reduce((n,x)=>n+(x.scores[r.id]||0),0)/samples.length).toFixed(2)+' / '+r.max_score)));
         if(student.value){const canvas=el('canvas',null,{width:640,height:180,ariaLabel:'동일 기준 점수 성장 기록'}),ctx=canvas.getContext('2d');section.append(canvas);ctx.strokeStyle='#216747';ctx.lineWidth=3;ctx.beginPath();rows.forEach((r,i)=>{const x=25+i*590/Math.max(1,rows.length-1),y=155-130*(r.maximum?r.total/r.maximum:0);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});ctx.stroke();}
       }else if(rows.length&&group.mode==='level'){['매우 잘함','잘함','보통','노력 필요'].forEach(v=>section.append(el('p',v+': '+samples.filter(r=>r.level===v).length+'명 (최신 평가)')));}
-      if(rows.length){const table=el('table'),thead=el('thead'),tr=el('tr');['학생','시각·답안 버전','결과','피드백'].forEach(v=>tr.append(el('th',v)));thead.append(tr);table.append(thead);const tbody=el('tbody');rows.forEach(r=>{const line=el('tr');[r.student,stamp(r.at)+' · '+r.version,(r.total===null?r.level||'서술 피드백':r.total+'/'+r.maximum)+' · '+(r.public?'공개':'비공개'),r.feedback].forEach(v=>line.append(el('td',v)));tbody.append(line);});table.append(tbody);const wrap=el('div',null,{className:'table-wrap'});wrap.append(table);section.append(wrap);}
+      if(rows.length){const table=el('table'),thead=el('thead'),tr=el('tr');['학생','시각·답안 저장 횟수','결과','피드백'].forEach(v=>tr.append(el('th',v)));thead.append(tr);table.append(thead);const tbody=el('tbody');rows.forEach(r=>{const line=el('tr');[r.student,stamp(r.at)+' · '+r.version+'회',(r.total===null?r.level||'서술 피드백':r.total+'/'+r.maximum)+' · '+(r.public?'공개':'비공개'),r.feedback].forEach(v=>line.append(el('td',v)));tbody.append(line);});table.append(tbody);const wrap=el('div',null,{className:'table-wrap'});wrap.append(table);section.append(wrap);}
       if(choiceView)renderChoiceDistribution(section,group);
       else if(student.value&&choices.supported===true)section.append(el('p','학생 필터가 켜져 있어 문항 응답 요약은 표시하지 않습니다. 학급 전체 요약을 보려면 학생 필터를 학급 전체로 바꿔 주세요.',{className:'muted'}));
     }
@@ -665,7 +671,7 @@ async function standardsEvidenceCard(parent) {
       const code=el('td');add(code,el('strong',item.code||'코드 없음'),el('br'),el('span',item.body||'기준 문장 없음',{className:'muted'}));
       line.append(code);
       const area=[item.subject,item.grade_band,item.content_area].filter(Boolean).join(' · ');
-      const cells=[area,String(item.assignment_count||0),String(item.submitted_count||0),String(item.evaluated_count||0),String(item.published_count||0),item.latest_submitted_at?stamp(item.latest_submitted_at):'—',item.latest_evaluated_at?stamp(item.latest_evaluated_at):'—',item.status_label||item.status||''];
+      const cells=[area,String(item.assignment_count||0),String(item.submitted_count||0),String(item.evaluated_count||0),String(item.published_count||0),item.latest_submitted_at?stamp(item.latest_submitted_at):'—',item.latest_evaluated_at?stamp(item.latest_evaluated_at):'—',item.status_label||(item.status?statusText(item.status):'')];
       cells.forEach(v=>line.append(el('td',v)));
       tbody.append(line);
     });
@@ -714,14 +720,14 @@ function studentEvidencePanel(parent,data){
       const details=el('details',null,{className:'standards-evidence-group'});
       details.append(el('summary',`${meta.code||'코드 없음'} · ${group.length}건`));
       const table=el('table'),thead=el('thead'),head=el('tr');
-      ['학생','과제','제출','교사 확인','공개','답안 버전','상태','이동'].forEach(v=>head.append(el('th',v)));
+      ['학생','과제','제출','교사 확인','공개','답안 저장 횟수','상태','이동'].forEach(v=>head.append(el('th',v)));
       thead.append(head);table.append(thead);
       const tbody=el('tbody');
       group.forEach(r=>{
         const line=el('tr');
         [(r.student_number?r.student_number+' ':'')+(r.student_name||'학생'),r.assignment_title||'과제',
           r.submitted_at?stamp(r.submitted_at):'—',r.teacher_confirmed_at?stamp(r.teacher_confirmed_at):'—',
-          r.published_at?stamp(r.published_at):'—',r.answer_version?'v'+r.answer_version:'—',r.status_label||'']
+          r.published_at?stamp(r.published_at):'—',r.answer_version?r.answer_version+'회':'—',r.status_label||(r.status?statusText(r.status):'')]
           .forEach(v=>line.append(el('td',v)));
         const action=el('td');
         if(r.assignment_id&&typeof openReport==='function')action.append(button('과제·답안 열기',()=>openReport(parent,r.assignment_id),true));
@@ -741,7 +747,7 @@ async function operationsView(parent, groups) {
   const providerName=({openai:'OpenAI',anthropic:'Claude',gemini:'Gemini'})[settings.provider_id]||'AI';
   const modelLine=el('p');
   modelLine.append(document.createTextNode('사용할 모델 · '),el('span',settings.model||'아직 정하지 않음',{className:'settings-model-name'}));
-  add(statusBox,el('p','내 '+providerName+' 계정 · '+(settings.configured?'키/모델 설정됨':'API 키/모델 미설정')+' · '+(settings.enabled?'사용 설정됨':'비활성화')+' · '+(settings.policy_approved?'외부 전송 확인 기록':'외부 전송 미확정')),modelLine,el('p','AI 제공자에게 보낸 답안은 제공자 쪽에 일정 기간 보관될 수 있습니다. 학교의 외부 전송 승인과 계약 조건을 먼저 확인해 주세요.'),el('p','내 운영 설정의 4단계에서 OpenAI·Claude·Gemini 중 제공자를 선택하고 개인 키·모델을 설정합니다. 키는 서버에 암호화하고 원문을 다시 반환하지 않습니다.'));
+  add(statusBox,el('p','내 '+providerName+' 계정 · '+(settings.configured?'AI 연결 설정됨':'AI 연결 설정 안 됨')+' · '+(settings.enabled?'사용 설정됨':'비활성화')+' · '+(settings.policy_approved?'외부 전송 확인 기록':'외부 전송 미확정')),modelLine,el('p','AI 제공자에게 보낸 답안은 제공자 쪽에 일정 기간 보관될 수 있습니다. 학교의 외부 전송 승인과 계약 조건을 먼저 확인해 주세요.'),el('p','내 운영 설정의 4단계에서 OpenAI·Claude·Gemini 중 제공자를 선택하고 개인 키·모델을 설정합니다. 키는 서버에 암호화하고 원문을 다시 반환하지 않습니다.'));
   const policy=await api('policy'),box=card(aiHost,'학교 개인정보 처리 안내·승인 설정'),fields={};
   [['purpose','수집 목적'],['items','처리 항목'],['retention','보유 기간'],['contact','열람·정정·삭제 문의 담당'],['deletion_procedure','삭제 승인·처리 절차'],['backup_retention','백업 보유 기간·삭제 절차'],['consent_procedure','필요 동의·법정대리인 확인 절차'],['ai_review','OpenAI·Claude·Gemini 계약·보관·전송 범위 검토 기록']].forEach(([k,label])=>fields[k]=field(box,label,k,policy[k]||'','textarea'));
   fields.confirmation_note=field(box,'정책 확인 근거 (학교 안내·담당자 확인 등)','confirmation_note',policy.confirmation_note||'','textarea');
@@ -751,9 +757,9 @@ async function operationsView(parent, groups) {
   const phrases=await api('library?kind=phrase'),templates=await api('library?kind=rubric'),libraryBox=card(dataHost,'저장한 문구·평가 기준 템플릿');
   [...phrases,...templates].forEach(p=>add(libraryBox,el('p',p.title+' · '+(p.kind==='phrase'?'피드백 문구':'평가 기준')),button('자료 보관',async()=>{await api('library-archive',{id:p.id});await render('records');},true)));
   const requests=await api('privacy-requests'),requestBox=card(aiHost,'개인정보 요청 처리');
-  requests.forEach(r=>{const row=card(requestBox,r.kind+' · '+r.status);add(row,el('p',r.body),el('p','접수 '+stamp(r.created_at)));const state=field(row,'처리 상태','requestStatus','','select');['reviewing','approved','rejected','completed'].forEach(v=>option(state,v,v));const response=field(row,'처리 내용·학교 승인 기록','response',r.response,'textarea');row.append(button('요청 처리 기록',async()=>{await api('privacy-review',{id:r.id,status:state.value,response:response.value});await render('records');},true));});
+  requests.forEach(r=>{const row=card(requestBox,(privacyKindNames[r.kind]||'요청')+' · '+privacyStatusName(r.status));add(row,el('p',r.body),el('p','접수 '+stamp(r.created_at)));const state=field(row,'처리 상태','requestStatus','','select');['reviewing','approved','rejected','completed'].forEach(v=>option(state,v,privacyStatusName(v)));const response=field(row,'처리 내용·학교 승인 기록','response',r.response,'textarea');row.append(button('요청 처리 기록',async()=>{await api('privacy-review',{id:r.id,status:state.value,response:response.value});await render('records');},true));});
   const auditBox=foldCard(recordsHost,'관리·평가 변경 이력 (최근 200건)');(await api('audit')).forEach(a=>auditBox.append(el('p',stamp(a.created_at)+' · '+a.action+' · '+a.target_type+' · '+a.target_id)));
-  const backupBox=card(recordsHost,'백업·복구·보존');empty(backupBox,'일일 SQLite 백업은 계속 생성합니다. 수동 백업·별도 보관·복구 리허설은 교사 PC의 essay_ops.py 도구를 사용합니다. 복구는 새 파일로 만들며 원본을 덮어쓰지 않습니다. 학교 정책 확정 전 영구 삭제와 백업 자동 삭제는 제공하지 않습니다.');
+  const backupBox=card(recordsHost,'백업·복구·보존');if(isCloudMode())empty(backupBox,'학교 정책 확정 전 영구 삭제와 백업 자동 삭제는 제공하지 않습니다.');else helpNote(backupBox,'일일 SQLite 백업은 계속 생성합니다. 수동 백업·별도 보관·복구 리허설은 교사 PC의 essay_ops.py 도구를 사용합니다.','복구는 새 파일로 만들며 원본을 덮어쓰지 않습니다. 학교 정책 확정 전 영구 삭제와 백업 자동 삭제는 제공하지 않습니다.');
   if(classId)backupBox.append(button('선택 학급 보관 (기록 유지·학생 세션 종료)',async()=>{if(!await appConfirm('학급을 보관할까요? 답안은 삭제되지 않으며 학생 접속이 중단됩니다.',{okLabel:'보관하기'}))return;await api('class-archive',{class_id:classId});await refresh();await render('records');},true));
   (await api('archived-classes')).forEach(c=>backupBox.append(button('보관 학급 복원 · '+c.name,async()=>{await api('class-archive',{class_id:c.id,restore:true});await refresh();await render('records');},true)));
 }
@@ -763,7 +769,7 @@ async function studentPrivacyView(parent) {
   const cls=field(box,'소속 학급','privacyClass','','select');(await api('memberships')).forEach(c=>option(cls,c.id,c.name));
   const kind=field(box,'요청 종류','kind','','select');[['access','열람'],['correction','정정'],['deletion','삭제 요청']].forEach(([v,label])=>option(kind,v,label));const body=field(box,'요청 내용 (불필요한 개인정보는 입력하지 마세요)','body','','textarea');
   add(box,button('담당 선생님에게 요청 접수',async()=>{await api('privacy-request',{class_id:cls.value,kind:kind.value,body:body.value});await studentPrivacyView(parent);notice('요청을 접수했습니다. 삭제가 즉시 실행되는 것은 아닙니다.');},true),button('과제 목록',()=>render(),true));
-  (await api('privacy-requests')).forEach(r=>add(box,el('p',r.kind+' · '+r.status+' · '+r.body),el('p',r.response)));
+  (await api('privacy-requests')).forEach(r=>add(box,el('p',(privacyKindNames[r.kind]||'요청')+' · '+privacyStatusName(r.status)+' · '+r.body),el('p',r.response)));
 }
 
 async function generalTasksView(parent) {
@@ -818,7 +824,7 @@ async function generalTasksView(parent) {
   taskItems.forEach(t=>{
     const item=card(taskListBox,t.title);
     const targetLabel=t.target_type==='selected'?'선택 '+t.target_student_ids?.length+'명':'학급 전체';
-    const stLabel={draft:'임시 초안',published:'진행 중 (배포됨)',archived:'보관됨'}[t.status]||t.status;
+    const stLabel={draft:'임시 초안',published:'진행 중 (배포됨)',archived:'보관됨'}[t.status]||statusText(t.status);
     const stats=t.stats||{};
     add(item,el('p',stLabel+' · 대상: '+targetLabel+' · 마감: '+stamp(t.due_at)));
     if(t.description)add(item,el('p',t.description,{className:'muted'}));
@@ -863,7 +869,7 @@ async function generalTasksView(parent) {
   if(!annItems.length)empty(annListBox,'등록된 알림장이 없습니다.');
   annItems.forEach(a=>{
     const item=card(annListBox,a.title);
-    const stLabel={draft:'임시 초안',published:'게시 중',archived:'보관됨'}[a.status]||a.status;
+    const stLabel={draft:'임시 초안',published:'게시 중',archived:'보관됨'}[a.status]||statusText(a.status);
     const stats=a.stats||{};
     add(item,el('p',stLabel+' · 버전: v'+a.version+(a.require_recheck?' · 수정 시 재확인 필수':'')+' · 게시: '+stamp(a.published_at)));
     if(a.content)add(item,el('p',a.content,{className:'muted'}));
@@ -894,7 +900,7 @@ async function openTaskRecordsModal(parent, taskId) {
   data.records.forEach(r=>{
     const row=el('div',null,{className:'card roster-row',style:'margin:8px 0;padding:12px;'});
     const badgeColor={assigned:'#64748b',completed:'#2563eb',verified:'#16a34a',needs_revision:'#d97706',exempted:'#9333ea',cancelled:'#dc2626'}[r.status]||'#64748b';
-    const badge=el('span',' ['+(stNames[r.status]||r.status)+']',{style:'color:'+badgeColor+';font-weight:700;margin-left:6px;'});
+    const badge=el('span',' ['+(stNames[r.status]||statusText(r.status))+']',{style:'color:'+badgeColor+';font-weight:700;margin-left:6px;'});
     const heading=el('h4',r.student_number+' '+r.student_name);
     heading.append(badge);
     row.append(heading);
@@ -999,7 +1005,7 @@ async function studentTasksView(parent) {
     const rec=t.record||{};
     const item=card(taskBox,t.title);
     const badgeColor={assigned:'#64748b',completed:'#2563eb',verified:'#16a34a',needs_revision:'#d97706',exempted:'#9333ea',cancelled:'#dc2626'}[rec.status]||'#64748b';
-    const badge=el('span',' ['+(stNames[rec.status]||rec.status)+']',{style:'color:'+badgeColor+';font-weight:700;margin-left:6px;'});
+    const badge=el('span',' ['+(stNames[rec.status]||statusText(rec.status))+']',{style:'color:'+badgeColor+';font-weight:700;margin-left:6px;'});
     item.querySelector('h2')?.append(badge);
 
     if(t.description)add(item,el('p',t.description));
