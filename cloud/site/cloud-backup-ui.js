@@ -1,4 +1,34 @@
 'use strict';
+const BACKUP_KST_OFFSET=540,BACKUP_WEEKDAYS=['mon','tue','wed','thu','fri','sat','sun'],BACKUP_WEEKDAY_NAMES={mon:'월요일',tue:'화요일',wed:'수요일',thu:'목요일',fri:'금요일',sat:'토요일',sun:'일요일'};
+// Label for a whole-hour time such as '13:00' (hour 0 and 12 get the midnight/noon wording).
+function kstTimeLabel(value){
+ const hour=Number(String(value||'').split(':')[0]);
+ if(!Number.isInteger(hour)||hour<0||hour>23)return String(value||'');
+ if(hour===0)return '오전 0시(자정)';
+ if(hour===12)return '오후 12시(정오)';
+ return (hour<12?'오전 ':'오후 ')+(hour<12?hour:hour-12)+'시';
+}
+// Shows a saved schedule in Korean time. The server keeps whatever timezone was saved; the screen
+// converts it, and saving always writes UTC+09:00 on the hour.
+function backupScheduleToKst(schedule){
+ const current=schedule||{},zone=String(current.timezone||'UTC').trim()||'UTC',match=/^(\d{1,2}):(\d{2})$/.exec(String(current.time_of_day||'00:00'));
+ let hour=match?Number(match[1]):0,minute=match?Number(match[2]):0,offset=null,note='';
+ const notes=[];
+ if(zone==='UTC'||zone==='UTC+00:00'||zone==='UTC-00:00')offset=0;
+ else if(zone==='Asia/Seoul')offset=BACKUP_KST_OFFSET;
+ else{const parts=/^UTC([+-])(\d{2}):(\d{2})$/.exec(zone);if(parts)offset=(parts[1]==='-'?-1:1)*(Number(parts[2])*60+Number(parts[3]));}
+ let weekday=BACKUP_WEEKDAYS.includes(current.weekday)?current.weekday:'mon';
+ if(offset===null)notes.push('저장된 시간대: '+zone+'. 저장하면 한국 시간으로 바뀝니다.');
+ else{
+  const total=hour*60+minute-offset+BACKUP_KST_OFFSET,shift=Math.floor(total/1440),minutes=((total%1440)+1440)%1440;
+  hour=Math.floor(minutes/60);minute=minutes%60;
+  weekday=BACKUP_WEEKDAYS[((BACKUP_WEEKDAYS.indexOf(weekday)+shift)%7+7)%7];
+ }
+ if(minute!==0)notes.push('저장하면 정각으로 맞춰집니다.');
+ note=notes.join(' ');
+ return {time_of_day:String(hour).padStart(2,'0')+':00',weekday,note};
+}
+if(typeof window!=='undefined')window.ThinkGrowBackupUi={backupScheduleToKst,kstTimeLabel};
 async function cloudBackupPanel(parent){
  let policy=await api('backup-policy'),requestKey=null,activeRun=null;
  const box=card(parent,'내 온라인 백업 설정'),state=el('p',null,{role:'status'});box.append(state);
@@ -15,20 +45,13 @@ async function cloudBackupPanel(parent){
  const cadence=field(box,'자동 백업 주기','cloudBackupCadence','','select');
  [['daily','매일 1회'],['weekly','매주 1회']].forEach(([v,t])=>option(cadence,v,t));
  cadence.value=schedule.cadence==='weekly'?'weekly':'daily';
- const timezone=field(box,'자동 백업 시간대(현지 시각 기준)','cloudBackupTimezone','','select');
- const zones=[['UTC','UTC(협정세계시)'],['UTC+09:00','UTC+09:00(한국 표준시)']];
- if(schedule.timezone&&!zones.some(zone=>zone[0]===schedule.timezone))zones.push([schedule.timezone,schedule.timezone]);
- zones.forEach(([v,t])=>option(timezone,v,t));
- timezone.value=schedule.timezone||'UTC';
  const weekday=field(box,'자동 백업 요일(매주 선택 시 사용)','cloudBackupWeekday','','select');
  [['mon','월요일'],['tue','화요일'],['wed','수요일'],['thu','목요일'],['fri','금요일'],['sat','토요일'],['sun','일요일']].forEach(([v,t])=>option(weekday,v,t));
- weekday.value=schedule.weekday||'mon';
- const timeOfDay=field(box,'자동 백업 실행 시각(현지 기준, 30분 단위)','cloudBackupTime','','select');
- for(let hour=0;hour<24;hour+=1)for(let minute=0;minute<60;minute+=30){
-  const value=String(hour).padStart(2,'0')+':'+String(minute).padStart(2,'0');
-  option(timeOfDay,value,value);
- }
- timeOfDay.value=schedule.time_of_day||'00:00';
+ const timeOfDay=field(box,'자동 백업 시각 (한국 시간)','cloudBackupTime','','select');
+ for(let hour=0;hour<24;hour+=1){const value=String(hour).padStart(2,'0')+':00';option(timeOfDay,value,kstTimeLabel(value));}
+ const timeNote=el('p','',{className:'muted',hidden:true});box.append(timeNote);
+ const applySchedule=saved=>{const kst=backupScheduleToKst(saved);weekday.value=kst.weekday;timeOfDay.value=kst.time_of_day;timeNote.textContent=kst.note;timeNote.hidden=!kst.note;};
+ applySchedule(schedule);
  const showWeekly=()=>{weekday.disabled=cadence.value!=='weekly';};
  cadence.addEventListener('change',showWeekly);showWeekly();
  const retention=field(box,'백업 보유 기간 상태','cloudBackupRetention','','select');
@@ -49,13 +72,13 @@ async function cloudBackupPanel(parent){
  const schoolNote=field(box,'학교 확인 담당 역할·문서 등 근거','cloudBackupSchoolNote',policy.school_confirmation.source||'','textarea');
  helpNote(box,'학교 확인 상태와 근거는 내가 임의로 승인을 만들 수 없습니다.','확인을 철회하면 자동 백업이 즉시 중단됩니다. 개인정보 처리 근거와 학교 확인이 모두 확인 상태이고 보유 기간·근거가 확정되어야 자동 백업과 백업 생성을 사용할 수 있습니다.');
  let createButton=null;
- const status=()=>{const current=policy.schedule||{};state.textContent=policy.schedulable?'정책이 확인되었습니다. 자동 백업은 '+(current.cadence==='weekly'?'매주 '+current.weekday:'매일')+' '+current.time_of_day+' ('+current.timezone+') 이후 첫 점검에 한 번 실행됩니다. 실행 결과는 아래 기록에서 확인하세요.':'미확정 정책: 자동 백업과 백업 생성을 사용하지 않습니다.';};status();
+ const status=()=>{const current=policy.schedule||{},kst=backupScheduleToKst(current);state.textContent=policy.schedulable?'정책이 확인되었습니다. 자동 백업은 '+(current.cadence==='weekly'?'매주 '+BACKUP_WEEKDAY_NAMES[kst.weekday]:'매일')+' '+kstTimeLabel(kst.time_of_day)+'(한국 시간) 이후 첫 점검에 한 번 실행됩니다. 실행 결과는 아래 기록에서 확인하세요.':'미확정 정책: 자동 백업과 백업 생성을 사용하지 않습니다.';};status();
  box.append(button('내 백업 정책 저장',async()=>{
   policy=await api('backup-policy-save',{revision:policy.revision,enabled:enabled.checked,backup_on_lesson_close:closeBackup.checked,
-   schedule:{cadence:cadence.value,timezone:timezone.value,time_of_day:timeOfDay.value,weekday:weekday.value},
+   schedule:{cadence:cadence.value,timezone:'UTC+09:00',time_of_day:timeOfDay.value,weekday:weekday.value},
    retention:{status:retention.value,days:days.value?Number(days.value):null,basis:basis.value,manual_hold:hold.checked},
    privacy_basis:{status:privacy.value,note:privacyNote.value},school_confirmation:{status:school.value,source:schoolNote.value}});
-  status();if(createButton)createButton.disabled=!policy.schedulable||!teacherSetup?.cloud?.data_access_allowed;
+  applySchedule(policy.schedule);status();if(createButton)createButton.disabled=!policy.schedulable||!teacherSetup?.cloud?.data_access_allowed;
   if(createButton&&teacherSetup?.cloud?.data_access_allowed)await refreshRuns();notice('내 백업 설정을 저장했습니다.');
  }));
  if(!teacherSetup?.cloud?.data_access_allowed){empty(box,'학교 확인이 완료되기 전에는 백업 정책만 설정할 수 있습니다.');return;}
@@ -86,10 +109,13 @@ async function cloudBackupPanel(parent){
     ...(item.blocked_until?[el('p','저장소 보존 만료 예정: '+stamp(item.blocked_until),{className:'muted'})]:[]));
   });
  }
- async function refreshRuns(){
-  const list=await api('backup-runs');runs.replaceChildren();
-  if(!list.length){empty(runs,'백업 실행 기록이 없습니다.');return;}
-  for(const run of list){const row=card(runs,stamp(run.created_at)+' · '+statusText(run.status));
+ let runList=[],runsShown=10;
+ async function refreshRuns(){runList=await api('backup-runs');renderRuns();}
+ function renderRuns(){
+  runs.replaceChildren();
+  if(!runList.length){empty(runs,'백업 실행 기록이 없습니다.');return;}
+  empty(runs,'백업 기록 '+runList.length+'개 · 최근 순');
+  for(const run of runList.slice(0,runsShown)){const row=card(runs,stamp(run.created_at)+' · '+statusText(run.status));
    empty(row,(run.source==='lesson-close'?'수업 종료 백업 · ':'')+'문서 '+run.documents+'개 · 파일 '+run.media_objects+'개'+(run.error_code?' · '+run.error_code:''));
    if(run.status==='running')row.append(button('이 백업 이어서 진행',async()=>{activeRun=run.run_id;requestKey=run.idempotency_key;await create();},true));
     if(run.status==='complete')row.append(button('백업 무결성 검증',async()=>{const result=await api('backup-preview',{run_id:run.run_id,verify_hashes:true}),plan=result.restore_plan;notice(result.verification.verified?'백업 무결성 확인 완료'+(plan?` · 복구 누락 문서 ${plan.documents.missing}개, 파일 ${plan.media.missing}개${plan.blocked?' · 복구 계획 차단':''}`:''):'백업 검증 결과를 확인해 주세요.');},true),
@@ -107,6 +133,7 @@ async function cloudBackupPanel(parent){
       await refreshRuns();
      },true));
   }
+  if(runList.length>runsShown)runs.append(button('이전 기록 10개 더 보기 (남은 '+(runList.length-runsShown)+'개)',()=>{runsShown+=10;renderRuns();},true));
  }
  async function create(){
   requestKey||=crypto.randomUUID();const result=await api('backup-create',{idempotency_key:requestKey,...(activeRun?{run_id:activeRun}:{})});
