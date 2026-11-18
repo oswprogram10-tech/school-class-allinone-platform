@@ -307,10 +307,7 @@ async function stage4View(parent) {
   const filterRow = el('div', null, { style: 'display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0;' });
   const subjSelect = field(filterRow, '교과 필터', 'tl_subject', '', 'select');
   option(subjSelect, '', '전체 교과');
-  option(subjSelect, '과학', '과학');
-  option(subjSelect, '수학', '수학');
-  option(subjSelect, '국어', '국어');
-  option(subjSelect, '사회', '사회');
+  SUBJECT_OPTIONS.forEach(subjectName => option(subjSelect, subjectName, subjectName));
   option(subjSelect, '일반', '일반 (과제)');
   option(subjSelect, '공통', '공통');
 

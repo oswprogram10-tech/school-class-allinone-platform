@@ -363,6 +363,19 @@ class _EssayCore(EssayStore):
             self.class_access(db, actor, class_id, roster=True)
             return [dict(r) for r in db.execute("SELECT u.id,u.display_name AS name,m.number,c.login FROM class_members m JOIN users u ON u.id=m.student_id LEFT JOIN essay_credentials c ON c.user_id=u.id WHERE m.class_id=? AND m.status='active' ORDER BY CAST(m.number AS INTEGER),u.display_name", (class_id,))]
 
+    @staticmethod
+    def _number_key(value):
+        value = str(value or '').strip()
+        return str(int(value)) if value.isascii() and value.isdigit() else value
+
+    def _ensure_number_free(self, db, class_id, number, exclude_id=None):
+        key = self._number_key(number)
+        if not key:
+            return
+        for row in db.execute("SELECT student_id,number FROM class_members WHERE class_id=? AND status='active'", (class_id,)):
+            if row['student_id'] != exclude_id and self._number_key(row['number']) == key:
+                raise EssayError(f'같은 반에 {number.strip()}번 학생이 이미 있습니다. 다른 번호를 넣어 주세요.', 409)
+
     def student(self, actor, payload):
         class_id = payload.get('class_id')
         name = text(payload.get('name'), '학생 이름', 80)
@@ -374,10 +387,14 @@ class _EssayCore(EssayStore):
                 member = db.execute('SELECT 1 FROM class_members WHERE class_id=? AND student_id=?', (class_id, student_id)).fetchone()
                 if not member:
                     raise EssayError('담당 학생만 수정할 수 있습니다.', 403)
+                current = db.execute('SELECT number FROM class_members WHERE class_id=? AND student_id=?', (class_id, student_id)).fetchone()
+                if self._number_key(current['number']) != self._number_key(number):
+                    self._ensure_number_free(db, class_id, number, student_id)
                 db.execute('UPDATE users SET display_name=? WHERE id=?', (name, student_id))
                 db.execute('UPDATE class_members SET number=? WHERE class_id=? AND student_id=?', (number, class_id, student_id))
                 self._audit(db, actor, 'update_student', 'user', student_id)
                 return {'id': student_id}
+            self._ensure_number_free(db, class_id, number)
             student_id, code = ident(), secrets.token_urlsafe(12)
             login = 's-' + student_id[:16]
             db.execute("INSERT INTO users(id,role,display_name,created_at) VALUES (?,'student',?,?)", (student_id, name, utc_now()))

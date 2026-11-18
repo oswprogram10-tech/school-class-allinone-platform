@@ -186,6 +186,12 @@
     });
   }
 
+  // Idle display: the minutes field turned into a clock ('05:00'); blank or invalid is '00:00'.
+  function idleTimerText() {
+    var minutes = panelRefs.timerMinutes ? Number(panelRefs.timerMinutes.value) : 5;
+    return minutes > 0 && isFinite(minutes) ? formatClock(Math.round(minutes * 60)) : '00:00';
+  }
+
   function timerSection() {
     var box = el('section', null, { className: 'toolkit-section' });
     box.append(el('h3', '타이머'));
@@ -193,7 +199,7 @@
     var input = el('input', null, { type: 'number', min: 1, max: 86400, value: 5, className: 'toolkit-minutes' });
     var row = el('div', null, { className: 'toolkit-row' });
     add(row, el('label', '분', { className: 'toolkit-inline' }), input);
-    var display = el('div', null, { className: 'toolkit-timer-display', textContent: '00:00' });
+    var display = el('div', null, { className: 'toolkit-timer-display', textContent: '05:00' });
     var controls = el('div', null, { className: 'toolkit-row' });
     controls.append(button('시작', function () { return timerAction('start', { duration_minutes: Number(input.value) || 1 }); }));
     controls.append(button('일시정지', function () { return timerAction('pause'); }, true));
@@ -202,6 +208,10 @@
     controls.append(button('초기화', function () { return timerAction('reset'); }, true));
     add(box, row, display, controls);
     panelRefs.timerDisplay = display;
+    panelRefs.timerMinutes = input;
+    input.oninput = function () {
+      if (!state.timer || !state.timer.state || state.timer.state === 'idle') display.textContent = idleTimerText();
+    };
     return box;
   }
 
@@ -419,10 +429,12 @@
     }
     if (panelRefs.timerDisplay) {
       var left = liveSecondsLeft(state.timer, elapsed());
-      panelRefs.timerDisplay.textContent = state.timer && state.timer.state === 'paused'
+      var timerState = state.timer && state.timer.state;
+      var timeUp = timerState === 'running' && left <= 0;
+      panelRefs.timerDisplay.textContent = timerState === 'paused'
         ? '일시정지 · ' + formatClock(state.timer.remaining_seconds)
-        : (state.timer && state.timer.state === 'running' ? formatClock(left) : '00:00');
-      panelRefs.timerDisplay.className = 'toolkit-timer-display' + (left <= 0 && state.timer && state.timer.state === 'running' ? ' done' : '');
+        : (timerState === 'running' ? (timeUp ? '시간 끝' : formatClock(left)) : idleTimerText());
+      panelRefs.timerDisplay.className = 'toolkit-timer-display' + (timeUp ? ' done' : '');
     }
     if (panelRefs.focusStatus) {
       panelRefs.focusStatus.textContent = focusVisible(state.focus, elapsed())

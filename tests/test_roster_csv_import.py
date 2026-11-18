@@ -460,20 +460,26 @@ class ClientCsvEncodingTests(unittest.TestCase):
     def test_client_decodes_csv_as_strict_utf8_before_any_request(self):
         source = (ROOT / "학생용_프로그램" / "essay.js").read_text(encoding="utf-8")
         self.assertIn("new TextDecoder('utf-8',{fatal:true})", source)
+        self.assertIn("new TextDecoder('euc-kr',{fatal:true})", source)
         self.assertNotIn("await selected.text()", source)
 
         start = source.index("fileInput.onchange=async()=>{")
         end = source.index("const box=card(parent,'학생 목록')", start)
         handler = source[start:end]
         self.assertIn("resetPreview();csvText='';fileInput.value='';", handler)
-        self.assertIn("CP949/EUC-KR 파일은 지원하지 않습니다", handler)
-        # The decode failure path must return before headers/preview logic; no
-        # roster-import-preview or roster-import-apply request is reachable.
-        catch_at = handler.index("catch{")
-        return_at = handler.index("return;", catch_at)
+        # UTF-8 (fatal) first, EUC-KR (fatal) only after it fails; the file is
+        # rejected only when both fail, and that path returns before headers/preview.
+        self.assertLess(handler.index("new TextDecoder('utf-8'"), handler.index("new TextDecoder('euc-kr'"))
+        self.assertIn("한글(EUC-KR) 파일로 읽었습니다.", handler)
+        self.assertIn("엑셀에서 'CSV UTF-8'로 다시 저장해 보세요.", handler)
+        self.assertNotIn("지원하지 않습니다", handler)
+        euckr_at = handler.index("new TextDecoder('euc-kr'")
+        inner_catch_at = handler.index("catch{", euckr_at)
+        return_at = handler.index("return;", inner_catch_at)
         self.assertLess(return_at, handler.index("const headers="))
-        self.assertNotIn("roster-import-preview", handler[catch_at:return_at])
-        self.assertNotIn("roster-import-apply", handler[catch_at:return_at])
+        self.assertIn("resetPreview();csvText='';fileInput.value='';", handler[inner_catch_at:return_at])
+        self.assertNotIn("roster-import-preview", handler[euckr_at:return_at])
+        self.assertNotIn("roster-import-apply", handler[euckr_at:return_at])
 
 
 class ExportPermissionTests(unittest.TestCase):

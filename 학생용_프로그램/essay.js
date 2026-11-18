@@ -2805,7 +2805,8 @@ async function dashboard(parent) {
 async function classView(parent) {
   const classForm=open=>{
     const form=foldCard(parent,'새 학급 만들기',open);
-    const name=field(form,'학급명','name'),grade=field(form,'학년','grade'),section=field(form,'반','section');
+    const name=field(form,'학급명','name'),grade=field(form,'학년','grade','','select'),section=field(form,'반','section');
+    option(grade,'','선택 안 함');GRADE_OPTIONS.forEach(([v,label])=>option(grade,v,label));
     form.append(button('학급 저장',async()=>{const r=await api('class',{name:name.value,grade:grade.value,section:section.value});setClassId(r.id);await refresh();render('classes');notice('학급을 만들었습니다.');}));
   };
   const readRosterRow=s=>{
@@ -2835,7 +2836,7 @@ async function classView(parent) {
   if(isCloudMode()){
     const holder=el('div'),importer=foldCard(holder,'학생 명부 CSV 가져오기');
     csvCard=importer.parentElement;
-    empty(importer,'UTF-8 CSV의 이름·번호 열을 선택해 먼저 미리보기합니다. UTF-8이 아닌 파일(CP949/EUC-KR)은 지원하지 않습니다. 미리보기에서는 명부가 바뀌지 않으며, 오류·충돌 행을 고치고 확인해야 반영됩니다.');
+    empty(importer,'UTF-8 CSV의 이름·번호 열을 선택해 먼저 미리보기합니다. UTF-8과 한글(EUC-KR) CSV를 읽을 수 있습니다. 미리보기에서는 명부가 바뀌지 않으며, 오류·충돌 행을 고치고 확인해야 반영됩니다.');
     const fileInput=field(importer,'CSV 파일','rosterCsv','','file');
     fileInput.accept='.csv,text/csv';
     const mappingRow=el('div',null,{className:'grid'});
@@ -2935,22 +2936,30 @@ async function classView(parent) {
         importStatus.textContent='CSV 파일을 읽지 못했습니다.';
         return;
       }
+      let readAsEucKr=false;
       try{
-        // Strict UTF-8: a CP949/EUC-KR file (or any malformed byte sequence)
-        // must fail here, before any preview/apply request or garbled preview.
+        // Strict UTF-8 first; a malformed sequence falls back to strict EUC-KR
+        // (CP949 in browsers). Only when both fail is the file rejected, before
+        // any preview/apply request or garbled preview.
         csvText=new TextDecoder('utf-8',{fatal:true}).decode(buffer);
       }catch{
-        resetPreview();csvText='';fileInput.value='';
-        importStatus.textContent='CSV 파일을 UTF-8로 읽지 못했습니다. 문자 인코딩이 UTF-8인지 확인해 주세요. CP949/EUC-KR 파일은 지원하지 않습니다.';
-        return;
+        try{
+          csvText=new TextDecoder('euc-kr',{fatal:true}).decode(buffer);
+          readAsEucKr=true;
+        }catch{
+          resetPreview();csvText='';fileInput.value='';
+          importStatus.textContent="CSV 파일을 읽지 못했습니다. 엑셀에서 'CSV UTF-8'로 다시 저장해 보세요.";
+          return;
+        }
       }
+      const encodingNote=readAsEucKr?'한글(EUC-KR) 파일로 읽었습니다. ':'';
       const headers=csvHeaders(csvText);
       fillColumns(nameColumn,headers);fillColumns(numberColumn,headers);
       const nameAliases=['이름','성명','학생명','학생 이름'],numberAliases=['번호','학번','반번호','학생번호'];
       nameColumn.value=headers.find(header=>nameAliases.includes(header))||'';
       numberColumn.value=headers.find(header=>numberAliases.includes(header))||'';
-      if(!headers.length){importStatus.textContent='CSV 첫 줄에서 열 이름을 찾지 못했습니다.';return;}
-      importStatus.textContent='열 이름을 확인하고 미리보기를 눌러 주세요.';
+      if(!headers.length){importStatus.textContent=encodingNote+'CSV 첫 줄에서 열 이름을 찾지 못했습니다.';return;}
+      importStatus.textContent=encodingNote+'열 이름을 확인하고 미리보기를 눌러 주세요.';
     };
   }
   const box=card(parent,'학생 목록'),rosterList=el('div',null,{className:'roster-list'}),students=await api('students?class_id='+classId);

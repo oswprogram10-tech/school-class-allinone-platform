@@ -243,6 +243,20 @@ class ClassroomDataService:
                            "period": period, "students": [{"id": s["id"], "name": s["name"]} for s in students]})
         return {"classes": result, "verified_at": datetime.now(timezone.utc).isoformat()}
 
+    @staticmethod
+    def _number_key(value):
+        value = str(value or "").strip()
+        return str(int(value)) if value.isascii() and value.isdigit() else value
+
+    def _ensure_number_free(self, class_id, number, exclude_id=None):
+        key = self._number_key(number)
+        if not key:
+            return
+        for student_id, row in self._existing_roster(class_id).items():
+            if student_id != exclude_id and self._number_key(row["number"]) == key:
+                raise IdentityError(f"같은 반에 {number.strip()}번 학생이 이미 있습니다. 다른 번호를 넣어 주세요.",
+                                    409, "STUDENT_NUMBER_TAKEN")
+
     def save_student(self, actor, payload, *, migration_id=None):
         uid = self._teacher_uid(actor)
         class_id = _safe_id(payload.get("class_id"), "학급")
@@ -256,6 +270,10 @@ class ClassroomDataService:
             student_id = _safe_id(student_id, "학생")
             student_ref = self.db.collection("students").document(student_id)
             member_ref = self.db.collection("classMemberships").document(class_id + "__" + student_id)
+            current_member = member_ref.get()
+            current_number = (current_member.to_dict() or {}).get("number") if current_member.exists else None
+            if self._number_key(current_number) != self._number_key(number):
+                self._ensure_number_free(class_id, number, student_id)
             transaction = self.db.transaction()
 
             @self.identity._transactional
@@ -286,6 +304,8 @@ class ClassroomDataService:
                 if student.get("migration_id") != migration_id or not member.exists or (member.to_dict() or {}).get("active") is not True:
                     raise IdentityError("기존 학생과 충돌했습니다.", 409, "MIGRATION_CONFLICT")
                 return {"id": student_id, "login": student.get("login")}
+        if not migration_id:
+            self._ensure_number_free(class_id, number)
         login = "s-" + student_id[:16]
         code, credential_fields = self.identity.new_student_access_code(student_id)
         created = datetime.now(timezone.utc)

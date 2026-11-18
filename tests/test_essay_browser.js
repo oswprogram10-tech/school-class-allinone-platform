@@ -1434,6 +1434,45 @@ test('Classroom Toolkit UI: teacher panel names class, ticks timer DOM-only, and
   assert.deepEqual(state.board.strokes, []);
 });
 
+test('Classroom Toolkit UI: idle timer shows the minutes field as a clock and a finished timer says time is up', async () => {
+  const state = {
+    class_id: 'c1', class_name: '5학년 1반', server_now: '2026-10-19T00:00:00+00:00',
+    timer: { state: 'idle', active: false, duration_seconds: 0, remaining_seconds: 0, seconds_left: 0, ends_at: null, revision: 1 },
+    focus: { active: false, message: '', page_scope: 'all', seconds_left: 0, ends_at: null, revision: 1 },
+    board: { strokes: [], revision: 1 }, picker: { roster: [], excluded_ids: [], last_picked_id: null, revision: 1 },
+  };
+  const h = toolkitHarness('teacher', async (url) => {
+    if (url.includes('session')) return { ok: true, json: async () => ({ id: 't1', role: 'teacher' }) };
+    if (url.includes('toolkit-state')) return { ok: true, json: async () => JSON.parse(JSON.stringify(state)) };
+    return { ok: true, json: async () => ({}) };
+  });
+  const T = h.context.window.EssayToolkit;
+  vm.runInContext("classId='c1';", h.context);
+  await T.ready;
+  await vm.runInContext("window.EssayToolkit.refresh()", h.context);
+  await T.open();
+  const display = all(h.body).find(n => (n.className || '').includes('toolkit-timer-display'));
+  const minutes = all(h.body).find(n => (n.className || '').includes('toolkit-minutes'));
+  assert.equal(display.textContent, '05:00', 'idle shows the default minutes, not 00:00');
+  minutes.value = '12';
+  minutes.dispatchEvent({ type: 'input' });
+  assert.equal(display.textContent, '12:00', 'editing the minutes updates the idle display');
+  minutes.value = '';
+  minutes.dispatchEvent({ type: 'input' });
+  assert.equal(display.textContent, '00:00', 'an empty minutes field shows 00:00');
+
+  // A running timer whose time has run out says so and carries the done class.
+  state.timer = { state: 'running', active: true, duration_seconds: 60, remaining_seconds: 0, seconds_left: 0, ends_at: '2026-10-19T00:00:00+00:00', revision: 2 };
+  await vm.runInContext("window.EssayToolkit.refresh()", h.context);
+  assert.equal(display.textContent, '시간 끝');
+  assert.ok(display.className.includes('done'));
+  // A paused timer keeps its remaining time.
+  state.timer = { state: 'paused', active: true, duration_seconds: 60, remaining_seconds: 42, seconds_left: 42, ends_at: null, revision: 3 };
+  await vm.runInContext("window.EssayToolkit.refresh()", h.context);
+  assert.equal(display.textContent, '일시정지 · 00:42');
+  assert.ok(!display.className.includes('done'));
+});
+
 test('Classroom Toolkit UI: student receiver shows focus guide, auto-clears on expiry, and badges the timer', async () => {
   const views = [{
     class_id: 'c1',
@@ -2006,6 +2045,10 @@ test('Teacher work UI: classView lists students before the forms and folds class
   const creation=foldDetails(h.elements.workspace,'새 학급 만들기');
   assert.ok(creation,'class creation fold exists');
   assert.equal(creation.open,false,'class creation starts folded when a class is selected');
+  const gradeSelect=all(creation).find(n=>n.tagName==='SELECT'&&n.name==='grade');
+  assert.ok(gradeSelect,'class grade is a select, not free text');
+  const gradeOptions=all(gradeSelect).filter(n=>n.tagName==='OPTION').map(n=>[n.value,n.textContent]);
+  assert.deepEqual(gradeOptions,[['','선택 안 함'],['1','초1'],['2','초2'],['3','초3'],['4','초4'],['5','초5'],['6','초6']]);
   const rows=all(h.elements.workspace).filter(n=>(n.className||'').split(' ').includes('roster-row'));
   assert.equal(rows.length,2);
   rows.forEach(row=>{

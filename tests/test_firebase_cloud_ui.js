@@ -1056,6 +1056,9 @@ async function test(name,fn){await fn();checkNames.push(name);}
     h.set('focus-session-state',{active:false});let started=null;
     h.set('focus-session-start',({data})=>{started=data;return {active:true};});
     await h.run("openUtilityPanel('class-focus','수업하기','집중 모드')");await tick();
+    {const btn=label=>view.querySelectorAll('button').find(n=>n.textContent===label);
+     assert.equal(btn('수업 집중 모드 시작').hidden,false);assert.equal(btn('수업 집중 모드 종료').hidden,true);
+     assert.equal(view.querySelector('[name="focusAssignment"]').disabled,false);}
     const assignment=view.querySelector('[name="focusAssignment"]');assert.ok(assignment);assignment.value='a1';
     const start=view.querySelectorAll('button').find(n=>n.textContent==='수업 집중 모드 시작');assert.ok(start);
     await start.click();await tick();assert.equal(started.activity_type,'assignment');assert.equal(started.activity_id,'a1');
@@ -1072,6 +1075,24 @@ async function test(name,fn){await fn();checkNames.push(name);}
     assert.deepEqual(help,{class_id:'c1',context_type:'assignment',context_id:'a1'});
     await b('지금 과제 열기').click();await tick();assert.equal(s.context.openedAssignment,'a1');
     assert.deepEqual(s.failures,[]);
+  });
+  await test('Y1-5: focus mode shows only the start button, or only the end button with locked settings',async()=>{
+    const h=harness(), view=h.run("$('workspace')");
+    h.set('focus-session-state',{active:true,activity_type:'custom',activity_title:'조용히 읽기',instruction_note:'25분간 읽어요'});
+    await h.run("openUtilityPanel('class-focus','수업하기','집중 모드')");await tick();
+    const btn=(root,label)=>{const n=root.querySelectorAll('button').find(x=>x.textContent===label);assert.ok(n,'Missing '+label);return n;};
+    assert.equal(btn(view,'수업 집중 모드 시작').hidden,true);
+    assert.equal(btn(view,'수업 집중 모드 종료').hidden,false);
+    for(const name of ['focusType','focusAssignment','focusTitle'])assert.equal(view.querySelector(`[name="${name}"]`).disabled,true,name);
+    assert.equal(view.querySelectorAll('textarea')[0].disabled,true);
+    assert.equal(view.querySelectorAll('input').find(n=>n.type==='number').disabled,true);
+    const idle=harness(), iv=idle.run("$('workspace')");
+    idle.set('focus-session-state',{active:false});
+    await idle.run("openUtilityPanel('class-focus','수업하기','집중 모드')");await tick();
+    assert.equal(btn(iv,'수업 집중 모드 시작').hidden,false);
+    assert.equal(btn(iv,'수업 집중 모드 종료').hidden,true);
+    assert.equal(iv.querySelector('[name="focusType"]').disabled,false);
+    assert.deepEqual(h.failures,[]);assert.deepEqual(idle.failures,[]);
   });
   await test('teacher menu: every module item is filed into the task-based groups',async()=>{
     const h=harness();

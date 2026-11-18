@@ -241,10 +241,15 @@
 
       const titleInput = el('input', null, {value: data.title || '', placeholder:'예: 초등 과학 - 증발 탐구 퀘스트'});
       const subjectInput = el('input', null, {value: data.subject || '과학'});
+      const subjectListId = 'material-subject-options';
+      subjectInput.setAttribute('list', subjectListId);
+      const subjectList = el('datalist', null, {id: subjectListId});
+      SUBJECT_OPTIONS.forEach(name => subjectList.append(el('option', null, {value: name})));
       const descInput = el('textarea', null, {value: data.description || '', rows: 2, placeholder:'탐구 상황과 목표 설명'});
 
       box.append(labelled('자료 제목', titleInput));
       box.append(labelled('교과', subjectInput));
+      box.append(subjectList);
       box.append(labelled('자료 설명', descInput));
 
       const nodesSection = el('div', null, {style:'display:grid;gap:12px;margin-top:10px;'});

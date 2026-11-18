@@ -163,6 +163,10 @@
       } catch (e) { showError(e); }
     });
 
+    // Hidden until the first status arrives so neither button flashes.
+    startBtn.hidden = true;
+    endBtn.hidden = true;
+    const settingInputs = [typeSelect, assignmentSelect, titleInput, noteInput, durInput];
     actButtons.append(startBtn, endBtn);
     configCard.append(actButtons);
 
@@ -179,7 +183,12 @@
         return;
       }
 
-      if (st && st.active) {
+      const running = !!(st && st.active);
+      startBtn.hidden = running;
+      endBtn.hidden = !running;
+      settingInputs.forEach(input => { input.disabled = running; });
+
+      if (running) {
         statusDiv.className = 'focus-status-box';
         statusDiv.append(el('div', '진행 중인 집중 세션', {className:'focus-status-kicker'}));
         statusDiv.append(el('div', st.activity_title, {className:'focus-status-title'}));
