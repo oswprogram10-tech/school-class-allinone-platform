@@ -147,6 +147,10 @@ class FirebaseFoundationTests(unittest.TestCase):
         self.assertNotIn(b"pdfFrame.src = `/api/inquiry/file-download", teacher_bundle)
         self.assertNotIn(b"inq-activitiesSection", student_bundle)
         self.assertIn(b"inq-activitiesSection", teacher_bundle)
+        # X5b: the online vote screen is teacher-only and never reaches the student bundle.
+        self.assertIn(b"ThinkGrowVoteUi = {rouletteTargetAngle", teacher_bundle)
+        self.assertNotIn(b"/cloud-vote-ui.js", student_bundle)
+        self.assertNotIn(b"ThinkGrowVoteUi = {rouletteTargetAngle", student_bundle)
         self.assertNotIn("교사용_프로그램/game-content.html", names)
         self.assertNotIn("교사용_프로그램/game-content.js", names)
         self.assertNotIn("학생용_프로그램/game-content.html", names)

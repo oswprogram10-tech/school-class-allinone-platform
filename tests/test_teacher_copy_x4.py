@@ -31,6 +31,8 @@ TEACHER_FILES = [
     CLOUD / 'cloud-interactive-materials-ui.js',
     CLOUD / 'cloud-class-focus-ui.js',
     CLOUD / 'cloud-guardian-teacher-ui.js',
+    # X5b
+    CLOUD / 'cloud-vote-ui.js',
 ]
 
 BANNED_WORDS = [

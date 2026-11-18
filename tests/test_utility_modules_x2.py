@@ -19,6 +19,8 @@ MODULE_FILES = [
     "cloud-guardian-teacher-ui.js",
     "cloud-interactive-materials-ui.js",
     "cloud-wellbeing-ui.js",
+    # X5b
+    "cloud-vote-ui.js",
 ]
 # external-links hangs off classView/studentHome and has no openUtilityPanel wrapper.
 NO_UTILITY_PANEL = {"cloud-external-links-ui.js"}
