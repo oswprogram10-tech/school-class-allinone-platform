@@ -7,7 +7,7 @@ from pathlib import Path
 from scripts.firebase_prepare import prepare
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_DIRS = ("교사용_프로그램", "학생용_프로그램", "게임_서버", "서버/installed_modules", "cloud/site", "cloud/game-origin")
+SOURCE_DIRS = ("교사용_프로그램", "학생용_프로그램", "게임_서버", "서버/installed_modules", "cloud/site")
 SOURCE_FILES = ("cloud/game_origin.json",)
 
 
