@@ -525,7 +525,7 @@ async function test(name,fn){await fn();checkNames.push(name);}
     // AI providers and retention/deletion moved to 설정 → 계정·데이터·백업.
     h.set('policy',{approved:true});h.set('library',[]);h.set('privacy-requests',[]);h.set('audit',[]);h.set('archived-classes',[]);
     await h.run('recordsView(mount)');await tick();
-    assert.match(h.mount.textContent,/OpenAI, Claude, Gemini/);assert.match(h.mount.textContent,/보존 기간: 미설정/);assert.doesNotMatch(h.mount.textContent,/\[object Object\]|백업은 영구 보존됩니다|보존 기간: 365일/);
+    assert.doesNotMatch(h.mount.textContent,/OpenAI, Claude, Gemini|AI 연결 설정/);assert.equal((h.mount.textContent.match(/AI 연결 상태/g)||[]).length,1);assert.match(h.mount.textContent,/AI 연결 키는 여기에서만 넣고 바꿉니다\./);assert.match(h.mount.textContent,/보존 기간: 미설정/);assert.doesNotMatch(h.mount.textContent,/\[object Object\]|백업은 영구 보존됩니다|보존 기간: 365일/);
     assert.equal(h.field('ret_days').value,'');
     h.mount.replaceChildren();await h.run('stage4View(mount)');await tick();assert.ok(h.nodes('td').length>0);
     assert.doesNotMatch(h.mount.textContent,/OpenAI, Claude, Gemini|보존 기간/);

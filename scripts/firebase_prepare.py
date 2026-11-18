@@ -123,7 +123,7 @@ def essay_bundle(root, teacher):
                     module["source"],
                     "policyApproved.checked=savedSetup.policy.approved===true;",
                     "policyApproved.checked=savedSetup.policy.approved===true;"
-                    "const cloudApproval=cloudApprovalFields(pages[2],savedSetup);",
+                    "const cloudApproval=cloudApprovalFields(pages[1],savedSetup);",
                     "essay setup policy approval")
                 module["source"] = must_replace(
                     module["source"],

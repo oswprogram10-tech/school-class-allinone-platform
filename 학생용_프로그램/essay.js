@@ -4169,7 +4169,7 @@ async function recordsView(parent) {
 
   if(typeof operationsView==='function')await operationsView(parent,{data,ai,records});
   // AI connection, online backup and data retention each have one home: this page.
-  if(role==='teacher'&&typeof stage4AiProviderCard==='function')stage4AiProviderCard(ai);
+  if(role==='teacher'&&!isCloudMode()&&typeof stage4AiProviderCard==='function')stage4AiProviderCard(ai);
   if(role==='teacher'&&typeof cloudBackupPanel==='function'){try{await cloudBackupPanel(records);}catch(error){showError(error);}}
   if(role==='teacher'&&classId&&typeof stage4RetentionCard==='function')stage4RetentionCard(records,classId);
   data.append(el('p','학생 기록은 과제별 제출 현황과 학생 홈에서 확인합니다. 점수 수정과 공개 작업은 변경 이력으로 보관합니다.',{className:'muted'}));

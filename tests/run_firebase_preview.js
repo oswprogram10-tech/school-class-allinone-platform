@@ -237,7 +237,6 @@ async function unusedPort() {
       throw error;
     }finally{page.off('request',onSetupRequest);page.off('response',onSetupResponse);}
     await page.getByRole('button',{name:'다음 단계',exact:true}).click();
-    await page.getByRole('button',{name:'다음 단계',exact:true}).click();
     await page.getByRole('heading',{name:'온라인 사용에 필요한 학교 확인'}).waitFor();
     assert.equal(await page.locator('select[name=overseas_storage]').inputValue(),'pending');
     await page.getByRole('button',{name:'임시 저장하고 나중에 설정'}).click();

@@ -141,7 +141,7 @@ class TeacherCopyX4Test(unittest.TestCase):
 
     def test_long_help_uses_helpnote(self):
         setup = (APP / 'essay-setup.js').read_text(encoding='utf-8')
-        self.assertIn("helpNote(pages[2],'보유 기간은 앱이 대신 정하지 않습니다.", setup)
+        self.assertIn("helpNote(pages[1],'보유 기간은 앱이 대신 정하지 않습니다.", setup)
         toolkit = (APP / 'essay-toolkit.js').read_text(encoding='utf-8')
         self.assertIn('helpNote(box, scopeShort, scopeLong)', toolkit)
 

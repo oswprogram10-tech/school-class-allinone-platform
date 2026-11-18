@@ -747,7 +747,7 @@ async function operationsView(parent, groups) {
   const providerName=({openai:'OpenAI',anthropic:'Claude',gemini:'Gemini'})[settings.provider_id]||'AI';
   const modelLine=el('p');
   modelLine.append(document.createTextNode('사용할 모델 · '),el('span',settings.model||'아직 정하지 않음',{className:'settings-model-name'}));
-  add(statusBox,el('p','내 '+providerName+' 계정 · '+(settings.configured?'AI 연결 설정됨':'AI 연결 설정 안 됨')+' · '+(settings.enabled?'사용 설정됨':'비활성화')+' · '+(settings.policy_approved?'외부 전송 확인 기록':'외부 전송 미확정')),modelLine,el('p','AI 제공자에게 보낸 답안은 제공자 쪽에 일정 기간 보관될 수 있습니다. 학교의 외부 전송 승인과 계약 조건을 먼저 확인해 주세요.'),el('p','내 운영 설정의 4단계에서 OpenAI·Claude·Gemini 중 제공자를 선택하고 개인 키·모델을 설정합니다. 키는 서버에 암호화하고 원문을 다시 반환하지 않습니다.'));
+  add(statusBox,el('p','내 '+providerName+' 계정 · '+(settings.configured?'AI 연결 설정됨':'AI 연결 설정 안 됨')+' · '+(settings.enabled?'사용 설정됨':'비활성화')+' · '+(settings.policy_approved?'외부 전송 확인 기록':'외부 전송 미확정')),modelLine,el('p','AI 제공자에게 보낸 답안은 제공자 쪽에 일정 기간 보관될 수 있습니다. 학교의 외부 전송 승인과 계약 조건을 먼저 확인해 주세요.'),el('p',(isCloudMode()?'설정 → AI·개인정보 → AI 연결 상태에서':'내 운영 설정의 3단계에서')+' OpenAI·Claude·Gemini 중 제공자를 선택하고 개인 키·모델을 설정합니다. 키는 서버에 암호화하고 원문을 다시 반환하지 않습니다.'));
   const policy=await api('policy'),box=card(aiHost,'학교 개인정보 처리 안내·승인 설정'),fields={};
   [['purpose','수집 목적'],['items','처리 항목'],['retention','보유 기간'],['contact','열람·정정·삭제 문의 담당'],['deletion_procedure','삭제 승인·처리 절차'],['backup_retention','백업 보유 기간·삭제 절차'],['consent_procedure','필요 동의·법정대리인 확인 절차'],['ai_review','OpenAI·Claude·Gemini 계약·보관·전송 범위 검토 기록']].forEach(([k,label])=>fields[k]=field(box,label,k,policy[k]||'','textarea'));
   fields.confirmation_note=field(box,'정책 확인 근거 (학교 안내·담당자 확인 등)','confirmation_note',policy.confirmation_note||'','textarea');

@@ -5589,7 +5589,7 @@ body.teacher-work-view #workspace .settings-model-name { font-family: var(--tg-m
 
 body.teacher-work-view #workspace .setup-steps {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin: 0 0 var(--tg-space-4);
   padding: 0;
@@ -5640,6 +5640,9 @@ body.teacher-work-view #workspace .setup-progress-text {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+body.teacher-work-view #workspace .setup-optional { margin: var(--tg-space-4) 0 0; }
+body.teacher-work-view #workspace .setup-optional > summary { font-weight: 700; color: var(--tg-accent-text); padding: 6px 0; }
+body.teacher-work-view #workspace .setup-optional[open] > summary { margin-bottom: var(--tg-space-3); }
 body.teacher-work-view #workspace .setup-controls {
   justify-content: flex-end;
   margin-top: var(--tg-space-4);

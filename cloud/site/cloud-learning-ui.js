@@ -159,13 +159,13 @@ const CloudLearningUI = (() => {
       const [settings, providers] = await Promise.all([api('ai-settings'), api('ai-providers')]);
       const modelLine=el('p');
       modelLine.append(document.createTextNode('사용할 모델 · '),el('span',settings.model||'아직 정하지 않음',{className:'settings-model-name'}));
-      add(box, el('p', (settings.configured?'키·모델 설정됨':'키·모델 미설정') + ' · ' + (settings.enabled?'사용 설정됨':'비활성화')),
+      add(box, el('p', 'AI 연결 키는 여기에서만 넣고 바꿉니다.'), el('p', (settings.configured?'키·모델 설정됨':'키·모델 미설정') + ' · ' + (settings.enabled?'사용 설정됨':'비활성화')),
         el('p', '현재 제공자: ' + (providers.find(p=>p.provider_id===settings.provider_id)?.name || settings.provider_id || '미설정')),
         modelLine,
         el('p', settings.policy_approved?'학교 외부 전송 정책 확인됨':'학교 외부 전송 정책 확인이 필요함'),
-        el('p', '키는 서버에서 교사 계정별로 암호화하며 화면에 다시 표시하지 않습니다. 실제 전송에는 학교 정책·학생별 허용 기록과 매번 교사의 전송 확인이 필요합니다.'));
+        el('p', '키는 서버에서 암호화해 보관하며 화면에 다시 보이지 않습니다. AI에 자료를 보낼 때는 학교 정책 확인과 교사의 전송 확인이 필요합니다.'));
       const provider=field(box,'AI 제공자','aiProvider',settings.provider_id||'openai','select');
-      providers.forEach(p=>option(provider,p.provider_id,p.name+' · '+(p.has_key?'키 등록됨':'키 없음')));
+      providers.forEach(p=>option(provider,p.provider_id,p.name+' · '+(p.has_key?'키 등록됨':'키 없음')));provider.value=settings.provider_id||'openai';
       const model=field(box,'모델 이름 (제공자가 안내한 ID)','aiModel',settings.model||providers.find(p=>p.provider_id==='openai')?.default_model||'');
       const key=field(box,'새 AI 연결 키 (키 교체 시에만 입력)','aiKey','','password'); key.autocomplete='new-password'; key.spellcheck=false;
       const enabled=field(box,'이 제공자 사용','aiEnabled','','select'); option(enabled,'true','사용'); option(enabled,'false','사용 안 함'); enabled.value=settings.enabled?'true':'false';
