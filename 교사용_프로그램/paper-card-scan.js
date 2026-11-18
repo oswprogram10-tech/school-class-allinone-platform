@@ -339,18 +339,68 @@
     setStatus('scan-status', message, 'error');
   }
 
+  // ------------------------------------------------------------ QR detector
+  // Browsers with BarcodeDetector use it as before. Others load the bundled
+  // polyfill (same origin, including its .wasm) only when scanning is first used.
+  const POLYFILL_URL = 'vendor/barcode-detector/polyfill.js';
+  const WASM_URL = 'vendor/barcode-detector/zxing_reader.wasm';
+  let detectorPromise = null;
+
+  function loadPolyfillScript() {
+    return new Promise((resolve, reject) => {
+      const tag = document.createElement('script');
+      tag.src = new URL(POLYFILL_URL, location.href).href;
+      tag.onload = () => resolve();
+      tag.onerror = () => reject(new Error('polyfill load failed'));
+      document.head.appendChild(tag);
+    });
+  }
+
+  function ensureQrDetector() {
+    if (typeof BarcodeDetector === 'function') return Promise.resolve(BarcodeDetector);
+    if (!detectorPromise) {
+      detectorPromise = (async () => {
+        try {
+          await loadPolyfillScript();
+          if (typeof BarcodeDetector !== 'function' || !window.BarcodeDetectionAPI
+            || typeof window.BarcodeDetectionAPI.prepareZXingModule !== 'function') return null;
+          // Must run before the first detect(): the default fetches the wasm from a CDN.
+          window.BarcodeDetectionAPI.prepareZXingModule({ overrides: {
+            locateFile: (path, prefix) => path.endsWith('.wasm')
+              ? new URL(WASM_URL, location.href).href : prefix + path } });
+          return BarcodeDetector;
+        } catch (error) {
+          return null;
+        }
+      })();
+    }
+    return detectorPromise.then(ctor => {
+      if (!ctor) detectorPromise = null;
+      return ctor;
+    });
+  }
+
+  async function getDetector() {
+    if (state.detector) return state.detector;
+    const needsLoad = typeof BarcodeDetector !== 'function';
+    if (needsLoad) setStatus('scan-status', 'QR 인식 준비 중…', '');
+    const Ctor = await ensureQrDetector();
+    if (!Ctor) {
+      setStatus('scan-status', '이 기기에서 QR 인식을 준비하지 못했습니다. 카드 번호를 직접 입력해 주세요.', 'error');
+      return null;
+    }
+    state.detector = new Ctor({ formats: ['qr_code'] });
+    return state.detector;
+  }
+
   async function startCamera() {
     if (state.scanning) return;
     if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
       setStatus('scan-status', '이 브라우저에서는 카메라를 사용할 수 없습니다. 수동 입력을 사용해 주세요.', 'error');
       return;
     }
-    if (typeof BarcodeDetector !== 'function') {
-      setStatus('scan-status', '이 브라우저는 카메라 QR 감지(BarcodeDetector)를 지원하지 않습니다. 수동 입력을 사용해 주세요.', 'error');
-      return;
-    }
     try {
-      state.detector = state.detector || new BarcodeDetector({ formats: ['qr_code'] });
+      if (!await getDetector()) return;
       state.stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: { ideal: 'environment' } },
         audio: false
@@ -398,12 +448,8 @@
 
   async function readImage(file) {
     if (!file) return;
-    if (typeof BarcodeDetector !== 'function') {
-      setStatus('scan-status', '이미지 파일 읽기는 BarcodeDetector 지원 브라우저에서만 됩니다. 수동 입력을 사용해 주세요.', 'error');
-      return;
-    }
     try {
-      state.detector = state.detector || new BarcodeDetector({ formats: ['qr_code'] });
+      if (!await getDetector()) return;
       const bitmap = await createImageBitmap(file);
       const codes = await state.detector.detect(bitmap);
       bitmap.close?.();
@@ -721,12 +767,7 @@
   window.addEventListener('beforeunload', stopCamera);
 
   async function boot() {
-    const supported = typeof BarcodeDetector === 'function';
-    $('support-note').textContent = supported
-      ? '이 브라우저는 BarcodeDetector를 지원합니다. 카메라 또는 이미지 파일로 QR을 읽을 수 있습니다.'
-      : '이 브라우저는 BarcodeDetector를 지원하지 않습니다. 수동 입력을 사용하거나 지원 브라우저(최신 Chromium 계열 등)에서 열어 주세요. 카메라·이미지 버튼은 비활성화됩니다.';
-    $('start-camera').disabled = !supported;
-    $('card-image').disabled = !supported;
+    $('support-note').textContent = '카메라 또는 이미지 파일로 카드 QR을 읽을 수 있습니다. 읽지 못하면 카드 번호를 직접 입력해 주세요.';
 
     const saved = restoreLocal();
     await loadClasses();
