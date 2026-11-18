@@ -4,25 +4,25 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    .guardian-share-page{display:grid;gap:18px}.guardian-share-card{padding:20px;border:1px solid #dfe7ec;border-radius:14px;background:#fff}
-    .guardian-share-card h2,.guardian-share-card h3{margin:0 0 8px}.guardian-share-help{color:#687985;line-height:1.65;font-size:13px}
-    .guardian-share-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.guardian-share-page label{display:grid;gap:6px;font-size:13px;font-weight:650;color:#455762}
-    .guardian-share-page input,.guardian-share-page select,.guardian-share-page textarea{width:100%;min-height:40px;border:1px solid #d7e0e6;border-radius:8px;padding:9px 11px;font:inherit;background:#fff;color:#243440}
+    .guardian-share-page{display:grid;gap:18px}.guardian-share-card{padding:20px}
+    .guardian-share-card h2,.guardian-share-card h3{margin:0 0 8px}.guardian-share-help{color:var(--muted);line-height:1.65;font-size:13px}
+    .guardian-share-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.guardian-share-page label{display:grid;gap:6px;font-size:13px;font-weight:650;color:var(--ink)}
+    .guardian-share-page input,.guardian-share-page select,.guardian-share-page textarea{width:100%;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:inherit;background:var(--surface);color:var(--ink)}
     .guardian-share-page textarea{min-height:110px;resize:vertical;line-height:1.6}.guardian-share-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-    .guardian-share-link{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 0;border-top:1px solid #edf1f3}
-    .guardian-share-link p{margin:3px 0;color:#71808a;font-size:12px}.guardian-share-records{display:grid;gap:8px;margin:12px 0}.guardian-share-record{display:grid!important;grid-template-columns:20px 1fr;align-items:start;gap:8px!important;padding:10px;border-radius:9px;background:#f5f8f9;font-weight:400!important;line-height:1.55}
-    .guardian-share-record input{width:16px;min-height:16px;margin-top:3px}.guardian-share-record small{display:block;color:#71808a;font-weight:400}.guardian-share-empty{padding:12px;border-radius:9px;background:#f4f7f8;color:#78868e;font-size:13px}
-    .guardian-share-thread{display:grid;gap:10px;max-height:420px;overflow:auto;padding:12px;border:1px solid #e8edf0;border-radius:10px;background:#fafcfd}
-    .guardian-share-message{display:grid;gap:4px;padding:10px 12px;border-radius:9px;background:#fff;border:1px solid #e8edf0}
-    .guardian-share-message-body{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}.guardian-share-translation{padding:8px 10px;border-radius:8px;background:#eef5f7;border-left:3px solid #b7d3da}
-    .guardian-share-translation p{margin:3px 0 0;white-space:pre-wrap}.guardian-share-compose{margin-top:12px}.guardian-share-tools{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin-top:12px;padding:12px;border-radius:9px;background:#f5f8f9}
-    .guardian-share-tools label{min-width:170px}.guardian-share-check{display:flex!important;grid-template-columns:none!important;align-items:flex-start;gap:8px!important;font-weight:400!important;line-height:1.55;color:#546671!important;min-height:0!important}
-    .guardian-share-check input{width:16px!important;min-height:16px!important;margin-top:2px}.guardian-share-draft{display:grid;gap:8px;margin-top:12px;padding:12px;border:1px solid #d6e5e9;border-radius:9px;background:#f2f8f9}
+    .guardian-share-link{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
+    .guardian-share-link p{margin:3px 0;color:var(--muted);font-size:12px}.guardian-share-records{display:grid;gap:8px;margin:12px 0}.guardian-share-record{display:grid!important;grid-template-columns:20px 1fr;align-items:start;gap:8px!important;padding:10px;border-radius:9px;background:var(--surface-muted);font-weight:400!important;line-height:1.55}
+    .guardian-share-record input{width:16px;min-height:16px;margin-top:3px}.guardian-share-record small{display:block;color:var(--muted);font-weight:400}.guardian-share-empty{padding:12px;border-radius:9px;background:var(--surface-muted);color:var(--muted);font-size:13px}
+    .guardian-share-thread{display:grid;gap:10px;max-height:420px;overflow:auto;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-muted)}
+    .guardian-share-message{display:grid;gap:4px;padding:10px 12px;border-radius:9px;background:var(--surface);border:1px solid var(--line)}
+    .guardian-share-message-body{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}.guardian-share-translation{padding:8px 10px;border-radius:8px;background:var(--surface-muted);border-left:3px solid var(--line)}
+    .guardian-share-translation p{margin:3px 0 0;white-space:pre-wrap}.guardian-share-compose{margin-top:12px}.guardian-share-tools{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin-top:12px;padding:12px;border-radius:9px;background:var(--surface-muted)}
+    .guardian-share-tools label{min-width:170px}.guardian-share-check{display:flex!important;grid-template-columns:none!important;align-items:flex-start;gap:8px!important;font-weight:400!important;line-height:1.55;color:var(--muted)!important;min-height:0!important}
+    .guardian-share-check input{width:16px!important;min-height:16px!important;margin-top:2px}.guardian-share-draft{display:grid;gap:8px;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--surface-muted)}
     .guardian-share-warning{padding:9px 11px;border-radius:8px;background:#fff8e8;border:1px solid #f0dfb5;color:#6d5a2f;font-size:13px;line-height:1.6;margin:0}
-    .guardian-share-preview-text{margin:0;padding:10px;border:1px solid #d7e0e6;border-radius:8px;background:#fff;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:13px;line-height:1.6}
-    .guardian-share-draft-meta{margin:0;color:#5d707c;font-size:12px;line-height:1.6}
-    .guardian-share-draft h3{margin:0}.guardian-share-notice{display:grid;gap:8px;margin-top:12px;padding:14px;border:1px solid #e4ebef;border-radius:10px;background:#fbfdfe}
-    .guardian-share-notice h3{margin:0}.guardian-share-reply{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:7px 0;border-top:1px solid #edf2f4;font-size:13px}.guardian-share-reply span{color:#5d707c}.guardian-share-reply p{margin:0;flex-basis:100%;color:#687985;font-size:12px}
+    .guardian-share-preview-text{margin:0;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:13px;line-height:1.6}
+    .guardian-share-draft-meta{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+    .guardian-share-draft h3{margin:0}.guardian-share-notice{display:grid;gap:8px;margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-muted)}
+    .guardian-share-notice h3{margin:0}.guardian-share-reply{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:7px 0;border-top:1px solid var(--line);font-size:13px}.guardian-share-reply span{color:var(--muted)}.guardian-share-reply p{margin:0;flex-basis:100%;color:var(--muted);font-size:12px}
     @media(max-width:640px){.guardian-share-grid{grid-template-columns:1fr}.guardian-share-card{padding:16px}.guardian-share-link{grid-template-columns:1fr}}
   `;
   document.head.append(style);
@@ -46,12 +46,12 @@
       beforeNavigate = async()=>{};
       cleanup(); cleanup=()=>{};
     } catch (error) { showError(error); return; }
-    setNavContext('학급·설정','보호자 연결·주간 공유');
+    setNavContext(group, label);
     const root = $('workspace');
     if (!root) return;
     root.replaceChildren();
     const context = el('div', null, {className:'page-context'});
-    context.append(el('span','학급·설정'),el('span','/',{className:'context-separator'}),el('strong','보호자 연결·주간 공유'));
+    context.append(el('span',navContext.group),el('span','/',{className:'context-separator'}),el('strong',navContext.label));
     const content = el('div', null, {className:'utility-view guardian-share-page'});
     add(root, context, content);
     await renderGuardianSharing(content);
@@ -60,7 +60,7 @@
 
   function g(tag, text, props={}) { return el(tag,text,props); }
   function gCard(parent,title,description) {
-    const section=g('section',null,{className:'guardian-share-card'});
+    const section=g('section',null,{className:'card guardian-share-card'});
     section.append(g('h2',title));
     if(description) section.append(g('p',description,{className:'guardian-share-help'}));
     parent.append(section); return section;

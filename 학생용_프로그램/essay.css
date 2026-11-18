@@ -210,6 +210,10 @@ body.theme-high-contrast .traffic-light-btn.active {
 .voice-input-card { margin-top: 14px; background: var(--tg-surface-2); }
 .voice-input-card button.recording { background: var(--tg-danger); color: var(--tg-surface); animation: pulse 1.5s infinite; }
 @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
+.ai-authoring-head { gap: 12px; }
+.ai-authoring-head button { white-space: nowrap; flex-shrink: 0; }
+.ai-authoring-warning { background: var(--tg-warning-soft); border: 1px solid var(--tg-warning); color: var(--tg-text); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+.ai-authoring-warning-text { margin: 0 0 8px; font-weight: 600; }
 .privacy-disclaimer-box { background: var(--tg-warning-soft); border: 1px solid var(--tg-warning); border-radius: 8px; padding: 10px; margin-bottom: 12px; }
 .ocr-input-card { margin-top: 14px; background: var(--tg-accent-soft); border: 1px solid var(--tg-accent-text); }
 .support-profile-banner { background: var(--tg-accent-soft); border: 1px solid var(--tg-accent-text); border-radius: 10px; padding: 12px; margin-bottom: 14px; }
@@ -221,6 +225,7 @@ body.theme-high-contrast .touch-canvas-card,
 body.theme-high-contrast .voice-input-card,
 body.theme-high-contrast .ocr-input-card,
 body.theme-high-contrast .privacy-disclaimer-box,
+body.theme-high-contrast .ai-authoring-warning,
 body.theme-high-contrast .support-profile-banner,
 body.theme-high-contrast .voice-feedback-box,
 body.theme-high-contrast .peer-review-section,
@@ -5382,6 +5387,60 @@ body.teacher-work-view #workspace .problem-row-actions {
 }
 body.teacher-work-view #workspace .problem-row-actions > button { margin: 0; }
 
+body.teacher-work-view #workspace .problem-list-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 var(--tg-space-2);
+}
+body.teacher-work-view #workspace .problem-list-actions > button { margin: 0; }
+#workspace .problem-editor-card[hidden] { display: none !important; }
+body.teacher-work-view #workspace .problem-editor-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+body.teacher-work-view #workspace .problem-editor-head h2 { margin: 0; }
+body.teacher-work-view #workspace .problem-editor-head > button { margin: 0; }
+body.teacher-work-view #workspace .problem-fold,
+body.teacher-work-view #workspace .problem-archive-fold,
+body.teacher-work-view #workspace .assign-bundle-fold,
+body.teacher-work-view #workspace .problem-more-actions {
+  margin: var(--tg-space-2) 0;
+}
+body.teacher-work-view #workspace .problem-fold-body,
+body.teacher-work-view #workspace .problem-archive-body,
+body.teacher-work-view #workspace .assign-bundle-body,
+body.teacher-work-view #workspace .problem-more-body {
+  padding-top: var(--tg-space-1);
+}
+body.teacher-work-view #workspace .problem-more-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+body.teacher-work-view #workspace .problem-more-body > button { margin: 0; }
+body.teacher-work-view #workspace .problem-save-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: var(--tg-space-3);
+}
+body.teacher-work-view #workspace .problem-save-row > button { margin: 0; }
+body.teacher-work-view #workspace .problem-save-row > .problem-more-actions { margin: 0; flex-basis: 100%; }
+body.teacher-work-view #workspace .attachment-pending-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+body.teacher-work-view #workspace .attachment-pending-row > button { margin: 0; }
+
 /* Dangerous actions */
 body.teacher-work-view #workspace button.secondary.danger-action {
   color: var(--tg-danger);
@@ -6551,3 +6610,33 @@ body[data-role="teacher"]:not(.theme-high-contrast) #auth :focus-visible { outli
   body[data-role="teacher"]:not(.theme-high-contrast) #auth.login-shell { animation: none; }
   body[data-role="teacher"]:not(.theme-high-contrast) .login-panel summary::after { transition: none; }
 }
+
+/* Grading and publishing (card G) */
+body.teacher-work-view #workspace .assignment-bundle-card { padding: 16px 0 !important; }
+body.teacher-work-view #workspace .assignment-bundle-card > h3.assignment-bundle {
+  margin: 0 0 4px;
+  color: var(--tg-text);
+  font-size: 18px;
+  font-weight: 700;
+}
+body.teacher-work-view #workspace .assignment-bundle-card .assignment-row { padding: 10px 0 10px 16px; }
+body.teacher-work-view #workspace .assignment-bundle-card .assignment-main h3 { font-size: 16px; }
+.report-bulk-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 10px; }
+.report-bulk-bar > button { margin: 0; }
+.report-progress-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 10px; font-size: 13px; color: var(--tg-text-muted); }
+.report-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.report-legend-dot { display: inline-block; width: 12px; height: 12px; border: 1px solid var(--bp-ink); }
+.report-legend-dot.is-submitted { background: var(--chart-done); }
+.report-legend-dot.is-missing {
+  background-color: var(--tg-surface);
+  background-image: repeating-linear-gradient(135deg, var(--chart-miss) 0 3px, transparent 3px 6px);
+}
+.report-legend-dot.is-pending { background: var(--chart-pending); }
+.grade-position { margin: 0 0 8px; font-size: 13px; }
+.grade-level-guide { margin: 4px 0 12px; font-size: 13px; color: var(--tg-text-muted); }
+.grade-level-guide ul { margin: 4px 0 0; padding-left: 20px; }
+
+/* 학교 개인정보 안내: 이름 / 값 목록 */
+.policy-list { display: grid; gap: 4px; margin: 8px 0 14px; }
+.policy-list dt { margin: 10px 0 0; font-weight: 700; color: var(--ink); }
+.policy-list dd { margin: 0; color: var(--ink); line-height: 1.65; overflow-wrap: anywhere; white-space: pre-wrap; }

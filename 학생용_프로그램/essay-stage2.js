@@ -248,7 +248,7 @@ function renderStage2TeacherTools(parent, assignmentId, studentId, studentName) 
 
   // 1. Revision Guidance Form
   const revDetails = el('details');
-  revDetails.append(el('summary', '🔄 고쳐 쓰기(재제출) 지도 작성'));
+  revDetails.append(el('summary', '고쳐 쓰기(재제출) 지도 작성'));
   const revForm = el('div', null, { style: 'padding: 10px 0;' });
   const p1 = field(revForm, '고칠 점 1 (핵심 조언)', 'revP1', '관찰한 사실과 까닭을 구별하여 써 보세요.');
   const p2 = field(revForm, '고칠 점 2 (선택)', 'revP2', '');
@@ -269,7 +269,7 @@ function renderStage2TeacherTools(parent, assignmentId, studentId, studentName) 
 
   // 2. Proxy Input Form (W11)
   const proxyDetails = el('details');
-  proxyDetails.append(el('summary', '📝 교사 대리 입력 (지필·구술 답안 전사)'));
+  proxyDetails.append(el('summary', '교사 대리 입력 (지필·구술 답안 전사)'));
   const proxyForm = el('div', null, { style: 'padding: 10px 0;' });
   const modeField = field(proxyForm, '입력 방식', 'proxyMode', 'proxy_paper', 'select');
   option(modeField, 'proxy_paper', '지필 답안 전사 (종이 활동지 대리 입력)');

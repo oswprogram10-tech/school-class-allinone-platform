@@ -1,4 +1,13 @@
 'use strict';
+const setupPolicyLabels=[['purpose','수집·이용 목적'],['items','처리할 개인정보 항목'],['retention','개인정보 보유 기간'],['contact','열람·정정·삭제 문의 담당자/연락 창구'],['deletion_procedure','삭제 요청·승인·처리 절차'],['backup_retention','백업 보유 기간·별도 보관 절차'],['consent_procedure','학교에 필요한 동의·확인 절차'],['confirmation_note','정책 확인 근거 (학교 안내·담당자 확인 등)']];
+// 학교 개인정보 안내는 입력칸(essay-setup.js)과 같은 이름표를 붙여 "이름 / 값" 목록으로 보여 준다.
+const policyViewKeys=['purpose','items','retention','contact','deletion_procedure','backup_retention','consent_procedure','notice'];
+function policyNoticeList(policy){
+  const names=new Map(setupPolicyLabels);names.set('notice','학교 안내');
+  const list=el('dl',null,{className:'policy-list'});
+  policyViewKeys.forEach(key=>{if(!policy||!policy[key])return;list.append(el('dt',names.get(key)||key),el('dd',policy[key]));});
+  return list.children.length?list:null;
+}
 // Extension screens use text nodes only; AI drafts never publish automatically.
 function renderAttachments(parent,attachments,assignmentId,problemId) {
   if(!attachments.length)return;
@@ -17,15 +26,48 @@ function renderAttachments(parent,attachments,assignmentId,problemId) {
     }
   });parent.append(box);
 }
+function readAttachmentFile(f) {
+  if(f.size>2*1024*1024)throw Error('첨부는 2MB 이내입니다.');
+  return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=()=>reject(Error('파일을 읽지 못했습니다.'));reader.readAsDataURL(f);}).then(base64=>({
+    name:f.name,size:f.size,base64,
+    mime:f.type||({png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',pdf:'application/pdf',txt:'text/plain'}[f.name.split('.').at(-1).toLowerCase()]||'')
+  }));
+}
+// A problem without an id cannot hold attachments yet. Queue the chosen files and
+// return a handle; the caller uploads them with attachment-add once the save returns an id.
+function pendingAttachmentEditor(parent) {
+  const queue=[];
+  const file=field(parent,'참고 자료 (PNG/JPEG/PDF/TXT, 파일당 2MB·문제당 5개)','attachment','','file');file.accept='.png,.jpg,.jpeg,.pdf,.txt';file.multiple=true;
+  const note=el('p','고른 파일은 문제를 저장할 때 이어서 올라갑니다.',{className:'muted'});
+  const listBox=el('div',null,{className:'attachment-pending'});
+  parent.append(note,listBox);
+  function draw() {
+    listBox.replaceChildren();
+    queue.forEach(item=>{
+      const row=el('div',null,{className:'attachment-pending-row'});
+      row.append(el('span',item.name+' · '+Math.max(1,Math.round(item.size/1024))+'KB'),button('빼기',()=>{queue.splice(queue.indexOf(item),1);draw();},true));
+      listBox.append(row);
+    });
+  }
+  file.onchange=()=>Promise.resolve().then(async()=>{
+    const chosen=Array.from(file.files||[]);
+    try{
+      for(const f of chosen){
+        if(queue.length>=5)throw Error('첨부는 문제당 5개까지입니다.');
+        queue.push(await readAttachmentFile(f));
+      }
+    }finally{file.value='';draw();}
+  }).catch(showError);
+  return {files:()=>queue.slice()};
+}
 function attachmentEditor(parent,problem) {
   renderAttachments(parent,problem.attachments||[],undefined,problem.id);
-  if(!problem.id){empty(parent,'첨부는 문제를 저장한 뒤 다시 열어 추가하세요.');return;}
+  if(!problem.id)return pendingAttachmentEditor(parent);
   const file=field(parent,'참고 자료 (PNG/JPEG/PDF/TXT, 파일당 2MB·문제당 5개)','attachment','','file');file.accept='.png,.jpg,.jpeg,.pdf,.txt';
   parent.append(button('선택한 자료 첨부',async()=>{
-    const f=file.files[0];if(!f)throw Error('파일을 선택해 주세요.');if(f.size>2*1024*1024)throw Error('첨부는 2MB 이내입니다.');
-    const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=()=>reject(Error('파일을 읽지 못했습니다.'));reader.readAsDataURL(f);});
-    const mime=f.type||({png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',pdf:'application/pdf',txt:'text/plain'}[f.name.split('.').at(-1).toLowerCase()]||'');
-    const a=await api('attachment-add',{problem_id:problem.id,name:f.name,mime,base64});renderAttachments(parent,[{...a,mime}],undefined,problem.id);file.value='';await refresh();notice('첨부했습니다. 이미 배포된 과제의 첨부는 바꾸지 않습니다. 새 배포에 반영됩니다.');
+    const f=file.files[0];if(!f)throw Error('파일을 선택해 주세요.');
+    const {name,mime,base64}=await readAttachmentFile(f);
+    const a=await api('attachment-add',{problem_id:problem.id,name,mime,base64});renderAttachments(parent,[{...a,mime}],undefined,problem.id);file.value='';await refresh();notice('첨부했습니다. 이미 배포된 과제의 첨부는 바꾸지 않습니다. 새 배포에 반영됩니다.');
   },true));
 }
 async function compareView(parent,assignmentId,studentId) {
@@ -71,7 +113,7 @@ async function renderHelpRequestsCard(parent, assignmentId, classId) {
 
 async function anonymousDisplayPanel(parent, assignmentId, classId) {
   if (!assignmentId || !classId) return;
-  const box = card(parent, '익명 답안 비교·큰 화면 (A10)');
+  const box = card(parent, '익명 답안 비교·큰 화면');
   box.append(el('p', '제출한 답안을 이름·ID·점수·피드백 없이 익명으로 비교하고, 만료되는 읽기 전용 큰 화면 링크를 만듭니다. 답안 내용 자체에 이름이 드러날 수 있으니 큰 화면에 내보내기 전에 확인하세요.', { className: 'muted' }));
   let candidates = [], limits = {}, expiryNotice = '', warnings = [];
   try {
@@ -717,7 +759,7 @@ async function operationsView(parent, groups) {
 }
 async function studentPrivacyView(parent) {
   await beforeNavigate();beforeNavigate=async()=>{};cleanup();parent.replaceChildren();const policy=await api('policy'),box=card(parent,'개인정보 안내');
-  ['purpose','items','retention','contact','deletion_procedure','backup_retention','consent_procedure','notice'].forEach(k=>{if(policy[k])box.append(el('p',policy[k]));});if(!policy.approved)empty(box,'학교 정책이 아직 확정되지 않았습니다. 담당 선생님에게 문의해 주세요.');
+  {const list=policyNoticeList(policy);if(list)box.append(list);}if(!policy.approved)empty(box,'학교 정책이 아직 확정되지 않았습니다. 담당 선생님에게 문의해 주세요.');
   const cls=field(box,'소속 학급','privacyClass','','select');(await api('memberships')).forEach(c=>option(cls,c.id,c.name));
   const kind=field(box,'요청 종류','kind','','select');[['access','열람'],['correction','정정'],['deletion','삭제 요청']].forEach(([v,label])=>option(kind,v,label));const body=field(box,'요청 내용 (불필요한 개인정보는 입력하지 마세요)','body','','textarea');
   add(box,button('담당 선생님에게 요청 접수',async()=>{await api('privacy-request',{class_id:cls.value,kind:kind.value,body:body.value});await studentPrivacyView(parent);notice('요청을 접수했습니다. 삭제가 즉시 실행되는 것은 아닙니다.');},true),button('과제 목록',()=>render(),true));
@@ -800,7 +842,7 @@ async function generalTasksView(parent) {
   const annForm=card(parent,'새 알림장 작성');
   const annTitle=field(annForm,'알림장 제목','annTitle');
   const annContent=field(annForm,'알림장 내용','annContent','','textarea');
-  const annRecheck=field(annForm,'내용 수정 시 학생 다시 확인 필수 (require_recheck)','annRecheck','','checkbox');
+  const annRecheck=field(annForm,'내용을 고치면 학생이 다시 확인하게 하기','annRecheck','','checkbox');
   async function submitAnn(status){
     const payload={
       class_id:classId,

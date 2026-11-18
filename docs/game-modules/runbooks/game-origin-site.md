@@ -144,3 +144,5 @@ curl.exe -s -o NUL -w "%{http_code}`n" https://<게임 사이트 ID>.web.app/pla
 - `cloud/firebase.json`도 사이트 두 개입니다. 에뮬레이터는 앱 사이트를 `http://127.0.0.1:5100`, 게임 사이트를 그 다음 빈 포트(보통 `http://127.0.0.1:5105`)에 띄웁니다.
 - 게임 사이트의 `frame-ancestors`는 로컬 앱 출처(`127.0.0.1:5100`, `localhost:5100`)만 허용합니다.
 - `node tests/run_game_sandbox_browser.js`는 에뮬레이터 없이, 앱 출처와 게임 출처를 서로 다른 로컬 포트로 띄워 같은 헤더로 확인합니다.
+
+- 앱 화면 게시 스크립트(`scripts/publish_branch_web_ui.py`)는 운영 Hosting 설정을 그대로 두므로, 설정의 `/play/**` 헤더 블록은 남습니다. 파일이 없어서 해는 없으며, 설정 정리는 별도 작업입니다.

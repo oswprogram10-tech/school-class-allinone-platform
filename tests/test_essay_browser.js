@@ -45,6 +45,11 @@ class Element {
   }
 }
 function all(root) {return [root,...root.children.filter(n=>n instanceof Element).flatMap(all)];}
+async function openNewProblem(h) {
+  const btn=all(h.elements.workspace).find(n=>n.tagName==='BUTTON'&&n.textContent==='새 문제 만들기');
+  assert.ok(btn,'새 문제 만들기 button');
+  await btn.onclick();
+}
 function harness(saveRequest,readRequest,role='student',leadingButton=false) {
   const elements={}; ['notice','workspace','auth','identity','logout','login-form','register-form','recovery-form'].forEach(id=>{
     elements[id]=new Element('div');
@@ -687,6 +692,7 @@ test('Question Types UI: teacher editor dynamically switches config forms for al
     return { ok: true, json: async () => [] };
   };
   await vm.runInContext("problemView($('workspace'))", h.context);
+  await openNewProblem(h);
   const selects = all(h.elements.workspace).filter(n => n.name === 'question_type');
   assert.equal(selects.length, 1);
   const qSelect = selects[0];
@@ -893,6 +899,7 @@ test('Question Types UI: editor serializes matching pairs and converts fill_in_b
 
   // 1. Matching editor serialization
   await vm.runInContext("problemView($('workspace'))", h.context);
+  await openNewProblem(h);
   const qSelect = all(h.elements.workspace).find(n => n.name === 'question_type');
   assert.ok(qSelect);
   qSelect.value = 'matching';
@@ -914,7 +921,9 @@ test('Question Types UI: editor serializes matching pairs and converts fill_in_b
 
   // 2. Fill in blank token insertion and conversion
   savedData = null;
+  h.elements.workspace.replaceChildren();
   await vm.runInContext("problemView($('workspace'))", h.context);
+  await openNewProblem(h);
   const qSelect2 = all(h.elements.workspace).find(n => n.name === 'question_type');
   assert.ok(qSelect2);
   qSelect2.value = 'fill_in_blank';
@@ -948,6 +957,7 @@ test('Question Types UI: matching draft then save preserves pair text and genera
   };
 
   await vm.runInContext("problemView($('workspace'))", h.context);
+  await openNewProblem(h);
   const qSelect = all(h.elements.workspace).find(n => n.name === 'question_type');
   qSelect.value = 'matching';
   qSelect.onchange();
@@ -1524,6 +1534,7 @@ test('AI Authoring UI: open modal -> search standards -> inspect masked PII prev
       return {
         ok: true,
         json: async () => ({
+          releases: [{ id: 'rel1', archived: false, document: { title: '교육과정', edition: '2022' } }],
           standards: [
             { id: 'std_mock_1', code: '4과05-01', body: '증발 현상을 설명할 수 있다.', subject: '과학', grade_band: '초등 3~4학년' }
           ]
@@ -1597,7 +1608,7 @@ test('AI Authoring UI: open modal -> search standards -> inspect masked PII prev
   await vm.runInContext("problemView($('workspace'))", h.context);
 
   // 2. Click the AI Authoring button
-  const authoringBtn = all(h.elements.workspace).find(n => n.tagName === 'BUTTON' && n.textContent.includes('AI 문항 저작'));
+  const authoringBtn = all(h.elements.workspace).find(n => n.tagName === 'BUTTON' && n.textContent.includes('AI로 문항 초안 만들기'));
   assert.ok(authoringBtn, 'AI authoring modal open button should be present in problemView');
   await authoringBtn.onclick();
 
@@ -1685,6 +1696,91 @@ test('AI Authoring UI: open modal -> search standards -> inspect masked PII prev
   assert.equal(qTypeField.value, 'short_answer');
 });
 
+function aiModalHarness(curriculumPayload) {
+  const h = harness(async () => ({ ok: true, json: async () => ({}) }), null, 'teacher');
+  const classes = new Set();
+  h.context.document.body.classList = {add: c => classes.add(c), remove: c => classes.delete(c), contains: c => classes.has(c), toggle: (c, on) => { if (on === undefined) on = !classes.has(c); if (on) classes.add(c); else classes.delete(c); return on; }};
+  h.context.fetch = async (url) => {
+    if (url.includes('curriculum')) return { ok: true, json: async () => curriculumPayload };
+    return { ok: true, json: async () => [] };
+  };
+  h.classes = classes;
+  return h;
+}
+const aiOpenBtn = h => all(h.elements.workspace).find(n => n.tagName === 'BUTTON' && n.textContent === 'AI로 문항 초안 만들기');
+const aiBackdrop = h => all(h.elements.workspace).find(n => (n.className || '').includes('ai-authoring-backdrop'));
+
+test('AI Authoring UI: the dialog sits inside a backdrop, closes on backdrop click or Esc and restores the page', async () => {
+  const h = aiModalHarness({ releases: [{ id: 'r1', archived: false, document: { title: 't', edition: 'e' } }], standards: [] });
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  assert.ok(!all(h.elements.workspace).some(n => /\(4A\)|[\u{1F916}\u{1F50D}\u{1F4CB}\u{1F504}]/u.test(n.textContent || '')), 'no dev tag or emoji in the problem bank view');
+  await aiOpenBtn(h).onclick();
+  const backdrop = aiBackdrop(h);
+  assert.ok(backdrop, 'backdrop exists');
+  const dialog = backdrop.children.find(n => (n.className || '').includes('ai-authoring-modal'));
+  assert.ok(dialog, 'dialog is a child of the backdrop');
+  assert.ok(h.classes.has('credential-modal-open'));
+  assert.ok(all(dialog).some(n => n.tagName === 'H2' && n.textContent === 'AI로 문항 초안 만들기'));
+  // A click that did not start on the backdrop itself must not close it.
+  backdrop.onclick({ target: dialog });
+  assert.ok(aiBackdrop(h));
+  let prevented = false;
+  dialog.onkeydown({ key: 'Escape', preventDefault() { prevented = true; } });
+  assert.ok(prevented);
+  assert.equal(aiBackdrop(h), undefined);
+  assert.equal(h.classes.has('credential-modal-open'), false, 'body class removed on close');
+  await aiOpenBtn(h).onclick();
+  const again = aiBackdrop(h);
+  again.onclick({ target: again });
+  assert.equal(aiBackdrop(h), undefined);
+  assert.equal(h.classes.has('credential-modal-open'), false);
+});
+
+test('AI Authoring UI: without in-use curriculum data the buttons are disabled and a register button goes to the curriculum view', async () => {
+  const h = aiModalHarness({ releases: [{ id: 'r1', archived: true, document: { title: 't', edition: 'e' } }], standards: [] });
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  await aiOpenBtn(h).onclick();
+  const modal = all(h.elements.workspace).find(n => (n.className || '').includes('ai-authoring-modal'));
+  assert.ok(all(modal).some(n => (n.textContent || '').includes('교육과정 자료가 없어 지금은 문항 초안을 만들 수 없습니다. 먼저 성취기준이 담긴 교육과정 자료를 등록해 주세요.')));
+  const search = all(modal).find(n => n.tagName === 'BUTTON' && n.textContent.includes('성취기준 조회'));
+  const step1 = all(modal).find(n => n.tagName === 'BUTTON' && n.textContent.includes('1단계'));
+  assert.equal(search.disabled, true);
+  assert.equal(step1.disabled, true);
+  const go = all(modal).find(n => n.tagName === 'BUTTON' && n.textContent === '교육과정 자료 등록하러 가기');
+  assert.ok(go);
+  assert.ok((go.className || '').includes('button-primary'));
+  assert.ok(all(modal).some(n => (n.className || '').includes('ai-authoring-history-list')), 'history area still shown');
+  const navigated = [];
+  h.context.render = async v => { navigated.push(v); };
+  await go.onclick();
+  assert.deepEqual(navigated, ['curriculum']);
+  assert.equal(aiBackdrop(h), undefined);
+});
+
+test('AI Authoring UI: grade band and subject are prefilled from the problem being edited and offer lists', async () => {
+  const payload = { releases: [{ id: 'r1', archived: false, document: { title: 't', edition: 'e' } }], standards: [] };
+  const h = aiModalHarness(payload);
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  await openNewProblem(h);
+  const grade = all(h.elements.workspace).find(n => n.name === 'grade');
+  const subj = all(h.elements.workspace).find(n => n.name === 'subject');
+  grade.value = '5'; subj.value = '수학';
+  await aiOpenBtn(h).onclick();
+  const modal = all(h.elements.workspace).find(n => (n.className || '').includes('ai-authoring-modal'));
+  assert.equal(all(modal).find(n => n.name === 'authoringGradeBand').value, '초등 5~6학년');
+  assert.equal(all(modal).find(n => n.name === 'authoringSubject').value, '수학');
+  const lists = all(modal).filter(n => n.tagName === 'DATALIST');
+  assert.ok(lists.some(n => n.children.length === 3), 'three elementary grade bands');
+  assert.ok(lists.some(n => n.children.some(o => o.value === '수학')));
+  // Without an open editor the previous defaults remain.
+  const h2 = aiModalHarness(payload);
+  await vm.runInContext("problemView($('workspace'))", h2.context);
+  await aiOpenBtn(h2).onclick();
+  const modal2 = all(h2.elements.workspace).find(n => (n.className || '').includes('ai-authoring-modal'));
+  assert.equal(all(modal2).find(n => n.name === 'authoringGradeBand').value, '초등 3~4학년');
+  assert.equal(all(modal2).find(n => n.name === 'authoringSubject').value, '과학');
+});
+
 test('AI Authoring UI: teacher unlinked draft history listing, load, and deletion', async () => {
   const requests = [];
   let deletedJobId = null;
@@ -1752,7 +1848,7 @@ test('AI Authoring UI: teacher unlinked draft history listing, load, and deletio
   };
 
   await vm.runInContext("problemView($('workspace'))", h.context);
-  const openModalBtn = all(h.elements.workspace).find(n => n.tagName === 'BUTTON' && n.textContent.includes('성취기준 AI 문항 저작'));
+  const openModalBtn = all(h.elements.workspace).find(n => n.tagName === 'BUTTON' && n.textContent.includes('AI로 문항 초안 만들기'));
   assert.ok(openModalBtn);
   await openModalBtn.onclick();
 
@@ -1853,6 +1949,8 @@ test('A05 curriculum import clearly assigns teacher responsibility and requires 
   const initialText=all(parent).map(n=>n.textContent).join(' ');
   assert.match(initialText,/교육과정 파일은 교사가 직접 준비해야 합니다/);
   assert.match(initialText,/책임은 전적으로 등록한 교사에게 있습니다/);
+  assert.ok(all(parent).some(n=>n.tagName==='BUTTON'&&n.textContent==='예시 파일 받기'),'empty state offers the example file');
+  assert.ok(!all(parent).some(n=>n.tagName==='H2'&&['성취기준 검색','가져온 개정판'].includes(n.textContent)),'empty state hides the catalog and search cards');
   const file=all(parent).find(n=>n.tagName==='INPUT'&&n.name==='curriculumFile');
   const document={format:'think-grow-curriculum/v1',release:{title:'합성 자료',edition:'합성판'},standards:[]};
   file.files=[{size:Buffer.byteLength(JSON.stringify(document)),text:async()=>JSON.stringify(document)}];
@@ -1869,6 +1967,17 @@ test('A05 curriculum import clearly assigns teacher responsibility and requires 
   responsibility.checked=true;responsibility.onchange();assert.equal(save.disabled,false);
   await save.onclick();
   assert.equal(imports.length,1);assert.equal(imports[0].reviewed,true);
+});
+
+test('Curriculum view shows the search and catalog cards once a release exists',async()=>{
+  const h=harness(async()=>({ok:true,json:async()=>({})}),async()=>({ok:true,json:async()=>[]}),'teacher');
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../학생용_프로그램/essay-curriculum.js'),'utf8'),h.context);
+  h.context.URLSearchParams=URLSearchParams;
+  h.context.fetch=async()=>({ok:true,json:async()=>({releases:[{id:'r1',archived:false,document:{title:'합성 자료',edition:'합성판'}}],standards:[],total:0,next_offset:null})});
+  const parent=new Element('div');h.context.testParent=parent;
+  await vm.runInContext('curriculumView(testParent)',h.context);
+  const headings=all(parent).filter(n=>n.tagName==='H2').map(n=>n.textContent);
+  assert.ok(headings.includes('성취기준 검색')&&headings.includes('가져온 개정판'));
 });
 
 // UI-PLT-06: teacher work views show lists first, fold creation forms, and keep
@@ -2245,4 +2354,403 @@ test('W2 navigation: a view that replaces its cleanup gets the previous one run 
   assert.equal(h.calls().filter(call=>call==='old-cleanup').length,1);
   await vm.runInContext("navigateTo('/next')",h.context);
   assert.equal(h.calls().filter(call=>call==='old-cleanup').length,1);
+});
+
+function problemBankHarness(extra = {}) {
+  const requests = [];
+  const h = harness(async () => ({ ok: true, json: async () => ({}) }), null, 'teacher');
+  h.requests = requests;
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../학생용_프로그램/essay-extra.js'),'utf8'),h.context);
+  h.context.fetch = async (url, options) => {
+    const body = options?.body ? JSON.parse(options.body) : null;
+    requests.push({ url, body });
+    if (extra.handler) {
+      const handled = await extra.handler(url, body);
+      if (handled !== undefined) return { ok: true, json: async () => handled };
+    }
+    return { ok: true, json: async () => [] };
+  };
+  return h;
+}
+const buttonNamed = (h, text) => all(h.elements.workspace).find(n => n.tagName === 'BUTTON' && n.textContent === text);
+const tick = () => new Promise(r => setImmediate(r));
+
+test('Problem bank: opens as a list; the editor stays hidden until a new problem or edit is chosen', async () => {
+  const h = problemBankHarness();
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  const editorBox = all(h.elements.workspace).find(n => (n.className || '').includes('problem-editor-card'));
+  assert.ok(editorBox);
+  assert.equal(editorBox.hidden, true);
+  assert.equal(all(editorBox).some(n => n.name === 'title'), false);
+  assert.equal(buttonNamed(h, '문제 저장'), undefined);
+  assert.ok(buttonNamed(h, '새 문제 만들기'));
+  let scrolled = 0, focused = 0;
+  editorBox.scrollIntoView = () => { scrolled += 1; };
+  await openNewProblem(h);
+  assert.equal(scrolled, 1, 'opening the editor scrolls to it');
+  const titleInput = all(editorBox).find(n => n.name === 'title');
+  assert.equal(typeof titleInput.focus, 'undefined', 'harness inputs lack focus; optional call must not throw');
+  assert.equal(editorBox.hidden, false);
+  assert.ok(all(editorBox).some(n => n.name === 'title'));
+  await buttonNamed(h, '닫기').onclick();
+  assert.equal(editorBox.hidden, true);
+});
+
+test('Problem bank: editor order, grade list, subject datalist and save row buttons', async () => {
+  const h = problemBankHarness();
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  await openNewProblem(h);
+  const names = all(h.elements.workspace).filter(n => ['INPUT', 'SELECT', 'TEXTAREA'].includes(n.tagName) && n.name).map(n => n.name);
+  const order = ['title', 'grade', 'subject', 'unit', 'question_type', 'body', 'model_answer', 'hint', 'teacher_memo', 'char_limit', 'evaluation_mode'];
+  const positions = order.map(name => names.indexOf(name));
+  assert.ok(positions.every(i => i >= 0), 'all problem fields exist');
+  assert.deepEqual([...positions].sort((a, b) => a - b), positions, 'fields follow the planned order');
+  const grade = all(h.elements.workspace).find(n => n.name === 'grade');
+  assert.equal(grade.tagName, 'SELECT');
+  assert.deepEqual(grade.children.map(o => o.value), ['', '1', '2', '3', '4', '5', '6']);
+  assert.deepEqual(grade.children.map(o => o.textContent).slice(1, 4), ['초1', '초2', '초3']);
+  const datalist = all(h.elements.workspace).find(n => n.tagName === 'DATALIST');
+  assert.ok(datalist && datalist.children.some(o => o.value === '과학'));
+  assert.equal(all(h.elements.workspace).find(n => n.name === 'subject').list, datalist.id);
+  assert.ok(buttonNamed(h, '문제 저장'));
+  assert.ok(buttonNamed(h, '저장 후 과제 내기'));
+  const more = all(h.elements.workspace).find(n => n.tagName === 'DETAILS' && n.children[0]?.textContent === '더보기');
+  assert.ok(more);
+  const inMore = all(more).filter(n => n.tagName === 'BUTTON').map(n => n.textContent);
+  assert.deepEqual(inMore, ['임시 저장', '미리보기', '새 문제로 복제']);
+  const primaries = all(buttonNamed(h, '문제 저장').parentElement).filter(n => n.tagName === 'BUTTON' && n.className === 'button-primary');
+  assert.equal(primaries.length, 1);
+});
+
+test('Problem bank: a stored grade that is not in the list is kept in the editor and saved unchanged', async () => {
+  const odd = { id: 'p_odd', title: '옛 문제', subject: '과학', grade: '5-6학년군', unit: '', body: '내용', question_type: 'essay', rubrics: [{ label: '근거', max_score: 4 }] };
+  const h = problemBankHarness({ handler: (url, body) => (body?.problem ? { id: 'p_new' } : undefined) });
+  h.context.__odd = odd;
+  vm.runInContext('problems = [__odd];', h.context);
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  await buttonNamed(h, '수정').onclick();
+  const grade = all(h.elements.workspace).find(n => n.name === 'grade');
+  assert.equal(grade.value, '5-6학년군');
+  assert.ok(grade.children.some(o => o.value === '5-6학년군'));
+  await buttonNamed(h, '문제 저장').onclick();
+  const saved = h.requests.find(r => r.body?.problem);
+  assert.equal(saved.body.problem.grade, '5-6학년군');
+  assert.equal(saved.body.problem.id, 'p_odd');
+});
+
+test('Problem bank: grade and subject filters list only stored values and still narrow the results', async () => {
+  const rows = [
+    { id: 'a', title: '가', subject: '과학', grade: '5', unit: '', rubrics: [] },
+    { id: 'b', title: '나', subject: '국어', grade: '3', unit: '', rubrics: [] },
+    { id: 'c', title: '다', subject: '과학', grade: '5', unit: '', rubrics: [] },
+  ];
+  const h = problemBankHarness();
+  h.context.__rows = rows;
+  vm.runInContext('problems = __rows;', h.context);
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  const gradeFilter = all(h.elements.workspace).find(n => n.name === 'gradeFilter');
+  const subjectFilter = all(h.elements.workspace).find(n => n.name === 'subjectFilter');
+  assert.equal(gradeFilter.tagName, 'SELECT');
+  assert.deepEqual(gradeFilter.children.map(o => o.value), ['', '3', '5']);
+  assert.deepEqual(subjectFilter.children.map(o => o.value), ['', '국어', '과학']);
+  const rowCount = () => all(h.elements.workspace).filter(n => (n.className || '').split(' ').includes('problem-row')).length;
+  assert.equal(rowCount(), 3);
+  subjectFilter.value = '과학';
+  gradeFilter.value = '5';
+  gradeFilter.oninput();
+  assert.equal(rowCount(), 2);
+});
+
+test('Problem bank: opening the archived fold twice loads once and never adds a second card', async () => {
+  const h = problemBankHarness({ handler: url => (url.includes('archived-problems') ? [{ id: 'old1', title: '보관 문제', version: 2 }] : undefined) });
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  const fold = all(h.elements.workspace).find(n => n.tagName === 'DETAILS' && n.children[0]?.textContent === '보관된 문제·이전 버전');
+  assert.ok(fold);
+  const cards = () => all(h.elements.workspace).filter(n => (n.className || '').split(' ').includes('card') && n.tagName === 'SECTION').length;
+  const before = cards();
+  fold.open = true; fold.ontoggle(); await tick(); await tick();
+  fold.open = false; fold.ontoggle();
+  fold.open = true; fold.ontoggle(); await tick(); await tick();
+  assert.equal(h.requests.filter(r => r.url.includes('archived-problems')).length, 1);
+  assert.equal(cards(), before);
+  assert.equal(all(fold).filter(n => n.tagName === 'BUTTON' && n.textContent === '복원').length, 1);
+});
+
+test('Problem bank: files chosen for a new problem upload through attachment-add after the first save returns an id', async () => {
+  const h = problemBankHarness({ handler: (url, body) => (body?.problem ? { id: 'p_created' } : body?.base64 ? { id: 'att1', name: body.name } : undefined) });
+  h.context.FileReader = class { readAsDataURL(f) { this.result = 'data:text/plain;base64,' + Buffer.from(f.text).toString('base64'); Promise.resolve().then(() => this.onload()); } };
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  await openNewProblem(h);
+  assert.equal(all(h.elements.workspace).some(n => n.textContent === '첨부는 문제를 저장한 뒤 다시 열어 추가하세요.'), false);
+  const file = all(h.elements.workspace).find(n => n.name === 'attachment');
+  assert.ok(file, 'a new problem can already choose files');
+  file.files = [{ name: '참고.txt', type: 'text/plain', size: 12, text: '가상 참고자료' }];
+  file.onchange(); await tick(); await tick();
+  assert.ok(all(h.elements.workspace).some(n => (n.textContent || '').startsWith('참고.txt')));
+  all(h.elements.workspace).find(n => n.name === 'title').value = '첨부 시험';
+  all(h.elements.workspace).find(n => n.name === 'subject').value = '과학';
+  all(h.elements.workspace).find(n => n.name === 'body').value = '본문';
+  await buttonNamed(h, '문제 저장').onclick();
+  const posts = h.requests.filter(r => r.body);
+  assert.equal(posts[0].url.endsWith('/problem'), true);
+  assert.equal(posts[1].url.endsWith('/attachment-add'), true);
+  assert.equal(posts[1].body.problem_id, 'p_created');
+  assert.equal(posts[1].body.name, '참고.txt');
+  assert.equal(Buffer.from(posts[1].body.base64, 'base64').toString('utf8'), '가상 참고자료');
+});
+
+test('Problem bank: a failed attachment upload keeps the saved problem and does not retry the save', async () => {
+  const h = problemBankHarness({ handler: (url, body) => { if (body?.problem) return { id: 'p_created' }; if (body?.base64) throw Error('용량 초과'); return undefined; } });
+  h.context.FileReader = class { readAsDataURL() { this.result = 'data:text/plain;base64,QQ=='; Promise.resolve().then(() => this.onload()); } };
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  await openNewProblem(h);
+  const file = all(h.elements.workspace).find(n => n.name === 'attachment');
+  file.files = [{ name: 'a.txt', type: 'text/plain', size: 1 }];
+  file.onchange(); await tick(); await tick();
+  all(h.elements.workspace).find(n => n.name === 'title').value = 'T';
+  all(h.elements.workspace).find(n => n.name === 'subject').value = '과학';
+  all(h.elements.workspace).find(n => n.name === 'body').value = 'B';
+  await buttonNamed(h, '문제 저장').onclick();
+  assert.equal(h.requests.filter(r => r.body?.problem).length, 1);
+  assert.equal(h.requests.filter(r => r.body?.base64).length, 1);
+});
+
+test('Problem bank: shared sections hook is called when the online script defines it', async () => {
+  const h = problemBankHarness();
+  vm.runInContext('var __shared = 0; function problemShareSections(parent){ __shared += 1; }', h.context);
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  assert.equal(vm.runInContext('__shared', h.context), 1);
+  const h2 = problemBankHarness();
+  await assert.doesNotReject(vm.runInContext("problemView($('workspace'))", h2.context));
+});
+
+// ASSIGN-UI-F: problem bank to deployment in one flow, search, labels, bundle layout.
+const ASSIGN_PROBLEMS = [
+  { id: 'p1', title: '증발 원리', subject: '과학', grade: '5', rubrics: [{ max_score: 4 }] },
+  { id: 'p2', title: '글쓰기 경험', subject: '국어', grade: '3', rubrics: [{ max_score: 5 }] },
+  { id: 'p3', title: '옛 문제', subject: '', grade: '5-6학년군', rubrics: [{ max_score: 3 }] },
+];
+async function assignDeployHarness({ preset = null, list = ASSIGN_PROBLEMS } = {}) {
+  const h = problemBankHarness({ handler: url => (url.includes('students') ? [] : undefined) });
+  h.context.__list = list;
+  vm.runInContext("classId='c1';classes=[{id:'c1',name:'5-2',owner:true}];assignments=[];problems=__list;", h.context);
+  if (preset) { h.context.__preset = preset; vm.runInContext('assignPreset=__preset;', h.context); }
+  await vm.runInContext("assignmentView($('workspace'))", h.context);
+  const byName = name => all(h.elements.workspace).find(n => n.name === name);
+  return { h, byName };
+}
+
+test('Assignment deploy: option labels carry subject and grade', async () => {
+  const { byName } = await assignDeployHarness();
+  const labels = byName('problem').children.map(o => o.textContent);
+  assert.deepEqual(labels, ['증발 원리 · 과학 · 초5', '글쓰기 경험 · 국어 · 초3', '옛 문제 · 5-6학년군']);
+  assert.deepEqual(byName('extra').children.map(o => o.textContent), labels);
+});
+
+test('Assignment deploy: preset problem opens the fold and selects it; a missing one gives a notice', async () => {
+  const { h, byName } = await assignDeployHarness({ preset: { problemId: 'p2' } });
+  assert.equal(foldDetails(h.elements.workspace, '새 과제 배포').open, true);
+  assert.equal(byName('problem').value, 'p2');
+  assert.equal(vm.runInContext('assignPreset', h.context), null, 'preset is consumed');
+  const missing = await assignDeployHarness({ preset: { problemId: 'gone' } });
+  assert.notEqual(missing.byName('problem').value, 'gone');
+  assert.ok(missing.h.elements.notice.textContent.includes('고른 문제를 찾지 못했습니다'));
+});
+
+test('Problem bank: 과제로 내기 on a list row and 저장 후 과제 내기 hand the problem to the deploy fold', async () => {
+  const h = problemBankHarness({ handler: (url, body) => (body?.problem ? { id: 'p_new' } : url.includes('students') ? [] : undefined) });
+  h.context.__list = ASSIGN_PROBLEMS;
+  vm.runInContext("classId='c1';classes=[{id:'c1',name:'5-2',owner:true}];assignments=[];problems=__list;", h.context);
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  const rowButtons = all(h.elements.workspace).filter(n => n.tagName === 'BUTTON' && n.textContent === '과제로 내기');
+  assert.equal(rowButtons.length, 3);
+  let captured = null;
+  h.context.render = async view => { captured = [view, vm.runInContext('assignPreset', h.context)]; };
+  await rowButtons[1].onclick();
+  assert.deepEqual(JSON.parse(JSON.stringify(captured)), ['assignments', { problemId: 'p2' }]);
+  captured = null;
+  await openNewProblem(h);
+  const title = all(h.elements.workspace).find(n => n.name === 'title');
+  title.value = '새 문제';
+  h.context.refresh = async () => {};
+  await buttonNamed(h, '저장 후 과제 내기').onclick();
+  assert.deepEqual(JSON.parse(JSON.stringify(captured)), ['assignments', { problemId: 'p_new' }]);
+});
+
+test('Problem bank: 저장 후 과제 내기 on an edited problem hands over the new version id the server returns', async () => {
+  // Saving an existing problem archives it and stores a new version under a new id.
+  const h = problemBankHarness({ handler: (url, body) => (body?.problem ? { id: 'p2_v2' } : url.includes('students') ? [] : undefined) });
+  h.context.__list = ASSIGN_PROBLEMS;
+  vm.runInContext("classId='c1';classes=[{id:'c1',name:'5-2',owner:true}];assignments=[];problems=__list;", h.context);
+  await vm.runInContext("problemView($('workspace'))", h.context);
+  const editButtons = all(h.elements.workspace).filter(n => n.tagName === 'BUTTON' && n.textContent === '수정');
+  await editButtons[1].onclick();
+  let captured = null;
+  h.context.refresh = async () => {};
+  h.context.render = async view => { captured = [view, vm.runInContext('assignPreset', h.context)]; };
+  await buttonNamed(h, '저장 후 과제 내기').onclick();
+  assert.deepEqual(JSON.parse(JSON.stringify(captured)), ['assignments', { problemId: 'p2_v2' }]);
+});
+
+test('Assignment deploy: problem search hides non-matching options but keeps the selected one', async () => {
+  const { byName } = await assignDeployHarness();
+  const search = byName('problemSearch');
+  byName('problem').value = 'p1';
+  search.value = '국어';
+  search.oninput();
+  const hidden = sel => byName(sel).children.map(o => !!o.hidden);
+  assert.deepEqual(hidden('problem'), [false, false, true], 'selected option stays visible, non-matching hidden');
+  assert.deepEqual(hidden('extra'), [true, false, true]);
+  search.value = '';
+  search.oninput();
+  assert.deepEqual(hidden('problem'), [false, false, false]);
+});
+
+test('Assignment deploy: bundle title shows only with two or more problems, and a missing title is rejected', async () => {
+  const { h, byName } = await assignDeployHarness();
+  const titleLabel = byName('bundleTitle').parentElement;
+  assert.equal(titleLabel.hidden, true);
+  const addExtra = buttonNamed(h, '문항 넣기');
+  assert.ok(addExtra);
+  assert.equal(buttonNamed(h, '선택 문항 추가'), undefined);
+  byName('extra').value = 'p2';
+  await addExtra.onclick();
+  assert.equal(titleLabel.hidden, false);
+  const fold = all(h.elements.workspace).find(n => (n.className || '').includes('assign-bundle-fold'));
+  assert.equal(fold.open, true);
+  const calls = [];
+  const original = h.context.fetch;
+  h.context.fetch = async (url, options) => { calls.push(url); return original(url, options); };
+  let shown = null;
+  h.context.showError = e => { shown = e.message; };
+  await buttonNamed(h, '배포 확정').onclick();
+  assert.equal(shown, '여러 문항 과제 제목을 입력해 주세요.');
+  assert.equal(calls.some(u => u.includes('bundle')), false);
+  await buttonNamed(h, '빼기').onclick();
+  assert.equal(titleLabel.hidden, true);
+});
+
+// ASSIGN-UI-G: grading screen, bulk publish, legend, bundle grouping.
+async function reportHarness({ students, publishFail = [], permission = true } = {}) {
+  const publishCalls = [];
+  const report = {
+    assignment: { id: 'a1', title: '증발', due_at: null },
+    problem: { id: 'p1', title: '증발 원리', body: '설명', model_answer: '모범', evaluation_mode: 'score',
+      rubrics: [
+        { id: 'r1', label: '핵심 개념', max_score: 4, description: '입자', level_guide: { 0: '근거 없음', 4: '명확함', 2: '부분' } },
+        { id: 'r2', label: '표현', max_score: 3, description: '문장', level_guide: JSON.stringify({ 3: '정확함', 1: '' }) },
+        { id: 'r3', label: '태도', max_score: 2, description: '참여', level_guide: {} },
+      ] },
+    students,
+  };
+  const h = problemBankHarness({ handler: (url, body) => {
+    if (url.includes('/submissions')) return report;
+    if (url.includes('/history')) return [];
+    if (url.includes('/publish')) {
+      publishCalls.push(body.grading_id);
+      if (publishFail.includes(body.grading_id)) throw new Error('fail');
+      return { ok: true };
+    }
+    return undefined;
+  } });
+  const confirms = [];
+  h.context.appConfirm = async (m, o) => { confirms.push(m); return true; };
+  if (!permission) h.context.selectedClassPermission = () => false;
+  h.context.__report = report;
+  return { h, report, publishCalls, confirms };
+}
+const reportStudents = () => [
+  { student_id: 's1', number: 1, name: '가', submission_status: 'submitted', grading_status: 'graded', version: { id: 'v1', body: 'a' }, grade: { id: 'g1' } },
+  { student_id: 's2', number: 2, name: '나', submission_status: 'submitted', grading_status: 'graded', version: { id: 'v2', body: 'b' }, grade: { id: 'g2' } },
+  { student_id: 's3', number: 3, name: '다', submission_status: 'submitted', grading_status: 'ungraded', version: { id: 'v3', body: 'c' }, grade: null },
+  { student_id: 's4', number: 4, name: '라', submission_status: 'not_started', grading_status: null, version: null, grade: null },
+];
+
+test('Report: legend shows counts and bulk publish publishes only graded students after confirming', async () => {
+  const { h, publishCalls, confirms } = await reportHarness({ students: reportStudents() });
+  await vm.runInContext("openReport($('workspace'),'a1')", h.context);
+  const legend = all(h.elements.workspace).find(n => (n.className || '') === 'report-progress-legend');
+  assert.ok(legend);
+  assert.deepEqual(all(legend).filter(n => n.textContent).map(n => n.textContent), ['제출 3명', '미제출 1명', '채점 대기 1명']);
+  const bulk = buttonNamed(h, '결과 한꺼번에 공개');
+  assert.equal(bulk.disabled, false);
+  await bulk.onclick();
+  assert.equal(confirms.length, 1);
+  assert.ok(confirms[0].includes('2명'));
+  assert.deepEqual(publishCalls, ['g1', 'g2']);
+  assert.ok(h.elements.notice.textContent.includes('2명의 결과를 공개했습니다'));
+});
+
+test('Report: bulk publish ignores a second click and redraws while it is running', async () => {
+  const { h, publishCalls } = await reportHarness({ students: reportStudents() });
+  await vm.runInContext("openReport($('workspace'),'a1')", h.context);
+  const bulk = buttonNamed(h, '결과 한꺼번에 공개');
+  const original = h.context.fetch;
+  let release;
+  const gate = new Promise(r => { release = r; });
+  h.context.fetch = async (url, options) => { if (url.includes('/publish')) await gate; return original(url, options); };
+  const first = bulk.onclick();
+  await tick();
+  assert.equal(bulk.disabled, true);
+  assert.equal(bulk.textContent, '공개하는 중…');
+  await bulk.onclick();
+  release();
+  await first;
+  assert.deepEqual(publishCalls, ['g1', 'g2']);
+});
+
+test('Report: bulk publish keeps going after a failure and reports names', async () => {
+  const { h, publishCalls } = await reportHarness({ students: reportStudents(), publishFail: ['g1'] });
+  await vm.runInContext("openReport($('workspace'),'a1')", h.context);
+  await buttonNamed(h, '결과 한꺼번에 공개').onclick();
+  assert.deepEqual(publishCalls, ['g1', 'g2']);
+  assert.equal(h.elements.notice.textContent, '1명 공개, 1명 실패: 가');
+});
+
+test('Report: bulk publish is disabled with no graded students or without publish permission', async () => {
+  const none = reportStudents().map(s => ({ ...s, grading_status: s.version ? 'ungraded' : null, grade: null }));
+  const a = await reportHarness({ students: none });
+  await vm.runInContext("openReport($('workspace'),'a1')", a.h.context);
+  assert.equal(buttonNamed(a.h, '결과 한꺼번에 공개').disabled, true);
+  const b = await reportHarness({ students: reportStudents(), permission: false });
+  await vm.runInContext("openReport($('workspace'),'a1')", b.h.context);
+  assert.equal(buttonNamed(b.h, '결과 한꺼번에 공개').disabled, true);
+});
+
+test('Grade screen: title with problem, n / m position, level guide details and no emoji badge', async () => {
+  const students = reportStudents();
+  students[1].grade = { id: 'g2', auto_graded: true, scores: {} };
+  const { h, report } = await reportHarness({ students });
+  h.context.__student = report.students[1];
+  await vm.runInContext("gradeView($('workspace'),__report,__student)", h.context);
+  const nodes = all(h.elements.workspace);
+  assert.ok(nodes.some(n => n.tagName === 'H2' && n.textContent === '증발 원리 · 나'));
+  assert.ok(nodes.some(n => (n.className || '').includes('grade-position') && n.textContent === '제출 2 / 3번째'));
+  const guides = nodes.filter(n => (n.className || '') === 'grade-level-guide');
+  assert.equal(guides.length, 2, 'the criterion with an empty guide has none');
+  const items = g => all(g).filter(n => n.tagName === 'LI').map(n => n.textContent);
+  assert.deepEqual(items(guides[0]), ['4점: 명확함', '2점: 부분', '0점: 근거 없음']);
+  assert.deepEqual(items(guides[1]), ['3점: 정확함']);
+  const badge = nodes.find(n => (n.className || '').includes('grade-auto-badge'));
+  assert.equal(badge.textContent, '자동 채점 결과가 들어 있습니다. 확인한 뒤 채점 완료·공개를 해 주세요.');
+});
+
+test('Assignment list: a bundle becomes one card with a row per problem; singles stay as they were', async () => {
+  const h = problemBankHarness({ handler: url => (url.includes('students') ? [] : undefined) });
+  h.context.__a = [
+    { id: 'x2', class_id: 'c1', title: '둘째', state: 'published', bundle: { id: 'b1', title: '묶음 과제', position: 1 } },
+    { id: 's1', class_id: 'c1', title: '단일', state: 'published' },
+    { id: 'x1', class_id: 'c1', title: '첫째', state: 'published', bundle: { id: 'b1', title: '묶음 과제', position: 0 } },
+  ];
+  vm.runInContext("classId='c1';classes=[{id:'c1',name:'5-2',owner:true}];assignments=__a;problems=[];", h.context);
+  await vm.runInContext("assignmentView($('workspace'))", h.context);
+  const nodes = all(h.elements.workspace);
+  const bundles = nodes.filter(n => (n.className || '').includes('assignment-bundle-card'));
+  assert.equal(bundles.length, 1);
+  assert.equal(all(bundles[0]).filter(n => n.dataset?.assignmentId).map(n => n.dataset.assignmentId).join(), 'x1,x2');
+  assert.ok(all(bundles[0]).some(n => n.tagName === 'H3' && n.textContent === '묶음 과제 · 2문항'));
+  assert.ok(all(bundles[0]).some(n => n.tagName === 'H3' && n.textContent === '1번 · 첫째'));
+  assert.equal(nodes.filter(n => n.dataset?.assignmentId).length, 3);
+  assert.equal(buttonCount(nodes), 3);
+  function buttonCount(list) { return list.filter(n => n.tagName === 'BUTTON' && n.textContent === '제출 현황·채점').length; }
 });

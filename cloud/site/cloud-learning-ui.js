@@ -4,6 +4,8 @@
 const CloudLearningUI = (() => {
   const rawApi = api;
   const list = value => Array.isArray(value) ? value : [];
+  const COURSE_GAME_OPTIONS = [['alley8', '8번 골목 (alley8)'], ['donut', '도넛 마스터 (donut)'], ['pico', '피코 탐험대 (pico)'], ['edu-runner-3d', '에듀런 3D (edu-runner-3d)'], ['fraction_blitz', '분수 대작전 (기본)']];
+  const COURSE_GRADE_BAND_OPTIONS = ['초등 1~2학년', '초등 3~4학년', '초등 5~6학년'];
   const query = (action, values) => action + '?' + new URLSearchParams(values);
   const can = action => {
     const room = classes.find(c => c.id === classId);
@@ -185,7 +187,7 @@ const CloudLearningUI = (() => {
     });
     await section(aiHost, '학교 개인정보 안내', async box => {
       const policy = await api('policy');
-      for (const key of ['purpose','items','retention','contact','deletion_procedure','backup_retention','consent_procedure','notice']) if (policy[key]) box.append(el('p', policy[key]));
+      { const list = policyNoticeList(policy); if (list) box.append(list); }
       empty(box, policy.approved?'학교 정책 확인 기록이 있습니다.':'학교 정책이 아직 확정되지 않았습니다.');
       box.append(button('학교 정책 확인·수정', () => render('setup'), true));
     });
@@ -228,7 +230,7 @@ const CloudLearningUI = (() => {
   async function studentPrivacy(parent) {
     await beforeNavigate(); beforeNavigate = async () => {}; cleanup(); parent.replaceChildren();
     const box = card(parent, '개인정보 안내·내 요청'), policy = await api('policy');
-    for (const key of ['purpose','items','retention','contact','deletion_procedure','backup_retention','consent_procedure','notice']) if (policy[key]) box.append(el('p', policy[key]));
+    { const list = policyNoticeList(policy); if (list) box.append(list); }
     if (!policy.approved) empty(box, '학교 정책이 아직 확정되지 않았습니다. 선생님에게 문의해 주세요.');
     const rooms = await api('memberships'), room = field(box, '소속 학급', 'privacyClass', '', 'select');
     rooms.forEach(c => option(room, c.id, c.name));
@@ -559,7 +561,10 @@ const CloudLearningUI = (() => {
         await api('ai-promise-save',{class_id:classId,rules:rules.value.split('\n').map(r => r.trim()).filter(Boolean)}); notice('학급 약속을 저장했습니다.');
       })); else rules.readOnly=true;
     });
-    const packages=card(parent,'문제 공유 패키지');
+  };
+  // Defined as a global (not declared elsewhere) so essay.js can detect it with typeof; absent in the LAN bundle.
+  globalThis.problemShareSections=async function(parent) {
+    const fold=foldCard(parent,'공유·내보내기'),packages=card(fold,'파일로 내보내기·가져오기');
     empty(packages,'내보내기는 문제·기준·학습 연결을 담습니다. 문제 본문과 예시 답안에 개인정보가 없는지 직접 확인하세요. 가져온 학습 연결과 비계는 다시 검토·승인해야 합니다.');
     const problems=await api('problems'),select=field(packages,'내보낼 문제','exportProblemSelect','','select'); problems.forEach(problem => option(select,problem.id,problem.title));
     packages.append(button('선택한 문제 패키지 다운로드',async () => {
@@ -580,9 +585,12 @@ const CloudLearningUI = (() => {
       qtiInfo.replaceChildren();list(info.warnings).forEach(text=>qtiInfo.append(el('p',text)));
       notice('QTI 3.0 패키지를 내보냈습니다. LMS 가져오기 호환성은 검증되지 않았습니다.');
     },true));
-    const input=field(packages,'패키지 JSON','pkgJson','','textarea'),preview=el('div'); packages.append(preview); let proposed=null;
+    const fileInput=field(packages,'패키지 파일 (.json, 1MB 이하)','pkgFile','','file');
+    fileInput.accept='.json,application/json';
+    const paste=el('details'),pasteSummary=el('summary','직접 붙여넣기'); paste.append(pasteSummary);
+    const input=field(paste,'패키지 JSON','pkgJson','','textarea'),preview=el('div'); packages.append(paste,preview); let proposed=null;
     input.oninput=() => { proposed=null; preview.replaceChildren(); };
-    packages.append(button('패키지 무결성 검증 및 미리보기',async () => {
+    const previewPackage=async () => {
       proposed=null; preview.replaceChildren(); const source=input.value,result=await api('package-preview',{package:JSON.parse(source)});
       if(input.value!==source) throw new Error('입력이 바뀌었습니다. 다시 미리보기해 주세요.'); proposed=result;
       add(preview,el('h3',result.title+' · '+result.subject),el('p','평가 기준 '+result.rubrics_count+'개 · 학습 연결 '+(result.has_learning_spec?'있음':'없음')));
@@ -591,10 +599,17 @@ const CloudLearningUI = (() => {
         if(!proposed||proposed!==result||input.value!==source||!reviewed.checked) throw new Error('현재 입력의 미리보기와 검토 확인이 필요합니다.');
         await api('package-import',{package:result.package,preview_hash:result.preview_hash,reviewed:true}); proposed=null; preview.replaceChildren(); await refresh(); notice('문제를 가져왔습니다. 학습 연결과 비계를 다시 검토해 주세요.');
       }));
-    },true));
-    const shareBox=card(parent,'교사 문제 자료실 (온라인 공유)');
+    };
+    fileInput.onchange=() => Promise.resolve().then(async () => {
+      const file=fileInput.files&&fileInput.files[0]; if(!file) return;
+      if(file.size>1024*1024) { fileInput.value=''; throw new Error('패키지 파일은 1MB 이하만 가져올 수 있습니다.'); }
+      input.value=await file.text(); await previewPackage();
+    }).catch(showError);
+    packages.append(button('패키지 무결성 검증 및 미리보기',previewPackage,true));
+    const shareBox=card(fold,'교사 자료실 공유');
     if(new URLSearchParams(location.search).get('marketplace-share')==='problem'){
       history.replaceState(null,'',location.pathname);
+      fold.open=true;
       setTimeout(()=>{shareBox.scrollIntoView({behavior:'smooth',block:'start'});shareBox.classList.add('highlight-target');},150);
     }
     empty(shareBox,'내 문제를 교사 로그인 사용자에게 공유하고, 다른 교사의 자료는 내용을 검토한 뒤 내 문제은행으로 복사합니다. 학생에게 직접 공개되는 기능은 아닙니다.');
@@ -640,8 +655,8 @@ const CloudLearningUI = (() => {
       await api('problem-share-publish',{...publishPayload,...metadata,rights_confirmed:true,privacy_reviewed:true,
         description:shareDesc.value,tags});
       notice(problemIds.length===1?'문제를 교사 자료실에 게시했습니다.':'문제 묶음을 교사 자료실에 게시했습니다. 로그인한 교사만 열람할 수 있습니다.');
-      await render('templates');
-    },true));
+      await render('problems');
+    }));
     const catalog=card(shareBox,'공유 중인 교사 문제');
     const search=field(catalog,'제목·교과·학년·단원 검색','problemShareSearch','','search'),itemRows=[];
     const shared=await api('problem-shares');
@@ -671,13 +686,13 @@ const CloudLearningUI = (() => {
           if(!reviewed.checked) throw new Error('문제 내용과 이용 범위를 검토한 뒤 확인해 주세요.');
           await api('package-import',{package:checked.package,preview_hash:checked.preview_hash,reviewed:true,share_id:item.id});
           notice(checked.question_count?'문제 묶음을 내 문제은행에 복사했습니다. 각 문제의 학습 연결과 비계는 다시 검토해 주세요.':'문제를 내 문제은행에 복사했습니다. 학습 연결과 비계는 다시 검토해 주세요.');
-          await refresh(); await render('templates');
+          await refresh(); await render('problems');
         },true));
       },true));
       if(item.is_owner) row.append(button('내 공유 자료 게시 철회',async()=>{
         if(!await appConfirm('자료실에서 더 이상 보이지 않게 할까요? 보존과 되돌림을 위해 기록은 삭제하지 않습니다.',{okLabel:'철회하기',danger:true})) return;
-        await api('problem-share-withdraw',{id:item.id}); notice('공유를 철회했습니다. 원본 문제와 백업 기록은 유지됩니다.'); await render('templates');
-      }));
+        await api('problem-share-withdraw',{id:item.id}); notice('공유를 철회했습니다. 원본 문제와 백업 기록은 유지됩니다.'); await render('problems');
+      },true));
     });
     search.oninput=()=>{
       const term=search.value.trim().toLocaleLowerCase('ko-KR');
@@ -692,7 +707,7 @@ const CloudLearningUI = (() => {
         const gBox = card(parent, '게임 연계 성찰 과제 배포 — "생각 한 스푼"');
         empty(gBox, '미니게임 활동 후 배운 개념이나 협동 경험을 기록하는 성찰 글쓰기 과제를 학급에 배포합니다.');
         const gameSelect = field(gBox, '연계 게임', 'gameRefId', '', 'select');
-        [['alley8', '8번 골목 (alley8)'], ['donut', '도넛 마스터 (donut)'], ['pico', '피코 탐험대 (pico)'], ['runner', '에듀 러너 3D (runner)'], ['fraction_blitz', '분수 대작전 (기본)']].forEach(([k, l]) => option(gameSelect, k, l));
+        COURSE_GAME_OPTIONS.forEach(([k, l]) => option(gameSelect, k, l));
         const gTitle = field(gBox, '과제 제목', 'gameRefTitle', '생각 한 스푼 — 게임에서 배운 점');
         const gPrompt = field(gBox, '성찰 질문', 'gameRefPrompt', '게임을 하면서 새롭게 알게 된 사실이나 친구와 협동한 경험을 적어 보세요.', 'textarea');
         gBox.append(button('학급에 "생각 한 스푼" 과제 배포', async () => {
@@ -758,6 +773,13 @@ const CloudLearningUI = (() => {
     const newTitle=field(createBox,'수업 이름','course_new_title','');
     const newSubject=field(createBox,'교과 (선택)','course_new_subject','');
     const newGrade=field(createBox,'학년군 (선택)','course_new_grade','');
+    newSubject.setAttribute('list','course-new-subject-options');
+    newGrade.setAttribute('list','course-new-grade-options');
+    const subjectChoices=el('datalist',null,{id:'course-new-subject-options'});
+    SUBJECT_OPTIONS.forEach(value=>subjectChoices.append(el('option',null,{value})));
+    const gradeChoices=el('datalist',null,{id:'course-new-grade-options'});
+    COURSE_GRADE_BAND_OPTIONS.forEach(value=>gradeChoices.append(el('option',null,{value})));
+    createBox.append(subjectChoices,gradeChoices);
     createBox.append(button('수업 만들기',async()=>{
       if(!newTitle.value.trim()) throw new Error('수업 이름을 입력해 주세요.');
       const result=await api('course-plan-create',{
@@ -899,7 +921,13 @@ const CloudLearningUI = (() => {
             const select=field(refBox,'탐구 활동','course_activity','','select'); activityOptions(select,'');
             readRef=()=>select.value?{kind:'inquiry',activity_id:select.value}:null;
           }else if(kind.value==='game'){
-            const game=field(refBox,'게임 ID','course_game_id','');
+            const game=field(refBox,'게임','course_game_id','','select');
+            option(game,'','게임을 선택하세요');
+            COURSE_GAME_OPTIONS.forEach(([id,label])=>option(game,id,label));
+            const knownGames=new Set(COURSE_GAME_OPTIONS.map(([id])=>id));
+            units.forEach(unit=>list(unit.sessions).forEach(session=>list(session.items).forEach(existing=>{
+              if(existing.kind==='game'&&existing.game_id&&!knownGames.has(existing.game_id)){knownGames.add(existing.game_id);option(game,existing.game_id,existing.game_id);}
+            })));
             const reflection=field(refBox,'성찰 문제 (선택)','course_reflection','','select'); problemOptions(reflection,'',true);
             readRef=()=>{
               if(!game.value.trim())return null;
@@ -936,9 +964,9 @@ const CloudLearningUI = (() => {
           unitTitle.oninput=()=>{unit.title=unitTitle.value;dirty=true;};
           const unitTools=el('div',null,{className:'toolbar'});
           unitTools.append(
-            button('위로',()=>{if(unitIndex>0){units.splice(unitIndex-1,0,units.splice(unitIndex,1)[0]);dirty=true;renderUnits();}}),
-            button('아래로',()=>{if(unitIndex<units.length-1){units.splice(unitIndex+1,0,units.splice(unitIndex,1)[0]);dirty=true;renderUnits();}}),
-            button('단원 삭제',async()=>{if(!await appConfirm('이 단원과 차시 구성을 삭제할까요? 저장 전에는 서버에 반영되지 않습니다.',{okLabel:'삭제',danger:true}))return;units.splice(unitIndex,1);dirty=true;renderUnits();})
+            button('위로',()=>{if(unitIndex>0){units.splice(unitIndex-1,0,units.splice(unitIndex,1)[0]);dirty=true;renderUnits();}},true),
+            button('아래로',()=>{if(unitIndex<units.length-1){units.splice(unitIndex+1,0,units.splice(unitIndex,1)[0]);dirty=true;renderUnits();}},true),
+            button('단원 삭제',async()=>{if(!await appConfirm('이 단원과 차시 구성을 삭제할까요? 저장 전에는 서버에 반영되지 않습니다.',{okLabel:'삭제',danger:true}))return;units.splice(unitIndex,1);dirty=true;renderUnits();},true)
           );
           unitCard.append(unitTools);
           const sessionsBox=el('div'); unitCard.append(sessionsBox);
@@ -951,9 +979,9 @@ const CloudLearningUI = (() => {
             sessionGoal.oninput=()=>{session.goal=sessionGoal.value;dirty=true;};
             const tools=el('div',null,{className:'toolbar'});
             tools.append(
-              button('위로',()=>{if(sessionIndex>0){unit.sessions.splice(sessionIndex-1,0,unit.sessions.splice(sessionIndex,1)[0]);dirty=true;renderUnits();}}),
-              button('아래로',()=>{if(sessionIndex<unit.sessions.length-1){unit.sessions.splice(sessionIndex+1,0,unit.sessions.splice(sessionIndex,1)[0]);dirty=true;renderUnits();}}),
-              button('차시 삭제',async()=>{if(!await appConfirm('이 차시를 삭제할까요?',{okLabel:'삭제',danger:true}))return;unit.sessions.splice(sessionIndex,1);dirty=true;renderUnits();})
+              button('위로',()=>{if(sessionIndex>0){unit.sessions.splice(sessionIndex-1,0,unit.sessions.splice(sessionIndex,1)[0]);dirty=true;renderUnits();}},true),
+              button('아래로',()=>{if(sessionIndex<unit.sessions.length-1){unit.sessions.splice(sessionIndex+1,0,unit.sessions.splice(sessionIndex,1)[0]);dirty=true;renderUnits();}},true),
+              button('차시 삭제',async()=>{if(!await appConfirm('이 차시를 삭제할까요?',{okLabel:'삭제',danger:true}))return;unit.sessions.splice(sessionIndex,1);dirty=true;renderUnits();},true)
             );
             sessionCard.append(tools);
             const itemsBox=card(sessionCard,'연결된 자료');
@@ -961,7 +989,7 @@ const CloudLearningUI = (() => {
             (session.items||[]).forEach((item,itemIndex)=>{
               const itemRow=el('div',null,{className:'toolbar'});
               itemRow.append(el('p',itemSummary(item)));
-              itemRow.append(button('삭제',()=>{session.items.splice(itemIndex,1);dirty=true;renderUnits();}));
+              itemRow.append(button('삭제',()=>{session.items.splice(itemIndex,1);dirty=true;renderUnits();},true));
               itemsBox.append(itemRow);
             });
             addItemBuilder(sessionCard,session);
@@ -971,13 +999,13 @@ const CloudLearningUI = (() => {
             unit.sessions=unit.sessions||[];
             unit.sessions.push({id:'',title:newSessionTitle.value.trim()||'새 차시',items:[]});
             dirty=true;renderUnits();
-          },true));
+          }));
         });
         const newUnitTitle=field(unitsBox,'새 단원 이름','course_new_unit','');
         unitsBox.append(button('단원 추가',()=>{
           units.push({id:'',title:newUnitTitle.value.trim()||'새 단원',sessions:[]});
           dirty=true;renderUnits();
-        },true));
+        }));
         stateLine.textContent=dirty?'저장하지 않은 변경이 있습니다.':'저장된 상태입니다.';
       }
 
@@ -990,7 +1018,7 @@ const CloudLearningUI = (() => {
         units=JSON.parse(JSON.stringify(list(detail.units)));
         dirty=false;renderUnits();
         notice('수업 설계를 저장했습니다. 학급에 공개하면 학생 화면에 반영됩니다.');
-      },true));
+      }));
       renderUnits();
       panel.scrollIntoView({behavior:'smooth',block:'start'});
     }

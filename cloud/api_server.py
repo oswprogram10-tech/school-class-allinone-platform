@@ -3,6 +3,7 @@ import argparse
 import base64
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import logging
 import mimetypes
 import os
 from http.cookies import SimpleCookie
@@ -68,6 +69,8 @@ MAINTENANCE_POST_ALLOWLIST = frozenset({
     "/api/essay/network-test-join", "/api/essay/network-test-ping", "/api/essay/network-test-report",
     "/api/essay/backup-preview", "/api/essay/backup-restore",
 })
+
+_LOGGER = logging.getLogger(__name__)
 
 
 def maintenance_write_blocked(settings, path, command):
@@ -220,10 +223,19 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                 service_provider=services.attendance)
 
         def identity_error(self, error):
-            status = getattr(error, "status", 503)
-            code = getattr(error, "code", "IDENTITY_UNAVAILABLE")
-            message = str(error) if hasattr(error, "status") else "인증 서비스를 사용할 수 없습니다. 설정을 확인해 주세요."
-            self.send_json(status, {"error": message, "code": code})
+            if hasattr(error, "status"):
+                status = getattr(error, "status", 503)
+                code = getattr(error, "code", "IDENTITY_UNAVAILABLE")
+                self.send_json(status, {"error": str(error), "code": str(code)})
+                return
+            # Unknown failure: keep the cause in the log (no request body, headers or secrets).
+            _LOGGER.error(
+                "Unhandled server error path=%s error_class=%s",
+                str(getattr(self, "path", "") or "").split("?", 1)[0],
+                type(error).__name__,
+                exc_info=(type(error), error, error.__traceback__))
+            self.send_json(503, {"error": "서버에서 요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+                                 "code": "SERVER_ERROR"})
 
         def account_setup_route(self, path):
             return dispatch_account_setup_route(

@@ -235,7 +235,14 @@ async function test(name,fn){await fn();checkNames.push(name);}
     h.set('lesson-template-clone',{id:'copy',status:'cloned'});h.set('ai-promise',{class_id:'c1',rules:['직접 쓰기'],acknowledged:false});h.set('ai-promise-save',{status:'saved'});h.set('problems',[]);
     h.set('problem-shares',[{id:'share1',title:'공유 문제',subject:'과학',grade_band:'3~4학년군',unit:'상태 변화',published_at:iso,is_owner:true}]);
     await h.run('lessonTemplatesView(mount)');await h.click('상세 보기 (차시별 계획·AI 약속)');assert.equal(h.nodes('li').length,2);assert.doesNotMatch(h.mount.textContent,/\[object Object\]/);assert.equal(h.nodes('img').length,0);
+    assert.doesNotMatch(h.mount.textContent,/문제 공유 패키지|교사 문제 자료실|패키지 JSON/);
+    assert.equal(h.run("typeof problemShareSections"),'function');
     await h.click('템플릿 복제하여 사용');await h.click('학급 약속 저장');
+    h.mount.replaceChildren();await h.run('problemShareSections(mount)');
+    assert.equal(h.nodes('summary').some(n=>n.textContent==='공유·내보내기'),true);
+    assert.equal(h.nodes('summary').some(n=>n.textContent==='직접 붙여넣기'),true);
+    assert.equal(h.nodes('section').some(n=>n.textContent.startsWith('교사 자료실 공유')),true);
+    assert.equal(h.field('pkgFile').accept,'.json,application/json');
     const pkg={format:'think-grow-package/v1',problem:{title:'제목',body:'물 변화 설명',model_answer:'증발하여 수증기가 됩니다.',question_type:'essay'},rubrics:[{label:'관찰 근거',max_score:3,description:'현상과 까닭'}]};
     h.set('package-preview',{title:'제목',subject:'과학',rubrics_count:1,has_learning_spec:false,preview_hash:'hash',package:pkg});
     h.field('pkgJson').value=JSON.stringify(pkg);await h.click('패키지 무결성 검증 및 미리보기');h.field('impReview').checked=true;
@@ -243,12 +250,18 @@ async function test(name,fn){await fn();checkNames.push(name);}
     assert.match(h.failures.pop(),/미리보기/);assert.equal(h.calls.some(c=>c.action==='package-import'),false);
     h.field('pkgJson').value=JSON.stringify(pkg);await h.click('패키지 무결성 검증 및 미리보기');h.field('impReview').checked=true;
     h.set('package-import',({data})=>{assert.equal(data.preview_hash,'hash');assert.equal(data.reviewed,true);return {id:'imported'};});await h.click('검토 확인 및 내 문제은행으로 가져오기');
+    // File import: reads the file into pkgJson and previews the same way; oversize files are refused.
+    h.field('pkgJson').value='';h.field('pkgFile').files=[{size:10,text:async()=>JSON.stringify(pkg)}];
+    await h.field('pkgFile').onchange();assert.equal(h.field('pkgJson').value,JSON.stringify(pkg));
+    assert.equal(h.nodes('button').some(b=>b.textContent==='검토 확인 및 내 문제은행으로 가져오기'),true);
+    h.field('pkgFile').files=[{size:1024*1024+1,text:async()=>'{}'}];await h.field('pkgFile').onchange();
+    assert.match(h.failures.pop(),/1MB/);
     h.set('game-reflection-assign',({data})=>{assert.equal(data.class_id,'c1');assert.equal(data.game_id,'alley8');return {status:'assigned'};});
     // Reflection and remedial assignment cards render under 과제·평가 → 과제 내기·채점.
     assert.equal(h.nodes('button').some(b=>b.textContent==='학급에 "생각 한 스푼" 과제 배포'),false);
     h.mount.replaceChildren();await h.run('assignmentView(mount)');
     await h.click('학급에 "생각 한 스푼" 과제 배포');assert.match(h.run("$('notice').textContent"),/성찰 과제를 배포/);
-    h.mount.replaceChildren();h.run('classId=""');h.set('problems',[{id:'p1',title:'내 문제',subject:'과학'}]);await h.run('lessonTemplatesView(mount)');
+    h.mount.replaceChildren();h.run('classId=""');h.set('problems',[{id:'p1',title:'내 문제',subject:'과학'}]);await h.run('problemShareSections(mount)');
     h.set('problem-share-publish',({data})=>{assert.deepEqual(data,{problem_id:'p1',rights_confirmed:true,privacy_reviewed:true,description:'',tags:[]});return {id:'share2',status:'published'};});
     h.field('shareProblemSelect').value='p1';
     h.field('shareRightsAck').checked=true;h.field('sharePrivacyAck').checked=true;await h.click('선택한 문제를 교사 자료실에 게시');
@@ -608,6 +621,37 @@ async function test(name,fn){await fn();checkNames.push(name);}
     assert.match(page,/textContent/);
     assert.doesNotMatch(page,/innerHTML/);
     assert.doesNotMatch(page,/<script[^>]+src=/);
+  });
+  await test('H course design: game select keeps unknown ids, subject/grade datalists, button emphasis',async()=>{
+    const h=harness();
+    h.set('lesson-templates',[{id:'plan1',title:'물의 상태',subject:'과학',grade_band:'3~4',overview:'관찰 수업',unit_count:1,session_count:1,has_course:true,revision:2}]);
+    h.set('course-offerings',{offerings:[]});
+    h.set('lesson-template-detail',{id:'plan1',title:'물의 상태',overview:'관찰 수업',revision:3,units:[
+      {id:'u1',title:'1단원',sessions:[{id:'s1',title:'1차시',goal:'',items:[{kind:'game',game_id:'runner'}]}]}]});
+    h.set('lesson-template-materials',{problems:[],activities:[],notice:''});
+    h.set('curriculum',{standards:[]});
+    await h.run('coursesView(mount)');
+    assert.equal(h.field('course_new_subject').list,'course-new-subject-options');
+    assert.equal(h.field('course_new_grade').list,'course-new-grade-options');
+    const listValues=id=>h.mount.querySelectorAll('datalist').find(d=>d.id===id).children.map(o=>o.value);
+    assert.ok(listValues('course-new-subject-options').includes('과학'));
+    assert.deepEqual(listValues('course-new-grade-options'),['초등 1~2학년','초등 3~4학년','초등 5~6학년']);
+    await h.click('수업 설계 열기');
+    const kind=h.field('course_kind');kind.value='game';kind.onchange();
+    const game=h.field('course_game_id');
+    assert.equal(game.tagName,'select');
+    const ids=game.children.map(o=>o.value);
+    assert.deepEqual(ids,['','alley8','donut','pico','edu-runner-3d','fraction_blitz','runner']);
+    game.value='donut';
+    const secondary=label=>h.mount.querySelectorAll('button').filter(b=>b.textContent===label);
+    ['위로','아래로','단원 삭제','차시 삭제','삭제'].forEach(label=>{
+      const found=secondary(label);assert.ok(found.length,label);
+      found.forEach(b=>assert.equal(b.className,'secondary',label));
+    });
+    ['단원 추가','차시 추가','수업 설계 저장'].forEach(label=>{
+      const found=secondary(label);assert.ok(found.length,label);
+      found.forEach(b=>assert.equal(b.className,'button-primary',label));
+    });
   });
   await test('B08 course design: teacher orders units/sessions and publishes to a class; student sees only provable assignment progress',async()=>{
     const h=harness();

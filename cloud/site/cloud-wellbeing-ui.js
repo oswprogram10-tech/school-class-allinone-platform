@@ -11,28 +11,28 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    .wb-page{display:grid;gap:18px}.wb-card{padding:20px;border:1px solid #dfe7ec;border-radius:14px;background:#fff}
-    .wb-card h2,.wb-card h3{margin:0 0 8px}.wb-help{color:#687985;line-height:1.65;font-size:13px}
+    .wb-page{display:grid;gap:18px}.wb-card{padding:20px}
+    .wb-card h2,.wb-card h3{margin:0 0 8px}.wb-help{color:var(--muted);line-height:1.65;font-size:13px}
     .wb-warning{padding:12px 14px;border-radius:9px;background:#fff8e8;border:1px solid #f0dfb5;color:#6d5a2f;font-size:13px;line-height:1.6}
-    .wb-notice{padding:12px 14px;border-radius:9px;background:#f3f8fb;border:1px solid #d8e7ee;color:#41545f;font-size:13px;line-height:1.6}
-    .wb-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid #edf1f3;border-radius:9px;background:#fbfdfe}
-    .wb-row small{display:block;color:#74848e;font-weight:400;line-height:1.5}
-    .wb-row.is-attention{border-color:#e8b7a5;background:#fff6f1}.wb-list{display:grid;gap:8px;margin-top:12px}
-    .wb-page label{display:grid;gap:6px;font-size:13px;font-weight:650;color:#455762}
-    .wb-page input,.wb-page select,.wb-page textarea{width:100%;min-height:40px;border:1px solid #d7e0e6;border-radius:8px;padding:9px 11px;font:inherit;background:#fff;color:#243440}
+    .wb-notice{padding:12px 14px;border-radius:9px;background:var(--surface-muted);border:1px solid var(--line);color:var(--ink);font-size:13px;line-height:1.6}
+    .wb-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface-muted)}
+    .wb-row small{display:block;color:var(--muted);font-weight:400;line-height:1.5}
+    .wb-row.is-attention{border-color:#e8b7a5;background:rgba(232,120,80,.14)}.wb-list{display:grid;gap:8px;margin-top:12px}
+    .wb-page label{display:grid;gap:6px;font-size:13px;font-weight:650;color:var(--ink)}
+    .wb-page input,.wb-page select,.wb-page textarea{width:100%;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:inherit;background:var(--surface);color:var(--ink)}
     .wb-page textarea{min-height:100px;resize:vertical;line-height:1.6}.wb-page input[type=checkbox]{width:18px;min-height:18px}
     .wb-inline{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.wb-inline>*{min-width:170px}
-    .wb-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.wb-chip{display:inline-block;padding:2px 8px;border-radius:999px;background:#eef4f7;font-size:12px;color:#41545f}
+    .wb-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.wb-chip{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--surface-muted);font-size:12px;color:var(--ink)}
     .wb-chip.attention{background:#fde9e1;color:#8a3d25}.wb-chip.open{background:#eaf5ee;color:#2f6a44}
-    .wb-history{display:grid;gap:8px;margin-top:12px}.wb-history-row{padding:10px 12px;border:1px solid #edf1f3;border-radius:9px;background:#fbfdfe}
-    .wb-history-row p{margin:4px 0;line-height:1.55;overflow-wrap:anywhere}.wb-history-row .wb-meta{color:#74848e;font-size:12px}
-    .wb-emotions{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.wb-emotion{display:flex!important;grid-template-columns:none!important;align-items:center;gap:7px!important;padding:9px 12px;border:1px solid #d7e0e6;border-radius:9px;font-weight:500!important;background:#fff}
-    .wb-emotion input{width:17px;min-height:17px}.wb-emotion.is-selected{border-color:#8bb7c7;background:#eef7fa}
-    .wb-student-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.wb-stat{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}.wb-stat div{padding:12px 16px;border-radius:10px;background:#f3f8fb;min-width:120px}
-    .wb-stat strong{display:block;font-size:22px;color:#1f5568}.wb-stat span{font-size:12px;color:#5e707a}
-    .wb-guardian-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #edf1f3;font-size:13px}
-    .wb-guardian-row p{margin:3px 0;color:#71808a;font-size:12px}.wb-empty{padding:12px;border-radius:9px;background:#f4f7f8;color:#78868e;font-size:13px}
-    .wb-subpanel{margin-top:14px;padding:14px;border:1px solid #e4ebef;border-radius:10px;background:#fff}
+    .wb-history{display:grid;gap:8px;margin-top:12px}.wb-history-row{padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface-muted)}
+    .wb-history-row p{margin:4px 0;line-height:1.55;overflow-wrap:anywhere}.wb-history-row .wb-meta{color:var(--muted);font-size:12px}
+    .wb-emotions{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.wb-emotion{display:flex!important;grid-template-columns:none!important;align-items:center;gap:7px!important;padding:9px 12px;border:1px solid var(--line);border-radius:9px;font-weight:500!important;background:var(--surface)}
+    .wb-emotion input{width:17px;min-height:17px}.wb-emotion.is-selected{border-color:var(--line);background:var(--surface-muted)}
+    .wb-student-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.wb-stat{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}.wb-stat div{padding:12px 16px;border-radius:10px;background:var(--surface-muted);min-width:120px}
+    .wb-stat strong{display:block;font-size:22px;color:var(--ink)}.wb-stat span{font-size:12px;color:var(--muted)}
+    .wb-guardian-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:13px}
+    .wb-guardian-row p{margin:3px 0;color:var(--muted);font-size:12px}.wb-empty{padding:12px;border-radius:9px;background:var(--surface-muted);color:var(--muted);font-size:13px}
+    .wb-subpanel{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
     @media(max-width:760px){.wb-row,.wb-guardian-row{grid-template-columns:1fr}.wb-card{padding:16px}}
   `;
   document.head?.append(style);
@@ -84,10 +84,15 @@
       parent.append(info);
       return null;
     }
-    const select = selectOf(parent, '학급', rows.map(row => ({value:row.class_id, label:row.name, role:row.role})),
-      selected, row => row.name || '학급');
+    const select = selectOf(parent, '학급', rows.map(row => ({value:row.class_id, label:row.name || '학급', role:row.role})),
+      selected, row => row.label || '학급');
     select.addEventListener('change', () => onChange(select.value));
     return select;
+  }
+  // Start on the class picked in the top bar when it is in the list, otherwise the first class.
+  function initialClassId(rows) {
+    const current = typeof classId !== 'undefined' ? classId : '';
+    return rows.some(row => row.class_id === current) ? current : rows[0].class_id;
   }
   const classText = row => row.name || '학급';
 
@@ -151,7 +156,7 @@
       box.append(button('과제 목록', () => render(), true));
       return;
     }
-    const selected = state?.classId || rows[0].class_id;
+    const selected = state?.classId || initialClassId(rows);
     root.replaceChildren();
     const selectorCard = section(root, '학급 선택');
     classSelector(selectorCard, rows, selected, async value => {
@@ -233,7 +238,7 @@
       box.append(el('p', '학급 담당 교사가 지원 담당자로 허용하면 이 화면에서 해당 학급의 마음 지원 기록을 볼 수 있습니다.', {className:'wb-help'}));
       return;
     }
-    const selected = state.classId || options.classId || rows[0].class_id;
+    const selected = state.classId || options.classId || initialClassId(rows);
     root.replaceChildren();
     const selectorCard = section(root, '학급 선택',
       '담임 교사는 자기 학급을, 지원 담당자는 학급 담당 교사가 허용한 학급만 봅니다.');

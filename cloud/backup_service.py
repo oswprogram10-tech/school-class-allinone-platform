@@ -13,6 +13,15 @@ Guarantees and explicit limits:
   by SHA-256 before the run may become ``complete``.
 - All source queries and document gets use one provider-issued Firestore
   read_time persisted on the run. Resumes reuse it and fail after one hour.
+  Exception: while a run is still in the ``plan`` phase with nothing written
+  (no plan object, no document fragments, nothing touched), an expired read_time
+  is replaced by a fresh one and the run continues. This is recorded in
+  ``consistency.restarts`` and allowed at most 3 times per run. Expiry in the
+  ``documents`` phase or later still fails the run so consistency is kept.
+- An unexpected (non-``IdentityError``) exception in a step is logged with its
+  traceback and surfaced as a retryable 503 ``BACKUP_STEP_FAILED`` without
+  failing the run; the next scheduler tick resumes it. ``run_due`` isolates each
+  teacher, so one teacher's error never turns the whole tick into a 503.
 - ``run_due`` is the operator-only entry point. Teacher clients can only create
   and read their own runs.
 - Passwords, session cookies, plaintext AI keys, the master key, and service
@@ -25,6 +34,7 @@ import hashlib
 import hmac
 import json
 import io
+import logging
 import mimetypes
 import os
 import re
@@ -51,6 +61,9 @@ from .backup_schedule import (
 from .backup_snapshot import MODE as SNAPSHOT_MODE, SnapshotReader, epoch_string
 from .backup_oidc import verify_scheduler_request  # re-exported per the shared contract
 from .identity import IdentityError, _email_key, _timestamp
+
+_LOGGER = logging.getLogger(__name__)
+MAX_SNAPSHOT_RESTARTS = 3
 
 POLICY_COLLECTION = "backupPolicies"
 RUN_COLLECTION = "backupRuns"
@@ -859,33 +872,75 @@ class BackupService:
         start = time.monotonic()
         if self._claim_lease(ref):
             return self._progress(ref, RUN_COMPLETE)
-        token = None
         try:
-            snap = ref.get()
-            run = snap.to_dict() or {}
-            consistency = run.get("consistency") or {}
-            epoch = consistency.get("epoch")
-            if consistency.get("mode") != SNAPSHOT_MODE:
-                raise IdentityError("기존 백업은 고정 시점을 보장하지 않습니다. 새 백업을 시작해 주세요.", 409,
-                                    "BACKUP_SNAPSHOT_UNAVAILABLE")
-            if not epoch:
-                epoch = epoch_string(getattr(snap, "read_time", None))
-                self._patch(ref, {"consistency": {"mode": SNAPSHOT_MODE, "epoch": epoch, "touched": []}})
-            token = self._source_reader.set(SnapshotReader(self.db, epoch))
-            self._check_current_access(owner_id, run.get("scope", {}).get("owned_classes", []))
-            result = self._advance_loop(ref, owner_id, start, deadline)
+            while True:
+                token = None
+                try:
+                    snap = ref.get()
+                    run = snap.to_dict() or {}
+                    consistency = run.get("consistency") or {}
+                    epoch = consistency.get("epoch")
+                    if consistency.get("mode") != SNAPSHOT_MODE:
+                        raise IdentityError("기존 백업은 고정 시점을 보장하지 않습니다. 새 백업을 시작해 주세요.", 409,
+                                            "BACKUP_SNAPSHOT_UNAVAILABLE")
+                    if not epoch:
+                        epoch = epoch_string(getattr(snap, "read_time", None))
+                        self._patch(ref, {"consistency": {"mode": SNAPSHOT_MODE, "epoch": epoch, "touched": []}})
+                    token = self._source_reader.set(SnapshotReader(self.db, epoch))
+                    self._check_current_access(owner_id, run.get("scope", {}).get("owned_classes", []))
+                    result = self._advance_loop(ref, owner_id, start, deadline)
+                    break
+                except IdentityError as error:
+                    if error.code == "BACKUP_SNAPSHOT_EXPIRED" and self._restart_plan_snapshot(ref):
+                        continue
+                    raise
+                finally:
+                    if token is not None:
+                        self._source_reader.reset(token)
         except IdentityError as error:
             self._mark_failed(ref, error.code)
             raise
-        finally:
-            if token is not None:
-                self._source_reader.reset(token)
+        except Exception as error:
+            phase = None
+            try:
+                phase = (ref.get().to_dict() or {}).get("phase")
+            except Exception:
+                pass
+            _LOGGER.exception("Backup step failed run_id=%s phase=%s error_class=%s",
+                              getattr(ref, "id", None), phase, type(error).__name__)
+            # Not marked failed: release the lease so the next tick retries at once.
+            try:
+                ref.update({"lease_expires_at": None})
+            except Exception:
+                pass
+            raise IdentityError("백업 단계를 처리하지 못했습니다. 잠시 후 다시 시도됩니다.", 503,
+                                "BACKUP_STEP_FAILED") from error
         if result.get("status") == RUN_RUNNING:
             # Yield the lease so the same client (or a later scheduler tick) can
             # resume immediately; concurrent workers are still serialized by the
             # atomic transaction in _claim_lease.
             ref.update({"lease_expires_at": None})
         return result
+
+    def _restart_plan_snapshot(self, ref):
+        """Re-take the read time when a run expired before writing anything."""
+        snap = ref.get()
+        run = snap.to_dict() or {}
+        consistency = run.get("consistency") or {}
+        if run.get("status") != RUN_RUNNING or run.get("phase") != "plan":
+            return False
+        if (int((run.get("counts") or {}).get("documents", 0)) != 0 or consistency.get("touched")
+                or run.get("plan_object") or run.get("plan_sha256") or run.get("fragments")):
+            return False
+        restarts = int(consistency.get("restarts") or 0)
+        if restarts >= MAX_SNAPSHOT_RESTARTS:
+            return False
+        epoch = epoch_string(getattr(snap, "read_time", None))
+        _LOGGER.warning("Backup plan snapshot expired; restarting run_id=%s restart=%d",
+                        getattr(ref, "id", None), restarts + 1)
+        self._patch(ref, {"consistency": {"mode": SNAPSHOT_MODE, "epoch": epoch, "touched": [],
+                                          "restarts": restarts + 1}})
+        return True
 
     def _advance_loop(self, ref, owner_id, start, deadline):
         plan_cache = None
@@ -1116,8 +1171,12 @@ class BackupService:
             "external_dependencies": plan["external_dependencies"],
             "external_module_documents": plan["external_module_documents"],
         }
+        consistency = {"mode": SNAPSHOT_MODE, "epoch": epoch, "touched": []}
+        restarts = int((run.get("consistency") or {}).get("restarts") or 0)
+        if restarts:
+            consistency["restarts"] = restarts
         self._patch(ref, {"plan_object": entry["object"], "plan_sha256": entry["sha256"], "scope": scope,
-                          "consistency": {"mode": SNAPSHOT_MODE, "epoch": epoch, "touched": []}})
+                          "consistency": consistency})
         return plan
 
     def _load_plan(self, ref, run):
@@ -1215,14 +1274,19 @@ class BackupService:
 
     def _persist_documents(self, ref, task_index, chunk_index, cursor, fragments, epoch, touched):
         ordered = [fragments[key] for key in sorted(fragments)]
-        media_objects = int((ref.get().to_dict() or {}).get("counts", {}).get("media_objects", 0))
+        current = ref.get().to_dict() or {}
+        media_objects = int((current.get("counts") or {}).get("media_objects", 0))
+        consistency = {"mode": SNAPSHOT_MODE, "epoch": epoch, "touched": touched}
+        restarts = int((current.get("consistency") or {}).get("restarts") or 0)
+        if restarts:
+            consistency["restarts"] = restarts
         self._patch(ref, {
             "cursor": {"task": task_index, "chunk": chunk_index,
                        "media": int(cursor.get("media", 0)), "verify": int(cursor.get("verify", 0))},
             "fragments": ordered, "next_seq": len(ordered),
             "counts": {"documents": sum(int(entry["count"]) for entry in ordered),
                        "media_objects": media_objects},
-            "consistency": {"mode": SNAPSHOT_MODE, "epoch": epoch, "touched": touched},
+            "consistency": consistency,
         })
 
     def _advance_media(self, ref, run, plan, start, deadline):
@@ -1698,66 +1762,76 @@ class BackupService:
                 lesson_results.append({"lesson_id": snap.id, "backup": "pending",
                                        "backup_error": getattr(error, "code", "BACKUP_UNAVAILABLE")})
         for snap in self.db.collection(POLICY_COLLECTION).where("enabled", "==", True).stream():
-            owner_id = snap.id
-            if int(deadline - (time.monotonic() - start)) < 3:
-                skipped.append({"owner_id": owner_id, "reason": "deadline"})
-                break
-            # The listing may be older than a withdrawal/deletion. Gate every
-            # tick with the current policy, including retries of existing runs.
-            current = self.db.collection(POLICY_COLLECTION).document(owner_id).get()
-            policy = self._normalize_policy(current.to_dict() or {}, owner_id)
-            if not policy.get("schedulable"):
-                skipped.append({"owner_id": owner_id, "reason": "policy_not_confirmed"})
-                continue
-            due, idempotency_key = self._due_period(policy["schedule"])
-            if not due:
-                skipped.append({"owner_id": owner_id, "reason": "not_due"})
-                continue
+            run_id = None
             try:
-                self._teacher_uid(owner_id)
-            except IdentityError as error:
-                skipped.append({"owner_id": owner_id, "reason": error.code})
-                continue
-            if self.settings.onboarding_required:
-                try:
-                    from .account_setup import AccountSetupService
-                    AccountSetupService(self.identity).require_owners([owner_id])
-                except IdentityError:
-                    skipped.append({"owner_id": owner_id, "reason": "school_confirmation_withdrawn"})
+                owner_id = snap.id
+                if int(deadline - (time.monotonic() - start)) < 3:
+                    skipped.append({"owner_id": owner_id, "reason": "deadline"})
+                    break
+                # The listing may be older than a withdrawal/deletion. Gate every
+                # tick with the current policy, including retries of existing runs.
+                current = self.db.collection(POLICY_COLLECTION).document(owner_id).get()
+                policy = self._normalize_policy(current.to_dict() or {}, owner_id)
+                if not policy.get("schedulable"):
+                    skipped.append({"owner_id": owner_id, "reason": "policy_not_confirmed"})
                     continue
-            remaining = int(deadline - (time.monotonic() - start))
-            if remaining < 3:
-                skipped.append({"owner_id": owner_id, "reason": "deadline"})
-                break
-            # Re-read after account/school gates and immediately before deriving
-            # the run key. A policy change during those checks must stop dispatch.
-            latest = self.db.collection(POLICY_COLLECTION).document(owner_id).get()
-            if not latest.exists:
-                skipped.append({"owner_id": owner_id, "reason": "policy_not_confirmed"})
-                continue
-            latest_policy = self._normalize_policy(latest.to_dict() or {}, owner_id)
-            if not latest_policy.get("schedulable"):
-                skipped.append({"owner_id": owner_id, "reason": "policy_not_confirmed"})
-                continue
-            latest_due, latest_key = self._due_period(latest_policy["schedule"])
-            if not latest_due:
-                skipped.append({"owner_id": owner_id, "reason": "not_due"})
-                continue
-            if latest_key != idempotency_key:
-                skipped.append({"owner_id": owner_id, "reason": "policy_changed"})
-                continue
-            policy = latest_policy
-            run_id = self._run_id_for(owner_id, idempotency_key)
-            existing = self.db.collection(RUN_COLLECTION).document(run_id).get()
-            previous = existing.to_dict() or {}
-            if previous.get("owner_id") == owner_id and previous.get("status") == RUN_COMPLETE:
-                skipped.append({"owner_id": owner_id, "run_id": run_id, "reason": "already_complete"})
-                continue
-            try:
-                started.append(self._run_for_owner(owner_id, source="scheduler", deadline=remaining,
-                                                   run_id=run_id, idempotency_key=idempotency_key))
-            except IdentityError as error:
-                skipped.append({"owner_id": owner_id, "reason": error.code})
+                due, idempotency_key = self._due_period(policy["schedule"])
+                if not due:
+                    skipped.append({"owner_id": owner_id, "reason": "not_due"})
+                    continue
+                try:
+                    self._teacher_uid(owner_id)
+                except IdentityError as error:
+                    skipped.append({"owner_id": owner_id, "reason": error.code})
+                    continue
+                if self.settings.onboarding_required:
+                    try:
+                        from .account_setup import AccountSetupService
+                        AccountSetupService(self.identity).require_owners([owner_id])
+                    except IdentityError:
+                        skipped.append({"owner_id": owner_id, "reason": "school_confirmation_withdrawn"})
+                        continue
+                remaining = int(deadline - (time.monotonic() - start))
+                if remaining < 3:
+                    skipped.append({"owner_id": owner_id, "reason": "deadline"})
+                    break
+                # Re-read after account/school gates and immediately before deriving
+                # the run key. A policy change during those checks must stop dispatch.
+                latest = self.db.collection(POLICY_COLLECTION).document(owner_id).get()
+                if not latest.exists:
+                    skipped.append({"owner_id": owner_id, "reason": "policy_not_confirmed"})
+                    continue
+                latest_policy = self._normalize_policy(latest.to_dict() or {}, owner_id)
+                if not latest_policy.get("schedulable"):
+                    skipped.append({"owner_id": owner_id, "reason": "policy_not_confirmed"})
+                    continue
+                latest_due, latest_key = self._due_period(latest_policy["schedule"])
+                if not latest_due:
+                    skipped.append({"owner_id": owner_id, "reason": "not_due"})
+                    continue
+                if latest_key != idempotency_key:
+                    skipped.append({"owner_id": owner_id, "reason": "policy_changed"})
+                    continue
+                policy = latest_policy
+                run_id = self._run_id_for(owner_id, idempotency_key)
+                existing = self.db.collection(RUN_COLLECTION).document(run_id).get()
+                previous = existing.to_dict() or {}
+                if previous.get("owner_id") == owner_id and previous.get("status") == RUN_COMPLETE:
+                    skipped.append({"owner_id": owner_id, "run_id": run_id, "reason": "already_complete"})
+                    continue
+                try:
+                    started.append(self._run_for_owner(owner_id, source="scheduler", deadline=remaining,
+                                                       run_id=run_id, idempotency_key=idempotency_key))
+                except IdentityError as error:
+                    skipped.append({"owner_id": owner_id, "reason": error.code})
+            except Exception as error:
+                if isinstance(error, IdentityError):
+                    code = error.code
+                else:
+                    code = "BACKUP_UNAVAILABLE"
+                    _LOGGER.exception("Scheduled backup failed owner_id=%s run_id=%s error_class=%s",
+                                      owner_id, run_id, type(error).__name__)
+                skipped.append({"owner_id": owner_id, "run_id": run_id, "reason": code})
         return {"started": len(started), "runs": started, "skipped": skipped,
                 "lesson_backups": lesson_results}
 
