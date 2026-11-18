@@ -18,6 +18,7 @@ function walk(node){return [node,...node.children.flatMap(walk)];}
     el:(tag,text,props)=>new Element(tag,text??'',props??{}),
     add:(parent,...nodes)=>{parent.append(...nodes);return parent;},
     empty:(parent,text)=>parent.append(new Element('p',text)),
+    helpNote:(parent,short,long)=>{parent.append(new Element('p',short));if(long)parent.append(new Element('p',long));},
     card:(parent,title)=>{const section=new Element('section');section.append(new Element('h2',title));parent.append(section);return section;},
     field:(parent,label,name,value,type)=>{const input=new Element(type==='number'?'input':'input','',{name,type,value});parent.append(new Element('label',label,{children:[input]}));return input;},
     button:(label,action)=>new Element('button',label,{onclick:action}),

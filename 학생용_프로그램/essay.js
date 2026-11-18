@@ -1204,7 +1204,7 @@ function helpNote(parent,short,long){
   parent.append(box);
   return box;
 }
-const extraStatusNames={complete:'완료',completed:'완료',failed:'실패',pending:'대기',running:'진행 중',stale:'중단됨',queued:'대기',cancelled:'취소됨',skipped:'건너뜀',ok:'정상',error:'오류',disabled:'꺼짐',enabled:'켜짐'};
+const extraStatusNames={in_progress:'진행 중',paused:'잠시 멈춤',finished:'끝남',waiting:'기다리는 중',requested:'요청함',acknowledged:'확인함',resolved:'해결됨',ready:'준비됨',approved:'승인됨',rejected:'반려됨',pending_review:'검토 대기',reported:'신고됨',configured:'사용 가능',complete:'완료',completed:'완료',failed:'실패',pending:'대기',running:'진행 중',stale:'중단됨',queued:'대기',cancelled:'취소됨',skipped:'건너뜀',ok:'정상',error:'오류',disabled:'꺼짐',enabled:'켜짐'};
 function statusText(value){
   if(!value)return '미시작';
   return Object.prototype.hasOwnProperty.call(statusNames,value)?statusNames[value]
@@ -2598,13 +2598,13 @@ async function dashboard(parent) {
       const box=el('article',null,{className:'dashboard-feature'});
       const icon=el('span','',{className:'dashboard-feature-icon is-'+iconKey});
       icon.setAttribute('aria-hidden','true');
-      box.append(icon,el('h3',title),el('p',description,{className:'dashboard-feature-description'}),el('p',metric,{className:'dashboard-feature-metric'+(iconKey==='activity'?' is-muted':'')}),el('p',note,{className:'dashboard-feature-note'}));
+      box.append(icon,el('h3',title),el('p',description,{className:'dashboard-feature-description'}),el('p',metric,{className:'dashboard-feature-metric'+(iconKey==='activity'?' is-muted':'')}),...(note?[el('p',note,{className:'dashboard-feature-note'})]:[]));
       const actions=el('div',null,{className:'dashboard-feature-actions'});
       actions.append(button(actionLabel,action,true));box.append(actions);featureGrid.append(box);
     };
     addFeature('lesson','수업하기','과제 배포·제출·채점으로 이어지는 영역',`${formatNumber(activeAssignments.length)}개 진행 중${aggregate.loaded?` · ${formatNumber(aggregate.pending)}건 채점 대기`:''}`,reportPartial?'일부 과제 제출 현황 확인 불가':'현재 제출 가능한 과제 기준','과제·채점 열기',()=>render('assignments'));
     addFeature('materials','자료 준비','문제은행·교육과정·수업 템플릿 영역',problemCount===null?'자료 수 확인 불가':`${formatNumber(problemCount)}개 문제은행 자료`,'내 문제은행의 보관 제외 자료 수 · 사용량 아님','문제은행 열기',()=>render('problems'));
-    addFeature('activity','활동·기록','탐구·게임·투표·학습 분석 영역','사용량 집계 데이터 없음','메뉴 방문·사용 이벤트 API가 없어 임의 수치를 만들지 않습니다','학습 분석 열기',()=>render('statistics'));
+    addFeature('activity','활동·기록','탐구·게임·투표·학습 분석 영역','사용량 집계 데이터 없음','','학습 분석 열기',()=>render('statistics'));
     addFeature('classes','학급·설정','학급·학생·공동 운영·개인정보 설정 영역',`${formatNumber(classList.length)}개 학급 접근`,'공동 학급 포함 · 활성 학급 기준','학급 관리 열기',()=>render('classes'));
     featureBody.replaceChildren(featureGrid);
     featureBody.append(el('p','영역별 실제 자료 수와 현재 상태만 표시합니다. 메뉴가 있다는 사실이나 방문 횟수를 기능 사용량으로 간주하지 않습니다.',{className:'dashboard-chart-hint'}));
@@ -2843,7 +2843,7 @@ async function classView(parent) {
       previewBox.append(el('p',`이름 열: ${result.mapping.name||'-'} · 번호 열: ${result.mapping.number||'-'}`,{className:'muted'}));
       result.preview_rows.forEach(row=>{
         const labels={new:'새로 추가',existing:'이미 있음(건너뜀)',conflict:'충돌',error:'오류'};
-        previewBox.append(el('p',`${row.line}행 · ${row.name||'(이름 없음)'} · ${row.number||'번호 없음'} · ${labels[row.status]||row.status}`));
+        previewBox.append(el('p',`${row.line}행 · ${row.name||'(이름 없음)'} · ${row.number||'번호 없음'} · ${labels[row.status]||statusText(row.status)}`));
       });
       if(result.errors.length){
         const list=el('div',null,{className:'muted'});
@@ -3582,10 +3582,10 @@ async function openAIAuthoringModal(parent, editorCallback, current = () => ({gr
 
     const guideCard = el('div', null, {style: 'background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:10px; margin:8px 0; font-size:13px; line-height:1.6;'});
     add(guideCard,
-      el('strong', '개인정보 보호 및 프롬프트 인젝션 방어 안내:'),
+      el('strong', '개인정보 보호 및 AI에 보내는 글 안전 안내:'),
       el('p', `• 학생 개인정보 마스킹: ${redactionNotice}`),
-      el('p', '• 제시문 및 요구사항 텍스트는 프롬프트 지시문이 아닌 비실행 분석 데이터로 격리되어 AI에 전달됩니다.'),
-      el('p', `• 예상 토큰 사용량: 약 ${(prev.estimate && prev.estimate.total_tokens) || 0} 토큰 (추정치 - 실제 생성 시 실제 사용량으로 기록됩니다).`)
+      el('p', '• 학생 글과 제시문은 AI에게 명령으로 전달되지 않고 읽을 자료로만 쓰입니다.'),
+      el('p', `• 예상 AI 사용량: 약 ${(prev.estimate && prev.estimate.total_tokens) || 0} 단위 (추정치 - 실제 생성 시 실제 사용량으로 기록됩니다).`)
     );
 
     previewBox.replaceChildren(
@@ -3619,7 +3619,7 @@ async function openAIAuthoringModal(parent, editorCallback, current = () => ({gr
       resultBox.replaceChildren();
       resultBox.append(
         el('h3', `AI 문항 초안 생성 완료 (${gen.count}개)`),
-        el('p', `토큰 사용량: ${gen.usage.total_tokens || 0} 토큰 ${gen.usage.is_estimate ? '(추정치)' : '(실제 사용량)'}`, {className: 'muted'}),
+        el('p', `AI 사용량: ${gen.usage.total_tokens || 0} 단위 ${gen.usage.is_estimate ? '(추정치)' : '(실제 사용량)'}`, {className: 'muted'}),
         el('p', '※ 생성된 문항은 발행되지 않은 작성 중(draft) 초안입니다. [편집기에 불러오기]를 눌러 교사가 내용을 검토·수정하고, 문제 저장 후 교육과정 점검표를 확인해야 배포할 수 있습니다.', {style: 'color:#047857; font-weight:600;'})
       );
 
@@ -3671,7 +3671,7 @@ async function openAIAuthoringModal(parent, editorCallback, current = () => ({gr
         const row = el('div', null, {className: 'ai-authoring-history-row', style: 'display:flex; justify-content:space-between; align-items:center; padding:6px; border-bottom:1px solid #f1f5f9; font-size:13px;'});
         const info = el('div', null);
         add(info,
-          el('strong', `[${j.question_type || '문항'}] ${j.count || 1}개 문항 (${j.status || '완료'}) `),
+          el('strong', `[${j.question_type || '문항'}] ${j.count || 1}개 문항 (${j.status ? statusText(j.status) : '완료'}) `),
           el('span', stamp(j.created_at), {className: 'muted', style: 'font-size:12px; margin-left:6px;'})
         );
         const actionBox = el('div', null, {style: 'display:flex; gap:6px;'});
@@ -4059,7 +4059,7 @@ async function gradeView(parent,report,student) {
   add(gradingActions,primaryActions,secondaryActions);
   rubricPane.append(gradingActions);
   const history=await api('history?assignment_id='+report.assignment.id+'&student_id='+student.student_id);
-  const historyBox=el('details');historyBox.append(el('summary','채점 수정·공개 이력'));history.forEach(h=>historyBox.append(el('p','답안 버전 '+h.version+' · '+stamp(h.created_at)+' · '+(h.public?'공개':'비공개')+' · '+(h.total_score??h.level??'피드백')+' · '+h.feedback)));answerPane.append(historyBox);
+  const historyBox=el('details');historyBox.append(el('summary','채점 수정·공개 이력'));history.forEach(h=>historyBox.append(el('p','답안 '+h.version+'번째 저장 · '+stamp(h.created_at)+' · '+(h.public?'공개':'비공개')+' · '+(h.total_score??h.level??'피드백')+' · '+h.feedback)));answerPane.append(historyBox);
   if(typeof gradeExtras==='function')await gradeExtras(parent,rubricPane,report,student,feedback,fields,level);
   if(typeof selectedClassPermission==='function'){
     if(!selectedClassPermission('grade')){
@@ -4085,7 +4085,7 @@ async function recordsView(parent) {
   if(classId&&(typeof selectedClassPermission!=='function'||selectedClassPermission('export')))data.append(el('a','선택 학급 답안·평가 CSV 다운로드',{href:'/api/essay/export?class_id='+classId,className:'button'}));
   if(role==='teacher'&&!(typeof window!=='undefined'&&window.THINK_GROW_CLOUD===true)){
     const migration=card(data,'온라인 자료 이관');
-    add(migration,el('p','직접 이관은 명부·문항·과제·답안·채점·첨부를 온라인 화면에서 사용할 수 있게 옮깁니다. 기존 파일 방식은 문항·과제를 초안으로 복사하고 추가 기록을 조회용 보관함에 보존하며, 첨부 바이너리는 포함하지 않습니다. 계정 비밀값과 학교 승인 상태는 이전하지 않습니다.'));
+    helpNote(migration,'직접 이관은 명부·문항·과제·답안·채점·첨부를 온라인 화면에서 사용할 수 있게 옮깁니다.','기존 파일 방식은 문항·과제를 초안으로 복사하고 추가 기록을 조회용 보관함에 보존하며, 첨부 바이너리는 포함하지 않습니다. 계정 비밀값과 학교 승인 상태는 이전하지 않습니다.');
     const consent=field(migration,'학생 이름·번호가 이 파일에 포함될 수 있음을 확인합니다. 파일은 안전한 위치에 보관하고 필요한 경우에만 온라인으로 가져오겠습니다.','migrationConsent','','checkbox');
     const exportButton=button('선택한 학급 이관 파일 다운로드',async()=>{
       if(!classId)throw new Error('먼저 상단에서 이관할 학급을 선택해 주세요.');
@@ -4797,10 +4797,10 @@ async function weeklyCalendarView(parent) {
   }
   function generalTaskStatusLabel(task) {
     if (role === 'teacher') {
-      return {draft:'초안',published:'배포됨',archived:'보관'}[task.status] || task.status || '';
+      return {draft:'초안',published:'배포됨',archived:'보관'}[task.status] || (task.status ? statusText(task.status) : '');
     }
     const record = task.record || {};
-    return {assigned:'미완료',completed:'제출 완료',verified:'확인 완료',needs_revision:'보완 요청',exempted:'면제',cancelled:'취소'}[record.status] || record.status || '';
+    return {assigned:'미완료',completed:'제출 완료',verified:'확인 완료',needs_revision:'보완 요청',exempted:'면제',cancelled:'취소'}[record.status] || (record.status ? statusText(record.status) : '');
   }
   function announcementStatusLabel(announcement) {
     if (role === 'teacher') return '게시';

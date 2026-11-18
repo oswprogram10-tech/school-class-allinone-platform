@@ -495,7 +495,7 @@ async function stage4View(parent) {
         draft.evidence_anchors.forEach(a => {
           const aBox = el('div', null, { style: 'padding: 6px; margin: 4px 0; background: #fafafa; border-left: 2px solid #0056b3;' });
           aBox.append(el('p', '문장: ' + a.sentence));
-          aBox.append(el('span', '추출 개념: ' + (a.extracted_concept || '-') + ' · 성취수준: ' + (a.level || '-') + ' · 원문 버전 ID: ' + a.source_id, { className: 'muted' }));
+          aBox.append(el('span', '추출 개념: ' + (a.extracted_concept || '-') + ' · 성취수준: ' + (a.level || '-') + ' · 원문 번호: ' + a.source_id, { className: 'muted' }));
           dBox.append(aBox);
         });
       }

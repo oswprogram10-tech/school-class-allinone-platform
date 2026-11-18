@@ -133,7 +133,7 @@ async function test(name,fn){await fn();checkNames.push(name);}
     const h=harness();h.set('lesson-close',{closed:true,backup:'not_created'});
     h.set('lesson-open',({data})=>{assert.deepEqual(data,{class_id:'c1',minutes:30,issue_cards:false});return {id:'newlesson',expires:1792200000,expires_at:iso};});
     await h.run('foundationView(mount)');
-    assert.match(h.mount.textContent,/남은 디스크 공간은 이 화면에서 측정하지 않습니다/);
+    assert.doesNotMatch(h.mount.textContent,/디스크 공간|남은 저장 공간/);
     assert.doesNotMatch(h.mount.textContent,/0\.0GB|Invalid Date|NaN/);
     assert.match(h.mount.textContent,/2026/);
     await h.click('이 권한을 편집'); assert.match(h.field('grantExpiry').value,/^2026-10-17T/);
@@ -336,9 +336,9 @@ async function test(name,fn){await fn();checkNames.push(name);}
       ]};
     });
     await h.run('lessonTemplatesView(mount)');
-    assert.equal(h.nodes('button').filter(b=>b.textContent==='수업 흐름 저장·재실행 (A04)').length,1);
+    assert.equal(h.nodes('button').filter(b=>b.textContent==='수업 흐름 저장·재실행').length,1);
     assert.match(h.mount.textContent,/기본 템플릿은 복제한 뒤/);
-    await h.click('수업 흐름 저장·재실행 (A04)');
+    await h.click('수업 흐름 저장·재실행');
     assert.match(h.mount.textContent,/물의 이동 탐구/);
     assert.match(h.mount.textContent,/fraction_blitz/);
     h.field('flowLabel').value='도입';

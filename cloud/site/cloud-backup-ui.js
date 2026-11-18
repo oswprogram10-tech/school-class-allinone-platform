@@ -2,14 +2,14 @@
 async function cloudBackupPanel(parent){
  let policy=await api('backup-policy'),requestKey=null,activeRun=null;
  const box=card(parent,'내 온라인 백업 설정'),state=el('p',null,{role:'status'});box.append(state);
- empty(box,'학교에서 실제로 확인한 정책만 입력하세요. 미정 상태도 저장할 수 있습니다. 저장 내용은 내 계정에만 적용되며, 백업 자료의 미국 저장과 학교의 실제 승인 절차를 대신하지 않습니다. 여기서 저장하는 값은 내 선택이며 학교 승인 자체가 아닙니다.');
+ helpNote(box,'학교에서 실제로 확인한 정책만 입력하세요. 여기서 저장하는 값은 내 선택이며 학교 승인 자체가 아닙니다.','미정 상태도 저장할 수 있습니다. 저장 내용은 내 계정에만 적용되며, 백업 자료의 미국 저장과 학교의 실제 승인 절차를 대신하지 않습니다.');
  const enabled=field(box,'정책 확인 후 온라인 백업 사용','cloudBackupEnabled',policy.enabled,'checkbox');
  enabled.checked=policy.enabled===true;
  const closeBackup=field(box,'수업 종료 때 추가 백업(선택)','cloudBackupOnLessonClose',policy.backup_on_lesson_close===true,'checkbox');
  closeBackup.checked=policy.backup_on_lesson_close===true;
  const syncCloseBackup=()=>{closeBackup.disabled=enabled.checked!==true;};
  enabled.addEventListener('change',syncCloseBackup);syncCloseBackup();
- empty(box,'켜면 수업 종료 직후 내 계정 자료를 백업합니다. 백업이 길어지거나 잠시 실패하면 서버가 이어서 처리합니다. 수업별 상태는 우리 반 → 공동 교사·수업 기록에서 확인할 수 있습니다. 정책이 미확정이면 실행하지 않습니다.');
+ helpNote(box,'켜면 수업 종료 직후 내 계정 자료를 백업합니다.','백업이 길어지거나 잠시 실패하면 서버가 이어서 처리합니다. 수업별 상태는 우리 반 → 공동 교사·수업 기록에서 확인할 수 있습니다. 정책이 미확정이면 실행하지 않습니다.');
  const schedule=policy.schedule||{};
  empty(box,'아래 자동 백업 주기·시각은 내 계정에만 적용됩니다. 서버 점검은 자주 돌아도 내가 정한 현지 시각 이후 그 기간에 한 번만 실행합니다.');
  const cadence=field(box,'자동 백업 주기','cloudBackupCadence','','select');
@@ -36,7 +36,7 @@ async function cloudBackupPanel(parent){
  retention.value=policy.retention.status;
  const days=field(box,'확정된 백업 보유 기간 (일)','cloudBackupDays',policy.retention.days||'','number');days.min=1;days.step=1;
  const basis=field(box,'보유 기간 확인 근거','cloudBackupBasis',policy.retention.basis||'','textarea');
- empty(box,'보유 기간과 근거는 내가 선언·확인하는 값입니다. 만료 백업은 검토 목록에 표시되며 자동 삭제되지 않습니다. 교사가 백업별로 내용을 확인하고 삭제를 승인해야 하며, Cloud Storage 잠금·객체별 보존 만료·보류 상태도 서버가 다시 검사합니다. 저장소의 Soft Delete가 켜져 있으면 삭제 후에도 제공자 보유 기간 동안 복구 가능 상태가 남을 수 있습니다.');
+ helpNote(box,'보유 기간과 근거는 내가 선언·확인하는 값입니다. 만료 백업은 검토 목록에 표시되며 자동 삭제되지 않습니다.','교사가 백업별로 내용을 확인하고 삭제를 승인해야 하며, Cloud Storage 잠금·객체별 보존 만료·보류 상태도 서버가 다시 검사합니다. 저장소의 Soft Delete가 켜져 있으면 삭제 후에도 제공자 보유 기간 동안 복구 가능 상태가 남을 수 있습니다.');
  const hold=field(box,'만료 백업 삭제 검토 보류(전역 잠금 정책은 변경하지 않음)','cloudBackupHold',policy.retention.manual_hold,'checkbox');
  hold.checked=policy.retention.manual_hold===true;
  const privacy=field(box,'백업 개인정보 처리 근거','cloudBackupPrivacy','','select');
@@ -47,7 +47,7 @@ async function cloudBackupPanel(parent){
  [['unknown','아직 확인하지 않음'],['confirmed','필요한 확인을 마침'],['withdrawn','확인 철회']].forEach(([v,t])=>option(school,v,t));
  school.value=policy.school_confirmation.status;
  const schoolNote=field(box,'학교 확인 담당 역할·문서 등 근거','cloudBackupSchoolNote',policy.school_confirmation.source||'','textarea');
- empty(box,'학교 확인 상태와 근거는 내가 임의로 승인을 만들 수 없습니다. 확인을 철회하면 자동 백업이 즉시 중단됩니다. 개인정보 처리 근거와 학교 확인이 모두 확인 상태이고 보유 기간·근거가 확정되어야 자동 백업과 백업 생성을 사용할 수 있습니다.');
+ helpNote(box,'학교 확인 상태와 근거는 내가 임의로 승인을 만들 수 없습니다.','확인을 철회하면 자동 백업이 즉시 중단됩니다. 개인정보 처리 근거와 학교 확인이 모두 확인 상태이고 보유 기간·근거가 확정되어야 자동 백업과 백업 생성을 사용할 수 있습니다.');
  let createButton=null;
  const status=()=>{const current=policy.schedule||{};state.textContent=policy.schedulable?'정책이 확인되었습니다. 자동 백업은 '+(current.cadence==='weekly'?'매주 '+current.weekday:'매일')+' '+current.time_of_day+' ('+current.timezone+') 이후 첫 점검에 한 번 실행됩니다. 실행 결과는 아래 기록에서 확인하세요.':'미확정 정책: 자동 백업과 백업 생성을 사용하지 않습니다.';};status();
  box.append(button('내 백업 정책 저장',async()=>{
@@ -59,7 +59,7 @@ async function cloudBackupPanel(parent){
   if(createButton&&teacherSetup?.cloud?.data_access_allowed)await refreshRuns();notice('내 백업 설정을 저장했습니다.');
  }));
  if(!teacherSetup?.cloud?.data_access_allowed){empty(box,'학교 확인이 완료되기 전에는 백업 정책만 설정할 수 있습니다.');return;}
- empty(box,'격리 복구 시험은 별도 임시 영역에서 확인 후 정리합니다. 실제 복구는 확인한 누락 자료만 추가하고 기존 자료를 덮어쓰거나 삭제하지 않습니다. 충돌·한도 초과가 있으면 중단되며 서비스 유지보수 중에만 실행됩니다. 계정·권한·개인정보 승인·게임 실행 상태 등은 복구하지 않습니다.');
+ helpNote(box,'실제 자료는 그대로 두고, 백업이 제대로 복구되는지 따로 열어 확인합니다.','실제 복구는 확인한 누락 자료만 추가하고 기존 자료를 덮어쓰거나 삭제하지 않습니다. 충돌·한도 초과가 있으면 중단되며 서비스 유지보수 중에만 실행됩니다. 계정·권한·개인정보 승인·게임 실행 상태 등은 복구하지 않습니다.');
  const runs=el('div');box.append(runs);
  const expiryPanel=card(box,'보유 기간 만료 백업 검토'),expiryRows=el('div');expiryPanel.append(expiryRows);
  const expiryReason={manual_hold:'교사가 삭제 검토를 보류했습니다.',storage_retention_active:'Cloud Storage의 잠금 보존 기간이 아직 끝나지 않았습니다.',
@@ -76,7 +76,7 @@ async function cloudBackupPanel(parent){
    empty(row,`실행 ${item.run_id} · 문서 ${item.documents}개 · 파일 ${item.media_objects}개 · 보관 객체 ${item.object_count}개`);
    if(item.ready){
     row.append(button('이 백업 삭제 승인·실행',async()=>{
-     const yes=await appConfirm(`보유 기간이 지난 내 백업을 삭제할까요?\n\n완료: ${stamp(item.completed_at)}\n보유 기간: ${item.retention_days}일\n삭제 객체: ${item.object_count}개\n\n실행 중인 과제·학급 원본 자료는 변경하지 않습니다. Cloud Storage Soft Delete가 설정되어 있으면 제공자 보유 기간 동안 복구 가능 상태가 남을 수 있습니다.`,{okLabel:'삭제',danger:true});
+     const yes=await appConfirm(`보유 기간이 지난 백업(${stamp(item.completed_at)} 완료, 객체 ${item.object_count}개)을 지웁니다. 지운 백업은 되돌릴 수 없습니다.`,{okLabel:'삭제',danger:true});
      if(!yes)return;
      const result=await api('backup-expiry-delete',{run_id:item.run_id,plan_sha256:item.plan_sha256,confirmed:true});
      notice(`백업 ${result.status==='deleted'?'삭제 완료':'확인 필요'} · 객체 ${result.deleted_objects||0}개. ${result.note||''}`);
@@ -89,17 +89,17 @@ async function cloudBackupPanel(parent){
  async function refreshRuns(){
   const list=await api('backup-runs');runs.replaceChildren();
   if(!list.length){empty(runs,'백업 실행 기록이 없습니다.');return;}
-  for(const run of list){const row=card(runs,stamp(run.created_at)+' · '+run.status);
+  for(const run of list){const row=card(runs,stamp(run.created_at)+' · '+statusText(run.status));
    empty(row,(run.source==='lesson-close'?'수업 종료 백업 · ':'')+'문서 '+run.documents+'개 · 파일 '+run.media_objects+'개'+(run.error_code?' · '+run.error_code:''));
    if(run.status==='running')row.append(button('이 백업 이어서 진행',async()=>{activeRun=run.run_id;requestKey=run.idempotency_key;await create();},true));
     if(run.status==='complete')row.append(button('백업 무결성 검증',async()=>{const result=await api('backup-preview',{run_id:run.run_id,verify_hashes:true}),plan=result.restore_plan;notice(result.verification.verified?'백업 무결성 확인 완료'+(plan?` · 복구 누락 문서 ${plan.documents.missing}개, 파일 ${plan.media.missing}개${plan.blocked?' · 복구 계획 차단':''}`:''):'백업 검증 결과를 확인해 주세요.');},true),
-     button('격리 영역에서 복구 시험',async()=>{if(!await appConfirm('실제 자료를 바꾸지 않고 격리 영역에서 복구 시험 후 정리할까요?',{okLabel:'시험하기'}))return;const result=await api('backup-rehearse',{run_id:run.run_id,target_namespace:'drill'+crypto.randomUUID().replaceAll('-','').slice(0,12)});notice(result.verified&&result.cleanup?.verified?'격리 복구와 시험 자료 정리를 확인했습니다.':'복구 또는 정리 검증이 완료되지 않았습니다. 운영자 확인이 필요합니다.');},true),
+     button('복구 미리 해 보기',async()=>{if(!await appConfirm('실제 자료는 그대로 두고 복구를 미리 해 본 뒤 정리합니다.',{okLabel:'시험하기'}))return;const result=await api('backup-rehearse',{run_id:run.run_id,target_namespace:'drill'+crypto.randomUUID().replaceAll('-','').slice(0,12)});notice(result.verified&&result.cleanup?.verified?'복구 미리 해 보기와 시험 자료 정리를 확인했습니다.':'복구 또는 정리 검증이 완료되지 않았습니다. 운영자 확인이 필요합니다.');},true),
      button('누락 자료 복구 계획 확인',async()=>{
       const preview=await api('backup-preview',{run_id:run.run_id,verify_hashes:true}),plan=preview.restore_plan;
       if(!preview.verification.verified||!plan){notice('백업 검증을 통과하지 못해 복구 계획을 만들지 않았습니다.');return;}
       if(plan.blocked){notice('기존 자료 충돌 또는 복구 한도 때문에 진행할 수 없습니다. 현재 자료는 변경되지 않았습니다.');return;}
       if(!plan.documents.missing&&!plan.media.missing){notice('복구할 누락 자료가 없습니다. 기존 자료는 변경되지 않았습니다.');return;}
-      const confirmText=`교사 자료 복구를 실행할까요?\n\n복구 문서: ${plan.documents.missing}개\n복구 파일: ${plan.media.missing}개 (${plan.media.bytes}바이트)\n덮어쓰기: 0개 · 삭제: 0개\n\n계정·권한·개인정보 승인·게임 상태 등은 복구하지 않습니다. 서비스 유지보수 모드가 아니면 실행이 거부됩니다.`;
+      const confirmText=`복구 문서 ${plan.documents.missing}개와 복구 파일 ${plan.media.missing}개(${plan.media.bytes}바이트)를 추가합니다. 기존 자료는 덮어쓰거나 삭제하지 않습니다.`;
       if(!await appConfirm(confirmText,{okLabel:'복구하기',danger:true}))return;
       const operationId=crypto.randomUUID().replaceAll('-','');
       const restored=await api('backup-restore',{run_id:run.run_id,confirm_run_id:run.run_id,plan_sha256:plan.plan_sha256,operation_id:operationId});

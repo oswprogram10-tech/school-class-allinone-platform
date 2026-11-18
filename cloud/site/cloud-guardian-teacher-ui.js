@@ -368,7 +368,8 @@
   }
 
   function renderGuardianNotices(root,links,classId) {
-    const card=gCard(root,'가정통신문·구조화 회신','승인된 보호자에게 안내를 발행하고 확인·동의·미동의를 회수 단위로 구분해 확인합니다. 읽음은 회신과 별개이며 읽음만으로 동의가 되지 않습니다. 앱 회신은 학교의 공식 출처를 대체하지 않고 법적 전자서명이나 공식 동의로 인정되지 않습니다.');
+    const card=gCard(root,'가정통신문·구조화 회신','승인된 보호자에게 안내를 발행하고 확인·동의·미동의를 회수 단위로 구분해 확인합니다.');
+    helpNote(card,'앱 회신은 학교의 공식 출처를 대체하지 않고 법적 전자서명이나 공식 동의로 인정되지 않습니다.','읽음은 회신과 별개이며 읽음만으로 동의가 되지 않습니다.');
     if(!links.length){card.append(g('p','승인된 보호자 연결이 있어야 가정통신문을 발행할 수 있습니다.',{className:'guardian-share-empty'}));return;}
     const form=g('div',null,{className:'guardian-share-grid'});
     const kindLabel=g('label','종류');const kind=g('select');option(kind,'notice','안내');option(kind,'consent','동의 요청');kindLabel.append(kind);form.append(kindLabel);

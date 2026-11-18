@@ -111,7 +111,7 @@
 
   // ------------------------------------------------------------------ Teacher
   async function renderTeacher(root) {
-    note(root, '자료 제작 원칙: 분기형 탐구 카드를 생성하고 연결하여 학급에 배정합니다. 공유된 자료는 교사 자료실에서 무료로 사본 복제(Clone)하여 수정할 수 있으며 일체의 유료 과금은 발생하지 않습니다.');
+    note(root, '자료 제작 원칙: 분기형 탐구 카드를 생성하고 연결하여 학급에 배정합니다. 공유된 자료는 교사 자료실에서 복사본 만들기로 가져와 수정할 수 있습니다.');
 
     const myCard = section(root, '내 인터랙티브 퀘스트 목록');
     const myListDiv = el('div', null, {className:'quest-list'});

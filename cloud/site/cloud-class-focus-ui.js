@@ -100,7 +100,7 @@
     }
     const roomId = classId;
 
-    note(root, '안전 및 학생 권리 보호: 생각쑥쑥 내부 활동 안내에 한정되며, 학생의 브라우저 잠금, 화면 캡처, 외부 탭 감시 등 침해성 관제는 일체 수행하지 않습니다. 학생은 언제든 도움 요청이나 복귀 경로를 이용할 수 있습니다.');
+    helpNote(root, '안전 및 학생 권리 보호: 생각쑥쑥 내부 활동 안내에 한정되며, 학생의 브라우저 잠금, 화면 캡처, 외부 탭 감시 등 침해성 관제는 일체 수행하지 않습니다.', '학생은 언제든 도움 요청이나 복귀 경로를 이용할 수 있습니다.');
 
     const statusCard = section(root, '현재 집중 상태');
     const statusDiv = el('div', null, {className:'focus-status-box focus-status-inactive'});
@@ -230,7 +230,7 @@
       if (st && st.active) {
         const banner = el('div', null, {className:'focus-hud-banner'});
         const left = el('div', null);
-        left.append(el('div', '🔔 지금은 수업 집중 시간입니다', {className:'focus-hud-kicker'}));
+        left.append(el('div', '지금은 수업 집중 시간입니다', {className:'focus-hud-kicker'}));
         left.append(el('h2', st.activity_title, {className:'focus-hud-title'}));
         if (st.instruction_note) {
           left.append(el('p', `선생님 말씀: ${st.instruction_note}`, {className:'focus-hud-note'}));

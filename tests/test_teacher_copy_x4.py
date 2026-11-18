@@ -9,8 +9,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / '학생용_프로그램'
+CLOUD = ROOT / 'cloud' / 'site'
 
-# X4a files. X4b appends the cloud modules and essay.js.
+# X4a files first, then the X4b files (essay.js and the cloud modules).
 TEACHER_FILES = [
     APP / 'essay-stage2.js',
     APP / 'essay-stage3.js',
@@ -20,6 +21,16 @@ TEACHER_FILES = [
     APP / 'essay-toolkit.js',
     APP / 'essay-curriculum.js',
     APP / 'essay-foundation.js',
+    # X4b
+    APP / 'essay.js',
+    CLOUD / 'cloud-backup-ui.js',
+    CLOUD / 'cloud-learning-ui.js',
+    CLOUD / 'cloud-class-academic-ui.js',
+    CLOUD / 'cloud-network-diagnostics-ui.js',
+    CLOUD / 'cloud-adaptive-diagnostics-ui.js',
+    CLOUD / 'cloud-interactive-materials-ui.js',
+    CLOUD / 'cloud-class-focus-ui.js',
+    CLOUD / 'cloud-guardian-teacher-ui.js',
 ]
 
 BANNED_WORDS = [
@@ -33,13 +44,17 @@ TEACHER_EMOJI_STARTS = [
     '💡 글쓰기 비계 설정', '🧰', '⏱️ 타이머', '📣', '🎲', '✏️ 간단 판서', '🔔', '🔕', '⏸️', '⏱️ ',
     '📚', '📦 문제 공유', '📦 준비물', '🎮', '⭐ 기본', '⭐ 모범', '🤝 공동', '🤝 동료 피드백 관리', '✏️ 내가', '🎯', '❓',
     '💡 비계 도움', '👍 칭찬', '💡 도움말', '🚨 학생', '🔍 근거', '⚖️', '📊', '🌱 학생 성장', '📝 학교생활',
-    '💡 교육부', '📁', '🔒', '🛡️', '⚠️ 보존',
+    '💡 교육부', '📁', '🔒', '🛡️', '⚠️ 보존', '🔔 지금은',
 ]
 
 # Notices that must stay whole (privacy / retention wording) even though they are long.
 LONG_ALLOWED_PREFIXES = [
     '⚠️ 안내: 브라우저에 들어 있는 음성 인식은',
     '교사 PC에 설치된 글자 인식 기능으로',
+    # License grant wording for shared materials.
+    '게시하면 로그인한 다른 교사에게',
+    # Dashboard card detail folded by X3.
+    '현재 진행 중인 서술형 과제와 게시된',
 ]
 
 
@@ -105,7 +120,10 @@ class TeacherCopyX4Test(unittest.TestCase):
 
     def test_long_notices_are_folded(self):
         too_long = []
+        sources = {p.name: p.read_text(encoding='utf-8').splitlines() for p in TEACHER_FILES}
         for f, l, t in self.literals():
+            if re.match(r'\s*<', t) or 'helpNote(' in sources[f][l - 1]:
+                continue  # HTML templates, and the folded part of helpNote calls
             if len(t) > 120 and '${' not in t and re.search('[가-힣]', t) and not any(t.startswith(p) for p in LONG_ALLOWED_PREFIXES):
                 too_long.append((f, l, len(t)))
         self.assertEqual(too_long, [])
