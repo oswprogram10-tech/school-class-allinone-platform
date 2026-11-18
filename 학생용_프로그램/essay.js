@@ -219,7 +219,7 @@ function teacherNavGroups(){
       ...(typeof classroomDiagnosisView === 'function' ? [
         {view:'diagnostics', label:'실시간 생각 진단', description:'수업 중 생각과 이해 확인'}
       ] : []),
-      {href:'inquiry.html', label:'함께 탐구실', description:'모둠 탐구 활동'},
+      {utility:'inquiry', label:'함께 탐구실', description:'모둠 탐구 활동'},
       {view:'videos', label:'영상 질문 활동', description:'영상 시간 위치별 질문과 답변'},
       ...(!isCloudMode() || window.THINK_GROW_CLOUD_GAME_LINKS === true ? [
         {href:isCloudMode()?'/cloud-games.html':'game-hub.html', id:'cloud-game-link', label:'게임 관제실', description:'설치된 게임 실행·서버 관리'},
@@ -265,7 +265,7 @@ function teacherNavGroups(){
 // Where each item lives, keyed by view, utility ('u:'), id ('#') or href, in menu
 // order. Items not listed stay in the group they were added to.
 const TEACHER_NAV_LAYOUT = {
-  live:['calendar','diagnostics','u:class-focus','inquiry.html','videos','#cloud-game-link','#cloud-vote-link','./'],
+  live:['calendar','diagnostics','u:class-focus','u:inquiry','videos','#cloud-game-link','#cloud-vote-link','./'],
   learn:['assignments','tasks','u:adaptive-diagnostics','u:ai-tutoring'],
   prepare:['#marketplace-link','courses','templates','problems','curriculum','u:interactive-materials','/apps.html'],
   class:['classes','u:seating','u:attendance','u:wellbeing','u:points','u:class-showcase','u:guardian-sharing','foundation'],
@@ -355,7 +355,7 @@ const METRO_ICONS = {
 };
 const METRO_TILES = {
   'student-home':['wide','task','green'], 'student-courses':['medium','book','teal'], calendar:['medium','cal','blue'],
-  './':['small','home','slate'], 'inquiry.html':['wide','search','purple'], 'video-activity.html':['medium','video','magenta'],
+  './':['small','home','slate'], 'inquiry.html':['wide','search','purple'], 'u:inquiry':['wide','search','purple'], inquiry:['wide','search','purple'], 'video-activity.html':['medium','video','magenta'],
   'game-entry.html':['medium','game','orange'], portfolio:['wide-short','sprout','olive'], tasks:['medium','bell','red'],
   privacy:['small','shield','slate'], '/notifications.html':['small','bell','teal'], picture:['small','lock','indigo'],
   settings:['small','text','slate'], 'ai-tutoring':['medium','chat','indigo'], 'student-settings':['medium','gear','slate']
@@ -892,6 +892,37 @@ async function navigateTo(href){
   }
   window.location.assign(href);
 }
+// 옛 주소(inquiry.html 등)가 보내 주는 ?view=<화면>[&activity_id=<id>]. 아는 화면만 열고, 모르는 값은 무시한다.
+const TEACHER_URL_VIEWS = {
+  inquiry: {utility:'inquiry', group:'수업', label:'함께 탐구실', ready:() => typeof window !== 'undefined' && Boolean(window.ThinkGrowInquiryTeacher)}
+};
+function parseTeacherViewParam(search){
+  let params;
+  try { params = new URLSearchParams(search || ''); } catch { return null; }
+  const view = params.get('view') || '';
+  if(!Object.prototype.hasOwnProperty.call(TEACHER_URL_VIEWS, view)) return null;
+  const id = params.get('activity_id') || '';
+  params.delete('view'); params.delete('activity_id');
+  const rest = params.toString();
+  return {view, activityId: /^[A-Za-z0-9_-]+$/.test(id) ? id : '', rest: rest ? '?' + rest : ''};
+}
+// 교사 로그인 뒤 첫 화면을 고를 때 한 번 읽고, 처리하면 주소에서 지운다.
+function consumeTeacherViewParam(){
+  if(role !== 'teacher' || typeof location === 'undefined') return null;
+  const found = parseTeacherViewParam(location.search);
+  if(!found) return null;
+  try { history.replaceState(null, '', location.pathname + found.rest + (location.hash || '')); } catch {}
+  return found;
+}
+// 클라우드 모듈이 openUtilityPanel을 (kind, group, label) 세 값으로 감싸므로, 시작할 활동은 변수로 넘긴다.
+let inquiryStartActivityId = '';
+async function openRequestedTeacherView(request){
+  const target = request && TEACHER_URL_VIEWS[request.view];
+  if(!target || !target.ready()) return;
+  inquiryStartActivityId = request.view === 'inquiry' ? request.activityId : '';
+  try { await openUtilityPanel(target.utility, target.group, target.label); }
+  finally { inquiryStartActivityId = ''; }
+}
 async function openUtilityPanel(kind, group, label){
   try {
     await leaveCurrentView();
@@ -899,13 +930,22 @@ async function openUtilityPanel(kind, group, label){
     showError(error);
     return;
   }
-  const content = mountUtilityShell(group, label, {classPicker: kind !== 'settings'});
+  const content = mountUtilityShell(group, label, {classPicker: kind !== 'settings', className: kind === 'inquiry' ? 'inquiry-view' : ''});
   if(!content) return;
   if(kind === 'settings' && typeof renderViewSettingsPanel === 'function') renderViewSettingsPanel(content);
   else if(kind === 'picture' && typeof studentPicturePasswordView === 'function') await studentPicturePasswordView(content);
   else if(kind === 'portfolio' && typeof studentPortfolioView === 'function') await studentPortfolioView(content);
   else if(kind === 'tasks' && typeof studentTasksView === 'function') await studentTasksView(content);
   else if(kind === 'privacy' && typeof studentPrivacyView === 'function') await studentPrivacyView(content);
+  else if(kind === 'inquiry' && role === 'teacher' && window.ThinkGrowInquiryTeacher){
+    // 함께 탐구실은 학급 선택(classId)을 따른다. 학급이 바뀌면 화면을 다시 연다.
+    const inquiry = window.ThinkGrowInquiryTeacher;
+    const stopWatching = watchClassChange(content, () => openUtilityPanel('inquiry', group, label));
+    cleanup = () => { stopWatching(); inquiry.unmount(); };
+    const activityId = inquiryStartActivityId;
+    inquiryStartActivityId = '';
+    await inquiry.mount(content, {activityId});
+  }
   else content.append(el('p','이 화면은 현재 버전에서 제공되지 않습니다.', {className:'muted'}));
   renderPrimaryNav();
 }
@@ -1237,7 +1277,9 @@ async function start({animateLogin = false, loginStartedAt = null, recordLogin =
   if(role==='teacher'&&typeof onboardingView==='function'){teacherSetup=await api('teacher-setup');if(!teacherSetup.completed&&!teacherSetup.revision)currentView='setup';}
   if(role==='student'&&currentView==='dashboard')currentView='student-start';
   if(role==='teacher'&&currentView!=='setup'&&new URLSearchParams(location.search).get('marketplace-share')==='problem'&&(typeof problemShareSections==='function'))currentView='problems';
+  const requestedView=role==='teacher'&&currentView!=='setup'?consumeTeacherViewParam():null;
   await render();
+  if(requestedView)await openRequestedTeacherView(requestedView).catch(showError);
   const readyAt=typeof performance==='object'&&typeof performance.now==='function'?performance.now():null;
   if(recordLogin&&role==='teacher'&&loginStartedAt!==null&&readyAt!==null){
     api('login-measurement',{elapsed_ms:readyAt-loginStartedAt}).catch(()=>notice('로그인은 성공했지만 시간 측정 기록은 저장하지 못했습니다.'));

@@ -71,12 +71,27 @@ def must_sub(pattern, replacement, text, label, flags=0):
     return result
 
 
+# The teacher inquiry screen ships inside the teacher essay bundle (X5a), so the Hosting build
+# patches the module text itself. Only the cloud copy uses the trusted canvas PDF renderer;
+# the LAN source and the raw attachment sandbox stay intact.
+INQUIRY_PDF_PATCHES = (
+    ("pdfFrame.src = `/api/inquiry/file-download?file_id=",
+     "pdfFrame.src = `/inquiry-pdf-viewer.html?file_id="),
+    ("if (newTabBtn) newTabBtn.href = downloadUrl;",
+     'if (newTabBtn) newTabBtn.href = file.file_type === "pdf" ? '
+     "`/inquiry-pdf-viewer.html?file_id=${encodeURIComponent(file.id)}` : downloadUrl;"),
+)
+
+
 def essay_bundle(root, teacher):
     paths = list(essay_script_paths(teacher))
     modules = [{"path": "/" + name, "source": (root / name).read_text(encoding="utf-8-sig")} for name in paths]
     if teacher:
         for module in modules:
-            if module["path"].endswith("/essay.js"):
+            if module["path"] == "/교사용_프로그램/inquiry.js":
+                for anchor, patched in INQUIRY_PDF_PATCHES:
+                    module["source"] = must_replace(module["source"], anchor, patched, "teacher inquiry pdf viewer")
+            elif module["path"].endswith("/essay.js"):
                 module["source"] = must_replace(
                     module["source"],
                     "$('workspace').hidden=false; await refresh();",

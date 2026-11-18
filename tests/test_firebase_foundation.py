@@ -142,6 +142,11 @@ class FirebaseFoundationTests(unittest.TestCase):
         for folder in ("학생용_프로그램", "교사용_프로그램"):
             source = (self.output / "hosting" / folder / "inquiry.js").read_text(encoding="utf-8")
             self.assertIn("pdfFrame.src = `/inquiry-pdf-viewer.html?file_id=", source)
+        # The teacher inquiry screen now ships inside the teacher bundle (X5a) and is patched there too.
+        self.assertIn(b"/inquiry-pdf-viewer.html?file_id=", teacher_bundle)
+        self.assertNotIn(b"pdfFrame.src = `/api/inquiry/file-download", teacher_bundle)
+        self.assertNotIn(b"inq-activitiesSection", student_bundle)
+        self.assertIn(b"inq-activitiesSection", teacher_bundle)
         self.assertNotIn("교사용_프로그램/game-content.html", names)
         self.assertNotIn("교사용_프로그램/game-content.js", names)
         self.assertNotIn("학생용_프로그램/game-content.html", names)
