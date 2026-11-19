@@ -50,6 +50,20 @@ def dispatch_learning_route(handler, path, *, settings, identity_provider, learn
         except Exception as error:
             handler.identity_error(error)
         return True
+    if action == "showcase-exhibition-cover" and handler.command in {"GET", "HEAD"}:
+        query = parse_qs(urlsplit(handler.path).query)
+        try:
+            actor = identity_provider().session(handler.cookie_value())
+            result = learning_provider().showcase.exhibitions.read_cover(
+                actor, query.get("class_id", [""])[0], query.get("exhibition_id", [""])[0])
+            handler.reply(200, result["data"], result["content_type"], headers=(
+                ("Content-Disposition", "inline; filename=\"cover.webp\""),
+                ("Content-Security-Policy", "default-src 'none'; sandbox"),
+                ("Cache-Control", "private, max-age=300"),
+                ("X-Content-Type-Options", "nosniff")))
+        except Exception as error:
+            handler.identity_error(error)
+        return True
     if action == "public-anonymous-compare":
         if handler.command not in {"GET", "HEAD"}:
             return False

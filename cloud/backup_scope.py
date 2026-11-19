@@ -356,6 +356,8 @@ COLLECTION_RULES = (
                    note="moderated student peer comments on exhibited works"),
     CollectionRule("classShowcaseMedia", ((WHERE_CLASS, "class_id"),), privacy="student_work", storage=True,
                    note="teacher-uploaded showcase attachments; copies showcase-media/{id} bytes for active rows only"),
+    CollectionRule("classExhibitions", ((WHERE_CLASS, "class_id"),), storage=False, privacy="class_content",
+                   note="yearly class exhibitions; works link to them by exhibition_id, covers are classShowcaseMedia rows"),
     # B19 In-App Classroom Focus Mode
     CollectionRule("classFocusSessions", ((WHERE_CLASS, "class_id"),), runtime=True,
                    note="class-scoped active focus session guide and activity link; transient"),
@@ -554,6 +556,7 @@ KNOWN_COLLECTIONS = (
     "interactiveMaterials", "interactiveMaterialRuns", "interactiveStudentProgress",
     "classShowcaseItems", "classShowcaseComments", "classFocusSessions",
     "classShowcaseMedia", "classShowcaseUploadSessions",
+    "classExhibitions",
 )
 
 # Storage object families. Keys are collection rules whose documents point at an

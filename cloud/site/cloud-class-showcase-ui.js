@@ -2,9 +2,22 @@
 // B17 Classroom Showcase & Moderated Comments UI (E07, E09, E11, C05).
 // Class-scoped exhibition, teacher-gated work selection, and moderated peer comments.
 // SHOW: media attachments (image/audio/video/document), teacher-authored works and the archive.
+// "1:23", or "1:02:03" from one hour up. Kept in its own scope (no top-level names in the shared script scope);
+// shared through window.TGShowcaseFormat and, for the node test, module.exports.
+(() => {
+  const formatDuration = seconds => {
+    const total = Math.max(0, Math.round(Number(seconds) || 0));
+    const h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), s = total % 60;
+    const two = n => String(n).padStart(2, '0');
+    return h ? h + ':' + two(m) + ':' + two(s) : m + ':' + two(s);
+  };
+  if (typeof module === 'object' && module && module.exports) module.exports = {formatDuration};
+  (typeof window === 'object' ? window : globalThis).TGShowcaseFormat = Object.freeze({formatDuration});
+})();
 (() => {
   if (typeof teacherNavGroups !== 'function' || typeof studentNavGroups !== 'function'
       || typeof openUtilityPanel !== 'function') return;
+  const formatDuration = (typeof window === 'object' ? window : globalThis).TGShowcaseFormat.formatDuration;
 
   const style = document.createElement('style');
   style.textContent = `
@@ -75,6 +88,69 @@
     @media(max-width:480px){.showcase-modal-box{padding:16px}}
   `;
   document.head?.append(style);
+
+  // EXHIBIT: three-step exhibition styles (wheel styles live in cloud-exhibition-wheel.js).
+  const exhibitStyle = document.createElement('style');
+  exhibitStyle.textContent = `
+    .showcase-app,.showcase-crumbs,.showcase-stage,.showcase-art,.showcase-ex-row,.showcase-wall,.showcase-cell,.showcase-cell-inner,.showcase-viewer,.showcase-viewer-main,.showcase-viewer-label,.showcase-cover-pick,.showcase-cover-preview,.showcase-wall-head,.showcase-detail-body{box-sizing:border-box}
+    .showcase-app{display:grid;gap:12px;min-width:0}
+    .showcase-crumbs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--tg-text-muted);min-width:0}
+    .showcase-crumb{background:none;border:0;padding:4px 2px;font:inherit;color:var(--tg-accent-text);cursor:pointer;text-decoration:underline;overflow-wrap:anywhere;text-align:left}
+    .showcase-crumb-here{color:var(--tg-text);text-decoration:none;font-weight:650;cursor:default}
+    .showcase-stage{min-width:0;display:grid;gap:14px;align-content:start}
+    .showcase-stage-in{animation:showcase-stage-in .35s var(--tg-ease,ease) both}
+    .showcase-stage[data-reduced="true"].showcase-stage-in{animation-name:showcase-stage-fade}
+    @keyframes showcase-stage-in{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+    @keyframes showcase-stage-fade{from{opacity:0}to{opacity:1}}
+    .showcase-wheel-host{min-width:0}
+    .showcase-empty{padding:24px 4px}
+    .showcase-ex-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+    .showcase-ex-row{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;padding:12px 14px;border:.5px solid var(--tg-line-strong);border-radius:12px;background:var(--tg-surface);overflow-wrap:anywhere}
+    .showcase-badge-ex-open{background:var(--tg-accent-soft);color:var(--tg-accent-text)}
+    .showcase-badge-ex-draft{background:var(--tg-warning-soft);color:var(--tg-warning)}
+    .showcase-badge-ex-closed{background:var(--tg-surface-2);color:var(--tg-text-muted)}
+    .showcase-badge-ex-archived{background:var(--tg-surface-2);color:var(--tg-text-muted);border-style:dashed}
+    .showcase-wall-head{display:grid;gap:8px;padding-bottom:6px;border-bottom:1px solid var(--tg-line);min-width:0}
+    .showcase-wall-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .showcase-wall-month{font-size:13px;font-weight:650;color:var(--tg-text-muted)}
+    .showcase-wall-title,.showcase-viewer-title{margin:0;font-family:"Noto Serif KR","AppleMyungjo","Batang",serif;font-size:clamp(24px,5vw,34px);line-height:1.25;overflow-wrap:anywhere}
+    .showcase-wall-sub,.showcase-wall-desc{margin:0;overflow-wrap:anywhere}
+    .showcase-wall-desc{line-height:1.6;white-space:pre-wrap}
+    .showcase-wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:8px;column-gap:12px;min-width:0}
+    @media(min-width:600px){.showcase-wall{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(min-width:900px){.showcase-wall{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    .showcase-cell{min-width:0;align-self:start}
+    .showcase-cell-inner{display:grid;gap:6px;min-width:0}
+    .showcase-art{position:relative;display:block;width:100%;padding:0;border:.5px solid var(--tg-line-strong);border-radius:6px;background:var(--tg-surface);color:var(--tg-text);font:inherit;cursor:pointer;overflow:hidden;text-align:left;box-shadow:0 1px 2px color-mix(in srgb,var(--tg-text) 8%,transparent)}
+    .showcase-art:focus-visible{outline:2px solid var(--tg-focus);outline-offset:2px}
+    .showcase-art.is-pending{aspect-ratio:4/3;background:var(--tg-surface-2)}
+    .showcase-art img{display:block;width:100%;height:auto}
+    .showcase-art-play{position:absolute;right:8px;bottom:8px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--tg-text) 70%,transparent);color:var(--tg-surface);font-size:12px}
+    .showcase-art-paper,.showcase-art-icon{display:grid;gap:6px;padding:14px;background:var(--tg-surface);overflow-wrap:anywhere}
+    .showcase-art-paper strong,.showcase-art-icon strong{font-family:"Noto Serif KR","AppleMyungjo","Batang",serif;font-size:15px}
+    .showcase-art-text{font-size:13px;line-height:1.5;color:var(--tg-text-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .showcase-art-icon{background:var(--tg-surface-2);aspect-ratio:4/3;align-content:center;justify-items:start}
+    .showcase-art-glyph{font-size:22px;font-weight:700;color:var(--tg-accent-text)}
+    .showcase-cell-label{font-size:12px;color:var(--tg-text-muted);overflow-wrap:anywhere;padding:0 2px}
+    .showcase-cell-actions{margin-top:0}
+    .showcase-cell-actions .showcase-badge{align-self:center}
+    .showcase-viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:20px;align-items:start;min-width:0}
+    .showcase-viewer-main{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
+    .showcase-viewer-main>*{min-width:0}
+    .showcase-viewer-label{display:grid;gap:10px;min-width:0;overflow-wrap:anywhere;align-content:start}
+    .showcase-viewer-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .showcase-viewer-count{font-size:13px;color:var(--tg-text-muted)}
+    .showcase-film .showcase-media-list{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(240px,86%);overflow-x:auto;padding-bottom:6px}
+    .showcase-film .showcase-media-list:has(.showcase-media-item:only-child){grid-template-columns:minmax(0,1fr);grid-auto-flow:row;grid-auto-columns:auto;overflow-x:visible}
+    .showcase-viewer-comments{min-width:0}
+    .showcase-closed-note{margin:8px 0 0}
+    .showcase-cover-picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+    .showcase-cover-pick{padding:0;border:1px solid var(--tg-line);border-radius:8px;overflow:hidden;background:var(--tg-surface-2);cursor:pointer}
+    .showcase-cover-pick img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+    .showcase-cover-preview{max-width:100%;height:auto;border-radius:8px;border:.5px solid var(--tg-line-strong)}
+    @media(max-width:600px){.showcase-viewer{grid-template-columns:minmax(0,1fr)}.showcase-viewer-main{order:0}.showcase-viewer-label{order:1}}
+  `;
+  document.head?.append(exhibitStyle);
 
   const MB = 1024 * 1024;
   const MEDIA_LIMIT = 6;
@@ -182,11 +258,11 @@
       } else if (item.kind === 'audio') {
         const audio = el('audio', null, {controls:true, preload:'none', src:url});
         audio.onerror = failed;
-        holder.append(el('span', label, {className:'utility-help'}), audio);
+        holder.append(el('span', label + (item.duration_seconds ? ' · ' + formatDuration(item.duration_seconds) : ''), {className:'utility-help'}), audio);
       } else if (item.kind === 'video') {
         const video = el('video', null, {controls:true, preload:'metadata', playsInline:true, src:url});
         video.onerror = failed;
-        holder.append(el('span', label, {className:'utility-help'}), video);
+        holder.append(el('span', label + (item.duration_seconds ? ' · ' + formatDuration(item.duration_seconds) : ''), {className:'utility-help'}), video);
       } else {
         const ext = extOf(item.file_name);
         const viewHost = el('div', null, {className:'showcase-doc-host'});
@@ -225,6 +301,31 @@
       src:mediaUrl({classId:cId, showcaseId:item.id}, item.cover.id)});
     image.onerror = () => image.remove();
     return image;
+  }
+
+  // Browser-measured length (display only): a video/audio element on an object URL, 5 seconds at most.
+  function measureDuration(file, kind) {
+    if (kind !== 'video' && kind !== 'audio') return Promise.resolve(0);
+    return new Promise(resolve => {
+      let url = '';
+      let probe = null;
+      let timer = 0;
+      const done = value => {
+        clearTimeout(timer);
+        if (probe) { probe.onloadedmetadata = probe.onerror = null; probe.removeAttribute('src'); }
+        if (url) URL.revokeObjectURL(url);
+        resolve(Number.isFinite(value) && value > 0 ? value : 0);
+      };
+      try {
+        url = URL.createObjectURL(file);
+        probe = document.createElement(kind);
+        probe.preload = 'metadata';
+        probe.onloadedmetadata = () => done(probe.duration);
+        probe.onerror = () => done(0);
+        timer = setTimeout(() => done(0), 5000);
+        probe.src = url;
+      } catch (_) { done(0); }
+    });
   }
 
   const baseTeacherNav = teacherNavGroups;
@@ -266,11 +367,13 @@
     const content = mountUtilityShell(group, label, {className: 'showcase-page'});
     if (!content) return;
     try {
-      if (role === 'student') await renderStudent(content);
-      else {
-        await renderTeacher(content);
+      if (role === 'student') {
+        const app = await renderStudent(content);
+        if (app) { const own = cleanup; cleanup = () => { app.destroy(); own(); }; }
+      } else {
+        const app = await renderTeacher(content);
         const stop = watchClassChange(content, () => openUtilityPanel(kind, group, label));
-        const own = cleanup; cleanup = () => { stop(); own(); };
+        const own = cleanup; cleanup = () => { stop(); if (app) app.destroy(); own(); };
       }
     } catch (error) {
       showError(error);
@@ -279,647 +382,1006 @@
     renderPrimaryNav();
   };
 
+  // ------------------------------------------------------------------ Modal: hang a work (student work selection or teacher-written, both with file attachments)
+  async function showCreateWorkModal(cId, exhibitionId, onSaved) {
+    const modal = createModal(550);
+    const box = modal.box;
+    box.append(el('h2', '작품 걸기'));
+
+    // Mode
+    const modeRow = el('div', null, {className:'showcase-radio-row'});
+    const radios = {};
+    [['student', '학생 작품 선택'], ['teacher', '직접 작성']].forEach(([value, text]) => {
+      const radio = el('input', null, {type:'radio', name:'showcaseMode', value, checked: value === 'student'});
+      radios[value] = radio;
+      modeRow.append(add(el('label', null), radio, el('span', text)));
+    });
+    box.append(modeRow);
+    const studentPane = el('div', null, {className:'showcase-pane'});
+    const teacherPane = el('div', null, {className:'showcase-pane', hidden:true});
+    const setMode = value => {
+      studentPane.hidden = value !== 'student';
+      teacherPane.hidden = value !== 'teacher';
+    };
+    const currentMode = () => radios.teacher.checked ? 'teacher' : 'student';
+    radios.student.onchange = () => { if (radios.student.checked) setMode('student'); };
+    radios.teacher.onchange = () => { if (radios.teacher.checked) setMode('teacher'); };
+    box.append(studentPane, teacherPane);
+
+    // Student work selection
+    const stuInput = el('select', null, {name:'showcaseStudent'});
+    const workInput = el('select', null, {name:'showcaseWork'});
+    const preview = el('pre', '학생을 선택한 뒤 작품을 불러와 주세요.', {className:'showcase-preview'});
+    const mediaBox = el('div', null, {className:'showcase-stack', hidden:true});
+    let answerChecks = [];
+    let reviewedWork = '';
+    let reviewedDigest = '';
+    const resetReview = () => {
+      reviewedWork = ''; reviewedDigest = ''; answerChecks = [];
+      mediaBox.replaceChildren(); mediaBox.hidden = true;
+    };
+
+    option(stuInput, '', '학생을 선택해 주세요');
+    option(workInput, '', '작품을 선택해 주세요');
+    studentPane.append(add(el('label', '학생 선택'), stuInput));
+    studentPane.append(add(el('label', '성장 기록의 작품'), workInput));
+    studentPane.append(el('p', '성장 기록의 답안(글·그림·소리)을 선택합니다. 공개할 내용을 확인한 뒤 저장해 주세요.', {className:'utility-help'}));
+    studentPane.append(button('학생 작품 불러오기', async () => {
+      resetReview();
+      workInput.replaceChildren(); option(workInput, '', '작품을 선택해 주세요');
+      preview.textContent = '작품을 선택해 내용을 확인해 주세요.';
+      if (!stuInput.value) throw new Error('학생을 선택해 주세요.');
+      const selectedStudent = stuInput.value;
+      const portfolio = await api('portfolio?class_id=' + enc(cId) + '&student_id=' + enc(selectedStudent));
+      if (stuInput.value !== selectedStudent) return;
+      const works = safeList(portfolio.version_trajectories);
+      works.forEach(item => option(workInput, item.item_id,
+        (item.assignment_title || '학생 작품') + ' · 버전 ' + item.version));
+      if (!works.length) preview.textContent = '선택할 수 있는 답안 작품이 없습니다.';
+    }, true));
+    stuInput.onchange = () => { resetReview(); workInput.replaceChildren(); option(workInput, '', '작품을 다시 불러와 주세요'); preview.textContent = '학생 작품 불러오기를 눌러 주세요.'; };
+    workInput.onchange = async () => {
+      resetReview();
+      preview.textContent = '';
+      if (!workInput.value || !stuInput.value) return;
+      try {
+        const selectedStudent = stuInput.value, selectedWork = workInput.value;
+        const result = await api('showcase-source-preview?class_id=' + enc(cId) + '&student_id=' + enc(selectedStudent) + '&version_id=' + enc(selectedWork));
+        if (stuInput.value !== selectedStudent || workInput.value !== selectedWork) return;
+        preview.textContent = result.title + '\n\n' + (result.content_text || '(글 없이 그림·소리로 낸 답안입니다.)');
+        reviewedWork = selectedStudent + ':' + selectedWork;
+        reviewedDigest = result.source_digest || '';
+        const media = safeList(result.media);
+        if (media.length) {
+          mediaBox.append(el('strong', '함께 전시할 답안 자료', {className:'showcase-strong-small'}));
+          media.forEach(item => {
+            const check = el('input', null, {type:'checkbox', checked:true, name:'showcaseAnswerMedia', value:item.id});
+            const row = el('label', null, {className:'showcase-check-row'});
+            row.append(check);
+            if (item.kind === 'image') {
+              row.append(el('img', null, {alt:'', loading:'lazy', src:'/api/essay/media-download?id=' + enc(item.id)}));
+            }
+            row.append(el('span', (item.kind === 'audio' ? '소리 · ' : '그림 · ') + (item.file_name || '답안 자료'), {className:'showcase-wrap'}));
+            mediaBox.append(row);
+            answerChecks.push({id: item.id, check});
+          });
+          mediaBox.hidden = false;
+        }
+      } catch (error) { showError(error); }
+    };
+    studentPane.append(preview, mediaBox);
+
+    // Teacher-written work
+    const titleInput = el('input', null, {type:'text', name:'showcaseTitle', maxLength:120, placeholder:'작품 제목'});
+    const bodyInput = el('textarea', null, {name:'showcaseBody', rows:6, placeholder:'본문 (파일만 올릴 때는 비워도 됩니다)'});
+    teacherPane.append(add(el('label', '제목'), titleInput));
+    teacherPane.append(add(el('label', '본문'), bodyInput));
+
+    // Common: attachments
+    const fileInput = el('input', null, {type:'file', multiple:true, accept:ACCEPT, name:'showcaseFiles'});
+    const fileHelp = el('p', '그림·소리·문서는 5MB, 영상은 50MB까지, 작품당 6개', {className:'utility-help'});
+    const uploadStatus = el('p', '', {className:'utility-help'});
+    const fileList = el('div', null, {className:'showcase-file-list'});
+    box.append(add(el('label', '파일 첨부'), fileInput), fileHelp, uploadStatus, fileList);
+
+    const noteInput = el('textarea', null, {rows: 2, placeholder:'교사 추천 코멘트 (예: 관찰 근거가 매우 뛰어난 작품입니다)'});
+    const selStatus = el('select', null);
+    selStatus.append(el('option', '초안 저장 (draft)', {value:'draft'}));
+    selStatus.append(el('option', '학급에 공개', {value:'published'}));
+    box.append(add(el('label', '선생님 추천 말씀'), noteInput));
+    box.append(add(el('label', '전시 상태'), selStatus));
+
+    const uploads = [];
+    let uploadSeq = 0;
+    let running = false;
+    let saving = false;
+    const liveUploads = () => uploads.filter(item => item.status !== 'error');
+    const answerIds = () => answerChecks.filter(item => item.check.checked).map(item => item.id);
+
+    function fileProblem(file) {
+      const name = String(file.name || '');
+      const ext = extOf(name);
+      if (!name || name.length > 150 || /[\\/\r\n\0]/.test(name) || name.startsWith('.')) return '파일 이름을 확인해 주세요.';
+      if (!FILE_KINDS[ext]) return '올릴 수 없는 형식입니다. (그림·소리·영상·PDF·한글·PPTX만 가능)';
+      const limit = FILE_KINDS[ext] === 'video' ? 50 * MB : 5 * MB;
+      if (!file.size) return '빈 파일입니다.';
+      if (file.size > limit) return (FILE_KINDS[ext] === 'video' ? '영상은 50MB' : '그림·소리·문서는 5MB') + '까지 올릴 수 있습니다.';
+      if (liveUploads().length + answerIds().length >= MEDIA_LIMIT) return '작품당 첨부는 6개까지입니다.';
+      return '';
+    }
+
+    async function sha256Hex(blob) {
+      const subtle = globalThis.crypto && globalThis.crypto.subtle;
+      if (!subtle) throw new Error('이 브라우저에서는 파일을 올릴 수 없습니다. 다른 브라우저를 사용해 주세요.');
+      const digest = new Uint8Array(await subtle.digest('SHA-256', await blob.arrayBuffer()));
+      return Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('');
+    }
+    function toBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
+        reader.onerror = () => reject(new Error('파일을 읽지 못했습니다.'));
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    function renderFiles() {
+      fileList.replaceChildren();
+      const total = uploads.filter(item => item.status !== 'error').length;
+      const finished = uploads.filter(item => item.status === 'done').length;
+      const busy = uploads.some(item => item.status === 'queued' || item.status === 'uploading');
+      uploadStatus.textContent = busy ? `올리는 중 ${Math.min(finished + 1, total)}/${total}` : '';
+      uploads.forEach(item => {
+        const row = el('div', null, {className:'showcase-file-row'});
+        if (item.thumb) row.append(el('img', null, {src:item.thumb, alt:''}));
+        row.append(el('span', `${item.name} (${sizeLabel(item.size)})`, {className:'showcase-file-name'}));
+        const state = item.status === 'error' ? item.message
+          : (item.status === 'done' ? '올림 완료'
+            : (item.status === 'uploading' ? `올리는 중 (조각 ${item.done}/${item.total || '?'})` : '기다리는 중'));
+        row.append(el('span', state, {className:'utility-help' + (item.status === 'error' ? ' showcase-file-error' : '')}));
+        row.append(button('빼기', async () => {
+          item.cancelled = true;
+          uploads.splice(uploads.indexOf(item), 1);
+          if (item.thumb) modal.release(item.thumb);
+          renderFiles();
+          if (item.mediaId) {
+            try { await api('showcase-media-discard', {class_id: cId, media_id: item.mediaId}); } catch (error) { /* The server sweeps it after 24 hours. */ }
+          }
+        }, true));
+        fileList.append(row);
+      });
+    }
+
+    async function uploadOne(item) {
+      item.status = 'uploading'; item.done = 0; renderFiles();
+      const sha256 = await sha256Hex(item.file);
+      const seconds = await measureDuration(item.file, FILE_KINDS[extOf(item.name)]);
+      const start = await api('showcase-media-upload-start', {class_id: cId, file_name: item.name, size: item.size, sha256,
+        ...(seconds ? {duration_seconds: seconds} : {})});
+      item.total = start.total_chunks; renderFiles();
+      for (let index = 0; index < start.total_chunks; index += 1) {
+        if (item.cancelled) return;
+        const piece = item.file.slice(index * start.chunk_size, (index + 1) * start.chunk_size);
+        await api('showcase-media-upload-chunk', {session_id: start.session_id, chunk_index: index,
+          data_b64: await toBase64(piece), chunk_sha256: await sha256Hex(piece)});
+        item.done = index + 1; renderFiles();
+      }
+      if (item.cancelled) return;
+      const result = await api('showcase-media-upload-complete', {session_id: start.session_id});
+      item.mediaId = result.media_id;
+      item.status = 'done';
+      if (item.cancelled) {
+        try { await api('showcase-media-discard', {class_id: cId, media_id: item.mediaId}); } catch (error) { /* swept later */ }
+      }
+    }
+
+    async function runQueue() {
+      if (running) return;
+      running = true;
+      try {
+        for (;;) {
+          const item = uploads.find(entry => entry.status === 'queued');
+          if (!item) break;
+          try { await uploadOne(item); } catch (error) {
+            item.status = 'error'; item.message = error.message || '올리지 못했습니다.';
+          }
+          renderFiles();
+        }
+      } finally { running = false; renderFiles(); }
+    }
+
+    fileInput.onchange = () => {
+      const picked = Array.from(fileInput.files || []);
+      picked.forEach(file => {
+        const problem = fileProblem(file);
+        const item = {id: ++uploadSeq, file, name: file.name, size: file.size, status: problem ? 'error' : 'queued',
+          message: problem, mediaId: '', done: 0, total: 0, cancelled: false, thumb: ''};
+        if (!problem && FILE_KINDS[extOf(file.name)] === 'image') item.thumb = modal.track(URL.createObjectURL(file));
+        uploads.push(item);
+      });
+      try { fileInput.value = ''; } catch (_) { /* Some browsers refuse; the next pick still works. */ }
+      renderFiles();
+      runQueue();
+    };
+
+    const students = await api('students?class_id=' + enc(cId));
+    safeList(students).forEach(student => option(stuInput, student.id, (student.number || '') + ' ' + (student.name || '학생')));
+
+    const footer = el('div', null, {className:'showcase-actions showcase-actions-end'});
+    footer.append(button('취소', async () => {
+      const pending = uploads.filter(item => item.mediaId).map(item => item.mediaId);
+      uploads.forEach(item => { item.cancelled = true; });
+      modal.close();
+      await Promise.allSettled(pending.map(id => api('showcase-media-discard', {class_id: cId, media_id: id})));
+    }));
+    const saveButton = button('저장', async () => {
+      if (saving) return;
+      if (uploads.some(item => item.status === 'queued' || item.status === 'uploading')) {
+        throw new Error('파일을 올리는 중입니다. 끝난 뒤 저장해 주세요.');
+      }
+      if (uploads.some(item => item.status === 'error')) throw new Error('올리지 못한 파일은 "빼기"로 지운 뒤 저장해 주세요.');
+      const uploadIds = uploads.filter(item => item.mediaId).map(item => item.mediaId);
+      let payload;
+      if (currentMode() === 'teacher') {
+        const title = titleInput.value.trim();
+        if (!title) throw new Error('작품 제목을 입력해 주세요.');
+        if (!bodyInput.value.trim() && !uploadIds.length) throw new Error('본문을 쓰거나 파일을 첨부해 주세요.');
+        if (uploadIds.length > MEDIA_LIMIT) throw new Error('작품당 첨부는 6개까지입니다.');
+        payload = {class_id: cId, exhibition_id: exhibitionId, author_kind: 'teacher', title, content_text: bodyInput.value.trim(),
+          upload_media_ids: uploadIds, teacher_note: noteInput.value.trim(), status: selStatus.value};
+      } else {
+        if (!workInput.value || !reviewedDigest || reviewedWork !== stuInput.value + ':' + workInput.value) throw new Error('작품 내용을 먼저 확인해 주세요.');
+        const chosen = answerIds();
+        if (chosen.length + uploadIds.length > MEDIA_LIMIT) throw new Error('작품당 첨부는 6개까지입니다.');
+        payload = {class_id: cId, exhibition_id: exhibitionId, author_kind: 'student', student_id: stuInput.value, source_version_id: workInput.value,
+          source_digest: reviewedDigest, answer_media_ids: chosen, upload_media_ids: uploadIds,
+          teacher_note: noteInput.value.trim(), status: selStatus.value};
+      }
+      saving = true; saveButton.disabled = true;
+      try {
+        await api('showcase-item-save', payload);
+        notice('전시 작품을 저장했습니다!');
+        uploads.forEach(item => { item.cancelled = true; });
+        modal.close();
+        if (onSaved) await onSaved();
+      } finally { saving = false; saveButton.disabled = false; }
+    }, true);
+    footer.append(saveButton);
+    box.append(footer);
+
+    modal.open();
+  }
+
+  // ------------------------------------------------------------------ EXHIBIT: shared helpers
+  const EX_STATUS_LABEL = {draft:'준비 중', open:'진행 중', closed:'끝남', archived:'보관됨'};
+  const THEME_NAMES = [['violet', '보라'], ['pink', '분홍'], ['coral', '산호'], ['green', '초록'], ['blue', '파랑'],
+    ['amber', '노랑'], ['teal', '청록'], ['gray', '회색']];
+  const UNSORTED = 'unsorted';
+  const COVER_LONG_SIDE = 480;
+  const COVER_MAX_BYTES = 300 * 1024;
+  const exCoverUrl = (cId, exhibitionId) => '/api/essay/showcase-exhibition-cover?class_id=' + enc(cId)
+    + '&exhibition_id=' + enc(exhibitionId);
+  const reducedMotion = () => {
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (_) { return false; }
+  };
+  const schoolYear = () => { const now = new Date(); return now.getMonth() < 2 ? now.getFullYear() - 1 : now.getFullYear(); };
+  const periodLabel = ex => {
+    const dots = value => String(value || '').replace(/-/g, '.');
+    if (ex.starts_on && ex.ends_on) return dots(ex.starts_on) + ' ~ ' + dots(ex.ends_on);
+    if (ex.starts_on) return dots(ex.starts_on) + '부터';
+    return ex.ends_on ? dots(ex.ends_on) + '까지' : '';
+  };
+  const statusText = status => ({approved:'승인됨', pending:'승인 대기', rejected:'반려됨', hidden:'숨김'}[status] || status);
+  const itemStatusBadge = status => el('span', STATUS_LABEL[status] || '초안',
+    {className:'showcase-badge ' + (STATUS_CLASS[status] || STATUS_CLASS.draft)});
+  const exStatusBadge = status => el('span', EX_STATUS_LABEL[status] || status || '',
+    {className:'showcase-badge showcase-badge-ex-' + (status || 'draft')});
+  const blobToBase64 = blob => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
+    reader.onerror = () => reject(new Error('파일을 읽지 못했습니다.'));
+    reader.readAsDataURL(blob);
+  });
+
+  // Cover pictures are made here, in the browser: long side 480px, webp, at most 300KB.
+  async function makeCoverBlob(source) {
+    let bitmap;
+    if (typeof createImageBitmap === 'function') bitmap = await createImageBitmap(source);
+    else {
+      const url = URL.createObjectURL(source);
+      try {
+        bitmap = await new Promise((resolve, reject) => {
+          const image = new Image();
+          image.onload = () => resolve(image);
+          image.onerror = () => reject(new Error('그림을 읽지 못했습니다.'));
+          image.src = url;
+        });
+      } finally { URL.revokeObjectURL(url); }
+    }
+    const width = bitmap.width, height = bitmap.height;
+    if (!width || !height) throw new Error('그림을 읽지 못했습니다.');
+    const scale = Math.min(1, COVER_LONG_SIDE / Math.max(width, height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(width * scale));
+    canvas.height = Math.max(1, Math.round(height * scale));
+    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    if (bitmap.close) bitmap.close();
+    for (const quality of [0.8, 0.6, 0.4]) {
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/webp', quality));
+      if (!blob || blob.type !== 'image/webp') throw new Error('이 브라우저에서는 표지 그림을 만들 수 없습니다.');
+      if (blob.size <= COVER_MAX_BYTES) return blob;
+    }
+    throw new Error('표지 그림이 너무 커요. 다른 그림을 골라 주세요.');
+  }
+
+  // ------------------------------------------------------------------ EXHIBIT: modals
+  // Create / edit one exhibition. `ex` is null for a new one. onDone(kind) gets 'saved' | 'archived' | 'deleted'.
+  function showExhibitionEditModal(cId, ex, onDone) {
+    const modal = createModal(520);
+    const box = modal.box;
+    box.append(el('h2', ex ? '전시회 고치기' : '새 전시회'));
+    const title = el('input', null, {type:'text', name:'exhibitionTitle', maxLength:40, value:ex ? ex.title : '', placeholder:'예: 봄을 그리다'});
+    const description = el('textarea', null, {name:'exhibitionDescription', rows:3, maxLength:300, value:ex ? ex.description || '' : '',
+      placeholder:'전시회를 소개하는 글 (300자까지)'});
+    const starts = el('input', null, {type:'date', name:'exhibitionStarts', value:ex && ex.starts_on || ''});
+    const ends = el('input', null, {type:'date', name:'exhibitionEnds', value:ex && ex.ends_on || ''});
+    const theme = el('select', null, {name:'exhibitionTheme'});
+    THEME_NAMES.forEach(([value, text]) => option(theme, value, text));
+    theme.value = ex && ex.theme || 'violet';
+    const status = el('select', null, {name:'exhibitionStatus'});
+    [['draft', '준비 중 (학생에게 안 보여요)'], ['open', '진행 중 (댓글을 쓸 수 있어요)'], ['closed', '끝남 (볼 수만 있어요)']]
+      .forEach(([value, text]) => option(status, value, text));
+    status.value = ex ? ex.status : 'draft';
+    box.append(add(el('label', '이름'), title), add(el('label', '소개'), description),
+      add(el('label', '시작일'), starts), add(el('label', '끝나는 날'), ends),
+      add(el('label', '색'), theme));
+    if (ex) box.append(add(el('label', '상태'), status));
+    const footer = el('div', null, {className:'showcase-actions showcase-actions-end'});
+    footer.append(button('취소', () => modal.close()));
+    if (ex) {
+      footer.append(button('보관', async () => {
+        if (!await appConfirm('이 전시회를 보관함으로 옮길까요? 학생에게는 보이지 않습니다.', {okLabel:'보관'})) return;
+        await api('showcase-exhibition-status', {class_id:cId, exhibition_id:ex.id, status:'archived'});
+        notice('전시회를 보관함으로 옮겼습니다.');
+        modal.close();
+        onDone('archived');
+      }));
+      footer.append(button('삭제', async () => {
+        if (!await appConfirm('이 전시회를 지울까요? 작품이 없을 때만 지울 수 있습니다.', {okLabel:'삭제', danger:true})) return;
+        await api('showcase-exhibition-delete', {class_id:cId, exhibition_id:ex.id});
+        notice('전시회를 지웠습니다.');
+        modal.close();
+        onDone('deleted');
+      }));
+    }
+    let saving = false;
+    const save = button('저장', async () => {
+      if (saving) return;
+      if (!title.value.trim()) throw new Error('전시회 이름을 입력해 주세요.');
+      if (starts.value && ends.value && ends.value < starts.value) throw new Error('끝나는 날은 시작일보다 빠를 수 없어요.');
+      saving = true; save.disabled = true;
+      try {
+        const saved = await api('showcase-exhibition-save', {class_id:cId, ...(ex ? {exhibition_id:ex.id} : {}),
+          title:title.value.trim(), description:description.value.trim(), starts_on:starts.value || null,
+          ends_on:ends.value || null, theme:theme.value});
+        let finalStatus = saved.status;
+        if (ex && status.value !== ex.status) {
+          const result = await api('showcase-exhibition-status', {class_id:cId, exhibition_id:ex.id, status:status.value});
+          finalStatus = result.status;
+        }
+        notice(ex ? '전시회를 고쳤습니다.' : '새 전시회를 만들었습니다. 준비가 끝나면 상태를 \'진행 중\'으로 바꿔 주세요.');
+        modal.close();
+        onDone('saved', {...saved, status:finalStatus});
+      } finally { saving = false; save.disabled = false; }
+    }, true);
+    footer.append(save);
+    box.append(footer);
+    modal.open();
+  }
+
+  // Pick one of the exhibition's own pictures, or a new picture file, and store it as the cover.
+  function showCoverModal(cId, ex, items, onDone) {
+    const modal = createModal(560);
+    const box = modal.box;
+    box.append(el('h2', '표지 정하기'));
+    box.append(el('p', '이 전시회에 걸린 그림 하나를 고르거나 새 그림 파일을 골라 주세요. 그림은 작게 줄여서 저장돼요.', {className:'utility-help'}));
+    const picks = el('div', null, {className:'showcase-cover-picks'});
+    const withCovers = safeList(items).filter(item => item.cover && item.cover.id);
+    const preview = el('img', null, {className:'showcase-cover-preview', alt:'표지 미리보기', hidden:true});
+    let prepared = null;
+    const saveButton = button('표지로 저장', async () => {
+      if (!prepared) throw new Error('먼저 표지로 쓸 그림을 골라 주세요.');
+      saveButton.disabled = true;
+      try {
+        await api('showcase-exhibition-cover', {class_id:cId, exhibition_id:ex.id, data_base64:await blobToBase64(prepared)});
+        notice('표지를 저장했습니다.');
+        modal.close();
+        onDone();
+      } finally { saveButton.disabled = false; }
+    }, true);
+    saveButton.disabled = true;
+    async function prepare(blob) {
+      prepared = null; saveButton.disabled = true; preview.hidden = true;
+      prepared = await makeCoverBlob(blob);
+      preview.src = modal.track(URL.createObjectURL(prepared));
+      preview.hidden = false; saveButton.disabled = false;
+    }
+    withCovers.forEach(item => {
+      const pick = el('button', null, {type:'button', className:'showcase-cover-pick', title:item.title || '작품'});
+      pick.append(el('img', null, {alt:item.title || '작품', loading:'lazy', src:mediaUrl({classId:cId, showcaseId:item.id}, item.cover.id)}));
+      pick.onclick = async () => {
+        try {
+          const response = await fetch(mediaUrl({classId:cId, showcaseId:item.id}, item.cover.id), {credentials:'same-origin'});
+          if (!response.ok) throw new Error('그림을 불러오지 못했습니다.');
+          await prepare(await response.blob());
+        } catch (error) { showError(error); }
+      };
+      picks.append(pick);
+    });
+    if (withCovers.length) box.append(el('strong', '걸린 그림에서 고르기', {className:'showcase-strong-small'}), picks);
+    else box.append(el('p', '아직 그림이 걸린 작품이 없어요. 새 그림 파일을 골라 주세요.', {className:'utility-help'}));
+    const file = el('input', null, {type:'file', accept:'.png,.jpg,.jpeg,.webp', name:'exhibitionCoverFile'});
+    file.onchange = async () => {
+      const picked = file.files && file.files[0];
+      if (!picked) return;
+      try { await prepare(picked); } catch (error) { showError(error); }
+    };
+    box.append(add(el('label', '새 그림 파일'), file), preview);
+    const footer = el('div', null, {className:'showcase-actions showcase-actions-end'});
+    footer.append(button('닫기', () => modal.close()));
+    if (ex.has_cover) {
+      footer.append(button('표지 지우기', async () => {
+        await api('showcase-exhibition-cover', {class_id:cId, exhibition_id:ex.id, clear:true});
+        notice('표지를 지웠습니다.');
+        modal.close();
+        onDone();
+      }));
+    }
+    footer.append(saveButton);
+    box.append(footer);
+    modal.open();
+  }
+
+  async function showMoveModal(cId, item, currentExhibitionId, onDone) {
+    const rows = safeList(await api('showcase-exhibitions?class_id=' + enc(cId)))
+      .filter(row => row.id !== UNSORTED && row.id !== currentExhibitionId);
+    const modal = createModal(460);
+    const box = modal.box;
+    box.append(el('h2', '다른 전시회로 옮기기'));
+    box.append(el('p', item.title || '작품', {className:'utility-help'}));
+    const select = el('select', null, {name:'showcaseMoveTarget'});
+    option(select, '', '전시회를 골라 주세요');
+    rows.forEach(row => option(select, row.id, (row.month_label ? row.month_label + ' ' : '') + row.title + ' (' + (EX_STATUS_LABEL[row.status] || '') + ')'));
+    box.append(add(el('label', '옮길 전시회'), select));
+    if (!rows.length) box.append(el('p', '옮길 수 있는 다른 전시회가 없어요. 먼저 새 전시회를 만들어 주세요.', {className:'utility-help'}));
+    const footer = el('div', null, {className:'showcase-actions showcase-actions-end'});
+    footer.append(button('취소', () => modal.close()));
+    footer.append(button('옮기기', async () => {
+      if (!select.value) throw new Error('옮길 전시회를 골라 주세요.');
+      await api('showcase-item-move', {class_id:cId, showcase_id:item.id, exhibition_id:select.value});
+      notice('작품을 옮겼습니다.');
+      modal.close();
+      onDone();
+    }, true));
+    box.append(footer);
+    modal.open();
+  }
+
+  // ------------------------------------------------------------------ EXHIBIT: comments (shared by the viewer)
+  function renderTeacherComments(container, detail, cId, showcaseId) {
+    container.append(el('h3', '학생 댓글 및 승인 관리'));
+    const commentsDiv = el('div', null, {className:'showcase-comments-box'});
+    container.append(commentsDiv);
+    function renderComments() {
+      commentsDiv.replaceChildren();
+      const comments = safeList(detail.comments);
+      if (!comments.length) {
+        commentsDiv.append(el('p', '작성된 댓글이 없습니다.', {className:'utility-help'}));
+        return;
+      }
+      comments.forEach(c => {
+        const row = el('div', null, {className:'showcase-comment-row ' + (c.status === 'pending' ? 'showcase-comment-pending' : '')});
+        const head = el('div', null, {className:'showcase-comment-head'});
+        head.append(el('strong', `${c.author_name} (${c.author_role === 'teacher' ? '교사' : '학생'})`));
+        head.append(el('span', statusText(c.status), {
+          className:'showcase-badge ' + (c.status === 'approved' ? 'showcase-badge-approved' : 'showcase-badge-pending')}));
+        row.append(head);
+        row.append(el('div', c.content, {className:'showcase-comment-text'}));
+        const modActions = el('div', null, {className:'showcase-actions showcase-actions-tight'});
+        const moderate = async (action, status) => {
+          try {
+            await api('showcase-comment-moderate', {class_id:cId, comment_id:c.id, action});
+            c.status = status;
+            renderComments();
+          } catch (e) { showError(e); }
+        };
+        if (c.status === 'pending') {
+          modActions.append(button('승인 (공개)', () => moderate('approve', 'approved'), true));
+          modActions.append(button('반려 (비공개)', () => moderate('reject', 'rejected')));
+        } else if (c.status === 'approved') {
+          modActions.append(button('숨기기', () => moderate('hide', 'hidden')));
+        }
+        modActions.append(button('삭제', async () => {
+          if (!await appConfirm('댓글을 삭제하시겠습니까?', {okLabel:'삭제', danger:true})) return;
+          try {
+            await api('showcase-comment-moderate', {class_id:cId, comment_id:c.id, action:'delete'});
+            detail.comments = detail.comments.filter(item => item.id !== c.id);
+            renderComments();
+          } catch (e) { showError(e); }
+        }));
+        row.append(modActions);
+        commentsDiv.append(row);
+      });
+    }
+    renderComments();
+  }
+
+  function renderStudentComments(container, detail, cId, showcaseId) {
+    container.append(el('h3', '친구들의 생각과 응원'));
+    const commentsDiv = el('div', null, {className:'showcase-comments-box'});
+    container.append(commentsDiv);
+    function renderComments() {
+      commentsDiv.replaceChildren();
+      const comments = safeList(detail.comments);
+      if (!comments.length) {
+        commentsDiv.append(el('p', detail.exhibition_status === 'closed' ? '등록된 댓글이 없습니다.'
+          : '아직 등록된 댓글이 없습니다. 첫 응원의 말을 남겨보세요!', {className:'utility-help'}));
+        return;
+      }
+      comments.forEach(c => {
+        const row = el('div', null, {className:'showcase-comment-row ' + (c.status === 'pending' ? 'showcase-comment-pending' : '')});
+        const head = el('div', null, {className:'showcase-comment-head'});
+        head.append(el('strong', c.author_name));
+        if (c.status === 'pending') head.append(el('span', '선생님 확인 중', {className:'showcase-badge showcase-badge-pending'}));
+        row.append(head);
+        row.append(el('div', c.content, {className:'showcase-comment-text'}));
+        if (c.teacher_moderation_note) row.append(el('div', `선생님 조언: ${c.teacher_moderation_note}`, {className:'showcase-comment-advice'}));
+        commentsDiv.append(row);
+      });
+    }
+    renderComments();
+    if (detail.exhibition_status === 'closed') {
+      container.append(el('p', '끝난 전시회라 댓글을 더 쓸 수 없어요.', {className:'utility-help showcase-closed-note'}));
+      return;
+    }
+    const inputSection = el('div', null, {className:'showcase-comment-input'});
+    const textarea = el('textarea', null, {rows:2, placeholder:'작품에 대한 생각이나 따뜻한 격려의 말을 적어보세요 (최대 300자)'});
+    inputSection.append(textarea);
+    const submitBtn = button('댓글 등록', async () => {
+      const text = textarea.value.trim();
+      if (!text) { appAlert('댓글 내용을 입력해 주세요.'); return; }
+      submitBtn.disabled = true;
+      try {
+        const res = await api('showcase-comment-submit', {class_id:cId, showcase_id:showcaseId, content:text});
+        notice(res.message);
+        textarea.value = '';
+        detail.comments.push({id:res.id, author_name:'나', author_role:'student', content:text, status:'pending'});
+        renderComments();
+      } catch (e) { showError(e); }
+      finally { submitBtn.disabled = false; }
+    }, true);
+    inputSection.append(add(el('div', null, {className:'showcase-comment-submit'}), submitBtn));
+    container.append(inputSection);
+  }
+
+  // ------------------------------------------------------------------ EXHIBIT: the three-step app
+  // 1) wheel of exhibitions  2) wall of works  3) one work. State lives here; the wheel only draws.
+  function createExhibitionApp({root, teacher, classId:cId, className}) {
+    const state = {stage:'wheel', tab:'active', exhibition:null, wallView:'active', items:[], index:0, progress:null};
+    const host = el('div', null, {className:'showcase-app'});
+    const crumbs = el('nav', null, {className:'showcase-crumbs'});
+    crumbs.setAttribute('aria-label', '현재 위치');
+    const stageHost = el('div', null, {className:'showcase-stage'});
+    host.append(crumbs, stageHost);
+    root.append(host);
+    let wheel = null;
+    let destroyed = false;
+    let token = 0;
+    let detailToken = 0;
+    let observers = [];
+
+    const releaseWheel = () => {
+      if (wheel) { state.progress = wheel.getProgress(); wheel.destroy(); wheel = null; }
+      observers.forEach(observer => observer.disconnect());
+      observers = [];
+    };
+    function enterStage(stage) {
+      releaseWheel();
+      state.stage = stage;
+      stageHost.replaceChildren();
+      stageHost.dataset.stage = stage;
+      stageHost.dataset.reduced = reducedMotion() ? 'true' : 'false';
+      stageHost.classList.remove('showcase-stage-in');
+      void stageHost.offsetWidth;
+      stageHost.classList.add('showcase-stage-in');
+      renderCrumbs();
+    }
+    function renderCrumbs() {
+      crumbs.replaceChildren();
+      const parts = [];
+      const asLink = (text, action) => { const link = el('button', text, {type:'button', className:'showcase-crumb'}); link.onclick = action; return link; };
+      if (state.stage === 'wheel') parts.push(el('span', '전시회', {className:'showcase-crumb showcase-crumb-here'}));
+      else parts.push(asLink('전시회', () => toWheel().catch(showError)));
+      if (state.stage !== 'wheel' && state.exhibition) {
+        if (state.stage === 'wall') parts.push(el('span', state.exhibition.title, {className:'showcase-crumb showcase-crumb-here'}));
+        else parts.push(asLink(state.exhibition.title, () => toWall().catch(showError)));
+      }
+      if (state.stage === 'view') {
+        const item = state.items[state.index] || {};
+        parts.push(el('span', (item.author_label || item.student_name || '학생') + '의 작품', {className:'showcase-crumb showcase-crumb-here'}));
+      }
+      parts.forEach((part, index) => {
+        if (index) {
+          const sep = el('span', '›', {className:'showcase-crumb-sep'});
+          sep.setAttribute('aria-hidden', 'true');
+          crumbs.append(sep);
+        }
+        crumbs.append(part);
+      });
+    }
+    const stageUp = () => {
+      if (state.stage === 'view') toWall().catch(showError);
+      else if (state.stage === 'wall') toWheel().catch(showError);
+    };
+    const typing = target => !!(target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName || ''));
+    const onKey = event => {
+      if (destroyed || document.querySelector('.showcase-modal')) return;
+      if (event.key === 'Escape' && state.stage !== 'wheel') { event.preventDefault(); stageUp(); return; }
+      if (state.stage === 'view' && !typing(event.target)) {
+        if (event.key === 'ArrowRight') { event.preventDefault(); step(1); }
+        else if (event.key === 'ArrowLeft') { event.preventDefault(); step(-1); }
+      }
+    };
+    document.addEventListener('keydown', onKey);
+
+    // -- stage 1 --------------------------------------------------------------------
+    async function toWheel() {
+      const mine = ++token;
+      enterStage('wheel');
+      stageHost.append(el('p', '전시회를 불러오는 중입니다.', {className:'utility-help'}));
+      let rows;
+      try {
+        rows = safeList(await api('showcase-exhibitions?class_id=' + enc(cId) + '&view=' + state.tab));
+      } catch (error) {
+        if (mine === token && !destroyed) { stageHost.replaceChildren(el('p', error.message || '전시회를 불러오지 못했습니다.')); }
+        return;
+      }
+      if (mine !== token || destroyed) return;
+      stageHost.replaceChildren();
+      const bar = el('div', null, {className:'showcase-actions showcase-actions-flush'});
+      if (teacher) {
+        const tabs = el('div', null, {className:'showcase-tabs'});
+        tabs.setAttribute('role', 'tablist');
+        [['active', '전시회'], ['archived', '보관함']].forEach(([key, text]) => {
+          const tab = el('button', text, {type:'button', className:'showcase-tab'});
+          tab.setAttribute('role', 'tab');
+          tab.setAttribute('aria-selected', key === state.tab ? 'true' : 'false');
+          tab.onclick = () => { if (state.tab !== key) { state.tab = key; toWheel().catch(showError); } };
+          tabs.append(tab);
+        });
+        bar.append(tabs, button('새 전시회', () => showExhibitionEditModal(cId, null, () => toWheel().catch(showError)), true));
+        stageHost.append(bar);
+      }
+      if (!rows.length) {
+        const message = state.tab === 'archived' ? '보관된 전시회가 없습니다.'
+          : (teacher ? '아직 전시회가 없어요.' : '아직 열린 전시회가 없어요');
+        stageHost.append(el('p', message, {className:'utility-help showcase-empty'}));
+        if (teacher && state.tab === 'active') {
+          stageHost.append(button('첫 전시회 만들기', () => showExhibitionEditModal(cId, null, () => toWheel().catch(showError)), true));
+        }
+        return;
+      }
+      if (state.tab === 'archived') {
+        const list = el('ul', null, {className:'showcase-ex-list'});
+        rows.forEach(row => {
+          const entry = el('li', null, {className:'showcase-ex-row'});
+          entry.append(el('strong', row.title), el('span', `작품 ${row.item_count || 0}점`, {className:'utility-help'}));
+          entry.append(button('복원', async () => {
+            const result = await api('showcase-exhibition-status', {class_id:cId, exhibition_id:row.id, status:'restore'});
+            notice((EX_STATUS_LABEL[result.status] || '') + ' 상태로 복원했습니다.');
+            await toWheel();
+          }), button('삭제', async () => {
+            if (!await appConfirm('이 전시회를 지울까요? 작품이 없을 때만 지울 수 있습니다.', {okLabel:'삭제', danger:true})) return;
+            await api('showcase-exhibition-delete', {class_id:cId, exhibition_id:row.id});
+            notice('전시회를 지웠습니다.');
+            await toWheel();
+          }));
+          list.append(entry);
+        });
+        stageHost.append(list);
+        return;
+      }
+      const wheelHost = el('div', null, {className:'showcase-wheel-host'});
+      stageHost.append(wheelHost);
+      const wheelItems = rows.map(row => ({...row, cover_url:row.has_cover ? exCoverUrl(cId, row.id) : ''}));
+      const api_ = window.TGExhibitionWheel;
+      if (!api_) {
+        // No wheel component (very old shell): the plain list still works.
+        const list = el('ul', null, {className:'showcase-ex-list'});
+        wheelItems.forEach(row => {
+          const entry = el('li', null, {className:'showcase-ex-row'});
+          entry.append(exStatusBadge(row.status), el('strong', row.title), el('span', `작품 ${row.item_count || 0}점`, {className:'utility-help'}));
+          entry.append(button('들어가기', () => openExhibition(row), true));
+          list.append(entry);
+        });
+        wheelHost.append(list);
+        return;
+      }
+      wheel = api_.mount(wheelHost, wheelItems, {
+        reducedMotion:reducedMotion(),
+        centerLabel:`${className || '우리 반'} · ${schoolYear()} 전시회`,
+        progress:typeof state.progress === 'number' ? state.progress : undefined,
+        onEnter:item => { state.progress = wheel.getProgress(); openExhibition(item); },
+        renderExtras:teacher ? (item, actions) => {
+          if (item.id !== UNSORTED) actions.append(button('편집', () => showExhibitionEditModal(cId, item, () => toWheel().catch(showError)), true));
+        } : undefined
+      });
+      // Coming back from a deeper step: keep the keyboard where the person was.
+      if (typeof state.progress === 'number') wheel.focus();
+    }
+
+    // -- stage 2 --------------------------------------------------------------------
+    function openExhibition(row) {
+      state.exhibition = row;
+      state.wallView = 'active';
+      toWall().catch(showError);
+    }
+
+    async function toWall() {
+      const mine = ++token;
+      const ex = state.exhibition;
+      enterStage('wall');
+      stageHost.append(el('p', '작품을 불러오는 중입니다.', {className:'utility-help'}));
+      let items;
+      try {
+        items = safeList(await api('showcase-items?class_id=' + enc(cId) + '&exhibition_id=' + enc(ex.id)
+          + (teacher ? '&view=' + state.wallView : '')));
+      } catch (error) {
+        if (mine === token && !destroyed) stageHost.replaceChildren(el('p', error.message || '작품 목록을 불러오지 못했습니다.'));
+        return;
+      }
+      if (mine !== token || destroyed) return;
+      state.items = items;
+      stageHost.replaceChildren();
+      const editable = teacher && ex.id !== UNSORTED && ex.status !== 'archived';
+
+      const head = el('header', null, {className:'showcase-wall-head'});
+      const meta = el('div', null, {className:'showcase-wall-meta'});
+      if (ex.month_label) meta.append(el('span', ex.month_label, {className:'showcase-wall-month'}));
+      meta.append(exStatusBadge(ex.status));
+      head.append(meta, el('h2', ex.title, {className:'showcase-wall-title'}));
+      const period = periodLabel(ex);
+      head.append(el('p', [period, `작품 ${items.length}점`].filter(Boolean).join(' · '), {className:'utility-help showcase-wall-sub'}));
+      if (ex.description) head.append(el('p', ex.description, {className:'showcase-wall-desc'}));
+      if (teacher && ex.id !== UNSORTED) {
+        const tools = el('div', null, {className:'showcase-actions showcase-actions-flush'});
+        if (editable) tools.append(button('작품 걸기', () => showCreateWorkModal(cId, ex.id, () => toWall()), true));
+        tools.append(button('전시회 편집', () => showExhibitionEditModal(cId, ex, async (kind, saved) => {
+          if (kind === 'saved' && saved) state.exhibition = {...ex, ...saved};
+          if (kind === 'saved') await toWall(); else await toWheel();
+        })));
+        tools.append(button('표지 정하기', () => showCoverModal(cId, ex, items, async () => {
+          const rows = safeList(await api('showcase-exhibitions?class_id=' + enc(cId) + '&view=' + (ex.status === 'archived' ? 'archived' : 'active')));
+          state.exhibition = rows.find(row => row.id === ex.id) || ex;
+          await toWall();
+        })));
+        head.append(tools);
+      }
+      stageHost.append(head);
+
+      if (teacher) {
+        const tabs = el('div', null, {className:'showcase-tabs'});
+        tabs.setAttribute('role', 'tablist');
+        [['active', '전시 중'], ['archived', '보관함']].forEach(([key, text]) => {
+          const tab = el('button', text, {type:'button', className:'showcase-tab'});
+          tab.setAttribute('role', 'tab');
+          tab.setAttribute('aria-selected', key === state.wallView ? 'true' : 'false');
+          tab.onclick = () => { if (state.wallView !== key) { state.wallView = key; toWall().catch(showError); } };
+          tabs.append(tab);
+        });
+        stageHost.append(tabs);
+      }
+
+      if (!items.length) {
+        stageHost.append(el('p', state.wallView === 'archived' ? '보관함이 비어 있습니다.' : '아직 걸린 작품이 없어요', {className:'utility-help showcase-empty'}));
+        if (editable && state.wallView === 'active') {
+          stageHost.append(button('작품 걸기', () => showCreateWorkModal(cId, ex.id, () => toWall()), true));
+        }
+        return;
+      }
+      const wall = el('div', null, {className:'showcase-wall'});
+      items.forEach((item, index) => wall.append(wallCell(item, index, ex)));
+      stageHost.append(wall);
+    }
+
+    // One cell: the work at its own proportions, then a small label. The row span is measured from the content.
+    function wallCell(item, index, ex) {
+      const cell = el('div', null, {className:'showcase-cell'});
+      const inner = el('div', null, {className:'showcase-cell-inner'});
+      cell.append(inner);
+      const kinds = safeList(item.media_kinds);
+      const art = el('button', null, {type:'button', className:'showcase-art'});
+      art.setAttribute('aria-label', (item.title || '작품') + ' 보기');
+      art.onclick = () => { state.index = index; toViewer().catch(showError); };
+      if (item.cover && item.cover.id) {
+        art.classList.add('is-pending');
+        const image = el('img', null, {alt:'', loading:'lazy', decoding:'async',
+          src:mediaUrl({classId:cId, showcaseId:item.id}, item.cover.id)});
+        image.onload = () => { art.classList.remove('is-pending'); fit(); };
+        image.onerror = () => { image.remove(); art.classList.remove('is-pending'); art.classList.add('showcase-art-paper'); art.append(el('strong', item.title || '작품')); fit(); };
+        art.append(image);
+        if (kinds.includes('video')) art.append(el('span', item.video_seconds ? '▶ ' + formatDuration(item.video_seconds) : '▶', {className:'showcase-art-play'}));
+      } else if (kinds.includes('video') || kinds.includes('audio') || kinds.includes('document')) {
+        art.classList.add('showcase-art-icon');
+        art.append(el('span', kinds.includes('video') ? (item.video_seconds ? '▶ ' + formatDuration(item.video_seconds) : '▶') : (kinds.includes('audio') ? '소리' : '문서'), {className:'showcase-art-glyph'}),
+          el('strong', item.title || '작품'));
+      } else {
+        art.classList.add('showcase-art-paper');
+        art.append(el('strong', item.title || '작품'));
+        if (item.content_preview) art.append(el('span', item.content_preview, {className:'showcase-art-text'}));
+      }
+      inner.append(art);
+      const byline = item.author_label || item.student_name || '학생';
+      inner.append(el('div', (item.title || '작품') + ' · ' + byline, {className:'showcase-cell-label'}));
+      if (teacher && item.status === 'archived' && item.archived_at) {
+        inner.append(el('div', `보관일: ${dateLabel(item.archived_at)}`, {className:'showcase-cell-label'}));
+      }
+      if (teacher) {
+        const status = item.status || 'draft';
+        const actions = el('div', null, {className:'showcase-actions showcase-actions-tight showcase-cell-actions'});
+        actions.append(itemStatusBadge(status));
+        if (status === 'archived') {
+          actions.append(button('복원', async () => {
+            const result = await api('showcase-item-status', {class_id:cId, showcase_id:item.id, status:'restore'});
+            notice(result.status === 'hidden' ? '숨김 상태로 복원했습니다.' : (result.status === 'draft' ? '초안으로 복원했습니다.' : '복원했습니다.'));
+            await toWall();
+          }));
+        } else {
+          actions.append(button('상세 및 댓글 검토', () => { state.index = index; toViewer().catch(showError); }));
+          const next = status === 'published' ? 'hidden' : 'published';
+          actions.append(button(status === 'published' ? '전시 숨김' : '학급에 공개', async () => {
+            await api('showcase-item-status', {class_id:cId, showcase_id:item.id, status:next});
+            notice(next === 'published' ? '학급에 공개했습니다!' : '작품을 숨김 처리했습니다.');
+            await toWall();
+          }));
+          actions.append(button('보관', async () => {
+            if (!await appConfirm('이 작품을 보관함으로 옮길까요? 학생에게는 보이지 않습니다.', {okLabel:'보관'})) return;
+            await api('showcase-item-status', {class_id:cId, showcase_id:item.id, status:'archived'});
+            notice('작품을 보관함으로 옮겼습니다.');
+            await toWall();
+          }));
+          actions.append(button('다른 전시회로 옮기기', () => showMoveModal(cId, item, ex.id, () => toWall())));
+        }
+        inner.append(actions);
+      }
+      function fit() {
+        const height = inner.getBoundingClientRect().height;
+        if (height > 0) cell.style.gridRowEnd = 'span ' + Math.max(1, Math.ceil((height + 12) / 8));
+      }
+      if (typeof ResizeObserver === 'function') {
+        const observer = new ResizeObserver(fit);
+        observer.observe(inner);
+        observers.push(observer);
+      }
+      return cell;
+    }
+
+    // -- stage 3 --------------------------------------------------------------------
+    async function toViewer() {
+      enterStage('view');
+      await showItem(state.index);
+    }
+
+    function step(delta) {
+      const next = state.index + delta;
+      if (state.stage !== 'view' || next < 0 || next >= state.items.length) return;
+      state.index = next;
+      showItem(next).catch(showError);
+    }
+
+    async function showItem(index) {
+      const mine = ++detailToken;
+      const item = state.items[index];
+      stageHost.replaceChildren(el('p', '작품을 불러오는 중입니다.', {className:'utility-help'}));
+      renderCrumbs();
+      let detail;
+      try {
+        detail = await api('showcase-item-detail?class_id=' + enc(cId) + '&showcase_id=' + enc(item.id));
+      } catch (error) {
+        if (mine === detailToken && !destroyed) stageHost.replaceChildren(el('p', error.message || '작품을 불러오지 못했습니다.'));
+        return;
+      }
+      if (mine !== detailToken || destroyed || state.stage !== 'view') return;
+      stageHost.replaceChildren();
+      const shell = el('div', null, {className:'showcase-viewer'});
+      const main = el('div', null, {className:'showcase-viewer-main'});
+      const side = el('aside', null, {className:'showcase-viewer-label'});
+      const author = detail.author_label || detail.student_name || '학생';
+      side.append(el('h2', detail.title, {className:'showcase-viewer-title'}), el('p', '작성: ' + author, {className:'utility-help showcase-item-by'}));
+      if (teacher) side.append(itemStatusBadge(detail.status || 'draft'));
+      if (state.exhibition && state.exhibition.description) side.append(el('p', state.exhibition.description, {className:'utility-help'}));
+      if (detail.teacher_note) side.append(el('div', `선생님 말씀: ${detail.teacher_note}`, {className:'showcase-item-note'}));
+      if (detail.content_text) main.append(el('div', detail.content_text, {className:'showcase-detail-body' + (teacher ? '' : ' student')}));
+      if (safeList(detail.media).length) main.append(renderMediaGallery(el('div', null, {className:'showcase-film'}), {classId:cId, showcaseId:item.id}, detail.media));
+      const nav = el('div', null, {className:'showcase-viewer-nav'});
+      const prev = button('이전 작품', () => step(-1), true);
+      const nextButton = button('다음 작품', () => step(1), true);
+      prev.disabled = index === 0;
+      nextButton.disabled = index === state.items.length - 1;
+      nav.append(prev, el('span', (index + 1) + ' / ' + state.items.length, {className:'showcase-viewer-count'}), nextButton);
+      side.append(nav);
+      shell.append(main, side);
+      stageHost.append(shell);
+      // Swipe: horizontal travel of 40px or more, and more horizontal than vertical.
+      let start = null;
+      main.addEventListener('pointerdown', event => { start = {x:event.clientX, y:event.clientY}; });
+      main.addEventListener('pointerup', event => {
+        if (!start) return;
+        const dx = event.clientX - start.x, dy = event.clientY - start.y;
+        start = null;
+        if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+      });
+      main.addEventListener('pointercancel', () => { start = null; });
+      const comments = el('section', null, {className:'showcase-viewer-comments'});
+      if (teacher) renderTeacherComments(comments, detail, cId, item.id);
+      else renderStudentComments(comments, detail, cId, item.id);
+      stageHost.append(comments);
+    }
+
+    return {
+      start:() => toWheel(),
+      destroy() {
+        destroyed = true;
+        releaseWheel();
+        document.removeEventListener('keydown', onKey);
+        host.remove();
+      }
+    };
+  }
+
   // ------------------------------------------------------------------ Teacher
   async function renderTeacher(root) {
     const rooms = activeClasses();
     if (!rooms.length) {
       section(root, '학급이 없습니다', '학급을 먼저 만들고 학생을 등록해 주세요.');
-      return;
+      return null;
     }
-
     if (!classId || !rooms.some(room => room.id === classId)) {
       empty(root, '위쪽에서 학급을 골라 주세요.');
-      return;
+      return null;
     }
-    const roomId = classId;
-
+    const room = rooms.find(item => item.id === classId);
     note(root, '전시 및 댓글 원칙: 교사가 선정한 작품만 해당 학급에 공개되며, 학생 댓글은 교사의 사전 승인을 거친 뒤 게시됩니다. 외부 공개, 좋아요, 인기순위 경쟁은 일체 지원하지 않습니다.');
-
-    const gridSection = section(root, '전시 작품 목록');
-    let view = 'active';
-    const tabs = el('div', null, {className:'showcase-tabs'});
-    tabs.setAttribute('role', 'tablist');
-    const tabButtons = {};
-    [['active', '전시 중'], ['archived', '보관함']].forEach(([key, text]) => {
-      const tab = el('button', text, {type:'button', className:'showcase-tab'});
-      tab.setAttribute('role', 'tab');
-      tab.onclick = () => { if (view === key) return; view = key; syncTabs(); loadItems(); };
-      tabButtons[key] = tab;
-      tabs.append(tab);
-    });
-    function syncTabs() {
-      Object.entries(tabButtons).forEach(([key, tab]) => tab.setAttribute('aria-selected', key === view ? 'true' : 'false'));
-    }
-    syncTabs();
-    gridSection.append(tabs);
-    const gridDiv = el('div', null, {className:'showcase-grid'});
-    gridSection.append(gridDiv);
-
-    const actBox = el('div', null, {className:'showcase-actions'});
-    actBox.append(button('새 전시 작품 선정·등록', () => showCreateWorkModal(roomId), true));
-    gridSection.append(actBox);
-
-    async function loadItems() {
-      gridDiv.replaceChildren();
-      const cId = roomId;
-      const currentView = view;
-      if (!cId) return;
-
-      let items = [];
-      try {
-        items = await api('showcase-items?class_id=' + enc(cId) + '&view=' + currentView);
-      } catch (err) {
-        gridDiv.append(el('p', err.message || '작품 목록을 불러오지 못했습니다.'));
-        return;
-      }
-      if (currentView !== view) return;
-
-      if (!items.length) {
-        gridDiv.append(el('p', currentView === 'archived' ? '보관함이 비어 있습니다.'
-          : '전시 중인 작품이 없습니다. 훌륭한 학생 작품을 선정해 보세요.', {className:'utility-help'}));
-        return;
-      }
-
-      items.forEach(item => {
-        const itemCard = el('div', null, {className:'showcase-item-card'});
-        const thumb = cardThumb(item, cId);
-        if (thumb) itemCard.append(thumb);
-
-        const status = item.status || 'draft';
-        const badge = el('span', STATUS_LABEL[status] || '초안', {className: 'showcase-badge ' + (STATUS_CLASS[status] || STATUS_CLASS.draft)});
-
-        itemCard.append(add(el('div', null, {className:'showcase-item-head'}),
-          el('strong', item.title, {className:'showcase-item-title'}),
-          badge
-        ));
-
-        itemCard.append(el('p', `작성: ${item.author_label || item.student_name || '학생'}`, {className:'utility-help showcase-item-by'}));
-        if (item.media_count > 0) itemCard.append(el('p', `첨부 ${item.media_count}개`, {className:'utility-help showcase-item-meta'}));
-        if (status === 'archived' && item.archived_at) {
-          itemCard.append(el('p', `보관일: ${dateLabel(item.archived_at)}`, {className:'utility-help showcase-item-meta'}));
-        }
-        if (item.content_preview) {
-          itemCard.append(el('p', item.content_preview + '...', {className:'showcase-item-preview'}));
-        }
-        if (item.teacher_note) {
-          itemCard.append(el('div', `선생님 말씀: ${item.teacher_note}`, {className:'showcase-item-note'}));
-        }
-
-        const actions = el('div', null, {className:'showcase-actions showcase-actions-tight'});
-        if (status === 'archived') {
-          actions.append(button('상세 보기', () => showDetailModal(cId, item.id)));
-          actions.append(button('복원', async () => {
-            const result = await api('showcase-item-status', {class_id: cId, showcase_id: item.id, status: 'restore'});
-            notice(result.status === 'hidden' ? '숨김 상태로 복원했습니다.'
-              : (result.status === 'draft' ? '초안으로 복원했습니다.' : '복원했습니다.'));
-            await loadItems();
-          }));
-        } else {
-          actions.append(button('상세 및 댓글 검토', () => showDetailModal(cId, item.id)));
-
-          const nextStatus = status === 'published' ? 'hidden' : 'published';
-          const statusBtnText = status === 'published' ? '전시 숨김' : '학급에 공개';
-          actions.append(button(statusBtnText, async () => {
-            try {
-              await api('showcase-item-status', {class_id: cId, showcase_id: item.id, status: nextStatus});
-              notice(nextStatus === 'published' ? '학급에 공개했습니다!' : '작품을 숨김 처리했습니다.');
-              await loadItems();
-            } catch (e) { showError(e); }
-          }));
-          actions.append(button('보관', async () => {
-            if (!await appConfirm('이 작품을 보관함으로 옮길까요? 학생에게는 보이지 않습니다.', {okLabel: '보관'})) return;
-            await api('showcase-item-status', {class_id: cId, showcase_id: item.id, status: 'archived'});
-            notice('작품을 보관함으로 옮겼습니다.');
-            await loadItems();
-          }));
-        }
-
-        itemCard.append(actions);
-        gridDiv.append(itemCard);
-      });
-    }
-
-    // Modal: Detail & Comment Moderation
-    async function showDetailModal(cId, showcaseId) {
-      const modal = createModal(700);
-      const box = modal.box;
-
-      let detail = null;
-      try {
-        detail = await api(`showcase-item-detail?class_id=${enc(cId)}&showcase_id=${enc(showcaseId)}`);
-      } catch (err) {
-        showError(err);
-        return;
-      }
-
-      box.append(el('h2', detail.title));
-      box.append(el('p', `작성: ${detail.author_label || detail.student_name} | 상태: ${STATUS_LABEL[detail.status] || detail.status}`, {className:'utility-help'}));
-
-      if (detail.content_text) {
-        box.append(el('div', detail.content_text, {className:'showcase-detail-body'}));
-      }
-      if (safeList(detail.media).length) {
-        box.append(renderMediaGallery(el('div', null), {classId: cId, showcaseId}, detail.media));
-      }
-
-      box.append(el('h3', '학생 댓글 및 승인 관리'));
-      const commentsDiv = el('div', null, {className:'showcase-comments-box'});
-      box.append(commentsDiv);
-
-      function renderComments() {
-        commentsDiv.replaceChildren();
-        const comments = safeList(detail.comments);
-        if (!comments.length) {
-          commentsDiv.append(el('p', '작성된 댓글이 없습니다.', {className:'utility-help'}));
-          return;
-        }
-
-        comments.forEach(c => {
-          const row = el('div', null, {
-            className: 'showcase-comment-row ' + (c.status === 'pending' ? 'showcase-comment-pending' : '')
-          });
-          const head = el('div', null, {className:'showcase-comment-head'});
-          head.append(el('strong', `${c.author_name} (${c.author_role === 'teacher' ? '교사' : '학생'})`));
-
-          const statusBadge = el('span', c.status === 'approved' ? '승인됨' : (c.status === 'pending' ? '승인 대기' : statusText(c.status)), {
-            className: 'showcase-badge ' + (c.status === 'approved' ? 'showcase-badge-approved' : 'showcase-badge-pending')
-          });
-          head.append(statusBadge);
-          row.append(head);
-          row.append(el('div', c.content, {className:'showcase-comment-text'}));
-
-          const modActions = el('div', null, {className:'showcase-actions showcase-actions-tight'});
-          if (c.status === 'pending') {
-            modActions.append(button('승인 (공개)', async () => {
-              try {
-                await api('showcase-comment-moderate', {class_id: cId, comment_id: c.id, action: 'approve'});
-                c.status = 'approved';
-                renderComments();
-              } catch (e) { showError(e); }
-            }, true));
-            modActions.append(button('반려 (비공개)', async () => {
-              try {
-                await api('showcase-comment-moderate', {class_id: cId, comment_id: c.id, action: 'reject'});
-                c.status = 'rejected';
-                renderComments();
-              } catch (e) { showError(e); }
-            }));
-          } else if (c.status === 'approved') {
-            modActions.append(button('숨기기', async () => {
-              try {
-                await api('showcase-comment-moderate', {class_id: cId, comment_id: c.id, action: 'hide'});
-                c.status = 'hidden';
-                renderComments();
-              } catch (e) { showError(e); }
-            }));
-          }
-          modActions.append(button('삭제', async () => {
-            if (!await appConfirm('댓글을 삭제하시겠습니까?', { okLabel: '삭제', danger: true })) return;
-            try {
-              await api('showcase-comment-moderate', {class_id: cId, comment_id: c.id, action: 'delete'});
-              detail.comments = detail.comments.filter(item => item.id !== c.id);
-              renderComments();
-            } catch (e) { showError(e); }
-          }));
-
-          row.append(modActions);
-          commentsDiv.append(row);
-        });
-      }
-
-      renderComments();
-
-      const footer = el('div', null, {className:'showcase-actions showcase-actions-end'});
-      footer.append(button('닫기', () => modal.close()));
-      box.append(footer);
-
-      modal.open();
-    }
-
-    // Modal: Create Work (student work selection or teacher-written, both with file attachments)
-    async function showCreateWorkModal(cId) {
-      const modal = createModal(550);
-      const box = modal.box;
-      box.append(el('h2', '새 전시 작품 선정 및 등록'));
-
-      // Mode
-      const modeRow = el('div', null, {className:'showcase-radio-row'});
-      const radios = {};
-      [['student', '학생 작품 선택'], ['teacher', '직접 작성']].forEach(([value, text]) => {
-        const radio = el('input', null, {type:'radio', name:'showcaseMode', value, checked: value === 'student'});
-        radios[value] = radio;
-        modeRow.append(add(el('label', null), radio, el('span', text)));
-      });
-      box.append(modeRow);
-      const studentPane = el('div', null, {className:'showcase-pane'});
-      const teacherPane = el('div', null, {className:'showcase-pane', hidden:true});
-      const setMode = value => {
-        studentPane.hidden = value !== 'student';
-        teacherPane.hidden = value !== 'teacher';
-      };
-      const currentMode = () => radios.teacher.checked ? 'teacher' : 'student';
-      radios.student.onchange = () => { if (radios.student.checked) setMode('student'); };
-      radios.teacher.onchange = () => { if (radios.teacher.checked) setMode('teacher'); };
-      box.append(studentPane, teacherPane);
-
-      // Student work selection
-      const stuInput = el('select', null, {name:'showcaseStudent'});
-      const workInput = el('select', null, {name:'showcaseWork'});
-      const preview = el('pre', '학생을 선택한 뒤 작품을 불러와 주세요.', {className:'showcase-preview'});
-      const mediaBox = el('div', null, {className:'showcase-stack', hidden:true});
-      let answerChecks = [];
-      let reviewedWork = '';
-      let reviewedDigest = '';
-      const resetReview = () => {
-        reviewedWork = ''; reviewedDigest = ''; answerChecks = [];
-        mediaBox.replaceChildren(); mediaBox.hidden = true;
-      };
-
-      option(stuInput, '', '학생을 선택해 주세요');
-      option(workInput, '', '작품을 선택해 주세요');
-      studentPane.append(add(el('label', '학생 선택'), stuInput));
-      studentPane.append(add(el('label', '성장 기록의 작품'), workInput));
-      studentPane.append(el('p', '성장 기록의 답안(글·그림·소리)을 선택합니다. 공개할 내용을 확인한 뒤 저장해 주세요.', {className:'utility-help'}));
-      studentPane.append(button('학생 작품 불러오기', async () => {
-        resetReview();
-        workInput.replaceChildren(); option(workInput, '', '작품을 선택해 주세요');
-        preview.textContent = '작품을 선택해 내용을 확인해 주세요.';
-        if (!stuInput.value) throw new Error('학생을 선택해 주세요.');
-        const selectedStudent = stuInput.value;
-        const portfolio = await api('portfolio?class_id=' + enc(cId) + '&student_id=' + enc(selectedStudent));
-        if (stuInput.value !== selectedStudent) return;
-        const works = safeList(portfolio.version_trajectories);
-        works.forEach(item => option(workInput, item.item_id,
-          (item.assignment_title || '학생 작품') + ' · 버전 ' + item.version));
-        if (!works.length) preview.textContent = '선택할 수 있는 답안 작품이 없습니다.';
-      }, true));
-      stuInput.onchange = () => { resetReview(); workInput.replaceChildren(); option(workInput, '', '작품을 다시 불러와 주세요'); preview.textContent = '학생 작품 불러오기를 눌러 주세요.'; };
-      workInput.onchange = async () => {
-        resetReview();
-        preview.textContent = '';
-        if (!workInput.value || !stuInput.value) return;
-        try {
-          const selectedStudent = stuInput.value, selectedWork = workInput.value;
-          const result = await api('showcase-source-preview?class_id=' + enc(cId) + '&student_id=' + enc(selectedStudent) + '&version_id=' + enc(selectedWork));
-          if (stuInput.value !== selectedStudent || workInput.value !== selectedWork) return;
-          preview.textContent = result.title + '\n\n' + (result.content_text || '(글 없이 그림·소리로 낸 답안입니다.)');
-          reviewedWork = selectedStudent + ':' + selectedWork;
-          reviewedDigest = result.source_digest || '';
-          const media = safeList(result.media);
-          if (media.length) {
-            mediaBox.append(el('strong', '함께 전시할 답안 자료', {className:'showcase-strong-small'}));
-            media.forEach(item => {
-              const check = el('input', null, {type:'checkbox', checked:true, name:'showcaseAnswerMedia', value:item.id});
-              const row = el('label', null, {className:'showcase-check-row'});
-              row.append(check);
-              if (item.kind === 'image') {
-                row.append(el('img', null, {alt:'', loading:'lazy', src:'/api/essay/media-download?id=' + enc(item.id)}));
-              }
-              row.append(el('span', (item.kind === 'audio' ? '소리 · ' : '그림 · ') + (item.file_name || '답안 자료'), {className:'showcase-wrap'}));
-              mediaBox.append(row);
-              answerChecks.push({id: item.id, check});
-            });
-            mediaBox.hidden = false;
-          }
-        } catch (error) { showError(error); }
-      };
-      studentPane.append(preview, mediaBox);
-
-      // Teacher-written work
-      const titleInput = el('input', null, {type:'text', name:'showcaseTitle', maxLength:120, placeholder:'작품 제목'});
-      const bodyInput = el('textarea', null, {name:'showcaseBody', rows:6, placeholder:'본문 (파일만 올릴 때는 비워도 됩니다)'});
-      teacherPane.append(add(el('label', '제목'), titleInput));
-      teacherPane.append(add(el('label', '본문'), bodyInput));
-
-      // Common: attachments
-      const fileInput = el('input', null, {type:'file', multiple:true, accept:ACCEPT, name:'showcaseFiles'});
-      const fileHelp = el('p', '그림·소리·문서는 5MB, 영상은 50MB까지, 작품당 6개', {className:'utility-help'});
-      const uploadStatus = el('p', '', {className:'utility-help'});
-      const fileList = el('div', null, {className:'showcase-file-list'});
-      box.append(add(el('label', '파일 첨부'), fileInput), fileHelp, uploadStatus, fileList);
-
-      const noteInput = el('textarea', null, {rows: 2, placeholder:'교사 추천 코멘트 (예: 관찰 근거가 매우 뛰어난 작품입니다)'});
-      const selStatus = el('select', null);
-      selStatus.append(el('option', '초안 저장 (draft)', {value:'draft'}));
-      selStatus.append(el('option', '학급에 공개', {value:'published'}));
-      box.append(add(el('label', '선생님 추천 말씀'), noteInput));
-      box.append(add(el('label', '전시 상태'), selStatus));
-
-      const uploads = [];
-      let uploadSeq = 0;
-      let running = false;
-      let saving = false;
-      const liveUploads = () => uploads.filter(item => item.status !== 'error');
-      const answerIds = () => answerChecks.filter(item => item.check.checked).map(item => item.id);
-
-      function fileProblem(file) {
-        const name = String(file.name || '');
-        const ext = extOf(name);
-        if (!name || name.length > 150 || /[\\/\r\n\0]/.test(name) || name.startsWith('.')) return '파일 이름을 확인해 주세요.';
-        if (!FILE_KINDS[ext]) return '올릴 수 없는 형식입니다. (그림·소리·영상·PDF·한글·PPTX만 가능)';
-        const limit = FILE_KINDS[ext] === 'video' ? 50 * MB : 5 * MB;
-        if (!file.size) return '빈 파일입니다.';
-        if (file.size > limit) return (FILE_KINDS[ext] === 'video' ? '영상은 50MB' : '그림·소리·문서는 5MB') + '까지 올릴 수 있습니다.';
-        if (liveUploads().length + answerIds().length >= MEDIA_LIMIT) return '작품당 첨부는 6개까지입니다.';
-        return '';
-      }
-
-      async function sha256Hex(blob) {
-        const subtle = globalThis.crypto && globalThis.crypto.subtle;
-        if (!subtle) throw new Error('이 브라우저에서는 파일을 올릴 수 없습니다. 다른 브라우저를 사용해 주세요.');
-        const digest = new Uint8Array(await subtle.digest('SHA-256', await blob.arrayBuffer()));
-        return Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('');
-      }
-      function toBase64(blob) {
-        return new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
-          reader.onerror = () => reject(new Error('파일을 읽지 못했습니다.'));
-          reader.readAsDataURL(blob);
-        });
-      }
-
-      function renderFiles() {
-        fileList.replaceChildren();
-        const total = uploads.filter(item => item.status !== 'error').length;
-        const finished = uploads.filter(item => item.status === 'done').length;
-        const busy = uploads.some(item => item.status === 'queued' || item.status === 'uploading');
-        uploadStatus.textContent = busy ? `올리는 중 ${Math.min(finished + 1, total)}/${total}` : '';
-        uploads.forEach(item => {
-          const row = el('div', null, {className:'showcase-file-row'});
-          if (item.thumb) row.append(el('img', null, {src:item.thumb, alt:''}));
-          row.append(el('span', `${item.name} (${sizeLabel(item.size)})`, {className:'showcase-file-name'}));
-          const state = item.status === 'error' ? item.message
-            : (item.status === 'done' ? '올림 완료'
-              : (item.status === 'uploading' ? `올리는 중 (조각 ${item.done}/${item.total || '?'})` : '기다리는 중'));
-          row.append(el('span', state, {className:'utility-help' + (item.status === 'error' ? ' showcase-file-error' : '')}));
-          row.append(button('빼기', async () => {
-            item.cancelled = true;
-            uploads.splice(uploads.indexOf(item), 1);
-            if (item.thumb) modal.release(item.thumb);
-            renderFiles();
-            if (item.mediaId) {
-              try { await api('showcase-media-discard', {class_id: cId, media_id: item.mediaId}); } catch (error) { /* The server sweeps it after 24 hours. */ }
-            }
-          }, true));
-          fileList.append(row);
-        });
-      }
-
-      async function uploadOne(item) {
-        item.status = 'uploading'; item.done = 0; renderFiles();
-        const sha256 = await sha256Hex(item.file);
-        const start = await api('showcase-media-upload-start', {class_id: cId, file_name: item.name, size: item.size, sha256});
-        item.total = start.total_chunks; renderFiles();
-        for (let index = 0; index < start.total_chunks; index += 1) {
-          if (item.cancelled) return;
-          const piece = item.file.slice(index * start.chunk_size, (index + 1) * start.chunk_size);
-          await api('showcase-media-upload-chunk', {session_id: start.session_id, chunk_index: index,
-            data_b64: await toBase64(piece), chunk_sha256: await sha256Hex(piece)});
-          item.done = index + 1; renderFiles();
-        }
-        if (item.cancelled) return;
-        const result = await api('showcase-media-upload-complete', {session_id: start.session_id});
-        item.mediaId = result.media_id;
-        item.status = 'done';
-        if (item.cancelled) {
-          try { await api('showcase-media-discard', {class_id: cId, media_id: item.mediaId}); } catch (error) { /* swept later */ }
-        }
-      }
-
-      async function runQueue() {
-        if (running) return;
-        running = true;
-        try {
-          for (;;) {
-            const item = uploads.find(entry => entry.status === 'queued');
-            if (!item) break;
-            try { await uploadOne(item); } catch (error) {
-              item.status = 'error'; item.message = error.message || '올리지 못했습니다.';
-            }
-            renderFiles();
-          }
-        } finally { running = false; renderFiles(); }
-      }
-
-      fileInput.onchange = () => {
-        const picked = Array.from(fileInput.files || []);
-        picked.forEach(file => {
-          const problem = fileProblem(file);
-          const item = {id: ++uploadSeq, file, name: file.name, size: file.size, status: problem ? 'error' : 'queued',
-            message: problem, mediaId: '', done: 0, total: 0, cancelled: false, thumb: ''};
-          if (!problem && FILE_KINDS[extOf(file.name)] === 'image') item.thumb = modal.track(URL.createObjectURL(file));
-          uploads.push(item);
-        });
-        try { fileInput.value = ''; } catch (_) { /* Some browsers refuse; the next pick still works. */ }
-        renderFiles();
-        runQueue();
-      };
-
-      const students = await api('students?class_id=' + enc(cId));
-      safeList(students).forEach(student => option(stuInput, student.id, (student.number || '') + ' ' + (student.name || '학생')));
-
-      const footer = el('div', null, {className:'showcase-actions showcase-actions-end'});
-      footer.append(button('취소', async () => {
-        const pending = uploads.filter(item => item.mediaId).map(item => item.mediaId);
-        uploads.forEach(item => { item.cancelled = true; });
-        modal.close();
-        await Promise.allSettled(pending.map(id => api('showcase-media-discard', {class_id: cId, media_id: id})));
-      }));
-      const saveButton = button('저장', async () => {
-        if (saving) return;
-        if (uploads.some(item => item.status === 'queued' || item.status === 'uploading')) {
-          throw new Error('파일을 올리는 중입니다. 끝난 뒤 저장해 주세요.');
-        }
-        if (uploads.some(item => item.status === 'error')) throw new Error('올리지 못한 파일은 "빼기"로 지운 뒤 저장해 주세요.');
-        const uploadIds = uploads.filter(item => item.mediaId).map(item => item.mediaId);
-        let payload;
-        if (currentMode() === 'teacher') {
-          const title = titleInput.value.trim();
-          if (!title) throw new Error('작품 제목을 입력해 주세요.');
-          if (!bodyInput.value.trim() && !uploadIds.length) throw new Error('본문을 쓰거나 파일을 첨부해 주세요.');
-          if (uploadIds.length > MEDIA_LIMIT) throw new Error('작품당 첨부는 6개까지입니다.');
-          payload = {class_id: cId, author_kind: 'teacher', title, content_text: bodyInput.value.trim(),
-            upload_media_ids: uploadIds, teacher_note: noteInput.value.trim(), status: selStatus.value};
-        } else {
-          if (!workInput.value || !reviewedDigest || reviewedWork !== stuInput.value + ':' + workInput.value) throw new Error('작품 내용을 먼저 확인해 주세요.');
-          const chosen = answerIds();
-          if (chosen.length + uploadIds.length > MEDIA_LIMIT) throw new Error('작품당 첨부는 6개까지입니다.');
-          payload = {class_id: cId, author_kind: 'student', student_id: stuInput.value, source_version_id: workInput.value,
-            source_digest: reviewedDigest, answer_media_ids: chosen, upload_media_ids: uploadIds,
-            teacher_note: noteInput.value.trim(), status: selStatus.value};
-        }
-        saving = true; saveButton.disabled = true;
-        try {
-          await api('showcase-item-save', payload);
-          notice('전시 작품을 저장했습니다!');
-          uploads.forEach(item => { item.cancelled = true; });
-          modal.close();
-          await loadItems();
-        } finally { saving = false; saveButton.disabled = false; }
-      }, true);
-      footer.append(saveButton);
-      box.append(footer);
-
-      modal.open();
-    }
-
-    await loadItems();
+    const app = createExhibitionApp({root:section(root, '학급 전시실'), teacher:true, classId, className:room && room.name});
+    await app.start();
+    return app;
   }
 
   // ------------------------------------------------------------------ Student
   async function renderStudent(root) {
     const rooms = safeList(await api('memberships'));
-    let classId = rooms[0]?.id || '';
+    let current = null;
+    let selected = rooms[0]?.id || '';
 
     const header = section(root, '우리 반 작품 전시실', '선생님이 공개해 주신 우리 반 친구들의 멋진 작품을 감상하고 격려의 댓글을 남겨보세요.');
     const classPicker = el('select', null, {name:'showcaseClass'});
     rooms.forEach(room => option(classPicker, room.id, room.name || '학급'));
     header.append(labelled('학급 선택', classPicker));
-    classPicker.onchange = () => { classId = classPicker.value; loadStudentShowcase().catch(showError); };
     note(root, '따뜻한 배움 공간: 내가 남긴 댓글은 선생님의 확인(승인)을 거친 후에 우리 반 친구들에게 보입니다. 타인을 비난하거나 상처 주는 말은 삼가주세요.');
+    const holder = section(root, '전시회');
 
-    const gridSection = section(root, '전시된 작품');
-    const gridDiv = el('div', null, {className:'showcase-grid'});
-    gridSection.append(gridDiv);
-
-    async function loadStudentShowcase() {
-      gridDiv.replaceChildren();
-      if (!classId) {
-        gridDiv.append(el('p', '소속된 학급 정보를 확인할 수 없습니다.'));
+    async function load() {
+      if (current) { current.destroy(); current = null; }
+      if (!selected) {
+        holder.append(el('p', '소속된 학급 정보를 확인할 수 없습니다.'));
         return;
       }
-
-      let items = [];
-      try {
-        items = await api('showcase-items?class_id=' + enc(classId));
-      } catch (err) {
-        gridDiv.append(el('p', err.message || '작품 목록을 불러오지 못했습니다.'));
-        return;
-      }
-
-      if (!items.length) {
-        gridDiv.append(el('p', '현재 전시 중인 작품이 없습니다.', {className:'utility-help'}));
-        return;
-      }
-
-      items.forEach(item => {
-        const itemCard = el('div', null, {className:'showcase-item-card'});
-        const thumb = cardThumb(item, classId);
-        if (thumb) itemCard.append(thumb);
-        itemCard.append(el('strong', item.title, {className:'showcase-item-title'}));
-        itemCard.append(el('p', `작성: ${item.author_label || item.student_name || '학생'}`, {className:'utility-help showcase-item-by'}));
-        if (item.media_count > 0) itemCard.append(el('p', `첨부 ${item.media_count}개`, {className:'utility-help showcase-item-meta'}));
-        if (item.content_preview) {
-          itemCard.append(el('p', item.content_preview + '...', {className:'showcase-item-preview'}));
-        }
-        if (item.teacher_note) {
-          itemCard.append(el('div', `선생님 말씀: ${item.teacher_note}`, {className:'showcase-item-note'}));
-        }
-
-        const actions = el('div', null, {className:'showcase-actions showcase-actions-tight'});
-        actions.append(button('작품 감상 및 댓글 쓰기', () => showStudentDetailModal(classId, item.id), true));
-        itemCard.append(actions);
-
-        gridDiv.append(itemCard);
-      });
+      const room = rooms.find(item => item.id === selected);
+      current = createExhibitionApp({root:holder, teacher:false, classId:selected, className:room && room.name});
+      await current.start();
     }
-
-    // Modal: Student Detail View & Write Comment
-    async function showStudentDetailModal(cId, showcaseId) {
-      const modal = createModal(650);
-      const box = modal.box;
-
-      let detail = null;
-      try {
-        detail = await api(`showcase-item-detail?class_id=${enc(cId)}&showcase_id=${enc(showcaseId)}`);
-      } catch (err) {
-        showError(err);
-        return;
-      }
-
-      box.append(el('h2', detail.title));
-      box.append(el('p', `작성: ${detail.author_label || detail.student_name}`, {className:'utility-help'}));
-
-      if (detail.content_text) {
-        box.append(el('div', detail.content_text, {className:'showcase-detail-body student'}));
-      }
-      if (safeList(detail.media).length) {
-        box.append(renderMediaGallery(el('div', null), {classId: cId, showcaseId}, detail.media));
-      }
-
-      box.append(el('h3', '친구들의 생각과 응원'));
-      const commentsDiv = el('div', null, {className:'showcase-comments-box'});
-      box.append(commentsDiv);
-
-      function renderComments() {
-        commentsDiv.replaceChildren();
-        const comments = safeList(detail.comments);
-        if (!comments.length) {
-          commentsDiv.append(el('p', '아직 등록된 댓글이 없습니다. 첫 응원의 말을 남겨보세요!', {className:'utility-help'}));
-          return;
-        }
-
-        comments.forEach(c => {
-          const row = el('div', null, {
-            className: 'showcase-comment-row ' + (c.status === 'pending' ? 'showcase-comment-pending' : '')
-          });
-          const head = el('div', null, {className:'showcase-comment-head'});
-          head.append(el('strong', c.author_name));
-          if (c.status === 'pending') {
-            head.append(el('span', '선생님 확인 중', {className:'showcase-badge showcase-badge-pending'}));
-          }
-          row.append(head);
-          row.append(el('div', c.content, {className:'showcase-comment-text'}));
-          if (c.teacher_moderation_note) {
-            row.append(el('div', `선생님 조언: ${c.teacher_moderation_note}`, {className:'showcase-comment-advice'}));
-          }
-          commentsDiv.append(row);
-        });
-      }
-
-      renderComments();
-
-      // Comment input
-      const inputSection = el('div', null, {className:'showcase-comment-input'});
-      const textarea = el('textarea', null, {rows: 2, placeholder:'작품에 대한 생각이나 따뜻한 격려의 말을 적어보세요 (최대 300자)'});
-      inputSection.append(textarea);
-
-      const submitBtn = button('댓글 등록', async () => {
-        const text = textarea.value.trim();
-        if (!text) { appAlert('댓글 내용을 입력해 주세요.'); return; }
-        submitBtn.disabled = true;
-        try {
-          const res = await api('showcase-comment-submit', {
-            class_id: cId,
-            showcase_id: showcaseId,
-            content: text
-          });
-          notice(res.message);
-          textarea.value = '';
-          // Add locally to list as pending
-          detail.comments.push({
-            id: res.id,
-            author_name: '나',
-            author_role: 'student',
-            content: text,
-            status: 'pending'
-          });
-          renderComments();
-        } catch (e) { showError(e); }
-        finally { submitBtn.disabled = false; }
-      }, true);
-
-      inputSection.append(add(el('div', null, {className:'showcase-comment-submit'}), submitBtn));
-      box.append(inputSection);
-
-      const footer = el('div', null, {className:'showcase-actions showcase-actions-end'});
-      footer.append(button('닫기', () => modal.close()));
-      box.append(footer);
-
-      modal.open();
-    }
-
-    await loadStudentShowcase();
+    classPicker.onchange = () => { selected = classPicker.value; load().catch(showError); };
+    await load();
+    return {destroy() { if (current) { current.destroy(); current = null; } }};
   }
 })();

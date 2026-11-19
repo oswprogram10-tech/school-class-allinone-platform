@@ -33,6 +33,10 @@ from .learning_common import iso as _iso, safe_id as _safe_id, text as _text
 from .class_materials import verify_file_signature
 from .evaluation_media import validate_media_content
 from .inquiry_pptx import extract_pptx_slides
+try:
+    from .class_exhibitions import ClassExhibitionService
+except ImportError:  # pragma: no cover - flat import path used by the packaged server
+    from class_exhibitions import ClassExhibitionService
 
 SHOWCASE_ITEMS = "classShowcaseItems"
 SHOWCASE_COMMENTS = "classShowcaseComments"
@@ -64,6 +68,7 @@ PENDING_MEDIA_TTL = timedelta(hours=24)
 CLEANUP_BATCH_LIMIT = 20
 MAX_MEDIA_FILE_NAME = 150
 MAX_SLIDES = 60
+MAX_DURATION_SECONDS = 6 * 60 * 60      # browser-measured, display only
 MAX_SLIDE_IMAGE_BYTES = 12 * MB
 SLIDE_IMAGE_MIMES = frozenset({"image/png", "image/jpeg", "image/gif", "image/webp"})
 SHA256_RE = re.compile(r"[0-9a-f]{64}")
@@ -133,6 +138,7 @@ class ClassShowcaseService:
         self.blobs = {}  # In-memory byte store used when no bucket is configured (tests/emulator).
         self._range_verified = {}
         self._range_lock = threading.Lock()
+        self.exhibitions = ClassExhibitionService(self)
 
     # -- Guards ---------------------------------------------------------------
 
@@ -300,9 +306,12 @@ class ClassShowcaseService:
         for m in (media if isinstance(media, list) else []):
             if not isinstance(m, dict):
                 continue
-            result.append({"id": m.get("id", ""), "source": m.get("source", "upload"), "kind": m.get("kind", ""),
-                           "file_name": m.get("file_name", ""), "mime_type": m.get("mime_type", ""),
-                           "byte_size": m.get("byte_size", 0), "alt_text": m.get("alt_text", "")})
+            entry = {"id": m.get("id", ""), "source": m.get("source", "upload"), "kind": m.get("kind", ""),
+                     "file_name": m.get("file_name", ""), "mime_type": m.get("mime_type", ""),
+                     "byte_size": m.get("byte_size", 0), "alt_text": m.get("alt_text", "")}
+            if m.get("duration_seconds"):
+                entry["duration_seconds"] = m["duration_seconds"]
+            result.append(entry)
         return result
 
     @staticmethod
@@ -312,9 +321,35 @@ class ClassShowcaseService:
                 return {"id": m.get("id", ""), "kind": "image"}
         return None
 
-    def list_showcase_items(self, actor: Dict[str, Any], class_id: str, view: str = "active") -> List[Dict[str, Any]]:
+    @staticmethod
+    def _video_seconds(media: Any) -> Optional[int]:
+        for m in (media if isinstance(media, list) else []):
+            if isinstance(m, dict) and m.get("kind") == "video":
+                return m.get("duration_seconds") or None
+        return None
+
+    @staticmethod
+    def _media_kinds(media: Any) -> List[str]:
+        """Distinct attachment kinds in order of first appearance (lets the wall pick an icon card)."""
+        kinds: List[str] = []
+        for m in (media if isinstance(media, list) else []):
+            if isinstance(m, dict) and m.get("kind") and m["kind"] not in kinds:
+                kinds.append(m["kind"])
+        return kinds
+
+    def list_showcase_items(self, actor: Dict[str, Any], class_id: str, view: str = "active",
+                            exhibition_id: Optional[str] = None) -> List[Dict[str, Any]]:
+        """List works. ``exhibition_id`` narrows to one exhibition ('unsorted' = legacy works); without it every
+        work the requester may see is returned (students still only get works of open/closed exhibitions)."""
         class_id = _safe_id(class_id, "학급 ID")
         role = actor.get("role")
+        wanted = None
+        if exhibition_id is not None:
+            if role == "teacher":
+                self._require_teacher_class(actor, class_id, action="read")
+            elif role == "student":
+                self._require_student_class(actor, class_id)
+            wanted = self.exhibitions.resolve_for_listing(actor, class_id, exhibition_id)["id"]
 
         if role == "teacher":
             view = view or "active"
@@ -327,10 +362,13 @@ class ClassShowcaseService:
                 archived = doc.get("status") == "archived"
                 if archived != (view == "archived") or not self._item_visible_author(class_id, doc):
                     continue
+                if wanted is not None and self.exhibitions.effective_id(doc) != wanted:
+                    continue
                 media = doc.get("media") if isinstance(doc.get("media"), list) else []
                 item = {
                     "id": snap.id,
                     "class_id": class_id,
+                    "exhibition_id": self.exhibitions.effective_id(doc),
                     "student_id": doc.get("student_id") or "",
                     "student_name": doc.get("student_name", "학생") if self._author_kind(doc) == "student" else "",
                     "author_kind": self._author_kind(doc),
@@ -341,6 +379,8 @@ class ClassShowcaseService:
                     "teacher_note": doc.get("teacher_note", ""),
                     "revision": doc.get("revision", 0),
                     "media_count": len(media),
+                    "media_kinds": self._media_kinds(media),
+                    "video_seconds": self._video_seconds(media),
                     "cover": self._cover(media),
                     "created_at": _iso(doc.get("created_at")),
                     "published_at": _iso(doc.get("published_at")),
@@ -358,15 +398,22 @@ class ClassShowcaseService:
         elif role == "student":
             self._require_student_class(actor, class_id)
             items = []
-            # Students can ONLY see published items
+            visible_cache: Dict[str, bool] = {}
+            # Students can ONLY see published items of open/closed exhibitions
             for snap in self.db.collection(SHOWCASE_ITEMS).where("class_id", "==", class_id).where("status", "==", "published").stream():
                 doc = snap.to_dict() or {}
-                if not self._item_visible_author(class_id, doc):
+                key = self.exhibitions.effective_id(doc)
+                if wanted is not None and key != wanted:
+                    continue
+                if key not in visible_cache:
+                    visible_cache[key] = bool(self.exhibitions.item_status_for_student(class_id, doc))
+                if not visible_cache[key] or not self._item_visible_author(class_id, doc):
                     continue
                 media = doc.get("media") if isinstance(doc.get("media"), list) else []
                 items.append({
                     "id": snap.id,
                     "class_id": class_id,
+                    "exhibition_id": key,
                     "student_name": doc.get("student_name", "학생") if self._author_kind(doc) == "student" else "",
                     "author_kind": self._author_kind(doc),
                     "author_label": self._author_label(doc),
@@ -374,6 +421,8 @@ class ClassShowcaseService:
                     "content_preview": (doc.get("content_text") or "")[:120],
                     "teacher_note": doc.get("teacher_note", ""),
                     "media_count": len(media),
+                    "media_kinds": self._media_kinds(media),
+                    "video_seconds": self._video_seconds(media),
                     "cover": self._cover(media),
                     "published_at": _iso(doc.get("published_at")),
                 })
@@ -418,6 +467,7 @@ class ClassShowcaseService:
             return {
                 "id": snap.id,
                 "class_id": class_id,
+                "exhibition_id": self.exhibitions.effective_id(doc),
                 "student_id": doc.get("student_id") or "",
                 "student_name": doc.get("student_name", "학생") if self._author_kind(doc) == "student" else "",
                 "author_kind": self._author_kind(doc),
@@ -436,6 +486,7 @@ class ClassShowcaseService:
 
         elif role == "student":
             self._require_student_class(actor, class_id)
+            exhibition_status = self.exhibitions.require_student_item_visible(class_id, doc)
             if doc.get("status") != "published":
                 raise IdentityError("공개 승인된 작품만 열람할 수 있습니다.", 404, "SHOWCASE_NOT_PUBLISHED")
 
@@ -473,6 +524,8 @@ class ClassShowcaseService:
             return {
                 "id": snap.id,
                 "class_id": class_id,
+                "exhibition_id": self.exhibitions.effective_id(doc),
+                "exhibition_status": exhibition_status,
                 "student_name": doc.get("student_name", "학생") if self._author_kind(doc) == "student" else "",
                 "author_kind": self._author_kind(doc),
                 "author_label": self._author_label(doc),
@@ -522,9 +575,12 @@ class ClassShowcaseService:
                 raise IdentityError("첨부 파일을 찾을 수 없습니다. 다시 올려 주세요.", 404, "SHOWCASE_MEDIA_NOT_FOUND")
             if row.get("status") != "pending" or row.get("showcase_id"):
                 raise IdentityError("이미 다른 작품에 사용 중인 첨부입니다.", 409, "SHOWCASE_MEDIA_IN_USE")
-            media.append({"id": media_id, "source": "upload", "kind": row.get("kind"),
-                          "file_name": row.get("file_name", ""), "mime_type": row.get("mime_type", ""),
-                          "byte_size": row.get("byte_size", 0), "alt_text": ""})
+            entry = {"id": media_id, "source": "upload", "kind": row.get("kind"),
+                     "file_name": row.get("file_name", ""), "mime_type": row.get("mime_type", ""),
+                     "byte_size": row.get("byte_size", 0), "alt_text": ""}
+            if row.get("duration_seconds"):
+                entry["duration_seconds"] = row["duration_seconds"]
+            media.append(entry)
             pending.append(ref)
         return media, pending
 
@@ -545,6 +601,12 @@ class ClassShowcaseService:
 
         if showcase_id:
             return self._update_showcase_item(actor, teacher_id, class_id, payload, author_kind, raw_status, teacher_note, now)
+
+        exhibition_id = payload.get("exhibition_id")
+        if not isinstance(exhibition_id, str) or not exhibition_id:
+            raise IdentityError("작품을 걸 전시회를 골라 주세요.", 400, "EXHIBITION_REQUIRED")
+        exhibition_id = _safe_id(exhibition_id, "전시회 ID")
+        self.exhibitions.require_assignable(class_id, exhibition_id)
 
         source = None
         student_id = None
@@ -576,6 +638,7 @@ class ClassShowcaseService:
         doc = {
             "id": showcase_id,
             "class_id": class_id,
+            "exhibition_id": exhibition_id,
             "teacher_id": teacher_id,
             "author_kind": author_kind,
             "student_id": student_id,
@@ -722,6 +785,31 @@ class ClassShowcaseService:
                     {"new_status": result_status, "requested": new_status})
         return {"id": showcase_id, "status": result_status, "revision": revision}
 
+    def move_showcase_item(self, actor: Dict[str, Any], payload: Dict[str, Any]) -> Dict[str, Any]:
+        """Move a work into another stored, non-archived exhibition of the same class."""
+        teacher_id = self._teacher_id(actor)
+        class_id = self._require_teacher_class(actor, payload.get("class_id"), action="assign")
+        showcase_id = _safe_id(payload.get("showcase_id"), "작품 ID")
+        target = payload.get("exhibition_id")
+        if not isinstance(target, str) or not target:
+            raise IdentityError("옮길 전시회를 골라 주세요.", 400, "EXHIBITION_REQUIRED")
+        ref = self.db.collection(SHOWCASE_ITEMS).document(showcase_id)
+        snap = ref.get()
+        if not snap.exists:
+            raise IdentityError("전시 작품을 찾을 수 없습니다.", 404, "NOT_FOUND")
+        existing = snap.to_dict() or {}
+        if existing.get("class_id") != class_id:
+            raise IdentityError("해당 학급의 작품만 옮길 수 있습니다.", 403, "SHOWCASE_ACCESS_DENIED")
+        if existing.get("status") == "archived":
+            raise IdentityError("보관된 작품은 먼저 복원해 주세요.", 409, "SHOWCASE_ARCHIVED")
+        target = _safe_id(target, "전시회 ID")
+        self.exhibitions.require_assignable(class_id, target)
+        now = _now()
+        revision = existing.get("revision", 0) + 1
+        ref.update({"exhibition_id": target, "revision": revision, "updated_at": now})
+        self._audit(teacher_id, "showcase_item_move", "showcase_item", showcase_id, {"exhibition_id": target})
+        return {"id": showcase_id, "exhibition_id": target, "revision": revision}
+
     # -- Showcase attachment storage -------------------------------------------
 
     def _bucket(self):
@@ -862,6 +950,18 @@ class ClassShowcaseService:
 
     # -- Chunked upload (teacher) ----------------------------------------------
 
+    @staticmethod
+    def _duration_seconds(value: Any, kind: str) -> Optional[int]:
+        """Browser-measured length of a video/audio file, kept for display only. Ignored for other kinds."""
+        if value is None or kind not in ("video", "audio"):
+            return None
+        invalid = IdentityError("재생 길이를 확인해 주세요.", 400, "INVALID_DURATION")
+        if type(value) not in (int, float) or value != value or value in (float("inf"), float("-inf")):
+            raise invalid
+        if not 0 < value <= MAX_DURATION_SECONDS:
+            raise invalid
+        return max(1, round(value))
+
     def upload_start(self, actor: Dict[str, Any], payload: Dict[str, Any]) -> Dict[str, Any]:
         teacher_id = self._teacher_id(actor)
         class_id = self._require_teacher_class(actor, payload.get("class_id"), action="assign")
@@ -874,6 +974,7 @@ class ClassShowcaseService:
         sha256 = str(payload.get("sha256") or "").lower().strip()
         if not SHA256_RE.fullmatch(sha256):
             raise IdentityError("파일 SHA-256 해시를 확인해 주세요.", 400, "INVALID_SHA256")
+        duration = self._duration_seconds(payload.get("duration_seconds"), kind)
         self._check_quota(class_id, size)
         self._cleanup_expired(teacher_id)
 
@@ -886,6 +987,7 @@ class ClassShowcaseService:
             "declared_mime": str(payload.get("mime_type") or "")[:100],
             "expected_size": size, "expected_sha256": sha256, "chunk_size": chunk_size,
             "total_chunks": total_chunks, "received_chunks": [], "status": "uploading", "created_at": _now(),
+            **({"duration_seconds": duration} if duration is not None else {}),
         })
         return {"session_id": session_id, "chunk_size": chunk_size, "total_chunks": total_chunks}
 
@@ -976,6 +1078,8 @@ class ClassShowcaseService:
                "storage_path": storage_path, "status": "pending", "created_at": now, "updated_at": now}
         if generation is not None:
             row["storage_generation"] = int(generation)
+        if session.get("duration_seconds"):
+            row["duration_seconds"] = session["duration_seconds"]
         self.db.collection(SHOWCASE_MEDIA).document(media_id).set(row)
         for index in range(total):
             self._delete_bytes(self._quarantine_path(session_id, index))
@@ -1024,6 +1128,8 @@ class ClassShowcaseService:
         if item.get("class_id") != class_id:
             raise IdentityError("해당 학급의 작품이 아닙니다.", 403, "SHOWCASE_ACCESS_DENIED")
         self._require_item_author(class_id, item)
+        if role == "student":
+            self.exhibitions.require_student_item_visible(class_id, item)
         if role == "student" and item.get("status") != "published":
             raise IdentityError("공개 승인된 작품만 열람할 수 있습니다.", 404, "SHOWCASE_NOT_PUBLISHED")
         entry = next((m for m in (item.get("media") or []) if isinstance(m, dict) and m.get("id") == media_id), None)
@@ -1210,8 +1316,12 @@ class ClassShowcaseService:
         self._require_item_author(class_id, sc_doc)
         if sc_doc.get("status") == "archived":
             raise IdentityError("보관된 작품에는 댓글을 남길 수 없습니다.", 409, "SHOWCASE_ARCHIVED")
+        if role == "student":
+            self.exhibitions.require_student_item_visible(class_id, sc_doc)
         if sc_doc.get("status") != "published" and role != "teacher":
             raise IdentityError("공개된 작품에만 댓글을 남길 수 있습니다.", 400, "SHOWCASE_NOT_PUBLISHED")
+        if role == "student":
+            self.exhibitions.require_comment_open(class_id, sc_doc)
 
         now = _now()
         comment_id = uuid.uuid4().hex
