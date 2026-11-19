@@ -316,6 +316,11 @@ def prepare(root, output):
         if pdf_license.is_symlink() or not pdf_license.resolve().is_relative_to(pdf_vendor.resolve()):
             raise ValueError("Linked PDF license refused")
         add("vendor/pdfjs/" + pdf_license.relative_to(pdf_vendor).as_posix(), pdf_license.read_bytes())
+    rhwp_vendor = root / "cloud/site/vendor/rhwp"
+    for rhwp_license in sorted(rhwp_vendor.rglob("LICENSE*.txt")):
+        if rhwp_license.is_symlink() or not rhwp_license.resolve().is_relative_to(rhwp_vendor.resolve()):
+            raise ValueError("Linked rhwp license refused")
+        add("vendor/rhwp/" + rhwp_license.relative_to(rhwp_vendor).as_posix(), rhwp_license.read_bytes())
     if teacher_entry_page is None:
         raise ValueError("Teacher entry page is missing from the Hosting build")
     add("game-gateway.js", (root / "게임_서버" / "game_gateway.js").read_bytes())

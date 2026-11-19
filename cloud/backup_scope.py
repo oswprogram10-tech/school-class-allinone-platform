@@ -354,6 +354,8 @@ COLLECTION_RULES = (
                    note="teacher-curated student works exhibited strictly within their class"),
     CollectionRule("classShowcaseComments", ((WHERE_CLASS, "class_id"),), privacy="student_work",
                    note="moderated student peer comments on exhibited works"),
+    CollectionRule("classShowcaseMedia", ((WHERE_CLASS, "class_id"),), privacy="student_work", storage=True,
+                   note="teacher-uploaded showcase attachments; copies showcase-media/{id} bytes for active rows only"),
     # B19 In-App Classroom Focus Mode
     CollectionRule("classFocusSessions", ((WHERE_CLASS, "class_id"),), runtime=True,
                    note="class-scoped active focus session guide and activity link; transient"),
@@ -375,6 +377,8 @@ EXCLUDED_RULES = (
     CollectionRule("offlineGameAssignments", (), note="live game distribution authorization; reissue after restore"),
     CollectionRule("classMaterialUploadSessions", (), runtime=True,
                    note="ephemeral chunked upload session state; excluded from backup so restore never revives dead sessions"),
+    CollectionRule("classShowcaseUploadSessions", (), runtime=True,
+                   note="operational chunked-upload sessions; quarantine chunks are never backed up or restored"),
     CollectionRule("offlineClassMaterialAssignments", (), note="live class material distribution authorization; reissue after restore"),
     CollectionRule("engineLeases", (), note="ephemeral fenced runtime leases; never replay"),
     CollectionRule("engineSessions", (), note="ephemeral runtime credentials; never replay"),
@@ -549,6 +553,7 @@ KNOWN_COLLECTIONS = (
     "aiTutoringActivities", "aiTutoringSessions",
     "interactiveMaterials", "interactiveMaterialRuns", "interactiveStudentProgress",
     "classShowcaseItems", "classShowcaseComments", "classFocusSessions",
+    "classShowcaseMedia", "classShowcaseUploadSessions",
 )
 
 # Storage object families. Keys are collection rules whose documents point at an
@@ -563,6 +568,7 @@ STORAGE_PREFIXES = {
     "gameSubmissions": "game-submissions/",
     "serverGameSubmissions": "server-game-quarantine/",
     "inquiryFiles": "inquiry_materials/",
+    "classShowcaseMedia": "showcase-media/",
 }
 
 

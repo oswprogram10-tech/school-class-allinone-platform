@@ -1,0 +1,17 @@
+{
+  "package": "@rhwp/core",
+  "version": "0.8.7",
+  "source": "https://registry.npmjs.org/@rhwp/core/-/core-0.8.7.tgz",
+  "npm_integrity": "sha512-qgNpY9aclCvy9D7cPnpuplu42kUFZCCPhdjAS5HBso4Z4XeHG3uchYdUleQBoas/zEuwfJ7H4/ulepqdL/LXDA==",
+  "repository": "https://github.com/edwardkim/rhwp",
+  "license": "MIT",
+  "published": "2026-10-06",
+  "selected_on": "2026-11-19",
+  "selection_note": "HWP 5.0 and HWPX viewer for the class showcase. 0.8.7 chosen over 0.9.1 (released 2026-11-18) to use a version older than two weeks. Pages are rendered to SVG strings and shown only as <img> blobs, never inserted as markup.",
+  "runtime_network": "same-origin only; rhwp_bg.wasm is passed explicitly to init()",
+  "files": [
+    {"path": "rhwp.js", "bytes": 454520, "sha256": "70cde06a369fa7fd4fc8bc8f3d6acaee158596ba1a116a2c72159002b0b5654e"},
+    {"path": "rhwp_bg.wasm", "bytes": 11821756, "sha256": "54cf95014312e605c51b98eb9021247ea79ef2bbd0a7080e11c011d0246e3989"},
+    {"path": "LICENSE.txt", "bytes": 1072, "sha256": "1c3a7d5643b163a3ead4965e1bea33b832caee5bfca265efe42afcd7bc696b5b"}
+  ]
+}

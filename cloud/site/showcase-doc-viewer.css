@@ -1,0 +1,7 @@
+html,body{margin:0;background:#eef1f5;color:#172b4d;font:16px system-ui,sans-serif}
+#status{margin:0;padding:10px 16px;background:#fff;border-bottom:1px solid #ccd3dd;overflow-wrap:anywhere}
+#status[data-state=error]{color:#a31621}
+main{padding:16px;overflow:auto;text-align:center}
+canvas,#hwp-page{background:#fff;box-shadow:0 2px 9px #0003;max-width:100%;height:auto}
+canvas[hidden],#hwp-page[hidden]{display:none}
+nav{padding:8px;background:#fff}nav[hidden]{display:none}button{font:inherit;padding:7px;margin:3px;cursor:pointer}

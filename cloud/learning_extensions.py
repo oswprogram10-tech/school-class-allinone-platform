@@ -145,6 +145,7 @@ READ_ACTIONS: frozenset[str] = frozenset({
     "showcase-items",
     "showcase-item-detail",
     "showcase-source-preview",
+    "showcase-media-slides",
     "focus-session-state",
 })
 
@@ -237,6 +238,10 @@ WRITE_ACTIONS: frozenset[str] = frozenset({
     "showcase-item-status",
     "showcase-comment-submit",
     "showcase-comment-moderate",
+    "showcase-media-upload-start",
+    "showcase-media-upload-chunk",
+    "showcase-media-upload-complete",
+    "showcase-media-discard",
     "focus-session-start",
     "focus-session-end",
 })
@@ -292,6 +297,8 @@ COLLECTIONS: tuple[str, ...] = (
     "interactiveStudentProgress",
     "classShowcaseItems",
     "classShowcaseComments",
+    "classShowcaseMedia",
+    "classShowcaseUploadSessions",
     "classFocusSessions",
 )
 
@@ -494,7 +501,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         self.adaptive = AdaptiveDiagnosticsService(identity)
         self.tutoring = StudentAiTutoringService(identity)
         self.interactive = InteractiveMaterialsService(identity)
-        self.showcase = ClassShowcaseService(identity)
+        self.showcase = ClassShowcaseService(identity, bucket_provider=lambda: getattr(self.materials, "bucket", None))
         self.focus_mode = ClassFocusModeService(identity)
         self._local_key_cache = {}
 
@@ -646,11 +653,13 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
 
         # K. Classroom showcase and moderated student comments (B17)
         if action == "showcase-items":
-            return self.showcase.list_showcase_items(actor, q("class_id"))
+            return self.showcase.list_showcase_items(actor, q("class_id"), q("view") or "active")
         if action == "showcase-item-detail":
             return self.showcase.get_showcase_item(actor, q("class_id"), q("showcase_id"))
         if action == "showcase-source-preview":
             return self.showcase.preview_portfolio_work(actor, q("class_id"), q("student_id"), q("version_id"))
+        if action == "showcase-media-slides":
+            return self.showcase.read_showcase_slides(actor, q("class_id"), q("showcase_id"), q("media_id"))
 
         # L. In-app classroom focus mode (B19)
         if action == "focus-session-state":
@@ -865,6 +874,14 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             return self.showcase.submit_comment(actor, payload)
         if action == "showcase-comment-moderate":
             return self.showcase.moderate_comment(actor, payload)
+        if action == "showcase-media-upload-start":
+            return self.showcase.upload_start(actor, payload)
+        if action == "showcase-media-upload-chunk":
+            return self.showcase.upload_chunk(actor, payload)
+        if action == "showcase-media-upload-complete":
+            return self.showcase.upload_complete(actor, payload)
+        if action == "showcase-media-discard":
+            return self.showcase.discard_media(actor, payload)
 
         # L. In-app classroom focus mode (B19)
         if action == "focus-session-start":

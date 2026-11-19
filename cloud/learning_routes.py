@@ -23,6 +23,33 @@ def dispatch_learning_route(handler, path, *, settings, identity_provider, learn
         except Exception as error:
             handler.identity_error(error)
         return True
+    if action == "showcase-media":
+        if handler.command not in {"GET", "HEAD"}:
+            return False
+        query = parse_qs(urlsplit(handler.path).query)
+        try:
+            actor = identity_provider().session(handler.cookie_value())
+            result = learning_provider().showcase.read_showcase_media(
+                actor, query.get("class_id", [""])[0], query.get("showcase_id", [""])[0],
+                query.get("media_id", [""])[0], handler.headers.get("Range", ""))
+            ascii_name = result["filename"].encode("ascii", "ignore").decode("ascii").replace('"', "") or "file"
+            disposition = "attachment" if result["kind"] == "document" else "inline"
+            headers = [
+                ("Content-Disposition",
+                 f"{disposition}; filename=\"{ascii_name}\"; filename*=UTF-8''{quote(result['filename'], safe='')}"),
+                ("Content-Security-Policy", "default-src 'none'; sandbox"),
+                ("Cache-Control", "private, no-store"),
+                ("Accept-Ranges", "bytes"),
+                ("X-Content-Type-Options", "nosniff"),
+            ]
+            if result.get("range"):
+                start, end, total = result["range"]
+                headers.append(("Content-Range", f"bytes {start}-{end}/{total}"))
+            handler.reply(206 if result.get("is_partial") else 200, result["data"], result["content_type"],
+                          headers=tuple(headers))
+        except Exception as error:
+            handler.identity_error(error)
+        return True
     if action == "public-anonymous-compare":
         if handler.command not in {"GET", "HEAD"}:
             return False
@@ -50,6 +77,7 @@ def dispatch_learning_route(handler, path, *, settings, identity_provider, learn
             # JSON envelope must allow the encoded payload plus bounded metadata/text
             # overhead. The decoded media is still capped at 8 MiB during validation.
             payload = handler.read_json(12 * 1024 * 1024 if action == "voice-feedback-save" else
+                                        3 * 1024 * 1024 if action == "showcase-media-upload-chunk" else
                                         9 * 1024 * 1024 if action in {"migration-preview", "migration-import"} else
                                         512 * 1024)
             if payload is None:

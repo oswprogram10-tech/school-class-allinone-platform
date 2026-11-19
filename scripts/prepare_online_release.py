@@ -34,7 +34,7 @@ from scripts import game_origin
 
 CONFIG_FILES = ("cloud/firestore.rules", "cloud/firestore.indexes.json", "cloud/storage.rules",
                 "cloud/run-service.template.yaml", "cloud/runtime-policy.example.json",
-                "cloud/site/vendor/pdfjs/PROVENANCE.json")
+                "cloud/site/vendor/pdfjs/PROVENANCE.json", "cloud/site/vendor/rhwp/PROVENANCE.json")
 LABELS = {
     "web-source": "웹 화면·정적 게임의 빌드 입력",
     "server-source": "Cloud Run 서버 빌드 입력",
@@ -115,6 +115,7 @@ def hosting_inputs(root):
     # Game site (plan S1/S3): its config. The site itself carries only a generated 404.html (T5).
     names.add("cloud/game_origin.json")
     names.update(path.relative_to(root).as_posix() for path in (root / "cloud/site/vendor/pdfjs").rglob("LICENSE*.txt"))
+    names.update(path.relative_to(root).as_posix() for path in (root / "cloud/site/vendor/rhwp").rglob("LICENSE*.txt"))
     return names
 
 
