@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>학급 전시 문서 보기</title>
+  <link rel="stylesheet" href="/showcase-doc-viewer.css">
+  <script type="module" src="/showcase-doc-viewer.mjs"></script>
+</head>
+<body>
+  <nav id="controls" hidden aria-label="문서 보기 도구">
+    <button id="previous" type="button">이전 쪽</button>
+    <button id="next" type="button">다음 쪽</button>
+    <button id="smaller" type="button">축소</button>
+    <button id="larger" type="button">확대</button>
+  </nav>
+  <p id="status" role="status" aria-live="polite">문서를 불러오고 있습니다.</p>
+  <main aria-label="문서 쪽">
+    <canvas id="page" hidden aria-label="PDF 문서 내용"></canvas>
+    <img id="hwp-page" hidden alt="한글 문서 내용">
+  </main>
+</body>
+</html>
