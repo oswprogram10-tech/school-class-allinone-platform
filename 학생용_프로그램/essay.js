@@ -6305,10 +6305,15 @@ async function studentAnswer(parent,id,options={}) {
   const reconnect=()=>{if(dirty&&!answer.disabled)save().catch(()=>{});};window.addEventListener('online',reconnect);
   cleanup=()=>{disposed=true;voiceCard?.stopVoiceListening?.();clearTimeout(timer);clearInterval(interval);window.removeEventListener('beforeunload',leave);window.removeEventListener('online',reconnect);if(activeAnswerEditor===editorToken)activeAnswerEditor=null;};
 }
+// 로그인 뒤 돌아갈 곳: 같은 사이트의 마켓플레이스 또는 승인된 앱 로그인(/api/oidc/authorize?…)만 허용한다.
+function safeLoginNext(value){
+  if(typeof value!=='string'||value.startsWith('//')||value.includes(String.fromCharCode(92)))return null;
+  return /^\/marketplace\.html([?#].*)?$/.test(value)||/^\/api\/oidc\/authorize\?[^#]*$/.test(value)?value:null;
+}
 async function acceptLogin(authenticated,begun){
   if(resumeSession&&user&&user.id!==authenticated.id){await api('logout',{});throw new Error('작성 중인 답안을 보존하려면 같은 계정으로 로그인해 주세요.');}
   user=authenticated;notice();
-  if(role==='teacher'&&authenticated.role==='teacher'){const nextParam=new URLSearchParams(location.search).get('next');if(nextParam&&/^\/marketplace\.html([?#].*)?$/.test(nextParam)){location.assign(nextParam);return;}}
+  if(role==='teacher'&&authenticated.role==='teacher'){const nextParam=new URLSearchParams(location.search).get('next');const safeNext=safeLoginNext(nextParam);if(safeNext){location.assign(safeNext);return;}}
   if(resumeSession){resumeSession=false;renderPrimaryNav();finishLoginView({animate:true,focus:true});notice('다시 로그인했습니다. 저장 재시도 버튼을 눌러 주세요.');}
   else await start({animateLogin:true,loginStartedAt:begun,recordLogin:role==='teacher',focusAfter:true});
 }

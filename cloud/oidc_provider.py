@@ -7,13 +7,14 @@ never select a subject, role, or school.
 import base64
 import hashlib
 import hmac
+import html
 import json
 import os
 import re
 import secrets
 import time
 from datetime import datetime, timedelta, timezone
-from urllib.parse import parse_qs, unquote_plus, urlencode, urlsplit, urlunsplit
+from urllib.parse import parse_qs, quote, unquote_plus, urlencode, urlsplit, urlunsplit
 
 from .identity import IdentityError
 
@@ -116,6 +117,62 @@ def _claims_for(profile, app):
     if isinstance(school_id, str) and school_id:
         claims["school_id"] = school_id
     return claims
+
+
+_TEACHER_LOGIN = "/교사용_프로그램/essay.html"
+_STUDENT_LOGIN = "/학생용_프로그램/essay.html"  # the student login screen has no `next` support
+_ERROR_PAGE_HEADERS = (
+    ("Cache-Control", "no-store"),
+    ("X-Frame-Options", "DENY"),
+    ("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; "
+                                 "form-action 'none'; frame-ancestors 'none'"),
+)
+
+
+def _error_page_spec(code, authorize_path):
+    """Return (title, message, [(label, href), ...]) for a failed authorize request."""
+    if code == "AUTH_REQUIRED":
+        return ("생각쑥쑥에 먼저 로그인해 주세요",
+                "이 앱은 생각쑥쑥 계정으로 들어갑니다. 로그인한 뒤 다시 열어 주세요.",
+                [("교사로 로그인", _TEACHER_LOGIN + "?next=" + quote(authorize_path, safe="")),
+                 ("학생으로 로그인", _STUDENT_LOGIN)])
+    if code == "OIDC_MEMBERSHIP_REQUIRED":
+        return ("학교 소속 확인이 필요합니다",
+                "이 앱은 학교 소속이 확인된 선생님만 쓸 수 있습니다. 생각쑥쑥 교사 로그인 화면의 '학교 가입 신청'에서 "
+                "학교 가입을 신청하고 학교 관리자의 승인을 받은 뒤 다시 열어 주세요.",
+                [("생각쑥쑥으로 돌아가기", _TEACHER_LOGIN)])
+    if code == "OIDC_ROLE_NOT_ALLOWED":
+        return ("이 계정으로는 열 수 없는 앱입니다", "선생님과 학생 계정만 이 앱을 쓸 수 있습니다.",
+                [("앱 목록으로", "/apps.html")])
+    return ("앱을 열 수 없습니다", "잠시 뒤 다시 시도해 주세요. 계속되면 학교 관리자에게 알려 주세요.",
+            [("앱 목록으로", "/apps.html")])
+
+
+def _authorize_error_html(code, authorize_path):
+    title, message, links = _error_page_spec(code, authorize_path)
+    buttons = "".join(f'<a class="btn" href="{html.escape(href, quote=True)}">{html.escape(label)}</a>' for label, href in links)
+    page = (
+        '<!doctype html><html lang="ko"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        f"<title>{html.escape(title)}</title><style>"
+        "html{background:#f6f8f4}body{margin:0;padding:24px 16px;font-family:system-ui,'Malgun Gothic',sans-serif;"
+        "color:#1f2a24;background:#f6f8f4}main{max-width:480px;margin:8vh auto 0;background:#fff;border:1px solid #d5ddd2;"
+        "border-radius:12px;padding:24px;box-sizing:border-box}h1{font-size:1.3rem;margin:0 0 12px}"
+        "p{line-height:1.6;margin:0 0 20px;overflow-wrap:anywhere}.btns{display:flex;flex-wrap:wrap;gap:10px}"
+        ".btn{display:inline-block;padding:10px 16px;border-radius:8px;background:#2f6b3f;color:#fff;text-decoration:none;"
+        "font-weight:600}.btn:focus-visible{outline:3px solid #1f2a24;outline-offset:2px}"
+        f'</style></head><body><main><h1>{html.escape(title)}</h1><p>{html.escape(message)}</p>'
+        f'<div class="btns">{buttons}</div></main></body></html>')
+    return page.encode("utf-8")
+
+
+def _send_authorize_error(handler, error):
+    if "text/html" in (handler.headers.get("Accept", "") or "").lower():
+        split = urlsplit(handler.path)
+        path = split.path + ("?" + split.query if split.query else "")
+        handler.reply(error.status, _authorize_error_html(error.code, path), "text/html; charset=utf-8", _ERROR_PAGE_HEADERS)
+    else:
+        handler.send_json(error.status, {"error": error.code, "error_description": str(error)})
 
 
 def _unique_query(query):
@@ -254,7 +311,10 @@ def dispatch_oidc_route(handler, path, *, settings, identity_provider):
                 location = urlunsplit((split.scheme, split.netloc, split.path, urlencode(query, doseq=True), ""))
                 handler.reply(302, b"", "text/plain; charset=utf-8", (("Location", location),))
             except IdentityError as error:
-                handler.send_json(error.status, {"error": error.code, "error_description": str(error)})
+                if error.status == 400:
+                    handler.send_json(error.status, {"error": error.code, "error_description": str(error)})
+                else:
+                    _send_authorize_error(handler, error)
             except Exception:
                 handler.send_json(400, {"error": "invalid_request"})
             return True
