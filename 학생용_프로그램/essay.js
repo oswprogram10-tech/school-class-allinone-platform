@@ -2812,7 +2812,8 @@ async function classView(parent) {
     let rows;
     try{rows=await api('archived-classes');}
     catch(error){box.append(el('p',error.message||'보관된 학급을 불러오지 못했습니다.',{className:'error'}));return 0;}
-    (rows||[]).forEach(c=>{
+    if(!Array.isArray(rows))rows=[];
+    rows.forEach(c=>{
       const row=el('div',null,{className:'archived-class-row'});
       row.append(el('strong',c.name),button('복원',async()=>{
         await api('class-archive',{class_id:c.id,restore:true});
@@ -2820,7 +2821,7 @@ async function classView(parent) {
       },true));
       box.append(row);
     });
-    return (rows||[]).length;
+    return rows.length;
   };
   const classManageCard=room=>{
     const details=foldCard(parent,'학급 관리',false),info=el('div',null,{className:'class-manage-section'});
