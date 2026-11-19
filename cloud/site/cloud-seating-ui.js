@@ -14,8 +14,22 @@
     .seating-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
     .seating-page input[type=checkbox]{min-height:auto;width:18px;height:18px}
     .seating-inline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-    .seating-grid{display:grid;gap:8px;margin-top:14px;overflow:auto;padding-bottom:4px}
-    .seating-seat{display:grid;gap:6px;min-height:86px;padding:10px;border:1px solid var(--tg-line);border-radius:var(--tg-radius-sm);background:var(--tg-surface);color:var(--tg-text)}
+    .seating-grid{--seating-seat-min:96px;display:grid;gap:8px;margin-top:14px;overflow:auto;padding-bottom:4px;touch-action:pan-x pan-y}
+    .seating-seat{display:grid;align-content:start;gap:6px;min-height:86px;padding:10px;border:1px solid var(--tg-line);border-radius:var(--tg-radius-sm);background:var(--tg-surface);color:var(--tg-text);transition:background .12s var(--tg-ease),border-color .12s var(--tg-ease)}
+    .seating-seat:focus-visible,.seating-chip-student:focus-visible,.seating-unseated:focus-visible{outline:2px solid var(--tg-focus);outline-offset:2px}
+    .seating-seat.is-drop-target,.seating-unseated.is-drop-target{border-color:var(--tg-accent);background:var(--tg-accent-soft);box-shadow:0 0 0 2px var(--tg-accent)}
+    .seating-seat.is-drop-blocked{border-color:var(--tg-danger);background:var(--tg-danger-soft)}
+    .seating-seat-check{align-self:end;font-size:12px;color:var(--tg-text-muted)}
+    .seating-empty-text{font-size:13px;color:var(--tg-text-muted)}
+    .seating-chip-student{display:inline-flex;align-items:center;max-width:100%;min-height:32px;padding:4px 10px;border:1px solid var(--tg-line-strong);border-radius:var(--tg-radius-pill);background:var(--tg-surface);color:var(--tg-text);font:inherit;font-size:14px;font-weight:600;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .seating-chip-student.is-picked{background:var(--tg-accent);border-color:var(--tg-accent);color:var(--tg-on-accent)}
+    .seating-chip-student.is-dragging{opacity:.45}
+    .seating-drag-ghost{position:fixed;z-index:1000;left:0;top:0;pointer-events:none;padding:6px 12px;border-radius:var(--tg-radius-pill);background:var(--tg-accent);color:var(--tg-on-accent);font-size:14px;font-weight:700;box-shadow:var(--tg-shadow);transition:none;white-space:nowrap}
+    .seating-unseated{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;padding:12px;border:1px dashed var(--tg-line-strong);border-radius:var(--tg-radius-sm);background:var(--tg-surface-2);color:var(--tg-text)}
+    .seating-unseated-title{flex:0 0 100%;font-size:13px;font-weight:700;color:var(--tg-text)}
+    .seating-fold{margin-top:4px}.seating-fold>summary{cursor:pointer;font-weight:700;color:var(--tg-text);min-height:32px}
+    .seating-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .seating-pick-hint{margin:8px 0 0;font-size:13px;font-weight:600;color:var(--tg-accent-text)}
     .seating-seat.is-blocked{background:var(--tg-surface-2);border-style:dashed;color:var(--tg-text-muted)}
     .seating-seat.is-taken{background:var(--tg-accent-soft);border-color:var(--tg-accent)}
     .seating-seat-label{font-size:12px;color:var(--tg-text-muted)}.seating-seat strong{font-size:14px;color:inherit}
@@ -29,7 +43,13 @@
     .seating-student-seat strong{display:block;font-size:26px;color:var(--tg-accent-text)}.seating-student-seat span{font-size:12px;color:var(--tg-text-muted)}
     .seating-chip{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--tg-surface-2);font-size:12px;color:var(--tg-text-muted)}
     @media(max-width:760px){.seating-row,.seating-roster-row,.seating-history-row{grid-template-columns:1fr}}
-    @media print{.seating-tools,.seating-actions,.seating-page .utility-notice{display:none!important}.seating-grid{break-inside:avoid}}
+    @media(max-width:480px){
+      .seating-grid{--seating-seat-min:64px}
+      .seating-seat{padding:6px;font-size:12px}.seating-seat strong,.seating-seat-label,.seating-chip-student,.seating-empty-text{font-size:12px}
+      .seating-unseated{position:sticky;bottom:0;z-index:5;max-height:40vh;overflow:auto;box-shadow:var(--tg-shadow)}
+    }
+    @media(prefers-reduced-motion:reduce){.seating-seat,.seating-drag-ghost{transition:none}}
+    @media print{.seating-tools,.seating-actions,.seating-unseated,.seating-fold,.seating-pick-hint,.seating-page .utility-notice{display:none!important}.seating-grid{break-inside:avoid}}
   `;
   document.head?.append(style);
 
@@ -160,7 +180,18 @@
     const roster = safeList(state.roster);
     const members = new Map(roster.map(member => [member.student_id, member]));
     const content = el('div', null, {className:'seating-editor'});
-    root.append(content);
+    const live = el('div', null, {className:'seating-live'});
+    live.setAttribute('role', 'status');
+    live.setAttribute('aria-live', 'polite');
+    root.append(live, content);
+    let picked = null;      // student id chosen for tap-then-tap placement
+    let drag = null;        // active pointer interaction
+    let rosterOpen = false; // keeps the select-list fold open across redraws
+    const announce = message => { live.textContent = message; };
+    const nameOf = studentId => {
+      const member = members.get(studentId) || {};
+      return (member.number ? member.number + '번 ' : '') + (member.name || '학생');
+    };
 
     function occupantAt(row, col) {
       for (const [studentId, seat] of draft.assignments.entries()) {
@@ -176,15 +207,167 @@
         group.student_ids = group.student_ids.filter(id => id !== studentId);
       }
     }
-    function renderAll() {
+    // The only place seat assignments change from the seating board. targetKey is 'row-col'
+    // or null/'' for "no seat yet". Returns true when something changed.
+    function placeStudent(studentId, targetKey) {
+      if (!members.has(studentId)) return false;
+      const before = draft.assignments.get(studentId) || null;
+      if (targetKey === null || targetKey === undefined || targetKey === '') {
+        if (!before) return false;
+        draft.assignments.delete(studentId);
+        picked = null;
+        renderAll(studentId);
+        announce(nameOf(studentId) + ' 자리 없음으로 옮김');
+        return true;
+      }
+      const [row, col] = String(targetKey).split('-').map(Number);
+      if (!(row >= 1 && row <= draft.layout.rows && col >= 1 && col <= draft.layout.cols)) return false;
+      if (draft.layout.blocked.has(seatKey(row, col))) {
+        notice('빈 좌석에는 앉힐 수 없습니다.', true);
+        return false;
+      }
+      const other = occupantAt(row, col);
+      if (other === studentId) return false;
+      draft.assignments.set(studentId, {row, col});
+      let message;
+      if (other) {
+        if (before) draft.assignments.set(other, {row: before.row, col: before.col});
+        else draft.assignments.delete(other);
+        message = nameOf(studentId) + ' ↔ ' + nameOf(other) + ' 자리 바꿈';
+      } else {
+        message = nameOf(studentId) + ' → ' + seatText(row, col);
+      }
+      picked = null;
+      renderAll(studentId);
+      announce(message);
+      return true;
+    }
+    function pick(studentId) {
+      if (picked === studentId) {
+        picked = null;
+        renderAll(studentId);
+        announce(nameOf(studentId) + ' 선택 해제');
+        return;
+      }
+      picked = studentId;
+      renderAll(studentId);
+      announce(nameOf(studentId) + ' 선택됨. 옮길 좌석을 누르세요. Esc로 취소.');
+    }
+    function markTarget(state, node) {
+      if (state.target === node) return;
+      if (state.target) {
+        state.target.classList.remove('is-drop-target');
+        state.target.classList.remove('is-drop-blocked');
+      }
+      state.target = node;
+      if (node) node.classList.add(node.classList.contains('is-blocked') ? 'is-drop-blocked' : 'is-drop-target');
+    }
+    function cancelDrag() {
+      if (!drag) return;
+      const state = drag;
+      drag = null;
+      if (state.raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(state.raf);
+      if (state.ghost) state.ghost.remove();
+      state.chip.classList.remove('is-dragging');
+      markTarget(state, null);
+    }
+    function targetUnder(x, y) {
+      const hit = document.elementFromPoint(x, y);
+      const node = hit && hit.closest ? hit.closest('[data-seat]') : null;
+      return node && content.contains(node) ? node : null;
+    }
+    function autoScroll(state) {
+      if (drag !== state || !state.active) return;
+      const edge = 60;
+      const height = window.innerHeight || 0;
+      if (state.y < edge) window.scrollBy(0, -8);
+      else if (state.y > height - edge) window.scrollBy(0, 8);
+      markTarget(state, targetUnder(state.x, state.y));
+      state.raf = requestAnimationFrame(() => autoScroll(state));
+    }
+    // Pointer Events (mouse, touch, pen). A press only becomes a drag after moving more than 6px;
+    // until then it stays a normal click, which drives the tap-then-tap flow.
+    function attachChip(chip, studentId) {
+      chip.onpointerdown = event => {
+        if (event.button !== 0 || drag) return;
+        try { chip.setPointerCapture(event.pointerId); } catch (error) { /* not capturable */ }
+        drag = {id: studentId, chip, pointerId: event.pointerId, startX: event.clientX, startY: event.clientY,
+                x: event.clientX, y: event.clientY, active: false, ghost: null, target: null, raf: 0};
+      };
+      chip.onpointermove = event => {
+        const state = drag;
+        if (!state || state.chip !== chip || event.pointerId !== state.pointerId) return;
+        state.x = event.clientX; state.y = event.clientY;
+        if (!state.active) {
+          if (Math.hypot(state.x - state.startX, state.y - state.startY) <= 6) return;
+          state.active = true;
+          state.ghost = el('div', chip.textContent, {className: 'seating-drag-ghost'});
+          document.body.append(state.ghost);
+          chip.classList.add('is-dragging');
+          state.raf = requestAnimationFrame(() => autoScroll(state));
+        }
+        state.ghost.style.left = (state.x + 10) + 'px';
+        state.ghost.style.top = (state.y + 10) + 'px';
+        markTarget(state, targetUnder(state.x, state.y));
+      };
+      chip.onpointerup = event => {
+        const state = drag;
+        if (!state || state.chip !== chip || event.pointerId !== state.pointerId) return;
+        if (!state.active) { drag = null; return; }   // a tap: the click handler takes over
+        const node = targetUnder(event.clientX, event.clientY);
+        const seat = node ? node.getAttribute('data-seat') : null;
+        chip.dataset.dragged = '1';                   // swallow the click that follows a drag
+        cancelDrag();
+        if (seat !== null) placeStudent(studentId, seat);
+      };
+      chip.onpointercancel = () => { if (drag && drag.chip === chip) cancelDrag(); };
+      chip.onlostpointercapture = () => { if (drag && drag.chip === chip) cancelDrag(); };
+      chip.onclick = event => {
+        if (event && event.stopPropagation) event.stopPropagation();
+        if (chip.dataset.dragged) { delete chip.dataset.dragged; return; }
+        const holder = chip.parentElement;
+        const seat = holder && holder.getAttribute ? holder.getAttribute('data-seat') : '';
+        // With another student picked, pressing a seated student's name targets that seat.
+        if (picked && picked !== studentId && seat) { placeStudent(picked, seat); return; }
+        pick(studentId);
+      };
+    }
+    function studentChip(studentId) {
+      const chip = el('button', nameOf(studentId), {type: 'button', className: 'seating-chip-student'});
+      chip.setAttribute('data-student', studentId);
+      chip.setAttribute('aria-pressed', picked === studentId ? 'true' : 'false');
+      if (picked === studentId) chip.classList.add('is-picked');
+      attachChip(chip, studentId);
+      return chip;
+    }
+    content.onkeydown = event => {
+      if (event.key !== 'Escape') return;
+      if (drag) { cancelDrag(); announce('끌기를 취소했습니다.'); return; }
+      if (picked) { const was = picked; picked = null; renderAll(was); announce('선택을 취소했습니다.'); }
+    };
+    // Redraws replace every node, so keyboard focus is put back on the moved student's chip (or on
+    // whatever seat/chip had it) to keep the keyboard flow going.
+    function renderAll(focusStudentId) {
+      cancelDrag();
+      const active = typeof document.activeElement === 'object' && document.activeElement && content.contains(document.activeElement)
+        ? document.activeElement : null;
+      const wantStudent = focusStudentId || (active && active.getAttribute ? active.getAttribute('data-student') : null);
+      const wantSeat = !wantStudent && active && active.getAttribute ? active.getAttribute('data-seat') : null;
       content.replaceChildren();
       drawLayout(content);
       drawGrid(content);
+      drawUnseated(content);
       drawRoster(content);
       drawGroups(content);
       drawSave(content);
       drawHistory(content);
       drawCleanup(content);
+      if ((wantStudent || wantSeat !== null) && typeof content.querySelectorAll === 'function') {
+        const attr = wantStudent ? 'data-student' : 'data-seat';
+        const value = wantStudent || wantSeat;
+        const target = [...content.querySelectorAll('[' + attr + ']')].find(node => node.getAttribute(attr) === value);
+        if (target && typeof target.focus === 'function') target.focus({preventScroll: true});
+      }
     }
 
     function drawLayout(parent) {
@@ -216,20 +399,28 @@
     }
 
     function drawGrid(parent) {
-      const box = section(parent, '좌석표', '빈 좌석으로 표시한 자리에는 학생을 배치할 수 없습니다. 배치는 아래 명단에서 바꿉니다.');
+      const box = section(parent, '좌석표', '학생 이름을 끌어 좌석에 놓거나, 이름을 누른 뒤 좌석을 누르세요. 앉은 자리에 놓으면 두 학생이 자리를 바꿉니다. 빈 좌석으로 표시한 자리에는 앉힐 수 없습니다.');
+      if (picked) {
+        box.append(el('p', nameOf(picked) + ' 선택됨. 옮길 좌석을 누르세요. Esc로 취소.', {className: 'seating-pick-hint'}));
+      }
       const grid = el('div', null, {className:'seating-grid'});
-      grid.style.gridTemplateColumns = `repeat(${draft.layout.cols}, minmax(96px, 1fr))`;
+      grid.style.gridTemplateColumns = `repeat(${draft.layout.cols}, minmax(var(--seating-seat-min), 1fr))`;
       box.append(grid);
       for (let row = 1; row <= draft.layout.rows; row += 1) {
         for (let col = 1; col <= draft.layout.cols; col += 1) {
           const key = seatKey(row, col);
           const blocked = draft.layout.blocked.has(key);
           const studentId = occupantAt(row, col);
-          const student = studentId ? members.get(studentId) : null;
-          const cell = el('div', null, {className:'seating-seat' + (blocked ? ' is-blocked' : student ? ' is-taken' : '')});
+          const cell = el('div', null, {className:'seating-seat' + (blocked ? ' is-blocked' : studentId ? ' is-taken' : '')});
+          cell.setAttribute('data-seat', key);
+          cell.setAttribute('role', 'button');
+          cell.setAttribute('tabindex', '0');
+          cell.setAttribute('aria-label', seatText(row, col) + ', '
+            + (blocked ? '빈 좌석(앉을 수 없음)' : studentId ? nameOf(studentId) : '비어 있음'));
           cell.append(el('span', seatText(row, col), {className:'seating-seat-label'}));
-          cell.append(el('strong', blocked ? '빈 좌석' : student
-            ? (student.number ? student.number + '번 ' : '') + (student.name || '학생') : '빈 좌석'));
+          if (blocked) cell.append(el('strong', '빈 좌석'));
+          else if (studentId) cell.append(studentChip(studentId));
+          else cell.append(el('span', '비어 있음', {className:'seating-empty-text'}));
           const toggle = checkbox(blocked);
           toggle.setAttribute('aria-label', seatText(row, col) + ' 빈 좌석으로 표시');
           toggle.onchange = () => {
@@ -241,16 +432,49 @@
             }
             renderAll();
           };
-          const label = el('label', null, {className:'seating-inline'});
+          const label = el('label', null, {className:'seating-inline seating-seat-check'});
           label.append(toggle, el('span', '빈 좌석'));
+          label.onclick = event => { if (event && event.stopPropagation) event.stopPropagation(); };
           cell.append(label);
+          const dropHere = () => { if (picked) placeStudent(picked, key); };
+          cell.onclick = dropHere;
+          cell.onkeydown = event => {
+            if (event.target !== cell || (event.key !== 'Enter' && event.key !== ' ')) return;
+            event.preventDefault();
+            dropHere();
+          };
           grid.append(cell);
         }
       }
     }
 
+    function drawUnseated(parent) {
+      const waiting = roster.filter(member => !draft.assignments.has(member.student_id));
+      const zone = el('div', null, {className:'seating-unseated'});
+      zone.setAttribute('data-seat', '');
+      zone.setAttribute('role', 'button');
+      zone.setAttribute('tabindex', '0');
+      zone.setAttribute('aria-label', '아직 자리 없음 칸, 학생 ' + waiting.length + '명');
+      zone.append(el('span', '아직 자리 없음 (' + waiting.length + '명)', {className:'seating-unseated-title'}));
+      if (!waiting.length) zone.append(el('span', '모든 학생이 자리에 앉았습니다.', {className:'seating-empty-text'}));
+      for (const member of waiting) zone.append(studentChip(member.student_id));
+      const dropHere = () => { if (picked) placeStudent(picked, null); };
+      zone.onclick = dropHere;
+      zone.onkeydown = event => {
+        if (event.target !== zone || (event.key !== 'Enter' && event.key !== ' ')) return;
+        event.preventDefault();
+        dropHere();
+      };
+      parent.append(zone);
+    }
+
     function drawRoster(parent) {
-      const box = section(parent, '학생 명단과 배치',
+      const fold = el('details', null, {className:'seating-fold'});
+      fold.open = rosterOpen;
+      fold.ontoggle = () => { rosterOpen = fold.open === true; };
+      fold.append(el('summary', '목록으로 고르기'));
+      parent.append(fold);
+      const box = section(fold, '학생 명단과 배치',
         '학생마다 좌석과 모둠을 직접 고릅니다. 이미 다른 학생이 앉은 좌석과 빈 좌석은 선택할 수 없습니다.');
       const list = el('div', null, {className:'seating-list'});
       box.append(list);
@@ -276,20 +500,10 @@
         }
         seat.value = own ? seatKey(own.row, own.col) : '';
         seat.onchange = () => {
-          const before = draft.assignments.get(member.student_id);
-          if (before) draft.assignments.delete(member.student_id);
-          if (seat.value) {
-            const [seatRow, seatCol] = seat.value.split('-').map(Number);
-            const other = occupantAt(seatRow, seatCol);
-            if (other && other !== member.student_id) {
-              if (before) draft.assignments.set(member.student_id, before);
-              seat.value = before ? seatKey(before.row, before.col) : '';
-              notice('이미 다른 학생이 앉은 좌석입니다. 먼저 그 학생을 옮겨 주세요.', true);
-              return;
-            }
-            draft.assignments.set(member.student_id, {row:seatRow, col:seatCol});
+          if (!placeStudent(member.student_id, seat.value || null)) {
+            const current = draft.assignments.get(member.student_id);
+            seat.value = current ? seatKey(current.row, current.col) : '';
           }
-          renderAll();
         };
         const group = el('select');
         group.setAttribute('aria-label', ((member.number ? member.number + '번 ' : '') + (member.name || '학생')) + ' 모둠');
