@@ -381,6 +381,71 @@ class ExhibitionTests(unittest.TestCase):
                          stored["exhibition_id"])
 
 
+class DurationTests(ExhibitionTests):
+    """Browser-measured video/audio length (display only)."""
+
+    def up(self, name, data, **extra):
+        return T.TestShowcaseMedia.upload(self, name, data, **extra)
+
+    def row(self, media_id):
+        return self.db.collection("classShowcaseMedia").document(media_id).get().to_dict()
+
+    def start(self, name, data, **extra):
+        return self.svc.upload_start(self.teacher_actor, {
+            "class_id": self.class_id, "file_name": name, "size": len(data),
+            "sha256": __import__("hashlib").sha256(data).hexdigest(), **extra})
+
+    def test_valid_values_are_rounded_and_copied_through(self):
+        video = T.mp4_bytes(2000)
+        for given, stored in ((42, 42), (42.4, 42), (42.5, 42), (0.2, 1), (21600, 21600), (83.6, 84)):
+            done = self.up("영상.mp4", video, duration_seconds=given)
+            self.assertEqual(self.row(done["media_id"])["duration_seconds"], stored, given)
+        session = self.start("영상.mp4", video, duration_seconds=90)
+        self.assertEqual(self.db.collection("classShowcaseUploadSessions").document(session["session_id"]).get()
+                         .to_dict()["duration_seconds"], 90)
+        audio = self.up("소리.wav", T.wav_bytes(), duration_seconds=7.2)
+        self.assertEqual(self.row(audio["media_id"])["duration_seconds"], 7)
+        self.assertNotIn("duration_seconds", self.row(self.up("영상.mp4", video)["media_id"]))
+
+    def test_invalid_values_are_400(self):
+        video = T.mp4_bytes(2000)
+        for bad in (True, False, -1, 0, "5", "nan", 21601, float("nan"), float("inf"), [], {}):
+            err = self.error(self.start, "영상.mp4", video, duration_seconds=bad)
+            self.assertEqual((err.status, err.code), (400, "INVALID_DURATION"), repr(bad))
+
+    def test_ignored_for_images_and_documents(self):
+        done = self.up("그림.png", T.png_bytes(300), duration_seconds=99)
+        self.assertNotIn("duration_seconds", self.row(done["media_id"]))
+        self.start("그림.png", T.png_bytes(300), duration_seconds="nan")  # not even validated for images
+
+    def test_copied_to_the_work_kept_on_edit_and_listed(self):
+        ex = self.make("영상전", "open")
+        v1 = self.up("첫.mp4", T.mp4_bytes(2000), duration_seconds=42)["media_id"]
+        v2 = self.up("둘.mp4", T.mp4_bytes(2100), duration_seconds=100)["media_id"]
+        plain = self.up("길이없음.mp4", T.mp4_bytes(2200))["media_id"]
+        img = self.up("그림.png", T.png_bytes(300))["media_id"]
+        sid = self.work(ex, media_ids=[v1, v2])
+        entry = {m["id"]: m for m in self.db.collection("classShowcaseItems").document(sid).get().to_dict()["media"]}
+        self.assertEqual((entry[v1]["duration_seconds"], entry[v2]["duration_seconds"]), (42, 100))
+        # edit keeps it
+        self.save_item(self.teacher_actor, {"class_id": self.class_id, "author_kind": "teacher", "showcase_id": sid,
+                                            "expected_revision": 0, "title": "수정", "content_text": "본문", "status": "published"})
+        kept = {m["id"]: m for m in self.db.collection("classShowcaseItems").document(sid).get().to_dict()["media"]}
+        self.assertEqual(kept[v1]["duration_seconds"], 42)
+        detail = self.svc.get_showcase_item(self.stu2_actor, self.class_id, sid)
+        self.assertEqual([m.get("duration_seconds") for m in detail["media"]], [42, 100])
+        no_video = self.work(ex, media_ids=[img])
+        no_duration = self.work(ex, media_ids=[plain])
+        for actor in (self.teacher_actor, self.stu2_actor):
+            rows = {r["id"]: r for r in self.svc.list_showcase_items(actor, self.class_id, "active", ex)}
+            self.assertEqual(rows[sid]["video_seconds"], 42)          # the first video, not the second
+            self.assertIsNone(rows[no_video]["video_seconds"])
+            self.assertIsNone(rows[no_duration]["video_seconds"])
+        # a public media entry without a duration has no such key
+        plain_detail = self.svc.get_showcase_item(self.teacher_actor, self.class_id, no_duration)
+        self.assertNotIn("duration_seconds", plain_detail["media"][0])
+
+
 class ExhibitionRouteTests(unittest.TestCase):
     def setUp(self):
         T.TestClassShowcase.setUp(self)

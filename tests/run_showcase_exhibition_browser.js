@@ -107,7 +107,7 @@ function startServer() {
         const itemsOf = (exhibitionId, view) => exhibitionId === 'e5' || exhibitionId === 'e6' ? [] : [1, 2, 3].map(n => ({
           id:`${exhibitionId}w${n}`, exhibition_id:exhibitionId, status:'published', title:`작품 ${n}`, author_kind:'student', author_label:'합성 학생' + n,
           student_name:'합성 학생' + n, content_preview:n === 3 ? '글만 있는 작품입니다.' : '', media_count:n === 3 ? 0 : 1,
-          media_kinds:n === 3 ? [] : ['image'], cover:n === 3 ? null : {id:'img' + n, kind:'image'}, teacher_note:'', revision:0}));
+          media_kinds:n === 3 ? [] : (n === 1 ? ['image', 'video'] : ['image']), video_seconds:n === 1 ? 42 : null, cover:n === 3 ? null : {id:'img' + n, kind:'image'}, teacher_note:'', revision:0}));
         window.exhibitionDb = {exhibitions, saved:[], moved:[]};
         window.api = async (route, data) => {
           const url = new URL(route, 'https://synthetic.invalid/'), action = url.pathname.slice(1);
@@ -211,6 +211,7 @@ function startServer() {
     assert.equal(await teacher.locator('.showcase-cell').count(), 3);
     assert.equal(await teacher.locator('.showcase-cell img').count(), 2);
     assert.equal(await teacher.locator('.showcase-art-paper').count(), 1);   // the text-only work
+    assert.deepEqual(await teacher.locator('.showcase-art-play').allTextContents(), ['▶ 0:42']);   // the video's length
     assert.equal(await teacher.evaluate(() => getComputedStyle(document.querySelector('.showcase-wall')).gridTemplateColumns.split(' ').length), 4);
     await noOverflow(teacher, '1280 wall');
     // teacher tools on the wall

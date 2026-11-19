@@ -68,6 +68,7 @@ PENDING_MEDIA_TTL = timedelta(hours=24)
 CLEANUP_BATCH_LIMIT = 20
 MAX_MEDIA_FILE_NAME = 150
 MAX_SLIDES = 60
+MAX_DURATION_SECONDS = 6 * 60 * 60      # browser-measured, display only
 MAX_SLIDE_IMAGE_BYTES = 12 * MB
 SLIDE_IMAGE_MIMES = frozenset({"image/png", "image/jpeg", "image/gif", "image/webp"})
 SHA256_RE = re.compile(r"[0-9a-f]{64}")
@@ -305,9 +306,12 @@ class ClassShowcaseService:
         for m in (media if isinstance(media, list) else []):
             if not isinstance(m, dict):
                 continue
-            result.append({"id": m.get("id", ""), "source": m.get("source", "upload"), "kind": m.get("kind", ""),
-                           "file_name": m.get("file_name", ""), "mime_type": m.get("mime_type", ""),
-                           "byte_size": m.get("byte_size", 0), "alt_text": m.get("alt_text", "")})
+            entry = {"id": m.get("id", ""), "source": m.get("source", "upload"), "kind": m.get("kind", ""),
+                     "file_name": m.get("file_name", ""), "mime_type": m.get("mime_type", ""),
+                     "byte_size": m.get("byte_size", 0), "alt_text": m.get("alt_text", "")}
+            if m.get("duration_seconds"):
+                entry["duration_seconds"] = m["duration_seconds"]
+            result.append(entry)
         return result
 
     @staticmethod
@@ -315,6 +319,13 @@ class ClassShowcaseService:
         for m in (media if isinstance(media, list) else []):
             if isinstance(m, dict) and m.get("kind") == "image":
                 return {"id": m.get("id", ""), "kind": "image"}
+        return None
+
+    @staticmethod
+    def _video_seconds(media: Any) -> Optional[int]:
+        for m in (media if isinstance(media, list) else []):
+            if isinstance(m, dict) and m.get("kind") == "video":
+                return m.get("duration_seconds") or None
         return None
 
     @staticmethod
@@ -369,6 +380,7 @@ class ClassShowcaseService:
                     "revision": doc.get("revision", 0),
                     "media_count": len(media),
                     "media_kinds": self._media_kinds(media),
+                    "video_seconds": self._video_seconds(media),
                     "cover": self._cover(media),
                     "created_at": _iso(doc.get("created_at")),
                     "published_at": _iso(doc.get("published_at")),
@@ -410,6 +422,7 @@ class ClassShowcaseService:
                     "teacher_note": doc.get("teacher_note", ""),
                     "media_count": len(media),
                     "media_kinds": self._media_kinds(media),
+                    "video_seconds": self._video_seconds(media),
                     "cover": self._cover(media),
                     "published_at": _iso(doc.get("published_at")),
                 })
@@ -562,9 +575,12 @@ class ClassShowcaseService:
                 raise IdentityError("첨부 파일을 찾을 수 없습니다. 다시 올려 주세요.", 404, "SHOWCASE_MEDIA_NOT_FOUND")
             if row.get("status") != "pending" or row.get("showcase_id"):
                 raise IdentityError("이미 다른 작품에 사용 중인 첨부입니다.", 409, "SHOWCASE_MEDIA_IN_USE")
-            media.append({"id": media_id, "source": "upload", "kind": row.get("kind"),
-                          "file_name": row.get("file_name", ""), "mime_type": row.get("mime_type", ""),
-                          "byte_size": row.get("byte_size", 0), "alt_text": ""})
+            entry = {"id": media_id, "source": "upload", "kind": row.get("kind"),
+                     "file_name": row.get("file_name", ""), "mime_type": row.get("mime_type", ""),
+                     "byte_size": row.get("byte_size", 0), "alt_text": ""}
+            if row.get("duration_seconds"):
+                entry["duration_seconds"] = row["duration_seconds"]
+            media.append(entry)
             pending.append(ref)
         return media, pending
 
@@ -934,6 +950,18 @@ class ClassShowcaseService:
 
     # -- Chunked upload (teacher) ----------------------------------------------
 
+    @staticmethod
+    def _duration_seconds(value: Any, kind: str) -> Optional[int]:
+        """Browser-measured length of a video/audio file, kept for display only. Ignored for other kinds."""
+        if value is None or kind not in ("video", "audio"):
+            return None
+        invalid = IdentityError("재생 길이를 확인해 주세요.", 400, "INVALID_DURATION")
+        if type(value) not in (int, float) or value != value or value in (float("inf"), float("-inf")):
+            raise invalid
+        if not 0 < value <= MAX_DURATION_SECONDS:
+            raise invalid
+        return max(1, round(value))
+
     def upload_start(self, actor: Dict[str, Any], payload: Dict[str, Any]) -> Dict[str, Any]:
         teacher_id = self._teacher_id(actor)
         class_id = self._require_teacher_class(actor, payload.get("class_id"), action="assign")
@@ -946,6 +974,7 @@ class ClassShowcaseService:
         sha256 = str(payload.get("sha256") or "").lower().strip()
         if not SHA256_RE.fullmatch(sha256):
             raise IdentityError("파일 SHA-256 해시를 확인해 주세요.", 400, "INVALID_SHA256")
+        duration = self._duration_seconds(payload.get("duration_seconds"), kind)
         self._check_quota(class_id, size)
         self._cleanup_expired(teacher_id)
 
@@ -958,6 +987,7 @@ class ClassShowcaseService:
             "declared_mime": str(payload.get("mime_type") or "")[:100],
             "expected_size": size, "expected_sha256": sha256, "chunk_size": chunk_size,
             "total_chunks": total_chunks, "received_chunks": [], "status": "uploading", "created_at": _now(),
+            **({"duration_seconds": duration} if duration is not None else {}),
         })
         return {"session_id": session_id, "chunk_size": chunk_size, "total_chunks": total_chunks}
 
@@ -1048,6 +1078,8 @@ class ClassShowcaseService:
                "storage_path": storage_path, "status": "pending", "created_at": now, "updated_at": now}
         if generation is not None:
             row["storage_generation"] = int(generation)
+        if session.get("duration_seconds"):
+            row["duration_seconds"] = session["duration_seconds"]
         self.db.collection(SHOWCASE_MEDIA).document(media_id).set(row)
         for index in range(total):
             self._delete_bytes(self._quarantine_path(session_id, index))

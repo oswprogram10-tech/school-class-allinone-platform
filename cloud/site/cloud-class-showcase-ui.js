@@ -2,6 +2,14 @@
 // B17 Classroom Showcase & Moderated Comments UI (E07, E09, E11, C05).
 // Class-scoped exhibition, teacher-gated work selection, and moderated peer comments.
 // SHOW: media attachments (image/audio/video/document), teacher-authored works and the archive.
+// "1:23", or "1:02:03" from one hour up. Exposed for the node test as well.
+const formatDuration = seconds => {
+  const total = Math.max(0, Math.round(Number(seconds) || 0));
+  const h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), s = total % 60;
+  const two = n => String(n).padStart(2, '0');
+  return h ? h + ':' + two(m) + ':' + two(s) : m + ':' + two(s);
+};
+if (typeof module === 'object' && module && module.exports) module.exports = {formatDuration};
 (() => {
   if (typeof teacherNavGroups !== 'function' || typeof studentNavGroups !== 'function'
       || typeof openUtilityPanel !== 'function') return;
@@ -245,11 +253,11 @@
       } else if (item.kind === 'audio') {
         const audio = el('audio', null, {controls:true, preload:'none', src:url});
         audio.onerror = failed;
-        holder.append(el('span', label, {className:'utility-help'}), audio);
+        holder.append(el('span', label + (item.duration_seconds ? ' · ' + formatDuration(item.duration_seconds) : ''), {className:'utility-help'}), audio);
       } else if (item.kind === 'video') {
         const video = el('video', null, {controls:true, preload:'metadata', playsInline:true, src:url});
         video.onerror = failed;
-        holder.append(el('span', label, {className:'utility-help'}), video);
+        holder.append(el('span', label + (item.duration_seconds ? ' · ' + formatDuration(item.duration_seconds) : ''), {className:'utility-help'}), video);
       } else {
         const ext = extOf(item.file_name);
         const viewHost = el('div', null, {className:'showcase-doc-host'});
@@ -288,6 +296,31 @@
       src:mediaUrl({classId:cId, showcaseId:item.id}, item.cover.id)});
     image.onerror = () => image.remove();
     return image;
+  }
+
+  // Browser-measured length (display only): a video/audio element on an object URL, 5 seconds at most.
+  function measureDuration(file, kind) {
+    if (kind !== 'video' && kind !== 'audio') return Promise.resolve(0);
+    return new Promise(resolve => {
+      let url = '';
+      let probe = null;
+      let timer = 0;
+      const done = value => {
+        clearTimeout(timer);
+        if (probe) { probe.onloadedmetadata = probe.onerror = null; probe.removeAttribute('src'); }
+        if (url) URL.revokeObjectURL(url);
+        resolve(Number.isFinite(value) && value > 0 ? value : 0);
+      };
+      try {
+        url = URL.createObjectURL(file);
+        probe = document.createElement(kind);
+        probe.preload = 'metadata';
+        probe.onloadedmetadata = () => done(probe.duration);
+        probe.onerror = () => done(0);
+        timer = setTimeout(() => done(0), 5000);
+        probe.src = url;
+      } catch (_) { done(0); }
+    });
   }
 
   const baseTeacherNav = teacherNavGroups;
@@ -517,7 +550,9 @@
     async function uploadOne(item) {
       item.status = 'uploading'; item.done = 0; renderFiles();
       const sha256 = await sha256Hex(item.file);
-      const start = await api('showcase-media-upload-start', {class_id: cId, file_name: item.name, size: item.size, sha256});
+      const seconds = await measureDuration(item.file, FILE_KINDS[extOf(item.name)]);
+      const start = await api('showcase-media-upload-start', {class_id: cId, file_name: item.name, size: item.size, sha256,
+        ...(seconds ? {duration_seconds: seconds} : {})});
       item.total = start.total_chunks; renderFiles();
       for (let index = 0; index < start.total_chunks; index += 1) {
         if (item.cancelled) return;
@@ -1170,10 +1205,10 @@
         image.onload = () => { art.classList.remove('is-pending'); fit(); };
         image.onerror = () => { image.remove(); art.classList.remove('is-pending'); art.classList.add('showcase-art-paper'); art.append(el('strong', item.title || '작품')); fit(); };
         art.append(image);
-        if (kinds.includes('video')) art.append(el('span', '▶', {className:'showcase-art-play'}));
+        if (kinds.includes('video')) art.append(el('span', item.video_seconds ? '▶ ' + formatDuration(item.video_seconds) : '▶', {className:'showcase-art-play'}));
       } else if (kinds.includes('video') || kinds.includes('audio') || kinds.includes('document')) {
         art.classList.add('showcase-art-icon');
-        art.append(el('span', kinds.includes('video') ? '▶' : (kinds.includes('audio') ? '소리' : '문서'), {className:'showcase-art-glyph'}),
+        art.append(el('span', kinds.includes('video') ? (item.video_seconds ? '▶ ' + formatDuration(item.video_seconds) : '▶') : (kinds.includes('audio') ? '소리' : '문서'), {className:'showcase-art-glyph'}),
           el('strong', item.title || '작품'));
       } else {
         art.classList.add('showcase-art-paper');
