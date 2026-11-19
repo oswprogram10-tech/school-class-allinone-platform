@@ -218,13 +218,8 @@ const CloudLearningUI = (() => {
     }
     await section(recordsHost, '학급 보관·복원', async box => {
       empty(box, '학급 보관은 기록을 유지하고 학생 접근을 중단합니다. 상점·좌석표 같은 운영 기록을 정리하려면 보관 전에 각 화면에서 실행하세요. 백업 설정과 실행 기록은 내 운영 설정에서 확인하세요.');
-      if (classes.find(c => c.id === classId)?.owner === true) box.append(button('선택 학급 보관', async () => {
-        if (!await appConfirm('학급 기록을 유지하고 학생 접근을 중단할까요?',{okLabel:'보관하기'})) return;
-        await api('class-archive', {class_id:classId}); await refresh(); await render('records');
-      }, true));
-      (await api('archived-classes')).forEach(room => box.append(button('보관 학급 복원 · ' + room.name, async () => {
-        await api('class-archive', {class_id:room.id, restore:true}); await refresh(); await render('records');
-      }, true)));
+      box.append(el('p', '학급 보관·복원은 우리 반 → 학생 명단·로그인 → 학급 관리에서 합니다.', {className:'utility-help'}));
+      box.append(button('학급 관리 열기', () => render('classes'), true));
     });
   }
   async function studentPrivacy(parent) {

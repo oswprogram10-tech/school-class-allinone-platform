@@ -221,6 +221,57 @@ class ClassroomDataService:
             return values
         return save(self.db.transaction())
 
+    def update_class(self, actor, payload):
+        uid = self._teacher_uid(actor)
+        class_id = _safe_id(payload.get("class_id"), "학급")
+        self.identity.authorize_teacher_class(uid, class_id, "read", roster=True)
+        name = _text(payload.get("name"), "학급명", 100)
+        section = _text(payload.get("section", ""), "반", 30, False)
+        grade = _text(payload.get("grade", ""), "학년", 30, False)
+        from google.cloud.firestore import transactional
+        ref = self.db.collection("classes").document(class_id)
+        @transactional
+        def save(tx):
+            snap = ref.get(transaction=tx)
+            current = snap.to_dict() if snap.exists else {}
+            if current.get("active") is not True or current.get("owner_id") != actor["id"]:
+                raise IdentityError("대표 교사만 학급 정보를 고칠 수 있습니다.", 403, "CLASS_ACCESS_DENIED")
+            if grade not in {"", "1", "2", "3", "4", "5", "6"} and grade != current.get("grade"):
+                raise IdentityError("학년을 확인해 주세요.", 400, "INVALID_REQUEST")
+            revision = current.get("academic_revision", 0)
+            wanted = {"name": name, "section": section, "grade": grade}
+            before = {k: current.get(k, "") for k in wanted if current.get(k, "") != wanted[k]}
+            after = {k: wanted[k] for k in before}
+            synced = False
+            academic = {}
+            if (grade in {"1", "2", "3", "4", "5", "6"} and isinstance(revision, int) and revision > 0
+                    and (current.get("grade_level") != int(grade) or current.get("school_level") != "elementary")):
+                now_iso = datetime.now(timezone.utc).isoformat()
+                academic = dict(grade_level=int(grade), school_level="elementary",
+                                academic_revision=revision + 1, academic_updated_by=actor["id"],
+                                academic_updated_at=now_iso)
+                synced = True
+                before["grade_level"] = current.get("grade_level")
+                before["school_level"] = current.get("school_level")
+                after["grade_level"] = int(grade)
+                after["school_level"] = "elementary"
+            result = {"id": class_id, "name": name, "grade": grade, "section": section,
+                      "grade_level": current.get("grade_level"), "school_level": current.get("school_level"),
+                      "academic_revision": revision, "academic_synced": False}
+            if not after:
+                return result
+            now = datetime.now(timezone.utc)
+            tx.update(ref, {**wanted, **academic, "updated_at": now, "updated_by": actor["id"]})
+            tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+                "actor_id": actor["id"], "action": "class-update", "target_type": "class",
+                "target_id": class_id, "details": {"before": before, "after": after, "academic_synced": synced},
+                "created_at": now})
+            if synced:
+                result.update(grade_level=academic["grade_level"], school_level="elementary",
+                              academic_revision=academic["academic_revision"], academic_synced=True)
+            return result
+        return save(self.db.transaction())
+
     def transition_roster(self, actor):
         """Minimal, owner-only academic/roster assertion for the B22 login callback."""
         profile = self.identity._teacher_profile(self._teacher_uid(actor))

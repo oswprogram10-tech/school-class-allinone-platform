@@ -173,7 +173,7 @@ async function test(name,fn){await fn();checkNames.push(name);}
     assert.equal(h.field('requestStatus').children.some(o=>o.value==='completed'),false);
     h.set('privacy-review',({data})=>{assert.equal(data.status,'approved');assert.equal(data.id,'r1');return {status:'approved'};});h.field('requestStatus').value='approved';await h.click('요청 처리 기록');
     h.set('library-archive',{status:'archived'});await h.click('자료 보관');
-    h.set('class-archive',{status:'archived',records_preserved:true});await h.click('선택 학급 보관');
+    assert.equal(h.nodes('button').some(node=>/학급 보관|보관 학급 복원/.test(node.textContent)),false,'archive and restore moved to the 학급 관리 card');assert.match(h.mount.textContent,/학급 보관·복원은 우리 반 → 학생 명단·로그인 → 학급 관리에서 합니다\./);assert.ok(h.nodes('button').some(node=>node.textContent==='학급 관리 열기'));
     assert.equal(h.nodes('img').length,0);assert.deepEqual(h.failures,[]);
   });
   await test('operations: cloud panels go into the settings groups',async()=> {
@@ -1119,7 +1119,7 @@ async function test(name,fn){await fn();checkNames.push(name);}
       hosts:[{id:'h1',host:'classroom.google.com',status:'active',purpose:'수업',decided_at:iso}]});
     h.set('external-links-create',({data})=>{created=data;return {id:'l2',...data,expires_at:iso};});
     h.set('external-links-host-request',({data})=>{requested=data;return {host:data.host,status:'pending',created:true};});
-    await h.run('classView(mount)');await tick();
+    h.set('archived-classes',[]);await h.run('classView(mount)');await tick();
     // 우리 반 → 학생 명단·로그인 holds the sign-in tools: login QR and class sign-in link.
     assert.match(h.mount.textContent,/학생 로그인 · QR과 반 로그인 링크/);
     const qr=h.nodes('a').find(a=>a.textContent==='학생 로그인 화면 열기');assert.ok(qr);

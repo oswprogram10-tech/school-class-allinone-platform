@@ -2807,6 +2807,51 @@ async function dashboard(parent) {
   }
 }
 async function classView(parent) {
+  // Archived classes: one row per class with a restore button. A failed list shows only its own error line.
+  const archivedList=async box=>{
+    let rows;
+    try{rows=await api('archived-classes');}
+    catch(error){box.append(el('p',error.message||'보관된 학급을 불러오지 못했습니다.',{className:'error'}));return 0;}
+    (rows||[]).forEach(c=>{
+      const row=el('div',null,{className:'archived-class-row'});
+      row.append(el('strong',c.name),button('복원',async()=>{
+        await api('class-archive',{class_id:c.id,restore:true});
+        await refresh();setClassId(c.id);await render('classes');notice('「'+c.name+'」 학급을 복원했습니다.');
+      },true));
+      box.append(row);
+    });
+    return (rows||[]).length;
+  };
+  const classManageCard=room=>{
+    const details=foldCard(parent,'학급 관리',false),info=el('div',null,{className:'class-manage-section'});
+    info.append(el('h3','학급 정보'));
+    const name=field(info,'학급명','manageName',room.name),grade=field(info,'학년','manageGrade','','select'),section=field(info,'반','manageSection',room.section||'');
+    option(grade,'','선택 안 함');GRADE_OPTIONS.forEach(([v,label])=>option(grade,v,label));
+    const current=room.grade||'';
+    if(current&&!GRADE_OPTIONS.some(([v])=>v===current))option(grade,current,current+' (지금 값)');
+    grade.value=current;
+    if(isCloudMode()&&room.academic_revision)info.append(el('p',"학년을 바꾸면 위 '학교급·학년·학기'의 학년도 같이 바뀝니다.",{className:'utility-help'}));
+    info.append(button('학급 정보 저장',async()=>{
+      await api('class-update',{class_id:room.id,name:name.value,grade:grade.value,section:section.value});
+      await refresh();await render('classes');notice('학급 정보를 저장했습니다.');
+    }));
+    const keep=el('div',null,{className:'class-manage-section'});
+    keep.append(el('h3','이 학급 보관'),el('p','보관하면 답안·기록은 그대로 남고, 학생 접속과 열린 수업이 멈춥니다. 보관된 학급은 아래에서 다시 복원할 수 있습니다.',{className:'utility-help'}));
+    keep.append(button('이 학급 보관',async()=>{
+      if(!await appConfirm('「'+room.name+'」 학급을 보관할까요? 답안은 삭제되지 않으며 학생 접속이 중단됩니다.',{okLabel:'보관하기'}))return;
+      await api('class-archive',{class_id:room.id});
+      setClassId('');await refresh();await render('classes');notice('학급을 보관했습니다.');
+    },true));
+    const archived=el('div',null,{className:'class-manage-section'});
+    archived.append(el('h3','보관된 학급'));
+    details.append(info,keep,archived);
+    return archivedList(archived).then(count=>{if(!count&&!archived.querySelector('.error'))empty(archived,'보관된 학급이 없습니다.');});
+  };
+  const archivedCard=async()=>{
+    const box=card(parent,'보관된 학급');
+    const count=await archivedList(box);
+    if(!count&&!box.querySelector('.error'))box.remove();
+  };
   const classForm=open=>{
     const form=foldCard(parent,'새 학급 만들기',open);
     const name=field(form,'학급명','name'),grade=field(form,'학년','grade','','select'),section=field(form,'반','section');
@@ -2819,7 +2864,7 @@ async function classView(parent) {
     if(s.login)main.append(el('span','학생 ID: '+s.login,{className:'roster-login'}));
     row.append(main);return row;
   };
-  if(!classId){classForm(true);return;}
+  if(!classId){classForm(true);await archivedCard();return;}
   if(classes.find(c=>c.id===classId)?.owner===false){
     classForm(classes.length===0);
     const roster=card(parent,'학생 목록 · 공동 학급');
@@ -3005,6 +3050,8 @@ async function classView(parent) {
   if(!students.length)empty(box,'아직 등록한 학생이 없습니다. 위에서 번호와 이름을 입력해 등록해 주세요.');
   if(csvCard)parent.append(csvCard);
   classForm(classes.length===0);
+  const ownRoom=classes.find(c=>c.id===classId);
+  if(ownRoom)await classManageCard(ownRoom);
 }
 async function problemView(parent) {
   const drafts=await api('drafts');

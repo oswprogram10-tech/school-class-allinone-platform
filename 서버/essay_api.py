@@ -290,6 +290,7 @@ def dispatch(handler):
                 return True
             writes={
                 'class':lambda:service.new_class(actor,payload),
+                'class-update':lambda:service.update_class(actor,payload),
                 'student':lambda:service.student(actor,payload),
                 'problem':lambda:service.problem(actor,payload),
                 'curriculum-preview':lambda:service.curriculum_preview(actor,payload),

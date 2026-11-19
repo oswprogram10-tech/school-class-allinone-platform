@@ -761,8 +761,7 @@ async function operationsView(parent, groups) {
   requests.forEach(r=>{const row=card(requestBox,(privacyKindNames[r.kind]||'요청')+' · '+privacyStatusName(r.status));add(row,el('p',r.body),el('p','접수 '+stamp(r.created_at)));const state=field(row,'처리 상태','requestStatus','','select');['reviewing','approved','rejected','completed'].forEach(v=>option(state,v,privacyStatusName(v)));const response=field(row,'처리 내용·학교 승인 기록','response',r.response,'textarea');row.append(button('요청 처리 기록',async()=>{await api('privacy-review',{id:r.id,status:state.value,response:response.value});await render('records');},true));});
   const auditBox=foldCard(recordsHost,'관리·평가 변경 이력 (최근 200건)');(await api('audit')).forEach(a=>auditBox.append(el('p',stamp(a.created_at)+' · '+a.action+' · '+a.target_type+' · '+a.target_id)));
   const backupBox=card(recordsHost,'백업·복구·보존');if(isCloudMode())empty(backupBox,'학교 정책 확정 전 영구 삭제와 백업 자동 삭제는 제공하지 않습니다.');else helpNote(backupBox,'일일 SQLite 백업은 계속 생성합니다. 수동 백업·별도 보관·복구 리허설은 교사 PC의 essay_ops.py 도구를 사용합니다.','복구는 새 파일로 만들며 원본을 덮어쓰지 않습니다. 학교 정책 확정 전 영구 삭제와 백업 자동 삭제는 제공하지 않습니다.');
-  if(classId)backupBox.append(button('선택 학급 보관 (기록 유지·학생 세션 종료)',async()=>{if(!await appConfirm('학급을 보관할까요? 답안은 삭제되지 않으며 학생 접속이 중단됩니다.',{okLabel:'보관하기'}))return;await api('class-archive',{class_id:classId});await refresh();await render('records');},true));
-  (await api('archived-classes')).forEach(c=>backupBox.append(button('보관 학급 복원 · '+c.name,async()=>{await api('class-archive',{class_id:c.id,restore:true});await refresh();await render('records');},true)));
+  backupBox.append(el('p','학급 보관·복원은 우리 반 → 학생 명단·로그인 → 학급 관리에서 합니다.',{className:'utility-help'}),button('학급 관리 열기',()=>render('classes'),true));
 }
 async function studentPrivacyView(parent) {
   await beforeNavigate();beforeNavigate=async()=>{};cleanup();parent.replaceChildren();const policy=await api('policy'),box=card(parent,'개인정보 안내');

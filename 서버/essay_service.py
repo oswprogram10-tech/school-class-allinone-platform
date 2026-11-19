@@ -358,6 +358,27 @@ class _EssayCore(EssayStore):
         return self.create_class(ident(), text(payload.get('name'), '학급명', 100), actor,
                                  text(payload.get('grade',''), '학년', 30, False), text(payload.get('section',''), '반', 30, False))
 
+    def update_class(self, actor, payload):
+        class_id = text(payload.get('class_id'), '학급', 128)
+        name = text(payload.get('name'), '학급명', 100)
+        section = text(payload.get('section', ''), '반', 30, False)
+        grade = text(payload.get('grade', ''), '학년', 30, False)
+        with self.connection() as db:
+            self.role(db, actor, 'teacher')
+            row = db.execute("SELECT * FROM classes WHERE id=? AND teacher_id=? AND status='active'", (class_id, actor)).fetchone()
+            if not row:
+                raise EssayError('대표 교사만 학급 정보를 고칠 수 있습니다.', 403)
+            current = dict(row)
+            if grade not in ('', '1', '2', '3', '4', '5', '6') and grade != (current.get('grade') or ''):
+                raise EssayError('학년을 확인해 주세요.', 400)
+            wanted = {'name': name, 'grade': grade, 'section': section}
+            before = {k: (current.get(k) or '') for k in wanted if (current.get(k) or '') != wanted[k]}
+            if before:
+                db.execute('UPDATE classes SET name=?, grade=?, section=? WHERE id=?', (name, grade, section, class_id))
+                self._audit(db, actor, 'class_update', 'class', class_id,
+                            {'before': before, 'after': {k: wanted[k] for k in before}})
+        return {'id': class_id, 'name': name, 'grade': grade, 'section': section}
+
     def students(self, actor, class_id):
         with self.connection() as db:
             self.class_access(db, actor, class_id, roster=True)

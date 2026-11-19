@@ -5123,6 +5123,10 @@ body.teacher-work-view #workspace .inline-form {
 }
 body.teacher-work-view #workspace .inline-form > label { margin: 0; }
 body.teacher-work-view #workspace .inline-form > button { margin: 0; align-self: end; }
+body.teacher-work-view #workspace .class-manage-section { margin-top: var(--tg-space-3, 16px); }
+body.teacher-work-view #workspace .class-manage-section h3 { margin: 0 0 8px; font-size: 1rem; }
+body.teacher-work-view #workspace .archived-class-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin: 8px 0; min-width: 0; }
+body.teacher-work-view #workspace .archived-class-row > strong { overflow-wrap: anywhere; min-width: 0; }
 body.teacher-work-view #workspace .roster-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
