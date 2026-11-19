@@ -24,7 +24,7 @@ import tempfile
 import time
 import uuid
 from contextlib import closing
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 try:
@@ -60,6 +60,48 @@ def _is_before_retention_cutoff(value, cutoff_iso):
         return created_at.astimezone(timezone.utc) < cutoff.astimezone(timezone.utc)
     except (TypeError, ValueError):
         return False
+
+
+_STANDARD_CODE_RE = re.compile(r"^[\[\]0-9A-Za-z가-힣\-_. ]{1,64}$")
+
+
+def _observation_date(value):
+    """Return the observed_at value to store: now (UTC ISO) when empty, else a checked ISO date or datetime."""
+    if value is None or (isinstance(value, str) and not value.strip()):
+        return datetime.now(timezone.utc).isoformat()
+    error = "관찰 날짜를 확인해 주세요."
+    if not isinstance(value, str):
+        raise EssayError(error, 400)
+    text = value.strip()
+    try:
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+            moment = datetime.fromisoformat(text + "T00:00:00")
+        else:
+            moment = datetime.fromisoformat(text)
+    except ValueError:
+        raise EssayError(error, 400) from None
+    if moment.tzinfo is not None:
+        moment = moment.astimezone(timezone.utc)
+    day = moment.date()
+    today = datetime.now(timezone.utc).date()
+    if day < date(2000, 1, 1) or day > today + timedelta(days=1):
+        raise EssayError(error, 400)
+    return text
+
+
+def _standard_code(value):
+    """Return a checked standard code (e.g. [4국01-01]) or None when empty."""
+    if value is None:
+        return None
+    error = "성취기준 코드를 확인해 주세요."
+    if not isinstance(value, str):
+        raise EssayError(error, 400)
+    text = value.strip()
+    if not text:
+        return None
+    if len(text) > 64 or not _STANDARD_CODE_RE.fullmatch(text):
+        raise EssayError(error, 400)
+    return text
 
 
 class EssayStage4Mixin:
@@ -870,9 +912,9 @@ class EssayStage4Mixin:
         class_id = self.feature_text(payload.get('class_id'), '학급 ID', 64)
         student_id = self.feature_text(payload.get('student_id'), '학생 ID', 64)
         note_text = self.feature_text(payload.get('note_text'), '관찰 기록', 2000)
-        standard_id = payload.get('standard_id')
+        standard_id = _standard_code(payload.get('standard_id'))
         is_public = 1 if payload.get('is_public') is True or payload.get('is_public') == 1 else 0
-        observed_at = payload.get('observed_at') or datetime.now(timezone.utc).isoformat()
+        observed_at = _observation_date(payload.get('observed_at'))
 
         with self.connection() as db:
             self.role(db, actor_id, 'teacher')

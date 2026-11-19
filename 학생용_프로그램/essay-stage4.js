@@ -304,6 +304,15 @@ async function stage4View(parent) {
     (stus || []).forEach(s => option(tlStudentPicker, s.id, s.number + '번 ' + s.name));
   }).catch(() => {});
 
+  if (currentClassId) {
+    const observationFold = foldCard(timelineCard, '관찰 기록 쓰기');
+    observationForm(observationFold, {
+      classId: currentClassId,
+      studentId: () => tlStudentPicker.value,
+      onSaved: () => (tlStudentPicker.value ? loadTimeline(1) : undefined)
+    });
+  }
+
   const filterRow = el('div', null, { style: 'display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0;' });
   const subjSelect = field(filterRow, '교과 필터', 'tl_subject', '', 'select');
   option(subjSelect, '', '전체 교과');
@@ -400,6 +409,16 @@ async function stage4View(parent) {
         leftHeader.append(el('span', typeLabel, { className: typeBadgeClass, style: 'margin-right: 6px;' }));
         leftHeader.append(el('span', item.subject || '공통', { className: 'badge', style: 'margin-right: 6px;' }));
         leftHeader.append(el('strong', item.title));
+        if (item.source_type === 'observation') {
+          const isPublicObservation = item.visibility === 'public';
+          leftHeader.append(el('span', isPublicObservation ? '학생·보호자 공개' : '교사만', {
+            className: isPublicObservation ? 'badge badge-primary' : 'badge',
+            style: 'margin-left: 6px;'
+          }));
+          if (item.details && item.details.standard_id) {
+            leftHeader.append(el('span', '성취기준 ' + item.details.standard_id, { className: 'badge', style: 'margin-left: 6px;' }));
+          }
+        }
 
         const rightHeader = el('span', stamp(item.occurred_at), { className: 'muted', style: 'font-size: 0.85em;' });
         headerLine.append(leftHeader, rightHeader);

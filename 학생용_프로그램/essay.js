@@ -1160,6 +1160,39 @@ function foldCard(parent, title, open = false) {
   box.append(details); parent.append(box);
   return details;
 }
+let observationFormSeq=0;
+function observationForm(parent,{classId,studentId,studentLabel,onSaved}={}){
+  const seq=++observationFormSeq,form=el('div',null,{className:'observation-form'});
+  form.style.maxWidth='100%';
+  if(studentLabel)form.append(el('p',studentLabel+' 학생 관찰 기록',{className:'observation-form-student'}));
+  const noteInput=field(form,'관찰 내용','observationNote'+seq,'','textarea');
+  noteInput.id='observationNote'+seq;noteInput.maxLength=2000;noteInput.rows=4;noteInput.style.maxWidth='100%';noteInput.style.width='100%';
+  noteInput.placeholder='예: 모둠 토의에서 친구의 의견을 정리해 다시 말해 주었다.';
+  const counter=el('p','0 / 2000',{className:'utility-help'});
+  noteInput.addEventListener('input',()=>{counter.textContent=noteInput.value.length+' / 2000';});
+  form.append(counter);
+  const now=new Date(),today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+  const dateInput=field(form,'관찰 날짜','observationDate'+seq,today,'date');
+  dateInput.id='observationDate'+seq;dateInput.max=today;dateInput.style.maxWidth='100%';
+  const standardInput=field(form,'성취기준 (선택)','observationStandard'+seq,'');
+  standardInput.id='observationStandard'+seq;standardInput.maxLength=64;standardInput.placeholder='예: [4국01-01]';standardInput.style.maxWidth='100%';
+  const publicBox=field(form,'학생·보호자에게 공개','observationPublic'+seq,false,'checkbox');
+  publicBox.id='observationPublic'+seq;publicBox.checked=false;
+  form.append(el('p','체크하지 않으면 교사만 봅니다. 체크하면 학생 성장 포트폴리오와 보호자 화면에 보입니다.',{className:'utility-help'}));
+  form.append(button('관찰 기록 저장',async()=>{
+    const student=typeof studentId==='function'?studentId():studentId;
+    if(!student){notice('학생을 선택해 주세요.');return;}
+    const text=noteInput.value.trim();
+    if(!text){notice('관찰 내용을 입력해 주세요.');return;}
+    const isPublic=publicBox.checked===true;
+    const result=await api('observation-create',{class_id:classId,student_id:student,note_text:text,observed_at:dateInput.value,standard_id:standardInput.value.trim()||null,is_public:isPublic});
+    noteInput.value='';standardInput.value='';publicBox.checked=false;counter.textContent='0 / 2000';
+    notice(isPublic?'관찰 기록을 저장했습니다. 학생·보호자에게 공개됩니다.':'관찰 기록을 저장했습니다. 교사만 볼 수 있습니다.');
+    if(typeof onSaved==='function')await onSaved(result);
+  }));
+  parent.append(form);
+  return form;
+}
 function option(select,value,label) { select.append(el('option',label,{value})); }
 function empty(parent, message) { parent.append(el('p',message,{className:'muted'})); }
 function stamp(value) { return value?new Date(value).toLocaleString('ko-KR'):'—'; }
@@ -3044,6 +3077,14 @@ async function classView(parent) {
     },true);
     stop.className+=' danger-action';
     actions.push(stop);
+    let observationHolder=null;
+    actions.splice(1,0,button('관찰 기록 쓰기',async()=>{
+      if(observationHolder){observationHolder.hidden=!observationHolder.hidden;return;}
+      observationHolder=el('div',null,{className:'roster-observation'});
+      const label=s.number+'번 '+s.name;
+      observationForm(observationHolder,{classId,studentId:s.id,studentLabel:label,onSaved:result=>notice((result&&result.is_public?'관찰 기록을 저장했습니다. 학생·보호자에게 공개됩니다.':'관찰 기록을 저장했습니다. 교사만 볼 수 있습니다.')+' 성장 기록·생기부 → 근거 타임라인에서 볼 수 있습니다.')});
+      manage.append(observationHolder);
+    },true));
     manage.append(...actions);
     row.append(manage);
     rosterList.append(row);
