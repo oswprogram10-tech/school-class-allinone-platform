@@ -56,6 +56,24 @@ async function saveObservation(page, note, standard, isPublic) {
   await page.locator(`#notice:has-text("${isPublic ? '학생·보호자에게 공개됩니다' : '교사만 볼 수 있습니다'}")`).waitFor({ timeout: 15000 });
 }
 
+async function contrastOf(page, selector) {
+  return page.locator(selector).first().evaluate(node => {
+    const parse = text => { const m = text.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,\/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
+    const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
+    let back = { r: 255, g: 255, b: 255 };
+    const chain = [];
+    for (let n = node; n; n = n.parentElement) chain.push(n);
+    for (const n of chain.reverse()) {
+      const c = parse(getComputedStyle(n).backgroundColor);
+      if (c && c.a > 0) back = { r: c.r * c.a + back.r * (1 - c.a), g: c.g * c.a + back.g * (1 - c.a), b: c.b * c.a + back.b * (1 - c.a) };
+    }
+    const fore = parse(getComputedStyle(node).color);
+    const blend = { r: fore.r * fore.a + back.r * (1 - fore.a), g: fore.g * fore.a + back.g * (1 - fore.a), b: fore.b * fore.a + back.b * (1 - fore.a) };
+    const a = lum(blend), b = lum(back);
+    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  });
+}
+
 async function shoot(page, name, width, fixture) {
   if (name === 'timeline-form') {
     await openTimeline(page, fixture, width);
@@ -75,6 +93,12 @@ async function shoot(page, name, width, fixture) {
     assert.equal(await page.locator('span.badge:has-text("성취기준 [4국01-01]")').count(), 1, 'standard badge');
     await page.locator('span.badge:has-text("교사 관찰: 2건")').waitFor({ timeout: 10000 });
     await page.locator('span.badge:text-is("교사만")').first().scrollIntoViewIfNeeded();
+    for (const selector of ['.tl-summary', '.tl-item-summary', '.tl-item span.badge']) {
+      const ratio = await contrastOf(page, selector);
+      assert.ok(ratio >= 4.5, `${name} ${width}px ${colorMode}: ${selector} contrast ${ratio.toFixed(2)} < 4.5`);
+    }
+    assert.ok(!(await page.locator('text=/verified/').count()), 'no raw English status');
+    await page.locator('text=확인 상태: 확인됨').first().waitFor({ timeout: 5000 });
     await noOverflow(page, width, name);
     return false;
   }

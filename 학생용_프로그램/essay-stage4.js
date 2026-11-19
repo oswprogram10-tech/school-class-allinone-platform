@@ -295,6 +295,9 @@ async function stage4View(parent) {
   // ---------------------------------------------------------------------------
   // 5-2. Growth Evidence Timeline (통합 학생 성장 근거 타임라인)
   // ---------------------------------------------------------------------------
+  const verificationText = value => (!value || value === 'unverified' ? '미확인'
+    : value === 'verified' ? '확인됨'
+    : (typeof statusText === 'function' && statusText(value) !== '알 수 없음' ? statusText(value) : String(value)));
   const timelineCard = card(wrap, '학생별 성장 근거 통합 타임라인');
   timelineCard.append(el('p', '서술형 평가 답안 기록, 교사 관찰 기록, 함께 탐구실(개인 성찰 및 모둠 산출물), 게임 활동, 일반 과제(1A) 수행 이력을 학생별 단일 타임라인에서 다각도로 확인합니다.'));
 
@@ -359,7 +362,7 @@ async function stage4View(parent) {
       tlResultsDiv.replaceChildren();
 
       // Summary
-      const summaryBar = el('div', null, { className: 'card', style: 'padding: 8px 12px; margin-bottom: 10px; background: #f8fafc;' });
+      const summaryBar = el('div', null, { className: 'card tl-summary' });
       summaryBar.append(el('strong', data.student.student_name + ' 학생 (' + data.student.student_number + '번) 근거 타임라인 '));
       summaryBar.append(el('span', '총 ' + (data.pagination.total_items || 0) + '건의 근거 기록', { className: 'badge' }));
 
@@ -382,13 +385,10 @@ async function stage4View(parent) {
 
       // Timeline items list
       data.items.forEach(item => {
-        const itemCard = el('div', null, {
-          className: 'card',
-          style: 'padding: 10px; margin-bottom: 8px; border-left: 4px solid ' +
-            (item.evidence_type === 'team_product' ? '#2563eb' :
-             item.evidence_type === 'self_report' ? '#f59e0b' :
-             item.evidence_type === 'teacher_observation' ? '#10b981' : 'var(--accent)')
-        });
+        const itemKind = item.evidence_type === 'team_product' ? 'team'
+          : item.evidence_type === 'self_report' ? 'self'
+          : item.evidence_type === 'teacher_observation' ? 'teacher' : 'own';
+        const itemCard = el('div', null, { className: 'card tl-item tl-item-' + itemKind });
 
         const headerLine = el('div', null, { style: 'display: flex; justify-content: space-between; align-items: center;' });
         const leftHeader = el('div');
@@ -425,11 +425,11 @@ async function stage4View(parent) {
         itemCard.append(headerLine);
 
         // Summary content
-        itemCard.append(el('p', item.summary, { style: 'margin: 6px 0; color: #374151;' }));
+        itemCard.append(el('p', item.summary, { className: 'tl-item-summary' }));
 
         // Status line
         const metaLine = el('div', null, { style: 'display: flex; justify-content: space-between; align-items: center; font-size: 0.88em; margin-top: 4px;' });
-        const statusSpan = el('span', '확인 상태: ' + (item.verification_status || '미확인'), { className: 'muted' });
+        const statusSpan = el('span', '확인 상태: ' + verificationText(item.verification_status), { className: 'muted' });
         metaLine.append(statusSpan);
 
         if (item.origin_path) {
