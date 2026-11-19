@@ -2,17 +2,22 @@
 // B17 Classroom Showcase & Moderated Comments UI (E07, E09, E11, C05).
 // Class-scoped exhibition, teacher-gated work selection, and moderated peer comments.
 // SHOW: media attachments (image/audio/video/document), teacher-authored works and the archive.
-// "1:23", or "1:02:03" from one hour up. Exposed for the node test as well.
-const formatDuration = seconds => {
-  const total = Math.max(0, Math.round(Number(seconds) || 0));
-  const h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), s = total % 60;
-  const two = n => String(n).padStart(2, '0');
-  return h ? h + ':' + two(m) + ':' + two(s) : m + ':' + two(s);
-};
-if (typeof module === 'object' && module && module.exports) module.exports = {formatDuration};
+// "1:23", or "1:02:03" from one hour up. Kept in its own scope (no top-level names in the shared script scope);
+// shared through window.TGShowcaseFormat and, for the node test, module.exports.
+(() => {
+  const formatDuration = seconds => {
+    const total = Math.max(0, Math.round(Number(seconds) || 0));
+    const h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), s = total % 60;
+    const two = n => String(n).padStart(2, '0');
+    return h ? h + ':' + two(m) + ':' + two(s) : m + ':' + two(s);
+  };
+  if (typeof module === 'object' && module && module.exports) module.exports = {formatDuration};
+  (typeof window === 'object' ? window : globalThis).TGShowcaseFormat = Object.freeze({formatDuration});
+})();
 (() => {
   if (typeof teacherNavGroups !== 'function' || typeof studentNavGroups !== 'function'
       || typeof openUtilityPanel !== 'function') return;
+  const formatDuration = (typeof window === 'object' ? window : globalThis).TGShowcaseFormat.formatDuration;
 
   const style = document.createElement('style');
   style.textContent = `

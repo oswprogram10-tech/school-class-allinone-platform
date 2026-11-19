@@ -28,7 +28,9 @@ def b64(data):
     return base64.b64encode(data).decode()
 
 
-class ExhibitionTests(unittest.TestCase):
+class ExhibitionBase(unittest.TestCase):
+    """Shared setUp and helpers (no tests of its own)."""
+
     def setUp(self):
         T.TestClassShowcase.setUp(self)
         # The SHOW-era default exhibition and save shim from the shared setUp would interfere; use a plain service.
@@ -68,6 +70,8 @@ class ExhibitionTests(unittest.TestCase):
     def student_list(self):
         return self.ex.list_exhibitions(self.stu2_actor, self.class_id)
 
+
+class ExhibitionTests(ExhibitionBase):
     # -- 1: create / validate -----------------------------------------------------
     def test_teacher_creates_draft_and_validates_fields(self):
         row = self.ex.save_exhibition(self.teacher_actor, {
@@ -381,7 +385,7 @@ class ExhibitionTests(unittest.TestCase):
                          stored["exhibition_id"])
 
 
-class DurationTests(ExhibitionTests):
+class DurationTests(ExhibitionBase):
     """Browser-measured video/audio length (display only)."""
 
     def up(self, name, data, **extra):
