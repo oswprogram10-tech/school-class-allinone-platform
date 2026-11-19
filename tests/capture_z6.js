@@ -101,8 +101,17 @@ async function shoot(page, name, width, tag) {
     await goOnline(page, { classes: ONLINE.classes, invites: [] });
     await page.evaluate(() => render('coteachers'));
     await page.locator('.coteacher-row').first().waitFor({ timeout: 15000 });
+    // The fold arrow turns with a 0.15s transition; a shot taken right after toggling caught it half way round
+    // (it looked like a bent arrow). Switch transitions off for the capture so the arrow is always at rest.
+    await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' });
+    const arrow = index => page.locator('section.fold-card > details').nth(index).evaluate(node => getComputedStyle(node.querySelector('summary'), '::after').transform);
+    const closedArrow = await arrow(1);
     assert.equal(await page.locator('section.fold-card > details').nth(1).evaluate(node => node.open), false, 'other class is folded');
+    assert.ok(closedArrow.startsWith('matrix(0.70') && closedArrow.includes('0.70'), `folded arrow is the resting chevron (${closedArrow})`);
     await page.locator('section.fold-card > details').nth(1).evaluate(node => { node.open = true; });
+    const openArrow = await arrow(1);
+    assert.notEqual(openArrow, closedArrow, 'open arrow is the same chevron turned');
+    assert.ok(/^matrix\(-0\.70/.test(openArrow), `open arrow is the resting up chevron (${openArrow})`);
     const text = await page.locator('#workspace').innerText();
     for (const chip of ['초대 보냄', '수락함', '거절함']) assert.ok(text.includes(chip), `chip ${chip}`);
     assert.equal((text.match(/다른 학교 선생님입니다\. 학생 정보 공유가 학교 방침에 맞는지 확인해 주세요\./g) || []).length, 1, 'other-school note only once');
@@ -113,6 +122,9 @@ async function shoot(page, name, width, tag) {
     assert.equal(await page.locator('.coteacher-chip').allInnerTexts().then(list => list.join('|')), '초대 보냄|수락함|거절함');
     await noOverflow(page, width, name);
     await page.screenshot({ path: file(), fullPage: true });
+    await page.locator('section.fold-card > details').nth(1).evaluate(node => { node.open = false; });
+    assert.equal(await arrow(1), closedArrow, 'refolded arrow returns to the same resting chevron');
+    await page.screenshot({ path: file().replace('.png', '-folded.png'), fullPage: true });
     return;
   }
   if (name === 'coteachers-invite-form') {
