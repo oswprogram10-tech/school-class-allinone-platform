@@ -1342,7 +1342,7 @@ function coteacherDate(value){
 }
 function coteacherDateText(value){
   const d=coteacherDate(value);
-  return d?d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0'):'종료일 없음';
+  return d?'종료일: '+d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0'):'종료일 없음';
 }
 function coteacherDateInput(value){
   const d=coteacherDate(value);
@@ -1392,7 +1392,7 @@ async function coteacherReceivedInvites(parent){
     add(info,el('strong',invite.class_name||'학급',{className:'coteacher-title'}),
       el('p','보낸 선생님: '+(invite.owner_name||'선생님')+' · '+(invite.owner_school_name||'학교 정보 없음')),
       el('p','받을 권한: '+coteacherPermissionText(invite.actions,invite.subjects,true)),
-      el('p','교과: '+((invite.subjects||[]).join(', ')||'전체')+' · 종료일: '+coteacherDateText(invite.expires_at)));
+      el('p','교과: '+((invite.subjects||[]).join(', ')||'전체')+' · '+coteacherDateText(invite.expires_at)));
     const buttons=el('div',null,{className:'coteacher-buttons'});
     buttons.append(button('수락',async()=>{
       await api('class-invite-respond',{class_id:invite.class_id,accept:true,revision:invite.revision});
@@ -1424,7 +1424,7 @@ async function coteacherClassCard(parent,room,open){
       info.append(el('p',grant.school_name||'학교 정보 없음',{className:'coteacher-school'}));
       if(grant.same_school===false)info.append(el('p',COTEACHER_FOREIGN_SCHOOL_NOTE,{className:'coteacher-warning'}));
     }
-    info.append(el('p','권한: '+coteacherPermissionText(grant.actions,grant.subjects,cloud)+' · 교과: '+((grant.subjects||[]).join(', ')||'전체')+' · 종료일: '+coteacherDateText(grant.expires_at!==undefined?grant.expires_at:grant.expires)));
+    info.append(el('p','권한: '+coteacherPermissionText(grant.actions,grant.subjects,cloud)+' · 교과: '+((grant.subjects||[]).join(', ')||'전체')+' · '+coteacherDateText(grant.expires_at!==undefined?grant.expires_at:grant.expires)));
     const buttons=el('div',null,{className:'coteacher-buttons'});
     const revoke=(label,message,okLabel)=>button(label,async()=>{
       if(!await appConfirm(message,{okLabel,danger:true}))return;
@@ -1505,7 +1505,7 @@ function coteacherSharedClasses(parent){
     const row=el('div',null,{className:'coteacher-row'}),info=el('div',null,{className:'coteacher-info'});
     add(info,el('strong',room.name||'학급',{className:'coteacher-title'}));
     if(room.owner_name)info.append(el('p','대표 교사: '+room.owner_name));
-    info.append(el('p','내 권한: '+coteacherPermissionText(room.permissions,room.subjects,cloud)+' · 교과: '+((room.subjects||[]).join(', ')||'전체')+(room.expires_at?' · 종료일: '+coteacherDateText(room.expires_at):'')));
+    info.append(el('p','내 권한: '+coteacherPermissionText(room.permissions,room.subjects,cloud)+' · 교과: '+((room.subjects||[]).join(', ')||'전체')+(room.expires_at?' · '+coteacherDateText(room.expires_at):'')));
     const buttons=el('div',null,{className:'coteacher-buttons'});
     buttons.append(button('이 학급 열기',async()=>{setClassId(room.id);await render('dashboard');}));
     add(row,info,buttons);box.append(row);
@@ -2001,7 +2001,7 @@ async function render(view=currentView) {
   root.append(buildWorkspaceToolbar());
   const layout=el('div',null,{className:'layout'}),content=el('div',null,{className:'workspace-content'});
   add(layout,content);root.append(layout);
-  document.body?.classList?.toggle('teacher-work-view', role==='teacher' && ['classes','problems','assignments','records','setup'].includes(view));
+  document.body?.classList?.toggle('teacher-work-view', role==='teacher' && ['classes','problems','assignments','records','setup','coteachers'].includes(view));
   // Sub-menu screens get the app shell (pill top nav, tinted canvas, glass panels).
   document.body?.classList?.toggle('teacher-app-view', role==='teacher' && !!view && view!=='dashboard');
   return Promise.resolve(({dashboard:dashboard,classes:classView,problems:problemView,assignments:assignmentView,calendar:weeklyCalendarView,diagnostics:typeof classroomDiagnosisView==='function'?classroomDiagnosisView:recordsView,statistics:typeof statisticsView==='function'?statisticsView:recordsView,videos:typeof videoActivityView==='function'?videoActivityView:recordsView,records:recordsView,setup:typeof onboardingView==='function'?onboardingView:recordsView,foundation:typeof foundationView==='function'?foundationView:recordsView,coteachers:coteacherView,curriculum:typeof curriculumView==='function'?curriculumView:recordsView,templates:typeof lessonTemplatesView==='function'?lessonTemplatesView:recordsView,courses:typeof coursesView==='function'?coursesView:recordsView,stage4:typeof stage4View==='function'?stage4View:recordsView,tasks:typeof generalTasksView==='function'?generalTasksView:recordsView}[view] || dashboard)(content)).catch(showError);

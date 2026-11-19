@@ -75,6 +75,20 @@ async function goOnline(page, { classes, invites }) {
 async function noOverflow(page, width, name) {
   const [scroll, inner] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
   assert.ok(scroll <= inner, `${name} ${width}px: horizontal overflow ${scroll} > ${inner}`);
+  const weak = await page.evaluate(() => {
+    const parse = c => (c.match(/[\d.]+/g) || []).slice(0, 4).map(Number);
+    const lum = ([r, g, b]) => [r, g, b].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((t, v, i) => t + v * [0.2126, 0.7152, 0.0722][i], 0);
+    const bgOf = node => { for (let n = node; n; n = n.parentElement) { const c = parse(getComputedStyle(n).backgroundColor); if (c.length === 3 || (c.length === 4 && c[3] > 0.5)) return c; } return [10, 10, 10]; };
+    const bad = [];
+    document.querySelectorAll('.coteacher-row *, .coteacher-form *, .coteacher-banner, .coteacher-banner *').forEach(node => {
+      if (!node.childNodes.length || ![...node.childNodes].some(c => c.nodeType === 3 && c.textContent.trim())) return;
+      const fg = parse(getComputedStyle(node).color), bg = bgOf(node);
+      const l1 = lum(fg), l2 = lum(bg), ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      if (ratio < 3) bad.push(node.tagName + ':' + node.textContent.trim().slice(0, 12) + ':' + ratio.toFixed(2));
+    });
+    return bad;
+  });
+  assert.deepEqual(weak, [], `${name} ${width}px: low text contrast ${weak.join(', ')}`);
   // no single block may poke out of its card either
   const wide = await page.evaluate(() => [...document.querySelectorAll('.coteacher-row, .coteacher-form, .coteacher-banner')]
     .filter(node => node.scrollWidth > node.clientWidth + 1).map(node => node.className));
@@ -165,6 +179,10 @@ async function shoot(page, name, width, tag) {
       return { next: next ? next.textContent.slice(0, 40) : '' };
     });
     assert.ok(order.next.includes('지금 처리할 일'), `banner sits above the 처리 대기열 card: ${order.next}`);
+    await banner.scrollIntoViewIfNeeded();
+    const box = await banner.boundingBox();
+    const view = page.viewportSize();
+    assert.ok(box && box.y >= 0 && box.y + box.height <= view.height && box.width > 100, 'banner is inside the screenshot');
     await noOverflow(page, width, name);
     await page.screenshot({ path: file(), fullPage: false });
     await banner.getByRole('button', { name: '확인하기', exact: true }).click();
@@ -190,6 +208,7 @@ async function shoot(page, name, width, tag) {
 }
 
 let colorMode = 'light';
+const themeSeen = {};
 
 (async () => {
   let server, browser;
@@ -209,18 +228,20 @@ let colorMode = 'light';
     browser = await chromium.launch(browserOptions);
     const args = process.argv.slice(2);
     const quick = args.includes('--quick');
-    if (args.includes('--dark')) colorMode = 'dark';
+    const modes = args.includes('--dark') ? ['dark'] : args.includes('--light') ? ['light'] : ['light', 'dark'];
     const pick = args.find(arg => !arg.startsWith('--'));
     const every = ['coteachers-owner', 'coteachers-invite-form', 'coteachers-received', 'dashboard-invite-banner', 'coteachers-lan'];
     const only = pick ? pick.split(',') : every;
     const onlyWidth = (args.find(arg => arg.startsWith('--width=')) || '').slice(8);
+    for (const mode of modes) {
+    colorMode = mode;
     for (const name of only) {
       for (const width of onlyWidth ? [Number(onlyWidth)] : quick ? [1280] : [1280, 390]) {
         const context = await browser.newContext({
           viewport: { width, height: width === 390 ? 844 : 900 }, locale: 'ko-KR', timezoneId: 'Asia/Seoul',
-          colorScheme: colorMode, isMobile: width === 390, hasTouch: width === 390,
+          isMobile: width === 390, hasTouch: width === 390,
         });
-        await context.addInitScript(() => { try { localStorage.setItem('thinkgrow-meadow', 'off'); } catch (e) { /* optional */ } });
+        await context.addInitScript(mode => { try { localStorage.setItem('thinkgrow-meadow', 'off'); localStorage.setItem('thinkgrow-theme', mode); } catch (e) { /* optional */ } }, colorMode);
         const page = await context.newPage();
         const external = [], forbidden = [];
         page.on('pageerror', error => errors.push(`${name} ${width}: ${error.message}`));
@@ -230,6 +251,9 @@ let colorMode = 'light';
           if (name !== 'coteachers-lan' && /\/(class-grant-save|class-grants|class-invite-respond|my-class-invites)\b/.test(url)) forbidden.push(url);
         });
         await prepare(page, fixture);
+        assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), colorMode, 'app theme applied');
+        const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor + '|' + getComputedStyle(document.querySelector('#workspace')).color);
+        themeSeen[colorMode] = themeSeen[colorMode] || bg;
         await shoot(page, name, width, colorMode);
         console.log(path.join(out, `Z6-${name}-${colorMode}-${width}.png`));
         assert.deepEqual(external, [], `no request left the isolated fixture server: ${external.join(', ')}`);
@@ -237,6 +261,11 @@ let colorMode = 'light';
         await context.close();
       }
     }
+    }
+    // The logged-in teacher screens are a fixed dark glass look by design (essay.css, 'Teacher screens'), so the
+    // app theme switch (html[data-theme], localStorage thinkgrow-theme) changes only the login screen. We therefore
+    // assert the switch was applied in each run and that text contrast holds in both, not that the colours differ.
+    assert.deepEqual(Object.keys(themeSeen).sort(), modes.slice().sort());
   } finally {
     if (browser) await browser.close().catch(() => {});
     if (server && server.exitCode === null) server.stdin.end();
