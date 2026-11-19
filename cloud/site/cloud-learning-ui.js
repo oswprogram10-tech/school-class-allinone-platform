@@ -315,35 +315,15 @@ const CloudLearningUI = (() => {
   foundationView = async function(parent) {
     if (!classId) { empty(parent, '학급을 먼저 선택하세요.'); return; }
     const room = classes.find(c => c.id === classId);
-    const labels = {read:'열람',assign:'배포·기한·재제출',grade:'채점',publish:'결과 공개',export:'CSV 다운로드',analyze:'학습 분석',game:'게임 관리 (전체 교과 권한)'};
+    const labels = {read:'열람',assign:'배포·기한·재제출',grade:'채점',publish:'결과 공개',export:'CSV 다운로드',analyze:'학습 분석',game:'게임 관리 (전체 교과 권한)',vote:'익명 투표·룰렛'};
     if (room?.owner !== true) {
       const box = card(parent, '공동 학급 권한');
       add(box, el('p', '허용 작업: ' + list(room?.permissions).map(a => labels[a] || a).join(', ')), el('p', '교과 범위: ' + (list(room?.subjects).join(', ') || '전체')),
         el('p', '수업 카드·공동 교사·처리 기록 관리는 대표 교사 화면에서 확인하세요.')); return;
     }
-    await section(parent, '공동 교사 권한', async box => {
-      const grants = await api(query('class-grants', {class_id:classId}));
-      empty(box, '등록된 다른 교사의 이메일을 입력하세요. 열람 권한을 포함해야 하며, 게임 관리 권한은 전체 교과 범위에서만 부여할 수 있습니다.');
-      const login = field(box, '교사 이메일', 'grantLogin', '', 'email'), subjects = field(box, '교과명 (쉼표로 구분, 빈 값은 전체)', 'grantSubjects');
-      const expiry = field(box, '권한 종료일 (선택)', 'grantExpiry', '', 'datetime-local'), checks = {};
-      Object.entries(labels).forEach(([key,label]) => { checks[key] = field(box,label,key,'','checkbox'); checks[key].checked = key === 'read'; });
-      box.append(button('공동 교사 권한 저장', async () => {
-        const old = grants.find(g => g.login.toLowerCase() === login.value.trim().toLowerCase());
-        await api('class-grant-save', {class_id:classId, login:login.value.trim(), subjects:subjects.value.split(',').map(s => s.trim()).filter(Boolean),
-          actions:Object.keys(checks).filter(k => checks[k].checked), expires:localDate(expiry.value), revision:old?.revision || 0});
-        await refresh(); await render('foundation'); notice('공동 교사 권한을 저장했습니다.');
-      }));
-      for (const grant of grants) {
-        const row = card(box, grant.name + ' · ' + grant.login);
-        add(row, el('p', (grant.revoked?'철회됨':'설정됨') + ' · ' + list(grant.actions).map(a => labels[a] || a).join(', ')),
-          el('p', '교과: ' + (list(grant.subjects).join(', ') || '전체') + ' · 종료: ' + when(grant.expires)),
-          button('이 권한을 편집', () => { login.value=grant.login; subjects.value=list(grant.subjects).join(', '); expiry.value=localInput(grant.expires); Object.keys(checks).forEach(k => checks[k].checked=list(grant.actions).includes(k)); },true),
-          button('공동 권한 철회', async () => {
-            if (!await appConfirm('이 교사의 공동 학급 접근을 회수할까요?',{okLabel:'철회하기',danger:true})) return;
-            await api('class-grant-save',{class_id:classId,login:grant.login,subjects:grant.subjects,actions:grant.actions,revision:grant.revision,revoked:true});
-            await refresh(); await render('foundation');
-          },true));
-      }
+    await section(parent, '공동 교사', async box => {
+      empty(box, '공동 교사 초대·권한은 우리 반 → 공동 교사 화면에서 관리합니다.');
+      box.append(button('공동 교사 화면 열기', () => render('coteachers'), true));
     });
     await section(parent,'학생별 처리 근거와 허용 기록',async box => {
       const [permissions,students] = await Promise.all([api(query('processing-permissions',{class_id:classId})),api(query('students',{class_id:classId}))]);

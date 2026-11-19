@@ -136,9 +136,10 @@ async function test(name,fn){await fn();checkNames.push(name);}
     assert.doesNotMatch(h.mount.textContent,/디스크 공간|남은 저장 공간/);
     assert.doesNotMatch(h.mount.textContent,/0\.0GB|Invalid Date|NaN/);
     assert.match(h.mount.textContent,/2026/);
-    await h.click('이 권한을 편집'); assert.match(h.field('grantExpiry').value,/^2026-10-17T/);
-    h.set('class-grant-save',({data})=>{assert.equal(data.revision,2);assert.match(data.expires,/2026-10-17T/);return {revision:3};});
-    await h.click('공동 교사 권한 저장');
+    // Z6: grants moved to the 공동 교사 screen; this screen only points there and never reads or writes grants.
+    assert.equal(h.nodes('button').some(b=>b.textContent==='이 권한을 편집'||b.textContent==='공동 교사 권한 저장'),false);
+    assert.equal(h.calls.some(c=>String(c[0]||c.route||c.path||'').startsWith('class-grant')),false);
+    await h.click('공동 교사 화면 열기'); assert.equal(h.renders.at(-1),'coteachers');
     // Sign-in tools moved to 우리 반 → 학생 명단·로그인; this screen only points there.
     assert.equal(h.nodes('a').some(a=>a.textContent==='학생 로그인 화면 열기'),false);
     assert.match(h.mount.textContent,/우리 반 → 학생 명단·로그인에 모았습니다/);
@@ -1105,7 +1106,7 @@ async function test(name,fn){await fn();checkNames.push(name);}
     assert.deepEqual(groups.slice(0,7).map(g=>g.label),['오늘','수업','과제·평가','수업 자료','우리 반','기록·분석','설정']);
     for(const [key,id] of [['calendar','live'],['class-focus','live'],['videos','live'],['assignments','learn'],['adaptive-diagnostics','learn'],
       ['courses','prepare'],['interactive-materials','prepare'],['classes','class'],['seating','class'],['attendance','class'],['wellbeing','class'],
-      ['points','class'],['class-showcase','class'],['guardian-sharing','class'],['foundation','class'],['statistics','records'],['stage4','records'],
+      ['points','class'],['class-showcase','class'],['guardian-sharing','class'],['coteachers','class'],['foundation','class'],['statistics','records'],['stage4','records'],
       ['setup','settings'],['records','settings'],['settings','settings']]) assert.equal(where(key),id,key);
     assert.equal(groups.find(g=>g.id==='class').items[0],'classes');
     assert.equal(groups.filter(g=>g.items.length).every(g=>new Set(g.items).size===g.items.length),true);

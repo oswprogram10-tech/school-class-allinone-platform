@@ -195,7 +195,8 @@ const teacherViewMeta = {
   problems:['수업 자료','문제은행·출제'],
   curriculum:['수업 자료','교육과정 자료'],
   classes:['우리 반','학생 명단·로그인'],
-  foundation:['우리 반','공동 교사·수업 기록'],
+  coteachers:['우리 반','공동 교사'],
+  foundation:['우리 반','수업 운영 기록'],
   statistics:['기록·분석','학습 분석'],
   stage4:['기록·분석','성장 기록·생기부'],
   setup:['설정','운영 준비·학교 확인'],
@@ -245,7 +246,8 @@ function teacherNavGroups(){
     ]},
     { id:'class', label:'우리 반', items:[
       {view:'classes', label:'학생 명단·로그인', description:'학급, 학생 명부, 접속 코드와 반 로그인 링크'},
-      {view:'foundation', label:'공동 교사·수업 기록', description:'공동 교사 권한, 학생 처리 기록, 수업 운영 기록'}
+      {view:'coteachers', label:'공동 교사', description:'내 학급의 공동 교사 초대·권한, 나와 공유된 학급'},
+      {view:'foundation', label:'수업 운영 기록', description:'학생 처리 기록, 수업 운영 기록'}
     ]},
     { id:'records', label:'기록·분석', items:[
       {view:'statistics', label:'학습 분석', description:'학생·학급 학습 결과와 성취기준 증거'},
@@ -269,7 +271,7 @@ const TEACHER_NAV_LAYOUT = {
   live:['calendar','diagnostics','u:class-focus','u:inquiry','u:inquiry-jigsaw','videos','#cloud-game-link','#cloud-vote-link','./'],
   learn:['assignments','tasks','u:adaptive-diagnostics','u:ai-tutoring','paper-card-scan.html'],
   prepare:['#marketplace-link','courses','templates','problems','curriculum','u:interactive-materials','u:external-links','/apps.html'],
-  class:['classes','u:seating','u:attendance','u:wellbeing','u:points','u:class-showcase','u:guardian-sharing','foundation'],
+  class:['classes','u:seating','u:attendance','u:wellbeing','u:points','u:class-showcase','u:guardian-sharing','coteachers','foundation'],
   records:['statistics','stage4'],
   settings:['setup','records','/notifications.html','u:settings']
 };
@@ -1303,6 +1305,225 @@ function studentStatusRows(students, assignments, reports, helpItems, sortMode =
   return rows;
 }
 // tg-svg-end
+// z6-start: 공동 교사 화면 (LAN과 온라인 공용). 권한 묶음, 상태 칩, 초대 폼, 받은 초대, 공유받은 학급.
+const COTEACHER_ACTION_LABELS={read:'열람',assign:'배포·기한·재제출',grade:'채점',publish:'결과 공개',export:'CSV 다운로드',analyze:'학습 분석',game:'게임 관리 (전체 교과 권한만 가능)',vote:'익명 투표·룰렛'};
+const COTEACHER_FOREIGN_SCHOOL_NOTE='다른 학교 선생님입니다. 학생 정보 공유가 학교 방침에 맞는지 확인해 주세요.';
+// 묶음마다 줄 권한. 온라인만 투표(vote)가 있다. 교과 전담은 교과를 하나 이상 골라야 한다.
+function coteacherBundles(cloud){
+  return [
+    {key:'read',label:'열람만',actions:['read'],needSubjects:false},
+    {key:'assist',label:'보조',actions:cloud?['read','assign','grade','vote']:['read','assign','grade'],needSubjects:false},
+    {key:'subject',label:'교과 전담',actions:['read','assign','grade','publish','analyze'],needSubjects:true},
+    {key:'custom',label:'직접 고르기',actions:null,needSubjects:false}
+  ];
+}
+function coteacherActionKeys(cloud){return Object.keys(COTEACHER_ACTION_LABELS).filter(key=>cloud||key!=='vote');}
+// 묶음과 직접 고른 권한으로 서버에 보낼 actions를 만든다. read는 항상 들어간다.
+function coteacherActions(bundleKey,checked,cloud){
+  const bundle=coteacherBundles(cloud).find(b=>b.key===bundleKey);
+  const base=bundle&&bundle.actions?bundle.actions:Array.isArray(checked)?checked:[];
+  return Array.from(new Set(['read',...base]));
+}
+// 지금 있는 권한에 맞는 묶음. 맞는 묶음이 없으면 직접 고르기.
+function coteacherBundleFor(actions,subjects,cloud){
+  const have=new Set(Array.isArray(actions)?actions:[]),hasSubjects=Array.isArray(subjects)&&subjects.length>0;
+  const found=coteacherBundles(cloud).find(b=>b.actions&&b.actions.length===have.size&&b.actions.every(a=>have.has(a))&&(!b.needSubjects||hasSubjects));
+  return found?found.key:'custom';
+}
+function coteacherPermissionText(actions,subjects,cloud){
+  const key=coteacherBundleFor(actions,subjects,cloud);
+  if(key!=='custom')return coteacherBundles(cloud).find(b=>b.key===key).label;
+  return (Array.isArray(actions)?actions:[]).map(a=>COTEACHER_ACTION_LABELS[a]||a).join(', ')||'권한 없음';
+}
+function coteacherDate(value){
+  if(value===null||value===undefined||value==='')return null;
+  const parsed=new Date(typeof value==='number'&&value<1e12?value*1000:value);
+  return Number.isNaN(parsed.getTime())?null:parsed;
+}
+function coteacherDateText(value){
+  const d=coteacherDate(value);
+  return d?d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0'):'종료일 없음';
+}
+function coteacherDateInput(value){
+  const d=coteacherDate(value);
+  return d?d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'):'';
+}
+// 종료일은 그날 끝까지 쓸 수 있게 그날 23시 59분으로 보낸다.
+function coteacherExpiryValue(dateText){
+  if(!dateText)return null;
+  const parsed=new Date(dateText+'T23:59:00');
+  return Number.isNaN(parsed.getTime())?null:parsed.toISOString();
+}
+// 상태 칩: {key, label}. 철회됨과 만료됨이 초대 상태보다 먼저다.
+function coteacherState(grant,nowMs){
+  const now=typeof nowMs==='number'?nowMs:Date.now(),expires=coteacherDate(grant&&(grant.expires_at!==undefined?grant.expires_at:grant.expires));
+  if(grant&&grant.revoked===true)return {key:'revoked',label:'철회됨'};
+  if(expires&&expires.getTime()<=now)return {key:'expired',label:'만료됨'};
+  const status=grant&&grant.status?grant.status:'active';
+  if(status==='pending')return {key:'pending',label:'초대 보냄'};
+  if(status==='declined')return {key:'declined',label:'거절함'};
+  return {key:'active',label:'수락함'};
+}
+function coteacherChip(state){
+  const tone={pending:'badge-warning',active:'badge-success',declined:'',revoked:'',expired:''}[state.key]||'';
+  return el('span',state.label,{className:('badge coteacher-chip '+tone).trim(),title:'상태'});
+}
+async function coteacherSendInvite(form){
+  // form: {classId,login,bundle,checked,subjects,expires,revision,cloud}
+  const login=String(form.login||'').trim();
+  if(!login){notice(form.cloud?'교사 이메일을 입력해 주세요.':'교사 로그인 ID를 입력해 주세요.',true);return null;}
+  const bundle=coteacherBundles(form.cloud).find(b=>b.key===form.bundle);
+  const subjects=Array.isArray(form.subjects)?form.subjects:[];
+  if(bundle&&bundle.needSubjects&&!subjects.length){notice('교과 전담은 교과를 하나 이상 골라 주세요.',true);return null;}
+  const actions=coteacherActions(form.bundle,form.checked,form.cloud);
+  if(subjects.length&&actions.includes('game')){notice('게임 관리 권한은 교과를 고르지 않은 전체 교과 권한에서만 줄 수 있습니다.',true);return null;}
+  return api('class-grant-save',{class_id:form.classId,login,subjects,actions,expires:coteacherExpiryValue(form.expires),revision:form.revision||0});
+}
+async function coteacherReceivedInvites(parent){
+  if(!isCloudMode())return;
+  let invites;
+  try{invites=await api('my-class-invites');}catch(error){return;}
+  if(!Array.isArray(invites)||!invites.length)return;
+  const box=card(parent,'받은 초대');
+  box.className+=' coteacher-received';
+  empty(box,'수락하면 그 학급이 내 학급 목록에 나타납니다. 수락하기 전에는 학생 정보를 볼 수 없습니다.');
+  invites.forEach(invite=>{
+    const row=el('div',null,{className:'coteacher-row'}),info=el('div',null,{className:'coteacher-info'});
+    add(info,el('strong',invite.class_name||'학급',{className:'coteacher-title'}),
+      el('p','보낸 선생님: '+(invite.owner_name||'선생님')+' · '+(invite.owner_school_name||'학교 정보 없음')),
+      el('p','받을 권한: '+coteacherPermissionText(invite.actions,invite.subjects,true)),
+      el('p','교과: '+((invite.subjects||[]).join(', ')||'전체')+' · 종료일: '+coteacherDateText(invite.expires_at)));
+    const buttons=el('div',null,{className:'coteacher-buttons'});
+    buttons.append(button('수락',async()=>{
+      await api('class-invite-respond',{class_id:invite.class_id,accept:true,revision:invite.revision});
+      await refresh();await render('coteachers');notice('초대를 수락했습니다. 이제 이 학급이 학급 목록에 보입니다.');
+    }),button('거절',async()=>{
+      if(!await appConfirm('이 초대를 거절할까요? 거절하면 대표 선생님이 다시 초대해야 합니다.',{okLabel:'거절하기',danger:true}))return;
+      await api('class-invite-respond',{class_id:invite.class_id,accept:false,revision:invite.revision});
+      await render('coteachers');notice('초대를 거절했습니다.');
+    },true));
+    add(row,info,buttons);box.append(row);
+  });
+}
+async function coteacherClassCard(parent,room,open){
+  const cloud=isCloudMode(),title=(room.name||'학급')+(room.grade?' · '+room.grade+'학년':''),details=foldCard(parent,title,open),box=el('div',null,{className:'coteacher-class'});
+  details.append(box);
+  let grants;
+  try{grants=await api('class-grants?class_id='+encodeURIComponent(room.id));}
+  catch(error){box.append(el('p',error.message||'공동 교사 목록을 불러오지 못했습니다.',{className:'error'}));return;}
+  grants=Array.isArray(grants)?grants:[];
+  const list=el('div',null,{className:'coteacher-list'}),formHost=el('div',null,{className:'coteacher-form-host'});
+  if(!grants.length)empty(list,'아직 공동 교사가 없습니다.');
+  const showForm=(grant)=>{drawCoteacherForm(formHost,room,grants,grant);formHost.scrollIntoView?.({block:'nearest'});};
+  grants.forEach(grant=>{
+    const state=coteacherState(grant),row=el('div',null,{className:'coteacher-row'}),info=el('div',null,{className:'coteacher-info'});
+    const head=el('div',null,{className:'coteacher-head'});
+    add(head,el('strong',grant.name||'교사',{className:'coteacher-title'}),coteacherChip(state));
+    add(info,head,el('p',grant.login||'',{className:'coteacher-login'}));
+    if(cloud){
+      info.append(el('p',grant.school_name||'학교 정보 없음',{className:'coteacher-school'}));
+      if(grant.same_school===false)info.append(el('p',COTEACHER_FOREIGN_SCHOOL_NOTE,{className:'coteacher-warning'}));
+    }
+    info.append(el('p','권한: '+coteacherPermissionText(grant.actions,grant.subjects,cloud)+' · 교과: '+((grant.subjects||[]).join(', ')||'전체')+' · 종료일: '+coteacherDateText(grant.expires_at!==undefined?grant.expires_at:grant.expires)));
+    const buttons=el('div',null,{className:'coteacher-buttons'});
+    const revoke=(label,message,okLabel)=>button(label,async()=>{
+      if(!await appConfirm(message,{okLabel,danger:true}))return;
+      await api('class-grant-save',{class_id:room.id,login:grant.login,subjects:grant.subjects||[],actions:grant.actions||['read'],revision:grant.revision,revoked:true});
+      await refresh();await render('coteachers');notice(label==='초대 취소'?'초대를 취소했습니다.':'권한을 철회했습니다.');
+    },true);
+    if(state.key==='declined'||state.key==='revoked'){
+      buttons.append(button('다시 초대',()=>showForm({...grant,_reinvite:true})));
+    }else{
+      buttons.append(button('권한 바꾸기',()=>showForm(grant),true));
+      buttons.append(state.key==='pending'?revoke('초대 취소','이 초대를 취소할까요? 상대 선생님은 더 이상 수락할 수 없습니다.','초대 취소'):revoke('권한 철회','이 교사의 공동 학급 접근을 철회할까요?','철회하기'));
+    }
+    add(row,info,buttons);list.append(row);
+  });
+  const toolbar=el('div',null,{className:'coteacher-toolbar'});
+  toolbar.append(button('공동 교사 초대',()=>showForm(null)));
+  add(box,list,toolbar,formHost);
+}
+function drawCoteacherForm(host,room,grants,grant){
+  const cloud=isCloudMode(),bundles=coteacherBundles(cloud);
+  host.replaceChildren();
+  const form=el('div',null,{className:'coteacher-form'});
+  const editing=!!grant&&!grant._reinvite&&['pending','active','expired'].includes(coteacherState(grant).key);
+  form.append(el('h3',editing?'권한 바꾸기':grant?'다시 초대':'공동 교사 초대'));
+  const login=field(form,cloud?'교사 이메일':'교사 로그인 ID','coteacherLogin',grant?grant.login:'',cloud?'email':'text');
+  if(grant)login.readOnly=true;
+  const bundle=field(form,'권한 묶음','coteacherBundle','','select');
+  bundles.forEach(b=>option(bundle,b.key,b.label));
+  const summary=el('p',null,{className:'utility-help coteacher-bundle-note'});form.append(summary);
+  const checkBox=el('div',null,{className:'coteacher-checks'}),checks={};
+  coteacherActionKeys(cloud).forEach(key=>{
+    checks[key]=field(checkBox,COTEACHER_ACTION_LABELS[key],'coteacherAction-'+key,'','checkbox');
+    checks[key].checked=key==='read';
+    if(key==='read')checks[key].disabled=true;
+  });
+  form.append(checkBox);
+  const subjectBox=el('fieldset',null,{className:'coteacher-subjects'});
+  subjectBox.append(el('legend','교과 (고르지 않으면 전체 교과)'));
+  const subjectChecks={};
+  SUBJECT_OPTIONS.forEach(name=>{subjectChecks[name]=field(subjectBox,name,'coteacherSubject','','checkbox');subjectChecks[name].value=name;});
+  form.append(subjectBox);
+  const expires=field(form,'종료일 (선택)','coteacherExpires','','date');
+  const labelOf=key=>(bundles.find(b=>b.key===key)||{}).label;
+  const syncBundle=()=>{
+    const chosen=bundles.find(b=>b.key===bundle.value)||bundles[0];
+    checkBox.hidden=chosen.key!=='custom';
+    summary.textContent=chosen.actions?'줄 권한: '+chosen.actions.map(a=>COTEACHER_ACTION_LABELS[a]).join(', ')+(chosen.needSubjects?' · 교과를 하나 이상 골라야 합니다.':''):'아래에서 줄 권한을 직접 고릅니다.';
+  };
+  bundle.onchange=syncBundle;
+  const old=grant||null;
+  if(old){
+    const key=coteacherBundleFor(old.actions,old.subjects,cloud);
+    bundle.value=key;
+    Object.keys(checks).forEach(k=>{checks[k].checked=k==='read'||(old.actions||[]).includes(k);});
+    (old.subjects||[]).forEach(name=>{if(subjectChecks[name])subjectChecks[name].checked=true;});
+    expires.value=coteacherDateInput(old.expires_at!==undefined?old.expires_at:old.expires);
+  }else bundle.value='assist';
+  syncBundle();
+  const submitLabel=editing?'변경 저장':cloud?'초대 보내기':'권한 주기';
+  form.append(button(submitLabel,async()=>{
+    const typed=login.value.trim().toLowerCase(),existing=grants.find(g=>String(g.login||'').toLowerCase()===typed);
+    const result=await coteacherSendInvite({
+      classId:room.id,login:login.value,bundle:bundle.value,checked:Object.keys(checks).filter(k=>checks[k].checked),
+      subjects:SUBJECT_OPTIONS.filter(name=>subjectChecks[name].checked),expires:expires.value,revision:existing?existing.revision:0,cloud
+    });
+    if(!result)return;
+    await refresh();await render('coteachers');
+    notice(editing?'권한을 바꿨습니다.':cloud?'초대를 보냈습니다. 상대 선생님이 수락하면 권한이 생깁니다.':'권한을 주었습니다.');
+  }),button('닫기',()=>host.replaceChildren(),true));
+  host.append(form);
+  (login.focus||function(){}).call(login);
+}
+function coteacherSharedClasses(parent){
+  const shared=(Array.isArray(classes)?classes:[]).filter(c=>c.owner===false),box=card(parent,'나와 공유된 학급');
+  if(!shared.length){empty(box,'공유받은 학급이 없습니다.');return;}
+  const cloud=isCloudMode();
+  shared.forEach(room=>{
+    const row=el('div',null,{className:'coteacher-row'}),info=el('div',null,{className:'coteacher-info'});
+    add(info,el('strong',room.name||'학급',{className:'coteacher-title'}));
+    if(room.owner_name)info.append(el('p','대표 교사: '+room.owner_name));
+    info.append(el('p','내 권한: '+coteacherPermissionText(room.permissions,room.subjects,cloud)+' · 교과: '+((room.subjects||[]).join(', ')||'전체')+(room.expires_at?' · 종료일: '+coteacherDateText(room.expires_at):'')));
+    const buttons=el('div',null,{className:'coteacher-buttons'});
+    buttons.append(button('이 학급 열기',async()=>{setClassId(room.id);await render('dashboard');}));
+    add(row,info,buttons);box.append(row);
+  });
+}
+async function coteacherView(parent){
+  const intro=card(parent,'공동 교사');
+  empty(intro,isCloudMode()
+    ?'내 학급에 다른 선생님을 초대합니다. 받은 선생님이 수락해야 권한이 생기며, 다른 학교 선생님도 초대할 수 있습니다. 학생 계정 관리와 학교 처리 기록은 대표 교사만 바꿉니다.'
+    :'이 교사용 PC의 다른 교사 계정에 학급 권한을 줍니다. 학생 계정 관리와 학교 처리 기록은 대표 교사만 바꿉니다.');
+  await coteacherReceivedInvites(parent);
+  const owned=(Array.isArray(classes)?classes:[]).filter(c=>c.owner!==false&&c.active!==false);
+  parent.append(el('h2','내 학급의 공동 교사',{className:'coteacher-heading'}));
+  if(!owned.length)empty(card(parent),'대표 교사로 맡은 학급이 없습니다.');
+  for(const room of owned)await coteacherClassCard(parent,room,room.id===classId);
+  coteacherSharedClasses(parent);
+}
+// z6-end
 function stamp(value) { return value?new Date(value).toLocaleString('ko-KR'):'—'; }
 const statusNames={not_started:'미시작',draft:'작성 중',submitted:'제출 완료',resubmission_complete:'재제출 완료',revision_allowed:'수정 가능',ungraded:'미채점',grading:'채점 중',graded:'채점 완료',published:'결과 공개',active:'진행 중',scheduled:'배포 예정',closed:'마감',ended:'종료'};
 const status = value => statusNames[value] || value || '미시작';
@@ -1783,7 +2004,7 @@ async function render(view=currentView) {
   document.body?.classList?.toggle('teacher-work-view', role==='teacher' && ['classes','problems','assignments','records','setup'].includes(view));
   // Sub-menu screens get the app shell (pill top nav, tinted canvas, glass panels).
   document.body?.classList?.toggle('teacher-app-view', role==='teacher' && !!view && view!=='dashboard');
-  return Promise.resolve(({dashboard:dashboard,classes:classView,problems:problemView,assignments:assignmentView,calendar:weeklyCalendarView,diagnostics:typeof classroomDiagnosisView==='function'?classroomDiagnosisView:recordsView,statistics:typeof statisticsView==='function'?statisticsView:recordsView,videos:typeof videoActivityView==='function'?videoActivityView:recordsView,records:recordsView,setup:typeof onboardingView==='function'?onboardingView:recordsView,foundation:typeof foundationView==='function'?foundationView:recordsView,curriculum:typeof curriculumView==='function'?curriculumView:recordsView,templates:typeof lessonTemplatesView==='function'?lessonTemplatesView:recordsView,courses:typeof coursesView==='function'?coursesView:recordsView,stage4:typeof stage4View==='function'?stage4View:recordsView,tasks:typeof generalTasksView==='function'?generalTasksView:recordsView}[view] || dashboard)(content)).catch(showError);
+  return Promise.resolve(({dashboard:dashboard,classes:classView,problems:problemView,assignments:assignmentView,calendar:weeklyCalendarView,diagnostics:typeof classroomDiagnosisView==='function'?classroomDiagnosisView:recordsView,statistics:typeof statisticsView==='function'?statisticsView:recordsView,videos:typeof videoActivityView==='function'?videoActivityView:recordsView,records:recordsView,setup:typeof onboardingView==='function'?onboardingView:recordsView,foundation:typeof foundationView==='function'?foundationView:recordsView,coteachers:coteacherView,curriculum:typeof curriculumView==='function'?curriculumView:recordsView,templates:typeof lessonTemplatesView==='function'?lessonTemplatesView:recordsView,courses:typeof coursesView==='function'?coursesView:recordsView,stage4:typeof stage4View==='function'?stage4View:recordsView,tasks:typeof generalTasksView==='function'?generalTasksView:recordsView}[view] || dashboard)(content)).catch(showError);
 }
 // First screen after teacher login: copy for each menu group's section in the hero.
 const TEACHER_HERO_COPY = {
@@ -2081,6 +2302,15 @@ async function dashboard(parent) {
   const actionBody=el('div');actionBody.setAttribute('aria-live','polite');actionCard.append(actionBody);
   // In the teacher hero the to-do card leads, so it is inside the first screen (the intro and summary follow it).
   if(hero)parent.prepend(actionCard);
+  // z6: 받은 공동 교사 초대가 있을 때만 처리 대기열 위에 한 줄 띠를 둔다. 실패하면 조용히 숨긴다.
+  if(role==='teacher'&&isCloudMode()){
+    api('my-class-invites').then(invites=>{
+      if(stopped||!Array.isArray(invites)||!invites.length||!actionCard.parentNode)return;
+      const banner=el('div',null,{className:'coteacher-banner',role:'status'});
+      add(banner,el('p','공동 교사 초대 '+invites.length+'건이 있습니다.'),button('확인하기',()=>render('coteachers'),true));
+      actionCard.parentNode.insertBefore(banner,actionCard);
+    }).catch(()=>{});
+  }
 
   const split=el('div',null,{className:'dashboard-split'});
   parent.append(split);
@@ -3074,7 +3304,7 @@ async function classView(parent) {
     classForm(classes.length===0);
     const roster=card(parent,'학생 목록 · 공동 학급');
     (await api('students?class_id='+classId)).forEach(s=>roster.append(readRosterRow(s)));
-    empty(roster,'학생 계정과 명부 변경은 대표 교사가 관리합니다. 공동 권한은 우리 반 → 공동 교사·수업 기록에서 확인하세요.');return;
+    empty(roster,'학생 계정과 명부 변경은 대표 교사가 관리합니다. 공동 권한은 우리 반 → 공동 교사에서 확인하세요.');return;
   }
   const member=card(parent,'학생 등록');
   const inline=el('div',null,{className:'inline-form'});
