@@ -51,7 +51,7 @@ const checkNames=[];
 function harness(role='teacher') {
   const ids=new Map(),calls=[],failures=[],renders=[],responses=new Map(),body=new Element('body');body.dataset.role=role;
   for(const id of ['notice','auth','workspace']) ids.set(id,new Element('div'));
-  const document={body,createElement:tag=>new Element(tag),createTextNode:value=>{const text=new Element('#text');text.textContent=value;return text;},getElementById:id=>ids.get(id)||null,querySelector:selector=>body.querySelector(selector)};
+  const document={body,createElement:tag=>new Element(tag),createElementNS:(ns,tag)=>new Element(tag),createTextNode:value=>{const text=new Element('#text');text.textContent=value;return text;},getElementById:id=>ids.get(id)||null,querySelector:selector=>body.querySelector(selector)};
   const context=vm.createContext({document,URL,URLSearchParams,Blob,Date,Map,Set,Event,console,
     location:{origin:'https://school.test',protocol:'https:',hash:'',pathname:'/학생용_프로그램/essay.html'},
     localStorage:{getItem:()=>null,setItem(){}},crypto:{randomUUID:()=> 'test-request-uuid'},

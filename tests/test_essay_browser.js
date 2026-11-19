@@ -61,7 +61,7 @@ function harness(saveRequest,readRequest,role='student',leadingButton=false) {
     elements['login-form'].prepend(eye);
   }
   const intervals=[],timeouts=[],durations=[];
-  const context=vm.createContext({console,document:{body:{dataset:{role}},getElementById:id=>elements[id],createElement:tag=>new Element(tag),createTextNode:text=>{const e=new Element('span');e.textContent=text;return e;}},
+  const context=vm.createContext({console,document:{body:{dataset:{role}},getElementById:id=>elements[id],createElement:tag=>new Element(tag),createElementNS:(ns,tag)=>new Element(tag),createTextNode:text=>{const e=new Element('span');e.textContent=text;return e;}},
     window:{addEventListener(){},removeEventListener(){}},location:{reload(){}},navigator:{onLine:true},confirm:()=>true,appConfirm:async()=>true,appAlert(){},appPrompt:async(_m,o)=>o?.value??'',crypto:{randomUUID:require('node:crypto').randomUUID},
     setTimeout:(fn,ms)=>{timeouts.push(fn);durations.push(ms);return timeouts.length;},clearTimeout(){},setInterval:(fn,ms)=>{intervals.push(fn);durations.push(ms);return intervals.length;},clearInterval(){},
     fetch:async(url,options)=>{

@@ -1195,6 +1195,114 @@ function observationForm(parent,{classId,studentId,studentLabel,onSaved}={}){
 }
 function option(select,value,label) { select.append(el('option',label,{value})); }
 function empty(parent, message) { parent.append(el('p',message,{className:'muted'})); }
+// tg-svg-start: shared SVG graphs (colours come only from essay.css classes) and the 06 student status rows.
+function svgEl(tag, attrs = {}) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  Object.keys(attrs).forEach(key => node.setAttribute(key, String(attrs[key])));
+  return node;
+}
+function svgTitled(svg, label) {
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', label);
+  const title = svgEl('title');
+  title.textContent = label;
+  svg.append(title);
+}
+// parts: [{value, kind}] with kind done|miss|help|empty. One horizontal bar; a zero total draws one empty cell.
+function tgBarSvg(parts, { label = '', width = 120, height = 10 } = {}) {
+  const svg = svgEl('svg', { viewBox: `0 0 ${width} ${height}`, class: 'tg-svg tg-svg-bar', preserveAspectRatio: 'none' });
+  svgTitled(svg, label);
+  const list = (Array.isArray(parts) ? parts : []).map(part => ({ kind: part.kind, value: Math.max(0, Number(part.value) || 0) })).filter(part => part.value > 0);
+  const total = list.reduce((sum, part) => sum + part.value, 0);
+  if (!total) {
+    svg.append(svgEl('rect', { x: 0, y: 0, width, height, rx: 3, class: 'tg-svg-empty' }));
+    return svg;
+  }
+  let x = 0;
+  list.forEach(part => {
+    const w = width * part.value / total;
+    svg.append(svgEl('rect', { x: x.toFixed(2), y: 0, width: w.toFixed(2), height, class: 'tg-svg-' + part.kind }));
+    x += w;
+  });
+  return svg;
+}
+// points: [{x: label text, y: 0..yMax, title}]. A 640x200 line graph with 0/50/100% grid lines.
+function tgLineSvg(points, { label = '', yMax = 1, yLabel = '', xLabel = '' } = {}) {
+  const list = Array.isArray(points) ? points : [];
+  const W = 640, H = 200, left = 40, right = 16, top = 12, bottom = 28;
+  const plotW = W - left - right, plotH = H - top - bottom;
+  const wrap = document.createElement('div');
+  wrap.className = 'tg-svg-wrap';
+  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, class: 'tg-svg tg-svg-line-chart' });
+  svgTitled(svg, label);
+  const yAt = value => top + plotH - plotH * Math.min(1, Math.max(0, (Number(value) || 0) / (yMax || 1)));
+  [[0, '0'], [0.5, '50%'], [1, '100%']].forEach(([ratio, text]) => {
+    const y = top + plotH - plotH * ratio;
+    svg.append(svgEl('line', { x1: left, y1: y, x2: W - right, y2: y, class: 'tg-svg-grid' }));
+    const t = svgEl('text', { x: left - 6, y: y + 4, 'text-anchor': 'end', class: 'tg-svg-axis' });
+    t.textContent = text;
+    svg.append(t);
+  });
+  const xAt = index => list.length === 1 ? left + plotW / 2 : left + plotW * index / (list.length - 1);
+  if (list.length > 1) {
+    svg.append(svgEl('polyline', { points: list.map((p, i) => xAt(i).toFixed(1) + ',' + yAt(p.y).toFixed(1)).join(' '), class: 'tg-svg-line' }));
+  }
+  const showX = index => list.length <= 8 || index === 0 || index === list.length - 1 || index === Math.floor((list.length - 1) / 2);
+  list.forEach((p, index) => {
+    const dot = svgEl('circle', { cx: xAt(index).toFixed(1), cy: yAt(p.y).toFixed(1), r: 4, class: 'tg-svg-dot' });
+    const t = svgEl('title');
+    t.textContent = p.title || (p.x + ' · ' + p.y);
+    dot.append(t);
+    svg.append(dot);
+    if (showX(index)) {
+      const label = svgEl('text', { x: xAt(index).toFixed(1), y: H - 8, 'text-anchor': 'middle', class: 'tg-svg-axis' });
+      label.textContent = p.x;
+      svg.append(label);
+    }
+  });
+  wrap.append(svg);
+  const details = document.createElement('details');
+  details.className = 'tg-svg-table';
+  const summary = document.createElement('summary');
+  summary.textContent = '표로 보기';
+  const table = document.createElement('table');
+  const head = document.createElement('tr');
+  [xLabel || '순서', yLabel || '값', '내용'].forEach(text => { const th = document.createElement('th'); th.textContent = text; head.append(th); });
+  table.append(head);
+  list.forEach(p => {
+    const row = document.createElement('tr');
+    [p.x, String(Math.round((Number(p.y) || 0) / (yMax || 1) * 100)) + '%', p.title || ''].forEach(text => { const td = document.createElement('td'); td.textContent = text; row.append(td); });
+    table.append(row);
+  });
+  details.append(summary, table);
+  wrap.append(details);
+  return wrap;
+}
+// Pure: one row per student. assignments are the class's active assignments, reports a Map (assignment id -> report),
+// helpItems the class's help action items. sortMode 'number' | 'attention'.
+function studentStatusRows(students, assignments, reports, helpItems, sortMode = 'number') {
+  const isSubmitted = s => ['submitted', 'resubmission_complete'].includes(s?.submission_status);
+  const assignmentList = Array.isArray(assignments) ? assignments : [];
+  const helps = (Array.isArray(helpItems) ? helpItems : []).filter(item => item && item.category === 'help' && item.count > 0);
+  const getReport = id => reports && typeof reports.get === 'function' ? reports.get(id) : reports?.[id];
+  const unknown = assignmentList.filter(a => !getReport(a.id)).length;
+  const rows = (Array.isArray(students) ? students : []).map(student => {
+    let total = 0, submitted = 0;
+    assignmentList.forEach(a => {
+      const report = getReport(a.id);
+      const entry = (Array.isArray(report?.students) ? report.students : []).find(s => s.student_id === student.id);
+      if (!entry) return;
+      total++;
+      if (isSubmitted(entry)) submitted++;
+    });
+    const help = helps.filter(item => item.studentId ? item.studentId === student.id : (item.studentName || '') === student.name).length;
+    return { id: student.id, number: student.number, name: student.name, total, submitted, missing: total - submitted, help, unknown };
+  });
+  const byNumber = (a, b) => (Number(a.number) || 0) - (Number(b.number) || 0) || String(a.name).localeCompare(String(b.name), 'ko');
+  rows.sort(sortMode === 'attention' ? (a, b) => b.help - a.help || b.missing - a.missing || byNumber(a, b) : byNumber);
+  return rows;
+}
+// tg-svg-end
 function stamp(value) { return value?new Date(value).toLocaleString('ko-KR'):'—'; }
 const statusNames={not_started:'미시작',draft:'작성 중',submitted:'제출 완료',resubmission_complete:'재제출 완료',revision_allowed:'수정 가능',ungraded:'미채점',grading:'채점 중',graded:'채점 완료',published:'결과 공개',active:'진행 중',scheduled:'배포 예정',closed:'마감',ended:'종료'};
 const status = value => statusNames[value] || value || '미시작';
@@ -1904,6 +2012,8 @@ async function dashboard(parent) {
   let actionFilter='all', actionExpanded=false, actionSortMode='priority';
   const statsByClass=new Map(), statsErrors=[];
   let studentErrors=[];
+  const studentsByClass=new Map();
+  let studentSortMode='number';
   let memberships=0, uniqueStudents=0;
   const analyzeClasses=classList.filter(c=>c.owner===true||(Array.isArray(c.permissions)&&c.permissions.includes('analyze')));
   let setup=null;
@@ -1986,6 +2096,11 @@ async function dashboard(parent) {
   dashboardNote(readinessCard,'처음 한 번 해 두면 좋은 설정입니다.','선생님이 직접 확인하고 저장한 내용입니다. 학교에서 따로 받아야 하는 승인은 학교 안내를 따라 주세요.');
   const readinessBody=el('div');readinessCard.append(readinessBody);
 
+  const studentCard=card(parent,'학생 현황','06 · 학생');
+  studentCard.className+=' dashboard-students-card';
+  dashboardNote(studentCard,'선택한 학급 학생별 제출과 도움 요청입니다.','진행 중인 과제 가운데 이 학생이 대상인 과제의 제출 수와, 아직 끝나지 않은(요청·확인함) 도움 요청 수입니다. 점수와 평가 결과는 이 카드에 보이지 않습니다.');
+  const studentBody=el('div');studentCard.append(studentBody);
+
   const featureCard=card(parent,'기능 영역','05 · 바로가기');
   dashboardNote(featureCard,'영역별 자료와 바로가기입니다.','각 영역의 현재 자료·상태와 기존 화면으로 가는 링크입니다. 메뉴 방문이나 메뉴 존재를 사용량으로 계산하지 않습니다.');
   const featureBody=el('div');featureCard.append(featureBody);
@@ -2002,7 +2117,7 @@ async function dashboard(parent) {
   function showEmpty(host,message){
     host.replaceChildren(el('p',message,{className:'dashboard-empty'}));
   }
-  [summaryBody,actionBody,assignmentBody,learningBody,readinessBody,featureBody].forEach(showLoading);
+  [summaryBody,actionBody,assignmentBody,learningBody,readinessBody,studentBody,featureBody].forEach(showLoading);
 
   const formatNumber=value=>Number(value).toLocaleString('ko-KR');
   const submittedStatus=s=>['submitted','resubmission_complete'].includes(s?.submission_status);
@@ -2487,6 +2602,7 @@ async function dashboard(parent) {
         contextId:request.context_id||'',
         title:request.context_title||'활동',
         studentName:request.student_name||'학생',
+        studentId:request.student_id||'',
         status:request.status||'requested',
         statusLabel:request.status_label||helpStatusLabels[request.status]||'도움 요청',
         active:request.active===true,
@@ -2514,6 +2630,7 @@ async function dashboard(parent) {
       notice(error.message||'도움 요청 목록을 다시 불러오지 못했습니다.',true);
     }
     renderActionCenter();
+    renderStudents();
   }
   async function changeHelpStatus(item,status,trigger){
     const row=trigger.closest?.('.teacher-help-row');
@@ -2671,6 +2788,59 @@ async function dashboard(parent) {
       actionBody.append(retry);
     }
   }
+  const studentSortSelect=el('select',null,{className:'dashboard-student-sort'});
+  studentSortSelect.setAttribute('aria-label','학생 정렬');
+  [['number','번호순'],['attention','먼저 살펴볼 학생']].forEach(([value,text])=>studentSortSelect.append(el('option',text,{value})));
+  studentSortSelect.onchange=()=>{studentSortMode=studentSortSelect.value;renderStudents();};
+  let studentFetch=null;
+  function renderStudents(){
+    if(!classId){showEmpty(studentBody,'위쪽에서 학급을 고르면 학생별 현황이 보입니다.');return;}
+    const roster=studentsByClass.get(classId);
+    if(!roster){
+      if(studentFetch!==classId){
+        studentFetch=classId;
+        const requested=classId;
+        showLoading(studentBody);
+        api('students?class_id='+encodeURIComponent(requested)).then(list=>{
+          if(stopped)return;
+          studentsByClass.set(requested,Array.isArray(list)?list:[]);
+          studentFetch=null;renderStudents();
+        }).catch(error=>{studentFetch=null;if(!stopped&&requested===classId)showDashboardError(studentBody,error.message||'학생 명단을 불러오지 못했습니다.');});
+      }
+      return;
+    }
+    const classAssignments=activeAssignments.filter(a=>a.class_id===classId);
+    const helps=actionItems.filter(item=>item.category==='help'&&item.classId===classId);
+    const rows=studentStatusRows(roster,classAssignments,reports,helps,studentSortMode);
+    if(!rows.length){showEmpty(studentBody,'이 학급에 등록된 학생이 없습니다.');return;}
+    const list=el('div',null,{className:'dashboard-student-list'});
+    list.setAttribute('role','list');
+    rows.forEach(row=>{
+      const line=el('div',null,{className:'dashboard-student-row'});
+      line.setAttribute('role','listitem');
+      const submit=el('div',null,{className:'dashboard-student-submit'});
+      if(row.total===0)submit.append(el('span','진행 중 과제 없음',{className:'muted dashboard-student-none'}));
+      else{
+        const text=`제출 ${row.submitted} / ${row.total}`;
+        submit.append(el('span',text,{className:'dashboard-student-count'}),tgBarSvg([{value:row.submitted,kind:'done'},{value:row.missing,kind:'miss'}],{label:`${row.name} ${text}`}));
+      }
+      if(row.unknown>0)submit.append(el('small','일부 과제 확인 중',{className:'muted dashboard-student-pending'}));
+      const help=el('div',null,{className:'dashboard-student-help'});
+      if(row.help>0){
+        const badge=button('도움 요청 '+row.help,()=>{actionCard.scrollIntoView?.({behavior:'smooth',block:'start'});},true);
+        badge.className='secondary dashboard-student-help-badge';
+        badge.setAttribute('aria-label',`${row.name} 도움 요청 ${row.help}건, 처리 대기열로 이동`);
+        help.append(badge);
+      }else help.append(el('span','없음',{className:'muted'}));
+      line.append(el('span',String(row.number??''),{className:'dashboard-student-number'}),el('strong',row.name,{className:'dashboard-student-name'}),submit,help);
+      list.append(line);
+    });
+    const bar=el('div',null,{className:'dashboard-student-toolbar'});
+    const sortLabel=el('label','정렬 ',{className:'dashboard-student-sort-label'});
+    sortLabel.append(studentSortSelect);
+    bar.append(sortLabel);
+    studentBody.replaceChildren(bar,list);
+  }
   function renderFeatures(){
     const aggregate=aggregateReports();
     const reportPartial=reportErrors.length>0;
@@ -2705,6 +2875,7 @@ async function dashboard(parent) {
     studentResults.forEach((result,index)=>{
       const room=classList[index];
       if(result.status==='fulfilled'&&Array.isArray(result.value)){
+        if(room?.id)studentsByClass.set(room.id,result.value);
         memberships+=result.value.length;
         result.value.forEach(s=>{if(s&&s.id)studentSet.add(s.id);});
       }else studentErrors.push(room?.id||index);
@@ -2830,13 +3001,13 @@ async function dashboard(parent) {
       scopeNote.textContent='학급을 만들고 학생을 등록하면 프로그램 현황이 표시됩니다. 상단의 학급 선택은 상세 화면 이동에 사용됩니다.';
     }
     if(warningParts.length)scopeNote.textContent+=' '+warningParts.join(' · ')+'.';
-    renderSummary();renderActionCenter();renderAssignments();renderLearning();renderReadiness();renderFeatures();
+    renderSummary();renderActionCenter();renderAssignments();renderLearning();renderReadiness();renderStudents();renderFeatures();
     if(hero){const aggregate=aggregateReports();hero.update({loaded:aggregate.loaded>0||activeAssignments.length===0,pending:aggregate.pending,missing:aggregate.missing,students:uniqueStudents});}
   }catch(error){
     if(stopped)return;
     scope.textContent='데이터 범위를 확인하지 못했습니다.';
     scopeNote.textContent='대시보드 데이터를 불러오는 중 오류가 발생했습니다. 현황 새로고침을 눌러 다시 시도해 주세요.';
-    [summaryBody,actionBody,assignmentBody,learningBody,readinessBody,featureBody].forEach(host=>showDashboardError(host,error.message||'현황을 불러오지 못했습니다.'));
+    [summaryBody,actionBody,assignmentBody,learningBody,readinessBody,studentBody,featureBody].forEach(host=>showDashboardError(host,error.message||'현황을 불러오지 못했습니다.'));
   }
 }
 async function classView(parent) {
