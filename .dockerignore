@@ -12,6 +12,7 @@
 !cloud/guardian_portal.py
 !cloud/guardian_routes.py
 !cloud/guardian_engagement.py
+!cloud/guardian_school_life.py
 !cloud/notifications.py
 !cloud/notifications_routes.py
 !cloud/attendance.py
