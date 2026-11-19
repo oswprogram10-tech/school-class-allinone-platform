@@ -51,7 +51,7 @@ const checkNames=[];
 function harness(role='teacher') {
   const ids=new Map(),calls=[],failures=[],renders=[],responses=new Map(),body=new Element('body');body.dataset.role=role;
   for(const id of ['notice','auth','workspace']) ids.set(id,new Element('div'));
-  const document={body,createElement:tag=>new Element(tag),createElementNS:(ns,tag)=>new Element(tag),createTextNode:value=>{const text=new Element('#text');text.textContent=value;return text;},getElementById:id=>ids.get(id)||null,querySelector:selector=>body.querySelector(selector)};
+  const document={body,createElement:tag=>new Element(tag),createElementNS:(ns,tag)=>new Element(tag),createTextNode:value=>{const text=new Element('#text');text.textContent=value;return text;},getElementById:id=>ids.get(id)||null,querySelector:selector=>body.querySelector(selector),addEventListener(){},removeEventListener(){}};
   const context=vm.createContext({document,URL,URLSearchParams,Blob,Date,Map,Set,Event,console,
     location:{origin:'https://school.test',protocol:'https:',hash:'',pathname:'/학생용_프로그램/essay.html'},
     localStorage:{getItem:()=>null,setItem(){}},crypto:{randomUUID:()=> 'test-request-uuid'},
@@ -1021,33 +1021,37 @@ async function test(name,fn){await fn();checkNames.push(name);}
   });
   await test('B17: teacher selects a portfolio work and student can submit a moderated comment',async()=>{
     const h=harness(), view=h.run("$('workspace')"), body=h.context.document.body;
-    h.set('showcase-items',[]);
+    h.set('showcase-exhibitions',[{id:'e1',title:'봄 전시',description:'',starts_on:null,ends_on:null,month_label:'',theme:'green',status:'open',item_count:0,has_cover:false}]);
+    h.set('showcase-items',({params})=>{assert.equal(params.exhibition_id,'e1');return [];});
     h.set('portfolio',{version_trajectories:[{item_id:'v1',assignment_title:'관찰 작품',version:1,excerpt:'학생의 작품'}]});
     h.set('showcase-source-preview',({params})=>{assert.equal(params.student_id,'s1');assert.equal(params.version_id,'v1');return {title:'관찰 작품',content_text:'학생의 작품 원문',source_digest:'digest1'};});
     let saved=null;
     h.set('showcase-item-save',({data})=>{saved=data;return {id:'work1',status:'draft'};});
     await h.run("openUtilityPanel('class-showcase','수업하기','학급 작품 전시실')");await tick();
     const findButton=(root,label)=>{const b=root.querySelectorAll('button').find(n=>n.textContent===label);assert.ok(b,'Missing '+label);return b;};
-    await findButton(view,'새 전시 작품 선정·등록').click();await tick();
+    await findButton(view,'들어가기').click();await tick();   // the wheel is not loaded in this harness: the plain list is used
+    await findButton(view,'작품 걸기').click();await tick();
     const student=body.querySelector('[name="showcaseStudent"]'),work=body.querySelector('[name="showcaseWork"]');
     assert.ok(student && work);student.value='s1';student.onchange();
     await findButton(body,'학생 작품 불러오기').click();await tick();
     work.value='v1';await work.onchange();
     assert.match(body.textContent,/학생의 작품 원문/);
     await findButton(body,'저장').click();await tick();
-    assert.equal(saved.class_id,'c1');assert.equal(saved.student_id,'s1');assert.equal(saved.source_version_id,'v1');
+    assert.equal(saved.class_id,'c1');assert.equal(saved.exhibition_id,'e1');assert.equal(saved.student_id,'s1');assert.equal(saved.source_version_id,'v1');
     assert.equal(saved.source_digest,'digest1');
     assert.ok(!Object.hasOwn(saved,'content_text'));assert.deepEqual(h.failures,[]);
 
     const s=harness('student'), sv=s.run("$('workspace')"), sb=s.context.document.body;
     s.run('classes=[]');s.set('memberships',[{id:'c1',name:'합성 학급'}]);
-    s.set('showcase-items',[{id:'work1',title:'관찰 작품',student_name:'학생',content_preview:'작품'}]);
-    s.set('showcase-item-detail',{title:'관찰 작품',student_name:'학생',content_text:'작품 원문',comments:[]});
+    s.set('showcase-exhibitions',[{id:'e1',title:'봄 전시',description:'',month_label:'',theme:'green',status:'open',item_count:1,has_cover:false}]);
+    s.set('showcase-items',[{id:'work1',title:'관찰 작품',student_name:'학생',content_preview:'작품',media_kinds:[]}]);
+    s.set('showcase-item-detail',{id:'work1',title:'관찰 작품',student_name:'학생',content_text:'작품 원문',comments:[],exhibition_status:'open'});
     let comment=null;s.set('showcase-comment-submit',({data})=>{comment=data;return {id:'comment1',status:'pending',message:'확인 후 게시'};});
     await s.run("openUtilityPanel('class-showcase','내 기록·설정','전시실')");await tick();
-    await findButton(sv,'작품 감상 및 댓글 쓰기').click();await tick();
-    const textarea=sb.querySelector('textarea');assert.ok(textarea);textarea.value='멋진 관찰이에요';
-    await findButton(sb,'댓글 등록').click();await tick();
+    await findButton(sv,'들어가기').click();await tick();
+    await sv.querySelectorAll('button').find(n=>/^관찰 작품/.test(n.textContent)).click();await tick();
+    const textarea=sv.querySelector('textarea');assert.ok(textarea);textarea.value='멋진 관찰이에요';
+    await findButton(sv,'댓글 등록').click();await tick();
     assert.equal(comment.class_id,'c1');assert.equal(comment.showcase_id,'work1');assert.equal(comment.content,'멋진 관찰이에요');
     assert.deepEqual(s.failures,[]);
   });

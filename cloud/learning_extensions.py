@@ -144,6 +144,7 @@ READ_ACTIONS: frozenset[str] = frozenset({
     "interactive-materials-shared",
     "interactive-material-play",
     "showcase-items",
+    "showcase-exhibitions",
     "showcase-item-detail",
     "showcase-source-preview",
     "showcase-media-slides",
@@ -237,6 +238,11 @@ WRITE_ACTIONS: frozenset[str] = frozenset({
     "interactive-material-assign",
     "interactive-material-step",
     "showcase-item-save",
+    "showcase-item-move",
+    "showcase-exhibition-save",
+    "showcase-exhibition-status",
+    "showcase-exhibition-cover",
+    "showcase-exhibition-delete",
     "showcase-item-status",
     "showcase-comment-submit",
     "showcase-comment-moderate",
@@ -301,6 +307,7 @@ COLLECTIONS: tuple[str, ...] = (
     "classShowcaseComments",
     "classShowcaseMedia",
     "classShowcaseUploadSessions",
+    "classExhibitions",
     "classFocusSessions",
 )
 
@@ -656,8 +663,12 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             return self.interactive.get_play_state(actor, q("class_id"), q("material_id"))
 
         # K. Classroom showcase and moderated student comments (B17)
+        if action == "showcase-exhibitions":
+            return self.showcase.exhibitions.list_exhibitions(actor, q("class_id"), q("view") or "active")
         if action == "showcase-items":
-            return self.showcase.list_showcase_items(actor, q("class_id"), q("view") or "active")
+            if not q("exhibition_id"):
+                raise IdentityError("전시회를 골라 주세요.", 400, "EXHIBITION_REQUIRED")
+            return self.showcase.list_showcase_items(actor, q("class_id"), q("view") or "active", q("exhibition_id"))
         if action == "showcase-item-detail":
             return self.showcase.get_showcase_item(actor, q("class_id"), q("showcase_id"))
         if action == "showcase-source-preview":
@@ -876,6 +887,16 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             return self.showcase.save_showcase_item(actor, payload)
         if action == "showcase-item-status":
             return self.showcase.update_showcase_status(actor, payload)
+        if action == "showcase-item-move":
+            return self.showcase.move_showcase_item(actor, payload)
+        if action == "showcase-exhibition-save":
+            return self.showcase.exhibitions.save_exhibition(actor, payload)
+        if action == "showcase-exhibition-status":
+            return self.showcase.exhibitions.update_status(actor, payload)
+        if action == "showcase-exhibition-cover":
+            return self.showcase.exhibitions.set_cover(actor, payload)
+        if action == "showcase-exhibition-delete":
+            return self.showcase.exhibitions.delete_exhibition(actor, payload)
         if action == "showcase-comment-submit":
             return self.showcase.submit_comment(actor, payload)
         if action == "showcase-comment-moderate":
