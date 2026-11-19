@@ -1,0 +1,538 @@
+# 서버형 게임 5종 분리 계획 (2026-11-20)
+
+대상: alley8, donut, pico, edu-runner-3d, eduworld-3d.
+이 문서는 계획이다. 코드는 아직 바꾸지 않았다. 구현은 사용자가 시작하라고 할 때 '방식 A'(이 세션이 카드·검수, 소넷 `card-implementer`가 구현)로 한다.
+
+관련 문서: `game-platform-plan-2026-11-15.md`(브라우저형 게임 6개 이전, P·S·G·T 단계), `../server-game-infrastructure-setup-2026-10-21.md`(서버형 게임 빌드 인프라).
+
+---
+
+## 0. 한눈에 보기
+
+### 사용자가 정한 것 (2026-11-20)
+1. 5종을 모두 옮긴다.
+2. 게임 서버는 평소 0대다. 교사가 마켓에서 설치하고 게임방을 열 때만 그 게임 서버가 켜진다. 처음 열 때 몇 초 느린 것은 괜찮다.
+3. 게임 원본은 `thinkgrow-games` 저장소로 옮기고, API 이미지에서 게임을 뺀다.
+4. EduWorld 3D 자료는 본 앱과 분리하고, 교사 편집·학생 플레이 모두 쓰는 자료만 그때그때 내려받는다.
+5. 설치판(LAN)은 지금 그대로 둔다. 나중에 같은 구조로 맞출 수 있게 계획한다.
+
+### 결론
+- 옮길 길은 이미 있다. 교사 업로드용으로 만든 '서버형 게임' 경로(제출 → 격리 → 검토 → 제한 빌드 → 승인 → 배포 → 설치)가 게임마다 따로 Cloud Run 서비스를 띄우고, 평소 0대로 둔다. 실서버에 빌드 풀·미러 저장소·전용 VPC·외부 통신 차단 방화벽·서비스 계정도 이미 있다.
+- 크기는 문제가 아니다. 자료를 뺀 게임 5종은 모두 패키지 한도(압축 16MB, 풀었을 때 100MB, 파일 500개)에 들어간다.
+- 막히는 것은 구조다. 5종은 "API 컨테이너 안의 자식 프로세스"라는 전제로 짜여 있어서, 그대로는 서버형 경로에서 돌지 않는다. 고칠 곳은 세 군데다.
+  1. **게임 쪽**: 폴더 밖 파일 의존, 옛 인증 헤더, 부모 프로세스와의 상태 저장 통신, 고정 포트, 브라우저 저장소 사용, 방 하나 전제.
+  2. **서버형 경로(관문) 쪽**: 연결이 5분마다 끊김, 학생 이름을 넘기지 않음, 상태를 보관해 주는 기능 없음, 요청마다 Firestore를 여러 번 읽음, 옛 버전 서비스를 지우지 않음.
+  3. **게임 저장소 쪽**: 서버형 게임 자리와 패키지 도구가 없다.
+- EduWorld 자료는 게임 패키지에 넣지 않고 '자료 묶음'으로 따로 올린다. 파일 이름을 내용 해시로 지어 한 번만 올리고, 브라우저는 실행 화면이 대신 받아서 게임에 넘겨준다(4장).
+- 작업은 카드 17장(GAME-V0~V16)이다. V0~V5는 스위치가 꺼진 채 병합할 수 있어 실서버 동작이 바뀌지 않는다. 게임은 쉬운 것부터 하나씩 옮기고, 한 게임씩 실서버에서 전환한 뒤 마지막에 API 이미지에서 뺀다.
+
+### 단계
+
+| 단계 | 카드 | 내용 | 실서버 변화 |
+|---|---|---|---|
+| 1. 측정 | V0 | 확인 못 한 것 4가지를 숫자로 확인 | 없음 (읽기만) |
+| 2. 플랫폼 | V1~V5 | 서버형 경로를 5종이 돌 수 있게 고침 | 없음 (스위치 꺼짐) |
+| 3. 게임 저장소 | V6 | 서버형 게임 자리, 공용 모듈, 패키지 도구, 로컬 시험 관문 | 없음 |
+| 4. 게임 이전 | V7~V11 | donut → alley8 → pico → edu-runner-3d → eduworld-3d | 없음 (저장소 안에서 끝남) |
+| 5. 자료 | V12 | EduWorld 자료 묶음 도구 | 사용자가 버킷 만들고 올림 |
+| 6. 전환 | V13~V14 | 실행 설명서, 예행, 옛 저장 데이터 옮기기 | 사용자가 스위치 켜고 게임별 전환 |
+| 7. 정리 | V15~V16 | API 이미지에서 5종 제거, 문서 | 사용자가 API 재배포 (이미지 약 790MB → 크게 줄어듦) |
+
+---
+
+## 1. 지금 구조 (코드와 실서버에서 확인함)
+
+### 1-1. 엔진 게임 경로 (5종이 지금 도는 길)
+- `cloud/games_runtime.js`가 API 컨테이너의 진입점이다. 파이썬 API(`cloud.api_server`)를 자식으로 띄우고, 자신은 8080에서 관문 노릇을 한다.
+- 5종은 `SPECS`(7~8행)에 있고, `(게임, 학급)`마다 `fork()`로 자식 프로세스를 띄운다(122행). 동시에 최대 4개(`THINKGROW_MAX_GAME_ENGINES`, 62행).
+- 입장: `/engine-launch`(POST 토큰) → 쿠키 `tg_engine_<게임>_<학급>` → `/play/<게임>/class/<학급>/...`.
+- 게임에는 요청마다 `x-classroom-proxy` 헤더를 붙인다. 내용은 `{game, instance, method, path, expires, scope, role, actor_id, display_name}`이고 엔진마다 무작위 비밀값으로 HMAC 서명한다(38~44행). 검증은 `서버/classroom_security.js`(EduWorld는 `server/platform.cjs`).
+- 상태 저장: 5초마다 임대(lease)를 갱신하고 IPC `thinkgrow-snapshot`으로 상태를 받아, 바뀌었으면 `checkpoint`를 부른다(73~84, 131행). `cloud/engine_bridge.py`가 본문을 Cloud Storage `engines/{게임}/{학급}/{무작위}.json`(최대 12MB)에 올리고 Firestore `engineStates`에 위치만 적는다. 다시 띄울 때 `thinkgrow-restore`로 돌려준다.
+- 이미지에 들어가는 것: `cloud/Dockerfile`이 pico·edu-runner-3d에 `npm ci --omit=dev`(Prisma 생성 포함)를 돌리고, 5종 폴더와 EduWorld 폴더 전체를 복사한다. `scripts/firebase_deploy.py` 62~104행이 EduWorld `assets/` 아래 **모든 `.glb`**(6,070개, 1.88GB)를 빌드 소스에 넣는다.
+
+### 1-2. 서버형 게임 경로 (옮겨 갈 길)
+- 상태 흐름(`cloud/server_game_service.py`): 제출 → 격리·정적 검사 → 검토 → 제한 빌드(Cloud Build 전용 풀) → 승인 → 배포 → 교사별 설치.
+- 패키지 규칙(`cloud/server_game_package.py`): zip 16MB, 풀었을 때 100MB, 파일 500개. 엔진은 `node:20`·`node:22`·`python:3.11`·`python:3.12`. 진입 명령은 `node <파일>.js` 또는 `npm start`만. `.so`·`.bin`·`.sh`·`.exe` 등 금지. 비밀값 패턴 검사.
+- 빌드(`cloud/server_game_build.py`): 운영자가 만든 Dockerfile로만 빌드한다. Node는 `npm ci --ignore-scripts --omit=dev`이고 비공개 npm 미러만 쓴다. **설치 스크립트가 돌지 않는다.**
+- 실행(`run-server-game.template.yaml`, `render_server_game_template`): Cloud Run 2세대, `minScale 0`, CPU 1, 메모리 512Mi~1Gi, 시간 제한 최대 300초, 동시 요청 최대 100, 인스턴스 최대 2(기본 1). 전용 VPC로만 나가고 방화벽이 모두 막는다. 서비스 계정 `tg-game-runtime`에는 권한이 없다. 부를 수 있는 것은 API 서비스 계정뿐이다.
+- **서비스는 설치한 교사마다 하나씩 생긴다.** 서비스 이름이 `sha256(교사:모듈:이미지)`에서 나온다(158~159행). 설치할 때 그 교사 몫이 없으면 `_deploy_runtime(doc, teacher_id)`가 만든다(1158~1159행). 그래서 "설치한 교사가 방을 열 때만 켜진다"는 요구와 이미 맞는다.
+- 입장(`cloud/server_game_gateway.js`): 5분짜리 HMAC 입장권 → `/server-game-launch` → 실행 화면(뒤로 가기 링크 + `sandbox="allow-scripts allow-forms"` iframe) → `/api/games/server-sessions/play/<세션 id>/<세션 값>/...` → Cloud Run. 게임에는 ID 토큰과 `x-thinkgrow-context`(`actor_id, role, game_id, class_id, room_code, run_id, version`)를 붙인다. 5초마다 권한을 다시 확인해 방이 닫히면 연결을 끊는다.
+- iframe에는 `allow-same-origin`이 없다. 그래서 게임 화면은 쿠키·`localStorage`·`sessionStorage`·IndexedDB를 쓸 수 없고, `alert`·`confirm`·전체 화면·포인터 잠금·파일 내려받기도 막힌다.
+- 응답은 모두 `no-store`다. 세션 값이 주소에 들어 있어서 게임 파일은 입장할 때마다 다시 받는다.
+
+### 1-3. 실서버 (2026-11-20, 읽기만)
+- API `think-grow-api` 00081: CPU 1, 메모리 2Gi, 동시 요청 80, `minScale 0`·`maxScale 1`, 시간 제한 3600초.
+- 서버형 게임 스위치는 하나도 설정돼 있지 않다(`THINKGROW_SERVER_GAMES_ENABLED`, `..._CONTROL_PLANE_ENABLED`, `THINKGROW_BUILD_ISOLATION_VERIFIED`, `..._NETWORK_ISOLATION_VERIFIED`, `THINKGROW_GAME_SESSION_SECRET` 모두 없음). 검토자 UID는 설정돼 있다.
+- 이미 있는 것
+  - Artifact Registry: `server-game-images`, 미러 `server-game-npm`·`server-game-python`·`server-game-base`·`server-game-tools`
+  - Cloud Build 전용 풀 `thinkgrow-server-game-build`(RUNNING)
+  - VPC `thinkgrow-untrusted-games`, 서브넷 `thinkgrow-untrusted-games-uscentral1`(10.241.0.0/26)
+  - 방화벽 `thinkgrow-game-deny-egress-v4`·`-v6`(태그 `thinkgrow-untrusted-game`, 모두 차단)
+  - 서비스 계정 `tg-server-game-build`, `tg-server-game-ops`, `tg-game-runtime`
+- 인프라 문서(10-21)에 "아직 안 함"으로 적힌 것: 이미지 digest 고정, 합성 빌드로 외부 통신 차단·토큰 비노출 검증, 운영 계정 권한 부여. 지금 끝났는지는 확인하지 못했다(V13에서 확인).
+
+### 1-4. 게임 저장소 `thinkgrow-games`
+- `games/`(브라우저형 6개), `sources/`(빌드가 필요한 게임 소스), `sdk/`(postMessage SDK v1), `tools/`(패키지·검사·로컬 실행 화면), `tests/`. CI 설정은 없다.
+- 서버형 게임 자리는 없다. manifest 스키마는 정해진 9개 필드 밖을 거부하고, 패키저는 `runtime.type: 'static'`만 만든다.
+- 브라우저형 게임 출처는 `connect-src 'none'`이라 WebSocket을 쓸 수 없다. 서버형 5종을 브라우저형 구조에 얹는 길은 없다.
+- zip 제출은 사람이 화면에서 한다(게임 관제실 → 교사 제작 게임 제출). 제출 도구는 없다.
+
+---
+
+## 2. 게임별 정리
+
+### 2-1. 표
+
+| 항목 | alley8 | donut | pico | edu-runner-3d | eduworld-3d |
+|---|---|---|---|---|---|
+| 파일·크기 (자료 제외) | 11개, 0.74MB | 9개, 0.10MB | 9개, 0.12MB | 36개, 0.78MB | 코드 37개 1.25MB + 목록 3.25MB + 내장 GLB 27개 2.6MB ≈ 7.1MB |
+| 패키지 한도 | 맞음 | 맞음 | 맞음 | Prisma를 빼면 맞음 | 자료(1.88GB)를 빼면 맞음 |
+| npm 의존 | 없음 | 없음 | `ws` 1개 | express, socket.io, three, qrcode, **Prisma** | 없음 |
+| 실시간 통신 | 직접 구현한 WebSocket (`/ws/teacher`, `/ws/student`) | SSE `/api/stream` + POST | `ws` 라이브러리 (경로 구분 없음) | Socket.IO | SSE `/api/events` (100ms마다 전체 상태, 15초마다 다시 연결) + POST 명령 |
+| 방 | 프로세스에 방 1개 | 방 여러 개 (6자리 PIN) | 프로세스에 세션 1개, 6모둠 | 방 여러 개 (6자리 코드) | 학급·수업·run |
+| 학생 식별 | `actor_id` + 이름 | `actor_id` | **이름만** | `actor_id` + 이름 | `actor_id` |
+| 재접속 | 서버는 `actor_id`로 이어 줌. 화면은 자동 재접속 없음 | 다시 join하면 합침 | 끊기면 지우고 다시 JOIN. 자동 재접속 없음 | 온라인은 `actor_id`, LAN은 `sessionStorage` 토큰 | EventSource가 자동으로 다시 연결 |
+| 남겨야 할 데이터 | 교사가 바꾼 퀴즈, 학생 진행 | 방(퀴즈는 교사 화면이 보냄) | 세션, 모둠 코드 | 교사가 만든 OX 문제 세트(sqlite `SharedMap`), 방 | 수업(맵)·학급·진행 (`state.json`, 최대 12MB) |
+| 화면이 쓰는 고정 포트 | 8080 | 3000 | 5000 (서버도 `PICO_PORT`만 읽음) | 없음 (경로 접두사 방식) | 없음 |
+| 브라우저 저장소 | `localStorage` | `localStorage` | 없음 | `sessionStorage` (LAN) | 없음 |
+| 폴더 밖 파일 | `서버/classroom_security.js`, `cloud/engine_state.js`, `학생용_프로그램/alley8`, 공용 `qrcode.min.js` | 앞의 둘 + `학생용_프로그램/donut` | 앞의 둘 + `학생용_프로그램/pico`, 공용 `qrcode.min.js` | 앞의 둘, `node_modules/three/build` | 없음 |
+| 외부 주소 | cdnjs three.js 폴백 1곳 | 없음 | 없음 | 없음 | 없음 |
+
+- 학급 확인은 5종 모두 게임이 아니라 관문이 한다. 게임은 관문이 넘긴 신원만 믿는다.
+- 결과(점수)를 본 앱으로 보내는 온라인 경로는 지금도 없다. `/api/results`는 LAN 서버(`서버/game_runtime.py` 328행)만 부른다. 이번 일로 잃는 기능은 없다.
+
+### 2-2. 5종 공통으로 막히는 점
+1. **옛 인증 전제.** `CLASSROOM_GAME_SCOPE`가 없으면 `classroom_security.js`는 모든 요청을 통과시키고 교사 판정을 localhost 쿠키로 한다. 그대로 올리면 인증 없이 열리거나 교사 기능이 막힌다. `x-thinkgrow-context`를 읽도록 바꿔야 한다.
+2. **상태 저장이 IPC다.** 부모 프로세스가 없으니 `engine_state.js`를 쓸 수 없다. 인스턴스가 0대로 줄면 메모리 상태가 사라진다.
+3. **127.0.0.1에만 붙는다.** 온라인 분기가 루프백에 바인딩한다. 컨테이너는 `0.0.0.0:$PORT`여야 한다.
+4. **`/api/health`가 서명을 요구한다**(edu-runner-3d, eduworld-3d). Cloud Run 시작 확인은 헤더 없이 온다.
+5. **화면이 포트·저장소·`alert`에 기댄다.** 샌드박스 iframe에서는 모두 실패한다.
+6. **5분 제한.** Cloud Run 요청 시간 제한이 연결 시간이다. 지금 한도(300초)로는 WebSocket·SSE가 5분마다 끊긴다. alley8·pico 화면에는 자동 재접속이 없다.
+
+### 2-3. 게임별로 막히는 점
+- **alley8**: 방이 하나뿐이다. 서비스가 교사마다 하나라서, 한 교사가 두 학급을 동시에 열면 섞인다.
+- **donut**: 가장 쉽다. 방이 이미 여러 개고 의존성이 없다.
+- **pico**: 방이 하나뿐이다. 학생을 이름으로만 구분해서 같은 이름이 둘이면 겹친다. `ws`를 빌드 때 받아야 해서 5종 가운데 처음으로 npm 미러 경로를 탄다.
+- **edu-runner-3d**: Prisma가 세 번 걸린다. 설치 스크립트가 안 돌아 클라이언트가 생성되지 않고, 엔진 바이너리가 금지 확장자·크기에 걸리고, 컨테이너에는 남는 디스크가 없다. Prisma 호출은 `server.js` 한 파일에 26곳이다. 온라인에서 실제로 필요한 표는 `SharedMap` 하나다(`Session`은 LAN 로그인용, `GameSession`은 쓰기만 하는 기록, `Teacher`는 작성자 키).
+- **eduworld-3d**
+  - 자료 주소가 페이지 기준 상대경로로 6곳에 흩어져 있고(`src/assets.js` 163·195·198·234·249·290행, `src/spaces.js` 13행), `register()`가 `assets/`로 시작하지 않는 주소를 거부한다(33~34행).
+  - 서버도 목록을 읽는다(`src/assets.js` 3행). 맵을 저장할 때 `Assets.has(assetId)`와 충돌 상자로 검증한다. 그래서 게임 컨테이너와 자료 묶음의 목록 버전이 같아야 한다.
+  - 목록 3.25MB를 `no-cache`로 매번 확인한다. 서버형 경로는 압축 없이 `no-store`로 내보내므로, 그대로 두면 입장 때마다 3.25MB를 받는다.
+  - 모델을 한꺼번에 요청하고(동시 제한 없음) 실패하면 다시 시도하지 않는다.
+  - 진입 파일이 `server.cjs`다. 패키지 규칙은 `.js`만 받는다.
+
+---
+
+## 3. 목표 구조
+
+### 3-1. 원칙
+1. **게임은 Google을 모른다.** 게임 컨테이너가 아는 것은 `PORT`, 요청 헤더 하나(`x-thinkgrow-context`), 관문만 부르는 주소 몇 개(`/__thinkgrow/...`)뿐이다. 비밀값·DB·외부 통신이 없다. 이 계약만 지키면 LAN 서버도 나중에 같은 게임 패키지를 띄울 수 있다.
+2. **신원과 학급 확인은 관문이 한다.** 게임은 헤더를 그대로 믿는다. 믿어도 되는 이유는 Cloud Run IAM이 API 서비스 계정만 부르게 막기 때문이다.
+3. **서비스는 지금처럼 교사마다 하나, 인스턴스는 1대.** 방 상태가 메모리에 있으므로 인스턴스가 둘이면 방이 갈린다. 패키지 도구가 `max_instances: 1`을 강제한다.
+4. **방은 학급으로 나눈다.** 게임은 `class_id`별로 방을 따로 두고, `run_id`가 바뀌면(교사가 방을 다시 열면) 새 방으로 시작한다.
+5. **남겨야 할 데이터는 관문이 대신 보관한다.** 지금의 IPC 스냅샷을 HTTP로 옮긴 것이다(3-3).
+6. **한 게임씩 바꾼다.** 게임마다 스위치를 둔다. 마켓 제품이 준비된 게임은 사용자가 스위치를 넘겨 '기본 게임' 목록에서 빼고(마켓에서만 설치), 아직인 게임은 옛 엔진 길로 둔다. 5종이 모두 넘어간 뒤 옛 길을 지운다.
+
+### 3-2. 서버형 게임 계약 v1 (게임 컨테이너가 지킬 것)
+
+| 항목 | 내용 |
+|---|---|
+| 환경 변수 | `PORT`(8080), `NODE_ENV=production`, `THINKGROW_RUNTIME_ISOLATION=1`. 그 밖에는 없다 |
+| 바인딩 | `0.0.0.0:$PORT` |
+| 상태 확인 | `GET /api/health` → 헤더 없이 200 |
+| 신원 | 요청마다 `x-thinkgrow-context` = base64url(JSON). 필드: `actor_id, role, game_id, class_id, room_code, run_id, version`, 그리고 권한이 있으면 `display_name`. 헤더가 없거나 깨졌으면 403 (`/api/health` 제외) |
+| 방 | `class_id`별로 분리. `run_id`가 바뀌면 그 학급의 진행 상태를 새로 시작 |
+| 역할 | `role`은 `teacher`·`student`. 자체 로그인·쿠키·토큰을 쓰지 않는다 |
+| 화면 | 주소는 상대경로. 쿠키·`localStorage`·`sessionStorage`를 쓰지 않는다. 실시간 연결은 끊기면 스스로 다시 붙는다. 신원·기준 경로는 `window.ThinkgrowGame` |
+| 상태 보관 (선택) | manifest `storage.persists_data: true`인 게임만. 아래 3-3 |
+| 자료 묶음 (선택) | manifest `asset_packs`. 화면은 `ThinkgrowGame.assets.load(...)`로 받는다. 4장 |
+
+### 3-3. 상태 보관 계약
+지금 엔진 경로의 `lease`·`checkpoint`(`cloud/engine_bridge.py`)를 거의 그대로 쓰되, 게임과의 통신만 IPC에서 HTTP로 바꾼다.
+
+- 게임이 여는 주소 (관문만 부른다. 관문은 브라우저가 `/__thinkgrow/`로 시작하는 경로를 요청하면 404로 막는다)
+  - `GET /__thinkgrow/state?class_id=…&have=<sha256>` → `{boot_id, loaded, digest, state}`. 바뀐 것이 없으면 304.
+  - `PUT /__thinkgrow/state?class_id=…` → 본문 `{state}`를 복원하고 204.
+- 복원 전 보호: 보관이 필요한 게임은, 그 학급의 복원이 오기 전에는 게임 요청에 `503`과 `x-thinkgrow-state: required`로 답한다. 관문은 이 헤더를 보면 바로 저장본을 넣는다. 빈 상태로 돌다가 좋은 저장본을 덮어쓰는 일을 막는다.
+- 저장 시점: 쓰기 요청(GET·HEAD가 아닌 요청)이 끝난 뒤 1초 안, 연결이 있는 동안 10초마다, 마지막 연결이 끊긴 직후.
+- 저장 위치: 본문은 Cloud Storage `server-game-states/{설치 id}/{학급}/{무작위}.json`(최대 12MB), 위치·해시·fence는 Firestore `serverGameStates/{설치 id}__{학급}`. 설치 id는 `교사 + 모듈`에서 나오므로 버전이 올라가도 데이터가 이어진다.
+- 게임별 쓰임
+  - alley8·donut·pico: 방 상태(지금 스냅샷과 같은 내용)
+  - edu-runner-3d: 문제 세트 + 방. sqlite 파일 대신 JSON
+  - eduworld-3d: `state.json` 내용 그대로 (`store.export()`)
+
+### 3-4. 관문·플랫폼에서 고칠 것
+
+| # | 문제 | 고치는 방법 | 카드 |
+|---|---|---|---|
+| 1 | 연결이 5분마다 끊김 | 실시간 전송을 쓰는 게임은 `timeout_seconds`를 3600까지 허용 | V1 |
+| 2 | 학생 이름이 안 넘어감 | manifest 권한 `identity: "display_name"`이 승인된 게임에만 이름을 넣고, 아니면 별명(`플레이어-xxxx`) | V1 |
+| 3 | `alert`·전체 화면·포인터 잠금·내려받기 막힘 | manifest `ui` 항목으로 신청하고 승인된 것만 iframe에 허용. `allow-same-origin`·`allow-top-navigation`·`allow-popups`는 절대 허용하지 않음 | V1 |
+| 4 | 동시 요청 100 한도가 빠듯할 수 있음 | 한도를 250으로 올림. 값은 V0에서 30명 모의로 잰 뒤 확정 | V1 |
+| 5 | `/__thinkgrow/` 경로가 브라우저에 열려 있음 | 관문에서 차단 | V1 |
+| 6 | 요청마다 권한 확인으로 Firestore를 6~8번 읽음. EduWorld·donut처럼 요청이 잦은 게임은 느려지고 읽기 비용이 붙음 | 세션별 3초 캐시. 방이 닫히면 최대 3초 뒤에 끊김(지금도 5초 주기) | V2 |
+| 7 | 상태 보관 없음 | 3-3 | V3 |
+| 8 | 버전이 오르면 교사마다 새 서비스가 생기고 옛 서비스가 남음. 지우는 코드가 없음 | 업데이트·삭제·승인 회수 때 옛 서비스를 지움. 리전당 서비스 1,000개 한도 때문에 꼭 필요 | V4 |
+| 9 | 5종이 '기본 게임' 목록에 엔진으로 박혀 있음 | 게임별 스위치(`retired_engines`). 넘긴 게임은 기본 목록에서 빠지고 마켓에서만 설치한다 (2026-11-20 결정) | V4 |
+| 10 | 마켓 설치가 30~90초 걸림(서비스 생성) | 화면에 "게임 서버를 준비하는 중" 진행 표시 | V4 |
+| 11 | 자료 묶음을 받을 길 없음 | 4장 | V5 |
+
+### 3-5. 게임 저장소 배치 (`thinkgrow-games`)
+```
+server-games/<id>/        게임 하나 (server.js, public/, manifest.json, package.json, package-lock.json)
+server-kit/               공용 모듈. 패키지 도구가 zip 안 kit/로 복사한다
+  context.js              x-thinkgrow-context 읽기, 403 처리
+  rooms.js                class_id별 방, run_id 바뀌면 초기화
+  state.js                /__thinkgrow/state, 복원 전 503
+  static.js               폴더 밖으로 못 나가는 정적 서빙
+  client/tg-client.js     화면용: 기준 경로, 자동 재접속 소켓·SSE, 메모리 저장소
+tools/package-server.js   서버형 zip 만들기 + 앱 규칙과 같은 검사
+tools/dev-gateway/        로컬 시험 관문 (샌드박스 iframe, 같은 CSP, context 헤더, 경로 접두사, 상태 보관)
+tools/server-manifest.schema.json
+tests/server/             게임별 시험
+```
+- 게임 id는 `tg-alley8`, `tg-donut`, `tg-pico`, `tg-edu-runner-3d`, `tg-eduworld-3d`.
+- 엔진은 `node:22`, 진입 명령은 `node server.js`.
+- 로컬 시험 관문이 핵심이다. 실서버에 올리기 전에 샌드박스·경로 접두사·끊김·재시작을 로컬에서 똑같이 겪게 한다.
+
+### 3-6. 켜지고 꺼지는 흐름
+1. 교사가 마켓에서 설치 → 그 교사 몫의 Cloud Run 서비스가 만들어진다(30~90초, 한 번만). 인스턴스는 0대.
+2. 교사가 방을 열고 입장 → 첫 요청에 인스턴스 1대가 뜬다(Node 작은 이미지라 몇 초). 저장본이 있으면 관문이 넣는다.
+3. 수업 중 → 연결이 있는 동안만 CPU·메모리 요금이 붙는다.
+4. 방을 닫거나 모두 나감 → 마지막 저장. 요청이 없으면 Cloud Run이 인스턴스를 내린다(0대, 요금 0).
+
+### 3-7. LAN(설치판)과의 관계
+- 이번에는 바꾸지 않는다. `교사용_프로그램/<게임>`, `학생용_프로그램/<게임>`, `experiments/eduworld-3d-prototype`, `서버/classroom_security.js`, `게임_서버/`는 앱 저장소에 그대로 남는다. 지우는 것은 **온라인 빌드에 넣는 부분**뿐이다.
+- 그 결과 한동안 사본이 두 벌이다. 규칙: 고치는 곳은 `thinkgrow-games`이고, 앱 저장소 사본은 LAN 전용으로 얼린다(LAN 버그만 고침).
+- 나중에 맞추는 길: LAN 서버(`서버/game_runtime.py`)가 같은 패키지를 `node server.js`로 띄우고, `x-thinkgrow-context`를 붙이고, `/__thinkgrow/state`로 받은 상태를 로컬 파일에 쓴다. 다른 부분은 관문 하나뿐이다. 계약 v1에 Google 전용 요소를 넣지 않는 이유가 이것이다.
+- `/api/results`(LAN의 결과 회수)는 계약에 `GET /__thinkgrow/results` 자리로만 예약해 둔다. 이번에는 구현하지 않는다.
+
+---
+
+## 4. EduWorld 3D 자료 분리
+
+### 4-1. 확인한 사실
+- 자료는 프로젝트가 직접 만든 것이다(numpy 기반 생성 코드). 목록의 license 값은 "internal project asset; not assigned for public redistribution"이다.
+- git에 추적되는 GLB는 6,070개, 1,884MB. 평균 318KB, 중앙값 158KB, 최대 2.9MB, 1MB 넘는 것 385개.
+  - 자연물 2,068개 1,207MB(중앙값 437KB), 건물 1,971개 357MB, 소품 1,967개 314MB, 지형 25개 1.3MB.
+- 텍스처·Draco·meshopt를 쓰지 않는다. 색은 재질 계수와 정점 색이다. 압축 전 정점 데이터라 gzip으로 줄 여지가 있다(재지 않았음, V0).
+- 목록은 3.25MB 한 파일이고 파일 크기·해시가 없다. 맵은 자료를 주소가 아니라 `assetId`로 가리킨다. 맵 하나에 자료를 최대 200개 놓을 수 있다.
+- 미리보기 PNG(11,030개)는 게임이 쓰지 않는다. 올리지 않는다.
+
+### 4-2. 저장 구조: 내용 해시 주소
+```
+gs://<자료 버킷>/
+  blobs/<해시 앞 2자>/<sha256>.glb         모델. 한 번 올리면 바뀌지 않는다
+  blobs/<해시 앞 2자>/<sha256>.json        목록 조각
+  packs/eduworld-library/<버전>/pack.json  이 버전의 조각 목록과 해시
+```
+- 캐시 헤더는 `public, max-age=31536000, immutable`. 주소에 해시가 들어 있어서 내용이 바뀌면 주소가 바뀐다.
+- 버전 폴더에 파일을 통째로 다시 올리는 방식(`…/v2/…glb`)은 쓰지 않는다. 그렇게 하면 버전이 오를 때 바뀌지 않은 6천 개의 주소까지 바뀌어, 모든 브라우저가 다시 받는다. 해시 주소면 바뀐 파일만 새로 올리고 새로 받는다.
+- 올릴 때 gzip으로 저장한다(`Content-Encoding: gzip`). 브라우저가 알아서 푼다. 전송량이 줄어든다.
+
+### 4-3. 목록 나누기
+- `pack.json`: 종류(자연물, 건물, 실내 가구·소품 등 13개)별 조각의 해시와 개수. 몇 KB.
+- 종류별 조각: 그 종류의 항목 전부(지금 26개 열 + `hash`, `bytes`). 교사가 편집기에서 그 종류를 펼칠 때 받는다.
+- 학생은 목록을 받지 않는다. 게임 서버가 수업 데이터를 줄 때 그 맵이 쓰는 항목만 함께 넣어 준다.
+- 게임 서버에는 전체 목록이 들어 있다(맵 검증용). 패키지 도구가 자료 묶음 빌드 결과에서 복사하므로 둘의 버전이 어긋날 수 없다. manifest에 `asset_packs: [{"id": "eduworld-library", "version": "<버전>"}]`로 고정한다.
+
+### 4-4. 내려받는 길: 실행 화면이 대신 받는다
+게임 화면(샌드박스 iframe)이 자료를 직접 받게 하지 않는다. 이유는 둘이다.
+- 보안: 게임 CSP를 다른 주소로 열지 않아도 된다.
+- 캐시: 출처가 없는(`null`) iframe에서는 Chromium 계열이 HTTP 캐시를 다시 쓰지 않을 가능성이 크다(확인 못 함, V0에서 잰다). 그러면 "브라우저가 오래 저장"이 깨진다. 실행 화면은 정상 출처라서 캐시가 된다.
+
+흐름:
+1. 게임이 `ThinkgrowGame.assets.load({hash})`를 부른다(관문이 넣어 주는 스크립트).
+2. 실행 화면(`/server-game-launch`가 주는 부모 문서)이 승인된 자료 묶음 주소에서 `blobs/…/<해시>.glb`를 받는다. 동시 6개로 제한하고, 실패하면 2번 더 시도한다.
+3. 받은 `ArrayBuffer`를 복사 없이 iframe으로 넘긴다(`postMessage` 전송).
+4. 게임은 `EduGLBLoader`의 파싱 부분에 버퍼를 넘긴다.
+
+- 부모는 해시 형식(`[a-f0-9]{64}`)과 `pack.json` 경로만 받는다. 게임이 부모에게 임의 주소를 받게 할 수 없다.
+- 자료 묶음 주소는 방을 열 때 고정한 실행 정보(`runtime_snapshot`)에서 온다. 승인된 manifest의 `asset_packs`와 서버 설정(`cloud/asset_packs.json`)이 맞아야 한다.
+- LAN에서는 같은 `ThinkgrowGame.assets.load`가 로컬 서버의 `assets/…`에서 받게 하면 된다. 게임 코드는 같다.
+
+### 4-5. 버전과 옛 맵
+- 규칙: 자료 묶음의 새 버전은 이전 버전의 `assetId`를 모두 포함해야 한다. 도구가 검사해서 빠진 id가 있으면 실패한다. 못 쓰게 된 자료는 지우지 않고 `deprecated`로 표시한다(편집기 목록에서만 숨김).
+- 크기·충돌 값이 바뀌면 옛 맵이 겹침 오류를 낼 수 있다. 그래서 수업을 저장할 때 `packVersion`을 함께 적고, 검증은 저장 당시 버전이 아니라 "id가 있는지"만 엄격히, 배치 겹침은 새로 저장할 때만 본다.
+- 모델 파일은 해시 주소라서 옛 버전이 가리키던 파일도 계속 남는다.
+
+### 4-6. 한도와 권한
+- 자료 묶음을 만들고 올리는 것은 운영자뿐이다. 교사 업로드 기능은 만들지 않는다.
+- 한도(도구가 검사): 파일 하나 20MB, 묶음 하나 5GB, 확장자 `.glb`와 목록 `.json`만.
+- 교사의 게임 저장 250MB·하루 내려받기 1GB 한도와는 따로다. 공개 저장소는 교사별로 셀 수 없으므로, 대신 프로젝트 예산 알림으로 본다(사용자 설정).
+- 버킷: 읽기 공개, 쓰기는 운영자만, 객체 목록 보기 금지, CORS는 API 주소만 허용.
+
+### 4-7. 비용 추정
+단가는 내 기억(2026년 상반기 기준)이다. 올리기 전에 가격표로 다시 확인한다. 전송은 GB당 약 0.12달러, 저장은 GB당 월 약 0.02달러로 계산했다.
+
+| 항목 | 계산 | 금액 |
+|---|---|---|
+| 저장 | GLB 1.9GB (gzip이면 더 적음) | 월 0.05달러 이하 |
+| 학생 1명, 맵 1개 첫 입장 | 서로 다른 자료 30개 × 0.3MB ≈ 10MB | — |
+| 학급 30명, 작은 맵 (30종) | 0.3GB | 약 0.04달러 |
+| 학급 30명, 보통 맵 (80종) | 0.75GB | 약 0.09달러 |
+| 학급 30명, 가장 큰 맵 (200종, 자연물 위주) | 3GB | 약 0.36달러 |
+
+월 추정 (학급 100개, 학급마다 월 4차시):
+
+| 경우 | 전송량 | 금액 |
+|---|---|---|
+| 캐시가 잘 됨 (맵을 한 달에 한 번 새로 받음) | 75GB | 약 9달러 |
+| 캐시가 전혀 안 됨 (차시마다 다시 받음) | 300GB | 약 36달러 |
+| 캐시 안 됨 + 모두 가장 큰 맵 | 1,200GB | 약 144달러 |
+
+- 학교 공용 기기가 로그아웃 때 캐시를 지우면 "캐시 안 됨"에 가깝다.
+- 이 비용은 새로 생기는 것이 아니다. 지금도 같은 바이트가 API(Cloud Run)를 거쳐 같은 단가로 나간다. 옮기면 API의 CPU와 동시 요청 자리를 쓰지 않게 된다.
+- gzip 저장으로 얼마나 줄어드는지는 V0에서 잰다.
+
+게임 서버 쪽:
+- 인스턴스 1대(CPU 1, 512Mi)가 켜져 있는 동안 초당 약 0.000025달러. 40분 수업 한 번에 약 0.06달러. 쓰지 않으면 0.
+- 빌드는 전용 풀 분당 0.003달러. 게임 하나에 몇 분.
+
+---
+
+## 5. 카드 목록
+
+공통 규칙
+- 카드 파일은 구현을 시작할 때 `docs/game-modules/tasks/GAME-V<번호>.md`로 만든다(게임 저장소 카드는 `thinkgrow-games/docs/tasks/`). 아래 내용이 그 카드의 뼈대다.
+- 브랜치는 `task/GAME-V<번호>-sonnet`, 최신 main에서 가른다. 카드마다 PR 하나.
+- GitHub Actions를 쓸 수 없으므로 카드마다 빠른 확인을 로컬에서 돌리고, V5·V11·V15 뒤에 전체 로컬 CI를 돌린다.
+- 모든 카드에서 하지 않는 것: `cloud/deployment-state.json` 수정, `graphify-out/` 커밋, live 시험 실행(`tests/run_firebase_live.js`, `run_game_execution_live.js`, `run_firebase_preview.js`), 푸시·main 병합(사용자 확인 뒤), 실서버 변경.
+- "LAN 사본"은 `교사용_프로그램/{alley8,donut,pico,edu-runner-3d}`, `학생용_프로그램/{alley8,donut,pico}`, `experiments/eduworld-3d-prototype`, `서버/`, `게임_서버/`를 말한다. V15 전까지 어느 카드도 건드리지 않는다.
+
+### 단계 1. 측정
+
+#### GAME-V0 — 확인 못 한 네 가지를 잰다
+- 목표: 설계가 기대는 가정을 숫자로 확인하고 보고서를 남긴다. 제품 코드는 바꾸지 않는다.
+- 만들 파일: `docs/game-modules/reports/GAME-V0-measure.md`, 임시 스크립트는 `tests/tmp_game_v0/`(커밋하지 않음).
+- 잴 것
+  1. 샌드박스 iframe(`allow-scripts allow-forms`)에서 `immutable` 파일을 두 번째 방문 때 캐시에서 읽는지, 부모 문서에서는 읽는지. 로컬 서버 두 포트로 요청 수를 센다. Chromium과, 할 수 있으면 Safari.
+  2. LAN 사본을 그대로 zip으로 묶어 `inspect_server_package`에 넣었을 때 걸리는 항목(비밀값 패턴 오탐, 금지 확장자, 압축률 10배 규칙). 게임 파일은 읽기만.
+  3. GLB를 종류별로 50개씩 뽑아 gzip 압축률.
+  4. 30명 모의 접속으로 게임 하나에 걸리는 동시 요청 수(`tests/run_engine_capacity_phase2.js` 참고, 로컬).
+- 시험: 보고서에 숫자와 재현 명령이 있을 것.
+- 건드리지 말 것: 게임 파일, `cloud/` 코드.
+- 사용자 할 일: 없음.
+
+### 단계 2. 플랫폼 (앱 저장소, 스위치 꺼진 채 병합)
+
+#### GAME-V1 — 서버형 게임 계약 v1을 관문에 넣는다
+- 목표: 3-4 표의 1~5번.
+- 고칠 파일: `cloud/server_game_package.py`, `cloud/server_game_service.py`, `cloud/server_game_gateway.js`, `cloud/run-server-game.template.yaml`, `tests/test_server_game_pipeline.py`, `tests/test_server_game_gateway.js`, `tests/test_server_game_lifecycle_phase2.py`.
+- 구현 결정
+  - manifest에 `permissions.identity`(`"alias"` 기본, `"display_name"`), `ui`(`modals`, `pointer_lock`, `fullscreen`, `downloads` 각각 참·거짓)를 받는다. 모르는 값은 거부. `normalize_server_manifest`와 승인 기록(`approval.permissions`)에 남긴다.
+  - `resources.timeout_seconds` 상한: `transports`에 `websocket`·`wss`·`sse`가 있으면 3600, 아니면 300. `max_concurrency` 상한 100 → 250(V0 결과로 확정).
+  - `authorize_gateway`가 주는 context에 `display_name`을 넣는다. 승인된 권한이 `display_name`이면 실제 이름(교사·학생), 아니면 `_sdk_alias(run_id, 학생 id)`. 이름을 찾는 방법은 `cloud/engine_bridge.py`의 `_actor`와 같게.
+  - 실행 화면 iframe의 `sandbox`·`allow` 값을 방의 `runtime_snapshot`에 있는 `ui`에서 만든다. `runtime_snapshot`에 `ui`, `identity`를 추가(`cloud/game_service.py` 1989행의 키 목록).
+  - 관문: 경로가 `/__thinkgrow/`로 시작하면 404(`/__thinkgrow_gateway.js`는 그대로).
+- 시험: 권한이 없으면 별명이 가는지, `ui`가 없으면 iframe 속성이 지금과 같은지, `allow-same-origin`이 어떤 입력으로도 들어가지 않는지, 3600초가 실시간 게임에만 통하는지, `/__thinkgrow/state`가 브라우저 경로로 404인지.
+- 건드리지 말 것: `cloud/games_runtime.js`의 엔진 부분, `cloud/engine_bridge.py`, 브라우저형 게임 경로, LAN 사본.
+- 사용자 할 일: 없음. 병합 뒤 평소처럼 API를 배포해도 스위치가 꺼져 있어 동작이 같다.
+
+#### GAME-V2 — 관문 권한 확인을 3초 캐시한다
+- 목표: 요청이 잦은 게임에서 요청마다 Firestore를 읽지 않게 한다.
+- 고칠 파일: `cloud/server_game_gateway.js`, `tests/test_server_game_gateway.js`.
+- 구현 결정
+  - 세션 id별로 `authorize` 결과를 3초 보관한다. 실패는 보관하지 않는다. 최대 2,000건, 넘으면 오래된 것부터 버린다.
+  - ID 토큰도 결과에 들어 있으므로 3초 넘게 쓰지 않는다.
+  - 이미 열린 연결의 5초 재확인은 캐시를 거치지 않고 직접 부른다(방 닫힘을 놓치지 않게).
+- 시험: 3초 안의 요청 100개에 `authorize` 호출 1번, 방을 닫으면 5초 안에 연결이 끊기고 새 요청이 3초 안에 거부되는지.
+- 건드리지 말 것: `authorize_gateway`의 검사 내용.
+- 사용자 할 일: 없음.
+
+#### GAME-V3 — 상태 보관 계약
+- 목표: 3-3.
+- 고칠 파일: `cloud/server_game_gateway.js`, `cloud/server_game_service.py`(또는 새 `cloud/server_game_state.py`), `cloud/api_server.py`(내부 경로 `/internal/server-games/state_load`, `state_save`), `cloud/firestore.rules`(새 컬렉션은 클라이언트 접근 금지), `scripts/firebase_deploy.py`의 `SOURCE_FILES`(새 파일을 만들면), 시험 파일.
+- 구현 결정
+  - 저장·fence·해시 검증은 `EngineBridge.lease`·`renew_lease`·`checkpoint`의 방식을 그대로 따른다. 키만 `{설치 id}__{학급}`.
+  - 대상은 `runtime_snapshot.storage.persists_data`가 참인 방뿐이다(`runtime_snapshot`에 `storage` 추가).
+  - 관문은 응답에 `x-thinkgrow-state: required`가 있으면 저장본을 넣고, 원래 요청은 503 그대로 돌려준다(화면이 다시 시도).
+  - 저장 시점은 3-3과 같다. 본문 상한 12MB.
+  - 게임이 `loaded: false`라고 답한 상태는 절대 저장하지 않는다.
+- 시험(가짜 게임 서버로): 저장 → 서버 재시작 → 복원, 복원 전 요청은 503, 빈 상태가 저장본을 덮지 않음, 다른 학급 상태가 섞이지 않음, 12MB 초과 거부, 관문 두 개가 겹칠 때 fence.
+- 건드리지 말 것: `engineStates`·`engineLeases`와 그 코드.
+- 사용자 할 일: 없음. Firestore 규칙 배포는 다음 정기 배포에 포함.
+
+#### GAME-V4 — 엔진 게임을 게임별로 은퇴시키는 스위치, 마켓 설치 진행 표시, 서비스 정리
+- 목표: 3-4 표의 8~10번. 5종은 마켓에서만 설치한다(2026-11-20 결정).
+- 고칠 파일: `cloud/game_service.py`(`BUILTIN_GAMES`, 기본 목록, 방 열기), `cloud/engine_bridge.py`(입장권 발급에서 은퇴한 게임 거부), `cloud/server_game_service.py`, `cloud/server_game_cloud.py`(서비스 삭제), `scripts/builtin_products.py`, `cloud/site/cloud-games.js`·`cloud-games-ui.js`·`cloud-games.html`과 마켓 설치 화면, 시험 파일, `docs/game-modules/runbooks/builtin-products.md`.
+- 구현 결정
+  - 스위치: Firestore `gamePlatform/builtinProducts.retired_engines`(게임 id 배열, 5종 id만 허용). 쓰는 것은 `scripts/builtin_products.py --retire-engine <id> --project-confirm <프로젝트>`와 `--restore-engine <id>`뿐이다. `--status`에 5종 줄을 추가한다.
+  - 은퇴한 게임은 기본 게임 목록에서 빠지고, 엔진 경로로 새 방을 열 수 없다. 열려 있던 엔진 방과 입장 시도에는 "이 게임은 마켓에서 설치해 쓰도록 바뀌었습니다. 마켓에서 설치한 뒤 방을 다시 열어 주세요."로 답한다.
+  - 은퇴하지 않은 게임은 지금 그대로 엔진 경로다. 문서가 없거나 배열이 비면 전부 지금과 같다.
+  - 마켓에서 서버형 게임을 설치할 때 진행 표시("게임 서버를 준비하는 중입니다. 1분쯤 걸립니다")를 넣고, 실패하면 다시 시도할 수 있게 한다. 설치·방 열기·입장 자체는 이미 있는 서버형 경로(`install_server_game`, `runtime_snapshot`)를 그대로 쓴다.
+  - 서비스 삭제: 설치를 새 버전으로 바꿀 때 그 교사의 옛 서비스, 설치를 지울 때 그 서비스, 승인이 회수될 때 그 제출물에서 나온 서비스. 삭제는 이름이 `tg-game-`으로 시작하고 라벨 `thinkgrow-runtime=isolated-server-game`인 것만. 실패해도 설치 흐름은 막지 않고 감사 기록에 남긴다.
+- 시험: 은퇴 전후의 목록·방 열기·입장, 은퇴를 되돌리면 엔진 경로가 살아나는지, 5종 밖 id 거부, 업데이트 때 옛 서비스 삭제 호출, 삭제 대상 이름·라벨 검사, 스위치 문서가 없으면 전부 지금과 같은지.
+- 건드리지 말 것: 브라우저형 6종의 `BUILTIN_PRODUCT_SOURCES`·`owner_id` 동작, 엔진 경로 코드(지우지 않는다. V15에서 지운다).
+- 사용자 할 일: 없음(전환은 V13).
+
+#### GAME-V5 — 자료 묶음을 실행 화면이 대신 받는다
+- 목표: 4-4.
+- 고칠 파일: `cloud/server_game_gateway.js`(실행 화면, 주입 스크립트), `cloud/server_game_package.py`(`asset_packs` 필드), `cloud/server_game_service.py`(`runtime_snapshot`, 승인 기록), 새 `cloud/asset_packs.json`, `scripts/firebase_deploy.py`의 `SOURCE_FILES`, 시험 파일.
+- 구현 결정
+  - `cloud/asset_packs.json`: `{"eduworld-library": {"base": "https://storage.googleapis.com/<버킷>", "versions": ["1"]}}`. 처음에는 빈 객체. 주소는 `https://storage.googleapis.com/`으로 시작해야 한다.
+  - manifest `asset_packs`는 설정 파일에 있는 id·버전만 통과.
+  - 실행 화면에 nonce가 붙은 스크립트 하나를 넣고 CSP에 `script-src 'nonce-…'`, `connect-src <자료 주소>`를 더한다. 자료 묶음이 없는 게임의 실행 화면은 지금과 글자 하나 다르지 않게.
+  - 부모가 받는 요청: `{type: 'tg-asset', id, hash}` 또는 `{type: 'tg-asset', id, pack}`. `event.source`가 그 iframe인지 확인. 동시 6개, 재시도 2번, 파일 하나 20MB 상한. 응답은 `ArrayBuffer` 전송.
+  - 주입 스크립트에 `ThinkgrowGame.assets.load()`와 `ThinkgrowGame.assets.pack()` 추가.
+- 시험: 해시 형식이 아니면 거부, 다른 창의 메시지 무시, 승인되지 않은 묶음 거부, 자료 묶음 없는 게임의 실행 화면이 그대로인지, 브라우저 시험으로 두 번째 방문 때 자료 요청이 서버에 오지 않는지.
+- 건드리지 말 것: 게임 iframe의 CSP(다른 주소를 열지 않는다).
+- 사용자 할 일: 없음(버킷은 V12).
+
+### 단계 3. 게임 저장소 (`thinkgrow-games`)
+
+#### GAME-V6 — 서버형 게임 자리, 공용 모듈, 패키지 도구, 로컬 시험 관문
+- 목표: 3-5.
+- 만들 파일: `server-kit/**`, `tools/package-server.js`, `tools/server-manifest.schema.json`, `tools/lib/server-rules.js`, `tools/dev-gateway/**`, `server-games/_example/**`, `tests/server/**`, `README.md`·`server-games/README.md`.
+- 구현 결정
+  - `server-kit`은 의존성 없는 CommonJS. 3-2·3-3 계약을 구현한다. LAN을 위해 `state.js`에 "파일 저장" 뒷단을 넣을 자리만 둔다(구현은 나중).
+  - 패키지 도구: zip 맨 위에 `kit/`를 넣고, `manifest.json`을 앱이 받는 모양으로 만든다(`runtime.type: "node_server"`, `engine: "node:22"`, `entrypoint: "node server.js"`, `port: 8080`, `health_path: "/api/health"`, `resources.max_instances: 1`). 같은 입력이면 같은 zip.
+  - 검사는 앱의 `cloud/server_game_package.py`·`server_game_build.py` 규칙을 옮긴다(크기 3종, 금지 확장자, 민감 파일 이름, 비밀값 패턴, lockfile의 `resolved`가 `registry.npmjs.org`인지, 압축률). `tests/rules-parity.test.js`처럼 앱 저장소가 옆에 있으면 상수를 비교한다.
+  - 로컬 시험 관문: 앱 관문과 같은 실행 화면·샌드박스·CSP·경로 접두사·주입 스크립트·context 헤더·상태 보관. 교사 1명과 학생 N명을 주소 한 줄로 흉내 낸다. 게임 서버를 죽였다 살리는 버튼이 있다.
+  - `_example`: SSE 하나, WebSocket 하나, 상태 보관을 쓰는 가장 작은 게임.
+- 시험: `_example`을 패키지 → 검사 통과 → 로컬 시험 관문에서 Playwright로 입장·통신·재시작 뒤 복원.
+- 건드리지 말 것: `games/`, `sources/`, `sdk/`, 브라우저형 패키지 도구.
+- 사용자 할 일: 없음.
+
+### 단계 4. 게임 이전 (`thinkgrow-games`, 쉬운 것부터)
+
+다섯 카드 공통
+- 원본은 앱 저장소 LAN 사본을 복사해 온다. 앱 저장소 쪽은 읽기만 한다.
+- 공통 작업: `classroom_security.js`·`engine_state.js` 의존을 `kit`으로 바꿈, `0.0.0.0:$PORT`, `/api/health` 무조건 200, 방을 `class_id`별로, 교사·학생 판정은 context의 `role`, 화면의 고정 포트·`localStorage`·`sessionStorage`·`alert`·QR·외부 주소 제거, 실시간 연결 자동 재접속, LAN 전용 코드(로컬 IP, 자체 로그인, TLS)는 넣지 않음.
+- 시험 공통: 패키지 검사 통과, 로컬 시험 관문에서 교사 1 + 학생 3으로 한 판, 연결을 끊었다 붙였을 때 이어짐, 서버를 죽였다 살렸을 때 복원, 두 학급이 섞이지 않음.
+- 건드리지 말 것 공통: 앱 저장소 전체, 다른 게임 폴더.
+- 사용자 할 일 공통: 없음(제출은 V13).
+
+#### GAME-V7 — donut
+- 고칠 파일: `server-games/tg-donut/**`, `tests/server/donut.test.js`.
+- 구현 결정: 방 PIN은 유지하되 방을 `class_id` 아래에 둔다. 학생 화면의 `localStorage` 퀴즈 폴백을 지우고 서버가 준 퀴즈만 쓴다. SSE와 POST는 상대경로. `ui`는 신청하지 않는다(쓰는 곳이 있으면 화면 안 알림으로 바꾼다). `identity: "display_name"`.
+
+#### GAME-V8 — alley8
+- 고칠 파일: `server-games/tg-alley8/**`, `tests/server/alley8.test.js`.
+- 구현 결정: 전역 상태(`roomCode`, `quizData`, `students`, `sessionEnded`)를 방 객체로 묶는다. 직접 구현한 WebSocket은 그대로 두고 경로만 상대경로로. 교사·학생 폴더를 `public/teacher`, `public/student`로 합친다. three.min.js의 cdnjs 폴백 삭제. 3D 조작에 포인터 잠금·전체 화면을 쓰면 `ui`에 신청. 화면에 재접속 추가(끊기면 1·2·4초 간격으로 다시 붙고 서버가 `progress`를 다시 보냄).
+
+#### GAME-V9 — pico
+- 고칠 파일: `server-games/tg-pico/**`, `tests/server/pico.test.js`.
+- 구현 결정: `PORT`를 읽는다. 세션·모둠을 방 객체로. 학생 키를 이름에서 `actor_id`로 바꾸고 이름은 표시에만 쓴다. `ws`는 `package.json`·`package-lock.json`에 두고 빌드 때 받는다(lock의 `resolved`가 npmjs인지 도구가 검사). CSV 내려받기를 쓰면 `ui.downloads` 신청. 스튜디오의 맵 JSON 내려받기도 같다.
+
+#### GAME-V10 — edu-runner-3d
+- 고칠 파일: `server-games/tg-edu-runner-3d/**`, `tests/server/edu-runner.test.js`.
+- 구현 결정
+  - Prisma와 sqlite를 뺀다. 문제 세트는 방(학급) 상태 안의 배열로 두고 상태 보관 계약으로 남긴다. `Session`·`GameSession`·자체 로그인 API는 넣지 않는다. 작성자는 context의 교사.
+  - 맵 API 5개(`/api/maps` 등)의 응답 모양은 그대로 둬서 화면 변경을 줄인다. 빈 상태면 샘플 2개를 넣는 것도 그대로.
+  - 의존: `express`, `socket.io`. `three`는 `node_modules`가 아니라 `public/vendor/three/`에 필요한 빌드 파일만 복사해 둔다. `qrcode`는 뺀다.
+  - 화면은 빌드된 `frontend_build`를 쓰되, 소스(`client/`)는 `sources/edu-runner-3d/`에 두고 `build:source`로 다시 만든다. `gamePath`는 `ThinkgrowGame.base_path`를 쓰게 바꾼다. `sessionStorage` 재접속 토큰은 지운다(서버가 `actor_id`로 붙인다).
+  - Socket.IO는 관문의 주입 스크립트가 주소를 고쳐 주는 데 기대지 말고 `path`를 직접 준다.
+- 시험 추가: 문제 세트 만들기 → 서버 재시작 → 남아 있음. Socket.IO가 샌드박스에서 폴링과 WebSocket 둘 다 붙는지.
+
+#### GAME-V11 — eduworld-3d (게임 코드)
+- 고칠 파일: `server-games/tg-eduworld-3d/**`, `tests/server/eduworld.test.js`.
+- 구현 결정
+  - `server.js`가 `server.cjs` 내용을 대신한다(진입 규칙). 비루프백 바인딩 거부 로직은 넣지 않는다. `platform.cjs`의 HMAC 검증을 `kit`으로 바꾼다.
+  - 상태: `store.export()`·복원을 상태 보관 계약에 잇는다. 디스크 `state.json`·lock 파일은 쓰지 않는다.
+  - 자료: 주소를 만드는 6곳을 한 함수로 모으고, 화면은 `ThinkgrowGame.assets.load({hash})`로 받는다. `EduGLBLoader`는 버퍼를 받아 파싱하는 입구를 둔다. `register()`는 `assets/…` 경로 대신 해시를 받는다.
+  - 내장 GLB 27개와 한옥 모델도 자료 묶음에 넣는다(패키지에 GLB를 넣지 않는다).
+  - 목록: 서버는 패키지 안 전체 목록으로 검증한다. 교사 화면은 `pack.json` → 종류별 조각을 필요할 때 받는다. 학생 화면은 수업 응답에 딸려 온 항목만 쓴다.
+  - 수업 저장 때 `packVersion`을 적는다(4-5).
+  - SSE 100ms 전체 상태는 그대로 둔다. 무거우면 V13 예행에서 간격을 조정한다.
+  - manifest: `asset_packs`, `storage.persists_data: true`, `identity: "display_name"`, 필요한 `ui`.
+- 시험 추가: 로컬 시험 관문에 자료 묶음 폴더를 물려서, 자료 5개를 놓은 맵을 교사가 저장 → 학생이 입장해 그 5개만 받는지(요청 수로 확인), 목록 전체를 받지 않는지, 없는 `assetId`는 `ASSET_UNKNOWN`.
+- 앞 작업: V12의 도구가 만든 목록 조각 형식이 필요하다. V12를 먼저 하거나 같이 한다.
+
+### 단계 5. 자료
+
+#### GAME-V12 — EduWorld 자료 묶음 도구
+- 목표: 4-2, 4-3, 4-5, 4-6.
+- 만들 파일(앱 저장소): `scripts/eduworld_asset_pack.py`, `tests/test_eduworld_asset_pack.py`, `docs/game-modules/runbooks/eduworld-asset-pack.md`.
+- 구현 결정
+  - `build`: `experiments/eduworld-3d-prototype/assets`와 목록을 읽어 출력 폴더에 `blobs/`·`packs/`를 만든다. 원본은 읽기만. 해시는 gzip 전 내용 기준. 한도 검사. 이전 버전의 `pack.json`을 주면 id가 빠졌는지 검사.
+  - `plan`: 버킷 목록 파일(사용자가 `gcloud storage ls`로 뽑은 것)과 비교해 새로 올릴 파일만 적은 목록을 만든다. 도구가 직접 올리지는 않는다.
+  - `verify`: 공개 주소에서 무작위 50개를 받아 해시·헤더(`immutable`, gzip, CORS)를 확인. 읽기만.
+  - 게임 저장소용 출력: `server-games/tg-eduworld-3d/`에 넣을 전체 목록(해시·크기 포함)과 `pack` 버전.
+- 시험: 작은 가짜 자료 폴더로 build → 두 번 돌려 결과가 같은지, id 빠짐 검출, 한도 초과 검출, PNG가 나오지 않는지.
+- 건드리지 말 것: `experiments/eduworld-3d-prototype/**`(읽기만), `scripts/firebase_deploy.py`(V15에서).
+- 사용자 할 일 (실행 설명서에 명령을 적는다)
+  1. 버킷 만들기: 지역(7장 5번, 아직 정할 것), 균일 접근 제어, 읽기 공개(`allUsers`에 객체 보기만), 목록 보기 금지, CORS에 API 주소.
+  2. `build` 결과 올리기(약 1.9GB, 6천여 개). 헤더 `Cache-Control`·`Content-Encoding` 지정.
+  3. `verify` 돌리기.
+  4. 프로젝트 예산 알림 설정.
+  5. `cloud/asset_packs.json`에 주소·버전을 적는 PR은 이 세션이 만든다.
+
+### 단계 6. 전환
+
+#### GAME-V13 — 실행 설명서와 예행
+- 목표: 사용자가 실서버에서 할 일을 순서대로 적고, 가짜 게임 하나로 끝까지 한 번 돌려 본다.
+- 만들 파일: `docs/game-modules/runbooks/server-games-separation.md`. 코드 변경은 예행에서 나온 버그 수정만.
+- 설명서에 들어갈 것 (모두 사용자가 한다)
+  1. T5 배포가 끝났는지 확인.
+  2. 인프라 마무리: 이미지 digest 고정(`scripts/provision_server_game_infra.ps1 -ResolvePinnedImageDigests`), 합성 빌드로 외부 통신 차단·토큰 비노출 확인, 운영 계정(`tg-server-game-ops`) 권한과 API 계정의 대리 권한(7장 결정 4: 지금 프로젝트에서 돌린다).
+  3. API 환경 변수: `THINKGROW_GAME_SESSION_SECRET`(Secret Manager), `THINKGROW_SERVER_GAME_OPERATOR_SA`, `..._BUILD_POOL`, `..._BUILD_SA`, `..._BUILD_BUCKET`, `..._ARTIFACT_REPOSITORY`, `..._NPM_REGISTRY`, `..._PYTHON_INDEX`, `..._DOCKERFILE_FRONTEND_IMAGE`, `..._TOKEN_BUILDER_IMAGE`, `..._DOCKER_BUILDER_IMAGE`, `..._BASE_IMAGES`, `THINKGROW_UNTRUSTED_VPC_NETWORK`·`_SUBNET`, 그리고 스위치 네 개(`THINKGROW_SERVER_GAMES_ENABLED`, `..._CONTROL_PLANE_ENABLED`, `THINKGROW_BUILD_ISOLATION_VERIFIED`, `..._NETWORK_ISOLATION_VERIFIED`).
+  4. API 동시 요청 80 → 250 권장(게임 연결이 API를 거친다. 한 학급 30명이 30자리를 계속 차지한다).
+  5. 예행: `_example` 게임을 제출 → 다른 계정으로 검토·빌드·승인·배포 → 설치 → 방 열기 → 학생 입장 → 15분 유지(5분에 끊기지 않는지) → 방 닫기 → 인스턴스 0대 확인 → 서비스 삭제 확인.
+  6. 게임별 전환(donut부터): 게시자 계정으로 zip을 공개로 제출 → 다른 계정으로 검토·빌드·승인·배포(마켓에 자동 게시) → 교사 계정으로 마켓에서 설치 → 실제 기기로 한 판 → `builtin_products.py --retire-engine <id>`로 기본 목록에서 뺌 → 다음 게임.
+  7. 되돌리기: `--restore-engine <id>`로 엔진 경로를 되살린다(V15 전까지). 마켓 제품을 내리려면 승인을 회수한다.
+- 시험: 설명서의 확인 명령이 모두 읽기 전용인지, 변경 명령마다 되돌리는 방법이 있는지.
+- 건드리지 말 것: 실서버(문서만 쓴다).
+
+#### GAME-V14 — 옛 엔진 저장 데이터 옮기기
+- 목표: 실서버 `engineStates`에 남은 교사 데이터(EduWorld 수업, edu-runner 문제 세트 등)를 새 보관소로 옮긴다.
+- 만들 파일: `scripts/migrate_engine_states.py`, 시험, 설명서 한 절.
+- 구현 결정: 기본은 개수만 세는 dry-run(게임별·학급별 건수와 크기만 출력, 내용은 출력하지 않음). `--apply --project-confirm`으로만 쓴다. 학급 소유 교사가 그 게임을 설치했을 때만 옮긴다. edu-runner-3d는 sqlite(base64)에서 `SharedMap`만 꺼내 JSON으로 바꾼다. 옛 데이터는 지우지 않는다. `scripts/migrate_game_products.py`의 틀을 따른다.
+- 시험: 가짜 Firestore·버킷으로 5종 각각, 두 번 돌려도 같은 결과, 설치 안 한 교사 건은 건너뜀.
+- 사용자 할 일: dry-run 결과를 보고 옮길지 정한다. 최근 14일 게임 요청이 3건이라 옮길 것이 없을 수도 있다.
+
+### 단계 7. 정리
+
+#### GAME-V15 — API 이미지에서 5종을 뺀다
+- 앞 조건: 5종 모두 실서버에서 서버형 제품으로 돌고, 사용자가 확인했다.
+- 고칠 파일: `cloud/games_runtime.js`(엔진 부분 삭제, 관문과 파이썬 띄우기만 남김), `cloud/Dockerfile`(게임 복사·`npm ci` 단계 삭제. node 실행 파일은 관문과 검사 도구 때문에 남김), `scripts/firebase_deploy.py`(60~104행의 게임·GLB 항목), `.dockerignore`(129~219행의 게임 항목), `cloud/game_service.py`(`BUILTIN_GAMES`의 엔진 5종 항목과 V4의 `retired_engines` 분기 삭제), `scripts/builtin_products.py`(`--retire-engine`·`--restore-engine` 삭제), `cloud/engine_bridge.py`·`cloud/engine_state.js`·`cloud/api_server.py`의 `/internal/engines/`(삭제), 관련 시험(`tests/test_cloud_games_runtime.js`, `run_bundled_engines_phase2.js`, `run_cloud_engines_browser.js`, `run_engine_capacity_phase2.js`, `run_eduworld_cache_phase2.js`, `run_eduworld_perf_phase2.js`, `test_cloud_eduworld_*`, `test_edu_runner_build_copy.py` 등은 지우거나 LAN용으로 남길지 하나씩 판단).
+- 구현 결정: LAN이 쓰는 파일은 저장소에서 지우지 않는다. 지우는 것은 "온라인 빌드에 넣는 줄"이다. LAN 시험이 같이 쓰는 파일은 남긴다. `engineStates`·`engineLeases`·`engineSessions` 데이터는 지우지 않는다.
+- 시험: `build_source_files()` 결과에 5종 경로·GLB가 없는지, 이미지 빌드 소스 크기, 서버형 게임 시험과 브라우저형 게임 시험 전체, 전체 로컬 CI.
+- 건드리지 말 것: LAN 사본, `서버/`, `게임_서버/`, 브라우저형 게임 경로.
+- 사용자 할 일: API 배포. 배포 뒤 이미지 크기와 5종 한 판씩 확인. 이후 API 메모리(2Gi)를 줄일지는 따로 본다.
+
+#### GAME-V16 — 문서 정리
+- 고칠 파일: `docs/game-modules/game-platform-plan-2026-11-15.md`(완료 기록), `docs/maintenance/modules/game-runtime.md`, `README.md`의 게임 부분, `thinkgrow-games/README.md`, 이 문서의 진행 기록.
+- 내용: 온라인은 서버형 제품, LAN은 사본이라는 것과 사본을 얼린 규칙, 계약 v1, 자료 묶음 새 버전 내는 법.
+
+### 순서와 병렬
+- V0 → (V1, V2, V3는 파일이 겹쳐서 순서대로) → V4 → V5.
+- V6은 V1의 계약만 정해지면 시작할 수 있다. 저장소가 달라서 V2~V5와 나란히 할 수 있다.
+- V7~V10은 V6 뒤에 하나씩. V12는 언제든 가능. V11은 V5·V6·V12 뒤.
+- V13은 V5·V7 뒤에 시작할 수 있다(donut 하나로 전환을 먼저 해 본다).
+- V15는 맨 끝.
+
+---
+
+## 6. 위험과 확인하지 못한 것
+
+| # | 내용 | 대응 |
+|---|---|---|
+| 1 | 샌드박스 iframe에서 HTTP 캐시가 안 될 가능성 (확인 못 함) | 설계가 이미 부모 중계다. V0에서 부모 쪽 캐시를 잰다. Safari는 실제 기기에서 확인 |
+| 2 | 게임 연결이 모두 API를 거친다. API는 동시 80, 인스턴스 1대라 두세 학급이 동시에 하면 찬다 (지금도 같다) | V13에서 동시 요청을 올리라고 권한다. 엔진을 뺀 뒤에는 API 인스턴스를 늘려도 된다(상태 보관에 fence가 있다) |
+| 3 | 전용 서브넷이 /26이라 게임 서버가 동시에 30대쯤까지만 뜬다 | 시범 운영에는 충분. 늘릴 때 서브넷 확장(사용자) |
+| 4 | Cloud Run 서비스는 리전당 1,000개. 교사 × 게임 수만큼 생긴다 | V4에서 옛 서비스 삭제. 교사 200명이 5종을 모두 설치하면 1,000개다. 그 전에 한도 상향을 신청하거나 구조를 다시 본다 |
+| 5 | 인프라 문서의 "아직 안 함" 항목이 지금 끝났는지 모른다 | V13의 첫 단계 |
+| 6 | 인스턴스가 갑자기 죽으면 마지막 저장 뒤의 변경(최대 10초, 쓰기 직후는 1초)을 잃는다 | 받아들인다. 지금 엔진 경로도 5초 주기다 |
+| 7 | 입장할 때마다 게임 파일(약 1MB)을 API를 거쳐 다시 받는다. 주소에 세션 값이 있어서 캐시가 안 된다 | 받아들인다. 커지면 큰 정적 파일도 자료 묶음으로 옮긴다 |
+| 8 | EduWorld가 100ms마다 전체 상태를 보낸다. 30명이면 초당 300건이 API를 지난다 | V13 예행에서 재고 필요하면 간격을 늘린다 |
+| 9 | 사본이 두 벌이라 LAN과 온라인의 게임 동작이 벌어진다 | 규칙으로 막는다(3-7). LAN을 맞추는 일이 늦어질수록 벌어진다 |
+| 10 | 비용 단가는 기억에 기댄 값이다 | 올리기 전에 가격표 확인 |
+
+---
+
+## 7. 결정
+
+### 사용자가 정한 것 (2026-11-20, 이 문서를 쓰면서 물음)
+1. **학생 이름**: 운영자가 낸 5종에만 표시 이름을 게임 서버에 넘긴다. 권한 항목(`identity: "display_name"`)으로 드러나고 검토자가 승인한다. 그 밖의 서버형 게임은 별명만 받는다. → V1
+2. **EduWorld 자료 공개 방식**: 읽기 공개 버킷 + 해시 주소. 주소는 로그인한 사용자에게만 가는 목록에 있다. → V5, V12
+3. **교사 화면**: 5종은 '기본 게임' 목록에서 빼고 마켓에서만 찾아 설치한다. → V4, V13
+4. **프로젝트**: 빌드와 게임 서버는 지금 프로젝트(`schoolclassscorecheck`)에서 돌린다. API 계정에는 운영 계정(`tg-server-game-ops`)을 대리하는 권한만 준다. → V13
+
+### 아직 정할 것
+5. **자료 버킷 지역.** V12에서 버킷을 만들기 전까지 정하면 된다.
+   - (권장) 서울(`asia-northeast3`). 학생 기기와 가깝다. API와 지역이 달라도 자료는 브라우저가 직접 받으므로 상관없다.
+   - `us-central1`. 다른 자원과 같은 곳이지만 내려받기가 느리다.
+
+## 8. 진행 기록
+- 2026-11-20: 계획 작성. 사용자 결정 4건 반영. 구현 시작 전.
