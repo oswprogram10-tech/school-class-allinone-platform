@@ -1996,7 +1996,7 @@ class BackupService:
     def _restore_limit_plan(manifest):
         total_documents = int((manifest.get("totals") or {}).get("documents", 0))
         eligible_media = [entry for entry in manifest.get("media", [])
-                          if entry.get("collection") in {"attachments", "answerMedia", "inquiryFiles", "classShowcaseMedia"}]
+                          if entry.get("collection") in {"attachments", "answerMedia", "inquiryFiles"}]
         media_bytes = sum(int(entry.get("bytes", 0)) for entry in eligible_media)
         blockers = []
         if total_documents > MAX_ACTIVE_RESTORE_DOCUMENTS:
@@ -2061,7 +2061,7 @@ class BackupService:
         pinned_generation_missing = False
         for entry in sorted(manifest.get("media", []), key=lambda item: (item["collection"], item["id"])):
             collection, ident = entry["collection"], entry["id"]
-            if collection not in {"attachments", "answerMedia", "inquiryFiles", "classShowcaseMedia"}:
+            if collection not in {"attachments", "answerMedia", "inquiryFiles"}:
                 media_states[(collection, ident)] = "excluded"
                 media_summary["excluded"] += 1
                 continue
@@ -2226,7 +2226,7 @@ class BackupService:
             media_bucket = self._media_bucket()
             for entry in manifest.get("media", []):
                 collection, ident = entry["collection"], entry["id"]
-                if collection not in {"attachments", "answerMedia", "inquiryFiles", "classShowcaseMedia"}:
+                if collection not in {"attachments", "answerMedia", "inquiryFiles"}:
                     continue
                 path = S.STORAGE_PREFIXES[collection] + ident
                 blob = media_bucket.blob(path)

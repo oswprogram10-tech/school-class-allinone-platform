@@ -97,6 +97,18 @@ class ShowcaseMediaBackupTests(unittest.TestCase):
         self.assertEqual(read(self.media, "inquiryFiles", "if_ok", {
             "file_size": len(ok), "sha256": M.sha256_hex(ok), "storage_path": "inquiry_materials/if_ok"})[0], ok)
 
+    def test_showcase_media_is_not_a_restore_family(self):
+        # Showcase documents are never restored, so their bytes must not be copied back or counted.
+        import cloud.backup_service as BS
+        self.assertNotIn("classShowcaseMedia", BS.RESTORE_COLLECTIONS)
+        many = [{"collection": "classShowcaseMedia", "id": f"m{i}", "bytes": 50 * MB}
+                for i in range(BS.MAX_ACTIVE_RESTORE_MEDIA_OBJECTS + 1)]
+        self.assertIsNone(BS.BackupService._restore_limit_plan({"totals": {"documents": 1}, "media": many}))
+        blocked = BS.BackupService._restore_limit_plan({"totals": {"documents": 1}, "media": many + [
+            {"collection": "answerMedia", "id": "a", "bytes": BS.MAX_ACTIVE_RESTORE_MEDIA_BYTES + 1}]})
+        self.assertEqual(blocked["blockers"], ["media_byte_limit"])
+        self.assertEqual(blocked["media"]["total_in_backup"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()
