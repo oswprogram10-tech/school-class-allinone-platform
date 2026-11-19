@@ -82,23 +82,23 @@ async function stage4View(parent) {
   const delibOutDiv = el('div', null, { style: 'margin-top: 10px;' });
   const renderDeliberation = res => {
       delibOutDiv.replaceChildren();
-      const box = el('div', null, { className: 'card', style: 'background: #fdfefe; border: 1px solid #d1d5db;' });
+      const box = el('div', null, { className: 'card s4-box' });
       box.append(el('div', res.engine_notice || (res.is_simulated ? '합성 시험 모의 응답' : (res.provider_id || 'AI 제공자') + ' 초안'), {
         className: res.is_simulated ? 'badge badge-warning' : 'badge badge-info',
         style: 'margin-bottom: 8px; font-weight: bold; display: inline-block; padding: 4px 8px;'
       }));
       box.append(el('p', res.notice || '교사 검토용 초안입니다. 점수 확정·공개는 별도입니다.', { className: 'muted' }));
       const grid = el('div', null, { className: 'grid', style: 'display: flex; gap: 12px; margin-top: 8px;' });
-      for(const [key,label,color] of [['perspective_a','관점 A','#0056b3'],['perspective_b','관점 B','#28a745']]) {
-        const p=res[key],panel=el('div',null,{className:'card',style:'flex:1;border-top:3px solid '+color});
+      for(const [key,label,color] of [['perspective_a','관점 A','s4-persp-a'],['perspective_b','관점 B','s4-persp-b']]) {
+        const p=res[key],panel=el('div',null,{className:'card s4-persp '+color,style:'flex:1'});
         panel.append(el('h4',label+': '+p.perspective_name),el('p','성취수준: '+p.level,{className:'badge'}),
           el('p','피드백 초안: '+p.feedback,{style:'font-weight:500'}),
           el('p','답안 일치 근거: '+(p.evidence||[]).map(e=>'"'+e+'"').join(', '),{className:'muted'}),
-          el('p','판단 근거: '+p.rationale),el('p','보완점: '+p.limitation,{style:'color:#666'}));
+          el('p','판단 근거: '+p.rationale),el('p','보완점: '+p.limitation,{className:'muted'}));
         grid.append(panel);
       }
       box.append(grid);
-      const formBox=el('div',null,{style:'margin-top:12px;padding:10px;background:#f8fafc;border-radius:6px'});
+      const formBox=el('div',null,{className:'s4-formbox',style:'margin-top:12px'});
       formBox.append(el('strong','교사 확정 및 피드백 수정:'));
       const choiceSelect=field(formBox,'반영할 관점 선택','delib_choice','perspective_a','select');
       option(choiceSelect,'perspective_a','관점 A 채택 ('+res.perspective_a.perspective_name+')');
@@ -143,7 +143,7 @@ async function stage4View(parent) {
   const w26Card = card(wrap, 'AI 일괄 제안 및 AI 사용량');
   w26Card.append(el('p', '제출 답안 미리보기와 학생별 외부 처리 허용을 확인한 뒤 선택한 AI 제공자로 교사용 초안을 만듭니다. 제안은 자동 채점·공개되지 않습니다.'));
 
-  const batchControlBox = el('div', null, { className: 'card', style: 'background: #fdfefe; margin-bottom: 12px;' });
+  const batchControlBox = el('div', null, { className: 'card s4-box', style: 'margin-bottom: 12px;' });
   batchControlBox.append(el('h3', '학급 답안 미리보기 및 AI 제안'));
   const asgnPicker26 = field(batchControlBox, '과제 선택', 'w26_assignment', '', 'select');
   option(asgnPicker26, '', '일괄 제안할 과제를 선택해 주세요');
@@ -201,7 +201,7 @@ async function stage4View(parent) {
     try {
       const metrics = await api('ai-cost-observability?class_id=' + encodeURIComponent(currentClassId));
       costDiv.replaceChildren();
-      const meterBox = el('div', null, { className: 'card', style: 'background: #f9fbfd;' });
+      const meterBox = el('div', null, { className: 'card s4-box' });
       meterBox.append(el('h3', '오늘의 AI 사용 및 비용 현황'));
       meterBox.append(el('p', '총 요청: ' + metrics.today_requests + ' / ' + metrics.daily_limit + '건 (일일 한도)'));
       meterBox.append(el('p', '실제 외부 요청: ' + metrics.real_requests + '건 · 비용: ' + (metrics.real_cost_usd==null?'미산정':'$'+metrics.real_cost_usd) + ' · 모의 시험: ' + metrics.simulated_requests + '건'));
@@ -473,7 +473,7 @@ async function stage4View(parent) {
   const w34Card = card(wrap, '학교생활기록부 교과학습발달상황 문안 생성');
   w34Card.append(el('p', '학생의 실제 답안과 성취수준, 피드백을 기반으로 교육부 초등학교 기재요령에 맞추어 문안을 객관적 사실 위주로 작성합니다.'));
 
-  const moeLinkDiv = el('p', null, { style: 'background: #eef5fc; padding: 8px; border-radius: 6px;' });
+  const moeLinkDiv = el('p', null, { className: 'tl-summary s4-moe' });
   moeLinkDiv.append(el('strong', '공식 기준 연계: '));
   const moeA = el('a', '2026 교육부 학교생활기록부 기재요령 (초등학교) 바로가기', {
     href: 'https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=316&boardSeq=105372&lev=0&m=0302&opType=N&page=1&s=moe',
@@ -481,7 +481,7 @@ async function stage4View(parent) {
     rel: 'noopener noreferrer'
   });
   moeLinkDiv.append(moeA);
-  moeLinkDiv.append(el('p', '교육부 기재요령 원칙: "정확히 이해함", "성실히 참여함" 등 단정적·추측성 표현은 지양하고, 구체적 관찰 행동과 산출물 사실 위주로 기재합니다.', { style: 'margin-top: 4px; color: #1e3a8a; font-size: 0.9em;' }));
+  moeLinkDiv.append(el('p', '교육부 기재요령 원칙: "정확히 이해함", "성실히 참여함" 등 단정적·추측성 표현은 지양하고, 구체적 관찰 행동과 산출물 사실 위주로 기재합니다.', { className: 's4-moe-note', style: 'margin-top: 4px; font-size: 0.9em;' }));
   w34Card.append(moeLinkDiv);
 
   const stuPicker34 = field(w34Card, '학생 선택', 'w34_student', '', 'select');
@@ -509,7 +509,7 @@ async function stage4View(parent) {
       if (draft.evidence_anchors && draft.evidence_anchors.length) {
         dBox.append(el('h4', '문장별 근거 앵커 및 추출 개념'));
         draft.evidence_anchors.forEach(a => {
-          const aBox = el('div', null, { style: 'padding: 6px; margin: 4px 0; background: #fafafa; border-left: 2px solid #0056b3;' });
+          const aBox = el('div', null, { className: 'tl-item s4-anchor' });
           aBox.append(el('p', '문장: ' + a.sentence));
           aBox.append(el('span', '추출 개념: ' + (a.extracted_concept || '-') + ' · 성취수준: ' + (a.level || '-') + ' · 원문 번호: ' + a.source_id, { className: 'muted' }));
           dBox.append(aBox);
@@ -651,7 +651,7 @@ function stage4RetentionCard(parent, currentClassId) {
       polStatusDiv.append(el('p', '현재 정책 상태: ' + statusText + ' · 보존 기간: ' + (pol.retention_days || 365) + '일'));
 
       if (pol.status === 'pending_second_approval') {
-        const confBox = el('div', null, { style: 'background: #fff8e1; padding: 10px; border-radius: 6px; margin: 8px 0;' });
+        const confBox = el('div', null, { className: 's4-warnbox' });
         confBox.append(el('strong', '2차 승인자 확인 (비밀번호 인증)'));
         confBox.append(el('p', '지정된 2차 승인자(' + pol.approver_2 + ')의 계정으로 로그인 후 비밀번호를 입력하여 승인하세요.'));
         const pwField = field(confBox, '2차 승인자 비밀번호', 'app2_pw', '', 'password');
@@ -671,7 +671,7 @@ function stage4RetentionCard(parent, currentClassId) {
       }
 
       if (pol.status === 'approved') {
-        const delBox = el('div', null, { style: 'background: #fdf2f2; padding: 10px; border-radius: 6px; margin: 8px 0;' });
+        const delBox = el('div', null, { className: 's4-dangerbox' });
         delBox.append(el('h4', '보존 기간 경과 데이터 안전 삭제 실행'));
         const prevDel = await api('retention-delete-preview?class_id=' + encodeURIComponent(currentClassId));
         delBox.append(el('p', '만료 기준 일시: ' + stamp(prevDel.cutoff_date)));
@@ -768,7 +768,7 @@ async function studentPortfolioView(parent) {
           item.append(el('span', '작성 중 (미평가)', { className: 'badge' }));
         }
         if (t.evaluation.feedback) {
-          item.append(el('p', '선생님 피드백: ' + t.evaluation.feedback, { style: 'color: #0056b3; margin-top: 4px;' }));
+          item.append(el('p', '선생님 피드백: ' + t.evaluation.feedback, { className: 's4-feedback', style: 'margin-top: 4px;' }));
         }
         wrap.append(item);
       });

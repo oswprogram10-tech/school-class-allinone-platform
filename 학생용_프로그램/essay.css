@@ -6952,3 +6952,17 @@ input[type=file]{max-width:100%;box-sizing:border-box}
 .coteacher-checks .check-field, .coteacher-subjects .check-field { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; margin: 0; padding: 0; min-height: 0; }
 .coteacher-banner { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin: 0 0 var(--tg-space-2); padding: 10px 16px; border: 1px solid var(--tg-accent-text); border-radius: var(--tg-radius-sm); background: var(--tg-accent-soft); color: var(--tg-text); }
 .coteacher-banner p { margin: 0; font-weight: 700; }
+
+/* Z8: stage4 (growth record / school record) cards use theme tokens instead of inline light colours */
+.s4-box { background: var(--tg-surface); color: var(--tg-text); border: 1px solid var(--tg-line); }
+.s4-persp { border-top: 3px solid var(--tg-accent-text); color: var(--tg-text); }
+.s4-persp-b { border-top-color: var(--tg-focus); }
+.s4-formbox { padding: 10px; background: var(--tg-surface-2); color: var(--tg-text); border-radius: var(--tg-radius-sm); }
+.s4-moe { border-radius: var(--tg-radius-sm); }
+.s4-moe a { color: var(--tg-focus); }
+.s4-moe-note { color: var(--tg-text); }
+.s4-anchor { margin: 4px 0; border-left-width: 2px; }
+.s4-warnbox, .s4-dangerbox { padding: 10px; margin: 8px 0; border-radius: var(--tg-radius-sm); color: var(--tg-text); }
+.s4-warnbox { background: var(--tg-warning-soft); border: 1px solid var(--tg-warning); }
+.s4-dangerbox { background: var(--tg-danger-soft); border: 1px solid var(--tg-danger); }
+.s4-feedback { color: var(--tg-focus); }

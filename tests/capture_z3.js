@@ -93,12 +93,13 @@ async function shoot(page, name, width, fixture) {
     assert.equal(await page.locator('span.badge:has-text("성취기준 [4국01-01]")').count(), 1, 'standard badge');
     await page.locator('span.badge:has-text("교사 관찰: 2건")').waitFor({ timeout: 10000 });
     await page.locator('span.badge:text-is("교사만")').first().scrollIntoViewIfNeeded();
-    for (const selector of ['.tl-summary', '.tl-item-summary', '.tl-item span.badge']) {
+    for (const selector of ['.tl-summary', '.tl-item-summary', '.tl-item span.badge', '.s4-moe', '.s4-moe-note', '.s4-moe a']) {
       const ratio = await contrastOf(page, selector);
       assert.ok(ratio >= 4.5, `${name} ${width}px ${colorMode}: ${selector} contrast ${ratio.toFixed(2)} < 4.5`);
     }
     assert.ok(!(await page.locator('text=/verified/').count()), 'no raw English status');
     await page.locator('text=확인 상태: 확인됨').first().waitFor({ timeout: 5000 });
+    await page.locator('.s4-moe').scrollIntoViewIfNeeded();
     await noOverflow(page, width, name);
     return false;
   }
