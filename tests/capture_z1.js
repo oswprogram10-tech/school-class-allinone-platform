@@ -117,6 +117,17 @@ async function shoot(page, name, width) {
   if (name === 'jigsaw-create') {
     await page.evaluate(() => openUtilityPanel('inquiry-jigsaw', '수업', '직소 협동학습'));
     await page.locator('#inq-activityModal:not([hidden])').waitFor({ timeout: 15000 });
+    const geometry = await page.evaluate(() => {
+      const overlay = document.querySelector('#inq-activityModal');
+      const content = overlay.querySelector('.modal-content');
+      const o = overlay.getBoundingClientRect(), c = content.getBoundingClientRect();
+      const hit = document.elementFromPoint(window.innerWidth / 2, Math.max(0, c.top) + 10);
+      return { oTop: o.top, oHeight: o.height, cTop: c.top, cBottom: c.bottom, inner: window.innerHeight, hitInside: Boolean(hit && content.contains(hit)) };
+    });
+    assert.equal(geometry.oTop, 0, 'modal overlay starts at the top of the screen');
+    assert.equal(geometry.oHeight, geometry.inner, 'modal overlay covers the screen');
+    assert.ok(geometry.cTop >= 0 && geometry.cBottom <= geometry.inner, `modal content inside the screen ${JSON.stringify(geometry)}`);
+    assert.ok(geometry.hitInside, 'top menu is not drawn over the modal');
     assert.equal(await page.locator('#inq-formMode').inputValue(), 'jigsaw');
     assert.equal(await page.locator('#inq-jigsawTopicsConfigField').isVisible(), true, 'jigsaw topics field visible');
     assert.equal(await page.evaluate(() => document.activeElement && document.activeElement.id), 'inq-formTitle', 'title focused');

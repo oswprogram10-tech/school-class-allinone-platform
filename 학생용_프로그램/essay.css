@@ -6875,3 +6875,7 @@ body.teacher-work-view #workspace .assignment-bundle-card .assignment-main h3 { 
   .inquiry-view .slide-stage-content-area { flex-direction: column; }
 }
 input[type=file]{max-width:100%;box-sizing:border-box}
+/* Z1: #workspace gets a transform from the workspace-enter animation (fill 'both', ~line 2098) and a
+   backdrop-filter from the teacher glass rule (~line 5880). Either makes #workspace the containing block of the
+   fixed 함께 탐구실 modal, so the dialog is clipped above the screen. Drop both while that modal is open. */
+#workspace:has(.inquiry-view .modal-overlay:not([hidden])){transform:none!important;animation:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
