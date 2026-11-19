@@ -13,7 +13,11 @@ const SITE = path.join(__dirname, '../cloud/site');
 const TYPES = {'.html':'text/html; charset=utf-8', '.mjs':'text/javascript', '.js':'text/javascript', '.css':'text/css',
   '.wasm':'application/wasm', '.json':'application/json', '.txt':'text/plain'};
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
-const SHELL = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>'
+// Real --tg-* values (only the :root custom properties, never tokens.css's global box-sizing reset), so borders render
+// the way they do in the app and a missing box-sizing shows up as horizontal overflow.
+const TOKENS = (fs.readFileSync(path.join(__dirname, '../cloud/site/tokens.css'), 'utf8').match(/:root\s*\{[^}]*\}/) || [''])[0];
+if (!TOKENS.includes('--tg-line')) throw new Error('tokens not loaded');
+const SHELL = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>' + TOKENS + 'body{margin:0}</style></head>'
   + '<body><div id="workspace"></div><div id="notice"></div></body></html>';
 
 function minimalPdf() {

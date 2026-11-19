@@ -79,6 +79,7 @@
   // EXHIBIT: three-step exhibition styles (wheel styles live in cloud-exhibition-wheel.js).
   const exhibitStyle = document.createElement('style');
   exhibitStyle.textContent = `
+    .showcase-app,.showcase-crumbs,.showcase-stage,.showcase-art,.showcase-ex-row,.showcase-wall,.showcase-cell,.showcase-cell-inner,.showcase-viewer,.showcase-viewer-main,.showcase-viewer-label,.showcase-cover-pick,.showcase-cover-preview,.showcase-wall-head,.showcase-detail-body{box-sizing:border-box}
     .showcase-app{display:grid;gap:12px;min-width:0}
     .showcase-crumbs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--tg-text-muted);min-width:0}
     .showcase-crumb{background:none;border:0;padding:4px 2px;font:inherit;color:var(--tg-accent-text);cursor:pointer;text-decoration:underline;overflow-wrap:anywhere;text-align:left}

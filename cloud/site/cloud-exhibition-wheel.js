@@ -72,6 +72,7 @@
 
   // ----------------------------------------------------------------- styles
   const CSS = `
+    .tgx-root,.tgx-stage,.tgx-btn,.tgx-card,.tgx-card-inner,.tgx-label,.tgx-toc,.tgx-toc button,.tgx-list button,.tgx-badge,.tgx-view{box-sizing:border-box}
     .tgx-root{position:relative;display:grid;gap:8px;color:var(--tg-text);font-family:var(--tg-font,inherit);min-width:0}
     .tgx-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
     .tgx-btn{min-height:38px;padding:8px 16px;border:1px solid var(--tg-line);border-radius:999px;background:var(--tg-surface);color:var(--tg-text);font:inherit;font-weight:650;cursor:pointer}

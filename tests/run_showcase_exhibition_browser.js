@@ -31,7 +31,11 @@ const SITE = path.join(__dirname, '../cloud/site');
 const TYPES = {'.html':'text/html; charset=utf-8', '.mjs':'text/javascript', '.js':'text/javascript', '.css':'text/css',
   '.json':'application/json', '.txt':'text/plain'};
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
-const SHELL = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>'
+// Real --tg-* values (only the :root custom properties, never tokens.css's global box-sizing reset), so borders render
+// the way they do in the app and a missing box-sizing shows up as horizontal overflow.
+const TOKENS = (fs.readFileSync(path.join(__dirname, '../cloud/site/tokens.css'), 'utf8').match(/:root\s*\{[^}]*\}/) || [''])[0];
+if (!TOKENS.includes('--tg-line')) throw new Error('tokens not loaded');
+const SHELL = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>' + TOKENS + 'body{margin:0}</style></head>'
   + '<body><div id="workspace"></div><div id="notice"></div></body></html>';
 
 function startServer() {
@@ -144,6 +148,23 @@ function startServer() {
     const noOverflow = async (page, label) => {
       const sizes = await page.evaluate(() => ({scroll:document.documentElement.scrollWidth, client:document.documentElement.clientWidth}));
       assert.ok(sizes.scroll <= sizes.client, `${label} overflows: ${JSON.stringify(sizes)}`);
+      // The page can have slack on its right, so also check every bordered box against its own parent: with
+      // width:100% and no box-sizing:border-box the border pushes it 2px past the parent's content box.
+      const escaped = await page.evaluate(() => {
+        const out = [];
+        for (const node of document.querySelectorAll('.showcase-app *')) {
+          const style = getComputedStyle(node);
+          const parent = node.parentElement;
+          if (!parent || style.position === 'absolute' || style.position === 'fixed' || !(parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth))) continue;
+          const parentStyle = getComputedStyle(parent);
+          if (parentStyle.display.includes('flex') || parentStyle.display.includes('grid')) continue;
+          const inner = parent.getBoundingClientRect().width - parseFloat(parentStyle.paddingLeft) - parseFloat(parentStyle.paddingRight)
+            - parseFloat(parentStyle.borderLeftWidth) - parseFloat(parentStyle.borderRightWidth);
+          if (node.getBoundingClientRect().width > inner + 0.5) out.push(node.className || node.tagName);
+        }
+        return out;
+      });
+      assert.deepEqual(escaped, [], `${label}: bordered boxes wider than their parent`);
     };
     const tocState = page => page.evaluate(() => {
       const toc = document.querySelector('.tgx-toc');
