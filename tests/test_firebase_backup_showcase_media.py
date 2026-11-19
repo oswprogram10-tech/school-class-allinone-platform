@@ -97,6 +97,35 @@ class ShowcaseMediaBackupTests(unittest.TestCase):
         self.assertEqual(read(self.media, "inquiryFiles", "if_ok", {
             "file_size": len(ok), "sha256": M.sha256_hex(ok), "storage_path": "inquiry_materials/if_ok"})[0], ok)
 
+    def test_exhibitions_are_in_scope_and_cover_bytes_are_backed_up(self):
+        rule = S.rule_for("classExhibitions")
+        self.assertEqual(rule.links, ((S.WHERE_CLASS, "class_id"),))
+        self.assertFalse(rule.storage)
+        self.assertEqual(rule.privacy, "class_content")
+        self.assertIn("classExhibitions", S.KNOWN_COLLECTIONS)
+        self.assertTrue(S.validate_coverage())
+        cover = b"RIFF" + (60).to_bytes(4, "little") + b"WEBP" + b"VP8 " + bytes(60)
+        self.db.collection("classExhibitions").document("ex1").set({
+            "id": "ex1", "class_id": "c1", "title": "봄", "status": "open", "theme": "green", "cover_media_id": "sm_cover"})
+        self.db.collection("classExhibitions").document("ex_foreign").set({
+            "id": "ex_foreign", "class_id": "c2", "title": "남의 반", "status": "open", "cover_media_id": None})
+        self.db.collection("classShowcaseItems").document("work1").set({
+            "id": "work1", "class_id": "c1", "exhibition_id": "ex1", "title": "작품", "status": "published"})
+        row = media_row("sm_cover", cover, kind="image", file_name="cover.webp", mime_type="image/webp",
+                        extension=".webp", source="cover", exhibition_id="ex1")
+        row["showcase_id"] = None  # a cover belongs to an exhibition, not to a work
+        self.db.collection("classShowcaseMedia").document("sm_cover").set(row)
+        self.media.put("showcase-media/sm_cover", cover)
+        result = self.run_backup("exhibition-cover")
+        self.assertEqual(result["status"], "complete", result)
+        run = self.db.collection("backupRuns").document(result["run_id"]).get().to_dict()
+        manifest = self.service._load_manifest(run)
+        counts = {item["collection"]: item["expected_documents"] for item in manifest["scope"]["collections"]}
+        self.assertEqual(counts.get("classExhibitions"), 1)  # only this teacher's class
+        entries = [e for e in manifest["media"] if e["collection"] == "classShowcaseMedia"]
+        self.assertEqual([e["id"] for e in entries], ["sm_cover"])
+        self.assertEqual(self.service._read_object(self.backup, entries[0]["object"])[0], cover)
+
     def test_showcase_media_is_not_a_restore_family(self):
         # Showcase documents are never restored, so their bytes must not be copied back or counted.
         import cloud.backup_service as BS

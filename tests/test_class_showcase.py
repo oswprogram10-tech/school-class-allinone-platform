@@ -87,6 +87,24 @@ class TestClassShowcase(unittest.TestCase):
             "class_id": self.other_class_id, "student_id": self.outsider_id, "number": "1", "active": True
         })
 
+        # EXHIBIT: every new work needs an exhibition. These SHOW-era tests hang their works in one open exhibition.
+        self.default_exhibition_id = "ex_default_open"
+        self.db.collection("classExhibitions").document(self.default_exhibition_id).set({
+            "id": self.default_exhibition_id, "class_id": self.class_id, "title": "기본 전시회", "description": "",
+            "starts_on": None, "ends_on": None, "theme": "violet", "cover_media_id": None, "status": "open",
+            "created_at": datetime.now(timezone.utc)})
+
+        def hang_in_default_exhibition(service):
+            save_without_exhibition = service.save_showcase_item
+
+            def save_with_default_exhibition(actor, payload):
+                if not payload.get("showcase_id") and "exhibition_id" not in payload and payload.get("class_id") == self.class_id:
+                    payload = {**payload, "exhibition_id": self.default_exhibition_id}
+                return save_without_exhibition(actor, payload)
+            service.save_showcase_item = save_with_default_exhibition
+        self.hang_in_default_exhibition = hang_in_default_exhibition
+        hang_in_default_exhibition(self.service)
+
     def test_teacher_save_and_publish_item(self):
         saved = self.service.save_showcase_item(self.teacher_actor, {
             "class_id": self.class_id,
@@ -337,6 +355,7 @@ class TestClassShowcase(unittest.TestCase):
         # 1. Write: showcase-item-save
         save_res = self.le_service.write(self.teacher_actor, "showcase-item-save", {
             "class_id": self.class_id,
+            "exhibition_id": self.default_exhibition_id,
             "student_id": self.stu1_id,
             "title": "디스패처 전시 작품",
             "content_text": "통합 디스패처 테스트",
@@ -346,7 +365,8 @@ class TestClassShowcase(unittest.TestCase):
         self.assertEqual(save_res["status"], "published")
 
         # 2. Read: showcase-items
-        items = self.le_service.read(self.stu2_actor, "showcase-items", {"class_id": [self.class_id]})
+        items = self.le_service.read(self.stu2_actor, "showcase-items", {
+            "class_id": [self.class_id], "exhibition_id": [self.default_exhibition_id]})
         self.assertEqual(len(items), 1)
         self.assertEqual(items[0]["id"], showcase_id)
 
@@ -748,6 +768,7 @@ class TestShowcaseMedia(unittest.TestCase):
         video = mp4_bytes(6 * MB)
         bucket = FakeBucket()
         self.svc = ClassShowcaseService(self.identity, bucket_provider=lambda: bucket)
+        self.hang_in_default_exhibition(self.svc)
         media_id = self.upload("영상.mp4", video)["media_id"]
         self.assertFalse(self.svc.blobs)
         row = self.db.collection("classShowcaseMedia").document(media_id).get().to_dict()
@@ -855,9 +876,11 @@ class TestShowcaseMedia(unittest.TestCase):
             "class_id": [self.class_id], "showcase_id": [sid], "media_id": [media_id]})
         self.assertEqual(len(slides["slides"]), 1)
         le.write(self.teacher_actor, "showcase-item-status", {"class_id": self.class_id, "showcase_id": sid, "status": "archived"})
-        archived = le.read(self.teacher_actor, "showcase-items", {"class_id": [self.class_id], "view": ["archived"]})
+        archived = le.read(self.teacher_actor, "showcase-items", {
+            "class_id": [self.class_id], "view": ["archived"], "exhibition_id": [self.default_exhibition_id]})
         self.assertEqual(archived[0]["id"], sid)
-        self.assertEqual(le.read(self.teacher_actor, "showcase-items", {"class_id": [self.class_id]}), [])
+        self.assertEqual(le.read(self.teacher_actor, "showcase-items", {
+            "class_id": [self.class_id], "exhibition_id": [self.default_exhibition_id]}), [])
         from cloud.learning_extensions import READ_ACTIONS, WRITE_ACTIONS, COLLECTIONS
         self.assertIn("showcase-media-slides", READ_ACTIONS)
         self.assertNotIn("showcase-media", READ_ACTIONS)
