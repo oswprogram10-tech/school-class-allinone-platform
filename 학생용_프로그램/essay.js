@@ -2311,6 +2311,18 @@ async function dashboard(parent) {
       actionCard.parentNode.insertBefore(banner,actionCard);
     }).catch(()=>{});
   }
+  // z7-start: 보호자 결석·지각·조퇴 알림이 확인을 기다릴 때만, 위쪽에서 고른 학급 하나만 불러 한 줄 띠를 둔다. 실패하면 조용히 숨긴다.
+  if(role==='teacher'&&isCloudMode()&&classId){
+    const noticeClassId=classId;
+    api('absence-notices?class_id='+encodeURIComponent(noticeClassId)).then(result=>{
+      const waiting=Array.isArray(result?.notices)?result.notices.filter(item=>item.status==='submitted').length:0;
+      if(stopped||!waiting||noticeClassId!==classId||!actionCard.parentNode)return;
+      const banner=el('div',null,{className:'coteacher-banner guardian-notice-banner',role:'status'});
+      add(banner,el('p','보호자 결석·지각·조퇴 알림 '+waiting+'건'),button('출결 화면 열기',()=>{for(const group of arrangeTeacherNav(teacherNavGroups())||[]){const entry=(group.items||[]).find(item=>item.utility==='attendance');if(entry)return openUtilityPanel('attendance',group.label,entry.label);}},true));
+      actionCard.parentNode.insertBefore(banner,actionCard);
+    }).catch(()=>{});
+  }
+  // z7-end
 
   const split=el('div',null,{className:'dashboard-split'});
   parent.append(split);

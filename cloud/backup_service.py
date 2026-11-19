@@ -90,7 +90,7 @@ MAX_IDS_PER_SET = 5000
 # request never has to finish every task. 160 keeps a small headroom above the
 # structural maximum; tests pin the invariant so new scope families are
 # reviewed instead of silently exceeding a guessed cap.
-MAX_TASKS = 164  # EXHIBIT added the classExhibitions family (157 structural links, 7 spare)
+MAX_TASKS = 164  # EXHIBIT added the classExhibitions family; Z7 added guardianAbsenceNotices (158 structural links, 6 spare)
 MAX_QUERY_CHUNK = 30
 MAX_GET_CHUNK = 300
 RETENTION_STATUSES = {"undecided", "confirmed"}

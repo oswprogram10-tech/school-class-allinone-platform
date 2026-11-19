@@ -209,7 +209,8 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
             return dispatch_guardian_route(
                 self, path, settings=settings, identity_provider=identity,
                 service_provider=services.guardian_portal, account_setup_provider=account_setup,
-                engagement_provider=services.guardian_engagement)
+                engagement_provider=services.guardian_engagement,
+                school_life_provider=services.guardian_school_life)
 
         def notifications_route(self, path):
             return dispatch_notifications_route(
@@ -220,7 +221,8 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
         def attendance_route(self, path):
             return dispatch_attendance_route(
                 self, path, settings=settings, identity_provider=identity,
-                service_provider=services.attendance)
+                service_provider=services.attendance,
+                school_life_provider=services.guardian_school_life)
 
         def identity_error(self, error):
             if hasattr(error, "status"):
@@ -565,7 +567,7 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                 return
             elif path.startswith("/api/essay/") and self.growth_timeline_route(path):
                 return
-            elif path.startswith("/api/essay/attendance") and self.attendance_route(path):
+            elif (path.startswith("/api/essay/attendance") or path.startswith("/api/essay/absence-notice")) and self.attendance_route(path):
                 return
             elif path.startswith("/api/essay/") and self.ai_authoring_route(path):
                 return

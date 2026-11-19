@@ -10,7 +10,12 @@
     .attendance-list{display:grid;gap:8px;margin-top:14px}.attendance-row{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:12px;align-items:center;padding:9px 11px;border:1px solid var(--tg-line);border-radius:9px;background:var(--tg-surface-2);color:var(--tg-text)}
     .attendance-row strong{font-size:14px}.attendance-row small{display:block;color:var(--tg-text-muted);font-weight:400}.attendance-row select{width:100%}
     .attendance-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-    @media(max-width:640px){.attendance-row{grid-template-columns:1fr}.attendance-card{padding:16px}}
+    .attendance-badge{display:inline-block;margin-top:4px;padding:2px 10px;border:1px solid var(--tg-accent-text);border-radius:999px;background:var(--tg-accent-soft);color:var(--tg-text);font-size:12px;font-weight:700}
+    .attendance-notices{display:grid;gap:8px;margin-top:12px}
+    .attendance-notice{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:9px 11px;border:1px solid var(--tg-line);border-radius:9px;background:var(--tg-surface-2);color:var(--tg-text)}
+    .attendance-notice strong{font-size:14px}.attendance-notice small{display:block;color:var(--tg-text-muted);font-weight:400;overflow-wrap:anywhere}
+    .attendance-notice-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+    @media(max-width:640px){.attendance-row{grid-template-columns:1fr}.attendance-card{padding:16px}.attendance-notice{grid-template-columns:1fr}.attendance-notice-actions{justify-content:flex-start}}
   `;
   document.head.append(style);
 
@@ -59,6 +64,11 @@
     if(!activeClasses.length){card(root,'학급이 없습니다','먼저 학급과 학생을 등록해 주세요.');return;}
     if(!classId||!activeClasses.some(item=>item.id===classId)){empty(root,'위쪽에서 학급을 골라 주세요.');return;}
     const roomId=classId;
+    // z7: 보호자가 보낸 결석·지각·조퇴 알림. 버튼을 누르기 전에는 출결 값을 바꾸지 않는다.
+    const noticeCard=card(root,'보호자 알림','보호자가 알린 결석·지각·조퇴입니다. 출결 기록에는 선생님이 \'출결에 반영\'을 누를 때만 들어갑니다.');
+    const noticeList=el('div',null,{className:'attendance-notices'});noticeCard.append(noticeList);
+    let notices=[];
+    let noticeToken=0;
     const controls=card(root,'날짜');
     const row=el('div',null,{className:'attendance-controls'});controls.append(row);
     const dateInput=el('input',null,{type:'date',value:todayKst(),max:todayKst()});
@@ -72,6 +82,7 @@
     const saveButton=button('출결 참고 기록 저장',()=>save().catch(showError));saveButton.disabled=true;actions.append(saveButton);
     const statusSelects=new Map();
     const revisions=new Map();
+    const studentWho=new Map();
     let loadToken=0;
     let currentView=null;
     let saving=false;
@@ -83,6 +94,85 @@
       saveButton.disabled=true;
     }
 
+
+    const NOTICE_STATE={submitted:'확인 전',acknowledged:'확인함',applied:'반영됨'};
+    function noticeLine(item){
+      return (item.kind_label||'알림')+(item.time?' '+item.time:'');
+    }
+    // 그날 출결 표의 학생 줄에 작은 배지만 붙인다. 출결 값(select)은 건드리지 않는다.
+    function paintBadges(){
+      for(const [studentId,who] of studentWho){
+        for(const old of Array.from(who.querySelectorAll?who.querySelectorAll('.attendance-badge'):[]))old.remove();
+        for(const item of notices){
+          if(item.student_id!==studentId||item.date!==dateInput.value)continue;
+          who.append(el('span','보호자 알림: '+(item.kind_label||'알림')+'('+(NOTICE_STATE[item.status]||item.status)+')',{className:'attendance-badge'}));
+        }
+      }
+    }
+    function drawNotices(message){
+      noticeList.replaceChildren();
+      if(message){noticeList.append(el('p',message,{className:'utility-help'}));return;}
+      const open=notices.filter(item=>item.status==='submitted'||item.status==='acknowledged');
+      if(!open.length){noticeList.append(el('p','지금 확인할 보호자 알림이 없습니다.',{className:'utility-help'}));return;}
+      const today=todayKst();
+      for(const item of open){
+        const row=el('div',null,{className:'attendance-notice'});
+        row.setAttribute('data-notice-id',item.id);
+        const text=el('div');
+        text.append(el('strong',(item.student_name||'학생')+' · '+noticeLine(item)));
+        text.append(el('small',item.date+(item.date>today?' (아직 지나지 않은 날짜)':'')+(item.note?' · '+item.note:'')+' · '+(item.status==='submitted'?'확인 전':'확인함')));
+        const actions=el('div',null,{className:'attendance-notice-actions'});
+        if(item.status==='submitted')actions.append(button('확인',()=>acknowledgeNotice(item).catch(showError),true));
+        if(item.date<=today)actions.append(button('출결에 반영',()=>applyNotice(item).catch(showError)));
+        row.append(text,actions);noticeList.append(row);
+      }
+    }
+    async function loadNotices(){
+      const token=noticeToken+=1;
+      try{
+        const data=await api('absence-notices?class_id='+encodeURIComponent(roomId));
+        if(token!==noticeToken)return;
+        notices=Array.isArray(data.notices)?data.notices:[];
+        drawNotices();
+      }catch(error){
+        if(token!==noticeToken)return;
+        notices=[];drawNotices('보호자 알림을 불러오지 못했습니다.');
+      }
+      paintBadges();
+    }
+    async function acknowledgeNotice(item){
+      try{
+        await api('absence-notice-ack',{id:item.id,revision:item.revision});
+        notice('보호자 알림을 확인했습니다. 출결 기록은 바뀌지 않았습니다.');
+      }catch(error){
+        if(error.code==='NOTICE_REVISION_CONFLICT'){notice('알림 상태가 바뀌었습니다. 최신 내용을 다시 불러왔습니다.');}
+        else throw error;
+      }
+      await loadNotices();
+    }
+    async function applyNotice(item){
+      // 출결 화면이 읽은 값(revision)을 그대로 보내야 다른 창의 변경을 덮어쓰지 않는다.
+      const day=await api('attendance?class_id='+encodeURIComponent(roomId)+'&date='+encodeURIComponent(item.date));
+      const row=(day.students||[]).find(student=>student.student_id===item.student_id);
+      if(!row)throw new Error('현재 학급 학생만 출결에 반영할 수 있습니다.');
+      const current=row.status_label||'미기록';
+      const question=(item.student_name||'학생')+' 학생의 '+item.date+' 출결을 "'+(item.kind_label||'')+'"(으)로 반영할까요?';
+      const lines=[question,'','현재 기록: '+current,'학교의 공식 출결 시스템에는 반영되지 않습니다.'];
+      if(!await appConfirm(lines.join(String.fromCharCode(10)),{okLabel:'반영'}))return;
+      try{
+        const result=await api('absence-notice-apply',{id:item.id,revision:item.revision,attendance_revision:row.revision||0});
+        notice(result.message||'출결 참고 기록에 반영했습니다.');
+      }catch(error){
+        if(error.code==='ATTENDANCE_REVISION_CONFLICT'||error.code==='NOTICE_REVISION_CONFLICT'){
+          notice('다른 창에서 먼저 바뀌었습니다. 최신 내용을 다시 불러왔습니다. 확인한 뒤 다시 반영해 주세요.');
+        }else throw error;
+      }
+      await loadNotices();
+      dateInput.value=item.date;
+      invalidateView();
+      await load();
+    }
+
     async function load() {
       if(!dateInput.value)throw new Error('날짜를 선택해 주세요.');
       const token=loadToken+=1;
@@ -91,7 +181,7 @@
       // A late response from a previous class or date must not touch the current screen.
       if(token!==loadToken||requested!==selectionKey())return;
       currentView={key:requested,data};
-      list.replaceChildren();statusSelects.clear();revisions.clear();
+      list.replaceChildren();statusSelects.clear();revisions.clear();studentWho.clear();
       if(!data.students?.length){list.append(el('p','현재 학급에 활성 학생이 없습니다.',{className:'utility-help'}));saveButton.disabled=true;return;}
       for(const student of data.students){
         const item=el('div',null,{className:'attendance-row'});
@@ -101,11 +191,13 @@
         if(!student.status)option(select,'','미기록');
         for(const status of data.statuses||[])option(select,status.value,status.label);
         select.value=student.status||'';
+        studentWho.set(student.student_id,who);
         statusSelects.set(student.student_id,select);
         revisions.set(student.student_id,student.revision||0);
         item.append(who,select);list.append(item);
       }
       saveButton.disabled=false;
+      paintBadges();
     }
 
     async function save() {
@@ -138,6 +230,7 @@
     }
 
     dateInput.addEventListener('change',onSelectionChange);
+    loadNotices();
     await load();
   }
 })();
