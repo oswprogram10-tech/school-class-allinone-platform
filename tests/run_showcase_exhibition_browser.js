@@ -6,7 +6,26 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
+const zlib = require('node:zlib');
 const {chromium} = require('playwright');
+
+// A plain PNG of the given size (solid colour), built here so no picture file is needed.
+function solidPng(width, height) {
+  const crcTable = Array.from({length:256}, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+  const crc = buffer => { let c = 0xffffffff; for (const byte of buffer) c = crcTable[(c ^ byte) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+  const chunk = (type, data) => {
+    const body = Buffer.concat([Buffer.from(type), data]);
+    const out = Buffer.alloc(8 + data.length + 4);
+    out.writeUInt32BE(data.length, 0); body.copy(out, 4); out.writeUInt32BE(crc(body), 8 + data.length);
+    return out;
+  };
+  const header = Buffer.alloc(13);
+  header.writeUInt32BE(width, 0); header.writeUInt32BE(height, 4); header[8] = 8; header[9] = 2;
+  const row = Buffer.alloc(1 + width * 3);
+  for (let x = 0; x < width; x++) { row[1 + x * 3] = 200; row[2 + x * 3] = 120; row[3 + x * 3] = 60; }
+  const raw = Buffer.concat(Array.from({length:height}, () => row));
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', header), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
+}
 
 const SITE = path.join(__dirname, '../cloud/site');
 const TYPES = {'.html':'text/html; charset=utf-8', '.mjs':'text/javascript', '.js':'text/javascript', '.css':'text/css',
@@ -112,6 +131,7 @@ function startServer() {
           if (action === 'showcase-item-save') { exhibitionDb.saved.push(data); return {id:'new1', status:data.status, media_count:0}; }
           if (action === 'showcase-item-move') { exhibitionDb.moved.push(data); return {id:data.showcase_id, exhibition_id:data.exhibition_id}; }
           if (action === 'showcase-exhibition-save') return {id:'e9', title:data.title, status:'draft', theme:data.theme, month_label:''};
+          if (action === 'showcase-exhibition-cover') return {id:data.exhibition_id, has_cover:!data.clear};
           if (action === 'showcase-comment-submit') return {id:'m1', status:'pending', message:'선생님 확인 후 게시됩니다.'};
           throw new Error('Unexpected synthetic API: ' + action);
         };
@@ -205,6 +225,37 @@ function startServer() {
     await teacher.getByRole('button', {name:'저장', exact:true}).click();
     await teacher.getByText('전시 작품을 저장했습니다!').waitFor();
     assert.equal(await teacher.evaluate(() => exhibitionDb.saved[0].exhibition_id), 'e2');
+    // cover: a big picture is shrunk in the browser to a webp of at most 480px on the long side and 300KB
+    await teacher.getByRole('button', {name:'표지 정하기'}).click();
+    await teacher.locator('[name=exhibitionCoverFile]').setInputFiles({name:'큰그림.png', mimeType:'image/png', buffer:solidPng(1200, 800)});
+    await teacher.locator('.showcase-cover-preview').waitFor({state:'visible'});
+    await teacher.getByRole('button', {name:'표지로 저장'}).click();
+    await teacher.getByText('표지를 저장했습니다.').waitFor();
+    const coverCall = await teacher.evaluate(() => calls.find(c => c.action === 'showcase-exhibition-cover').data);
+    assert.equal(coverCall.exhibition_id, 'e2');
+    const coverBytes = Buffer.from(coverCall.data_base64, 'base64');
+    assert.equal(coverBytes.subarray(0, 4).toString('latin1'), 'RIFF');
+    assert.equal(coverBytes.subarray(8, 12).toString('latin1'), 'WEBP');
+    assert.ok(coverBytes.length <= 300 * 1024);
+    const coverSize = await teacher.evaluate(async b64 => {
+      const bitmap = await createImageBitmap(await (await fetch('data:image/webp;base64,' + b64)).blob());
+      return [bitmap.width, bitmap.height];
+    }, coverCall.data_base64);
+    assert.deepEqual(coverSize, [480, 320]);
+    // a new exhibition from the wheel's toolbar
+    await teacher.keyboard.press('Escape');
+    await teacher.locator('.tgx-stage').waitFor();
+    await teacher.getByRole('button', {name:'새 전시회'}).click();
+    await teacher.locator('[name=exhibitionTitle]').fill('가을 전시');
+    await teacher.locator('[name=exhibitionStarts]').fill('2026-10-01');
+    await teacher.locator('[name=exhibitionTheme]').selectOption('teal');
+    await teacher.getByRole('button', {name:'저장', exact:true}).click();
+    await teacher.getByText('새 전시회를 만들었습니다.', {exact:false}).waitFor();
+    assert.deepEqual(await teacher.evaluate(() => calls.find(c => c.action === 'showcase-exhibition-save').data),
+      {class_id:'c1', title:'가을 전시', description:'', starts_on:'2026-10-01', ends_on:null, theme:'teal'});
+    await teacher.locator('.tgx-stage').focus();
+    await teacher.keyboard.press('Enter');
+    await teacher.locator('.showcase-wall').waitFor();
     // move to another exhibition
     await teacher.getByRole('button', {name:'다른 전시회로 옮기기'}).first().click();
     await teacher.locator('[name=showcaseMoveTarget]').selectOption('e3');
