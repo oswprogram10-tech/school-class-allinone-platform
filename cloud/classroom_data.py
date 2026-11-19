@@ -13,10 +13,10 @@ import re
 import uuid
 from datetime import datetime, timezone
 
-from .identity import IdentityError, _timestamp
+from .identity import IdentityError, _timestamp, grant_is_active
 
 
-CLASS_ACTIONS = ["read", "assign", "grade", "publish", "export", "analyze", "game"]
+CLASS_ACTIONS = ["read", "assign", "grade", "publish", "export", "analyze", "game", "vote"]
 
 ROSTER_IMPORT_MAX_BYTES = 512 * 1024
 # One student import creates three documents (student, login index, membership)
@@ -66,6 +66,14 @@ class ClassroomDataService:
     def __init__(self, identity_service):
         self.identity = identity_service
         self.db = identity_service.db
+
+    def _teacher_name(self, teacher_id):
+        if not isinstance(teacher_id, str) or not teacher_id:
+            return ""
+        snap = self.db.collection("teachers").document(teacher_id).get()
+        data = snap.to_dict() if snap.exists else None
+        name = (data or {}).get("name")
+        return name if isinstance(name, str) else ""
 
     def _teacher_uid(self, actor):
         if not isinstance(actor, dict) or actor.get("role") != "teacher" or not actor.get("id"):
@@ -141,6 +149,8 @@ class ClassroomDataService:
         for grant_snapshot in grants:
             grant = grant_snapshot.to_dict() or {}
             class_id = grant.get("class_id")
+            if not grant_is_active(grant):
+                continue
             if not isinstance(class_id, str) or class_id in rows:
                 continue
             try:
@@ -151,7 +161,9 @@ class ClassroomDataService:
                 raise
             rows[class_id] = {**room, "id": class_id, "teacher_id": room.get("owner_id"),
                               "owner": False, "permissions": grant.get("actions", []),
-                              "subjects": grant.get("subjects", [])}
+                              "subjects": grant.get("subjects", []),
+                              "expires_at": _iso(grant.get("expires_at")),
+                              "owner_name": self._teacher_name(room.get("owner_id"))}
 
         result = list(rows.values())
         result.sort(key=lambda item: (_iso(item.get("created_at")) or "", item.get("id", "")))

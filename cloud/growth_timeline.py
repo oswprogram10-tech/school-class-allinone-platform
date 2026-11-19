@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 import re
 from typing import Any, Dict, List, Optional
 
-from .identity import IdentityError
+from .identity import IdentityError, grant_is_active
 from .learning_common import iso as _iso, safe_id as _safe_id, text as _text
 
 KNOWN_GAMES = {
@@ -66,6 +66,8 @@ class GrowthTimelineService:
                 grant_snap = grant_ref.get()
                 if grant_snap.exists:
                     grant = grant_snap.to_dict() or {}
+                    if not grant_is_active(grant):
+                        raise IdentityError("이 학급 또는 작업의 권한이 없거나 종료되었습니다.", 403, "CLASS_ACCESS_DENIED")
                     subs = grant.get("subjects", [])
                     if isinstance(subs, list) and subs:
                         allowed_subjects = set(subs)

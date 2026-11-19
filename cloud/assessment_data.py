@@ -11,7 +11,7 @@ import json
 import re
 import uuid
 
-from .identity import IdentityError
+from .identity import IdentityError, grant_is_active
 from .secret_keys import master_key
 
 try:
@@ -731,6 +731,8 @@ class AssessmentDataService:
                     class_map[snap.id] = cd
             for snap in self.db.collection("classTeacherGrants").where("teacher_id", "==", teacher_id).where("revoked", "==", False).stream():
                 gd = snap.to_dict() or {}
+                if not grant_is_active(gd):
+                    continue
                 cid = gd.get("class_id")
                 if cid and cid not in class_map:
                     try:
