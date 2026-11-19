@@ -194,3 +194,18 @@
 - 권한 검사(2절)를 화면이 아니라 서버의 모든 학생 경로에 넣는다. 특히 작품 상세, 미디어, 슬라이드, 표지이다.
 - works-wheel의 코드나 이미지를 복사하지 않는다. 위 수식으로 직접 만든다.
 - 공유 파일은 줄 추가만 한다. 브라우저 시험은 `node_modules` junction을 쓰고 npm 설치는 하지 않는다.
+
+## 8. 추가: 영상 길이 (2026-11-19, 사용자 요청)
+작품 벽의 영상 칸에 "▶ 길이"를 붙이려면 길이를 저장해야 한다. 서버에는 영상을 읽을 도구가 없으므로 **브라우저가 잰 값을 보기용으로만** 저장한다(권한·한도 판단에는 쓰지 않는다).
+
+- **브라우저(교사 올리기):** 영상·소리 파일을 고르면 `<video preload="metadata">`(소리는 `<audio>`)에 object URL을 물려 `duration`을 읽는다. 5초 안에 못 읽거나 값이 유한한 양수가 아니면 보내지 않는다. URL은 다 읽은 뒤 `revokeObjectURL`한다. 앱 CSP는 `media-src data: blob:`이라 blob URL로 된다.
+- **upload-start:** 선택 필드 `duration_seconds`를 받는다. kind가 video·audio일 때만 쓰고, 다른 kind면 무시한다. bool이 아닌 int·float이어야 하고, 유한하며 0 < 값 ≤ 21600(6시간)이어야 한다. 아니면 400 `INVALID_DURATION`. 저장 값은 `max(1, round(값))` 정수 초다. 세션 문서에 넣는다.
+- **upload-complete:** 세션의 값을 `classShowcaseMedia` 행의 `duration_seconds`로 복사한다(없으면 필드를 두지 않는다).
+- **작품에 붙일 때:** 올린 첨부 항목(`source:"upload"`)에 행의 `duration_seconds`가 있으면 그대로 복사한다. 작품을 고칠 때 남겨 두는 기존 항목에서도 값이 유지되어야 한다. 답안 미디어(`source:"answer"`)는 길이가 없다.
+- **응답:** `_public_media`는 값이 있을 때만 `duration_seconds`를 넣는다. 작품 목록(교사·학생)의 각 행에 `video_seconds`를 더한다. 첫 번째 영상 항목의 `duration_seconds`이고, 없으면 `null`이다.
+- **화면:** 벽의 영상 칸은 `video_seconds`가 있으면 "▶ 1:23"(1시간 이상이면 "1:02:03")이고, 없으면 지금처럼 ▶만 둔다. 3단계 관람의 영상·소리 항목 이름 옆에도 같은 형식으로 길이를 둔다. 시각 형식은 함수 하나(`formatDuration`)로 쓰고 node 시험을 붙인다.
+- **시험:**
+  - 단위: 올바른 값의 저장과 반올림. bool·음수·0·문자열·21601·NaN 대신 문자열 "nan"은 400. 그림에서는 무시. complete에서 복사. 작품에 붙일 때 복사, 고칠 때 유지. 목록의 `video_seconds`(영상 없음, 길이 없는 영상, 두 영상 중 첫 번째).
+  - node: `formatDuration` 0:05·1:23·59:59·1:00:00·1:02:03.
+  - 브라우저: 합성 목록 행 `video_seconds:42`가 벽에 "▶ 0:42"로 보인다.
+  - 기존 백업 시험이 그대로 통과해야 한다.
