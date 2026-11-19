@@ -1067,6 +1067,10 @@ class BackupService:
         inquiry_file_ids = sorted(row.id for row in inquiry_file_rows)
         inquiry_active_file_ids = sorted(
             row.id for row in inquiry_file_rows if (row.to_dict() or {}).get("status") == "active")
+        showcase_media_rows = self._where_in("classShowcaseMedia", "class_id", owned_classes)
+        showcase_media_ids = sorted(row.id for row in showcase_media_rows)
+        showcase_active_media_ids = sorted(
+            row.id for row in showcase_media_rows if (row.to_dict() or {}).get("status") == "active")
         attachment_ids = sorted(self._ids("attachments", "owner_id", [owner_id]))
         student_ids = sorted({
             (m.to_dict() or {}).get("student_id")
@@ -1084,6 +1088,7 @@ class BackupService:
                              ("inquiryActivities", inquiry_activity_ids), ("inquiryGroups", inquiry_group_ids),
                              ("videoActivities", video_activity_ids), ("lessonTemplates", lesson_template_ids),
                              ("inquiryFiles", inquiry_file_ids),
+                             ("classShowcaseMedia", showcase_media_ids),
                              ("attachments", attachment_ids), ("students", student_ids)):
             if len(items) > MAX_IDS_PER_SET:
                 raise IdentityError(f"백업 대상({label})이 너무 많습니다.", 413, "BACKUP_TOO_LARGE")
@@ -1131,6 +1136,8 @@ class BackupService:
             media_tasks.append({"collection": "answerMedia", "ids": list(media_ids)})
         if inquiry_active_file_ids:
             media_tasks.append({"collection": "inquiryFiles", "ids": list(inquiry_active_file_ids)})
+        if showcase_active_media_ids:
+            media_tasks.append({"collection": "classShowcaseMedia", "ids": list(showcase_active_media_ids)})
         if engine_sources:
             media_tasks.append({"collection": "engineStates", "ids": sorted(engine_sources), "sources": engine_sources})
         if sum(len(task["ids"]) for task in media_tasks) > M.MAX_MEDIA_OBJECTS:
@@ -1535,7 +1542,8 @@ class BackupService:
     def _read_referenced_media(bucket, collection, media_id, row):
         """Read required media once at a known generation; never skip a missing object."""
         try:
-            if collection not in {"attachments", "answerMedia", "inquiryFiles", "serverGameSubmissions"}:
+            if collection not in {"attachments", "answerMedia", "inquiryFiles", "serverGameSubmissions",
+                                  "classShowcaseMedia"}:
                 raise ValueError("unknown media family")
             if collection == "serverGameSubmissions":
                 digest = row.get("package_hash", "")
@@ -1565,7 +1573,8 @@ class BackupService:
                 raise ValueError("media storage metadata missing")
             if recorded_generation is not None and generation != int(recorded_generation):
                 raise ValueError("media generation differs from the pinned document")
-            limit = M.MAX_MODULE_PACKAGE_BYTES if collection == "serverGameSubmissions" else M.MAX_MEDIA_OBJECT_BYTES
+            limit = (M.MAX_MODULE_PACKAGE_BYTES if collection in {"serverGameSubmissions", "classShowcaseMedia"}
+                     else M.MAX_MEDIA_OBJECT_BYTES)
             if size > limit:
                 raise IdentityError("미디어 파일이 백업 한도를 초과했습니다.", 413, "BACKUP_TOO_LARGE")
             for field in ("byte_size", "bytes", "file_size"):
@@ -1987,7 +1996,7 @@ class BackupService:
     def _restore_limit_plan(manifest):
         total_documents = int((manifest.get("totals") or {}).get("documents", 0))
         eligible_media = [entry for entry in manifest.get("media", [])
-                          if entry.get("collection") in {"attachments", "answerMedia", "inquiryFiles"}]
+                          if entry.get("collection") in {"attachments", "answerMedia", "inquiryFiles", "classShowcaseMedia"}]
         media_bytes = sum(int(entry.get("bytes", 0)) for entry in eligible_media)
         blockers = []
         if total_documents > MAX_ACTIVE_RESTORE_DOCUMENTS:
@@ -2052,7 +2061,7 @@ class BackupService:
         pinned_generation_missing = False
         for entry in sorted(manifest.get("media", []), key=lambda item: (item["collection"], item["id"])):
             collection, ident = entry["collection"], entry["id"]
-            if collection not in {"attachments", "answerMedia", "inquiryFiles"}:
+            if collection not in {"attachments", "answerMedia", "inquiryFiles", "classShowcaseMedia"}:
                 media_states[(collection, ident)] = "excluded"
                 media_summary["excluded"] += 1
                 continue
@@ -2217,7 +2226,7 @@ class BackupService:
             media_bucket = self._media_bucket()
             for entry in manifest.get("media", []):
                 collection, ident = entry["collection"], entry["id"]
-                if collection not in {"attachments", "answerMedia", "inquiryFiles"}:
+                if collection not in {"attachments", "answerMedia", "inquiryFiles", "classShowcaseMedia"}:
                     continue
                 path = S.STORAGE_PREFIXES[collection] + ident
                 blob = media_bucket.blob(path)
