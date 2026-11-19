@@ -97,6 +97,19 @@ async function guardianShot(browser, name, width, mode) {
       assert.equal(await target.locator('[data-sl-cancel]').count(), 2, 'cancel only on 보냄 and 선생님 확인');
       target = target.locator('.gp-sl-list');
     }
+    const head = await page.evaluate(() => {
+      const brand = document.querySelector('.gp-top .brand');
+      const top = document.querySelector('.gp-top');
+      const kids = document.querySelector('.gp-kids');
+      const line = parseFloat(getComputedStyle(brand).lineHeight) || parseFloat(getComputedStyle(brand).fontSize) * 1.4;
+      const b = brand.getBoundingClientRect(), k = kids.getBoundingClientRect();
+      return { brandHeight: b.height, line, topOverflow: top.scrollWidth - top.clientWidth, kidsOverlap: b.right > k.left + 1 && b.bottom > k.top && b.top < k.bottom };
+    });
+    if (width < 1024) {
+      assert.ok(head.brandHeight <= head.line * 1.5, `${name} ${width}px: brand stays on one line (${head.brandHeight}px)`);
+      assert.ok(head.topOverflow <= 0, `${name} ${width}px: header does not overflow`);
+      assert.equal(head.kidsOverlap, false, `${name} ${width}px: brand and child chips do not overlap`);
+    }
     await inView(page, target, name);
     await noOverflow(page, width, name, wideParts);
     const file = path.join(out, `Z7-${name}-${mode}-${width}.png`);
