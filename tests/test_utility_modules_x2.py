@@ -22,8 +22,8 @@ MODULE_FILES = [
     # X5b
     "cloud-vote-ui.js",
 ]
-# external-links hangs off classView/studentHome and has no openUtilityPanel wrapper.
-NO_UTILITY_PANEL = {"cloud-external-links-ui.js"}
+# Z1: external-links moved to the shared utility shell, so every module has the wrapper.
+NO_UTILITY_PANEL = set()
 # The teacher side of this module does not depend on the class, and its only class
 # select is the student's own (student screens are out of X2 scope).
 NO_TEACHER_CLASS_GUARD = {"cloud-interactive-materials-ui.js"}

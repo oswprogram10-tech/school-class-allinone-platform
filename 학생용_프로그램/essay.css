@@ -6874,3 +6874,4 @@ body.teacher-work-view #workspace .assignment-bundle-card .assignment-main h3 { 
   .inquiry-view .slide-stage-canvas { padding: 20px; }
   .inquiry-view .slide-stage-content-area { flex-direction: column; }
 }
+input[type=file]{max-width:100%;box-sizing:border-box}

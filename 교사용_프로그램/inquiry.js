@@ -480,6 +480,12 @@
         } else {
           notice('열려는 탐구 활동을 찾지 못했습니다.', true);
         }
+      } else if (options && options.create === 'jigsaw') {
+        // Menu entry for jigsaw mode: open the create dialog already in jigsaw mode.
+        openModal(null);
+        $('formMode').value = 'jigsaw';
+        $('jigsawTopicsConfigField').hidden = false;
+        $('formTitle')?.focus();
       }
     } catch (err) {
       if (token === mountToken) notice(err.message, true);

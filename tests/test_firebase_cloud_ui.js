@@ -1128,19 +1128,24 @@ async function test(name,fn){await fn();checkNames.push(name);}
     assert.match(h.mount.textContent,/QR에는 수업 토큰이나 학생별 정보가 들어 있지 않습니다/);
     const classLink=h.nodes('a').find(a=>a.textContent==='반 로그인 화면 열기');assert.ok(classLink);
     assert.equal(new URL(classLink.href).hash,'#class=synthetic-class-link-token');
-    assert.match(h.mount.textContent,/학급 외부 수업 링크/);
-    assert.match(h.mount.textContent,/classroom\.google\.com/);
-    assert.doesNotMatch(h.mount.textContent,/c\/secret/);
-    h.field('externalLinkTitle').value='물의 상태';
-    h.field('externalLinkUrl').value='https://classroom.google.com/c/new';
-    h.field('externalLinkNotice').value='수업 시간에만 여는 링크입니다.';
-    h.field('externalLinkDays').value='2';
-    await h.click('링크 저장');
+    // Z1: the teacher card is no longer appended to the roster; it is a 수업 자료 tool screen.
+    assert.doesNotMatch(h.mount.textContent,/학급 외부 수업 링크/);
+    const view=h.run("$('workspace')");
+    const wf=name=>{const r=view.querySelectorAll('[name="'+name+'"]').at(-1);assert.ok(r,'Missing field '+name);return r;};
+    await h.run("openUtilityPanel('external-links','수업 자료','외부 수업 링크')");await tick();
+    assert.match(view.textContent,/학급 외부 수업 링크/);
+    assert.match(view.textContent,/classroom\.google\.com/);
+    assert.doesNotMatch(view.textContent,/c\/secret/);
+    wf('externalLinkTitle').value='물의 상태';
+    wf('externalLinkUrl').value='https://classroom.google.com/c/new';
+    wf('externalLinkNotice').value='수업 시간에만 여는 링크입니다.';
+    wf('externalLinkDays').value='2';
+    await view.querySelectorAll('button').find(e=>e.textContent==='링크 저장').click();await tick();
     assert.deepEqual(created,{class_id:'c1',title:'물의 상태',url:'https://classroom.google.com/c/new',
       notice:'수업 시간에만 여는 링크입니다.',expires_in_days:2});
-    h.field('externalHostName').value='classroom.google.com';
-    h.field('externalHostPurpose').value='과학 탐구 수업 자료 안내';
-    await h.click('승인 요청 보내기');
+    wf('externalHostName').value='classroom.google.com';
+    wf('externalHostPurpose').value='과학 탐구 수업 자료 안내';
+    await view.querySelectorAll('button').find(e=>e.textContent==='승인 요청 보내기').click();await tick();
     assert.deepEqual(requested,{class_id:'c1',host:'classroom.google.com',purpose:'과학 탐구 수업 자료 안내'});
     assert.deepEqual(h.failures,[]);
 

@@ -114,6 +114,7 @@ async function renderHelpRequestsCard(parent, assignmentId, classId) {
 async function anonymousDisplayPanel(parent, assignmentId, classId) {
   if (!assignmentId || !classId) return;
   const box = card(parent, '익명 답안 비교·큰 화면');
+  box.dataset.panel = 'anonymous-compare';
   box.append(el('p', '제출한 답안을 이름·ID·점수·피드백 없이 익명으로 비교하고, 만료되는 읽기 전용 큰 화면 링크를 만듭니다. 답안 내용 자체에 이름이 드러날 수 있으니 큰 화면에 내보내기 전에 확인하세요.', { className: 'muted' }));
   let candidates = [], limits = {}, expiryNotice = '', warnings = [];
   try {

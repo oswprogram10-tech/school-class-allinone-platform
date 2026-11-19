@@ -220,6 +220,7 @@ function teacherNavGroups(){
         {view:'diagnostics', label:'실시간 생각 진단', description:'수업 중 생각과 이해 확인'}
       ] : []),
       {utility:'inquiry', label:'함께 탐구실', description:'모둠 탐구 활동'},
+      {utility:'inquiry-jigsaw', label:'직소 협동학습', description:'함께 탐구실에서 직소 모드 새 활동 만들기'},
       {view:'videos', label:'영상 질문 활동', description:'영상 시간 위치별 질문과 답변'},
       ...(!isCloudMode() || window.THINK_GROW_CLOUD_GAME_LINKS === true ? [
         {href:isCloudMode()?'/cloud-games.html':'game-hub.html', id:'cloud-game-link', label:'게임 관제실', description:'설치된 게임 실행·서버 관리'},
@@ -228,7 +229,8 @@ function teacherNavGroups(){
     ]},
     { id:'learn', label:'과제·평가', items:[
       {view:'assignments', label:'과제 내기·채점', description:'과제 배포, 보충·성찰 과제, 제출 확인, 채점'},
-      {view:'tasks', label:'알림장·일반 과제', description:'일반 과제와 학급 알림장'}
+      {view:'tasks', label:'알림장·일반 과제', description:'일반 과제와 학급 알림장'},
+      {href:'paper-card-scan.html', label:'종이 카드 스캔 (시험 중)', description:'인쇄 카드의 QR로 학생 응답 모으기'}
     ]},
     { id:'prepare', label:'수업 자료', items:[
       // Peer of the game control room: find, upload and manage games and materials.
@@ -253,8 +255,7 @@ function teacherNavGroups(){
       {view:'setup', label:'운영 준비·학교 확인', description:'처음 한 번: 기기·학교망, 학급 개인정보, 내 AI 계정'},
       {view:'records', label:'계정·데이터·백업', description:'계정·이메일 인증, AI 연결, 백업·보존, 변경 이력'},
       ...(isCloudMode() ? [{href:'/notifications.html', label:'알림 설정', description:'푸시와 하루 1회 이메일 요약'}] : []),
-      {utility:'settings', label:'화면 맞춤·접근성', description:'글자, 고대비, 줄 간격'},
-      {href:'paper-card-scan.html', label:'시험 중: 종이 카드 스캔', description:'인쇄 카드 스캔 시험용 기능'}
+      {utility:'settings', label:'화면 맞춤·접근성', description:'글자, 고대비, 줄 간격'}
     ]}
   ];
   if(!isCloudMode()){
@@ -265,12 +266,12 @@ function teacherNavGroups(){
 // Where each item lives, keyed by view, utility ('u:'), id ('#') or href, in menu
 // order. Items not listed stay in the group they were added to.
 const TEACHER_NAV_LAYOUT = {
-  live:['calendar','diagnostics','u:class-focus','u:inquiry','videos','#cloud-game-link','#cloud-vote-link','./'],
-  learn:['assignments','tasks','u:adaptive-diagnostics','u:ai-tutoring'],
-  prepare:['#marketplace-link','courses','templates','problems','curriculum','u:interactive-materials','/apps.html'],
+  live:['calendar','diagnostics','u:class-focus','u:inquiry','u:inquiry-jigsaw','videos','#cloud-game-link','#cloud-vote-link','./'],
+  learn:['assignments','tasks','u:adaptive-diagnostics','u:ai-tutoring','paper-card-scan.html'],
+  prepare:['#marketplace-link','courses','templates','problems','curriculum','u:interactive-materials','u:external-links','/apps.html'],
   class:['classes','u:seating','u:attendance','u:wellbeing','u:points','u:class-showcase','u:guardian-sharing','foundation'],
   records:['statistics','stage4'],
-  settings:['setup','records','/notifications.html','u:settings','paper-card-scan.html']
+  settings:['setup','records','/notifications.html','u:settings']
 };
 const TEACHER_NAV_RENAME = {
   'u:attendance':'출결 참고', 'u:interactive-materials':'퀘스트 제작기'
@@ -932,21 +933,24 @@ async function openUtilityPanel(kind, group, label){
     showError(error);
     return;
   }
-  const content = mountUtilityShell(group, label, {classPicker: kind !== 'settings', className: kind === 'inquiry' ? 'inquiry-view' : ''});
+  const inquiryKind = kind === 'inquiry' || kind === 'inquiry-jigsaw';
+  const content = mountUtilityShell(group, label, {classPicker: kind !== 'settings', className: inquiryKind ? 'inquiry-view' : ''});
   if(!content) return;
   if(kind === 'settings' && typeof renderViewSettingsPanel === 'function') renderViewSettingsPanel(content);
   else if(kind === 'picture' && typeof studentPicturePasswordView === 'function') await studentPicturePasswordView(content);
   else if(kind === 'portfolio' && typeof studentPortfolioView === 'function') await studentPortfolioView(content);
   else if(kind === 'tasks' && typeof studentTasksView === 'function') await studentTasksView(content);
   else if(kind === 'privacy' && typeof studentPrivacyView === 'function') await studentPrivacyView(content);
-  else if(kind === 'inquiry' && role === 'teacher' && window.ThinkGrowInquiryTeacher){
+  else if(inquiryKind && role === 'teacher' && window.ThinkGrowInquiryTeacher){
     // 함께 탐구실은 학급 선택(classId)을 따른다. 학급이 바뀌면 화면을 다시 연다.
+    // 직소 협동학습 메뉴는 같은 화면을 열되 새 직소 활동 창을 먼저 띄운다. 학급이 바뀌면 일반 화면으로 다시 연다.
+    const jigsawEntry = kind === 'inquiry-jigsaw';
     const inquiry = window.ThinkGrowInquiryTeacher;
-    const stopWatching = watchClassChange(content, () => openUtilityPanel('inquiry', group, label));
+    const stopWatching = watchClassChange(content, () => openUtilityPanel('inquiry', group, jigsawEntry ? '함께 탐구실' : label));
     cleanup = () => { stopWatching(); inquiry.unmount(); };
     const activityId = inquiryStartActivityId;
     inquiryStartActivityId = '';
-    await inquiry.mount(content, {activityId});
+    await inquiry.mount(content, jigsawEntry ? {activityId:'', create:'jigsaw'} : {activityId});
   }
   else content.append(el('p','이 화면은 현재 버전에서 제공되지 않습니다.', {className:'muted'}));
   renderPrimaryNav();
@@ -2850,7 +2854,7 @@ async function classView(parent) {
     confirmWrap.append(confirmBox,document.createTextNode(' 미리보기 결과를 확인했고 이 명부를 반영합니다.'));
     const previewBtn=button('명부 미리보기',async()=>{await runPreview();},true);
     const applyBtn=button('명부에 반영',async()=>{await applyImport();},true);applyBtn.disabled=true;
-    add(importer,fileInput,previewBtn,importStatus,previewBox,confirmWrap,applyBtn);
+    add(importer,previewBtn,importStatus,previewBox,confirmWrap,applyBtn);
     let csvText='',preview=null,loading=false;
 
     function csvHeaders(text){
@@ -3855,7 +3859,7 @@ async function assignmentView(parent) {
     meta.append(el('span',!due||due==='—'?'마감 없음':'마감 '+due));
     main.append(meta);
     const actions=el('div',null,{className:'assignment-actions'});
-    actions.append(button('제출 현황·채점',()=>openReport(parent,a.id,reportFilter)));
+    actions.append(button('제출 현황·채점',()=>openReport(parent,a.id,reportFilter)),button('익명 비교 화면',()=>openReport(parent,a.id,reportFilter,{focus:'anonymous'}),true));
     const more=el('details',null,{className:'assignment-more'});
     more.append(el('summary','상태 변경'),button(a.state==='draft'?'배포 시작':'다시 진행',()=>change(a.id,'published'),true),button('마감',()=>change(a.id,'closed'),true));
     const end=button('종료',()=>change(a.id,'ended'),true);end.className+=' danger-action';more.append(end);
@@ -3906,7 +3910,7 @@ async function assignmentView(parent) {
   }
   async function change(id,state){await api('assignment-state',{assignment_id:id,state});await refresh();await render('assignments');}
 }
-async function openReport(parent,id,preset='') {
+async function openReport(parent,id,preset='',opts={}) {
   // The dashboard opens reports directly, so switch the work-view scope here
   // too. render() still cleans it up when another menu is selected.
   document.body?.classList?.remove('dashboard-view');document.body?.classList?.add('teacher-work-view');
@@ -3979,6 +3983,10 @@ async function openReport(parent,id,preset='') {
   }
   search.oninput=draw;submission.onchange=grading.onchange=sort.onchange=draw;draw();
   if(typeof reportExtras==='function')await reportExtras(parent,report);
+  if(opts&&opts.focus==='anonymous'){
+    const panel=parent.querySelector('[data-panel="anonymous-compare"]');
+    if(panel){panel.scrollIntoView?.({block:'start'});const heading=panel.querySelector('h2,h3');if(heading){heading.tabIndex=-1;heading.focus();}}
+  }
   let polling=false;
   if(!stopped)timers.push(setInterval(async()=>{
     if(stopped||document.hidden||parent.contains(document.activeElement)||polling)return;
