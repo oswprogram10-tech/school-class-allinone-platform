@@ -317,6 +317,15 @@ class ClassShowcaseService:
                 return {"id": m.get("id", ""), "kind": "image"}
         return None
 
+    @staticmethod
+    def _media_kinds(media: Any) -> List[str]:
+        """Distinct attachment kinds in order of first appearance (lets the wall pick an icon card)."""
+        kinds: List[str] = []
+        for m in (media if isinstance(media, list) else []):
+            if isinstance(m, dict) and m.get("kind") and m["kind"] not in kinds:
+                kinds.append(m["kind"])
+        return kinds
+
     def list_showcase_items(self, actor: Dict[str, Any], class_id: str, view: str = "active",
                             exhibition_id: Optional[str] = None) -> List[Dict[str, Any]]:
         """List works. ``exhibition_id`` narrows to one exhibition ('unsorted' = legacy works); without it every
@@ -359,6 +368,7 @@ class ClassShowcaseService:
                     "teacher_note": doc.get("teacher_note", ""),
                     "revision": doc.get("revision", 0),
                     "media_count": len(media),
+                    "media_kinds": self._media_kinds(media),
                     "cover": self._cover(media),
                     "created_at": _iso(doc.get("created_at")),
                     "published_at": _iso(doc.get("published_at")),
@@ -399,6 +409,7 @@ class ClassShowcaseService:
                     "content_preview": (doc.get("content_text") or "")[:120],
                     "teacher_note": doc.get("teacher_note", ""),
                     "media_count": len(media),
+                    "media_kinds": self._media_kinds(media),
                     "cover": self._cover(media),
                     "published_at": _iso(doc.get("published_at")),
                 })

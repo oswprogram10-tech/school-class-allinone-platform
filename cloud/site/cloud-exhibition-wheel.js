@@ -82,7 +82,7 @@
     .tgx-stage{position:relative;width:100%;overflow:hidden;perspective:var(--tgx-perspective,800px);perspective-origin:50% 50%;touch-action:pan-x;user-select:none;-webkit-user-select:none;background:var(--tg-surface);border:1px solid var(--tg-line);border-radius:var(--tg-radius,16px)}
     .tgx-plate{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
     .tgx-card{position:absolute;left:50%;top:50%;padding:0;border:0;background:none;cursor:pointer;will-change:transform,opacity;transition:opacity .2s;backface-visibility:visible;font:inherit;color:inherit;text-align:left}
-    .tgx-card-inner{width:100%;height:100%;border-radius:12px;overflow:hidden;border:.5px solid var(--tg-line-strong,#7d8882);box-shadow:0 1px 3px rgba(0,0,0,.08);background:var(--tgx-bg);color:var(--tgx-ink);display:grid;place-items:center;position:relative}
+    .tgx-card-inner{width:100%;height:100%;border-radius:12px;overflow:hidden;border:.5px solid var(--tg-line-strong,#7d8882);box-shadow:0 1px 3px color-mix(in srgb,var(--tg-text) 10%,transparent);background:var(--tgx-bg);color:var(--tgx-ink);display:grid;place-items:center;position:relative}
     .tgx-card[aria-selected="true"] .tgx-card-inner{outline:2px solid var(--tgx-ink);outline-offset:-2px}
     .tgx-card-inner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
     .tgx-initial{font-family:"Noto Serif KR","AppleMyungjo","Batang",serif;font-size:clamp(28px,7vw,64px);font-weight:700;line-height:1}
@@ -313,7 +313,8 @@
       narrow = width < NARROW;
       stageH = narrow ? 340 : clamp(Math.round(width * 0.46), 420, 600);
       stage.style.height = stageH + 'px';
-      dims = layout(width, stageH, Math.max(count(), 1));
+      // The ring has to fit the box with a little air, so the card sizes are worked out for 84% of its height.
+      dims = layout(width, stageH * 0.84, Math.max(count(), 1));
       stage.style.setProperty('--tgx-perspective', dims.perspective.toFixed(1) + 'px');
       stage.style.perspective = dims.perspective.toFixed(1) + 'px';
       cards.forEach(card => {

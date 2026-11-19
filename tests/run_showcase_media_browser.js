@@ -114,7 +114,10 @@ function startServer() {
           if (action === 'showcase-source-preview') return {title:'그림 과제', content_text:'', source_digest:'digest1',
             media:[{id:'am1', kind:'image', file_name:'그림1.png', mime_type:'image/png', byte_size:100},
                    {id:'am2', kind:'audio', file_name:'소리1.wav', mime_type:'audio/wav', byte_size:100}]};
+          if (action === 'showcase-exhibitions') return [{id:'e1', title:'합성 전시', description:'', starts_on:'2026-04-01', ends_on:null,
+            month_label:'4월', theme:'green', status:'open', item_count:1, has_cover:false}];
           if (action === 'showcase-items') {
+            if (url.searchParams.get('exhibition_id') !== 'e1') throw new Error('showcase-items needs the exhibition id');
             if (role === 'student') return db.active.map(item => ({...item, status:undefined}));
             return url.searchParams.get('view') === 'archived' ? db.archived : db.active;
           }
@@ -126,7 +129,7 @@ function startServer() {
             return {status:data.status};
           }
           if (action === 'showcase-item-detail') return {id:'w1', title:'선생님 작품', author_kind:'teacher', author_label:'선생님', student_name:'',
-            content_text:'함께 봅시다. '.repeat(30), status:'published', media, comments:[]};
+            content_text:'함께 봅시다. '.repeat(30), status:'published', exhibition_id:'e1', exhibition_status:'open', media, comments:[]};
           if (action === 'showcase-media-slides') return {slides:[
             {index:1, title:'첫 슬라이드', paragraphs:['본문 하나'], images:[{name:'a.png', mime:'image/png', data_url:'data:image/png;base64,AAAA'},
               {name:'x.svg', mime:'image/svg+xml', data_url:'data:image/svg+xml;base64,AAAA'}]},
@@ -144,21 +147,23 @@ function startServer() {
       return page;
     }
     const overflow = page => page.evaluate(() => {
-      const box = document.querySelector('.showcase-modal-box');
+      const box = document.querySelector('.showcase-modal-box') || document.querySelector('.showcase-viewer');
       return {page:document.documentElement.scrollWidth, box:box ? box.scrollWidth : 0, boxClient:box ? box.clientWidth : 0};
     });
+    // The list step is now a wheel: go into the only exhibition to reach the wall of works.
+    const intoExhibition = async page => { await page.getByRole('button', {name:'들어가기'}).click(); await page.locator('.showcase-wall').waitFor(); };
     const file = (name, buffer, mimeType = 'application/octet-stream') => ({name, mimeType, buffer});
 
     // ---------------------------------------------------------------- teacher, desktop
     const teacher = await fixture('teacher', {width:1024, height:768});
     await teacher.evaluate(() => openUtilityPanel('class-showcase', '수업하기', '전시실'));
-    assert.equal(await teacher.locator('[role=tablist] [role=tab]').count(), 2);
+    await intoExhibition(teacher);
+    assert.equal(await teacher.locator('.showcase-tabs[role=tablist] [role=tab]').count(), 2);
     assert.equal(await teacher.getByRole('tab', {name:'전시 중'}).getAttribute('aria-selected'), 'true');
     assert.equal(await teacher.getByRole('tab', {name:'보관함'}).getAttribute('aria-selected'), 'false');
-    await teacher.getByText('작성: 선생님').waitFor();
-    await teacher.getByText('첨부 7개').waitFor();
-    assert.equal(await teacher.locator('img.showcase-thumb').count(), 1);
-    assert.match(await teacher.locator('img.showcase-thumb').getAttribute('src'), /showcase_id=w1&media_id=img1$/);
+    await teacher.getByText('선생님 작품 · 선생님').waitFor();
+    assert.equal(await teacher.locator('.showcase-art img').count(), 1);
+    assert.match(await teacher.locator('.showcase-art img').getAttribute('src'), /showcase_id=w1&media_id=img1$/);
     assert.equal(await teacher.getByRole('button', {name:'공개'}).count(), 0);
     // archive -> archive tab -> restore
     await teacher.getByRole('button', {name:'보관', exact:true}).click();
@@ -179,7 +184,7 @@ function startServer() {
 
     // teacher-written work with attachments
     await teacher.getByRole('tab', {name:'전시 중'}).click();
-    await teacher.getByRole('button', {name:'새 전시 작품 선정·등록'}).click();
+    await teacher.getByRole('button', {name:'작품 걸기', exact:true}).first().click();
     await teacher.getByLabel('직접 작성').check();
     await teacher.locator('[name=showcaseTitle]').fill('선생님이 만든 전시');
     await teacher.locator('[name=showcaseBody]').fill('본문입니다.');
@@ -207,6 +212,7 @@ function startServer() {
     await teacher.getByText('전시 작품을 저장했습니다!').waitFor();
     const savedTeacher = await teacher.evaluate(() => calls.find(c => c.action === 'showcase-item-save').data);
     assert.equal(savedTeacher.author_kind, 'teacher');
+    assert.equal(savedTeacher.exhibition_id, 'e1');
     assert.equal(savedTeacher.title, '선생님이 만든 전시');
     assert.equal(savedTeacher.content_text, '본문입니다.');
     assert.deepEqual(savedTeacher.upload_media_ids, ['up1']);
@@ -215,7 +221,7 @@ function startServer() {
 
     // student-work mode: the answer-media checklist feeds answer_media_ids
     await teacher.evaluate(() => { calls.length = 0; });
-    await teacher.getByRole('button', {name:'새 전시 작품 선정·등록'}).click();
+    await teacher.getByRole('button', {name:'작품 걸기', exact:true}).first().click();
     await teacher.locator('[name=showcaseStudent]').selectOption('s1');
     await teacher.getByRole('button', {name:'학생 작품 불러오기'}).click();
     await teacher.locator('[name=showcaseWork]').selectOption('v1');
@@ -228,13 +234,14 @@ function startServer() {
     await teacher.getByText('전시 작품을 저장했습니다!').waitFor();
     const savedStudent = await teacher.evaluate(() => calls.find(c => c.action === 'showcase-item-save').data);
     assert.equal(savedStudent.author_kind, 'student');
+    assert.equal(savedStudent.exhibition_id, 'e1');
     assert.equal(savedStudent.student_id, 's1');
     assert.equal(savedStudent.source_digest, 'digest1');
     assert.deepEqual(savedStudent.answer_media_ids, ['am1']);
     assert.deepEqual(savedStudent.upload_media_ids, []);
     assert.ok(!('content_text' in savedStudent));
     // changing the student clears the checklist
-    await teacher.getByRole('button', {name:'새 전시 작품 선정·등록'}).click();
+    await teacher.getByRole('button', {name:'작품 걸기', exact:true}).first().click();
     await teacher.locator('[name=showcaseStudent]').selectOption('s1');
     await teacher.getByRole('button', {name:'학생 작품 불러오기'}).click();
     await teacher.locator('[name=showcaseWork]').selectOption('v1');
@@ -255,20 +262,21 @@ function startServer() {
     // ---------------------------------------------------------------- student, desktop: media gallery
     const student = await fixture('student', {width:900, height:900});
     await student.evaluate(() => openUtilityPanel('class-showcase', '내 기록', '전시실'));
-    await student.getByText('작성: 선생님').waitFor();
-    await student.getByRole('button', {name:'작품 감상 및 댓글 쓰기'}).click();
-    await student.locator('.showcase-modal img[alt="합성 그림"]').waitFor();
-    assert.match(await student.locator('.showcase-modal img[alt="합성 그림"]').getAttribute('src'),
+    await intoExhibition(student);
+    await student.getByText('선생님 작품 · 선생님').waitFor();
+    await student.locator('.showcase-art').first().click();
+    await student.locator('.showcase-viewer img[alt="합성 그림"]').waitFor();
+    assert.match(await student.locator('.showcase-viewer img[alt="합성 그림"]').getAttribute('src'),
       /^\/api\/essay\/showcase-media\?class_id=c1&showcase_id=w1&media_id=img1$/);
     await student.getByText('원본 답안 자료가 삭제되었습니다.').waitFor();  // 404 on an answer reference
-    assert.equal(await student.locator('.showcase-modal video[controls]').count(), 1);
-    assert.equal(await student.locator('.showcase-modal audio[controls]').count(), 1);
+    assert.equal(await student.locator('.showcase-viewer video[controls]').count(), 1);
+    assert.equal(await student.locator('.showcase-viewer audio[controls]').count(), 1);
     assert.equal(await student.getByRole('button', {name:'보기', exact:true}).count(), 3);  // pdf, hwpx, pptx
     assert.equal(await student.getByRole('link', {name:'내려받기'}).count(), 3);
-    // image zoom stays in the same dialog
-    await student.locator('.showcase-modal img[alt="합성 그림"]').click();
+    // image zoom stays in the same page area
+    await student.locator('.showcase-viewer img[alt="합성 그림"]').click();
     await student.getByRole('button', {name:'목록으로 돌아가기'}).waitFor();
-    assert.equal(await student.locator('.showcase-modal').count(), 1);
+    assert.equal(await student.locator('.showcase-viewer').count(), 1);
     await student.getByRole('button', {name:'목록으로 돌아가기'}).click();
     // PDF viewer in an iframe renders page 1 on the canvas
     await student.locator('.showcase-media-item', {hasText:'문서.pdf'}).getByRole('button', {name:'보기'}).click();
@@ -288,10 +296,11 @@ function startServer() {
     await student.getByText('1 / 2').waitFor();
     await student.getByText('첫 슬라이드').waitFor();
     assert.equal(await student.locator('.showcase-slide img').count(), 1);
-    await student.getByRole('button', {name:'다음'}).click();
+    await student.getByRole('button', {name:'다음', exact:true}).click();
     await student.getByText('2 / 2').waitFor();
-    await student.getByRole('button', {name:'닫기'}).click();
-    assert.equal(await student.locator('.showcase-modal').count(), 0);
+    await student.keyboard.press('Escape');
+    await student.locator('.showcase-wall').waitFor();
+    assert.equal(await student.locator('.showcase-viewer').count(), 0);
     assert.deepEqual(await student.evaluate(() => errors), []);
 
     // viewer page: query validation and the unsupported-format message
@@ -306,14 +315,15 @@ function startServer() {
     for (const role of ['teacher', 'student']) {
       const phone = await fixture(role, {width:390, height:844});
       await phone.evaluate(() => openUtilityPanel('class-showcase', '수업하기', '전시실'));
-      await phone.getByRole('button', {name:role === 'teacher' ? '상세 및 댓글 검토' : '작품 감상 및 댓글 쓰기'}).waitFor();
+      await intoExhibition(phone);
+      await phone.locator('.showcase-art').first().waitFor();
       assert.ok((await overflow(phone)).page <= 390, role + ' list overflows');
       if (role === 'teacher') {
         await phone.getByRole('tab', {name:'보관함'}).click();
         await phone.getByRole('button', {name:'복원'}).waitFor();
         assert.ok((await overflow(phone)).page <= 390, 'archive list overflows');
         await phone.getByRole('tab', {name:'전시 중'}).click();
-        await phone.getByRole('button', {name:'새 전시 작품 선정·등록'}).click();
+        await phone.getByRole('button', {name:'작품 걸기', exact:true}).first().click();
         await phone.getByLabel('직접 작성').check();
         await phone.locator('[name=showcaseTitle]').fill('아주 긴 제목 '.repeat(8));
         await phone.locator('[name=showcaseFiles]').setInputFiles([
@@ -328,11 +338,9 @@ function startServer() {
         assert.equal(await phone.evaluate(() => getComputedStyle(document.querySelector('.showcase-modal-box')).maxHeight),
           String(Math.round(844 * 0.9 * 100) / 100) + 'px');
         await phone.getByRole('button', {name:'취소'}).click();
-        await phone.getByRole('button', {name:'상세 및 댓글 검토'}).click();
-      } else {
-        await phone.getByRole('button', {name:'작품 감상 및 댓글 쓰기'}).click();
       }
-      await phone.locator('.showcase-modal .showcase-media-item').first().waitFor();
+      await phone.locator('.showcase-art').first().click();
+      await phone.locator('.showcase-viewer .showcase-media-item').first().waitFor();
       await phone.locator('.showcase-media-item', {hasText:'문서.pdf'}).getByRole('button', {name:'보기'}).click();
       await phone.locator('iframe.showcase-doc-frame').waitFor();
       const detailSizes = await overflow(phone);
