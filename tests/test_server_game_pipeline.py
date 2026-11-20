@@ -58,6 +58,7 @@ from cloud.server_game_package import (
     MAX_UNPACKED_SIZE_BYTES,
     MAX_ZIP_BOMB_RATIO,
     inspect_server_package,
+    normalize_server_manifest,
     validate_server_manifest,
 )
 from cloud.server_game_routes import dispatch_server_game_route
@@ -609,7 +610,7 @@ class ServerGamePipelineTests(unittest.TestCase):
                 self.assertTrue(any("타임아웃" in r for r in reasons))
 
         # Concurrency limits: invalid values rejected safely
-        for bad_conc in (200, 0, -5, "not-a-number"):
+        for bad_conc in (251, 0, -5, "not-a-number"):
             with self.subTest(concurrency=bad_conc):
                 manifest = valid_server_manifest({"resources": {"max_concurrency": bad_conc}})
                 valid, reasons, _ = validate_server_manifest(manifest)
@@ -1482,6 +1483,273 @@ class ServerGamePipelineTests(unittest.TestCase):
         self.assertEqual(error.exception.code, "RUNTIME_NOT_READY")
         self.assertEqual(self.service._load_submission(submitted["id"])[1]["status"], "approved")
 
+
+    # --------------------------------------------------------------------------
+    # 15. Contract v1 (GAME-V1)
+    # --------------------------------------------------------------------------
+    def test_contract_v1_identity_and_ui_manifest_validation(self):
+        for identity in ("alias", "display_name"):
+            with self.subTest(identity=identity):
+                manifest = valid_server_manifest({"permissions": {"network_egress": "none", "identity": identity}})
+                valid, reasons, _ = validate_server_manifest(manifest)
+                self.assertTrue(valid, reasons)
+                self.assertEqual(normalize_server_manifest(manifest)["permissions"]["identity"], identity)
+        for bad in ("real_name", "DISPLAY_NAME", "", None, True, ["display_name"], {"mode": "display_name"}):
+            with self.subTest(identity=bad):
+                valid, reasons, _ = validate_server_manifest(
+                    valid_server_manifest({"permissions": {"identity": bad}}))
+                self.assertFalse(valid)
+                self.assertTrue(any("permissions.identity" in r for r in reasons))
+
+        ok_ui = [{}, {"modals": True}, {"pointer_lock": False, "fullscreen": True},
+                 {"modals": True, "pointer_lock": True, "fullscreen": True, "downloads": True}]
+        for ui in ok_ui:
+            with self.subTest(ui=ui):
+                valid, reasons, _ = validate_server_manifest(valid_server_manifest({"ui": ui}))
+                self.assertTrue(valid, reasons)
+                normalized = normalize_server_manifest(valid_server_manifest({"ui": ui}))["ui"]
+                self.assertEqual(set(normalized), {"modals", "pointer_lock", "fullscreen", "downloads"})
+                self.assertEqual({k for k, v in normalized.items() if v}, {k for k, v in ui.items() if v})
+        hostile = [None, "allow-same-origin", ["modals"], True, 1,
+                   {"same_origin": True}, {"allow-same-origin": True}, {"popups": True}, {"top_navigation": True},
+                   {"modals": "true"}, {"modals": 1}, {"modals": "allow-same-origin"}, {"fullscreen": " allow-popups "},
+                   {"downloads": ["allow-popups"]}, {"pointer_lock": None}, {"Modals": True}, {" modals": True}]
+        for ui in hostile:
+            with self.subTest(ui=ui):
+                valid, reasons, _ = validate_server_manifest(valid_server_manifest({"ui": ui}))
+                self.assertFalse(valid)
+                self.assertTrue(any("ui" in r for r in reasons))
+                # Even if something slipped through, normalization yields booleans only.
+                self.assertTrue(all(v is True or v is False
+                                    for v in normalize_server_manifest(valid_server_manifest({"ui": ui}))["ui"].values()))
+
+    def test_contract_v1_old_manifest_normalizes_exactly_as_before(self):
+        normalized = normalize_server_manifest(valid_server_manifest())
+        self.assertNotIn("ui", normalized)
+        self.assertEqual(normalized["permissions"], {
+            "scope_required": True, "allowed_roles": ["teacher", "student"], "network_egress": "none"})
+        self.assertEqual(list(normalized), ["manifest_version", "id", "name", "version", "author", "category",
+                                            "description", "runtime", "endpoints", "transports", "permissions",
+                                            "resources", "storage"])
+        self.assertEqual(normalized["resources"]["timeout_seconds"], 120)
+        self.assertEqual(normalized["resources"]["max_concurrency"], 80)
+
+    def test_contract_v1_timeout_follows_transports_and_concurrency_cap_is_250(self):
+        def check(transports, timeout):
+            override = {"resources": {"timeout_seconds": timeout}}
+            if transports is not None:
+                override["transports"] = transports
+            return validate_server_manifest(valid_server_manifest(override))
+
+        for transports in (["http", "websocket"], ["wss"], ["https", "sse"], ["HTTP", "WebSocket"]):
+            with self.subTest(transports=transports):
+                for timeout in (300, 301, 3600):
+                    valid, reasons, _ = check(transports, timeout)
+                    self.assertTrue(valid, (timeout, reasons))
+                valid, reasons, _ = check(transports, 3601)
+                self.assertFalse(valid)
+                self.assertTrue(any("3600" in r for r in reasons))
+                normalized = normalize_server_manifest(valid_server_manifest(
+                    {"transports": transports, "resources": {"timeout_seconds": 3600}}))
+                self.assertEqual(normalized["resources"]["timeout_seconds"], 3600)
+        for transports in (None, ["http"], ["http", "https"]):
+            with self.subTest(transports=transports):
+                self.assertTrue(check(transports, 300)[0])
+                for timeout in (301, 3600):
+                    valid, reasons, _ = check(transports, timeout)
+                    self.assertFalse(valid)
+                    self.assertTrue(any("300" in r for r in reasons))
+        for conc in (1, 100, 101, 250):
+            with self.subTest(concurrency=conc):
+                valid, reasons, _ = validate_server_manifest(valid_server_manifest({"resources": {"max_concurrency": conc}}))
+                self.assertTrue(valid, reasons)
+        for conc in (251, 1000):
+            with self.subTest(concurrency=conc):
+                valid, reasons, _ = validate_server_manifest(valid_server_manifest({"resources": {"max_concurrency": conc}}))
+                self.assertFalse(valid)
+                self.assertTrue(any("250" in r for r in reasons))
+        # The rendered Cloud Run service carries the approved values.
+        realtime = normalize_server_manifest(valid_server_manifest({
+            "transports": ["http", "websocket"], "resources": {"timeout_seconds": 3600, "max_concurrency": 250}}))
+        _, descriptor = render_server_game_template(
+            "schoolclassscorecheck", "us-central1", "quiz", self.fixture_image, realtime)
+        self.assertEqual(descriptor["spec"]["template"]["spec"]["timeoutSeconds"], 3600)
+        self.assertEqual(descriptor["spec"]["template"]["spec"]["containerConcurrency"], 250)
+        self.assertEqual(descriptor["spec"]["template"]["metadata"]["annotations"]["autoscaling.knative.dev/maxScale"], "1")
+        service = v2_service(descriptor)
+        self.assertEqual(service["template"]["timeout"], "3600s")
+        self.assertEqual(service["template"]["maxInstanceRequestConcurrency"], 250)
+
+    def _v1_publish(self, version, manifest_override):
+        files = valid_server_package_files({"version": version, **manifest_override})
+        result = self.service.submit_server_game(self.teacher_author, {
+            "package_base64": base64.b64encode(make_zip(files)).decode(), "privacy_confirmed": True})
+        self.assertEqual(result["status"], "pending_review", result.get("inspection_reasons"))
+        self.service.review_submission(self.teacher_reviewer, result["id"], {"decision": "approve_for_build"})
+        self.service.build_submission(self.teacher_reviewer, result["id"])
+        return result["id"]
+
+    def _set_operator(self, owner_id):
+        ref = self.db.collection("gamePlatform").document("builtinProducts")
+        if owner_id is None:
+            ref.set({})
+        else:
+            ref.set({"owner_id": owner_id})
+
+    def test_contract_v1_display_name_is_approved_only_for_operator_submissions(self):
+        submission_id = self._v1_publish("3.0.0", {"permissions": {"identity": "display_name"}})
+        detail = self.service.get_submission(self.teacher_reviewer, submission_id)
+        self.assertEqual(detail["manifest"]["permissions"]["identity"], "display_name")
+        for owner in (None, "", "   ", "someone-else", 7):
+            with self.subTest(operator=owner):
+                if owner is None:
+                    self.db.collection("gamePlatform").document("builtinProducts").set({})
+                else:
+                    self.db.collection("gamePlatform").document("builtinProducts").set({"owner_id": owner})
+                with self.assertRaises(IdentityError) as error:
+                    self.service.approve_submission(self.teacher_reviewer, submission_id)
+                self.assertEqual(error.exception.status, 409)
+                self.assertEqual(error.exception.code, "SERVER_GAME_IDENTITY_OPERATOR_ONLY")
+                self.assertIn("운영자", str(error.exception))
+                self.assertEqual(self.service._load_submission(submission_id)[1]["status"], "built")
+        # No config document at all.
+        self.db.collection("gamePlatform").document("builtinProducts").delete()
+        with self.assertRaises(IdentityError) as error:
+            self.service.approve_submission(self.teacher_reviewer, submission_id)
+        self.assertEqual(error.exception.code, "SERVER_GAME_IDENTITY_OPERATOR_ONLY")
+
+        self._set_operator(self.teacher_author["id"])
+        approved = self.service.approve_submission(self.teacher_reviewer, submission_id)
+        self.assertEqual(approved["status"], "approved")
+        self.assertEqual(approved["approval"]["permissions"]["identity"], "display_name")
+        self.assertEqual(approved["approval"]["permissions"]["ui"],
+                         {"modals": False, "pointer_lock": False, "fullscreen": False, "downloads": False})
+
+        # An alias game by a non-operator is approved as before, with the defaults recorded.
+        self._set_operator("someone-else")
+        alias_id = self._v1_publish("3.1.0", {"ui": {"modals": True, "fullscreen": True}})
+        approved = self.service.approve_submission(self.teacher_reviewer, alias_id)
+        self.assertEqual(approved["approval"]["permissions"]["identity"], "alias")
+        self.assertEqual(approved["approval"]["permissions"]["ui"],
+                         {"modals": True, "pointer_lock": False, "fullscreen": True, "downloads": False})
+        detail = self.service.get_submission(self.teacher_reviewer, alias_id)
+        self.assertEqual(detail["manifest"]["ui"]["fullscreen"], True)
+
+    def _v1_live_room(self, submission_id):
+        self.service.deploy_submission(self.teacher_reviewer, submission_id)
+        self.service.install_server_game(self.teacher_author, submission_id)
+        installed = self.db.collection(MODULES_COLLECTION).document(self.install_id).get().to_dict()
+        room_ref = self.db.collection("gameRooms").document("quiz-battle-srv__" + self.class_id)
+        room_ref.update({"runtime_snapshot": {key: installed.get(key) for key in (
+            "id", "runtime_type", "owner_id", "source_module_id", "submission_id", "version",
+            "image_digest", "service_name", "cloud_run_url", "endpoints", "permissions", "identity", "ui")}})
+        return installed
+
+    def _v1_enter(self, actor):
+        ticket = self.service.issue_game_session_ticket(actor, "quiz-battle-srv", {"class_id": self.class_id})["ticket"]
+        session = self.service.exchange_gateway_ticket({"ticket": ticket})
+        authorized = self.service.authorize_gateway({"session_id": session["session_id"], "session": session["session"]})
+        return session, authorized
+
+    def test_contract_v1_context_carries_alias_without_permission(self):
+        from cloud.game_service import _sdk_alias
+        self.db.collection("teachers").document(self.teacher_author["id"]).set({"name": "김선생"})
+        self.db.collection("students").document(self.student["id"]).set({"name": "이학생"})
+        submission_id = self._v1_publish("4.0.0", {"ui": {"pointer_lock": True}})
+        self.service.approve_submission(self.teacher_reviewer, submission_id)
+        installed = self._v1_live_room(submission_id)
+        self.assertEqual(installed["identity"], "alias")
+        self.assertEqual(installed["ui"], {"modals": False, "pointer_lock": True, "fullscreen": False, "downloads": False})
+        session, student = self._v1_enter(self.student)
+        self.assertEqual(student["context"]["display_name"], _sdk_alias("synthetic-run", self.student["id"]))
+        self.assertTrue(student["context"]["display_name"].startswith("플레이어-"))
+        self.assertEqual(list(student["context"]), ["actor_id", "role", "game_id", "class_id", "room_code",
+                                                    "run_id", "version", "display_name"])
+        self.assertEqual(student["ui"]["pointer_lock"], True)
+        self.assertEqual(session["ui"]["pointer_lock"], True)
+        _, teacher = self._v1_enter(self.teacher_author)
+        self.assertEqual(teacher["context"]["display_name"], "선생님")
+        self.assertNotIn("김선생", json.dumps(teacher, ensure_ascii=False))
+        self.assertNotIn("이학생", json.dumps(student, ensure_ascii=False))
+
+    def test_contract_v1_context_carries_real_name_with_approved_permission(self):
+        self._set_operator(self.teacher_author["id"])
+        self.db.collection("teachers").document(self.teacher_author["id"]).set({"name": "김선생"})
+        long_name = "이\n학\r생\x00​ " + "가" * 60
+        self.db.collection("students").document(self.student["id"]).set({"name": long_name})
+        submission_id = self._v1_publish("5.0.0", {"permissions": {"identity": "display_name"}})
+        self.service.approve_submission(self.teacher_reviewer, submission_id)
+        installed = self._v1_live_room(submission_id)
+        self.assertEqual(installed["identity"], "display_name")
+        _, teacher = self._v1_enter(self.teacher_author)
+        self.assertEqual(teacher["context"]["display_name"], "김선생")
+        _, student = self._v1_enter(self.student)
+        name = student["context"]["display_name"]
+        self.assertEqual(name, ("이학생" + "가" * 60)[:40])
+        self.assertEqual(len(name), 40)
+        header = base64.urlsafe_b64encode(json.dumps(student["context"]).encode("utf-8")).decode().rstrip("=")
+        self.assertEqual(json.loads(base64.urlsafe_b64decode(header + "==").decode("utf-8"))["display_name"], name)
+        # A student without a roster name falls back to the alias, never an empty name.
+        self.db.collection("students").document(self.student["id"]).set({"name": " \n\t "})
+        _, student = self._v1_enter(self.student)
+        self.assertTrue(student["context"]["display_name"].startswith("플레이어-"))
+
+        # Execution trusts the approval record: a snapshot claiming display_name for an
+        # alias approval (or a manifest edited after approval) still yields the alias.
+        source_ref = self.db.collection(SUBMISSION_COLLECTION).document(submission_id)
+        approval = source_ref.get().to_dict()["approval"]
+        source_ref.update({"approval": {**approval, "permissions": {**approval["permissions"], "identity": "alias"}},
+                           "manifest": {**source_ref.get().to_dict()["manifest"],
+                                        "permissions": {"identity": "display_name"}}})
+        self.db.collection("students").document(self.student["id"]).set({"name": "이학생"})
+        _, student = self._v1_enter(self.student)
+        self.assertTrue(student["context"]["display_name"].startswith("플레이어-"))
+        _, teacher = self._v1_enter(self.teacher_author)
+        self.assertEqual(teacher["context"]["display_name"], "선생님")
+
+    def test_contract_v1_old_room_snapshot_and_session_get_alias(self):
+        # The fixture room predates contract v1: no identity/ui in its snapshot.
+        session, authorized = self._v1_enter(self.student)
+        self.assertTrue(authorized["context"]["display_name"].startswith("플레이어-"))
+        self.assertEqual(session["ui"], {"modals": False, "pointer_lock": False, "fullscreen": False, "downloads": False})
+        # A session record written before contract v1 has no stored name.
+        ref = self.db.collection("serverGameSessions").document(session["session_id"])
+        record = ref.get().to_dict()
+        record.pop("display_name")
+        ref.set(record)
+        again = self.service.authorize_gateway({"session_id": session["session_id"], "session": session["session"]})
+        self.assertEqual(again["context"]["display_name"], authorized["context"]["display_name"])
+
+    def test_contract_v1_real_name_lookup_matches_engine_bridge(self):
+        calls = []
+
+        class StubIdentity:
+            def _teacher_profile(self, uid):
+                calls.append(("teacher", uid))
+                return {"id": "teacher_kim", "role": "teacher", "name": "김선생"}
+
+            def _student_profile(self, student_id):
+                calls.append(("student", student_id))
+                return {"id": student_id, "role": "student", "name": "이학생"}, "uid-" + student_id
+
+        self.db.collection("teachers").document("teacher_kim").set({"uid": "teacher_kim_uid", "name": "다른 이름"})
+        service = ServerGameService(self.db, self.bucket, StubIdentity(), session_secret=self.session_secret)
+        self.assertEqual(service._real_name("teacher_kim", "teacher"), "김선생")
+        self.assertEqual(service._real_name("student_lee", "student"), "이학생")
+        self.assertEqual(calls, [("teacher", "teacher_kim_uid"), ("student", "student_lee")])
+
+    def test_contract_v1_switch_off_responses_unchanged(self):
+        os.environ[ENABLED_ENV_VAR] = "0"
+        for call, args in ((self.service.authorize_gateway, ({"session_id": "a" * 32, "session": "x"},)),
+                           (self.service.issue_game_session_ticket, (self.student, "quiz-battle-srv", {"class_id": self.class_id}))):
+            with self.assertRaises(IdentityError) as error:
+                call(*args)
+            self.assertEqual(error.exception.code, "SERVER_GAMES_DISABLED")
+        # Inspection of a pre-v1 package returns the same manifest document as before.
+        inspected = inspect_server_package(make_zip(valid_server_package_files()))
+        self.assertTrue(inspected["valid"], inspected["reasons"])
+        self.assertNotIn("ui", inspected["manifest"])
+        self.assertNotIn("identity", inspected["manifest"]["permissions"])
 
 if __name__ == "__main__":
     unittest.main()

@@ -25,12 +25,13 @@ import re
 import secrets
 import time
 from typing import Any, Dict, List, Optional, Set, Tuple
+import unicodedata
 import uuid
 from urllib.parse import urlsplit
 
 from .identity import IdentityError, grant_is_active
 from .marketplace_payments import require_marketplace_access
-from .server_game_package import inspect_server_package
+from .server_game_package import inspect_server_package, normalize_identity, normalize_ui
 from .server_game_build import cleanup_build_context, prepare_build, verified_image
 from .server_game_cloud import ready_service, runtime_identity_token, v2_service
 
@@ -50,6 +51,9 @@ RUNTIME_SUBNET_ENV_VAR = "THINKGROW_UNTRUSTED_VPC_SUBNET"
 RUNTIME_NETWORK_TAG = "thinkgrow-untrusted-game"
 
 DEFAULT_TICKET_TTL_SECONDS = 300  # 5 minutes
+# The name a game server receives (x-thinkgrow-context display_name) is cut to this length.
+DISPLAY_NAME_MAX_LENGTH = 40
+TEACHER_ALIAS = "선생님"
 
 
 def _safe_id(value: Any, label: str) -> str:
@@ -287,6 +291,19 @@ class ServerGameService:
             profile = self.db.collection("teachers").document(actor["id"]).get()
             return (profile.to_dict() or {}).get("uid", "") if profile.exists else ""
         return actor.get("uid") or actor.get("id")
+
+    def _is_platform_operator(self, teacher_id: Any) -> bool:
+        """True only for the publisher of the built-in game products.
+
+        ``gamePlatform/builtinProducts.owner_id`` (read by the built-in product code in
+        game_service). When it is not configured nobody is the operator.
+        """
+        from .game_service import BUILTIN_PRODUCT_CONFIG_COLLECTION, BUILTIN_PRODUCT_CONFIG_DOC
+        if not isinstance(teacher_id, str) or not teacher_id:
+            return False
+        config = self.db.collection(BUILTIN_PRODUCT_CONFIG_COLLECTION).document(BUILTIN_PRODUCT_CONFIG_DOC).get()
+        owner_id = (config.to_dict() or {}).get("owner_id") if config.exists else None
+        return isinstance(owner_id, str) and bool(owner_id.strip()) and owner_id.strip() == teacher_id
 
     def _require_teacher(self, actor: Dict[str, Any]) -> str:
         if not isinstance(actor, dict) or actor.get("role") != "teacher":
@@ -928,6 +945,13 @@ class ServerGameService:
         now = _now_iso()
         manifest = doc.get("manifest") or {}
         manifest_hash = hashlib.sha256(json.dumps(manifest, sort_keys=True).encode("utf-8")).hexdigest()
+        manifest_permissions = manifest.get("permissions") or {}
+        identity_mode = normalize_identity(manifest_permissions.get("identity"))
+        if identity_mode == "display_name" and not self._is_platform_operator(doc.get("owner_id")):
+            raise IdentityError(
+                "학생 실명을 받는 게임(permissions.identity: display_name)은 운영자가 제출한 게임만 승인할 수 있습니다. "
+                "제작자에게 alias로 바꿔 다시 제출해 달라고 알려 주세요.",
+                409, "SERVER_GAME_IDENTITY_OPERATOR_ONLY")
 
         approval_record = {
             "submission_id": snap.id,
@@ -940,7 +964,9 @@ class ServerGameService:
             "manifest_hash": manifest_hash,
             "build_artifact_digest": build.get("build_artifact_digest"),
             "resources": manifest.get("resources", {}),
-            "permissions": manifest.get("permissions", {}),
+            # Execution trusts only these two approved values, never the manifest again.
+            "permissions": {**manifest.get("permissions", {}),
+                            "identity": identity_mode, "ui": normalize_ui(manifest.get("ui"))},
         }
 
         updates = {
@@ -1164,6 +1190,7 @@ class ServerGameService:
             if not backup_ref.get().exists:
                 backup_ref.set({**current_doc, "backed_up_at": now})
 
+        approved_permissions = (doc.get("approval") or {}).get("permissions") or {}
         install_data = {
             "id": install_id,
             "install_id": install_id,
@@ -1183,6 +1210,9 @@ class ServerGameService:
             "endpoints": manifest.get("endpoints", {}),
             "transports": manifest.get("transports", ["http"]),
             "permissions": manifest.get("permissions", {}),
+            # Copied from the approval record; the room snapshot pins them at open time.
+            "identity": normalize_identity(approved_permissions.get("identity")),
+            "ui": normalize_ui(approved_permissions.get("ui")),
             "previous_version": old_version,
             "installed_at": now,
             "updated_at": now,
@@ -1487,17 +1517,56 @@ class ServerGameService:
         except Exception as error:
             raise IdentityError("게임 입장 티켓 형식이 잘못되었습니다.", 401, "INVALID_SESSION_TICKET") from error
         claims = self.verify_game_session_ticket(ticket, expected_game_id=data.get("game_id"), expected_class_id=data.get("class_id"))
+        _, runtime = self._live_runtime({"id": claims["actor_id"], "role": claims["role"]}, claims["game_id"], claims["class_id"], claims["room_code"], claims["run_id"])
+        display_name = self._context_display_name(claims, runtime)
         session = secrets.token_urlsafe(32)
         record = {**claims, "owner_id": self._authorize_actor_class({"id": claims["actor_id"], "role": claims["role"]}, claims["class_id"])["owner_id"],
-                  "session_hash": hashlib.sha256(session.encode()).hexdigest(), "expires_at": int(time.time()) + 3600}
+                  "session_hash": hashlib.sha256(session.encode()).hexdigest(), "expires_at": int(time.time()) + 3600,
+                  "display_name": display_name}
         try:
             self.db.collection("serverGameSessions").document(claims["ticket_id"]).create(record)
         except Exception as error:
             raise IdentityError("이미 사용한 게임 입장 티켓입니다. 다시 입장해 주세요.", 403, "GAME_TICKET_USED") from error
-        _, runtime = self._live_runtime({"id": claims["actor_id"], "role": claims["role"]}, claims["game_id"], claims["class_id"], claims["room_code"], claims["run_id"])
         entry = runtime.get("endpoints", {}).get(claims["role"]) or "/"
         return {"session_id": claims["ticket_id"], "session": session, "entry": entry, "ttl": 3600,
-                "role": claims.get("role"), "class_id": claims.get("class_id")}
+                "role": claims.get("role"), "class_id": claims.get("class_id"),
+                "ui": normalize_ui(runtime.get("ui"))}
+
+    @staticmethod
+    def _alias(role: Any, run_id: Any, actor_id: Any) -> str:
+        from .game_service import _sdk_alias
+        return TEACHER_ALIAS if role == "teacher" else _sdk_alias(run_id, actor_id)
+
+    @staticmethod
+    def _clean_display_name(value: Any) -> str:
+        if not isinstance(value, str):
+            return ""
+        # Drop line breaks and every control, format and separator character except
+        # the plain space, then cut to the limit.
+        kept = "".join(ch for ch in value if ch == " " or unicodedata.category(ch)[0] not in {"C", "Z"})
+        return kept.strip()[:DISPLAY_NAME_MAX_LENGTH].strip()
+
+    def _real_name(self, actor_id: str, role: str) -> str:
+        """The same lookup as the engine bridge's _actor: teacher profile or class roster."""
+        if self.identity:
+            if role == "teacher":
+                profile = self.identity._teacher_profile(self._actor_uid({"id": actor_id, "role": "teacher"}))
+            else:
+                profile = self.identity._student_profile(actor_id)[0]
+            return (profile or {}).get("name") or ""
+        snap = self.db.collection("teachers" if role == "teacher" else "students").document(actor_id).get()
+        return ((snap.to_dict() or {}).get("name") or "") if snap.exists else ""
+
+    def _context_display_name(self, claims: Dict[str, Any], runtime: Dict[str, Any]) -> str:
+        """Real name only when both the room snapshot and the live approval record say so."""
+        alias = self._alias(claims.get("role"), claims.get("run_id"), claims.get("actor_id"))
+        if runtime.get("identity") != "display_name":
+            return alias
+        _, source = self._load_submission(runtime.get("submission_id", ""))
+        approved = ((source.get("approval") or {}).get("permissions") or {}).get("identity")
+        if normalize_identity(approved) != "display_name":
+            return alias
+        return self._clean_display_name(self._real_name(claims["actor_id"], claims["role"])) or alias
 
     def authorize_gateway(self, payload):
         if not self._is_server_games_enabled():
@@ -1518,5 +1587,9 @@ class ServerGameService:
         parsed = urlsplit(origin)
         if parsed.scheme != "https" or not (parsed.hostname or "").endswith(".run.app") or parsed.path or parsed.query or parsed.port or parsed.username or parsed.password:
             raise IdentityError("검증된 게임 실행 주소가 없습니다.", 503, "RUNTIME_NOT_READY")
+        context = {key: claims[key] for key in ("actor_id", "role", "game_id", "class_id", "room_code", "run_id", "version")}
+        # Sessions exchanged before contract v1 carry no stored name: they get the alias.
+        context["display_name"] = (self._clean_display_name(claims.get("display_name"))
+                                   or self._alias(claims["role"], claims["run_id"], claims["actor_id"]))
         return {"origin": origin, "id_token": self.runtime_token_provider(origin),
-                "context": {key: claims[key] for key in ("actor_id", "role", "game_id", "class_id", "room_code", "run_id", "version")}}
+                "context": context, "ui": normalize_ui(runtime.get("ui"))}

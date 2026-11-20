@@ -4,6 +4,40 @@ const http = require('node:http'), https = require('node:https');
 const PREFIX = '/api/games/server-sessions/play/';
 const MAX_BODY = 16 * 1024 * 1024;
 const ALLOWED = new Set(['accept','accept-language','content-type','content-length','range','if-none-match','if-modified-since']);
+// Contract v1: approved `ui` flags map to fixed tokens. Only the keys and literal values
+// in these tables can ever reach the sandbox/allow attributes or the CSP sandbox directive.
+// allow-same-origin, allow-top-navigation* and allow-popups* are deliberately absent.
+const BASE_SANDBOX = 'allow-scripts allow-forms';
+const UI_SANDBOX = [['modals','allow-modals'],['pointer_lock','allow-pointer-lock'],['downloads','allow-downloads']];
+const UI_FULLSCREEN_ATTRS = ' allow="fullscreen" allowfullscreen';
+// Requests between the gateway and the game (state save/load) live under this prefix.
+// Browsers never reach it.
+const PRIVATE_SEGMENT = '__thinkgrow';
+// Per-socket idle limit for proxied requests; matches the longest approved run
+// (resources.timeout_seconds 3600 for realtime transports).
+const PROXY_IDLE_MS = 3600 * 1000;
+function flag(ui,key){return !!ui&&typeof ui==='object'&&Object.prototype.hasOwnProperty.call(ui,key)&&ui[key]===true;}
+function sandboxTokens(ui){return [BASE_SANDBOX,...UI_SANDBOX.filter(([key])=>flag(ui,key)).map(([,token])=>token)].join(' ');}
+function frameAllow(ui){return flag(ui,'fullscreen')?UI_FULLSCREEN_ATTRS:'';}
+// Decide on the path the game server would see: fully decoded, lower case, empty and
+// "." segments removed, ".." applied, matrix parameters cut off.
+function isPrivatePath(path) {
+  let value=String(path).split('?')[0].split('#')[0];
+  for(let n=0;;n++){
+    let next;try{next=decodeURIComponent(value);}catch{return true;}
+    if(next===value)break;
+    if(n>=8)return true;
+    value=next;
+  }
+  const parts=[];
+  for(const raw of value.replace(/\\/g,'/').split('/')){
+    const part=raw.split(/[;?#]/)[0].trim().toLowerCase();
+    if(!part||part==='.')continue;
+    if(part==='..'){parts.pop();continue;}
+    parts.push(part);
+  }
+  return parts[0]===PRIVATE_SEGMENT;
+}
 function route(value) {
   if (!value.startsWith(PREFIX)) return null;
   let decoded = value.split('?')[0];
@@ -15,6 +49,7 @@ function route(value) {
   if (!match) throw Error('Invalid game route');
   return {id:match[1],session:match[2],prefix:PREFIX+match[1]+'/'+match[2],path:match[3]};
 }
+function notFound(res){return error(res,404,'찾을 수 없는 게임 경로입니다.');}
 function error(res, status, message) {
   if (res.headersSent) {res.destroy();return true;}
   res.writeHead(status, {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'no-referrer'});
@@ -52,10 +87,10 @@ function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstrea
     if(ws)for(const key of ['sec-websocket-key','sec-websocket-version','sec-websocket-protocol'])if(req.headers[key])result[key]=req.headers[key];
     return result;
   }
-  function responseHeaders(response,target,runtimeOrigin) {
+  function responseHeaders(response,target,runtimeOrigin,ctx) {
     const result={};for(const key of ['content-type','etag','last-modified','content-range','accept-ranges'])if(response.headers[key])result[key]=response.headers[key];
     Object.assign(result,{'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff',
-      'Content-Security-Policy':"sandbox allow-scripts allow-forms; default-src "+origin+" data: blob:; script-src "+origin+" 'unsafe-inline' blob:; style-src "+origin+" 'unsafe-inline'; connect-src "+origin+" "+origin.replace(/^http/,'ws')+"; base-uri 'none'; frame-ancestors "+origin+"; form-action "+origin,
+      'Content-Security-Policy':"sandbox "+sandboxTokens(ctx&&ctx.ui)+"; default-src "+origin+" data: blob:; script-src "+origin+" 'unsafe-inline' blob:; style-src "+origin+" 'unsafe-inline'; connect-src "+origin+" "+origin.replace(/^http/,'ws')+"; base-uri 'none'; frame-ancestors "+origin+"; form-action "+origin,
       'Access-Control-Allow-Origin':'null','Access-Control-Allow-Credentials':'true','Vary':'Origin'});
     if(response.headers.location) {
       const location=new URL(response.headers.location,runtimeOrigin+target.path);
@@ -84,7 +119,7 @@ function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstrea
         const label=teacher?'← 게임 관제실':'← 학생 배움터';
         res.end('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>게임 활동</title>'+
           '<a href="'+escape(back)+'" rel="noreferrer" style="display:inline-block;margin:12px;padding:10px 14px;border-radius:10px;background:#172033;color:#fff;font:600 14px system-ui,sans-serif;text-decoration:none">'+escape(label)+'</a>'+
-          '<iframe title="게임 활동" referrerpolicy="no-referrer" sandbox="allow-scripts allow-forms" style="display:block;width:100%;height:92vh;border:0" src="'+escape(prefix+entry)+'"></iframe>');
+          '<iframe title="게임 활동" referrerpolicy="no-referrer" sandbox="'+sandboxTokens(result.ui)+'"'+frameAllow(result.ui)+' style="display:block;width:100%;height:92vh;border:0" src="'+escape(prefix+entry)+'"></iframe>');
       }catch(e){error(res,e.status||503,e.status?e.message:'게임 입장을 준비하지 못했습니다. 다시 입장해 주세요.');}
       return true;
     }
@@ -98,6 +133,8 @@ function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstrea
           'Access-Control-Allow-Methods':'GET, HEAD, POST, PUT, PATCH, DELETE','Access-Control-Allow-Headers':'Content-Type, Range','Vary':'Origin'});res.end();return true;
       }
       const ctx=await authorize(req,target),destination=upstream(ctx);
+      // Checked after authorization, so an unauthorized or switched-off request answers exactly as before.
+      if(isPrivatePath(target.path))return notFound(res);
       if(!['GET','HEAD','POST','PUT','PATCH','DELETE','OPTIONS'].includes(req.method))return error(res,405,'지원하지 않는 요청입니다.');
       if(Number(req.headers['content-length']||0)>MAX_BODY)return error(res,413,'요청이 너무 큽니다.');
       if(target.path.split('?')[0]==='/__thinkgrow_gateway.js'){
@@ -105,9 +142,9 @@ function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstrea
         res.end(shim(target.prefix,ctx.context));return true;
       }
       const transport=destination.protocol==='https:'?https:http;
-      const proxy=transport.request(destination,{method:req.method,path:target.path,headers:headers(req,ctx,destination),timeout:300000},r=>{
+      const proxy=transport.request(destination,{method:req.method,path:target.path,headers:headers(req,ctx,destination),timeout:PROXY_IDLE_MS},r=>{
         try {
-          const h=responseHeaders(r,target,destination.origin),type=String(r.headers['content-type']||'');
+          const h=responseHeaders(r,target,destination.origin,ctx),type=String(r.headers['content-type']||'');
           if(r.headers['content-encoding']&&r.headers['content-encoding']!=='identity')throw Error('Unexpected encoding');
           if(/text\/html|text\/css|javascript/.test(type)) {
             const chunks=[];let size=0;r.on('data',chunk=>{size+=chunk.length;if(size>4*1024*1024)r.destroy(Error('Runtime page too large'));else chunks.push(chunk);});
@@ -138,6 +175,7 @@ function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstrea
     try {
       const target=route(req.url),ctx=await authorize(req,target),destination=upstream(ctx);
       if(!target||!['null',origin].includes(req.headers.origin))throw Error('Forbidden');
+      if(isPrivatePath(target.path)){socket.end('HTTP/1.1 404 Not Found\r\nConnection: close\r\n\r\n');return;}
       const h=headers(req,ctx,destination,true);h.connection='Upgrade';h.upgrade='websocket';
       const proxy=(destination.protocol==='https:'?https:http).request(destination,{path:target.path,headers:h,timeout:10000});
       proxy.on('upgrade',(response,peer,upstreamHead)=>{
@@ -155,4 +193,4 @@ function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstrea
   }
   return {handle,upgrade,matches:value=>value.startsWith(PREFIX),close:()=>{for(const socket of activeSockets)socket.destroy();}};
 }
-module.exports={createServerGameGateway,route};
+module.exports={createServerGameGateway,route,isPrivatePath,sandboxTokens,frameAllow};

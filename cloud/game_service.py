@@ -1988,7 +1988,8 @@ class GameService:
                 if current_module.get("runtime_type") == "server":
                     runtime_snapshot = {key: current_module.get(key) for key in (
                         "id", "runtime_type", "owner_id", "source_module_id", "submission_id", "version",
-                        "image_digest", "service_name", "cloud_run_url", "endpoints", "permissions")}
+                        "image_digest", "service_name", "cloud_run_url", "endpoints", "permissions",
+                        "identity", "ui")}
                     source = self.db.collection("serverGameSubmissions").document(current_module["submission_id"]).get(transaction=transaction)
                     if not source.exists or (source.to_dict() or {}).get("status") != "deployed":
                         raise IdentityError("이 게임의 실행 승인이 철회되었습니다.", 403, "GAME_REVOKED")
