@@ -25,8 +25,8 @@ async function json(context,url,body){const r=body?await context.request.post(ba
 // can close it between opening and clicking. Wait for the page to stop scrolling, and reopen only when the
 // menu was closed under the click (at most 3 tries); any other click failure is reported as before.
 async function openTeacherMenuItem(page,group,item){
-  const trigger=page.getByRole('button',{name:group,exact:true});
-  const target=page.getByRole('button',{name:item,exact:true});
+  const trigger=page.locator('#primary-nav').getByRole('button',{name:group,exact:true});
+  const target=page.locator('#primary-nav').getByRole('button',{name:item,exact:true});
   for(let attempt=1;;attempt++){
     await page.waitForFunction(()=>new Promise(resolve=>{const y=scrollY;setTimeout(()=>resolve(scrollY===y),150);}));
     if(await trigger.getAttribute('aria-expanded')!=='true')await trigger.click();
@@ -124,11 +124,11 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     await teacher.keyboard.press('Home');
     await teacher.waitForFunction(()=>window.scrollY===0&&!document.body.classList.contains('teacher-dock-hidden'));
     // Close a menu and immediately open another; the first menu must still become hidden/inert.
-    await teacher.getByRole('button',{name:'과제·평가',exact:true}).click();
+    await teacher.locator('#primary-nav').getByRole('button',{name:'과제·평가',exact:true}).click();
     const firstMenu=teacher.locator('#primary-nav-teacher-learn-menu');
     await firstMenu.waitFor({state:'visible'});
-    await teacher.getByRole('button',{name:'과제·평가',exact:true}).click();
-    await teacher.getByRole('button',{name:'수업 자료',exact:true}).click();
+    await teacher.locator('#primary-nav').getByRole('button',{name:'과제·평가',exact:true}).click();
+    await teacher.locator('#primary-nav').getByRole('button',{name:'수업 자료',exact:true}).click();
     await teacher.waitForTimeout(260);
     const firstMenuState=await firstMenu.evaluate(el=>({
       hidden:el.hidden,
@@ -139,10 +139,10 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     }));
     assert.deepEqual(firstMenuState,{hidden:true,inert:true,ariaHidden:true,tabIndexes:true,focused:false},
       'Closing menu cleanup must survive opening another menu');
-    await teacher.getByRole('button',{name:'수업 자료',exact:true}).click();
+    await teacher.locator('#primary-nav').getByRole('button',{name:'수업 자료',exact:true}).click();
     // Short tablet height: the inner list must fit on screen and scroll to its last item.
     await teacher.setViewportSize({width:768,height:300});
-    await teacher.getByRole('button',{name:'설정',exact:true}).click();
+    await teacher.locator('#primary-nav').getByRole('button',{name:'설정',exact:true}).click();
     const settingsMenu=teacher.locator('#primary-nav-teacher-settings-menu');
     const shortMenuState=await settingsMenu.locator('.nav-dropdown-inner').evaluate(el=>{
       const menu=el.closest('.nav-dropdown'),menuRect=menu.getBoundingClientRect();
@@ -155,7 +155,7 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     });
     assert.deepEqual(shortMenuState,{scrollable:true,panelInside:true,lastVisible:true},
       'Short viewport dropdown must scroll to its last item without leaving the viewport');
-    await teacher.getByRole('button',{name:'설정',exact:true}).click();
+    await teacher.locator('#primary-nav').getByRole('button',{name:'설정',exact:true}).click();
     await teacher.setViewportSize({width:1280,height:900});
     await teacher.screenshot({path:path.join(out,'teacher-desktop.png'),fullPage:true});
     report.stages.push('teacher overview dashboard, local-only menu, closed-menu cleanup and short dropdown rendered');
@@ -278,7 +278,7 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     await student.page.locator('textarea.answer').fill('경험에서 근거를 찾은 최초 답안');await submitAnswer(student.page);await student.page.getByText(/^제출 완료 ·/).waitFor();
     report.stages.push('P1 targeted assignment and student attachment authorization');
     const openGradeReport=async()=>{
-      const trigger=teacher.getByRole('button',{name:'과제·평가',exact:true});
+      const trigger=teacher.locator('#primary-nav').getByRole('button',{name:'과제·평가',exact:true});
       await trigger.waitFor({state:'visible'});await trigger.focus();assert(await trigger.evaluate(el=>document.activeElement===el));
       await trigger.press('ArrowDown');await teacher.waitForFunction(el=>el.getAttribute('aria-expanded')==='true',await trigger.elementHandle());
       const menu=teacher.locator('#'+await trigger.getAttribute('aria-controls'));
@@ -317,17 +317,17 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     for(const [name,value] of Object.entries({name:'가상 설정 교사',login:'first-run-teacher',password:'synthetic-first-run-password'}))await setupPage.locator('#register-form input[name='+name+']').fill(value);
     await setupPage.locator('#register-form').getByRole('button',{name:'계정 만들기',exact:true}).click();await setupPage.getByRole('heading',{name:'처음 사용하기 · 교사 개인 운영 설정',exact:true}).waitFor();
     await setupPage.getByText(/^복구 코드:/).waitFor();await setupPage.getByRole('button',{name:'복구 코드를 보관했어요',exact:true}).click();
-    await setupPage.locator('input[name=setupSchool]').fill('가상 학교');await setupPage.locator('input[name=device_phone]').fill('1');
-    await setupPage.getByRole('button',{name:'다음 단계',exact:true}).click();await setupPage.locator('input[name=loginTarget]').fill('10');await setupPage.getByRole('button',{name:'다음 단계',exact:true}).click();
+    await setupPage.locator('input[name=setupSchool]').fill('가상 학교');await setupPage.locator('summary',{hasText:'기기·학교망 확인 기록'}).click();await setupPage.locator('input[name=device_phone]').fill('1');
+    await setupPage.getByRole('button',{name:'다음 단계',exact:true}).click();
     await setupPage.locator('textarea[name=retention]').fill('학교 담당자 확인 전 미정');await setupPage.getByRole('button',{name:'다음 단계',exact:true}).click();
     await setupPage.locator('select[name=aiProvider]').selectOption('openai');await setupPage.locator('input[name=aiProviderKey]').fill('sk-synthetic-browser-key-not-real');await setupPage.locator('input[name=aiProviderModel]').fill('synthetic-model');await setupPage.locator('input[name=aiProviderEnabled]').check();await setupPage.locator('input[name=setupAcknowledged]').check();
     await setupPage.getByRole('button',{name:'설정 저장 후 시작',exact:true}).click();await setupPage.getByRole('heading',{name:'프로그램 전체 현황',exact:true}).waitFor();
     let setupState=await json(setupContext,'teacher-setup');assert.equal(setupState.completed,true);assert.equal(setupState.document.devices.phone,1);assert.equal(setupState.policy.approved,false);assert.equal(setupState.document.device_test.status,'not_tested');assert.equal(setupState.school_35_device_verified,false);
-    await json(setupContext,'login-measurement',{elapsed_ms:6500});setupState=await json(setupContext,'teacher-setup');assert.equal(setupState.measurements.personal_target_met,true);assert.equal(setupState.measurements.standard_three_seconds_met,false);
+    await json(setupContext,'login-measurement',{elapsed_ms:6500});setupState=await json(setupContext,'teacher-setup');assert.equal(setupState.document.login_target_seconds,3);assert.equal(setupState.measurements.personal_target_met,false);assert.equal(setupState.measurements.standard_three_seconds_met,false);
     assert.equal((await json(teacherContext,'teacher-setup')).document.login_target_seconds,3);
     const privateAI=await json(setupContext,'ai-settings');assert.equal(privateAI.has_key,true);assert.equal(privateAI.enabled,false);assert(!JSON.stringify(privateAI).includes('sk-synthetic-browser-key-not-real'));assert.equal((await json(teacherContext,'ai-settings')).has_key,false);
     await setupPage.reload();await setupPage.getByRole('heading',{name:'프로그램 전체 현황',exact:true}).waitFor();await openTeacherMenuItem(setupPage,'설정','운영 준비·학교 확인');await setupPage.getByRole('heading',{name:'내 운영 설정',exact:true}).waitFor();
-    assert.equal(await setupPage.locator('input[name=device_phone]').inputValue(),'1');await setupPage.getByRole('button',{name:'다음 단계',exact:true}).click();await setupPage.getByText('기본 3초 기준: 이 기록 구간에서 미달',{exact:true}).waitFor();
+    assert.equal(await setupPage.locator('input[name=device_phone]').inputValue(),'1');
     await setupPage.screenshot({path:path.join(out,'teacher-first-run-settings.png'),fullPage:true});await setupContext.close();
     report.stages.push('new account auto-login, private onboarding and encrypted personal OpenAI key, policy draft and personal versus standard timing (no real AI calls)');
     report.saveHttp=stats(report.requestMs.filter(r=>r.status===200).map(r=>r.ms));

@@ -7,32 +7,29 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    .focus-page{display:grid;gap:18px}.focus-card{padding:20px;border:1px solid #dfe7ec;border-radius:14px;background:#fff}
-    .focus-card h2,.focus-card h3{margin:0 0 8px}.focus-help{color:#687985;line-height:1.65;font-size:13px}
-    .focus-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.focus-page label{display:grid;gap:6px;font-size:13px;font-weight:650;color:#455762}
-    .focus-page input,.focus-page select,.focus-page textarea{min-height:38px;border:1px solid #d7e0e6;border-radius:8px;padding:8px 10px;font:inherit;background:#fff;color:#243440}
-    .focus-status-box{padding:16px 20px;border-radius:12px;border:2px solid #6366f1;background:#eef2ff;display:grid;gap:8px}
-    .focus-status-inactive{border-color:#cbd5e1;background:#f8fafc}
-    .focus-status-title{font-size:18px;font-weight:700;color:#1e1b4b}
+    .focus-page{display:grid;gap:18px}
+    .focus-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+    .focus-status-box{padding:16px 20px;border-radius:var(--tg-radius-sm);border:2px solid var(--tg-accent);background:var(--tg-accent-soft);color:var(--tg-text);display:grid;gap:8px}
+    .focus-status-inactive{border-color:var(--tg-line);background:var(--tg-surface-2)}
+    .focus-status-title{font-size:18px;font-weight:700;color:var(--tg-text)}
+    .focus-status-kicker{font-size:12px;font-weight:700;color:var(--tg-accent-text);text-transform:uppercase}
+    .focus-status-note{margin:0;color:var(--tg-text)}
+    .focus-status-idle{color:var(--tg-text-muted);font-size:15px}
     .focus-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
-    .focus-notice{padding:12px 14px;border-radius:9px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;font-size:13px;line-height:1.6}
-    .focus-hud-banner{padding:16px 20px;border-radius:14px;background:linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;box-shadow:0 4px 14px rgba(79,70,229,0.25)}
+    .focus-hud-banner{padding:16px 20px;border-radius:var(--tg-radius);background:var(--tg-accent);color:var(--tg-on-accent);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;box-shadow:var(--tg-shadow)}
     .focus-hud-title{font-size:17px;font-weight:700;margin:0 0 4px}
-    .focus-hud-note{font-size:13px;opacity:0.92;line-height:1.5;margin:0}
-    @media(max-width:760px){.focus-card{padding:16px}.focus-hud-banner{flex-direction:column;align-items:flex-start}}
+    .focus-hud-note{font-size:13px;line-height:1.5;margin:0}
+    .focus-hud-kicker{font-size:12px;margin-bottom:2px;font-weight:600}
+    .focus-hud-buttons{display:flex;gap:8px;align-items:center}
+    .focus-hud-area{margin-top:14px}
+    @media(max-width:760px){.focus-hud-banner{flex-direction:column;align-items:flex-start}}
   `;
   document.head?.append(style);
 
   const activeClasses = () => (Array.isArray(classes) ? classes.filter(item => item.active !== false) : []);
 
-  function section(parent, title, description) {
-    const box = card(parent, title);
-    if (description) box.append(el('p', description, {className:'focus-help'}));
-    return box;
-  }
-
   function note(parent, message) {
-    const box = el('div', message, {className:'focus-notice'});
+    const box = el('div', message, {className:'utility-notice'});
     parent.append(box);
     return box;
   }
@@ -72,23 +69,16 @@
   const baseOpenPanel = openUtilityPanel;
   openUtilityPanel = async function openFocusUtilityPanel(kind, group, label) {
     if (kind !== 'class-focus') return baseOpenPanel(kind, group, label);
-    try {
-      await beforeNavigate();
-      beforeNavigate = async()=>{};
-      cleanup(); cleanup=()=>{};
-    } catch (error) { showError(error); return; }
-    setNavContext(group, label);
-    const root = $('workspace');
-    if (!root) return;
-    root.replaceChildren();
-    const context = el('div', null, {className:'page-context'});
-    context.append(el('span', navContext.group), el('span', '/', {className:'context-separator'}),
-                   el('strong', navContext.label));
-    const content = el('div', null, {className:'utility-view focus-page'});
-    add(root, context, content);
+    try { await leaveCurrentView(); } catch (error) { showError(error); return; }
+    const content = mountUtilityShell(group, label, {className: 'focus-page'});
+    if (!content) return;
     try {
       if (role === 'student') await renderStudent(content);
-      else await renderTeacher(content);
+      else {
+        await renderTeacher(content);
+        const stop = watchClassChange(content, () => openUtilityPanel(kind, group, label));
+        const own = cleanup; cleanup = () => { stop(); own(); };
+      }
     } catch (error) {
       showError(error);
       empty(content, error.message || '수업 집중 화면을 불러오지 못했습니다.');
@@ -104,17 +94,13 @@
       return;
     }
 
-    const pickerBox = section(root, '수업 집중 세션 설정');
-    const controls = el('div', null, {className:'focus-controls'});
-    const classId = window.selectedClassId || rooms[0].id;
-    const roomSelect = el('select', null);
-    rooms.forEach(room => roomSelect.append(el('option', room.name || room.id, {value: room.id})));
-    if (classId && rooms.some(r => r.id === classId)) roomSelect.value = classId;
+    if (!classId || !rooms.some(room => room.id === classId)) {
+      empty(root, '위쪽에서 학급을 골라 주세요.');
+      return;
+    }
+    const roomId = classId;
 
-    controls.append(add(el('label', '학급 선택'), roomSelect));
-    pickerBox.append(controls);
-
-    note(root, '안전 및 학생 권리 보호: 생각쑥쑥 내부 활동 안내에 한정되며, 학생의 브라우저 잠금, 화면 캡처, 외부 탭 감시 등 침해성 관제는 일체 수행하지 않습니다. 학생은 언제든 도움 요청이나 복귀 경로를 이용할 수 있습니다.');
+    helpNote(root, '안전 및 학생 권리 보호: 생각쑥쑥 내부 활동 안내에 한정되며, 학생의 브라우저 잠금, 화면 캡처, 외부 탭 감시 등 침해성 관제는 일체 수행하지 않습니다.', '학생은 언제든 도움 요청이나 복귀 경로를 이용할 수 있습니다.');
 
     const statusCard = section(root, '현재 집중 상태');
     const statusDiv = el('div', null, {className:'focus-status-box focus-status-inactive'});
@@ -135,16 +121,16 @@
     const noteInput = el('textarea', null, {rows: 2, placeholder:'학생들에게 보여줄 수업 안내 및 지침 (예: 25분간 카드를 풀고 질문이 있으면 도움 요청을 누르세요)'});
     const durInput = el('input', null, {type: 'number', min: 5, max: 180, value: 30});
 
-    configCard.append(add(el('label', '활동 유형'), typeSelect));
-    configCard.append(add(el('label', '학급 전체에 배정된 과제'), assignmentSelect));
-    configCard.append(add(el('label', '직접 안내 제목 (과제 외 활동)'), titleInput));
-    configCard.append(el('p', '서술형 과제에는 바로가기가 제공됩니다. 다른 활동은 제목과 안내를 표시합니다.', {className:'focus-help'}));
-    configCard.append(add(el('label', '수업 안내 말씀'), noteInput));
-    configCard.append(add(el('label', '집중 시간 (분, 5~180분)'), durInput));
+    configCard.append(labelled('활동 유형', typeSelect));
+    configCard.append(labelled('학급 전체에 배정된 과제', assignmentSelect));
+    configCard.append(labelled('직접 안내 제목 (과제 외 활동)', titleInput));
+    configCard.append(el('p', '서술형 과제에는 바로가기가 제공됩니다. 다른 활동은 제목과 안내를 표시합니다.', {className:'utility-help'}));
+    configCard.append(labelled('수업 안내 말씀', noteInput));
+    configCard.append(labelled('집중 시간 (분, 5~180분)', durInput));
     function refreshAssignmentOptions() {
       assignmentSelect.replaceChildren();
       option(assignmentSelect, '', '과제를 선택해 주세요');
-      (Array.isArray(assignments) ? assignments : []).filter(a => a.class_id === roomSelect.value
+      (Array.isArray(assignments) ? assignments : []).filter(a => a.class_id === roomId
         && !a.student_id && a.status === 'published').forEach(a =>
         option(assignmentSelect, a.id, a.problem_title || a.title || '과제'));
     }
@@ -157,7 +143,7 @@
       if (typeSelect.value !== 'assignment' && !t) { appAlert('활동 제목을 입력해 주세요.'); return; }
       try {
         await api('focus-session-start', {
-          class_id: roomSelect.value,
+          class_id: roomId,
           activity_type: typeSelect.value,
           activity_id: typeSelect.value === 'assignment' ? assignmentSelect.value : '',
           activity_title: t,
@@ -171,20 +157,22 @@
 
     const endBtn = button('수업 집중 모드 종료', async () => {
       try {
-        await api('focus-session-end', {class_id: roomSelect.value});
+        await api('focus-session-end', {class_id: roomId});
         notice('수업 집중 모드를 종료했습니다.');
         await loadStatus();
       } catch (e) { showError(e); }
     });
 
+    // Hidden until the first status arrives so neither button flashes.
+    startBtn.hidden = true;
+    endBtn.hidden = true;
+    const settingInputs = [typeSelect, assignmentSelect, titleInput, noteInput, durInput];
     actButtons.append(startBtn, endBtn);
     configCard.append(actButtons);
 
-    roomSelect.onchange = () => { refreshAssignmentOptions(); loadStatus().catch(showError); };
-
     async function loadStatus() {
       statusDiv.replaceChildren();
-      const cId = roomSelect.value;
+      const cId = roomId;
       if (!cId) return;
 
       let st = null;
@@ -195,20 +183,25 @@
         return;
       }
 
-      if (st && st.active) {
+      const running = !!(st && st.active);
+      startBtn.hidden = running;
+      endBtn.hidden = !running;
+      settingInputs.forEach(input => { input.disabled = running; });
+
+      if (running) {
         statusDiv.className = 'focus-status-box';
-        statusDiv.append(el('div', '진행 중인 집중 세션', {style:'font-size:12px;font-weight:700;color:#4f46e5;text-transform:uppercase;'}));
+        statusDiv.append(el('div', '진행 중인 집중 세션', {className:'focus-status-kicker'}));
         statusDiv.append(el('div', st.activity_title, {className:'focus-status-title'}));
         if (st.instruction_note) {
-          statusDiv.append(el('p', `선생님 안내: ${st.instruction_note}`, {style:'margin:0;color:#334155;'}));
+          statusDiv.append(el('p', `선생님 안내: ${st.instruction_note}`, {className:'focus-status-note'}));
         }
         if (st.ends_at) {
-          statusDiv.append(el('div', `예정 종료 시각: ${st.ends_at}`, {className:'focus-help'}));
+          statusDiv.append(el('div', `예정 종료 시각: ${st.ends_at}`, {className:'utility-help'}));
         }
       } else {
         statusDiv.className = 'focus-status-box focus-status-inactive';
-        statusDiv.append(el('div', '현재 진행 중인 집중 세션이 없습니다.', {className:'focus-status-title', style:'color:#64748b;font-size:15px;'}));
-        statusDiv.append(el('p', '새로운 집중 활동을 설정하고 시작해 보세요.', {className:'focus-help', style:'margin:0;'}));
+        statusDiv.append(el('div', '현재 진행 중인 집중 세션이 없습니다.', {className:'focus-status-title focus-status-idle'}));
+        statusDiv.append(el('p', '새로운 집중 활동을 설정하고 시작해 보세요.', {className:'utility-help'}));
       }
     }
 
@@ -223,9 +216,9 @@
     const cardBox = section(root, '지금 집중할 수업 활동', '선생님이 안내하는 현재 수업 활동을 확인하고 언제든 바로 복귀할 수 있습니다.');
     const classPicker = el('select', null, {name:'focusClass'});
     (Array.isArray(rooms) ? rooms : []).forEach(room => option(classPicker, room.id, room.name || '학급'));
-    cardBox.append(add(el('label', '학급 선택'), classPicker));
+    cardBox.append(labelled('학급 선택', classPicker));
     classPicker.onchange = () => { classId = classPicker.value; loadStudentFocus().catch(showError); };
-    const hudArea = el('div', null, {style:'margin-top:14px;'});
+    const hudArea = el('div', null, {className:'focus-hud-area'});
     cardBox.append(hudArea);
 
     async function loadStudentFocus() {
@@ -246,13 +239,13 @@
       if (st && st.active) {
         const banner = el('div', null, {className:'focus-hud-banner'});
         const left = el('div', null);
-        left.append(el('div', '🔔 지금은 수업 집중 시간입니다', {style:'font-size:12px;opacity:0.85;margin-bottom:2px;font-weight:600;'}));
+        left.append(el('div', '지금은 수업 집중 시간입니다', {className:'focus-hud-kicker'}));
         left.append(el('h2', st.activity_title, {className:'focus-hud-title'}));
         if (st.instruction_note) {
           left.append(el('p', `선생님 말씀: ${st.instruction_note}`, {className:'focus-hud-note'}));
         }
 
-        const right = el('div', null, {style:'display:flex;gap:8px;align-items:center;'});
+        const right = el('div', null, {className:'focus-hud-buttons'});
         if (st.activity_type === 'assignment' && st.activity_id) {
           right.append(button('지금 과제 열기', () => studentAnswer($('workspace'), st.activity_id), true));
           right.append(button('선생님께 도움 요청', async () => {
@@ -266,7 +259,7 @@
         banner.append(left, right);
         hudArea.append(banner);
       } else {
-        hudArea.append(el('p', '현재 별도로 지정된 집중 활동이 없습니다. 자유롭게 과제나 탐구 활동을 진행하세요.', {className:'focus-help'}));
+        hudArea.append(el('p', '현재 별도로 지정된 집중 활동이 없습니다. 자유롭게 과제나 탐구 활동을 진행하세요.', {className:'utility-help'}));
       }
     }
 

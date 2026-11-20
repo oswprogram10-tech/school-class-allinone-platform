@@ -2,7 +2,7 @@
 
 import re
 import uuid
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from .evaluation_common import _iso, _text
 from .identity import IdentityError
@@ -25,6 +25,48 @@ def validate_school_record_guidelines(text):
     ]
 
 
+_STANDARD_CODE_RE = re.compile(r"^[\[\]0-9A-Za-z가-힣\-_. ]{1,64}$")
+
+
+def _observation_date(value):
+    """Return the observed_at value to store: now (UTC ISO) when empty, else a checked ISO date or datetime."""
+    if value is None or (isinstance(value, str) and not value.strip()):
+        return datetime.now(timezone.utc).isoformat()
+    error = "관찰 날짜를 확인해 주세요."
+    if not isinstance(value, str):
+        raise IdentityError(error, 400, "INVALID_REQUEST")
+    text = value.strip()
+    try:
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+            moment = datetime.fromisoformat(text + "T00:00:00")
+        else:
+            moment = datetime.fromisoformat(text)
+    except ValueError:
+        raise IdentityError(error, 400, "INVALID_REQUEST") from None
+    if moment.tzinfo is not None:
+        moment = moment.astimezone(timezone.utc)
+    day = moment.date()
+    today = datetime.now(timezone.utc).date()
+    if day < date(2000, 1, 1) or day > today + timedelta(days=1):
+        raise IdentityError(error, 400, "INVALID_REQUEST")
+    return text
+
+
+def _standard_code(value):
+    """Return a checked standard code (e.g. [4국01-01]) or None when empty."""
+    if value is None:
+        return None
+    error = "성취기준 코드를 확인해 주세요."
+    if not isinstance(value, str):
+        raise IdentityError(error, 400, "INVALID_REQUEST")
+    text = value.strip()
+    if not text:
+        return None
+    if len(text) > 64 or not _STANDARD_CODE_RE.fullmatch(text):
+        raise IdentityError(error, 400, "INVALID_REQUEST")
+    return text
+
+
 class EvaluationGrowthMixin:
     """Student growth records sharing the host service's authorization and database boundaries."""
 
@@ -40,9 +82,9 @@ class EvaluationGrowthMixin:
             raise IdentityError("해당 학급의 학생이 아닙니다.", 404, "NOT_FOUND")
 
         note_text = _text(payload.get("note_text"), "관찰 기록", 2000)
-        standard_id = payload.get("standard_id")
+        standard_id = _standard_code(payload.get("standard_id"))
         is_public = 1 if payload.get("is_public") is True or payload.get("is_public") == 1 else 0
-        observed_at = payload.get("observed_at") or datetime.now(timezone.utc).isoformat()
+        observed_at = _observation_date(payload.get("observed_at"))
 
         oid = uuid.uuid4().hex
         now = datetime.now(timezone.utc)

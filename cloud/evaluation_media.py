@@ -5,7 +5,7 @@ import hashlib
 import uuid
 from datetime import datetime, timezone
 
-from .identity import IdentityError
+from .identity import IdentityError, grant_is_active
 from .evaluation_common import _text
 
 MAX_ATTACHMENT_BYTES = 2 * 1024 * 1024
@@ -415,7 +415,8 @@ class EvaluationMediaMixin:
             valid_class_ids = {class_id}
         else:
             owned = [c.id for c in self.db.collection("classes").where("owner_id", "==", teacher_id).stream()]
-            grants = [g.to_dict().get("class_id") for g in self.db.collection("classTeacherGrants").where("teacher_id", "==", teacher_id).stream()]
+            grants = [gd.get("class_id") for gd in (g.to_dict() or {} for g in self.db.collection("classTeacherGrants").where("teacher_id", "==", teacher_id).stream())
+                      if grant_is_active(gd)]
             valid_class_ids = set(owned) | {cid for cid in grants if cid}
 
         target_assignment_ids = set()

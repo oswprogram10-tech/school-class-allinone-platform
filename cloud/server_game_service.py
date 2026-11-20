@@ -28,7 +28,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 import uuid
 from urllib.parse import urlsplit
 
-from .identity import IdentityError
+from .identity import IdentityError, grant_is_active
 from .marketplace_payments import require_marketplace_access
 from .server_game_package import inspect_server_package
 from .server_game_build import cleanup_build_context, prepare_build, verified_image
@@ -1289,7 +1289,7 @@ class ServerGameService:
             if owner_id != actor_id:
                 grant_snap = self.db.collection("classTeacherGrants").document(f"{class_id}__{actor_id}").get()
                 grant = grant_snap.to_dict() if grant_snap.exists else None
-                if not grant or grant.get("revoked") is True or "game" not in grant.get("actions", []):
+                if not grant_is_active(grant) or "game" not in grant.get("actions", []):
                     raise IdentityError("학급 교사 권한이 없습니다.", 403, "CLASS_ACCESS_DENIED")
         elif role == "student":
             member_snap = self.db.collection("classMemberships").document(f"{class_id}__{actor_id}").get()

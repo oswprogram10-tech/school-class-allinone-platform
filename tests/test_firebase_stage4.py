@@ -328,7 +328,9 @@ class FirebaseStage4Tests(unittest.TestCase):
         self.assertEqual(status, 200, data)
         return data
 
-    def create_student(self, teacher, class_id, name="합성 학생", number="01"):
+    def create_student(self, teacher, class_id, name="합성 학생", number=None):
+        # A class rejects a repeated student number, so default numbers follow creation order.
+        number = number or f"{len(self.students) + 1:02d}"
         status, data, _ = self.call("/api/essay/student", "POST",
                                     {"class_id": class_id, "name": name, "number": number},
                                     cookie=teacher["cookie"])

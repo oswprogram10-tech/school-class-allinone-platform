@@ -10,6 +10,7 @@ GUARDIAN_POSTS = {
     "/api/essay/guardian/accept-invite", "/api/essay/guardian/message-reply",
     "/api/essay/guardian/inbox-read", "/api/essay/guardian/notice-read",
     "/api/essay/guardian/notice-reply",
+    "/api/essay/guardian/absence-notice", "/api/essay/guardian/absence-notice-cancel",
 }
 TEACHER_POSTS = {
     "/api/essay/guardian/invite", "/api/essay/guardian/link-decision",
@@ -28,12 +29,13 @@ TEACHER_GETS = {
     "/api/essay/guardian/wellbeing-summaries",
 }
 GUARDIAN_GETS = {"/api/essay/guardian/session", "/api/essay/guardian/home",
-                 "/api/essay/guardian/inbox"}
+                 "/api/essay/guardian/inbox", "/api/essay/guardian/attendance",
+                 "/api/essay/guardian/class-notes", "/api/essay/guardian/absence-notices"}
 
 
 def dispatch_guardian_route(handler, path, *, settings, identity_provider,
                              service_provider, account_setup_provider,
-                             engagement_provider=None):
+                             engagement_provider=None, school_life_provider=None):
     if not path.startswith("/api/essay/guardian/"):
         return False
     if handler.command not in {"GET", "HEAD", "POST"}:
@@ -69,6 +71,10 @@ def dispatch_guardian_route(handler, path, *, settings, identity_provider,
                 guardian = service.session(handler.cookie_value())
                 if path == "/api/essay/guardian/accept-invite":
                     result = service.accept_invite(guardian, payload)
+                elif path == "/api/essay/guardian/absence-notice":
+                    result = _school_life(school_life_provider).create_notice(guardian, payload)
+                elif path == "/api/essay/guardian/absence-notice-cancel":
+                    result = _school_life(school_life_provider).cancel_notice(guardian, payload)
                 elif path == "/api/essay/guardian/message-reply":
                     result = _engagement(engagement_provider).send_guardian_message(guardian, payload)
                 elif path == "/api/essay/guardian/inbox-read":
@@ -119,6 +125,18 @@ def dispatch_guardian_route(handler, path, *, settings, identity_provider,
             handler.send_json(200, service.session(handler.cookie_value()))
         elif path == "/api/essay/guardian/home":
             handler.send_json(200, service.home(service.session(handler.cookie_value())))
+        elif path in {"/api/essay/guardian/attendance", "/api/essay/guardian/class-notes",
+                      "/api/essay/guardian/absence-notices"}:
+            guardian = service.session(handler.cookie_value())
+            query = parse_qs(urlsplit(handler.path).query)
+            life = _school_life(school_life_provider)
+            link_id = query.get("link_id", [""])[0]
+            if path.endswith("/attendance"):
+                handler.send_json(200, life.guardian_attendance(guardian, link_id, query.get("month", [""])[0]))
+            elif path.endswith("/class-notes"):
+                handler.send_json(200, life.guardian_class_notes(guardian, link_id))
+            else:
+                handler.send_json(200, life.guardian_notices(guardian, link_id))
         elif path == "/api/essay/guardian/inbox":
             engagement = _engagement(engagement_provider)
             handler.send_json(200, engagement.guardian_inbox(service.session(handler.cookie_value())))
@@ -151,4 +169,11 @@ def _engagement(provider):
     if provider is None:
         from .identity import IdentityError
         raise IdentityError("보호자 메시지·가정통신문 서비스를 사용할 수 없습니다.", 503, "SERVICE_UNAVAILABLE")
+    return provider()
+
+
+def _school_life(provider):
+    if provider is None:
+        from .identity import IdentityError
+        raise IdentityError("보호자 출결·알림장 서비스를 사용할 수 없습니다.", 503, "SERVICE_UNAVAILABLE")
     return provider()

@@ -61,6 +61,22 @@ def _timestamp(value):
     return value if isinstance(value, (int, float)) else None
 
 
+def grant_is_active(grant, now_ts=None):
+    """True only for a live co-teacher grant: not revoked, not expired, accepted.
+
+    Grants written before invitations existed carry no ``status`` and count as active.
+    """
+    if not isinstance(grant, dict) or not grant:
+        return False
+    if grant.get("revoked") is True:
+        return False
+    if grant.get("status", "active") != "active":
+        return False
+    expires = _timestamp(grant.get("expires_at"))
+    now_ts = time.time() if now_ts is None else now_ts
+    return expires is None or expires > now_ts
+
+
 class IdentityService:
     """Keep credentials server-side and derive roles from Firestore, never request fields."""
 
@@ -310,10 +326,9 @@ class IdentityService:
         grant_ref = self.db.collection("classTeacherGrants").document(class_id + "__" + teacher["id"])
         grant_snap = grant_ref.get()
         grant = grant_snap.to_dict() if grant_snap.exists else None
-        expires = _timestamp(grant.get("expires_at")) if grant else None
         subjects = grant.get("subjects", []) if grant else []
         actions = grant.get("actions", []) if grant else []
-        if (not grant or grant.get("revoked") is True or (expires is not None and expires <= time.time())
+        if (not grant_is_active(grant)
                 or not isinstance(actions, list) or action not in actions
                 or not isinstance(subjects, list) or (subjects and not roster and subject not in subjects)):
             raise IdentityError("이 학급 또는 작업의 권한이 없거나 종료되었습니다.", 403, "CLASS_ACCESS_DENIED")

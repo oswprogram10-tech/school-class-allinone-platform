@@ -5,6 +5,9 @@ the online Hosting build (scripts/firebase_prepare.py) bundle these files in
 this order. Each file still runs as its own classic script, so order matters:
 app-dialog.js comes first and essay-offline.js belongs to the student bundle
 only. Online-only scripts are appended by firebase_prepare after this list.
+
+inquiry.js (the teacher "together inquiry lab" screen) is a mount()/unmount() module
+that uses essay.js globals, so it comes after COMMON and after qrcode.min.js.
 """
 
 STUDENT_DIR = "학생용_프로그램/"
@@ -12,7 +15,8 @@ DIALOG = (STUDENT_DIR + "app-dialog.js",)
 STUDENT_ONLY = (STUDENT_DIR + "essay-offline.js", STUDENT_DIR + "class-game-signal.js")
 COMMON = tuple(STUDENT_DIR + name for name in (
     "essay.js", "essay-extra.js", "essay-toolkit.js", "essay-picture-password.js"))
-TEACHER_ONLY = (STUDENT_DIR + "essay-setup.js", "교사용_프로그램/qrcode.min.js")
+TEACHER_ONLY = (STUDENT_DIR + "essay-setup.js", "교사용_프로그램/qrcode.min.js",
+                "교사용_프로그램/inquiry.js")
 TAIL = tuple(STUDENT_DIR + name for name in (
     "essay-foundation.js", "essay-curriculum.js", "essay-stage2.js", "essay-stage3.js", "essay-stage4.js"))
 

@@ -13,10 +13,10 @@ import re
 import uuid
 from datetime import datetime, timezone
 
-from .identity import IdentityError, _timestamp
+from .identity import IdentityError, _timestamp, grant_is_active
 
 
-CLASS_ACTIONS = ["read", "assign", "grade", "publish", "export", "analyze", "game"]
+CLASS_ACTIONS = ["read", "assign", "grade", "publish", "export", "analyze", "game", "vote"]
 
 ROSTER_IMPORT_MAX_BYTES = 512 * 1024
 # One student import creates three documents (student, login index, membership)
@@ -66,6 +66,14 @@ class ClassroomDataService:
     def __init__(self, identity_service):
         self.identity = identity_service
         self.db = identity_service.db
+
+    def _teacher_name(self, teacher_id):
+        if not isinstance(teacher_id, str) or not teacher_id:
+            return ""
+        snap = self.db.collection("teachers").document(teacher_id).get()
+        data = snap.to_dict() if snap.exists else None
+        name = (data or {}).get("name")
+        return name if isinstance(name, str) else ""
 
     def _teacher_uid(self, actor):
         if not isinstance(actor, dict) or actor.get("role") != "teacher" or not actor.get("id"):
@@ -141,6 +149,8 @@ class ClassroomDataService:
         for grant_snapshot in grants:
             grant = grant_snapshot.to_dict() or {}
             class_id = grant.get("class_id")
+            if not grant_is_active(grant):
+                continue
             if not isinstance(class_id, str) or class_id in rows:
                 continue
             try:
@@ -151,7 +161,9 @@ class ClassroomDataService:
                 raise
             rows[class_id] = {**room, "id": class_id, "teacher_id": room.get("owner_id"),
                               "owner": False, "permissions": grant.get("actions", []),
-                              "subjects": grant.get("subjects", [])}
+                              "subjects": grant.get("subjects", []),
+                              "expires_at": _iso(grant.get("expires_at")),
+                              "owner_name": self._teacher_name(room.get("owner_id"))}
 
         result = list(rows.values())
         result.sort(key=lambda item: (_iso(item.get("created_at")) or "", item.get("id", "")))
@@ -221,6 +233,57 @@ class ClassroomDataService:
             return values
         return save(self.db.transaction())
 
+    def update_class(self, actor, payload):
+        uid = self._teacher_uid(actor)
+        class_id = _safe_id(payload.get("class_id"), "학급")
+        self.identity.authorize_teacher_class(uid, class_id, "read", roster=True)
+        name = _text(payload.get("name"), "학급명", 100)
+        section = _text(payload.get("section", ""), "반", 30, False)
+        grade = _text(payload.get("grade", ""), "학년", 30, False)
+        from google.cloud.firestore import transactional
+        ref = self.db.collection("classes").document(class_id)
+        @transactional
+        def save(tx):
+            snap = ref.get(transaction=tx)
+            current = snap.to_dict() if snap.exists else {}
+            if current.get("active") is not True or current.get("owner_id") != actor["id"]:
+                raise IdentityError("대표 교사만 학급 정보를 고칠 수 있습니다.", 403, "CLASS_ACCESS_DENIED")
+            if grade not in {"", "1", "2", "3", "4", "5", "6"} and grade != current.get("grade"):
+                raise IdentityError("학년을 확인해 주세요.", 400, "INVALID_REQUEST")
+            revision = current.get("academic_revision", 0)
+            wanted = {"name": name, "section": section, "grade": grade}
+            before = {k: current.get(k, "") for k in wanted if current.get(k, "") != wanted[k]}
+            after = {k: wanted[k] for k in before}
+            synced = False
+            academic = {}
+            if (grade in {"1", "2", "3", "4", "5", "6"} and isinstance(revision, int) and revision > 0
+                    and (current.get("grade_level") != int(grade) or current.get("school_level") != "elementary")):
+                now_iso = datetime.now(timezone.utc).isoformat()
+                academic = dict(grade_level=int(grade), school_level="elementary",
+                                academic_revision=revision + 1, academic_updated_by=actor["id"],
+                                academic_updated_at=now_iso)
+                synced = True
+                before["grade_level"] = current.get("grade_level")
+                before["school_level"] = current.get("school_level")
+                after["grade_level"] = int(grade)
+                after["school_level"] = "elementary"
+            result = {"id": class_id, "name": name, "grade": grade, "section": section,
+                      "grade_level": current.get("grade_level"), "school_level": current.get("school_level"),
+                      "academic_revision": revision, "academic_synced": False}
+            if not after:
+                return result
+            now = datetime.now(timezone.utc)
+            tx.update(ref, {**wanted, **academic, "updated_at": now, "updated_by": actor["id"]})
+            tx.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+                "actor_id": actor["id"], "action": "class-update", "target_type": "class",
+                "target_id": class_id, "details": {"before": before, "after": after, "academic_synced": synced},
+                "created_at": now})
+            if synced:
+                result.update(grade_level=academic["grade_level"], school_level="elementary",
+                              academic_revision=academic["academic_revision"], academic_synced=True)
+            return result
+        return save(self.db.transaction())
+
     def transition_roster(self, actor):
         """Minimal, owner-only academic/roster assertion for the B22 login callback."""
         profile = self.identity._teacher_profile(self._teacher_uid(actor))
@@ -243,6 +306,20 @@ class ClassroomDataService:
                            "period": period, "students": [{"id": s["id"], "name": s["name"]} for s in students]})
         return {"classes": result, "verified_at": datetime.now(timezone.utc).isoformat()}
 
+    @staticmethod
+    def _number_key(value):
+        value = str(value or "").strip()
+        return str(int(value)) if value.isascii() and value.isdigit() else value
+
+    def _ensure_number_free(self, class_id, number, exclude_id=None):
+        key = self._number_key(number)
+        if not key:
+            return
+        for student_id, row in self._existing_roster(class_id).items():
+            if student_id != exclude_id and self._number_key(row["number"]) == key:
+                raise IdentityError(f"같은 반에 {number.strip()}번 학생이 이미 있습니다. 다른 번호를 넣어 주세요.",
+                                    409, "STUDENT_NUMBER_TAKEN")
+
     def save_student(self, actor, payload, *, migration_id=None):
         uid = self._teacher_uid(actor)
         class_id = _safe_id(payload.get("class_id"), "학급")
@@ -256,6 +333,10 @@ class ClassroomDataService:
             student_id = _safe_id(student_id, "학생")
             student_ref = self.db.collection("students").document(student_id)
             member_ref = self.db.collection("classMemberships").document(class_id + "__" + student_id)
+            current_member = member_ref.get()
+            current_number = (current_member.to_dict() or {}).get("number") if current_member.exists else None
+            if self._number_key(current_number) != self._number_key(number):
+                self._ensure_number_free(class_id, number, student_id)
             transaction = self.db.transaction()
 
             @self.identity._transactional
@@ -286,6 +367,8 @@ class ClassroomDataService:
                 if student.get("migration_id") != migration_id or not member.exists or (member.to_dict() or {}).get("active") is not True:
                     raise IdentityError("기존 학생과 충돌했습니다.", 409, "MIGRATION_CONFLICT")
                 return {"id": student_id, "login": student.get("login")}
+        if not migration_id:
+            self._ensure_number_free(class_id, number)
         login = "s-" + student_id[:16]
         code, credential_fields = self.identity.new_student_access_code(student_id)
         created = datetime.now(timezone.utc)

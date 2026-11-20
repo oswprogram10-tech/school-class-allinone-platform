@@ -23,8 +23,8 @@ async function stage4View(parent) {
   // ---------------------------------------------------------------------------
   // 1. W24: Evidence Search & Anchor Browsing
   // ---------------------------------------------------------------------------
-  const w24Card = card(wrap, '🔍 근거 자료 검색 및 출처 앵커');
-  w24Card.append(el('p', '교과 성취기준 및 학생 답안 버전에서 검증된 근거 문장을 검색하고 출처 앵커를 확인합니다.'));
+  const w24Card = card(wrap, '근거 자료 검색 및 출처 앵커');
+  w24Card.append(el('p', '교과 성취기준 및 학생 답안에서 근거 문장을 검색하고 출처 위치를 확인합니다.'));
   const searchBox = el('div', null, { className: 'form-group' });
   const qInput = field(searchBox, '검색어', 'w24_query', '증발');
   const resultsDiv = el('div', null, { style: 'margin: 10px 0;' });
@@ -53,7 +53,7 @@ async function stage4View(parent) {
   // ---------------------------------------------------------------------------
   // 2. W25: AI Virtual Deliberation (Multi-Perspective Comparison)
   // ---------------------------------------------------------------------------
-  const w25Card = card(wrap, '⚖️ AI 가상 협의 및 복수 관점 피드백 비교');
+  const w25Card = card(wrap, 'AI 가상 협의 및 복수 관점 피드백 비교');
   w25Card.append(el('p', '교과 개념 타당성과 논리적 서술 구성의 두 초안을 비교합니다. 답안 미리보기와 외부 제공자·모델을 확인한 뒤 전송하며, 생성 결과는 점수에 반영되지 않는 교사용 초안입니다.'));
 
   const asgnPicker25 = field(w25Card, '과제 선택', 'w25_assignment', '', 'select');
@@ -82,23 +82,23 @@ async function stage4View(parent) {
   const delibOutDiv = el('div', null, { style: 'margin-top: 10px;' });
   const renderDeliberation = res => {
       delibOutDiv.replaceChildren();
-      const box = el('div', null, { className: 'card', style: 'background: #fdfefe; border: 1px solid #d1d5db;' });
+      const box = el('div', null, { className: 'card s4-box' });
       box.append(el('div', res.engine_notice || (res.is_simulated ? '합성 시험 모의 응답' : (res.provider_id || 'AI 제공자') + ' 초안'), {
         className: res.is_simulated ? 'badge badge-warning' : 'badge badge-info',
         style: 'margin-bottom: 8px; font-weight: bold; display: inline-block; padding: 4px 8px;'
       }));
       box.append(el('p', res.notice || '교사 검토용 초안입니다. 점수 확정·공개는 별도입니다.', { className: 'muted' }));
       const grid = el('div', null, { className: 'grid', style: 'display: flex; gap: 12px; margin-top: 8px;' });
-      for(const [key,label,color] of [['perspective_a','관점 A','#0056b3'],['perspective_b','관점 B','#28a745']]) {
-        const p=res[key],panel=el('div',null,{className:'card',style:'flex:1;border-top:3px solid '+color});
+      for(const [key,label,color] of [['perspective_a','관점 A','s4-persp-a'],['perspective_b','관점 B','s4-persp-b']]) {
+        const p=res[key],panel=el('div',null,{className:'card s4-persp '+color,style:'flex:1'});
         panel.append(el('h4',label+': '+p.perspective_name),el('p','성취수준: '+p.level,{className:'badge'}),
           el('p','피드백 초안: '+p.feedback,{style:'font-weight:500'}),
           el('p','답안 일치 근거: '+(p.evidence||[]).map(e=>'"'+e+'"').join(', '),{className:'muted'}),
-          el('p','판단 근거: '+p.rationale),el('p','보완점: '+p.limitation,{style:'color:#666'}));
+          el('p','판단 근거: '+p.rationale),el('p','보완점: '+p.limitation,{className:'muted'}));
         grid.append(panel);
       }
       box.append(grid);
-      const formBox=el('div',null,{style:'margin-top:12px;padding:10px;background:#f8fafc;border-radius:6px'});
+      const formBox=el('div',null,{className:'s4-formbox',style:'margin-top:12px'});
       formBox.append(el('strong','교사 확정 및 피드백 수정:'));
       const choiceSelect=field(formBox,'반영할 관점 선택','delib_choice','perspective_a','select');
       option(choiceSelect,'perspective_a','관점 A 채택 ('+res.perspective_a.perspective_name+')');
@@ -140,10 +140,10 @@ async function stage4View(parent) {
   // ---------------------------------------------------------------------------
   // 3. W26: AI Batched Proposals & Cost Observability
   // ---------------------------------------------------------------------------
-  const w26Card = card(wrap, '📊 AI 일괄 제안 및 비용/토큰 관측 대시보드');
+  const w26Card = card(wrap, 'AI 일괄 제안 및 AI 사용량');
   w26Card.append(el('p', '제출 답안 미리보기와 학생별 외부 처리 허용을 확인한 뒤 선택한 AI 제공자로 교사용 초안을 만듭니다. 제안은 자동 채점·공개되지 않습니다.'));
 
-  const batchControlBox = el('div', null, { className: 'card', style: 'background: #fdfefe; margin-bottom: 12px;' });
+  const batchControlBox = el('div', null, { className: 'card s4-box', style: 'margin-bottom: 12px;' });
   batchControlBox.append(el('h3', '학급 답안 미리보기 및 AI 제안'));
   const asgnPicker26 = field(batchControlBox, '과제 선택', 'w26_assignment', '', 'select');
   option(asgnPicker26, '', '일괄 제안할 과제를 선택해 주세요');
@@ -178,7 +178,7 @@ async function stage4View(parent) {
           el('p','아래 제안은 저장된 초안입니다. 점수 확정이나 학생 공개는 이루어지지 않았습니다.'));
         for(const result of res.results||[]) {
           const student=(submissions.students||[]).find(s=>s.student_id===result.student_id);
-          const row=card(resultsBox,(student?`${student.number||''}번 ${student.name||''}`:'학생')+' · '+(result.status==='ready'?'검토 필요':result.status));
+          const row=card(resultsBox,(student?`${student.number||''}번 ${student.name||''}`:'학생')+' · '+(result.status==='ready'?'검토 필요':statusText(result.status)));
           if(result.result) {
             row.append(el('p',result.result.feedback||''));
             (result.result.scores||[]).forEach(score=>row.append(el('p',`${score.criterion}: ${score.score}점 제안 · 근거: ${score.evidence}`)));
@@ -201,7 +201,7 @@ async function stage4View(parent) {
     try {
       const metrics = await api('ai-cost-observability?class_id=' + encodeURIComponent(currentClassId));
       costDiv.replaceChildren();
-      const meterBox = el('div', null, { className: 'card', style: 'background: #f9fbfd;' });
+      const meterBox = el('div', null, { className: 'card s4-box' });
       meterBox.append(el('h3', '오늘의 AI 사용 및 비용 현황'));
       meterBox.append(el('p', '총 요청: ' + metrics.today_requests + ' / ' + metrics.daily_limit + '건 (일일 한도)'));
       meterBox.append(el('p', '실제 외부 요청: ' + metrics.real_requests + '건 · 비용: ' + (metrics.real_cost_usd==null?'미산정':'$'+metrics.real_cost_usd) + ' · 모의 시험: ' + metrics.simulated_requests + '건'));
@@ -218,8 +218,8 @@ async function stage4View(parent) {
         metrics.metrics_by_model.forEach(m => {
           table.append(el('tr', [
             el('td', m.model),
-            el('td', m.is_simulated ? '모의 시뮬레이션' : '실제 API'),
-            el('td', m.status),
+            el('td', m.is_simulated ? '연습 모드' : '실제 AI'),
+            el('td', statusText(m.status)),
             el('td', String(m.req_count)),
           el('td', m.total_cost_usd==null?'미산정':'$' + Number(m.total_cost_usd).toFixed(5))
           ]));
@@ -236,7 +236,7 @@ async function stage4View(parent) {
   // ---------------------------------------------------------------------------
   // 5. W33: Student Growth Portfolio & One-Page Report
   // ---------------------------------------------------------------------------
-  const w33Card = card(wrap, '🌱 학생 성장 포트폴리오');
+  const w33Card = card(wrap, '학생 성장 포트폴리오');
   w33Card.append(el('p', '다회차 수정 궤적과 공개 승인된 관찰 기록을 모아 학생의 성장을 한눈에 확인합니다. (비공개 교사 관찰 메모는 학생 화면에 노출되지 않고 안전하게 제외됩니다.)'));
 
   const stuPicker = field(w33Card, '학생 선택', 'w33_student', '', 'select');
@@ -261,11 +261,11 @@ async function stage4View(parent) {
       pHeader.append(el('p', '생성 일시: ' + stamp(rep.generated_at), { className: 'muted' }));
 
       // Trajectories
-      pHeader.append(el('h4', '답안 고쳐쓰기 궤적 (버전 이력)'));
+      pHeader.append(el('h4', '답안 고쳐쓰기 궤적 (수정 이력)'));
       if (rep.version_trajectories && rep.version_trajectories.length) {
         rep.version_trajectories.forEach(t => {
           const tBox = el('div', null, { style: 'border-left: 3px solid var(--accent); padding-left: 8px; margin: 6px 0;' });
-          tBox.append(el('strong', t.assignment_title + ' · 버전 ' + t.version + ' (' + t.evaluation.status + ')'));
+          tBox.append(el('strong', t.assignment_title + ' · 답안 ' + t.version + '번째 저장 (' + statusText(t.evaluation.status) + ')'));
           tBox.append(el('p', t.excerpt, { className: 'muted' }));
           if (t.evaluation.level) tBox.append(el('p', '평가 수준: ' + t.evaluation.level + (t.evaluation.score ? ' (' + t.evaluation.score + '점)' : '')));
           pHeader.append(tBox);
@@ -295,8 +295,11 @@ async function stage4View(parent) {
   // ---------------------------------------------------------------------------
   // 5-2. Growth Evidence Timeline (통합 학생 성장 근거 타임라인)
   // ---------------------------------------------------------------------------
-  const timelineCard = card(wrap, '⏱️ 학생별 성장 근거 통합 타임라인');
-  timelineCard.append(el('p', '서술형 평가 답안 버전, 교사 관찰 기록, 함께 탐구실(개인 성찰 및 모둠 산출물), 게임 활동, 일반 과제(1A) 수행 이력을 학생별 단일 타임라인에서 다각도로 확인합니다.'));
+  const verificationText = value => (!value || value === 'unverified' ? '미확인'
+    : value === 'verified' ? '확인됨'
+    : (typeof statusText === 'function' && statusText(value) !== '알 수 없음' ? statusText(value) : String(value)));
+  const timelineCard = card(wrap, '학생별 성장 근거 통합 타임라인');
+  timelineCard.append(el('p', '서술형 평가 답안 기록, 교사 관찰 기록, 함께 탐구실(개인 성찰 및 모둠 산출물), 게임 활동, 일반 과제(1A) 수행 이력을 학생별 단일 타임라인에서 다각도로 확인합니다.'));
 
   const tlStudentPicker = field(timelineCard, '학생 선택', 'tl_student', '', 'select');
   option(tlStudentPicker, '', '학생을 선택해 주세요');
@@ -304,13 +307,19 @@ async function stage4View(parent) {
     (stus || []).forEach(s => option(tlStudentPicker, s.id, s.number + '번 ' + s.name));
   }).catch(() => {});
 
+  if (currentClassId) {
+    const observationFold = foldCard(timelineCard, '관찰 기록 쓰기');
+    observationForm(observationFold, {
+      classId: currentClassId,
+      studentId: () => tlStudentPicker.value,
+      onSaved: () => (tlStudentPicker.value ? loadTimeline(1) : undefined)
+    });
+  }
+
   const filterRow = el('div', null, { style: 'display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0;' });
   const subjSelect = field(filterRow, '교과 필터', 'tl_subject', '', 'select');
   option(subjSelect, '', '전체 교과');
-  option(subjSelect, '과학', '과학');
-  option(subjSelect, '수학', '수학');
-  option(subjSelect, '국어', '국어');
-  option(subjSelect, '사회', '사회');
+  SUBJECT_OPTIONS.forEach(subjectName => option(subjSelect, subjectName, subjectName));
   option(subjSelect, '일반', '일반 (과제)');
   option(subjSelect, '공통', '공통');
 
@@ -353,7 +362,7 @@ async function stage4View(parent) {
       tlResultsDiv.replaceChildren();
 
       // Summary
-      const summaryBar = el('div', null, { className: 'card', style: 'padding: 8px 12px; margin-bottom: 10px; background: #f8fafc;' });
+      const summaryBar = el('div', null, { className: 'card tl-summary' });
       summaryBar.append(el('strong', data.student.student_name + ' 학생 (' + data.student.student_number + '번) 근거 타임라인 '));
       summaryBar.append(el('span', '총 ' + (data.pagination.total_items || 0) + '건의 근거 기록', { className: 'badge' }));
 
@@ -376,13 +385,10 @@ async function stage4View(parent) {
 
       // Timeline items list
       data.items.forEach(item => {
-        const itemCard = el('div', null, {
-          className: 'card',
-          style: 'padding: 10px; margin-bottom: 8px; border-left: 4px solid ' +
-            (item.evidence_type === 'team_product' ? '#2563eb' :
-             item.evidence_type === 'self_report' ? '#f59e0b' :
-             item.evidence_type === 'teacher_observation' ? '#10b981' : 'var(--accent)')
-        });
+        const itemKind = item.evidence_type === 'team_product' ? 'team'
+          : item.evidence_type === 'self_report' ? 'self'
+          : item.evidence_type === 'teacher_observation' ? 'teacher' : 'own';
+        const itemCard = el('div', null, { className: 'card tl-item tl-item-' + itemKind });
 
         const headerLine = el('div', null, { style: 'display: flex; justify-content: space-between; align-items: center;' });
         const leftHeader = el('div');
@@ -403,17 +409,27 @@ async function stage4View(parent) {
         leftHeader.append(el('span', typeLabel, { className: typeBadgeClass, style: 'margin-right: 6px;' }));
         leftHeader.append(el('span', item.subject || '공통', { className: 'badge', style: 'margin-right: 6px;' }));
         leftHeader.append(el('strong', item.title));
+        if (item.source_type === 'observation') {
+          const isPublicObservation = item.visibility === 'public';
+          leftHeader.append(el('span', isPublicObservation ? '학생·보호자 공개' : '교사만', {
+            className: isPublicObservation ? 'badge badge-primary' : 'badge',
+            style: 'margin-left: 6px;'
+          }));
+          if (item.details && item.details.standard_id) {
+            leftHeader.append(el('span', '성취기준 ' + item.details.standard_id, { className: 'badge', style: 'margin-left: 6px;' }));
+          }
+        }
 
         const rightHeader = el('span', stamp(item.occurred_at), { className: 'muted', style: 'font-size: 0.85em;' });
         headerLine.append(leftHeader, rightHeader);
         itemCard.append(headerLine);
 
         // Summary content
-        itemCard.append(el('p', item.summary, { style: 'margin: 6px 0; color: #374151;' }));
+        itemCard.append(el('p', item.summary, { className: 'tl-item-summary' }));
 
         // Status line
         const metaLine = el('div', null, { style: 'display: flex; justify-content: space-between; align-items: center; font-size: 0.88em; margin-top: 4px;' });
-        const statusSpan = el('span', '확인 상태: ' + (item.verification_status || '미확인'), { className: 'muted' });
+        const statusSpan = el('span', '확인 상태: ' + verificationText(item.verification_status), { className: 'muted' });
         metaLine.append(statusSpan);
 
         if (item.origin_path) {
@@ -454,10 +470,10 @@ async function stage4View(parent) {
   // ---------------------------------------------------------------------------
   // 6. W34: Elementary School Record Draft Grounded in MOE 2026 Guidelines
   // ---------------------------------------------------------------------------
-  const w34Card = card(wrap, '📝 학교생활기록부 교과학습발달상황 문안 생성');
+  const w34Card = card(wrap, '학교생활기록부 교과학습발달상황 문안 생성');
   w34Card.append(el('p', '학생의 실제 답안과 성취수준, 피드백을 기반으로 교육부 초등학교 기재요령에 맞추어 문안을 객관적 사실 위주로 작성합니다.'));
 
-  const moeLinkDiv = el('p', null, { style: 'background: #eef5fc; padding: 8px; border-radius: 6px;' });
+  const moeLinkDiv = el('p', null, { className: 'tl-summary s4-moe' });
   moeLinkDiv.append(el('strong', '공식 기준 연계: '));
   const moeA = el('a', '2026 교육부 학교생활기록부 기재요령 (초등학교) 바로가기', {
     href: 'https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=316&boardSeq=105372&lev=0&m=0302&opType=N&page=1&s=moe',
@@ -465,7 +481,7 @@ async function stage4View(parent) {
     rel: 'noopener noreferrer'
   });
   moeLinkDiv.append(moeA);
-  moeLinkDiv.append(el('p', '💡 교육부 기재요령 원칙: "정확히 이해함", "성실히 참여함" 등 단정적·추측성 표현은 지양하고, 구체적 관찰 행동과 산출물 사실 위주로 기재합니다.', { style: 'margin-top: 4px; color: #1e3a8a; font-size: 0.9em;' }));
+  moeLinkDiv.append(el('p', '교육부 기재요령 원칙: "정확히 이해함", "성실히 참여함" 등 단정적·추측성 표현은 지양하고, 구체적 관찰 행동과 산출물 사실 위주로 기재합니다.', { className: 's4-moe-note', style: 'margin-top: 4px; font-size: 0.9em;' }));
   w34Card.append(moeLinkDiv);
 
   const stuPicker34 = field(w34Card, '학생 선택', 'w34_student', '', 'select');
@@ -493,9 +509,9 @@ async function stage4View(parent) {
       if (draft.evidence_anchors && draft.evidence_anchors.length) {
         dBox.append(el('h4', '문장별 근거 앵커 및 추출 개념'));
         draft.evidence_anchors.forEach(a => {
-          const aBox = el('div', null, { style: 'padding: 6px; margin: 4px 0; background: #fafafa; border-left: 2px solid #0056b3;' });
+          const aBox = el('div', null, { className: 'tl-item s4-anchor' });
           aBox.append(el('p', '문장: ' + a.sentence));
-          aBox.append(el('span', '추출 개념: ' + (a.extracted_concept || '-') + ' · 성취수준: ' + (a.level || '-') + ' · 원문 버전 ID: ' + a.source_id, { className: 'muted' }));
+          aBox.append(el('span', '추출 개념: ' + (a.extracted_concept || '-') + ' · 성취수준: ' + (a.level || '-') + ' · 원문 번호: ' + a.source_id, { className: 'muted' }));
           dBox.append(aBox);
         });
       }
@@ -540,8 +556,8 @@ async function stage4View(parent) {
   // ---------------------------------------------------------------------------
   // 7. W35: Education Office CSV Prototype Adapter
   // ---------------------------------------------------------------------------
-  const w35Card = card(wrap, '📁 교육청 CSV 연계 시제품');
-  w35Card.append(el('p', '교육청 서식 연계를 위한 범용 매핑 시제품입니다. 수식 인젝션 방어 및 표준 RFC 4180 규격을 준수합니다. 공식 나이스 직접 연동은 교육청 표준 확정 후 제공됩니다.', { className: 'muted' }));
+  const w35Card = card(wrap, '교육청 CSV 내보내기(시험 중)');
+  w35Card.append(el('p', '엑셀에서 열 수 있는 CSV 파일로 내보냅니다. 공식 나이스 직접 연동은 교육청 표준 확정 후 제공됩니다.', { className: 'muted' }));
 
   const csvPrevDiv = el('div');
   w35Card.append(csvPrevDiv);
@@ -550,7 +566,7 @@ async function stage4View(parent) {
       const prev = await api('education-office-csv-preview?class_id=' + encodeURIComponent(currentClassId));
       csvPrevDiv.replaceChildren();
       const pBox = el('div', null, { className: 'card' });
-      pBox.append(el('p', '상태: ' + prev.adapter_status + ' · 전체 학생 행: ' + prev.total_rows + '건 · 중복 행: ' + prev.duplicate_rows + '건'));
+      pBox.append(el('p', '전체 학생 행: ' + prev.total_rows + '건 · 중복 행: ' + prev.duplicate_rows + '건'));
       pBox.append(el('p', prev.notice, { className: 'muted' }));
 
       pBox.append(button('전체 학생 CSV 다운로드 (UTF-8 BOM)', () => {
@@ -570,8 +586,8 @@ function stage4AiProviderCard(parent) {
   // ---------------------------------------------------------------------------
   // 4. W27: AI Provider Selection & Boundary Isolation
   // ---------------------------------------------------------------------------
-  const w27Card = card(parent, '🔒 AI 제공자 설정 및 어댑터 격리');
-  w27Card.append(el('p', '지원 제공자: OpenAI, Claude, Gemini. 각 키는 교사 계정별로 암호화 저장됩니다. 키 추가·교체·삭제는 내 운영 설정에서 할 수 있고, 학교 전송 정책과 학생별 허용을 통과한 경우에만 요청을 보냅니다.'));
+  const w27Card = card(parent, 'AI 연결 설정');
+  helpNote(w27Card, '지원 제공자: OpenAI, Claude, Gemini. 각 키는 교사 계정별로 암호화 저장됩니다.', '키 추가·교체·삭제는 내 운영 설정에서 할 수 있고, 학교 전송 정책과 학생별 허용을 통과한 경우에만 요청을 보냅니다.');
   const provDiv = el('div');
   w27Card.append(provDiv);
 
@@ -580,11 +596,11 @@ function stage4AiProviderCard(parent) {
     providers.forEach(p => {
       const box = el('div', null, { className: 'card', style: 'margin: 6px 0; padding: 10px;' });
       box.append(el('strong', p.name + ' '));
-      const statusBadge = el('span', p.status === 'configured' ? '사용 가능' : '격리/미지원 어댑터', {
+      const statusBadge = el('span', p.status === 'configured' ? '사용 가능' : '지원하지 않는 AI', {
         className: p.status === 'configured' ? 'badge badge-success' : 'badge badge-warning'
       });
       box.append(statusBadge);
-      box.append(el('p', 'RPM 제한: ' + p.rate_limit_rpm + ' · 활성화: ' + (p.is_active ? '예' : '아니오'), { className: 'muted' }));
+      box.append(el('p', '분당 요청 수 제한: ' + p.rate_limit_rpm + ' · 활성화: ' + (p.is_active ? '예' : '아니오'), { className: 'muted' }));
       box.append(button('연결 시험', async () => {
         try {
           const res = await api('ai-provider-test?provider_id=' + encodeURIComponent(p.provider_id));
@@ -603,7 +619,7 @@ function stage4RetentionCard(parent, currentClassId) {
   // ---------------------------------------------------------------------------
   // 8. W36: Conditional Retention & Deletion Policy (Dual Cryptographic Auth)
   // ---------------------------------------------------------------------------
-  const w36Card = card(parent, '🛡️ 데이터 보유·삭제 정책 및 2인 승인 안전 삭제');
+  const w36Card = card(parent, '데이터 보유·삭제 정책 및 2인 승인 안전 삭제');
   w36Card.append(el('p', '개인정보보호 및 학사 기준에 따라 보존 기간을 설정하며, 삭제 시에는 반드시 관리자/동료 교사의 비밀번호 2차 승인이 요구됩니다. 불변 백업은 영구 보존됩니다.'));
 
   const retBox = el('div', null, { className: 'card' });
@@ -635,7 +651,7 @@ function stage4RetentionCard(parent, currentClassId) {
       polStatusDiv.append(el('p', '현재 정책 상태: ' + statusText + ' · 보존 기간: ' + (pol.retention_days || 365) + '일'));
 
       if (pol.status === 'pending_second_approval') {
-        const confBox = el('div', null, { style: 'background: #fff8e1; padding: 10px; border-radius: 6px; margin: 8px 0;' });
+        const confBox = el('div', null, { className: 's4-warnbox' });
         confBox.append(el('strong', '2차 승인자 확인 (비밀번호 인증)'));
         confBox.append(el('p', '지정된 2차 승인자(' + pol.approver_2 + ')의 계정으로 로그인 후 비밀번호를 입력하여 승인하세요.'));
         const pwField = field(confBox, '2차 승인자 비밀번호', 'app2_pw', '', 'password');
@@ -655,8 +671,8 @@ function stage4RetentionCard(parent, currentClassId) {
       }
 
       if (pol.status === 'approved') {
-        const delBox = el('div', null, { style: 'background: #fdf2f2; padding: 10px; border-radius: 6px; margin: 8px 0;' });
-        delBox.append(el('h4', '⚠️ 보존 기간 경과 데이터 안전 삭제 실행'));
+        const delBox = el('div', null, { className: 's4-dangerbox' });
+        delBox.append(el('h4', '보존 기간 경과 데이터 안전 삭제 실행'));
         const prevDel = await api('retention-delete-preview?class_id=' + encodeURIComponent(currentClassId));
         delBox.append(el('p', '만료 기준 일시: ' + stamp(prevDel.cutoff_date)));
         delBox.append(el('p', `만료 대상: 답안 ${prevDel.expired_answers_count || 0}건 · 버전 ${prevDel.expired_versions_count || 0}건 · 미디어 ${prevDel.expired_media_count || 0}건 · 전사문 ${prevDel.expired_transcripts_count || 0}건 · 채점 ${prevDel.expired_gradings_count || 0}건 · AI 초안 ${prevDel.expired_ai_authoring_jobs_count || 0}건`));
@@ -752,7 +768,7 @@ async function studentPortfolioView(parent) {
           item.append(el('span', '작성 중 (미평가)', { className: 'badge' }));
         }
         if (t.evaluation.feedback) {
-          item.append(el('p', '선생님 피드백: ' + t.evaluation.feedback, { style: 'color: #0056b3; margin-top: 4px;' }));
+          item.append(el('p', '선생님 피드백: ' + t.evaluation.feedback, { className: 's4-feedback', style: 'margin-top: 4px;' }));
         }
         wrap.append(item);
       });

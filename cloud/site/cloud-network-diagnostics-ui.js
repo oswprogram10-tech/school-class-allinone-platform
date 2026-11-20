@@ -2,7 +2,7 @@
 
 async function cloudNetworkDiagnosticsPanel(parent, onResult, networkNameField) {
   const box = card(parent, '학교 Wi-Fi · 실제 여러 기기 점검');
-  empty(box, '브라우저는 Wi-Fi 이름(SSID)을 읽을 수 없습니다. 선생님이 실제 학교 Wi-Fi 이름을 확인해 적고, 참여 기기도 같은 학교 Wi-Fi에 연결하도록 안내하세요. 앱은 이름·학급·학생 자료를 받지 않지만, 일반 웹 요청 정보는 서비스 접속 로그에 기록될 수 있습니다. 최대 35대가 제한된 상태 확인 요청만 보냅니다.');
+  helpNote(box, '브라우저는 와이파이 이름을 읽을 수 없습니다. 선생님이 실제 학교 와이파이 이름을 확인해 적고, 참여 기기도 같은 와이파이에 연결하도록 안내하세요.', '앱은 이름·학급·학생 자료를 받지 않지만, 일반 웹 요청 정보는 서비스 접속 로그에 기록될 수 있습니다. 최대 35대가 제한된 상태 확인 요청만 보냅니다.');
   empty(box, '이는 앱 로그인·문항 저장·35명 수업 전체를 인증하는 부하 시험은 아닙니다. 학교 Wi-Fi가 아닌 네트워크에서는 학교망 결과로 기록하지 마세요.');
   empty(box, '시험 결과는 이 화면의 학교망 확인란에 채워집니다. 교사 계정에 남기려면 마지막 단계에서 운영 설정을 저장하세요.');
   const wifiConfirmed = field(box, '교사와 참여 기기가 실제 학교 Wi-Fi에 연결됨을 확인했습니다.', 'networkDiagnosticWifiConfirmed', '', 'checkbox');

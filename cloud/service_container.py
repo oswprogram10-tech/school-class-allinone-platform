@@ -41,6 +41,7 @@ class CloudServices:
         self._guardian_portal = None
         self._guardian_engagement = None
         self._attendance = None
+        self._guardian_school_life = None
         self._school_admin = None
         self._school_admin_provisioning = None
         self._school_admin_teachers = None
@@ -244,6 +245,12 @@ class CloudServices:
                 evaluation_materials_provider=self.evaluation_materials,
                 notification_provider=self.notifications)
         return self._get("_guardian_engagement", create)
+
+    def guardian_school_life(self):
+        def create():
+            from .guardian_school_life import GuardianSchoolLifeService
+            return GuardianSchoolLifeService(self.identity(), self.guardian_engagement(), self.attendance())
+        return self._get("_guardian_school_life", create)
 
     def attendance(self):
         def create():

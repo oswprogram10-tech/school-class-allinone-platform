@@ -71,12 +71,27 @@ def must_sub(pattern, replacement, text, label, flags=0):
     return result
 
 
+# The teacher inquiry screen ships inside the teacher essay bundle (X5a), so the Hosting build
+# patches the module text itself. Only the cloud copy uses the trusted canvas PDF renderer;
+# the LAN source and the raw attachment sandbox stay intact.
+INQUIRY_PDF_PATCHES = (
+    ("pdfFrame.src = `/api/inquiry/file-download?file_id=",
+     "pdfFrame.src = `/inquiry-pdf-viewer.html?file_id="),
+    ("if (newTabBtn) newTabBtn.href = downloadUrl;",
+     'if (newTabBtn) newTabBtn.href = file.file_type === "pdf" ? '
+     "`/inquiry-pdf-viewer.html?file_id=${encodeURIComponent(file.id)}` : downloadUrl;"),
+)
+
+
 def essay_bundle(root, teacher):
     paths = list(essay_script_paths(teacher))
     modules = [{"path": "/" + name, "source": (root / name).read_text(encoding="utf-8-sig")} for name in paths]
     if teacher:
         for module in modules:
-            if module["path"].endswith("/essay.js"):
+            if module["path"] == "/교사용_프로그램/inquiry.js":
+                for anchor, patched in INQUIRY_PDF_PATCHES:
+                    module["source"] = must_replace(module["source"], anchor, patched, "teacher inquiry pdf viewer")
+            elif module["path"].endswith("/essay.js"):
                 module["source"] = must_replace(
                     module["source"],
                     "$('workspace').hidden=false; await refresh();",
@@ -108,7 +123,7 @@ def essay_bundle(root, teacher):
                     module["source"],
                     "policyApproved.checked=savedSetup.policy.approved===true;",
                     "policyApproved.checked=savedSetup.policy.approved===true;"
-                    "const cloudApproval=cloudApprovalFields(pages[2],savedSetup);",
+                    "const cloudApproval=cloudApprovalFields(pages[1],savedSetup);",
                     "essay setup policy approval")
                 module["source"] = must_replace(
                     module["source"],
@@ -137,11 +152,13 @@ def essay_bundle(root, teacher):
     modules.append({"path": "/cloud-app-launcher-ui.js", "source": (root / "cloud/site/cloud-app-launcher-ui.js").read_text(encoding="utf-8")})
     if teacher:
         modules.append({"path": "/cloud-class-academic-ui.js", "source": (root / "cloud/site/cloud-class-academic-ui.js").read_text(encoding="utf-8")})
+        modules.append({"path": "/cloud-vote-ui.js", "source": (root / "cloud/site/cloud-vote-ui.js").read_text(encoding="utf-8")})
     modules.append({"path": "/cloud-seating-ui.js", "source": (root / "cloud/site/cloud-seating-ui.js").read_text(encoding="utf-8")})
     modules.append({"path": "/cloud-wellbeing-ui.js", "source": (root / "cloud/site/cloud-wellbeing-ui.js").read_text(encoding="utf-8")})
     modules.append({"path": "/cloud-adaptive-diagnostics-ui.js", "source": (root / "cloud/site/cloud-adaptive-diagnostics-ui.js").read_text(encoding="utf-8")})
     modules.append({"path": "/cloud-ai-tutoring-ui.js", "source": (root / "cloud/site/cloud-ai-tutoring-ui.js").read_text(encoding="utf-8")})
     modules.append({"path": "/cloud-interactive-materials-ui.js", "source": (root / "cloud/site/cloud-interactive-materials-ui.js").read_text(encoding="utf-8")})
+    modules.append({"path": "/cloud-exhibition-wheel.js", "source": (root / "cloud/site/cloud-exhibition-wheel.js").read_text(encoding="utf-8")})
     modules.append({"path": "/cloud-class-showcase-ui.js", "source": (root / "cloud/site/cloud-class-showcase-ui.js").read_text(encoding="utf-8")})
     modules.append({"path": "/cloud-class-focus-ui.js", "source": (root / "cloud/site/cloud-class-focus-ui.js").read_text(encoding="utf-8")})
     modules.append({"path": "/cloud-classroom-diagnostics-ui.js", "source": (root / "cloud/site/cloud-classroom-diagnostics-ui.js").read_text(encoding="utf-8")})
@@ -300,6 +317,11 @@ def prepare(root, output):
         if pdf_license.is_symlink() or not pdf_license.resolve().is_relative_to(pdf_vendor.resolve()):
             raise ValueError("Linked PDF license refused")
         add("vendor/pdfjs/" + pdf_license.relative_to(pdf_vendor).as_posix(), pdf_license.read_bytes())
+    rhwp_vendor = root / "cloud/site/vendor/rhwp"
+    for rhwp_license in sorted(rhwp_vendor.rglob("LICENSE*.txt")):
+        if rhwp_license.is_symlink() or not rhwp_license.resolve().is_relative_to(rhwp_vendor.resolve()):
+            raise ValueError("Linked rhwp license refused")
+        add("vendor/rhwp/" + rhwp_license.relative_to(rhwp_vendor).as_posix(), rhwp_license.read_bytes())
     if teacher_entry_page is None:
         raise ValueError("Teacher entry page is missing from the Hosting build")
     add("game-gateway.js", (root / "게임_서버" / "game_gateway.js").read_bytes())

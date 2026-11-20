@@ -80,7 +80,7 @@ const CloudLearningUI = (() => {
     const requests = await api('privacy-requests');
     if (!requests.length) empty(box, '접수된 요청이 없습니다.');
     for (const request of requests) {
-      const row = card(box, (kindLabels[request.kind] || request.kind) + ' · ' + (stateLabels[request.status] || request.status));
+      const row = card(box, (kindLabels[request.kind] || '요청') + ' · ' + (stateLabels[request.status] || statusText(request.status)));
       add(row, el('p', request.body), el('p', '접수 ' + when(request.created_at)), el('p', request.response || ''));
       if (!teacher) continue;
       const state = field(row, '처리 상태', 'requestStatus', '', 'select');
@@ -102,8 +102,8 @@ const CloudLearningUI = (() => {
     const recordsHost=(groups&&groups.records)||parent;
     if(!groups) parent.append(button('내 학교 확인·개인정보·AI·기기 설정', () => render('setup'), true));
     await section(dataHost, '로컬 학급 자료 이관', async box => {
-      empty(box, '교사 PC에서 직접 만든 이관 JSON 파일을 선택해 기존 온라인 학급으로 복사합니다. 이 화면은 파일을 자동으로 찾거나 읽지 않습니다. 대상 학급의 학생과 원본 학생을 교사가 직접 연결해야 합니다.');
-      const picker=el('input',null,{type:'file',accept:'application/json,.json','ariaLabel':'생각쑥쑥 이관 JSON 파일 선택'});
+      empty(box, '교사 PC에서 직접 만든 이관 파일을 선택해 기존 온라인 학급으로 복사합니다. 이 화면은 파일을 자동으로 찾거나 읽지 않습니다. 대상 학급의 학생과 원본 학생을 교사가 직접 연결해야 합니다.');
+      const picker=el('input',null,{type:'file',accept:'application/json,.json','ariaLabel':'생각쑥쑥 이관 파일 선택'});
       box.append(picker);
       const status=el('p','파일을 선택해 주세요.',{className:'muted'});box.append(status);
       let bundle=null, studentRows=[], studentMapFields={}, preview=null, previewButton=null;
@@ -159,15 +159,15 @@ const CloudLearningUI = (() => {
       const [settings, providers] = await Promise.all([api('ai-settings'), api('ai-providers')]);
       const modelLine=el('p');
       modelLine.append(document.createTextNode('사용할 모델 · '),el('span',settings.model||'아직 정하지 않음',{className:'settings-model-name'}));
-      add(box, el('p', (settings.configured?'키·모델 설정됨':'키·모델 미설정') + ' · ' + (settings.enabled?'사용 설정됨':'비활성화')),
+      add(box, el('p', 'AI 연결 키는 여기에서만 넣고 바꿉니다.'), el('p', (settings.configured?'키·모델 설정됨':'키·모델 미설정') + ' · ' + (settings.enabled?'사용 설정됨':'비활성화')),
         el('p', '현재 제공자: ' + (providers.find(p=>p.provider_id===settings.provider_id)?.name || settings.provider_id || '미설정')),
         modelLine,
         el('p', settings.policy_approved?'학교 외부 전송 정책 확인됨':'학교 외부 전송 정책 확인이 필요함'),
-        el('p', '키는 서버에서 교사 계정별로 암호화하며 화면에 다시 표시하지 않습니다. 실제 전송에는 학교 정책·학생별 허용 기록과 매번 교사의 전송 확인이 필요합니다.'));
+        el('p', '키는 서버에서 암호화해 보관하며 화면에 다시 보이지 않습니다. AI에 자료를 보낼 때는 학교 정책 확인과 교사의 전송 확인이 필요합니다.'));
       const provider=field(box,'AI 제공자','aiProvider',settings.provider_id||'openai','select');
-      providers.forEach(p=>option(provider,p.provider_id,p.name+' · '+(p.has_key?'키 등록됨':'키 없음')));
+      providers.forEach(p=>option(provider,p.provider_id,p.name+' · '+(p.has_key?'키 등록됨':'키 없음')));provider.value=settings.provider_id||'openai';
       const model=field(box,'모델 이름 (제공자가 안내한 ID)','aiModel',settings.model||providers.find(p=>p.provider_id==='openai')?.default_model||'');
-      const key=field(box,'새 API 키 (키 교체 시에만 입력)','aiKey','','password'); key.autocomplete='new-password'; key.spellcheck=false;
+      const key=field(box,'새 AI 연결 키 (키 교체 시에만 입력)','aiKey','','password'); key.autocomplete='new-password'; key.spellcheck=false;
       const enabled=field(box,'이 제공자 사용','aiEnabled','','select'); option(enabled,'true','사용'); option(enabled,'false','사용 안 함'); enabled.value=settings.enabled?'true':'false';
       provider.onchange=()=>{const selected=providers.find(p=>p.provider_id===provider.value);if(selected){model.value=selected.model||selected.default_model;key.placeholder=selected.has_key?'키 등록됨 — 비워두면 기존 키 유지':'개인 API 키 입력';}};
       box.append(button('AI 제공자 설정 저장',async()=>{
@@ -180,7 +180,7 @@ const CloudLearningUI = (() => {
       },true));
       const selectedProvider=settings.providers?.find(p=>p.provider_id===settings.provider_id);
       if(selectedProvider?.has_key)box.append(button('선택한 제공자 키 제거',async()=>{
-        if(!await appConfirm('이 제공자의 저장된 API 키를 제거하고 사용을 끌까요?',{okLabel:'제거하기',danger:true}))return;
+        if(!await appConfirm('이 제공자의 저장된 AI 연결 키를 제거하고 사용을 끌까요?',{okLabel:'제거하기',danger:true}))return;
         await api('ai-account-save',{provider_id:provider.value,model:model.value.trim(),enabled:false,remove_key:true,revision:settings.revision||0});
         notice('선택한 제공자의 키를 제거했습니다.');await render('records');
       }));
@@ -218,13 +218,8 @@ const CloudLearningUI = (() => {
     }
     await section(recordsHost, '학급 보관·복원', async box => {
       empty(box, '학급 보관은 기록을 유지하고 학생 접근을 중단합니다. 상점·좌석표 같은 운영 기록을 정리하려면 보관 전에 각 화면에서 실행하세요. 백업 설정과 실행 기록은 내 운영 설정에서 확인하세요.');
-      if (classes.find(c => c.id === classId)?.owner === true) box.append(button('선택 학급 보관', async () => {
-        if (!await appConfirm('학급 기록을 유지하고 학생 접근을 중단할까요?',{okLabel:'보관하기'})) return;
-        await api('class-archive', {class_id:classId}); await refresh(); await render('records');
-      }, true));
-      (await api('archived-classes')).forEach(room => box.append(button('보관 학급 복원 · ' + room.name, async () => {
-        await api('class-archive', {class_id:room.id, restore:true}); await refresh(); await render('records');
-      }, true)));
+      box.append(el('p', '학급 보관·복원은 우리 반 → 학생 명단·로그인 → 학급 관리에서 합니다.', {className:'utility-help'}));
+      box.append(button('학급 관리 열기', () => render('classes'), true));
     });
   }
   async function studentPrivacy(parent) {
@@ -320,35 +315,15 @@ const CloudLearningUI = (() => {
   foundationView = async function(parent) {
     if (!classId) { empty(parent, '학급을 먼저 선택하세요.'); return; }
     const room = classes.find(c => c.id === classId);
-    const labels = {read:'열람',assign:'배포·기한·재제출',grade:'채점',publish:'결과 공개',export:'CSV 다운로드',analyze:'학습 분석',game:'게임 관리 (전체 교과 권한)'};
+    const labels = {read:'열람',assign:'배포·기한·재제출',grade:'채점',publish:'결과 공개',export:'CSV 다운로드',analyze:'학습 분석',game:'게임 관리 (전체 교과 권한)',vote:'익명 투표·룰렛'};
     if (room?.owner !== true) {
       const box = card(parent, '공동 학급 권한');
       add(box, el('p', '허용 작업: ' + list(room?.permissions).map(a => labels[a] || a).join(', ')), el('p', '교과 범위: ' + (list(room?.subjects).join(', ') || '전체')),
         el('p', '수업 카드·공동 교사·처리 기록 관리는 대표 교사 화면에서 확인하세요.')); return;
     }
-    await section(parent, '공동 교사 권한', async box => {
-      const grants = await api(query('class-grants', {class_id:classId}));
-      empty(box, '등록된 다른 교사의 이메일을 입력하세요. 열람 권한을 포함해야 하며, 게임 관리 권한은 전체 교과 범위에서만 부여할 수 있습니다.');
-      const login = field(box, '교사 이메일', 'grantLogin', '', 'email'), subjects = field(box, '교과명 (쉼표로 구분, 빈 값은 전체)', 'grantSubjects');
-      const expiry = field(box, '권한 종료일 (선택)', 'grantExpiry', '', 'datetime-local'), checks = {};
-      Object.entries(labels).forEach(([key,label]) => { checks[key] = field(box,label,key,'','checkbox'); checks[key].checked = key === 'read'; });
-      box.append(button('공동 교사 권한 저장', async () => {
-        const old = grants.find(g => g.login.toLowerCase() === login.value.trim().toLowerCase());
-        await api('class-grant-save', {class_id:classId, login:login.value.trim(), subjects:subjects.value.split(',').map(s => s.trim()).filter(Boolean),
-          actions:Object.keys(checks).filter(k => checks[k].checked), expires:localDate(expiry.value), revision:old?.revision || 0});
-        await refresh(); await render('foundation'); notice('공동 교사 권한을 저장했습니다.');
-      }));
-      for (const grant of grants) {
-        const row = card(box, grant.name + ' · ' + grant.login);
-        add(row, el('p', (grant.revoked?'철회됨':'설정됨') + ' · ' + list(grant.actions).map(a => labels[a] || a).join(', ')),
-          el('p', '교과: ' + (list(grant.subjects).join(', ') || '전체') + ' · 종료: ' + when(grant.expires)),
-          button('이 권한을 편집', () => { login.value=grant.login; subjects.value=list(grant.subjects).join(', '); expiry.value=localInput(grant.expires); Object.keys(checks).forEach(k => checks[k].checked=list(grant.actions).includes(k)); },true),
-          button('공동 권한 철회', async () => {
-            if (!await appConfirm('이 교사의 공동 학급 접근을 회수할까요?',{okLabel:'철회하기',danger:true})) return;
-            await api('class-grant-save',{class_id:classId,login:grant.login,subjects:grant.subjects,actions:grant.actions,revision:grant.revision,revoked:true});
-            await refresh(); await render('foundation');
-          },true));
-      }
+    await section(parent, '공동 교사', async box => {
+      empty(box, '공동 교사 초대·권한은 우리 반 → 공동 교사 화면에서 관리합니다.');
+      box.append(button('공동 교사 화면 열기', () => render('coteachers'), true));
     });
     await section(parent,'학생별 처리 근거와 허용 기록',async box => {
       const [permissions,students] = await Promise.all([api(query('processing-permissions',{class_id:classId})),api(query('students',{class_id:classId}))]);
@@ -371,7 +346,7 @@ const CloudLearningUI = (() => {
     await section(parent,'수업 전 점검과 학생 로그인',async box => {
       const check=await api(query('lesson-preflight',{class_id:classId}));
       add(box,el('p','활성 학생 계정 '+check.active_student_accounts+'명 · 기기 수나 현재 접속 수가 아닙니다.'),
-        el('p',check.free_bytes===null || check.free_bytes===undefined ? '관리형 클라우드 저장소의 남은 디스크 공간은 이 화면에서 측정하지 않습니다.' : '남은 저장 공간 '+(check.free_bytes/1024**3).toFixed(1)+'GB'),
+        ...(check.free_bytes===null || check.free_bytes===undefined ? [] : [el('p','남은 저장 공간 '+(check.free_bytes/1024**3).toFixed(1)+'GB')]),
         el('p','최근 완료 백업: '+when(check.latest_backup_at)),el('p','학생 기기와 학교망의 실제 접속·인쇄는 별도로 확인해 주세요. 수업 종료 백업은 내 백업 정책에서 별도로 선택할 수 있습니다.'));
       let studentLoginUrl=null;
       try { studentLoginUrl=await studentLoginPageUrl(); } catch(error) { box.append(el('p',error.message,{className:'error'})); }
@@ -424,7 +399,7 @@ const CloudLearningUI = (() => {
       if(step.kind === 'inquiry') return activityTitles[step.activity_id] || step.activity_id;
       return step.game_id + (step.reflection_problem_id ? ' · ' + problemTitle(step.reflection_problem_id) : ' · 새 성찰 문제');
     };
-    const panel = card(parent, '수업 흐름 저장·재실행 (A04) — ' + template.title);
+    const panel = card(parent, '수업 흐름 저장·재실행 — ' + template.title);
     panel.append(el('p','도입 질문 → 탐구 → 게임 성찰처럼 이미 만든 자료를 순서대로 묶어 저장하고 다른 학급에서 다시 배정합니다. 원본 문제·탐구 활동·게임은 바뀌지 않습니다.',{className:'muted'}));
     panel.append(el('p',materials.notice || '내 자료와 이 수업자료 소유자가 공유한 자료만 표시합니다.',{className:'muted'}));
     const stepsBox = card(panel,'저장된 단계');
@@ -498,9 +473,9 @@ const CloudLearningUI = (() => {
     const renderRunResult = result => {
       resultBox.replaceChildren();
       const summary = card(resultBox,result.replayed ? '이미 처리한 실행입니다' : '재실행 결과');
-      summary.append(el('p','상태: ' + (statusLabels[result.status] || result.status)));
+      summary.append(el('p','상태: ' + (statusLabels[result.status] || statusText(result.status))));
       list(result.steps).forEach((step,index) => {
-        const row = card(summary,(index + 1) + '. ' + (kindLabels[step.kind] || step.kind) + (step.label ? ' · ' + step.label : ''));
+        const row = card(summary,(index + 1) + '. ' + (kindLabels[step.kind] || '활동') + (step.label ? ' · ' + step.label : ''));
         row.append(el('p',step.status === 'created' ? '완료' : step.status === 'blocked'
           ? '차단됨: ' + (step.error || '실행 계약을 확인할 수 없습니다.')
           : '실패: ' + (step.error || '알 수 없는 오류')));
@@ -552,7 +527,7 @@ const CloudLearningUI = (() => {
         if(!await appConfirm('수업 계획을 내 목록으로 복제할까요? 과제는 별도로 배포합니다.',{okLabel:'복제하기'})) return;
         await api('lesson-template-clone',{id:template.id}); await render('templates'); notice('수업 계획을 복제했습니다. 과제는 별도로 배포해 주세요.');
       },true));
-      if(!template.is_builtin) row.append(button('수업 흐름 저장·재실행 (A04)',() => lessonFlowEditor(box,template),true));
+      if(!template.is_builtin) row.append(button('수업 흐름 저장·재실행',() => lessonFlowEditor(box,template),true));
       else row.append(el('p','기본 템플릿은 복제한 뒤 수업 흐름을 저장할 수 있습니다.',{className:'muted'}));
     });
     if(classId) await section(parent,'학급 AI 사용 약속',async target => {
@@ -588,7 +563,7 @@ const CloudLearningUI = (() => {
     const fileInput=field(packages,'패키지 파일 (.json, 1MB 이하)','pkgFile','','file');
     fileInput.accept='.json,application/json';
     const paste=el('details'),pasteSummary=el('summary','직접 붙여넣기'); paste.append(pasteSummary);
-    const input=field(paste,'패키지 JSON','pkgJson','','textarea'),preview=el('div'); packages.append(paste,preview); let proposed=null;
+    const input=field(paste,'공유 파일 내용','pkgJson','','textarea'),preview=el('div'); packages.append(paste,preview); let proposed=null;
     input.oninput=() => { proposed=null; preview.replaceChildren(); };
     const previewPackage=async () => {
       proposed=null; preview.replaceChildren(); const source=input.value,result=await api('package-preview',{package:JSON.parse(source)});
@@ -678,7 +653,7 @@ const CloudLearningUI = (() => {
           if(problem.model_answer) add(panel,el('p','예시 답안: '+problem.model_answer));
           if(problem.hint) add(panel,el('p','힌트: '+problem.hint));
           list(item?.rubrics).forEach((rubric,rubricIndex)=>add(panel,el('p',(rubricIndex+1)+'. '+(rubric.label||'평가 기준')+' · '+(rubric.max_score||0)+'점 · '+(rubric.description||''))));
-          if(problem.question_type&&problem.question_type!=='essay'&&problem.question_config) add(panel,el('pre',JSON.stringify(problem.question_config,null,2)));
+          if(problem.question_type&&problem.question_type!=='essay'&&problem.question_config) { const raw=el('details'); raw.append(el('summary','문항 설정 자세히 보기'),el('pre',JSON.stringify(problem.question_config,null,2))); add(panel,raw); }
           list(problem.attachments).forEach(file=>add(panel,el('p','첨부: '+file.name+' · '+file.mime+' · '+file.bytes+'바이트 · SHA-256 '+file.sha256)));
         });
         const reviewed=field(panel,'문제 본문·예시 답안·평가 기준과 이용 권리를 확인했습니다.','sharedProblemReview','','checkbox');
@@ -767,7 +742,7 @@ const CloudLearningUI = (() => {
     parent.replaceChildren();
 
     const intro=card(parent,'수업 설계·공개 — 수업 → 단원 → 차시');
-    empty(intro,'수업 계획은 한 번 만들고 여러 학급에 공개할 수 있습니다. 공개하면 기존 문제·탐구 활동·게임으로 학급별 과제·활동이 만들어지며, 답안·성적은 복제하지 않습니다. 학생에게는 공개한 수업만 보이고, 과제 제출 기록만 진도로 계산합니다.');
+    helpNote(intro,'수업 계획은 한 번 만들고 여러 학급에 공개할 수 있습니다.','공개하면 기존 문제·탐구 활동·게임으로 학급별 과제·활동이 만들어지며, 답안·성적은 복제하지 않습니다. 학생에게는 공개한 수업만 보이고, 과제 제출 기록만 진도로 계산합니다.');
 
     const createBox=card(intro,'새 수업 만들기');
     const newTitle=field(createBox,'수업 이름','course_new_title','');
@@ -810,7 +785,7 @@ const CloudLearningUI = (() => {
     rows.forEach(offering=>{
       const room=(Array.isArray(classes)?classes:[]).find(candidate=>candidate.id===offering.class_id);
       const row=card(offeringsBox,offering.title||'이름 없는 수업');
-      row.append(el('p',(room?.name||offering.class_id||'학급')+' · '+(courseStatusLabels[offering.status]||offering.status)+' · 공개 '+when(offering.published_at),{className:'muted'}));
+      row.append(el('p',(room?.name||offering.class_id||'학급')+' · '+(courseStatusLabels[offering.status]||statusText(offering.status))+' · 공개 '+when(offering.published_at),{className:'muted'}));
       row.append(el('p','단원 '+(list(offering.units).length)+' · 공개 버전 '+(offering.template_revision||'-')));
       list(offering.errors).forEach(error=>row.append(el('p','자료 준비 실패: '+(error.error||'알 수 없는 오류'),{className:'error'})));
       row.append(button('구조·자료 확인',()=>{
@@ -823,7 +798,7 @@ const CloudLearningUI = (() => {
             const items=list(session.items);
             if(!items.length) empty(sessionCard,'연결된 자료가 없습니다.');
             items.forEach(item=>{
-              const kind={assignment:'과제',inquiry:'탐구 활동',game:'게임',material:'교육과정 자료'}[item.kind]||item.kind;
+              const kind={assignment:'과제',inquiry:'탐구 활동',game:'게임',material:'교육과정 자료'}[item.kind]||'자료';
               sessionCard.append(el('p',kind+' · '+(item.label||item.title||item.code||item.problem_id||item.activity_id||item.game_id||'자료')+' · '+(item.artifact_status==='ready'?'준비됨':'준비 실패')));
             });
           });
@@ -854,7 +829,7 @@ const CloudLearningUI = (() => {
         runKey=null;
         resultBox.replaceChildren();
         const offering=result.offering||{};
-        resultBox.append(el('p','공개 상태: '+(courseStatusLabels[offering.status||result.status]||offering.status||result.status)));
+        resultBox.append(el('p','공개 상태: '+(courseStatusLabels[offering.status||result.status]||statusText(offering.status||result.status))));
         list(offering.errors).forEach(error=>resultBox.append(el('p','자료 준비 실패: '+(error.error||'알 수 없는 오류'),{className:'error'})));
         resultBox.append(button('공개 현황 새로고침',()=>render('courses'),true));
         notice((offering.status||result.status)==='published'?'수업을 학급에 공개했습니다.':'일부 자료를 준비하지 못했습니다. 오류를 확인해 주세요.',(offering.status||result.status)!=='published');
@@ -1026,7 +1001,7 @@ const CloudLearningUI = (() => {
 
   renderStage3TeacherTools=function(parent,assignmentId,studentId) {
     const wrap=card(parent,'학생 맞춤 지원·피드백'),vf=card(wrap,'음성 피드백·텍스트 대안'),text=field(vf,'텍스트 대안 (필수, 2000자 이내)','vf_text','','textarea'); text.maxLength=2000;
-    empty(vf,'음성 피드백을 직접 녹음하거나 오디오 파일(WebM·MP3·WAV·OGG, 8MB 이내)을 첨부할 수 있습니다. 음성을 듣지 못하는 학생을 위해 텍스트 대안은 필수입니다. 학생은 채점 결과가 확정·공개된 뒤 확인할 수 있습니다.');
+    helpNote(vf,'음성 피드백을 직접 녹음하거나 오디오 파일(WebM·MP3·WAV·OGG, 8MB 이내)을 첨부할 수 있습니다.','음성을 듣지 못하는 학생을 위해 텍스트 대안은 필수입니다. 학생은 채점 결과가 확정·공개된 뒤 확인할 수 있습니다.');
     const audioPlayer=el('audio',null,{controls:true}); audioPlayer.hidden=true;
     const fileInput=el('input',null,{type:'file',accept:'audio/webm,audio/ogg,audio/wav,audio/mp3,audio/mpeg,audio/mp4,audio/x-m4a'});
     let selectedAudio=null;
@@ -1153,7 +1128,7 @@ const CloudLearningUI = (() => {
         const reviews=await api(query('peer-reviews-teacher',{assignment_id:assignmentId})); if(!reviews.length) empty(rows,'제출된 동료 피드백이 없습니다.');
         for(const review of reviews) {
           const row=card(rows,review.reviewer_name+' → '+review.reviewee_name);
-          add(row,el('p',stateLabels[review.status]||review.status),el('p',review.praise_text||''),el('p',review.feedback_text),el('p',review.report_reason||''));
+          add(row,el('p',stateLabels[review.status]||statusText(review.status)),el('p',review.praise_text||''),el('p',review.feedback_text),el('p',review.report_reason||''));
           const moderate=async (action,extra={}) => { await api('peer-review-moderate',{review_id:review.id,action,...extra}); await draw(); };
           add(row,button('승인 (학생에게 공개)',()=>moderate('approve')),button('반려 (수정 요구)',async()=>{ const comment=await appPrompt('지도 메모 (500자 이내)',{okLabel:'반려하기',danger:true}); if(comment!==null) return moderate('reject',{teacher_comment:comment}); },true),
             button(review.is_exemplary?'모범 해제':'모범 지정',()=>moderate(review.is_exemplary?'unmark_exemplary':'mark_exemplary'),true));
@@ -1220,7 +1195,7 @@ const CloudLearningUI = (() => {
   };
   renderOcrPhotoComponent=function(parent,assignmentId,onMediaAttached) {
     const box=card(parent,'학습지 사진 첨부·문자 인식');
-    empty(box,'사진은 온라인 서버의 비공개 저장소로 전송됩니다. 문자 인식은 서버에 Tesseract 한국어 엔진이 준비된 경우에만 가능합니다. 인식 초안은 직접 확인해 답안에 넣어 주세요.');
+    empty(box,'사진은 온라인 서버의 비공개 저장소로 전송됩니다. 문자 인식은 서버의 글자 인식 기능이 준비된 경우에만 가능합니다. 인식 초안은 직접 확인해 답안에 넣어 주세요.');
     const consent=field(box,'학교의 사진 처리 안내를 확인했습니다.','cloudPhotoConsent','','checkbox');
     const file=field(box,'PNG·JPEG·WebP 사진 (10MB 이내)','cloudPhoto','','file'); file.accept='image/png,image/jpeg,image/webp';
     const state=el('p','문자 인식 엔진 상태를 확인 중입니다.'); box.append(state);
@@ -1256,10 +1231,10 @@ const CloudLearningUI = (() => {
   // 설정 → 계정·데이터·백업 instead of the Stage 4 screen.
   async function correctStage4Text(parent) {
     const replacements=new Map([
-      ['교과 성취기준 및 학생 답안 버전에서 검증된 근거 문장을 검색하고 출처 앵커를 확인합니다.','교육과정·자료·답안의 검색 결과를 표시합니다. 발췌문과 출처를 직접 확인해 주세요.'],
-      ['외부 AI 호출 일일 한도(50건) 준수 여부와 실제 유료 호출 및 시뮬레이션 요청을 분리하여 관측하고 학급 일괄 제안을 실행합니다.','선택한 AI 제공자의 일일 요청 수와 토큰을 표시합니다. 가격을 검증할 수 없으면 비용은 미산정으로 표시하고, 일괄 제안은 교사가 확인한 뒤 개별 초안으로 생성합니다.'],
+      ['교과 성취기준 및 학생 답안에서 근거 문장을 검색하고 출처 위치를 확인합니다.','교육과정·자료·답안의 검색 결과를 표시합니다. 발췌문과 출처를 직접 확인해 주세요.'],
+      ['외부 AI 호출 일일 한도(50건) 준수 여부와 실제 유료 호출 및 시뮬레이션 요청을 분리하여 관측하고 학급 일괄 제안을 실행합니다.','선택한 AI 제공자의 일일 요청 수와 AI 사용량을 표시합니다. 가격을 검증할 수 없으면 비용은 미산정으로 표시하고, 일괄 제안은 교사가 확인한 뒤 개별 초안으로 생성합니다.'],
       ['학급 답안 일괄 AI 제안 실행','학급 답안 미리보기 및 AI 제안'],
-      ['학급 전체 답안 일괄 AI 제안 실행 (W26)','학급 답안 미리보기 불러오기'],
+      ['학급 전체 답안 일괄 AI 제안 실행','학급 답안 미리보기 불러오기'],
       ['개인정보보호 및 학사 기준에 따라 보존 기간을 설정하며, 삭제 시에는 반드시 관리자/동료 교사의 비밀번호 2차 승인이 요구됩니다. 불변 백업은 영구 보존됩니다.','학교에서 확인한 보존 기간과 다른 교사의 2차 승인을 기록합니다. 삭제 실행에는 서버의 별도 잠금 백업 저장소 확인도 필요합니다. 백업의 영구 보존을 보장하지 않습니다.'],
       ['알림: 불변 백업(backups/) 및 과제 스냅샷(essay_snapshots)은 삭제되지 않고 영구 보존됩니다.','삭제 전 백업은 별도 잠금 저장소와 그 보존 정책에 따릅니다. 이 화면은 영구 보존을 보장하지 않습니다.']
     ]);

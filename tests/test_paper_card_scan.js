@@ -125,16 +125,39 @@ test('duplicate, other-class, used, and misread cards surface explicit warnings'
   assert.match(script, /다른 학급 카드/);
 });
 
-test('camera and image scanning fall back to manual input without BarcodeDetector', () => {
-  assert.match(script, /typeof BarcodeDetector !== 'function'/);
-  assert.match(script, /수동 입력을 사용해 주세요/);
+test('camera and image scanning use the browser detector or load the bundled QR reader on demand', () => {
+  // Browser feature first; polyfill only when it is missing.
+  assert.match(script, /if \(typeof BarcodeDetector === 'function'\) return Promise\.resolve\(BarcodeDetector\)/);
+  assert.equal((script.match(/createElement\('script'\)/g) || []).length, 1, 'one script tag is created, in one place');
+  assert.match(script, /vendor\/barcode-detector\/polyfill\.js/);
+  assert.match(script, /detectorPromise = \(async/, 'the load is shared, so the script is added once');
+  // wasm must come from the same origin, set before any detector exists.
+  const prepare = script.indexOf('prepareZXingModule(');
+  assert.ok(prepare > 0);
+  assert.match(script, /vendor\/barcode-detector\/zxing_reader\.wasm/);
+  assert.match(script, /new URL\(WASM_URL, location\.href\)/);
+  assert.ok(prepare < script.indexOf('new Ctor('), 'prepareZXingModule runs before the first detector is created');
+  assert.doesNotMatch(script, /jsdelivr|https?:\/\//i);
+  // Both scan paths go through the shared loader; nothing preloads on boot.
+  assert.equal((script.match(/await getDetector\(\)/g) || []).length, 2);
+  assert.doesNotMatch(script.slice(script.indexOf('async function boot()')), /ensureQrDetector|getDetector/);
+  // Failure keeps the manual input path and says so in plain words.
+  assert.match(script, /QR 인식 준비 중…/);
+  assert.match(script, /이 기기에서 QR 인식을 준비하지 못했습니다\. 카드 번호를 직접 입력해 주세요\./);
   assert.match(script, /getUserMedia/);
   assert.match(script, /getTracks\(\)\.forEach\(track => track\.stop\(\)\)/);
-  assert.match(script, /'start-camera'\)\.disabled = !supported/);
-  assert.match(script, /'card-image'\)\.disabled = !supported/);
+  assert.doesNotMatch(script, /'start-camera'\)\.disabled = !supported/);
+  assert.doesNotMatch(script, /'card-image'\)\.disabled = !supported/);
+  assert.match(script, /카메라 또는 이미지 파일로 카드 QR을 읽을 수 있습니다\. 읽지 못하면 카드 번호를 직접 입력해 주세요\./);
   assert.match(html, /id="manual-input"/);
   assert.match(html, /id="manual-read"/);
   assert.match(html, /\{"v":2,"kind":"student"/);
+});
+
+test('screen text uses no developer terms', () => {
+  const visible = [...script.matchAll(/setStatus\([^;]*?'([^']*)'/g)].map(match => match[1]).join('\n');
+  assert.doesNotMatch(visible, /BarcodeDetector|polyfill|wasm/i);
+  assert.doesNotMatch(html, /BarcodeDetector/);
 });
 
 test('the page stays local: no OCR, handwriting, or external upload', () => {

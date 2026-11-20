@@ -20,7 +20,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 
-from cloud.identity import IdentityError, _digest, _email_key
+from cloud.identity import IdentityError, _digest, _email_key, grant_is_active
 from cloud.assessment_data import AssessmentDataService
 from cloud.evaluation_materials import EvaluationMaterialsService
 from cloud.learning_extensions import (
@@ -295,14 +295,8 @@ class MockIdentityService:
         if not grant_snap.exists:
             raise IdentityError("이 학급 또는 작업의 권한이 없거나 종료되었습니다.", 403, "CLASS_ACCESS_DENIED")
         grant = grant_snap.to_dict() or {}
-        if grant.get("revoked") is True:
+        if not grant_is_active(grant):
             raise IdentityError("이 학급 또는 작업의 권한이 없거나 종료되었습니다.", 403, "CLASS_ACCESS_DENIED")
-
-        expires = grant.get("expires_at")
-        if expires is not None:
-            ts = expires.timestamp() if isinstance(expires, datetime) else float(expires)
-            if ts <= time.time():
-                raise IdentityError("이 학급 또는 작업의 권한이 없거나 종료되었습니다.", 403, "CLASS_ACCESS_DENIED")
 
         actions = grant.get("actions", [])
         if action not in actions:

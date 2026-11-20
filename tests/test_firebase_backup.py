@@ -418,7 +418,7 @@ class ScopeTests(unittest.TestCase):
         # cap was below the structural maximum here, so even one synthetic class
         # could fail with BACKUP_TOO_LARGE before any real volume was read.
         structural_links = sum(len(rule.links) for rule in S.included_rules())
-        self.assertEqual(structural_links, 155)
+        self.assertEqual(structural_links, 158)
         self.assertGreater(structural_links, 140)
         self.assertLessEqual(structural_links, BS.MAX_TASKS)
         self.assertGreaterEqual(BS.MAX_TASKS - structural_links, 4)

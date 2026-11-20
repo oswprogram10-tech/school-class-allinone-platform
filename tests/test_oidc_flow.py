@@ -23,7 +23,7 @@ class Handler:
         self.status=None; self.value=None; self.response_headers={}
     def cookie_value(self):return "synthetic-session"
     def send_json(self,status,value):self.status=status;self.value=value
-    def reply(self,status,body,content_type,headers=()):self.status=status;self.response_headers=dict(headers)
+    def reply(self,status,body,content_type,headers=()):self.status=status;self.body=body;self.content_type=content_type;self.response_headers=dict(headers)
 
 
 class OidcFlowTests(unittest.TestCase):
@@ -126,6 +126,47 @@ class OidcFlowTests(unittest.TestCase):
         self.profile.update(role="school_admin")
         code,verifier=self.authorize("b21");token=self.exchange(code,verifier,"b21").value["access_token"]
         self.assertEqual(self.call(Handler("/api/oidc/b22-roster",headers={"Authorization":"Bearer "+token})).status,403)
+
+
+    def authorize_params(self):
+        challenge=base64.urlsafe_b64encode(hashlib.sha256(b"v"*43).digest()).rstrip(b"=").decode()
+        return urlencode(dict(client_id="b22",redirect_uri="https://b22.invalid/api/auth/oidc/callback",response_type="code",
+            scope="openid profile",state="synthetic-state-123456",nonce="synthetic-nonce-123456",code_challenge=challenge,code_challenge_method="S256"))
+
+    def html_authorize(self,query=None,accept="text/html,application/xhtml+xml"):
+        return self.call(Handler("/api/oidc/authorize?"+(query or self.authorize_params()),headers={"Accept":accept}))
+
+    def test_failed_authorize_shows_readable_page_only_for_html_accept(self):
+        def deny(code,status):
+            def raiser(token):raise IdentityError("x",status,code)
+            self.identity.session=raiser
+        query=self.authorize_params()
+        deny("AUTH_REQUIRED",401)
+        page=self.html_authorize(query)
+        self.assertEqual(page.status,401);self.assertEqual(page.content_type,"text/html; charset=utf-8")
+        text=page.body.decode()
+        self.assertIn("생각쑥쑥에 먼저 로그인해 주세요",text);self.assertNotIn("<script",text.lower())
+        from urllib.parse import quote
+        self.assertIn("/교사용_프로그램/essay.html?next="+quote("/api/oidc/authorize?"+query,safe=""),text)
+        self.assertEqual(page.response_headers["Cache-Control"],"no-store")
+        self.assertEqual(page.response_headers["X-Frame-Options"],"DENY")
+        self.assertIn("default-src 'none'",page.response_headers["Content-Security-Policy"])
+        self.assertIn("frame-ancestors 'none'",page.response_headers["Content-Security-Policy"])
+        deny("OIDC_MEMBERSHIP_REQUIRED",403)
+        page=self.html_authorize();self.assertEqual(page.status,403);self.assertIn("학교 소속 확인이 필요합니다",page.body.decode())
+        deny("OIDC_ROLE_NOT_ALLOWED",403)
+        page=self.html_authorize();self.assertEqual(page.status,403);self.assertIn("이 계정으로는 열 수 없는 앱입니다",page.body.decode())
+        deny("OIDC_IDENTITY_INVALID",403)
+        page=self.html_authorize();self.assertIn("앱을 열 수 없습니다",page.body.decode())
+        for accept in (None,"application/json","*/*"):
+            headers={"Accept":accept} if accept else {}
+            plain=self.call(Handler("/api/oidc/authorize?"+query,headers=headers))
+            self.assertEqual(plain.status,403);self.assertEqual(plain.value["error"],"OIDC_IDENTITY_INVALID")
+
+    def test_invalid_authorize_request_stays_json_even_for_html_accept(self):
+        result=self.html_authorize("client_id=nope&redirect_uri=https://forged.invalid")
+        self.assertEqual(result.status,400);self.assertEqual(result.value["error"],"invalid_request")
+        self.assertNotIn("Location",result.response_headers)
 
 
 if __name__=="__main__":unittest.main()

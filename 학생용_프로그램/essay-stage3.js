@@ -257,7 +257,7 @@ function renderVoiceInputComponent(parent, assignmentId, onTranscriptConfirmed) 
   box.className = 'card voice-input-card';
 
   const disclaimerBox = el('div', null, { className: 'privacy-disclaimer-box' });
-  const disclaimerText = el('p', '⚠️ 안내: 웹 브라우저 내장 음성 인식(Web Speech API)은 브라우저 정책 및 제조사(예: Google/Chrome 등)에 따라 음성 데이터가 외부 음성 서버로 전송되어 처리될 수 있습니다. 개인정보(실명, 전화번호, 주소 등)는 발화하지 마시고, 수업 시험용으로만 사용해 주세요. 키보드로 직접 입력하셔도 무방합니다.', { className: 'privacy-disclaimer-text' });
+  const disclaimerText = el('p', '⚠️ 안내: 브라우저에 들어 있는 음성 인식은 브라우저 정책 및 제조사(예: Google/Chrome 등)에 따라 음성 데이터가 외부 음성 서버로 전송되어 처리될 수 있습니다. 개인정보(실명, 전화번호, 주소 등)는 발화하지 마시고, 수업 시험용으로만 사용해 주세요. 키보드로 직접 입력하셔도 무방합니다.', { className: 'privacy-disclaimer-text' });
   const consentLabel = el('label', null, { className: 'privacy-disclaimer-label' });
   const consentCheckbox = el('input', null, { type: 'checkbox' });
   const consentSpan = el('span', '외부 음성 서버 전송 가능성 안내를 확인하였으며, 학교 정책에 따른 음성 인식 시험 이용에 동의합니다.');
@@ -388,13 +388,15 @@ function renderOcrPhotoComponent(parent, assignmentId, onMediaAttached) {
 
   // Clear privacy & engine notice
   const noticeBox = el('div', null, { className: 'ocr-engine-notice' });
-  const noticeTitle = el('strong', '🖥️ 처리 위치: 교사 PC 로컬 서버 (외부 클라우드 전송 없음) | 문자 인식(OCR) 안내: ', { className: 'ocr-engine-notice-title' });
-  const noticeBody = el('span', '교사 PC에 설치된 로컬 Tesseract 엔진으로 사진 속 글자를 판독합니다. 사진이나 인식 결과가 외부 클라우드로 전송되지 않으며, 인식 결과는 초안으로 제공되어 확인 후 직접 답안에 넣을 수 있습니다. 기존 답안을 자동으로 덮어쓰지 않습니다.', { className: 'ocr-engine-notice-body' });
+  const noticeTitle = el('strong', (isCloudMode() ? '🖥️ 처리 위치: 생각쑥쑥 서버' : '🖥️ 처리 위치: 교사 PC 로컬 서버 (외부 클라우드 전송 없음)') + ' | 문자 인식(OCR) 안내: ', { className: 'ocr-engine-notice-title' });
+  const noticeBody = el('span', isCloudMode()
+    ? '생각쑥쑥 서버의 글자 인식 기능으로 사진 속 글자를 판독합니다. 인식 결과는 초안으로 제공되어 확인 후 직접 답안에 넣을 수 있습니다. 기존 답안을 자동으로 덮어쓰지 않습니다.'
+    : '교사 PC에 설치된 글자 인식 기능으로 사진 속 글자를 판독합니다. 사진이나 인식 결과가 외부 클라우드로 전송되지 않으며, 인식 결과는 초안으로 제공되어 확인 후 직접 답안에 넣을 수 있습니다. 기존 답안을 자동으로 덮어쓰지 않습니다.', { className: 'ocr-engine-notice-body' });
   noticeBox.append(noticeTitle, noticeBody);
 
   const consentLabel = el('label', null, { className: 'ocr-consent-label' });
   const consentCheckbox = el('input', null, { type: 'checkbox' });
-  const consentSpan = el('span', '교사 PC 로컬 문자 인식(Tesseract) 안내를 확인하였으며, 사진 글자 판독을 요청합니다.');
+  const consentSpan = el('span', '문자 인식 안내를 확인하였으며, 사진 글자 판독을 요청합니다.');
   consentLabel.append(consentCheckbox, consentSpan);
   noticeBox.append(consentLabel);
   box.append(noticeBox);
@@ -476,19 +478,19 @@ function renderOcrPhotoComponent(parent, assignmentId, onMediaAttached) {
   resultContainer.append(resultTitle, resultTextarea, resultActionRow);
   box.append(resultContainer);
 
-  const runOcrBtn = button('🔍 사진 글자 읽기 (로컬 OCR 실행)', async () => {
+  const runOcrBtn = button('🔍 사진 글자 읽기', async () => {
     if (!uploadedMediaId) {
       notice('먼저 사진을 등록해 주세요.');
       return;
     }
     if (!consentCheckbox.checked) {
-      notice('먼저 로컬 문자 인식 처리 안내를 확인하고 동의에 체크해 주세요.');
+      notice('먼저 문자 인식 처리 안내를 확인하고 동의에 체크해 주세요.');
       return;
     }
     try {
       runOcrBtn.disabled = true;
       runOcrBtn.textContent = '글자 판독 중...';
-      statusText.textContent = '교사 PC 로컬 Tesseract 엔진에서 글자를 읽는 중입니다 (잠시만 기다려 주세요)...';
+      statusText.textContent = '글자를 읽는 중입니다 (잠시만 기다려 주세요)...';
 
       const res = await api('ocr-recognize', {
         assignment_id: assignmentId,
@@ -501,10 +503,10 @@ function renderOcrPhotoComponent(parent, assignmentId, onMediaAttached) {
       notice('글자를 성공적으로 읽었습니다.');
     } catch (err) {
       showError(err);
-      statusText.textContent = '글자 판독 안내: ' + (err.message || '로컬 엔진 실행에 실패했습니다. 키보드로 작성해 주세요.');
+      statusText.textContent = '글자 판독 안내: ' + (err.message || '글자 인식에 실패했습니다. 키보드로 작성해 주세요.');
     } finally {
       runOcrBtn.disabled = false;
-      runOcrBtn.textContent = '🔍 사진 글자 읽기 (로컬 OCR 실행)';
+      runOcrBtn.textContent = '🔍 사진 글자 읽기';
     }
   }, true);
   runOcrBtn.disabled = true;
@@ -625,7 +627,7 @@ function renderPeerReviewCard(parent, assignmentId) {
   api(`peer-review-task?assignment_id=${encodeURIComponent(assignmentId)}`).then(task => {
     if (!task.has_task) return;
 
-    const taskCard = card(container, '🤝 친구의 생각 읽고 다정한 도움말 쓰기 (동료 피드백 W19)');
+    const taskCard = card(container, '🤝 친구의 생각 읽고 다정한 도움말 쓰기 (동료 피드백)');
     taskCard.append(el('p', `내 별칭: [${task.reviewer_alias}] · 서로를 배려하는 따뜻한 말로 응원해 보아요.`, { className: 'peer-alias-note' }));
 
     if (!task.target_has_submitted) {
@@ -702,8 +704,9 @@ function renderPeerReviewCard(parent, assignmentId) {
 // -----------------------------------------------------------------------------
 // Teacher Peer Review Moderation Panel
 // -----------------------------------------------------------------------------
+const peerStatusNames = { pending_review: '검토 대기', approved: '승인됨', rejected: '반려됨', reported: '신고됨' };
 async function renderTeacherPeerReviewsPanel(parent, assignmentId) {
-  const box = card(parent, '🤝 동료 피드백 관리 및 검토');
+  const box = card(parent, '동료 피드백 관리 및 검토');
 
   const assignPairsBtn = button('동료 피드백 짝 자동 배정하기', async () => {
     if (await appConfirm('학급 학생들을 서로 1:1 익명 짝으로 배정하시겠습니까?', { okLabel: '배정하기' })) {
@@ -731,11 +734,11 @@ async function renderTeacherPeerReviewsPanel(parent, assignmentId) {
       }
       reviews.forEach(r => {
         const item = el('div', null, { className: 'peer-report-item' });
-        item.append(el('strong', `작성: ${r.reviewer_name} (별칭: ${r.reviewer_alias}) ➡️ 대상: ${r.reviewee_name} · 상태: [${r.status}]`));
-        if (r.praise_text) item.append(el('p', `👍 칭찬: ${r.praise_text}`));
-        item.append(el('p', `💡 도움말: ${r.feedback_text}`));
+        item.append(el('strong', `작성: ${r.reviewer_name} (별칭: ${r.reviewer_alias}) → 대상: ${r.reviewee_name} · 상태: [${peerStatusNames[r.status] || statusText(r.status)}]`));
+        if (r.praise_text) item.append(el('p', `칭찬: ${r.praise_text}`));
+        item.append(el('p', `도움말: ${r.feedback_text}`));
         if (r.report_reason) {
-          item.append(el('p', `🚨 학생 신고 사유: ${r.report_reason}`, { className: 'peer-report-reason' }));
+          item.append(el('p', `학생 신고 사유: ${r.report_reason}`, { className: 'peer-report-reason' }));
         }
 
         const actions = el('div', null, { className: 'peer-report-actions' });
@@ -754,7 +757,7 @@ async function renderTeacherPeerReviewsPanel(parent, assignmentId) {
             draw();
           }, true));
         }
-        actions.append(button(r.is_exemplary ? '모범 해제' : '⭐ 모범 피드백 지정', async () => {
+        actions.append(button(r.is_exemplary ? '모범 해제' : '모범 피드백 지정', async () => {
           await api('peer-review-moderate', { review_id: r.id, action: r.is_exemplary ? 'unmark_exemplary' : 'mark_exemplary' });
           draw();
         }, true));

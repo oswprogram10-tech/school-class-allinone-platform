@@ -51,7 +51,7 @@ const checkNames=[];
 function harness(role='teacher') {
   const ids=new Map(),calls=[],failures=[],renders=[],responses=new Map(),body=new Element('body');body.dataset.role=role;
   for(const id of ['notice','auth','workspace']) ids.set(id,new Element('div'));
-  const document={body,createElement:tag=>new Element(tag),createTextNode:value=>{const text=new Element('#text');text.textContent=value;return text;},getElementById:id=>ids.get(id)||null,querySelector:selector=>body.querySelector(selector)};
+  const document={body,createElement:tag=>new Element(tag),createElementNS:(ns,tag)=>new Element(tag),createTextNode:value=>{const text=new Element('#text');text.textContent=value;return text;},getElementById:id=>ids.get(id)||null,querySelector:selector=>body.querySelector(selector),addEventListener(){},removeEventListener(){}};
   const context=vm.createContext({document,URL,URLSearchParams,Blob,Date,Map,Set,Event,console,
     location:{origin:'https://school.test',protocol:'https:',hash:'',pathname:'/학생용_프로그램/essay.html'},
     localStorage:{getItem:()=>null,setItem(){}},crypto:{randomUUID:()=> 'test-request-uuid'},
@@ -133,12 +133,13 @@ async function test(name,fn){await fn();checkNames.push(name);}
     const h=harness();h.set('lesson-close',{closed:true,backup:'not_created'});
     h.set('lesson-open',({data})=>{assert.deepEqual(data,{class_id:'c1',minutes:30,issue_cards:false});return {id:'newlesson',expires:1792200000,expires_at:iso};});
     await h.run('foundationView(mount)');
-    assert.match(h.mount.textContent,/남은 디스크 공간은 이 화면에서 측정하지 않습니다/);
+    assert.doesNotMatch(h.mount.textContent,/디스크 공간|남은 저장 공간/);
     assert.doesNotMatch(h.mount.textContent,/0\.0GB|Invalid Date|NaN/);
     assert.match(h.mount.textContent,/2026/);
-    await h.click('이 권한을 편집'); assert.match(h.field('grantExpiry').value,/^2026-10-17T/);
-    h.set('class-grant-save',({data})=>{assert.equal(data.revision,2);assert.match(data.expires,/2026-10-17T/);return {revision:3};});
-    await h.click('공동 교사 권한 저장');
+    // Z6: grants moved to the 공동 교사 screen; this screen only points there and never reads or writes grants.
+    assert.equal(h.nodes('button').some(b=>b.textContent==='이 권한을 편집'||b.textContent==='공동 교사 권한 저장'),false);
+    assert.equal(h.calls.some(c=>String(c[0]||c.route||c.path||'').startsWith('class-grant')),false);
+    await h.click('공동 교사 화면 열기'); assert.equal(h.renders.at(-1),'coteachers');
     // Sign-in tools moved to 우리 반 → 학생 명단·로그인; this screen only points there.
     assert.equal(h.nodes('a').some(a=>a.textContent==='학생 로그인 화면 열기'),false);
     assert.match(h.mount.textContent,/우리 반 → 학생 명단·로그인에 모았습니다/);
@@ -173,7 +174,7 @@ async function test(name,fn){await fn();checkNames.push(name);}
     assert.equal(h.field('requestStatus').children.some(o=>o.value==='completed'),false);
     h.set('privacy-review',({data})=>{assert.equal(data.status,'approved');assert.equal(data.id,'r1');return {status:'approved'};});h.field('requestStatus').value='approved';await h.click('요청 처리 기록');
     h.set('library-archive',{status:'archived'});await h.click('자료 보관');
-    h.set('class-archive',{status:'archived',records_preserved:true});await h.click('선택 학급 보관');
+    assert.equal(h.nodes('button').some(node=>/학급 보관|보관 학급 복원/.test(node.textContent)),false,'archive and restore moved to the 학급 관리 card');assert.match(h.mount.textContent,/학급 보관·복원은 우리 반 → 학생 명단·로그인 → 학급 관리에서 합니다\./);assert.ok(h.nodes('button').some(node=>node.textContent==='학급 관리 열기'));
     assert.equal(h.nodes('img').length,0);assert.deepEqual(h.failures,[]);
   });
   await test('operations: cloud panels go into the settings groups',async()=> {
@@ -336,9 +337,9 @@ async function test(name,fn){await fn();checkNames.push(name);}
       ]};
     });
     await h.run('lessonTemplatesView(mount)');
-    assert.equal(h.nodes('button').filter(b=>b.textContent==='수업 흐름 저장·재실행 (A04)').length,1);
+    assert.equal(h.nodes('button').filter(b=>b.textContent==='수업 흐름 저장·재실행').length,1);
     assert.match(h.mount.textContent,/기본 템플릿은 복제한 뒤/);
-    await h.click('수업 흐름 저장·재실행 (A04)');
+    await h.click('수업 흐름 저장·재실행');
     assert.match(h.mount.textContent,/물의 이동 탐구/);
     assert.match(h.mount.textContent,/fraction_blitz/);
     h.field('flowLabel').value='도입';
@@ -424,8 +425,8 @@ async function test(name,fn){await fn();checkNames.push(name);}
     h.run('problems=[{id:"p1",title:"보충 문제",subject:"과학",rubrics:[{id:"r1",max_score:5}]}]');
     await h.run('statisticsView(mount)');
     const text=()=>h.mount.textContent;
-    assert.match(text(),/문항 선택 분포 · 같은 문항 버전/);
-    assert.match(text(),/문항 버전 v123 · 응답 3명 · 응답 없음 1명 · 선택지 밖 응답 1명/);
+    assert.match(text(),/문항 선택 분포 · 같은 문항\(수정본 포함\)/);
+    assert.match(text(),/응답 3명 · 응답 없음 1명 · 선택지 밖 응답 1명/);
     assert.match(text(),/이산화탄소/);
     assert.match(text(),/2명 · 66\.7%/);
     assert.match(text(),/정답/);
@@ -488,7 +489,7 @@ async function test(name,fn){await fn();checkNames.push(name);}
     await h.run('statisticsView(mount)');
     const text=()=>h.mount.textContent;
     const summaryText=()=>h.nodes('section.choice-distribution').map(node=>node.textContent).join(' ');
-    assert.match(text(),/문항 응답 요약 · 같은 문항 버전/);
+    assert.match(text(),/문항 응답 요약 · 같은 문항\(수정본 포함\)/);
     assert.match(text(),/낙타/);assert.match(text(),/정답 연결 1명/);assert.match(text(),/사막.*오답/);
     assert.match(text(),/알 → 올챙이 → 개구리/);assert.match(text(),/정답 순서/);assert.match(text(),/위치별 선택 보기/);
     assert.match(text(),/기준 답안과 일치/);assert.match(text(),/교사 검토 필요/);assert.match(text(),/학생 이름은 표시하지 않습니다/);
@@ -525,7 +526,7 @@ async function test(name,fn){await fn();checkNames.push(name);}
     // AI providers and retention/deletion moved to 설정 → 계정·데이터·백업.
     h.set('policy',{approved:true});h.set('library',[]);h.set('privacy-requests',[]);h.set('audit',[]);h.set('archived-classes',[]);
     await h.run('recordsView(mount)');await tick();
-    assert.match(h.mount.textContent,/OpenAI, Claude, Gemini/);assert.match(h.mount.textContent,/보존 기간: 미설정/);assert.doesNotMatch(h.mount.textContent,/\[object Object\]|백업은 영구 보존됩니다|보존 기간: 365일/);
+    assert.doesNotMatch(h.mount.textContent,/OpenAI, Claude, Gemini|AI 연결 설정/);assert.equal((h.mount.textContent.match(/AI 연결 상태/g)||[]).length,1);assert.match(h.mount.textContent,/AI 연결 키는 여기에서만 넣고 바꿉니다\./);assert.match(h.mount.textContent,/보존 기간: 미설정/);assert.doesNotMatch(h.mount.textContent,/\[object Object\]|백업은 영구 보존됩니다|보존 기간: 365일/);
     assert.equal(h.field('ret_days').value,'');
     h.mount.replaceChildren();await h.run('stage4View(mount)');await tick();assert.ok(h.nodes('td').length>0);
     assert.doesNotMatch(h.mount.textContent,/OpenAI, Claude, Gemini|보존 기간/);
@@ -1020,33 +1021,37 @@ async function test(name,fn){await fn();checkNames.push(name);}
   });
   await test('B17: teacher selects a portfolio work and student can submit a moderated comment',async()=>{
     const h=harness(), view=h.run("$('workspace')"), body=h.context.document.body;
-    h.set('showcase-items',[]);
+    h.set('showcase-exhibitions',[{id:'e1',title:'봄 전시',description:'',starts_on:null,ends_on:null,month_label:'',theme:'green',status:'open',item_count:0,has_cover:false}]);
+    h.set('showcase-items',({params})=>{assert.equal(params.exhibition_id,'e1');return [];});
     h.set('portfolio',{version_trajectories:[{item_id:'v1',assignment_title:'관찰 작품',version:1,excerpt:'학생의 작품'}]});
     h.set('showcase-source-preview',({params})=>{assert.equal(params.student_id,'s1');assert.equal(params.version_id,'v1');return {title:'관찰 작품',content_text:'학생의 작품 원문',source_digest:'digest1'};});
     let saved=null;
     h.set('showcase-item-save',({data})=>{saved=data;return {id:'work1',status:'draft'};});
     await h.run("openUtilityPanel('class-showcase','수업하기','학급 작품 전시실')");await tick();
     const findButton=(root,label)=>{const b=root.querySelectorAll('button').find(n=>n.textContent===label);assert.ok(b,'Missing '+label);return b;};
-    await findButton(view,'새 전시 작품 선정·등록').click();await tick();
+    await findButton(view,'들어가기').click();await tick();   // the wheel is not loaded in this harness: the plain list is used
+    await findButton(view,'작품 걸기').click();await tick();
     const student=body.querySelector('[name="showcaseStudent"]'),work=body.querySelector('[name="showcaseWork"]');
     assert.ok(student && work);student.value='s1';student.onchange();
     await findButton(body,'학생 작품 불러오기').click();await tick();
     work.value='v1';await work.onchange();
     assert.match(body.textContent,/학생의 작품 원문/);
     await findButton(body,'저장').click();await tick();
-    assert.equal(saved.class_id,'c1');assert.equal(saved.student_id,'s1');assert.equal(saved.source_version_id,'v1');
+    assert.equal(saved.class_id,'c1');assert.equal(saved.exhibition_id,'e1');assert.equal(saved.student_id,'s1');assert.equal(saved.source_version_id,'v1');
     assert.equal(saved.source_digest,'digest1');
     assert.ok(!Object.hasOwn(saved,'content_text'));assert.deepEqual(h.failures,[]);
 
     const s=harness('student'), sv=s.run("$('workspace')"), sb=s.context.document.body;
     s.run('classes=[]');s.set('memberships',[{id:'c1',name:'합성 학급'}]);
-    s.set('showcase-items',[{id:'work1',title:'관찰 작품',student_name:'학생',content_preview:'작품'}]);
-    s.set('showcase-item-detail',{title:'관찰 작품',student_name:'학생',content_text:'작품 원문',comments:[]});
+    s.set('showcase-exhibitions',[{id:'e1',title:'봄 전시',description:'',month_label:'',theme:'green',status:'open',item_count:1,has_cover:false}]);
+    s.set('showcase-items',[{id:'work1',title:'관찰 작품',student_name:'학생',content_preview:'작품',media_kinds:[]}]);
+    s.set('showcase-item-detail',{id:'work1',title:'관찰 작품',student_name:'학생',content_text:'작품 원문',comments:[],exhibition_status:'open'});
     let comment=null;s.set('showcase-comment-submit',({data})=>{comment=data;return {id:'comment1',status:'pending',message:'확인 후 게시'};});
     await s.run("openUtilityPanel('class-showcase','내 기록·설정','전시실')");await tick();
-    await findButton(sv,'작품 감상 및 댓글 쓰기').click();await tick();
-    const textarea=sb.querySelector('textarea');assert.ok(textarea);textarea.value='멋진 관찰이에요';
-    await findButton(sb,'댓글 등록').click();await tick();
+    await findButton(sv,'들어가기').click();await tick();
+    await sv.querySelectorAll('button').find(n=>/^관찰 작품/.test(n.textContent)).click();await tick();
+    const textarea=sv.querySelector('textarea');assert.ok(textarea);textarea.value='멋진 관찰이에요';
+    await findButton(sv,'댓글 등록').click();await tick();
     assert.equal(comment.class_id,'c1');assert.equal(comment.showcase_id,'work1');assert.equal(comment.content,'멋진 관찰이에요');
     assert.deepEqual(s.failures,[]);
   });
@@ -1056,6 +1061,9 @@ async function test(name,fn){await fn();checkNames.push(name);}
     h.set('focus-session-state',{active:false});let started=null;
     h.set('focus-session-start',({data})=>{started=data;return {active:true};});
     await h.run("openUtilityPanel('class-focus','수업하기','집중 모드')");await tick();
+    {const btn=label=>view.querySelectorAll('button').find(n=>n.textContent===label);
+     assert.equal(btn('수업 집중 모드 시작').hidden,false);assert.equal(btn('수업 집중 모드 종료').hidden,true);
+     assert.equal(view.querySelector('[name="focusAssignment"]').disabled,false);}
     const assignment=view.querySelector('[name="focusAssignment"]');assert.ok(assignment);assignment.value='a1';
     const start=view.querySelectorAll('button').find(n=>n.textContent==='수업 집중 모드 시작');assert.ok(start);
     await start.click();await tick();assert.equal(started.activity_type,'assignment');assert.equal(started.activity_id,'a1');
@@ -1073,6 +1081,24 @@ async function test(name,fn){await fn();checkNames.push(name);}
     await b('지금 과제 열기').click();await tick();assert.equal(s.context.openedAssignment,'a1');
     assert.deepEqual(s.failures,[]);
   });
+  await test('Y1-5: focus mode shows only the start button, or only the end button with locked settings',async()=>{
+    const h=harness(), view=h.run("$('workspace')");
+    h.set('focus-session-state',{active:true,activity_type:'custom',activity_title:'조용히 읽기',instruction_note:'25분간 읽어요'});
+    await h.run("openUtilityPanel('class-focus','수업하기','집중 모드')");await tick();
+    const btn=(root,label)=>{const n=root.querySelectorAll('button').find(x=>x.textContent===label);assert.ok(n,'Missing '+label);return n;};
+    assert.equal(btn(view,'수업 집중 모드 시작').hidden,true);
+    assert.equal(btn(view,'수업 집중 모드 종료').hidden,false);
+    for(const name of ['focusType','focusAssignment','focusTitle'])assert.equal(view.querySelector(`[name="${name}"]`).disabled,true,name);
+    assert.equal(view.querySelectorAll('textarea')[0].disabled,true);
+    assert.equal(view.querySelectorAll('input').find(n=>n.type==='number').disabled,true);
+    const idle=harness(), iv=idle.run("$('workspace')");
+    idle.set('focus-session-state',{active:false});
+    await idle.run("openUtilityPanel('class-focus','수업하기','집중 모드')");await tick();
+    assert.equal(btn(iv,'수업 집중 모드 시작').hidden,false);
+    assert.equal(btn(iv,'수업 집중 모드 종료').hidden,true);
+    assert.equal(iv.querySelector('[name="focusType"]').disabled,false);
+    assert.deepEqual(h.failures,[]);assert.deepEqual(idle.failures,[]);
+  });
   await test('teacher menu: every module item is filed into the task-based groups',async()=>{
     const h=harness();
     // Modules not loaded by this harness add their items like this (into 'learn' / 'settings').
@@ -1084,7 +1110,7 @@ async function test(name,fn){await fn();checkNames.push(name);}
     assert.deepEqual(groups.slice(0,7).map(g=>g.label),['오늘','수업','과제·평가','수업 자료','우리 반','기록·분석','설정']);
     for(const [key,id] of [['calendar','live'],['class-focus','live'],['videos','live'],['assignments','learn'],['adaptive-diagnostics','learn'],
       ['courses','prepare'],['interactive-materials','prepare'],['classes','class'],['seating','class'],['attendance','class'],['wellbeing','class'],
-      ['points','class'],['class-showcase','class'],['guardian-sharing','class'],['foundation','class'],['statistics','records'],['stage4','records'],
+      ['points','class'],['class-showcase','class'],['guardian-sharing','class'],['coteachers','class'],['foundation','class'],['statistics','records'],['stage4','records'],
       ['setup','settings'],['records','settings'],['settings','settings']]) assert.equal(where(key),id,key);
     assert.equal(groups.find(g=>g.id==='class').items[0],'classes');
     assert.equal(groups.filter(g=>g.items.length).every(g=>new Set(g.items).size===g.items.length),true);
@@ -1098,7 +1124,7 @@ async function test(name,fn){await fn();checkNames.push(name);}
       hosts:[{id:'h1',host:'classroom.google.com',status:'active',purpose:'수업',decided_at:iso}]});
     h.set('external-links-create',({data})=>{created=data;return {id:'l2',...data,expires_at:iso};});
     h.set('external-links-host-request',({data})=>{requested=data;return {host:data.host,status:'pending',created:true};});
-    await h.run('classView(mount)');await tick();
+    h.set('archived-classes',[]);await h.run('classView(mount)');await tick();
     // 우리 반 → 학생 명단·로그인 holds the sign-in tools: login QR and class sign-in link.
     assert.match(h.mount.textContent,/학생 로그인 · QR과 반 로그인 링크/);
     const qr=h.nodes('a').find(a=>a.textContent==='학생 로그인 화면 열기');assert.ok(qr);
@@ -1107,19 +1133,24 @@ async function test(name,fn){await fn();checkNames.push(name);}
     assert.match(h.mount.textContent,/QR에는 수업 토큰이나 학생별 정보가 들어 있지 않습니다/);
     const classLink=h.nodes('a').find(a=>a.textContent==='반 로그인 화면 열기');assert.ok(classLink);
     assert.equal(new URL(classLink.href).hash,'#class=synthetic-class-link-token');
-    assert.match(h.mount.textContent,/학급 외부 수업 링크/);
-    assert.match(h.mount.textContent,/classroom\.google\.com/);
-    assert.doesNotMatch(h.mount.textContent,/c\/secret/);
-    h.field('externalLinkTitle').value='물의 상태';
-    h.field('externalLinkUrl').value='https://classroom.google.com/c/new';
-    h.field('externalLinkNotice').value='수업 시간에만 여는 링크입니다.';
-    h.field('externalLinkDays').value='2';
-    await h.click('링크 저장');
+    // Z1: the teacher card is no longer appended to the roster; it is a 수업 자료 tool screen.
+    assert.doesNotMatch(h.mount.textContent,/학급 외부 수업 링크/);
+    const view=h.run("$('workspace')");
+    const wf=name=>{const r=view.querySelectorAll('[name="'+name+'"]').at(-1);assert.ok(r,'Missing field '+name);return r;};
+    await h.run("openUtilityPanel('external-links','수업 자료','외부 수업 링크')");await tick();
+    assert.match(view.textContent,/학급 외부 수업 링크/);
+    assert.match(view.textContent,/classroom\.google\.com/);
+    assert.doesNotMatch(view.textContent,/c\/secret/);
+    wf('externalLinkTitle').value='물의 상태';
+    wf('externalLinkUrl').value='https://classroom.google.com/c/new';
+    wf('externalLinkNotice').value='수업 시간에만 여는 링크입니다.';
+    wf('externalLinkDays').value='2';
+    await view.querySelectorAll('button').find(e=>e.textContent==='링크 저장').click();await tick();
     assert.deepEqual(created,{class_id:'c1',title:'물의 상태',url:'https://classroom.google.com/c/new',
       notice:'수업 시간에만 여는 링크입니다.',expires_in_days:2});
-    h.field('externalHostName').value='classroom.google.com';
-    h.field('externalHostPurpose').value='과학 탐구 수업 자료 안내';
-    await h.click('승인 요청 보내기');
+    wf('externalHostName').value='classroom.google.com';
+    wf('externalHostPurpose').value='과학 탐구 수업 자료 안내';
+    await view.querySelectorAll('button').find(e=>e.textContent==='승인 요청 보내기').click();await tick();
     assert.deepEqual(requested,{class_id:'c1',host:'classroom.google.com',purpose:'과학 탐구 수업 자료 안내'});
     assert.deepEqual(h.failures,[]);
 

@@ -109,7 +109,9 @@ button.secondary:hover { background: var(--tg-surface-2); }
 /* ---------- 포털 틀 ---------- */
 .portal-content { position: fixed; inset: 0; }
 .gp-top { position: fixed; z-index: 30; top: 0; left: 0; right: 0; height: var(--gp-top-h); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px; background: var(--tg-bg); border-bottom: 1px solid var(--tg-line); }
-.gp-kids { display: flex; gap: 6px; align-items: center; }
+.gp-top .brand { flex-shrink: 0; white-space: nowrap; }
+.gp-kids { display: flex; gap: 6px; align-items: center; min-width: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.gp-kids::-webkit-scrollbar { display: none; }
 .gp-kid { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px 0 5px; border: 1.5px solid var(--tg-line); border-radius: var(--tg-radius-pill); background: transparent; font-weight: 700; font-size: var(--tg-text-sm); white-space: nowrap; }
 .gp-kid.all { padding: 0 14px; }
 .gp-kid[aria-pressed="true"] { background: var(--tg-text); border-color: var(--tg-text); color: var(--gp-on-ink); }

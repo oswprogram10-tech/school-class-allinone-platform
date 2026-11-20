@@ -131,6 +131,7 @@ _GUARDIAN_ENGAGEMENT_RETENTION_FIELDS = (
     ("guardianNoticeReplies", ("created_at",)),
     ("attendanceRecords", ("updated_at", "created_at")),
     ("attendanceChanges", ("changed_at",)),
+    ("guardianAbsenceNotices", ("updated_at", "created_at")),
 )
 
 
@@ -802,6 +803,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             "expired_guardian_notice_replies_count": len(expired_guardian_engagement["guardianNoticeReplies"]),
             "expired_attendance_records_count": len(expired_guardian_engagement["attendanceRecords"]),
             "expired_attendance_changes_count": len(expired_guardian_engagement["attendanceChanges"]),
+            "expired_guardian_absence_notices_count": len(expired_guardian_engagement["guardianAbsenceNotices"]),
             "expired_ai_authoring_jobs": [
                 {
                     "job_id": snap.id,

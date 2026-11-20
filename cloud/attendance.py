@@ -122,6 +122,31 @@ class AttendanceService:
                 "unrecorded_count": sum(1 for row in rows if not row["status"]),
                 "disclaimer": DISCLAIMER}
 
+    @staticmethod
+    def _write_status_tx(tx, *, teacher_id, class_id, day, student_id, student_name, status,
+                         row, ref, change_ref, now):
+        """Write one attendance document and its change row inside an open transaction.
+
+        ``row`` is the current document read earlier in the same transaction. Both the
+        teacher's save and the guardian-notice apply step use this, so a document always has
+        the same shape, one ``attendanceChanges`` row and ``revision + 1``.
+        """
+        previous = (row or {}).get("status")
+        revision = int((row or {}).get("revision", 0) or 0) + 1
+        tx.set(ref, {"id": ref.id, "class_id": class_id, "teacher_id": teacher_id,
+                     "date": day, "student_id": student_id,
+                     "student_name": student_name,
+                     "status": status, "revision": revision,
+                     "created_at": (row or {}).get("created_at", now), "updated_at": now,
+                     "updated_by": teacher_id, "reference_only": True})
+        tx.set(change_ref, {
+            "id": change_ref.id, "record_id": ref.id, "class_id": class_id,
+            "teacher_id": teacher_id, "date": day, "student_id": student_id,
+            "previous_status": previous, "new_status": status,
+            "changed_by": teacher_id, "changed_at": now})
+        return {"student_id": student_id, "revision": revision,
+                "previous_status": previous, "new_status": status}
+
     def save(self, actor, payload):
         class_id = payload.get("class_id")
         teacher_id = self._teacher_class(actor, class_id)
@@ -182,21 +207,10 @@ class AttendanceService:
                 if previous == status:
                     outcome["unchanged"] += 1
                     continue
-                revision = int((row or {}).get("revision", 0) or 0) + 1
-                ref = refs[student_id]
-                tx.set(ref, {"id": ref.id, "class_id": class_id, "teacher_id": teacher_id,
-                             "date": day, "student_id": student_id,
-                             "student_name": students[student_id].get("name", "학생"),
-                             "status": status, "revision": revision,
-                             "created_at": (row or {}).get("created_at", now), "updated_at": now,
-                             "updated_by": teacher_id, "reference_only": True})
-                tx.set(change_refs[student_id], {
-                    "id": change_refs[student_id].id, "record_id": ref.id, "class_id": class_id,
-                    "teacher_id": teacher_id, "date": day, "student_id": student_id,
-                    "previous_status": previous, "new_status": status,
-                    "changed_by": teacher_id, "changed_at": now})
-                outcome["saved"].append({"student_id": student_id, "revision": revision,
-                                         "previous_status": previous, "new_status": status})
+                outcome["saved"].append(self._write_status_tx(
+                    tx, teacher_id=teacher_id, class_id=class_id, day=day, student_id=student_id,
+                    student_name=students[student_id].get("name", "학생"), status=status,
+                    row=row, ref=refs[student_id], change_ref=change_refs[student_id], now=now))
             if outcome["saved"]:
                 tx.create(audit_ref, {
                     "actor_id": teacher_id, "action": "attendance_day_saved",

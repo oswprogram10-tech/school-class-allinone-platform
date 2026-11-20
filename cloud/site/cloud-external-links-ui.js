@@ -4,29 +4,28 @@
 // and never stores logs or analytics containing the full URL. Only the approved
 // host, title, notice and expiry are shown before a student opens the site.
 (() => {
-  if (typeof classView !== 'function' || typeof studentHome !== 'function'
+  if (typeof teacherNavGroups !== 'function' || typeof openUtilityPanel !== 'function'
+      || typeof mountUtilityShell !== 'function' || typeof studentHome !== 'function'
       || typeof card !== 'function' || typeof api !== 'function') return;
 
   const style = document.createElement('style');
   style.textContent = `
+    .external-links-page{display:grid;gap:18px}
     .external-links{display:grid;gap:12px}
-    .external-links .x-help{color:#687985;line-height:1.65;font-size:13px;margin:0}
-    .external-links .x-warning{padding:11px 13px;border-radius:9px;background:#fff8e8;border:1px solid #f0dfb5;color:#6d5a2f;font-size:13px;line-height:1.6;margin:0}
     .external-links .x-list{display:grid;gap:10px;margin-top:6px}
-    .external-links .x-row{display:grid;gap:8px;padding:12px 14px;border:1px solid #e3eaee;border-radius:10px;background:#fbfdfe}
+    .external-links .x-row{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--tg-line);border-radius:var(--tg-radius-sm);background:var(--tg-surface-2);color:var(--tg-text)}
     .external-links .x-row-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    .external-links .x-title{font-weight:750;color:#20333f}
-    .external-links .x-meta{color:#6c7d88;font-size:12.5px;line-height:1.55}
-    .external-links .x-host{display:inline-block;padding:2px 8px;border-radius:999px;background:#eef4f7;color:#3d5663;font-size:12px}
+    .external-links .x-title{font-weight:750;color:var(--tg-text)}
+    .external-links .x-meta{color:var(--tg-text-muted);font-size:12.5px;line-height:1.55}
+    .external-links .x-host{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--tg-accent-soft);color:var(--tg-accent-text);font-size:12px}
     .external-links .x-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-    .external-links .x-form{display:grid;gap:10px;padding:12px 14px;border:1px dashed #cfdbe2;border-radius:10px;background:#fcfeff}
-    .external-links .x-form label{display:grid;gap:5px;font-size:12.5px;font-weight:650;color:#455762}
-    .external-links .x-form input,.external-links .x-form textarea{min-height:38px;border:1px solid #d7e0e6;border-radius:8px;padding:8px 10px;font:inherit;background:#fff}
+    .external-links .x-form{display:grid;gap:10px;padding:12px 14px;border:1px dashed var(--tg-line-strong);border-radius:var(--tg-radius-sm);background:var(--tg-surface);color:var(--tg-text)}
+    .external-links .x-form input,.external-links .x-form textarea{min-height:38px;border:1px solid var(--tg-line);border-radius:8px;padding:8px 10px;font:inherit;background:var(--tg-surface);color:var(--tg-text)}
     .external-links .x-form textarea{min-height:62px;resize:vertical}
     .external-links .x-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
     .external-links .x-chips{display:flex;gap:6px;flex-wrap:wrap}
-    .external-links .x-empty{color:#6c7d88;font-size:13px}
-    .external-links button.x-danger{color:#8a2b2b}
+    .external-links .x-empty{color:var(--tg-text-muted);font-size:13px}
+    .external-links button.x-danger{color:var(--tg-danger)}
   `;
   document.head?.append(style);
 
@@ -37,20 +36,14 @@
   const studentQuery = classId => 'external-links-student?' + new URLSearchParams({class_id: classId}).toString();
 
   function help(parent, message) {
-    const p = el('p', message, {className:'x-help'});
+    const p = el('p', message, {className:'utility-help'});
     parent.append(p);
     return p;
   }
   function warning(parent, message) {
-    const p = el('p', message, {className:'x-warning'});
+    const p = el('p', message, {className:'utility-notice'});
     parent.append(p);
     return p;
-  }
-  function labelled(parent, label, control) {
-    const wrap = el('label', label);
-    wrap.append(control);
-    parent.append(wrap);
-    return control;
   }
   // Reserve a same-origin blank window during the click gesture. The real URL
   // only arrives after the server re-checks membership, expiry, revocation and
@@ -108,26 +101,51 @@
   }
 
   // ---------------------------------------------------------------- teacher
-  const baseClassView = classView;
-  classView = async function externalLinkClassView(parent) {
-    const result = await baseClassView(parent);
-    if (typeof role === 'undefined' || role !== 'teacher' || !classId) return result;
-    const box = card(parent, '학급 외부 수업 링크');
+  // Teacher entry lives in the 수업 자료 menu as a utility screen (X2 pattern).
+  const baseTeacherNav = teacherNavGroups;
+  teacherNavGroups = function externalLinksTeacherNavGroups() {
+    const groups = baseTeacherNav();
+    const prepare = groups.find(group => group.id === 'prepare');
+    if (prepare && !prepare.items.some(item => item.utility === 'external-links')) {
+      prepare.items.push({
+        utility: 'external-links',
+        label: '외부 수업 링크',
+        description: '학교가 승인한 외부 사이트 링크 게시·만료'
+      });
+    }
+    return groups;
+  };
+
+  const baseOpenPanel = openUtilityPanel;
+  openUtilityPanel = async function openExternalLinksUtilityPanel(kind, group, label) {
+    if (kind !== 'external-links') return baseOpenPanel(kind, group, label);
+    try { await leaveCurrentView(); } catch (error) { showError(error); return; }
+    const content = mountUtilityShell(group, label, {className: 'external-links-page'});
+    if (!content) return;
+    const box = card(content, '학급 외부 수업 링크');
     box.classList.add('external-links');
     help(box, '학교 관리자가 승인한 사이트만 게시할 수 있습니다. 링크는 만료되면 자동으로 닫히고, 만료·취소된 주소는 더 이상 열 수 없습니다.');
     warning(box, '생각쑥쑥은 외부 사이트를 불러오거나 검사하지 않습니다. 승인된 주소라도 개인정보·비밀번호를 요구하면 입력하지 마세요.');
-    const body = el('div', null, {className:'external-links'});
+    const body = el('div', null, {className: 'external-links'});
     box.append(body);
-    try {
-      await drawTeacher(body);
-    } catch (error) {
-      empty(body, error.message || '외부 수업 링크를 불러오지 못했습니다.');
-    }
-    return result;
+    const draw = async id => {
+      body.replaceChildren();
+      if (!id) { empty(body, '위쪽에서 학급을 골라 주세요.'); return; }
+      try {
+        await drawTeacher(body, id);
+      } catch (error) {
+        body.replaceChildren();
+        empty(body, error.message || '외부 수업 링크를 불러오지 못했습니다.');
+      }
+    };
+    const stop = watchClassChange(content, id => draw(id));
+    const own = cleanup; cleanup = () => { stop(); own(); };
+    await draw(classId);
+    renderPrimaryNav();
   };
 
-  async function drawTeacher(root) {
-    const state = await api(query(classId));
+  async function drawTeacher(root, teacherClassId) {
+    const state = await api(query(teacherClassId));
     root.replaceChildren();
 
     const list = el('div', null, {className:'x-list'});
@@ -150,9 +168,9 @@
       const revoke = button('사용 중지', async () => {
         if (!await appConfirm('이 링크를 지금 사용 중지할까요? 학생은 더 이상 열 수 없습니다.', { okLabel: '사용 중지', danger: true })) return;
         try {
-          await api('external-links-revoke', {class_id: classId, link_id: link.id, reason: '교사 사용 중지'});
+          await api('external-links-revoke', {class_id: teacherClassId, link_id: link.id, reason: '교사 사용 중지'});
           notice('외부 수업 링크를 사용 중지했습니다.');
-          await drawTeacher(root);
+          await drawTeacher(root, teacherClassId);
         } catch (error) {
           showError(error);
         }
@@ -187,16 +205,16 @@
     daysInput.value = String(state.default_expiry_days || 1);
     const noticeInput = el('textarea', null, {name:'externalLinkNotice', maxlength:'300'});
     let editing = null;
-    labelled(grid, '제목 (80자 이내)', titleInput);
-    labelled(grid, 'HTTPS 주소', urlInput);
-    labelled(grid, '이용 기간 (일)', daysInput);
+    grid.append(labelled('제목 (80자 이내)', titleInput));
+    grid.append(labelled('HTTPS 주소', urlInput));
+    grid.append(labelled('이용 기간 (일)', daysInput));
     form.append(grid);
-    labelled(form, '학생 안내문 (300자 이내)', noticeInput);
+    form.append(labelled('학생 안내문 (300자 이내)', noticeInput));
     help(form, '제목·주소·안내문·만료는 모두 필수입니다. 주소의 호스트가 학교 승인 목록과 정확히 일치해야 합니다.');
     const actions = el('div', null, {className:'x-actions'});
     const save = button('링크 저장', async () => {
       const payload = {
-        class_id: classId,
+        class_id: teacherClassId,
         title: titleInput.value.trim(),
         url: urlInput.value.trim(),
         notice: noticeInput.value.trim(),
@@ -211,7 +229,7 @@
           await api('external-links-create', payload);
           notice('외부 수업 링크를 등록했습니다.');
         }
-        await drawTeacher(root);
+        await drawTeacher(root, teacherClassId);
       } catch (error) {
         showError(error);
       }
@@ -242,19 +260,19 @@
     help(hostForm, '주소 전체가 아니라 사이트의 호스트 이름만 입력하세요. 예: classroom.google.com. 학교 관리자가 승인하면 같은 학교의 모든 학급에서 쓸 수 있습니다.');
     const hostGrid = el('div', null, {className:'x-grid'});
     const hostInput = el('input', null, {type:'text', name:'externalHostName', maxlength:'253', placeholder:'classroom.google.com'});
-    labelled(hostGrid, '사이트 호스트', hostInput);
+    hostGrid.append(labelled('사이트 호스트', hostInput));
     hostForm.append(hostGrid);
     const purposeInput = el('textarea', null, {name:'externalHostPurpose', maxlength:'300'});
-    labelled(hostForm, '사용 목적 (10자 이상)', purposeInput);
+    hostForm.append(labelled('사용 목적 (10자 이상)', purposeInput));
     hostForm.append(button('승인 요청 보내기', async () => {
       try {
         const result = await api('external-links-host-request', {
-          class_id: classId,
+          class_id: teacherClassId,
           host: hostInput.value.trim(),
           purpose: purposeInput.value.trim(),
         });
         notice(result.status === 'active' ? '이미 승인된 사이트입니다.' : '학교 관리자에게 사이트 승인을 요청했습니다.');
-        await drawTeacher(root);
+        await drawTeacher(root, teacherClassId);
       } catch (error) {
         showError(error);
       }
@@ -319,10 +337,10 @@
     await loadStudentLinks(body, selected);
   }
 
-  async function loadStudentLinks(root, selectedClassId) {
+  async function loadStudentLinks(root, studentClassId) {
     root.replaceChildren();
     empty(root, '외부 수업 링크를 불러오는 중입니다.');
-    const state = await api(studentQuery(selectedClassId));
+    const state = await api(studentQuery(studentClassId));
     root.replaceChildren();
     const links = safeList(state.links);
     if (!links.length) {
@@ -348,14 +366,14 @@
           }
           try {
             const opened = await api('external-links-open', {
-              class_id: selectedClassId, link_id: link.id});
+              class_id: studentClassId, link_id: link.id});
             if (!navigateExternalWindow(pending, opened.url)) {
               throw new Error('외부 사이트 주소를 열지 못했습니다. 다시 시도해 주세요.');
             }
           } catch (error) {
             try { pending.close(); } catch (_) { /* already closed */ }
             showError(error);
-            await loadStudentLinks(root, selectedClassId).catch(() => {});
+            await loadStudentLinks(root, studentClassId).catch(() => {});
           }
         }, true));
         row.append(actions);

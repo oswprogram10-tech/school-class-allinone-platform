@@ -5,24 +5,24 @@
   const style = document.createElement('style');
   style.textContent = `
     .guardian-share-page{display:grid;gap:18px}.guardian-share-card{padding:20px}
-    .guardian-share-card h2,.guardian-share-card h3{margin:0 0 8px}.guardian-share-help{color:var(--muted);line-height:1.65;font-size:13px}
-    .guardian-share-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.guardian-share-page label{display:grid;gap:6px;font-size:13px;font-weight:650;color:var(--ink)}
-    .guardian-share-page input,.guardian-share-page select,.guardian-share-page textarea{width:100%;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:inherit;background:var(--surface);color:var(--ink)}
+    .guardian-share-card h2,.guardian-share-card h3{margin:0 0 8px}
+    .guardian-share-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.guardian-share-page label{display:grid;gap:6px;font-size:13px;font-weight:650;color:var(--tg-text)}
+    .guardian-share-page input,.guardian-share-page select,.guardian-share-page textarea{width:100%;min-height:40px;border:1px solid var(--tg-line);border-radius:8px;padding:9px 11px;font:inherit;background:var(--tg-surface);color:var(--tg-text)}
     .guardian-share-page textarea{min-height:110px;resize:vertical;line-height:1.6}.guardian-share-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-    .guardian-share-link{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
-    .guardian-share-link p{margin:3px 0;color:var(--muted);font-size:12px}.guardian-share-records{display:grid;gap:8px;margin:12px 0}.guardian-share-record{display:grid!important;grid-template-columns:20px 1fr;align-items:start;gap:8px!important;padding:10px;border-radius:9px;background:var(--surface-muted);font-weight:400!important;line-height:1.55}
-    .guardian-share-record input{width:16px;min-height:16px;margin-top:3px}.guardian-share-record small{display:block;color:var(--muted);font-weight:400}.guardian-share-empty{padding:12px;border-radius:9px;background:var(--surface-muted);color:var(--muted);font-size:13px}
-    .guardian-share-thread{display:grid;gap:10px;max-height:420px;overflow:auto;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-muted)}
-    .guardian-share-message{display:grid;gap:4px;padding:10px 12px;border-radius:9px;background:var(--surface);border:1px solid var(--line)}
-    .guardian-share-message-body{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}.guardian-share-translation{padding:8px 10px;border-radius:8px;background:var(--surface-muted);border-left:3px solid var(--line)}
-    .guardian-share-translation p{margin:3px 0 0;white-space:pre-wrap}.guardian-share-compose{margin-top:12px}.guardian-share-tools{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin-top:12px;padding:12px;border-radius:9px;background:var(--surface-muted)}
-    .guardian-share-tools label{min-width:170px}.guardian-share-check{display:flex!important;grid-template-columns:none!important;align-items:flex-start;gap:8px!important;font-weight:400!important;line-height:1.55;color:var(--muted)!important;min-height:0!important}
-    .guardian-share-check input{width:16px!important;min-height:16px!important;margin-top:2px}.guardian-share-draft{display:grid;gap:8px;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--surface-muted)}
-    .guardian-share-warning{padding:9px 11px;border-radius:8px;background:#fff8e8;border:1px solid #f0dfb5;color:#6d5a2f;font-size:13px;line-height:1.6;margin:0}
-    .guardian-share-preview-text{margin:0;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:13px;line-height:1.6}
-    .guardian-share-draft-meta{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
-    .guardian-share-draft h3{margin:0}.guardian-share-notice{display:grid;gap:8px;margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-muted)}
-    .guardian-share-notice h3{margin:0}.guardian-share-reply{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:7px 0;border-top:1px solid var(--line);font-size:13px}.guardian-share-reply span{color:var(--muted)}.guardian-share-reply p{margin:0;flex-basis:100%;color:var(--muted);font-size:12px}
+    .guardian-share-link{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--tg-line)}
+    .guardian-share-link p{margin:3px 0;color:var(--tg-text-muted);font-size:12px}.guardian-share-records{display:grid;gap:8px;margin:12px 0}.guardian-share-record{display:grid!important;grid-template-columns:20px 1fr;align-items:start;gap:8px!important;padding:10px;border-radius:9px;background:var(--tg-surface-2);font-weight:400!important;line-height:1.55}
+    .guardian-share-record input{width:16px;min-height:16px;margin-top:3px}.guardian-share-record small{display:block;color:var(--tg-text-muted);font-weight:400}.guardian-share-empty{padding:12px;border-radius:9px;background:var(--tg-surface-2);color:var(--tg-text-muted);font-size:13px}
+    .guardian-share-thread{display:grid;gap:10px;max-height:420px;overflow:auto;padding:12px;border:1px solid var(--tg-line);border-radius:10px;background:var(--tg-surface-2)}
+    .guardian-share-message{display:grid;gap:4px;padding:10px 12px;border-radius:9px;background:var(--tg-surface);border:1px solid var(--tg-line)}
+    .guardian-share-message-body{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}.guardian-share-translation{padding:8px 10px;border-radius:8px;background:var(--tg-surface-2);border-left:3px solid var(--tg-line)}
+    .guardian-share-translation p{margin:3px 0 0;white-space:pre-wrap}.guardian-share-compose{margin-top:12px}.guardian-share-tools{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin-top:12px;padding:12px;border-radius:9px;background:var(--tg-surface-2)}
+    .guardian-share-tools label{min-width:170px}.guardian-share-check{display:flex!important;grid-template-columns:none!important;align-items:flex-start;gap:8px!important;font-weight:400!important;line-height:1.55;color:var(--tg-text-muted)!important;min-height:0!important}
+    .guardian-share-check input{width:16px!important;min-height:16px!important;margin-top:2px}.guardian-share-draft{display:grid;gap:8px;margin-top:12px;padding:12px;border:1px solid var(--tg-line);border-radius:9px;background:var(--tg-surface-2)}
+    .guardian-share-warning{padding:9px 11px;border-radius:8px;background:var(--tg-warning-soft);border:1px solid var(--tg-warning);color:var(--tg-text);font-size:13px;line-height:1.6;margin:0}
+    .guardian-share-preview-text{margin:0;padding:10px;border:1px solid var(--tg-line);border-radius:8px;background:var(--tg-surface);white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:13px;line-height:1.6}
+    .guardian-share-draft-meta{margin:0;color:var(--tg-text-muted);font-size:12px;line-height:1.6}
+    .guardian-share-draft h3{margin:0}.guardian-share-notice{display:grid;gap:8px;margin-top:12px;padding:14px;border:1px solid var(--tg-line);border-radius:10px;background:var(--tg-surface-2)}
+    .guardian-share-notice h3{margin:0}.guardian-share-reply{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:7px 0;border-top:1px solid var(--tg-line);font-size:13px}.guardian-share-reply span{color:var(--tg-text-muted)}.guardian-share-reply p{margin:0;flex-basis:100%;color:var(--tg-text-muted);font-size:12px}
     @media(max-width:640px){.guardian-share-grid{grid-template-columns:1fr}.guardian-share-card{padding:16px}.guardian-share-link{grid-template-columns:1fr}}
   `;
   document.head.append(style);
@@ -41,20 +41,17 @@
   const baseOpenPanel = openUtilityPanel;
   openUtilityPanel = async function openGuardianUtilityPanel(kind, group, label) {
     if (kind !== 'guardian-sharing') return baseOpenPanel(kind, group, label);
+    try { await leaveCurrentView(); } catch (error) { showError(error); return; }
+    const content = mountUtilityShell(group, label, {className: 'guardian-share-page'});
+    if (!content) return;
     try {
-      await beforeNavigate();
-      beforeNavigate = async()=>{};
-      cleanup(); cleanup=()=>{};
-    } catch (error) { showError(error); return; }
-    setNavContext(group, label);
-    const root = $('workspace');
-    if (!root) return;
-    root.replaceChildren();
-    const context = el('div', null, {className:'page-context'});
-    context.append(el('span',navContext.group),el('span','/',{className:'context-separator'}),el('strong',navContext.label));
-    const content = el('div', null, {className:'utility-view guardian-share-page'});
-    add(root, context, content);
-    await renderGuardianSharing(content);
+      await renderGuardianSharing(content);
+      const stop = watchClassChange(content, () => openUtilityPanel(kind, group, label));
+      const own = cleanup; cleanup = () => { stop(); own(); };
+    } catch (error) {
+      showError(error);
+      empty(content, error.message || '보호자 화면을 불러오지 못했습니다.');
+    }
     renderPrimaryNav();
   };
 
@@ -62,15 +59,15 @@
   function gCard(parent,title,description) {
     const section=g('section',null,{className:'card guardian-share-card'});
     section.append(g('h2',title));
-    if(description) section.append(g('p',description,{className:'guardian-share-help'}));
+    if(description) section.append(g('p',description,{className:'utility-help'}));
     parent.append(section); return section;
   }
   function gSelect(parent,label,rows,selected,labelOf) {
-    const wrapper=g('label',label), select=g('select');
+    const select=g('select');
     option(select,'','선택해 주세요');
     rows.forEach(row=>option(select,row.id,labelOf(row)));
     select.value=rows.some(row=>row.id===selected)?selected:'';
-    wrapper.append(select); parent.append(wrapper); return select;
+    parent.append(labelled(label,select)); return select;
   }
   function gButton(label,action,secondary=false) { return button(label,action,secondary); }
   function gDate(daysAgo=0) {
@@ -85,10 +82,7 @@
       '보호자는 별도 이메일 계정을 만들고 이메일 인증을 완료합니다. 교사는 학교에서 사용하던 연락 경로로 관계를 확인한 뒤 자녀 연결을 승인하세요. 성적, 점수, 교사 피드백은 자동 공개하지 않습니다.');
     const activeClasses=Array.isArray(classes)?classes.filter(item=>item.active!==false):[];
     if(!activeClasses.length){gCard(root,'학급이 없습니다','먼저 학급과 학생을 등록해 주세요.');return;}
-    const selectorCard=gCard(root,'학급 선택');
-    const classSelect=gSelect(selectorCard,'학급',activeClasses,classId,row=>row.name||'학급');
-    classSelect.addEventListener('change',async()=>{classId=classSelect.value;try{await renderGuardianSharing(root);}catch(error){showError(error);}});
-    if(!classId){gCard(root,'학급을 선택해 주세요','보호자 초대와 공유 자료는 학급별로 관리됩니다.');return;}
+    if(!classId||!activeClasses.some(item=>item.id===classId)){empty(root,'위쪽에서 학급을 골라 주세요.');return;}
 
     const [students,links,reports]=await Promise.all([
       api('students?class_id='+encodeURIComponent(classId)),
@@ -99,10 +93,9 @@
     const inviteCard=gCard(root,'보호자 초대 만들기','초대 코드는 입력한 이메일에만 연결되고 7일 뒤 만료됩니다. 교사는 코드를 보호자에게 안전한 기존 학교 연락 경로로 전달해야 합니다.');
     const inviteGrid=g('div',null,{className:'guardian-share-grid'});
     const studentSelect=gSelect(inviteGrid,'학생',students,'',row=>(row.number?row.number+'번 · ':'')+row.name);
-    const emailLabel=g('label','보호자 이메일');
     const emailInput=g('input',null,{type:'email',autocomplete:'off',required:true,maxLength:254});
-    emailLabel.append(emailInput); inviteGrid.append(emailLabel); inviteCard.append(inviteGrid);
-    inviteCard.append(g('p','초대를 보내기 전에 학교에서 확인된 보호자 연락처인지 확인해 주세요. 이메일 인증은 주소 소유 확인이며, 보호자 관계 확인을 대신하지 않습니다.',{className:'guardian-share-help'}));
+    inviteGrid.append(labelled('보호자 이메일',emailInput)); inviteCard.append(inviteGrid);
+    inviteCard.append(g('p','초대를 보내기 전에 학교에서 확인된 보호자 연락처인지 확인해 주세요. 이메일 인증은 주소 소유 확인이며, 보호자 관계 확인을 대신하지 않습니다.',{className:'utility-help'}));
     inviteCard.append(gButton('7일 초대 코드 만들기',async()=>{
       if(!studentSelect.value||!emailInput.value.trim()){throw new Error('학생과 보호자 이메일을 입력해 주세요.');}
       const result=await api('guardian/invite',{class_id:classId,student_id:studentSelect.value,email:emailInput.value.trim()});
@@ -229,7 +222,7 @@
     const langLabel=g('label','번역 언어');const lang=g('select');
     Object.entries(t).forEach(([value,label])=>option(lang,value,label));
     langLabel.append(lang);tools.append(langLabel);
-    tools.append(g('p','번역은 교사가 외부로 보낼 내용을 확인·수정하고 동의한 경우에만 AI 제공자에게 전송됩니다. 원문은 그대로 보존되며 자동으로 발송되지 않습니다.',{className:'guardian-share-help'}));
+    tools.append(g('p','번역은 교사가 외부로 보낼 내용을 확인·수정하고 동의한 경우에만 AI 제공자에게 전송됩니다. 원문은 그대로 보존되며 자동으로 발송되지 않습니다.',{className:'utility-help'}));
     const composeTranslate=gButton('작성 중인 메시지 번역 초안',()=>{
       if(!linkSelect.value)throw new Error('대화 상대를 선택해 주세요.');
       if(!body.value.trim())throw new Error('번역할 메시지를 먼저 입력해 주세요.');
@@ -271,7 +264,7 @@
         const row=g('div',null,{className:'guardian-share-message'});
         row.append(g('strong',message.sender_role==='teacher'?'교사':'보호자'),
           g('p',message.body||'',{className:'guardian-share-message-body'}),
-          g('p',new Date(message.created_at).toLocaleString('ko-KR')+(message.guardian_read_at?' · 보호자 읽음':''),{className:'guardian-share-help'}));
+          g('p',new Date(message.created_at).toLocaleString('ko-KR')+(message.guardian_read_at?' · 보호자 읽음':''),{className:'utility-help'}));
         for(const translation of Object.values(message.translations||{})){
           const translationBox=g('div',null,{className:'guardian-share-translation'});
           translationBox.append(g('strong','번역('+translation.language+')'),g('p',translation.text));
@@ -358,7 +351,7 @@
       go.disabled=true;
       confirmed.addEventListener('change',()=>{go.disabled=!confirmed.checked;});
       previewBox.append(confirmLabel);
-      if(confirmHint)previewBox.append(g('p',confirmHint,{className:'guardian-share-help'}));
+      if(confirmHint)previewBox.append(g('p',confirmHint,{className:'utility-help'}));
       previewBox.append(go);
     }
 
@@ -375,7 +368,8 @@
   }
 
   function renderGuardianNotices(root,links,classId) {
-    const card=gCard(root,'가정통신문·구조화 회신','승인된 보호자에게 안내를 발행하고 확인·동의·미동의를 회수 단위로 구분해 확인합니다. 읽음은 회신과 별개이며 읽음만으로 동의가 되지 않습니다. 앱 회신은 학교의 공식 출처를 대체하지 않고 법적 전자서명이나 공식 동의로 인정되지 않습니다.');
+    const card=gCard(root,'가정통신문·구조화 회신','승인된 보호자에게 안내를 발행하고 확인·동의·미동의를 회수 단위로 구분해 확인합니다.');
+    helpNote(card,'앱 회신은 학교의 공식 출처를 대체하지 않고 법적 전자서명이나 공식 동의로 인정되지 않습니다.','읽음은 회신과 별개이며 읽음만으로 동의가 되지 않습니다.');
     if(!links.length){card.append(g('p','승인된 보호자 연결이 있어야 가정통신문을 발행할 수 있습니다.',{className:'guardian-share-empty'}));return;}
     const form=g('div',null,{className:'guardian-share-grid'});
     const kindLabel=g('label','종류');const kind=g('select');option(kind,'notice','안내');option(kind,'consent','동의 요청');kindLabel.append(kind);form.append(kindLabel);
@@ -394,7 +388,7 @@
     function syncTargets(){targetList.hidden=target.value!=='selected';}
     target.addEventListener('change',syncTargets);syncTargets();
     const contentLabel=g('label','내용');const content=g('textarea',null,{maxLength:5000,placeholder:'가정통신문 내용을 5000자 이내로 적어 주세요.'});contentLabel.append(content);card.append(contentLabel);
-    const hint=g('p','동의 요청은 보호자가 확인·동의·미동의 중 하나를 직접 선택해야 회신으로 집계됩니다. 수정해 다시 발행하면 차수가 올라가고 이전 차수 회신은 현재 회신으로 집계되지 않습니다.',{className:'guardian-share-help'});card.append(hint);
+    const hint=g('p','동의 요청은 보호자가 확인·동의·미동의 중 하나를 직접 선택해야 회신으로 집계됩니다. 수정해 다시 발행하면 차수가 올라가고 이전 차수 회신은 현재 회신으로 집계되지 않습니다.',{className:'utility-help'});card.append(hint);
     let editing=null;
     const publishRow=g('div',null,{className:'guardian-share-row'});card.append(publishRow);
     const publishButton=gButton('가정통신문 발행',async()=>{
@@ -426,7 +420,7 @@
         const box=g('section',null,{className:'guardian-share-notice'});
         box.append(g('h3',item.title+' · '+(item.kind==='consent'?'동의 요청':'안내')+' · '+item.version+'차'),
           g('p',item.content||'',{className:'guardian-share-message-body'}),
-          g('p','대상 '+item.target_count+'명 · 읽음 '+item.read_count+'명 · 회신 '+item.reply_count+'명'+(item.status==='revoked'?' · 발행 취소됨':''),{className:'guardian-share-help'}));
+          g('p','대상 '+item.target_count+'명 · 읽음 '+item.read_count+'명 · 회신 '+item.reply_count+'명'+(item.status==='revoked'?' · 발행 취소됨':''),{className:'utility-help'}));
         for(const person of item.targets||[]){
           const line=g('div',null,{className:'guardian-share-reply'});
           const state=!person.access_current?'현재 연결 아님':(person.reply?(person.reply.choice_label+' · '+new Date(person.reply.updated_at).toLocaleString('ko-KR')):(person.read_at?'읽음 · 회신 없음':'읽지 않음'));

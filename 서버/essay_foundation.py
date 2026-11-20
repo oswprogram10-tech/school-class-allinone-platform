@@ -130,7 +130,7 @@ class EssayFoundationMixin:
     def grants(self, actor, class_id):
         with self.connection() as db:
             self.own_class(db, actor, class_id)
-            return [dict(r, subjects=json.loads(r['subjects']), actions=json.loads(r['actions'])) for r in db.execute(
+            return [dict(r, status='active', subjects=json.loads(r['subjects']), actions=json.loads(r['actions'])) for r in db.execute(
                 'SELECT g.*,u.display_name AS name,c.login FROM class_teacher_grants g JOIN users u ON u.id=g.teacher_id '
                 'JOIN essay_credentials c ON c.user_id=u.id WHERE g.class_id=? ORDER BY g.updated_at', (class_id,))]
 

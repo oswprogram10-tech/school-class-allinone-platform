@@ -11,19 +11,26 @@ const file = path.join(__dirname, '..', 'cloud', 'site', 'cloud-adaptive-diagnos
 const source = fs.readFileSync(file, 'utf8');
 
 function fakeNode(tag) {
-  return {
+  const node = {
     tag, children: [], className: '', textContent: '',
+    classes: new Set(),
+    classList: {add(name) { this.owner.classes.add(name); }},
     append(...items) { this.children.push(...items); },
     replaceChildren(...items) { this.children = items; },
     querySelector() { return null; },
   };
+  node.classList.owner = node;
+  return node;
 }
 
+let context;
 function load() {
-  const context = {
+  context = {
     teacherNavGroups() { return []; }, studentNavGroups() { return []; }, openUtilityPanel() {},
     document: {createElement: fakeNode, head: {append() {}}},
     el(tag, value, props = {}) { const n = fakeNode(tag); if (value != null) n.textContent = value; return Object.assign(n, props); },
+    // Same shape as the shared labelled() in essay.js: it returns the label.
+    labelled(text, control) { const label = fakeNode('label'); label.textContent = text; label.append(control); return label; },
     classes: [],
   };
   context.globalThis = context;
@@ -117,12 +124,14 @@ test('edit payload carries path_id and the current revision', () => {
   assert.equal(payload.expected_revision, 3);
 });
 
-test('labelled() puts the control inside the label', () => {
+test('wide(labelled()) keeps the control inside the label and adds the class to it', () => {
   const select = {tag: 'select', children: []};
-  const label = editor.labelled('학급', select);
+  const label = editor.wide(context.labelled('학급', select));
   assert.equal(label.tag, 'label');
   assert.equal(label.textContent, '학급');
   assert.ok(label.children.includes(select));
+  assert.ok(label.classes.has('wide'));
+  assert.ok(!/function labelled\(/.test(source), 'the module uses the shared labelled()');
 });
 
 test('no el(label, text, control) call that would drop its control remains', () => {

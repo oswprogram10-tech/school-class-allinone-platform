@@ -1,29 +1,40 @@
-// Together Inquiry Lab ('함께 탐구실') Teacher Dashboard JS
+// Together Inquiry Lab ('함께 탐구실') teacher screen.
+// Runs inside the teacher app: essay.js opens it with ThinkGrowInquiryTeacher.mount(root, {activityId})
+// and calls unmount() when the teacher leaves the screen. The teacher app is already
+// signed in and owns the class picker (global classId), the notice line and the dialogs.
 (function () {
   'use strict';
 
-  const $ = (id) => document.getElementById(id);
+  let root = null;
+  let $ = () => null;
+  let mountToken = 0;
+  let windowKeydownBound = false;
 
-  let teacherUser = null;
   let classes = [];
   let activities = [];
   let currentActivityId = null;
   let currentSummary = null;
   let availableResources = { quizzes: [], games: [] };
   let pollInterval = null;
-  let qrCodeInstance = null;
+  let showAllClasses = false;
 
+  // Messages go through the teacher app's own notice line / error dialog.
   function notice(message, isError = false) {
-    const el = $('notice');
-    if (!el) return;
-    el.textContent = message;
-    el.className = isError ? 'error' : 'saved';
-    el.hidden = !message;
-    if (message && !isError) {
-      setTimeout(() => {
-        if (el.textContent === message) el.hidden = true;
-      }, 4000);
+    if (!message) return;
+    if (isError) {
+      if (typeof showError === 'function') showError(new Error(message));
+      return;
     }
+    if (typeof globalThis.notice === 'function') globalThis.notice(message);
+  }
+
+  // Confirmation uses the app dialog (app-dialog.js is the first script of the bundle).
+  async function ask(text) {
+    return Boolean(await window.appConfirm(text));
+  }
+
+  function currentClassId() {
+    return typeof classId === 'string' ? classId : '';
   }
 
   async function api(path, options = {}) {
@@ -41,67 +52,476 @@
     return data;
   }
 
-  // -------------------------------------------------------------
-  // Initialization
-  // -------------------------------------------------------------
-  async function init() {
-    try {
-      // Check session
-      const session = await api('/api/session').catch(() => ({ teacher: false }));
-      const user = await api('/api/essay/offline-key').catch(() => null); // or authenticate check
-
-      // Try fetching classes to see if authenticated as teacher
-      try {
-        classes = await api('/api/inquiry/classes');
-        teacherUser = { role: 'teacher' };
-        $('identity').textContent = '선생님';
-        $('logout').hidden = false;
-        $('authSection').hidden = true;
-        $('activitiesSection').hidden = false;
-        await loadAvailableResources();
-        populateClassSelect();
-        await loadActivities();
-      } catch (authErr) {
-        // Not logged in as teacher
-        $('authSection').hidden = false;
-        $('activitiesSection').hidden = true;
-        $('workspaceSection').hidden = true;
-      }
-    } catch (e) {
-      notice(e.message, true);
-    }
-
-    bindEvents();
+  // Colors that come from the server (group color, slide text color) are used only when they are plain hex values.
+  function cssEscape(value) {
+    const text = String(value == null ? '' : value);
+    return typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(text) : text.replace(/["\\]/g, '\\$&');
   }
 
-  function bindEvents() {
-    // Login form
-    $('loginForm')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const form = e.target;
-      const body = {
-        login: form.login.value.trim(),
-        password: form.password.value,
-      };
-      try {
-        await api('/api/essay/login', { method: 'POST', body: JSON.stringify(body) });
-        notice('로그인되었습니다.');
-        window.location.reload();
-      } catch (err) {
-        notice(err.message, true);
+  function safeColor(value) {
+    return typeof value === 'string' && /^#[0-9a-fA-F]{3,8}$/.test(value) ? value : '';
+  }
+
+  // -------------------------------------------------------------
+  // Screen template (static markup; every id carries the inq- prefix)
+  // -------------------------------------------------------------
+  const TEMPLATE = `
+    <section id="inq-activitiesSection">
+      <div class="inquiry-header-bar">
+        <label class="inq-show-all" for="inq-showAllClasses">
+          <input id="inq-showAllClasses" type="checkbox">
+          <span>모든 학급의 활동 보기</span>
+        </label>
+        <button id="inq-btnOpenCreateModal" type="button" class="inq-strong">새 탐구 활동 만들기</button>
+      </div>
+
+      <div id="inq-activityCardsList" class="grid inq-activity-grid"></div>
+      <p id="inq-emptyActivitiesNotice" class="muted inq-empty" hidden>
+        아직 개설된 탐구 활동이 없습니다. 위 '새 탐구 활동 만들기' 버튼을 눌러 모둠 협력 학습을 시작하세요.
+      </p>
+    </section>
+
+    <section id="inq-workspaceSection" hidden>
+      <div class="inq-back-row">
+        <button id="inq-btnBackToActivities" type="button" class="secondary">활동 목록으로 돌아가기</button>
+      </div>
+
+      <div class="card">
+        <div class="inquiry-header-bar">
+          <div>
+            <span id="inq-activeClassBadge" class="chip inq-class-badge"></span>
+            <h2 id="inq-activeActivityTitle" class="inq-title"></h2>
+            <p id="inq-activeActivityGoal" class="muted inq-flat"></p>
+          </div>
+          <div class="inq-right">
+            <span id="inq-activeStatusBadge" class="badge-status"></span>
+            <div class="actions inq-status-actions">
+              <button id="inq-btnStatusStart" type="button" class="inq-btn-start">시작</button>
+              <button id="inq-btnStatusPause" type="button" class="secondary inq-btn-warn">일시 정지</button>
+              <button id="inq-btnStatusFinish" type="button" class="secondary inq-btn-danger">활동 종료</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="inq-stage-row">
+          <div class="inq-strong-text">진행 단계</div>
+          <div id="inq-stageStepper" class="stage-stepper"></div>
+          <div class="actions">
+            <button id="inq-btnPrevStage" type="button" class="secondary inq-compact">이전 단계</button>
+            <button id="inq-btnNextStage" type="button" class="inq-compact">다음 단계</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card inq-join-card">
+        <div>
+          <h3>학생 참여 코드 및 QR 안내</h3>
+          <p>학생들은 태블릿이나 스마트폰 카메라로 QR 코드를 스캔하거나, 학생용 프로그램에서 아래 6자리 코드를 입력하여 모둠실에 접속합니다.</p>
+          <div class="entry-code-box">
+            <div>
+              <div class="inq-caption">참여 코드</div>
+              <div id="inq-displayEntryCode" class="entry-code-text">------</div>
+            </div>
+            <button id="inq-btnCopyCode" type="button" class="secondary inq-compact">코드 복사</button>
+            <button id="inq-btnCopyLink" type="button" class="secondary inq-compact">학생 링크 복사</button>
+          </div>
+          <p id="inq-codeExpirationNotice" class="inq-caption inq-flat">
+            활동이 '종료'되면 참여 코드는 자동으로 만료되어 더 이상 입장할 수 없습니다.
+          </p>
+        </div>
+        <div class="inq-center">
+          <div id="inq-qrCodeContainer" class="inq-qr-box"></div>
+          <div class="inq-caption">학생 화면 즉시 연결 QR</div>
+        </div>
+      </div>
+
+      <div id="inq-missionSummaryCard" class="card" hidden>
+        <h3>연계 협력 미션</h3>
+        <div id="inq-missionDetailBox" class="inq-panel"></div>
+      </div>
+
+      <div class="card">
+        <div class="inquiry-header-bar">
+          <div>
+            <h3 class="inq-flat">모둠 구성 및 역할 배정</h3>
+            <p class="muted inq-flat inq-small">기본 역할: 진행자 · 기록자 · 발표자 · 자료 탐색자</p>
+          </div>
+          <div class="actions">
+            <label class="inq-inline-field" for="inq-groupSizeInput">
+              모둠당 인원
+              <input id="inq-groupSizeInput" type="number" min="2" max="8" value="4" class="inq-number">
+            </label>
+            <button id="inq-btnAutoAssign" type="button" class="secondary inq-compact">무작위 모둠 자동 배정</button>
+            <button id="inq-btnOpenManualAssignModal" type="button" class="secondary inq-compact">수동 모둠 편성</button>
+            <button id="inq-btnRotateRoles" type="button" class="secondary inq-compact">모둠별 역할 순환</button>
+            <button id="inq-btnOpenHistoryModal" type="button" class="secondary inq-compact">편성 이력·복원</button>
+          </div>
+        </div>
+
+        <div id="inq-groupRosterPreview" class="inq-roster"></div>
+      </div>
+
+      <div id="inq-jigsawControlCard" class="card inq-jigsaw-card" hidden>
+        <div class="inquiry-header-bar">
+          <div>
+            <div class="inq-row">
+              <span class="chip inq-chip-green">직소 협동학습</span>
+              <h3 class="inq-flat">직소 단계 전환 및 참여·게이트 관리</h3>
+            </div>
+            <p class="muted inq-flat inq-small">
+              모집단(홈 모둠)과 전문가 집단 간의 단계 이동을 제어하고, 각 소주제별 설명 완료 및 게이트 통과 현황을 점검합니다.
+            </p>
+          </div>
+          <div class="inq-right">
+            <span class="inq-caption">현재 직소 단계:</span>
+            <span id="inq-currentJigsawStageBadge" class="chip inq-chip-blue">모집단 준비</span>
+          </div>
+        </div>
+
+        <div class="inq-stage-buttons">
+          <strong>단계 전환:</strong>
+          <button id="inq-btnStageHomePrep" type="button" class="secondary inq-compact">1. 모집단 준비 (home_prep)</button>
+          <button id="inq-btnStageExpertInquiry" type="button" class="secondary inq-compact">2. 전문가 탐구 (expert_inquiry)</button>
+          <button id="inq-btnStageHomeSharing" type="button" class="secondary inq-compact">3. 모집단 복귀·설명 (home_sharing)</button>
+          <button id="inq-btnStageFinalSubmission" type="button" class="secondary inq-compact">4. 최종 종합 제출 (final_submission)</button>
+        </div>
+
+        <h4 class="inq-subhead">학생별 소주제 배정 및 설명 완료 확인</h4>
+        <div class="table-wrap inq-table-scroll">
+          <table class="inq-table">
+            <thead>
+              <tr>
+                <th class="inq-col-num">번호</th>
+                <th class="inq-col-name">이름</th>
+                <th class="inq-col-group">모둠 (홈)</th>
+                <th>담당 소주제</th>
+                <th class="inq-col-expert">전문가 모둠</th>
+                <th class="inq-col-report">설명 보고</th>
+                <th class="inq-col-confirm">교사 승인</th>
+                <th class="inq-col-exempt">결석/면제</th>
+              </tr>
+            </thead>
+            <tbody id="inq-jigsawStudentMatrixTbody"></tbody>
+          </table>
+        </div>
+
+        <div id="inq-jigsawGateInspectSection" class="inq-gate-section">
+          <h4>최종 제출 게이트 점검 (모집단별)</h4>
+          <p class="muted inq-small">
+            모든 소주제의 개인 정리나 설명이 완료되었거나 교사 승인 면제된 모집단만 최종 결론을 제출할 수 있습니다.
+          </p>
+          <div id="inq-jigsawGateStatusCards" class="inq-gate-grid"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="inquiry-header-bar">
+          <div class="inq-row">
+            <span class="pulse-dot"></span>
+            <h3 class="inq-flat">실시간 모둠별 활동 현황</h3>
+            <span id="inq-lastSyncTime" class="inq-caption"></span>
+          </div>
+          <button id="inq-btnManualRefresh" type="button" class="secondary inq-compact">지금 새로고침</button>
+        </div>
+
+        <div id="inq-liveGroupsGrid" class="group-cards-grid"></div>
+      </div>
+
+      <div class="card">
+        <h3>성찰 및 개별 출구 티켓 결과 (교사 전용)</h3>
+        <p class="muted inq-small">출구 티켓은 개별 학생의 진솔한 배움과 질문을 담고 있으며, 학생 상호 간에는 비밀이 보장됩니다.</p>
+
+        <div class="inq-block">
+          <h4 class="inq-subhead">모둠별 협력 성찰</h4>
+          <div id="inq-groupReflectionsList"></div>
+        </div>
+
+        <div class="inq-block">
+          <h4 class="inq-subhead">개인별 출구 티켓 제출 현황</h4>
+          <div class="table-wrap">
+            <table id="inq-exitTicketsTable">
+              <thead>
+                <tr>
+                  <th class="inq-col-num">번호</th>
+                  <th class="inq-col-name">이름</th>
+                  <th class="inq-col-name">모둠</th>
+                  <th>내가 기여한 부분</th>
+                  <th>새롭게 알게 된 점</th>
+                  <th>더 알고 싶은 점 (질문)</th>
+                  <th class="inq-col-time">제출 시간</th>
+                </tr>
+              </thead>
+              <tbody id="inq-exitTicketsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="inq-activityModal" class="modal-overlay" hidden>
+      <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="inq-modalTitle">
+        <h3 id="inq-modalTitle">새 탐구 활동 만들기</h3>
+        <form id="inq-activityForm">
+          <input type="hidden" id="inq-formActivityId">
+          <label>대상 학급
+            <select id="inq-formClassId" required></select>
+          </label>
+          <label>활동 제목
+            <input id="inq-formTitle" required maxlength="100" placeholder="예: [과학] 물의 증발과 우리 생활 속 활용">
+          </label>
+          <label>협력 탐구 모드
+            <select id="inq-formMode">
+              <option value="standard">기본 협력 모드 (단일 모둠 탐구)</option>
+              <option value="jigsaw">직소 협동학습 모드 (모집단 ↔ 전문가 집단)</option>
+            </select>
+          </label>
+          <div id="inq-jigsawTopicsConfigField" class="inq-jigsaw-field" hidden>
+            <h4>직소 소주제(전문가 영역) 목록</h4>
+            <p class="muted inq-small">학생들이 전문가 모둠에서 분담하여 깊이 있게 탐구할 소주제들을 줄 단위로 입력하세요. (최소 2개)</p>
+            <textarea id="inq-formJigsawTopics" class="inq-textarea-sm" placeholder="예:&#10;1. 물의 증발 조건 (온도, 바람, 습도)&#10;2. 물의 응결 조건과 현상&#10;3. 우리 생활 속 증발의 활용과 사례"></textarea>
+          </div>
+          <label>학습 목표
+            <textarea id="inq-formGoal" required maxlength="500" class="inq-textarea-sm" placeholder="예: 물이 증발하는 조건과 현상을 탐구하고, 일상생활의 모둠 해결 방안을 토의하여 결론을 도출한다."></textarea>
+          </label>
+          <label>탐구 안내 및 규칙
+            <textarea id="inq-formGuide" maxlength="2000" class="inq-textarea-md" placeholder="예: 1. 각자 생각 카드를 1개 이상 작성하세요. 2. 친구의 의견에 질문을 남기세요. 3. 기록자는 모둠 결론을 정리하세요."></textarea>
+          </label>
+          <div class="inq-two-col">
+            <label>예상 소요 시간 (분)
+              <input id="inq-formDuration" type="number" min="10" max="180" value="40">
+            </label>
+            <label>단계 목록 (쉼표 구분)
+              <input id="inq-formStages" value="문제 탐색, 모둠 토의, 결론 도출, 공유 및 성찰">
+            </label>
+          </div>
+
+          <fieldset class="inq-fieldset">
+            <legend>연계 협력 미션 (선택 사항)</legend>
+            <label>미션 유형
+              <select id="inq-formMissionType">
+                <option value="none">미션 없음 (자율 모둠 토의)</option>
+                <option value="quiz">기존 생각쑥쑥 평가 퀴즈 연계</option>
+                <option value="game">학습 게임 연계</option>
+                <option value="custom">자율 과제 미션</option>
+              </select>
+            </label>
+            <div id="inq-missionQuizField" hidden>
+              <label>연계할 퀴즈 문항
+                <select id="inq-formMissionQuiz"></select>
+              </label>
+            </div>
+            <div id="inq-missionGameField" hidden>
+              <label>연계할 학습 게임
+                <select id="inq-formMissionGame"></select>
+              </label>
+            </div>
+            <label>미션 달성 목표 설명
+              <input id="inq-formMissionDesc" placeholder="예: 모둠원 전원이 협력하여 퀴즈 정답 이유를 근거와 함께 기록하기">
+            </label>
+          </fieldset>
+
+          <div class="actions inq-modal-actions">
+            <button id="inq-btnCancelModal" type="button" class="secondary">취소</button>
+            <button id="inq-btnSaveActivity" type="submit">활동 저장</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="inq-manualAssignModal" class="modal-overlay" hidden>
+      <div class="modal-content inq-modal-wide" role="dialog" aria-modal="true" aria-labelledby="inq-manualAssignTitle">
+        <h3 id="inq-manualAssignTitle">수동 모둠 편성 및 역할 배정</h3>
+        <p class="muted inq-small">
+          학생들을 원하는 모둠과 역할로 직접 편성합니다. 기존 작성된 모둠 기록과 성찰은 모둠 번호별로 안전하게 보존됩니다.
+        </p>
+
+        <div class="inq-stage-buttons">
+          <label class="inq-inline-field" for="inq-manualGroupCount">
+            생성할 모둠 수
+            <input id="inq-manualGroupCount" type="number" min="1" max="12" value="4" class="inq-number">
+          </label>
+          <button id="inq-btnApplyGroupCount" type="button" class="secondary inq-compact">모둠 선택지 갱신</button>
+        </div>
+
+        <div class="table-wrap inq-table-scroll inq-grow">
+          <table class="inq-table">
+            <thead>
+              <tr>
+                <th class="inq-col-num">번호</th>
+                <th class="inq-col-group">이름</th>
+                <th class="inq-col-expert">배정 모둠</th>
+                <th>모둠 내 역할</th>
+              </tr>
+            </thead>
+            <tbody id="inq-manualAssignTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="actions inq-modal-actions">
+          <button id="inq-btnCancelManualAssign" type="button" class="secondary">취소</button>
+          <button id="inq-btnSaveManualAssign" type="button">모둠 배정 저장</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="inq-historyModal" class="modal-overlay" hidden>
+      <div class="modal-content inq-modal-wide" role="dialog" aria-modal="true" aria-labelledby="inq-historyTitle">
+        <h3 id="inq-historyTitle">모둠 편성 이력 및 복원</h3>
+        <p class="muted inq-small">
+          과거 모둠 편성 스냅샷을 확인하고 원하는 시점의 모둠 구성으로 되돌릴 수 있습니다. 복원 시 현재 상태도 새 이력으로 안전하게 자동 보존됩니다.
+        </p>
+        <div id="inq-historyListContainer" class="inq-history-list"></div>
+        <div class="actions inq-modal-actions">
+          <button id="inq-btnCloseHistoryModal" type="button" class="secondary">닫기</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="inq-jigsawExemptionModal" class="modal-overlay" hidden>
+      <div class="modal-content inq-modal-narrow" role="dialog" aria-modal="true" aria-labelledby="inq-exemptionTitle">
+        <h3 id="inq-exemptionTitle">직소 학습 결석·면제 예외 승인</h3>
+        <p class="muted inq-small">
+          결석, 전학 등으로 해당 소주제 활동 수행이 어려운 학생을 명시적인 사유와 함께 최종 제출 게이트 검사에서 면제합니다.
+        </p>
+        <form id="inq-jigsawExemptionForm">
+          <input type="hidden" id="inq-exemptionStudentId">
+          <p id="inq-exemptionStudentInfo" class="inq-strong-text"></p>
+          <label>면제/예외 사유 (필수)
+            <textarea id="inq-exemptionReasonInput" required maxlength="500" class="inq-textarea-sm" placeholder="예: 당일 병결로 인한 참여 불가 확인 및 교사 면제 승인"></textarea>
+          </label>
+          <div class="actions inq-modal-actions">
+            <button id="inq-btnCancelExemption" type="button" class="secondary">취소</button>
+            <button id="inq-btnSaveExemption" type="submit">면제 승인 저장</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="inq-viewerModalOverlay" class="viewer-modal-overlay" hidden>
+      <div class="viewer-modal-container" role="dialog" aria-modal="true" aria-labelledby="inq-viewerFileTitle">
+        <div class="viewer-header-bar">
+          <div class="inq-viewer-title">
+            <span id="inq-viewerFileTypeBadge" class="file-badge-pptx">PPTX</span>
+            <span id="inq-viewerFileTitle" class="inq-viewer-name">자료 제목</span>
+          </div>
+          <div class="viewer-controls-group">
+            <button id="inq-viewerBtnPrev" type="button" class="viewer-btn" title="이전 (← 키)">이전</button>
+            <span id="inq-viewerPageCounter" class="inq-viewer-counter">1 / 1</span>
+            <button id="inq-viewerBtnNext" type="button" class="viewer-btn" title="다음 (→ / Space 키)">다음</button>
+            <select id="inq-viewerSlideSelect" class="viewer-btn" title="슬라이드 바로 이동" aria-label="슬라이드 바로 이동"></select>
+
+            <div id="inq-viewerZoomControls" class="viewer-controls-group inq-hidden-flex">
+              <button id="inq-viewerBtnZoomOut" type="button" class="viewer-btn" title="축소">축소</button>
+              <button id="inq-viewerBtnZoomReset" type="button" class="viewer-btn" title="원래 크기">100%</button>
+              <button id="inq-viewerBtnZoomIn" type="button" class="viewer-btn" title="확대">확대</button>
+            </div>
+
+            <button id="inq-viewerBtnFullscreen" type="button" class="viewer-btn" title="전체 화면 발표 (F 키)">전체 화면</button>
+            <a id="inq-viewerBtnNewTab" class="viewer-btn inq-viewer-link" target="_blank" rel="noopener" title="새 창에서 전체화면으로 열기">새 창</a>
+            <a id="inq-viewerBtnDownload" class="viewer-btn inq-viewer-link" download title="파일 다운로드">다운로드</a>
+            <button id="inq-viewerBtnClose" type="button" class="viewer-btn viewer-btn-close" title="닫기 (Esc 키)">닫기</button>
+          </div>
+        </div>
+
+        <div id="inq-viewerBodyContainer" class="viewer-body-container">
+          <div id="inq-viewerLoadingSpinner" class="inq-viewer-loading" hidden>자료를 불러오는 중입니다...</div>
+          <div id="inq-viewerErrorBox" class="inq-viewer-error" hidden>
+            <p id="inq-viewerErrorMessage"></p>
+            <button id="inq-viewerBtnRetry" type="button" class="viewer-btn">다시 시도</button>
+          </div>
+          <div id="inq-viewerSlideCanvas" class="slide-stage-canvas inq-hidden-flex">
+            <h2 id="inq-viewerSlideTitle" class="slide-stage-title"></h2>
+            <div id="inq-viewerSlideContentArea" class="slide-stage-content-area">
+              <div id="inq-viewerSlideBullets" class="slide-stage-bullets"></div>
+              <div id="inq-viewerSlideMedia" class="slide-stage-media inq-hidden-flex"></div>
+            </div>
+            <div id="inq-viewerSlideNotesDrawer" class="slide-notes-drawer inq-hidden-flex">
+              <strong>발표자 메모:</strong> <span id="inq-viewerSlideNotesText"></span>
+            </div>
+          </div>
+          <iframe id="inq-viewerPdfFrame" class="inq-viewer-frame inq-hidden-block" title="PDF 자료" src="about:blank" sandbox="allow-scripts allow-same-origin"></iframe>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // -------------------------------------------------------------
+  // Mount / unmount
+  // -------------------------------------------------------------
+  async function mount(container, options = {}) {
+    unmount();
+    if (!container) return;
+    const token = ++mountToken;
+    root = container;
+    $ = (id) => (root ? root.querySelector('#inq-' + id) : null);
+    currentActivityId = null;
+    currentSummary = null;
+    activities = [];
+    showAllClasses = false;
+    root.replaceChildren();
+    // Static template only: no user-provided value is part of this string.
+    root.innerHTML = TEMPLATE;
+
+    bindEvents();
+    try {
+      classes = await api('/api/inquiry/classes');
+      if (token !== mountToken) return;
+      await loadAvailableResources();
+      if (token !== mountToken) return;
+      populateClassSelect();
+      await loadActivities();
+      if (token !== mountToken) return;
+      const wanted = options && typeof options.activityId === 'string' ? options.activityId : '';
+      if (wanted && /^[A-Za-z0-9_-]+$/.test(wanted)) {
+        const target = activities.find((a) => a.id === wanted);
+        if (target) {
+          alignClassWith(target);
+          await openWorkspace(wanted);
+        } else {
+          notice('열려는 탐구 활동을 찾지 못했습니다.', true);
+        }
+      } else if (options && options.create === 'jigsaw') {
+        // Menu entry for jigsaw mode: open the create dialog already in jigsaw mode.
+        openModal(null);
+        $('formMode').value = 'jigsaw';
+        $('jigsawTopicsConfigField').hidden = false;
+        $('formTitle')?.focus();
       }
-    });
+    } catch (err) {
+      if (token === mountToken) notice(err.message, true);
+    }
+  }
 
-    // Logout
-    $('logout')?.addEventListener('click', async () => {
-      try {
-        await api('/api/essay/logout', { method: 'POST' });
-      } catch (_) {}
-      window.location.reload();
-    });
+  // Opening an activity of another class moves the teacher app's class picker with it (no extra redraw).
+  function alignClassWith(activity) {
+    if (!activity || !activity.class_id || activity.class_id === currentClassId()) return;
+    if (typeof setClassId === 'function') setClassId(activity.class_id, { silent: true });
+  }
 
-    // Class selection filter
-    $('classSelect')?.addEventListener('change', () => {
+  function unmount() {
+    mountToken += 1;
+    stopPolling();
+    if (windowKeydownBound) {
+      window.removeEventListener('keydown', handleViewerKeydown);
+      windowKeydownBound = false;
+    }
+    if (typeof document !== 'undefined' && document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+    currentViewerFile = null;
+    currentViewerSlides = [];
+    currentActivityId = null;
+    currentSummary = null;
+    root = null;
+    $ = () => null;
+  }
+
+  window.ThinkGrowInquiryTeacher = { mount, unmount };
+
+  function bindEvents() {
+    // The teacher app owns the class picker; this box only widens the list to every class.
+    $('showAllClasses')?.addEventListener('change', (e) => {
+      showAllClasses = Boolean(e.target.checked);
       renderActivityList();
     });
 
@@ -141,8 +561,7 @@
     $('btnCopyCode')?.addEventListener('click', () => {
       const code = $('displayEntryCode')?.textContent;
       if (code && code !== '------') {
-        navigator.clipboard.writeText(code);
-        notice(`참여 코드 [${code}]가 클립보드에 복사되었습니다.`);
+        copyText(code, `참여 코드 [${code}]가 클립보드에 복사되었습니다.`);
       }
     });
 
@@ -150,8 +569,7 @@
       const code = $('displayEntryCode')?.textContent;
       if (code && code !== '------') {
         const link = `${window.location.origin}/학생용_프로그램/inquiry.html?code=${code}`;
-        navigator.clipboard.writeText(link);
-        notice('학생 입장용 바로가기 링크가 복사되었습니다.');
+        copyText(link, '학생 입장용 바로가기 링크가 복사되었습니다.');
       }
     });
 
@@ -200,29 +618,38 @@
     bindFileViewerEvents();
   }
 
+  function copyText(text, message) {
+    const write = typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText;
+    if (!write) {
+      notice('이 브라우저에서는 자동 복사를 쓸 수 없습니다. 내용을 직접 선택해 복사해 주세요.', true);
+      return;
+    }
+    navigator.clipboard.writeText(text).then(() => notice(message), () => notice('복사하지 못했습니다. 내용을 직접 선택해 복사해 주세요.', true));
+  }
+
   // -------------------------------------------------------------
   // Classes & Resources
   // -------------------------------------------------------------
+  // The page itself follows the teacher app's class picker; this select only chooses the class of a new activity.
   function populateClassSelect() {
-    const sel = $('classSelect');
     const formSel = $('formClassId');
-    if (!sel || !formSel) return;
+    if (!formSel) return;
 
-    sel.innerHTML = '<option value="">모든 학급</option>';
     formSel.innerHTML = '';
 
     classes.forEach((c) => {
-      const opt = document.createElement('option');
-      opt.value = c.id;
-      opt.textContent = `${c.name} (${c.student_count || 0}명)`;
-      sel.appendChild(opt);
-
       const formOpt = document.createElement('option');
       formOpt.value = c.id;
       formOpt.textContent = `${c.name} (${c.student_count || 0}명)`;
       formSel.appendChild(formOpt);
     });
+    if (currentClassId() && classes.some((c) => c.id === currentClassId())) formSel.value = currentClassId();
   }
+
+  const QUESTION_TYPE_LABELS = {
+    essay: '서술형', true_false: '진위형', multiple_choice: '선다형', matching: '연결형',
+    ordering: '배열형', short_answer: '단답형', fill_in_blank: '빈칸 채우기',
+  };
 
   async function loadAvailableResources() {
     try {
@@ -234,7 +661,7 @@
         (availableResources.quizzes || []).forEach((q) => {
           const opt = document.createElement('option');
           opt.value = q.id;
-          opt.textContent = `[${q.question_type || '서술형'}] ${q.title}`;
+          opt.textContent = `[${QUESTION_TYPE_LABELS[q.question_type] || '문항'}] ${q.title}`;
           quizSel.appendChild(opt);
         });
       }
@@ -258,19 +685,29 @@
   // -------------------------------------------------------------
   async function loadActivities() {
     try {
-      activities = await api('/api/inquiry/activities');
+      const list = await api('/api/inquiry/activities');
+      if (!root) return;
+      activities = list;
       renderActivityList();
     } catch (err) {
       notice(err.message, true);
     }
   }
 
+  const STATUS_LABELS = {
+    waiting: { text: '대기 중', cls: 'status-waiting' },
+    in_progress: { text: '진행 중', cls: 'status-in_progress' },
+    paused: { text: '일시 정지', cls: 'status-paused' },
+    finished: { text: '종료됨', cls: 'status-finished' },
+  };
+
   function renderActivityList() {
     const listEl = $('activityCardsList');
     const emptyNotice = $('emptyActivitiesNotice');
-    if (!listEl) return;
+    if (!listEl || !emptyNotice) return;
 
-    const filterClass = $('classSelect')?.value;
+    // The teacher app's class picker decides the class; "all classes" is an explicit opt-in.
+    const filterClass = showAllClasses ? '' : currentClassId();
     const filtered = filterClass ? activities.filter((a) => a.class_id === filterClass) : activities;
 
     listEl.innerHTML = '';
@@ -282,39 +719,29 @@
 
     filtered.forEach((act) => {
       const card = document.createElement('div');
-      card.className = 'card';
-      card.style.margin = '0';
-      card.style.display = 'flex';
-      card.style.flexDirection = 'column';
-      card.style.justifyContent = 'space-between';
+      card.className = 'card inq-activity-card';
 
-      const statusLabels = {
-        waiting: { text: '대기 중', cls: 'status-waiting' },
-        in_progress: { text: '진행 중', cls: 'status-in_progress' },
-        paused: { text: '일시 정지', cls: 'status-paused' },
-        finished: { text: '종료됨', cls: 'status-finished' },
-      };
-      const st = statusLabels[act.status] || { text: act.status, cls: 'status-waiting' };
+      const st = STATUS_LABELS[act.status] || { text: act.status, cls: 'status-waiting' };
 
       card.innerHTML = `
         <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div class="inq-card-top">
             <span class="chip">${escapeHtml(act.class_name || '학급')}</span>
-            <span class="badge-status ${st.cls}">${st.text}</span>
+            <span class="badge-status ${st.cls}">${escapeHtml(st.text)}</span>
           </div>
-          <h3 style="margin:4px 0 8px;">${escapeHtml(act.title)}</h3>
-          <p class="muted" style="font-size:14px;margin:0 0 12px;line-height:1.5;">${escapeHtml(act.learning_goal || '')}</p>
-          <div style="font-size:13px;color:var(--muted);margin-bottom:12px;">
-            <span>⏱️ ${act.expected_duration}분</span> ·
-            <span>👥 ${act.group_count || 0}개 모둠 (${act.member_count || 0}명)</span> ·
+          <h3 class="inq-title">${escapeHtml(act.title)}</h3>
+          <p class="muted inq-goal">${escapeHtml(act.learning_goal || '')}</p>
+          <div class="inq-meta">
+            <span>${escapeHtml(String(act.expected_duration))}분</span> ·
+            <span>${escapeHtml(String(act.group_count || 0))}개 모둠 (${escapeHtml(String(act.member_count || 0))}명)</span> ·
             <span>코드: <strong>${escapeHtml(act.entry_code)}</strong></span>
           </div>
         </div>
-        <div class="actions" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px;">
-          <button type="button" class="btn-open-workspace" data-id="${act.id}" style="flex:1;">🔍 관제실 열기</button>
-          <button type="button" class="secondary btn-edit-act" data-id="${act.id}" title="설정 수정">✏️</button>
-          <button type="button" class="secondary btn-clone-act" data-id="${act.id}" title="복제">📋</button>
-          <button type="button" class="secondary btn-delete-act" data-id="${act.id}" style="color:#b91c1c;" title="삭제">🗑️</button>
+        <div class="actions inq-card-actions">
+          <button type="button" class="btn-open-workspace" data-id="${escapeHtml(act.id)}">관제실 열기</button>
+          <button type="button" class="secondary btn-edit-act" data-id="${escapeHtml(act.id)}">수정</button>
+          <button type="button" class="secondary btn-clone-act" data-id="${escapeHtml(act.id)}">복사본 만들기</button>
+          <button type="button" class="secondary inq-btn-danger btn-delete-act" data-id="${escapeHtml(act.id)}">삭제</button>
         </div>
       `;
 
@@ -339,9 +766,13 @@
   }
 
   async function refreshWorkspaceSummary() {
-    if (!currentActivityId) return;
+    if (!currentActivityId || !root) return;
+    const requested = currentActivityId;
     try {
-      currentSummary = await api(`/api/inquiry/summary?activity_id=${currentActivityId}`);
+      const summary = await api(`/api/inquiry/summary?activity_id=${encodeURIComponent(requested)}`);
+      // The teacher may have left the screen or gone back to the list while this request was running.
+      if (!root || currentActivityId !== requested) return;
+      currentSummary = summary;
       renderWorkspace();
     } catch (err) {
       notice(err.message, true);
@@ -363,7 +794,7 @@
   }
 
   function renderWorkspace() {
-    if (!currentSummary) return;
+    if (!currentSummary || !root) return;
     const act = currentSummary.activity;
 
     // Header info
@@ -372,13 +803,8 @@
     $('activeActivityGoal').textContent = act.learning_goal;
 
     // Status Badge & Controls
-    const statusLabels = {
-      waiting: { text: '대기 중', cls: 'status-waiting' },
-      in_progress: { text: '진행 중', cls: 'status-in_progress' },
-      paused: { text: '일시 정지', cls: 'status-paused' },
-      finished: { text: '활동 종료', cls: 'status-finished' },
-    };
-    const st = statusLabels[act.status] || { text: act.status, cls: 'status-waiting' };
+    const st = { ...(STATUS_LABELS[act.status] || { text: act.status, cls: 'status-waiting' }) };
+    if (act.status === 'finished') st.text = '활동 종료';
     const statusBadge = $('activeStatusBadge');
     statusBadge.textContent = st.text;
     statusBadge.className = `badge-status ${st.cls}`;
@@ -411,12 +837,12 @@
     if (act.mission_status && act.mission_status.enabled) {
       missionCard.hidden = false;
       const m = act.mission_status;
-      let html = `<div style="font-weight:600;margin-bottom:4px;">[${m.type === 'quiz' ? '퀴즈 연계' : m.type === 'game' ? '학습 게임 연계' : '자율 미션'}] ${escapeHtml(m.title || m.fallback_title || '')}</div>`;
+      let html = `<div class="inq-strong-text">[${m.type === 'quiz' ? '퀴즈 연계' : m.type === 'game' ? '학습 게임 연계' : '자율 미션'}] ${escapeHtml(m.title || m.fallback_title || '')}</div>`;
       if (!m.available) {
-        html += `<div style="color:#b91c1c;font-size:13px;margin:4px 0;">⚠️ ${escapeHtml(m.message || '')} (우아한 기능 보존 모드)</div>`;
+        html += `<div class="inq-danger-text inq-small">${escapeHtml(m.message || '')} (우아한 기능 보존 모드)</div>`;
       }
       if (m.description) {
-        html += `<div style="font-size:14px;color:var(--muted);">${escapeHtml(m.description)}</div>`;
+        html += `<div class="muted">${escapeHtml(m.description)}</div>`;
       }
       missionBox.innerHTML = html;
     } else {
@@ -428,19 +854,19 @@
     rosterBox.innerHTML = '';
     const groups = currentSummary.groups || [];
     if (groups.length === 0) {
-      rosterBox.innerHTML = '<p class="muted" style="margin:0;">아직 모둠이 배정되지 않았습니다. 위 [무작위 모둠 자동 배정] 버튼을 눌러 모둠을 생성해 주세요.</p>';
+      rosterBox.innerHTML = '<p class="muted inq-flat">아직 모둠이 배정되지 않았습니다. 위 [무작위 모둠 자동 배정] 버튼을 눌러 모둠을 생성해 주세요.</p>';
     } else {
       groups.forEach((g) => {
         const wrap = document.createElement('div');
-        wrap.style.margin = '8px 0';
+        wrap.className = 'inq-roster-row';
         wrap.innerHTML = `
           <strong>${escapeHtml(g.name)}:</strong>
           ${(g.members || [])
             .map(
               (m) => `
             <span class="group-member-tag">
-              ${m.number ? `(${m.number}번)` : ''} ${escapeHtml(m.display_name)}
-              <span class="role-badge role-${m.role.replace(/\s+/g, '_')}">${escapeHtml(m.role)}</span>
+              ${m.number ? `(${escapeHtml(String(m.number))}번)` : ''} ${escapeHtml(m.display_name)}
+              <span class="role-badge role-${escapeHtml(String(m.role || '').replace(/\s+/g, '_'))}">${escapeHtml(m.role)}</span>
             </span>`
             )
             .join('')}
@@ -455,7 +881,7 @@
     groups.forEach((g) => {
       const gCard = document.createElement('div');
       gCard.className = 'group-card';
-      gCard.style.borderTopColor = g.color || 'var(--green)';
+      if (safeColor(g.color)) gCard.style.borderTopColor = safeColor(g.color);
 
       const ns = g.notes_summary || {};
       const memberList = (g.members || [])
@@ -463,27 +889,27 @@
           (m) => `
         <span class="group-member-tag">
           ${escapeHtml(m.display_name)}
-          <span class="role-badge role-${m.role.replace(/\s+/g, '_')}">${escapeHtml(m.role)}</span>
+          <span class="role-badge role-${escapeHtml(String(m.role || '').replace(/\s+/g, '_'))}">${escapeHtml(m.role)}</span>
         </span>`
         )
         .join('');
 
-      let missionStatusBadge = '<span style="background:#f1f5f9;color:#64748b;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;">진행 중</span>';
+      let missionStatusBadge = '<span class="inq-pill inq-pill-neutral">진행 중</span>';
       if (ns.mission_status === 'submitted') {
-        missionStatusBadge = '<span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;">📝 모둠 제출됨 (확인/채점 대기)</span>';
+        missionStatusBadge = '<span class="inq-pill inq-pill-warn">모둠 제출됨 (확인/채점 대기)</span>';
       } else if (ns.mission_status === 'done' || ns.mission_status === 'completed') {
-        missionStatusBadge = '<span style="background:#dcfce7;color:#166534;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;">✅ 확인/평가 완료</span>';
+        missionStatusBadge = '<span class="inq-pill inq-pill-ok">확인/평가 완료</span>';
       } else if (ns.mission_status === 'challenge') {
-        missionStatusBadge = '<span style="background:#e0e7ff;color:#3730a3;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;">🌟 심화 달성</span>';
+        missionStatusBadge = '<span class="inq-pill inq-pill-info">심화 달성</span>';
       }
 
       const files = g.files || [];
       let filesListHtml = '';
       if (files.length === 0) {
-        filesListHtml = '<div style="color:var(--muted);font-size:12px;padding:4px 0;">제출된 모둠 자료 없음</div>';
+        filesListHtml = '<div class="muted inq-small">제출된 모둠 자료 없음</div>';
       } else {
         filesListHtml = `
-          <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;">
+          <div class="inq-file-list">
             ${files.map((f) => {
               const isPdf = f.file_type === 'pdf';
               const sizeStr = f.file_size < 1024 * 1024
@@ -491,16 +917,16 @@
                 : `${(f.file_size / (1024 * 1024)).toFixed(1)} MB`;
               const badgeClass = isPdf ? 'file-badge-pdf' : 'file-badge-pptx';
               return `
-                <div style="display:flex;align-items:center;justify-content:space-between;background:#ffffff;border:1px solid #cbd5e1;border-radius:6px;padding:6px 10px;gap:8px;">
-                  <div style="display:flex;align-items:center;gap:6px;overflow:hidden;flex:1;">
-                    <span class="${badgeClass}" style="font-size:11px;padding:1px 6px;">${isPdf ? 'PDF' : 'PPTX'}</span>
-                    <span style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${escapeHtml(f.file_name)}">${escapeHtml(f.file_name)}</span>
-                    <span style="font-size:11px;color:var(--muted);">(${sizeStr})</span>
+                <div class="inq-file-row">
+                  <div class="inq-file-info">
+                    <span class="${badgeClass}">${isPdf ? 'PDF' : 'PPTX'}</span>
+                    <span class="inq-file-name" title="${escapeHtml(f.file_name)}">${escapeHtml(f.file_name)}</span>
+                    <span class="muted inq-small">(${sizeStr})</span>
                   </div>
-                  <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">
-                    <button type="button" class="btn-teacher-present-file" data-file-id="${escapeHtml(f.id)}" style="padding:2px 8px;min-height:26px;font-size:12px;font-weight:600;">🖥️ 발표</button>
-                    <a href="/api/inquiry/file-download?file_id=${encodeURIComponent(f.id)}&download=1" download class="secondary" style="padding:2px 8px;min-height:26px;text-decoration:none;font-size:12px;display:inline-flex;align-items:center;" title="다운로드">💾</a>
-                    <button type="button" class="secondary btn-teacher-delete-file" data-file-id="${escapeHtml(f.id)}" style="padding:2px 8px;min-height:26px;color:#dc2626;border-color:#fca5a5;font-size:12px;" title="파일 삭제">🗑️</button>
+                  <div class="inq-file-actions">
+                    <button type="button" class="btn-teacher-present-file inq-mini" data-file-id="${escapeHtml(f.id)}">발표</button>
+                    <a href="/api/inquiry/file-download?file_id=${encodeURIComponent(f.id)}&download=1" download class="secondary inq-mini inq-link-button">다운로드</a>
+                    <button type="button" class="secondary inq-mini inq-btn-danger btn-teacher-delete-file" data-file-id="${escapeHtml(f.id)}">파일 삭제</button>
                   </div>
                 </div>
               `;
@@ -510,36 +936,34 @@
       }
 
       gCard.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <h4 style="margin:0;font-size:18px;">${escapeHtml(g.name)}</h4>
-          <span style="font-size:12px;color:var(--muted);">${g.members?.length || 0}명</span>
+        <div class="inq-card-top">
+          <h4 class="inq-group-name">${escapeHtml(g.name)}</h4>
+          <span class="muted inq-small">${g.members?.length || 0}명</span>
         </div>
         <div>${memberList}</div>
-        <div style="background:#f8fafc;padding:10px;border-radius:8px;font-size:13px;display:flex;flex-direction:column;gap:6px;">
-          <div>💡 <strong>아이디어 카드:</strong> ${ns.cards_count || 0}개 작성됨</div>
-          <div>📌 <strong>도출된 결론:</strong> ${ns.conclusion_preview ? escapeHtml(ns.conclusion_preview) : '<span class="muted">작성 중...</span>'}</div>
-          <div>🎯 <strong>협력 미션:</strong> ${missionStatusBadge} ${ns.mission_score != null ? `<strong style="color:#166534;">(평가 점수: ${escapeHtml(String(ns.mission_score))}점)</strong>` : ''}</div>
-          ${ns.consensus_answer ? `<div style="font-size:12px;background:#ffffff;padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;line-height:1.4;"><strong>💡 모둠 합의 답안:</strong> ${escapeHtml(ns.consensus_answer)}</div>` : ''}
-          ${ns.mission_strategy ? `<div style="font-size:12px;background:#ffffff;padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;line-height:1.4;"><strong>📋 수행 기록/전략:</strong> ${escapeHtml(ns.mission_strategy)}</div>` : ''}
-          ${ns.self_reported_score != null ? `<div style="font-size:12px;color:#2563eb;">📊 모둠 보고 기록: <strong>${escapeHtml(String(ns.self_reported_score))}점</strong></div>` : ''}
-          <div style="display:flex;align-items:center;gap:6px;margin-top:4px;padding-top:4px;border-top:1px dashed #cbd5e1;">
-            <label style="font-size:12px;font-weight:600;margin:0;">미션 평가:</label>
-            <input type="number" class="teacher-mission-score-input" data-group-id="${g.id}" min="0" max="100" style="width:64px;height:26px;padding:2px 6px;font-size:12px;" value="${ns.mission_score != null ? escapeHtml(String(ns.mission_score)) : ''}" placeholder="점수">
-            <button type="button" class="secondary btn-save-mission-score" data-group-id="${g.id}" style="padding:2px 8px;min-height:26px;font-size:12px;font-weight:600;">평가 저장</button>
+        <div class="inq-panel inq-panel-stack">
+          <div><strong>아이디어 카드:</strong> ${escapeHtml(String(ns.cards_count || 0))}개 작성됨</div>
+          <div><strong>도출된 결론:</strong> ${ns.conclusion_preview ? escapeHtml(ns.conclusion_preview) : '<span class="muted">작성 중...</span>'}</div>
+          <div><strong>협력 미션:</strong> ${missionStatusBadge} ${ns.mission_score != null ? `<strong class="inq-ok-text">(평가 점수: ${escapeHtml(String(ns.mission_score))}점)</strong>` : ''}</div>
+          ${ns.consensus_answer ? `<div class="inq-note-box"><strong>모둠 합의 답안:</strong> ${escapeHtml(ns.consensus_answer)}</div>` : ''}
+          ${ns.mission_strategy ? `<div class="inq-note-box"><strong>수행 기록/전략:</strong> ${escapeHtml(ns.mission_strategy)}</div>` : ''}
+          ${ns.self_reported_score != null ? `<div class="inq-info-text">모둠 보고 기록: <strong>${escapeHtml(String(ns.self_reported_score))}점</strong></div>` : ''}
+          <div class="inq-score-row">
+            <label class="inq-flat" for="inq-score-${escapeHtml(g.id)}">미션 평가</label>
+            <input id="inq-score-${escapeHtml(g.id)}" type="number" class="teacher-mission-score-input inq-score-input" data-group-id="${escapeHtml(g.id)}" min="0" max="100" value="${ns.mission_score != null ? escapeHtml(String(ns.mission_score)) : ''}" placeholder="점수">
+            <button type="button" class="secondary btn-save-mission-score inq-mini" data-group-id="${escapeHtml(g.id)}">평가 저장</button>
           </div>
-          <div>🌱 <strong>모둠 성찰:</strong> ${g.reflection_completed ? '✅ 작성 완료' : '대기 중'}</div>
+          <div><strong>모둠 성찰:</strong> ${g.reflection_completed ? '작성 완료' : '대기 중'}</div>
         </div>
-        <div style="background:#eff6ff;padding:10px;border-radius:8px;font-size:13px;border:1px solid #bfdbfe;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="color:#1e40af;">📁 제출된 발표·자료 (${files.length} / 5개)</strong>
-          </div>
+        <div class="inq-file-panel">
+          <strong class="inq-file-count">제출된 발표·자료 (${files.length} / 5개)</strong>
           ${filesListHtml}
         </div>
         <div>
-          <label style="font-size:13px;font-weight:600;margin:6px 0 2px;">교사 관찰 기록</label>
-          <textarea class="teacher-note-input" data-group-id="${g.id}" style="min-height:60px;font-size:13px;padding:6px 8px;" placeholder="이 모둠의 참여 태도, 협력 상태를 기록하세요...">${escapeHtml(g.teacher_note || '')}</textarea>
-          <div style="text-align:right;margin-top:4px;">
-            <button type="button" class="secondary btn-save-note" data-group-id="${g.id}" style="padding:4px 8px;min-height:30px;font-size:12px;">관찰 기록 저장</button>
+          <label class="inq-note-label" for="inq-note-${escapeHtml(g.id)}">교사 관찰 기록</label>
+          <textarea id="inq-note-${escapeHtml(g.id)}" class="teacher-note-input inq-note-input" data-group-id="${escapeHtml(g.id)}" placeholder="이 모둠의 참여 태도, 협력 상태를 기록하세요...">${escapeHtml(g.teacher_note || '')}</textarea>
+          <div class="inq-right">
+            <button type="button" class="secondary btn-save-note inq-mini" data-group-id="${escapeHtml(g.id)}">관찰 기록 저장</button>
           </div>
         </div>
       `;
@@ -547,14 +971,14 @@
       gCard.querySelector('.btn-save-note')?.addEventListener('click', async (e) => {
         const btn = e.target;
         const gId = btn.getAttribute('data-group-id');
-        const textarea = gCard.querySelector(`.teacher-note-input[data-group-id="${gId}"]`);
+        const textarea = gCard.querySelector(`.teacher-note-input[data-group-id="${cssEscape(gId)}"]`);
         await saveTeacherNote(gId, textarea.value);
       });
 
       gCard.querySelector('.btn-save-mission-score')?.addEventListener('click', async (e) => {
         const btn = e.target;
         const gId = btn.getAttribute('data-group-id');
-        const inputEl = gCard.querySelector(`.teacher-mission-score-input[data-group-id="${gId}"]`);
+        const inputEl = gCard.querySelector(`.teacher-mission-score-input[data-group-id="${cssEscape(gId)}"]`);
         await saveTeacherMissionScore(gId, inputEl?.value);
       });
 
@@ -571,7 +995,7 @@
           const fileId = btn.getAttribute('data-file-id');
           const file = files.find((f) => f.id === fileId);
           if (!file) return;
-          if (confirm(`'${file.file_name}' 파일을 삭제하시겠습니까?`)) {
+          if (await ask(`'${file.file_name}' 파일을 삭제하시겠습니까?`)) {
             try {
               await api('/api/inquiry/file-delete', {
                 method: 'POST',
@@ -594,38 +1018,35 @@
     refList.innerHTML = '';
     groups.forEach((g) => {
       const refItem = document.createElement('div');
-      refItem.style.padding = '12px 16px';
-      refItem.style.background = '#f8fafc';
-      refItem.style.borderRadius = '8px';
-      refItem.style.marginBottom = '12px';
-      refItem.style.borderLeft = `5px solid ${g.color || 'var(--green)'}`;
+      refItem.className = 'inq-reflection';
+      if (safeColor(g.color)) refItem.style.borderLeftColor = safeColor(g.color);
 
       const ref = g.reflection;
       if (ref && ref.completed) {
         refItem.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <div style="font-weight:700;font-size:15px;">${escapeHtml(g.name)} 협력 성찰</div>
-            <span style="font-size:12px;color:var(--muted);">${ref.updated_at ? ref.updated_at.slice(11, 19) : ''}</span>
+          <div class="inq-card-top">
+            <div class="inq-strong-text">${escapeHtml(g.name)} 협력 성찰</div>
+            <span class="muted inq-small">${ref.updated_at ? escapeHtml(ref.updated_at.slice(11, 19)) : ''}</span>
           </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:12px;margin-top:8px;">
-            <div style="background:#fff;padding:10px;border-radius:6px;border:1px solid #e2e8f0;">
-              <div style="font-weight:600;color:#1e6b4b;font-size:13px;margin-bottom:4px;">👏 모둠 협력 칭찬</div>
-              <div style="font-size:13px;white-space:pre-wrap;line-height:1.5;">${escapeHtml(ref.collaboration_praise || '-')}</div>
+          <div class="inq-reflection-grid">
+            <div class="inq-note-box">
+              <div class="inq-reflect-title inq-ok-text">모둠 협력 칭찬</div>
+              <div class="inq-pre">${escapeHtml(ref.collaboration_praise || '-')}</div>
             </div>
-            <div style="background:#fff;padding:10px;border-radius:6px;border:1px solid #e2e8f0;">
-              <div style="font-weight:600;color:#2563eb;font-size:13px;margin-bottom:4px;">🔍 활용한 탐구 근거</div>
-              <div style="font-size:13px;white-space:pre-wrap;line-height:1.5;">${escapeHtml(ref.evidence_used || '-')}</div>
+            <div class="inq-note-box">
+              <div class="inq-reflect-title inq-info-text">활용한 탐구 근거</div>
+              <div class="inq-pre">${escapeHtml(ref.evidence_used || '-')}</div>
             </div>
-            <div style="background:#fff;padding:10px;border-radius:6px;border:1px solid #e2e8f0;">
-              <div style="font-weight:600;color:#d97706;font-size:13px;margin-bottom:4px;">🌱 다음 탐구 개선점</div>
-              <div style="font-size:13px;white-space:pre-wrap;line-height:1.5;">${escapeHtml(ref.next_improvements || '-')}</div>
+            <div class="inq-note-box">
+              <div class="inq-reflect-title inq-warn-text">다음 탐구 개선점</div>
+              <div class="inq-pre">${escapeHtml(ref.next_improvements || '-')}</div>
             </div>
           </div>
         `;
       } else {
         refItem.innerHTML = `
-          <div style="font-weight:600;margin-bottom:4px;">${escapeHtml(g.name)} 성찰</div>
-          <div style="font-size:13px;color:var(--muted);">아직 모둠 성찰이 작성되지 않았습니다.</div>
+          <div class="inq-strong-text">${escapeHtml(g.name)} 성찰</div>
+          <div class="muted inq-small">아직 모둠 성찰이 작성되지 않았습니다.</div>
         `;
       }
       refList.appendChild(refItem);
@@ -636,18 +1057,18 @@
     tbody.innerHTML = '';
     const tickets = currentSummary.exit_tickets || [];
     if (tickets.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="7" class="muted" style="text-align:center;padding:24px;">아직 제출된 개인별 출구 티켓이 없습니다.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="7" class="muted inq-empty-cell">아직 제출된 개인별 출구 티켓이 없습니다.</td></tr>';
     } else {
       tickets.forEach((t) => {
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td>${t.student_number || '-'}</td>
+          <td>${escapeHtml(String(t.student_number || '-'))}</td>
           <td><strong>${escapeHtml(t.student_name)}</strong></td>
           <td><span class="chip">${escapeHtml(t.group_name)}</span></td>
-          <td style="white-space:pre-wrap;">${escapeHtml(t.my_contribution || '')}</td>
-          <td style="white-space:pre-wrap;">${escapeHtml(t.learned_new || '')}</td>
-          <td style="white-space:pre-wrap;">${escapeHtml(t.remaining_questions || '-')}</td>
-          <td style="font-size:12px;color:var(--muted);">${t.submitted_at?.slice(11, 19) || '-'}</td>
+          <td class="inq-pre">${escapeHtml(t.my_contribution || '')}</td>
+          <td class="inq-pre">${escapeHtml(t.learned_new || '')}</td>
+          <td class="inq-pre">${escapeHtml(t.remaining_questions || '-')}</td>
+          <td class="muted inq-small">${escapeHtml(t.submitted_at?.slice(11, 19) || '-')}</td>
         `;
         tbody.appendChild(tr);
       });
@@ -661,16 +1082,19 @@
   function renderQrCode(entryCode) {
     const container = $('qrCodeContainer');
     if (!container || !entryCode || entryCode === '------') return;
-    const url = `${window.location.origin}/학생용_프로그램/inquiry.html?code=${entryCode}`;
+    // The QR library sizes its symbol by character count, so the address is percent-encoded to plain ASCII.
+    const url = encodeURI(`${window.location.origin}/학생용_프로그램/inquiry.html?code=${entryCode}`);
     container.innerHTML = '';
     try {
       if (window.QRCode) {
+        // .inq-qr-box keeps a light background in every theme so the code stays scannable.
+        const boxStyle = getComputedStyle(container);
         new QRCode(container, {
           text: url,
           width: 156,
           height: 156,
-          colorDark: '#22382c',
-          colorLight: '#ffffff',
+          colorDark: boxStyle.color,
+          colorLight: boxStyle.backgroundColor,
           correctLevel: QRCode.CorrectLevel.M,
         });
       } else {
@@ -691,7 +1115,7 @@
         method: 'POST',
         body: JSON.stringify({ activity_id: currentActivityId, status }),
       });
-      notice(`활동 상태가 '${status}'(으)로 변경되었습니다.`);
+      notice(`활동 상태가 '${(STATUS_LABELS[status] || { text: '알 수 없음' }).text}'(으)로 변경되었습니다.`);
       await refreshWorkspaceSummary();
     } catch (err) {
       notice(err.message, true);
@@ -725,7 +1149,7 @@
       const jcfg = act.jigsaw_config || {};
       const rev = jcfg.revision || 1;
       const numHome = Math.max(1, Math.round((currentSummary.student_count || 4) / size));
-      if (!confirm(`직소 협동학습 모둠을 자동 배정하시겠습니까?\n모집단 ${numHome}개와 소주제별 전문가 집단이 동시에 생성·배정됩니다.`)) return;
+      if (!(await ask(`직소 협동학습 모둠을 자동 배정하시겠습니까?\n모집단 ${numHome}개와 소주제별 전문가 집단이 동시에 생성·배정됩니다.`))) return;
       try {
         await api('/api/inquiry/jigsaw-assign', {
           method: 'POST',
@@ -743,7 +1167,7 @@
       return;
     }
 
-    if (!confirm(`학급 학생들을 모둠당 약 ${size}명씩 무작위로 재배정하시겠습니까? 현재 모둠 구성은 이력 스냅샷으로 안전하게 보존되며 언제든 복원할 수 있습니다.`)) return;
+    if (!(await ask(`학급 학생들을 모둠당 약 ${size}명씩 무작위로 재배정하시겠습니까? 현재 모둠 구성은 이력 스냅샷으로 안전하게 보존되며 언제든 복원할 수 있습니다.`))) return;
 
     try {
       await api('/api/inquiry/groups-auto', {
@@ -876,15 +1300,15 @@
       });
 
       tr.innerHTML = `
-        <td style="text-align:center;">${st.number || idx + 1}</td>
+        <td class="inq-center">${escapeHtml(String(st.number || idx + 1))}</td>
         <td><strong>${escapeHtml(st.display_name || st.name || '')}</strong></td>
         <td>
-          <select class="manual-group-select" style="min-height:32px;padding:2px 6px;">
+          <select class="manual-group-select inq-select-sm" aria-label="${escapeHtml(st.display_name || st.name || '')} 배정 모둠">
             ${groupOptions}
           </select>
         </td>
         <td>
-          <select class="manual-role-select" style="min-height:32px;padding:2px 6px;">
+          <select class="manual-role-select inq-select-sm" aria-label="${escapeHtml(st.display_name || st.name || '')} 역할">
             ${roleOptions}
           </select>
         </td>
@@ -900,12 +1324,10 @@
     if (!rows || rows.length === 0) return;
 
     const groupCount = parseInt($('manualGroupCount')?.value || 4, 10);
-    const colors = ['#1E6B4B', '#2563EB', '#D97706', '#9333EA', '#DC2626', '#0891B2', '#4B5563', '#EA580C'];
     const groupsPayload = [];
     for (let i = 0; i < groupCount; i++) {
       groupsPayload.push({
         name: `${i + 1}모둠`,
-        color: colors[i % colors.length],
         members: []
       });
     }
@@ -939,14 +1361,14 @@
     if (!currentActivityId) return;
     const container = $('historyListContainer');
     if (!container) return;
-    container.innerHTML = '<div class="muted" style="text-align:center;padding:24px;">이력 스냅샷을 불러오는 중...</div>';
+    container.innerHTML = '<div class="muted inq-empty-cell">이력 스냅샷을 불러오는 중...</div>';
     $('historyModal').hidden = false;
 
     try {
       const historyList = await api(`/api/inquiry/groups-history?activity_id=${encodeURIComponent(currentActivityId)}`);
       renderHistoryList(historyList);
     } catch (err) {
-      container.innerHTML = `<div style="color:#b91c1c;padding:12px;">이력을 불러오지 못했습니다: ${escapeHtml(err.message)}</div>`;
+      container.innerHTML = `<div class="inq-danger-text inq-empty-cell">이력을 불러오지 못했습니다: ${escapeHtml(err.message)}</div>`;
     }
   }
 
@@ -956,24 +1378,21 @@
     container.innerHTML = '';
 
     if (!Array.isArray(historyList) || historyList.length === 0) {
-      container.innerHTML = '<div class="muted" style="text-align:center;padding:24px;">기록된 편성 이력 스냅샷이 없습니다.</div>';
+      container.innerHTML = '<div class="muted inq-empty-cell">기록된 편성 이력 스냅샷이 없습니다.</div>';
       return;
     }
 
     const typeLabels = {
-      auto_assign: '🎲 무작위 배정 전 스냅샷',
-      manual_assign: '✏️ 수동 배정 전 스냅샷',
-      restore: '🔄 복원 전 스냅샷',
+      auto_assign: '무작위 배정 전 스냅샷',
+      manual_assign: '수동 배정 전 스냅샷',
+      restore: '복원 전 스냅샷',
     };
 
     historyList.forEach((item) => {
       const card = document.createElement('div');
-      card.style.border = '1px solid var(--line)';
-      card.style.borderRadius = '8px';
-      card.style.padding = '12px 14px';
-      card.style.background = '#ffffff';
+      card.className = 'inq-history-item';
 
-      const typeLabel = typeLabels[item.snapshot_type] || `📜 ${item.snapshot_type || '편성 이력'}`;
+      const typeLabel = typeLabels[item.snapshot_type] || '편성 이력';
       const timeStr = item.created_at ? new Date(item.created_at).toLocaleString() : '-';
 
       const groups = item.snapshot?.groups || [];
@@ -983,16 +1402,14 @@
       }).join(' · ');
 
       card.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+        <div class="inq-card-top">
           <div>
-            <span class="chip" style="font-weight:600;">${escapeHtml(typeLabel)}</span>
-            <span style="font-size:12px;color:var(--muted);margin-left:8px;">${escapeHtml(timeStr)}</span>
+            <span class="chip">${escapeHtml(typeLabel)}</span>
+            <span class="muted inq-small">${escapeHtml(timeStr)}</span>
           </div>
-          <button type="button" class="btn-restore-snapshot" data-id="${item.id}" style="padding:4px 12px;font-size:13px;min-height:32px;">
-            🔄 이 구성으로 복원
-          </button>
+          <button type="button" class="btn-restore-snapshot inq-mini" data-id="${escapeHtml(item.id)}">이 구성으로 복원</button>
         </div>
-        <div style="font-size:13px;color:#334155;line-height:1.5;">
+        <div class="inq-small">
           ${groupSummary || '<span class="muted">(모둠원 정보 없음)</span>'}
         </div>
       `;
@@ -1004,7 +1421,7 @@
 
   async function handleRestoreSnapshot(historyId) {
     if (!currentActivityId || !historyId) return;
-    if (!confirm('선택한 이전 시점의 모둠 구성으로 복원하시겠습니까? 현재 모둠 상태도 새 이력으로 자동 보존됩니다.')) return;
+    if (!(await ask('선택한 이전 시점의 모둠 구성으로 복원하시겠습니까? 현재 모둠 상태도 새 이력으로 자동 보존됩니다.'))) return;
 
     try {
       await api('/api/inquiry/groups-restore', {
@@ -1056,7 +1473,8 @@
       titleEl.textContent = '새 탐구 활동 만들기';
       $('formActivityId').value = '';
       $('formClassId').disabled = false;
-      if (classes.length > 0) $('formClassId').value = classes[0].id;
+      const preferred = classes.find((c) => c.id === currentClassId()) || classes[0];
+      if (preferred) $('formClassId').value = preferred.id;
       $('formTitle').value = '';
       $('formMode').value = 'standard';
       $('jigsawTopicsConfigField').hidden = true;
@@ -1148,7 +1566,7 @@
   }
 
   async function handleDeleteActivity(activityId) {
-    if (!confirm('정말로 이 활동을 삭제하시겠습니까? 관련된 모둠 기록과 성찰, 출구 티켓이 모두 삭제됩니다.')) return;
+    if (!(await ask('정말로 이 활동을 삭제하시겠습니까? 관련된 모둠 기록과 성찰, 출구 티켓이 모두 삭제됩니다.'))) return;
     try {
       await api('/api/inquiry/activity-delete', {
         method: 'POST',
@@ -1203,7 +1621,10 @@
     $('viewerBtnZoomOut')?.addEventListener('click', () => zoomPdf(-25));
     $('viewerBtnZoomReset')?.addEventListener('click', () => zoomPdf(0, true));
 
-    window.addEventListener('keydown', handleViewerKeydown);
+    if (!windowKeydownBound) {
+      window.addEventListener('keydown', handleViewerKeydown);
+      windowKeydownBound = true;
+    }
   }
 
   function handleViewerKeydown(e) {
@@ -1260,7 +1681,6 @@
 
     $('viewerFileTitle').textContent = file.file_name;
     $('viewerFileTitle').title = file.file_name;
-    $('viewerFileIcon').textContent = file.file_type === 'pdf' ? '📄' : '📊';
 
     const badge = $('viewerFileTypeBadge');
     badge.textContent = file.file_type.toUpperCase();
@@ -1366,7 +1786,7 @@
             let style = '';
             if (r.bold) style += 'font-weight:700;';
             if (r.italic) style += 'font-style:italic;';
-            if (r.color) style += `color:${escapeHtml(r.color)};`;
+            if (safeColor(r.color)) style += `color:${safeColor(r.color)};`;
             innerHtml += `<span style="${style}">${escapeHtml(r.text)}</span>`;
           });
         } else {
@@ -1387,7 +1807,7 @@
         bulletsContainer.appendChild(item);
       });
     } else if (!slide.images || slide.images.length === 0) {
-      bulletsContainer.innerHTML = '<div class="muted" style="font-size:18px;">(슬라이드 본문 텍스트가 없습니다)</div>';
+      bulletsContainer.innerHTML = '<div class="muted inq-slide-empty">(슬라이드 본문 텍스트가 없습니다)</div>';
     }
 
     const mediaContainer = $('viewerSlideMedia');
@@ -1433,13 +1853,13 @@
 
     if (isFull) {
       overlay.classList.add('is-fullscreen');
-      $('viewerBtnFullscreen').textContent = '🗗 창 모드';
+      $('viewerBtnFullscreen').textContent = '창 모드';
       if (overlay.requestFullscreen && !document.fullscreenElement) {
         overlay.requestFullscreen().catch(() => {});
       }
     } else {
       overlay.classList.remove('is-fullscreen');
-      $('viewerBtnFullscreen').textContent = '⛶ 전체 화면';
+      $('viewerBtnFullscreen').textContent = '전체 화면';
       if (document.fullscreenElement && document.exitFullscreen) {
         document.exitFullscreen().catch(() => {});
       }
@@ -1507,7 +1927,7 @@
     if (!currentActivityId || !selectedExemptionStudentId) return;
     const reason = $('exemptionReasonInput').value.trim();
     if (!reason) {
-      alert('면제/예외 사유를 입력해 주세요.');
+      notice('면제/예외 사유를 입력해 주세요.', true);
       return;
     }
     try {
@@ -1530,7 +1950,7 @@
 
   async function renderJigsawControl(act) {
     const card = $('jigsawControlCard');
-    if (!card) return;
+    if (!card || !root) return;
     if (act.mode !== 'jigsaw') {
       card.hidden = true;
       return;
@@ -1558,15 +1978,10 @@
     };
     Object.entries(stageBtns).forEach(([k, btn]) => {
       if (btn) {
-        if (k === stage) {
-          btn.style.background = '#10b981';
-          btn.style.color = '#ffffff';
-          btn.style.fontWeight = '700';
-        } else {
-          btn.style.background = '';
-          btn.style.color = '';
-          btn.style.fontWeight = '';
-        }
+        btn.classList.toggle('inq-stage-on', k === stage);
+        btn.classList.toggle('secondary', k !== stage);
+        if (k === stage) btn.setAttribute('aria-current', 'step');
+        else btn.removeAttribute('aria-current');
       }
     });
 
@@ -1580,7 +1995,7 @@
       const groups = currentSummary?.groups || [];
 
       if (members.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" class="muted" style="text-align:center;padding:16px;">모둠 배정 후 학생별 소주제 현황이 표시됩니다.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" class="muted inq-empty-cell">모둠 배정 후 학생별 소주제 현황이 표시됩니다.</td></tr>';
       } else {
         members.forEach((m) => {
           const sId = m.student_id;
@@ -1593,21 +2008,21 @@
           const teacherConfirmed = Boolean(m.teacher_confirmed);
 
           tr.innerHTML = `
-            <td>${m.number || m.student_number || '-'}</td>
+            <td>${escapeHtml(String(m.number || m.student_number || '-'))}</td>
             <td><strong>${escapeHtml(m.display_name || m.student_name || sId)}</strong></td>
             <td><span class="chip">${escapeHtml(homeG?.name || m.home_group_id || '-')}</span></td>
             <td><strong>${escapeHtml(topic?.title || m.topic_id || '-')}</strong></td>
-            <td><span class="chip" style="background:#ecfdf5;color:#065f46;">${escapeHtml(expertG?.name || m.expert_group_id || '-')}</span></td>
+            <td><span class="chip inq-chip-green">${escapeHtml(expertG?.name || m.expert_group_id || '-')}</span></td>
             <td>
-              ${explanationReported ? '<span style="color:#16a34a;font-weight:700;">✅ 보고됨</span>' : '<span class="muted">대기</span>'}
+              ${explanationReported ? '<span class="inq-ok-text">보고됨</span>' : '<span class="muted">대기</span>'}
             </td>
             <td>
-              <button type="button" class="btn-confirm-toggle secondary" style="padding:2px 8px;font-size:12px;min-height:28px;${teacherConfirmed ? 'background:#dcfce7;color:#15803d;font-weight:700;' : ''}">
-                ${teacherConfirmed ? '✓ 승인 완료' : '미확인'}
+              <button type="button" class="btn-confirm-toggle secondary inq-mini${teacherConfirmed ? ' inq-toggle-on' : ''}" aria-pressed="${teacherConfirmed ? 'true' : 'false'}">
+                ${teacherConfirmed ? '승인 완료' : '미확인'}
               </button>
             </td>
             <td>
-              <button type="button" class="btn-exemption-toggle secondary" style="padding:2px 8px;font-size:12px;min-height:28px;${isExempt ? 'color:#dc2626;font-weight:700;' : ''}">
+              <button type="button" class="btn-exemption-toggle secondary inq-mini${isExempt ? ' inq-btn-danger' : ''}">
                 ${isExempt ? '면제됨' : '면제'}
               </button>
             </td>
@@ -1645,20 +2060,18 @@
       const homeGroups = (currentSummary?.groups || []).filter((g) => g.group_type === 'home' || !g.group_type || g.group_type === 'standard');
       for (const hg of homeGroups) {
         try {
-          const gate = await api(`/api/inquiry/jigsaw-gate?activity_id=${currentActivityId}&group_id=${hg.id}`);
+          const gate = await api(`/api/inquiry/jigsaw-gate?activity_id=${encodeURIComponent(currentActivityId)}&group_id=${encodeURIComponent(hg.id)}`);
+          if (!root) return;
           const cardEl = document.createElement('div');
-          cardEl.style.background = '#ffffff';
-          cardEl.style.padding = '10px 12px';
-          cardEl.style.border = `1px solid ${gate.can_submit ? '#86efac' : '#fca5a5'}`;
-          cardEl.style.borderRadius = '8px';
+          cardEl.className = 'inq-gate-card ' + (gate.can_submit ? 'inq-gate-ok' : 'inq-gate-need');
           cardEl.innerHTML = `
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <div class="inq-card-top">
               <strong>${escapeHtml(hg.name)}</strong>
-              <span class="chip" style="${gate.can_submit ? 'background:#dcfce7;color:#166534;' : 'background:#fee2e2;color:#991b1b;'}font-weight:700;">
+              <span class="chip ${gate.can_submit ? 'inq-chip-green' : 'inq-chip-red'}">
                 ${gate.can_submit ? '통과 가능' : '보완 필요'}
               </span>
             </div>
-            <div style="font-size:12px;color:var(--muted);">${escapeHtml(gate.message || '')}</div>
+            <div class="muted inq-small">${escapeHtml(gate.message || '')}</div>
           `;
           gateContainer.appendChild(cardEl);
         } catch (_) {}
@@ -1673,9 +2086,7 @@
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#039;');
+      .replace(/'/g, '&#39;');
   }
 
-  // Start app
-  window.addEventListener('DOMContentLoaded', init);
 })();

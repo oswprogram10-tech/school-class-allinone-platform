@@ -1,0 +1,46 @@
+{
+  "packages": [
+    {
+      "package": "barcode-detector",
+      "version": "3.2.3",
+      "source": "https://registry.npmjs.org/barcode-detector/-/barcode-detector-3.2.3.tgz",
+      "npm_integrity_verified": true,
+      "file_from": "package/dist/iife/polyfill.js",
+      "license": "MIT"
+    },
+    {
+      "package": "zxing-wasm",
+      "version": "3.1.6",
+      "source": "https://registry.npmjs.org/zxing-wasm/-/zxing-wasm-3.1.6.tgz",
+      "npm_integrity_verified": true,
+      "file_from": "package/dist/reader/zxing_reader.wasm",
+      "license": "MIT",
+      "note": "sha256 equals ZXING_WASM_SHA256 embedded in polyfill.js"
+    }
+  ],
+  "downloaded": "2026-11-19",
+  "purpose": "QR fallback for paper-card-scan when the browser has no native BarcodeDetector",
+  "runtime_network": "same-origin only (wasm path must be overridden; default points to cdn.jsdelivr.net)",
+  "files": [
+    {
+      "path": "polyfill.js",
+      "bytes": 43805,
+      "sha256": "e96593167a9f6533ee056466f4cd4abd664a2c0f97e9ba144e0b0982666017f6"
+    },
+    {
+      "path": "zxing_reader.wasm",
+      "bytes": 946860,
+      "sha256": "5003fb4b88c4fbd1fd518a2fd8c8ad365c519e183a08c03a322dddfea3cea84e"
+    },
+    {
+      "path": "LICENSE-barcode-detector.txt",
+      "bytes": 1068,
+      "sha256": "fb506e4ade12d7a9efa67c9d76a9a28c8e15d347ca49a69e48e29b40b34ad2ab"
+    },
+    {
+      "path": "LICENSE-zxing-wasm.txt",
+      "bytes": 1068,
+      "sha256": "fb506e4ade12d7a9efa67c9d76a9a28c8e15d347ca49a69e48e29b40b34ad2ab"
+    }
+  ]
+}

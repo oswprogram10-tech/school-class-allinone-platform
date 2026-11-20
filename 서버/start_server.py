@@ -217,7 +217,7 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
         if not filename or not os.path.isfile(filename):
             self.send_error(404)
             return
-        if os.path.splitext(filename)[1].lower() not in {'.html', '.js', '.mjs', '.css', '.json', '.png', '.jpg', '.jpeg', '.svg', '.ico', '.webp', '.mp3', '.wav', '.ogg', '.woff', '.woff2', '.ttf', '.glb', '.gltf'}:
+        if os.path.splitext(filename)[1].lower() not in {'.html', '.js', '.mjs', '.css', '.json', '.png', '.jpg', '.jpeg', '.svg', '.ico', '.webp', '.mp3', '.wav', '.ogg', '.woff', '.woff2', '.ttf', '.glb', '.gltf', '.wasm'}:
             self.send_error(403)
             return
         self.send_response(200)
@@ -226,6 +226,8 @@ class ClassroomHTTPHandler(http.server.SimpleHTTPRequestHandler):
         content_type = mimetypes.guess_type(filename)[0] or 'application/octet-stream'
         if filename.lower().endswith('.mjs'):
             content_type = 'text/javascript; charset=utf-8'
+        elif filename.lower().endswith('.wasm'):
+            content_type = 'application/wasm'
         self.send_header('Content-Type', content_type)
         self.send_header('Content-Length', str(os.path.getsize(filename)))
         self.end_headers()

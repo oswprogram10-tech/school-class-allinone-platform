@@ -16,6 +16,7 @@ const CONVERTED = [
   '학생용_프로그램/essay-stage3.js',
   '학생용_프로그램/essay-foundation.js',
   '학생용_프로그램/inquiry.js',
+  '교사용_프로그램/inquiry.js',
   '학생용_프로그램/worksheet.js',
   'cloud/site/cloud-learning-ui.js',
   'cloud/site/cloud-guardian-teacher-ui.js',

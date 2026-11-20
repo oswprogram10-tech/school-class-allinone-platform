@@ -325,7 +325,8 @@ def validate_manifest(manifest):
         if entry.get("object") != expected:
             raise ManifestError("media object path does not match the run id")
         limit = (MAX_MODULE_PACKAGE_BYTES
-                 if media_collection in {"gameModules", "gameModuleBackups", "gameShares", "gameSubmissions", "serverGameSubmissions"}
+                 if media_collection in {"gameModules", "gameModuleBackups", "gameShares", "gameSubmissions", "serverGameSubmissions",
+                                         "classShowcaseMedia"}
                  else MAX_ENGINE_STATE_BYTES if media_collection == "engineStates" else MAX_MEDIA_OBJECT_BYTES)
         if not isinstance(entry.get("bytes"), int) or not (0 <= entry["bytes"] <= limit):
             raise ManifestError("media byte size out of range", "MANIFEST_LIMIT")

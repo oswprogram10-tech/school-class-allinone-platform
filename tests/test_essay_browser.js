@@ -61,7 +61,7 @@ function harness(saveRequest,readRequest,role='student',leadingButton=false) {
     elements['login-form'].prepend(eye);
   }
   const intervals=[],timeouts=[],durations=[];
-  const context=vm.createContext({console,document:{body:{dataset:{role}},getElementById:id=>elements[id],createElement:tag=>new Element(tag),createTextNode:text=>{const e=new Element('span');e.textContent=text;return e;}},
+  const context=vm.createContext({console,document:{body:{dataset:{role}},getElementById:id=>elements[id],createElement:tag=>new Element(tag),createElementNS:(ns,tag)=>new Element(tag),createTextNode:text=>{const e=new Element('span');e.textContent=text;return e;}},
     window:{addEventListener(){},removeEventListener(){}},location:{reload(){}},navigator:{onLine:true},confirm:()=>true,appConfirm:async()=>true,appAlert(){},appPrompt:async(_m,o)=>o?.value??'',crypto:{randomUUID:require('node:crypto').randomUUID},
     setTimeout:(fn,ms)=>{timeouts.push(fn);durations.push(ms);return timeouts.length;},clearTimeout(){},setInterval:(fn,ms)=>{intervals.push(fn);durations.push(ms);return intervals.length;},clearInterval(){},
     fetch:async(url,options)=>{
@@ -1434,6 +1434,45 @@ test('Classroom Toolkit UI: teacher panel names class, ticks timer DOM-only, and
   assert.deepEqual(state.board.strokes, []);
 });
 
+test('Classroom Toolkit UI: idle timer shows the minutes field as a clock and a finished timer says time is up', async () => {
+  const state = {
+    class_id: 'c1', class_name: '5학년 1반', server_now: '2026-10-19T00:00:00+00:00',
+    timer: { state: 'idle', active: false, duration_seconds: 0, remaining_seconds: 0, seconds_left: 0, ends_at: null, revision: 1 },
+    focus: { active: false, message: '', page_scope: 'all', seconds_left: 0, ends_at: null, revision: 1 },
+    board: { strokes: [], revision: 1 }, picker: { roster: [], excluded_ids: [], last_picked_id: null, revision: 1 },
+  };
+  const h = toolkitHarness('teacher', async (url) => {
+    if (url.includes('session')) return { ok: true, json: async () => ({ id: 't1', role: 'teacher' }) };
+    if (url.includes('toolkit-state')) return { ok: true, json: async () => JSON.parse(JSON.stringify(state)) };
+    return { ok: true, json: async () => ({}) };
+  });
+  const T = h.context.window.EssayToolkit;
+  vm.runInContext("classId='c1';", h.context);
+  await T.ready;
+  await vm.runInContext("window.EssayToolkit.refresh()", h.context);
+  await T.open();
+  const display = all(h.body).find(n => (n.className || '').includes('toolkit-timer-display'));
+  const minutes = all(h.body).find(n => (n.className || '').includes('toolkit-minutes'));
+  assert.equal(display.textContent, '05:00', 'idle shows the default minutes, not 00:00');
+  minutes.value = '12';
+  minutes.dispatchEvent({ type: 'input' });
+  assert.equal(display.textContent, '12:00', 'editing the minutes updates the idle display');
+  minutes.value = '';
+  minutes.dispatchEvent({ type: 'input' });
+  assert.equal(display.textContent, '00:00', 'an empty minutes field shows 00:00');
+
+  // A running timer whose time has run out says so and carries the done class.
+  state.timer = { state: 'running', active: true, duration_seconds: 60, remaining_seconds: 0, seconds_left: 0, ends_at: '2026-10-19T00:00:00+00:00', revision: 2 };
+  await vm.runInContext("window.EssayToolkit.refresh()", h.context);
+  assert.equal(display.textContent, '시간 끝');
+  assert.ok(display.className.includes('done'));
+  // A paused timer keeps its remaining time.
+  state.timer = { state: 'paused', active: true, duration_seconds: 60, remaining_seconds: 42, seconds_left: 42, ends_at: null, revision: 3 };
+  await vm.runInContext("window.EssayToolkit.refresh()", h.context);
+  assert.equal(display.textContent, '일시정지 · 00:42');
+  assert.ok(!display.className.includes('done'));
+});
+
 test('Classroom Toolkit UI: student receiver shows focus guide, auto-clears on expiry, and badges the timer', async () => {
   const views = [{
     class_id: 'c1',
@@ -1482,7 +1521,7 @@ test('Classroom Toolkit UI: student receiver shows focus guide, auto-clears on e
   const badge = all(h.body).find(n => n.id === 'toolkit-student-badge');
   assert.equal(badge.hidden, false);
   const badgeTimer = all(badge).find(n => (n.className || '').includes('toolkit-badge-timer'));
-  assert.equal(badgeTimer.textContent, '⏱️ 01:30');
+  assert.equal(badgeTimer.textContent, '남은 시간 01:30');
 
   // Pure display helpers.
   assert.equal(T.formatClock(90), '01:30');
@@ -1864,7 +1903,7 @@ test('AI Authoring UI: teacher unlinked draft history listing, load, and deletio
   assert.ok(historyList, 'History list container must be rendered');
   const historyRow = all(historyList).find(n => (n.className || '').includes('ai-authoring-history-row'));
   assert.ok(historyRow, 'History row for job_hist_1 must be rendered');
-  assert.ok(all(historyRow).some(n => (n.textContent || '').includes('short_answer')));
+  assert.ok(all(historyRow).some(n => (n.textContent || '').includes('단답형')));
   const historyRows = all(historyList).filter(n => (n.className || '').includes('ai-authoring-history-row'));
   const linkedRow = historyRows.find(row => all(row).some(n => (n.textContent || '').includes('보존 정책 승인 절차로만 삭제')));
   assert.ok(linkedRow, 'Class-linked history row must be rendered');
@@ -1913,7 +1952,7 @@ test('Teacher Pilot UI: A06 per-student evidence separates submitted/confirmed/p
   assert.ok(text.includes('학생별·기간별 근거'));
   assert.ok(text.includes('김하나')&&text.includes('이둘')&&text.includes('박셋'));
   assert.ok(text.includes('제출')&&text.includes('교사 확인')&&text.includes('공개된 평가'));
-  assert.ok(text.includes('v2'),'current answer version is shown without exposing the answer body');
+  assert.ok(text.includes('2회'),'current answer version is shown without exposing the answer body');
   assert.ok(text.includes('이 카드의 학생·기간 필터는 아래 학생별 근거 목록에만 적용됩니다'));
   assert.equal(all(h.elements.workspace).filter(n=>n.tagName==='BUTTON'&&n.textContent==='과제·답안 열기').length,3,'each evidence row links to its assignment');
   const who=all(h.elements.workspace).find(n=>n.tagName==='SELECT'&&n.name==='evidenceStudent');
@@ -1947,8 +1986,8 @@ test('A05 curriculum import clearly assigns teacher responsibility and requires 
   const parent=new Element('div');h.context.testParent=parent;
   await vm.runInContext('curriculumView(testParent)',h.context);
   const initialText=all(parent).map(n=>n.textContent).join(' ');
-  assert.match(initialText,/교육과정 파일은 교사가 직접 준비해야 합니다/);
-  assert.match(initialText,/책임은 전적으로 등록한 교사에게 있습니다/);
+  assert.match(initialText,/교육과정 파일은 교사가 직접 준비해야 하며/);
+  assert.match(initialText,/책임은 등록한 교사에게 있습니다/);
   assert.ok(all(parent).some(n=>n.tagName==='BUTTON'&&n.textContent==='예시 파일 받기'),'empty state offers the example file');
   assert.ok(!all(parent).some(n=>n.tagName==='H2'&&['성취기준 검색','가져온 개정판'].includes(n.textContent)),'empty state hides the catalog and search cards');
   const file=all(parent).find(n=>n.tagName==='INPUT'&&n.name==='curriculumFile');
@@ -1957,7 +1996,7 @@ test('A05 curriculum import clearly assigns teacher responsibility and requires 
   file.onchange();
   await all(parent).find(n=>n.tagName==='BUTTON'&&n.textContent==='파일 미리보기').onclick();
   const previewText=all(parent).map(n=>n.textContent).join(' ');
-  assert.equal((previewText.match(/책임은 전적으로 등록한 교사에게 있습니다/g)||[]).length,2,
+  assert.equal((previewText.match(/책임은 등록한 교사에게 있습니다/g)||[]).length,2,
     'the teacher responsibility notice appears in the page and preview');
   const save=all(parent).find(n=>n.tagName==='BUTTON'&&n.textContent==='검수한 교육과정 저장');
   assert.equal(save.disabled,true);
@@ -2006,6 +2045,10 @@ test('Teacher work UI: classView lists students before the forms and folds class
   const creation=foldDetails(h.elements.workspace,'새 학급 만들기');
   assert.ok(creation,'class creation fold exists');
   assert.equal(creation.open,false,'class creation starts folded when a class is selected');
+  const gradeSelect=all(creation).find(n=>n.tagName==='SELECT'&&n.name==='grade');
+  assert.ok(gradeSelect,'class grade is a select, not free text');
+  const gradeOptions=all(gradeSelect).filter(n=>n.tagName==='OPTION').map(n=>[n.value,n.textContent]);
+  assert.deepEqual(gradeOptions,[['','선택 안 함'],['1','초1'],['2','초2'],['3','초3'],['4','초4'],['5','초5'],['6','초6']]);
   const rows=all(h.elements.workspace).filter(n=>(n.className||'').split(' ').includes('roster-row'));
   assert.equal(rows.length,2);
   rows.forEach(row=>{

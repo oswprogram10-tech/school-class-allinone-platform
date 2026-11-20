@@ -20,7 +20,7 @@ import uuid
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit
 
-from .identity import IdentityError, _digest, _email_key, _timestamp
+from .identity import IdentityError, _digest, _email_key, _timestamp, grant_is_active
 from .marketplace import search_blob_from_fields
 from .marketplace_payments import require_marketplace_access
 from .assessment_data import REVIEW_KEYS, _compute_state, _date
@@ -87,6 +87,7 @@ except ImportError:
 # Public Actions Contract
 READ_ACTIONS: frozenset[str] = frozenset({
     "class-grants",
+    "my-class-invites",
     "lesson-preflight",
     "offline-key",
     "memberships",
@@ -143,13 +144,16 @@ READ_ACTIONS: frozenset[str] = frozenset({
     "interactive-materials-shared",
     "interactive-material-play",
     "showcase-items",
+    "showcase-exhibitions",
     "showcase-item-detail",
     "showcase-source-preview",
+    "showcase-media-slides",
     "focus-session-state",
 })
 
 WRITE_ACTIONS: frozenset[str] = frozenset({
     "class-grant-save",
+    "class-invite-respond",
     "lesson-open",
     "lesson-close",
     "class-signin-link",
@@ -234,9 +238,18 @@ WRITE_ACTIONS: frozenset[str] = frozenset({
     "interactive-material-assign",
     "interactive-material-step",
     "showcase-item-save",
+    "showcase-item-move",
+    "showcase-exhibition-save",
+    "showcase-exhibition-status",
+    "showcase-exhibition-cover",
+    "showcase-exhibition-delete",
     "showcase-item-status",
     "showcase-comment-submit",
     "showcase-comment-moderate",
+    "showcase-media-upload-start",
+    "showcase-media-upload-chunk",
+    "showcase-media-upload-complete",
+    "showcase-media-discard",
     "focus-session-start",
     "focus-session-end",
 })
@@ -292,10 +305,13 @@ COLLECTIONS: tuple[str, ...] = (
     "interactiveStudentProgress",
     "classShowcaseItems",
     "classShowcaseComments",
+    "classShowcaseMedia",
+    "classShowcaseUploadSessions",
+    "classExhibitions",
     "classFocusSessions",
 )
 
-CLASS_ACTIONS = ("read", "assign", "grade", "publish", "export", "analyze", "game")
+CLASS_ACTIONS = ("read", "assign", "grade", "publish", "export", "analyze", "game", "vote")
 ALLOWED_RESPONSE_MODES = student_support.ALLOWED_RESPONSE_MODES
 # A teacher voice-feedback clip is capped at 8 MiB of decoded audio. The JSON
 # request may carry the base64 expansion of that payload; only the decoded size
@@ -494,7 +510,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         self.adaptive = AdaptiveDiagnosticsService(identity)
         self.tutoring = StudentAiTutoringService(identity)
         self.interactive = InteractiveMaterialsService(identity)
-        self.showcase = ClassShowcaseService(identity)
+        self.showcase = ClassShowcaseService(identity, bucket_provider=lambda: getattr(self.materials, "bucket", None))
         self.focus_mode = ClassFocusModeService(identity)
         self._local_key_cache = {}
 
@@ -509,6 +525,8 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         # A. Classroom & Lesson Operations
         if action == "class-grants":
             return self.get_class_grants(actor, q("class_id"))
+        if action == "my-class-invites":
+            return self.get_my_class_invites(actor)
         if action == "lesson-preflight":
             return self.get_lesson_preflight(actor, q("class_id"))
         if action == "offline-key":
@@ -645,12 +663,18 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             return self.interactive.get_play_state(actor, q("class_id"), q("material_id"))
 
         # K. Classroom showcase and moderated student comments (B17)
+        if action == "showcase-exhibitions":
+            return self.showcase.exhibitions.list_exhibitions(actor, q("class_id"), q("view") or "active")
         if action == "showcase-items":
-            return self.showcase.list_showcase_items(actor, q("class_id"))
+            if not q("exhibition_id"):
+                raise IdentityError("전시회를 골라 주세요.", 400, "EXHIBITION_REQUIRED")
+            return self.showcase.list_showcase_items(actor, q("class_id"), q("view") or "active", q("exhibition_id"))
         if action == "showcase-item-detail":
             return self.showcase.get_showcase_item(actor, q("class_id"), q("showcase_id"))
         if action == "showcase-source-preview":
             return self.showcase.preview_portfolio_work(actor, q("class_id"), q("student_id"), q("version_id"))
+        if action == "showcase-media-slides":
+            return self.showcase.read_showcase_slides(actor, q("class_id"), q("showcase_id"), q("media_id"))
 
         # L. In-app classroom focus mode (B19)
         if action == "focus-session-state":
@@ -673,6 +697,8 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         # A. Classroom & Lesson Operations
         if action == "class-grant-save":
             return self.save_class_grant(actor, payload)
+        if action == "class-invite-respond":
+            return self.respond_class_invite(actor, payload)
         if action == "lesson-open":
             return self.open_lesson(actor, payload)
         if action == "lesson-close":
@@ -861,10 +887,28 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
             return self.showcase.save_showcase_item(actor, payload)
         if action == "showcase-item-status":
             return self.showcase.update_showcase_status(actor, payload)
+        if action == "showcase-item-move":
+            return self.showcase.move_showcase_item(actor, payload)
+        if action == "showcase-exhibition-save":
+            return self.showcase.exhibitions.save_exhibition(actor, payload)
+        if action == "showcase-exhibition-status":
+            return self.showcase.exhibitions.update_status(actor, payload)
+        if action == "showcase-exhibition-cover":
+            return self.showcase.exhibitions.set_cover(actor, payload)
+        if action == "showcase-exhibition-delete":
+            return self.showcase.exhibitions.delete_exhibition(actor, payload)
         if action == "showcase-comment-submit":
             return self.showcase.submit_comment(actor, payload)
         if action == "showcase-comment-moderate":
             return self.showcase.moderate_comment(actor, payload)
+        if action == "showcase-media-upload-start":
+            return self.showcase.upload_start(actor, payload)
+        if action == "showcase-media-upload-chunk":
+            return self.showcase.upload_chunk(actor, payload)
+        if action == "showcase-media-upload-complete":
+            return self.showcase.upload_complete(actor, payload)
+        if action == "showcase-media-discard":
+            return self.showcase.discard_media(actor, payload)
 
         # L. In-app classroom focus mode (B19)
         if action == "focus-session-start":
@@ -1008,9 +1052,29 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
     # ==========================================================================
     # A. Classroom & Lesson Operations
     # ==========================================================================
+    def _teacher_school(self, teacher_id):
+        """Best-effort (school_id, school_name) for display only; never raises."""
+        if not isinstance(teacher_id, str) or not teacher_id:
+            return None, None
+        try:
+            m_snap = self.db.collection("schoolMemberships").document(teacher_id).get()
+            membership = m_snap.to_dict() if m_snap.exists else None
+            school_id = membership.get("school_id") if membership and membership.get("state") == "active" else None
+            if not isinstance(school_id, str) or not school_id.strip():
+                t_snap = self.db.collection("teachers").document(teacher_id).get()
+                school_id = (t_snap.to_dict() or {}).get("school_id") if t_snap.exists else None
+            if not isinstance(school_id, str) or not school_id.strip():
+                return None, None
+            s_snap = self.db.collection("schools").document(school_id).get()
+            name = (s_snap.to_dict() or {}).get("name") if s_snap.exists else None
+            return school_id, (name if isinstance(name, str) and name.strip() else None)
+        except Exception:
+            return None, None
+
     def get_class_grants(self, actor, class_id):
         class_id = _safe_id(class_id, "학급")
-        self._require_class_owner(actor, class_id)
+        room = self._require_class_owner(actor, class_id)
+        owner_school_id, _ = self._teacher_school(room.get("owner_id"))
         grants_stream = self.db.collection("classTeacherGrants").where("class_id", "==", class_id).stream()
         results = []
         for g_snap in grants_stream:
@@ -1024,6 +1088,10 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                     t_doc = t_snap.to_dict() or {}
                     name = t_doc.get("name", name)
                     login = t_doc.get("email", login)
+            school_id, school_name = self._teacher_school(teacher_id)
+            same_school = None
+            if owner_school_id and school_id:
+                same_school = owner_school_id == school_id
             results.append({
                 "class_id": class_id,
                 "teacher_id": teacher_id,
@@ -1034,6 +1102,11 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                 "expires": _iso(g.get("expires_at")),
                 "expires_at": _iso(g.get("expires_at")),
                 "revoked": bool(g.get("revoked")),
+                "status": g.get("status", "active"),
+                "school_name": school_name,
+                "same_school": same_school,
+                "invited_at": _iso(g.get("invited_at")),
+                "responded_at": _iso(g.get("responded_at")),
                 "revision": int(g.get("revision", 0)),
                 "updated_by": g.get("updated_by", ""),
                 "updated_at": _iso(g.get("updated_at")),
@@ -1099,6 +1172,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         grant_doc_id = f"{class_id}__{target_teacher_id}"
         grant_ref = self.db.collection("classTeacherGrants").document(grant_doc_id)
         expected_revision = payload.get("revision")
+        revoke_requested = payload.get("revoked") is True
 
         # Concurrency verification & atomic persistence
         tx = self.db.transaction()
@@ -1106,30 +1180,52 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
         @self.identity._transactional
         def apply_grant(t):
             snap = grant_ref.get(transaction=t)
-            current_rev = snap.to_dict().get("revision", 0) if snap.exists else 0
+            previous = (snap.to_dict() or {}) if snap.exists else {}
+            current_rev = previous.get("revision", 0) if snap.exists else 0
             if type(expected_revision) is not int or expected_revision != current_rev:
                 raise IdentityError("권한이 다른 창에서 변경되었습니다. 새로 확인해 주세요.", 409, "GRANT_CONFLICT")
             new_rev = current_rev + 1
             now = datetime.now(timezone.utc)
-            t.set(grant_ref, {
+            legacy = bool(previous) and "status" not in previous
+            prev_status = previous.get("status", "active")
+            prev_live = bool(previous) and previous.get("revoked") is not True
+            doc = {
                 "class_id": class_id,
                 "teacher_id": target_teacher_id,
                 "actions": sorted(set(actions)),
                 "subjects": clean_subjects,
                 "expires_at": expires_dt,
-                "revoked": bool(payload.get("revoked") is True),
+                "revoked": revoke_requested,
                 "revision": new_rev,
                 "updated_by": actor["id"],
                 "updated_at": now,
-            })
+            }
+            trail = {k: previous.get(k) for k in ("invited_at", "invited_by", "responded_at")}
+            if revoke_requested:
+                # Revoking keeps the invitation history; the revoked flag removes access.
+                audit_action = "class_grant_revoke"
+                doc["status"] = prev_status
+                if not legacy:
+                    doc.update(trail)
+            elif not prev_live or prev_status == "declined":
+                # No grant yet, a revoked one, or a declined one: this is a new invitation.
+                audit_action = "class_grant_invite"
+                doc.update(status="pending", invited_at=now, invited_by=actor["id"], responded_at=None)
+            else:
+                # Active (also legacy documents without ``status``) or pending: state is kept as it was.
+                audit_action = "class_grant_update"
+                doc["status"] = prev_status
+                if not legacy:
+                    doc.update(trail)
+            t.set(grant_ref, doc)
             t.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
                 "actor_id": actor["id"],
-                "action": "class_grant_update",
+                "action": audit_action,
                 "target_type": "class",
                 "target_id": class_id,
                 "details": {
                     "teacher_id": target_teacher_id,
-                    "revoked": bool(payload.get("revoked") is True),
+                    "revoked": revoke_requested,
                     "actions": actions,
                 },
                 "created_at": now,
@@ -1138,6 +1234,86 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
 
         new_rev = apply_grant(tx)
         return {"revision": new_rev}
+
+    def get_my_class_invites(self, actor):
+        teacher_id = self._teacher(actor)
+        now_ts = time.time()
+        results = []
+        for g_snap in self.db.collection("classTeacherGrants").where("teacher_id", "==", teacher_id).stream():
+            g = g_snap.to_dict() or {}
+            if g.get("status") != "pending" or g.get("revoked") is True:
+                continue
+            expires = _timestamp(g.get("expires_at"))
+            if expires is not None and expires <= now_ts:
+                continue
+            class_id = g.get("class_id")
+            if not isinstance(class_id, str) or not class_id:
+                continue
+            room_snap = self.db.collection("classes").document(class_id).get()
+            room = room_snap.to_dict() if room_snap.exists else None
+            if not room or room.get("active") is not True or room.get("status") == "archived":
+                continue
+            owner_id = room.get("owner_id")
+            owner_name = ""
+            if owner_id:
+                o_snap = self.db.collection("teachers").document(owner_id).get()
+                owner_name = (o_snap.to_dict() or {}).get("name", "") if o_snap.exists else ""
+            _, owner_school_name = self._teacher_school(owner_id)
+            results.append({
+                "class_id": class_id,
+                "class_name": room.get("name", ""),
+                "owner_name": owner_name,
+                "owner_school_name": owner_school_name,
+                "actions": g.get("actions", []),
+                "subjects": g.get("subjects", []),
+                "expires_at": _iso(g.get("expires_at")),
+                "invited_at": _iso(g.get("invited_at")),
+                "revision": int(g.get("revision", 0)),
+            })
+        results.sort(key=lambda item: str(item.get("invited_at") or ""))
+        return results
+
+    def respond_class_invite(self, actor, payload):
+        teacher_id = self._teacher(actor)
+        self._teacher_uid(actor)
+        class_id = _safe_id(payload.get("class_id"), "학급")
+        accept = payload.get("accept")
+        if not isinstance(accept, bool):
+            raise IdentityError("수락 또는 거절을 선택해 주세요.", 400, "INVALID_REQUEST")
+        expected_revision = payload.get("revision")
+        grant_ref = self.db.collection("classTeacherGrants").document(f"{class_id}__{teacher_id}")
+        tx = self.db.transaction()
+
+        @self.identity._transactional
+        def respond(t):
+            snap = grant_ref.get(transaction=t)
+            grant = (snap.to_dict() or {}) if snap.exists else {}
+            expires = _timestamp(grant.get("expires_at"))
+            if (not grant or grant.get("teacher_id") != teacher_id or grant.get("status") != "pending"
+                    or grant.get("revoked") is True
+                    or (expires is not None and expires <= time.time())
+                    or type(expected_revision) is not int
+                    or expected_revision != grant.get("revision", 0)):
+                raise IdentityError("초대가 바뀌었거나 취소되었습니다. 다시 확인해 주세요.", 409, "GRANT_CONFLICT")
+            now = datetime.now(timezone.utc)
+            new_rev = grant.get("revision", 0) + 1
+            t.update(grant_ref, {
+                "status": "active" if accept else "declined",
+                "responded_at": now,
+                "revision": new_rev,
+            })
+            t.create(self.db.collection("auditLogs").document(uuid.uuid4().hex), {
+                "actor_id": teacher_id,
+                "action": "class_grant_accept" if accept else "class_grant_decline",
+                "target_type": "class",
+                "target_id": class_id,
+                "details": {"teacher_id": teacher_id, "actions": grant.get("actions", [])},
+                "created_at": now,
+            })
+            return new_rev
+
+        new_rev = respond(tx)
+        return {"revision": new_rev, "status": "active" if accept else "declined"}
 
     def get_lesson_preflight(self, actor, class_id):
         class_id = _safe_id(class_id, "학급")
@@ -1476,7 +1652,7 @@ class LearningExtensionsService(MigrationMixin, PeerReviewMixin):
                      .where("teacher_id", "==", teacher_id).stream()):
             grant = snap.to_dict() or {}
             class_id = grant.get("class_id")
-            if not class_id or class_id in found or grant.get("revoked") is True:
+            if not class_id or class_id in found or not grant_is_active(grant):
                 continue
             try:
                 found[class_id] = self.identity.authorize_teacher_class(
