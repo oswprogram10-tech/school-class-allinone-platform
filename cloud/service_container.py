@@ -48,6 +48,7 @@ class CloudServices:
         self._school_admin_teachers = None
         self._external_links = None
         self._class_materials = None
+        self._game_content_shares = None
 
     def _get(self, attribute, factory):
         value = getattr(self, attribute)
@@ -245,6 +246,17 @@ class CloudServices:
                                           secret_provider=server_game._get_session_secret,
                                           enabled_provider=server_game._is_server_games_enabled)
         return self._get("_server_game_state", create)
+
+    def game_content_shares(self):
+        """Teacher-to-teacher game content sharing (GAME-S1). Same bucket as server game state."""
+        def create():
+            from .game_content_shares import GameContentShareService
+            try:
+                bucket = self.evaluation_materials().bucket
+            except Exception:
+                bucket = getattr(self.game(), "bucket", None)
+            return GameContentShareService(self.identity().db, bucket, identity=self.identity())
+        return self._get("_game_content_shares", create)
 
     def guardian_portal(self):
         def create():
