@@ -38,6 +38,7 @@ import logging
 import mimetypes
 import os
 import re
+import secrets
 import threading
 import time
 import stat
@@ -122,6 +123,10 @@ RESTORE_COLLECTIONS = frozenset({
     "classBoards", "aiProposals", "aiAuthoringJobs", "teacherDrafts", "teacherLibraries",
     "localEvidenceRecords", "curriculumReleases", "curriculumStandards",
 })
+# GAME-V3c: server game saves are restored by their own create-only path (pointer
+# document + a fresh body object), never by the generic document loop. engineStates
+# is deliberately absent.
+RESTORE_STATE_COLLECTIONS = frozenset({"serverGameStates"})
 MAX_ACTIVE_RESTORE_DOCUMENTS = 300
 MAX_ACTIVE_RESTORE_MEDIA_OBJECTS = 100
 MAX_ACTIVE_RESTORE_MEDIA_BYTES = 50 * 1024 * 1024
@@ -2062,6 +2067,8 @@ class BackupService:
         conflicts = []
         missing_total = 0
         for collection, rows in sorted(records.items()):
+            if collection in RESTORE_STATE_COLLECTIONS:
+                continue  # planned below by _server_state_plan
             counts = {"missing": 0, "identical": 0, "conflict": 0, "excluded": 0}
             restorable = collection in RESTORE_COLLECTIONS
             for ident, expected in sorted(rows.items()):
@@ -2083,6 +2090,12 @@ class BackupService:
                     conflicts.append({"collection": collection, "id": ident})
                 document_states[(collection, ident)] = state
             by_collection[collection] = counts
+
+        server_states, server_summary = self._server_state_plan(owner_id, records, document_states)
+        if server_states:
+            by_collection["serverGameStates"] = {
+                "missing": server_summary["missing"], "identical": 0, "conflict": 0,
+                "excluded": server_summary["skipped"], "existing": server_summary["existing"]}
 
         media_states = {}
         media_summary = {"missing": 0, "identical": 0, "conflict": 0, "excluded": 0, "bytes": 0}
@@ -2120,9 +2133,9 @@ class BackupService:
         blockers = []
         if missing_total > MAX_ACTIVE_RESTORE_DOCUMENTS:
             blockers.append("document_limit")
-        if media_summary["missing"] > MAX_ACTIVE_RESTORE_MEDIA_OBJECTS:
+        if media_summary["missing"] + server_summary["bodies"] > MAX_ACTIVE_RESTORE_MEDIA_OBJECTS:
             blockers.append("media_object_limit")
-        if media_summary["bytes"] > MAX_ACTIVE_RESTORE_MEDIA_BYTES:
+        if media_summary["bytes"] + server_summary["bytes"] > MAX_ACTIVE_RESTORE_MEDIA_BYTES:
             blockers.append("media_byte_limit")
         if pinned_generation_missing:
             blockers.append("pinned_media_generation")
@@ -2160,6 +2173,7 @@ class BackupService:
             "manifest_sha256": run.get("manifest_sha256"),
             "documents": sorted((collection, ident, state) for (collection, ident), state in document_states.items()),
             "media": sorted((collection, ident, state) for (collection, ident), state in media_states.items()),
+            "server_game_states": sorted(server_states.items()),
         }
         digest = M.sha256_hex(M.canonical_bytes(material))
         return {
@@ -2170,6 +2184,8 @@ class BackupService:
                           "conflicts": sum(row["conflict"] for row in by_collection.values()),
                           "by_collection": by_collection},
             "media": media_summary,
+            "server_game_states": {key: server_summary[key] for key in
+                                   ("missing", "bodies", "bytes", "existing", "skipped")},
             "overwrites": 0,
             "deletions": 0,
             "blocked": bool(blockers),
@@ -2177,6 +2193,193 @@ class BackupService:
             "confirmation_required": True,
             "maintenance_required": True,
         }
+
+    def _server_state_status(self, owner_id, ident, row, class_ok):
+        """Classify one backed-up server game pointer for a create-only restore.
+
+        Only a pointer that is still missing, belongs to this teacher
+        (``owner_id``), names a class this teacher still owns, and binds
+        exactly to its own ``<install>__<class>`` key and object prefix can
+        be restored. An existing pointer is never touched, whatever its content.
+        """
+        try:
+            S.server_game_state_source(ident, row)
+        except S.ScopeError:
+            return "invalid"
+        if row.get("owner_id") != owner_id or not class_ok(row["class_id"]):
+            return "not_owned"
+        if self.db.collection("serverGameStates").document(ident).get().exists:
+            return "existing"
+        return "missing"
+
+    def _live_class_owner_check(self, owner_id):
+        cache = {}
+
+        def class_ok(class_id):
+            if class_id not in cache:
+                snap = self.db.collection("classes").document(class_id).get()
+                cache[class_id] = bool(snap.exists and (snap.to_dict() or {}).get("owner_id") == owner_id)
+            return cache[class_id]
+        return class_ok
+
+    def _server_state_plan(self, owner_id, records, document_states):
+        rows = records.get("serverGameStates", {})
+        summary = {"missing": 0, "bodies": 0, "bytes": 0, "existing": 0, "skipped": 0}
+        states = {}
+        if not rows:
+            return states, summary
+        live_ok = self._live_class_owner_check(owner_id)
+        backup_classes = records.get("classes", {})
+
+        def class_ok(class_id):
+            # A class deleted since the backup is recreated earlier in the same
+            # restore (create-only, from the owner's own backup row).
+            if live_ok(class_id):
+                return True
+            return (document_states.get(("classes", class_id)) == "missing"
+                    and backup_classes.get(class_id, {}).get("owner_id") == owner_id)
+
+        for ident, row in sorted(rows.items()):
+            state = self._server_state_status(owner_id, ident, row, class_ok)
+            states[ident] = state
+            if state == "missing":
+                summary["missing"] += 1
+                if row.get("object"):
+                    summary["bodies"] += 1
+                    summary["bytes"] += row["bytes"]
+            elif state == "existing":
+                summary["existing"] += 1
+            else:
+                summary["skipped"] += 1
+        return states, summary
+
+    def _restore_server_game_states(self, owner_id, manifest, records, tracker, result):
+        """Create-only restore of serverGameStates pointers and their bodies (GAME-V3c).
+
+        Every state is re-checked live. The body goes to a NEW object
+        (``if_generation_match=0``, read back and hashed); the pointer is then
+        created (never overwritten) with ``boot_id`` None, ``rev`` -1 and no
+        retired objects, so the next ``state_load`` claims it normally. An item
+        whose backup body fails verification is skipped and reported; other
+        failures raise and the caller rolls everything back.
+        """
+        rows = records.get("serverGameStates", {})
+        if not rows:
+            return
+        media = {entry["id"]: entry for entry in manifest.get("media", [])
+                 if entry["collection"] == "serverGameStates"}
+        backup_bucket = self._backup_bucket()
+        media_bucket = self._media_bucket()
+        class_ok = self._live_class_owner_check(owner_id)
+
+        def fail(ident, code):
+            result["failed_server_game_states"].append({"id": ident, "code": code})
+
+        for ident, row in sorted(rows.items()):
+            status = self._server_state_status(owner_id, ident, row, class_ok)
+            if status == "existing":
+                result["existing_server_game_states"] += 1
+                continue
+            if status != "missing":
+                result["skipped_server_game_states"] += 1
+                continue
+            source = S.server_game_state_source(ident, row)
+            body = None
+            if source is not None:
+                entry = media.get(ident)
+                try:
+                    if entry is None:
+                        raise IdentityError("백업 게임 저장본을 찾을 수 없습니다.", 503, "BACKUP_MEDIA_UNAVAILABLE")
+                    raw, _ = self._read_object(backup_bucket, entry["object"])
+                    if (len(raw) != entry["bytes"] or entry["bytes"] != source["bytes"]
+                            or not hmac.compare_digest(M.sha256_hex(raw), entry["sha256"])
+                            or not hmac.compare_digest(entry["sha256"], source["sha256"])):
+                        raise IdentityError("백업 게임 저장본의 해시가 일치하지 않습니다.", 503,
+                                            "BACKUP_VERIFICATION_FAILED")
+                    try:
+                        parsed = json.loads(raw)
+                    except (ValueError, UnicodeDecodeError) as error:
+                        raise IdentityError("백업 게임 저장본 형식이 올바르지 않습니다.", 503,
+                                            "BACKUP_VERIFICATION_FAILED") from error
+                    if not isinstance(parsed, dict):
+                        raise IdentityError("백업 게임 저장본 형식이 올바르지 않습니다.", 503,
+                                            "BACKUP_VERIFICATION_FAILED")
+                except IdentityError as error:
+                    fail(ident, error.code)
+                    continue
+                body = self._create_server_state_object(media_bucket, row, raw, source, tracker)
+                if body is None:
+                    fail(ident, "BACKUP_VERIFICATION_FAILED")
+                    continue
+            document = {**self._to_firestore(row), "object": None, "generation": None,
+                        "sha256": None, "bytes": 0, "boot_id": None, "rev": -1, "retired_objects": [],
+                        "updated_at": _now()}
+            if body is not None:
+                document.update({"object": body["path"], "generation": body["generation"],
+                                 "sha256": source["sha256"], "bytes": source["bytes"]})
+            ref = self.db.collection("serverGameStates").document(ident)
+            try:
+                written = ref.create(document)
+            except Exception as error:
+                current = ref.get()
+                theirs = current.to_dict() or {} if current.exists else None
+                if theirs is not None and (body is None or theirs.get("object") != body["path"]):
+                    # The game created the pointer first. Leave it alone; drop our body.
+                    if body is not None:
+                        self._drop_server_state_object(media_bucket, body, tracker)
+                    result["existing_server_game_states"] += 1
+                    continue
+                tracker["uncertain"] = True
+                raise IdentityError("복구 중 게임 저장본 문서 충돌이 발생했습니다. 변경 자료는 덮어쓰지 않았습니다.", 409,
+                                    "RESTORE_DOCUMENT_CONFLICT") from error
+            tracker["docs"].append((ident, getattr(written, "update_time", None)))
+            restored = ref.get()
+            if not restored.exists or M.encode_document(restored.to_dict() or {}) != M.encode_document(document):
+                raise IdentityError("복구한 게임 저장본 문서의 재검증에 실패했습니다.", 503, "RESTORE_VERIFY_FAILED")
+            result["restored_server_game_states"] += 1
+
+    def _create_server_state_object(self, media_bucket, row, raw, source, tracker):
+        """Upload ``raw`` as a brand-new body object and verify it; None if it does not verify."""
+        path = f"server-game-states/{row['install_id']}/{row['class_id']}/{secrets.token_hex(16)}.json"
+        blob = media_bucket.blob(path)
+        try:
+            blob.upload_from_string(raw, content_type="application/json", if_generation_match=0)
+        except Exception as error:
+            tracker["uncertain"] = True
+            raise IdentityError("게임 저장본 복구 중 저장 충돌이 발생했습니다.", 409,
+                                "RESTORE_MEDIA_CONFLICT") from error
+        try:
+            blob.reload()
+            generation = int(blob.generation)
+        except Exception as error:
+            tracker["uncertain"] = True
+            raise IdentityError("복구 파일의 저장 세대를 확인할 수 없습니다. 운영자 확인이 필요합니다.", 503,
+                                "RESTORE_WRITE_UNCERTAIN") from error
+        body = {"path": path, "generation": generation}
+        tracker["objects"].append((path, generation))
+        try:
+            saved = blob.download_as_bytes(if_generation_match=generation)
+            verified = hmac.compare_digest(M.sha256_hex(saved), source["sha256"])
+        except Exception:
+            verified = False
+        if not verified:
+            self._drop_server_state_object(media_bucket, body, tracker)
+            return None
+        return body
+
+    @staticmethod
+    def _drop_server_state_object(media_bucket, body, tracker):
+        try:
+            blob = media_bucket.blob(body["path"])
+            if blob.exists():
+                blob.delete(if_generation_match=body["generation"])
+            if blob.exists():
+                raise ValueError("object delete could not be verified")
+        except Exception as error:
+            tracker["uncertain"] = True
+            raise IdentityError("복구하지 않은 게임 저장본 파일을 지우지 못했습니다. 운영자 확인이 필요합니다.", 503,
+                                "RESTORE_WRITE_UNCERTAIN") from error
+        tracker["objects"].remove((body["path"], body["generation"]))
 
     def restore_missing(self, actor, payload):
         """Restore absent allowlisted data only; conflict or failure never overwrites live data."""
@@ -2212,9 +2415,11 @@ class BackupService:
         if plan["blocked"]:
             raise IdentityError("기존 자료 충돌 또는 복구 한도 때문에 안전하게 진행할 수 없습니다.", 409,
                                 "RESTORE_PLAN_BLOCKED")
-        if not plan["documents"]["missing"] and not plan["media"]["missing"]:
+        if (not plan["documents"]["missing"] and not plan["media"]["missing"]
+                and not plan["server_game_states"]["missing"]):
             return {"status": "nothing_missing", "run_id": run_id, "writes_performed": False,
-                    "restored_documents": 0, "restored_media": 0, "plan_sha256": expected_plan}
+                    "restored_documents": 0, "restored_media": 0, "restored_server_game_states": 0,
+                    "plan_sha256": expected_plan}
 
         operation_key = hashlib.sha256((owner_id + "|" + operation_id).encode("utf-8")).hexdigest()
         lock_ref = self.db.collection(RESTORE_LOCK_COLLECTION).document(owner_id)
@@ -2238,11 +2443,15 @@ class BackupService:
 
         created_docs = []
         created_media = []
+        state_tracker = {"docs": [], "objects": [], "uncertain": False}
         rollback_ok = True
         uncertain_write = False
         result = {"status": "complete", "run_id": run_id, "operation_id": operation_id,
                   "plan_sha256": expected_plan, "restored_documents": 0, "restored_media": 0,
-                  "skipped_protected_collections": sorted(set(records) - RESTORE_COLLECTIONS),
+                  "restored_server_game_states": 0, "existing_server_game_states": 0,
+                  "skipped_server_game_states": 0, "failed_server_game_states": [],
+                  "skipped_protected_collections": sorted(set(records) - RESTORE_COLLECTIONS
+                                                          - RESTORE_STATE_COLLECTIONS),
                   "overwrites": 0, "deletions": 0, "rollback": None}
         try:
             # Re-check after acquiring the owner lock; no snapshot data is
@@ -2311,18 +2520,47 @@ class BackupService:
                         raise IdentityError("복구한 문서의 재검증에 실패했습니다.", 503, "RESTORE_VERIFY_FAILED")
                     result["restored_documents"] += 1
 
-            operation_ref.update({"status": "complete", "completed_at": _now(),
+            self._restore_server_game_states(owner_id, manifest, records, state_tracker, result)
+            if result["failed_server_game_states"]:
+                result["status"] = "partial"
+            operation_ref.update({"status": result["status"], "completed_at": _now(),
                                   "restored_documents": result["restored_documents"],
                                   "restored_media": result["restored_media"],
+                                  "restored_server_game_states": result["restored_server_game_states"],
+                                  "existing_server_game_states": result["existing_server_game_states"],
+                                  "skipped_server_game_states": result["skipped_server_game_states"],
+                                  "failed_server_game_states": result["failed_server_game_states"],
                                   "skipped_protected_collections": result["skipped_protected_collections"]})
             lock_ref.delete()
             return result
         except Exception as error:
+            if state_tracker["uncertain"]:
+                uncertain_write = True
             if uncertain_write:
                 # A timed-out create/upload can have committed even if the
                 # provider did not return its update time/generation. Keep the
                 # owner lock until an operator reconciles that exact operation.
                 rollback_ok = False
+            state_bucket = self._media_bucket()
+            for ident, update_time in reversed(state_tracker["docs"]):
+                try:
+                    if update_time is None:
+                        raise ValueError("missing document update_time")
+                    ref = self.db.collection("serverGameStates").document(ident)
+                    ref.delete(option=self.db.write_option(last_update_time=update_time))
+                    if ref.get().exists:
+                        raise ValueError("document rollback could not be verified")
+                except Exception:
+                    rollback_ok = False
+            for path, generation in reversed(state_tracker["objects"]):
+                try:
+                    blob = state_bucket.blob(path)
+                    if blob.exists():
+                        blob.delete(if_generation_match=generation)
+                    if blob.exists():
+                        raise ValueError("object rollback could not be verified")
+                except Exception:
+                    rollback_ok = False
             for collection, ident, update_time in reversed(created_docs):
                 try:
                     if update_time is None:
@@ -2348,7 +2586,8 @@ class BackupService:
                                       "completed_at": _now(), "error_code": getattr(error, "code", "RESTORE_FAILED"),
                                       "rollback_verified": rollback_ok,
                                       "restored_documents": result["restored_documents"],
-                                      "restored_media": result["restored_media"]})
+                                      "restored_media": result["restored_media"],
+                                      "restored_server_game_states": result["restored_server_game_states"]})
             except Exception:
                 rollback_ok = False
             if rollback_ok:
