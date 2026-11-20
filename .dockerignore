@@ -102,6 +102,7 @@
 !cloud/server_game_routes.py
 !cloud/server_game_service.py
 !cloud/server_game_state.py
+!cloud/game_content_shares.py
 !cloud/marketplace.py
 !cloud/marketplace_payments.py
 !cloud/class_materials.py

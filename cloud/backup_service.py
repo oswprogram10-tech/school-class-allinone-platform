@@ -90,7 +90,7 @@ MAX_IDS_PER_SET = 5000
 # request never has to finish every task. 160 keeps a small headroom above the
 # structural maximum; tests pin the invariant so new scope families are
 # reviewed instead of silently exceeding a guessed cap.
-MAX_TASKS = 164  # EXHIBIT added the classExhibitions family; Z7 added guardianAbsenceNotices; GAME-V3 added serverGameStates (159 structural links, 5 spare)
+MAX_TASKS = 166  # EXHIBIT added the classExhibitions family; Z7 added guardianAbsenceNotices; GAME-V3 added serverGameStates; GAME-S1 added gameContentShares and gameContentShareReports (161 structural links, 5 spare)
 MAX_QUERY_CHUNK = 30
 MAX_GET_CHUNK = 300
 RETENTION_STATUSES = {"undecided", "confirmed"}
@@ -1139,6 +1139,11 @@ class BackupService:
         server_submissions = sorted(self._ids("serverGameSubmissions", "owner_id", [owner_id]))
         if server_submissions:
             media_tasks.append({"collection": "serverGameSubmissions", "ids": server_submissions})
+        # Every game content share (published, withdrawn or hidden) keeps its JSON body;
+        # the body is copied with the document, like a problem share keeps its package.
+        game_content_shares = sorted(self._ids("gameContentShares", "owner_id", [owner_id]))
+        if game_content_shares:
+            media_tasks.append({"collection": "gameContentShares", "ids": game_content_shares})
         if attachment_ids:
             media_tasks.append({"collection": "attachments", "ids": list(attachment_ids)})
         if media_ids:
@@ -1555,9 +1560,20 @@ class BackupService:
         """Read required media once at a known generation; never skip a missing object."""
         try:
             if collection not in {"attachments", "answerMedia", "inquiryFiles", "serverGameSubmissions",
-                                  "classShowcaseMedia"}:
+                                  "classShowcaseMedia", "gameContentShares"}:
                 raise ValueError("unknown media family")
-            if collection == "serverGameSubmissions":
+            if collection == "gameContentShares":
+                # game-content-shares/<share id>/<content sha256>.json, pinned by generation.
+                digest = row.get("content_sha256", "")
+                if (not isinstance(digest, str) or not M.SHA256_RE.fullmatch(digest)
+                        or not re.fullmatch(r"[0-9a-f]{64}", media_id)):
+                    raise ValueError("invalid game content share identity")
+                path = f"{S.STORAGE_PREFIXES[collection]}{media_id}/{digest}.json"
+                if row.get("object") != path:
+                    raise ValueError("game content share points outside the expected object")
+                row = {"storage_generation": row.get("generation"), "byte_size": row.get("bytes"),
+                       "sha256": digest}
+            elif collection == "serverGameSubmissions":
                 digest = row.get("package_hash", "")
                 if not M.SHA256_RE.fullmatch(digest) or not re.fullmatch(r"[A-Za-z0-9_-]{1,200}", media_id):
                     raise ValueError("invalid quarantined archive identity")

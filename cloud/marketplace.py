@@ -148,6 +148,9 @@ class MarketplaceService:
         self._server_games = server_game_service
         self.payment_service = payment_service
         self.class_materials = class_materials_service
+        # GAME-S1 game content shares need no service here: search and item read the
+        # gameContentShares collection directly (public fields only), and a report uses
+        # cloud.game_content_shares.report_share, the same rules as the app API.
 
     def _server_game_service(self):
         if self._server_games is None:
@@ -590,6 +593,26 @@ class MarketplaceService:
             "fit": self._fit(share, "game"),
         }
 
+    def _game_content_row(self, teacher_id, share_id, share):
+        """Public fields only: no body, object path, generation or owner id."""
+        return {
+            "type": "game_content",
+            "id": share_id,
+            "title": share.get("title", ""),
+            "description": share.get("description", ""),
+            "subject": share.get("subject", ""),
+            "grade_band": share.get("grade_band", ""),
+            "tags": list(share.get("tags")) if isinstance(share.get("tags"), list) else [],
+            "game_id": share.get("game_id", ""),
+            "kind": share.get("kind", ""),
+            "bytes": share.get("bytes"),
+            "published_at": _iso_text(share.get("published_at")),
+            "is_owner": share.get("owner_id") == teacher_id,
+        }
+
+    def _game_content_stream(self, cursor_pair=None):
+        return self._typed_stream(self.learning.db.collection("gameContentShares"), cursor_pair)
+
     def _typed_stream(self, collection, cursor_pair, extra_filter=None):
         """Return a bounded, stable newest-first batch after a document watermark.
 
@@ -702,24 +725,28 @@ class MarketplaceService:
     @staticmethod
     def _parse_cursor(raw):
         if not raw:
-            return {"p": None, "g": None, "s": None, "done": set()}
+            return {"p": None, "g": None, "s": None, "c": None, "done": set(), "no_c": False}
         try:
             data = json.loads(raw)
         except (ValueError, TypeError):
             raise IdentityError("페이지 위치를 확인해 주세요.", 400, "INVALID_REQUEST")
         if (not isinstance(data, dict)
-                or set(data) - {"p", "g", "s", "done"}
+                or set(data) - {"p", "g", "s", "c", "done"}
                 or any(data.get(key) is not None and not (
                     isinstance(data.get(key), list) and len(data.get(key)) == 2
                     and all(isinstance(part, str) for part in data.get(key)))
-                    for key in ("p", "g", "s"))
+                    for key in ("p", "g", "s", "c"))
                 or ("done" in data and (not isinstance(data["done"], list)
-                    or any(key not in {"p", "g", "s"} for key in data["done"])) )):
+                    or any(key not in {"p", "g", "s", "c"} for key in data["done"])) )):
             raise IdentityError("페이지 위치를 확인해 주세요.", 400, "INVALID_REQUEST")
         return {"p": tuple(data["p"]) if data.get("p") else None,
                 "g": tuple(data["g"]) if data.get("g") else None,
                 "s": tuple(data["s"]) if data.get("s") else None,
-                "done": set(data.get("done") or [])}
+                "c": tuple(data["c"]) if data.get("c") else None,
+                "done": set(data.get("done") or []),
+                # A cursor without the "c" slot was made before game content shares
+                # existed (or for a search without them): it continues exactly as before.
+                "no_c": "c" not in data}
 
     @staticmethod
     def _problem_question_type(share):
@@ -744,7 +771,7 @@ class MarketplaceService:
         q = lambda key, default="": (query.get(key, [default])[0] if query.get(key) else default)
         needle = normalize_search_text(q("q"))
         kind = q("type", "all")
-        if kind not in {"all", "problem", "game", "class_material"}:
+        if kind not in {"all", "problem", "game", "class_material", "game_content"}:
             raise IdentityError("자료 유형을 확인해 주세요.", 400, "INVALID_REQUEST")
         subject = normalize_search_text(q("subject"))
         grade = normalize_search_text(q("grade"))
@@ -789,6 +816,19 @@ class MarketplaceService:
         want_games = kind in {"all", "game"}
         want_static_games = want_games and runtime in {"", "static"}
         want_server_games = want_games and runtime in {"", "server"}
+        # Game content has no game/problem/classroom-fit metadata, so those filters skip it.
+        want_game_content = (kind in {"all", "game_content"} and not category and not runtime
+                             and not ready and not qtype and not bundle
+                             and not any(fit_filters.values()))
+
+        def game_content_matches(row, share):
+            if needle and needle not in self._blob(share):
+                return False
+            if subject and subject not in normalize_search_text(row["subject"]):
+                return False
+            if grade and grade not in normalize_search_text(row["grade_band"]):
+                return False
+            return True
 
         def problem_matches(row, share):
             blob = self._blob(share)
@@ -837,6 +877,8 @@ class MarketplaceService:
             streams["g"] = self._game_stream(cursor["g"])
         if want_server_games and self._server_games is not None and "s" not in cursor["done"]:
             streams["s"] = self._server_stream(cursor["s"])
+        if want_game_content and not cursor["no_c"] and "c" not in cursor["done"]:
+            streams["c"] = self._game_content_stream(cursor["c"])
         rows_by_type = {}
         batch_has_more = {}
         for key in streams:
@@ -857,6 +899,13 @@ class MarketplaceService:
                 share_id, share, pair = rows_by_type[key][positions[key]]
                 positions[key] += 1
                 scanned[key] += 1
+                if key == "c":
+                    row = self._game_content_row(teacher_id, share_id, share)
+                    if share.get("status") == "published" and game_content_matches(row, share):
+                        ready_rows[key].append((row, pair))
+                        return row
+                    safe_watermark[key] = pair
+                    continue
                 row = (self._problem_row(teacher_id, share_id, share) if key == "p"
                        else self._game_row(teacher_id, share_id, share) if key == "g"
                        else self._server_game_row(teacher_id, share_id, share))
@@ -919,7 +968,7 @@ class MarketplaceService:
         }
         more_possible = has_more or any(ready_rows[key] for key in streams)
         payload, done = {}, set(cursor["done"])
-        for key in ("p", "g", "s"):
+        for key in ("p", "g", "s", "c"):
             if key not in streams:
                 if key in cursor["done"]:
                     done.add(key)
@@ -952,6 +1001,22 @@ class MarketplaceService:
             if self.class_materials is not None:
                 return self.class_materials.item(actor, share_id)
             raise IdentityError("수업 자료 서비스를 불러올 수 없습니다.", 503, "SERVICE_UNAVAILABLE")
+        if kind == "game_content":
+            # Public fields only. The body is taken inside the game (GAME-S2), never here.
+            share_id = str(share_id or "")
+            snap = (self.learning.db.collection("gameContentShares").document(share_id).get()
+                    if re.fullmatch(r"[0-9a-f]{64}", share_id) else None)
+            share = snap.to_dict() if snap is not None and snap.exists else None
+            if not share or share.get("status") != "published":
+                raise IdentityError("나눔 중인 게임 자료를 찾을 수 없습니다.", 404, "GAME_CONTENT_SHARE_NOT_FOUND")
+            detail = self._game_content_row(teacher_id, share_id, share)
+            detail.update({"author_name": share.get("author_name", ""),
+                           "game_version": share.get("game_version", ""),
+                           "content_sha256": share.get("content_sha256", ""),
+                           "import_count": share.get("import_count") if type(share.get("import_count")) is int else 0,
+                           "can_download": False,
+                           "import_guide": "이 게임을 열어 '나눔에서 가져오기'에서 받으세요."})
+            return detail
         if kind == "problem":
             share = self._problem_share_doc(str(share_id or ""))
             if not share:
@@ -1111,6 +1176,9 @@ class MarketplaceService:
             if self.class_materials is not None:
                 return self.class_materials.download(actor, share_id, expected_version=expected_version)
             raise IdentityError("수업 자료 서비스를 불러올 수 없습니다.", 503, "SERVICE_UNAVAILABLE")
+        if kind == "game_content":
+            raise IdentityError("게임 자료는 파일로 내려받지 않습니다. 이 게임을 열어 '나눔에서 가져오기'에서 받으세요.",
+                                409, "GAME_CONTENT_IMPORT_IN_GAME")
         if kind == "problem":
             share = self._problem_share_doc(share_id)
             if not share:
@@ -1259,6 +1327,13 @@ class MarketplaceService:
             row["id"] = snap.id
             row["report_type"] = "server_game"
             rows.append(row)
+        for snap in (self.learning.db.collection("gameContentShareReports")
+                     .where("status", "in", ["open", "dismissed", "withdrawn"])
+                     .limit(200).stream()):
+            row = snap.to_dict() or {}
+            row["id"] = snap.id
+            row["report_type"] = "game_content"
+            rows.append(row)
         for row in self.games.list_game_share_reports(actor).get("reports", []):
             rows.append({**row, "report_type": "game"})
         rows.sort(key=lambda row: _iso_text(row.get("created_at")), reverse=True)
@@ -1320,6 +1395,13 @@ class MarketplaceService:
 
         return submit(db.transaction())
 
+    def report_game_content_share(self, actor, share_id, payload):
+        """Same rules as the app API report (one report per teacher and share)."""
+        reporter_id = self._teacher(actor)
+        from .game_content_shares import report_share
+        return report_share(self.learning.db, self.learning.identity._transactional,
+                            reporter_id, share_id, payload)
+
     def review_problem_share_report(self, actor, report_id, payload):
         reviewer_uid = self.games._reviewer_uid(actor)
         if not re.fullmatch(r"[A-Za-z0-9_-]{1,200}", str(report_id or "")):
@@ -1333,6 +1415,7 @@ class MarketplaceService:
         report_ref = db.collection("problemShareReports").document(report_id)
         server_report_ref = db.collection("serverGameShareReports").document(report_id)
         game_report_ref = db.collection("gameShareReports").document(report_id)
+        content_report_ref = db.collection("gameContentShareReports").document(report_id)
         audit_ref = db.collection("auditLogs").document(hashlib.sha256(
             f"problem-report-review:{report_id}:{reviewer_uid}".encode("utf-8")).hexdigest()[:32])
         now = datetime.now(timezone.utc)
@@ -1351,6 +1434,10 @@ class MarketplaceService:
                 report_snap = game_report_ref.get(transaction=transaction)
                 report_collection = "gameShareReports"
                 report_ref_local = game_report_ref
+            if not report_snap.exists:
+                report_snap = content_report_ref.get(transaction=transaction)
+                report_collection = "gameContentShareReports"
+                report_ref_local = content_report_ref
             report = report_snap.to_dict() if report_snap.exists else None
             if not report:
                 raise IdentityError("신고 기록을 찾을 수 없습니다.", 404, "MARKETPLACE_REPORT_NOT_FOUND")
@@ -1358,9 +1445,14 @@ class MarketplaceService:
                 raise IdentityError("이미 검토가 끝난 신고입니다.", 409, "MARKETPLACE_REPORT_ALREADY_REVIEWED")
             share_type = report.get("share_type") or (
                 "server_game" if report_collection == "serverGameShareReports" else
-                "game" if report_collection == "gameShareReports" else "problem")
+                "game" if report_collection == "gameShareReports" else
+                "game_content" if report_collection == "gameContentShareReports" else "problem")
+            if (share_type == "game_content") != (report_collection == "gameContentShareReports"):
+                raise IdentityError("신고 자료 유형을 확인할 수 없습니다.", 409,
+                                    "MARKETPLACE_REPORT_TARGET_CHANGED")
             share_collection = {"problem": "problemShares", "game": "gameShares",
-                                "server_game": "serverGameSubmissions"}.get(share_type)
+                                "server_game": "serverGameSubmissions",
+                                "game_content": "gameContentShares"}.get(share_type)
             if not share_collection:
                 raise IdentityError("신고 자료 유형을 확인할 수 없습니다.", 409,
                                     "MARKETPLACE_REPORT_TARGET_CHANGED")
@@ -1374,7 +1466,13 @@ class MarketplaceService:
             if not share or share.get("owner_id") != report.get("reported_owner_id"):
                 raise IdentityError("신고 대상 공유 기록을 확인할 수 없습니다.", 409,
                                     "MARKETPLACE_REPORT_TARGET_CHANGED")
-            if payload["decision"] == "withdrawn" and current_share_status == "published":
+            if share_type == "game_content":
+                # "withdrawn" from the reviewer hides game content: it leaves the lists and
+                # the detail, the publisher sees it as hidden, and it cannot be published again.
+                if payload["decision"] == "withdrawn" and current_share_status in {"published", "withdrawn"}:
+                    transaction.update(share_ref, {"status": "hidden", "hidden_at": now,
+                        "withdrawn_reason": "moderated_report", "updated_at": now})
+            elif payload["decision"] == "withdrawn" and current_share_status == "published":
                 if share_type == "server_game":
                     metadata = share.get("marketplace_share") or {}
                     transaction.update(share_ref, {"marketplace_share": {**metadata,
@@ -2289,6 +2387,7 @@ def dispatch_marketplace_route(handler, path, *, settings, identity_provider,
     report_post = (handler.command == "POST" and len(parts) == 3 and (
         (parts[0] == "problem" and parts[2] == "report")
         or (parts[0] == "game" and parts[2] == "report")
+        or (parts[0] == "game_content" and parts[2] == "report")
         or (parts[0] == "reports" and parts[2] == "review")))
     collection_post = (handler.command == "POST" and (
         action in {"collections", "copy-and-assign"}
@@ -2372,6 +2471,8 @@ def dispatch_marketplace_route(handler, path, *, settings, identity_provider,
                 handler.send_json(200, service.report_problem_share(actor, parts[1], payload))
             elif len(parts) == 3 and parts[0] == "game" and parts[2] == "report":
                 handler.send_json(200, service.report_game_share(actor, parts[1], payload))
+            elif len(parts) == 3 and parts[0] == "game_content" and parts[2] == "report":
+                handler.send_json(200, service.report_game_content_share(actor, parts[1], payload))
             elif len(parts) == 3 and parts[0] == "reports" and parts[2] == "review":
                 handler.send_json(200, service.review_problem_share_report(actor, parts[1], payload))
             return True

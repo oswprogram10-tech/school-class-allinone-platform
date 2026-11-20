@@ -45,6 +45,7 @@ from .notifications_routes import dispatch_notifications_route
 from .service_container import CloudServices
 from .direct_migration_routes import dispatch_direct_migration
 from .class_materials_routes import dispatch_class_materials_route
+from .game_content_shares import dispatch_game_content_share_route
 from .weather import dispatch_weather_route
 
 
@@ -319,6 +320,12 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                 service_provider=game_content_service,
             )
 
+        def game_content_share_route(self, path):
+            return dispatch_game_content_share_route(
+                self, path, settings=settings, identity_provider=identity,
+                service_provider=services.game_content_shares,
+            )
+
         def class_materials_route(self, path):
             return dispatch_class_materials_route(
                 self, path, settings=settings, identity_provider=identity,
@@ -485,6 +492,8 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                 return
             if self.command not in {"GET", "HEAD"}:
                 if path.startswith("/api/"):
+                    if self.game_content_share_route(path):
+                        return
                     if self.classroom_route(path):
                         return
                     if self.external_link_route(path):
@@ -547,6 +556,8 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                                          "storage_measurement": "not_available_in_cloud"})
                 except Exception as error:
                     self.identity_error(error)
+            elif path.startswith("/api/essay/") and self.game_content_share_route(path):
+                return
             elif path.startswith("/api/essay/") and self.identity_route(path):
                 return
             elif path.startswith("/api/essay/notifications/") and self.notifications_route(path):
