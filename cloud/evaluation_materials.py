@@ -8,6 +8,7 @@ import hmac
 import io
 import json
 import os
+import re
 from pathlib import Path
 import threading
 import time
@@ -164,6 +165,67 @@ def _guardian_engagement_record_ids(records):
     return [f"{collection}:{row['id']}" for collection, rows in records.items() for row in rows]
 
 
+# Server-type game saves and engine checkpoints (GAME-V3d). The id formats are the
+# same ones cloud/backup_scope.py checks before touching Storage.
+_STATE_INSTALL_ID = re.compile(r"[A-Za-z0-9_-]{1,200}")
+_STATE_GAME_ID = re.compile(r"[A-Za-z0-9_-]{1,100}")
+_STATE_CLASS_ID = re.compile(r"[A-Za-z0-9_.:-]{1,200}")
+
+
+def _game_state_scope(collection, doc_id, row, class_id):
+    """Return the Storage prefix of one state pointer, or None if it cannot be proven.
+
+    The prefix is built only from values that agree with each other: the document
+    id, the ids stored in the document, and the class being deleted. A class id
+    made of dots (a path segment like ``..``) is refused.
+    """
+    if not isinstance(class_id, str) or not _STATE_CLASS_ID.fullmatch(class_id) or ".." in class_id \
+            or class_id.strip(".") == "":
+        return None
+    if row.get("class_id") != class_id or not isinstance(doc_id, str):
+        return None
+    if collection == "serverGameStates":
+        owner = row.get("install_id")
+        pattern, root = _STATE_INSTALL_ID, "server-game-states"
+    else:
+        owner = row.get("game_id")
+        pattern, root = _STATE_GAME_ID, "engines"
+    if not isinstance(owner, str) or not pattern.fullmatch(owner) or doc_id != owner + "__" + class_id:
+        return None
+    return f"{root}/{owner}/{class_id}/"
+
+
+def _expired_game_states(db, class_id, cutoff_iso):
+    """Collect expired game save pointers of one class (Firestore only, no Storage).
+
+    A pointer is expired when its ``updated_at`` is before the cutoff; a save newer
+    than the cutoff, or with a missing or malformed time, is never collected.
+    Pointers whose id and stored values disagree are not collected either and are
+    listed in ``needs_review`` (ids only, never contents).
+    """
+    result = {"serverGameStates": [], "engineStates": [], "engineLeases": [], "needs_review": []}
+    for collection in ("serverGameStates", "engineStates"):
+        for snap in db.collection(collection).where("class_id", "==", class_id).stream():
+            row = snap.to_dict() or {}
+            prefix = _game_state_scope(collection, snap.id, row, class_id)
+            if prefix is None:
+                result["needs_review"].append({"collection": collection, "id": snap.id, "reason": "id_mismatch"})
+                continue
+            if not _is_before_retention_cutoff(row.get("updated_at"), cutoff_iso):
+                continue
+            result[collection].append({"id": snap.id, "prefix": prefix})
+            if collection == "engineStates":
+                lease = db.collection("engineLeases").document(snap.id).get()
+                if lease.exists and (lease.to_dict() or {}).get("class_id") == class_id:
+                    result["engineLeases"].append({"id": snap.id})
+    return result
+
+
+def _game_state_record_ids(records):
+    return [f"{collection}:{row['id']}" for collection in ("serverGameStates", "engineStates", "engineLeases")
+            for row in records[collection]]
+
+
 class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, EvaluationAILiveWorkflowMixin, EvaluationAIMixin, EvaluationMediaMixin, EvaluationAIWorkflowMixin, EvaluationGrowthMixin):
     """Composes Phase 4 evaluation workflows while keeping shared data and auth state.
     """
@@ -267,6 +329,70 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             # A concurrent retry may have removed the same object already.
             if blob.exists():
                 raise
+
+    def _delete_retention_object(self, name):
+        """Delete one Storage object by full name; a missing object is not an error.
+
+        Same failure handling as ``_delete_retention_blob`` (which is fixed to the
+        ``media/`` prefix): a failed delete is raised unless the object is gone.
+        Returns True when this call deleted it.
+        """
+        blob = self.bucket.blob(name)
+        if not blob.exists():
+            return False
+        try:
+            blob.delete()
+        except Exception:
+            # A concurrent retry may have removed the same object already.
+            if blob.exists():
+                raise
+            return False
+        return True
+
+    def _purge_expired_game_states(self, class_id, cutoff_iso, expired):
+        """Delete the Storage objects of each expired game save, one pointer at a time.
+
+        Every pointer is read again first and must still be this class's and still
+        be older than the cutoff. Objects are listed only under the prefix built from
+        the validated pointer, and a name outside that prefix is never deleted.
+        A pointer whose objects cannot all be deleted is held back (its documents are
+        left for the next run). Returns ``(purged, objects_deleted, held)``; only
+        ``purged`` pointers may have their documents deleted.
+        """
+        purged = {"serverGameStates": [], "engineStates": [], "engineLeases": []}
+        held = []
+        objects_deleted = 0
+        lease_ids = {item["id"] for item in expired["engineLeases"]}
+        for collection in ("serverGameStates", "engineStates"):
+            for item in expired[collection]:
+                snap = self.db.collection(collection).document(item["id"]).get()
+                if not snap.exists:
+                    continue
+                row = snap.to_dict() or {}
+                prefix = item["prefix"]
+                if (_game_state_scope(collection, item["id"], row, class_id) != prefix
+                        or not _is_before_retention_cutoff(row.get("updated_at"), cutoff_iso)):
+                    held.append({"collection": collection, "id": item["id"], "reason": "changed_since_preview"})
+                    continue
+                names = set()
+                if collection == "serverGameStates":
+                    pointers = [row.get("object")]
+                    for retired in row.get("retired_objects") or []:
+                        pointers.append(retired.get("object") if isinstance(retired, dict) else None)
+                    names.update(name for name in pointers if isinstance(name, str) and name.startswith(prefix))
+                try:
+                    names.update(blob.name for blob in self.bucket.list_blobs(prefix=prefix)
+                                 if isinstance(blob.name, str) and blob.name.startswith(prefix))
+                    for name in sorted(names):
+                        if self._delete_retention_object(name):
+                            objects_deleted += 1
+                except Exception:
+                    held.append({"collection": collection, "id": item["id"], "reason": "object_delete_failed"})
+                    continue
+                purged[collection].append(item)
+                if collection == "engineStates" and item["id"] in lease_ids:
+                    purged["engineLeases"].append({"id": item["id"]})
+        return purged, objects_deleted, held
 
     def _complete_retention_storage_cleanup(self, operation_ref, operation):
         failed = []
@@ -762,11 +888,14 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
         expired_diagnostics = _expired_classroom_diagnostic_records(self.db, class_id, cutoff_iso)
         expired_guardian_reports = _expired_guardian_reports(self.db, class_id, cutoff_iso)
         expired_guardian_engagement = _expired_guardian_engagement(self.db, class_id, cutoff_iso)
+        expired_game_states = _expired_game_states(self.db, class_id, cutoff_iso)
 
         preview_hash = retention_deletion_preview_hash(
             class_id, v_ids, orphaned_answers, truly_expired_media, transcript_ids,
             grading_ids, deliberation_ids, version_media_ids, expired_ai_job_ids,
-            _game_content_record_ids(expired_game_content),
+            # Game saves ride in the game-content group: no new hash slot, and the
+            # fingerprint is unchanged when a class has none.
+            _game_content_record_ids(expired_game_content) + _game_state_record_ids(expired_game_states),
             _classroom_diagnostic_record_ids(expired_diagnostics),
             [row["id"] for row in expired_guardian_reports],
             _guardian_engagement_record_ids(expired_guardian_engagement),
@@ -804,6 +933,9 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             "expired_attendance_records_count": len(expired_guardian_engagement["attendanceRecords"]),
             "expired_attendance_changes_count": len(expired_guardian_engagement["attendanceChanges"]),
             "expired_guardian_absence_notices_count": len(expired_guardian_engagement["guardianAbsenceNotices"]),
+            "expired_server_game_states_count": len(expired_game_states["serverGameStates"]),
+            "expired_engine_game_states_count": len(expired_game_states["engineStates"]),
+            "game_state_needs_review_count": len(expired_game_states["needs_review"]),
             "expired_ai_authoring_jobs": [
                 {
                     "job_id": snap.id,
@@ -950,6 +1082,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
         expired_diagnostics = _expired_classroom_diagnostic_records(self.db, class_id, cutoff_iso)
         expired_guardian_reports = _expired_guardian_reports(self.db, class_id, cutoff_iso)
         expired_guardian_engagement = _expired_guardian_engagement(self.db, class_id, cutoff_iso)
+        expired_game_states = _expired_game_states(self.db, class_id, cutoff_iso)
 
         # Deduplicate
         tr_map = {t["id"]: t for t in transcripts_to_delete}
@@ -968,7 +1101,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             class_id, v_ids, ans_map.keys(), truly_orphaned_media_ids, tr_map.keys(),
             g_map.keys(), d_map.keys(), avm_map.keys(),
             (job["id"] for job in ai_jobs_to_delete),
-            _game_content_record_ids(expired_game_content),
+            _game_content_record_ids(expired_game_content) + _game_state_record_ids(expired_game_states),
             _classroom_diagnostic_record_ids(expired_diagnostics),
             [row["id"] for row in expired_guardian_reports],
             _guardian_engagement_record_ids(expired_guardian_engagement),
@@ -995,6 +1128,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             + sum(len(rows) for rows in expired_diagnostics.values())
             + len(expired_guardian_reports)
             + sum(len(rows) for rows in expired_guardian_engagement.values())
+            + sum(len(expired_game_states[key]) for key in ("serverGameStates", "engineStates", "engineLeases"))
         )
         if planned_deletes + 2 > 450:
             raise IdentityError("보존 만료 대상이 한 번에 안전하게 처리할 수 있는 범위를 넘었습니다. 먼저 대상 수를 줄여 다시 검토해 주세요.", 413, "RETENTION_BATCH_TOO_LARGE")
@@ -1041,8 +1175,24 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             "classroom_diagnostics": expired_diagnostics,
             "guardian_reports": expired_guardian_reports,
             "guardian_engagement": expired_guardian_engagement,
+            # Ids and Storage prefixes only. Game save contents are deleted without a
+            # copy: they are runtime state and would otherwise outlive the retention period.
+            "game_states": expired_game_states,
         }
         self._store_retention_backup(backup_bucket, backup_path, backup_content)
+
+        # Objects first, documents later (in the batch below). A pointer whose objects
+        # cannot all be deleted keeps its documents so the next run can retry it.
+        purged_game_states, deleted_game_state_objects, held_game_states = self._purge_expired_game_states(
+            class_id, cutoff_iso, expired_game_states)
+        deleted_game_state_counts = {
+            "server_game_states": len(purged_game_states["serverGameStates"]),
+            "engine_game_states": len(purged_game_states["engineStates"]),
+            "engine_leases": len(purged_game_states["engineLeases"]),
+            "objects": deleted_game_state_objects,
+            "held": len(held_game_states),
+            "needs_review": len(expired_game_states["needs_review"]),
+        }
 
         deleted_versions_cnt = len(expired_versions)
         deleted_answers_cnt = len(answers_to_delete)
@@ -1082,6 +1232,7 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
                 "classroom_diagnostic_events": len(expired_diagnostics["classroomDiagnosticEvents"]),
                 "guardian_reports": len(expired_guardian_reports),
                 "guardian_engagement": deleted_guardian_engagement_counts,
+                "game_states": deleted_game_state_counts,
             },
             "cleanup_attempts": 0,
             "executed": False,
@@ -1124,6 +1275,9 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
         for report in expired_guardian_reports:
             batch.delete(self.db.collection("guardianReports").document(report["id"]))
         for collection, rows in expired_guardian_engagement.items():
+            for row in rows:
+                batch.delete(self.db.collection(collection).document(row["id"]))
+        for collection, rows in purged_game_states.items():
             for row in rows:
                 batch.delete(self.db.collection(collection).document(row["id"]))
         pending_doc = dict(operation_doc, status="pending_storage_cleanup", storage_cleanup_started_at=now)
@@ -1184,6 +1338,9 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
                 "deleted_guardian_reports_count": len(expired_guardian_reports),
                 "deleted_guardian_engagement_counts": deleted_guardian_engagement_counts,
                 "deleted_game_content_counts": deleted_game_content_counts,
+                "deleted_game_state_counts": deleted_game_state_counts,
+                "game_state_held": held_game_states,
+                "game_state_needs_review": expired_game_states["needs_review"],
                 "deleted_classroom_diagnostic_counts": {
                     collection: len(rows) for collection, rows in expired_diagnostics.items()
                 },
@@ -1207,10 +1364,14 @@ class EvaluationMaterialsService(EvaluationExportsMixin, EvaluationOCRMixin, Eva
             "deleted_guardian_reports_count": len(expired_guardian_reports),
             "deleted_guardian_engagement_counts": deleted_guardian_engagement_counts,
             "deleted_game_content_counts": deleted_game_content_counts,
+            "deleted_game_state_counts": deleted_game_state_counts,
+            "game_state_held": held_game_states,
+            "game_state_needs_review": expired_game_states["needs_review"],
             "deleted_classroom_diagnostic_counts": {
                 collection: len(rows) for collection, rows in expired_diagnostics.items()
             },
             "preserved_snapshots": True,
             "preserved_backups": True,
-            "message": f"보존 기한이 지난 자료를 삭제했습니다. 복구 가능한 보호 백업은 {backup_path}에 보관되어 있습니다.",
+            "message": f"보존 기한이 지난 자료를 삭제했습니다. 복구 가능한 보호 백업은 {backup_path}에 보관되어 있습니다."
+                       + (f" 게임 저장본 {len(held_game_states)}건은 지우지 못해 남겼습니다. 다시 실행해 주세요." if held_game_states else ""),
         }
