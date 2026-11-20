@@ -42,6 +42,18 @@ SUBMISSION_COLLECTION = "serverGameSubmissions"
 MODULES_COLLECTION = "gameModules"
 BACKUP_COLLECTION = "gameModuleBackups"
 AUDIT_COLLECTION = "auditLogs"
+# GAME-V4b: Cloud Run services that no install points at any more wait here before they are deleted.
+CLEANUP_COLLECTION = "serverGameServiceCleanup"
+CLEANUP_MIN_AGE_SECONDS = 600            # a room fixes its service address when it opens: give it time
+CLEANUP_IN_USE_DROP_SECONDS = 86400      # still pointed at after a day: it is in use again, forget the entry
+CLEANUP_MAX_ATTEMPTS = 5
+CLEANUP_CLAIM_SECONDS = 300              # a claim younger than this means a delete may be on its way
+CLEANUP_REASONS = {"updated", "uninstalled", "revoked", "rolled_back"}
+CLEANUP_SERVICE_PREFIX = "tg-game-"
+CLEANUP_SERVICE_NAME = re.compile(r"[a-z][a-z0-9-]{0,62}")
+RUNTIME_LABEL_KEY = "thinkgrow-runtime"   # put on every service by v2_service()
+RUNTIME_LABEL_VALUE = "isolated-server-game"
+RUNTIME_ACCOUNT_NAME = "tg-game-runtime"  # service account of the game runtime (render_server_game_template)
 
 REVIEWER_ENV_VAR = "THINKGROW_GAME_PACKAGE_REVIEWER_UIDS"
 ENABLED_ENV_VAR = "THINKGROW_SERVER_GAMES_ENABLED"
@@ -73,6 +85,45 @@ def _now_iso() -> str:
 
 def _install_id(owner_id: str, source_module_id: str) -> str:
     return "server-install-" + hashlib.sha256(f"{owner_id}:{source_module_id}".encode("utf-8")).hexdigest()[:32]
+
+
+def _server_games_enabled() -> bool:
+    return os.environ.get(ENABLED_ENV_VAR, "0") in {"1", "true", "True"}
+
+
+def _parse_iso(value: Any) -> Optional[datetime]:
+    if not isinstance(value, str) or not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(value)
+    except ValueError:
+        return None
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
+
+
+def queue_retired_service(db: Any, service_name: Any, owner_id: Any, module_id: Any, reason: str) -> bool:
+    """Write a service that no install should point at any more into the cleanup list (GAME-V4b).
+
+    Nothing is deleted here. Does nothing while the server game switch is off. The document id is
+    the service name. Returns True when an entry was written.
+    """
+    if not _server_games_enabled() or reason not in CLEANUP_REASONS:
+        return False
+    if not isinstance(service_name, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,200}", service_name):
+        return False
+    db.collection(CLEANUP_COLLECTION).document(service_name).set({
+        "service_name": service_name,
+        "owner_id": owner_id if isinstance(owner_id, str) else None,
+        "module_id": module_id if isinstance(module_id, str) else None,
+        "reason": reason,
+        "queued_at": _now_iso(),
+        "attempts": 0,
+        "last_error_code": None,
+        "blocked_reason": None,
+        "claimed_at": None,
+        "last_checked_at": None,
+    })
+    return True
 
 
 def _storage_flags(storage: Any) -> Dict[str, bool]:
@@ -270,7 +321,7 @@ class ServerGameService:
     # --------------------------------------------------------------------------
     def _is_server_games_enabled(self) -> bool:
         """Check if server games execution and deployment are explicitly enabled."""
-        return os.environ.get(ENABLED_ENV_VAR, "0") in {"1", "true", "True"}
+        return _server_games_enabled()
 
     def _get_reviewer_uids(self) -> Set[str]:
         raw = os.environ.get(REVIEWER_ENV_VAR, "")
@@ -1014,8 +1065,14 @@ class ServerGameService:
         project, region = self._cloud_location()
         if not isinstance(image, str) or not re.fullmatch(re.escape(region + "-docker.pkg.dev/" + project) + r"/[a-z0-9-]+/[a-z0-9/-]+@sha256:[a-f0-9]{64}", image):
             raise IdentityError("승인한 불변 이미지 주소가 올바르지 않습니다.", 409, "BUILD_ARTIFACT_INVALID")
+        # Execution trusts the approved resource limits (approval.resources), not the manifest again.
+        # An approval record without them (older record) falls back to the manifest as before.
+        manifest = doc["manifest"]
+        approved_resources = (doc.get("approval") or {}).get("resources")
+        if isinstance(approved_resources, dict) and approved_resources:
+            manifest = {**manifest, "resources": approved_resources}
         receipt, knative = render_server_game_template(project, region, doc["source_module_id"], image,
-                                                      doc["manifest"], owner_id=owner_id)
+                                                      manifest, owner_id=owner_id)
         spec = v2_service(knative)
         service_name = knative["metadata"]["name"]
         base = f"/v2/projects/{project}/locations/{region}/services/{service_name}"
@@ -1157,6 +1214,11 @@ class ServerGameService:
             updates["withdrawn_at"] = now
         snap.reference.update(updates)
         self._record_audit(actor["id"], "server_game_revoke", snap.id, revocation_record)
+        try:
+            self._queue_revoked_services(snap.id, doc)
+        except Exception as error:  # the revocation itself is already saved
+            self._record_audit("system", "server_game_cleanup_error", snap.id, {"stage": "queue", "error": type(error).__name__})
+        self._sweep_quietly()
         return self._submission_view(actor, snap.id, {**doc, **updates}, reviewer_view=True, detail=True)
 
     # --------------------------------------------------------------------------
@@ -1232,13 +1294,19 @@ class ServerGameService:
             "asset_packs": normalize_asset_packs(approved_permissions.get("asset_packs")),
             # From the approved manifest (pinned by manifest_hash). The room snapshot copies it.
             "storage": _storage_flags(manifest.get("storage")),
-            "previous_version": old_version,
+            # Asking again for the version that is already installed must not turn "previous" into the
+            # current version (that would break the rollback button after a retried install).
+            "previous_version": ((current_doc or {}).get("previous_version") if old_version == version else old_version),
             "installed_at": now,
             "updated_at": now,
         }
 
         module_ref.set(install_data)
+        # The install now points at deployment["service_name"]: take it off the cleanup list, and put the
+        # service it used before there. A failure of the cleanup bookkeeping never fails the install.
+        self._switch_install_service(module_ref, current_doc, install_data, "updated")
         self._record_audit(teacher_id, "server_game_install", install_id, {"submission_id": snap.id, "version": version})
+        self._sweep_quietly()
 
         return {
             "success": True,
@@ -1246,7 +1314,7 @@ class ServerGameService:
             "source_module_id": source_module_id,
             "version": version,
             "status": "installed",
-            "previous_version": old_version,
+            "previous_version": install_data["previous_version"],
         }
 
     def rollback_server_game(self, actor: Dict[str, Any], install_id: str, payload: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
@@ -1290,9 +1358,11 @@ class ServerGameService:
         restored.pop("backed_up_at", None)
 
         module_ref.set(restored)
+        self._switch_install_service(module_ref, current_doc, restored, "rolled_back")
         self._record_audit(teacher_id, "server_game_rollback", clean_install_id, {
             "restored_version": target_version, "from_version": current_doc.get("version")
         })
+        self._sweep_quietly()
 
         return {
             "success": True,
@@ -1300,6 +1370,251 @@ class ServerGameService:
             "restored_version": target_version,
             "status": "installed",
         }
+
+    # --------------------------------------------------------------------------
+    # 7b. Retired Cloud Run service cleanup (GAME-V4b)
+    # --------------------------------------------------------------------------
+    # Every install gets its own service and a new image makes a new service, so old ones pile up
+    # (1,000 per region). A service nobody points at is written to ``serverGameServiceCleanup``
+    # and deleted later by ``sweep_retired_services``. Only the Cloud Run service is deleted: never the
+    # saved game state, the image, the submission or an install document.
+    def _cleanup_audit(self, action: str, target: str, details: Dict[str, Any]) -> None:
+        self._record_audit("system", action, target, details)
+
+    def _cancel_retirement(self, service_name: str) -> bool:
+        """An install is about to use ``service_name``: take its cleanup entry away.
+
+        Returns True when a sweep has claimed the entry a moment ago (a delete may already be on its
+        way), in which case the caller must not keep pointing an install at the service.
+        """
+        ref = self.db.collection(CLEANUP_COLLECTION).document(service_name)
+        snap = ref.get()
+        if not snap.exists:
+            return False
+        claimed = _parse_iso((snap.to_dict() or {}).get("claimed_at"))
+        if claimed and (datetime.now(timezone.utc) - claimed).total_seconds() < CLEANUP_CLAIM_SECONDS:
+            return True
+        ref.delete()
+        return False
+
+    def _switch_install_service(self, module_ref: Any, previous_doc: Optional[Dict[str, Any]],
+                                new_doc: Dict[str, Any], reason: str) -> None:
+        """After an install document was written: new service off the list, previous service on it.
+
+        Order matters (it closes the race with a running sweep): the install document is written first,
+        then the entry is looked at. A sweep checks the install documents *after* it claims the entry, so
+        either it sees this install and leaves the service alone, or this call sees its claim.
+        """
+        if not _server_games_enabled():
+            return
+        new_name = new_doc.get("service_name")
+        old_name = (previous_doc or {}).get("service_name")
+        if isinstance(new_name, str) and new_name:
+            try:
+                in_flight = self._cancel_retirement(new_name)
+            except Exception as error:
+                in_flight = False
+                self._cleanup_audit("server_game_cleanup_error", new_name, {"stage": "cancel", "error": type(error).__name__})
+            if in_flight:
+                if previous_doc is not None:
+                    module_ref.set(previous_doc)
+                else:
+                    module_ref.delete()
+                raise IdentityError("이전 게임 서버를 정리하는 중입니다. 잠시 후 다시 시도해 주세요.",
+                                    409, "SERVER_GAME_CLEANUP_IN_PROGRESS")
+        if isinstance(old_name, str) and old_name and old_name != new_name:
+            try:
+                queue_retired_service(self.db, old_name, new_doc.get("owner_id"), new_doc.get("id"), reason)
+            except Exception as error:
+                self._cleanup_audit("server_game_cleanup_error", old_name, {"stage": "queue", "error": type(error).__name__})
+
+    def _queue_revoked_services(self, submission_id: str, submission: Dict[str, Any]) -> None:
+        """Revocation: the services of every install made from this submission, and its own deployment."""
+        if not _server_games_enabled():
+            return
+        queued = set()
+        for snap in self.db.collection(MODULES_COLLECTION).where("submission_id", "==", submission_id).stream():
+            data = snap.to_dict() or {}
+            name = data.get("service_name")
+            if isinstance(name, str) and name and name not in queued:
+                queued.add(name)
+                queue_retired_service(self.db, name, data.get("owner_id"), data.get("id") or snap.id, "revoked")
+        name = (submission.get("deployment") or {}).get("service_name")
+        if isinstance(name, str) and name and name not in queued:
+            queue_retired_service(self.db, name, submission.get("owner_id"), submission.get("source_module_id"), "revoked")
+
+    def _sweep_quietly(self) -> None:
+        """Run a small sweep at the end of a request; whatever happens, the request's result stays."""
+        try:
+            self.sweep_retired_services(limit=2)
+        except Exception as error:
+            self._cleanup_audit("server_game_cleanup_error", "sweep", {"stage": "sweep", "error": type(error).__name__})
+
+    def _service_users(self, service_name: str) -> Dict[str, List[str]]:
+        """What still points at ``service_name`` (conditions 3 and 4). Reads only."""
+        installs: List[str] = []
+        for snap in self.db.collection(MODULES_COLLECTION).where("service_name", "==", service_name).stream():
+            data = snap.to_dict() or {}
+            if data.get("status") != "installed":
+                continue  # uninstalled: no room can be opened from it
+            source = self.db.collection(SUBMISSION_COLLECTION).document(str(data.get("submission_id") or "-")).get()
+            if source.exists and (source.to_dict() or {}).get("status") == "revoked":
+                continue  # a revoked install cannot open a room any more
+            installs.append(snap.id)
+        deployments: List[str] = []
+        for snap in self.db.collection(SUBMISSION_COLLECTION).where("deployment.service_name", "==", service_name).stream():
+            if (snap.to_dict() or {}).get("status") == "deployed":
+                deployments.append(snap.id)  # the owner's own install may reuse this deployment record
+        rooms: List[str] = []
+        for snap in self.db.collection("gameRooms").where("status", "==", "running").stream():
+            room = snap.to_dict() or {}
+            if (room.get("runtime_snapshot") or {}).get("service_name") == service_name:
+                rooms.append(snap.id)
+        return {"installs": installs, "deployments": deployments, "rooms": rooms}
+
+    def _retirement_verdict(self, entry_id: str, entry: Dict[str, Any], now: datetime) -> Dict[str, Any]:
+        """Conditions 1 to 4. ``verdict``: terminal | young | invalid | in_use | ready."""
+        name = entry.get("service_name")
+        if entry.get("blocked_reason") or int(entry.get("attempts") or 0) >= CLEANUP_MAX_ATTEMPTS:
+            return {"verdict": "terminal", "users": {}}
+        queued = _parse_iso(entry.get("queued_at"))
+        if queued is None or (now - queued).total_seconds() < CLEANUP_MIN_AGE_SECONDS:
+            return {"verdict": "young", "users": {}}                                              # 1
+        if (name != entry_id or not isinstance(name, str) or not name.startswith(CLEANUP_SERVICE_PREFIX)
+                or not CLEANUP_SERVICE_NAME.fullmatch(name)):
+            return {"verdict": "invalid", "users": {}}                                            # 2
+        users = self._service_users(name)
+        if users["installs"] or users["deployments"] or users["rooms"]:                           # 3, 4
+            return {"verdict": "in_use", "users": users, "queued": queued}
+        return {"verdict": "ready", "users": users, "queued": queued}
+
+    def cleanup_status(self) -> List[Dict[str, Any]]:
+        """Waiting entries and whether each could be deleted now (conditions 1 to 4). Reads only."""
+        now = datetime.now(timezone.utc)
+        rows = []
+        for snap in self.db.collection(CLEANUP_COLLECTION).stream():
+            entry = snap.to_dict() or {}
+            verdict = self._retirement_verdict(snap.id, entry, now)
+            queued = _parse_iso(entry.get("queued_at"))
+            rows.append({
+                "service_name": snap.id, "owner_id": entry.get("owner_id"), "module_id": entry.get("module_id"),
+                "reason": entry.get("reason"), "queued_at": entry.get("queued_at"),
+                "age_seconds": int((now - queued).total_seconds()) if queued else None,
+                "attempts": int(entry.get("attempts") or 0), "last_error_code": entry.get("last_error_code"),
+                "blocked_reason": entry.get("blocked_reason"),
+                "verdict": verdict["verdict"], "deletable_now": verdict["verdict"] == "ready",
+                "used_by": verdict["users"],
+            })
+        rows.sort(key=lambda row: str(row["queued_at"] or ""))
+        return rows
+
+    def sweep_retired_services(self, limit: int = 2) -> Dict[str, Any]:
+        """Delete queued Cloud Run services that pass every condition (GAME-V4b 2.).
+
+        Looks at the entries least recently checked first and handles at most ``limit`` of those that are
+        old enough. A delete is only *requested* (no waiting for it to finish). The caller decides what to
+        do with an error from the setup; a single entry's failure is written on the entry.
+        """
+        report: Dict[str, Any] = {"enabled": _server_games_enabled(), "deleted": [], "already_gone": [],
+                                  "waiting": [], "blocked": [], "failed": [], "dropped": []}
+        if not report["enabled"] or not self.cloud_client:
+            return report
+        limit = max(0, min(int(limit), 200))
+        project, region = self._cloud_location()
+        now = datetime.now(timezone.utc)
+        entries = [(snap.id, snap.to_dict() or {}) for snap in self.db.collection(CLEANUP_COLLECTION).stream()]
+        entries.sort(key=lambda item: str(item[1].get("last_checked_at") or item[1].get("queued_at") or ""))
+        handled = 0
+        for entry_id, entry in entries:
+            if handled >= limit:
+                break
+            judged = self._retirement_verdict(entry_id, entry, now)
+            verdict = judged["verdict"]
+            ref = self.db.collection(CLEANUP_COLLECTION).document(entry_id)
+            if verdict in {"terminal", "young"}:
+                continue
+            handled += 1
+            if verdict == "invalid":  # condition 2: a person looks at it, no retry
+                ref.update({"blocked_reason": "SERVICE_NAME_REFUSED", "last_checked_at": _now_iso()})
+                self._cleanup_audit("server_game_service_cleanup_refused", str(entry_id)[:200], {"reason": "SERVICE_NAME_REFUSED"})
+                report["blocked"].append(entry_id)
+                continue
+            if verdict == "in_use":
+                if (now - judged["queued"]).total_seconds() >= CLEANUP_IN_USE_DROP_SECONDS:
+                    ref.delete()  # used again: no longer something to clean up
+                    self._cleanup_audit("server_game_service_cleanup_dropped", entry_id, {"used_by": judged["users"]})
+                    report["dropped"].append(entry_id)
+                else:
+                    ref.update({"last_checked_at": _now_iso()})
+                    report["waiting"].append(entry_id)
+                continue
+            report[self._delete_retired_service(entry_id, entry, ref, project, region)].append(entry_id)
+        return report
+
+    def _delete_retired_service(self, name: str, entry: Dict[str, Any], ref: Any, project: str, region: str) -> str:
+        """Claim, check once more, look at the real service, request the delete. Returns the report bucket."""
+        def release() -> None:
+            try:
+                ref.update({"claimed_at": None, "last_checked_at": _now_iso()})
+            except Exception:
+                pass
+
+        def failed(code: str) -> str:
+            attempts = int(entry.get("attempts") or 0) + 1
+            try:
+                ref.update({"attempts": attempts, "last_error_code": code, "claimed_at": None,
+                            "last_checked_at": _now_iso()})
+            except Exception:
+                pass
+            self._cleanup_audit("server_game_service_cleanup_failed", name, {"error_code": code, "attempts": attempts})
+            return "failed"
+
+        def refused(code: str) -> str:  # conditions 2 and 5: no retry, a person looks at it
+            try:
+                ref.update({"blocked_reason": code, "claimed_at": None, "last_checked_at": _now_iso()})
+            except Exception:
+                pass
+            self._cleanup_audit("server_game_service_cleanup_refused", name, {"reason": code})
+            return "blocked"
+
+        # Claim first, then look at the installs and rooms again. An install that is written after this
+        # point sees the claim (_switch_install_service); one written before is seen here.
+        current = ref.get()
+        claimed = _parse_iso((current.to_dict() or {}).get("claimed_at")) if current.exists else None
+        if not current.exists or (claimed and (datetime.now(timezone.utc) - claimed).total_seconds() < CLEANUP_CLAIM_SECONDS):
+            return "waiting"  # gone, or another sweep is on it
+        ref.update({"claimed_at": _now_iso()})
+        again = self._retirement_verdict(name, entry, datetime.now(timezone.utc))
+        if again["verdict"] != "ready" or not ref.get().exists:
+            release()
+            return "waiting"
+        base = f"/v2/projects/{project}/locations/{region}/services/{name}"
+        try:
+            service = self.cloud_client.optional("run.googleapis.com", base)
+        except Exception as error:
+            return failed(getattr(error, "code", None) or type(error).__name__)
+        if service is None:  # 404: it is gone already
+            ref.delete()
+            self._cleanup_audit("server_game_service_retired", name, {"already_gone": True, "reason": entry.get("reason")})
+            return "already_gone"
+        labels = service.get("labels")
+        if not isinstance(labels, dict) or labels.get(RUNTIME_LABEL_KEY) != RUNTIME_LABEL_VALUE:   # 5
+            return refused("RUNTIME_LABEL_MISSING")
+        template = service.get("template")
+        account = template.get("serviceAccount") if isinstance(template, dict) else None
+        if account != f"{RUNTIME_ACCOUNT_NAME}@{project}.iam.gserviceaccount.com":                  # 5
+            return refused("RUNTIME_ACCOUNT_MISMATCH")
+        if service.get("name") is not None and service.get("name") != base.removeprefix("/v2/"):   # 2
+            return refused("SERVICE_LOCATION_MISMATCH")
+        try:
+            self.cloud_client.request("run.googleapis.com", base, "DELETE")
+        except Exception as error:
+            return failed(getattr(error, "code", None) or type(error).__name__)
+        ref.delete()
+        self._cleanup_audit("server_game_service_retired", name, {"reason": entry.get("reason"),
+                                                                    "owner_id": entry.get("owner_id"),
+                                                                    "module_id": entry.get("module_id")})
+        return "deleted"
 
     # --------------------------------------------------------------------------
     # 8. Scope-Limited, Short-Lived Session Tickets (Gateway Isolation)

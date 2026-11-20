@@ -299,3 +299,16 @@ test('Marketplace: app kind select is cleared when the subtype is not app', () =
   assert.ok(commonChange.indexOf("$('filter-app-kind').value = ''")
     > commonChange.indexOf('materialFilterState('));
 });
+
+test('GAME-V4b: server game install shows progress, locks the button and retries with the same key', () => {
+  assert.match(script, /게임 서버를 준비하는 중입니다\. 1분쯤 걸립니다\./);
+  assert.match(script, /submitButton\.disabled = true/);
+  assert.match(script, /state\.copyAttempt = \{ fingerprint, key: newIdempotencyKey\(\) \}/);
+  assert.match(script, /textContent: '다시 시도'/);
+  assert.match(cloudGamesScript, /게임 서버를 준비하는 중입니다\. 1분쯤 걸립니다\./);
+  assert.match(cloudGamesScript, /const retryBtn=node\('button','다시 시도'\)/);
+  assert.match(cloudGamesScript, /if\(installing\)return;/);
+  // the existing notice is used; no new alert or confirm
+  assert.doesNotMatch(script, /alert\(|confirm\(/);
+  assert.doesNotMatch(cloudGamesScript, /alert\(/);
+});
