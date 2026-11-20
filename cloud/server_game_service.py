@@ -588,6 +588,13 @@ class ServerGameService:
                 "deployment": doc.get("deployment"),
                 "revocation": doc.get("revocation"),
             })
+            # Lets the review screen say up front that a real-name or sharing request from a
+            # non-operator will be refused at approval. Left out when it cannot be read.
+            if is_owner or view["reviewer_view"]:
+                try:
+                    view["owner_is_operator"] = self._is_platform_operator(doc.get("owner_id"))
+                except Exception:
+                    pass
         return view
 
     def _load_submission(self, submission_id: str) -> Tuple[Any, Dict[str, Any]]:

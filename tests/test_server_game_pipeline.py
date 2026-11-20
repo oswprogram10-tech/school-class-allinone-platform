@@ -1617,8 +1617,11 @@ class ServerGamePipelineTests(unittest.TestCase):
         with self.assertRaises(IdentityError) as error:
             self.service.approve_submission(self.teacher_reviewer, submission_id)
         self.assertEqual(error.exception.code, "SERVER_GAME_IDENTITY_OPERATOR_ONLY")
+        # The review screen is told before approval whether the submitter is the operator.
+        self.assertIs(self.service.get_submission(self.teacher_reviewer, submission_id)["owner_is_operator"], False)
 
         self._set_operator(self.teacher_author["id"])
+        self.assertIs(self.service.get_submission(self.teacher_reviewer, submission_id)["owner_is_operator"], True)
         approved = self.service.approve_submission(self.teacher_reviewer, submission_id)
         self.assertEqual(approved["status"], "approved")
         self.assertEqual(approved["approval"]["permissions"]["identity"], "display_name")
