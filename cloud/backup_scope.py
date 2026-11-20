@@ -647,8 +647,9 @@ def server_game_state_source(ident, row):
 
 
 # Collections whose documents pin one private Storage object (path, generation,
-# SHA-256). Both are runtime state: copied into the backup and verified, never
-# written back to operational data by an active restore.
+# SHA-256). Both are runtime state: copied into the backup and verified. An active
+# restore never replays engineStates; serverGameStates is recreated create-only by
+# BackupService._restore_server_game_states (GAME-V3c), never overwritten.
 STATE_SOURCES = {
     "engineStates": engine_state_source,
     "serverGameStates": server_game_state_source,
