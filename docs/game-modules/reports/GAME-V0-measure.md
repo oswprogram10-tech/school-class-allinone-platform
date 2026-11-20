@@ -1,21 +1,24 @@
 # GAME-V0 측정 보고서
 
 카드: `docs/game-modules/tasks/GAME-V0.md`. 계획: `docs/game-modules/server-games-separation-plan-2026-11-20.md` (4-4절, 3-4절 표 4번, 6장 위험 1·2·8).
-이 문서의 측정 1·4와 틀은 Sonnet이 만들었다. 측정 2·3 절은 검수 세션이 채운다.
+측정 1·4와 틀은 Sonnet, 측정 2·3의 스크립트와 실행은 Haiku가 했다. 검수 세션(Fable)이 네 스크립트를 다시 돌려 같은 숫자를 확인하고 측정 2·3 절을 채웠다.
 
 ## 1. 요약
 
 | # | 결론 |
 |---|---|
 | 측정 1 | **부모 중계 설계(경우 c)는 캐시를 탄다.** Chromium에서 샌드박스 iframe이 직접 받으면(a) 같은 문서에서 두 번 받아도 서버에 2번 가고, 페이지를 다시 열거나 브라우저를 껐다 켜도 매번 다시 받는다. 부모 문서가 받으면(b)·부모가 받아 넘기면(c) 처음 1번만 가고 그 뒤는 0번이다. 넘긴 바이트는 원본과 SHA-256이 같다. |
-| 측정 2 | 검수 세션이 채움 |
-| 측정 3 | 검수 세션이 채움 |
+| 측정 2 | LAN 사본 5종은 **크기 한도(파일 수·푼 크기·zip 크기·압축률)를 모두 통과하고 비밀값 패턴 오탐은 0건**이다. 걸리는 것은 세 가지뿐이다: 루트에 `manifest.json`이 없다, 루트에 `package-lock.json`이 없다(alley8·donut·eduworld-3d는 잠금 파일이 아예 없다), 실행용 `.bat` 1개와 `.cmd` 2개가 금지 확장자다. 모두 V6 패키지 도구가 처리할 일이다. |
+| 측정 3 | GLB는 gzip으로 **원본의 14.7%**가 된다(표본 175개, 42.65MB → 6.25MB). 종류별 비율을 전체 자료에 곱하면 1,884MB → 약 270MB(추정). 6단계와 9단계는 차이가 0.1%p라 6단계로 충분하다. 자료 목록은 3.25MB → 0.32MB. |
 | 측정 4 | 학생 30명 + 교사 1명이 게임 하나를 할 때 관문을 동시에 지나는 요청은 **donut 약 35(실측 최대), EduWorld 약 47~62(실측 최대, 15초마다 스트림이 끊기는 서버형 동작 포함), alley8·pico·edu-runner-3d 약 32~35(코드 읽기 추정)**. API 동시 80은 한 학급(EduWorld)~두 학급(donut)이면 찬다. 게임 서비스 상한 100은 한 학급에는 충분하고, 250은 교사 한 명이 학급 4개를 한 서비스로 돌릴 때까지 받는다. |
 
 계획에서 바꿔야 할 것:
 - 6장 위험 8("30명이면 초당 300건이 API를 지난다")은 표현을 고친다. 그 300건은 **이미 열려 있는 31개 연결에 실려 가는 조각**이다(실측: 연결당 초당 9개, 한 조각 약 10KB). 새 요청이 아니라서 동시 요청 수를 늘리지 않는다. 대신 **연결당 약 94KB/s, 학급 전체 약 2.9MB/s의 바이트**가 관문을 지난다(아래 5절). 비용·대역 쪽 문제다.
 - 같은 위험 8에 **15초마다 연결이 끊기는 동작**을 넣는다. 서버형(proxy) 경로의 EduWorld는 15초마다 스트림을 끝내고(`server.cjs`) 화면이 `connect` + `state` + 새 스트림 3건을 다시 보낸다. 학급당 초당 약 6건의 짧은 요청이 늘어난다.
 - 3-4절 표 4번(동시 요청 한도 250)은 근거가 생겼다. 다만 이 250은 **게임 서비스 하나(교사 한 명)의 한도**이고, 위험 2의 **API 동시 80** 문제는 따로 남는다(5절 마지막).
+- 4-7절 비용 추정의 자료 크기를 gzip 뒤 크기(약 270MB, 원본의 14.7%)로 다시 계산한다(4절).
+- V6 패키지 도구가 할 일이 정해졌다: 루트 `manifest.json`, 루트 `package-lock.json`(의존 모듈이 없는 게임도 필요), `.bat`·`.cmd` 제외(3절).
+- V11(EduWorld)에 **실시간 스트림의 바이트를 줄이는 일**을 넣는다. 바뀐 것이 없어도 100ms마다 약 10KB를 31개 연결에 보낸다(5절).
 
 ## 2. 측정 1 — 샌드박스 iframe의 HTTP 캐시
 
@@ -62,15 +65,90 @@ node docs/game-modules/reports/GAME-V0/cache_probe.js --cases c,b,a        # 순
 결과: `tests/tmp_game_v0/cache_probe.json`(커밋하지 않음). `--repo <저장소 루트>`로 다른 작업 폴더를 가리킬 수 있다.
 
 ### 못 잰 것
+- A와 B가 둘 다 `127.0.0.1`(포트만 다름)이라 출처는 다르지만 같은 사이트다. 실서버는 앱 주소와 `storage.googleapis.com`이 서로 다른 사이트다. Chromium의 캐시 구분은 "맨 위 문서의 사이트 + 프레임의 사이트 + 주소"라서 부모가 받는 경우(b·c)의 결과는 달라지지 않을 것으로 보지만, 실제 주소로는 재지 않았다(V5의 브라우저 시험과 V13 예행에서 확인).
 - 실제 Safari(iPad 포함)와 실제 Chromebook. Firefox·WebKit의 브라우저 재시작 후 캐시(위 설명).
 - 서버가 `Cache-Control`을 다르게 줄 때(`no-cache`, 해시 주소가 아닌 경우)와 Cloud Storage 실제 응답 헤더. 이 측정은 로컬 서버 흉내다.
 - 캐시 용량 압박(자료 수백 개를 받을 때 브라우저가 내쫓는지).
 
 ## 3. 측정 2 — LAN 사본을 패키지 검사에 넣기
-검수 세션이 채움
+
+### 방법
+- `pkg_check.py`: 게임마다 지금 API 이미지에 들어가는 폴더(`cloud/Dockerfile` 기준)를 메모리에서 zip으로 묶어 `cloud/server_game_package.py`의 `inspect_server_package`에 넣는다. 게임 파일은 읽기만 한다.
+- zip 안 경로는 최상위 폴더만 영문으로 바꿨다: `교사용_프로그램/<게임>` → `teacher/`, `학생용_프로그램/<게임>` → `student/`, `experiments/eduworld-3d-prototype` → `game/`. `node_modules/`, `.git/`은 뺐다. eduworld-3d는 자료 폴더 `assets/`를 뺐다(이 작업 폴더에 없다).
+- 게임마다 두 번 넣었다: 있는 그대로, 그리고 최소 manifest(`tests/test_server_game_pipeline.py`의 `valid_server_manifest` 형식, 엔진 `node:20`, 진입 명령 `npm start`)를 zip 루트에만 넣어서.
+- `inspect_server_package`는 첫 문제에서 멈추는 항목이 있으므로, 같은 모듈의 상수(`PROHIBITED_EXTENSIONS`, `SENSITIVE_FILENAMES`, `SECRET_SCAN_PATTERNS`)를 가져다 파일마다 전부 셌다. 비밀값 패턴에 걸린 문자열은 출력도 저장도 하지 않는다.
+
+### 결과
+| 게임 | 파일 (한도 500) | 푼 크기 (한도 100MB) | zip (한도 16MB) | 압축률 (한도 10배) | 있는 그대로 | manifest를 넣으면 |
+|---|---|---|---|---|---|---|
+| alley8 | 11 | 0.74MB | 0.19MB | 3.9배 | 거부: manifest 없음 | 거부: 잠금 파일 없음 |
+| donut | 9 | 0.10MB | 0.03MB | 3.1배 | 거부: manifest 없음 | 거부: 잠금 파일 없음 |
+| pico | 9 | 0.12MB | 0.04MB | 3.4배 | 거부: manifest 없음 | 거부: 잠금 파일 없음 |
+| edu-runner-3d | 36 | 0.78MB | 0.24MB | 3.3배 | 거부: `.bat`, manifest 없음 | 거부: `.bat`, 잠금 파일 없음 |
+| eduworld-3d (자료 제외) | 92 | 1.77MB | 0.54MB | 3.3배 | 거부: `.cmd` 2개, manifest 없음 | 거부: `.cmd` 2개, 잠금 파일 없음 |
+
+규칙별로 걸린 파일
+- 금지 확장자: `교사용_프로그램/edu-runner-3d/게임 실행.bat`, `experiments/eduworld-3d-prototype/Open game.cmd`, `experiments/eduworld-3d-prototype/Start classroom.cmd`. 셋 다 LAN에서 더블클릭으로 띄우는 실행 파일이다.
+- 민감한 파일 이름: 0건.
+- 비밀값 패턴: 5종 모두 0건(오탐 없음). 검사기가 도는지는 합성 문자열로 따로 확인했다.
+
+알게 된 것
+- manifest는 zip **루트**의 `manifest.json`만 본다. alley8·donut·pico·edu-runner-3d의 게임 폴더 안에 있는 `manifest.json`은 LAN 모듈용(키가 `$schema`, `schema_version`, `runtime` …)이고 하위 폴더에 들어가므로 패키지 manifest로 읽히지 않는다. eduworld-3d에는 manifest가 없다.
+- 잠금 파일도 **루트**의 `package-lock.json`(또는 `npm-shrinkwrap.json`)만 인정한다. alley8·donut·eduworld-3d는 의존 모듈이 없어 잠금 파일이 아예 없다. pico·edu-runner-3d는 `teacher/` 아래에만 있다. pico는 그 잠금 파일을 루트에 복사해 넣으면(진단용) 검사를 통과했다.
+- 한글 파일 이름(`게임 실행.bat`)은 이름 때문에 걸린 것이 아니라 확장자 때문에 걸렸다.
+
+### 계획에 주는 뜻 (V6·V7~V11)
+- 패키지 도구(V6)는 루트에 `manifest.json`, `package.json`, `package-lock.json`을 두는 배치로 zip을 만들어야 한다. 의존 모듈이 없는 게임도 잠금 파일이 있어야 한다.
+- `.bat`·`.cmd`는 게임 저장소로 옮길 때 넣지 않는다(LAN 사본에만 남는다).
+- 크기 한도는 여유가 크다. 가장 큰 eduworld-3d도 한도의 2%쯤이다.
+
+### 재현 명령
+```
+# 저장소 루트에서. 표준 라이브러리만 쓴다.
+$env:PYTHONIOENCODING='utf-8'
+python docs/game-modules/reports/GAME-V0/pkg_check.py
+```
+결과: `tests/tmp_game_v0/pkg_check.json`(커밋하지 않음). `--repo <저장소 루트>`, `--out <json 경로>`.
+
+### 못 잰 것
+- 게임에 맞춘 실제 manifest(진입 파일, 포트, 상태 확인 경로). 최소 템플릿 하나만 썼다. 검사 함수는 진입 파일이 실제로 있는지 보지 않는다.
+- 빌드 단계(`npm ci --ignore-scripts --omit=dev`)와 컨테이너 실행. 이 측정은 접수 검사까지만이다.
+- eduworld-3d의 자료를 넣은 경우(자료는 묶음으로 따로 나간다. 계획 4장).
 
 ## 4. 측정 3 — GLB gzip 압축률
-검수 세션이 채움
+
+### 방법
+- `glb_gzip.py`: `asset-catalog.json`에서 종류(`category`)별 GLB 목록을 얻어 종류마다 50개를 `random.Random(20261120)`로 뽑았다. terrain은 25개뿐이라 전부. 원본 폴더(`thinkgrow-school-apply\experiments\eduworld-3d-prototype\assets`)는 읽기만 했다.
+- 파일마다 gzip 6단계와 9단계로 압축해 크기와 시간을 쟀다.
+
+### 결과
+| 종류 | 전체 개수 | 표본 | 원본 | gzip 6단계 | gzip 9단계 | 남는 비율(6단계) | 파일별 최소 / 중앙 / 최대 |
+|---|---|---|---|---|---|---|---|
+| nature | 2,068 | 50 | 27.17MB | 4.46MB | 4.44MB | 16.4% | 12.5% / 17.4% / 25.7% |
+| building | 1,971 | 50 | 7.64MB | 0.76MB | 0.75MB | 10.0% | 8.6% / 10.4% / 12.9% |
+| prop | 1,967 | 50 | 6.50MB | 0.79MB | 0.78MB | 12.2% | 9.8% / 12.5% / 18.5% |
+| terrain | 25 | 25 | 1.34MB | 0.24MB | 0.24MB | 17.7% | 12.7% / 18.4% / 24.6% |
+| 전체 표본 | 6,031 | 175 | 42.65MB | 6.25MB | 6.21MB | 14.7% | 8.6% / 13.1% / 25.7% |
+
+- 압축 시간: 175개에 6단계 0.6초, 9단계 0.8초. 6,070개 전체도 1분 안쪽이다.
+- 자료 목록 `asset-catalog.json`: 3,252,661B → 6단계 321,355B(9.9%), 9단계 306,085B(9.4%).
+- 전체 자료 추정(잰 값 아님): 종류별 전체 크기(nature 1,207MB, building 357MB, prop 314MB)에 종류별 비율을 곱하면 약 198 + 36 + 38 = **약 270MB**(원본 1,884MB의 14%쯤). 정확한 값은 V12의 `build`가 낸다.
+
+### 계획에 주는 뜻 (4장, V12)
+- 4-2절의 "gzip으로 저장"은 효과가 크다. 저장 용량과 내려받는 바이트가 약 1/7이 된다.
+- 6단계와 9단계의 차이가 0.6%라서 6단계를 쓴다.
+- 목록은 종류별로 나누지 않아도 압축하면 0.32MB다. 4-3절의 "목록 나누기"는 받는 바이트보다 화면에서 푸는 시간(JSON 3.25MB) 때문에 할지 말지를 V12에서 다시 본다.
+
+### 재현 명령
+```
+$env:PYTHONIOENCODING='utf-8'
+python docs/game-modules/reports/GAME-V0/glb_gzip.py     # 약 20초
+```
+결과: `tests/tmp_game_v0/glb_gzip.json`(커밋하지 않음). `--assets <자료 폴더>`, `--out <json 경로>`.
+
+### 못 잰 것
+- Brotli, Draco·meshopt 같은 3D 전용 압축(표준 라이브러리에 없고, 화면 쪽 코드가 바뀌어야 한다).
+- 브라우저가 gzip을 푸는 시간. 미리보기 PNG(게임이 쓰지 않는다).
 
 ## 5. 측정 4 — 30명일 때 게임 하나가 잡는 동시 요청
 
