@@ -262,13 +262,13 @@ gcloud iam service-accounts add-iam-policy-binding tg-server-game-ops@<프로젝
 - **되돌리기(모두)**: `THINKGROW_SERVER_GAMES_ENABLED=0`을 3-2와 같은 방법으로 넣거나, 이전 리비전으로 트래픽을 되돌린다. 꺼도 이미 만들어진 Cloud Run 서비스와 설치 기록은 지워지지 않는다. 스위치가 꺼지면 정리(`server_game_cleanup.py`)와 목록 쓰기도 일어나지 않는다(`server-game-cleanup.md`).
 
 ### 3-4. API 동시 요청
-- 지금 값은 **80**이다(계획 1-3절 실서버 읽기. `scripts/firebase_deploy.py`가 `maxInstanceRequestConcurrency`를 80으로 고정해 둔다). 모든 게임 연결이 API를 거친다.
+- 지금 값은 **80**이다(계획 1-3절 실서버 읽기. `scripts/firebase_deploy.py`가 `maxInstanceRequestConcurrency`를 80으로 정했다. GAME-V13b 이후에는 실서버에 더 높은 값이 있으면 그 값을 이어받는다). 모든 게임 연결이 API를 거친다.
 - V0 실측(`docs/game-modules/reports/GAME-V0-measure.md` 5절, 31명 = 교사 1 + 학생 30)
   - donut 최대 35, EduWorld 이동자 15명 47, 30명 모두 이동 62. alley8·pico·edu-runner-3d는 코드 읽기 추정으로 32~35(edu-runner-3d는 31명이 같은 시각에 다시 붙으면 일시적으로 60~100).
   - 같은 5절 5-4: 한 학급이면 80에서 EduWorld는 1학급, 나머지는 2학급이면 찬다. 교사 화면·앱 요청도 같은 80을 쓰므로 실제로는 더 적다.
   - 같은 5절은 "API 동시 요청을 올리는 일을 게임 서비스 한도 250과 같이 해야 의미가 있다"고 하면서도 **어떤 값이 적당한지는 이번 측정만으로 정하지 못한다**고 했다. 계획은 **250을 권한다.**
 - 250으로 올릴 때의 주의(코드·계획에서 확인한 것)
-  - 올린 값은 `scripts/firebase_deploy.py deploy`를 다시 돌리면 **80으로 돌아온다**(`maxInstanceRequestConcurrency: 80`이 고정돼 있다). 배포를 할 때마다 다시 올려야 한다. 이 코드를 고치는 일은 이 문서의 범위 밖이다(보고에 남김).
+  - 올린 값은 `scripts/firebase_deploy.py deploy`를 다시 돌려도 **유지된다**(GAME-V13b). 배포가 지금 실서버 서비스의 `maxInstanceRequestConcurrency`를 읽어, 정수이고 80 이상 1000 이하이면 그 값을 쓰고, 아니면(읽지 못함, 서비스가 아직 없음, 범위 밖, 80 미만) 80을 쓴다. 배포 출력에 "동시 요청: N (실서버 값을 이어받음 / 기본값)" 한 줄이 나오니 확인한다. 낮추려면 80 미만은 이어받지 않으므로 80이 최저다. 값을 **처음 올리는 방법**(아래 gcloud 옵션)은 그대로 "확인 필요"다.
   - API는 CPU 1, 메모리 2Gi다(`firebase_deploy.py`). 연결 수백 개를 CPU 1대가 중계할 수 있는지는 **재지 않았다**(V0는 로컬 측정, 실제 Cloud Run은 못 쟀다). **확인 필요**. 예행(5절)에서 31명 규모로 돌려 보고, 응답이 느려지면 값을 낮춘다.
   - 올리는 gcloud 옵션(`--concurrency` 등)은 저장소에서 쓰인 적이 없다. **확인 필요**.
 - **인스턴스 수(`maxScale`)는 올리지 않는다(지금은).** 5종이 모두 은퇴하기 전에는 엔진 게임이 API 컨테이너 안의 자식 프로세스로 돈다. 인스턴스가 둘이면 엔진 방이 인스턴스마다 갈린다. 엔진을 API 이미지에서 빼는 일(V15)이 끝난 뒤에 올린다. 그때 알아 둘 것(코드·계획 확인)
@@ -322,7 +322,8 @@ Get-FileHash -Algorithm SHA256 dist/server/tg-server-example-1.0.0.zip
 | 배포 | 검토자 | 같은 상세 → "운영자 격리 배포" | "격리된 Cloud Run 샌드박스에 배포" |
 
 - 검토자는 **제출자 본인이 아니어야** 한다(본인 제출물은 검토 버튼이 나오지 않는다).
-- **검토 화면은 신청한 실명 권한(`identity`)·화면 권한(`ui`)·자료 묶음(`asset_packs`)·나눔 권한(`content_sharing`)을 보여 주지 않는다**(`cloud/site/cloud-games.js`의 제출 상세는 엔진·포트·진입점·자원 한도·다이제스트만 보인다). 그래서 6절의 게임별 표와 대조하려면 검토자가 직접 한다: (1) 상세 화면의 "ZIP SHA-256"이 5-1에서 계산한 값과 같은지 본다. (2) 그 zip을 풀어 루트의 `manifest.json`에서 `permissions`, `ui`, `asset_packs`를 읽는다. (3) 표와 다르면 "이 제출을 거절"한다.
+- **검토 화면의 "이 게임이 신청한 것"을 6-1절의 표와 대조한다**(GAME-V13b). 제출 상세와 제출 전 검사 결과에 실명(`identity`)·화면 권한(`ui`)·자료 묶음(`asset_packs`)·나눔 권한(`content_sharing`)·연결 유지 시간·데이터 보관이 말로 나오고, 빌드 승인·최종 승인 버튼 바로 위에 한 줄 요약이 한 번 더 나온다. 순서: (1) 상세 화면의 "ZIP SHA-256"이 5-1에서 계산한 값과 같은지 본다. (2) "이 게임이 신청한 것"을 6-1절의 표와 대조한다. (3) 표와 다르면 "이 제출을 거절"한다. 화면이 이상해 보이면 대안으로 그 zip을 풀어 루트의 `manifest.json`에서 `permissions`, `ui`, `asset_packs`를 직접 읽어도 된다.
+- 실명과 나눔을 신청한 게임은 운영자가 낸 게임만 최종 승인된다. 화면은 제출자가 운영자인지 알지 못하므로(서버 응답에 그 정보가 없다) 그 두 줄 옆에 "운영자가 낸 게임만 승인됩니다."만 보여 준다. 운영자가 아닌 계정이 낸 것을 승인하면 서버가 거부한다.
 - 공개로 제출하고 권리 확인을 했으면 배포가 끝날 때 **마켓에 자동 게시**된다(`cloud/server_game_service.py`의 `deploy_submission`). 비공개로 냈다면 제출 상세의 "마켓플레이스에 공개 전환"을 게시자 계정으로 누른다(권리·개인정보 확인 두 가지가 필요하다).
 - 이 단계에서 5분이 넘는 시간이 걸릴 수 있다(빌드 제한 시간은 코드에서 600초). 빌드나 배포가 실패하면 상세 화면에 사유가 나온다.
 - **되돌리는 방법**: 검토자 계정으로 같은 상세의 "이 제출의 승인/배포 철회"(사유 필요). 회수하면 그 제출물에서 나온 설치와 서비스가 정리 대기 목록에 적힌다(`server-game-cleanup.md`).
@@ -371,7 +372,7 @@ python -B scripts/server_game_cleanup.py --status
 순서가 **donut → pico → alley8 → edu-runner-3d → eduworld-3d**인 이유: 쉬운 것부터이고, eduworld-3d는 4절(자료 버킷)이 끝나 있어야 하며, edu-runner-3d는 의존 모듈(`socket.io`)이 있어 빌드 경로를 가장 많이 쓴다. 한 게임을 끝까지 하고 다음 게임으로 간다. **한 게임씩** 한다.
 
 ### 6-1. 게임별로 확인할 신청 내용
-게임 저장소 `server-games/<폴더>/game.json`의 값이다. 5-2에서 검토자가 zip 안 `manifest.json`과 대조한다. `permissions.content_sharing`은 5종 모두 **없다**(S3·S4가 끝나야 생긴다. 7절).
+게임 저장소 `server-games/<폴더>/game.json`의 값이다. 5-2에서 검토자가 검토 화면의 "이 게임이 신청한 것"과 대조한다(화면이 이상할 때만 zip 안 `manifest.json`을 직접 연다). `permissions.content_sharing`은 5종 모두 **없다**(S3·S4가 끝나야 생긴다. 7절).
 
 | 게임 id(폴더) | 통신 | `identity`(실명) | `ui`(화면 권한) | `asset_packs` | `storage.persists_data` | `timeout_seconds` / `max_concurrency` |
 |---|---|---|---|---|---|---|

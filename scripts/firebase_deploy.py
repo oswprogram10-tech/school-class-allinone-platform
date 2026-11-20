@@ -515,6 +515,19 @@ def route_to_ready_revision(client, service_path, expected_image, timeout=900):
         time.sleep(3)
 
 
+DEFAULT_REQUEST_CONCURRENCY = 80
+MAX_REQUEST_CONCURRENCY = 1000
+
+
+def inherited_request_concurrency(existing):
+    """Keep an operator-raised concurrency (80..1000); anything else falls back to 80."""
+    value = ((existing or {}).get("template") or {}).get("maxInstanceRequestConcurrency") if isinstance(existing, dict) else None
+    in_range = isinstance(value, int) and not isinstance(value, bool)
+    if in_range and DEFAULT_REQUEST_CONCURRENCY <= value <= MAX_REQUEST_CONCURRENCY:
+        return value, True
+    return DEFAULT_REQUEST_CONCURRENCY, False
+
+
 def deploy(client, activate=False, runtime_policy=None):
     state = load_state()
     if not state.get("image"):
@@ -523,9 +536,11 @@ def deploy(client, activate=False, runtime_policy=None):
     base = f"/v2/projects/{PROJECT}/locations/{REGION}/services/{SERVICE}"
     existing = client.optional("run.googleapis.com", base)
     env = merge_environment(existing, state, PROJECT, activate, runtime_policy)
+    concurrency, inherited = inherited_request_concurrency(existing)
+    log(f"동시 요청: {concurrency} (" + ("실서버 값을 이어받음" if inherited else "기본값") + ")")
     body = {"description": "Thinkgrowing online classroom", "ingress": "INGRESS_TRAFFIC_ALL",
             "scaling": {"minInstanceCount": 0, "maxInstanceCount": 1},
-            "template": {"serviceAccount": RUNTIME, "maxInstanceRequestConcurrency": 80,
+            "template": {"serviceAccount": RUNTIME, "maxInstanceRequestConcurrency": concurrency,
                 "timeout": "3600s", "scaling": {"minInstanceCount": 0, "maxInstanceCount": 1},
                 "containers": [{"image": state["image"], "ports": [{"containerPort": 8080}], "env": env,
                     "resources": {"limits": {"cpu": "1", "memory": "2Gi"}, "cpuIdle": True, "startupCpuBoost": False},
