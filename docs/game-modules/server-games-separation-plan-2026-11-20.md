@@ -343,6 +343,8 @@ EduWorld 실시간 스트림 (V0에서 새로 알게 됨, 자료보다 크다):
   - 세션 id별로 `authorize` 결과를 3초 보관한다. 실패는 보관하지 않는다. 최대 2,000건, 넘으면 오래된 것부터 버린다.
   - ID 토큰도 결과에 들어 있으므로 3초 넘게 쓰지 않는다.
   - 이미 열린 연결의 5초 재확인은 캐시를 거치지 않고 직접 부른다(방 닫힘을 놓치지 않게).
+  - (V1 검수에서 더함) 관문은 그대로 흘려보내는 응답을 누적 64MB에서 끊는다. SSE도 여기에 걸려서 EduWorld는 10분쯤마다 끊긴다. `text/event-stream` 응답은 이 누적 한도에서 뺀다.
+  - (V1 검수에서 더함) V1부터 세션 문서(`serverGameSessions`)에 표시 이름이 들어간다. 백업 범위(`cloud/backup_scope.py`)의 분류를 맞춘다.
 - 시험: 3초 안의 요청 100개에 `authorize` 호출 1번, 방을 닫으면 5초 안에 연결이 끊기고 새 요청이 3초 안에 거부되는지.
 - 건드리지 말 것: `authorize_gateway`의 검사 내용.
 - 사용자 할 일: 없음.
@@ -598,3 +600,4 @@ EduWorld 실시간 스트림 (V0에서 새로 알게 됨, 자료보다 크다):
 - 2026-11-20: 모델 배정(Fable 검수, Opus·Sonnet·Haiku 구현)을 5장에 추가(사용자 지시). V7~V10을 2~3개씩 동시에 하는 것으로 바꿈.
 - 2026-11-20: 구현 시작(사용자 지시). 최신 main(2a1d67e5)을 병합. **V0 끝남**: 부모 중계가 캐시를 탐(Chromium), LAN 사본은 크기·비밀값 검사를 통과하고 manifest·잠금 파일·`.bat`/`.cmd`만 걸림, GLB는 gzip으로 14.7%, 31명일 때 동시 요청은 donut 35·EduWorld 47~62. 이 결과로 3-4절 4번(250 확정), 4-1·4-2·4-4·4-7절, V6·V11 카드, 위험 1·2·8을 고침. EduWorld 실시간 스트림의 바이트(수업 한 번에 4~7GB)를 새로 알게 되어 V11에 줄이는 일을 넣음.
 - 2026-11-20: **V12 끝남**(도구 `scripts/eduworld_asset_pack.py`, 실행 설명서 `docs/game-modules/runbooks/eduworld-asset-pack.md`). 실제 자료 build: GLB 6,070개(목록 6,031 + 목록 밖 39) → 고유 조각 6,059개, 1,882.6MiB → 276.0MiB(14.7%), 8분 24초. 목록은 `libraryGroup` 열로 13조각. 공개 읽기 역할을 `objectViewer`에서 `legacyObjectReader`로 고침(목록 보기를 막으려면).
+- 2026-11-20: **V1 끝남**(Opus, `db3471e0`, 통합 브랜치에 병합). manifest `permissions.identity`·`ui`, 실명은 운영자(`gamePlatform/builtinProducts.owner_id`)가 낸 게임만 승인, context에 `display_name` 항상 포함, iframe 권한은 고정 표, 실시간 게임 제한 시간 3600초, 동시 250, `/__thinkgrow/` 차단. 검수: 서버형 게임 시험 57개·관문 시험·브라우저 시험(전체 화면·포인터 잠금·alert) 다시 돌려 통과. 남긴 것: `_deploy_runtime`이 승인 기록이 아니라 manifest의 `resources`를 읽음(V4에서 볼 것), 누적 64MB 한도와 세션 문서의 이름은 V2 카드에 넣음.
