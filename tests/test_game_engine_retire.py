@@ -37,6 +37,7 @@ class RetireBase(BuiltinProductBase):
         self.identity._teacher_profile.return_value = TEACHER_B
         self.identity._student_profile.return_value = (STUDENT, None)
         self.bridge = EngineBridge(self.identity, self.games)
+        self.bridge.RETIRED_CACHE_SECONDS = 0  # these tests flip the switch and look at once
         env = mock.patch.dict(os.environ, {"THINKGROW_ENGINE_ORIGIN": "https://engine.example"})
         env.start()
         self.addCleanup(env.stop)
@@ -198,6 +199,35 @@ class RetireDonutTests(RetireBase):
         self.games.stop_game(TEACHER_B, "donut", {"class_id": CLASS_B})
         self.assertEqual(self.room_doc("donut")["status"], "stopped")
         self.assertNotIn("donut", self.listed_ids())
+
+    def test_the_engine_check_reads_the_switch_once_per_cache_window(self):
+        # The engine gateway authorizes every proxied request: the switch must not cost a read each time.
+        self.engine_room("alley8")
+        self.bridge.RETIRED_CACHE_SECONDS = 5.0
+        reads = []
+        with mock.patch("cloud.engine_bridge._load_builtin_config",
+                        side_effect=lambda db: reads.append(1) or {"retired_engines": []}):
+            with mock.patch("cloud.engine_bridge.time.monotonic", return_value=100.0):
+                for _ in range(50):
+                    self.assertEqual(self.bridge._scope(TEACHER_B, "alley8", CLASS_B)["status"], "running")
+            self.assertEqual(len(reads), 1)
+            with mock.patch("cloud.engine_bridge.time.monotonic", return_value=104.9):
+                self.bridge._scope(TEACHER_B, "alley8", CLASS_B)
+            self.assertEqual(len(reads), 1)
+            with mock.patch("cloud.engine_bridge.time.monotonic", return_value=105.0):
+                self.bridge._scope(TEACHER_B, "alley8", CLASS_B)
+            self.assertEqual(len(reads), 2)
+        # After the window a retired game is refused; a failed read is raised and nothing stale is served.
+        with mock.patch("cloud.engine_bridge._load_builtin_config", return_value={"retired_engines": ["alley8"]}):
+            with mock.patch("cloud.engine_bridge.time.monotonic", return_value=200.0):
+                self.assertEqual(self.error_of(self.bridge._scope, TEACHER_B, "alley8", CLASS_B), RETIRED)
+        with mock.patch("cloud.engine_bridge._load_builtin_config", side_effect=RuntimeError("firestore down")):
+            with mock.patch("cloud.engine_bridge.time.monotonic", return_value=300.0):
+                with self.assertRaises(RuntimeError):
+                    self.bridge._scope(TEACHER_B, "alley8", CLASS_B)
+        with mock.patch("cloud.engine_bridge._load_builtin_config", return_value={}):
+            with mock.patch("cloud.engine_bridge.time.monotonic", return_value=300.5):
+                self.assertEqual(self.bridge._scope(TEACHER_B, "alley8", CLASS_B)["status"], "running")
 
     def test_restoring_opens_the_engine_route_again(self):
         self.engine_room("donut")
