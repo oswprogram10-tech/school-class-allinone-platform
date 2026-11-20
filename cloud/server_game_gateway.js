@@ -16,6 +16,11 @@ const PRIVATE_SEGMENT = '__thinkgrow';
 // Per-socket idle limit for proxied requests; matches the longest approved run
 // (resources.timeout_seconds 3600 for realtime transports).
 const PROXY_IDLE_MS = 3600 * 1000;
+// Successful authorize results are reused for this long, per (session id, session value).
+const AUTH_CACHE_MS = 3000;
+const AUTH_CACHE_MAX = 2000;
+// Cumulative limit for responses that are piped through unchanged (event streams are exempt).
+const MAX_PIPED_BYTES = 64 * 1024 * 1024;
 function flag(ui,key){return !!ui&&typeof ui==='object'&&Object.prototype.hasOwnProperty.call(ui,key)&&ui[key]===true;}
 function sandboxTokens(ui){return [BASE_SANDBOX,...UI_SANDBOX.filter(([key])=>flag(ui,key)).map(([,token])=>token)].join(' ');}
 function frameAllow(ui){return flag(ui,'fullscreen')?UI_FULLSCREEN_ATTRS:'';}
@@ -66,7 +71,7 @@ function shim(prefix, context) {
   const E=window.EventSource;if(E)window.EventSource=class extends E{constructor(u,i={}){super(url(u),{...i,withCredentials:false});}};
   })();`;
 }
-function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstream=false}) {
+function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstream=false, authCacheMs=AUTH_CACHE_MS, authCacheMax=AUTH_CACHE_MAX, maxPipedBytes=MAX_PIPED_BYTES, now=Date.now}) {
   const activeSockets=new Set();
   function upstream(ctx) {
     const target = new URL(ctx.origin);
@@ -75,9 +80,62 @@ function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstrea
         !(allowLocalUpstream&&target.protocol==='http:'&&target.hostname==='127.0.0.1')) throw Error('Unapproved runtime origin');
     return target;
   }
-  async function authorize(req,target) {
+  function checkOrigin(req) {
     if(req.headers.origin && !['null',origin].includes(req.headers.origin)) {const e=Error('허용되지 않은 게임 접속입니다.');e.status=403;throw e;}
-    return call('authorize',{session_id:target.id,session:target.session});
+  }
+  // Authorization cache. The key holds BOTH the session id and the session value, so a request
+  // with a wrong session value can never receive another session's result. Only successes are
+  // kept, for authCacheMs counted from the moment the answer arrived. The stored result holds an
+  // ID token: it is never logged and never served past its lifetime. Callers only read it.
+  // Map order is insertion order, and every store re-inserts, so the oldest entries come first.
+  const cache=new Map(),pending=new Map();
+  const cacheKey=target=>target.id+':'+target.session;
+  function forget(key){cache.delete(key);pending.delete(key);}
+  function remember(key,value) {
+    if(!(authCacheMs>0))return;
+    const at=now();
+    cache.delete(key);
+    for(const [oldKey,entry] of cache){if(at-entry.at<authCacheMs)break;cache.delete(oldKey);}
+    cache.set(key,{value,at});
+    while(cache.size>authCacheMax)cache.delete(cache.keys().next().value);
+  }
+  function fresh(key) {
+    const entry=cache.get(key);
+    if(!entry)return null;
+    if(now()-entry.at>=authCacheMs){cache.delete(key);return null;}
+    return entry.value;
+  }
+  function ask(target,key) {
+    const request=Promise.resolve().then(()=>call('authorize',{session_id:target.id,session:target.session})).then(value=>{
+      if(pending.get(key)===request){pending.delete(key);remember(key,value);}
+      return value;
+    },failure=>{
+      if(pending.get(key)===request)pending.delete(key);
+      cache.delete(key);
+      throw failure;
+    });
+    return request;
+  }
+  async function authorize(req,target) {
+    checkOrigin(req);
+    if(!(authCacheMs>0))return call('authorize',{session_id:target.id,session:target.session});
+    const key=cacheKey(target),hit=fresh(key);
+    if(hit)return hit;
+    // Requests that arrive while a check for the same key is running wait for that one answer.
+    let request=pending.get(key);
+    if(!request){request=ask(target,key);pending.set(key,request);}
+    return request;
+  }
+  // Re-check of an already open connection: never served from the cache, so a closed room is
+  // noticed. A failure also drops the cache entry so the next new request is refused at once.
+  async function recheck(req,target) {
+    checkOrigin(req);
+    const key=cacheKey(target);
+    try {
+      const value=await call('authorize',{session_id:target.id,session:target.session});
+      remember(key,value);
+      return value;
+    }catch(e){forget(key);throw e;}
   }
   function headers(req,ctx,target,ws=false) {
     const result={};for(const [key,value]of Object.entries(req.headers))if(ALLOWED.has(key))result[key]=value;
@@ -159,9 +217,9 @@ function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstrea
               else value=value.replace(/((?:from\s*|import\s*)['"])\/(?!\/)/g,'$1'+target.prefix+'/').replace(/(\bimport\s*\(\s*['"])\/(?!\/)/g,'$1'+target.prefix+'/');
               res.writeHead(r.statusCode,h);res.end(value);
             });
-          }else {let total=0;r.on('data',chunk=>{total+=chunk.length;if(total>64*1024*1024)r.destroy(Error('Runtime response too large'));});res.writeHead(r.statusCode,h);r.pipe(res);}
+          }else {let total=0;const stream=/^\s*text\/event-stream(?:[;\s]|$)/i.test(type);if(!stream)r.on('data',chunk=>{total+=chunk.length;if(total>maxPipedBytes)r.destroy(Error('Runtime response too large'));});res.writeHead(r.statusCode,h);r.pipe(res);}
           r.on('error',()=>error(res,502,'게임 응답을 받지 못했습니다.'));
-          let checking=false;const timer=setInterval(async()=>{if(checking)return;checking=true;try{await authorize(req,target);}catch{r.destroy();res.destroy();}finally{checking=false;}},5000);
+          let checking=false;const timer=setInterval(async()=>{if(checking)return;checking=true;try{await recheck(req,target);}catch{r.destroy();res.destroy();}finally{checking=false;}},5000);
           res.on('close',()=>{clearInterval(timer);r.destroy();});
         }catch{r.destroy();error(res,502,'게임 응답을 확인하지 못했습니다.');}
       });
@@ -185,12 +243,12 @@ function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstrea
         socket.write(result.join('\r\n')+'\r\n\r\n');
         if(upstreamHead.length)socket.write(upstreamHead);if(head.length)peer.write(head);
         socket.pipe(peer).pipe(socket);
-        let checking=false;const timer=setInterval(async()=>{if(checking)return;checking=true;try{await authorize(req,target);}catch{socket.destroy();}finally{checking=false;}},5000);
+        let checking=false;const timer=setInterval(async()=>{if(checking)return;checking=true;try{await recheck(req,target);}catch{socket.destroy();}finally{checking=false;}},5000);
         socket.on('close',()=>{activeSockets.delete(socket);clearInterval(timer);peer.destroy();});socket.on('error',()=>peer.destroy());peer.on('error',()=>socket.destroy());peer.on('close',()=>socket.destroy());
       });
       proxy.on('response',r=>{r.resume();socket.destroy();});proxy.on('error',()=>socket.destroy());proxy.on('timeout',()=>proxy.destroy());proxy.end();
     }catch{socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');}
   }
-  return {handle,upgrade,matches:value=>value.startsWith(PREFIX),close:()=>{for(const socket of activeSockets)socket.destroy();}};
+  return {handle,upgrade,matches:value=>value.startsWith(PREFIX),close:()=>{cache.clear();pending.clear();for(const socket of activeSockets)socket.destroy();}};
 }
 module.exports={createServerGameGateway,route,isPrivatePath,sandboxTokens,frameAllow};

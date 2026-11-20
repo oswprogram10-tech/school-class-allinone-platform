@@ -12,6 +12,13 @@ from cloud import backup_manifest as M
 from cloud.identity import IdentityError
 
 
+class ServerGameSessionScopeTests(unittest.TestCase):
+    def test_session_documents_carry_display_names_and_are_classified_as_student_work(self):
+        rule = S.rule_for("serverGameSessions")
+        self.assertEqual((rule.privacy, rule.links[0][1], rule.runtime), ("student_work", "class_id", True))
+        self.assertNotIn("serverGameSessions", __import__("cloud.backup_service", fromlist=["x"]).RESTORE_COLLECTIONS)
+
+
 class ModuleBackupScopeTests(unittest.TestCase):
     def setUp(self):
         self.service, self.db, self.backup, self.media = F.build_service()

@@ -219,7 +219,7 @@ COLLECTION_RULES = (
     # Live session state; copied for completeness but never auto-activated on restore.
     CollectionRule("gameScopes", ((WHERE_CLASS, "class_id"),), runtime=True),
     CollectionRule("gameRooms", ((WHERE_CLASS, "class_id"),), runtime=True),
-    CollectionRule("serverGameSessions", ((WHERE_CLASS, "class_id"),), runtime=True,
+    CollectionRule("serverGameSessions", ((WHERE_CLASS, "class_id"),), privacy="student_work", runtime=True,
                    note="one-use game launch tickets and scoped gateway sessions; never reactivated on restore"),
     CollectionRule("engineStates", ((WHERE_CLASS, "class_id"),), runtime=True, storage=True,
                    note="checkpoint document plus its exact private Storage object generation and SHA-256"),

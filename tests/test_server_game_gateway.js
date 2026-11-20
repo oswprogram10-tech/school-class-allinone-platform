@@ -34,7 +34,7 @@ test('remote game gateway proxies actual assets, JSON and WebSockets with scoped
   const gateway=http.createServer((req,res)=>handler.handle(req,res).then(done=>{if(!done){res.writeHead(404);res.end();}}));
   gateway.on('upgrade',(req,socket,head)=>handler.upgrade(req,socket,head));
   const origin='http://127.0.0.1:'+await listen(gateway),cookie='tg_server_'+id+'='+session;
-  handler=createServerGameGateway({origin,hostingOrigin:'https://synthetic.invalid',allowLocalUpstream:true,call:async(action,p)=>{
+  handler=createServerGameGateway({origin,hostingOrigin:'https://synthetic.invalid',allowLocalUpstream:true,authCacheMs:0,call:async(action,p)=>{
     if(action==='exchange'){assert.equal(p.ticket,'synthetic-ticket');return {session_id:id,session,entry:'/index.html',ttl:7200,role:exchangeRole,class_id:'synthetic-class'};}
     assert.equal(p.session_id,id);assert.equal(p.session,session);
     if(revoked){const e=Error('revoked');e.status=403;throw e;}
@@ -89,7 +89,7 @@ test('contract v1: iframe capabilities come only from the fixed table, private p
   const gateway=http.createServer((req,res)=>handler.handle(req,res).then(done=>{if(!done){res.writeHead(404);res.end();}}));
   gateway.on('upgrade',(req,socket,head)=>handler.upgrade(req,socket,head));
   const origin='http://127.0.0.1:'+await listen(gateway);
-  handler=createServerGameGateway({origin,hostingOrigin:'https://synthetic.invalid',allowLocalUpstream:true,call:async action=>{
+  handler=createServerGameGateway({origin,hostingOrigin:'https://synthetic.invalid',allowLocalUpstream:true,authCacheMs:0,call:async action=>{
     if(action==='exchange')return {session_id:id,session,entry:'/index.html',ttl:3600,role:'student',class_id:'synthetic-class',...(ui===undefined?{}:{ui})};
     if(switchedOff){const e=Error('서버형 게임 실행이 중지되었습니다.');e.status=403;throw e;}
     return {origin:runtimeOrigin,id_token:'synthetic-id-token',...(ui===undefined?{}:{ui}),
@@ -175,4 +175,128 @@ test('contract v1: iframe capabilities come only from the fixed table, private p
   assert.equal(shimResponse.status,200);assert.match(await shimResponse.text(),/window\.ThinkgrowGame=/);
   const other=await fetch(origin+prefix+'/game/__thinkgrow/state',{headers:{origin:'null'}});assert.equal(other.status,200);await other.text();
   assert.equal(seen.at(-1),'/game/__thinkgrow/state');
+});
+
+// ---- GAME-V2: authorization cache ----
+const GOOD=origin=>({origin,id_token:'synthetic-id-token',context:{class_id:'synthetic-class',role:'student',actor_id:'synthetic-student'}});
+const idA='d'.repeat(32),pathOf=(id,session)=>'/api/games/server-sessions/play/'+id+'/'+session;
+async function rig(t,{options={},runtimeHandler}={}) {
+  const sockets=new Set(),state={calls:[],clock:1000000,grant:()=>true,delay:0};
+  const runtime=http.createServer(runtimeHandler||((req,res)=>{res.writeHead(200,{'Content-Type':'text/html'});res.end('<html><head></head><body>ok</body></html>');}));
+  runtime.on('connection',s=>{sockets.add(s);s.on('close',()=>sockets.delete(s));});
+  const wss=new WebSocket.Server({noServer:true});
+  runtime.on('upgrade',(req,socket,head)=>wss.handleUpgrade(req,socket,head,ws=>{ws.on('message',d=>ws.send('echo:'+d));}));
+  const runtimeOrigin='http://127.0.0.1:'+await listen(runtime);
+  let handler;
+  const gateway=http.createServer((req,res)=>handler.handle(req,res).then(done=>{if(!done){res.writeHead(404);res.end();}}));
+  gateway.on('upgrade',(req,socket,head)=>handler.upgrade(req,socket,head));
+  const origin='http://127.0.0.1:'+await listen(gateway);
+  handler=createServerGameGateway({origin,hostingOrigin:'https://synthetic.invalid',allowLocalUpstream:true,now:()=>state.clock,call:async(action,p)=>{
+    assert.equal(action,'authorize');state.calls.push(p.session_id+':'+p.session);
+    if(state.delay)await new Promise(r=>setTimeout(r,state.delay));
+    if(!state.grant(p)){const e=Error('denied');e.status=403;throw e;}
+    return GOOD(runtimeOrigin);
+  },...options});
+  t.after(async()=>{for(const s of sockets)s.destroy();for(const ws of wss.clients)ws.terminate();wss.close();gateway.closeAllConnections();runtime.closeAllConnections();await Promise.all([new Promise(r=>gateway.close(r)),new Promise(r=>runtime.close(r))]);});
+  const get=async(id,session,path='/index.html')=>{const r=await fetch(origin+pathOf(id,session)+path,{headers:{origin:'null'}});await r.arrayBuffer();return r.status;};
+  return {state,origin,get,handler};
+}
+test('auth cache: 100 requests inside the window and 30 concurrent requests each cost one authorize call',{timeout:20000},async t=>{
+  const session='s'.repeat(43),{state,get}=await rig(t);
+  for(let n=0;n<100;n++)assert.equal(await get(idA,session),200);
+  assert.equal(state.calls.length,1);
+  state.clock+=2999;assert.equal(await get(idA,session),200);assert.equal(state.calls.length,1);
+  // Expired (3000 ms from the answer): asked again, then cached again.
+  state.clock+=1;assert.equal(await get(idA,session),200);assert.equal(state.calls.length,2);
+  assert.equal(await get(idA,session),200);assert.equal(state.calls.length,2);
+  // 30 at once on an expired key: one call shared by all of them.
+  state.clock+=5000;state.delay=60;
+  const statuses=await Promise.all(Array.from({length:30},()=>get(idA,session)));
+  assert.deepEqual(statuses,Array(30).fill(200));assert.equal(state.calls.length,3);
+  // The shared call failing fails every waiter and leaves nothing behind.
+  state.clock+=5000;state.grant=()=>false;
+  const failed=await Promise.all(Array.from({length:30},()=>get(idA,session)));
+  assert.deepEqual(failed,Array(30).fill(403));assert.equal(state.calls.length,4);
+  state.grant=()=>true;state.delay=0;
+  assert.equal(await get(idA,session),200);assert.equal(state.calls.length,5);
+});
+test('auth cache: key is the session id plus the session value; failures are not kept',{timeout:20000},async t=>{
+  const good='g'.repeat(43),other='o'.repeat(43),{state,get}=await rig(t);
+  state.grant=p=>p.session===good;
+  assert.equal(await get(idA,good),200);
+  // Same id, different session value: no hit, refused, and the good entry is unaffected.
+  assert.equal(await get(idA,other),403);assert.equal(state.calls.length,2);
+  assert.equal(await get(idA,other),403);assert.equal(state.calls.length,3);
+  assert.equal(await get(idA,good),200);assert.equal(state.calls.length,3);
+  // A different id with the good session value is also a different key.
+  assert.equal(await get('e'.repeat(32),good),200);assert.equal(state.calls.length,4);
+  // A failure is not stored: once access exists, the very next request passes.
+  state.grant=()=>false;assert.equal(await get(idA,'n'.repeat(43)),403);
+  state.grant=()=>true;assert.equal(await get(idA,'n'.repeat(43)),200);
+});
+test('auth cache: Origin is checked on every request even when the entry is cached',{timeout:20000},async t=>{
+  const session='s'.repeat(43),{state,origin}=await rig(t);
+  const url=origin+pathOf(idA,session)+'/index.html';
+  assert.equal((await fetch(url,{headers:{origin:'null'}})).status,200);
+  const bad=await fetch(url,{headers:{origin:'https://attacker.invalid'}});assert.equal(bad.status,403);await bad.text();
+  assert.equal((await fetch(url,{headers:{origin:'null'}})).status,200);assert.equal(state.calls.length,1);
+});
+test('auth cache never holds more than 2000 entries and drops the oldest first',{timeout:60000},async t=>{
+  const {state,get}=await rig(t);
+  const session=n=>String(n).padStart(43,'x'),shim='/__thinkgrow_gateway.js';
+  for(let n=0;n<2100;n++)assert.equal(await get(idA,session(n),shim),200);
+  assert.equal(state.calls.length,2100);
+  assert.equal(await get(idA,session(2099),shim),200);assert.equal(state.calls.length,2100);
+  assert.equal(await get(idA,session(100),shim),200);assert.equal(state.calls.length,2100);
+  assert.equal(await get(idA,session(0),shim),200);assert.equal(state.calls.length,2101);
+});
+test('auth cache sweeps expired entries and evicts the oldest live one at the limit',{timeout:20000},async t=>{
+  const {state,get}=await rig(t,{options:{authCacheMax:3}});
+  const session=n=>String(n).padStart(43,'x'),shim='/__thinkgrow_gateway.js';
+  for(let n=0;n<3;n++)await get(idA,session(n),shim);
+  await get(idA,session(3),shim);                       // limit 3: entry 0 is evicted
+  assert.equal(state.calls.length,4);
+  await get(idA,session(2),shim);assert.equal(state.calls.length,4);
+  await get(idA,session(0),shim);assert.equal(state.calls.length,5);
+  state.clock+=4000;await get(idA,session(9),shim);      // everything older has expired
+  const before=state.calls.length;
+  await get(idA,session(9),shim);assert.equal(state.calls.length,before);
+  await get(idA,session(2),shim);assert.equal(state.calls.length,before+1);
+});
+test('closing the room cuts open streams and sockets at the 5 s re-check and refuses new requests at once',{timeout:30000},async t=>{
+  const session='s'.repeat(43);
+  const {state,origin,get}=await rig(t,{options:{authCacheMs:600000},runtimeHandler:(req,res)=>{
+    if(req.url==='/sse'){res.writeHead(200,{'Content-Type':'text/event-stream'});res.write('data: 1\n\n');return;}
+    res.writeHead(200,{'Content-Type':'text/html'});res.end('<html><head></head><body>ok</body></html>');
+  }});
+  const stream=await fetch(origin+pathOf(idA,session)+'/sse',{headers:{origin:'null'}});assert.equal(stream.status,200);
+  const reader=stream.body.getReader();await reader.read();
+  const socket=new WebSocket(origin.replace('http:','ws:')+pathOf(idA,session)+'/socket',{headers:{origin:'null'}});
+  t.after(()=>socket.terminate());
+  await new Promise((resolve,reject)=>{socket.once('open',resolve);socket.once('error',reject);});
+  assert.equal(await get(idA,session),200);
+  const callsBefore=state.calls.length;
+  const socketClosed=new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('socket stayed open')),8000);socket.once('close',()=>{clearTimeout(timer);resolve();});});
+  const streamEnded=(async()=>{const timer=setTimeout(()=>reader.cancel().catch(()=>{}),8000);let timedOut=false;try{for(;;){const {done}=await reader.read();if(done)break;}}catch{}finally{clearTimeout(timer);}return 'ended';})();
+  state.grant=()=>false;
+  // Inside the cache window a cached success is still served until a re-check notices.
+  assert.equal(await get(idA,session),200);
+  await socketClosed;assert.equal(await streamEnded,'ended');
+  assert.ok(state.calls.length>callsBefore,'the re-check must reach authorize');
+  // The re-check failure removed the entry: refused straight away, window still open.
+  assert.equal(await get(idA,session),403);
+});
+test('event streams are exempt from the cumulative response limit; other piped responses are not',{timeout:20000},async t=>{
+  const session='s'.repeat(43);
+  const {origin}=await rig(t,{options:{maxPipedBytes:1000},runtimeHandler:(req,res)=>{
+    const type=req.url==='/sse'?'text/event-stream; charset=utf-8':'application/octet-stream';
+    res.writeHead(200,{'Content-Type':type});
+    let left=10;const timer=setInterval(()=>{res.write('x'.repeat(500));if(--left===0){clearInterval(timer);res.end();}},10);
+    res.on('close',()=>clearInterval(timer));
+  }});
+  const sse=await fetch(origin+pathOf(idA,session)+'/sse',{headers:{origin:'null'}});
+  assert.equal((await sse.arrayBuffer()).byteLength,5000);
+  let got=0,cut=false;
+  try{const big=await fetch(origin+pathOf(idA,session)+'/big',{headers:{origin:'null'}}),reader=big.body.getReader();for(;;){const {done,value}=await reader.read();if(done)break;got+=value.length;}}catch{cut=true;}
+  assert.ok(cut||got<5000,'a non-stream response over the limit must be cut (got '+got+')');
 });
