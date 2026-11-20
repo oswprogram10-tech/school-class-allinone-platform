@@ -15,6 +15,7 @@ import unittest
 from unittest.mock import patch
 
 from cloud.identity import IdentityError
+import cloud.server_game_state as state_module
 from cloud.server_game_state import (MAX_STATE_BYTES, STATE_COLLECTION, ServerGameStateService, issue_state_token,
                                      serialize_state, verify_state_token)
 
@@ -225,18 +226,53 @@ class ServerGameStateTests(unittest.TestCase):
         self.assertEqual(self.code(self.save, "boot-one-0001", 99, {"a": "old"}), (409, "SERVER_GAME_STATE_STALE"))
         self.assertEqual(self.load("boot-three-03")["state"], {"a": 3})
 
-    def test_old_body_is_deleted_after_the_pointer_moves(self):
+    def test_a_replaced_body_outlives_the_grace_period_then_is_deleted(self):
+        # A backup pins the body's generation when it plans and copies it a little later, so a
+        # replaced body must still be there for a while.
+        clock = {"now": 1_000_000.0}
+        self.service._clock = lambda: clock["now"]
+        self.a = grant(CLASS_A, now=clock["now"])
         self.load("boot-one-0001")
         self.save("boot-one-0001", 0, {"v": 0})
-        old = self.pointer()["object"]
+        first = self.pointer()["object"]
+        clock["now"] += 10
         self.save("boot-one-0001", 1, {"v": 1})
-        self.assertIn(old, self.bucket.deleted)
-        self.assertNotIn(old, self.bucket.objects)
-        self.assertEqual(list(self.bucket.objects), [self.pointer()["object"]])
+        second = self.pointer()["object"]
+        self.assertIn(first, self.bucket.objects, "the replaced body is kept during the grace period")
+        self.assertEqual([item["object"] for item in self.pointer()["retired_objects"]], [first])
+        clock["now"] += 10
+        self.save("boot-one-0001", 2, {"v": 2})
+        self.assertEqual(set(self.bucket.objects), {first, second, self.pointer()["object"]})
+        # Past the grace period the oldest go, at the next save.
+        clock["now"] += state_module.RETIRED_BODY_GRACE_SECONDS
+        self.save("boot-one-0001", 3, {"v": 3})
+        third = [item["object"] for item in self.pointer()["retired_objects"]]
+        self.assertNotIn(first, self.bucket.objects)
+        self.assertNotIn(second, self.bucket.objects)
+        self.assertIn(first, self.bucket.deleted)
+        self.assertEqual(len(third), 1)
+        self.assertEqual(set(self.bucket.objects), {third[0], self.pointer()["object"]})
         # A failing delete still leaves the save successful.
+        clock["now"] += state_module.RETIRED_BODY_GRACE_SECONDS
         with patch.object(Blob, "delete", side_effect=RuntimeError("storage down")):
-            self.assertTrue(self.save("boot-one-0001", 2, {"v": 2})["changed"])
-        self.assertEqual(self.load("boot-two-0002")["state"], {"v": 2})
+            self.assertTrue(self.save("boot-one-0001", 4, {"v": 4})["changed"])
+        self.assertEqual(self.load("boot-two-0002")["state"], {"v": 4})
+
+    def test_kept_bodies_are_capped_and_foreign_paths_are_never_deleted(self):
+        self.load("boot-one-0001")
+        self.save("boot-one-0001", 0, {"v": 0})
+        key = (STATE_COLLECTION, self.a["key"])
+        # A tampered list: a path outside this class's prefix must not be deleted or kept.
+        self.db.rows[key]["retired_objects"] = [{"object": "engines/donut/c1/" + "a" * 32 + ".json", "at": 0},
+                                                 {"object": "server-game-states/other/x/" + "b" * 32 + ".json", "at": 0},
+                                                 "junk", {"object": 5}]
+        with patch.object(state_module, "RETIRED_BODY_MAX", 3):
+            for rev in range(1, 8):
+                self.save("boot-one-0001", rev, {"v": rev})
+        self.assertFalse([name for name in self.bucket.deleted if not name.startswith("server-game-states/")])
+        self.assertNotIn("server-game-states/other/x/" + "b" * 32 + ".json", self.bucket.deleted)
+        self.assertEqual(len(self.pointer()["retired_objects"]), 3)
+        self.assertEqual(len(self.bucket.objects), 4)
 
     def test_overlapping_saves_keep_the_newest(self):
         self.load("boot-one-0001")

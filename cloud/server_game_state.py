@@ -40,6 +40,11 @@ STATE_COLLECTION = "serverGameStates"
 STATE_OBJECT_PREFIX = "server-game-states/"
 MAX_STATE_BYTES = 12 * 1024 * 1024
 STATE_TOKEN_PURPOSE = "server-game-state"
+# A replaced body stays this long before it is deleted. A backup pins the body's exact
+# generation when it plans and copies it a little later; a game that saves every few seconds
+# would otherwise delete that body under the backup and fail it.
+RETIRED_BODY_GRACE_SECONDS = 10 * 60
+RETIRED_BODY_MAX = 120
 STATE_TOKEN_TTL_SECONDS = 2 * 60 * 60
 MIN_SECRET_LENGTH = 16
 
@@ -268,12 +273,30 @@ class ServerGameStateService:
             raise IdentityError("게임 상태 저장 검증에 실패했습니다.", 503, "SERVER_GAME_STATE_INVALID")
 
         replaced = {}
+        prefix = self._object_prefix(claims)
 
         def save(tx):
             current = check(ref.get(transaction=tx))
-            replaced["object"] = current.get("object")
+            now = self._clock()
+            kept, expired = [], []
+            for item in current.get("retired_objects") or []:
+                name = item.get("object") if isinstance(item, dict) else None
+                at = item.get("at") if isinstance(item, dict) else None
+                if not isinstance(name, str) or not name.startswith(prefix) or name == path:
+                    continue
+                if isinstance(at, (int, float)) and not isinstance(at, bool) and 0 <= now - at < RETIRED_BODY_GRACE_SECONDS:
+                    kept.append({"object": name, "at": at})
+                else:
+                    expired.append(name)
+            old = current.get("object")
+            if isinstance(old, str) and old != path and old.startswith(prefix):
+                kept.append({"object": old, "at": now})
+            while len(kept) > RETIRED_BODY_MAX:
+                expired.append(kept.pop(0)["object"])
+            replaced["expired"] = expired
             tx.update(ref, {"object": path, "generation": blob.generation, "sha256": sha, "bytes": len(raw),
-                            "rev": rev, "digest": reported, "updated_at": self._now()})
+                            "rev": rev, "digest": reported, "updated_at": self._now(),
+                            "retired_objects": kept})
             return current.get("fence")
 
         try:
@@ -281,9 +304,9 @@ class ServerGameStateService:
         except Exception:
             self._delete(path)
             raise
-        old = replaced.get("object")
-        if isinstance(old, str) and old != path and old.startswith(self._object_prefix(claims)):
-            # The pointer no longer names it. A failure here leaves an orphan object only.
+        # Bodies replaced more than the grace period ago. The pointer no longer lists them;
+        # a failure here leaves an orphan object only.
+        for old in replaced.get("expired") or []:
             self._delete(old)
         return {"saved": True, "changed": True, "sha256": sha, "fence": fence}
 
