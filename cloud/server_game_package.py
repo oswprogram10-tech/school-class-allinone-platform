@@ -42,6 +42,18 @@ ALLOWED_ENGINES = ALLOWED_SERVER_ENGINES
 ALLOWED_TRANSPORTS = {"http", "https", "websocket", "wss", "sse"}
 ALLOWED_ROLES = {"teacher", "student"}
 
+# Contract v1 (GAME-V1). Realtime transports may hold one request open for up to an hour.
+REALTIME_TRANSPORTS = {"websocket", "wss", "sse"}
+MAX_TIMEOUT_SECONDS = 300
+MAX_REALTIME_TIMEOUT_SECONDS = 3600
+MAX_CONCURRENCY = 250
+# What the game server receives as the player's name. "display_name" also needs an
+# operator-submitted package (enforced at approval, not here).
+ALLOWED_IDENTITY_MODES = ("alias", "display_name")
+# Iframe capabilities a manifest may request. Booleans only; the gateway maps each key
+# to a fixed sandbox token, so no manifest text ever reaches an HTML attribute.
+UI_PERMISSION_KEYS = ("modals", "pointer_lock", "fullscreen", "downloads")
+
 MAX_SERVER_PACKAGE_BYTES = 16 * 1024 * 1024      # Base64 JSON stays below Cloud Run's HTTP/1 request limit.
 MAX_PACKAGE_SIZE_BYTES = MAX_SERVER_PACKAGE_BYTES
 MAX_SERVER_FILE_COUNT = 500                      # 500 files
@@ -286,6 +298,7 @@ def validate_server_manifest(manifest: Any, archive_files: Optional[Set[str]] = 
 
     # 6. transports
     transports = manifest.get("transports", ["http"])
+    timeout_cap = _timeout_cap(transports)
     if not isinstance(transports, list) or not transports:
         reasons.append("'transports' 필드는 최소 1개 이상의 통신 방식을 포함해야 합니다.")
     else:
@@ -309,6 +322,20 @@ def validate_server_manifest(manifest: Any, archive_files: Optional[Set[str]] = 
                 for r in allowed_roles:
                     if str(r) not in ALLOWED_ROLES:
                         reasons.append(f"지원하지 않는 역할입니다: '{r}' (허용: {ALLOWED_ROLES})")
+            if "identity" in permissions and permissions.get("identity") not in ALLOWED_IDENTITY_MODES:
+                reasons.append("신원 권한('permissions.identity')은 'alias' 또는 'display_name'만 허용됩니다.")
+
+    # 7-1. iframe capabilities (contract v1)
+    if "ui" in manifest:
+        ui = manifest.get("ui")
+        if not isinstance(ui, dict):
+            reasons.append("'ui' 필드는 JSON 객체여야 합니다.")
+        else:
+            for key, value in ui.items():
+                if key not in UI_PERMISSION_KEYS:
+                    reasons.append(f"지원하지 않는 화면 권한입니다: 'ui.{str(key)[:40]}' (허용: {', '.join(UI_PERMISSION_KEYS)})")
+                elif not isinstance(value, bool):
+                    reasons.append(f"화면 권한 'ui.{key}' 값은 true 또는 false여야 합니다.")
 
     # 8. resource limits
     resources = manifest.get("resources")
@@ -324,13 +351,13 @@ def validate_server_manifest(manifest: Any, archive_files: Optional[Set[str]] = 
             if not mem_ok:
                 reasons.append(mem_err or "메모리 한도 오류")
 
-            to_ok, _, to_err = _safe_int_bound(resources.get("timeout_seconds"), 300, 1, 300, "타임아웃('resources.timeout_seconds')")
+            to_ok, _, to_err = _safe_int_bound(resources.get("timeout_seconds"), 300, 1, timeout_cap, "타임아웃('resources.timeout_seconds')")
             if not to_ok:
-                reasons.append(to_err or "타임아웃 한도 초과 (최대 300초)")
+                reasons.append(to_err or f"타임아웃 한도 초과 (최대 {timeout_cap}초)")
 
-            conc_ok, _, conc_err = _safe_int_bound(resources.get("max_concurrency"), 80, 1, 100, "동시성('resources.max_concurrency')")
+            conc_ok, _, conc_err = _safe_int_bound(resources.get("max_concurrency"), 80, 1, MAX_CONCURRENCY, "동시성('resources.max_concurrency')")
             if not conc_ok:
-                reasons.append(conc_err or "동시성 한도 초과 (최대 100)")
+                reasons.append(conc_err or f"동시성 한도 초과 (최대 {MAX_CONCURRENCY})")
 
             inst_ok, _, inst_err = _safe_int_bound(resources.get("max_instances"), 1, 1, 2, "인스턴스 수('resources.max_instances')")
             if not inst_ok:
@@ -339,8 +366,29 @@ def validate_server_manifest(manifest: Any, archive_files: Optional[Set[str]] = 
     return len(reasons) == 0, reasons, warnings
 
 
+def _timeout_cap(transports: Any) -> int:
+    if isinstance(transports, list) and any(str(t).lower() in REALTIME_TRANSPORTS for t in transports):
+        return MAX_REALTIME_TIMEOUT_SECONDS
+    return MAX_TIMEOUT_SECONDS
+
+
+def normalize_identity(value: Any) -> str:
+    """Approved identity mode; anything unknown falls back to the alias."""
+    return value if value in ALLOWED_IDENTITY_MODES else "alias"
+
+
+def normalize_ui(value: Any) -> Dict[str, bool]:
+    """All four iframe capabilities, true only for an explicit boolean true."""
+    source = value if isinstance(value, dict) else {}
+    return {key: source.get(key) is True for key in UI_PERMISSION_KEYS}
+
+
 def normalize_server_manifest(manifest: Dict[str, Any]) -> Dict[str, Any]:
-    """Return clean, sanitized manifest data."""
+    """Return clean, sanitized manifest data.
+
+    ``permissions.identity`` and ``ui`` appear only when the manifest declares them, so
+    a manifest from before contract v1 normalizes to exactly the same document.
+    """
     runtime = manifest.get("runtime") or {}
     resources = manifest.get("resources") or {}
     permissions = manifest.get("permissions") or {}
@@ -349,12 +397,12 @@ def normalize_server_manifest(manifest: Dict[str, Any]) -> Dict[str, Any]:
 
     _, cpu_val, _ = _parse_cpu_limit(resources.get("cpu"))
     _, mem_val, _ = _parse_memory_limit(resources.get("memory"))
-    _, to_val, _ = _safe_int_bound(resources.get("timeout_seconds"), 300, 1, 300, "")
-    _, conc_val, _ = _safe_int_bound(resources.get("max_concurrency"), 80, 1, 100, "")
+    _, to_val, _ = _safe_int_bound(resources.get("timeout_seconds"), 300, 1, _timeout_cap(manifest.get("transports", ["http"])), "")
+    _, conc_val, _ = _safe_int_bound(resources.get("max_concurrency"), 80, 1, MAX_CONCURRENCY, "")
     _, inst_val, _ = _safe_int_bound(resources.get("max_instances"), 1, 1, 2, "")
     _, port_val, _ = _safe_int_bound(runtime.get("port"), 8080, 1024, 65535, "")
 
-    return {
+    normalized = {
         "manifest_version": "1.0",
         "id": str(manifest.get("id") or "").strip(),
         "name": str(manifest.get("name") or "").strip(),
@@ -392,6 +440,11 @@ def normalize_server_manifest(manifest: Dict[str, Any]) -> Dict[str, Any]:
             "backup_supported": bool(storage.get("backup_supported", False)),
         },
     }
+    if "identity" in permissions:
+        normalized["permissions"]["identity"] = normalize_identity(permissions.get("identity"))
+    if "ui" in manifest:
+        normalized["ui"] = normalize_ui(manifest.get("ui"))
+    return normalized
 
 
 # ------------------------------------------------------------------------------

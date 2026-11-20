@@ -652,6 +652,61 @@ def _write_report():
     RESULT_MD.write_text("\n".join(lines), encoding="utf-8")
 
 
+# ----------------------------------------------------------------------
+# Contract v1 (GAME-V1): opening a room pins the approved identity and ui.
+# ----------------------------------------------------------------------
+if str(ROOT / "tests") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tests"))
+from test_marketplace import MarketplaceTestBase, TEACHER_A  # noqa: E402
+from cloud import game_service as _gs  # noqa: E402
+
+
+class ServerGameRoomSnapshotV1Tests(MarketplaceTestBase):
+    def setUp(self):
+        super().setUp()
+        _gs._clear_room_cache()
+        self.addCleanup(_gs._clear_room_cache)
+        passthrough = patch("google.cloud.firestore.transactional",
+                            lambda fn: (lambda txn, *a, **k: (fn(txn, *a, **k), txn.commit())[0]))
+        passthrough.start()
+        self.addCleanup(passthrough.stop)
+        self.seed_class(TEACHER_A)
+        self.db.collection("serverGameSubmissions").document("sub-srv-v1").set({
+            "owner_id": TEACHER_A["id"], "status": "deployed",
+            "approval": {"build_artifact_digest": "sha256:" + "e" * 64}})
+
+    def _install(self, install_id, extra):
+        self.db.collection("gameModules").document(install_id).set({
+            "id": install_id, "install_id": install_id, "source_module_id": "v1-srv",
+            "submission_id": "sub-srv-v1", "owner_id": TEACHER_A["id"], "name": "계약 시험",
+            "version": "1.0.0", "runtime_type": "server", "status": "installed",
+            "image_digest": "sha256:" + "e" * 64, "service_name": "tg-game-v1",
+            "cloud_run_url": "https://v1.us-central1.run.app", "endpoints": {"student": "/"},
+            "permissions": {"allowed_roles": ["teacher", "student"]}, **extra})
+
+    def _snapshot(self, install_id):
+        self.games.start_game(TEACHER_A, install_id, {"class_id": "class_1"})
+        return self.db.collection("gameRooms").document(f"{install_id}__class_1").get().to_dict()["runtime_snapshot"]
+
+    def test_room_snapshot_pins_identity_and_ui(self):
+        ui = {"modals": True, "pointer_lock": False, "fullscreen": True, "downloads": False}
+        self._install("server-install-v1a", {"identity": "display_name", "ui": ui})
+        snapshot = self._snapshot("server-install-v1a")
+        self.assertEqual(snapshot["identity"], "display_name")
+        self.assertEqual(snapshot["ui"], ui)
+        self.assertEqual(snapshot["submission_id"], "sub-srv-v1")
+        # A later change to the install does not reach the open room.
+        self.db.collection("gameModules").document("server-install-v1a").update({"identity": "alias"})
+        room = self.db.collection("gameRooms").document("server-install-v1a__class_1").get().to_dict()
+        self.assertEqual(room["runtime_snapshot"]["identity"], "display_name")
+
+    def test_room_snapshot_of_pre_v1_install_has_no_permissions(self):
+        self._install("server-install-v1b", {})
+        snapshot = self._snapshot("server-install-v1b")
+        self.assertIsNone(snapshot["identity"])
+        self.assertIsNone(snapshot["ui"])
+
+
 def tearDownModule():
     _write_report()
 
