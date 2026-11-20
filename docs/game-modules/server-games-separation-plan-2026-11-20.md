@@ -260,7 +260,7 @@ gs://<자료 버킷>/
 - 자료 묶음을 만들고 올리는 것은 운영자뿐이다. 교사 업로드 기능은 만들지 않는다.
 - 한도(도구가 검사): 파일 하나 20MB, 묶음 하나 5GB, 확장자 `.glb`와 목록 `.json`만.
 - 교사의 게임 저장 250MB·하루 내려받기 1GB 한도와는 따로다. 공개 저장소는 교사별로 셀 수 없으므로, 대신 프로젝트 예산 알림으로 본다(사용자 설정).
-- 버킷: 읽기 공개, 쓰기는 운영자만, 객체 목록 보기 금지, CORS는 API 주소만 허용.
+- 버킷: 읽기 공개, 쓰기는 운영자만, 객체 목록 보기 금지, CORS는 앱 주소와 API 주소의 GET만 허용. 공개 읽기는 `roles/storage.legacyObjectReader`로 준다(`storage.objects.get`뿐). `roles/storage.objectViewer`는 목록 권한이 들어 있어 쓰지 않는다(V12 검수에서 확인).
 
 ### 4-7. 비용 추정
 단가는 내 기억(2026년 상반기 기준)이다. 올리기 전에 가격표로 다시 확인한다. 전송은 GB당 약 0.12달러, 저장은 GB당 월 약 0.02달러로 계산했다.
@@ -460,8 +460,8 @@ EduWorld 실시간 스트림 (V0에서 새로 알게 됨, 자료보다 크다):
 - 시험: 작은 가짜 자료 폴더로 build → 두 번 돌려 결과가 같은지, id 빠짐 검출, 한도 초과 검출, PNG가 나오지 않는지.
 - 건드리지 말 것: `experiments/eduworld-3d-prototype/**`(읽기만), `scripts/firebase_deploy.py`(V15에서).
 - 사용자 할 일 (실행 설명서에 명령을 적는다)
-  1. 버킷 만들기: 지역은 서울 `asia-northeast3`(7장 결정 5), 균일 접근 제어, 읽기 공개(`allUsers`에 객체 보기만), 목록 보기 금지, CORS에 API 주소.
-  2. `build` 결과 올리기(약 1.9GB, 6천여 개). 헤더 `Cache-Control`·`Content-Encoding` 지정.
+  1. 버킷 만들기: 지역은 서울 `asia-northeast3`(7장 결정 5), 균일 접근 제어, 읽기 공개(`allUsers`에 `roles/storage.legacyObjectReader`), 목록 보기 금지, CORS에 앱 주소와 API 주소.
+  2. `build` 결과 올리기(약 278MiB, 6,073개. 압축 전 1.88GiB). 헤더 `Cache-Control`·`Content-Encoding` 지정.
   3. `verify` 돌리기.
   4. 프로젝트 예산 알림 설정.
   5. `cloud/asset_packs.json`에 주소·버전을 적는 PR은 이 세션이 만든다.
@@ -597,3 +597,4 @@ EduWorld 실시간 스트림 (V0에서 새로 알게 됨, 자료보다 크다):
 - 2026-11-20: 자료 버킷 지역을 서울(`asia-northeast3`)로 정함(사용자).
 - 2026-11-20: 모델 배정(Fable 검수, Opus·Sonnet·Haiku 구현)을 5장에 추가(사용자 지시). V7~V10을 2~3개씩 동시에 하는 것으로 바꿈.
 - 2026-11-20: 구현 시작(사용자 지시). 최신 main(2a1d67e5)을 병합. **V0 끝남**: 부모 중계가 캐시를 탐(Chromium), LAN 사본은 크기·비밀값 검사를 통과하고 manifest·잠금 파일·`.bat`/`.cmd`만 걸림, GLB는 gzip으로 14.7%, 31명일 때 동시 요청은 donut 35·EduWorld 47~62. 이 결과로 3-4절 4번(250 확정), 4-1·4-2·4-4·4-7절, V6·V11 카드, 위험 1·2·8을 고침. EduWorld 실시간 스트림의 바이트(수업 한 번에 4~7GB)를 새로 알게 되어 V11에 줄이는 일을 넣음.
+- 2026-11-20: **V12 끝남**(도구 `scripts/eduworld_asset_pack.py`, 실행 설명서 `docs/game-modules/runbooks/eduworld-asset-pack.md`). 실제 자료 build: GLB 6,070개(목록 6,031 + 목록 밖 39) → 고유 조각 6,059개, 1,882.6MiB → 276.0MiB(14.7%), 8분 24초. 목록은 `libraryGroup` 열로 13조각. 공개 읽기 역할을 `objectViewer`에서 `legacyObjectReader`로 고침(목록 보기를 막으려면).

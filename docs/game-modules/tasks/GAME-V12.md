@@ -70,7 +70,7 @@ EduWorld 3D 자료(GLB 6천여 개, 1.9GB)를 앱 이미지에서 떼어 공개 
 ### 실행 설명서 (`eduworld-asset-pack.md`)
 사용자가 그대로 따라 할 수 있게 명령을 적는다. 값은 자리 표시(`<버킷>`)로 둔다.
 1. `build` 돌리기(예상 시간과 출력 크기 포함).
-2. 버킷 만들기: 프로젝트 `schoolclassscorecheck`, 지역 서울 `asia-northeast3`, 균일 접근 제어, `allUsers`에 객체 보기(`roles/storage.objectViewer`)만, 목록 보기는 주지 않음, CORS는 API 주소와 앱 주소의 GET만.
+2. 버킷 만들기: 프로젝트 `schoolclassscorecheck`, 지역 서울 `asia-northeast3`, 균일 접근 제어, `allUsers`에 객체 읽기(`roles/storage.legacyObjectReader`, 검수에서 `objectViewer`를 고침)만, 목록 보기는 주지 않음, CORS는 API 주소와 앱 주소의 GET만.
 3. 올리기: `gcloud storage cp`(또는 `rsync`)로 `blobs/`와 `packs/`를 헤더와 함께 올리는 명령. 이미 gzip된 파일이므로 다시 압축하지 않게 하는 옵션을 적는다. 명령은 문서로 확인한 것만 적고, 확인하지 못한 옵션은 "확인 필요"라고 적는다.
 4. `verify` 돌리기.
 5. 프로젝트 예산 알림.

@@ -68,11 +68,11 @@ upload-manifest.json                  올릴 파일마다 경로·Content-Type·
 `--game-out`의 두 파일은 게임 저장소 `server-games/tg-eduworld-3d/`에 복사해 넣는다(V11 이후 작업).
 
 ## 2. 버킷 만들기 (사용자가 직접)
-정해 둔 값: 프로젝트 `schoolclassscorecheck`, 지역 서울 `asia-northeast3`, 균일 접근 제어, `allUsers`에 객체 보기만(`roles/storage.objectViewer`), 목록 보기는 주지 않는다, CORS는 앱 주소와 API 주소의 GET만.
+정해 둔 값: 프로젝트 `schoolclassscorecheck`, 지역 서울 `asia-northeast3`, 균일 접근 제어, `allUsers`에 객체 읽기만(`roles/storage.legacyObjectReader`), 목록 보기는 주지 않는다, CORS는 앱 주소와 API 주소의 GET만.
 
 ```
 gcloud storage buckets create gs://<버킷> --project=schoolclassscorecheck --location=asia-northeast3 --uniform-bucket-level-access
-gcloud storage buckets add-iam-policy-binding gs://<버킷> --member=allUsers --role=roles/storage.objectViewer
+gcloud storage buckets add-iam-policy-binding gs://<버킷> --member=allUsers --role=roles/storage.legacyObjectReader
 ```
 `cors.json`(GET만):
 ```json
@@ -81,12 +81,12 @@ gcloud storage buckets add-iam-policy-binding gs://<버킷> --member=allUsers --
 ```
 gcloud storage buckets update gs://<버킷> --cors-file=cors.json
 ```
-- `roles/storage.objectViewer`는 객체를 읽는 권한이다. 이 역할에는 객체 **목록** 권한(`storage.objects.list`)이 포함된다고 알고 있다. 목록까지 막으려면 `roles/storage.legacyObjectReader`(읽기만, 목록 없음)를 `allUsers`에 주는 방법이 있다. **확인 필요: 어느 역할이 목록 보기를 막는지는 콘솔의 역할 설명에서 확인한 뒤 고른다.** 카드의 결정(`objectViewer`만, 목록 보기는 주지 않음)과 어긋나면 사용자가 정한다.
+- 역할은 `roles/storage.legacyObjectReader`를 쓴다. 이 역할의 권한은 `storage.objects.get` 하나뿐이라 주소를 아는 파일만 읽을 수 있고 목록은 볼 수 없다. `roles/storage.objectViewer`는 쓰지 않는다(`storage.objects.list`가 들어 있어 누구나 버킷 목록을 볼 수 있게 된다). 두 역할의 권한은 2026-11-20에 `gcloud iam roles describe`로 확인했다(검수 세션). 카드는 처음에 `objectViewer`로 적었으나 "목록 보기 금지"와 맞지 않아 바꿨다.
 - 공개 접근 방지(public access prevention)가 조직 정책으로 켜져 있으면 `allUsers`를 못 준다. **확인 필요**(조직 정책 여부).
 - 쓰기 권한은 운영자 계정에만 둔다. `allUsers`·`allAuthenticatedUsers`에는 읽기 말고 아무것도 주지 않는다.
 
 ## 3. 올리기 (사용자가 직접)
-이미 gzip으로 만든 파일이므로 **올릴 때 다시 압축하지 않는다**. `gcloud storage cp`는 `--gzip-local*` 옵션을 주지 않으면 압축하지 않는다고 알고 있다(이 옵션들을 쓰지 않는다). **확인 필요: `gcloud storage cp --help`에서 `--content-type`, `--content-encoding`, `--cache-control`, `--no-clobber` 옵션 이름을 설치한 gcloud 버전으로 확인한다.**
+이미 gzip으로 만든 파일이므로 **올릴 때 다시 압축하지 않는다**. `--gzip-local-all`·`--gzip-in-flight-all` 같은 압축 옵션을 주지 않는다. 아래 명령의 `--content-type`, `--content-encoding`, `--cache-control`, `--no-clobber`는 이 PC의 Google Cloud SDK 590.0.0 도움말(`gcloud storage cp --help`)에 있는 옵션이다(2026-11-20 검수 세션 확인). 2절의 `--location`, `--uniform-bucket-level-access`, `--cors-file`, `--member`, `--role`도 같은 방법으로 확인했다. 옵션이 있다는 것만 확인했고 실제로 올려 보지는 않았다.
 
 파일 종류마다 헤더가 다르므로 폴더(해시 앞 2자) 단위로 `.glb`와 `.json`을 나눠 올린다. 대상 주소 끝의 `/`가 폴더라는 뜻이다. **확인 필요: 이 방식(와일드카드 여러 파일 → 대상 폴더)의 동작은 작은 폴더 하나로 먼저 시험한다.**
 
@@ -105,7 +105,7 @@ gcloud storage cp "packs/eduworld-library/1/pack.json" "$B/packs/eduworld-librar
 - 호출은 폴더 256개 × 2번(해시 첫 두 글자에 따라 `.json`이 없는 폴더도 있다. 그때는 "일치하는 파일 없음" 오류가 나도 괜찮다)이다. 6,073개를 한꺼번에 올리므로 몇 분~수십 분 걸릴 수 있다. 예상 시간은 재지 않았다.
 - `blobs/**`에는 `--no-clobber`로 같은 이름이 이미 있으면 건너뛴다(내용이 해시 이름과 같으므로 덮어쓸 이유가 없다).
 - `pack.json`은 `immutable`을 주지 않는다(3,600초). 같은 버전 폴더를 다시 올리지 않는다.
-- 헤더를 잘못 올렸다면 `blobs/**`는 새 이름으로 바뀌지 않으므로, 헤더만 `gcloud storage objects update gs://<버킷>/blobs/... --cache-control=... --content-encoding=...`로 고친다(**확인 필요**: 옵션 이름).
+- 헤더를 잘못 올렸다면 `blobs/**`는 새 이름으로 바뀌지 않으므로, 헤더만 `gcloud storage objects update gs://<버킷>/blobs/... --cache-control=... --content-encoding=...`로 고친다(두 옵션은 `gcloud storage objects update --help`에 있다).
 - 용량: 올리는 크기는 약 278 MiB(1번 표). 요금 단가는 이 문서에 적지 않았다. **확인 필요**: Cloud Storage 요금표(서울 지역 저장·송신).
 
 ## 4. verify 돌리기 (읽기만)
