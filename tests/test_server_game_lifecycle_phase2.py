@@ -690,10 +690,13 @@ class ServerGameRoomSnapshotV1Tests(MarketplaceTestBase):
 
     def test_room_snapshot_pins_identity_and_ui(self):
         ui = {"modals": True, "pointer_lock": False, "fullscreen": True, "downloads": False}
-        self._install("server-install-v1a", {"identity": "display_name", "ui": ui})
+        storage = {"persists_data": True, "backup_supported": False}
+        self._install("server-install-v1a", {"identity": "display_name", "ui": ui, "storage": storage})
         snapshot = self._snapshot("server-install-v1a")
         self.assertEqual(snapshot["identity"], "display_name")
         self.assertEqual(snapshot["ui"], ui)
+        self.assertEqual(snapshot["storage"], storage)
+        self.assertEqual(snapshot["id"], "server-install-v1a")
         self.assertEqual(snapshot["submission_id"], "sub-srv-v1")
         # A later change to the install does not reach the open room.
         self.db.collection("gameModules").document("server-install-v1a").update({"identity": "alias"})
@@ -705,6 +708,8 @@ class ServerGameRoomSnapshotV1Tests(MarketplaceTestBase):
         snapshot = self._snapshot("server-install-v1b")
         self.assertIsNone(snapshot["identity"])
         self.assertIsNone(snapshot["ui"])
+        # No storage flags: state keeping stays off for this room (GAME-V3).
+        self.assertIsNone(snapshot["storage"])
 
 
 def tearDownModule():

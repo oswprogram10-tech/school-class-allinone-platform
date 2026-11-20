@@ -1738,6 +1738,44 @@ class ServerGamePipelineTests(unittest.TestCase):
         self.assertEqual(service._real_name("student_lee", "student"), "이학생")
         self.assertEqual(calls, [("teacher", "teacher_kim_uid"), ("student", "student_lee")])
 
+    def _state_room(self, submission_id):
+        self.service.approve_submission(self.teacher_reviewer, submission_id)
+        self.service.deploy_submission(self.teacher_reviewer, submission_id)
+        self.service.install_server_game(self.teacher_author, submission_id)
+        installed = self.db.collection(MODULES_COLLECTION).document(self.install_id).get().to_dict()
+        self.db.collection("gameRooms").document("quiz-battle-srv__" + self.class_id).update({"runtime_snapshot": {
+            key: installed.get(key) for key in (
+                "id", "runtime_type", "owner_id", "source_module_id", "submission_id", "version", "image_digest",
+                "service_name", "cloud_run_url", "endpoints", "permissions", "identity", "ui", "storage")}})
+        return installed
+
+    def test_state_grant_only_for_persisting_games_and_key_survives_new_version(self):
+        from cloud.server_game_state import verify_state_token
+        # The fixture room has no storage flags: no state keeping, the answer is as before plus state None.
+        _, authorized = self._v1_enter(self.student)
+        self.assertIsNone(authorized["state"])
+        # persists_data false: still off.
+        off = self._state_room(self._v1_publish("5.0.0", {"storage": {"persists_data": False}}))
+        self.assertEqual(off["storage"], {"persists_data": False, "backup_supported": False})
+        self.assertIsNone(self._v1_enter(self.student)[1]["state"])
+        # persists_data true: key is <install id>__<class>, token verifies for that key only.
+        first = self._state_room(self._v1_publish("5.1.0", {"storage": {"persists_data": True}}))
+        self.assertEqual(first["storage"], {"persists_data": True, "backup_supported": False})
+        state = self._v1_enter(self.student)[1]["state"]
+        self.assertEqual(state["key"], self.install_id + "__" + self.class_id)
+        claims = verify_state_token(self.session_secret, state["token"], state["key"])
+        self.assertEqual((claims["install_id"], claims["class_id"], claims["owner_id"], claims["game_id"]),
+                         (self.install_id, self.class_id, self.teacher_author["id"], "quiz-battle-srv"))
+        with self.assertRaises(IdentityError):
+            verify_state_token(self.session_secret, state["token"], self.install_id + "__other_class")
+        # A new version keeps the install id, so the saved state carries over.
+        second = self._state_room(self._v1_publish("5.2.0", {"storage": {"persists_data": True}}))
+        self.assertEqual(second["id"], first["id"])
+        self.assertNotEqual(second["version"], first["version"])
+        self.assertEqual(self._v1_enter(self.teacher_author)[1]["state"]["key"], state["key"])
+        # Neither the token nor anything else in the answer carries a game ticket.
+        self.assertNotIn(".", state["key"])
+
     def test_contract_v1_switch_off_responses_unchanged(self):
         os.environ[ENABLED_ENV_VAR] = "0"
         for call, args in ((self.service.authorize_gateway, ({"session_id": "a" * 32, "session": "x"},)),

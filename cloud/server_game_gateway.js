@@ -1,6 +1,7 @@
 'use strict';
 // Proxy approved remote containers only. Uploaded game code is never loaded here.
 const http = require('node:http'), https = require('node:https');
+const {createStateSync,isStateRequired}=require('./server_game_state_sync');
 const PREFIX = '/api/games/server-sessions/play/';
 const MAX_BODY = 16 * 1024 * 1024;
 const ALLOWED = new Set(['accept','accept-language','content-type','content-length','range','if-none-match','if-modified-since']);
@@ -71,7 +72,7 @@ function shim(prefix, context) {
   const E=window.EventSource;if(E)window.EventSource=class extends E{constructor(u,i={}){super(url(u),{...i,withCredentials:false});}};
   })();`;
 }
-function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstream=false, authCacheMs=AUTH_CACHE_MS, authCacheMax=AUTH_CACHE_MAX, maxPipedBytes=MAX_PIPED_BYTES, now=Date.now}) {
+function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstream=false, authCacheMs=AUTH_CACHE_MS, authCacheMax=AUTH_CACHE_MAX, maxPipedBytes=MAX_PIPED_BYTES, now=Date.now, stateOptions={}}) {
   const activeSockets=new Set();
   function upstream(ctx) {
     const target = new URL(ctx.origin);
@@ -80,6 +81,8 @@ function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstrea
         !(allowLocalUpstream&&target.protocol==='http:'&&target.hostname==='127.0.0.1')) throw Error('Unapproved runtime origin');
     return target;
   }
+  // GAME-V3 state keeping. Active only for authorize results that carry `state` (persists_data games).
+  const stateSync=createStateSync({call,upstream,...stateOptions});
   function checkOrigin(req) {
     if(req.headers.origin && !['null',origin].includes(req.headers.origin)) {const e=Error('허용되지 않은 게임 접속입니다.');e.status=403;throw e;}
   }
@@ -200,9 +203,15 @@ function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstrea
         res.end(shim(target.prefix,ctx.context));return true;
       }
       const transport=destination.protocol==='https:'?https:http;
+      let restoreNeeded=false;
+      // A finished write request schedules one coalesced save (GET, HEAD and OPTIONS never do).
+      if(ctx.state&&!['GET','HEAD','OPTIONS'].includes(req.method))res.on('close',()=>{if(!restoreNeeded)stateSync.wrote(ctx);});
       const proxy=transport.request(destination,{method:req.method,path:target.path,headers:headers(req,ctx,destination),timeout:PROXY_IDLE_MS},r=>{
         try {
           const h=responseHeaders(r,target,destination.origin,ctx),type=String(r.headers['content-type']||'');
+          // The game is waiting for its saved state: start the restore, let the page retry. The game's
+          // x-thinkgrow-state header is never copied (responseHeaders keeps a fixed list).
+          if(ctx.state&&isStateRequired(r)){restoreNeeded=true;h['Retry-After']='1';stateSync.required(ctx);}
           if(r.headers['content-encoding']&&r.headers['content-encoding']!=='identity')throw Error('Unexpected encoding');
           if(/text\/html|text\/css|javascript/.test(type)) {
             const chunks=[];let size=0;r.on('data',chunk=>{size+=chunk.length;if(size>4*1024*1024)r.destroy(Error('Runtime page too large'));else chunks.push(chunk);});
@@ -217,9 +226,10 @@ function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstrea
               else value=value.replace(/((?:from\s*|import\s*)['"])\/(?!\/)/g,'$1'+target.prefix+'/').replace(/(\bimport\s*\(\s*['"])\/(?!\/)/g,'$1'+target.prefix+'/');
               res.writeHead(r.statusCode,h);res.end(value);
             });
-          }else {let total=0;const stream=/^\s*text\/event-stream(?:[;\s]|$)/i.test(type);if(!stream)r.on('data',chunk=>{total+=chunk.length;if(total>maxPipedBytes)r.destroy(Error('Runtime response too large'));});res.writeHead(r.statusCode,h);r.pipe(res);}
+          }else {let total=0;const stream=/^\s*text\/event-stream(?:[;\s]|$)/i.test(type);if(!stream)r.on('data',chunk=>{total+=chunk.length;if(total>maxPipedBytes)r.destroy(Error('Runtime response too large'));});res.writeHead(r.statusCode,h);r.pipe(res);
+            if(stream&&ctx.state&&!restoreNeeded){const done=stateSync.open(ctx);res.on('close',done);}}
           r.on('error',()=>error(res,502,'게임 응답을 받지 못했습니다.'));
-          let checking=false;const timer=setInterval(async()=>{if(checking)return;checking=true;try{await recheck(req,target);}catch{r.destroy();res.destroy();}finally{checking=false;}},5000);
+          let checking=false;const timer=setInterval(async()=>{if(checking)return;checking=true;try{stateSync.refresh(await recheck(req,target));}catch{r.destroy();res.destroy();}finally{checking=false;}},5000);
           res.on('close',()=>{clearInterval(timer);r.destroy();});
         }catch{r.destroy();error(res,502,'게임 응답을 확인하지 못했습니다.');}
       });
@@ -243,12 +253,13 @@ function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstrea
         socket.write(result.join('\r\n')+'\r\n\r\n');
         if(upstreamHead.length)socket.write(upstreamHead);if(head.length)peer.write(head);
         socket.pipe(peer).pipe(socket);
-        let checking=false;const timer=setInterval(async()=>{if(checking)return;checking=true;try{await recheck(req,target);}catch{socket.destroy();}finally{checking=false;}},5000);
-        socket.on('close',()=>{activeSockets.delete(socket);clearInterval(timer);peer.destroy();});socket.on('error',()=>peer.destroy());peer.on('error',()=>socket.destroy());peer.on('close',()=>socket.destroy());
+        const stateDone=ctx.state?stateSync.open(ctx):()=>{};
+        let checking=false;const timer=setInterval(async()=>{if(checking)return;checking=true;try{stateSync.refresh(await recheck(req,target));}catch{socket.destroy();}finally{checking=false;}},5000);
+        socket.on('close',()=>{activeSockets.delete(socket);clearInterval(timer);peer.destroy();stateDone();});socket.on('error',()=>peer.destroy());peer.on('error',()=>socket.destroy());peer.on('close',()=>socket.destroy());
       });
-      proxy.on('response',r=>{r.resume();socket.destroy();});proxy.on('error',()=>socket.destroy());proxy.on('timeout',()=>proxy.destroy());proxy.end();
+      proxy.on('response',r=>{if(ctx.state&&isStateRequired(r))stateSync.required(ctx);r.resume();socket.destroy();});proxy.on('error',()=>socket.destroy());proxy.on('timeout',()=>proxy.destroy());proxy.end();
     }catch{socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');}
   }
-  return {handle,upgrade,matches:value=>value.startsWith(PREFIX),close:()=>{cache.clear();pending.clear();for(const socket of activeSockets)socket.destroy();}};
+  return {handle,upgrade,matches:value=>value.startsWith(PREFIX),close:()=>{stateSync.close();cache.clear();pending.clear();for(const socket of activeSockets)socket.destroy();}};
 }
 module.exports={createServerGameGateway,route,isPrivatePath,sandboxTokens,frameAllow};

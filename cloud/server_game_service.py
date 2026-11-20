@@ -73,6 +73,12 @@ def _install_id(owner_id: str, source_module_id: str) -> str:
     return "server-install-" + hashlib.sha256(f"{owner_id}:{source_module_id}".encode("utf-8")).hexdigest()[:32]
 
 
+def _storage_flags(storage: Any) -> Dict[str, bool]:
+    storage = storage if isinstance(storage, dict) else {}
+    return {"persists_data": storage.get("persists_data") is True,
+            "backup_supported": storage.get("backup_supported") is True}
+
+
 def _runtime_network_config() -> Tuple[str, str]:
     network = os.environ.get(RUNTIME_NETWORK_ENV_VAR, "").strip()
     subnet = os.environ.get(RUNTIME_SUBNET_ENV_VAR, "").strip()
@@ -1213,6 +1219,8 @@ class ServerGameService:
             # Copied from the approval record; the room snapshot pins them at open time.
             "identity": normalize_identity(approved_permissions.get("identity")),
             "ui": normalize_ui(approved_permissions.get("ui")),
+            # From the approved manifest (pinned by manifest_hash). The room snapshot copies it.
+            "storage": _storage_flags(manifest.get("storage")),
             "previous_version": old_version,
             "installed_at": now,
             "updated_at": now,
@@ -1592,4 +1600,20 @@ class ServerGameService:
         context["display_name"] = (self._clean_display_name(claims.get("display_name"))
                                    or self._alias(claims["role"], claims["run_id"], claims["actor_id"]))
         return {"origin": origin, "id_token": self.runtime_token_provider(origin),
-                "context": context, "ui": normalize_ui(runtime.get("ui"))}
+                "context": context, "ui": normalize_ui(runtime.get("ui")),
+                "state": self._state_grant(runtime, claims)}
+
+    def _state_grant(self, runtime: Dict[str, Any], claims: Dict[str, Any]) -> Optional[Dict[str, str]]:
+        """State keeping (GAME-V3) only for rooms whose snapshot says persists_data is true.
+
+        The key is ``<install id>__<class>``. The install id comes from teacher + module,
+        so it stays the same when the version changes.
+        """
+        if (runtime.get("storage") or {}).get("persists_data") is not True:
+            return None
+        from .server_game_state import issue_state_token
+        install_id = runtime.get("id")
+        if not isinstance(install_id, str) or not install_id:
+            install_id = _install_id(runtime.get("owner_id") or "", runtime.get("source_module_id") or "")
+        return issue_state_token(self._get_session_secret(), install_id=install_id, class_id=claims["class_id"],
+                                 owner_id=runtime.get("owner_id") or "", game_id=claims["game_id"])
