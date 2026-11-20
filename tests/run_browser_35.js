@@ -25,8 +25,8 @@ async function json(context,url,body){const r=body?await context.request.post(ba
 // can close it between opening and clicking. Wait for the page to stop scrolling, and reopen only when the
 // menu was closed under the click (at most 3 tries); any other click failure is reported as before.
 async function openTeacherMenuItem(page,group,item){
-  const trigger=page.getByRole('button',{name:group,exact:true});
-  const target=page.getByRole('button',{name:item,exact:true});
+  const trigger=page.locator('#primary-nav').getByRole('button',{name:group,exact:true});
+  const target=page.locator('#primary-nav').getByRole('button',{name:item,exact:true});
   for(let attempt=1;;attempt++){
     await page.waitForFunction(()=>new Promise(resolve=>{const y=scrollY;setTimeout(()=>resolve(scrollY===y),150);}));
     if(await trigger.getAttribute('aria-expanded')!=='true')await trigger.click();
@@ -124,11 +124,11 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     await teacher.keyboard.press('Home');
     await teacher.waitForFunction(()=>window.scrollY===0&&!document.body.classList.contains('teacher-dock-hidden'));
     // Close a menu and immediately open another; the first menu must still become hidden/inert.
-    await teacher.getByRole('button',{name:'과제·평가',exact:true}).click();
+    await teacher.locator('#primary-nav').getByRole('button',{name:'과제·평가',exact:true}).click();
     const firstMenu=teacher.locator('#primary-nav-teacher-learn-menu');
     await firstMenu.waitFor({state:'visible'});
-    await teacher.getByRole('button',{name:'과제·평가',exact:true}).click();
-    await teacher.getByRole('button',{name:'수업 자료',exact:true}).click();
+    await teacher.locator('#primary-nav').getByRole('button',{name:'과제·평가',exact:true}).click();
+    await teacher.locator('#primary-nav').getByRole('button',{name:'수업 자료',exact:true}).click();
     await teacher.waitForTimeout(260);
     const firstMenuState=await firstMenu.evaluate(el=>({
       hidden:el.hidden,
@@ -139,10 +139,10 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     }));
     assert.deepEqual(firstMenuState,{hidden:true,inert:true,ariaHidden:true,tabIndexes:true,focused:false},
       'Closing menu cleanup must survive opening another menu');
-    await teacher.getByRole('button',{name:'수업 자료',exact:true}).click();
+    await teacher.locator('#primary-nav').getByRole('button',{name:'수업 자료',exact:true}).click();
     // Short tablet height: the inner list must fit on screen and scroll to its last item.
     await teacher.setViewportSize({width:768,height:300});
-    await teacher.getByRole('button',{name:'설정',exact:true}).click();
+    await teacher.locator('#primary-nav').getByRole('button',{name:'설정',exact:true}).click();
     const settingsMenu=teacher.locator('#primary-nav-teacher-settings-menu');
     const shortMenuState=await settingsMenu.locator('.nav-dropdown-inner').evaluate(el=>{
       const menu=el.closest('.nav-dropdown'),menuRect=menu.getBoundingClientRect();
@@ -155,7 +155,7 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     });
     assert.deepEqual(shortMenuState,{scrollable:true,panelInside:true,lastVisible:true},
       'Short viewport dropdown must scroll to its last item without leaving the viewport');
-    await teacher.getByRole('button',{name:'설정',exact:true}).click();
+    await teacher.locator('#primary-nav').getByRole('button',{name:'설정',exact:true}).click();
     await teacher.setViewportSize({width:1280,height:900});
     await teacher.screenshot({path:path.join(out,'teacher-desktop.png'),fullPage:true});
     report.stages.push('teacher overview dashboard, local-only menu, closed-menu cleanup and short dropdown rendered');
@@ -278,7 +278,7 @@ function stats(values){const sorted=[...values].sort((a,b)=>a-b);return {n:sorte
     await student.page.locator('textarea.answer').fill('경험에서 근거를 찾은 최초 답안');await submitAnswer(student.page);await student.page.getByText(/^제출 완료 ·/).waitFor();
     report.stages.push('P1 targeted assignment and student attachment authorization');
     const openGradeReport=async()=>{
-      const trigger=teacher.getByRole('button',{name:'과제·평가',exact:true});
+      const trigger=teacher.locator('#primary-nav').getByRole('button',{name:'과제·평가',exact:true});
       await trigger.waitFor({state:'visible'});await trigger.focus();assert(await trigger.evaluate(el=>document.activeElement===el));
       await trigger.press('ArrowDown');await teacher.waitForFunction(el=>el.getAttribute('aria-expanded')==='true',await trigger.elementHandle());
       const menu=teacher.locator('#'+await trigger.getAttribute('aria-controls'));
