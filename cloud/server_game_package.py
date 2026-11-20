@@ -60,6 +60,10 @@ UI_PERMISSION_KEYS = ("modals", "pointer_lock", "fullscreen", "downloads")
 ASSET_PACK_ID_PATTERN = re.compile(r"[a-z0-9][a-z0-9-]{1,40}")
 ASSET_PACK_VERSION_PATTERN = re.compile(r"[A-Za-z0-9._-]{1,32}")
 MAX_ASSET_PACKS = 4
+# Content sharing (GAME-S2): the kinds of content the game may share between teachers.
+# Same rule as cloud/game_content_shares.KIND_RE.
+CONTENT_SHARING_KIND_PATTERN = re.compile(r"[a-z][a-z0-9_]{1,30}")
+MAX_CONTENT_SHARING_KINDS = 4
 
 MAX_SERVER_PACKAGE_BYTES = 16 * 1024 * 1024      # Base64 JSON stays below Cloud Run's HTTP/1 request limit.
 MAX_PACKAGE_SIZE_BYTES = MAX_SERVER_PACKAGE_BYTES
@@ -331,6 +335,9 @@ def validate_server_manifest(manifest: Any, archive_files: Optional[Set[str]] = 
                         reasons.append(f"지원하지 않는 역할입니다: '{r}' (허용: {ALLOWED_ROLES})")
             if "identity" in permissions and permissions.get("identity") not in ALLOWED_IDENTITY_MODES:
                 reasons.append("신원 권한('permissions.identity')은 'alias' 또는 'display_name'만 허용됩니다.")
+            # GAME-S2: kinds of content the game may share between teachers.
+            if "content_sharing" in permissions:
+                reasons.extend(content_sharing_reasons(permissions.get("content_sharing")))
 
     # 7-1. iframe capabilities (contract v1)
     if "ui" in manifest:
@@ -392,6 +399,33 @@ def normalize_ui(value: Any) -> Dict[str, bool]:
     """All four iframe capabilities, true only for an explicit boolean true."""
     source = value if isinstance(value, dict) else {}
     return {key: source.get(key) is True for key in UI_PERMISSION_KEYS}
+
+
+def content_sharing_reasons(value: Any) -> List[str]:
+    """Problems with ``permissions.content_sharing`` (GAME-S2). None or [] means "not used"."""
+    if value is None:
+        return []
+    if not isinstance(value, list):
+        return ["자료 나눔 권한('permissions.content_sharing')은 자료 종류 문자열의 배열이어야 합니다."]
+    if len(value) > MAX_CONTENT_SHARING_KINDS:
+        return [f"자료 나눔 권한('permissions.content_sharing')은 최대 {MAX_CONTENT_SHARING_KINDS}종류까지 적을 수 있습니다."]
+    reasons: List[str] = []
+    seen: Set[str] = set()
+    for index, kind in enumerate(value):
+        if not isinstance(kind, str) or CONTENT_SHARING_KIND_PATTERN.fullmatch(kind) is None:
+            reasons.append(f"'permissions.content_sharing[{index}]'은 영문 소문자로 시작하고 영문 소문자·숫자·밑줄로 된 2~31자여야 합니다.")
+        elif kind in seen:
+            reasons.append(f"자료 종류 '{kind}'가 두 번 적혀 있습니다.")
+        else:
+            seen.add(kind)
+    return reasons
+
+
+def normalize_content_sharing(value: Any) -> List[str]:
+    """Valid kind list only; anything malformed (or absent) yields an empty list."""
+    if content_sharing_reasons(value) or not value:
+        return []
+    return list(value)
 
 
 def is_asset_pack_id(value: Any) -> bool:
@@ -539,6 +573,10 @@ def normalize_server_manifest(manifest: Dict[str, Any]) -> Dict[str, Any]:
     }
     if "identity" in permissions:
         normalized["permissions"]["identity"] = normalize_identity(permissions.get("identity"))
+    # Absent or empty means "no content sharing" and leaves the document (and its hash) as before.
+    content_sharing = normalize_content_sharing(permissions.get("content_sharing"))
+    if content_sharing:
+        normalized["permissions"]["content_sharing"] = content_sharing
     if "ui" in manifest:
         normalized["ui"] = normalize_ui(manifest.get("ui"))
     # Absent or empty means "no asset packs" and leaves the document (and its hash) as before.

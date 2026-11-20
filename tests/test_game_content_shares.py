@@ -544,6 +544,120 @@ class MarketplaceGameContentTests(GameContentTestBase):
                              ("INVALID_REQUEST", 400))
 
 
+class GatewayLibraryEndToEndTests(GameContentTestBase):
+    """GAME-S2: the game screen's requests, through ServerGameService.library_gateway, reach this service."""
+
+    IMAGE = "us-central1-docker.pkg.dev/synthetic/untrusted-games/runner@sha256:" + "a" * 64
+
+    def setUp(self):
+        super().setUp()
+        import os
+        from cloud.server_game_service import ENABLED_ENV_VAR, ServerGameService
+        patcher = mock.patch.dict(os.environ, {ENABLED_ENV_VAR: "1"})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        # identity=None: class checks and names read Firestore directly (the same fallbacks as production).
+        self.server = ServerGameService(self.db, None, None, session_secret="s" * 32,
+                                        runtime_token_provider=lambda audience: "synthetic-token")
+        for teacher in (TEACHER_A, TEACHER_B):
+            row = self.db.collection("teachers").document(teacher["id"]).get().to_dict()
+            self.db.collection("teachers").document(teacher["id"]).set({**row, "name": teacher["name"]})
+
+    def room(self, teacher, game_id=RUNNER, kinds=("question_set",), role="teacher", actor=None):
+        """An open room of `game_id` in the teacher's class and one exchanged gateway session."""
+        import time
+        class_id = "class_" + teacher["id"]
+        self.db.collection("classes").document(class_id).set(
+            {"id": class_id, "owner_id": teacher["id"], "active": True})
+        self.install(teacher, game_id, kinds)
+        submission_id = "sub-" + game_id
+        self.db.collection("serverGameSubmissions").document(submission_id).set({
+            "owner_id": "t_operator", "status": "deployed",
+            "approval": {"build_artifact_digest": self.IMAGE, "permissions": {"content_sharing": list(kinds)}}})
+        actor = actor or teacher
+        if role == "student":
+            self.db.collection("classMemberships").document(f"{class_id}__{actor['id']}").set({"active": True})
+        self.db.collection("gameRooms").document(game_id + "__" + class_id).set({
+            "class_id": class_id, "status": "running", "run_id": "run-1", "room_code": "ROOM-1",
+            "participants": {actor["id"]: {}} if role == "student" else {},
+            "runtime_snapshot": {"runtime_type": "server", "owner_id": teacher["id"], "source_module_id": game_id,
+                                 "submission_id": submission_id, "version": "1.2.0", "image_digest": self.IMAGE,
+                                 "cloud_run_url": "https://synthetic-runner.us-central1.run.app",
+                                 "content_sharing": list(kinds)}})
+        session_id, token = hashlib.md5((actor["id"] + game_id).encode()).hexdigest(), "t" * 43
+        self.db.collection("serverGameSessions").document(session_id).set({
+            "ticket_id": session_id, "actor_id": actor["id"], "role": role, "game_id": game_id,
+            "class_id": class_id, "room_code": "ROOM-1", "run_id": "run-1", "version": "1.2.0",
+            "submission_id": submission_id, "image_digest": self.IMAGE, "expires_at": int(time.time()) + 600,
+            "session_hash": hashlib.sha256(token.encode()).hexdigest()})
+        return {"session_id": session_id, "session": token}
+
+    def call(self, session, op, args=None):
+        return self.server.library_gateway({**session, "op": op, "args": args or {}}, lambda: self.svc)
+
+    def refused(self, session, op, args=None):
+        with self.assertRaises(IdentityError) as ctx:
+            self.call(session, op, args)
+        return ctx.exception.code, ctx.exception.status
+
+    def item(self, n=1, **fields):
+        return {"kind": "question_set", "title": f"덧셈 달리기 {n}", "subject": "수학",
+                "grade_band": "초등 1~2학년", "data": question_set(n), "rights_confirmed": True,
+                "privacy_reviewed": True, **fields}
+
+    def test_publish_list_import_withdraw_report_between_two_teachers(self):
+        a, b = self.room(TEACHER_A), self.room(TEACHER_B)
+        # A asks for another game's name: the session's game is used.
+        first = self.call(a, "publish", self.item(1, game_id=WORLD))
+        second = self.call(a, "publish", self.item(2))
+        self.assertEqual(self.docs()[first["id"]]["game_id"], RUNNER)
+        self.assertEqual(self.docs()[first["id"]]["author_name"], "합성 교사 A")
+        listed = self.call(b, "list")["items"]
+        self.assertEqual({row["id"] for row in listed}, {first["id"], second["id"]})
+        self.assertTrue(all(not row["is_owner"] for row in listed))
+        got = self.call(b, "get", {"id": first["id"], "purpose": "import"})
+        self.assertEqual(got["data"], question_set(1))
+        self.assertEqual(got["import_count"], 1)
+        self.assertEqual(self.call(a, "withdraw", {"id": first["id"]})["status"], "withdrawn")
+        self.assertEqual([row["id"] for row in self.call(b, "list")["items"]], [second["id"]])
+        self.assertEqual(self.refused(b, "get", {"id": first["id"]}), ("GAME_CONTENT_SHARE_NOT_FOUND", 404))
+        report = self.call(b, "report", {"id": second["id"], "reason": "문제 오류가 있습니다."})
+        self.assertEqual(report["status"], "open")
+        self.assertEqual(self.refused(a, "report", {"id": second["id"], "reason": "x"}),
+                         ("CANNOT_REPORT_OWN_GAME_CONTENT", 400))
+        mine = self.call(a, "mine")["items"]
+        self.assertEqual({row["id"]: row["status"] for row in mine},
+                         {first["id"]: "withdrawn", second["id"]: "published"})
+        # Nothing internal reaches the game.
+        for answer in (listed, got, mine):
+            self.assertFalse(INTERNAL_KEYS & set().union(*(row.keys() for row in (
+                answer if isinstance(answer, list) else [answer]))))
+
+    def test_one_game_never_reaches_another_games_content(self):
+        runner = self.room(TEACHER_A)
+        world = self.room(TEACHER_A, WORLD, kinds=("lesson",))
+        lesson = self.call(world, "publish", self.item(1, kind="lesson"))
+        quiz = self.call(runner, "publish", self.item(2))
+        self.assertEqual(self.docs()[lesson["id"]]["game_id"], WORLD)
+        for op, args in (("get", {"id": lesson["id"]}), ("withdraw", {"id": lesson["id"]}),
+                         ("report", {"id": lesson["id"], "reason": "x"})):
+            self.assertEqual(self.refused(runner, op, args), ("GAME_CONTENT_SHARE_NOT_FOUND", 404))
+        self.assertEqual([row["id"] for row in self.call(runner, "list")["items"]], [quiz["id"]])
+        self.assertEqual([row["id"] for row in self.call(runner, "mine")["items"]], [quiz["id"]])
+        self.assertEqual(self.refused(runner, "publish", self.item(3, kind="lesson")),
+                         ("GAME_CONTENT_SHARING_NOT_ALLOWED", 403))
+        self.assertEqual(self.docs()[lesson["id"]]["status"], "published")
+
+    def test_students_and_teachers_without_the_game(self):
+        student = self.room(TEACHER_A, role="student", actor=STUDENT)
+        for op in ("list", "get", "publish", "withdraw", "mine", "report"):
+            self.assertEqual(self.refused(student, op, self.item()), ("TEACHER_REQUIRED", 403))
+        # Teacher C has no session for the game at all: a made-up session is refused like authorize.
+        self.assertEqual(self.refused({"session_id": "c" * 32, "session": "x" * 43}, "list"),
+                         ("GAME_SESSION_INVALID", 401))
+        self.assertEqual(self.docs(), {})
+
+
 class ScopeAndDeployTests(unittest.TestCase):
     def test_backup_scope_rules(self):
         self.assertTrue(S.validate_coverage())

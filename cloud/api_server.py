@@ -401,13 +401,19 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                     from .engine_bridge import EngineBridge
                     EngineBridge.require_internal(self.headers.get("Authorization", ""))
                     action = path.removeprefix("/internal/server-games/")
-                    if self.command != "POST" or action not in {"exchange", "authorize", "state_load", "state_save"}:
+                    if self.command != "POST" or action not in {"exchange", "authorize", "state_load", "state_save", "library"}:
                         self.send_json(404, {"error": "Not found"}); return
                     if settings.service_state != "active":
                         self.send_json(503, {"error": "게임 서버 점검 중입니다."}); return
                     # state_save carries a game state of up to 12 MB (same limit as engine checkpoints).
-                    payload = self.read_json(16 * 1024 * 1024 if action == "state_save" else 16384)
+                    # library (GAME-S2) carries one content-sharing request; its body is at most 1 MB.
+                    limit = {"state_save": 16 * 1024 * 1024, "library": 2 * 1024 * 1024}.get(action, 16384)
+                    payload = self.read_json(limit)
                     if payload is not None:
+                        if action == "library":
+                            self.send_json(200, services.server_game().library_gateway(
+                                payload, services.game_content_shares))
+                            return
                         if action in {"state_load", "state_save"}:
                             method = getattr(services.server_game_state(), action)
                         else:
