@@ -14,7 +14,7 @@ from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit
 
 from .identity import IdentityError, _digest, _timestamp
-from .game_service import _safe_id
+from .game_service import _engine_game_retired, _load_builtin_config, _safe_id, retired_engine_ids
 
 ENGINES = {
     "alley8": {"teacher": "/teacher/", "student": "/student/"},
@@ -44,6 +44,10 @@ class EngineBridge:
             raise IdentityError("허용된 내장 게임만 실행할 수 있습니다.", 404, "ENGINE_NOT_FOUND")
         class_id = _safe_id(class_id, "학급")
         self.games._verify_class_access(actor, class_id, action="game" if actor["role"] == "teacher" else "read")
+        # GAME-V4a: a retired engine game is closed on every admission path (issue, exchange,
+        # authorize, lease all pass through here), including rooms opened before it was retired.
+        if game_id in retired_engine_ids(_load_builtin_config(self.db)):
+            raise _engine_game_retired()
         room = self.db.collection("gameRooms").document(game_id + "__" + class_id).get()
         if not room.exists or room.to_dict().get("status") != "running":
             raise IdentityError("선생님이 이 학급의 게임 방을 열어 주세요.", 409, "ENGINE_ROOM_CLOSED")

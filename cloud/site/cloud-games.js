@@ -314,7 +314,8 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
      const reason=node('p','실행할 수 없습니다: '+issue);reason.className='empty-state';buttons.append(reason);
      buttons.append(action('실행 환경 다시 확인',async()=>{await refreshStatus();const current=(status.games||[]).find(item=>item.id===game.id);note(current&&!environmentIssue(current)?'실행 환경이 확인되었습니다. 게임 방을 열 수 있습니다.':(current&&environmentIssue(current))||issue);}));
     }else if(active){
-     if(game.runtime_type==='server'||engines.has(game.id))buttons.append(action('교사용 게임 화면 열기',()=>launchTeacher(game,roomClassId),'primary'));
+     if(game.engine_retired)buttons.append(node('p','이 게임은 마켓에서 설치해 쓰도록 바뀌었습니다. 방을 닫은 뒤 마켓에서 설치해 주세요.'));
+     else if(game.runtime_type==='server'||engines.has(game.id))buttons.append(action('교사용 게임 화면 열기',()=>launchTeacher(game,roomClassId),'primary'));
     }else buttons.append(action('학급 방 열기 · QR/코드 만들기',async()=>{
      await call('/api/games/'+encodeURIComponent(game.id)+'/start',{class_id:roomClassId});await refreshStatus();
      if(classId===roomClassId){const current=(status.games||[]).find(item=>item.id===game.id);if(current)openRoomInfo(current);}
@@ -329,7 +330,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
     window.open(grant.path,'_blank','noopener');
    }));
    if(roomClassId){
-    if(active&&!game.content_mode)more.append(action('학급 방 다시 열기 · QR 새로 만들기',async()=>{
+    if(active&&!game.content_mode&&!game.engine_retired)more.append(action('학급 방 다시 열기 · QR 새로 만들기',async()=>{
      if(!await appConfirm('참여 QR과 코드를 다시 발급할까요? 이전 참여 정보는 더 이상 사용할 수 없습니다.',{okLabel:'다시 발급',danger:true}))return;
      await call('/api/games/'+encodeURIComponent(game.id)+'/start',{class_id:roomClassId});await refreshStatus();
      if(classId===roomClassId){const current=(status.games||[]).find(item=>item.id===game.id);if(current)openRoomInfo(current);}

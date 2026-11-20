@@ -904,7 +904,10 @@ class MarketplaceService:
             from .game_service import BUILTIN_GAMES
             library = set(self.games.builtin_library_ids(actor))
             builtin_rows = []
+            retired = self.games.retired_engines()
             for game_id in BUILTIN_GAMES:
+                if game_id in retired:
+                    continue  # a retired engine game is found as its marketplace product instead
                 row = self._builtin_row(game_id, library)
                 if game_matches(row, self._builtin_share(game_id)):
                     builtin_rows.append(row)
@@ -973,6 +976,8 @@ class MarketplaceService:
         if kind == "game":
             builtin_id = self._builtin_game_id(share_id)
             if builtin_id:
+                if builtin_id in self.games.retired_engines():
+                    raise IdentityError("공유 중인 게임을 찾을 수 없습니다.", 404, "SHARED_GAME_NOT_FOUND")
                 detail = self._builtin_row(builtin_id, self.games.builtin_library_ids(actor))
                 detail["package"] = None
                 detail["problem_count"] = None
