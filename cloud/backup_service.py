@@ -90,7 +90,7 @@ MAX_IDS_PER_SET = 5000
 # request never has to finish every task. 160 keeps a small headroom above the
 # structural maximum; tests pin the invariant so new scope families are
 # reviewed instead of silently exceeding a guessed cap.
-MAX_TASKS = 164  # EXHIBIT added the classExhibitions family; Z7 added guardianAbsenceNotices (158 structural links, 6 spare)
+MAX_TASKS = 164  # EXHIBIT added the classExhibitions family; Z7 added guardianAbsenceNotices; GAME-V3 added serverGameStates (159 structural links, 5 spare)
 MAX_QUERY_CHUNK = 30
 MAX_GET_CHUNK = 300
 RETENTION_STATUSES = {"undecided", "confirmed"}
@@ -1027,15 +1027,24 @@ class BackupService:
             raise IdentityError("백업 계정 연결이 변경되었습니다.", 403, "BACKUP_ACCESS_CHANGED")
         owned_classes = sorted(self._ids("classes", "owner_id", [owner_id]))
         self._check_current_access(owner_id, owned_classes)
-        engine_sources = {}
-        for row in self._where_in("engineStates", "class_id", owned_classes):
-            try:
-                source = S.engine_state_source(row.id, row.to_dict() or {})
-            except S.ScopeError as error:
-                raise IdentityError("엔진 체크포인트 정보가 올바르지 않습니다.", 503, error.code) from error
-            if source["bytes"] > M.MAX_ENGINE_STATE_BYTES:
-                raise IdentityError("엔진 체크포인트가 백업 한도를 초과했습니다.", 413, "BACKUP_TOO_LARGE")
-            engine_sources[row.id] = source
+        # engineStates and serverGameStates documents each pin one private
+        # Storage object (path, generation, SHA-256); both are planned the same way.
+        state_sources = {collection: {} for collection in S.STATE_SOURCES}
+        bodyless_state_documents = {}
+        for collection, source_of in S.STATE_SOURCES.items():
+            for row in self._where_in(collection, "class_id", owned_classes):
+                try:
+                    source = source_of(row.id, row.to_dict() or {})
+                except S.ScopeError as error:
+                    raise IdentityError("상태 저장본 정보가 올바르지 않습니다.", 503, error.code) from error
+                if source is None:
+                    # A pointer that never saved a body: the document alone is backed up.
+                    bodyless_state_documents.setdefault(collection, []).append(row.id)
+                    continue
+                if source["bytes"] > M.MAX_ENGINE_STATE_BYTES:
+                    raise IdentityError("상태 저장본이 백업 한도를 초과했습니다.", 413, "BACKUP_TOO_LARGE")
+                state_sources[collection][row.id] = source
+        bodyless_state_documents = {name: sorted(ids) for name, ids in bodyless_state_documents.items()}
         module_tasks = []
         external_module_documents = {}
         for collection in ("gameModules", "gameModuleBackups", "gameShares", "gameSubmissions"):
@@ -1138,8 +1147,9 @@ class BackupService:
             media_tasks.append({"collection": "inquiryFiles", "ids": list(inquiry_active_file_ids)})
         if showcase_active_media_ids:
             media_tasks.append({"collection": "classShowcaseMedia", "ids": list(showcase_active_media_ids)})
-        if engine_sources:
-            media_tasks.append({"collection": "engineStates", "ids": sorted(engine_sources), "sources": engine_sources})
+        for collection, sources in state_sources.items():
+            if sources:
+                media_tasks.append({"collection": collection, "ids": sorted(sources), "sources": sources})
         if sum(len(task["ids"]) for task in media_tasks) > M.MAX_MEDIA_OBJECTS:
             raise IdentityError("백업 미디어 수가 한도를 초과했습니다.", 413, "BACKUP_TOO_LARGE")
 
@@ -1160,6 +1170,7 @@ class BackupService:
             "shared_dependencies": [dict(item) for item in S.SHARED_DEPENDENCIES],
             "external_dependencies": [dict(item) for item in S.EXTERNAL_DEPENDENCIES],
             "external_module_documents": external_module_documents,
+            "bodyless_state_documents": bodyless_state_documents,
             "runtime_collections": sorted({r.collection for r in S.included_rules() if r.runtime}),
             "storage_prefixes": dict(S.STORAGE_PREFIXES),
         }
@@ -1177,6 +1188,7 @@ class BackupService:
             "shared_dependencies": plan["shared_dependencies"],
             "external_dependencies": plan["external_dependencies"],
             "external_module_documents": plan["external_module_documents"],
+            "bodyless_state_documents": plan["bodyless_state_documents"],
         }
         consistency = {"mode": SNAPSHOT_MODE, "epoch": epoch, "touched": []}
         restarts = int((run.get("consistency") or {}).get("restarts") or 0)
@@ -1338,10 +1350,10 @@ class BackupService:
                     self._persist_media(ref, plan, media_cursor, cursor, media_map, documents)
                     self._patch(ref, {"module_verification": None})
                     continue
-                if collection == "engineStates":
+                if collection in S.STATE_SOURCES:
                     if checkpoint is None:
                         raise IdentityError("엔진 백업 계획이 올바르지 않습니다.", 503, "BACKUP_STATE_INVALID")
-                    raw = self._read_engine_checkpoint(source, checkpoint)
+                    raw = self._read_engine_checkpoint(source, checkpoint, S.STATE_OBJECT_ERRORS[collection])
                     entry = self._write_object_once(destination, M.media_object_path(ref.id, collection, media_id),
                                                     raw, "application/json")
                     entry.update({"id": media_id, "collection": collection,
@@ -1597,7 +1609,7 @@ class BackupService:
                                 "BACKUP_MEDIA_UNAVAILABLE") from error
 
     @staticmethod
-    def _read_engine_checkpoint(bucket, checkpoint):
+    def _read_engine_checkpoint(bucket, checkpoint, code="BACKUP_ENGINE_STATE_UNAVAILABLE"):
         """Read the exact object version named by the pinned Firestore document."""
         try:
             generation = int(checkpoint["generation"])
@@ -1613,7 +1625,7 @@ class BackupService:
             return raw
         except Exception as error:
             raise IdentityError("엔진 체크포인트 원본 세대·크기·해시 검증에 실패했습니다.", 503,
-                                "BACKUP_ENGINE_STATE_UNAVAILABLE") from error
+                                code) from error
 
     def _persist_media(self, ref, plan, media_cursor, cursor, media_map, documents):
         ordered = sorted(media_map.values(), key=lambda entry: (entry["collection"], entry["id"]))
@@ -2486,17 +2498,17 @@ class BackupService:
                     generation = restore_object(target_path, raw, "application/octet-stream")
                 if entry["collection"] == "serverGameSubmissions":
                     restored_server_generations[entry["id"]] = str(generation)
-                if entry["collection"] == "engineStates":
-                    restored_engine_media[entry["id"]] = {"object": target_path,
-                                                          "generation": int(generation)}
+                if entry["collection"] in S.STATE_SOURCES:
+                    restored_engine_media[(entry["collection"], entry["id"])] = {
+                        "object": target_path, "generation": int(generation)}
                 result["media"].append({"id": entry["id"], "collection": entry["collection"],
                                         "object": target_path, "bytes": entry["bytes"], "verified": True})
 
             for collection, rows in records_by_collection.items():
                 target = self._rehearsal_collection(namespace, collection)
                 for ident, document in rows.items():
-                    if collection == "engineStates":
-                        document = {**document, **restored_engine_media[ident]}
+                    if collection in S.STATE_SOURCES and (collection, ident) in restored_engine_media:
+                        document = {**document, **restored_engine_media[(collection, ident)]}
                     if collection == "serverGameSubmissions":
                         media = next((item for item in manifest.get("media", []) if item["collection"] == collection and item["id"] == ident), None)
                         if media is None:
@@ -2560,20 +2572,26 @@ class BackupService:
         scope = manifest.get("scope", {})
         if records is None:
             return False
-        engine_media = {entry["id"]: entry for entry in manifest.get("media", [])
-                        if entry["collection"] == "engineStates"}
-        engine_rows = records.get("engineStates", {})
-        if set(engine_media) != set(engine_rows):
-            return False
-        for ident, row in engine_rows.items():
-            try:
-                source = S.engine_state_source(ident, row)
-            except S.ScopeError:
-                return False
-            entry = engine_media[ident]
-            if (entry.get("source_object") != source["object"]
-                    or entry.get("source_generation") != source["generation"]
-                    or entry.get("bytes") != source["bytes"] or entry.get("sha256") != source["sha256"]):
+        for state_collection, source_of in S.STATE_SOURCES.items():
+            state_media = {entry["id"]: entry for entry in manifest.get("media", [])
+                           if entry["collection"] == state_collection}
+            state_rows = records.get(state_collection, {})
+            declared_bodyless = set((scope.get("bodyless_state_documents") or {}).get(state_collection, []))
+            actual_bodyless = set()
+            for ident, row in state_rows.items():
+                try:
+                    source = source_of(ident, row)
+                except S.ScopeError:
+                    return False
+                if source is None:
+                    actual_bodyless.add(ident)
+                    continue
+                entry = state_media.get(ident)
+                if (entry is None or entry.get("source_object") != source["object"]
+                        or entry.get("source_generation") != source["generation"]
+                        or entry.get("bytes") != source["bytes"] or entry.get("sha256") != source["sha256"]):
+                    return False
+            if declared_bodyless != actual_bodyless or set(state_media) != set(state_rows) - actual_bodyless:
                 return False
         for collection in ("gameModules", "gameModuleBackups", "gameShares", "gameSubmissions"):
             rows = records.get(collection, {})

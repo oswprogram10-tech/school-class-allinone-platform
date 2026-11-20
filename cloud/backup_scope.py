@@ -602,6 +602,49 @@ def engine_state_source(ident, row):
     return {"object": path, "generation": str(generation), "sha256": row["sha256"], "bytes": row["bytes"]}
 
 
+def server_game_state_source(ident, row):
+    """Validate a server game state pointer's object binding before any Storage access.
+
+    Returns ``None`` for a pointer with no body yet (``object`` empty: created
+    by a load that was never followed by a save); such a document is backed up
+    on its own, with no Storage object. Any other shape must bind exactly to
+    ``server-game-states/<install id>/<class id>/<32 hex>.json``.
+    """
+    install_id = row.get("install_id")
+    class_id = row.get("class_id")
+    if (not isinstance(install_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,200}", install_id)
+            or not isinstance(class_id, str) or not re.fullmatch(r"[A-Za-z0-9_.:-]{1,200}", class_id)
+            or ident != install_id + "__" + class_id):
+        raise ScopeError("invalid server game state identity", "BACKUP_SERVER_GAME_STATE_INVALID")
+    path = row.get("object")
+    if path in (None, ""):
+        if row.get("generation") is not None or row.get("sha256") is not None or row.get("bytes") not in (None, 0):
+            raise ScopeError("invalid server game state object binding", "BACKUP_SERVER_GAME_STATE_INVALID")
+        return None
+    prefix = f"server-game-states/{install_id}/{class_id}/"
+    generation = row.get("generation")
+    if (not isinstance(path, str) or not re.fullmatch(re.escape(prefix) + r"[0-9a-f]{32}\.json", path)
+            or isinstance(generation, bool) or not isinstance(generation, (int, str))
+            or not re.fullmatch(r"[1-9][0-9]*", str(generation))
+            or not isinstance(row.get("sha256"), str) or not re.fullmatch(r"[0-9a-f]{64}", row["sha256"])
+            or type(row.get("bytes")) is not int or row["bytes"] < 0):
+        raise ScopeError("invalid server game state object binding", "BACKUP_SERVER_GAME_STATE_INVALID")
+    return {"object": path, "generation": str(generation), "sha256": row["sha256"], "bytes": row["bytes"]}
+
+
+# Collections whose documents pin one private Storage object (path, generation,
+# SHA-256). Both are runtime state: copied into the backup and verified, never
+# written back to operational data by an active restore.
+STATE_SOURCES = {
+    "engineStates": engine_state_source,
+    "serverGameStates": server_game_state_source,
+}
+STATE_OBJECT_ERRORS = {
+    "engineStates": "BACKUP_ENGINE_STATE_UNAVAILABLE",
+    "serverGameStates": "BACKUP_SERVER_GAME_STATE_UNAVAILABLE",
+}
+
+
 def collection_literals(source):
     """Inventory literal .collection('name') calls without importing services."""
     return {node.args[0].value for node in ast.walk(ast.parse(source))
