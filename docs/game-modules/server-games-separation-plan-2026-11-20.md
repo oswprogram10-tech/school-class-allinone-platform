@@ -363,7 +363,15 @@ EduWorld 실시간 스트림 (V0에서 새로 알게 됨, 자료보다 크다):
 - 건드리지 말 것: `engineStates`·`engineLeases`와 그 코드.
 - 사용자 할 일: 없음. Firestore 규칙 배포는 다음 정기 배포에 포함.
 
+#### GAME-V3b — 상태 저장본의 백업과 학급 삭제 (V3 검수에서 생김)
+- 목표: V3은 `serverGameStates` 문서만 백업 범위에 넣었다. 본문 객체(`server-game-states/`)는 백업에 복사되지 않고, 학급 삭제 때도 지워지지 않는다. EduWorld의 수업·맵은 교사가 만든 자료이므로 엔진 경로(`engineStates` + `engines/`)와 같은 취급으로 맞춘다.
+- 고칠 파일: `cloud/backup_service.py`(`engine_state_source`와 같은 방식의 객체 복사·매니페스트 검증, `MAX_TASKS` 주석의 159/5), `cloud/backup_scope.py`, 학급 삭제·보존 기간 흐름에서 `engines/`를 다루는 곳, 시험.
+- 구현 결정: 엔진 경로가 하는 것을 그대로 따른다. 엔진 경로도 하지 않는 것(학급 삭제 때 객체 정리)은 둘 다 같이 넣을지 보고하고 정한다.
+- 순서: 전환(V13) 전에 끝낸다. V4와 파일이 겹치지 않는다.
+- 사용자 할 일: 없음.
+
 #### GAME-V4 — 엔진 게임을 게임별로 은퇴시키는 스위치, 마켓 설치 진행 표시, 서비스 정리
+- (2026-11-20) 카드를 둘로 나눈다. **V4a**: 은퇴 스위치와 기본 게임 목록. **V4b**: 마켓 설치 진행 표시와 서비스 정리. 같은 작업 폴더에서 차례로 한다.
 - 목표: 3-4 표의 8~10번. 5종은 마켓에서만 설치한다(2026-11-20 결정).
 - 고칠 파일: `cloud/game_service.py`(`BUILTIN_GAMES`, 기본 목록, 방 열기), `cloud/engine_bridge.py`(입장권 발급에서 은퇴한 게임 거부), `cloud/server_game_service.py`, `cloud/server_game_cloud.py`(서비스 삭제), `scripts/builtin_products.py`, `cloud/site/cloud-games.js`·`cloud-games-ui.js`·`cloud-games.html`과 마켓 설치 화면, 시험 파일, `docs/game-modules/runbooks/builtin-products.md`.
 - 구현 결정
@@ -604,3 +612,4 @@ EduWorld 실시간 스트림 (V0에서 새로 알게 됨, 자료보다 크다):
 - 2026-11-20: **V1 끝남**(Opus, `db3471e0`, 통합 브랜치에 병합). manifest `permissions.identity`·`ui`, 실명은 운영자(`gamePlatform/builtinProducts.owner_id`)가 낸 게임만 승인, context에 `display_name` 항상 포함, iframe 권한은 고정 표, 실시간 게임 제한 시간 3600초, 동시 250, `/__thinkgrow/` 차단. 검수: 서버형 게임 시험 57개·관문 시험·브라우저 시험(전체 화면·포인터 잠금·alert) 다시 돌려 통과. 남긴 것: `_deploy_runtime`이 승인 기록이 아니라 manifest의 `resources`를 읽음(V4에서 볼 것), 누적 64MB 한도와 세션 문서의 이름은 V2 카드에 넣음.
 - 2026-11-20: **V2 끝남**(Sonnet, `a4f61053`, 통합 브랜치에 병합). 권한 확인을 (세션 id, 세션 값)별로 3초 캐시, 동시에 온 요청은 호출 1번으로 묶음, 열린 연결의 5초 재확인은 캐시를 거치지 않고 실패하면 캐시도 지움. SSE는 누적 64MB 한도에서 뺌. `serverGameSessions`의 백업 분류를 `student_work`로. 검수: 관문 시험 9개, 서버형 게임 시험 57개, 백업 시험 26개를 다시 돌려 통과. V3(상태 보관) 카드를 써서 Opus에게 맡김. 3-3절에 `rev`와 순서 보호를 더함.
 - 2026-11-20: **V6 끝남**(Sonnet, 게임 저장소 `thinkgrow-games`의 `task/GAME-V6-sonnet`, 로컬). `server-kit`(신원·방·상태·정적 서빙·WebSocket·화면 모듈), 패키지 도구와 앱 규칙 포팅, 로컬 시험 관문, 예제 게임 `_example`. 검수: 전체 시험 229개 중 228 통과·1 건너뜀(심볼릭 링크를 만들 수 없는 환경), V1이 들어간 앱 코드와 규칙 비교 통과. 검수에서 고친 것 둘: 방을 다시 열 때 직전 방을 `create`에 넘겨 학급 데이터를 이어 가게 함, 한도 비교 시험을 V1의 상수 이름에 맞춤. 게임 저장소의 통합 브랜치는 `task/GSPLIT-games`(c7b6105). V7(donut)·V8(alley8)을 Sonnet 둘에게 맡김. 공통 규칙은 게임 저장소 `docs/tasks/GAME-V7-V11-common.md`. 알려진 한계: 상태가 학급별이라 여러 학급을 맡는 교사는 문제 세트·수업을 학급마다 따로 갖는다(지금 엔진 경로도 같다).
+- 2026-11-20: **V3 끝남**(Opus, `a6f252a2`, 통합 브랜치에 병합). API 쪽 `cloud/server_game_state.py`(복원받은 인스턴스만 저장, `rev` 순서, 12MB, 해시 검증, 2시간 서명 값), 관문 쪽 `cloud/server_game_state_sync.js`(복원, 쓰기 뒤 1초·10초 주기·마지막 연결 뒤 저장), 내부 경로 `state_load`·`state_save`, 백업 범위 등록. 복원에 실패하면 빈 상태로 넘어가지 않고 503으로 남는다. 검수: 관문 시험 19개, 서버형 게임 시험 75개, 백업 시험 46개, 샌드박스 정책 시험, 브라우저 시험을 다시 돌림. 관문 시험 하나가 가끔 실패해서 보니 시험의 타이밍 문제였고(실패한 권한 확인은 캐시하지 않으므로 늦게 온 요청이 한 번 더 부르는 것이 맞다) 시험을 고쳐 여섯 번 연속 통과. 카드와 다른 점: 409를 받으면 그 키 전체가 아니라 거부된 인스턴스·순번만 다시 보내지 않는다(관문이 둘일 때 저장이 멈추지 않게). 남은 일은 V3b 카드로 만듦.

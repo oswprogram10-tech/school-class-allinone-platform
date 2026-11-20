@@ -213,8 +213,10 @@ test('auth cache: 100 requests inside the window and 30 concurrent requests each
   state.clock+=5000;state.delay=60;
   const statuses=await Promise.all(Array.from({length:30},()=>get(idA,session)));
   assert.deepEqual(statuses,Array(30).fill(200));assert.equal(state.calls.length,3);
-  // The shared call failing fails every waiter and leaves nothing behind.
-  state.clock+=5000;state.grant=()=>false;
+  // The shared call failing fails every waiter and leaves nothing behind. The call is held open
+  // long enough for all 30 to arrive: a failure is not kept, so a request that arrived after it
+  // would rightly ask again and make this count flaky on a slow machine.
+  state.clock+=5000;state.grant=()=>false;state.delay=800;
   const failed=await Promise.all(Array.from({length:30},()=>get(idA,session)));
   assert.deepEqual(failed,Array(30).fill(403));assert.equal(state.calls.length,4);
   state.grant=()=>true;state.delay=0;
