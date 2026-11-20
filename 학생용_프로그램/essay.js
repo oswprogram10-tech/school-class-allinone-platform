@@ -664,6 +664,7 @@ function primaryNavItem(item, group, index){
     return link;
   }
   const action = appendContent(el('button', null, {type:'button', className:'nav-item'}));
+  if(item.id) action.id = item.id;
   action.addEventListener('click', async () => {
     closePrimaryNav();
     try {

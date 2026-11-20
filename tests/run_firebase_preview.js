@@ -42,6 +42,11 @@ async function unusedPort() {
     for (const stream of [server.stdout, server.stderr]) stream.on('data', chunk => log = (log + chunk.toString()).slice(-5000));
     browser = await chromium.launch(require('./browser_launch_options'));
     const context = await browser.newContext({viewport: {width: 1280, height: 800}, locale: 'ko-KR', reducedMotion:'reduce'});
+    // Game content opens on the separate game site when the build configures one (GAME-TP). Answer that origin
+    // locally so the preview never reaches the real game site, and expect the frame to use it.
+    const gameOriginMatch=/GAME_ORIGIN\s*=\s*"([^"]*)"/.exec(fs.readFileSync(path.join(root,'dist/firebase/hosting/game-origin-config.mjs'),'utf8'));
+    const gameOrigin=gameOriginMatch&&/^https:\/\/[^/]+$/.test(gameOriginMatch[1])?gameOriginMatch[1]:'';
+    if(gameOrigin)await context.route(gameOrigin+'/**',route=>route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><h1>합성 게임 사이트</h1>'}));
     // Keep the optional 3D backdrop out of this functional preview check.
     await context.addInitScript(expectedOrigin=>{if(window.origin===expectedOrigin)localStorage.setItem('thinkgrow-meadow','off');},origin);
     let ready = false;
@@ -138,7 +143,7 @@ async function unusedPort() {
     await loggedStudent.getByRole('button',{name:'게임에 입장하기'}).click();
     // Static games open inside the student play shell (it watches the room); the game path never enters the address bar.
     await loggedStudent.waitForURL(url=>new URL(url).pathname==='/game-play.html');
-    await loggedStudent.waitForFunction(()=>document.getElementById('game-frame')?.getAttribute('src')==='/api/games/drawer-sort/content/g/mockmockmockmockmock/index.html');
+    await loggedStudent.waitForFunction(expected=>document.getElementById('game-frame')?.getAttribute('src')===expected,gameOrigin+'/api/games/drawer-sort/content/g/mockmockmockmockmock/index.html');
     assert.equal(new URL(loggedStudent.url()).search+new URL(loggedStudent.url()).hash,'');
     await loggedStudent.close();
     const installedStudent=await context.newPage();let customJoin=null;
@@ -155,7 +160,7 @@ async function unusedPort() {
     await installedStudent.getByRole('heading',{name:'플래시 퀴즈 카드'}).waitFor();
     await installedStudent.getByRole('button',{name:'게임에 입장하기'}).click();
     await installedStudent.waitForURL(url=>new URL(url).pathname==='/game-play.html');
-    await installedStudent.waitForFunction(()=>document.getElementById('game-frame')?.getAttribute('src')==='/api/games/quiz-cards/content/g/mockmockmockmockmock/index.html');
+    await installedStudent.waitForFunction(expected=>document.getElementById('game-frame')?.getAttribute('src')===expected,gameOrigin+'/api/games/quiz-cards/content/g/mockmockmockmockmock/index.html');
     assert.equal(new URL(installedStudent.url()).search+new URL(installedStudent.url()).hash,'','Admission path must not enter the address bar');
     assert.deepEqual(customJoin,{class_id:'mock-class',room_code:'5678'});await installedStudent.close();
     // GAME-T5: Hosting no longer carries the built-in game copies or the old cookie SDK.
@@ -350,22 +355,11 @@ async function unusedPort() {
     assert.equal(new URLSearchParams(engineLaunch.body).get('token'),'synthetic-engine-ticket');
     const samplePoll={id:'mock-poll',class_id:'mock-class',title:'합성 투표',description:'',join_code:'123456',
       status:'open',show_results:false,allow_multiple:false,options:[{id:'opt_1',text:'가',votes:0},{id:'opt_2',text:'나',votes:0}]};
-    let pollCreated=false;
-    await page.route('**/api/vote/**',async route=>{
-      const action=new URL(route.request().url()).pathname.split('/').at(-1);
-      if(action==='create')pollCreated=true;
-      await route.fulfill({status:action==='poll'&&!pollCreated?404:200,contentType:'application/json',
-        body:JSON.stringify(action==='poll'&&!pollCreated?{error:'no poll'}:samplePoll)});
-    });
+    // X5b: teachers make polls inside the teacher app (covered by test_vote_ui_x5.js); vote.html is the QR
+    // participation page, so a teacher who opens it without a code is sent to the in-app vote screen.
     await page.goto(origin+'/vote.html');
-    assert.equal(await page.getByRole('link',{name:'교사 대시보드'}).getAttribute('href'),'/교사용_프로그램/essay.html');
-    await page.getByLabel('투표 제목').fill('합성 투표');
-    await page.getByLabel('선택지 (한 줄에 하나, 2~20개)').fill('가\n나');
-    await page.getByRole('button',{name:'새 투표 열기'}).click();
-    await page.getByText('참여 코드: 123456 · 투표 중',{exact:true}).waitFor();
-    assert.equal(await page.locator('canvas').count(),1,'Vote join QR must render');
-    const voteLink=await page.getByRole('link',{name:'학생 참여 QR 링크'}).getAttribute('href');
-    assert.match(new URL(voteLink).hash,/code=123456/);
+    await page.waitForURL(url=>decodeURIComponent(new URL(url).pathname)==='/교사용_프로그램/essay.html'&&new URL(url).searchParams.get('view')==='vote');
+    const voteLink=origin+'/vote.html#'+new URLSearchParams({class_id:'mock-class',code:samplePoll.join_code}).toString();
     const guest=await context.newPage();let submittedVote=null;
     await guest.route('**/api/essay/session',route=>route.fulfill({status:401,contentType:'application/json',body:'{"error":"login"}'}));
     await guest.route('**/api/vote/**',async route=>{
@@ -390,7 +384,7 @@ async function unusedPort() {
     await voter.getByText('투표를 제출했습니다.',{exact:true}).waitFor();
     assert.deepEqual(submittedVote.selected_option_ids,['opt_1']);
     assert.equal(submittedVote.join_code,'123456');
-    await voter.close();report.cloudPages={teacherOnlyGameRoom:true,approvedCatalogInstall:true,teacherOwnedInstallStatus:true,builtInGameRoomQr:true,installedModuleRoomQr:true,studentSessionGate:true,installedModuleParticipationPath:true,bundledEngineTeacherAction:true,voteCreateQr:true,qrOnlyAnonymousVote:true,mockedBackend:true};
+    await voter.close();report.cloudPages={teacherOnlyGameRoom:true,approvedCatalogInstall:true,teacherOwnedInstallStatus:true,builtInGameRoomQr:true,installedModuleRoomQr:true,studentSessionGate:true,installedModuleParticipationPath:true,bundledEngineTeacherAction:true,teacherVoteOpensInApp:true,qrOnlyAnonymousVote:true,mockedBackend:true};
     report.passed = true;
     console.log(JSON.stringify(report));
   } catch (error) {
