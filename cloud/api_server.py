@@ -394,13 +394,17 @@ def handler_for(settings, static_root=None, identity_service=None, inquiry_servi
                     from .engine_bridge import EngineBridge
                     EngineBridge.require_internal(self.headers.get("Authorization", ""))
                     action = path.removeprefix("/internal/server-games/")
-                    if self.command != "POST" or action not in {"exchange", "authorize"}:
+                    if self.command != "POST" or action not in {"exchange", "authorize", "state_load", "state_save"}:
                         self.send_json(404, {"error": "Not found"}); return
                     if settings.service_state != "active":
                         self.send_json(503, {"error": "게임 서버 점검 중입니다."}); return
-                    payload = self.read_json(16384)
+                    # state_save carries a game state of up to 12 MB (same limit as engine checkpoints).
+                    payload = self.read_json(16 * 1024 * 1024 if action == "state_save" else 16384)
                     if payload is not None:
-                        method = services.server_game().exchange_gateway_ticket if action == "exchange" else services.server_game().authorize_gateway
+                        if action in {"state_load", "state_save"}:
+                            method = getattr(services.server_game_state(), action)
+                        else:
+                            method = services.server_game().exchange_gateway_ticket if action == "exchange" else services.server_game().authorize_gateway
                         self.send_json(200, method(payload))
                 except Exception as error:
                     self.identity_error(error)

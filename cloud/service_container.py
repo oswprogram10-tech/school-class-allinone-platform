@@ -38,6 +38,7 @@ class CloudServices:
         self._game_content = None
         self._network_diagnostics = None
         self._server_game = None
+        self._server_game_state = None
         self._guardian_portal = None
         self._guardian_engagement = None
         self._attendance = None
@@ -230,6 +231,20 @@ class CloudServices:
                                      build_bucket=build_bucket,
                                      cloud_client=ServerGameCloudClient.from_environment(self.settings.project_id))
         return self._get("_server_game", create)
+
+    def server_game_state(self):
+        """State keeping for server games (GAME-V3). Same bucket as engine checkpoints."""
+        def create():
+            from .server_game_state import ServerGameStateService
+            server_game = self.server_game()
+            try:
+                bucket = self.evaluation_materials().bucket
+            except Exception:
+                bucket = getattr(self.game(), "bucket", None)
+            return ServerGameStateService(self.identity().db, bucket, identity=self.identity(),
+                                          secret_provider=server_game._get_session_secret,
+                                          enabled_provider=server_game._is_server_games_enabled)
+        return self._get("_server_game_state", create)
 
     def guardian_portal(self):
         def create():

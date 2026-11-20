@@ -300,3 +300,299 @@ test('event streams are exempt from the cumulative response limit; other piped r
   try{const big=await fetch(origin+pathOf(idA,session)+'/big',{headers:{origin:'null'}}),reader=big.body.getReader();for(;;){const {done,value}=await reader.read();if(done)break;got+=value.length;}}catch{cut=true;}
   assert.ok(cut||got<5000,'a non-stream response over the limit must be cut (got '+got+')');
 });
+
+// ---------------------------------------------------------------- GAME-V3 state keeping
+// A small game server that implements the state contract, and an in-memory stand-in for
+// the API's state_load/state_save (same boot/rev rules). Loopback only.
+const crypto=require('node:crypto');
+const {createStateSync}=require('../cloud/server_game_state_sync');
+function canonical(v){if(Array.isArray(v))return '['+v.map(canonical).join(',')+']';if(v&&typeof v==='object')return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}';return JSON.stringify(v);}
+const digestOf=v=>crypto.createHash('sha256').update(canonical(v)).digest('hex');
+const until=async(check,ms=4000,label='condition')=>{const end=Date.now()+ms;while(!check()){if(Date.now()>end)throw Error('timed out waiting for '+label);await new Promise(r=>setTimeout(r,10));}};
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+function fakeGame(){
+  const g={boot:crypto.randomUUID(),classes:new Map(),stateGets:[],puts:[],violations:[],requests:[]};
+  g.cls=id=>{if(!g.classes.has(id))g.classes.set(id,{loaded:false,rev:0,state:null});return g.classes.get(id);};
+  g.restart=()=>{g.boot=crypto.randomUUID();g.classes.clear();};
+  g.mutate=(id,fn)=>{const c=g.cls(id);fn(c.state);c.rev++;};
+  const send=(res,status,value,headers={})=>{res.writeHead(status,{'content-type':'application/json',...headers});res.end(JSON.stringify(value));};
+  const read=async req=>{let raw='';for await(const chunk of req)raw+=chunk;return raw;};
+  g.server=http.createServer(async(req,res)=>{
+    const url=new URL(req.url,'http://game.invalid');
+    if(url.pathname==='/__thinkgrow/state'){
+      if(req.headers['x-thinkgrow-context'])g.violations.push('context sent to state path');
+      if(req.headers['x-serverless-authorization']!=='Bearer synthetic-id-token')g.violations.push('id token missing');
+      const c=g.cls(url.searchParams.get('class_id'));
+      if(req.method==='GET'){
+        g.stateGets.push(url.searchParams.get('class_id'));
+        const digest=digestOf(c.state);
+        if(url.searchParams.get('have')===digest){res.writeHead(304);res.end();return;}
+        return send(res,200,{boot_id:g.boot,loaded:c.loaded,rev:c.rev,digest,state:c.state});
+      }
+      if(req.method==='PUT'){const body=JSON.parse(await read(req));g.puts.push({class_id:url.searchParams.get('class_id'),...body});
+        c.state=body.state===null?{items:[]}:body.state;c.loaded=true;c.rev=0;res.writeHead(204);res.end();return;}
+    }
+    const ctx=JSON.parse(Buffer.from(req.headers['x-thinkgrow-context'],'base64url'));
+    g.requests.push(req.method+' '+url.pathname);
+    if(url.pathname==='/api/ping'){await read(req);return send(res,200,{ok:true});} // answers before restore
+    const c=g.cls(ctx.class_id);
+    if(!c.loaded)return send(res,503,{error:'restoring'},{'x-thinkgrow-state':'required'});
+    if(url.pathname==='/api/state')return send(res,200,c.state);
+    if(url.pathname==='/api/add'&&req.method==='POST'){c.state.items.push(JSON.parse(await read(req)).item);c.rev++;return send(res,200,c.state);}
+    if(url.pathname==='/events'){res.writeHead(200,{'content-type':'text/event-stream'});res.write('data: hello\n\n');return;}
+    send(res,404,{});
+  });
+  const wss=new WebSocket.Server({noServer:true});g.wss=wss;
+  g.server.on('upgrade',(req,socket,head)=>{
+    const ctx=JSON.parse(Buffer.from(req.headers['x-thinkgrow-context'],'base64url'));
+    if(!g.cls(ctx.class_id).loaded){socket.end('HTTP/1.1 503 Service Unavailable\r\nx-thinkgrow-state: required\r\nContent-Length: 0\r\nConnection: close\r\n\r\n');return;}
+    wss.handleUpgrade(req,socket,head,ws=>ws.on('message',d=>ws.send('echo:'+d)));
+  });
+  return g;
+}
+function fakeStore(){
+  const s={rows:new Map(),calls:[],failLoad:false,tokens:new Map(),tooLarge:0};
+  const fail=(status,code)=>{const e=Error(code);e.status=status;e.code=code;throw e;};
+  s.count=action=>s.calls.filter(c=>c.action===action).length;
+  s.call=async(action,p)=>{
+    s.calls.push({action,key:p.key,boot_id:p.boot_id,rev:p.rev});
+    if(!p.token||s.tokens.get(p.key)!==p.token)fail(403,'SERVER_GAME_STATE_TOKEN_INVALID');
+    let row=s.rows.get(p.key);
+    if(action==='state_load'){
+      if(s.failLoad)fail(503,'SERVER_GAME_STATE_INVALID');
+      row=row||{state:null,fence:0};row.boot=p.boot_id;row.rev=-1;row.fence++;s.rows.set(p.key,row);
+      return {state:row.state===null?null:structuredClone(row.state),fence:row.fence};
+    }
+    if(action==='state_save'){
+      if(!row||row.boot!==p.boot_id||p.rev<row.rev)fail(409,'SERVER_GAME_STATE_STALE');
+      if(s.tooLarge>0){s.tooLarge--;fail(413,'SERVER_GAME_STATE_TOO_LARGE');}
+      row.state=structuredClone(p.state);row.rev=p.rev;return {saved:true};
+    }
+    fail(404,'UNKNOWN');
+  };
+  return s;
+}
+const idB='e'.repeat(32),idC='f'.repeat(32),SESSION='s'.repeat(43);
+async function startGame(t,game){
+  game.origin='http://127.0.0.1:'+await listen(game.server);
+  const sockets=new Set();game.server.on('connection',s=>{sockets.add(s);s.on('close',()=>sockets.delete(s));});
+  t.after(async()=>{for(const s of sockets)s.destroy();for(const ws of game.wss.clients)ws.terminate();game.wss.close();game.server.closeAllConnections();await new Promise(r=>game.server.close(r));});
+}
+async function stateRig(t,{stateOptions={},persists=true,game,store=fakeStore()}={}){
+  if(!game){game=fakeGame();await startGame(t,game);}
+  const logs=[],rig={game,store,logs,revoked:false};
+  // idA -> class-a, idB -> class-b, idC -> context class-c but a key for class-a (must be ignored).
+  const scopes={[idA]:['class-a','class-a'],[idB]:['class-b','class-b'],[idC]:['class-c','class-a']};
+  let handler;
+  const gateway=http.createServer((req,res)=>handler.handle(req,res).then(done=>{if(!done){res.writeHead(404);res.end();}}));
+  gateway.on('upgrade',(req,socket,head)=>handler.upgrade(req,socket,head));
+  const origin='http://127.0.0.1:'+await listen(gateway);
+  handler=createServerGameGateway({origin,hostingOrigin:'https://synthetic.invalid',allowLocalUpstream:true,authCacheMs:0,
+    stateOptions:{writeDelayMs:60,periodMs:150,log:entry=>logs.push(entry),...stateOptions},
+    call:async(action,p)=>{
+      if(action!=='authorize')return store.call(action,p);
+      if(rig.revoked){const e=Error('room closed');e.status=403;throw e;}
+      const [cls,keyCls]=scopes[p.session_id],key='server-install-'+'9'.repeat(32)+'__'+keyCls;
+      store.tokens.set(key,'state-token-'+keyCls);
+      return {origin:game.origin,id_token:'synthetic-id-token',context:{class_id:cls,role:'student',actor_id:'synthetic-student'},
+              ui:null,state:persists?{key,token:'state-token-'+keyCls}:null};
+    }});
+  t.after(async()=>{handler.close();gateway.closeAllConnections();await new Promise(r=>gateway.close(r));});
+  rig.origin=origin;rig.handler=handler;
+  rig.key=cls=>'server-install-'+'9'.repeat(32)+'__'+cls;
+  rig.send=async(id,path,init={})=>{
+    const r=await fetch(origin+pathOf(id,SESSION)+path,{...init,headers:{origin:'null','content-type':'application/json',...(init.headers||{})}});
+    const text=await r.text();let body=null;try{body=JSON.parse(text);}catch{}
+    return {status:r.status,headers:r.headers,body};
+  };
+  rig.ready=async(id,cls)=>{await rig.send(id,'/api/state');await until(()=>game.cls(cls).loaded,4000,'restore of '+cls);};
+  rig.stream=async id=>{const r=await fetch(origin+pathOf(id,SESSION)+'/events',{headers:{origin:'null'}});assert.equal(r.status,200);const reader=r.body.getReader();await reader.read();return reader;};
+  rig.secretsLeaked=()=>/state-token|synthetic-id-token|사과|배|items/.test(JSON.stringify(logs));
+  return rig;
+}
+test('state: first request answers 503 + Retry-After, restore runs, a restart brings the saved state back',{timeout:20000},async t=>{
+  const rig=await stateRig(t),{game,store}=rig;
+  const first=await rig.send(idA,'/api/state');
+  assert.equal(first.status,503);assert.equal(first.headers.get('retry-after'),'1');
+  assert.equal(first.headers.get('x-thinkgrow-state'),null);
+  await until(()=>game.cls('class-a').loaded,4000,'restore');
+  // Nothing saved yet: the game is told to start empty with state null.
+  assert.deepEqual(game.puts,[{class_id:'class-a',state:null}]);
+  assert.deepEqual((await rig.send(idA,'/api/state')).body,{items:[]});
+  assert.equal((await rig.send(idA,'/api/add',{method:'POST',body:JSON.stringify({item:'사과'})})).status,200);
+  await until(()=>store.rows.get(rig.key('class-a'))?.state?.items?.includes('사과'),4000,'save after write');
+  // Restart: new boot id, empty memory.
+  game.restart();
+  const again=await rig.send(idA,'/api/state');
+  assert.equal(again.status,503);assert.equal(again.headers.get('retry-after'),'1');
+  await until(()=>game.cls('class-a').loaded,4000,'second restore');
+  assert.deepEqual((await rig.send(idA,'/api/state')).body,{items:['사과']});
+  assert.deepEqual(game.puts[1],{class_id:'class-a',state:{items:['사과']}});
+  const loads=store.calls.filter(c=>c.action==='state_load');
+  assert.equal(loads.length,2);assert.notEqual(loads[0].boot_id,loads[1].boot_id);
+  assert.deepEqual(game.violations,[]);
+  assert.equal(rig.secretsLeaked(),false);
+});
+test('state: a failed load sends no PUT, and a state the game has not loaded is never saved',{timeout:20000},async t=>{
+  const rig=await stateRig(t),{game,store}=rig;
+  await rig.ready(idA,'class-a');
+  await rig.send(idA,'/api/add',{method:'POST',body:JSON.stringify({item:'배'})});
+  await until(()=>store.rows.get(rig.key('class-a'))?.state?.items?.length===1,4000,'first save');
+  store.failLoad=true;game.restart();
+  const loadsBefore=store.count('state_load'),putsBefore=game.puts.length;
+  assert.equal((await rig.send(idA,'/api/state')).status,503);
+  await until(()=>store.count('state_load')>loadsBefore,4000,'load attempt');await pause(150);
+  assert.equal(game.puts.length,putsBefore);assert.equal(game.cls('class-a').loaded,false);
+  assert.ok(rig.logs.some(e=>e.step==='restore_load_failed'&&e.status===503&&e.code==='SERVER_GAME_STATE_INVALID'));
+  // A write the game answers before restore still runs the save path: the game reports
+  // loaded=false, so nothing is sent to state_save.
+  const savesBefore=store.count('state_save'),getsBefore=game.stateGets.length;
+  assert.equal((await rig.send(idA,'/api/ping',{method:'POST',body:'{}'})).status,200);
+  await until(()=>game.stateGets.length>getsBefore,4000,'save attempt');await pause(150);
+  assert.equal(store.count('state_save'),savesBefore);
+  assert.deepEqual(store.rows.get(rig.key('class-a')).state,{items:['배']});
+  store.failLoad=false;
+  await rig.ready(idA,'class-a');
+  assert.deepEqual((await rig.send(idA,'/api/state')).body,{items:['배']});
+  assert.equal(rig.secretsLeaked(),false);
+});
+test('state: classes never share a key, and a key for another class is ignored',{timeout:20000},async t=>{
+  const rig=await stateRig(t),{game,store}=rig;
+  await rig.ready(idA,'class-a');
+  await rig.send(idA,'/api/add',{method:'POST',body:JSON.stringify({item:'A'})});
+  await rig.ready(idB,'class-b');
+  assert.deepEqual((await rig.send(idB,'/api/state')).body,{items:[]});
+  await rig.send(idB,'/api/add',{method:'POST',body:JSON.stringify({item:'B'})});
+  await until(()=>store.rows.get(rig.key('class-a'))?.state?.items?.[0]==='A'&&store.rows.get(rig.key('class-b'))?.state?.items?.[0]==='B',4000,'both saves');
+  assert.deepEqual([...store.rows.keys()].sort(),[rig.key('class-a'),rig.key('class-b')]);
+  assert.ok(store.calls.every(c=>c.key===rig.key('class-a')||c.key===rig.key('class-b')));
+  assert.deepEqual(game.puts.map(p=>p.class_id),['class-a','class-b']);
+  // Context class-c with a key that names class-a: no state call, no PUT, no game state request.
+  const calls=store.calls.length,gets=game.stateGets.length;
+  assert.equal((await rig.send(idC,'/api/state')).status,503);
+  await rig.send(idC,'/api/ping',{method:'POST',body:'{}'});await pause(250);
+  assert.equal(store.calls.length,calls);assert.equal(game.stateGets.length,gets);
+  assert.equal(game.cls('class-c').loaded,false);
+});
+test('state: writes within the delay share one save; unchanged state (304) is never sent',{timeout:20000},async t=>{
+  const rig=await stateRig(t,{stateOptions:{writeDelayMs:250,periodMs:60000}}),{game,store}=rig;
+  await rig.ready(idA,'class-a');
+  const saves=store.count('state_save'),gets=game.stateGets.length;
+  await Promise.all([1,2,3,4,5].map(n=>rig.send(idA,'/api/add',{method:'POST',body:JSON.stringify({item:n})})));
+  await until(()=>store.count('state_save')>saves,4000,'coalesced save');await pause(400);
+  assert.equal(store.count('state_save'),saves+1);assert.equal(game.stateGets.length,gets+1);
+  assert.deepEqual(store.rows.get(rig.key('class-a')).state.items.sort(),[1,2,3,4,5]);
+  // A write that changes nothing: the game answers 304 to have=<digest>, state_save is not called.
+  await rig.send(idA,'/api/ping',{method:'POST',body:'{}'});
+  await until(()=>game.stateGets.length>gets+1,4000,'second check');await pause(100);
+  assert.equal(store.count('state_save'),saves+1);
+  // GET requests never schedule a save.
+  const before=game.stateGets.length;
+  for(let n=0;n<5;n++)await rig.send(idA,'/api/state');
+  await pause(400);assert.equal(game.stateGets.length,before);
+});
+test('state: open streams save every period; the last close saves at once; nothing changed means no save',{timeout:20000},async t=>{
+  const rig=await stateRig(t,{stateOptions:{periodMs:150}}),{game,store}=rig;
+  await rig.ready(idA,'class-a');
+  const reader=await rig.stream(idA);
+  const saves=store.count('state_save');
+  game.mutate('class-a',s=>s.items.push('period'));
+  await until(()=>store.count('state_save')>saves,4000,'periodic save');
+  const after=store.count('state_save'),gets=game.stateGets.length;
+  await pause(500);
+  assert.ok(game.stateGets.length>=gets+2,'periodic checks keep running');
+  assert.equal(store.count('state_save'),after,'unchanged state is not saved');
+  await reader.cancel();
+  // Slow period: the final save after the last close must not wait for it.
+  const slow=await stateRig(t,{game,store,stateOptions:{periodMs:60000}});
+  const reader2=await slow.stream(idA);
+  game.mutate('class-a',s=>s.items.push('final'));
+  const before=store.count('state_save');
+  await pause(100);assert.equal(store.count('state_save'),before);
+  await reader2.cancel();
+  await until(()=>store.rows.get(rig.key('class-a'))?.state?.items?.includes('final'),3000,'final save after close');
+});
+test('state: the last save still happens after the room is closed',{timeout:20000},async t=>{
+  const rig=await stateRig(t,{stateOptions:{periodMs:60000}}),{game,store}=rig;
+  await rig.ready(idA,'class-a');
+  const reader=await rig.stream(idA);
+  game.mutate('class-a',s=>s.items.push('closing'));
+  rig.revoked=true;
+  assert.equal((await rig.send(idA,'/api/state')).status,403);
+  await reader.cancel();
+  await until(()=>store.rows.get(rig.key('class-a'))?.state?.items?.includes('closing'),3000,'save after close');
+});
+test('state: WebSocket upgrade answered 503 + required starts the restore; the socket counts as a connection',{timeout:20000},async t=>{
+  const rig=await stateRig(t,{stateOptions:{periodMs:60000}}),{game,store}=rig;
+  const url=rig.origin.replace('http:','ws:')+pathOf(idA,SESSION)+'/socket';
+  const refused=new WebSocket(url,{headers:{origin:'null'}});
+  refused.on('error',()=>{});
+  await new Promise(resolve=>refused.once('close',resolve));
+  await until(()=>game.cls('class-a').loaded,4000,'restore from upgrade');
+  const socket=new WebSocket(url,{headers:{origin:'null'}});t.after(()=>socket.terminate());
+  await new Promise((resolve,reject)=>{socket.once('open',resolve);socket.once('error',reject);});
+  game.mutate('class-a',s=>s.items.push('ws'));
+  const closed=new Promise(r=>socket.once('close',r));socket.close();await closed;
+  await until(()=>store.rows.get(rig.key('class-a'))?.state?.items?.includes('ws'),3000,'save after socket close');
+});
+test('state: two gateways saving the same game keep the newest state',{timeout:20000},async t=>{
+  const first=await stateRig(t,{stateOptions:{periodMs:40}}),{game,store}=first;
+  const second=await stateRig(t,{game,store,stateOptions:{periodMs:55}});
+  await first.ready(idA,'class-a');
+  const r1=await first.stream(idA),r2=await second.stream(idA);
+  for(let n=0;n<30;n++){game.mutate('class-a',s=>s.items.push(n));await pause(7);}
+  await pause(300);await r1.cancel();await r2.cancel();
+  await until(()=>store.rows.get(first.key('class-a')).rev===game.cls('class-a').rev,3000,'newest rev saved');
+  assert.deepEqual(store.rows.get(first.key('class-a')).state,game.cls('class-a').state);
+});
+test('state: a game without persists_data never sees a state request; answers are as in V2',{timeout:20000},async t=>{
+  const rig=await stateRig(t,{persists:false}),{game,store}=rig;
+  const first=await rig.send(idA,'/api/state');
+  assert.equal(first.status,503);
+  assert.equal(first.headers.get('retry-after'),null);assert.equal(first.headers.get('x-thinkgrow-state'),null);
+  await rig.send(idA,'/api/ping',{method:'POST',body:'{}'});
+  game.cls('class-a').loaded=true;game.cls('class-a').state={items:[]};
+  const page=await rig.send(idA,'/api/state');
+  assert.equal(page.status,200);assert.equal(page.headers.get('retry-after'),null);
+  const reader=await rig.stream(idA);
+  game.mutate('class-a',s=>s.items.push('x'));await pause(400);await reader.cancel();await pause(150);
+  const socket=new WebSocket(rig.origin.replace('http:','ws:')+pathOf(idA,SESSION)+'/socket',{headers:{origin:'null'}});
+  await new Promise((resolve,reject)=>{socket.once('open',resolve);socket.once('error',reject);});
+  const closed=new Promise(r=>socket.once('close',r));socket.close();await closed;await pause(150);
+  assert.equal(game.stateGets.length,0);assert.equal(game.puts.length,0);assert.equal(store.calls.length,0);
+  assert.deepEqual(rig.logs,[]);
+});
+test('state sync: 413 is retried next time, 409 pauses only the refused boot and rev, idle entries are dropped',{timeout:20000},async t=>{
+  const game=fakeGame();await startGame(t,game);
+  const store=fakeStore(),logs=[],key='server-install-'+'7'.repeat(32)+'__class-a';store.tokens.set(key,'tok-secret');
+  const sync=createStateSync({call:store.call,upstream:ctx=>new URL(ctx.origin),log:e=>logs.push(e),writeDelayMs:20,periodMs:60000});
+  t.after(()=>sync.close());
+  const ctx={origin:game.origin,id_token:'synthetic-id-token',context:{class_id:'class-a'},state:{key,token:'tok-secret'}};
+  sync.required(ctx);await until(()=>game.cls('class-a').loaded,3000,'restore');
+  await until(()=>sync.size()===0,3000,'entry dropped after restore');
+  game.mutate('class-a',s=>s.items.push(1));
+  store.tooLarge=1;sync.wrote(ctx);
+  await until(()=>logs.some(e=>e.step==='save_too_large'),3000,'413 logged');
+  await until(()=>sync.size()===0,3000,'entry dropped after failed save');
+  sync.wrote(ctx);
+  await until(()=>store.rows.get(key)?.state?.items?.length===1,3000,'retry saved');
+  // The row moves to another boot (another instance restored): this boot is refused once,
+  // and the same boot and rev are not sent again while the entry lives.
+  const close=sync.open(ctx);
+  store.rows.get(key).boot='other-boot';
+  game.mutate('class-a',s=>s.items.push(2));
+  sync.wrote(ctx);await until(()=>logs.some(e=>e.step==='save_stale'),3000,'409 logged');
+  const saves=store.count('state_save');
+  sync.wrote(ctx);await pause(150);
+  assert.equal(store.count('state_save'),saves,'same boot and rev are not sent again');
+  // A newer rev from the same boot is tried again.
+  store.rows.get(key).boot=game.boot;
+  game.mutate('class-a',s=>s.items.push(3));
+  sync.wrote(ctx);await until(()=>store.rows.get(key).state.items.length===3,3000,'newer rev saved');
+  close();await until(()=>sync.size()===0,3000,'entry dropped after the last close');
+  assert.ok(!/tok-secret|synthetic-id-token/.test(JSON.stringify(logs)));
+  // A context whose key does not end with its class is ignored.
+  sync.required({...ctx,context:{class_id:'class-b'}});assert.equal(sync.size(),0);
+  // After close() nothing new is scheduled.
+  sync.close();sync.wrote(ctx);assert.equal(sync.size(),0);
+});
