@@ -371,5 +371,169 @@ class BackupConsistencyTests(unittest.TestCase):
         self.assertNotIn("backupRehearsals/readback", self.db.data)
 
 
+class ServerGameStateBackupTests(unittest.TestCase):
+    """serverGameStates pointers and bodies get the same backup treatment as engineStates."""
+
+    def setUp(self):
+        self.service, self.db, self.backup, self.media = F.build_service()
+        F.seed(self.db, self.media)
+        self.actor = {"id": "t1", "role": "teacher"}
+        self.service.save_policy(self.actor, dict(F.FULL_POLICY))
+
+    def complete(self, key="sgs"):
+        result = self.service.create_backup(self.actor, {"idempotency_key": key, "deadline_seconds": 55})
+        self.assertEqual(result["status"], "complete", result)
+        run = self.db.collection("backupRuns").document(result["run_id"]).get().to_dict()
+        return result["run_id"], self.service._load_manifest(run)
+
+    def seed_state(self, raw=b'{"lesson":"EduWorld map","players":["s1"]}', class_id="c1", install="inst1", owner="t1"):
+        ident = install + "__" + class_id
+        path = f"server-game-states/{install}/{class_id}/" + "b" * 32 + ".json"
+        self.media.put(path, raw)
+        row = {"install_id": install, "class_id": class_id, "owner_id": owner, "game_id": "eduworld",
+               "object": path, "generation": self.media.blob(path).generation, "bytes": len(raw),
+               "sha256": M.sha256_hex(raw), "boot_id": "boot-old-1", "rev": 4, "fence": 3, "digest": None,
+               "updated_at": F.NOW}
+        self.db.collection("serverGameStates").document(ident).set(row)
+        return ident, row, raw
+
+    def records(self, manifest):
+        records = {}
+        for entry in manifest["fragments"]:
+            fragment = json.loads(self.backup.store[entry["object"]][0])
+            records.setdefault(fragment["collection"], {}).update({r["id"]: r["data"] for r in fragment["records"]})
+        return records
+
+    def test_document_and_body_are_backed_up_with_pinned_generation_and_hash(self):
+        ident, row, raw = self.seed_state()
+        operational_before = copy.deepcopy(self.db.data)
+        run_id, manifest = self.complete()
+        entry = next(e for e in manifest["media"] if e["collection"] == "serverGameStates")
+        self.assertEqual(entry["id"], ident)
+        self.assertEqual(self.backup.store[entry["object"]][0], raw)
+        self.assertEqual(entry["sha256"], row["sha256"])
+        self.assertEqual(entry["source_object"], row["object"])
+        self.assertEqual(entry["source_generation"], str(row["generation"]))
+        self.assertIn(ident, self.records(manifest)["serverGameStates"])
+        self.assertIn("serverGameStates", manifest["scope"]["runtime_collections"])
+        self.assertTrue(M.validate_manifest(manifest))
+        # Rehearsal restore writes only an isolated namespace and re-pins the document to the new object.
+        report = self.service.rehearse_restore(self.actor, {"run_id": run_id, "target_namespace": "sgs_drill",
+                                                           "cleanup": False})
+        self.assertTrue(report["verified"], report)
+        restored = self.db.collection("reh_sgs_drill__serverGameStates").document(ident).get().to_dict()
+        self.assertEqual(restored["object"], "rehearsal/sgs_drill/serverGameStates/" + ident)
+        self.assertEqual(self.media.blob(restored["object"]).download_as_bytes(
+            if_generation_match=restored["generation"]), raw)
+        for path, original in operational_before.items():
+            self.assertEqual(self.db.data[path], original)
+
+    def test_pointer_without_body_is_backed_up_as_a_document_only(self):
+        ident = "inst1__c1"
+        self.db.collection("serverGameStates").document(ident).set(
+            {"install_id": "inst1", "class_id": "c1", "owner_id": "t1", "game_id": "eduworld", "object": None,
+             "generation": None, "sha256": None, "bytes": 0, "digest": None, "boot_id": "boot-old-1",
+             "rev": -1, "fence": 1, "updated_at": F.NOW})
+        run_id, manifest = self.complete()
+        self.assertFalse(any(e["collection"] == "serverGameStates" for e in manifest["media"]))
+        self.assertIn(ident, self.records(manifest)["serverGameStates"])
+        self.assertEqual(manifest["scope"]["bodyless_state_documents"], {"serverGameStates": [ident]})
+        self.assertTrue(M.validate_manifest(manifest))
+        self.assertTrue(self.service._boundary_ok(manifest, self.records(manifest)))
+        report = self.service.rehearse_restore(self.actor, {"run_id": run_id, "target_namespace": "sgs_nobody"})
+        self.assertTrue(report["verified"], report)
+        # An undeclared bodyless document, or a declared one that has a body, fails the boundary check.
+        bad = copy.deepcopy(manifest)
+        bad["scope"]["bodyless_state_documents"] = {}
+        self.assertFalse(self.service._boundary_ok(bad, self.records(manifest)))
+        with self.assertRaises(M.ManifestError):
+            M.validate_manifest(bad)
+
+    def test_pointer_outside_its_own_prefix_is_rejected_before_read(self):
+        ident, row, _ = self.seed_state()
+        for bad in ("server-game-states/inst1/c2/" + "b" * 32 + ".json",
+                    "server-game-states/inst2/c1/" + "b" * 32 + ".json",
+                    "engines/quiz/c1/" + "b" * 32 + ".json",
+                    "server-game-states/inst1/c1/../c2/" + "b" * 32 + ".json"):
+            with self.subTest(path=bad):
+                self.db.collection("serverGameStates").document(ident).set({**row, "object": bad})
+                with self.assertRaises(IdentityError) as raised:
+                    self.complete(key="bad" + str(abs(hash(bad))))
+                self.assertEqual(raised.exception.code, "BACKUP_SERVER_GAME_STATE_INVALID")
+
+    def test_hash_size_or_missing_generation_fails_closed(self):
+        ident, row, raw = self.seed_state()
+        for field, value in (("sha256", "0" * 64), ("bytes", len(raw) + 1)):
+            with self.subTest(field=field):
+                self.db.collection("serverGameStates").document(ident).set({**row, field: value})
+                with self.assertRaises(IdentityError) as raised:
+                    self.complete(key=field)
+                self.assertEqual(raised.exception.code, "BACKUP_SERVER_GAME_STATE_UNAVAILABLE")
+        self.db.collection("serverGameStates").document(ident).set(row)
+        self.media.history.pop((row["object"], row["generation"]))
+        with self.assertRaises(IdentityError) as raised:
+            self.complete(key="gone")
+        self.assertEqual(raised.exception.code, "BACKUP_SERVER_GAME_STATE_UNAVAILABLE")
+        run = next(value for path, value in self.db.data.items() if path.startswith("backupRuns/"))
+        self.assertEqual(run["status"], "failed")
+
+    def test_uses_pinned_generation_when_latest_object_changes(self):
+        ident, row, raw = self.seed_state()
+        original = self.service._advance_media
+
+        def replace_then_copy(*args):
+            self.media.put(row["object"], b'{"changed":true}')
+            return original(*args)
+
+        self.service._advance_media = replace_then_copy
+        _, manifest = self.complete()
+        entry = next(e for e in manifest["media"] if e["collection"] == "serverGameStates")
+        self.assertEqual(entry["source_generation"], str(row["generation"]))
+        self.assertEqual(self.backup.store[entry["object"]][0], raw)
+
+    def test_other_class_and_other_teacher_states_are_not_mixed_in(self):
+        self.seed_state(class_id="c2", owner="t2")
+        self.seed_state(class_id="c1", install="inst2")
+        _, manifest = self.complete()
+        ids = [e["id"] for e in manifest["media"] if e["collection"] == "serverGameStates"]
+        self.assertEqual(ids, ["inst2__c1"])
+        self.assertEqual(set(self.records(manifest)["serverGameStates"]), {"inst2__c1"})
+
+    def test_manifest_requires_body_bytes_and_binding(self):
+        self.seed_state()
+        _, manifest = self.complete()
+        bad = copy.deepcopy(manifest)
+        bad["media"] = [e for e in bad["media"] if e["collection"] != "serverGameStates"]
+        with self.assertRaises(M.ManifestError):
+            M.validate_manifest(bad)
+        bad = copy.deepcopy(manifest)
+        next(e for e in bad["media"] if e["collection"] == "serverGameStates")["source_generation"] = "999999"
+        self.assertFalse(self.service._boundary_ok(bad, self.records(manifest)))
+        bad = copy.deepcopy(manifest)
+        next(e for e in bad["media"] if e["collection"] == "serverGameStates")["source_object"] = "engines/x"
+        with self.assertRaises(M.ManifestError):
+            M.validate_manifest(bad)
+
+    def test_states_are_never_activated_by_an_active_restore(self):
+        from cloud.backup_service import RESTORE_COLLECTIONS
+        self.assertNotIn("serverGameStates", RESTORE_COLLECTIONS)
+        self.assertNotIn("engineStates", RESTORE_COLLECTIONS)
+
+    def test_source_validator_boundaries(self):
+        good = {"install_id": "inst1", "class_id": "c1", "object": "server-game-states/inst1/c1/" + "a" * 32 + ".json",
+                "generation": 5, "sha256": "a" * 64, "bytes": 0}
+        self.assertEqual(S.server_game_state_source("inst1__c1", good)["generation"], "5")
+        for change in ({"generation": 0}, {"generation": True}, {"sha256": "A" * 64}, {"bytes": -1},
+                       {"bytes": True}, {"object": "server-game-states/inst1/c1/" + "a" * 31 + ".json"}):
+            with self.subTest(change=change), self.assertRaises(S.ScopeError):
+                S.server_game_state_source("inst1__c1", {**good, **change})
+        with self.assertRaises(S.ScopeError):
+            S.server_game_state_source("inst1__c2", good)
+        with self.assertRaises(S.ScopeError):  # no body but leftover binding fields
+            S.server_game_state_source("inst1__c1", {**good, "object": None})
+        self.assertIsNone(S.server_game_state_source("inst1__c1", {**good, "object": None, "generation": None,
+                                                                   "sha256": None, "bytes": 0}))
+
+
 if __name__ == "__main__":
     unittest.main()
