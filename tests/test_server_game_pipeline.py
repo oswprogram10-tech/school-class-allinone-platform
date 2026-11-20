@@ -1789,5 +1789,172 @@ class ServerGamePipelineTests(unittest.TestCase):
         self.assertNotIn("ui", inspected["manifest"])
         self.assertNotIn("identity", inspected["manifest"]["permissions"])
 
+    # ------------------------------------------------------------------
+    # GAME-V5 asset packs
+    # ------------------------------------------------------------------
+    ASSET_BASE = "https://storage.googleapis.com/synthetic-asset-bucket"
+
+    def test_asset_packs_manifest_shape(self):
+        pack = {"id": "eduworld-library", "version": "2026.11.20"}
+        good = [[pack], [pack, {"id": "ab", "version": "v1_0-rc.2"}],
+                [{"id": "p" + str(n) + "x", "version": "1"} for n in range(4)]]
+        for value in good:
+            with self.subTest(good=value):
+                valid, reasons, _ = validate_server_manifest(valid_server_manifest({"asset_packs": value}))
+                self.assertTrue(valid, reasons)
+                self.assertEqual(normalize_server_manifest(valid_server_manifest({"asset_packs": value}))["asset_packs"],
+                                 [{"id": item["id"], "version": item["version"]} for item in value])
+        bad = ["eduworld-library", {"id": "eduworld-library", "version": "1"}, [pack] * 2,
+               [{**pack, "base": "https://attacker.invalid"}], [{"id": "eduworld-library"}],
+               [{"id": "p" + str(n) + "x", "version": "1"} for n in range(5)],
+               [{"id": "Eduworld", "version": "1"}], [{"id": "e", "version": "1"}], [{"id": "-ab", "version": "1"}],
+               [{"id": "a" * 42, "version": "1"}], [{"id": "eduworld-library", "version": "1/../2"}],
+               [{"id": "eduworld-library", "version": ".."}], [{"id": "eduworld-library", "version": "v" * 33}],
+               [{"id": "eduworld-library", "version": ""}], [{"id": "eduworld-library", "version": 2}],
+               [{"id": "eduworld-library", "version": "1\n"}], [{"id": "eduworld-library\n", "version": "1"}],
+               [{"id": "edu library", "version": "1"}], [{"id": "eduworld", "version": "1\"<"}], ["eduworld"], [None]]
+        for value in bad:
+            with self.subTest(bad=value):
+                valid, reasons, _ = validate_server_manifest(valid_server_manifest({"asset_packs": value}))
+                self.assertFalse(valid)
+                self.assertTrue(any("asset_packs" in r or "자료 묶음" in r for r in reasons), reasons)
+
+    def test_asset_packs_absent_or_empty_keep_normalized_manifest_and_hash(self):
+        def digest(document):
+            return hashlib.sha256(json.dumps(document, sort_keys=True).encode("utf-8")).hexdigest()
+        before = normalize_server_manifest(valid_server_manifest())
+        for extra in ({}, {"asset_packs": []}, {"asset_packs": None}):
+            with self.subTest(extra=extra):
+                manifest = valid_server_manifest(extra)
+                valid, reasons, _ = validate_server_manifest(manifest)
+                self.assertTrue(valid, reasons)
+                normalized = normalize_server_manifest(manifest)
+                self.assertNotIn("asset_packs", normalized)
+                self.assertEqual(normalized, before)
+                self.assertEqual(digest(normalized), digest(before))
+        inspected = inspect_server_package(make_zip(valid_server_package_files({"asset_packs": []})))
+        self.assertTrue(inspected["valid"], inspected["reasons"])
+        self.assertNotIn("asset_packs", inspected["manifest"])
+
+    def test_asset_pack_setting_checks(self):
+        from cloud.server_game_package import parse_asset_pack_config, load_asset_pack_config
+        good = {"eduworld-library": {"base": self.ASSET_BASE, "versions": ["2026.11.20", "v2"]}}
+        self.assertEqual(parse_asset_pack_config(good),
+                         {"eduworld-library": {"base": self.ASSET_BASE, "versions": ("2026.11.20", "v2")}})
+        ignored = {
+            "other-host": "https://storage.example.com/synthetic-asset-bucket",
+            "plain-http": "http://storage.googleapis.com/synthetic-asset-bucket",
+            "trailing-slash": self.ASSET_BASE + "/",
+            "query": self.ASSET_BASE + "?x=1",
+            "fragment": self.ASSET_BASE + "#x",
+            "sub-path": self.ASSET_BASE + "/packs",
+            "user-info": "https://user@storage.googleapis.com/synthetic-asset-bucket",
+            "port": "https://storage.googleapis.com:443/synthetic-asset-bucket",
+            "no-bucket": "https://storage.googleapis.com/",
+            "upper-bucket": "https://storage.googleapis.com/Synthetic",
+            "newline": self.ASSET_BASE + "\n",
+            "lookalike": "https://storage.googleapis.com.attacker.invalid/synthetic",
+        }
+        for pack_id, base in ignored.items():
+            with self.subTest(base=base):
+                self.assertEqual(parse_asset_pack_config({pack_id: {"base": base, "versions": ["1"]}}), {})
+        for entry in ({"base": self.ASSET_BASE}, {"base": self.ASSET_BASE, "versions": []},
+                      {"base": self.ASSET_BASE, "versions": "1"}, {"base": self.ASSET_BASE, "versions": ["1", "../x"]},
+                      {"versions": ["1"]}, "x", None):
+            with self.subTest(entry=entry):
+                self.assertEqual(parse_asset_pack_config({"eduworld-library": entry}), {})
+        # A bad entry drops only itself; a bad id is ignored; a non-object setting means none.
+        mixed = parse_asset_pack_config({**good, "BAD ID": good["eduworld-library"],
+                                         "plain-http": {"base": "http://storage.googleapis.com/b-b", "versions": ["1"]}})
+        self.assertEqual(list(mixed), ["eduworld-library"])
+        for value in (None, [], "x", 3):
+            self.assertEqual(parse_asset_pack_config(value), {})
+        # The committed file is an empty object, so the default service has no packs.
+        with open(os.path.join(os.path.dirname(__file__), "..", "cloud", "asset_packs.json"), encoding="utf-8") as handle:
+            self.assertEqual(json.load(handle), {})
+        self.assertEqual(load_asset_pack_config(), {})
+        self.assertEqual(self.service.asset_pack_config, {})
+
+    def _asset_room(self, submission_id):
+        self.service.deploy_submission(self.teacher_reviewer, submission_id)
+        self.service.install_server_game(self.teacher_author, submission_id)
+        installed = self.db.collection(MODULES_COLLECTION).document(self.install_id).get().to_dict()
+        self.db.collection("gameRooms").document("quiz-battle-srv__" + self.class_id).update({"runtime_snapshot": {
+            key: installed.get(key) for key in (
+                "id", "runtime_type", "owner_id", "source_module_id", "submission_id", "version", "image_digest",
+                "service_name", "cloud_run_url", "endpoints", "permissions", "identity", "ui", "storage",
+                "asset_packs")}})
+        return installed
+
+    def test_asset_packs_need_the_server_setting_at_approval_and_resolve_at_run_time(self):
+        from cloud.server_game_package import parse_asset_pack_config
+        packs = [{"id": "eduworld-library", "version": "2026.11.20"}, {"id": "sound-pack", "version": "3"}]
+        submission_id = self._v1_publish("6.0.0", {"asset_packs": packs})
+        detail = self.service.get_submission(self.teacher_reviewer, submission_id)
+        self.assertEqual(detail["manifest"]["asset_packs"], packs)
+        # Not in the setting (empty, other version, one of two missing): approval refused, status unchanged.
+        partial = {"eduworld-library": {"base": self.ASSET_BASE, "versions": ["2026.11.20"]}}
+        for setting in ({}, {"eduworld-library": {"base": self.ASSET_BASE, "versions": ["2026.11.19"]},
+                             "sound-pack": {"base": self.ASSET_BASE, "versions": ["3"]}}, partial):
+            with self.subTest(setting=setting):
+                self.service.asset_pack_config = parse_asset_pack_config(setting)
+                with self.assertRaises(IdentityError) as error:
+                    self.service.approve_submission(self.teacher_reviewer, submission_id)
+                self.assertEqual(error.exception.status, 409)
+                self.assertEqual(error.exception.code, "SERVER_GAME_ASSET_PACK_UNKNOWN")
+                self.assertIn("자료 묶음", str(error.exception))
+                self.assertEqual(self.service._load_submission(submission_id)[1]["status"], "built")
+        other_base = "https://storage.googleapis.com/synthetic-sound-bucket"
+        self.service.asset_pack_config = parse_asset_pack_config({
+            **partial, "sound-pack": {"base": other_base, "versions": ["1", "3"]}})
+        approved = self.service.approve_submission(self.teacher_reviewer, submission_id)
+        self.assertEqual(approved["approval"]["permissions"]["asset_packs"], packs)
+        installed = self._asset_room(submission_id)
+        self.assertEqual(installed["asset_packs"], packs)
+        snapshot = self.db.collection("gameRooms").document("quiz-battle-srv__" + self.class_id).get().to_dict()["runtime_snapshot"]
+        self.assertEqual(snapshot["asset_packs"], packs)
+        self.assertNotIn("storage.googleapis.com", json.dumps(installed))
+        session, authorized = self._v1_enter(self.student)
+        resolved = [{**packs[0], "base": self.ASSET_BASE}, {**packs[1], "base": other_base}]
+        self.assertEqual(session["asset_packs"], resolved)
+        self.assertEqual(authorized["asset_packs"], resolved)
+        # The setting drops one pack: the room still opens, the answers leave that pack out.
+        self.service.asset_pack_config = parse_asset_pack_config(partial)
+        session, authorized = self._v1_enter(self.student)
+        self.assertEqual(session["asset_packs"], resolved[:1])
+        self.assertEqual(authorized["asset_packs"], resolved[:1])
+        again = self.service.authorize_gateway({"session_id": session["session_id"], "session": session["session"]})
+        self.assertEqual(again["asset_packs"], resolved[:1])
+        # A version removed from the setting is dropped too; a broken snapshot entry is ignored.
+        self.service.asset_pack_config = parse_asset_pack_config(
+            {"eduworld-library": {"base": self.ASSET_BASE, "versions": ["2026.11.21"]}})
+        self.assertEqual(self._v1_enter(self.student)[1]["asset_packs"], [])
+        self.assertEqual(self.service._runtime_asset_packs({"asset_packs": [
+            {"id": "eduworld-library", "version": "2026.11.21", "base": "https://attacker.invalid"},
+            {"id": "eduworld-library", "version": "2026.11.21"}, "x", None, {"id": "../x", "version": "1"}]}),
+            [{"id": "eduworld-library", "version": "2026.11.21", "base": self.ASSET_BASE}])
+
+    def test_asset_packs_absent_leave_approval_and_entry_as_before(self):
+        submission_id = self._v1_publish("6.1.0", {})
+        approved = self.service.approve_submission(self.teacher_reviewer, submission_id)
+        self.assertEqual(approved["approval"]["permissions"]["asset_packs"], [])
+        installed = self._asset_room(submission_id)
+        self.assertEqual(installed["asset_packs"], [])
+        session, authorized = self._v1_enter(self.student)
+        self.assertEqual(session["asset_packs"], [])
+        self.assertEqual(authorized["asset_packs"], [])
+        # A room opened before GAME-V5 (no asset_packs in its snapshot) gets none.
+        self.db.collection("gameRooms").document("quiz-battle-srv__" + self.class_id).update(
+            {"runtime_snapshot": self.runtime_snapshot})
+        self.assertEqual(self._v1_enter(self.student)[1]["asset_packs"], [])
+
+    def test_asset_pack_file_ships_with_the_api_image(self):
+        root = os.path.join(os.path.dirname(__file__), "..")
+        from scripts.firebase_deploy import SOURCE_FILES
+        ignore = open(os.path.join(root, ".dockerignore"), encoding="utf-8").read().splitlines()
+        for name in ("cloud/asset_packs.json", "cloud/server_game_assets.js"):
+            self.assertIn(name, SOURCE_FILES)
+            self.assertIn("!" + name, ignore)
+
 if __name__ == "__main__":
     unittest.main()

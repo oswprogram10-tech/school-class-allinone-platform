@@ -31,7 +31,9 @@ from urllib.parse import urlsplit
 
 from .identity import IdentityError, grant_is_active
 from .marketplace_payments import require_marketplace_access
-from .server_game_package import inspect_server_package, normalize_identity, normalize_ui
+from .server_game_package import (asset_pack_reasons, inspect_server_package, is_asset_pack_id, is_asset_pack_version,
+                                  load_asset_pack_config, normalize_asset_packs, normalize_identity,
+                                  normalize_ui, parse_asset_pack_config)
 from .server_game_build import cleanup_build_context, prepare_build, verified_image
 from .server_game_cloud import ready_service, runtime_identity_token, v2_service
 
@@ -242,8 +244,13 @@ class ServerGameService:
     """Service managing the secure lifecycle of server-type games."""
 
     def __init__(self, db: Any, bucket: Any = None, identity: Any = None, *, build_bucket: Any = None,
-                 session_secret: Optional[str] = None, cloud_client: Any = None, runtime_token_provider=None):
+                 session_secret: Optional[str] = None, cloud_client: Any = None, runtime_token_provider=None,
+                 asset_packs: Optional[Dict[str, Any]] = None):
         self.db = db
+        # Asset pack setting (GAME-V5): cloud/asset_packs.json, read once per process.
+        # Tests pass the raw setting here; it goes through the same checks as the file.
+        self.asset_pack_config = (parse_asset_pack_config(asset_packs) if asset_packs is not None
+                                  else load_asset_pack_config())
         self.bucket = bucket
         self.build_bucket = build_bucket
         self.identity = identity
@@ -958,6 +965,7 @@ class ServerGameService:
                 "학생 실명을 받는 게임(permissions.identity: display_name)은 운영자가 제출한 게임만 승인할 수 있습니다. "
                 "제작자에게 alias로 바꿔 다시 제출해 달라고 알려 주세요.",
                 409, "SERVER_GAME_IDENTITY_OPERATOR_ONLY")
+        asset_packs = self._approvable_asset_packs(manifest.get("asset_packs"))
 
         approval_record = {
             "submission_id": snap.id,
@@ -972,7 +980,8 @@ class ServerGameService:
             "resources": manifest.get("resources", {}),
             # Execution trusts only these two approved values, never the manifest again.
             "permissions": {**manifest.get("permissions", {}),
-                            "identity": identity_mode, "ui": normalize_ui(manifest.get("ui"))},
+                            "identity": identity_mode, "ui": normalize_ui(manifest.get("ui")),
+                            "asset_packs": asset_packs},
         }
 
         updates = {
@@ -1219,6 +1228,8 @@ class ServerGameService:
             # Copied from the approval record; the room snapshot pins them at open time.
             "identity": normalize_identity(approved_permissions.get("identity")),
             "ui": normalize_ui(approved_permissions.get("ui")),
+            # [{id, version}] from the approval record. The bucket address is looked up at run time.
+            "asset_packs": normalize_asset_packs(approved_permissions.get("asset_packs")),
             # From the approved manifest (pinned by manifest_hash). The room snapshot copies it.
             "storage": _storage_flags(manifest.get("storage")),
             "previous_version": old_version,
@@ -1538,7 +1549,8 @@ class ServerGameService:
         entry = runtime.get("endpoints", {}).get(claims["role"]) or "/"
         return {"session_id": claims["ticket_id"], "session": session, "entry": entry, "ttl": 3600,
                 "role": claims.get("role"), "class_id": claims.get("class_id"),
-                "ui": normalize_ui(runtime.get("ui"))}
+                "ui": normalize_ui(runtime.get("ui")),
+                "asset_packs": self._runtime_asset_packs(runtime)}
 
     @staticmethod
     def _alias(role: Any, run_id: Any, actor_id: Any) -> str:
@@ -1601,7 +1613,41 @@ class ServerGameService:
                                    or self._alias(claims["role"], claims["run_id"], claims["actor_id"]))
         return {"origin": origin, "id_token": self.runtime_token_provider(origin),
                 "context": context, "ui": normalize_ui(runtime.get("ui")),
-                "state": self._state_grant(runtime, claims)}
+                "state": self._state_grant(runtime, claims),
+                "asset_packs": self._runtime_asset_packs(runtime)}
+
+    def _approvable_asset_packs(self, value: Any) -> List[Dict[str, str]]:
+        """The manifest's asset packs, each of which must be in the server setting right now."""
+        if asset_pack_reasons(value):
+            raise IdentityError("자료 묶음('asset_packs') 형식이 올바르지 않습니다. 다시 제출해 주세요.",
+                                409, "SERVER_GAME_ASSET_PACK_INVALID")
+        packs = normalize_asset_packs(value)
+        missing = [f"{pack['id']}@{pack['version']}" for pack in packs
+                   if pack["version"] not in (self.asset_pack_config.get(pack["id"]) or {}).get("versions", ())]
+        if missing:
+            raise IdentityError(
+                "이 게임이 쓰는 자료 묶음이 서버 설정(cloud/asset_packs.json)에 없습니다: " + ", ".join(missing)
+                + ". 운영자가 자료 묶음을 올리고 설정에 적은 뒤 다시 승인해 주세요.",
+                409, "SERVER_GAME_ASSET_PACK_UNKNOWN")
+        return packs
+
+    def _runtime_asset_packs(self, runtime: Dict[str, Any]) -> List[Dict[str, str]]:
+        """The room's pinned [{id, version}] resolved with the current setting to [{id, version, base}].
+
+        A pack that is no longer in the setting is left out: the room still opens, the game
+        just cannot fetch that pack.
+        """
+        result = []
+        for pack in runtime.get("asset_packs") or []:
+            if not isinstance(pack, dict):
+                continue
+            pack_id, version = pack.get("id"), pack.get("version")
+            if not is_asset_pack_id(pack_id) or not is_asset_pack_version(version):
+                continue
+            entry = self.asset_pack_config.get(pack_id)
+            if entry and version in entry["versions"] and all(item["id"] != pack_id for item in result):
+                result.append({"id": pack_id, "version": version, "base": entry["base"]})
+        return result
 
     def _state_grant(self, runtime: Dict[str, Any], claims: Dict[str, Any]) -> Optional[Dict[str, str]]:
         """State keeping (GAME-V3) only for rooms whose snapshot says persists_data is true.

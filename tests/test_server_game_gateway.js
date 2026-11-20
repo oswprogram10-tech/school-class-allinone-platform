@@ -598,3 +598,302 @@ test('state sync: 413 is retried next time, 409 pauses only the refused boot and
   // After close() nothing new is scheduled.
   sync.close();sync.wrote(ctx);assert.equal(sync.size(),0);
 });
+
+// ---------------------------------------------------------------------------
+// GAME-V5 asset packs
+// ---------------------------------------------------------------------------
+const vm=require('node:vm'),nodeCrypto=require('node:crypto');
+const assets=require('../cloud/server_game_assets');
+const BUCKET='https://storage.googleapis.com/synthetic-asset-bucket';
+const PACK={id:'eduworld-library',version:'2026.11.20',base:BUCKET};
+const sha256=value=>nodeCrypto.createHash('sha256').update(value).digest('hex');
+const LS=String.fromCharCode(0x2028),PS=String.fromCharCode(0x2029),BS=String.fromCharCode(92);
+// A gateway whose answers carry `packs` (or nothing when undefined), with the fixed inputs that
+// produced the V3 digests below (origin is only a string here; requests use the real port).
+async function assetGateway(t,getPacks,{allowLocalUpstream=true}={}){
+  const id='e'.repeat(32),session='w'.repeat(43),prefix='/api/games/server-sessions/play/'+id+'/'+session;
+  const runtime=http.createServer((req,res)=>{res.writeHead(200,{'Content-Type':'text/html'});res.end('<html><head></head><body>golden</body></html>');});
+  const upstream='http://127.0.0.1:'+await listen(runtime);
+  let handler;
+  const gateway=http.createServer((req,res)=>handler.handle(req,res).then(done=>{if(!done){res.writeHead(404);res.end();}}));
+  const base='http://127.0.0.1:'+await listen(gateway);
+  handler=createServerGameGateway({origin:'http://127.0.0.1:47999',hostingOrigin:'https://synthetic.invalid',allowLocalUpstream,authCacheMs:0,call:async action=>{
+    const packs=getPacks(),extra=packs===undefined?{}:{asset_packs:packs};
+    if(action==='exchange')return {session_id:id,session,entry:'/index.html',ttl:3600,role:'student',class_id:'synthetic-class',...extra};
+    return {origin:upstream,id_token:'t',context:{actor_id:'a',role:'student',game_id:'g',class_id:'synthetic-class',room_code:'R',run_id:'run',version:'1.0.0',display_name:'플레이어-0001'},...extra};
+  }});
+  t.after(async()=>{handler.close();gateway.closeAllConnections();runtime.closeAllConnections();await Promise.all([new Promise(r=>gateway.close(r)),new Promise(r=>runtime.close(r))]);});
+  return {
+    prefix,
+    launch:async()=>{const r=await fetch(base+'/server-game-launch',{method:'POST',headers:{Origin:'https://synthetic.invalid','Content-Type':'application/x-www-form-urlencoded'},body:'ticket=x'});assert.equal(r.status,200);return {html:await r.text(),csp:r.headers.get('content-security-policy')};},
+    shim:async()=>{const r=await fetch(base+prefix+'/__thinkgrow_gateway.js',{headers:{origin:'null'}});assert.equal(r.status,200);return r.text();},
+    page:async()=>{const r=await fetch(base+prefix+'/index.html',{headers:{origin:'null'}});assert.equal(r.status,200);return {html:await r.text(),csp:r.headers.get('content-security-policy')};},
+  };
+}
+// Digests of the GAME-V3 gateway's output for the inputs above (cloud/server_game_gateway.js at f621015b).
+const V3={launch:'f61b9be2e37f76f5b462c324afa7b74ae4e024ebaa896a08b5c29aabb892ac11',csp:'c0d85db61667d69c4aa3a19eb18b76cbb023858b0211a3121323ed0ab571e9a0',
+  shim:'68702a360fe124db0122cdbf6f1990b48f5049fc2616dc86ba2a3c7b37dbe048',page:'1cd5076edbbf2765c106c22806582fc02209b72b250ee05115d11ea225086f42'};
+const LAUNCH_CSP="default-src 'none'; frame-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'";
+
+test('asset packs: a game without packs gets the V3 launch page, CSP and injected script byte for byte',{timeout:20000},async t=>{
+  let packs;
+  const g=await assetGateway(t,()=>packs);
+  const local={...PACK,base:'http://127.0.0.1:9'};
+  for(const value of [undefined,null,[],{},'x',[null],[{...PACK,id:'BAD'}],[{...PACK,base:BUCKET+'/'}],[{...PACK,base:'http://storage.googleapis.com/synthetic-asset-bucket'}],
+    [{...PACK,version:'..'}],[{...PACK,version:'1"'}],[{id:PACK.id,version:PACK.version}]]){
+    packs=value;
+    const launch=await g.launch(),shim=await g.shim(),page=await g.page();
+    const label=JSON.stringify(value);
+    assert.equal(launch.csp,LAUNCH_CSP,label);
+    assert.equal(sha256(launch.html),V3.launch,label);assert.equal(sha256(launch.csp),V3.csp,label);
+    assert.equal(sha256(shim),V3.shim,label);assert.equal(sha256(page.html),V3.page,label);
+    assert.doesNotMatch(launch.html,/<script/,label);assert.doesNotMatch(shim,/assets/,label);
+  }
+  // A loopback bucket is dropped unless the test-only option is on (the launch page needs no upstream).
+  const strict=await assetGateway(t,()=>[local],{allowLocalUpstream:false});
+  const launch=await strict.launch();
+  assert.equal(sha256(launch.html),V3.launch);assert.equal(launch.csp,LAUNCH_CSP);
+});
+
+test('asset packs: launch page gets one nonce script, a nonce-only script-src and the bucket paths only',{timeout:20000},async t=>{
+  const other={id:'sound-pack',version:'3',base:'https://storage.googleapis.com/synthetic-sound-bucket'};
+  let packs=[PACK];
+  const g=await assetGateway(t,()=>packs);
+  const nonces=new Set();
+  for(let n=0;n<5;n++){
+    const {html,csp}=await g.launch();
+    const scripts=html.match(/<script\b[^>]*>/g);
+    assert.equal(scripts.length,1);
+    const nonce=scripts[0].match(/^<script nonce="([A-Za-z0-9_-]+)">$/)[1];
+    assert.ok(nonce.length>=22,'nonce carries at least 128 bits');
+    nonces.add(nonce);
+    assert.equal(csp,LAUNCH_CSP+"; script-src 'nonce-"+nonce+"'; connect-src "+BUCKET+'/');
+    assert.doesNotMatch(csp,/unsafe-eval|script-src[^;]*unsafe-inline/);
+    // The iframe and the link are exactly as without packs; the script sits right before the iframe.
+    assert.ok(html.includes('</script><iframe title="게임 활동" referrerpolicy="no-referrer" sandbox="allow-scripts allow-forms" style="display:block;width:100%;height:92vh;border:0" src="'+g.prefix+'/index.html"></iframe>'));
+    assert.equal(html.split('</script>').length,2);
+  }
+  assert.equal(nonces.size,5,'a fresh nonce for every response');
+  packs=[PACK,other,{...PACK,version:'other'},{...other,id:'third-pack'}];
+  const {csp}=await g.launch();
+  assert.match(csp,new RegExp("; connect-src "+BUCKET.replace(/[./]/g,c=>BS+c)+"/ https://storage[.]googleapis[.]com/synthetic-sound-bucket/$"));
+  // At most four packs; duplicates of an id are dropped.
+  packs=[PACK,other,{...other,id:'p3'},{...other,id:'p4'},{...other,id:'p5',base:'https://storage.googleapis.com/fifth-bucket'}];
+  assert.doesNotMatch((await g.launch()).csp,/fifth-bucket/);
+  // The game's own CSP is untouched: the bucket is never reachable from the iframe.
+  packs=[PACK];
+  const page=await g.page();
+  assert.doesNotMatch(page.csp,/storage\.googleapis\.com|nonce-/);
+  assert.equal(page.csp,"sandbox allow-scripts allow-forms; default-src http://127.0.0.1:47999 data: blob:; script-src http://127.0.0.1:47999 'unsafe-inline' blob:; style-src http://127.0.0.1:47999 'unsafe-inline'; connect-src http://127.0.0.1:47999 ws://127.0.0.1:47999; base-uri 'none'; frame-ancestors http://127.0.0.1:47999; form-action http://127.0.0.1:47999");
+});
+
+test('asset packs: the injected script adds ThinkgrowGame.assets with {id, version} only',{timeout:20000},async t=>{
+  let packs;
+  const g=await assetGateway(t,()=>packs);
+  const plain=await g.shim();
+  packs=[PACK];
+  const shim=await g.shim(),page=await g.page();
+  assert.ok(shim.startsWith(plain+String.fromCharCode(10)+'('),'the V3 script comes first, unchanged');
+  for(const text of [shim,page.html]){
+    assert.ok(text.includes('{"id":"eduworld-library","version":"2026.11.20"}'));
+    assert.ok(!text.includes('synthetic-asset-bucket'),'the bucket address never reaches the game');
+  }
+  assert.equal(page.html.split('</script>').length,2);
+  // Run the injected script in a fake game window and look at what it exposes.
+  const posted=[],listeners=[];
+  const parent={postMessage:(message,target)=>posted.push({message,target})};
+  const win={addEventListener:(type,fn)=>{if(type==='message')listeners.push(fn);},parent,location:{origin:'http://127.0.0.1:47999'},
+    fetch(){},XMLHttpRequest:function(){},WebSocket:class{},EventSource:undefined};
+  win.XMLHttpRequest.prototype.open=function(){};
+  win.window=win;
+  const timers=[];
+  vm.runInNewContext(shim,{window:win,location:win.location,XMLHttpRequest:win.XMLHttpRequest,Request:class{},
+    setTimeout:(fn,ms)=>{timers.push({fn,ms});return timers.length;},clearTimeout:()=>{},TextDecoder,ArrayBuffer});
+  const a=win.ThinkgrowGame.assets;
+  assert.deepEqual(JSON.parse(JSON.stringify(a.packs)),[{id:'eduworld-library',version:'2026.11.20'}]);
+  assert.ok(Object.isFrozen(a));
+  const hash='ab'.repeat(32);
+  const loaded=a.load({hash});
+  assert.deepEqual(JSON.parse(JSON.stringify(posted[0].message)),{type:'tg-asset',id:1,pack:'eduworld-library',hash,kind:'glb'});
+  assert.equal(posted[0].target,'*');
+  const bytes=new Uint8Array([1,2,3]).buffer;
+  // An answer from any window but the parent is ignored.
+  listeners.forEach(fn=>fn({source:{},data:{type:'tg-asset-result',id:1,ok:true,buffer:new ArrayBuffer(9)}}));
+  listeners.forEach(fn=>fn({source:parent,data:{type:'tg-asset-result',id:1,ok:true,buffer:bytes}}));
+  assert.equal(await loaded,bytes);
+  const failed=a.load({hash:'x',kind:'json'});
+  assert.equal(posted[1].message.kind,'json');
+  listeners.forEach(fn=>fn({source:parent,data:{type:'tg-asset-result',id:2,ok:false,error:'bad-hash'}}));
+  await assert.rejects(failed,/bad-hash/);
+  const manifest=a.manifest();
+  assert.deepEqual(JSON.parse(JSON.stringify(posted[2].message)),{type:'tg-asset',id:3,pack:'eduworld-library',manifest:true});
+  listeners.forEach(fn=>fn({source:parent,data:{type:'tg-asset-result',id:3,ok:true,buffer:new TextEncoder().encode('{"version":"2026.11.20"}').buffer}}));
+  assert.deepEqual(JSON.parse(JSON.stringify(await manifest)),{version:'2026.11.20'});
+  // No answer within 60 s: the request fails.
+  const late=a.load({hash});
+  const timer=timers[timers.length-1];assert.equal(timer.ms,60000);timer.fn();
+  await assert.rejects(late,/timeout/);
+});
+
+test('asset packs: values that slipped past the checks cannot break out of the launch script',()=>{
+  const hostile=[{id:'a"</script><script>alert(1)</script>',version:"'"+LS+PS+'<!--',base:'https://storage.googleapis.com/b"x'+LS},
+    {id:'x',version:'1',base:BUCKET+'</script>'}];
+  const {script,csp}=assets.launchAssets(hostile);
+  assert.ok(script.startsWith('<script nonce="'));
+  assert.equal(script.indexOf('</script>'),script.length-'</script>'.length);
+  assert.ok(!/<!--|<script>/.test(script.slice(8)));
+  assert.ok(!script.includes(LS)&&!script.includes(PS));
+  const body=script.replace(/^<script nonce="[^"]+">/,'').replace(/<\/script>$/,'');
+  new vm.Script(body);
+  // The JSON argument still decodes to exactly the values given.
+  let seen;
+  const source='('+assets.launchAssetBroker.toString()+')';
+  assert.ok(body.startsWith(source+'(')&&body.endsWith(');'),'fixed source, then only the JSON argument');
+  vm.runInNewContext('(function(p){seen(p);})('+body.slice(source.length+1),{seen:p=>{seen=p;}});
+  assert.deepEqual(JSON.parse(JSON.stringify(seen)),hostile);
+  assert.ok(csp.startsWith("; script-src 'nonce-"));
+  const client=assets.clientScript(hostile);
+  assert.ok(!/<\/script|<!--/i.test(client)&&!client.includes(LS)&&!client.includes(PS));
+  assert.ok(!client.includes('storage.googleapis.com'));
+  new vm.Script(client);
+  assert.equal(assets.scriptJson('<>&'+LS+PS),'"'+[BS+'u003c',BS+'u003e',BS+'u0026',BS+'u2028',BS+'u2029'].join('')+'"');
+  // The checked list drops every hostile entry before it gets near a page.
+  assert.deepEqual(assets.approvedPacks(hostile,true),[]);
+});
+
+test('asset packs: only storage.googleapis.com bases pass, loopback only with the test option',()=>{
+  const ok=assets.approvedPacks([PACK]);assert.deepEqual(ok,[PACK]);
+  for(const base of [BUCKET+'/',BUCKET+'?x',BUCKET+'#x',BUCKET+'/sub','http://storage.googleapis.com/synthetic-asset-bucket','https://storage.googleapis.com.attacker.invalid/b',
+    'https://storage.googleapis.com/UPPER','https://storage.googleapis.com/'+'a'.repeat(64),'https://x@storage.googleapis.com/bucket','https://storage.googleapis.com:443/bucket',
+    BUCKET+'\n','http://127.0.0.1:9','http://localhost:9','http://127.0.0.1:9/x','https://127.0.0.1:9'])
+    assert.deepEqual(assets.approvedPacks([{...PACK,base}]),[],base);
+  assert.deepEqual(assets.approvedPacks([{...PACK,base:'http://127.0.0.1:9'}],true),[{...PACK,base:'http://127.0.0.1:9'}]);
+  assert.deepEqual(assets.approvedPacks([{...PACK,base:'http://localhost:9'}],true),[]);
+  assert.deepEqual(assets.approvedPacks([{...PACK,base:'http://127.0.0.1:9'}],'yes'),[]);
+  const proto=JSON.parse('{"__proto__":{"id":"eduworld-library","version":"1","base":"'+BUCKET+'"}}');
+  assert.deepEqual(assets.approvedPacks([proto]),[]);
+  // The production entry point never passes the loopback option.
+  const runtimeSource=require('node:fs').readFileSync(require('node:path').join(__dirname,'..','cloud','games_runtime.js'),'utf8');
+  assert.match(runtimeSource,/createServerGameGateway\(\{call:[^\n]*origin,hostingOrigin\}\)/);
+  assert.doesNotMatch(runtimeSource,/allowLocalUpstream/);
+});
+
+// Runs the launch page script in a fake window. `fetchImpl(url, init)` stands in for the network.
+function broker(packs,fetchImpl){
+  const posted=[],listeners=[];
+  const game={postMessage:(message,target,transfer)=>posted.push({message,target,transfer})};
+  const frame={contentWindow:game};
+  const win={addEventListener:(type,fn)=>{if(type==='message')listeners.push(fn);},crypto:nodeCrypto.webcrypto};
+  const body=assets.launchAssets(packs).script.replace(/^<script nonce="[^"]+">/,'').replace(/<\/script>$/,'');
+  vm.runInNewContext(body,{window:win,document:{getElementsByTagName:()=>[frame]},fetch:fetchImpl,setTimeout,TextDecoder});
+  const send=(data,source=game)=>listeners.forEach(fn=>fn({source,data}));
+  const settled=n=>new Promise((resolve,reject)=>{const start=Date.now();const tick=()=>posted.length>=n?resolve(posted):Date.now()-start>10000?reject(Error('only '+posted.length+' answers')):setTimeout(tick,5);tick();});
+  return {posted,send,settled,game};
+}
+const blob=text=>{const bytes=new TextEncoder().encode(text);return {bytes,hash:sha256(bytes)};};
+
+test('asset broker: builds addresses itself, checks requests, hashes and sizes, answers only the game',{timeout:20000},async()=>{
+  const files=new Map(),calls=[];
+  const good=blob('synthetic glb bytes'),json=blob('{"items":[1]}'),wrong=blob('expected');
+  files.set(BUCKET+'/blobs/'+good.hash.slice(0,2)+'/'+good.hash+'.glb',good.bytes);
+  files.set(BUCKET+'/blobs/'+json.hash.slice(0,2)+'/'+json.hash+'.json',json.bytes);
+  files.set(BUCKET+'/blobs/'+wrong.hash.slice(0,2)+'/'+wrong.hash+'.glb',new TextEncoder().encode('tampered'));
+  files.set(BUCKET+'/packs/eduworld-library/2026.11.20/pack.json',new TextEncoder().encode('{"version":"2026.11.20"}'));
+  const b=broker([PACK],async(url,init)=>{
+    calls.push({url,init});
+    if(url.endsWith('big.glb'))return new Response(new Uint8Array(20*1024*1024+1),{status:200});
+    const bytes=files.get(url);return bytes?new Response(bytes,{status:200}):new Response('missing',{status:404});
+  });
+  b.send({type:'tg-asset',id:1,pack:'eduworld-library',hash:good.hash,kind:'glb'});
+  b.send({type:'tg-asset',id:'two',pack:'eduworld-library',hash:json.hash,kind:'json'});
+  b.send({type:'tg-asset',id:3,pack:'eduworld-library',manifest:true});
+  b.send({type:'tg-asset',id:4,pack:'eduworld-library',hash:wrong.hash,kind:'glb'});
+  await b.settled(4);
+  const byId=id=>b.posted.find(p=>p.message.id===id);
+  assert.deepEqual(Buffer.from(byId(1).message.buffer),Buffer.from(good.bytes));
+  assert.equal(byId(1).transfer.length,1);assert.equal(byId(1).transfer[0],byId(1).message.buffer);assert.equal(byId(1).target,'*');
+  assert.deepEqual(Buffer.from(byId('two').message.buffer),Buffer.from(json.bytes));
+  assert.equal(new TextDecoder().decode(byId(3).message.buffer),'{"version":"2026.11.20"}');
+  assert.deepEqual({...byId(4).message},{type:'tg-asset-result',id:4,ok:false,error:'hash-mismatch'});
+  for(const call of calls)assert.deepEqual({...call.init},{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
+  assert.deepEqual(calls.map(c=>c.url).sort(),[...files.keys()].sort());
+  // Refused before any network call.
+  const before=calls.length;b.posted.length=0;
+  const refused=[[{id:10,pack:'other-pack',hash:good.hash,kind:'glb'},'pack-not-approved'],[{id:11,pack:'eduworld-library',hash:good.hash.toUpperCase(),kind:'glb'},'bad-hash'],
+    [{id:12,pack:'eduworld-library',hash:'../'+good.hash.slice(3),kind:'glb'},'bad-hash'],[{id:13,pack:'eduworld-library',hash:good.hash+'\n',kind:'glb'},'bad-hash'],
+    [{id:14,pack:'eduworld-library',hash:good.hash,kind:'png'},'bad-kind'],[{id:15,pack:'eduworld-library',hash:good.hash},'bad-kind'],
+    [{id:16,pack:'__proto__',hash:good.hash,kind:'glb'},'pack-not-approved'],[{id:17,pack:{toString:()=>'eduworld-library'},hash:good.hash,kind:'glb'},'pack-not-approved'],
+    [{id:18,pack:'eduworld-library',url:'https://attacker.invalid/x',hash:'https://attacker.invalid/x',kind:'glb'},'bad-hash'],
+    [{id:1.5,pack:'eduworld-library',hash:good.hash,kind:'glb'},'bad-id',null],[{id:'x'.repeat(65),pack:'eduworld-library',hash:good.hash,kind:'glb'},'bad-id',null],
+    [{id:{},pack:'eduworld-library',hash:good.hash,kind:'glb'},'bad-id',null],[{id:Infinity,pack:'eduworld-library',hash:good.hash,kind:'glb'},'bad-id',null]];
+  for(const [request,error,id=request.id] of refused){
+    b.posted.length=0;b.send({type:'tg-asset',...request});
+    assert.equal(b.posted.length,1,JSON.stringify(request));
+    assert.deepEqual({...b.posted[0].message},{type:'tg-asset-result',id,ok:false,error});
+  }
+  assert.equal(calls.length,before);
+  // Messages from any other window, or of another type, are ignored completely.
+  b.posted.length=0;
+  b.send({type:'tg-asset',id:20,pack:'eduworld-library',hash:'cd'.repeat(32),kind:'glb'},{});
+  b.send({type:'tg-asset',id:21,pack:'eduworld-library',hash:'cd'.repeat(32),kind:'glb'},null);
+  b.send({type:'other',id:22});b.send('tg-asset');b.send(null);
+  await new Promise(r=>setTimeout(r,50));
+  assert.equal(b.posted.length,0);assert.equal(calls.length,before);
+  // Over 20 MB is an error; a 404 is not retried.
+  b.posted.length=0;
+  const bigCalls=[];
+  const big=broker([{...PACK,base:'http://127.0.0.1:9'}],async url=>{bigCalls.push(url);return url.endsWith('.glb')?new Response(new Uint8Array(20*1024*1024+1),{status:200}):new Response('',{status:404});});
+  big.send({type:'tg-asset',id:30,pack:'eduworld-library',hash:'ef'.repeat(32),kind:'glb'});
+  big.send({type:'tg-asset',id:31,pack:'eduworld-library',hash:'ef'.repeat(32),kind:'json'});
+  await big.settled(2);
+  assert.equal(big.posted.find(p=>p.message.id===30).message.error,'too-large');
+  assert.equal(big.posted.find(p=>p.message.id===31).message.error,'http-404');
+  assert.deepEqual(bigCalls.sort(),['http://127.0.0.1:9/blobs/ef/'+'ef'.repeat(32)+'.glb','http://127.0.0.1:9/blobs/ef/'+'ef'.repeat(32)+'.json']);
+  // pack.json that is not JSON fails.
+  const notJson=broker([PACK],async()=>new Response('not json',{status:200}));
+  notJson.send({type:'tg-asset',id:40,pack:'eduworld-library',manifest:true});
+  assert.equal((await notJson.settled(1))[0].message.error,'bad-json');
+});
+
+test('asset broker: six downloads at a time, the same file once with a buffer for every request, retries, queue cap',{timeout:30000},async()=>{
+  // Concurrency and de-duplication.
+  let active=0,peak=0;const gates=[];
+  const content=n=>new TextEncoder().encode('file-'+n);
+  const hashes=Array.from({length:30},(_,n)=>sha256(content(n)));
+  const b=broker([PACK],url=>{active++;peak=Math.max(peak,active);const n=hashes.findIndex(h=>url.includes(h));
+    return new Promise(resolve=>gates.push(()=>{active--;resolve(new Response(content(n),{status:200}));}));});
+  for(let n=0;n<30;n++)b.send({type:'tg-asset',id:n,pack:'eduworld-library',hash:hashes[n],kind:'glb'});
+  b.send({type:'tg-asset',id:'dup-a',pack:'eduworld-library',hash:hashes[0],kind:'glb'});
+  b.send({type:'tg-asset',id:'dup-b',pack:'eduworld-library',hash:hashes[0],kind:'glb'});
+  await new Promise(r=>setTimeout(r,20));
+  assert.equal(gates.length,6);assert.equal(peak,6);
+  while(b.posted.length<32){
+    const open=gates.splice(0);open.forEach(go=>go());
+    await new Promise(r=>setTimeout(r,20));
+    assert.ok(active<=6&&peak<=6);
+  }
+  assert.equal(peak,6);
+  const zero=['0','dup-a','dup-b'].map(id=>b.posted.find(p=>String(p.message.id)===id).message.buffer);
+  assert.equal(new Set(zero).size,3,'every request gets its own buffer');
+  for(const buffer of zero)assert.equal(new TextDecoder().decode(buffer),'file-0');
+  // Retries: two failures (network, 503) then success, after about 0.5 s and 1.5 s.
+  let tries=0;const times=[];const ok=blob('retry me');
+  const r=broker([PACK],async()=>{times.push(Date.now());tries++;if(tries===1)throw new TypeError('network');if(tries===2)return new Response('',{status:503});return new Response(ok.bytes,{status:200});});
+  r.send({type:'tg-asset',id:1,pack:'eduworld-library',hash:ok.hash,kind:'glb'});
+  const [answer]=await r.settled(1);
+  assert.equal(answer.message.ok,true);assert.equal(tries,3);
+  assert.ok(times[1]-times[0]>=450&&times[2]-times[1]>=1400,JSON.stringify(times));
+  // Three network failures: an error after the two retries.
+  let failing=0;const f=broker([PACK],async()=>{failing++;throw new TypeError('network');});
+  f.send({type:'tg-asset',id:1,pack:'eduworld-library',hash:ok.hash,kind:'glb'});
+  assert.equal((await f.settled(1))[0].message.error,'fetch-failed');assert.equal(failing,3);
+  // Queue cap: 6 running + 2000 waiting, the next one is refused.
+  const q=broker([PACK],()=>new Promise(()=>{}));
+  for(let n=0;n<2006;n++)q.send({type:'tg-asset',id:n,pack:'eduworld-library',hash:n.toString(16).padStart(64,'0'),kind:'glb'});
+  assert.equal(q.posted.length,0);
+  q.send({type:'tg-asset',id:'over',pack:'eduworld-library',hash:'f'.repeat(64),kind:'glb'});
+  assert.deepEqual({...q.posted[0].message},{type:'tg-asset-result',id:'over',ok:false,error:'busy'});
+  // A request for a file already waiting joins it instead of being refused.
+  q.send({type:'tg-asset',id:'join',pack:'eduworld-library',hash:'0'.repeat(64),kind:'glb'});
+  assert.equal(q.posted.length,1);
+});
