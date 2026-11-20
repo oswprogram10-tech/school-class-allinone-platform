@@ -167,7 +167,7 @@ async function finishReturnedPayment() {
 /* URL state: everything lives in the hash so refresh/back/login-return keep it. */
 function readHash() {
   const params = new URLSearchParams(location.hash.replace(/^#/, ''));
-  state.tab = ['all', 'problem', 'game', 'class_material'].includes(params.get('tab')) ? params.get('tab') : 'all';
+  state.tab = ['all', 'problem', 'game', 'class_material', 'game_content'].includes(params.get('tab')) ? params.get('tab') : 'all';
   state.q = params.get('q') || '';
   state.subject = params.get('subject') || '';
   state.grade = params.get('grade') || '';
@@ -184,7 +184,7 @@ function readHash() {
   state.material_subtype = params.get('material_subtype') || '';
   state.app_kind = params.get('app_kind') || '';
   state.detail = params.get('id') || '';
-  state.detailType = ['problem', 'game', 'class_material'].includes(params.get('type')) ? params.get('type') : '';
+  state.detailType = ['problem', 'game', 'class_material', 'game_content'].includes(params.get('type')) ? params.get('type') : '';
   // Type-specific filters only make sense on their own tab.
   if (state.tab === 'problem') { state.ready = ''; state.runtime = ''; state.category = ''; state.material_subtype = ''; state.app_kind = ''; }
   if (state.tab === 'game') { state.qtype = ''; state.bundle = ''; state.material_subtype = ''; state.app_kind = ''; }
@@ -195,6 +195,13 @@ function readHash() {
   if (state.tab !== 'class_material') {
     state.material_subtype = ''; state.app_kind = '';
   }
+  if (state.tab === 'game_content') clearGameContentFilters();
+}
+// Game content has no game/problem/classroom-fit metadata (the server skips it when those are set),
+// so that tab only keeps the search text, subject and grade.
+function clearGameContentFilters() {
+  for (const key of ['bundle', 'qtype', 'category', 'runtime', 'ready', 'standard', 'duration',
+    'device', 'material', 'review', 'material_subtype', 'app_kind']) state[key] = '';
 }
 function writeHash() {
   const params = new URLSearchParams();
@@ -299,6 +306,8 @@ function updateFilterCount() {
   badge.hidden = count === 0;
 }
 function applyFilterVisibility() {
+  $('fit-row').hidden = state.tab === 'game_content';
+  $('fit-group-title').hidden = state.tab === 'game_content';
   for (const label of document.querySelectorAll('[data-filter]')) {
     if (state.tab === 'class_material') {
       label.hidden = label.id === 'filter-app-kind-wrap'
@@ -348,7 +357,9 @@ async function search(reset) {
     renderResults(data.items.length === 0 && reset);
     statusLine.textContent = state.items.length
       ? `${state.items.length}개 자료를 표시합니다.` + (data.next_cursor ? ' 다음 페이지를 이어서 볼 수 있습니다.' : '')
-      : '검색 조건에 맞는 게시 자료가 없습니다. 검색어나 필터를 바꿔 보세요.';
+      : state.tab === 'game_content' && !state.q && !state.subject && !state.grade
+        ? '아직 나눈 게임 자료가 없습니다.'
+        : '검색 조건에 맞는 게시 자료가 없습니다. 검색어나 필터를 바꿔 보세요.';
     moreButton.hidden = !data.next_cursor;
   } catch (error) {
     if (error.expired) { popup(error.message, true); return; }
@@ -395,14 +406,29 @@ const BUILTIN_PLAY_NOTES = {
 const APP_KINDS = {
   web: '웹 앱', installer: '설치형 실행 파일'
 };
+// Game content shares (GAME-S5). Names for known ids; anything else is shown as the id itself.
+const GAME_CONTENT_GAMES = { 'tg-edu-runner-3d': '에듀런 3D', 'tg-eduworld-3d': 'EduWorld 3D' };
+const GAME_CONTENT_KINDS = { question_set: '문제 세트', lesson: '수업' };
+function gameContentGameName(gameId) {
+  return Object.prototype.hasOwnProperty.call(GAME_CONTENT_GAMES, gameId) ? GAME_CONTENT_GAMES[gameId] : String(gameId || '');
+}
+function gameContentKindName(kind) {
+  return Object.prototype.hasOwnProperty.call(GAME_CONTENT_KINDS, kind) ? GAME_CONTENT_KINDS[kind] : String(kind || '');
+}
+function gameContentLabel(item) {
+  return [gameContentGameName(item.game_id), gameContentKindName(item.kind)].filter(Boolean).join(' · ');
+}
 
 function card(item) {
   const box = document.createElement('article');
   box.className = 'market-card';
   const isMaterial = item.type === 'class_material';
+  const isGameContent = item.type === 'game_content';
   const badge = document.createElement('span');
-  badge.className = 'badge ' + (item.type === 'problem' ? 'badge-problem' : isMaterial ? 'badge-material' : 'badge-game');
-  badge.textContent = item.type === 'problem' ? (item.bundle ? '문항 묶음' : '문항') : isMaterial ? '수업 자료' : '게임';
+  badge.className = 'badge ' + (item.type === 'problem' ? 'badge-problem' : isMaterial ? 'badge-material'
+    : isGameContent ? 'badge-game-content' : 'badge-game');
+  badge.textContent = item.type === 'problem' ? (item.bundle ? '문항 묶음' : '문항') : isMaterial ? '수업 자료'
+    : isGameContent ? '게임 자료' : '게임';
   const title = document.createElement('h3');
   const link = document.createElement('a');
   link.href = '#'; link.textContent = item.title || '(제목 없음)';
@@ -412,6 +438,7 @@ function card(item) {
   desc.textContent = item.description || '공유 설명이 없습니다.';
   const meta = document.createElement('div'); meta.className = 'market-meta';
   const chips = [];
+  if (isGameContent && gameContentLabel(item)) chips.push(gameContentLabel(item));
   if (item.subject) chips.push(item.subject);
   if (item.grade_band) chips.push(item.grade_band);
   if (item.unit) chips.push(item.unit);
@@ -483,12 +510,13 @@ function card(item) {
     chip.textContent = item.can_access ? '테스트 구매 완료' : `테스트 가격 ${won(item.price_krw)}`;
     meta.append(chip);
   }
-  if (item.source_type !== 'builtin') for (const text of fitChips(item)) {
+  if (item.source_type !== 'builtin' && !isGameContent) for (const text of fitChips(item)) {
     const chip = document.createElement('span'); chip.className = 'chip fit-chip'; chip.textContent = text; meta.append(chip);
   }
   const foot = document.createElement('div'); foot.className = 'card-foot';
   const when = document.createElement('span'); when.className = 'when';
-  when.textContent = item.source_type === 'builtin' ? '생각쑥쑥 기본 제공' : `v${item.version || '?'} · ${fmtDate(item.published_at)}` + (item.type === 'problem' && item.problem_count > 1 ? ` · ${item.problem_count}문항` : '');
+  when.textContent = isGameContent ? fmtDate(item.published_at)
+    : item.source_type === 'builtin' ? '생각쑥쑥 기본 제공' : `v${item.version || '?'} · ${fmtDate(item.published_at)}` + (item.type === 'problem' && item.problem_count > 1 ? ` · ${item.problem_count}문항` : '');
   const open = document.createElement('button'); open.type = 'button'; open.className = 'pill pill-ghost';
   open.textContent = '상세 보기';
   open.addEventListener('click', () => openDetail(item.id, item.type));
@@ -639,8 +667,58 @@ function renderBuiltinDetail(detail) {
   detailBody.append(head, meta, actions);
 }
 
+function renderGameContentDetail(detail) {
+  const head = document.createElement('p');
+  head.textContent = '게임 자료 · ' + (gameContentLabel(detail) || '게임 자료');
+  const meta = document.createElement('dl');
+  const rows = [['제목', detail.title], ['설명', detail.description || '공유 설명이 없습니다.'],
+    ['게임', gameContentGameName(detail.game_id)], ['종류', gameContentKindName(detail.kind)],
+    ['교과', detail.subject], ['학년', detail.grade_band],
+    ['태그', (Array.isArray(detail.tags) ? detail.tags : []).join(', ')],
+    ['올린 사람', detail.author_name],
+    ['게임 버전', detail.game_version],
+    ['가져간 횟수', String(Number.isInteger(detail.import_count) ? detail.import_count : 0) + '번'],
+    ['올린 날', fmtDate(detail.published_at)]];
+  for (const [key, value] of rows) {
+    if (!value) continue;
+    const dt = document.createElement('dt'); dt.textContent = key;
+    const dd = document.createElement('dd'); dd.textContent = value;
+    meta.append(dt, dd);
+  }
+  const gameName = gameContentGameName(detail.game_id) || '이 게임';
+  const guide = document.createElement('p');
+  guide.className = 'collection-note game-content-guide';
+  guide.textContent = (typeof detail.import_guide === 'string' && detail.import_guide.trim())
+    ? detail.import_guide.trim()
+    : `이 자료는 게임 안에서 가져옵니다. 마켓에서 ${gameName}을(를) 설치한 뒤, 게임의 교사 화면 '나눔' 탭에서 이 제목을 찾아 가져오세요.`;
+  detailBody.append(head, meta, guide);
+  // No download or copy button here: the body is taken inside the game only.
+  const actions = document.createElement('div'); actions.className = 'dialog-actions';
+  if (detail.is_owner) {
+    actions.append(actionButton('나눔 철회', false, async () => {
+      if (!await marketConfirm('이 게임 자료의 나눔을 철회할까요? 철회하면 다른 교사가 더 이상 찾거나 가져올 수 없습니다. 이미 가져간 사본은 그대로 남습니다.', { okLabel: '나눔 철회', danger: true })) return;
+      await call('/api/essay/game-content-share-withdraw', { id: detail.id });
+      popup('게임 자료 나눔을 철회했습니다.');
+      detailDialog.close();
+      await search(true);
+    }));
+  } else {
+    const reason = document.createElement('textarea');
+    reason.rows = 2; reason.maxLength = 500; reason.placeholder = '신고 사유 (1~500자)';
+    reason.setAttribute('aria-label', '자료 신고 사유');
+    actions.append(reason, actionButton('게임 자료 신고', false, async () => {
+      if (!reason.value.trim()) throw Error('신고 사유를 입력해 주세요.');
+      if (!await marketConfirm('이 게시 자료를 검토 요청할까요? 신고 내용은 교사 검토자에게 전달됩니다.', { okLabel: '검토 요청' })) return;
+      const response = await call('/api/marketplace/game_content/' + encodeURIComponent(detail.id) + '/report', { reason: reason.value.trim() });
+      popup(response.already_reported ? '이미 신고를 접수했습니다.' : '신고를 접수했습니다. 교사 검토자에게 전달됩니다.');
+    }));
+  }
+  detailBody.append(actions);
+}
+
 function renderDetail(detail) {
   detailBody.replaceChildren();
+  if (detail.type === 'game_content') { renderGameContentDetail(detail); return; }
   if (detail.type === 'game' && detail.source_type === 'builtin') { renderBuiltinDetail(detail); return; }
   const isProblem = detail.type === 'problem';
   const isMaterial = detail.type === 'class_material';
@@ -1055,6 +1133,7 @@ function newIdempotencyKey() {
 
 async function openCopy(detail) {
   state.copyItem = detail;
+  state.copyAttempt = null;
   $('copy-form').reset();
   copyResult.replaceChildren();
   $('copy-source').textContent = `${detail.title || '(제목 없음)'} · v${detail.version || '?'} · `
@@ -1087,14 +1166,29 @@ async function submitCopy(event) {
   if (!$('copy-reviewed').checked) { copyResult.textContent = '내용·출처·검토 상태 확인에 체크해 주세요.'; return; }
   const body = {
     type: detail.type, id: detail.id, reviewed: true, class_id: classId,
-    idempotency_key: newIdempotencyKey(), source_version: detail.version,
+    idempotency_key: '', source_version: detail.version,
     draft: $('copy-draft').checked,
   };
   if ($('copy-start').value) body.starts_at = $('copy-start').value;
   if ($('copy-due').value) body.due_at = $('copy-due').value;
-  copyResult.textContent = '원본을 확인하고 사본을 만든 뒤 배정하는 중입니다…';
+  // A retry after a failure or a cut-off request sends the same key: the server then finishes the same job
+  // ("이미 처리된 요청") and never installs or assigns twice. A changed form is a different request.
+  const fingerprint = JSON.stringify({ ...body, idempotency_key: undefined });
+  if (state.copyAttempt?.fingerprint !== fingerprint)
+    state.copyAttempt = { fingerprint, key: newIdempotencyKey() };
+  body.idempotency_key = state.copyAttempt.key;
+  const isServerGame = detail.type === 'game' && detail.runtime === 'server';
+  const submitButton = $('copy-form').querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  copyResult.classList.remove('failed');
+  copyResult.classList.toggle('busy', isServerGame);
+  copyResult.textContent = isServerGame
+    ? '게임 서버를 준비하는 중입니다. 1분쯤 걸립니다.'
+    : '원본을 확인하고 사본을 만든 뒤 배정하는 중입니다…';
   try {
     const result = await call('/api/marketplace/copy-and-assign', body);
+    state.copyAttempt = null;
+    copyResult.classList.remove('busy');
     copyResult.replaceChildren();
     const lines = [];
     if (result.duplicate) lines.push('이미 처리된 요청입니다. 기존 결과를 표시합니다.');
@@ -1112,7 +1206,17 @@ async function submitCopy(event) {
     if (assignment.assignment_ids) lines.push(`묶음 배정: ${assignment.assignment_ids.length}개 학급 항목`);
     for (const line of lines) copyResult.append(Object.assign(document.createElement('p'), { textContent: line }));
   } catch (error) {
+    copyResult.classList.remove('busy');
     copyResult.textContent = error.message;
+    if (isServerGame) {
+      copyResult.classList.add('failed');
+      const retry = Object.assign(document.createElement('button'), {
+        type: 'button', className: 'pill pill-ghost copy-retry', textContent: '다시 시도' });
+      retry.addEventListener('click', () => $('copy-form').requestSubmit());
+      copyResult.append(document.createElement('br'), retry);
+    }
+  } finally {
+    submitButton.disabled = false;
   }
 }
 
@@ -1136,7 +1240,7 @@ $('open-mine').addEventListener('click', async () => {
       status.className = 'status status-' + (item.status || 'published');
       status.textContent = { published: '게시 중', withdrawn: '철회됨', pending_review: '검토 대기',
         pending_build: '격리 빌드 대기', built: '최종 승인 대기', approved: '운영 배포 대기',
-        deployed: '배포 완료·미게시', rejected: '거절', revoked: '승인 철회' }[item.status || 'published'] || item.status;
+        deployed: '배포 완료·미게시', rejected: '거절', revoked: '승인 철회', hidden: '운영자가 숨김' }[item.status || 'published'] || item.status;
       row.append(name, status);
       box.append(row);
     }
@@ -1145,11 +1249,12 @@ $('open-mine').addEventListener('click', async () => {
   try {
     // The problem endpoint currently returns up to 200 of the publisher's own
     // snapshots, including withdrawn ones (server-checked ownership).
-    const [myProblems, games, serverGames, materials] = await Promise.all([
+    const [myProblems, games, serverGames, materials, gameContents] = await Promise.all([
       call('/api/essay/my-problem-shares'),
       call('/api/games/shares/mine').catch(() => ({ shares: [] })),
       call('/api/games/server-submissions').catch(() => ({ submissions: [] })),
       call('/api/class-materials/mine').catch(() => ({ materials: [] })),
+      call('/api/essay/my-game-content-shares').catch(() => ({ items: [] })),
     ]);
     const problemRows = (myProblems.shares || myProblems || []).map(item => ({
       title: item.title, version: item.version,
@@ -1181,6 +1286,14 @@ $('open-mine').addEventListener('click', async () => {
     });
     mineBody.append(section('서버형 게임 공유·승인 상태', serverRows,
       '내 서버형 게임 제출이나 게시 자료가 없습니다. 배포가 완료된 제출 상세에서 파일 공유를 시작할 수 있습니다.'));
+    const gameContentRows = (Array.isArray(gameContents.items) ? gameContents.items : []).map(item => ({
+      title: `${item.title || '(제목 없음)'} (${gameContentLabel(item) || '게임 자료'})`,
+      version: item.game_version, published_at: item.published_at,
+      status: item.status === 'hidden' || item.hidden ? 'hidden' : item.status === 'published' ? 'published' : 'withdrawn',
+      count: null,
+    }));
+    mineBody.append(section('게임 자료 나눔', gameContentRows,
+      "나눈 게임 자료가 없습니다. 게임의 교사 화면 '나눔' 탭에서 나눌 수 있습니다."));
     const note = document.createElement('p');
     note.textContent = '철회된 자료의 새 조회·다운로드·가져오기는 서버에서 차단됩니다. 이미 받은 교사의 독립 사본은 기존 정책대로 유지됩니다.';
     mineBody.append(note);
@@ -1216,6 +1329,7 @@ for (const tab of document.querySelectorAll('.tab')) tab.addEventListener('click
   state.tab = tab.dataset.tab; state.detail = ''; state.detailType = '';
   if (state.tab === 'problem') { state.ready = ''; state.runtime = ''; state.category = ''; }
   if (state.tab === 'game') { state.qtype = ''; state.bundle = ''; }
+  if (state.tab === 'game_content') clearGameContentFilters();
   writeHash(); syncControls(); search(true);
 });
 for (const id of ['filter-subject', 'filter-grade', 'filter-bundle', 'filter-qtype', 'filter-runtime', 'filter-ready',
@@ -1338,9 +1452,12 @@ $('open-reports').addEventListener('click', async () => {
     reportBody.replaceChildren();
     for (const item of result.reports || []) {
       const box = document.createElement('section'); box.className = 'mine-section';
-      const typeName = ({ problem: '문항', game: '정적 게임', server_game: '서버형 게임' })[item.report_type] || '자료';
+      const typeName = ({ problem: '문항', game: '정적 게임', server_game: '서버형 게임', game_content: '게임 자료' })[item.report_type] || '자료';
+      const isGameContentReport = item.report_type === 'game_content';
       const title = document.createElement('h3'); title.textContent = `${typeName} · ${item.share_title || '제목 없음'}`;
-      const info = document.createElement('p'); info.textContent = `상태: ${item.status} · 신고자: ${item.reporter_id} · ${fmtDate(item.created_at)}`;
+      const statusText = isGameContentReport
+        ? ({ open: '접수', dismissed: '게시 유지', withdrawn: '숨김 처리' })[item.status] || item.status : item.status;
+      const info = document.createElement('p'); info.textContent = `상태: ${statusText} · 신고자: ${item.reporter_id} · ${fmtDate(item.created_at)}`;
       const reason = document.createElement('p'); reason.textContent = '신고 사유: ' + (item.reason || '');
       box.append(title, info, reason);
       if (item.status === 'open') {
@@ -1351,15 +1468,18 @@ $('open-reports').addEventListener('click', async () => {
             { decision: 'dismissed', note: note.value.trim() });
           popup('신고 검토를 완료했습니다.'); $('open-reports').click();
         }));
-        box.append(actionButton('게시 중단으로 처리', true, async () => {
-          if (!await marketConfirm(`해당 ${typeName}의 신규 조회와 다운로드를 막을까요?`, { okLabel: '막기', danger: true })) return;
+        box.append(actionButton(isGameContentReport ? '숨김으로 처리' : '게시 중단으로 처리', true, async () => {
+          if (!await marketConfirm(isGameContentReport
+            ? '이 게임 자료를 숨길까요? 숨기면 다른 교사가 더 이상 찾거나 가져올 수 없고, 올린 교사도 다시 나눌 수 없습니다.'
+            : `해당 ${typeName}의 신규 조회와 다운로드를 막을까요?`,
+          { okLabel: isGameContentReport ? '숨기기' : '막기', danger: true })) return;
           await call('/api/marketplace/reports/' + encodeURIComponent(item.id) + '/review',
             { decision: 'withdrawn', note: note.value.trim() });
-          popup(`신고 검토와 ${typeName} 게시 중단을 기록했습니다.`); $('open-reports').click();
+          popup(isGameContentReport ? '신고 검토와 게임 자료 숨김을 기록했습니다.' : `신고 검토와 ${typeName} 게시 중단을 기록했습니다.`); $('open-reports').click();
         }));
       } else {
         const review = document.createElement('p');
-        review.textContent = `검토: ${item.status} · ${item.review_note || ''}`; box.append(review);
+        review.textContent = `검토: ${statusText} · ${item.review_note || ''}`; box.append(review);
       }
       reportBody.append(box);
     }

@@ -133,5 +133,67 @@ class RuntimeConfigTests(unittest.TestCase):
             self.assertEqual(client.service["latestReadyRevision"], client.candidate)
 
 
+
+class _Stop(Exception):
+    pass
+
+
+class RequestConcurrencyTests(unittest.TestCase):
+    """GAME-V13b: deploy keeps an operator-raised concurrency, everything else is unchanged."""
+
+    def definition(self, existing):
+        bodies, logs = [], []
+
+        class Client:
+            def optional(self, *args): return existing
+            def request(self, host, path, method="GET", body=None):
+                bodies.append(body); raise _Stop()
+        image = "registry.example/runtime@sha256:" + "a" * 64
+        with patch.object(firebase_deploy, "load_state", return_value={"image": image}),              patch.object(firebase_deploy, "save_state"), patch.object(firebase_deploy, "log", side_effect=logs.append):
+            with self.assertRaises(_Stop):
+                firebase_deploy.deploy(Client())
+        return bodies[0], logs, image
+
+    def existing(self, value):
+        template = {"containers": [{"env": [{"name": "OTHER_SETTING", "value": "keep"}]}]}
+        if value != "absent":
+            template["maxInstanceRequestConcurrency"] = value
+        return {"template": template, "trafficStatuses": [{"revision": f"projects/{firebase_deploy.PROJECT}/locations/{firebase_deploy.REGION}/services/{firebase_deploy.SERVICE}/revisions/r", "percent": 100}]}
+
+    def test_inherits_or_falls_back(self):
+        cases = [(250, 250, True), (80, 80, True), (1000, 1000, True), ("absent", 80, False), (None, 80, False),
+                 (79, 80, False), (1001, 80, False), ("250", 80, False), (250.0, 80, False), (True, 80, False),
+                 (0, 80, False), (-5, 80, False), ([250], 80, False)]
+        for raw, expected, inherited in cases:
+            with self.subTest(raw=raw):
+                body, logs, _ = self.definition(self.existing(raw))
+                self.assertEqual(body["template"]["maxInstanceRequestConcurrency"], expected)
+                line = "동시 요청: %d (%s)" % (expected, "실서버 값을 이어받음" if inherited else "기본값")
+                self.assertIn(line, logs)
+
+    def test_missing_service_or_value_uses_default(self):
+        for existing in (None, {}):
+            with self.subTest(existing=existing):
+                body, _, _ = self.definition(existing)
+                self.assertEqual(body["template"]["maxInstanceRequestConcurrency"], 80)
+
+    def test_default_definition_is_unchanged_from_before(self):
+        body, _, image = self.definition(self.existing("absent"))
+        env = body["template"]["containers"][0]["env"]
+        expected = {"description": "Thinkgrowing online classroom", "ingress": "INGRESS_TRAFFIC_ALL",
+                    "scaling": {"minInstanceCount": 0, "maxInstanceCount": 1},
+                    "template": {"serviceAccount": firebase_deploy.RUNTIME, "maxInstanceRequestConcurrency": 80,
+                        "timeout": "3600s", "scaling": {"minInstanceCount": 0, "maxInstanceCount": 1},
+                        "containers": [{"image": image, "ports": [{"containerPort": 8080}], "env": env,
+                            "resources": {"limits": {"cpu": "1", "memory": "2Gi"}, "cpuIdle": True, "startupCpuBoost": False},
+                            "startupProbe": {"httpGet": {"path": "/health", "port": 8080}, "periodSeconds": 3, "failureThreshold": 20}}]}}
+        self.assertEqual(body, expected)
+
+    def test_only_concurrency_differs_when_inherited(self):
+        base, _, _ = self.definition(self.existing("absent"))
+        raised, _, _ = self.definition(self.existing(250))
+        raised["template"]["maxInstanceRequestConcurrency"] = 80
+        self.assertEqual(raised, base)
+
 if __name__ == "__main__":
     unittest.main()

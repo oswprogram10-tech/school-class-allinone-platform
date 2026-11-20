@@ -101,6 +101,8 @@
 !cloud/server_game_package.py
 !cloud/server_game_routes.py
 !cloud/server_game_service.py
+!cloud/server_game_state.py
+!cloud/game_content_shares.py
 !cloud/marketplace.py
 !cloud/marketplace_payments.py
 !cloud/class_materials.py
@@ -123,6 +125,10 @@
 !cloud/school_admin_routes.py
 !cloud/school_admin_teachers.py
 !cloud/server_game_gateway.js
+!cloud/server_game_state_sync.js
+!cloud/server_game_assets.js
+!cloud/server_game_library.js
+!cloud/asset_packs.json
 !cloud/run-server-game.template.yaml
 !서버/
 !서버/classroom_security.js

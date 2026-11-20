@@ -44,6 +44,7 @@
 .market-card .badge { align-self: flex-start; font-size: .78rem; font-weight: 700; padding: 2px 10px; border-radius: var(--tg-radius-pill); }
 .badge-problem { background: var(--tg-accent-soft); color: var(--tg-accent-text); }
 .badge-game { background: var(--tg-surface-2); color: var(--tg-text-muted); }
+.badge-game-content { background: var(--tg-accent-soft); color: var(--tg-accent-text); }
 .badge-material { background: var(--tg-warning-soft); color: var(--tg-warning); }
 .market-card h3 { margin: 0; font-size: 1.05rem; overflow-wrap: anywhere; color: var(--tg-text); }
 .market-card .desc { margin: 0; color: var(--tg-text-muted); font-size: .92rem; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -92,6 +93,7 @@
 .mine-row .status { font-size: .8rem; font-weight: 700; padding: 1px 9px; border-radius: var(--tg-radius-pill); background: var(--tg-surface-2); }
 .status-published { background: var(--tg-accent-soft); color: var(--tg-accent-text); }
 .status-withdrawn, .status-rejected, .status-revoked { background: var(--tg-danger-soft); color: var(--tg-danger); }
+.status-hidden { background: var(--tg-warning-soft); color: var(--tg-warning); }
 .status-pending_review { background: var(--tg-warning-soft); color: var(--tg-warning); }
 
 .collection-note { color: var(--tg-text-muted); font-size: .88rem; line-height: 1.55; }
@@ -116,6 +118,10 @@
 .inline-control select { padding: 7px 9px; border: 1px solid var(--tg-line-strong); border-radius: var(--tg-radius-sm); font: inherit; max-width: 220px; background: var(--tg-surface); color: var(--tg-text); }
 .copy-result { margin-top: 12px; line-height: 1.6; font-weight: 600; }
 .copy-result p { margin: 3px 0; }
+.copy-result.busy::before { content: ''; display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -2px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: copy-spin 0.9s linear infinite; }
+.copy-result.failed { color: #b3261e; }
+@keyframes copy-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .copy-result.busy::before { animation: none; } }
 
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px 12px; }
 #converter-frame { width:100%; height: min(60vh, 600px); border:1px solid var(--tg-line-strong); border-radius:var(--tg-radius-sm); background:var(--tg-surface); }

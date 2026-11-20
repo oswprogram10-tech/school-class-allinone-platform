@@ -132,6 +132,11 @@ COLLECTION_RULES = (
                    note="copy-and-assign idempotency ledger and partial progress; no student data or package bytes"),
     CollectionRule("serverGameShareReports", ((WHERE_TEACHER, "owner_id"),), privacy="audit",
                    note="teacher-submitted server-game source reports and reviewer decisions"),
+    CollectionRule("gameContentShares", ((WHERE_TEACHER, "owner_id"),), storage=True,
+                   note="publisher-owned immutable game content snapshot (GAME-S1) and its verified JSON body "
+                        "game-content-shares/<id>/<sha256>.json; withdrawn and hidden records stay in the owner's backup"),
+    CollectionRule("gameContentShareReports", ((WHERE_TEACHER, "owner_id"),), privacy="audit",
+                   note="teacher-submitted game content reports and reviewer decisions; each reporting teacher owns their report"),
     CollectionRule("gameSubmissions", ((WHERE_TEACHER, "owner_id"),), storage=True,
                    note="teacher-owned original package submission, review metadata, and immutable ZIP; review state changes never delete the original"),
     CollectionRule("serverGameSubmissions", ((WHERE_TEACHER, "owner_id"),), storage=True, runtime=True,
@@ -219,10 +224,13 @@ COLLECTION_RULES = (
     # Live session state; copied for completeness but never auto-activated on restore.
     CollectionRule("gameScopes", ((WHERE_CLASS, "class_id"),), runtime=True),
     CollectionRule("gameRooms", ((WHERE_CLASS, "class_id"),), runtime=True),
-    CollectionRule("serverGameSessions", ((WHERE_CLASS, "class_id"),), runtime=True,
+    CollectionRule("serverGameSessions", ((WHERE_CLASS, "class_id"),), privacy="student_work", runtime=True,
                    note="one-use game launch tickets and scoped gateway sessions; never reactivated on restore"),
     CollectionRule("engineStates", ((WHERE_CLASS, "class_id"),), runtime=True, storage=True,
                    note="checkpoint document plus its exact private Storage object generation and SHA-256"),
+    CollectionRule("serverGameStates", ((WHERE_CLASS, "class_id"),), privacy="student_work", runtime=True, storage=True,
+                   note="server game state pointer (install + class) with its private Storage object generation and SHA-256; "
+                        "game state may hold student names and work"),
     CollectionRule("studentOfflineKeys", ((DOC_STUDENT, None),), privacy="encrypted_secret"),
     CollectionRule("privacyRequests", ((WHERE_CLASS, "class_id"),)),
     CollectionRule("commonFeedbackReceipts", ((WHERE_TEACHER, "owner_id"),)),
@@ -384,6 +392,9 @@ EXCLUDED_RULES = (
     CollectionRule("classShowcaseUploadSessions", (), runtime=True,
                    note="operational chunked-upload sessions; quarantine chunks are never backed up or restored"),
     CollectionRule("offlineClassMaterialAssignments", (), note="live class material distribution authorization; reissue after restore"),
+    CollectionRule("serverGameServiceCleanup", (),
+                   note="operator work list of retired Cloud Run game services waiting to be deleted (GAME-V4b); "
+                        "never restore, a restored list would try to delete services that are in use again"),
     CollectionRule("engineLeases", (), note="ephemeral fenced runtime leases; never replay"),
     CollectionRule("engineSessions", (), note="ephemeral runtime credentials; never replay"),
     CollectionRule("engineEntryTokens", (), note="one-time runtime entry capabilities; never replay"),
@@ -402,6 +413,10 @@ EXCLUDED_RULES = (
                    note="ephemeral daily quota tracking ledger; resets daily and never replayed on restore"),
     CollectionRule("aiProviderUsageDaily", (),
                    note="atomic external AI daily request limit ledger; never replayed on restore"),
+    CollectionRule("gameContentShareUsage", (),
+                   note="operational per-teacher daily publish/read counters for game content shares; never replayed on restore"),
+    CollectionRule("gameContentShareImports", (),
+                   note="one-per-day import markers behind the public import count; statistics only, never restored"),
     CollectionRule("gameUsageDaily", (),
                    note="operational per-teacher daily download counters and storage-commit guards; never replayed on restore"),
     CollectionRule("standards", (),
@@ -502,6 +517,7 @@ KNOWN_COLLECTIONS = (
     "offlineDeviceCodes", "offlineDeviceIssuance", "offlineDevices", "offlineGradingOperations", "offlineSubmissionOperations", "offlineGameAssignments",
     "appConversionHostingSlots", "appConversions", "appConversionClaims", "appConversionPreviews", "appConversionQuotas",
     "engineStates", "engineLeases", "engineSessions", "engineEntryTokens", "schoolDecisions",
+    "serverGameStates", "serverGameServiceCleanup",
     "schools", "schoolMemberships", "schoolAdminMemberships",
     "oidcAuthorizationCodes", "oidcAccessTokens",
     "backupRuns", "backupRehearsals", "backupRestoreLocks", "backupRestoreOperations", "participants",
@@ -521,7 +537,8 @@ KNOWN_COLLECTIONS = (
     "answerVersions", "assignmentBundles", "assignmentExceptions", "assignments",
     "attachments", "auditLogs", "classes", "classMemberships", "classTeacherGrants",
     "curriculumReleases", "curriculumStandards", "gameModuleBackups", "gameModules",
-    "gameShares", "gameShareReports", "problemShareReports", "serverGameShareReports", "gameUsageDaily", "gameSubmissions", "serverGameSubmissions", "serverGameSessions", "gameRooms", "gameScopes", "gradingResults",
+    "gameShares", "gameShareReports", "problemShareReports", "serverGameShareReports", "gameUsageDaily",
+    "gameContentShares", "gameContentShareReports", "gameContentShareUsage", "gameContentShareImports", "gameSubmissions", "serverGameSubmissions", "serverGameSessions", "gameRooms", "gameScopes", "gradingResults",
     "lessonEntryTokens", "classSigninLinks", "lessons", "classroomDiagnosticClassState", "classroomDiagnosticSessions",
     "classroomDiagnosticEvents", "classroomDiagnosticSubmissions",
     "localEvidenceRecords", "observations", "pollRetentionPolicies", "polls",
@@ -567,9 +584,11 @@ STORAGE_PREFIXES = {
     "attachments": "attachments/",
     "answerMedia": "media/",
     "engineStates": "engines/",
+    "serverGameStates": "server-game-states/",
     "gameModules": "game-modules/",
     "gameModuleBackups": "game-modules/",
     "gameShares": "game-shares/",
+    "gameContentShares": "game-content-shares/",
     "gameSubmissions": "game-submissions/",
     "serverGameSubmissions": "server-game-quarantine/",
     "inquiryFiles": "inquiry_materials/",
@@ -595,6 +614,50 @@ def engine_state_source(ident, row):
             or type(row.get("bytes")) is not int or row["bytes"] < 0):
         raise ScopeError("invalid engine checkpoint object binding", "BACKUP_ENGINE_STATE_INVALID")
     return {"object": path, "generation": str(generation), "sha256": row["sha256"], "bytes": row["bytes"]}
+
+
+def server_game_state_source(ident, row):
+    """Validate a server game state pointer's object binding before any Storage access.
+
+    Returns ``None`` for a pointer with no body yet (``object`` empty: created
+    by a load that was never followed by a save); such a document is backed up
+    on its own, with no Storage object. Any other shape must bind exactly to
+    ``server-game-states/<install id>/<class id>/<32 hex>.json``.
+    """
+    install_id = row.get("install_id")
+    class_id = row.get("class_id")
+    if (not isinstance(install_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,200}", install_id)
+            or not isinstance(class_id, str) or not re.fullmatch(r"[A-Za-z0-9_.:-]{1,200}", class_id)
+            or ident != install_id + "__" + class_id):
+        raise ScopeError("invalid server game state identity", "BACKUP_SERVER_GAME_STATE_INVALID")
+    path = row.get("object")
+    if path in (None, ""):
+        if row.get("generation") is not None or row.get("sha256") is not None or row.get("bytes") not in (None, 0):
+            raise ScopeError("invalid server game state object binding", "BACKUP_SERVER_GAME_STATE_INVALID")
+        return None
+    prefix = f"server-game-states/{install_id}/{class_id}/"
+    generation = row.get("generation")
+    if (not isinstance(path, str) or not re.fullmatch(re.escape(prefix) + r"[0-9a-f]{32}\.json", path)
+            or isinstance(generation, bool) or not isinstance(generation, (int, str))
+            or not re.fullmatch(r"[1-9][0-9]*", str(generation))
+            or not isinstance(row.get("sha256"), str) or not re.fullmatch(r"[0-9a-f]{64}", row["sha256"])
+            or type(row.get("bytes")) is not int or row["bytes"] < 0):
+        raise ScopeError("invalid server game state object binding", "BACKUP_SERVER_GAME_STATE_INVALID")
+    return {"object": path, "generation": str(generation), "sha256": row["sha256"], "bytes": row["bytes"]}
+
+
+# Collections whose documents pin one private Storage object (path, generation,
+# SHA-256). Both are runtime state: copied into the backup and verified. An active
+# restore never replays engineStates; serverGameStates is recreated create-only by
+# BackupService._restore_server_game_states (GAME-V3c), never overwritten.
+STATE_SOURCES = {
+    "engineStates": engine_state_source,
+    "serverGameStates": server_game_state_source,
+}
+STATE_OBJECT_ERRORS = {
+    "engineStates": "BACKUP_ENGINE_STATE_UNAVAILABLE",
+    "serverGameStates": "BACKUP_SERVER_GAME_STATE_UNAVAILABLE",
+}
 
 
 def collection_literals(source):

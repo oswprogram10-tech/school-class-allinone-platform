@@ -13,6 +13,9 @@
 #    egress firewall rule targeting thinkgrow-untrusted-game is required before deployment.
 # 3. Dedicated second-generation Cloud Run container; no project credentials or IAM roles.
 # 4. Strict Resource Limits: 1.0 CPU, 512Mi memory, 300s timeout, max 2 instances.
+#    The values below are the defaults. render_server_game_template() writes the approved
+#    manifest values into containerConcurrency (1~250) and timeoutSeconds (1~300, or 1~3600
+#    when transports include websocket, wss or sse); maxScale stays 1~2.
 # 5. Scope-Limited Sessions: Accepts only short-lived HMAC session tickets via Gateway; no teacher/student cookies.
 # 6. Cloud Run IAM restricts invocation to the API service account. Ingress is set to all
 #    because the existing API gateway is not attached to the runtime VPC; unauthenticated

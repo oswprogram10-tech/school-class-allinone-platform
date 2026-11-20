@@ -299,3 +299,36 @@ test('Marketplace: app kind select is cleared when the subtype is not app', () =
   assert.ok(commonChange.indexOf("$('filter-app-kind').value = ''")
     > commonChange.indexOf('materialFilterState('));
 });
+
+test('GAME-V4b: server game install shows progress, locks the button and retries with the same key', () => {
+  assert.match(script, /게임 서버를 준비하는 중입니다\. 1분쯤 걸립니다\./);
+  assert.match(script, /submitButton\.disabled = true/);
+  assert.match(script, /state\.copyAttempt = \{ fingerprint, key: newIdempotencyKey\(\) \}/);
+  assert.match(script, /textContent: '다시 시도'/);
+  assert.match(cloudGamesScript, /게임 서버를 준비하는 중입니다\. 1분쯤 걸립니다\./);
+  assert.match(cloudGamesScript, /const retryBtn=node\('button','다시 시도'\)/);
+  assert.match(cloudGamesScript, /if\(installing\)return;/);
+  // the existing notice is used; no new alert or confirm
+  assert.doesNotMatch(script, /alert\(|confirm\(/);
+  assert.doesNotMatch(cloudGamesScript, /alert\(/);
+});
+
+test('GAME-S5: game content tab, labels and detail without download or copy', () => {
+  assert.match(html, /data-tab="game_content"[^>]*>게임 자료</);
+  assert.match(script, /'class_material', 'game_content'\]\.includes\(params\.get\('tab'\)\)/);
+  assert.match(script, /'class_material', 'game_content'\]\.includes\(params\.get\('type'\)\)/);
+  assert.ok(script.includes("'tg-edu-runner-3d': '에듀런 3D'") && script.includes("'tg-eduworld-3d': 'EduWorld 3D'"));
+  assert.ok(script.includes("question_set: '문제 세트'") && script.includes("lesson: '수업'"));
+  const detail = /function renderGameContentDetail\(detail\) \{([\s\S]*?)\r?\n\}\r?\n/.exec(script);
+  assert.ok(detail, 'renderGameContentDetail exists');
+  assert.doesNotMatch(detail[1], /download\(|openCopy|파일 다운로드|\/install|collectionControl/);
+  assert.match(detail[1], /game-content-share-withdraw/);
+  assert.match(detail[1], /game_content\/' \+ encodeURIComponent\(detail\.id\) \+ '\/report/);
+  assert.doesNotMatch(detail[1], /innerHTML/);
+  assert.match(script, /아직 나눈 게임 자료가 없습니다\./);
+  assert.match(script, /my-game-content-shares/);
+  assert.match(script, /hidden: '운영자가 숨김'/);
+  assert.match(script, /game_content: '게임 자료'/);
+  assert.match(script, /'숨김으로 처리'/);
+  assert.doesNotMatch(script, /중학|고등학/);
+});

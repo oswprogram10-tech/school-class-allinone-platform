@@ -34,7 +34,9 @@ MAX_RECORDS_PER_FRAGMENT = 500
 MAX_MANIFEST_BYTES = 2 * 1024 * 1024
 MAX_MEDIA_OBJECTS = 1000
 MAX_MEDIA_OBJECT_BYTES = 5 * 1024 * 1024
-MAX_ENGINE_STATE_BYTES = 12 * 1024 * 1024
+MAX_ENGINE_STATE_BYTES = 12 * 1024 * 1024  # also the cap of a server game state body (same 12 MiB)
+# Collections whose media entry copies the exact pinned Storage object of a state document.
+STATE_MEDIA_COLLECTIONS = {"engineStates": "engines/", "serverGameStates": "server-game-states/"}
 MAX_MODULE_PACKAGE_BYTES = 50 * 1024 * 1024
 MAX_MODULE_UNPACKED_BYTES = 200 * 1024 * 1024
 MAX_MODULE_FILES = 1000
@@ -327,15 +329,15 @@ def validate_manifest(manifest):
         limit = (MAX_MODULE_PACKAGE_BYTES
                  if media_collection in {"gameModules", "gameModuleBackups", "gameShares", "gameSubmissions", "serverGameSubmissions",
                                          "classShowcaseMedia"}
-                 else MAX_ENGINE_STATE_BYTES if media_collection == "engineStates" else MAX_MEDIA_OBJECT_BYTES)
+                 else MAX_ENGINE_STATE_BYTES if media_collection in STATE_MEDIA_COLLECTIONS else MAX_MEDIA_OBJECT_BYTES)
         if not isinstance(entry.get("bytes"), int) or not (0 <= entry["bytes"] <= limit):
             raise ManifestError("media byte size out of range", "MANIFEST_LIMIT")
         if not isinstance(entry.get("sha256"), str) or not SHA256_RE.match(entry["sha256"]):
             raise ManifestError("media hash invalid")
-        if media_collection == "engineStates":
+        if media_collection in STATE_MEDIA_COLLECTIONS:
             source = entry.get("source_object")
             generation = entry.get("source_generation")
-            if (not isinstance(source, str) or not source.startswith("engines/")
+            if (not isinstance(source, str) or not source.startswith(STATE_MEDIA_COLLECTIONS[media_collection])
                     or not isinstance(generation, str) or not re.fullmatch(r"[1-9][0-9]*", generation)):
                 raise ManifestError("engine media source binding missing")
         if media_collection in {"gameModules", "gameModuleBackups", "gameShares", "gameSubmissions"}:
@@ -382,6 +384,17 @@ def validate_manifest(manifest):
     if (sum(entry["count"] for entry in fragments if entry["collection"] == "engineStates")
             != sum(entry["collection"] == "engineStates" for entry in media)):
         raise ManifestError("engine checkpoint documents require matching object bytes")
+    bodyless = (manifest.get("scope") or {}).get("bodyless_state_documents", {})
+    if not isinstance(bodyless, dict) or set(bodyless) - {"serverGameStates"}:
+        raise ManifestError("bodyless state declaration invalid")
+    for identifiers in bodyless.values():
+        if (not isinstance(identifiers, list) or not all(isinstance(item, str) and SAFE_ID_RE.fullmatch(item) for item in identifiers)
+                or len(identifiers) != len(set(identifiers))):
+            raise ManifestError("bodyless state identity invalid")
+    if (sum(entry["count"] for entry in fragments if entry["collection"] == "serverGameStates")
+            - len(bodyless.get("serverGameStates", []))
+            != sum(entry["collection"] == "serverGameStates" for entry in media)):
+        raise ManifestError("server game state documents require matching object bytes")
     external_modules = (manifest.get("scope") or {}).get("external_module_documents", {})
     if not isinstance(external_modules, dict) or set(external_modules) - {"gameModules", "gameModuleBackups"}:
         raise ManifestError("external runtime metadata declaration invalid")

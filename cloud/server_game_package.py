@@ -14,6 +14,7 @@ import hashlib
 import io
 import json
 import math
+import os
 import re
 import stat
 import zipfile
@@ -41,6 +42,28 @@ ALLOWED_ENGINES = ALLOWED_SERVER_ENGINES
 
 ALLOWED_TRANSPORTS = {"http", "https", "websocket", "wss", "sse"}
 ALLOWED_ROLES = {"teacher", "student"}
+
+# Contract v1 (GAME-V1). Realtime transports may hold one request open for up to an hour.
+REALTIME_TRANSPORTS = {"websocket", "wss", "sse"}
+MAX_TIMEOUT_SECONDS = 300
+MAX_REALTIME_TIMEOUT_SECONDS = 3600
+MAX_CONCURRENCY = 250
+# What the game server receives as the player's name. "display_name" also needs an
+# operator-submitted package (enforced at approval, not here).
+ALLOWED_IDENTITY_MODES = ("alias", "display_name")
+# Iframe capabilities a manifest may request. Booleans only; the gateway maps each key
+# to a fixed sandbox token, so no manifest text ever reaches an HTML attribute.
+UI_PERMISSION_KEYS = ("modals", "pointer_lock", "fullscreen", "downloads")
+# Asset packs (GAME-V5): public, content-addressed files that the launch page fetches for
+# the game. The manifest names packs by id and version only; the bucket address comes
+# from the operator's cloud/asset_packs.json, never from the manifest.
+ASSET_PACK_ID_PATTERN = re.compile(r"[a-z0-9][a-z0-9-]{1,40}")
+ASSET_PACK_VERSION_PATTERN = re.compile(r"[A-Za-z0-9._-]{1,32}")
+MAX_ASSET_PACKS = 4
+# Content sharing (GAME-S2): the kinds of content the game may share between teachers.
+# Same rule as cloud/game_content_shares.KIND_RE.
+CONTENT_SHARING_KIND_PATTERN = re.compile(r"[a-z][a-z0-9_]{1,30}")
+MAX_CONTENT_SHARING_KINDS = 4
 
 MAX_SERVER_PACKAGE_BYTES = 16 * 1024 * 1024      # Base64 JSON stays below Cloud Run's HTTP/1 request limit.
 MAX_PACKAGE_SIZE_BYTES = MAX_SERVER_PACKAGE_BYTES
@@ -286,6 +309,7 @@ def validate_server_manifest(manifest: Any, archive_files: Optional[Set[str]] = 
 
     # 6. transports
     transports = manifest.get("transports", ["http"])
+    timeout_cap = _timeout_cap(transports)
     if not isinstance(transports, list) or not transports:
         reasons.append("'transports' 필드는 최소 1개 이상의 통신 방식을 포함해야 합니다.")
     else:
@@ -309,6 +333,27 @@ def validate_server_manifest(manifest: Any, archive_files: Optional[Set[str]] = 
                 for r in allowed_roles:
                     if str(r) not in ALLOWED_ROLES:
                         reasons.append(f"지원하지 않는 역할입니다: '{r}' (허용: {ALLOWED_ROLES})")
+            if "identity" in permissions and permissions.get("identity") not in ALLOWED_IDENTITY_MODES:
+                reasons.append("신원 권한('permissions.identity')은 'alias' 또는 'display_name'만 허용됩니다.")
+            # GAME-S2: kinds of content the game may share between teachers.
+            if "content_sharing" in permissions:
+                reasons.extend(content_sharing_reasons(permissions.get("content_sharing")))
+
+    # 7-1. iframe capabilities (contract v1)
+    if "ui" in manifest:
+        ui = manifest.get("ui")
+        if not isinstance(ui, dict):
+            reasons.append("'ui' 필드는 JSON 객체여야 합니다.")
+        else:
+            for key, value in ui.items():
+                if key not in UI_PERMISSION_KEYS:
+                    reasons.append(f"지원하지 않는 화면 권한입니다: 'ui.{str(key)[:40]}' (허용: {', '.join(UI_PERMISSION_KEYS)})")
+                elif not isinstance(value, bool):
+                    reasons.append(f"화면 권한 'ui.{key}' 값은 true 또는 false여야 합니다.")
+
+    # 7-2. asset packs (GAME-V5). Shape only here; approval checks the server setting.
+    if "asset_packs" in manifest:
+        reasons.extend(asset_pack_reasons(manifest.get("asset_packs")))
 
     # 8. resource limits
     resources = manifest.get("resources")
@@ -324,13 +369,13 @@ def validate_server_manifest(manifest: Any, archive_files: Optional[Set[str]] = 
             if not mem_ok:
                 reasons.append(mem_err or "메모리 한도 오류")
 
-            to_ok, _, to_err = _safe_int_bound(resources.get("timeout_seconds"), 300, 1, 300, "타임아웃('resources.timeout_seconds')")
+            to_ok, _, to_err = _safe_int_bound(resources.get("timeout_seconds"), 300, 1, timeout_cap, "타임아웃('resources.timeout_seconds')")
             if not to_ok:
-                reasons.append(to_err or "타임아웃 한도 초과 (최대 300초)")
+                reasons.append(to_err or f"타임아웃 한도 초과 (최대 {timeout_cap}초)")
 
-            conc_ok, _, conc_err = _safe_int_bound(resources.get("max_concurrency"), 80, 1, 100, "동시성('resources.max_concurrency')")
+            conc_ok, _, conc_err = _safe_int_bound(resources.get("max_concurrency"), 80, 1, MAX_CONCURRENCY, "동시성('resources.max_concurrency')")
             if not conc_ok:
-                reasons.append(conc_err or "동시성 한도 초과 (최대 100)")
+                reasons.append(conc_err or f"동시성 한도 초과 (최대 {MAX_CONCURRENCY})")
 
             inst_ok, _, inst_err = _safe_int_bound(resources.get("max_instances"), 1, 1, 2, "인스턴스 수('resources.max_instances')")
             if not inst_ok:
@@ -339,8 +384,142 @@ def validate_server_manifest(manifest: Any, archive_files: Optional[Set[str]] = 
     return len(reasons) == 0, reasons, warnings
 
 
+def _timeout_cap(transports: Any) -> int:
+    if isinstance(transports, list) and any(str(t).lower() in REALTIME_TRANSPORTS for t in transports):
+        return MAX_REALTIME_TIMEOUT_SECONDS
+    return MAX_TIMEOUT_SECONDS
+
+
+def normalize_identity(value: Any) -> str:
+    """Approved identity mode; anything unknown falls back to the alias."""
+    return value if value in ALLOWED_IDENTITY_MODES else "alias"
+
+
+def normalize_ui(value: Any) -> Dict[str, bool]:
+    """All four iframe capabilities, true only for an explicit boolean true."""
+    source = value if isinstance(value, dict) else {}
+    return {key: source.get(key) is True for key in UI_PERMISSION_KEYS}
+
+
+def content_sharing_reasons(value: Any) -> List[str]:
+    """Problems with ``permissions.content_sharing`` (GAME-S2). None or [] means "not used"."""
+    if value is None:
+        return []
+    if not isinstance(value, list):
+        return ["자료 나눔 권한('permissions.content_sharing')은 자료 종류 문자열의 배열이어야 합니다."]
+    if len(value) > MAX_CONTENT_SHARING_KINDS:
+        return [f"자료 나눔 권한('permissions.content_sharing')은 최대 {MAX_CONTENT_SHARING_KINDS}종류까지 적을 수 있습니다."]
+    reasons: List[str] = []
+    seen: Set[str] = set()
+    for index, kind in enumerate(value):
+        if not isinstance(kind, str) or CONTENT_SHARING_KIND_PATTERN.fullmatch(kind) is None:
+            reasons.append(f"'permissions.content_sharing[{index}]'은 영문 소문자로 시작하고 영문 소문자·숫자·밑줄로 된 2~31자여야 합니다.")
+        elif kind in seen:
+            reasons.append(f"자료 종류 '{kind}'가 두 번 적혀 있습니다.")
+        else:
+            seen.add(kind)
+    return reasons
+
+
+def normalize_content_sharing(value: Any) -> List[str]:
+    """Valid kind list only; anything malformed (or absent) yields an empty list."""
+    if content_sharing_reasons(value) or not value:
+        return []
+    return list(value)
+
+
+def is_asset_pack_id(value: Any) -> bool:
+    return isinstance(value, str) and ASSET_PACK_ID_PATTERN.fullmatch(value) is not None
+
+
+def is_asset_pack_version(value: Any) -> bool:
+    # A version made only of dots would turn into "." or ".." inside the pack.json path.
+    return (isinstance(value, str) and ASSET_PACK_VERSION_PATTERN.fullmatch(value) is not None
+            and value.strip(".") != "")
+
+
+def asset_pack_reasons(value: Any) -> List[str]:
+    """Problems with a manifest's ``asset_packs`` value (an empty list means none)."""
+    if value is None:
+        return []
+    if not isinstance(value, list):
+        return ["'asset_packs' 필드는 배열이어야 합니다."]
+    if len(value) > MAX_ASSET_PACKS:
+        return [f"자료 묶음('asset_packs')은 최대 {MAX_ASSET_PACKS}개까지 쓸 수 있습니다."]
+    reasons: List[str] = []
+    seen: Set[str] = set()
+    for index, item in enumerate(value):
+        label = f"asset_packs[{index}]"
+        if not isinstance(item, dict):
+            reasons.append(f"'{label}' 항목은 {{\"id\", \"version\"}} 객체여야 합니다.")
+            continue
+        extra = sorted(str(key)[:40] for key in item if key not in ("id", "version"))
+        if extra:
+            reasons.append(f"'{label}'에 지원하지 않는 키가 있습니다: {', '.join(extra)} (허용: id, version)")
+        pack_id, version = item.get("id"), item.get("version")
+        if not is_asset_pack_id(pack_id):
+            reasons.append(f"'{label}.id'는 영문 소문자·숫자·하이픈으로 된 2~41자여야 합니다.")
+        elif pack_id in seen:
+            reasons.append(f"자료 묶음 '{pack_id}'가 두 번 적혀 있습니다.")
+        else:
+            seen.add(pack_id)
+        if not is_asset_pack_version(version):
+            reasons.append(f"'{label}.version'은 영문·숫자·점·밑줄·하이픈으로 된 1~32자여야 합니다.")
+    return reasons
+
+
+def normalize_asset_packs(value: Any) -> List[Dict[str, str]]:
+    """Valid ``[{id, version}]`` entries only; anything malformed yields an empty list."""
+    if asset_pack_reasons(value) or not value:
+        return []
+    return [{"id": item["id"], "version": item["version"]} for item in value]
+
+
+def parse_asset_pack_config(data: Any) -> Dict[str, Dict[str, Any]]:
+    """Validated ``{pack id: {"base": ..., "versions": (...)}}``.
+
+    A pack whose id, base or versions break the rules is left out, so a bad entry
+    never stops the server; it simply cannot be approved or fetched.
+    """
+    result: Dict[str, Dict[str, Any]] = {}
+    if not isinstance(data, dict):
+        return result
+    for pack_id, entry in data.items():
+        if not is_asset_pack_id(pack_id) or not isinstance(entry, dict):
+            continue
+        base, versions = entry.get("base"), entry.get("versions")
+        if not isinstance(base, str) or ASSET_PACK_BASE_PATTERN.fullmatch(base) is None:
+            continue
+        if not isinstance(versions, list) or not versions or not all(is_asset_pack_version(v) for v in versions):
+            continue
+        result[pack_id] = {"base": base, "versions": tuple(versions)}
+    return result
+
+
+# Only the public Cloud Storage host, one bucket, no trailing slash, query or fragment.
+ASSET_PACK_BASE_PATTERN = re.compile(r"https://storage\.googleapis\.com/[a-z0-9][a-z0-9._-]{1,61}[a-z0-9]")
+ASSET_PACK_CONFIG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "asset_packs.json")
+_ASSET_PACK_CONFIG: Optional[Dict[str, Dict[str, Any]]] = None
+
+
+def load_asset_pack_config() -> Dict[str, Dict[str, Any]]:
+    """cloud/asset_packs.json, read once per process. A missing or broken file means no packs."""
+    global _ASSET_PACK_CONFIG
+    if _ASSET_PACK_CONFIG is None:
+        try:
+            with open(ASSET_PACK_CONFIG_PATH, encoding="utf-8") as handle:
+                _ASSET_PACK_CONFIG = parse_asset_pack_config(json.load(handle))
+        except (OSError, ValueError):
+            _ASSET_PACK_CONFIG = {}
+    return _ASSET_PACK_CONFIG
+
+
 def normalize_server_manifest(manifest: Dict[str, Any]) -> Dict[str, Any]:
-    """Return clean, sanitized manifest data."""
+    """Return clean, sanitized manifest data.
+
+    ``permissions.identity`` and ``ui`` appear only when the manifest declares them, so
+    a manifest from before contract v1 normalizes to exactly the same document.
+    """
     runtime = manifest.get("runtime") or {}
     resources = manifest.get("resources") or {}
     permissions = manifest.get("permissions") or {}
@@ -349,12 +528,12 @@ def normalize_server_manifest(manifest: Dict[str, Any]) -> Dict[str, Any]:
 
     _, cpu_val, _ = _parse_cpu_limit(resources.get("cpu"))
     _, mem_val, _ = _parse_memory_limit(resources.get("memory"))
-    _, to_val, _ = _safe_int_bound(resources.get("timeout_seconds"), 300, 1, 300, "")
-    _, conc_val, _ = _safe_int_bound(resources.get("max_concurrency"), 80, 1, 100, "")
+    _, to_val, _ = _safe_int_bound(resources.get("timeout_seconds"), 300, 1, _timeout_cap(manifest.get("transports", ["http"])), "")
+    _, conc_val, _ = _safe_int_bound(resources.get("max_concurrency"), 80, 1, MAX_CONCURRENCY, "")
     _, inst_val, _ = _safe_int_bound(resources.get("max_instances"), 1, 1, 2, "")
     _, port_val, _ = _safe_int_bound(runtime.get("port"), 8080, 1024, 65535, "")
 
-    return {
+    normalized = {
         "manifest_version": "1.0",
         "id": str(manifest.get("id") or "").strip(),
         "name": str(manifest.get("name") or "").strip(),
@@ -392,6 +571,19 @@ def normalize_server_manifest(manifest: Dict[str, Any]) -> Dict[str, Any]:
             "backup_supported": bool(storage.get("backup_supported", False)),
         },
     }
+    if "identity" in permissions:
+        normalized["permissions"]["identity"] = normalize_identity(permissions.get("identity"))
+    # Absent or empty means "no content sharing" and leaves the document (and its hash) as before.
+    content_sharing = normalize_content_sharing(permissions.get("content_sharing"))
+    if content_sharing:
+        normalized["permissions"]["content_sharing"] = content_sharing
+    if "ui" in manifest:
+        normalized["ui"] = normalize_ui(manifest.get("ui"))
+    # Absent or empty means "no asset packs" and leaves the document (and its hash) as before.
+    asset_packs = normalize_asset_packs(manifest.get("asset_packs"))
+    if asset_packs:
+        normalized["asset_packs"] = asset_packs
+    return normalized
 
 
 # ------------------------------------------------------------------------------

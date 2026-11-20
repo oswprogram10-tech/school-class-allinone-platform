@@ -16,21 +16,27 @@ Security Invariants:
 from __future__ import annotations
 
 import base64
+from collections import deque
 from datetime import datetime, timezone
 import hashlib
 import hmac
 import json
+import logging
 import os
 import re
 import secrets
+import threading
 import time
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Callable, Dict, List, Optional, Set, Tuple
+import unicodedata
 import uuid
 from urllib.parse import urlsplit
 
 from .identity import IdentityError, grant_is_active
 from .marketplace_payments import require_marketplace_access
-from .server_game_package import inspect_server_package
+from .server_game_package import (asset_pack_reasons, inspect_server_package, is_asset_pack_id, is_asset_pack_version,
+                                  load_asset_pack_config, normalize_asset_packs, normalize_content_sharing,
+                                  normalize_identity, normalize_ui, parse_asset_pack_config)
 from .server_game_build import cleanup_build_context, prepare_build, verified_image
 from .server_game_cloud import ready_service, runtime_identity_token, v2_service
 
@@ -39,6 +45,18 @@ SUBMISSION_COLLECTION = "serverGameSubmissions"
 MODULES_COLLECTION = "gameModules"
 BACKUP_COLLECTION = "gameModuleBackups"
 AUDIT_COLLECTION = "auditLogs"
+# GAME-V4b: Cloud Run services that no install points at any more wait here before they are deleted.
+CLEANUP_COLLECTION = "serverGameServiceCleanup"
+CLEANUP_MIN_AGE_SECONDS = 600            # a room fixes its service address when it opens: give it time
+CLEANUP_IN_USE_DROP_SECONDS = 86400      # still pointed at after a day: it is in use again, forget the entry
+CLEANUP_MAX_ATTEMPTS = 5
+CLEANUP_CLAIM_SECONDS = 300              # a claim younger than this means a delete may be on its way
+CLEANUP_REASONS = {"updated", "uninstalled", "revoked", "rolled_back"}
+CLEANUP_SERVICE_PREFIX = "tg-game-"
+CLEANUP_SERVICE_NAME = re.compile(r"[a-z][a-z0-9-]{0,62}")
+RUNTIME_LABEL_KEY = "thinkgrow-runtime"   # put on every service by v2_service()
+RUNTIME_LABEL_VALUE = "isolated-server-game"
+RUNTIME_ACCOUNT_NAME = "tg-game-runtime"  # service account of the game runtime (render_server_game_template)
 
 REVIEWER_ENV_VAR = "THINKGROW_GAME_PACKAGE_REVIEWER_UIDS"
 ENABLED_ENV_VAR = "THINKGROW_SERVER_GAMES_ENABLED"
@@ -50,6 +68,17 @@ RUNTIME_SUBNET_ENV_VAR = "THINKGROW_UNTRUSTED_VPC_SUBNET"
 RUNTIME_NETWORK_TAG = "thinkgrow-untrusted-game"
 
 DEFAULT_TICKET_TTL_SECONDS = 300  # 5 minutes
+# The name a game server receives (x-thinkgrow-context display_name) is cut to this length.
+DISPLAY_NAME_MAX_LENGTH = 40
+TEACHER_ALIAS = "선생님"
+# GAME-S2: requests a game screen may make to teacher content sharing through the gateway.
+LIBRARY_OPS = ("list", "get", "publish", "withdraw", "mine", "report")
+LIBRARY_PUBLISH_KEYS = ("kind", "title", "description", "subject", "grade_band", "tags", "data",
+                        "rights_confirmed", "privacy_reviewed")
+LIBRARY_REQUESTS_PER_MINUTE = 60
+LIBRARY_RATE_MAX_SESSIONS = 5000
+
+_LOGGER = logging.getLogger(__name__)
 
 
 def _safe_id(value: Any, label: str) -> str:
@@ -67,6 +96,51 @@ def _now_iso() -> str:
 
 def _install_id(owner_id: str, source_module_id: str) -> str:
     return "server-install-" + hashlib.sha256(f"{owner_id}:{source_module_id}".encode("utf-8")).hexdigest()[:32]
+
+
+def _server_games_enabled() -> bool:
+    return os.environ.get(ENABLED_ENV_VAR, "0") in {"1", "true", "True"}
+
+
+def _parse_iso(value: Any) -> Optional[datetime]:
+    if not isinstance(value, str) or not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(value)
+    except ValueError:
+        return None
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
+
+
+def queue_retired_service(db: Any, service_name: Any, owner_id: Any, module_id: Any, reason: str) -> bool:
+    """Write a service that no install should point at any more into the cleanup list (GAME-V4b).
+
+    Nothing is deleted here. Does nothing while the server game switch is off. The document id is
+    the service name. Returns True when an entry was written.
+    """
+    if not _server_games_enabled() or reason not in CLEANUP_REASONS:
+        return False
+    if not isinstance(service_name, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,200}", service_name):
+        return False
+    db.collection(CLEANUP_COLLECTION).document(service_name).set({
+        "service_name": service_name,
+        "owner_id": owner_id if isinstance(owner_id, str) else None,
+        "module_id": module_id if isinstance(module_id, str) else None,
+        "reason": reason,
+        "queued_at": _now_iso(),
+        "attempts": 0,
+        "last_error_code": None,
+        "blocked_reason": None,
+        "claimed_at": None,
+        "last_checked_at": None,
+    })
+    return True
+
+
+def _storage_flags(storage: Any) -> Dict[str, bool]:
+    storage = storage if isinstance(storage, dict) else {}
+    return {"persists_data": storage.get("persists_data") is True,
+            "backup_supported": storage.get("backup_supported") is True}
 
 
 def _runtime_network_config() -> Tuple[str, str]:
@@ -232,8 +306,13 @@ class ServerGameService:
     """Service managing the secure lifecycle of server-type games."""
 
     def __init__(self, db: Any, bucket: Any = None, identity: Any = None, *, build_bucket: Any = None,
-                 session_secret: Optional[str] = None, cloud_client: Any = None, runtime_token_provider=None):
+                 session_secret: Optional[str] = None, cloud_client: Any = None, runtime_token_provider=None,
+                 asset_packs: Optional[Dict[str, Any]] = None):
         self.db = db
+        # Asset pack setting (GAME-V5): cloud/asset_packs.json, read once per process.
+        # Tests pass the raw setting here; it goes through the same checks as the file.
+        self.asset_pack_config = (parse_asset_pack_config(asset_packs) if asset_packs is not None
+                                  else load_asset_pack_config())
         self.bucket = bucket
         self.build_bucket = build_bucket
         self.identity = identity
@@ -242,6 +321,10 @@ class ServerGameService:
         # Safe-by-default: Explicitly passed session_secret takes precedence;
         # otherwise dynamic lookup from environment. Never fall back to an insecure hardcoded secret.
         self._session_secret = session_secret
+        # GAME-S2 per-session request window (tests replace the clock).
+        self._library_hits: Dict[str, Any] = {}
+        self._library_lock = threading.Lock()
+        self._library_clock = time.monotonic
 
     def _get_session_secret(self) -> str:
         if self._session_secret is not None:
@@ -253,7 +336,7 @@ class ServerGameService:
     # --------------------------------------------------------------------------
     def _is_server_games_enabled(self) -> bool:
         """Check if server games execution and deployment are explicitly enabled."""
-        return os.environ.get(ENABLED_ENV_VAR, "0") in {"1", "true", "True"}
+        return _server_games_enabled()
 
     def _get_reviewer_uids(self) -> Set[str]:
         raw = os.environ.get(REVIEWER_ENV_VAR, "")
@@ -287,6 +370,19 @@ class ServerGameService:
             profile = self.db.collection("teachers").document(actor["id"]).get()
             return (profile.to_dict() or {}).get("uid", "") if profile.exists else ""
         return actor.get("uid") or actor.get("id")
+
+    def _is_platform_operator(self, teacher_id: Any) -> bool:
+        """True only for the publisher of the built-in game products.
+
+        ``gamePlatform/builtinProducts.owner_id`` (read by the built-in product code in
+        game_service). When it is not configured nobody is the operator.
+        """
+        from .game_service import BUILTIN_PRODUCT_CONFIG_COLLECTION, BUILTIN_PRODUCT_CONFIG_DOC
+        if not isinstance(teacher_id, str) or not teacher_id:
+            return False
+        config = self.db.collection(BUILTIN_PRODUCT_CONFIG_COLLECTION).document(BUILTIN_PRODUCT_CONFIG_DOC).get()
+        owner_id = (config.to_dict() or {}).get("owner_id") if config.exists else None
+        return isinstance(owner_id, str) and bool(owner_id.strip()) and owner_id.strip() == teacher_id
 
     def _require_teacher(self, actor: Dict[str, Any]) -> str:
         if not isinstance(actor, dict) or actor.get("role") != "teacher":
@@ -492,6 +588,13 @@ class ServerGameService:
                 "deployment": doc.get("deployment"),
                 "revocation": doc.get("revocation"),
             })
+            # Lets the review screen say up front that a real-name or sharing request from a
+            # non-operator will be refused at approval. Left out when it cannot be read.
+            if is_owner or view["reviewer_view"]:
+                try:
+                    view["owner_is_operator"] = self._is_platform_operator(doc.get("owner_id"))
+                except Exception:
+                    pass
         return view
 
     def _load_submission(self, submission_id: str) -> Tuple[Any, Dict[str, Any]]:
@@ -928,6 +1031,21 @@ class ServerGameService:
         now = _now_iso()
         manifest = doc.get("manifest") or {}
         manifest_hash = hashlib.sha256(json.dumps(manifest, sort_keys=True).encode("utf-8")).hexdigest()
+        manifest_permissions = manifest.get("permissions") or {}
+        identity_mode = normalize_identity(manifest_permissions.get("identity"))
+        if identity_mode == "display_name" and not self._is_platform_operator(doc.get("owner_id")):
+            raise IdentityError(
+                "학생 실명을 받는 게임(permissions.identity: display_name)은 운영자가 제출한 게임만 승인할 수 있습니다. "
+                "제작자에게 alias로 바꿔 다시 제출해 달라고 알려 주세요.",
+                409, "SERVER_GAME_IDENTITY_OPERATOR_ONLY")
+        # GAME-S2: teacher-to-teacher content sharing is granted on the same terms as real names.
+        content_sharing = normalize_content_sharing(manifest_permissions.get("content_sharing"))
+        if content_sharing and not self._is_platform_operator(doc.get("owner_id")):
+            raise IdentityError(
+                "교사들 사이에 게임 자료를 나누는 게임(permissions.content_sharing)은 운영자가 제출한 게임만 승인할 수 있습니다. "
+                "제작자에게 content_sharing을 빼고 다시 제출해 달라고 알려 주세요.",
+                409, "SERVER_GAME_CONTENT_SHARING_OPERATOR_ONLY")
+        asset_packs = self._approvable_asset_packs(manifest.get("asset_packs"))
 
         approval_record = {
             "submission_id": snap.id,
@@ -940,8 +1058,15 @@ class ServerGameService:
             "manifest_hash": manifest_hash,
             "build_artifact_digest": build.get("build_artifact_digest"),
             "resources": manifest.get("resources", {}),
-            "permissions": manifest.get("permissions", {}),
+            # Execution trusts only these two approved values, never the manifest again.
+            "permissions": {**manifest.get("permissions", {}),
+                            "identity": identity_mode, "ui": normalize_ui(manifest.get("ui")),
+                            "asset_packs": asset_packs},
         }
+        # Only a game that uses sharing gets the key, so other approval records stay as before.
+        approval_record["permissions"].pop("content_sharing", None)
+        if content_sharing:
+            approval_record["permissions"]["content_sharing"] = content_sharing
 
         updates = {
             "status": "approved",
@@ -973,8 +1098,14 @@ class ServerGameService:
         project, region = self._cloud_location()
         if not isinstance(image, str) or not re.fullmatch(re.escape(region + "-docker.pkg.dev/" + project) + r"/[a-z0-9-]+/[a-z0-9/-]+@sha256:[a-f0-9]{64}", image):
             raise IdentityError("승인한 불변 이미지 주소가 올바르지 않습니다.", 409, "BUILD_ARTIFACT_INVALID")
+        # Execution trusts the approved resource limits (approval.resources), not the manifest again.
+        # An approval record without them (older record) falls back to the manifest as before.
+        manifest = doc["manifest"]
+        approved_resources = (doc.get("approval") or {}).get("resources")
+        if isinstance(approved_resources, dict) and approved_resources:
+            manifest = {**manifest, "resources": approved_resources}
         receipt, knative = render_server_game_template(project, region, doc["source_module_id"], image,
-                                                      doc["manifest"], owner_id=owner_id)
+                                                      manifest, owner_id=owner_id)
         spec = v2_service(knative)
         service_name = knative["metadata"]["name"]
         base = f"/v2/projects/{project}/locations/{region}/services/{service_name}"
@@ -1116,6 +1247,11 @@ class ServerGameService:
             updates["withdrawn_at"] = now
         snap.reference.update(updates)
         self._record_audit(actor["id"], "server_game_revoke", snap.id, revocation_record)
+        try:
+            self._queue_revoked_services(snap.id, doc)
+        except Exception as error:  # the revocation itself is already saved
+            self._record_audit("system", "server_game_cleanup_error", snap.id, {"stage": "queue", "error": type(error).__name__})
+        self._sweep_quietly()
         return self._submission_view(actor, snap.id, {**doc, **updates}, reviewer_view=True, detail=True)
 
     # --------------------------------------------------------------------------
@@ -1164,6 +1300,7 @@ class ServerGameService:
             if not backup_ref.get().exists:
                 backup_ref.set({**current_doc, "backed_up_at": now})
 
+        approved_permissions = (doc.get("approval") or {}).get("permissions") or {}
         install_data = {
             "id": install_id,
             "install_id": install_id,
@@ -1183,13 +1320,28 @@ class ServerGameService:
             "endpoints": manifest.get("endpoints", {}),
             "transports": manifest.get("transports", ["http"]),
             "permissions": manifest.get("permissions", {}),
-            "previous_version": old_version,
+            # Copied from the approval record; the room snapshot pins them at open time.
+            "identity": normalize_identity(approved_permissions.get("identity")),
+            "ui": normalize_ui(approved_permissions.get("ui")),
+            # [{id, version}] from the approval record. The bucket address is looked up at run time.
+            "asset_packs": normalize_asset_packs(approved_permissions.get("asset_packs")),
+            # GAME-S2: kinds this game may share, from the approval record (read by game_content_shares).
+            "content_sharing": normalize_content_sharing(approved_permissions.get("content_sharing")),
+            # From the approved manifest (pinned by manifest_hash). The room snapshot copies it.
+            "storage": _storage_flags(manifest.get("storage")),
+            # Asking again for the version that is already installed must not turn "previous" into the
+            # current version (that would break the rollback button after a retried install).
+            "previous_version": ((current_doc or {}).get("previous_version") if old_version == version else old_version),
             "installed_at": now,
             "updated_at": now,
         }
 
         module_ref.set(install_data)
+        # The install now points at deployment["service_name"]: take it off the cleanup list, and put the
+        # service it used before there. A failure of the cleanup bookkeeping never fails the install.
+        self._switch_install_service(module_ref, current_doc, install_data, "updated")
         self._record_audit(teacher_id, "server_game_install", install_id, {"submission_id": snap.id, "version": version})
+        self._sweep_quietly()
 
         return {
             "success": True,
@@ -1197,7 +1349,7 @@ class ServerGameService:
             "source_module_id": source_module_id,
             "version": version,
             "status": "installed",
-            "previous_version": old_version,
+            "previous_version": install_data["previous_version"],
         }
 
     def rollback_server_game(self, actor: Dict[str, Any], install_id: str, payload: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
@@ -1241,9 +1393,11 @@ class ServerGameService:
         restored.pop("backed_up_at", None)
 
         module_ref.set(restored)
+        self._switch_install_service(module_ref, current_doc, restored, "rolled_back")
         self._record_audit(teacher_id, "server_game_rollback", clean_install_id, {
             "restored_version": target_version, "from_version": current_doc.get("version")
         })
+        self._sweep_quietly()
 
         return {
             "success": True,
@@ -1251,6 +1405,251 @@ class ServerGameService:
             "restored_version": target_version,
             "status": "installed",
         }
+
+    # --------------------------------------------------------------------------
+    # 7b. Retired Cloud Run service cleanup (GAME-V4b)
+    # --------------------------------------------------------------------------
+    # Every install gets its own service and a new image makes a new service, so old ones pile up
+    # (1,000 per region). A service nobody points at is written to ``serverGameServiceCleanup``
+    # and deleted later by ``sweep_retired_services``. Only the Cloud Run service is deleted: never the
+    # saved game state, the image, the submission or an install document.
+    def _cleanup_audit(self, action: str, target: str, details: Dict[str, Any]) -> None:
+        self._record_audit("system", action, target, details)
+
+    def _cancel_retirement(self, service_name: str) -> bool:
+        """An install is about to use ``service_name``: take its cleanup entry away.
+
+        Returns True when a sweep has claimed the entry a moment ago (a delete may already be on its
+        way), in which case the caller must not keep pointing an install at the service.
+        """
+        ref = self.db.collection(CLEANUP_COLLECTION).document(service_name)
+        snap = ref.get()
+        if not snap.exists:
+            return False
+        claimed = _parse_iso((snap.to_dict() or {}).get("claimed_at"))
+        if claimed and (datetime.now(timezone.utc) - claimed).total_seconds() < CLEANUP_CLAIM_SECONDS:
+            return True
+        ref.delete()
+        return False
+
+    def _switch_install_service(self, module_ref: Any, previous_doc: Optional[Dict[str, Any]],
+                                new_doc: Dict[str, Any], reason: str) -> None:
+        """After an install document was written: new service off the list, previous service on it.
+
+        Order matters (it closes the race with a running sweep): the install document is written first,
+        then the entry is looked at. A sweep checks the install documents *after* it claims the entry, so
+        either it sees this install and leaves the service alone, or this call sees its claim.
+        """
+        if not _server_games_enabled():
+            return
+        new_name = new_doc.get("service_name")
+        old_name = (previous_doc or {}).get("service_name")
+        if isinstance(new_name, str) and new_name:
+            try:
+                in_flight = self._cancel_retirement(new_name)
+            except Exception as error:
+                in_flight = False
+                self._cleanup_audit("server_game_cleanup_error", new_name, {"stage": "cancel", "error": type(error).__name__})
+            if in_flight:
+                if previous_doc is not None:
+                    module_ref.set(previous_doc)
+                else:
+                    module_ref.delete()
+                raise IdentityError("이전 게임 서버를 정리하는 중입니다. 잠시 후 다시 시도해 주세요.",
+                                    409, "SERVER_GAME_CLEANUP_IN_PROGRESS")
+        if isinstance(old_name, str) and old_name and old_name != new_name:
+            try:
+                queue_retired_service(self.db, old_name, new_doc.get("owner_id"), new_doc.get("id"), reason)
+            except Exception as error:
+                self._cleanup_audit("server_game_cleanup_error", old_name, {"stage": "queue", "error": type(error).__name__})
+
+    def _queue_revoked_services(self, submission_id: str, submission: Dict[str, Any]) -> None:
+        """Revocation: the services of every install made from this submission, and its own deployment."""
+        if not _server_games_enabled():
+            return
+        queued = set()
+        for snap in self.db.collection(MODULES_COLLECTION).where("submission_id", "==", submission_id).stream():
+            data = snap.to_dict() or {}
+            name = data.get("service_name")
+            if isinstance(name, str) and name and name not in queued:
+                queued.add(name)
+                queue_retired_service(self.db, name, data.get("owner_id"), data.get("id") or snap.id, "revoked")
+        name = (submission.get("deployment") or {}).get("service_name")
+        if isinstance(name, str) and name and name not in queued:
+            queue_retired_service(self.db, name, submission.get("owner_id"), submission.get("source_module_id"), "revoked")
+
+    def _sweep_quietly(self) -> None:
+        """Run a small sweep at the end of a request; whatever happens, the request's result stays."""
+        try:
+            self.sweep_retired_services(limit=2)
+        except Exception as error:
+            self._cleanup_audit("server_game_cleanup_error", "sweep", {"stage": "sweep", "error": type(error).__name__})
+
+    def _service_users(self, service_name: str) -> Dict[str, List[str]]:
+        """What still points at ``service_name`` (conditions 3 and 4). Reads only."""
+        installs: List[str] = []
+        for snap in self.db.collection(MODULES_COLLECTION).where("service_name", "==", service_name).stream():
+            data = snap.to_dict() or {}
+            if data.get("status") != "installed":
+                continue  # uninstalled: no room can be opened from it
+            source = self.db.collection(SUBMISSION_COLLECTION).document(str(data.get("submission_id") or "-")).get()
+            if source.exists and (source.to_dict() or {}).get("status") == "revoked":
+                continue  # a revoked install cannot open a room any more
+            installs.append(snap.id)
+        deployments: List[str] = []
+        for snap in self.db.collection(SUBMISSION_COLLECTION).where("deployment.service_name", "==", service_name).stream():
+            if (snap.to_dict() or {}).get("status") == "deployed":
+                deployments.append(snap.id)  # the owner's own install may reuse this deployment record
+        rooms: List[str] = []
+        for snap in self.db.collection("gameRooms").where("status", "==", "running").stream():
+            room = snap.to_dict() or {}
+            if (room.get("runtime_snapshot") or {}).get("service_name") == service_name:
+                rooms.append(snap.id)
+        return {"installs": installs, "deployments": deployments, "rooms": rooms}
+
+    def _retirement_verdict(self, entry_id: str, entry: Dict[str, Any], now: datetime) -> Dict[str, Any]:
+        """Conditions 1 to 4. ``verdict``: terminal | young | invalid | in_use | ready."""
+        name = entry.get("service_name")
+        if entry.get("blocked_reason") or int(entry.get("attempts") or 0) >= CLEANUP_MAX_ATTEMPTS:
+            return {"verdict": "terminal", "users": {}}
+        queued = _parse_iso(entry.get("queued_at"))
+        if queued is None or (now - queued).total_seconds() < CLEANUP_MIN_AGE_SECONDS:
+            return {"verdict": "young", "users": {}}                                              # 1
+        if (name != entry_id or not isinstance(name, str) or not name.startswith(CLEANUP_SERVICE_PREFIX)
+                or not CLEANUP_SERVICE_NAME.fullmatch(name)):
+            return {"verdict": "invalid", "users": {}}                                            # 2
+        users = self._service_users(name)
+        if users["installs"] or users["deployments"] or users["rooms"]:                           # 3, 4
+            return {"verdict": "in_use", "users": users, "queued": queued}
+        return {"verdict": "ready", "users": users, "queued": queued}
+
+    def cleanup_status(self) -> List[Dict[str, Any]]:
+        """Waiting entries and whether each could be deleted now (conditions 1 to 4). Reads only."""
+        now = datetime.now(timezone.utc)
+        rows = []
+        for snap in self.db.collection(CLEANUP_COLLECTION).stream():
+            entry = snap.to_dict() or {}
+            verdict = self._retirement_verdict(snap.id, entry, now)
+            queued = _parse_iso(entry.get("queued_at"))
+            rows.append({
+                "service_name": snap.id, "owner_id": entry.get("owner_id"), "module_id": entry.get("module_id"),
+                "reason": entry.get("reason"), "queued_at": entry.get("queued_at"),
+                "age_seconds": int((now - queued).total_seconds()) if queued else None,
+                "attempts": int(entry.get("attempts") or 0), "last_error_code": entry.get("last_error_code"),
+                "blocked_reason": entry.get("blocked_reason"),
+                "verdict": verdict["verdict"], "deletable_now": verdict["verdict"] == "ready",
+                "used_by": verdict["users"],
+            })
+        rows.sort(key=lambda row: str(row["queued_at"] or ""))
+        return rows
+
+    def sweep_retired_services(self, limit: int = 2) -> Dict[str, Any]:
+        """Delete queued Cloud Run services that pass every condition (GAME-V4b 2.).
+
+        Looks at the entries least recently checked first and handles at most ``limit`` of those that are
+        old enough. A delete is only *requested* (no waiting for it to finish). The caller decides what to
+        do with an error from the setup; a single entry's failure is written on the entry.
+        """
+        report: Dict[str, Any] = {"enabled": _server_games_enabled(), "deleted": [], "already_gone": [],
+                                  "waiting": [], "blocked": [], "failed": [], "dropped": []}
+        if not report["enabled"] or not self.cloud_client:
+            return report
+        limit = max(0, min(int(limit), 200))
+        project, region = self._cloud_location()
+        now = datetime.now(timezone.utc)
+        entries = [(snap.id, snap.to_dict() or {}) for snap in self.db.collection(CLEANUP_COLLECTION).stream()]
+        entries.sort(key=lambda item: str(item[1].get("last_checked_at") or item[1].get("queued_at") or ""))
+        handled = 0
+        for entry_id, entry in entries:
+            if handled >= limit:
+                break
+            judged = self._retirement_verdict(entry_id, entry, now)
+            verdict = judged["verdict"]
+            ref = self.db.collection(CLEANUP_COLLECTION).document(entry_id)
+            if verdict in {"terminal", "young"}:
+                continue
+            handled += 1
+            if verdict == "invalid":  # condition 2: a person looks at it, no retry
+                ref.update({"blocked_reason": "SERVICE_NAME_REFUSED", "last_checked_at": _now_iso()})
+                self._cleanup_audit("server_game_service_cleanup_refused", str(entry_id)[:200], {"reason": "SERVICE_NAME_REFUSED"})
+                report["blocked"].append(entry_id)
+                continue
+            if verdict == "in_use":
+                if (now - judged["queued"]).total_seconds() >= CLEANUP_IN_USE_DROP_SECONDS:
+                    ref.delete()  # used again: no longer something to clean up
+                    self._cleanup_audit("server_game_service_cleanup_dropped", entry_id, {"used_by": judged["users"]})
+                    report["dropped"].append(entry_id)
+                else:
+                    ref.update({"last_checked_at": _now_iso()})
+                    report["waiting"].append(entry_id)
+                continue
+            report[self._delete_retired_service(entry_id, entry, ref, project, region)].append(entry_id)
+        return report
+
+    def _delete_retired_service(self, name: str, entry: Dict[str, Any], ref: Any, project: str, region: str) -> str:
+        """Claim, check once more, look at the real service, request the delete. Returns the report bucket."""
+        def release() -> None:
+            try:
+                ref.update({"claimed_at": None, "last_checked_at": _now_iso()})
+            except Exception:
+                pass
+
+        def failed(code: str) -> str:
+            attempts = int(entry.get("attempts") or 0) + 1
+            try:
+                ref.update({"attempts": attempts, "last_error_code": code, "claimed_at": None,
+                            "last_checked_at": _now_iso()})
+            except Exception:
+                pass
+            self._cleanup_audit("server_game_service_cleanup_failed", name, {"error_code": code, "attempts": attempts})
+            return "failed"
+
+        def refused(code: str) -> str:  # conditions 2 and 5: no retry, a person looks at it
+            try:
+                ref.update({"blocked_reason": code, "claimed_at": None, "last_checked_at": _now_iso()})
+            except Exception:
+                pass
+            self._cleanup_audit("server_game_service_cleanup_refused", name, {"reason": code})
+            return "blocked"
+
+        # Claim first, then look at the installs and rooms again. An install that is written after this
+        # point sees the claim (_switch_install_service); one written before is seen here.
+        current = ref.get()
+        claimed = _parse_iso((current.to_dict() or {}).get("claimed_at")) if current.exists else None
+        if not current.exists or (claimed and (datetime.now(timezone.utc) - claimed).total_seconds() < CLEANUP_CLAIM_SECONDS):
+            return "waiting"  # gone, or another sweep is on it
+        ref.update({"claimed_at": _now_iso()})
+        again = self._retirement_verdict(name, entry, datetime.now(timezone.utc))
+        if again["verdict"] != "ready" or not ref.get().exists:
+            release()
+            return "waiting"
+        base = f"/v2/projects/{project}/locations/{region}/services/{name}"
+        try:
+            service = self.cloud_client.optional("run.googleapis.com", base)
+        except Exception as error:
+            return failed(getattr(error, "code", None) or type(error).__name__)
+        if service is None:  # 404: it is gone already
+            ref.delete()
+            self._cleanup_audit("server_game_service_retired", name, {"already_gone": True, "reason": entry.get("reason")})
+            return "already_gone"
+        labels = service.get("labels")
+        if not isinstance(labels, dict) or labels.get(RUNTIME_LABEL_KEY) != RUNTIME_LABEL_VALUE:   # 5
+            return refused("RUNTIME_LABEL_MISSING")
+        template = service.get("template")
+        account = template.get("serviceAccount") if isinstance(template, dict) else None
+        if account != f"{RUNTIME_ACCOUNT_NAME}@{project}.iam.gserviceaccount.com":                  # 5
+            return refused("RUNTIME_ACCOUNT_MISMATCH")
+        if service.get("name") is not None and service.get("name") != base.removeprefix("/v2/"):   # 2
+            return refused("SERVICE_LOCATION_MISMATCH")
+        try:
+            self.cloud_client.request("run.googleapis.com", base, "DELETE")
+        except Exception as error:
+            return failed(getattr(error, "code", None) or type(error).__name__)
+        ref.delete()
+        self._cleanup_audit("server_game_service_retired", name, {"reason": entry.get("reason"),
+                                                                    "owner_id": entry.get("owner_id"),
+                                                                    "module_id": entry.get("module_id")})
+        return "deleted"
 
     # --------------------------------------------------------------------------
     # 8. Scope-Limited, Short-Lived Session Tickets (Gateway Isolation)
@@ -1487,23 +1886,68 @@ class ServerGameService:
         except Exception as error:
             raise IdentityError("게임 입장 티켓 형식이 잘못되었습니다.", 401, "INVALID_SESSION_TICKET") from error
         claims = self.verify_game_session_ticket(ticket, expected_game_id=data.get("game_id"), expected_class_id=data.get("class_id"))
+        _, runtime = self._live_runtime({"id": claims["actor_id"], "role": claims["role"]}, claims["game_id"], claims["class_id"], claims["room_code"], claims["run_id"])
+        display_name = self._context_display_name(claims, runtime)
         session = secrets.token_urlsafe(32)
         record = {**claims, "owner_id": self._authorize_actor_class({"id": claims["actor_id"], "role": claims["role"]}, claims["class_id"])["owner_id"],
-                  "session_hash": hashlib.sha256(session.encode()).hexdigest(), "expires_at": int(time.time()) + 3600}
+                  "session_hash": hashlib.sha256(session.encode()).hexdigest(), "expires_at": int(time.time()) + 3600,
+                  "display_name": display_name}
         try:
             self.db.collection("serverGameSessions").document(claims["ticket_id"]).create(record)
         except Exception as error:
             raise IdentityError("이미 사용한 게임 입장 티켓입니다. 다시 입장해 주세요.", 403, "GAME_TICKET_USED") from error
-        _, runtime = self._live_runtime({"id": claims["actor_id"], "role": claims["role"]}, claims["game_id"], claims["class_id"], claims["room_code"], claims["run_id"])
         entry = runtime.get("endpoints", {}).get(claims["role"]) or "/"
         return {"session_id": claims["ticket_id"], "session": session, "entry": entry, "ttl": 3600,
-                "role": claims.get("role"), "class_id": claims.get("class_id")}
+                "role": claims.get("role"), "class_id": claims.get("class_id"),
+                "ui": normalize_ui(runtime.get("ui")),
+                "asset_packs": self._runtime_asset_packs(runtime),
+                "content_sharing": self._runtime_content_sharing(runtime, claims.get("role"))}
 
-    def authorize_gateway(self, payload):
+    @staticmethod
+    def _alias(role: Any, run_id: Any, actor_id: Any) -> str:
+        from .game_service import _sdk_alias
+        return TEACHER_ALIAS if role == "teacher" else _sdk_alias(run_id, actor_id)
+
+    @staticmethod
+    def _clean_display_name(value: Any) -> str:
+        if not isinstance(value, str):
+            return ""
+        # Drop line breaks and every control, format and separator character except
+        # the plain space, then cut to the limit.
+        kept = "".join(ch for ch in value if ch == " " or unicodedata.category(ch)[0] not in {"C", "Z"})
+        return kept.strip()[:DISPLAY_NAME_MAX_LENGTH].strip()
+
+    def _real_name(self, actor_id: str, role: str) -> str:
+        """The same lookup as the engine bridge's _actor: teacher profile or class roster."""
+        if self.identity:
+            if role == "teacher":
+                profile = self.identity._teacher_profile(self._actor_uid({"id": actor_id, "role": "teacher"}))
+            else:
+                profile = self.identity._student_profile(actor_id)[0]
+            return (profile or {}).get("name") or ""
+        snap = self.db.collection("teachers" if role == "teacher" else "students").document(actor_id).get()
+        return ((snap.to_dict() or {}).get("name") or "") if snap.exists else ""
+
+    def _context_display_name(self, claims: Dict[str, Any], runtime: Dict[str, Any]) -> str:
+        """Real name only when both the room snapshot and the live approval record say so."""
+        alias = self._alias(claims.get("role"), claims.get("run_id"), claims.get("actor_id"))
+        if runtime.get("identity") != "display_name":
+            return alias
+        _, source = self._load_submission(runtime.get("submission_id", ""))
+        approved = ((source.get("approval") or {}).get("permissions") or {}).get("identity")
+        if normalize_identity(approved) != "display_name":
+            return alias
+        return self._clean_display_name(self._real_name(claims["actor_id"], claims["role"])) or alias
+
+    def _gateway_session(self, payload: Any) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+        """The stored claims and the live room snapshot of one gateway session, checked again."""
         if not self._is_server_games_enabled():
             raise IdentityError("서버형 게임 실행이 중지되었습니다.", 403, "SERVER_GAMES_DISABLED")
+        if not isinstance(payload, dict):
+            raise IdentityError("게임 연결을 확인해 주세요.", 401, "GAME_SESSION_INVALID")
         session_id, token = payload.get("session_id", ""), payload.get("session", "")
-        if not re.fullmatch(r"[a-f0-9]{32}", session_id) or not isinstance(token, str) or len(token) > 100:
+        if (not isinstance(session_id, str) or not re.fullmatch(r"[a-f0-9]{32}", session_id)
+                or not isinstance(token, str) or len(token) > 100):
             raise IdentityError("게임 연결을 확인해 주세요.", 401, "GAME_SESSION_INVALID")
         snap = self.db.collection("serverGameSessions").document(session_id).get()
         claims = snap.to_dict() if snap.exists else {}
@@ -1514,9 +1958,179 @@ class ServerGameService:
         _, runtime = self._live_runtime(actor, claims["game_id"], claims["class_id"], claims["room_code"], claims["run_id"])
         if runtime["image_digest"] != claims["image_digest"]:
             raise IdentityError("실행 버전이 다릅니다.", 403, "GAME_VERSION_MISMATCH")
+        return claims, runtime
+
+    def _runtime_content_sharing(self, runtime: Dict[str, Any], role: Any) -> List[str]:
+        """Kinds a session may share (GAME-S2): teachers only, and only kinds that both the
+        room snapshot and the current approval record allow (the same double check as real names)."""
+        if role != "teacher":
+            return []
+        pinned = normalize_content_sharing(runtime.get("content_sharing"))
+        if not pinned:
+            return []
+        _, source = self._load_submission(runtime.get("submission_id", ""))
+        approved = normalize_content_sharing(
+            ((source.get("approval") or {}).get("permissions") or {}).get("content_sharing"))
+        return [kind for kind in pinned if kind in approved]
+
+    def authorize_gateway(self, payload):
+        claims, runtime = self._gateway_session(payload)
         origin = runtime.get("cloud_run_url", "")
         parsed = urlsplit(origin)
         if parsed.scheme != "https" or not (parsed.hostname or "").endswith(".run.app") or parsed.path or parsed.query or parsed.port or parsed.username or parsed.password:
             raise IdentityError("검증된 게임 실행 주소가 없습니다.", 503, "RUNTIME_NOT_READY")
+        context = {key: claims[key] for key in ("actor_id", "role", "game_id", "class_id", "room_code", "run_id", "version")}
+        # Sessions exchanged before contract v1 carry no stored name: they get the alias.
+        context["display_name"] = (self._clean_display_name(claims.get("display_name"))
+                                   or self._alias(claims["role"], claims["run_id"], claims["actor_id"]))
         return {"origin": origin, "id_token": self.runtime_token_provider(origin),
-                "context": {key: claims[key] for key in ("actor_id", "role", "game_id", "class_id", "room_code", "run_id", "version")}}
+                "context": context, "ui": normalize_ui(runtime.get("ui")),
+                "state": self._state_grant(runtime, claims),
+                "asset_packs": self._runtime_asset_packs(runtime),
+                "content_sharing": self._runtime_content_sharing(runtime, claims["role"])}
+
+    def library_gateway(self, payload: Any, shares_provider: Callable[[], Any]) -> Dict[str, Any]:
+        """GAME-S2: one content-sharing request from a game screen, forwarded by the gateway.
+
+        The gateway's word is never trusted: the session is checked again here, the teacher and
+        the game come from that session, and ``args.game_id`` is always replaced.
+        """
+        if not isinstance(payload, dict):
+            raise IdentityError("요청 형식을 확인해 주세요.", 400, "INVALID_REQUEST")
+        op, args = payload.get("op"), payload.get("args")
+        if args is None:
+            args = {}
+        if op not in LIBRARY_OPS or not isinstance(args, dict):
+            raise IdentityError("요청 형식을 확인해 주세요.", 400, "INVALID_REQUEST")
+        claims, runtime = self._gateway_session(payload)
+        if claims.get("role") != "teacher":
+            raise IdentityError("게임 자료 나눔은 교사만 이용할 수 있습니다.", 403, "TEACHER_REQUIRED")
+        kinds = self._runtime_content_sharing(runtime, "teacher")
+        game_id = runtime.get("source_module_id")
+        if not kinds or not isinstance(game_id, str) or not game_id:
+            raise IdentityError("찾을 수 없는 게임 경로입니다.", 404, "NOT_FOUND")
+        self._library_rate_check(payload["session_id"])
+        actor = {"id": claims["actor_id"], "role": "teacher",
+                 "name": self._clean_display_name(self._real_name(claims["actor_id"], "teacher"))}
+        shares = shares_provider()
+        try:
+            return self._library_call(shares, actor, game_id, kinds, op, args)
+        except IdentityError:
+            raise
+        except Exception as error:
+            _LOGGER.error("server_game_library_failed op=%s error_type=%s", op, type(error).__name__)
+            raise IdentityError("게임 자료 나눔을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.",
+                                503, "GAME_CONTENT_SHARE_UNAVAILABLE") from error
+
+    def _library_rate_check(self, session_id: str) -> None:
+        """At most LIBRARY_REQUESTS_PER_MINUTE requests per session in any 60 seconds (per process)."""
+        now = self._library_clock()
+        with self._library_lock:
+            if len(self._library_hits) > LIBRARY_RATE_MAX_SESSIONS:
+                for key in [key for key, hits in self._library_hits.items() if not hits or now - hits[-1] >= 60]:
+                    del self._library_hits[key]
+            hits = self._library_hits.setdefault(session_id, deque())
+            while hits and now - hits[0] >= 60:
+                hits.popleft()
+            if len(hits) >= LIBRARY_REQUESTS_PER_MINUTE:
+                raise IdentityError("게임 자료 나눔 요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
+                                    429, "GAME_CONTENT_RATE_LIMITED")
+            hits.append(now)
+
+    def _library_share_of_game(self, share_id: Any, game_id: str, kinds: List[str]) -> str:
+        """The share id, when that share belongs to this game and an allowed kind; 404 otherwise."""
+        from .game_content_shares import COLLECTION, SHARE_ID_RE, _not_found
+        if not isinstance(share_id, str) or not SHARE_ID_RE.fullmatch(share_id):
+            raise _not_found()
+        snap = self.db.collection(COLLECTION).document(share_id).get()
+        share = (snap.to_dict() or {}) if snap.exists else {}
+        if share.get("game_id") != game_id or share.get("kind") not in kinds:
+            raise _not_found()
+        return share_id
+
+    def _library_call(self, shares: Any, actor: Dict[str, Any], game_id: str, kinds: List[str],
+                      op: str, args: Dict[str, Any]) -> Dict[str, Any]:
+        from .game_content_shares import _not_found
+        not_allowed = IdentityError("이 게임은 이 종류의 자료를 나눌 수 없습니다.", 403,
+                                    "GAME_CONTENT_SHARING_NOT_ALLOWED")
+        if op == "publish":
+            if args.get("kind") not in kinds:
+                raise not_allowed
+            item = {key: args[key] for key in LIBRARY_PUBLISH_KEYS if key in args}
+            item["game_id"] = game_id
+            return shares.publish(actor, item)
+        if op == "list":
+            kind = args.get("kind")
+            if kind not in (None, "") and kind not in kinds:
+                raise not_allowed
+            query = {key: args[key] for key in ("q", "subject", "grade_band", "cursor") if key in args}
+            query["game_id"] = game_id
+            if kind or len(kinds) == 1:
+                query["kind"] = kind or kinds[0]
+            result = shares.list(actor, query)
+            items = [row for row in result.get("items") or [] if row.get("game_id") == game_id
+                     and row.get("kind") in kinds]
+            return {**result, "items": items}
+        if op == "mine":
+            result = shares.mine(actor, {"game_id": game_id})
+            items = [row for row in result.get("items") or [] if row.get("game_id") == game_id
+                     and row.get("kind") in kinds]
+            return {**result, "items": items}
+        share_id = self._library_share_of_game(args.get("id"), game_id, kinds)
+        if op == "get":
+            row = shares.get(actor, share_id, args.get("purpose") or "")
+            # Checked again on the answer: a share of another game is never handed over.
+            if row.get("game_id") != game_id or row.get("kind") not in kinds:
+                raise _not_found()
+            return row
+        if op == "withdraw":
+            return shares.withdraw(actor, {"id": share_id})
+        return shares.report(actor, share_id, {"reason": args.get("reason")})
+
+    def _approvable_asset_packs(self, value: Any) -> List[Dict[str, str]]:
+        """The manifest's asset packs, each of which must be in the server setting right now."""
+        if asset_pack_reasons(value):
+            raise IdentityError("자료 묶음('asset_packs') 형식이 올바르지 않습니다. 다시 제출해 주세요.",
+                                409, "SERVER_GAME_ASSET_PACK_INVALID")
+        packs = normalize_asset_packs(value)
+        missing = [f"{pack['id']}@{pack['version']}" for pack in packs
+                   if pack["version"] not in (self.asset_pack_config.get(pack["id"]) or {}).get("versions", ())]
+        if missing:
+            raise IdentityError(
+                "이 게임이 쓰는 자료 묶음이 서버 설정(cloud/asset_packs.json)에 없습니다: " + ", ".join(missing)
+                + ". 운영자가 자료 묶음을 올리고 설정에 적은 뒤 다시 승인해 주세요.",
+                409, "SERVER_GAME_ASSET_PACK_UNKNOWN")
+        return packs
+
+    def _runtime_asset_packs(self, runtime: Dict[str, Any]) -> List[Dict[str, str]]:
+        """The room's pinned [{id, version}] resolved with the current setting to [{id, version, base}].
+
+        A pack that is no longer in the setting is left out: the room still opens, the game
+        just cannot fetch that pack.
+        """
+        result = []
+        for pack in runtime.get("asset_packs") or []:
+            if not isinstance(pack, dict):
+                continue
+            pack_id, version = pack.get("id"), pack.get("version")
+            if not is_asset_pack_id(pack_id) or not is_asset_pack_version(version):
+                continue
+            entry = self.asset_pack_config.get(pack_id)
+            if entry and version in entry["versions"] and all(item["id"] != pack_id for item in result):
+                result.append({"id": pack_id, "version": version, "base": entry["base"]})
+        return result
+
+    def _state_grant(self, runtime: Dict[str, Any], claims: Dict[str, Any]) -> Optional[Dict[str, str]]:
+        """State keeping (GAME-V3) only for rooms whose snapshot says persists_data is true.
+
+        The key is ``<install id>__<class>``. The install id comes from teacher + module,
+        so it stays the same when the version changes.
+        """
+        if (runtime.get("storage") or {}).get("persists_data") is not True:
+            return None
+        from .server_game_state import issue_state_token
+        install_id = runtime.get("id")
+        if not isinstance(install_id, str) or not install_id:
+            install_id = _install_id(runtime.get("owner_id") or "", runtime.get("source_module_id") or "")
+        return issue_state_token(self._get_session_secret(), install_id=install_id, class_id=claims["class_id"],
+                                 owner_id=runtime.get("owner_id") or "", game_id=claims["game_id"])

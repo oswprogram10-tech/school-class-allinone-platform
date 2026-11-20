@@ -156,3 +156,10 @@ body.game-console.theme-high-contrast { --console-base: #000; --console-ink: #ff
 .game-console .version-option input { flex: none; margin: 3px 0 0; }
 .game-console .version-panel > button { margin-top: 8px; }
 .game-console .version-new { font-weight: 700; }
+
+/* GAME-V4b: progress while a server game is being installed */
+.server-install-progress { margin: 10px 0; padding: 10px 14px; border-radius: 12px; font-weight: 600; line-height: 1.6; }
+.server-install-progress.busy::before { content: ''; display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -2px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: server-install-spin 0.9s linear infinite; }
+.server-install-progress.failed { color: #b3261e; }
+@keyframes server-install-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .server-install-progress.busy::before { animation: none; } }
