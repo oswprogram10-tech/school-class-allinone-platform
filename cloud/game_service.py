@@ -642,18 +642,48 @@ def _builtin_product_unavailable():
     return IdentityError(BUILTIN_PRODUCT_UNAVAILABLE_MESSAGE, 409, "BUILTIN_PRODUCT_UNAVAILABLE")
 
 
-def _builtin_product_module(db, game_id, tx=None):
+# Server-run engine games (cloud/engine_bridge.py ENGINES keys). ``retired_engines`` in the
+# builtinProducts document names the ones whose engine route is closed (GAME-V4a): a retired
+# game leaves the built-in list and can only be installed from the marketplace (``tg-<id>``).
+ENGINE_GAME_IDS = ("alley8", "donut", "pico", "edu-runner-3d", "eduworld-3d")
+ENGINE_GAME_RETIRED_MESSAGE = "이 게임은 마켓에서 설치해 쓰도록 바뀌었습니다. 마켓에서 설치한 뒤 방을 다시 열어 주세요."
+
+
+def _engine_game_retired():
+    return IdentityError(ENGINE_GAME_RETIRED_MESSAGE, 409, "ENGINE_GAME_RETIRED")
+
+
+def _load_builtin_config(db, tx=None):
+    """The gamePlatform/builtinProducts document as a dict ({} when missing). One read.
+
+    A Firestore read failure is raised, like every other read of this document.
+    """
+    snap = db.collection(BUILTIN_PRODUCT_CONFIG_COLLECTION).document(BUILTIN_PRODUCT_CONFIG_DOC).get(transaction=tx)
+    return (snap.to_dict() or {}) if snap.exists else {}
+
+
+def retired_engine_ids(config):
+    """Engine game ids switched off in a loaded config. Anything unexpected means none."""
+    raw = config.get("retired_engines") if isinstance(config, dict) else None
+    if not isinstance(raw, list):
+        return frozenset()
+    return frozenset(item for item in raw if isinstance(item, str) and item in ENGINE_GAME_IDS)
+
+
+def _builtin_product_module(db, game_id, tx=None, config=None):
     """Virtual pointer install of a built-in game's platform product, or None.
 
     None means "unavailable": no configured publisher, no product, or no approved
     version. There is no copy to fall back to; callers refuse with BUILTIN_PRODUCT_UNAVAILABLE.
-    A Firestore read failure is raised.
+    A Firestore read failure is raised. ``config`` is an already loaded
+    builtinProducts document (saves a second read).
     """
     source = BUILTIN_PRODUCT_SOURCES.get(game_id)
     if source is None:
         return None
-    config = db.collection(BUILTIN_PRODUCT_CONFIG_COLLECTION).document(BUILTIN_PRODUCT_CONFIG_DOC).get(transaction=tx)
-    owner_id = (config.to_dict() or {}).get("owner_id") if config.exists else None
+    if config is None:
+        config = _load_builtin_config(db, tx)
+    owner_id = config.get("owner_id")
     if not isinstance(owner_id, str) or not owner_id.strip():
         return None
     module = {
@@ -1256,7 +1286,7 @@ class GameService:
         row = row or {}
         return (row.get("endpoints") or {}).get("student") or row.get("entry_file")
 
-    def _builtin_product_version(self, game_id, room=None):
+    def _builtin_product_version(self, game_id, room=None, config=None):
         """Version id a built-in product runs from, or None when it cannot run.
 
         A running room decides by the version it was opened with (None for a room opened
@@ -1270,7 +1300,7 @@ class GameService:
             if isinstance(pinned, dict) and pinned.get("version_id"):
                 return str(pinned["version_id"])
             return None
-        virtual = _builtin_product_module(self.db, game_id)
+        virtual = _builtin_product_module(self.db, game_id, config=config)
         if virtual is None:
             return None
         try:
@@ -1280,13 +1310,13 @@ class GameService:
                 return None
             raise
 
-    def _builtin_student_path(self, game_id, room=None):
+    def _builtin_student_path(self, game_id, room=None, config=None):
         """Student path of a built-in: its product content path, or None when it cannot run
         (product unavailable, or a room opened before T5 that must be opened again). Engine
         games keep their own ``/play/<id>/...`` path."""
         if game_id not in BUILTIN_PRODUCT_SOURCES:
             return BUILTIN_GAMES[game_id].get("student_path")
-        version_id = self._builtin_product_version(game_id, room)
+        version_id = self._builtin_product_version(game_id, room, config)
         if version_id is None:
             return None
         return _module_content_url(game_id, self._version_entry_file(version_id))
@@ -1366,6 +1396,8 @@ class GameService:
         game_id = _safe_id(game_id, "게임 ID")
         if game_id not in BUILTIN_GAMES:
             raise IdentityError("기본 제공 게임을 찾을 수 없습니다.", 404, "BUILTIN_GAME_NOT_FOUND")
+        if present and game_id in self.retired_engines():
+            raise _engine_game_retired()
         if not present:
             running = (self.db.collection("gameRooms")
                        .where("teacher_id", "==", actor["id"])
@@ -1393,11 +1425,17 @@ class GameService:
                 "changed": already != bool(present),
                 "title": BUILTIN_GAMES[game_id]["title"]}
 
-    def builtin_catalog(self, actor, library=None):
-        """Every built-in with whether it is in this teacher's console."""
+    def retired_engines(self, config=None):
+        """Engine games whose engine route is closed (one read of the switch document)."""
+        return retired_engine_ids(_load_builtin_config(self.db) if config is None else config)
+
+    def builtin_catalog(self, actor, library=None, retired=frozenset()):
+        """Every built-in (retired engine games excluded) with whether it is in this teacher's console."""
         library = set(self.builtin_library_ids(actor) if library is None else library)
         rows = []
         for game_id, spec in BUILTIN_GAMES.items():
+            if game_id in retired:
+                continue
             description, category = BUILTIN_MARKET_INFO.get(game_id, ("", ""))
             rows.append({
                 "id": game_id, "market_id": builtin_market_id(game_id),
@@ -1421,8 +1459,17 @@ class GameService:
         games_list = []
         installed_docs = {d.id: d.to_dict() for d in self.db.collection("gameModules").where("owner_id", "==", actor["id"]).stream()}
 
+        config = _load_builtin_config(self.db)
+        retired = retired_engine_ids(config)
         library = self.builtin_library_ids(actor)
-        all_keys = list(library)
+        all_keys = [key for key in library if key not in retired]
+        if retired and class_id:
+            # A room opened before the game was retired stays visible so the teacher can close it.
+            for key in library:
+                if key in retired:
+                    room_snap = self.db.collection("gameRooms").document(f"{key}__{class_id}").get()
+                    if room_snap.exists and (room_snap.to_dict() or {}).get("status") == "running":
+                        all_keys.append(key)
         for k in installed_docs:
             if k not in all_keys and k not in BUILTIN_GAMES:
                 all_keys.append(k)
@@ -1452,7 +1499,7 @@ class GameService:
                     status_room = status_room_snap.to_dict() if status_room_snap.exists else None
                     if status_room and status_room.get("status") == "running":
                         running_room = status_room
-                student_path = self._builtin_student_path(key, running_room)
+                student_path = self._builtin_student_path(key, running_room, config)
                 teacher_path = spec.get("teacher_path")
             elif installed:
                 endpoints = installed.get("endpoints", {})
@@ -1539,6 +1586,7 @@ class GameService:
                 "shared_share_id": shared_share_id,
                 "engine_configured": engine_configured,
                 "server_games_enabled": server_games_enabled,
+                **({"engine_retired": True} if key in retired else {}),
                 **({"follow": (installed.get("product_ref") or {}).get("follow"),
                     "pinned_version": (installed.get("product_ref") or {}).get("pinned_version")}
                    if is_pointer else {}),
@@ -1551,7 +1599,7 @@ class GameService:
 
         return {
             "games": games_list,
-            "builtin_catalog": self.builtin_catalog(actor, library),
+            "builtin_catalog": self.builtin_catalog(actor, library, retired),
             "scopeMode": "multiple-classes-per-engine",
             "capabilities": {
                 "bundled_engine": engine_configured,
@@ -1586,13 +1634,17 @@ class GameService:
         )
 
         entries = []
+        config = _load_builtin_config(self.db)
+        retired = retired_engine_ids(config)
         for r in rooms:
             data = r.to_dict()
             gid = data.get("game_id")
+            if gid in retired:
+                continue  # a retired engine game is not offered to students any more
             spec = BUILTIN_GAMES.get(gid)
             if spec:
                 title = spec["title"]
-                path = self._builtin_student_path(gid, data)
+                path = self._builtin_student_path(gid, data, config)
                 runtime_type = spec.get("runtime_type", "static")
             else:
                 module_snap = self.db.collection("gameModules").document(gid).get()
@@ -1949,6 +2001,8 @@ class GameService:
 
         if BUILTIN_GAMES.get(game_id, {}).get("content_mode"):
             raise IdentityError("문항 게임은 교사 문항 세트와 모드를 선택해 시작해 주세요.", 409, "CONTENT_SESSION_REQUIRED")
+        if game_id in ENGINE_GAME_IDS and game_id in self.retired_engines():
+            raise _engine_game_retired()
         self._require_builtin_in_library(actor, game_id)
 
         if game_id not in BUILTIN_GAMES:
