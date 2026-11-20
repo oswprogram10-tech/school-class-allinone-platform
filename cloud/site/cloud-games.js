@@ -847,14 +847,36 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
       box.append(node('h4','내 계정 설치'));
       const ack=checkbox('serverInstallAck','배포된 서버형 게임의 검증 결과를 확인했으며 내 계정의 설치 목록으로 복사합니다.');
       box.append(ack.label);
-      const installBtn=action('배포된 게임을 내 계정에 설치',async()=>{
-        if(!ack.input.checked)throw Error('확인을 선택해 주세요.');
-        await call('/api/games/server-submissions/'+encodeURIComponent(item.id)+'/install',{});
-        await refreshStatus();await refreshSubmissions();note('내 계정에 서버형 게임을 성공적으로 설치했습니다.');
-      });
+      // GAME-V4b: making the game server takes 30~90 seconds. Show that it is working, keep the button
+      // locked meanwhile, and on a failure show the reason with a retry (the same install request again;
+      // the server answers "already installed" when the first one actually finished).
+      const installBtn=node('button','배포된 게임을 내 계정에 설치');installBtn.type='button';
+      const retryBtn=node('button','다시 시도');retryBtn.type='button';retryBtn.hidden=true;retryBtn.className='server-install-retry';
+      const installProgress=node('p');installProgress.className='server-install-progress';
+      installProgress.setAttribute('role','status');installProgress.setAttribute('aria-live','polite');installProgress.hidden=true;
+      let installing=false;
+      const runInstall=async()=>{
+        if(installing)return;
+        if(!ack.input.checked){note('확인을 선택해 주세요.');return;}
+        installing=true;installBtn.disabled=true;retryBtn.disabled=true;retryBtn.hidden=true;
+        installProgress.hidden=false;installProgress.className='server-install-progress busy';
+        installProgress.textContent='게임 서버를 준비하는 중입니다. 1분쯤 걸립니다.';
+        try{
+          await call('/api/games/server-submissions/'+encodeURIComponent(item.id)+'/install',{});
+          installProgress.hidden=true;installProgress.className='server-install-progress';
+          await refreshStatus();await refreshSubmissions();note('내 계정에 서버형 게임을 성공적으로 설치했습니다.');
+        }catch(e){
+          installProgress.className='server-install-progress failed';
+          installProgress.textContent=(e&&e.message)||'게임 서버를 준비하지 못했습니다. 다시 시도해 주세요.';
+          retryBtn.hidden=false;
+        }finally{
+          installing=false;installBtn.disabled=!ack.input.checked;retryBtn.disabled=false;
+        }
+      };
+      installBtn.onclick=runInstall;retryBtn.onclick=runInstall;
       installBtn.disabled=!ack.input.checked;
-      ack.input.onchange=()=>{installBtn.disabled=!ack.input.checked;};
-      box.append(installBtn);
+      ack.input.onchange=()=>{if(!installing)installBtn.disabled=!ack.input.checked;};
+      box.append(installBtn,installProgress,retryBtn);
       box.append(node('h4','마켓플레이스 공개 상태 및 관리'));
       if(badge.state === 'published'){
         box.append(node('p','마켓플레이스에 승인된 소스 패키지로 공개 게시 중입니다. 다른 교사들이 검색·다운로드할 수 있습니다.'));

@@ -1055,6 +1055,7 @@ function newIdempotencyKey() {
 
 async function openCopy(detail) {
   state.copyItem = detail;
+  state.copyAttempt = null;
   $('copy-form').reset();
   copyResult.replaceChildren();
   $('copy-source').textContent = `${detail.title || '(제목 없음)'} · v${detail.version || '?'} · `
@@ -1087,14 +1088,29 @@ async function submitCopy(event) {
   if (!$('copy-reviewed').checked) { copyResult.textContent = '내용·출처·검토 상태 확인에 체크해 주세요.'; return; }
   const body = {
     type: detail.type, id: detail.id, reviewed: true, class_id: classId,
-    idempotency_key: newIdempotencyKey(), source_version: detail.version,
+    idempotency_key: '', source_version: detail.version,
     draft: $('copy-draft').checked,
   };
   if ($('copy-start').value) body.starts_at = $('copy-start').value;
   if ($('copy-due').value) body.due_at = $('copy-due').value;
-  copyResult.textContent = '원본을 확인하고 사본을 만든 뒤 배정하는 중입니다…';
+  // A retry after a failure or a cut-off request sends the same key: the server then finishes the same job
+  // ("이미 처리된 요청") and never installs or assigns twice. A changed form is a different request.
+  const fingerprint = JSON.stringify({ ...body, idempotency_key: undefined });
+  if (state.copyAttempt?.fingerprint !== fingerprint)
+    state.copyAttempt = { fingerprint, key: newIdempotencyKey() };
+  body.idempotency_key = state.copyAttempt.key;
+  const isServerGame = detail.type === 'game' && detail.runtime === 'server';
+  const submitButton = $('copy-form').querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  copyResult.classList.remove('failed');
+  copyResult.classList.toggle('busy', isServerGame);
+  copyResult.textContent = isServerGame
+    ? '게임 서버를 준비하는 중입니다. 1분쯤 걸립니다.'
+    : '원본을 확인하고 사본을 만든 뒤 배정하는 중입니다…';
   try {
     const result = await call('/api/marketplace/copy-and-assign', body);
+    state.copyAttempt = null;
+    copyResult.classList.remove('busy');
     copyResult.replaceChildren();
     const lines = [];
     if (result.duplicate) lines.push('이미 처리된 요청입니다. 기존 결과를 표시합니다.');
@@ -1112,7 +1128,17 @@ async function submitCopy(event) {
     if (assignment.assignment_ids) lines.push(`묶음 배정: ${assignment.assignment_ids.length}개 학급 항목`);
     for (const line of lines) copyResult.append(Object.assign(document.createElement('p'), { textContent: line }));
   } catch (error) {
+    copyResult.classList.remove('busy');
     copyResult.textContent = error.message;
+    if (isServerGame) {
+      copyResult.classList.add('failed');
+      const retry = Object.assign(document.createElement('button'), {
+        type: 'button', className: 'pill pill-ghost copy-retry', textContent: '다시 시도' });
+      retry.addEventListener('click', () => $('copy-form').requestSubmit());
+      copyResult.append(document.createElement('br'), retry);
+    }
+  } finally {
+    submitButton.disabled = false;
   }
 }
 

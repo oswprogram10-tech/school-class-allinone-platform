@@ -5362,7 +5362,7 @@ class GameService:
 
         if game_id in BUILTIN_GAMES:
             raise IdentityError("기본 내장 게임은 제거할 수 없습니다.", 400, "BUILTIN_CANNOT_BE_UNINSTALLED")
-        self._owned_module(actor, game_id)
+        owned_module = self._owned_module(actor, game_id)
 
         # Stop and release any scope/room belonging to this exact install id.
         now_iso = datetime.now(timezone.utc).isoformat()
@@ -5395,6 +5395,16 @@ class GameService:
                 prefix = f"game-modules/{game_id}/"
                 for b in list(self.bucket.list_blobs(prefix=prefix)):
                     b.delete()
+
+        # GAME-V4b: a server game's own Cloud Run service goes on the cleanup list (nothing is deleted
+        # here; the list is worked off later). This never changes the result of the uninstall.
+        if owned_module.get("runtime_type") == "server" and owned_module.get("service_name"):
+            try:
+                from .server_game_service import queue_retired_service
+                queue_retired_service(self.db, owned_module.get("service_name"), owned_module.get("owner_id"),
+                                      game_id, "uninstalled")
+            except Exception:
+                pass
 
         return {
             "success": True,

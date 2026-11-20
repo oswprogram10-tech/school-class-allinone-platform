@@ -387,6 +387,9 @@ EXCLUDED_RULES = (
     CollectionRule("classShowcaseUploadSessions", (), runtime=True,
                    note="operational chunked-upload sessions; quarantine chunks are never backed up or restored"),
     CollectionRule("offlineClassMaterialAssignments", (), note="live class material distribution authorization; reissue after restore"),
+    CollectionRule("serverGameServiceCleanup", (),
+                   note="operator work list of retired Cloud Run game services waiting to be deleted (GAME-V4b); "
+                        "never restore, a restored list would try to delete services that are in use again"),
     CollectionRule("engineLeases", (), note="ephemeral fenced runtime leases; never replay"),
     CollectionRule("engineSessions", (), note="ephemeral runtime credentials; never replay"),
     CollectionRule("engineEntryTokens", (), note="one-time runtime entry capabilities; never replay"),
@@ -505,7 +508,7 @@ KNOWN_COLLECTIONS = (
     "offlineDeviceCodes", "offlineDeviceIssuance", "offlineDevices", "offlineGradingOperations", "offlineSubmissionOperations", "offlineGameAssignments",
     "appConversionHostingSlots", "appConversions", "appConversionClaims", "appConversionPreviews", "appConversionQuotas",
     "engineStates", "engineLeases", "engineSessions", "engineEntryTokens", "schoolDecisions",
-    "serverGameStates",
+    "serverGameStates", "serverGameServiceCleanup",
     "schools", "schoolMemberships", "schoolAdminMemberships",
     "oidcAuthorizationCodes", "oidcAccessTokens",
     "backupRuns", "backupRehearsals", "backupRestoreLocks", "backupRestoreOperations", "participants",
