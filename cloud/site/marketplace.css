@@ -44,6 +44,7 @@
 .market-card .badge { align-self: flex-start; font-size: .78rem; font-weight: 700; padding: 2px 10px; border-radius: var(--tg-radius-pill); }
 .badge-problem { background: var(--tg-accent-soft); color: var(--tg-accent-text); }
 .badge-game { background: var(--tg-surface-2); color: var(--tg-text-muted); }
+.badge-game-content { background: var(--tg-accent-soft); color: var(--tg-accent-text); }
 .badge-material { background: var(--tg-warning-soft); color: var(--tg-warning); }
 .market-card h3 { margin: 0; font-size: 1.05rem; overflow-wrap: anywhere; color: var(--tg-text); }
 .market-card .desc { margin: 0; color: var(--tg-text-muted); font-size: .92rem; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -92,6 +93,7 @@
 .mine-row .status { font-size: .8rem; font-weight: 700; padding: 1px 9px; border-radius: var(--tg-radius-pill); background: var(--tg-surface-2); }
 .status-published { background: var(--tg-accent-soft); color: var(--tg-accent-text); }
 .status-withdrawn, .status-rejected, .status-revoked { background: var(--tg-danger-soft); color: var(--tg-danger); }
+.status-hidden { background: var(--tg-warning-soft); color: var(--tg-warning); }
 .status-pending_review { background: var(--tg-warning-soft); color: var(--tg-warning); }
 
 .collection-note { color: var(--tg-text-muted); font-size: .88rem; line-height: 1.55; }
