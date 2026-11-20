@@ -14,6 +14,7 @@ import hashlib
 import io
 import json
 import math
+import os
 import re
 import stat
 import zipfile
@@ -53,6 +54,12 @@ ALLOWED_IDENTITY_MODES = ("alias", "display_name")
 # Iframe capabilities a manifest may request. Booleans only; the gateway maps each key
 # to a fixed sandbox token, so no manifest text ever reaches an HTML attribute.
 UI_PERMISSION_KEYS = ("modals", "pointer_lock", "fullscreen", "downloads")
+# Asset packs (GAME-V5): public, content-addressed files that the launch page fetches for
+# the game. The manifest names packs by id and version only; the bucket address comes
+# from the operator's cloud/asset_packs.json, never from the manifest.
+ASSET_PACK_ID_PATTERN = re.compile(r"[a-z0-9][a-z0-9-]{1,40}")
+ASSET_PACK_VERSION_PATTERN = re.compile(r"[A-Za-z0-9._-]{1,32}")
+MAX_ASSET_PACKS = 4
 
 MAX_SERVER_PACKAGE_BYTES = 16 * 1024 * 1024      # Base64 JSON stays below Cloud Run's HTTP/1 request limit.
 MAX_PACKAGE_SIZE_BYTES = MAX_SERVER_PACKAGE_BYTES
@@ -337,6 +344,10 @@ def validate_server_manifest(manifest: Any, archive_files: Optional[Set[str]] = 
                 elif not isinstance(value, bool):
                     reasons.append(f"화면 권한 'ui.{key}' 값은 true 또는 false여야 합니다.")
 
+    # 7-2. asset packs (GAME-V5). Shape only here; approval checks the server setting.
+    if "asset_packs" in manifest:
+        reasons.extend(asset_pack_reasons(manifest.get("asset_packs")))
+
     # 8. resource limits
     resources = manifest.get("resources")
     if resources is not None:
@@ -381,6 +392,92 @@ def normalize_ui(value: Any) -> Dict[str, bool]:
     """All four iframe capabilities, true only for an explicit boolean true."""
     source = value if isinstance(value, dict) else {}
     return {key: source.get(key) is True for key in UI_PERMISSION_KEYS}
+
+
+def is_asset_pack_id(value: Any) -> bool:
+    return isinstance(value, str) and ASSET_PACK_ID_PATTERN.fullmatch(value) is not None
+
+
+def is_asset_pack_version(value: Any) -> bool:
+    # A version made only of dots would turn into "." or ".." inside the pack.json path.
+    return (isinstance(value, str) and ASSET_PACK_VERSION_PATTERN.fullmatch(value) is not None
+            and value.strip(".") != "")
+
+
+def asset_pack_reasons(value: Any) -> List[str]:
+    """Problems with a manifest's ``asset_packs`` value (an empty list means none)."""
+    if value is None:
+        return []
+    if not isinstance(value, list):
+        return ["'asset_packs' 필드는 배열이어야 합니다."]
+    if len(value) > MAX_ASSET_PACKS:
+        return [f"자료 묶음('asset_packs')은 최대 {MAX_ASSET_PACKS}개까지 쓸 수 있습니다."]
+    reasons: List[str] = []
+    seen: Set[str] = set()
+    for index, item in enumerate(value):
+        label = f"asset_packs[{index}]"
+        if not isinstance(item, dict):
+            reasons.append(f"'{label}' 항목은 {{\"id\", \"version\"}} 객체여야 합니다.")
+            continue
+        extra = sorted(str(key)[:40] for key in item if key not in ("id", "version"))
+        if extra:
+            reasons.append(f"'{label}'에 지원하지 않는 키가 있습니다: {', '.join(extra)} (허용: id, version)")
+        pack_id, version = item.get("id"), item.get("version")
+        if not is_asset_pack_id(pack_id):
+            reasons.append(f"'{label}.id'는 영문 소문자·숫자·하이픈으로 된 2~41자여야 합니다.")
+        elif pack_id in seen:
+            reasons.append(f"자료 묶음 '{pack_id}'가 두 번 적혀 있습니다.")
+        else:
+            seen.add(pack_id)
+        if not is_asset_pack_version(version):
+            reasons.append(f"'{label}.version'은 영문·숫자·점·밑줄·하이픈으로 된 1~32자여야 합니다.")
+    return reasons
+
+
+def normalize_asset_packs(value: Any) -> List[Dict[str, str]]:
+    """Valid ``[{id, version}]`` entries only; anything malformed yields an empty list."""
+    if asset_pack_reasons(value) or not value:
+        return []
+    return [{"id": item["id"], "version": item["version"]} for item in value]
+
+
+def parse_asset_pack_config(data: Any) -> Dict[str, Dict[str, Any]]:
+    """Validated ``{pack id: {"base": ..., "versions": (...)}}``.
+
+    A pack whose id, base or versions break the rules is left out, so a bad entry
+    never stops the server; it simply cannot be approved or fetched.
+    """
+    result: Dict[str, Dict[str, Any]] = {}
+    if not isinstance(data, dict):
+        return result
+    for pack_id, entry in data.items():
+        if not is_asset_pack_id(pack_id) or not isinstance(entry, dict):
+            continue
+        base, versions = entry.get("base"), entry.get("versions")
+        if not isinstance(base, str) or ASSET_PACK_BASE_PATTERN.fullmatch(base) is None:
+            continue
+        if not isinstance(versions, list) or not versions or not all(is_asset_pack_version(v) for v in versions):
+            continue
+        result[pack_id] = {"base": base, "versions": tuple(versions)}
+    return result
+
+
+# Only the public Cloud Storage host, one bucket, no trailing slash, query or fragment.
+ASSET_PACK_BASE_PATTERN = re.compile(r"https://storage\.googleapis\.com/[a-z0-9][a-z0-9._-]{1,61}[a-z0-9]")
+ASSET_PACK_CONFIG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "asset_packs.json")
+_ASSET_PACK_CONFIG: Optional[Dict[str, Dict[str, Any]]] = None
+
+
+def load_asset_pack_config() -> Dict[str, Dict[str, Any]]:
+    """cloud/asset_packs.json, read once per process. A missing or broken file means no packs."""
+    global _ASSET_PACK_CONFIG
+    if _ASSET_PACK_CONFIG is None:
+        try:
+            with open(ASSET_PACK_CONFIG_PATH, encoding="utf-8") as handle:
+                _ASSET_PACK_CONFIG = parse_asset_pack_config(json.load(handle))
+        except (OSError, ValueError):
+            _ASSET_PACK_CONFIG = {}
+    return _ASSET_PACK_CONFIG
 
 
 def normalize_server_manifest(manifest: Dict[str, Any]) -> Dict[str, Any]:
@@ -444,6 +541,10 @@ def normalize_server_manifest(manifest: Dict[str, Any]) -> Dict[str, Any]:
         normalized["permissions"]["identity"] = normalize_identity(permissions.get("identity"))
     if "ui" in manifest:
         normalized["ui"] = normalize_ui(manifest.get("ui"))
+    # Absent or empty means "no asset packs" and leaves the document (and its hash) as before.
+    asset_packs = normalize_asset_packs(manifest.get("asset_packs"))
+    if asset_packs:
+        normalized["asset_packs"] = asset_packs
     return normalized
 
 

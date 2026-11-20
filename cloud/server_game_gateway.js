@@ -2,6 +2,7 @@
 // Proxy approved remote containers only. Uploaded game code is never loaded here.
 const http = require('node:http'), https = require('node:https');
 const {createStateSync,isStateRequired}=require('./server_game_state_sync');
+const {approvedPacks,launchAssets,clientScript}=require('./server_game_assets');
 const PREFIX = '/api/games/server-sessions/play/';
 const MAX_BODY = 16 * 1024 * 1024;
 const ALLOWED = new Set(['accept','accept-language','content-type','content-length','range','if-none-match','if-modified-since']);
@@ -63,14 +64,15 @@ function error(res, status, message) {
   return true;
 }
 function escape(value) {return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function shim(prefix, context) {
+// `packs` (GAME-V5) is the checked asset pack list; when it is empty the script is unchanged.
+function shim(prefix, context, packs=[]) {
   return `(()=>{const p=${JSON.stringify(prefix)},o=location.origin;window.ThinkgrowGame=${JSON.stringify({...context,base_path:prefix}).replace(/</g,'\\u003c')};
   function url(v){let s=String(v);if(s.startsWith(o+'/'))s=s.slice(o.length);if(s.startsWith('/')&&!s.startsWith('//')&&!s.startsWith(p+'/'))return p+s;return s;}
   const f=window.fetch;window.fetch=(v,i={})=>f(v instanceof Request?new Request(url(v.url),v):url(v),{...i,credentials:'omit'});
   const x=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u,...a){this.withCredentials=false;return x.call(this,m,url(u),...a);};
   const W=window.WebSocket;window.WebSocket=class extends W{constructor(u,...a){let s=String(u);if(s.startsWith('/'))s=o.replace(/^http/,'ws')+url(s);else if(s.startsWith(o.replace(/^http/,'ws')+'/'))s=o.replace(/^http/,'ws')+url(s.slice(o.replace(/^http/,'ws').length));super(s,...a);}};
   const E=window.EventSource;if(E)window.EventSource=class extends E{constructor(u,i={}){super(url(u),{...i,withCredentials:false});}};
-  })();`;
+  })();`+(packs.length?clientScript(packs):'');
 }
 function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstream=false, authCacheMs=AUTH_CACHE_MS, authCacheMax=AUTH_CACHE_MAX, maxPipedBytes=MAX_PIPED_BYTES, now=Date.now, stateOptions={}}) {
   const activeSockets=new Set();
@@ -172,15 +174,20 @@ function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstrea
         const prefix=PREFIX+result.session_id+'/'+result.session,entry=result.entry||'/';
         if(!entry.startsWith('/')||entry.startsWith('//')||/[\\\r\n]/.test(entry))throw Error('Invalid game entry');
         route(prefix+entry);
+        // GAME-V5: with asset packs the page also carries one nonce script that fetches them for
+        // the game, and the CSP gains that nonce and the approved bucket paths. Without packs the
+        // page and its CSP are exactly as before.
+        const packs=approvedPacks(result.asset_packs,allowLocalUpstream);
+        const assets=packs.length?launchAssets(packs):{script:'',csp:''};
         res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'no-referrer',
-          'Content-Security-Policy':"default-src 'none'; frame-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'"});
+          'Content-Security-Policy':"default-src 'none'; frame-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'"+assets.csp});
         const teacher=result.role==='teacher';
         const host=hostingOrigin.replace(/\/$/,'');
         const back=teacher?host+'/cloud-games.html'+(result.class_id?'?class_id='+encodeURIComponent(result.class_id):''):host+'/학생용_프로그램/essay.html';
         const label=teacher?'← 게임 관제실':'← 학생 배움터';
         res.end('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>게임 활동</title>'+
           '<a href="'+escape(back)+'" rel="noreferrer" style="display:inline-block;margin:12px;padding:10px 14px;border-radius:10px;background:#172033;color:#fff;font:600 14px system-ui,sans-serif;text-decoration:none">'+escape(label)+'</a>'+
-          '<iframe title="게임 활동" referrerpolicy="no-referrer" sandbox="'+sandboxTokens(result.ui)+'"'+frameAllow(result.ui)+' style="display:block;width:100%;height:92vh;border:0" src="'+escape(prefix+entry)+'"></iframe>');
+          assets.script+'<iframe title="게임 활동" referrerpolicy="no-referrer" sandbox="'+sandboxTokens(result.ui)+'"'+frameAllow(result.ui)+' style="display:block;width:100%;height:92vh;border:0" src="'+escape(prefix+entry)+'"></iframe>');
       }catch(e){error(res,e.status||503,e.status?e.message:'게임 입장을 준비하지 못했습니다. 다시 입장해 주세요.');}
       return true;
     }
@@ -200,7 +207,7 @@ function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstrea
       if(Number(req.headers['content-length']||0)>MAX_BODY)return error(res,413,'요청이 너무 큽니다.');
       if(target.path.split('?')[0]==='/__thinkgrow_gateway.js'){
         res.writeHead(200,{'Content-Type':'application/javascript','Cache-Control':'no-store','Access-Control-Allow-Origin':'null','Access-Control-Allow-Credentials':'true'});
-        res.end(shim(target.prefix,ctx.context));return true;
+        res.end(shim(target.prefix,ctx.context,approvedPacks(ctx.asset_packs,allowLocalUpstream)));return true;
       }
       const transport=destination.protocol==='https:'?https:http;
       let restoreNeeded=false;
@@ -220,7 +227,7 @@ function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstrea
               if(type.includes('text/html')) {
                 value=value.replace(/((?:src|href|action)=["'])\/(?!\/)/gi,'$1'+target.prefix+'/');
                 value=value.replace(/<script\b([^>]*\bsrc=[^>]*)>/gi,(match,attrs)=>/\bcrossorigin\s*=/i.test(attrs)?match:'<script crossorigin="anonymous"'+attrs+'>');
-                const boot='<script>'+shim(target.prefix,ctx.context)+'</script>';
+                const boot='<script>'+shim(target.prefix,ctx.context,approvedPacks(ctx.asset_packs,allowLocalUpstream))+'</script>';
                 value=/<head(?:\s[^>]*)?>/i.test(value)?value.replace(/<head(?:\s[^>]*)?>/i,m=>m+boot):boot+value;
               }else if(type.includes('text/css'))value=value.replace(/url\((['"]?)\/(?!\/)/g,'url($1'+target.prefix+'/').replace(/(@import\s*['"])\/(?!\/)/g,'$1'+target.prefix+'/');
               else value=value.replace(/((?:from\s*|import\s*)['"])\/(?!\/)/g,'$1'+target.prefix+'/').replace(/(\bimport\s*\(\s*['"])\/(?!\/)/g,'$1'+target.prefix+'/');

@@ -710,6 +710,17 @@ class ServerGameRoomSnapshotV1Tests(MarketplaceTestBase):
         self.assertIsNone(snapshot["ui"])
         # No storage flags: state keeping stays off for this room (GAME-V3).
         self.assertIsNone(snapshot["storage"])
+        # No asset packs (GAME-V5).
+        self.assertIsNone(snapshot["asset_packs"])
+
+    def test_room_snapshot_pins_asset_packs(self):
+        packs = [{"id": "eduworld-library", "version": "2026.11.20"}]
+        self._install("server-install-v5a", {"asset_packs": packs})
+        snapshot = self._snapshot("server-install-v5a")
+        self.assertEqual(snapshot["asset_packs"], packs)
+        self.db.collection("gameModules").document("server-install-v5a").update({"asset_packs": []})
+        room = self.db.collection("gameRooms").document("server-install-v5a__class_1").get().to_dict()
+        self.assertEqual(room["runtime_snapshot"]["asset_packs"], packs)
 
 
 def tearDownModule():

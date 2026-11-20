@@ -125,6 +125,8 @@
 !cloud/school_admin_teachers.py
 !cloud/server_game_gateway.js
 !cloud/server_game_state_sync.js
+!cloud/server_game_assets.js
+!cloud/asset_packs.json
 !cloud/run-server-game.template.yaml
 !서버/
 !서버/classroom_security.js

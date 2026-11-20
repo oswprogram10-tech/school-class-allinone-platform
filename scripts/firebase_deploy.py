@@ -53,7 +53,7 @@ SOURCE_FILES = (".dockerignore", "version.json", "cloud/Dockerfile", "cloud/requ
                 "cloud/server_game_package.py", "cloud/server_game_service.py", "cloud/server_game_state.py", "cloud/server_game_routes.py",
                 "cloud/marketplace.py", "cloud/marketplace_payments.py",
                 "cloud/class_materials.py", "cloud/class_materials_routes.py", "cloud/installer_security.py", "cloud/game_scanning.py", "cloud/scan_rules/game_js.yar", "cloud/app_converter.py", "cloud/conversion_worker.py", "cloud/converter_cloud.py", "cloud/security-entrypoint.sh",
-                "cloud/server_game_build.py", "cloud/server_game_cloud.py", "cloud/server_game_gateway.js", "cloud/server_game_state_sync.js",
+                "cloud/server_game_build.py", "cloud/server_game_cloud.py", "cloud/server_game_gateway.js", "cloud/server_game_state_sync.js", "cloud/server_game_assets.js", "cloud/asset_packs.json",
                 "cloud/run-server-game.template.yaml",
                 "서버/classroom_security.js", "게임_서버/game_gateway.js", "교사용_프로그램/qrcode.min.js")
 
