@@ -151,10 +151,11 @@
 지금 엔진 경로의 `lease`·`checkpoint`(`cloud/engine_bridge.py`)를 거의 그대로 쓰되, 게임과의 통신만 IPC에서 HTTP로 바꾼다.
 
 - 게임이 여는 주소 (관문만 부른다. 관문은 브라우저가 `/__thinkgrow/`로 시작하는 경로를 요청하면 404로 막는다)
-  - `GET /__thinkgrow/state?class_id=…&have=<sha256>` → `{boot_id, loaded, digest, state}`. 바뀐 것이 없으면 304.
+  - `GET /__thinkgrow/state?class_id=…&have=<sha256>` → `{boot_id, loaded, rev, digest, state}`. 바뀐 것이 없으면 304. `rev`는 같은 `boot_id` 안에서 그 학급 상태의 순번이다(V3 카드를 쓰면서 더함. 늦게 도착한 옛 저장이 새 저장을 덮지 못하게 한다).
   - `PUT /__thinkgrow/state?class_id=…` → 본문 `{state}`를 복원하고 204.
 - 복원 전 보호: 보관이 필요한 게임은, 그 학급의 복원이 오기 전에는 게임 요청에 `503`과 `x-thinkgrow-state: required`로 답한다. 관문은 이 헤더를 보면 바로 저장본을 넣는다. 빈 상태로 돌다가 좋은 저장본을 덮어쓰는 일을 막는다.
 - 저장 시점: 쓰기 요청(GET·HEAD가 아닌 요청)이 끝난 뒤 1초 안, 연결이 있는 동안 10초마다, 마지막 연결이 끊긴 직후.
+- 순서 보호(V3 카드에서 정함): 복원을 받은 인스턴스(`boot_id`)만 저장할 수 있다. 새 인스턴스가 복원받으면 옛 인스턴스의 저장은 거부된다. 같은 인스턴스 안에서는 `rev`가 작아지는 저장을 거부한다. 방이 닫힌 뒤의 마지막 저장을 위해 관문은 세션이 아니라 2시간짜리 서명 값(`state.token`)으로 저장한다.
 - 저장 위치: 본문은 Cloud Storage `server-game-states/{설치 id}/{학급}/{무작위}.json`(최대 12MB), 위치·해시·fence는 Firestore `serverGameStates/{설치 id}__{학급}`. 설치 id는 `교사 + 모듈`에서 나오므로 버전이 올라가도 데이터가 이어진다.
 - 게임별 쓰임
   - alley8·donut·pico: 방 상태(지금 스냅샷과 같은 내용)
@@ -601,3 +602,4 @@ EduWorld 실시간 스트림 (V0에서 새로 알게 됨, 자료보다 크다):
 - 2026-11-20: 구현 시작(사용자 지시). 최신 main(2a1d67e5)을 병합. **V0 끝남**: 부모 중계가 캐시를 탐(Chromium), LAN 사본은 크기·비밀값 검사를 통과하고 manifest·잠금 파일·`.bat`/`.cmd`만 걸림, GLB는 gzip으로 14.7%, 31명일 때 동시 요청은 donut 35·EduWorld 47~62. 이 결과로 3-4절 4번(250 확정), 4-1·4-2·4-4·4-7절, V6·V11 카드, 위험 1·2·8을 고침. EduWorld 실시간 스트림의 바이트(수업 한 번에 4~7GB)를 새로 알게 되어 V11에 줄이는 일을 넣음.
 - 2026-11-20: **V12 끝남**(도구 `scripts/eduworld_asset_pack.py`, 실행 설명서 `docs/game-modules/runbooks/eduworld-asset-pack.md`). 실제 자료 build: GLB 6,070개(목록 6,031 + 목록 밖 39) → 고유 조각 6,059개, 1,882.6MiB → 276.0MiB(14.7%), 8분 24초. 목록은 `libraryGroup` 열로 13조각. 공개 읽기 역할을 `objectViewer`에서 `legacyObjectReader`로 고침(목록 보기를 막으려면).
 - 2026-11-20: **V1 끝남**(Opus, `db3471e0`, 통합 브랜치에 병합). manifest `permissions.identity`·`ui`, 실명은 운영자(`gamePlatform/builtinProducts.owner_id`)가 낸 게임만 승인, context에 `display_name` 항상 포함, iframe 권한은 고정 표, 실시간 게임 제한 시간 3600초, 동시 250, `/__thinkgrow/` 차단. 검수: 서버형 게임 시험 57개·관문 시험·브라우저 시험(전체 화면·포인터 잠금·alert) 다시 돌려 통과. 남긴 것: `_deploy_runtime`이 승인 기록이 아니라 manifest의 `resources`를 읽음(V4에서 볼 것), 누적 64MB 한도와 세션 문서의 이름은 V2 카드에 넣음.
+- 2026-11-20: **V2 끝남**(Sonnet, `a4f61053`, 통합 브랜치에 병합). 권한 확인을 (세션 id, 세션 값)별로 3초 캐시, 동시에 온 요청은 호출 1번으로 묶음, 열린 연결의 5초 재확인은 캐시를 거치지 않고 실패하면 캐시도 지움. SSE는 누적 64MB 한도에서 뺌. `serverGameSessions`의 백업 분류를 `student_work`로. 검수: 관문 시험 9개, 서버형 게임 시험 57개, 백업 시험 26개를 다시 돌려 통과. V3(상태 보관) 카드를 써서 Opus에게 맡김. 3-3절에 `rev`와 순서 보호를 더함.
