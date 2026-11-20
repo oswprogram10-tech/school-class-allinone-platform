@@ -897,3 +897,242 @@ test('asset broker: six downloads at a time, the same file once with a buffer fo
   q.send({type:'tg-asset',id:'join',pack:'eduworld-library',hash:'0'.repeat(64),kind:'glb'});
   assert.equal(q.posted.length,1);
 });
+
+// ---- GAME-S2: game content sharing through the gateway ----
+const library=require('../cloud/server_game_library');
+const {isLibraryPath}=require('../cloud/server_game_gateway');
+// A gateway whose authorize answers carry `extra()` (content_sharing, role). Same fixed inputs as
+// assetGateway above, so a student answer without sharing reproduces the V3 digests.
+async function libraryGateway(t,extra=()=>({}),{appCall}={}){
+  const id='e'.repeat(32),session='w'.repeat(43),prefix='/api/games/server-sessions/play/'+id+'/'+session;
+  const seen=[],calls=[];
+  const runtime=http.createServer((req,res)=>{seen.push(req.method+' '+req.url);req.resume();res.writeHead(200,{'Content-Type':'text/html'});res.end('<html><head></head><body>golden</body></html>');});
+  const upstream='http://127.0.0.1:'+await listen(runtime);
+  let handler;
+  const gateway=http.createServer((req,res)=>handler.handle(req,res).then(done=>{if(!done){res.writeHead(404);res.end();}}));
+  gateway.on('upgrade',(req,socket,head)=>handler.upgrade(req,socket,head));
+  const base='http://127.0.0.1:'+await listen(gateway);
+  handler=createServerGameGateway({origin:'http://127.0.0.1:47999',hostingOrigin:'https://synthetic.invalid',allowLocalUpstream:true,authCacheMs:0,call:async(action,p)=>{
+    calls.push({action,p});
+    const {role='student',fail,...more}=extra();
+    if(action==='library')return appCall?appCall(p):{ok:true,op:p.op};
+    if(fail)throw fail;
+    if(action==='exchange')return {session_id:id,session,entry:'/index.html',ttl:3600,role,class_id:'synthetic-class',...more};
+    return {origin:upstream,id_token:'t',context:{actor_id:'a',role,game_id:'g',class_id:'synthetic-class',room_code:'R',run_id:'run',version:'1.0.0',display_name:role==='teacher'?'선생님':'플레이어-0001'},...more};
+  }});
+  t.after(async()=>{handler.close();gateway.closeAllConnections();runtime.closeAllConnections();await Promise.all([new Promise(r=>gateway.close(r)),new Promise(r=>runtime.close(r))]);});
+  const post=async(path,body,headers={})=>{
+    const r=await fetch(base+prefix+path,{method:'POST',headers:{origin:'null','Content-Type':'application/json',...headers},body:typeof body==='string'?body:JSON.stringify(body)});
+    const text=await r.text();
+    return {status:r.status,headers:r.headers,text,json:(()=>{try{return JSON.parse(text);}catch{return null;}})()};
+  };
+  const libraryCalls=()=>calls.filter(c=>c.action==='library');
+  const upgradeStatus=path=>new Promise((resolve,reject)=>{
+    const req=http.request(base+prefix+path,{headers:{Connection:'Upgrade',Upgrade:'websocket',Origin:'null','Sec-WebSocket-Version':'13','Sec-WebSocket-Key':'c3ludGhldGljLWtleS0xMjM0NQ=='}});
+    req.on('upgrade',()=>reject(Error('upgraded '+path)));req.on('response',r=>{r.resume();resolve(r.statusCode);});req.on('error',reject);req.end();
+  });
+  return {base,prefix,id,session,seen,calls,libraryCalls,post,upgradeStatus,
+    shim:async()=>{const r=await fetch(base+prefix+'/__thinkgrow_gateway.js',{headers:{origin:'null'}});assert.equal(r.status,200);return r.text();},
+    page:async()=>{const r=await fetch(base+prefix+'/index.html',{headers:{origin:'null'}});assert.equal(r.status,200);return r.text();},
+    launch:async()=>{const r=await fetch(base+'/server-game-launch',{method:'POST',headers:{Origin:'https://synthetic.invalid','Content-Type':'application/x-www-form-urlencoded'},body:'ticket=x'});assert.equal(r.status,200);return {html:await r.text(),csp:r.headers.get('content-security-policy')};}};
+}
+const NOT_FOUND_BODY={error:'찾을 수 없는 게임 경로입니다.'};
+
+test('library: a game without content sharing keeps its scripts, pages and launch page byte for byte',{timeout:20000},async t=>{
+  let extra={};
+  const g=await libraryGateway(t,()=>extra);
+  const hostile=[undefined,null,[],{},'question_set',[null],['BAD'],['q'],['a'.repeat(32)],[1],['question set'],['x"</script>']];
+  for(const content_sharing of hostile){
+    extra=content_sharing===undefined?{}:{content_sharing};
+    const label=JSON.stringify(content_sharing);
+    assert.equal(sha256(await g.shim()),V3.shim,label);assert.equal(sha256(await g.page()),V3.page,label);
+    const launch=await g.launch();assert.equal(sha256(launch.html),V3.launch,label);assert.equal(sha256(launch.csp),V3.csp,label);
+  }
+  // A student session never gets the library, whatever the answer says.
+  extra={content_sharing:['question_set']};
+  assert.equal(sha256(await g.shim()),V3.shim);assert.equal(sha256(await g.page()),V3.page);
+  assert.equal(sha256((await g.launch()).html),V3.launch);
+  // A teacher without sharing: exactly the script of the same answer without the key.
+  extra={role:'teacher'};const plain=await g.shim(),plainPage=await g.page(),plainLaunch=await g.launch();
+  for(const content_sharing of hostile){
+    extra={role:'teacher',...(content_sharing===undefined?{}:{content_sharing})};
+    assert.equal(await g.shim(),plain);assert.equal(await g.page(),plainPage);assert.deepEqual(await g.launch(),plainLaunch);
+  }
+  assert.doesNotMatch(plain,/library/);
+  // With sharing the launch page (parent document) is still unchanged; only the game script grows.
+  extra={role:'teacher',content_sharing:['question_set']};
+  assert.deepEqual(await g.launch(),plainLaunch);
+  const shim=await g.shim();
+  assert.ok(shim.startsWith(plain+String.fromCharCode(10)+'('),'the plain script comes first, unchanged');
+  assert.ok(shim.includes('{"endpoint":"'+g.prefix+'/__thinkgrow_library","kinds":["question_set"]}'));
+  const page=await g.page();assert.ok(page.includes('__thinkgrow_library'));assert.equal(page.split('</script>').length,2);
+});
+
+test('library: without content sharing every spelling is 404, nothing reaches the app or the game server',{timeout:20000},async t=>{
+  let extra={role:'teacher'};
+  const g=await libraryGateway(t,()=>extra);
+  for(const value of [undefined,[],['BAD']]){
+    extra={role:'teacher',...(value===undefined?{}:{content_sharing:value})};
+    for(const path of ['/__thinkgrow_library','/__THINKGROW_LIBRARY','//__thinkgrow_library']){
+      const r=await g.post(path,{op:'list',args:{}});
+      assert.equal(r.status,404,path);assert.deepEqual(r.json,NOT_FOUND_BODY);
+      assert.equal(r.headers.get('access-control-allow-origin'),null,'the same answer as any private path');
+    }
+  }
+  // A student session of a sharing game: 404 as well.
+  extra={role:'student',content_sharing:['question_set']};
+  assert.equal((await g.post('/__thinkgrow_library',{op:'list'})).status,404);
+  assert.equal(g.libraryCalls().length,0);
+  assert.deepEqual(g.seen,[]);
+});
+
+test('library: the six requests go to the app with the session; answers carry the game CORS headers',{timeout:20000},async t=>{
+  const g=await libraryGateway(t,()=>({role:'teacher',content_sharing:['question_set','lesson']}));
+  const ops=[['list',{kind:'question_set',q:'덧셈',game_id:'other-game'}],['get',{id:'a'.repeat(64),purpose:'import'}],
+    ['publish',{kind:'question_set',title:'덧셈',data:{q:[1,2]}}],['withdraw',{id:'a'.repeat(64)}],['mine',undefined],['report',{id:'a'.repeat(64),reason:'오류'}]];
+  for(const [op,args] of ops){
+    const r=await g.post('/__thinkgrow_library',args===undefined?{op}:{op,args});
+    assert.equal(r.status,200,op);assert.deepEqual(r.json,{ok:true,op});
+    assert.equal(r.headers.get('access-control-allow-origin'),'null');assert.equal(r.headers.get('access-control-allow-credentials'),'true');
+    assert.equal(r.headers.get('cache-control'),'no-store');assert.equal(r.headers.get('x-content-type-options'),'nosniff');
+    assert.match(r.headers.get('content-type'),/^application\/json/);
+    // The gateway passes args through untouched; the app replaces game_id (tests/test_server_game_pipeline.py).
+    assert.deepEqual(g.libraryCalls().at(-1).p,{session_id:g.id,session:g.session,op,args:args||{}});
+  }
+  // Authorization comes first: one authorize per request (no cache in this rig), then one library call.
+  const sequence=g.calls.map(c=>c.action);
+  assert.deepEqual(sequence,ops.flatMap(()=>['authorize','library']));
+  // The preflight answers without authorization and allows the JSON content type.
+  const pre=await fetch(g.base+g.prefix+'/__thinkgrow_library',{method:'OPTIONS',headers:{origin:'null','Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'content-type'}});
+  assert.equal(pre.status,204);assert.equal(pre.headers.get('access-control-allow-origin'),'null');assert.match(pre.headers.get('access-control-allow-headers'),/Content-Type/);
+  assert.deepEqual(g.seen,[],'nothing reached the game server');
+});
+
+test('library: bad requests, sizes, methods, upgrades and origins are refused before the app',{timeout:20000},async t=>{
+  let extra={role:'teacher',content_sharing:['question_set']};
+  const g=await libraryGateway(t,()=>extra);
+  for(const body of ['{"op":"delete"}','{"op":"LIST"}','{"op":null}','{}','[]','null','"list"','not json','{"op":"list","args":[]}','{"op":"list","args":"x"}','{"op":"list","args":null}','']){
+    const r=await g.post('/__thinkgrow_library',body);
+    assert.equal(r.status,400,body);assert.equal(r.json.code,'INVALID_REQUEST',body);assert.equal(r.headers.get('access-control-allow-origin'),'null');
+  }
+  // 1.5 MB is the limit, by header and by actual size.
+  const limit=library.MAX_LIBRARY_BODY,pad=n=>JSON.stringify({op:'publish',args:{data:{x:'y'.repeat(n)}}});
+  const fits=pad(limit-pad(0).length);assert.equal(Buffer.byteLength(fits),limit);
+  assert.equal((await g.post('/__thinkgrow_library',fits)).status,200);
+  const over=await g.post('/__thinkgrow_library',pad(limit-pad(0).length+1));
+  assert.equal(over.status,413);assert.equal(over.json.code,'REQUEST_TOO_LARGE');
+  const chunked=await new Promise((resolve,reject)=>{
+    const req=http.request(g.base+g.prefix+'/__thinkgrow_library',{method:'POST',headers:{origin:'null','Content-Type':'application/json','Transfer-Encoding':'chunked'}},r=>{let text='';r.on('data',c=>text+=c);r.on('end',()=>resolve({status:r.statusCode,text}));});
+    req.on('error',reject);for(let n=0;n<4;n++)req.write('x'.repeat(512*1024));req.end();
+  });
+  assert.equal(chunked.status,413);
+  assert.equal(g.libraryCalls().length,1);
+  // Methods other than POST.
+  for(const method of ['GET','PUT','DELETE','PATCH']){
+    const r=await fetch(g.base+g.prefix+'/__thinkgrow_library',{method,headers:{origin:'null'},...(method==='GET'?{}:{body:'{"op":"list"}'})});
+    assert.equal(r.status,405,method);assert.equal((await r.json()).code,'METHOD_NOT_ALLOWED');
+  }
+  // WebSocket upgrades to the path (any spelling) are refused and never forwarded.
+  for(const path of ['/__thinkgrow_library','/__THINKGROW_LIBRARY','//__thinkgrow_library'])assert.equal(await g.upgradeStatus(path),404,path);
+  // A foreign Origin: 403, no app call.
+  const foreign=await g.post('/__thinkgrow_library',{op:'list'},{origin:'https://attacker.invalid'});
+  assert.equal(foreign.status,403);
+  // Authorization refused (switch off, expired session): the app's status and code, readable by the game.
+  extra={fail:Object.assign(Error('서버형 게임 실행이 중지되었습니다.'),{status:403,code:'SERVER_GAMES_DISABLED'})};
+  const off=await g.post('/__thinkgrow_library',{op:'list'});
+  assert.equal(off.status,403);assert.deepEqual(off.json,{error:'서버형 게임 실행이 중지되었습니다.',code:'SERVER_GAMES_DISABLED'});
+  assert.equal(off.headers.get('access-control-allow-origin'),'null');
+  assert.equal(g.libraryCalls().length,1);
+  assert.deepEqual(g.seen,[]);
+});
+
+test('library: other spellings of the path are 404 and never reach the game; /__thinkgrow/ stays blocked',{timeout:20000},async t=>{
+  const g=await libraryGateway(t,()=>({role:'teacher',content_sharing:['question_set']}));
+  const variants=['/__THINKGROW_LIBRARY','/__ThinkGrow_Library','/%5f%5fthinkgrow_library','/%5F%5Fthinkgrow_library','/__thinkgrow%5flibrary',
+    '/%255f%255fthinkgrow_library','//__thinkgrow_library','///__thinkgrow_library','/%2F__thinkgrow_library','/__thinkgrow_library;x=1',
+    '/__thinkgrow_library/','/__thinkgrow_library/x','/__thinkgrow_library?x=1','/__thinkgrow_library%3F','/%20__thinkgrow_library','/__thinkgrow_library%23'];
+  for(const path of variants){
+    assert.ok(isLibraryPath(path),path);assert.equal(isPrivatePath(path),false,path);
+    for(const method of ['POST','GET','PUT']){
+      const r=await fetch(g.base+g.prefix+path,{method,headers:{origin:'null','Content-Type':'application/json'},...(method==='GET'?{}:{body:'{"op":"list"}'})});
+      assert.equal(r.status,404,method+' '+path);assert.deepEqual(await r.json(),NOT_FOUND_BODY);
+    }
+  }
+  // Dot segments, sent as they are (fetch would clean them up first): refused by the route check.
+  const raw=path=>new Promise((resolve,reject)=>{
+    const req=http.request(g.base+'/',{method:'POST',path:g.prefix+path,headers:{origin:'null','Content-Type':'application/json'}},r=>{r.resume();resolve(r.statusCode);});
+    req.on('error',reject);req.end('{"op":"list"}');
+  });
+  for(const path of ['/./__thinkgrow_library','/x/../__thinkgrow_library','/%2e%2e/__thinkgrow_library','/%2e/__thinkgrow_library']){
+    assert.ok([403,404].includes(await raw(path)),path);
+  }
+  for(const path of ['/__thinkgrow/state','/__THINKGROW/state','//__thinkgrow/state','/%5f%5fthinkgrow/library','/__thinkgrow/library']){
+    const r=await g.post(path,{op:'list'});assert.equal(r.status,404,path);assert.deepEqual(r.json,NOT_FOUND_BODY);
+  }
+  assert.equal(g.libraryCalls().length,0);
+  assert.deepEqual(g.seen,[],'a reserved path reached the game server: '+g.seen.join(','));
+  // Look-alikes stay ordinary game paths.
+  for(const path of ['/__thinkgrow_libraryx','/__thinkgrow_librar','/game/__thinkgrow_library','/__thinkgrow_gateway.js'])assert.equal(isLibraryPath(path),false,path);
+  assert.equal((await g.post('/game/__thinkgrow_library',{op:'list'})).status,200);
+  assert.deepEqual(g.seen,['POST /game/__thinkgrow_library']);
+  assert.equal((await fetch(g.base+g.prefix+'/__thinkgrow_gateway.js',{headers:{origin:'null'}})).status,200);
+});
+
+test('library: the app status, code and message reach the game; a broken app link is one fixed answer',{timeout:20000},async t=>{
+  let answer;
+  const g=await libraryGateway(t,()=>({role:'teacher',content_sharing:['question_set']}),{appCall:()=>answer()});
+  answer=()=>{throw Object.assign(Error('게임 자료 나눔 요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.'),{status:429,code:'GAME_CONTENT_RATE_LIMITED'});};
+  let r=await g.post('/__thinkgrow_library',{op:'mine'});
+  assert.equal(r.status,429);assert.deepEqual(r.json,{error:'게임 자료 나눔 요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.',code:'GAME_CONTENT_RATE_LIMITED'});
+  answer=()=>{throw Object.assign(Error('나눔 중인 게임 자료를 찾을 수 없습니다.'),{status:404,code:'GAME_CONTENT_SHARE_NOT_FOUND'});};
+  r=await g.post('/__thinkgrow_library',{op:'get',args:{id:'x'}});assert.equal(r.status,404);assert.equal(r.json.code,'GAME_CONTENT_SHARE_NOT_FOUND');
+  answer=()=>{throw Error('connect ECONNREFUSED 127.0.0.1:8080');};
+  r=await g.post('/__thinkgrow_library',{op:'mine'});
+  assert.equal(r.status,503);assert.equal(r.json.code,'GAME_CONTENT_SHARE_UNAVAILABLE');assert.doesNotMatch(r.text,/ECONNREFUSED|127\.0\.0\.1/);
+  answer=()=>({items:[{id:'a'.repeat(64),title:'<script>'}],next_cursor:null});
+  r=await g.post('/__thinkgrow_library',{op:'list'});assert.equal(r.status,200);assert.deepEqual(r.json,answer());
+});
+
+test('library: the injected client posts to the gateway path and reports failures with error.code',{timeout:20000},async t=>{
+  const g=await libraryGateway(t,()=>({role:'teacher',content_sharing:['question_set','lesson']}));
+  const shim=await g.shim();
+  const requests=[];let reply=()=>({ok:true,status:200,json:async()=>({items:[]})});
+  const win={addEventListener(){},parent:{},location:{origin:'http://127.0.0.1:47999'},
+    fetch:(url,init)=>{requests.push({url,init});return Promise.resolve().then(()=>reply(url,init));},XMLHttpRequest:function(){},WebSocket:class{},EventSource:undefined};
+  win.XMLHttpRequest.prototype.open=function(){};win.window=win;
+  const timers=[];
+  vm.runInNewContext(shim,{window:win,location:win.location,XMLHttpRequest:win.XMLHttpRequest,Request:class{},AbortController,
+    setTimeout:(fn,ms)=>{timers.push({fn,ms});return timers.length;},clearTimeout:()=>{},TextDecoder,ArrayBuffer});
+  const lib=win.ThinkgrowGame.library;
+  assert.ok(Object.isFrozen(lib));assert.ok(Object.isFrozen(lib.kinds));
+  assert.deepEqual([...lib.kinds],['question_set','lesson']);
+  const endpoint=g.prefix+'/__thinkgrow_library';
+  const calls=[[()=>lib.list({kind:'lesson',q:'덧셈'}),{op:'list',args:{kind:'lesson',q:'덧셈'}}],[()=>lib.list(),{op:'list',args:{}}],
+    [()=>lib.get('a'.repeat(64),{purpose:'import'}),{op:'get',args:{id:'a'.repeat(64),purpose:'import'}}],[()=>lib.get('b'),{op:'get',args:{id:'b'}}],
+    [()=>lib.publish({kind:'lesson',title:'t',data:{x:1},rights_confirmed:true,privacy_reviewed:true}),{op:'publish',args:{kind:'lesson',title:'t',data:{x:1},rights_confirmed:true,privacy_reviewed:true}}],
+    [()=>lib.withdraw('c'),{op:'withdraw',args:{id:'c'}}],[()=>lib.mine(),{op:'mine',args:{}}],[()=>lib.report('d','이유'),{op:'report',args:{id:'d',reason:'이유'}}]];
+  for(const [run,body] of calls){
+    assert.deepEqual(JSON.parse(JSON.stringify(await run())),{items:[]});
+    const {url,init}=requests.at(-1);
+    assert.equal(url,endpoint);assert.equal(init.method,'POST');assert.equal(init.credentials,'omit');
+    assert.equal(init.headers['Content-Type'],'application/json');assert.deepEqual(JSON.parse(init.body),body);
+  }
+  // Failures: the app code, status and message; no code from the server gives HTTP_<status>.
+  reply=()=>({ok:false,status:403,json:async()=>({error:'이 게임은 이 종류의 자료를 나눌 수 없습니다.',code:'GAME_CONTENT_SHARING_NOT_ALLOWED'})});
+  await assert.rejects(lib.publish({kind:'map'}),e=>Object.prototype.toString.call(e)==='[object Error]'&&e.code==='GAME_CONTENT_SHARING_NOT_ALLOWED'&&e.status===403&&e.message==='이 게임은 이 종류의 자료를 나눌 수 없습니다.');
+  reply=()=>({ok:false,status:404,json:async()=>({error:'찾을 수 없는 게임 경로입니다.'})});
+  await assert.rejects(lib.mine(),e=>e.code==='HTTP_404'&&e.status===404);
+  reply=()=>({ok:false,status:502,json:async()=>{throw SyntaxError('x');}});
+  await assert.rejects(lib.mine(),e=>e.code==='HTTP_502'&&e.status===502&&typeof e.message==='string');
+  reply=()=>{throw TypeError('Failed to fetch');};
+  await assert.rejects(lib.mine(),e=>e.code==='network'&&e.status===0);
+  const cyclic={};cyclic.self=cyclic;
+  await assert.rejects(lib.publish(cyclic),e=>e.code==='INVALID_REQUEST');
+  // No answer within 30 s: timeout, and the request is aborted.
+  let signal;reply=(url,init)=>{signal=init.signal;return new Promise(()=>{});};
+  timers.length=0;
+  const late=lib.mine();await Promise.resolve();await Promise.resolve();
+  const timer=timers.find(item=>item.ms===30000);assert.ok(timer,'30 s timer');timer.fn();
+  await assert.rejects(late,e=>e.code==='timeout'&&e.status===0);
+  assert.equal(signal.aborted,true);
+});

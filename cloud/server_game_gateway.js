@@ -3,6 +3,7 @@
 const http = require('node:http'), https = require('node:https');
 const {createStateSync,isStateRequired}=require('./server_game_state_sync');
 const {approvedPacks,launchAssets,clientScript}=require('./server_game_assets');
+const library=require('./server_game_library');
 const PREFIX = '/api/games/server-sessions/play/';
 const MAX_BODY = 16 * 1024 * 1024;
 const ALLOWED = new Set(['accept','accept-language','content-type','content-length','range','if-none-match','if-modified-since']);
@@ -27,13 +28,13 @@ function flag(ui,key){return !!ui&&typeof ui==='object'&&Object.prototype.hasOwn
 function sandboxTokens(ui){return [BASE_SANDBOX,...UI_SANDBOX.filter(([key])=>flag(ui,key)).map(([,token])=>token)].join(' ');}
 function frameAllow(ui){return flag(ui,'fullscreen')?UI_FULLSCREEN_ATTRS:'';}
 // Decide on the path the game server would see: fully decoded, lower case, empty and
-// "." segments removed, ".." applied, matrix parameters cut off.
-function isPrivatePath(path) {
+// "." segments removed, ".." applied, matrix parameters cut off. null when it cannot be decoded.
+function pathSegments(path) {
   let value=String(path).split('?')[0].split('#')[0];
   for(let n=0;;n++){
-    let next;try{next=decodeURIComponent(value);}catch{return true;}
+    let next;try{next=decodeURIComponent(value);}catch{return null;}
     if(next===value)break;
-    if(n>=8)return true;
+    if(n>=8)return null;
     value=next;
   }
   const parts=[];
@@ -43,7 +44,18 @@ function isPrivatePath(path) {
     if(part==='..'){parts.pop();continue;}
     parts.push(part);
   }
-  return parts[0]===PRIVATE_SEGMENT;
+  return parts;
+}
+function isPrivatePath(path) {
+  const parts=pathSegments(path);
+  return parts===null||parts[0]===PRIVATE_SEGMENT;
+}
+// GAME-S2: every spelling the game server would read as /__thinkgrow_library (case, encoding,
+// "//", ";", "..") is kept by the gateway. Only the exact path is ever answered; the other
+// spellings get the same 404 as /__thinkgrow/.
+function isLibraryPath(path) {
+  const parts=pathSegments(path);
+  return parts!==null&&parts[0]===library.LIBRARY_SEGMENT;
 }
 function route(value) {
   if (!value.startsWith(PREFIX)) return null;
@@ -64,15 +76,21 @@ function error(res, status, message) {
   return true;
 }
 function escape(value) {return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-// `packs` (GAME-V5) is the checked asset pack list; when it is empty the script is unchanged.
-function shim(prefix, context, packs=[]) {
+// `packs` (GAME-V5) is the checked asset pack list and `kinds` (GAME-S2) the checked content
+// sharing kinds; when both are empty the script is unchanged.
+function shim(prefix, context, packs=[], kinds=[]) {
   return `(()=>{const p=${JSON.stringify(prefix)},o=location.origin;window.ThinkgrowGame=${JSON.stringify({...context,base_path:prefix}).replace(/</g,'\\u003c')};
   function url(v){let s=String(v);if(s.startsWith(o+'/'))s=s.slice(o.length);if(s.startsWith('/')&&!s.startsWith('//')&&!s.startsWith(p+'/'))return p+s;return s;}
   const f=window.fetch;window.fetch=(v,i={})=>f(v instanceof Request?new Request(url(v.url),v):url(v),{...i,credentials:'omit'});
   const x=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u,...a){this.withCredentials=false;return x.call(this,m,url(u),...a);};
   const W=window.WebSocket;window.WebSocket=class extends W{constructor(u,...a){let s=String(u);if(s.startsWith('/'))s=o.replace(/^http/,'ws')+url(s);else if(s.startsWith(o.replace(/^http/,'ws')+'/'))s=o.replace(/^http/,'ws')+url(s.slice(o.replace(/^http/,'ws').length));super(s,...a);}};
   const E=window.EventSource;if(E)window.EventSource=class extends E{constructor(u,i={}){super(url(u),{...i,withCredentials:false});}};
-  })();`+(packs.length?clientScript(packs):'');
+  })();`+(packs.length?clientScript(packs):'')+(kinds.length?library.libraryClientScript(prefix,kinds):'');
+}
+// GAME-S2: content sharing kinds of an authorize result. Teacher sessions only; the app already
+// sends an empty list to students, this is a second check.
+function sharingKinds(ctx) {
+  return ctx&&ctx.context&&ctx.context.role==='teacher'?library.approvedKinds(ctx.content_sharing):[];
 }
 function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstream=false, authCacheMs=AUTH_CACHE_MS, authCacheMax=AUTH_CACHE_MAX, maxPipedBytes=MAX_PIPED_BYTES, now=Date.now, stateOptions={}}) {
   const activeSockets=new Set();
@@ -162,6 +180,33 @@ function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstrea
     }
     return result;
   }
+  // GAME-S2: <prefix>/__thinkgrow_library is answered here and never sent to the game server.
+  // Authorization comes first, as for every request. A game without content sharing (and every
+  // other spelling of the path) gets the same 404 as /__thinkgrow/, so a game cannot tell
+  // whether the feature exists. The app checks the session again for each request.
+  async function handleLibrary(req,res,target) {
+    let ctx;
+    try {
+      ctx=await authorize(req,target);
+      upstream(ctx);
+    } catch(e) {
+      const status=e.status||403;
+      return library.sendError(res,status,e.code||'ACCESS_DENIED',e.status?e.message:'게임 입장 경로를 확인해 주세요.');
+    }
+    if(!sharingKinds(ctx).length||target.path!==library.LIBRARY_PATH)return notFound(res);
+    if(req.method!=='POST')return library.sendError(res,405,'METHOD_NOT_ALLOWED','게임 자료 나눔은 POST 요청만 받습니다.');
+    const request=await library.readRequest(req,res);
+    if(!request)return true;
+    let result;
+    try {
+      result=await call('library',{session_id:target.id,session:target.session,op:request.op,args:request.args});
+    } catch(e) {
+      // The app's status, code and Korean message go to the game as they are.
+      if(e.status)return library.sendError(res,e.status,e.code||'HTTP_'+e.status,e.message);
+      return library.sendError(res,503,'GAME_CONTENT_SHARE_UNAVAILABLE','게임 자료 나눔을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    }
+    return library.sendJson(res,200,result);
+  }
   async function handle(req,res) {
     if(req.url.split('?')[0]==='/server-game-launch') {
       try {
@@ -200,6 +245,7 @@ function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstrea
         res.writeHead(204,{'Access-Control-Allow-Origin':'null','Access-Control-Allow-Credentials':'true',
           'Access-Control-Allow-Methods':'GET, HEAD, POST, PUT, PATCH, DELETE','Access-Control-Allow-Headers':'Content-Type, Range','Vary':'Origin'});res.end();return true;
       }
+      if(isLibraryPath(target.path))return await handleLibrary(req,res,target);
       const ctx=await authorize(req,target),destination=upstream(ctx);
       // Checked after authorization, so an unauthorized or switched-off request answers exactly as before.
       if(isPrivatePath(target.path))return notFound(res);
@@ -207,7 +253,7 @@ function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstrea
       if(Number(req.headers['content-length']||0)>MAX_BODY)return error(res,413,'요청이 너무 큽니다.');
       if(target.path.split('?')[0]==='/__thinkgrow_gateway.js'){
         res.writeHead(200,{'Content-Type':'application/javascript','Cache-Control':'no-store','Access-Control-Allow-Origin':'null','Access-Control-Allow-Credentials':'true'});
-        res.end(shim(target.prefix,ctx.context,approvedPacks(ctx.asset_packs,allowLocalUpstream)));return true;
+        res.end(shim(target.prefix,ctx.context,approvedPacks(ctx.asset_packs,allowLocalUpstream),sharingKinds(ctx)));return true;
       }
       const transport=destination.protocol==='https:'?https:http;
       let restoreNeeded=false;
@@ -227,7 +273,7 @@ function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstrea
               if(type.includes('text/html')) {
                 value=value.replace(/((?:src|href|action)=["'])\/(?!\/)/gi,'$1'+target.prefix+'/');
                 value=value.replace(/<script\b([^>]*\bsrc=[^>]*)>/gi,(match,attrs)=>/\bcrossorigin\s*=/i.test(attrs)?match:'<script crossorigin="anonymous"'+attrs+'>');
-                const boot='<script>'+shim(target.prefix,ctx.context,approvedPacks(ctx.asset_packs,allowLocalUpstream))+'</script>';
+                const boot='<script>'+shim(target.prefix,ctx.context,approvedPacks(ctx.asset_packs,allowLocalUpstream),sharingKinds(ctx))+'</script>';
                 value=/<head(?:\s[^>]*)?>/i.test(value)?value.replace(/<head(?:\s[^>]*)?>/i,m=>m+boot):boot+value;
               }else if(type.includes('text/css'))value=value.replace(/url\((['"]?)\/(?!\/)/g,'url($1'+target.prefix+'/').replace(/(@import\s*['"])\/(?!\/)/g,'$1'+target.prefix+'/');
               else value=value.replace(/((?:from\s*|import\s*)['"])\/(?!\/)/g,'$1'+target.prefix+'/').replace(/(\bimport\s*\(\s*['"])\/(?!\/)/g,'$1'+target.prefix+'/');
@@ -250,7 +296,7 @@ function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstrea
     try {
       const target=route(req.url),ctx=await authorize(req,target),destination=upstream(ctx);
       if(!target||!['null',origin].includes(req.headers.origin))throw Error('Forbidden');
-      if(isPrivatePath(target.path)){socket.end('HTTP/1.1 404 Not Found\r\nConnection: close\r\n\r\n');return;}
+      if(isPrivatePath(target.path)||isLibraryPath(target.path)){socket.end('HTTP/1.1 404 Not Found\r\nConnection: close\r\n\r\n');return;}
       const h=headers(req,ctx,destination,true);h.connection='Upgrade';h.upgrade='websocket';
       const proxy=(destination.protocol==='https:'?https:http).request(destination,{path:target.path,headers:h,timeout:10000});
       proxy.on('upgrade',(response,peer,upstreamHead)=>{
@@ -269,4 +315,4 @@ function createServerGameGateway({call, origin, hostingOrigin, allowLocalUpstrea
   }
   return {handle,upgrade,matches:value=>value.startsWith(PREFIX),close:()=>{stateSync.close();cache.clear();pending.clear();for(const socket of activeSockets)socket.destroy();}};
 }
-module.exports={createServerGameGateway,route,isPrivatePath,sandboxTokens,frameAllow};
+module.exports={createServerGameGateway,route,isPrivatePath,isLibraryPath,sandboxTokens,frameAllow};

@@ -16,15 +16,18 @@ Security Invariants:
 from __future__ import annotations
 
 import base64
+from collections import deque
 from datetime import datetime, timezone
 import hashlib
 import hmac
 import json
+import logging
 import os
 import re
 import secrets
+import threading
 import time
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Callable, Dict, List, Optional, Set, Tuple
 import unicodedata
 import uuid
 from urllib.parse import urlsplit
@@ -32,8 +35,8 @@ from urllib.parse import urlsplit
 from .identity import IdentityError, grant_is_active
 from .marketplace_payments import require_marketplace_access
 from .server_game_package import (asset_pack_reasons, inspect_server_package, is_asset_pack_id, is_asset_pack_version,
-                                  load_asset_pack_config, normalize_asset_packs, normalize_identity,
-                                  normalize_ui, parse_asset_pack_config)
+                                  load_asset_pack_config, normalize_asset_packs, normalize_content_sharing,
+                                  normalize_identity, normalize_ui, parse_asset_pack_config)
 from .server_game_build import cleanup_build_context, prepare_build, verified_image
 from .server_game_cloud import ready_service, runtime_identity_token, v2_service
 
@@ -68,6 +71,14 @@ DEFAULT_TICKET_TTL_SECONDS = 300  # 5 minutes
 # The name a game server receives (x-thinkgrow-context display_name) is cut to this length.
 DISPLAY_NAME_MAX_LENGTH = 40
 TEACHER_ALIAS = "선생님"
+# GAME-S2: requests a game screen may make to teacher content sharing through the gateway.
+LIBRARY_OPS = ("list", "get", "publish", "withdraw", "mine", "report")
+LIBRARY_PUBLISH_KEYS = ("kind", "title", "description", "subject", "grade_band", "tags", "data",
+                        "rights_confirmed", "privacy_reviewed")
+LIBRARY_REQUESTS_PER_MINUTE = 60
+LIBRARY_RATE_MAX_SESSIONS = 5000
+
+_LOGGER = logging.getLogger(__name__)
 
 
 def _safe_id(value: Any, label: str) -> str:
@@ -310,6 +321,10 @@ class ServerGameService:
         # Safe-by-default: Explicitly passed session_secret takes precedence;
         # otherwise dynamic lookup from environment. Never fall back to an insecure hardcoded secret.
         self._session_secret = session_secret
+        # GAME-S2 per-session request window (tests replace the clock).
+        self._library_hits: Dict[str, Any] = {}
+        self._library_lock = threading.Lock()
+        self._library_clock = time.monotonic
 
     def _get_session_secret(self) -> str:
         if self._session_secret is not None:
@@ -1016,6 +1031,13 @@ class ServerGameService:
                 "학생 실명을 받는 게임(permissions.identity: display_name)은 운영자가 제출한 게임만 승인할 수 있습니다. "
                 "제작자에게 alias로 바꿔 다시 제출해 달라고 알려 주세요.",
                 409, "SERVER_GAME_IDENTITY_OPERATOR_ONLY")
+        # GAME-S2: teacher-to-teacher content sharing is granted on the same terms as real names.
+        content_sharing = normalize_content_sharing(manifest_permissions.get("content_sharing"))
+        if content_sharing and not self._is_platform_operator(doc.get("owner_id")):
+            raise IdentityError(
+                "교사들 사이에 게임 자료를 나누는 게임(permissions.content_sharing)은 운영자가 제출한 게임만 승인할 수 있습니다. "
+                "제작자에게 content_sharing을 빼고 다시 제출해 달라고 알려 주세요.",
+                409, "SERVER_GAME_CONTENT_SHARING_OPERATOR_ONLY")
         asset_packs = self._approvable_asset_packs(manifest.get("asset_packs"))
 
         approval_record = {
@@ -1034,6 +1056,10 @@ class ServerGameService:
                             "identity": identity_mode, "ui": normalize_ui(manifest.get("ui")),
                             "asset_packs": asset_packs},
         }
+        # Only a game that uses sharing gets the key, so other approval records stay as before.
+        approval_record["permissions"].pop("content_sharing", None)
+        if content_sharing:
+            approval_record["permissions"]["content_sharing"] = content_sharing
 
         updates = {
             "status": "approved",
@@ -1292,6 +1318,8 @@ class ServerGameService:
             "ui": normalize_ui(approved_permissions.get("ui")),
             # [{id, version}] from the approval record. The bucket address is looked up at run time.
             "asset_packs": normalize_asset_packs(approved_permissions.get("asset_packs")),
+            # GAME-S2: kinds this game may share, from the approval record (read by game_content_shares).
+            "content_sharing": normalize_content_sharing(approved_permissions.get("content_sharing")),
             # From the approved manifest (pinned by manifest_hash). The room snapshot copies it.
             "storage": _storage_flags(manifest.get("storage")),
             # Asking again for the version that is already installed must not turn "previous" into the
@@ -1865,7 +1893,8 @@ class ServerGameService:
         return {"session_id": claims["ticket_id"], "session": session, "entry": entry, "ttl": 3600,
                 "role": claims.get("role"), "class_id": claims.get("class_id"),
                 "ui": normalize_ui(runtime.get("ui")),
-                "asset_packs": self._runtime_asset_packs(runtime)}
+                "asset_packs": self._runtime_asset_packs(runtime),
+                "content_sharing": self._runtime_content_sharing(runtime, claims.get("role"))}
 
     @staticmethod
     def _alias(role: Any, run_id: Any, actor_id: Any) -> str:
@@ -1903,11 +1932,15 @@ class ServerGameService:
             return alias
         return self._clean_display_name(self._real_name(claims["actor_id"], claims["role"])) or alias
 
-    def authorize_gateway(self, payload):
+    def _gateway_session(self, payload: Any) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+        """The stored claims and the live room snapshot of one gateway session, checked again."""
         if not self._is_server_games_enabled():
             raise IdentityError("서버형 게임 실행이 중지되었습니다.", 403, "SERVER_GAMES_DISABLED")
+        if not isinstance(payload, dict):
+            raise IdentityError("게임 연결을 확인해 주세요.", 401, "GAME_SESSION_INVALID")
         session_id, token = payload.get("session_id", ""), payload.get("session", "")
-        if not re.fullmatch(r"[a-f0-9]{32}", session_id) or not isinstance(token, str) or len(token) > 100:
+        if (not isinstance(session_id, str) or not re.fullmatch(r"[a-f0-9]{32}", session_id)
+                or not isinstance(token, str) or len(token) > 100):
             raise IdentityError("게임 연결을 확인해 주세요.", 401, "GAME_SESSION_INVALID")
         snap = self.db.collection("serverGameSessions").document(session_id).get()
         claims = snap.to_dict() if snap.exists else {}
@@ -1918,6 +1951,23 @@ class ServerGameService:
         _, runtime = self._live_runtime(actor, claims["game_id"], claims["class_id"], claims["room_code"], claims["run_id"])
         if runtime["image_digest"] != claims["image_digest"]:
             raise IdentityError("실행 버전이 다릅니다.", 403, "GAME_VERSION_MISMATCH")
+        return claims, runtime
+
+    def _runtime_content_sharing(self, runtime: Dict[str, Any], role: Any) -> List[str]:
+        """Kinds a session may share (GAME-S2): teachers only, and only kinds that both the
+        room snapshot and the current approval record allow (the same double check as real names)."""
+        if role != "teacher":
+            return []
+        pinned = normalize_content_sharing(runtime.get("content_sharing"))
+        if not pinned:
+            return []
+        _, source = self._load_submission(runtime.get("submission_id", ""))
+        approved = normalize_content_sharing(
+            ((source.get("approval") or {}).get("permissions") or {}).get("content_sharing"))
+        return [kind for kind in pinned if kind in approved]
+
+    def authorize_gateway(self, payload):
+        claims, runtime = self._gateway_session(payload)
         origin = runtime.get("cloud_run_url", "")
         parsed = urlsplit(origin)
         if parsed.scheme != "https" or not (parsed.hostname or "").endswith(".run.app") or parsed.path or parsed.query or parsed.port or parsed.username or parsed.password:
@@ -1929,7 +1979,106 @@ class ServerGameService:
         return {"origin": origin, "id_token": self.runtime_token_provider(origin),
                 "context": context, "ui": normalize_ui(runtime.get("ui")),
                 "state": self._state_grant(runtime, claims),
-                "asset_packs": self._runtime_asset_packs(runtime)}
+                "asset_packs": self._runtime_asset_packs(runtime),
+                "content_sharing": self._runtime_content_sharing(runtime, claims["role"])}
+
+    def library_gateway(self, payload: Any, shares_provider: Callable[[], Any]) -> Dict[str, Any]:
+        """GAME-S2: one content-sharing request from a game screen, forwarded by the gateway.
+
+        The gateway's word is never trusted: the session is checked again here, the teacher and
+        the game come from that session, and ``args.game_id`` is always replaced.
+        """
+        if not isinstance(payload, dict):
+            raise IdentityError("요청 형식을 확인해 주세요.", 400, "INVALID_REQUEST")
+        op, args = payload.get("op"), payload.get("args")
+        if args is None:
+            args = {}
+        if op not in LIBRARY_OPS or not isinstance(args, dict):
+            raise IdentityError("요청 형식을 확인해 주세요.", 400, "INVALID_REQUEST")
+        claims, runtime = self._gateway_session(payload)
+        if claims.get("role") != "teacher":
+            raise IdentityError("게임 자료 나눔은 교사만 이용할 수 있습니다.", 403, "TEACHER_REQUIRED")
+        kinds = self._runtime_content_sharing(runtime, "teacher")
+        game_id = runtime.get("source_module_id")
+        if not kinds or not isinstance(game_id, str) or not game_id:
+            raise IdentityError("찾을 수 없는 게임 경로입니다.", 404, "NOT_FOUND")
+        self._library_rate_check(payload["session_id"])
+        actor = {"id": claims["actor_id"], "role": "teacher",
+                 "name": self._clean_display_name(self._real_name(claims["actor_id"], "teacher"))}
+        shares = shares_provider()
+        try:
+            return self._library_call(shares, actor, game_id, kinds, op, args)
+        except IdentityError:
+            raise
+        except Exception as error:
+            _LOGGER.error("server_game_library_failed op=%s error_type=%s", op, type(error).__name__)
+            raise IdentityError("게임 자료 나눔을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.",
+                                503, "GAME_CONTENT_SHARE_UNAVAILABLE") from error
+
+    def _library_rate_check(self, session_id: str) -> None:
+        """At most LIBRARY_REQUESTS_PER_MINUTE requests per session in any 60 seconds (per process)."""
+        now = self._library_clock()
+        with self._library_lock:
+            if len(self._library_hits) > LIBRARY_RATE_MAX_SESSIONS:
+                for key in [key for key, hits in self._library_hits.items() if not hits or now - hits[-1] >= 60]:
+                    del self._library_hits[key]
+            hits = self._library_hits.setdefault(session_id, deque())
+            while hits and now - hits[0] >= 60:
+                hits.popleft()
+            if len(hits) >= LIBRARY_REQUESTS_PER_MINUTE:
+                raise IdentityError("게임 자료 나눔 요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
+                                    429, "GAME_CONTENT_RATE_LIMITED")
+            hits.append(now)
+
+    def _library_share_of_game(self, share_id: Any, game_id: str, kinds: List[str]) -> str:
+        """The share id, when that share belongs to this game and an allowed kind; 404 otherwise."""
+        from .game_content_shares import COLLECTION, SHARE_ID_RE, _not_found
+        if not isinstance(share_id, str) or not SHARE_ID_RE.fullmatch(share_id):
+            raise _not_found()
+        snap = self.db.collection(COLLECTION).document(share_id).get()
+        share = (snap.to_dict() or {}) if snap.exists else {}
+        if share.get("game_id") != game_id or share.get("kind") not in kinds:
+            raise _not_found()
+        return share_id
+
+    def _library_call(self, shares: Any, actor: Dict[str, Any], game_id: str, kinds: List[str],
+                      op: str, args: Dict[str, Any]) -> Dict[str, Any]:
+        from .game_content_shares import _not_found
+        not_allowed = IdentityError("이 게임은 이 종류의 자료를 나눌 수 없습니다.", 403,
+                                    "GAME_CONTENT_SHARING_NOT_ALLOWED")
+        if op == "publish":
+            if args.get("kind") not in kinds:
+                raise not_allowed
+            item = {key: args[key] for key in LIBRARY_PUBLISH_KEYS if key in args}
+            item["game_id"] = game_id
+            return shares.publish(actor, item)
+        if op == "list":
+            kind = args.get("kind")
+            if kind not in (None, "") and kind not in kinds:
+                raise not_allowed
+            query = {key: args[key] for key in ("q", "subject", "grade_band", "cursor") if key in args}
+            query["game_id"] = game_id
+            if kind or len(kinds) == 1:
+                query["kind"] = kind or kinds[0]
+            result = shares.list(actor, query)
+            items = [row for row in result.get("items") or [] if row.get("game_id") == game_id
+                     and row.get("kind") in kinds]
+            return {**result, "items": items}
+        if op == "mine":
+            result = shares.mine(actor, {"game_id": game_id})
+            items = [row for row in result.get("items") or [] if row.get("game_id") == game_id
+                     and row.get("kind") in kinds]
+            return {**result, "items": items}
+        share_id = self._library_share_of_game(args.get("id"), game_id, kinds)
+        if op == "get":
+            row = shares.get(actor, share_id, args.get("purpose") or "")
+            # Checked again on the answer: a share of another game is never handed over.
+            if row.get("game_id") != game_id or row.get("kind") not in kinds:
+                raise _not_found()
+            return row
+        if op == "withdraw":
+            return shares.withdraw(actor, {"id": share_id})
+        return shares.report(actor, share_id, {"reason": args.get("reason")})
 
     def _approvable_asset_packs(self, value: Any) -> List[Dict[str, str]]:
         """The manifest's asset packs, each of which must be in the server setting right now."""

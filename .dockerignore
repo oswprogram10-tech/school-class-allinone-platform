@@ -127,6 +127,7 @@
 !cloud/server_game_gateway.js
 !cloud/server_game_state_sync.js
 !cloud/server_game_assets.js
+!cloud/server_game_library.js
 !cloud/asset_packs.json
 !cloud/run-server-game.template.yaml
 !서버/
