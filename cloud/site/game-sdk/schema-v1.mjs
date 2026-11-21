@@ -7,6 +7,229 @@ export default {
    "type": "object",
    "x-maxJsonBytes": 4096
   },
+  "check-data.schema.json": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "additionalProperties": false,
+   "properties": {
+    "correct": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "correct"
+   ],
+   "title": "reply data of check: whether the two cards are a pair",
+   "type": "object"
+  },
+  "check.schema.json": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "pattern": "^[A-Za-z0-9_-]{1,64}$",
+     "type": "string"
+    },
+    "payload": {
+     "additionalProperties": false,
+     "properties": {
+      "itemId": {
+       "pattern": "^[A-Za-z0-9_-]{1,128}$",
+       "type": "string"
+      },
+      "leftId": {
+       "pattern": "^[A-Za-z0-9_-]{1,128}$",
+       "type": "string"
+      },
+      "rightId": {
+       "pattern": "^[A-Za-z0-9_-]{1,128}$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "itemId",
+      "leftId",
+      "rightId"
+     ],
+     "type": "object"
+    },
+    "sdk": {
+     "const": "thinkgrow"
+    },
+    "type": {
+     "const": "check"
+    },
+    "v": {
+     "const": 1
+    }
+   },
+   "required": [
+    "sdk",
+    "v",
+    "id",
+    "type",
+    "payload"
+   ],
+   "title": "game -> shell: is this a right pair of a matching item? The shell (server) decides (permission: content)",
+   "type": "object",
+   "x-maxJsonBytes": 65536
+  },
+  "content-data.schema.json": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "additionalProperties": false,
+   "properties": {
+    "set": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "additionalProperties": false,
+       "properties": {
+        "id": {
+         "pattern": "^[A-Za-z0-9_-]{1,128}$",
+         "type": "string"
+        },
+        "items": {
+         "items": {
+          "additionalProperties": false,
+          "description": "One matching item. The left and right ids do not tell which cards belong together.",
+          "properties": {
+           "id": {
+            "pattern": "^[A-Za-z0-9_-]{1,128}$",
+            "type": "string"
+           },
+           "left": {
+            "items": {
+             "additionalProperties": false,
+             "properties": {
+              "id": {
+               "pattern": "^[A-Za-z0-9_-]{1,128}$",
+               "type": "string"
+              },
+              "text": {
+               "maxLength": 500,
+               "minLength": 1,
+               "type": "string"
+              }
+             },
+             "required": [
+              "id",
+              "text"
+             ],
+             "type": "object"
+            },
+            "maxItems": 8,
+            "minItems": 2,
+            "type": "array"
+           },
+           "pairCount": {
+            "description": "how many pairs the item has (cards without a partner may be among left and right); not which ones",
+            "maximum": 8,
+            "minimum": 1,
+            "type": "integer"
+           },
+           "right": {
+            "items": {
+             "additionalProperties": false,
+             "properties": {
+              "id": {
+               "pattern": "^[A-Za-z0-9_-]{1,128}$",
+               "type": "string"
+              },
+              "text": {
+               "maxLength": 500,
+               "minLength": 1,
+               "type": "string"
+              }
+             },
+             "required": [
+              "id",
+              "text"
+             ],
+             "type": "object"
+            },
+            "maxItems": 8,
+            "minItems": 2,
+            "type": "array"
+           },
+           "title": {
+            "maxLength": 200,
+            "type": "string"
+           },
+           "type": {
+            "const": "matching"
+           }
+          },
+          "required": [
+           "id",
+           "type",
+           "title",
+           "pairCount",
+           "left",
+           "right"
+          ],
+          "type": "object"
+         },
+         "maxItems": 30,
+         "minItems": 1,
+         "type": "array"
+        },
+        "title": {
+         "maxLength": 100,
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "title",
+        "items"
+       ],
+       "type": "object"
+      }
+     ]
+    }
+   },
+   "required": [
+    "set"
+   ],
+   "title": "reply data of content: the teacher's content set (answers left out), or null when the teacher chose none",
+   "type": "object",
+   "x-maxJsonBytes": 65536
+  },
+  "content.schema.json": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "pattern": "^[A-Za-z0-9_-]{1,64}$",
+     "type": "string"
+    },
+    "payload": {
+     "additionalProperties": false,
+     "properties": {},
+     "type": "object"
+    },
+    "sdk": {
+     "const": "thinkgrow"
+    },
+    "type": {
+     "const": "content"
+    },
+    "v": {
+     "const": 1
+    }
+   },
+   "required": [
+    "sdk",
+    "v",
+    "id",
+    "type",
+    "payload"
+   ],
+   "title": "game -> shell: ask for the teacher's content set of this run (permission: content)",
+   "type": "object",
+   "x-maxJsonBytes": 65536
+  },
   "end.schema.json": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "additionalProperties": false,
@@ -606,10 +829,11 @@ export default {
       "enum": [
        "result",
        "progress",
-       "save"
+       "save",
+       "content"
       ]
      },
-     "maxItems": 3,
+     "maxItems": 4,
      "type": "array",
      "uniqueItems": true
     },
@@ -646,6 +870,20 @@ export default {
   },
   "major": 1,
   "messages": {
+   "check": {
+    "from": "game",
+    "permission": "content",
+    "reply": true,
+    "replyData": "check-data.schema.json",
+    "schema": "check.schema.json"
+   },
+   "content": {
+    "from": "game",
+    "permission": "content",
+    "reply": true,
+    "replyData": "content-data.schema.json",
+    "schema": "content.schema.json"
+   },
    "end": {
     "from": "shell",
     "permission": null,
@@ -720,6 +958,6 @@ export default {
    }
   },
   "protocol": "thinkgrow",
-  "sdkVersion": "1.0.0"
+  "sdkVersion": "1.1.0"
  }
 };
