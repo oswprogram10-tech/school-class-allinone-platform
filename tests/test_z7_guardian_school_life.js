@@ -333,6 +333,63 @@ test('teacher attendance: when notices cannot be loaded the rest of the screen s
   assert.equal(selects(h).length, 2, 'the attendance table is still there');
 });
 
+async function overrideHome(page, patch) {
+  await page.route('**/api/essay/guardian/home*', async route => {
+    const response = await route.fetch();
+    const body = await response.json();
+    await route.fulfill({ response, json: patch(body) });
+  });
+  await page.reload();
+  await page.locator('[data-sl-block], #guardian-name').first().waitFor({ state: 'attached', timeout: 15000 });
+}
+
+test('PC: the empty top band is removed with one child only; two children keep it', async () => {
+  await withPortal(async ({ page }) => {
+    assert.equal(await page.evaluate(() => document.body.classList.contains('gp-one-kid')), false, 'two children: no class');
+    assert.equal(await page.locator('.gp-top').isVisible(), true);
+    await overrideHome(page, body => ({ ...body, links: body.links.slice(0, 1) }));
+    await page.waitForFunction(() => document.body.classList.contains('gp-one-kid'));
+    assert.equal(await page.locator('.gp-top').isVisible(), false, 'band hidden on PC');
+    assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById('gp-deck')).top), '0px');
+  });
+});
+
+test('PC: the band stays on a phone-width screen even with one child', async () => {
+  await withPortal(async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await overrideHome(page, body => ({ ...body, links: body.links.slice(0, 1) }));
+    await page.waitForFunction(() => document.body.classList.contains('gp-one-kid'));
+    assert.equal(await page.locator('.gp-top').isVisible(), true, 'phone keeps the logo band');
+  });
+});
+
+test('me: guardian name is big, email small; empty name falls back; markup is shown as text', async () => {
+  await withPortal(async ({ page }) => {
+    const read = () => page.evaluate(() => ({
+      name: document.getElementById('guardian-name').textContent,
+      html: document.getElementById('guardian-name').innerHTML,
+      av: document.querySelector('.gp-av-me').textContent,
+      email: document.getElementById('guardian-email').textContent,
+      nameSize: parseFloat(getComputedStyle(document.getElementById('guardian-name')).fontSize),
+      emailSize: parseFloat(getComputedStyle(document.getElementById('guardian-email')).fontSize),
+    }));
+    let got = await read();
+    assert.equal(got.name, '보호자');
+    assert.equal(got.email, 'parent@example.test');
+    assert.ok(got.nameSize > got.emailSize, 'name larger than email');
+    await overrideHome(page, body => ({ ...body, guardian: { ...body.guardian, name: '' } }));
+    await page.waitForFunction(() => document.getElementById('guardian-name').textContent === '보호자');
+    assert.equal((await read()).av, '보');
+    await page.unroute('**/api/essay/guardian/home*');
+    await overrideHome(page, body => ({ ...body, guardian: { ...body.guardian, name: '<b>박민수</b>' } }));
+    await page.waitForFunction(() => document.getElementById('guardian-name').textContent.includes('박민수'));
+    got = await read();
+    assert.equal(got.name, '<b>박민수</b>');
+    assert.ok(!got.html.includes('<b>'), 'no real tag was created');
+    assert.equal(got.av, '<');
+  });
+});
+
 test('colour rule: the teacher module and the guardian styles add no hex or rgb colours of their own', () => {
   const teacher = fs.readFileSync(path.join(root, 'cloud/site/cloud-attendance-teacher-ui.js'), 'utf8');
   assert.equal(/#[0-9a-fA-F]{3,8}\b/.test(teacher), false);

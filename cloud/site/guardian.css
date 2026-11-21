@@ -212,7 +212,8 @@ button.secondary:hover { background: var(--tg-surface-2); }
 /* 내 정보 */
 .welcome-row { display: flex; gap: 16px; align-items: center; }
 .welcome-row p { margin: 0; }
-.welcome-row #guardian-email { font-weight: 700; font-size: var(--tg-text-lg); }
+.welcome-row #guardian-name { font-weight: 700; font-size: var(--tg-text-lg); }
+.welcome-row #guardian-email { font-weight: 400; font-size: var(--tg-text-sm); color: var(--tg-text-muted); }
 .gp-av-me { width: 56px; height: 56px; font-size: 20px; }
 .gp-link-row { display: flex; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--tg-line); }
 .gp-link-row .gp-av { width: 38px; height: 38px; }
@@ -260,6 +261,8 @@ footer { margin-top: 16px; font-size: 13px; color: var(--tg-text-muted); }
 /* ---------- 데스크톱 ---------- */
 @media (min-width: 960px) {
   :root { --gp-top-h: 72px; }
+  body.gp-one-kid { --gp-top-h: 0px; }
+  body.gp-one-kid .gp-top { display: none; }
   .gp-top { left: var(--gp-rail); padding: 0 40px; justify-content: flex-end; }
   .gp-top .brand { display: none; }
   .gp-rail { display: flex; flex-direction: column; position: fixed; z-index: 31; left: 0; top: 0; bottom: 0; width: var(--gp-rail); padding: 28px 24px; border-right: 1.5px solid var(--tg-text); background: var(--tg-bg); }

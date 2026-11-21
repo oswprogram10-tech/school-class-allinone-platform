@@ -210,6 +210,7 @@
     pick.replaceChildren();
     const links = home?.links || [];
     box.classList.toggle('many', links.length >= 3);
+    document.body.classList.toggle('gp-one-kid', links.length < 2);
     if (links.length < 2) return;
     const all = button('모두 보기', 'gp-kid all');
     all.setAttribute('aria-pressed', String(state.kid === 'all'));
@@ -726,7 +727,11 @@
   /* ---------- 05 내 정보 ---------- */
   function renderMe() {
     mePanel.querySelector('[data-head="me"]').replaceChildren(head(4, ['내 ', mark('보호자 포털', 'p')], ''));
+    const guardianName = String(home?.guardian?.name || '').trim() || '보호자';
+    $('guardian-name').textContent = guardianName;
     $('guardian-email').textContent = home?.guardian?.email || '';
+    const meAv = mePanel.querySelector('.gp-av-me');
+    if (meAv) meAv.textContent = Array.from(guardianName)[0] || '보';
     const root = $('me-children');
     root.replaceChildren();
     if (!home?.links?.length) root.append(node('p', '아직 자녀 연결 요청이 없습니다. 담당 교사에게 연결 초대를 요청해 주세요.', 'empty-state'));

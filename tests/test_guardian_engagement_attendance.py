@@ -639,6 +639,24 @@ class GuardianPortalHomeTests(SyntheticBase):
         self.assertEqual([link["class_id"] for link in home["links"]], ["class_1"])
         self.assertEqual(home["links"][0]["reports"][0]["summary"], "1반 공유 요약")
 
+    def test_home_guardian_name_comes_from_link_signup_name(self):
+        self.identity.settings = SimpleNamespace(onboarding_required=True)
+        self._approve_owner("teacher_1")
+        home = self.portal_service.home(self.guardian_1)
+        self.assertEqual(home["guardian"]["name"], "보호자 link_active")
+
+    def test_home_guardian_name_falls_back_when_link_name_missing_or_blank(self):
+        self.identity.settings = SimpleNamespace(onboarding_required=True)
+        self._approve_owner("teacher_1")
+        links = self.db.collection("guardianLinks")
+        links.document("link_active").update({"guardian_name": "   "})
+        for doc in links.where("guardian_uid", "==", "guardian_1").stream():
+            links.document(doc.id).update({"guardian_name": "   "})
+        self.assertEqual(self.portal_service.home(self.guardian_1)["guardian"]["name"], "보호자 하나")
+        for doc in links.where("guardian_uid", "==", "guardian_1").stream():
+            links.document(doc.id).update({"guardian_name": None})
+        self.assertEqual(self.portal_service.home(self.guardian_1)["guardian"]["name"], "보호자 하나")
+
     def test_home_route_returns_only_the_approved_class(self):
         self.identity.settings = SimpleNamespace(onboarding_required=True)
         self._approve_owner("teacher_2")
