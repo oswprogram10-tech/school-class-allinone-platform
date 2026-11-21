@@ -778,8 +778,11 @@ class GuardianPortalService:
 
     def home(self, guardian):
         links = []
+        found_name = ""
         for snap in self.db.collection("guardianLinks").where("guardian_uid", "==", guardian["id"]).stream():
             row = snap.to_dict() or {}
+            if not found_name:
+                found_name = str(row.get("guardian_name") or "").strip()
             if row.get("status") not in {"pending", "active"}:
                 continue
             class_snap = self.db.collection("classes").document(row.get("class_id", "")).get()
@@ -837,5 +840,5 @@ class GuardianPortalService:
                 link["wellbeing_summaries"] = wellbeing[:6]
             links.append(link)
         links.sort(key=lambda item: (item["status"] != "active", item["student_name"], item["class_name"]))
-        return {"guardian": {"name": guardian.get("name", "보호자"), "email": guardian.get("login", "")},
+        return {"guardian": {"name": found_name or guardian.get("name", "보호자"), "email": guardian.get("login", "")},
                 "links": links}
