@@ -137,8 +137,13 @@
     form.append(labelled('투표 제목', title), labelled('설명', description), labelled('선택지', optionsText), multipleLabel,
       button('새 투표 열기', async () => {
         const options = optionsText.value.split('\n').map(line => line.trim()).filter(Boolean);
-        if (!title.value.trim()) throw new Error('투표 제목을 적어 주세요.');
-        if (options.length < 2 || options.length > 20) throw new Error('선택지는 2개에서 20개까지 적어 주세요.');
+        // 칸 아래 안내로 알리고, 도우미가 없거나 칸이 화면에 없으면 기존처럼 오류로 알린다.
+        const hint = (input, message) => {
+          if (typeof appFieldError === 'function' && appFieldError(input, message)) return;
+          throw new Error(message);
+        };
+        if (!title.value.trim()) { hint(title, '투표 제목을 적어 주세요.'); return; }
+        if (options.length < 2 || options.length > 20) { hint(optionsText, '선택지는 2개에서 20개까지 적어 주세요.'); return; }
         await callVote('/api/vote/create', {class_id: forClass, title: title.value, description: description.value,
           options, allow_multiple: multiple.checked});
         notice('새 투표를 열었습니다.');

@@ -133,14 +133,21 @@
       (Array.isArray(assignments) ? assignments : []).filter(a => a.class_id === roomId
         && !a.student_id && a.status === 'published').forEach(a =>
         option(assignmentSelect, a.id, a.problem_title || a.title || '과제'));
+      // 고를 과제가 하나뿐이면 미리 골라 둔다. 빈 "과제를 선택해 주세요" 항목은 그대로 남는다.
+      if (assignmentSelect.children.length === 2) assignmentSelect.value = assignmentSelect.children[1].value;
     }
     refreshAssignmentOptions();
 
     const actButtons = el('div', null, {className:'focus-actions'});
+    // 칸 아래 안내로 알리고, 옛 번들처럼 도우미가 없거나 칸이 화면에 없으면 알림창으로 대신한다.
+    const fieldHint = (input, message) => {
+      if (typeof appFieldError === 'function' && appFieldError(input, message)) return;
+      appAlert(message);
+    };
     const startBtn = button('수업 집중 모드 시작', async () => {
       const t = titleInput.value.trim();
-      if (typeSelect.value === 'assignment' && !assignmentSelect.value) { appAlert('과제를 선택해 주세요.'); return; }
-      if (typeSelect.value !== 'assignment' && !t) { appAlert('활동 제목을 입력해 주세요.'); return; }
+      if (typeSelect.value === 'assignment' && !assignmentSelect.value) { fieldHint(assignmentSelect, '과제를 선택해 주세요.'); return; }
+      if (typeSelect.value !== 'assignment' && !t) { fieldHint(titleInput, '활동 제목을 입력해 주세요.'); return; }
       try {
         await api('focus-session-start', {
           class_id: roomId,

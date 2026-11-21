@@ -756,7 +756,10 @@ const CloudLearningUI = (() => {
     COURSE_GRADE_BAND_OPTIONS.forEach(value=>gradeChoices.append(el('option',null,{value})));
     createBox.append(subjectChoices,gradeChoices);
     createBox.append(button('수업 만들기',async()=>{
-      if(!newTitle.value.trim()) throw new Error('수업 이름을 입력해 주세요.');
+      if(!newTitle.value.trim()){
+        if(typeof appFieldError==='function'&&appFieldError(newTitle,'수업 이름을 입력해 주세요.')) return;
+        throw new Error('수업 이름을 입력해 주세요.');
+      }
       const result=await api('course-plan-create',{
         title:newTitle.value.trim(),subject:newSubject.value.trim(),grade_band:newGrade.value.trim()
       });

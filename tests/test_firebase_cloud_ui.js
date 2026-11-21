@@ -38,8 +38,18 @@ class Element {
   querySelector(selector) { return this.querySelectorAll(selector)[0]||null; }
   contains(other) { return this===other||this.children.some(child=>child.contains(other)); }
   setAttribute(key,value) { this[key]=value; }
-  addEventListener() {}
+  getAttribute(key) { return this[key]===undefined?null:this[key]; }
+  removeAttribute(key) { delete this[key]; }
+  get parentNode() { return this.parentElement||null; }
+  get nextSibling() { const list=this.parentElement?.children||[]; return list[list.indexOf(this)+1]||null; }
+  get previousSibling() { const list=this.parentElement?.children||[]; return list[list.indexOf(this)-1]||null; }
+  insertBefore(node,ref) { node.remove(); node.parentElement=this; const index=ref?this.children.indexOf(ref):-1; if(index<0)this.children.push(node); else this.children.splice(index,0,node); return node; }
+  removeChild(node) { node.remove(); return node; }
+  closest(tag) { for(let node=this;node;node=node.parentElement) if(node.tagName===tag) return node; return null; }
+  focus() { this.focusCount=(this.focusCount||0)+1; }
+  addEventListener(type,handler,options) { (this._listeners??={})[type]??=[]; this._listeners[type].push({handler,once:!!options?.once}); }
   removeEventListener() {}
+  fire(type) { for(const item of [...(this._listeners?.[type]||[])]) { if(item.once) this._listeners[type]=this._listeners[type].filter(x=>x!==item); item.handler({type}); } }
   dispatchEvent(event) { return this['on'+event.type]?.(event); }
   click() { if(!this.disabled) return this.onclick?.(); }
   scrollIntoView() {}
@@ -48,14 +58,14 @@ class Element {
 const clone=value=>JSON.parse(JSON.stringify(value));
 const iso='2026-10-17T01:02:03+00:00';
 const checkNames=[];
-function harness(role='teacher') {
-  const ids=new Map(),calls=[],failures=[],renders=[],responses=new Map(),body=new Element('body');body.dataset.role=role;
+function harness(role='teacher',{hints=false}={}) {
+  const ids=new Map(),calls=[],failures=[],alerts=[],renders=[],responses=new Map(),body=new Element('body');body.dataset.role=role;
   for(const id of ['notice','auth','workspace']) ids.set(id,new Element('div'));
   const document={body,createElement:tag=>new Element(tag),createElementNS:(ns,tag)=>new Element(tag),createTextNode:value=>{const text=new Element('#text');text.textContent=value;return text;},getElementById:id=>ids.get(id)||null,querySelector:selector=>body.querySelector(selector),addEventListener(){},removeEventListener(){}};
   const context=vm.createContext({document,URL,URLSearchParams,Blob,Date,Map,Set,Event,console,
     location:{origin:'https://school.test',protocol:'https:',hash:'',pathname:'/학생용_프로그램/essay.html'},
     localStorage:{getItem:()=>null,setItem(){}},crypto:{randomUUID:()=> 'test-request-uuid'},
-    confirm:()=>true,prompt:()=> '검토 메모',appConfirm:async()=>true,appAlert(){},appPrompt:async()=> '검토 메모',setTimeout,clearTimeout,setInterval:()=>0,clearInterval(){},
+    confirm:()=>true,prompt:()=> '검토 메모',appConfirm:async()=>true,appAlert(message){alerts.push(message);},appPrompt:async()=> '검토 메모',setTimeout,clearTimeout,setInterval:()=>0,clearInterval(){},
     fetch:async(url,options={})=> {
       if(url==='/api/status') {
         calls.push({action:'status'});
@@ -64,6 +74,11 @@ function harness(role='teacher') {
       if(url==='/api/games/participation') {
         calls.push({action:'games-participation'});
         return {ok:true,status:200,json:async()=>clone(responses.get('games-participation')||{games:[]})};
+      }
+      if(url.startsWith('/api/vote/')) {
+        const action=new URL(url,'https://school.test').pathname.split('/').at(-1);
+        calls.push({action:'vote-'+action,data:options.body?JSON.parse(options.body):undefined});
+        return {ok:true,status:200,json:async()=>clone(responses.get('vote-'+action)??null)};
       }
       assert.ok(url.startsWith('/api/essay/'),url);
       const parsed=new URL(url,'https://school.test'),action=parsed.pathname.split('/').at(-1),data=options.body?JSON.parse(options.body):undefined;
@@ -95,6 +110,13 @@ function harness(role='teacher') {
   run(fs.readFileSync(path.join(root,'cloud/site/cloud-class-showcase-ui.js'),'utf8'));
   run(fs.readFileSync(path.join(root,'cloud/site/cloud-class-focus-ui.js'),'utf8'));
   run(fs.readFileSync(path.join(root,'cloud/site/cloud-ui-scope.js'),'utf8'));
+  if(hints) {
+    // The shared field-hint helper replaces the alert dialog; keep this harness's alert spy and confirm stubs.
+    const saved={appConfirm:context.appConfirm,appAlert:context.appAlert,appPrompt:context.appPrompt};
+    run(fs.readFileSync(path.join(root,'학생용_프로그램/app-dialog.js'),'utf8'));
+    Object.assign(context,saved);
+    run(fs.readFileSync(path.join(root,'cloud/site/cloud-vote-ui.js'),'utf8'));
+  }
   run('var mount=document.createElement("main");');
   body.append(run('mount'));
   context.captureFailure=error=>failures.push(error.message); context.captureRender=view=>renders.push(view);
@@ -114,7 +136,7 @@ function harness(role='teacher') {
   run('classes=[{id:"c1",name:"학급",owner:true,permissions:[]}];classId="c1";assignments=[{id:"a1",class_id:"c1",title:"관찰"}];');
   set('external-links',{class_id:'c1',school_id:'school-a',can_manage:true,links:[],hosts:[],default_expiry_days:1,max_expiry_days:365,notice:''});
   set('external-links-student',{class_id:'c1',links:[],notice:''});
-  return {context,run,mount,calls,failures,renders,responses,set,field,button,click,nodes};
+  return {context,run,mount,calls,failures,alerts,renders,responses,set,field,button,click,nodes};
 }
 async function tick(){ await new Promise(resolve=>setImmediate(resolve)); }
 function fakeExternalWindow(){
@@ -1098,6 +1120,67 @@ async function test(name,fn){await fn();checkNames.push(name);}
     assert.equal(btn(iv,'수업 집중 모드 종료').hidden,true);
     assert.equal(iv.querySelector('[name="focusType"]').disabled,false);
     assert.deepEqual(h.failures,[]);assert.deepEqual(idle.failures,[]);
+  });
+  await test('FORMHINT: focus mode hints under the empty field instead of an alert, and pre-selects a lone assignment',async()=>{
+    const h=harness('teacher',{hints:true}), view=h.run("$('workspace')");
+    h.run('assignments=[{id:"a1",class_id:"c1",status:"published",student_id:null,problem_title:"관찰 과제"}]');
+    h.set('focus-session-state',{active:false});let started=null;
+    h.set('focus-session-start',({data})=>{started=data;return {active:true};});
+    await h.run("openUtilityPanel('class-focus','수업하기','집중 모드')");await tick();
+    const startBtn=()=>view.querySelectorAll('button').find(n=>n.textContent==='수업 집중 모드 시작');
+    assert.equal(view.querySelector('[name="focusAssignment"]').value,'a1','one assignment is pre-selected');
+    await startBtn().click();await tick();
+    assert.equal(started.activity_id,'a1');assert.deepEqual(h.alerts,[]);
+
+    const two=harness('teacher',{hints:true}), tv=two.run("$('workspace')");
+    two.run('assignments=[{id:"a1",class_id:"c1",status:"published",student_id:null,problem_title:"하나"},{id:"a2",class_id:"c1",status:"published",student_id:null,problem_title:"둘"}]');
+    two.set('focus-session-state',{active:false});two.set('focus-session-start',{active:true});
+    await two.run("openUtilityPanel('class-focus','수업하기','집중 모드')");await tick();
+    const select=tv.querySelector('[name="focusAssignment"]');assert.equal(select.value,'','two assignments: nothing pre-selected');
+    await tv.querySelectorAll('button').find(n=>n.textContent==='수업 집중 모드 시작').click();await tick();
+    assert.equal(two.calls.some(c=>c.action==='focus-session-start'),false,'no start call');
+    assert.deepEqual(two.alerts,[]);assert.deepEqual(two.failures,[]);
+    const hint=tv.querySelector('p.app-field-error');assert.ok(hint);assert.equal(hint.textContent,'과제를 선택해 주세요.');
+    assert.equal(hint.role,'alert');assert.equal(select['aria-invalid'],'true');assert.equal(select.focusCount,1);
+    assert.equal(select.parentElement.nextSibling,hint,'hint sits right after the label');
+    select.value='a2';select.fire('change');
+    assert.equal(tv.querySelector('p.app-field-error'),null);assert.equal(select['aria-invalid'],undefined);
+
+    const custom=harness('teacher',{hints:true}), cv=custom.run("$('workspace')");
+    custom.set('focus-session-state',{active:false});
+    await custom.run("openUtilityPanel('class-focus','수업하기','집중 모드')");await tick();
+    const type=cv.querySelector('[name="focusType"]');type.value='custom';
+    await cv.querySelectorAll('button').find(n=>n.textContent==='수업 집중 모드 시작').click();await tick();
+    assert.equal(cv.querySelector('p.app-field-error').textContent,'활동 제목을 입력해 주세요.');
+    assert.equal(cv.querySelector('[name="focusTitle"]')['aria-invalid'],'true');
+    assert.deepEqual(custom.alerts,[]);assert.equal(custom.calls.some(c=>c.action==='focus-session-start'),false);
+  });
+  await test('FORMHINT: vote create hints under the title or options and never calls the server or a dialog',async()=>{
+    const h=harness('teacher',{hints:true}), view=h.run("$('workspace')");
+    await h.run("openUtilityPanel('vote','수업하기','투표')");await tick();
+    const create=()=>view.querySelectorAll('button').find(n=>n.textContent==='새 투표 열기');
+    await create().click();await tick();
+    const hint=view.querySelector('p.app-field-error');assert.ok(hint,'title hint is shown');
+    assert.equal(hint.textContent,'투표 제목을 적어 주세요.');
+    assert.equal(view.querySelector('[name="title"]')['aria-invalid'],'true');
+    assert.equal(h.calls.some(c=>c.action==='vote-create'),false);
+    assert.deepEqual(h.alerts,[]);assert.deepEqual(h.failures,[]);
+    const title=view.querySelector('[name="title"]');title.value='점심 메뉴';title.fire('input');
+    assert.equal(view.querySelector('p.app-field-error'),null);
+    view.querySelector('[name="options"]').value='하나';
+    await create().click();await tick();
+    assert.equal(view.querySelector('p.app-field-error').textContent,'선택지는 2개에서 20개까지 적어 주세요.');
+    assert.equal(view.querySelector('[name="options"]')['aria-invalid'],'true');
+    assert.equal(h.calls.some(c=>c.action==='vote-create'),false);
+    assert.deepEqual(h.failures,[]);assert.deepEqual(h.alerts,[]);
+  });
+  await test('FORMHINT: without the helper (old bundle) focus mode still falls back to the alert',async()=>{
+    const h=harness('teacher'), view=h.run("$('workspace')");
+    h.run('assignments=[{id:"a1",class_id:"c1",status:"published",student_id:null,problem_title:"하나"},{id:"a2",class_id:"c1",status:"published",student_id:null,problem_title:"둘"}]');
+    h.set('focus-session-state',{active:false});
+    await h.run("openUtilityPanel('class-focus','수업하기','집중 모드')");await tick();
+    await view.querySelectorAll('button').find(n=>n.textContent==='수업 집중 모드 시작').click();await tick();
+    assert.deepEqual(h.alerts,['과제를 선택해 주세요.']);
   });
   await test('teacher menu: every module item is filed into the task-based groups',async()=>{
     const h=harness();
