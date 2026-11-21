@@ -51,3 +51,7 @@
   border-color: var(--tg-danger, CanvasText);
   color: var(--tg-on-accent, Canvas);
 }
+/* 칸 아래 안내. 위험색 토큰(--tg-danger)은 라이트 #b4312a, 다크 #ff8a7d이고 교사 화면 body가 어두운 값으로 다시 지정한다.
+   토큰이 없는 페이지(worksheet.html)에서만 대체값(라이트 #b4312a)을 쓴다. */
+.app-field-error { margin: 6px 0 0; font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--tg-danger, #b4312a); }
+[aria-invalid="true"] { border-color: var(--tg-danger, #b4312a); }

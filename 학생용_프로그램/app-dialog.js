@@ -92,3 +92,52 @@ window.appAlert = text => appDialog()(text, { alertOnly: true, title: '알림', 
 window.appPrompt = (text, { value = '', ...rest } = {}) => appDialog()(text, {
   title: '입력', ...rest, prompt: { value },
 });
+
+/* 필수 칸이 비었을 때 알림창 대신 칸 아래에 안내를 달고 그 칸으로 초점을 옮긴다.
+   칸이 없거나 화면에 없으면 false를 돌려주니 부르는 쪽이 appAlert로 대신한다. */
+const fieldErrors = new WeakMap();
+let fieldErrorSeq = 0;
+function describedByIds(input) {
+  return (input.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+}
+function appFieldErrorClear(input) {
+  const state = input && fieldErrors.get(input);
+  if (!state) return;
+  if (state.node.parentNode) state.node.parentNode.removeChild(state.node);
+  input.removeAttribute('aria-invalid');
+  const rest = describedByIds(input).filter(id => id !== state.id);
+  if (rest.length) input.setAttribute('aria-describedby', rest.join(' '));
+  else input.removeAttribute('aria-describedby');
+  fieldErrors.delete(input);
+}
+function appFieldError(input, message) {
+  if (!input || typeof input.setAttribute !== 'function' || input.isConnected === false) return false;
+  const anchor = (typeof input.closest === 'function' && input.closest('label')) || input;
+  if (!anchor.parentNode) return false;
+  let state = fieldErrors.get(input);
+  if (!state) {
+    const node = document.createElement('p');
+    node.className = 'app-field-error';
+    node.setAttribute('role', 'alert');
+    fieldErrorSeq += 1;
+    const id = 'app-field-error-' + fieldErrorSeq;
+    node.id = id;
+    state = { node, id };
+    fieldErrors.set(input, state);
+    const ids = describedByIds(input);
+    if (!ids.includes(id)) ids.push(id);
+    input.setAttribute('aria-describedby', ids.join(' '));
+    const clear = () => { appFieldErrorClear(input); };
+    input.addEventListener('input', clear, { once: true });
+    input.addEventListener('change', clear, { once: true });
+  }
+  state.node.textContent = message;
+  if (state.node.parentNode !== anchor.parentNode || anchor.nextSibling !== state.node) {
+    anchor.parentNode.insertBefore(state.node, anchor.nextSibling);
+  }
+  input.setAttribute('aria-invalid', 'true');
+  input.focus();
+  return true;
+}
+window.appFieldError = appFieldError;
+window.appFieldErrorClear = appFieldErrorClear;

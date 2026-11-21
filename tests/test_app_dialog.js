@@ -159,6 +159,122 @@ test('App dialog: creates its dialog once on first use', () => {
   assert.equal(body.appended, 1);
 });
 
+// Minimal DOM for appFieldError: parent/sibling links, label lookup, attributes, once listeners.
+function fieldNode(tag, parent) {
+  const node = {
+    tagName: tag, parentNode: null, children: [], attrs: {}, listeners: {}, focusCount: 0, textContent: '', className: '', id: '',
+    get nextSibling() { const list = this.parentNode ? this.parentNode.children : []; return list[list.indexOf(this) + 1] || null; },
+    get previousSibling() { const list = this.parentNode ? this.parentNode.children : []; return list[list.indexOf(this) - 1] || null; },
+    setAttribute(key, value) { this.attrs[key] = String(value); },
+    getAttribute(key) { return key in this.attrs ? this.attrs[key] : null; },
+    removeAttribute(key) { delete this.attrs[key]; },
+    insertBefore(child, ref) {
+      if (child.parentNode) child.parentNode.removeChild(child);
+      child.parentNode = this;
+      const index = ref ? this.children.indexOf(ref) : -1;
+      if (index < 0) this.children.push(child); else this.children.splice(index, 0, child);
+      return child;
+    },
+    removeChild(child) { this.children = this.children.filter(item => item !== child); child.parentNode = null; return child; },
+    append(child) { return this.insertBefore(child, null); },
+    closest(name) { for (let n = this; n; n = n.parentNode) if (n.tagName === name) return n; return null; },
+    focus() { this.focusCount += 1; },
+    addEventListener(type, handler, options) { (this.listeners[type] ||= []).push({ handler, once: !!(options && options.once) }); },
+    fire(type) {
+      for (const item of [...(this.listeners[type] || [])]) {
+        if (item.once) this.listeners[type] = this.listeners[type].filter(x => x !== item);
+        item.handler({ type });
+      }
+    },
+  };
+  if (parent) parent.append(node);
+  return node;
+}
+
+function loadFieldHelpers() {
+  const context = { window: {}, document: { activeElement: null, createElement: tag => fieldNode(tag) } };
+  vm.runInNewContext(dialogScript, context);
+  return context.window;
+}
+
+test('App dialog: appFieldError adds one alert hint after the label and focuses the field', () => {
+  const win = loadFieldHelpers();
+  const form = fieldNode('div');
+  const label = fieldNode('label', form);
+  const after = fieldNode('p', form);
+  const input = fieldNode('input', label);
+  assert.equal(win.appFieldError(input, '제목을 적어 주세요.'), true);
+  const hint = label.nextSibling;
+  assert.equal(hint.className, 'app-field-error');
+  assert.equal(hint.attrs.role, 'alert');
+  assert.equal(hint.textContent, '제목을 적어 주세요.');
+  assert.equal(hint.nextSibling, after);
+  assert.equal(input.attrs['aria-invalid'], 'true');
+  assert.equal(input.attrs['aria-describedby'], hint.id);
+  assert.equal(input.focusCount, 1);
+
+  // Second call reuses the same hint and updates its text.
+  assert.equal(win.appFieldError(input, '다시 적어 주세요.'), true);
+  assert.equal(form.children.filter(node => node.className === 'app-field-error').length, 1);
+  assert.equal(hint.textContent, '다시 적어 주세요.');
+  assert.equal(input.focusCount, 2);
+  assert.equal(input.attrs['aria-describedby'], hint.id, 'id is not repeated');
+});
+
+test('App dialog: appFieldError without a label goes right after the input and keeps old aria-describedby', () => {
+  const win = loadFieldHelpers();
+  const form = fieldNode('div');
+  const input = fieldNode('input', form);
+  input.setAttribute('aria-describedby', 'help-1');
+  win.appFieldError(input, '필요해요.');
+  const hint = input.nextSibling;
+  assert.equal(hint.className, 'app-field-error');
+  assert.equal(input.attrs['aria-describedby'], 'help-1 ' + hint.id);
+  // Hint ids differ between fields.
+  const other = fieldNode('input', form);
+  win.appFieldError(other, '필요해요.');
+  assert.notEqual(other.nextSibling.id, hint.id);
+});
+
+test('App dialog: editing the field clears the hint, aria-invalid and its id', () => {
+  const win = loadFieldHelpers();
+  const form = fieldNode('div');
+  const input = fieldNode('input', form);
+  input.setAttribute('aria-describedby', 'help-1');
+  win.appFieldError(input, '필요해요.');
+  input.fire('input');
+  assert.equal(form.children.length, 1);
+  assert.equal('aria-invalid' in input.attrs, false);
+  assert.equal(input.attrs['aria-describedby'], 'help-1');
+  // A later error works again, and change also clears it.
+  win.appFieldError(input, '또 필요해요.');
+  assert.equal(form.children.length, 2);
+  input.fire('change');
+  assert.equal(form.children.length, 1);
+  win.appFieldErrorClear(input);
+  win.appFieldErrorClear(null);
+  const bare = fieldNode('input', form);
+  win.appFieldErrorClear(bare);
+});
+
+test('App dialog: appFieldError returns false for a missing or detached field', () => {
+  const win = loadFieldHelpers();
+  assert.equal(win.appFieldError(null, '없음'), false);
+  assert.equal(win.appFieldError(undefined, '없음'), false);
+  const loose = fieldNode('input');
+  assert.equal(win.appFieldError(loose, '화면에 없음'), false);
+  const detached = fieldNode('input', fieldNode('div'));
+  detached.isConnected = false;
+  assert.equal(win.appFieldError(detached, '화면에 없음'), false);
+  assert.equal(detached.focusCount, 0);
+});
+
+test('App dialog: field hint style uses the danger token', () => {
+  const css = fs.readFileSync(path.join(root, '학생용_프로그램', 'app-dialog.css'), 'utf8');
+  assert.match(css, /\.app-field-error\s*\{[^}]*var\(--tg-danger/);
+  assert.match(css, /\[aria-invalid="true"\]\s*\{[^}]*border-color:\s*var\(--tg-danger/);
+});
+
 test('App dialog: converted files have no native dialogs', () => {
   const stripComments = source => source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
   for (const file of CONVERTED) {
