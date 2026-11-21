@@ -36,6 +36,22 @@
   - 새 16진수 색은 쓰지 않는다.
 - 이름은 반드시 `textContent`로 넣는다(사용자 입력이므로 `innerHTML` 금지).
 
+## 3. 보완(2026-11-22): 서버가 이름을 채운다
+**발견(검수자 브라우저 확인)**
+- 2번을 넣은 뒤에도 내 정보에 "보호자"가 나온다. 서버가 실제 이름을 주지 않기 때문이다.
+  - 보호자 actor(`cloud/guardian_portal.py` 65행)는 이름을 `"보호자"`로 고정한다.
+  - `home()`(840행)은 `guardian.get("name", "보호자")`를 돌려준다.
+  - 가입 때 받은 이름은 `guardianLinks` 문서의 `guardian_name`에만 있다(164행).
+- 그래서 "서버 코드는 건드리지 말 것"을 이 항목에 한해 푼다.
+
+**구현 결정**
+- `home()`이 `guardianLinks`를 도는 반복에서, 상태 거르기(`continue`) **전에** 그 보호자 문서의 `guardian_name`을 본다. 앞뒤 공백을 뺀 값이 비어 있지 않은 첫 값을 이름으로 쓴다.
+- 돌려줄 때 `"name": 찾은 이름 or guardian.get("name", "보호자")`.
+- actor(65행)와 다른 응답은 바꾸지 않는다.
+- 테스트: `tests/test_guardian_engagement_attendance.py`(또는 `home()`을 부르는 가장 가까운 기존 시험)에 두 가지를 더한다.
+  - 연결 문서에 `guardian_name`이 있으면 `home()["guardian"]["name"]`이 그 이름이다.
+  - 없거나 공백이면 "보호자"다.
+
 ## 테스트
 - `tests/test_z7_guardian_school_life.js`, `tests/z7_guardian_site.js`, `tests/test_public_korean_labels.js` 중 guardian 화면을 VM/정적 검사하는 곳에 아래를 더한다.
   - 자녀 1명이면 `body`에 `gp-one-kid`, 2명이면 없음.
