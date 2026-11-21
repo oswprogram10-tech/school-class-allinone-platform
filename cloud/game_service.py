@@ -511,12 +511,14 @@ def _share_permissions(manifest):
     }
 
 
-SDK_PERMISSION_NAMES = ("result", "progress", "save")
+SDK_PERMISSION_NAMES = ("result", "progress", "save", "content")
 SDK_PROGRESS_MIN_GAP_SECONDS = 0.9
 SDK_PROGRESS_STAGE_MAX = 64
 SDK_SCORE_LIMIT = 1_000_000
 SDK_DURATION_LIMIT_MS = 86_400_000
 SDK_COUNT_LIMIT = 10_000
+SDK_CHECK_LIMIT = 600
+SDK_CONTENT_ID = re.compile(r"[A-Za-z0-9_-]{1,128}")
 
 
 def _sdk_major_value(raw):
@@ -533,7 +535,7 @@ def _sdk_major_value(raw):
 
 
 def _sdk_permission_list(raw):
-    """result/progress/save entries of a manifest permission list, without duplicates."""
+    """result/progress/save/content entries of a manifest permission list, without duplicates."""
     if not isinstance(raw, list):
         return []
     found = []
@@ -1480,6 +1482,7 @@ class GameService:
 
             title = spec["title"] if spec else (installed.get("name") if installed else key)
             sdk_major = None
+            sdk_permissions = []
             installed_shared = installed.get("shared_from") if installed and isinstance(
                 installed.get("shared_from"), dict) else {}
             source_module_id = spec["id"] if spec else (
@@ -1510,10 +1513,12 @@ class GameService:
                         installed = {**installed, "entry_file": pointed.get("entry_file"),
                                      "version": pointed.get("version")}
                         sdk_major = _sdk_major_value(pointed.get("sdk_major"))
+                        sdk_permissions = _sdk_permission_list(pointed.get("sdk_permissions"))
                     except IdentityError:
                         pass  # revoked: module_status below says so
                 else:
                     sdk_major = _sdk_major_value(installed.get("sdk_major"))
+                    sdk_permissions = _sdk_permission_list(installed.get("sdk_permissions"))
                 student_path = _module_content_url(key, endpoints.get("student") or installed.get("entry_file"))
                 teacher_endpoint = endpoints.get("teacher")
                 teacher_path = _module_content_url(key, teacher_endpoint) if teacher_endpoint else None
@@ -1580,6 +1585,9 @@ class GameService:
                 "catalog_id": installed.get("catalog_id") if installed else None,
                 "content_mode": bool(spec and spec.get("content_mode")),
                 "sdk_major": sdk_major,
+                "sdk_permissions": sdk_permissions,
+                "content_set": ({"id": room_data["content_set_id"], "title": room_data.get("content_set_title") or ""}
+                                if is_running and room_data.get("content_set_id") else None),
                 # The share id is a non-owner-derived snapshot id; it lets the UI
                 # mark an installed copy without exposing the publisher's id.
                 "shared": bool(shared_share_id),
@@ -1994,6 +2002,34 @@ class GameService:
     # --------------------------------------------------------------------------
     # Game Room Lifecycle (Teacher)
     # --------------------------------------------------------------------------
+    def _start_content_set(self, actor, game_id, class_id, payload):
+        """Validated ``{id, version, title}`` of the optional ``content_set_id`` of a start, or None.
+        Only an installed SDK game with the "content" permission may carry a set, and the set must be the
+        teacher's own, of this class, with at least one matching item. Sets are immutable snapshots."""
+        set_id = payload.get("content_set_id")
+        if set_id is None or set_id == "":
+            return None
+        if not isinstance(set_id, str) or not SDK_CONTENT_ID.fullmatch(set_id):
+            raise IdentityError("문항 세트 ID를 확인해 주세요.", 400, "INVALID_PAYLOAD")
+        if game_id in BUILTIN_GAMES or "content" not in self._sdk_info(game_id)["sdk_permissions"]:
+            raise IdentityError("이 게임은 문항 세트를 사용할 수 없습니다.", 400, "CONTENT_NOT_SUPPORTED")
+        snap = self.db.collection("gameContentSets").document(set_id).get()
+        row = snap.to_dict() if snap.exists else None
+        if not row or row.get("owner_id") != actor["id"] or row.get("class_id") != class_id:
+            raise IdentityError("문항 세트를 찾을 수 없습니다.", 404, "CONTENT_SET_NOT_FOUND")
+        if not self._matching_items(row):
+            raise IdentityError("이 문항 세트에는 연결형 문항이 없어 이 게임에서 쓸 수 없습니다.", 409, "CONTENT_SET_NO_MATCHING")
+        return {"id": set_id, "version": row.get("version", 1), "title": str(row.get("title") or "")[:100]}
+
+    @staticmethod
+    def _matching_items(content_set):
+        items = content_set.get("items") if isinstance(content_set, dict) else None
+        return [item for item in (items if isinstance(items, list) else [])
+                if isinstance(item, dict) and item.get("question_type") == "matching"
+                and isinstance(item.get("question_config"), dict)
+                and isinstance(item.get("source_problem_id"), str)
+                and SDK_CONTENT_ID.fullmatch(item["source_problem_id"])]
+
     def start_game(self, actor, game_id, payload):
         class_id = _safe_id(payload.get("class_id"), "학급 ID")
         self._verify_class_access(actor, class_id, required_role="teacher", action="game")
@@ -2017,6 +2053,8 @@ class GameService:
         now_iso = datetime.now(timezone.utc).isoformat()
         room_code = self._generate_room_code()
         run_id = secrets.token_urlsafe(18)
+
+        content_set = self._start_content_set(actor, game_id, class_id, payload)
 
         started = {}
 
@@ -2087,6 +2125,8 @@ class GameService:
                 "participants": participants,
                 "runtime_snapshot": runtime_snapshot,
                 **({"content_version": content_version} if content_version else {}),
+                **({"content_set_id": content_set["id"], "content_set_version": content_set["version"],
+                    "content_set_title": content_set["title"]} if content_set else {}),
                 "created_at": now_iso,
                 "updated_at": now_iso,
             })
@@ -2416,6 +2456,107 @@ class GameService:
                 "game_version": info["version"], "sdk_major": info["sdk_major"],
                 "permissions": info["sdk_permissions"]}
 
+    def _matching_secret(self):
+        """Same key the assessment service uses for matching card ids."""
+        if self.settings is None:
+            raise IdentityError("연결형 문항 보안 키를 사용할 수 없습니다.", 503, "SECRET_KEY_NOT_CONFIGURED")
+        from .secret_keys import master_key
+        try:
+            return master_key(self.settings)
+        except RuntimeError as error:
+            raise IdentityError("연결형 문항 보안 키가 구성되지 않았습니다.", 503, "SECRET_KEY_NOT_CONFIGURED") from error
+
+    def _room_content_set(self, room_data):
+        set_id = room_data.get("content_set_id")
+        if not isinstance(set_id, str) or not set_id:
+            return None, None
+        snap = self.db.collection("gameContentSets").document(set_id).get()
+        return set_id, (snap.to_dict() if snap.exists else None)
+
+    def get_sdk_content(self, actor, game_id, class_id, run_id):
+        """The matching items of the room's content set as cards with per-student opaque ids; no answers."""
+        from .question_types import QuestionValidationError, sanitize_question_for_student
+        room_ref, data, info = self._sdk_student_context(
+            actor, game_id, class_id, run_id=run_id, check_run=True, permission="content")
+        set_id, content_set = self._room_content_set(data)
+        items = self._matching_items(content_set) if content_set else []
+        if not items:
+            return {"set": None}
+        secret = self._matching_secret()
+        out = []
+        for item in items[:30]:
+            try:
+                safe = sanitize_question_for_student(
+                    {**item, "id": item["source_problem_id"]}, actor["id"], data.get("run_id"), secret)
+            except QuestionValidationError:
+                continue
+            config = safe.get("question_config") or {}
+            sides = {}
+            for side in ("left_items", "right_items"):
+                cards = [{"id": str(card.get("id")), "text": str(card.get("text") or "")[:500]}
+                         for card in config.get(side, []) if isinstance(card, dict)]
+                if not 2 <= len(cards) <= 8 or any(not c["text"] or not SDK_CONTENT_ID.fullmatch(c["id"]) for c in cards):
+                    cards = None
+                sides[side] = cards
+            if not sides["left_items"] or not sides["right_items"]:
+                continue
+            out.append({"id": item["source_problem_id"], "type": "matching", "title": str(item.get("title") or "")[:200],
+                        "pairCount": min(8, len(item["question_config"].get("pairs") or [])), "left": sides["left_items"], "right": sides["right_items"]})
+        if not out:
+            return {"set": None}
+        return {"set": {"id": set_id, "title": str(content_set.get("title") or "")[:100], "items": out}}
+
+    def check_sdk_pair(self, actor, game_id, payload):
+        """Is (left card, right card) a pair of the item? Records the student's found pairs and mistakes."""
+        from .question_types import QuestionValidationError, get_matching_student_id_maps
+        payload = payload if isinstance(payload, dict) else {}
+        class_id = _safe_id(payload.get("class_id"), "학급 ID")
+        room_ref, data, info = self._sdk_student_context(
+            actor, game_id, class_id, run_id=payload.get("run_id"), check_run=True, permission="content")
+        game_id = _safe_id(game_id, "게임 ID")
+        ids = [payload.get(key) for key in ("item_id", "left_id", "right_id")]
+        if any(not isinstance(value, str) or not SDK_CONTENT_ID.fullmatch(value) for value in ids):
+            raise IdentityError("카드 정보가 올바르지 않습니다.", 400, "INVALID_PAYLOAD")
+        item_id, left_id, right_id = ids
+        _, content_set = self._room_content_set(data)
+        item = next((row for row in self._matching_items(content_set) if row["source_problem_id"] == item_id), None) \
+            if content_set else None
+        if item is None:
+            raise IdentityError("이 게임에 포함되지 않은 문항입니다.", 403, "QUESTION_NOT_IN_SESSION")
+        config = item["question_config"]
+        try:
+            _, _, sl_to_orig, sr_to_orig = get_matching_student_id_maps(
+                config, student_id=actor["id"], assignment_id=data.get("run_id"), problem_id=item_id,
+                id_secret=self._matching_secret())
+        except QuestionValidationError as error:
+            raise IdentityError(str(error), 400, "INVALID_PAYLOAD") from None
+        orig_left, orig_right = sl_to_orig.get(left_id), sr_to_orig.get(right_id)
+        if orig_left is None or orig_right is None:
+            raise IdentityError("카드 정보가 올바르지 않습니다.", 400, "INVALID_PAYLOAD")
+        correct = any(isinstance(pair, dict) and str(pair.get("left_id")) == orig_left
+                      and str(pair.get("right_id")) == orig_right for pair in config.get("pairs", []))
+        sid, run_id = actor["id"], data.get("run_id")
+        key = f"{item_id}:{orig_left}:{orig_right}"
+        ref = self.db.collection("gameSdkContentProgress").document(f"{game_id}__{class_id}__{run_id}__{sid}")
+        now_iso = _sdk_utcnow().isoformat()
+        from google.cloud.firestore import transactional
+
+        @transactional
+        def _record(transaction):
+            snap = ref.get(transaction=transaction)
+            row = snap.to_dict() if snap.exists else {}
+            checks = int(row.get("checks") or 0)
+            if checks >= SDK_CHECK_LIMIT:
+                raise IdentityError("확인 횟수가 너무 많습니다.", 429, "RATE_LIMITED")
+            found = sorted(set(row.get("found") or []) | ({key} if correct else set()))
+            transaction.set(ref, {
+                "game_id": game_id, "class_id": class_id, "run_id": run_id, "student_id": sid,
+                "found": found, "mistakes": int(row.get("mistakes") or 0) + (0 if correct else 1),
+                "checks": checks + 1, "updated_at": now_iso})
+
+        _record(self.db.transaction())
+        return {"correct": correct}
+
     def save_sdk_progress(self, actor, game_id, payload):
         payload = payload if isinstance(payload, dict) else {}
         room_ref, data, info = self._sdk_student_context(
@@ -2457,8 +2598,25 @@ class GameService:
         sid = actor["id"]
         run_id = data.get("run_id")
         now_iso = _sdk_utcnow().isoformat()
+        content_check = None
+        set_id, content_set = self._room_content_set(data)
+        if set_id:
+            # The server-verified pair count replaces what the browser claims.
+            class_id = data.get("class_id")
+            total = sum(len((item["question_config"].get("pairs") or [])) for item in self._matching_items(content_set)) \
+                if content_set else 0
+            progress = self.db.collection("gameSdkContentProgress").document(
+                f"{game_id}__{class_id}__{run_id}__{sid}").get()
+            row = (progress.to_dict() or {}) if progress.exists else {}
+            correct = len(row.get("found") or [])
+            correct = min(correct, total)
+            ceiling = max_score * correct / total if total else 0
+            capped = score > ceiling
+            score = min(score, ceiling)
+            content_check = {"correct": correct, "total": total, "mistakes": int(row.get("mistakes") or 0), "capped": capped}
         result_doc = {"score": score, "max_score": max_score, "correct": correct, "total": total,
-                      "duration_ms": duration, "run_id": run_id, "game_version": info["version"], "at": now_iso}
+                      "duration_ms": duration, "run_id": run_id, "game_version": info["version"], "at": now_iso,
+                      **({"content_check": content_check} if content_check else {})}
         from google.cloud.firestore import transactional
 
         @transactional
