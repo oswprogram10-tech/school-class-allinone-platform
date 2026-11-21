@@ -335,6 +335,18 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
    const form=document.createElement('form');form.action=target.href;form.method='POST';const input=document.createElement('input');input.type='hidden';input.name='token';input.value=ticket.token;form.append(input);document.body.append(form);form.submit();
   }
  }
+ // Optional "문항 세트" select of a game that lists the "content" permission; options load from the existing content-sets endpoint.
+ function contentSetSelect(game,roomClassId){
+  if(!Array.isArray(game.sdk_permissions)||!game.sdk_permissions.includes('content'))return null;
+  const label=node('label','문항 세트 (선택) ');label.className='content-set-pick';
+  const select=document.createElement('select');select.setAttribute('aria-label','문항 세트 (선택)');
+  const none=document.createElement('option');none.value='';none.textContent='기본 낱말 묶음 (문항 세트 없이)';select.append(none);
+  label.append(select);
+  call('/api/games/content-sets?class_id='+encodeURIComponent(roomClassId)).then(data=>{
+   for(const item of data&&data.sets||[]){const option=document.createElement('option');option.value=item.id;option.textContent=(item.title||item.id)+(Number.isInteger(item.question_count)?' ('+item.question_count+'문항)':'');select.append(option);}
+  }).catch(()=>{});
+  return {label,select};
+ }
  function renderGames(){
   grid.replaceChildren();const activeGrid=document.getElementById('active-games');activeGrid.replaceChildren();
   const available=(status.games||[]).filter(game=>game.is_builtin||game.module_status==='installed');
@@ -363,11 +375,14 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
     }else if(active){
      if(game.engine_retired)buttons.append(node('p','이 게임은 마켓에서 설치해 쓰도록 바뀌었습니다. 방을 닫은 뒤 마켓에서 설치해 주세요.'));
      else if(game.runtime_type==='server'||engines.has(game.id))buttons.append(action('교사용 게임 화면 열기',()=>launchTeacher(game,roomClassId),'primary'));
-    }else buttons.append(action('학급 방 열기 · QR/코드 만들기',async()=>{
-     await call('/api/games/'+encodeURIComponent(game.id)+'/start',{class_id:roomClassId});await refreshStatus();
+    }else{
+     // A game with the "content" permission may play a teacher's content set; the choice is optional.
+     const setSelect=contentSetSelect(game,roomClassId);if(setSelect)buttons.append(setSelect.label);
+     buttons.append(action('학급 방 열기 · QR/코드 만들기',async()=>{
+     await call('/api/games/'+encodeURIComponent(game.id)+'/start',{class_id:roomClassId,...(setSelect&&setSelect.select.value?{content_set_id:setSelect.select.value}:{})});await refreshStatus();
      if(classId===roomClassId){const current=(status.games||[]).find(item=>item.id===game.id);if(current)openRoomInfo(current);}
      note('학급 게임 방을 열었습니다. QR 또는 참여 링크를 학생에게 안내해 주세요.');
-    },'primary'));
+    },'primary'));}
    }else buttons.append(node('p','게임 방을 만들려면 학급을 선택해 주세요.'));
    if(active&&game.room_code)buttons.append(action('QR · 참여 정보',async()=>{openRoomInfo(game);}));
    // A built-in product game previews like an uploaded game: the teacher's admission ticket opens its content (T5: no Hosting copy).

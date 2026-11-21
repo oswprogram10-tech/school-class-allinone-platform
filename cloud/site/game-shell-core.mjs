@@ -10,7 +10,7 @@ export const SDK_NAME = 'thinkgrow';
 export const SDK_MAJOR = 1;
 export const MAX_MESSAGE_BYTES = 65536;
 const ID = /^[A-Za-z0-9_-]{1,64}$/;
-const SDK_PERMISSIONS = ['result', 'progress', 'save'];
+const SDK_PERMISSIONS = ['result', 'progress', 'save', 'content'];
 const GAME_ID = /^[a-z0-9][a-z0-9_-]{1,31}$/;
 
 export function isSupportedMajor(v, currentMajor = SDK_MAJOR) {
@@ -119,6 +119,13 @@ export function createShellCore({permissions, startInfo, now = () => Date.now(),
     state.resultSent = true;
     return {reply: null, accepted: true, type: 'result', payload: {...p}, request: data};
    }
+   case 'content':
+    // The shell asks the server for the set (answers never ship with the cards); reply is null here.
+    return {reply: null, accepted: true, type: 'content', payload: {...p}, request: data};
+   case 'check':
+    if (state.ended) return reject('RUN_ENDED', 'the run has ended');
+    // The server decides whether two cards are a pair; reply is null here.
+    return {reply: null, accepted: true, type: 'check', payload: {...p}, request: data};
    case 'save':
    case 'load':
     return {reply: fail(data, 'NOT_AVAILABLE', '이 버전에서는 저장을 지원하지 않습니다'), accepted: false, code: 'NOT_AVAILABLE', type: data.type};
@@ -136,7 +143,7 @@ export function createShellCore({permissions, startInfo, now = () => Date.now(),
   }
  }
 
- // The shell answers progress/result itself once the server replied.
+ // The shell answers progress/result/content/check itself once the server replied.
  const replyOk = (request, data) => ok(request, data);
  const replyFail = (request, code, message) => fail(request, code, message);
  // A result the server could not store (network error) may be sent once more.
