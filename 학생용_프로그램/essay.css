@@ -6966,3 +6966,36 @@ input[type=file]{max-width:100%;box-sizing:border-box}
 .s4-warnbox { background: var(--tg-warning-soft); border: 1px solid var(--tg-warning); }
 .s4-dangerbox { background: var(--tg-danger-soft); border: 1px solid var(--tg-danger); }
 .s4-feedback { color: var(--tg-focus); }
+
+/* Phone teacher menu: one horizontally scrolling strip instead of a 2-column grid.
+   No mask/transform/filter/backdrop-filter on the strip or ancestors (they clip or re-anchor the fixed dropdown); the right-edge fade is a .header-inner::after overlay: the fixed dropdown must stay viewport-anchored.
+   Selector keeps the :is() glass prefix so it ties the glass rules in specificity and wins by order. */
+@media (max-width: 700px) {
+  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .header-inner { gap: 4px 12px; min-height: 0; padding-bottom: 0; }
+  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .primary-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 2px;
+    padding: 0 0 6px;
+    border-top: 0;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .primary-nav::-webkit-scrollbar { display: none; }
+  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .header-inner::after {
+    content: "";
+    position: absolute;
+    right: 1px;
+    bottom: 1px;
+    width: 32px;
+    height: 52px;
+    border-bottom-right-radius: 23px;
+    pointer-events: none;
+    background: linear-gradient(to right, transparent, rgba(22, 22, 22, .85));
+  }
+  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-group { flex: 0 0 auto; max-width: none; scroll-snap-align: start; }
+  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-trigger { width: auto; min-height: 44px; padding: 0 12px; white-space: nowrap; gap: 4px; justify-content: center; }
+}
