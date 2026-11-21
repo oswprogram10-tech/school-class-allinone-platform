@@ -322,3 +322,78 @@ class BlindPlayRoundTripTests(ContentBase):
         stored = room.get(f"participants.{STUDENT['id']}.sdk_result") or room["participants"][STUDENT["id"]]["sdk_result"]
         self.assertEqual((stored["score"], stored["correct"], stored["total"]), (score, found, total))
         self.assertEqual(stored["content_check"], {"correct": found, "total": total, "mistakes": mistakes, "capped": False})
+
+
+class ReachableTotalTests(ContentBase):
+    """sdk-content, sdk-check and the result count the same items, so an honest full run reaches the total."""
+
+    def store(self, score, max_score, correct, total):
+        self.games.save_sdk_result(STUDENT, self.install_id, {
+            "class_id": CLASS_B, "run_id": self.run_id(), "score": score, "max_score": max_score,
+            "duration_ms": 1000, "correct": correct, "total": total})
+        room = self.room_ref().get().to_dict()
+        return room.get(f"participants.{STUDENT['id']}.sdk_result") or room["participants"][STUDENT["id"]]["sdk_result"]
+
+    def find_all(self, projection):
+        for item in projection["set"]["items"]:
+            hits = 0
+            for left in item["left"]:
+                for right in item["right"]:
+                    if hits < item["pairCount"] and self.check(item_id=item["id"], left_id=left["id"], right_id=right["id"])["correct"]:
+                        hits += 1
+            self.assertEqual(hits, item["pairCount"])
+
+    def test_items_past_30_broken_items_and_duplicates_are_left_out_everywhere(self):
+        broken = matching_item("broken")
+        broken["question_config"]["left_items"] = broken["question_config"]["left_items"][:1]  # one card only
+        twice = matching_item("p1")  # the same problem again
+        doubled = matching_item("pd", pairs=2)
+        doubled["question_config"]["pairs"] = doubled["question_config"]["pairs"] * 2  # the same pairs twice
+        items = [matching_item("p1"), broken, twice, doubled] + [matching_item(f"q{i}", pairs=2) for i in range(40)]
+        self.sets.document("set1").set(set_doc("set1", items))
+        self.open_content()
+        projection = self.content()
+        ids = [item["id"] for item in projection["set"]["items"]]
+        self.assertEqual(len(ids), 30)
+        self.assertEqual(ids[:3], ["p1", "pd", "q0"])
+        self.assertNotIn("broken", ids)
+        self.assertEqual(projection["set"]["items"][1]["pairCount"], 2)
+        self.find_all(projection)
+        total = sum(item["pairCount"] for item in projection["set"]["items"])
+        self.assertEqual(total, 3 + 2 + 28 * 2)
+        stored = self.store(25 * total, 25 * total, total, total)
+        self.assertEqual((stored["correct"], stored["total"], stored["score"]), (total, total, 25 * total))
+        self.assertFalse(stored["content_check"]["capped"])
+        o2l, o2r = self.sid_maps(STUDENT, "p1")
+        self.assertEqual(self.error_of(lambda: self.check(item_id="q35", left_id=o2l["l0"], right_id=o2r["r0"])),
+                         (403, "QUESTION_NOT_IN_SESSION"))
+
+    def test_a_full_score_with_a_fractional_max_is_not_cut(self):
+        self.open_content()
+        self.find_all(self.content())
+        stored = self.store(0.7, 0.7, 6, 6)  # 0.7 * 6 / 6 is 0.7000000000000001 by division, never below
+        self.assertEqual(stored["score"], 0.7)
+        self.assertFalse(stored["content_check"]["capped"])
+
+    def test_a_set_gone_at_result_time_stores_zero_and_says_so(self):
+        self.open_content()
+        self.find_all(self.content())
+        self.sets.document("set1").delete()
+        stored = self.store(150, 150, 6, 6)
+        self.assertEqual((stored["score"], stored["correct"], stored["total"]), (0, 0, 0))
+        self.assertTrue(stored["content_check"]["set_missing"])
+
+
+class RetentionTests(ContentBase):
+    def test_old_progress_of_finished_runs_expires_but_not_of_the_running_run(self):
+        from cloud.evaluation_materials import _expired_game_content_records
+        self.open_content()
+        self.check_orig("l0", "r0")
+        progress = self.db.collection("gameSdkContentProgress")
+        progress.document("old").set({"game_id": self.install_id, "class_id": CLASS_B, "run_id": "finished-run",
+                                      "student_id": STUDENT["id"], "found": [], "mistakes": 0, "checks": 1,
+                                      "updated_at": "2020-01-01T00:00:00+00:00"})
+        live = f"{self.install_id}__{CLASS_B}__{self.run_id()}__{STUDENT['id']}"
+        progress.document(live).update({"updated_at": "2020-01-01T00:00:00+00:00"})
+        expired = _expired_game_content_records(self.db, CLASS_B, "2025-01-01T00:00:00+00:00")
+        self.assertEqual([row["id"] for row in expired["gameSdkContentProgress"]], ["old"])

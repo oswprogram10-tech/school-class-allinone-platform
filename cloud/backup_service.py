@@ -91,7 +91,7 @@ MAX_IDS_PER_SET = 5000
 # request never has to finish every task. 160 keeps a small headroom above the
 # structural maximum; tests pin the invariant so new scope families are
 # reviewed instead of silently exceeding a guessed cap.
-MAX_TASKS = 166  # EXHIBIT added the classExhibitions family; Z7 added guardianAbsenceNotices; GAME-V3 added serverGameStates; GAME-S1 added gameContentShares and gameContentShareReports (161 structural links, 5 spare)
+MAX_TASKS = 166  # EXHIBIT added the classExhibitions family; Z7 added guardianAbsenceNotices; GAME-V3 added serverGameStates; GAME-S1 added gameContentShares and gameContentShareReports; SDK content sets added gameSdkContentProgress (162 structural links, 4 spare)
 MAX_QUERY_CHUNK = 30
 MAX_GET_CHUNK = 300
 RETENTION_STATUSES = {"undecided", "confirmed"}

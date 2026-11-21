@@ -2023,12 +2023,39 @@ class GameService:
 
     @staticmethod
     def _matching_items(content_set):
+        """The items an SDK content run uses, as ``[(item, pairs)]``: matching items only, the first 30,
+        one per source problem, with 2..8 non-empty cards a side, and ``pairs`` the set of
+        ``(left_id, right_id)`` of the item that point at existing cards (1..8 of them).
+        sdk-content shows exactly these, sdk-check accepts exactly these and the result counts exactly
+        these, so the verified total is always reachable."""
         items = content_set.get("items") if isinstance(content_set, dict) else None
-        return [item for item in (items if isinstance(items, list) else [])
-                if isinstance(item, dict) and item.get("question_type") == "matching"
-                and isinstance(item.get("question_config"), dict)
-                and isinstance(item.get("source_problem_id"), str)
-                and SDK_CONTENT_ID.fullmatch(item["source_problem_id"])]
+        out, seen = [], set()
+        for item in (items if isinstance(items, list) else []):
+            if len(out) >= 30:
+                break
+            if (not isinstance(item, dict) or item.get("question_type") != "matching"
+                    or not isinstance(item.get("question_config"), dict)
+                    or not isinstance(item.get("source_problem_id"), str)
+                    or not SDK_CONTENT_ID.fullmatch(item["source_problem_id"])
+                    or item["source_problem_id"] in seen):
+                continue
+            config = item["question_config"]
+            sides = []
+            for side in ("left_items", "right_items"):
+                cards = config.get(side)
+                ok = (isinstance(cards, list) and 2 <= len(cards) <= 8
+                      and all(isinstance(c, dict) and str(c.get("text") or "").strip() and c.get("id") is not None
+                              for c in cards))
+                sides.append({str(c.get("id")) for c in cards} if ok else None)
+            if sides[0] is None or sides[1] is None:
+                continue
+            pairs = {(str(p.get("left_id")), str(p.get("right_id"))) for p in (config.get("pairs") or [])
+                     if isinstance(p, dict) and str(p.get("left_id")) in sides[0] and str(p.get("right_id")) in sides[1]}
+            if not 1 <= len(pairs) <= 8:
+                continue
+            seen.add(item["source_problem_id"])
+            out.append((item, pairs))
+        return out
 
     def start_game(self, actor, game_id, payload):
         class_id = _safe_id(payload.get("class_id"), "학급 ID")
@@ -2484,7 +2511,7 @@ class GameService:
             return {"set": None}
         secret = self._matching_secret()
         out = []
-        for item in items[:30]:
+        for item, pairs in items:
             try:
                 safe = sanitize_question_for_student(
                     {**item, "id": item["source_problem_id"]}, actor["id"], data.get("run_id"), secret)
@@ -2501,7 +2528,7 @@ class GameService:
             if not sides["left_items"] or not sides["right_items"]:
                 continue
             out.append({"id": item["source_problem_id"], "type": "matching", "title": str(item.get("title") or "")[:200],
-                        "pairCount": min(8, len(item["question_config"].get("pairs") or [])), "left": sides["left_items"], "right": sides["right_items"]})
+                        "pairCount": len(pairs), "left": sides["left_items"], "right": sides["right_items"]})
         if not out:
             return {"set": None}
         return {"set": {"id": set_id, "title": str(content_set.get("title") or "")[:100], "items": out}}
@@ -2519,8 +2546,8 @@ class GameService:
             raise IdentityError("카드 정보가 올바르지 않습니다.", 400, "INVALID_PAYLOAD")
         item_id, left_id, right_id = ids
         _, content_set = self._room_content_set(data)
-        item = next((row for row in self._matching_items(content_set) if row["source_problem_id"] == item_id), None) \
-            if content_set else None
+        item, pairs = next(((row, pairs) for row, pairs in self._matching_items(content_set)
+                            if row["source_problem_id"] == item_id), (None, None)) if content_set else (None, None)
         if item is None:
             raise IdentityError("이 게임에 포함되지 않은 문항입니다.", 403, "QUESTION_NOT_IN_SESSION")
         config = item["question_config"]
@@ -2533,8 +2560,7 @@ class GameService:
         orig_left, orig_right = sl_to_orig.get(left_id), sr_to_orig.get(right_id)
         if orig_left is None or orig_right is None:
             raise IdentityError("카드 정보가 올바르지 않습니다.", 400, "INVALID_PAYLOAD")
-        correct = any(isinstance(pair, dict) and str(pair.get("left_id")) == orig_left
-                      and str(pair.get("right_id")) == orig_right for pair in config.get("pairs", []))
+        correct = (str(orig_left), str(orig_right)) in pairs
         sid, run_id = actor["id"], data.get("run_id")
         key = f"{item_id}:{orig_left}:{orig_right}"
         ref = self.db.collection("gameSdkContentProgress").document(f"{game_id}__{class_id}__{run_id}__{sid}")
@@ -2543,6 +2569,12 @@ class GameService:
 
         @transactional
         def _record(transaction):
+            # The room may have been stopped or restarted since the check above: decide inside the transaction.
+            current = room_ref.get(transaction=transaction).to_dict() or {}
+            if current.get("status") != "running":
+                raise IdentityError("게임이 종료되었습니다.", 400, "ROOM_STOPPED")
+            if current.get("run_id") != run_id:
+                raise IdentityError("게임이 다시 시작되었습니다. 화면을 새로 열어 주세요.", 409, "RUN_CHANGED")
             snap = ref.get(transaction=transaction)
             row = snap.to_dict() if snap.exists else {}
             checks = int(row.get("checks") or 0)
@@ -2603,17 +2635,21 @@ class GameService:
         if set_id:
             # The server-verified pair count replaces what the browser claims.
             class_id = data.get("class_id")
-            total = sum(len((item["question_config"].get("pairs") or [])) for item in self._matching_items(content_set)) \
-                if content_set else 0
+            items = self._matching_items(content_set) if content_set else []
+            valid = {f"{item['source_problem_id']}:{left}:{right}" for item, pairs in items for left, right in pairs}
+            total = len(valid)
             progress = self.db.collection("gameSdkContentProgress").document(
                 f"{game_id}__{class_id}__{run_id}__{sid}").get()
             row = (progress.to_dict() or {}) if progress.exists else {}
-            correct = len(row.get("found") or [])
-            correct = min(correct, total)
-            ceiling = max_score * correct / total if total else 0
-            capped = score > ceiling
-            score = min(score, ceiling)
+            # Only pairs of the items this run shows count (duplicates and stray keys cannot add up).
+            correct = len(valid & set(row.get("found") or []))
+            # score <= max_score * correct / total, compared without division so a full score is never cut by rounding.
+            capped = score * total > max_score * correct if total else score > 0
+            if capped:
+                score = max_score * correct / total if total else 0
             content_check = {"correct": correct, "total": total, "mistakes": int(row.get("mistakes") or 0), "capped": capped}
+            if content_set is None:
+                content_check["set_missing"] = True  # the set is gone: nothing can be verified, so the score is 0
         result_doc = {"score": score, "max_score": max_score, "correct": correct, "total": total,
                       "duration_ms": duration, "run_id": run_id, "game_version": info["version"], "at": now_iso,
                       **({"content_check": content_check} if content_check else {})}

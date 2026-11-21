@@ -41,7 +41,7 @@ MAX_MODULE_PACKAGE_BYTES = 50 * 1024 * 1024
 MAX_MODULE_UNPACKED_BYTES = 200 * 1024 * 1024
 MAX_MODULE_FILES = 1000
 MAX_RUN_MEDIA_BYTES = 512 * 1024 * 1024
-MAX_COLLECTIONS = 160  # Includes course-composition, B11 point-store, B12 seating and B13 wellbeing families while retaining a bounded restore scope.
+MAX_COLLECTIONS = 168  # Includes course-composition, B11 point-store, B12 seating and B13 wellbeing families while retaining a bounded restore scope; SDK content sets added gameSdkContentProgress (161 included).
 MAX_PLAN_BYTES = 4 * 1024 * 1024
 
 RUN_ID_RE = re.compile(r"^[0-9a-f]{32}$")
