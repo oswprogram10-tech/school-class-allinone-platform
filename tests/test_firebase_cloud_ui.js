@@ -48,7 +48,7 @@ class Element {
 const clone=value=>JSON.parse(JSON.stringify(value));
 const iso='2026-10-17T01:02:03+00:00';
 const checkNames=[];
-function harness(role='teacher') {
+function harness(role='teacher',withTutorModules=false) {
   const ids=new Map(),calls=[],failures=[],renders=[],responses=new Map(),body=new Element('body');body.dataset.role=role;
   for(const id of ['notice','auth','workspace']) ids.set(id,new Element('div'));
   const document={body,createElement:tag=>new Element(tag),createElementNS:(ns,tag)=>new Element(tag),createTextNode:value=>{const text=new Element('#text');text.textContent=value;return text;},getElementById:id=>ids.get(id)||null,querySelector:selector=>body.querySelector(selector),addEventListener(){},removeEventListener(){}};
@@ -92,6 +92,10 @@ function harness(role='teacher') {
   run(fs.readFileSync(path.join(root,'cloud/site/cloud-external-links-ui.js'),'utf8'));
   run(fs.readFileSync(path.join(root,'cloud/site/cloud-seating-ui.js'),'utf8'));
   run(fs.readFileSync(path.join(root,'cloud/site/cloud-wellbeing-ui.js'),'utf8'));
+  if(withTutorModules) {
+    run(fs.readFileSync(path.join(root,'cloud/site/cloud-adaptive-diagnostics-ui.js'),'utf8'));
+    run(fs.readFileSync(path.join(root,'cloud/site/cloud-ai-tutoring-ui.js'),'utf8'));
+  }
   run(fs.readFileSync(path.join(root,'cloud/site/cloud-class-showcase-ui.js'),'utf8'));
   run(fs.readFileSync(path.join(root,'cloud/site/cloud-class-focus-ui.js'),'utf8'));
   run(fs.readFileSync(path.join(root,'cloud/site/cloud-ui-scope.js'),'utf8'));
@@ -775,6 +779,7 @@ async function test(name,fn){await fn();checkNames.push(name);}
 
     const student=harness('student');
     const studentView=student.run("$('workspace')");
+    student.run('classes=[]');student.set('memberships',[{id:'c1',name:'학급'}]);
     const snodes=selector=>studentView.querySelectorAll(selector);
     const sbutton=label=>{const node=snodes('button').find(item=>item.textContent===label);assert.ok(node,'Missing student button '+label);return node;};
     const sclick=async label=>{await sbutton(label).click();await tick();};
@@ -880,6 +885,7 @@ async function test(name,fn){await fn();checkNames.push(name);}
 
     const student=harness('student');
     const studentView=student.run("$('workspace')");
+    student.run('classes=[]');student.set('memberships',[{id:'c1',name:'학급'}]);
     const snodes=selector=>studentView.querySelectorAll(selector);
     student.set('seating-state',{role:'student',class_id:'c1',class_name:'학급',
       seat:{row:3,col:2},group:{id:'g1',name:'1모둠'},randomized:true,updated_at:iso});
@@ -995,6 +1001,7 @@ async function test(name,fn){await fn();checkNames.push(name);}
 
     const student=harness('student');
     const studentView=student.run("$('workspace')");
+    student.run('classes=[]');student.set('memberships',[{id:'c1',name:'학급'}]);
     const snodes=selector=>studentView.querySelectorAll(selector);
     student.set('wellbeing-state',{role:'student',class_id:'c1',class_name:'합성 학급',
       today:{id:'c1__s1__2026-10-28',date:'2026-10-28',emotion:'okay',emotion_label:'괜찮아요',memo:'오늘은 괜찮아요'},
@@ -1173,6 +1180,50 @@ async function test(name,fn){await fn();checkNames.push(name);}
     assert.equal(popup.state.link.target,'_self');
     assert.deepEqual(s.failures,[]);
   });
+  await test('STUCLASS: student with empty classes finds class via memberships in 5 screens',async()=> {
+    const noClassText=/학급 정보가 없습니다|참여 중인 학급이 없습니다/;
+    const open=async(kind,label,seed)=> {
+      const student=harness('student',true);student.run('classes=[];classId="";');
+      student.set('memberships',[{id:'c1',name:'4학년 1반'}]);
+      seed(student);
+      const view=student.run("$('workspace')");
+      await student.run("openUtilityPanel('"+kind+"','내 기록·설정','"+label+"')");await tick();
+      return {student,view};
+    };
+    const checks=(r,action)=> {
+      assert.doesNotMatch(r.view.textContent,noClassText);
+      assert.equal(r.student.calls.some(c=>c.action==='classes'),false);
+      assert.equal(r.student.calls.some(c=>c.action==='memberships'),true);
+      if(action) assert.ok(r.student.calls.some(c=>c.action===action&&(action==='adaptive-paths'||c.params.class_id==='c1'||c.data?.class_id==='c1')),action+' not called with c1');
+      assert.deepEqual(r.student.failures,[]);
+    };
+    const wb=await open('wellbeing-checkin','마음 체크인',s=>{
+      s.set('wellbeing-state',{role:'student',class_id:'c1',class_name:'4학년 1반',today:null,history:[],retention:{},can_checkin:true,notice:'안내'});
+    });
+    checks(wb,'wellbeing-state');
+    const pts=await open('points','내 포인트',s=>{
+      s.set('class-points-state',{role:'student',class_id:'c1',class_name:'4학년 1반',settings:{enabled:true,notice:'안내'},
+        account:{student_id:'s1',name:'나',number:'01',balance:1,held:0,total_awarded:1},rewards:[],requests:[],entries:[]});
+      s.set('class-points-ledger',{entries:[]});
+    });
+    checks(pts,'class-points-state');
+    const seat=await open('seating','내 자리',s=>{
+      s.set('seating-state',{role:'student',class_id:'c1',class_name:'4학년 1반',seat:{row:1,col:1},group:null,randomized:false,updated_at:iso});
+    });
+    checks(seat,'seating-state');
+    const ad=await open('adaptive-diagnostics','개인 배움 단계',s=>{s.set('adaptive-paths',[]);});
+    checks(ad,'adaptive-paths');
+    const tut=await open('ai-tutoring','AI 튜터',s=>{s.set('ai-tutoring-activities',[]);});
+    checks(tut,'ai-tutoring-activities');
+    // No memberships: the existing empty-class guidance stays.
+    for(const [kind,label,rx] of [['wellbeing-checkin','마음 체크인',/참여 중인 학급이 없습니다/],['points','내 포인트',/학급 정보가 없습니다/],['seating','내 자리',/학급 정보가 없습니다/],['adaptive-diagnostics','개인 배움 단계',/학급 정보가 없습니다/],['ai-tutoring','AI 튜터',/학급 정보가 없습니다/]]) {
+      const none=harness('student',true);none.run('classes=[];classId="";');none.set('memberships',[]);
+      const view=none.run("$('workspace')");
+      await none.run("openUtilityPanel('"+kind+"','내 기록·설정','"+label+"')");await tick();
+      assert.match(view.textContent,rx);
+      assert.deepEqual(none.failures,[]);
+    }
+  });
   await test('B20: student without classId uses memberships, auto-selects one, and asks when multiple or none',async()=>{
     const one=harness('student');one.run('classes=[];classId="";');
     one.set('memberships',[{id:'c9',name:'하나뿐인 학급'}]);
@@ -1199,7 +1250,7 @@ async function test(name,fn){await fn();checkNames.push(name);}
     assert.match(many.mount.textContent,/둘째 학급 링크/);
     assert.deepEqual(many.failures,[]);
 
-    const none=harness('student');none.run('classes=[];classId="";');none.set('memberships',[]);
+    const none=harness('student',true);none.run('classes=[];classId="";');none.set('memberships',[]);
     none.set('ai-promise',{class_id:'',rules:[],acknowledged:true});
     await none.run('studentHome(mount)');await tick();
     assert.match(none.mount.textContent,/현재 소속된 활성 학급이 없습니다/);

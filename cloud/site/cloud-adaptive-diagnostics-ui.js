@@ -49,6 +49,12 @@
   document.head?.append(style);
 
   const activeClasses = () => (Array.isArray(classes) ? classes.filter(item => item.active !== false) : []);
+
+  // Students have no teacher class list (global classes is empty online); memberships is the student-safe lookup.
+  const studentRooms = async () => {
+    const rows = await api('memberships');
+    return Array.isArray(rows) ? rows.filter(row => row && row.id) : [];
+  };
   const safeList = value => Array.isArray(value) ? value : [];
 
   function note(parent, message) {
@@ -629,7 +635,7 @@
 
   // ------------------------------------------------------------------ Student
   async function renderStudent(root) {
-    const rooms = activeClasses();
+    const rooms = await studentRooms();
     const chosen = rooms.some(room => room.id === classId) ? classId : rooms[0]?.id;
     if (!chosen) {
       section(root, '학급 정보가 없습니다', '선생님께 학급 등록을 확인해 주세요.').append(

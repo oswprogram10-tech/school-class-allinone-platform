@@ -42,7 +42,10 @@
   const safeList = value => Array.isArray(value) ? value : [];
   const when = value => value ? new Date(value).toLocaleString('ko-KR') : '—';
   const dateText = value => value || '—';
-  const classesOf = () => (Array.isArray(classes) ? classes.filter(item => item.active !== false) : []);
+  const studentRooms = async () => {
+    const rows = await api('memberships');
+    return Array.isArray(rows) ? rows.filter(row => row && row.id) : [];
+  };
   const qs = values => '?' + new URLSearchParams(values).toString();
 
   function note(parent, message, warning = false) {
@@ -143,11 +146,8 @@
 
   // ---------------------------------------------------------------- student view
   async function renderStudent(root, state) {
-    let rows = classesOf().map(row => ({class_id:row.id, name:row.name || '학급'})).filter(row => row.class_id);
-    if (!rows.length) {
-      try { rows = safeList(await api('classes')).map(row => ({class_id:row.id, name:row.name || '학급'})); }
-      catch (_) { rows = []; }
-    }
+    let rows = state?.rows;
+    if (!rows) rows = (await studentRooms()).map(row => ({class_id:row.id, name:row.name || '학급'}));
     if (!rows.length) {
       root.replaceChildren();
       const box = section(root, '마음 체크인', '아직 참여 중인 학급이 없습니다.');
@@ -158,7 +158,7 @@
     root.replaceChildren();
     const selectorCard = section(root, '학급 선택');
     classSelector(selectorCard, rows, selected, async value => {
-      await renderStudent(root, {classId:value});
+      await renderStudent(root, {classId:value, rows});
     });
     const data = await api('wellbeing-state' + qs({class_id:selected}));
     const intro = section(root, '오늘의 마음', '정해진 마음 중 하나를 고르고, 필요하면 짧은 메모를 남겨 주세요. 메모는 200자까지입니다.');
@@ -196,7 +196,7 @@
       if (!chosen) { notice('오늘의 마음을 골라 주세요.', true); return; }
       await api('wellbeing-checkin-save', {class_id:selected, emotion:chosen, memo:memo.value.trim()});
       notice(data.today ? '오늘 체크인을 수정했습니다.' : '오늘 체크인을 저장했습니다.');
-      await renderStudent(root, {classId:selected});
+      await renderStudent(root, {classId:selected, rows});
     }, !data.can_checkin);
     saveButton.disabled = !data.can_checkin;
     actions.append(saveButton);
