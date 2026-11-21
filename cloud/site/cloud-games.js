@@ -340,7 +340,7 @@ function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=n
   if(!Array.isArray(game.sdk_permissions)||!game.sdk_permissions.includes('content'))return null;
   const label=node('label','문항 세트 (선택) ');label.className='content-set-pick';
   const select=document.createElement('select');select.setAttribute('aria-label','문항 세트 (선택)');
-  const none=document.createElement('option');none.value='';none.textContent='기본 낱말 묶음 (문항 세트 없이)';select.append(none);
+  const none=document.createElement('option');none.value='';none.textContent='문항 세트 없이 (게임 기본 문제)';select.append(none);
   label.append(select);
   call('/api/games/content-sets?class_id='+encodeURIComponent(roomClassId)).then(data=>{
    for(const item of data&&data.sets||[]){const option=document.createElement('option');option.value=item.id;option.textContent=(item.title||item.id)+(Number.isInteger(item.question_count)?' ('+item.question_count+'문항)':'');select.append(option);}
