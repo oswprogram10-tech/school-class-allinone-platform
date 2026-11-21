@@ -333,6 +333,7 @@ def _version_state(db, version_id, tx=None):
         state = {key: row.get(key) for key in ("status", "artifact_prefix", "product_id", "version")}
         state["sdk_major"] = _sdk_major_value(row.get("sdk_major"))
         state["sdk_permissions"] = _sdk_permission_list(row.get("sdk_permissions"))
+        state["sdk_content_scoring"] = _sdk_content_scoring(row.get("sdk_content_scoring"), state["sdk_permissions"])
         return state
     return _pointer_cached(db, "version", version_id, load, tx)
 
@@ -532,6 +533,18 @@ def _sdk_major_value(raw):
     else:
         return None
     return value if 1 <= value <= 999 else None
+
+
+def _sdk_content_scoring(raw, permissions):
+    """``{"points_per_pair", "points_per_miss"}`` from a manifest ``contentScoring`` object (or a stored copy
+    with the snake_case keys), or None. Only a game with the "content" permission may declare one."""
+    if "content" not in (permissions or []) or not isinstance(raw, dict):
+        return None
+    pair = raw.get("pointsPerPair", raw.get("points_per_pair"))
+    miss = raw.get("pointsPerMiss", raw.get("points_per_miss"))
+    if type(pair) is not int or type(miss) is not int or not 1 <= pair <= 1000 or not 0 <= miss <= 1000:
+        return None
+    return {"points_per_pair": pair, "points_per_miss": miss}
 
 
 def _sdk_permission_list(raw):
@@ -2427,15 +2440,16 @@ class GameService:
         """``{sdk_major, sdk_permissions, version}`` of the installed copy (pointer installs
         use the version they currently point at). Built-in games have no SDK, except one
         running from its platform product: that is the version its room was opened with."""
-        none = {"sdk_major": None, "sdk_permissions": [], "version": None}
+        none = {"sdk_major": None, "sdk_permissions": [], "version": None, "content_scoring": None}
         if game_id in BUILTIN_GAMES:
             version_id = self._builtin_product_version(game_id, room_data or {})
             state = _version_state(self.db, version_id) if version_id else None
             if not state:
                 return none
-            return {"sdk_major": _sdk_major_value(state.get("sdk_major")),
-                    "sdk_permissions": _sdk_permission_list(state.get("sdk_permissions")),
-                    "version": state.get("version") if isinstance(state.get("version"), str) else None}
+            permissions = _sdk_permission_list(state.get("sdk_permissions"))
+            return {"sdk_major": _sdk_major_value(state.get("sdk_major")), "sdk_permissions": permissions,
+                    "version": state.get("version") if isinstance(state.get("version"), str) else None,
+                    "content_scoring": _sdk_content_scoring(state.get("sdk_content_scoring"), permissions)}
         snap = self.db.collection("gameModules").document(game_id).get()
         module = snap.to_dict() if snap.exists else None
         if not module:
@@ -2444,9 +2458,10 @@ class GameService:
             source = _resolve_pointer(self.db, module, full=False)
         else:
             source = module
-        return {"sdk_major": _sdk_major_value(source.get("sdk_major")),
-                "sdk_permissions": _sdk_permission_list(source.get("sdk_permissions")),
-                "version": source.get("version") if isinstance(source.get("version"), str) else None}
+        permissions = _sdk_permission_list(source.get("sdk_permissions"))
+        return {"sdk_major": _sdk_major_value(source.get("sdk_major")), "sdk_permissions": permissions,
+                "version": source.get("version") if isinstance(source.get("version"), str) else None,
+                "content_scoring": _sdk_content_scoring(source.get("sdk_content_scoring"), permissions)}
 
     def _sdk_student_context(self, actor, game_id, class_id, *, run_id=None, check_run=False, permission=None):
         """Common checks of the student SDK calls. Returns (room_ref, room_data, sdk_info)."""
@@ -2643,11 +2658,23 @@ class GameService:
             row = (progress.to_dict() or {}) if progress.exists else {}
             # Only pairs of the items this run shows count (duplicates and stray keys cannot add up).
             correct = len(valid & set(row.get("found") or []))
-            # score <= max_score * correct / total, compared without division so a full score is never cut by rounding.
-            capped = score * total > max_score * correct if total else score > 0
-            if capped:
-                score = max_score * correct / total if total else 0
-            content_check = {"correct": correct, "total": total, "mistakes": int(row.get("mistakes") or 0), "capped": capped}
+            mistakes = int(row.get("mistakes") or 0)
+            scoring = info.get("content_scoring")
+            if scoring and total:
+                # The game declared its formula (manifest contentScoring): the server computes the score from
+                # what it saw, so neither a forged score nor trying every pair helps.
+                client_score = score
+                max_score = scoring["points_per_pair"] * total
+                score = max(0, scoring["points_per_pair"] * correct - scoring["points_per_miss"] * mistakes)
+                capped = score != client_score
+            else:
+                # No declared formula: score <= max_score * correct / total, compared without division so a
+                # full score is never cut by rounding.
+                capped = score * total > max_score * correct if total else score > 0
+                if capped:
+                    score = max_score * correct / total if total else 0
+            content_check = {"correct": correct, "total": total, "mistakes": mistakes, "capped": capped,
+                             "scoring": "manifest" if scoring and total else "cap"}
             if content_set is None:
                 content_check["set_missing"] = True  # the set is gone: nothing can be verified, so the score is 0
         result_doc = {"score": score, "max_score": max_score, "correct": correct, "total": total,
@@ -2931,7 +2958,9 @@ class GameService:
                 "transports": _share_transports(manifest),
                 "permissions": _share_permissions(manifest),
                 "sdk_major": _sdk_major_value(manifest.get("sdk")),
-                "sdk_permissions": _sdk_permission_list(manifest.get("permissions"))}
+                "sdk_permissions": _sdk_permission_list(manifest.get("permissions")),
+                "sdk_content_scoring": _sdk_content_scoring(
+                    manifest.get("contentScoring"), _sdk_permission_list(manifest.get("permissions")))}
 
     @staticmethod
     def _new_product_doc(owner_id, source_module_id, product_id, title, category, now_iso):
@@ -5160,6 +5189,8 @@ class GameService:
             "permissions": manifest.get("permissions", {}),
             "sdk_major": _sdk_major_value(manifest.get("sdk")),
             "sdk_permissions": _sdk_permission_list(manifest.get("permissions")),
+            "sdk_content_scoring": _sdk_content_scoring(
+                manifest.get("contentScoring"), _sdk_permission_list(manifest.get("permissions"))),
             "is_builtin": False,
             "status": "installed",
             "package_hash": package_hash,

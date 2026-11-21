@@ -262,7 +262,7 @@ class ResultCapTests(ContentBase):
         # 6 pairs over both items, 2 found
         self.assertEqual((saved["correct"], saved["total"]), (2, 6))
         self.assertAlmostEqual(saved["score"], 100 * 2 / 6)
-        self.assertEqual(saved["content_check"], {"correct": 2, "total": 6, "mistakes": 1, "capped": True})
+        self.assertEqual(saved["content_check"], {"correct": 2, "total": 6, "mistakes": 1, "capped": True, "scoring": "cap"})
 
     def test_honest_score_is_not_capped_and_nothing_found_gives_zero(self):
         saved = self.submit(score=0, max_score=10)
@@ -321,7 +321,7 @@ class BlindPlayRoundTripTests(ContentBase):
         # the shared double may keep a dotted field path flat
         stored = room.get(f"participants.{STUDENT['id']}.sdk_result") or room["participants"][STUDENT["id"]]["sdk_result"]
         self.assertEqual((stored["score"], stored["correct"], stored["total"]), (score, found, total))
-        self.assertEqual(stored["content_check"], {"correct": found, "total": total, "mistakes": mistakes, "capped": False})
+        self.assertEqual(stored["content_check"], {"correct": found, "total": total, "mistakes": mistakes, "capped": False, "scoring": "cap"})
 
 
 class ReachableTotalTests(ContentBase):
@@ -397,3 +397,76 @@ class RetentionTests(ContentBase):
         progress.document(live).update({"updated_at": "2020-01-01T00:00:00+00:00"})
         expired = _expired_game_content_records(self.db, CLASS_B, "2025-01-01T00:00:00+00:00")
         self.assertEqual([row["id"] for row in expired["gameSdkContentProgress"]], ["old"])
+
+
+class ManifestScoringTests(ContentBase):
+    """A game that declares contentScoring gets its content-run score computed by the server."""
+
+    SCORING = {"pointsPerPair": 25, "pointsPerMiss": 10}
+
+    def open_scored(self, scoring=SCORING):
+        import test_game_sdk_bridge as bridge
+        plain = bridge.sdk_manifest
+
+        def with_scoring(*args, **kwargs):
+            manifest = plain(*args, **kwargs)
+            manifest["contentScoring"] = scoring
+            return manifest
+
+        with mock.patch.object(bridge, "sdk_manifest", with_scoring):
+            self.open_content()
+
+    def store(self, score, max_score, correct=0, total=0):
+        self.games.save_sdk_result(STUDENT, self.install_id, {
+            "class_id": CLASS_B, "run_id": self.run_id(), "score": score, "max_score": max_score,
+            "duration_ms": 1000, "correct": correct, "total": total})
+        room = self.room_ref().get().to_dict()
+        return room.get(f"participants.{STUDENT['id']}.sdk_result") or room["participants"][STUDENT["id"]]["sdk_result"]
+
+    def test_the_server_score_replaces_a_forged_one(self):
+        self.open_scored()
+        self.check_orig("l0", "r0")
+        self.check_orig("l1", "r2")  # wrong
+        self.check_orig("l1", "r1")
+        stored = self.store(999, 999, 6, 6)
+        self.assertEqual((stored["score"], stored["max_score"], stored["correct"], stored["total"]), (40, 150, 2, 6))
+        self.assertEqual(stored["content_check"], {"correct": 2, "total": 6, "mistakes": 1, "capped": True, "scoring": "manifest"})
+
+    def test_trying_every_pair_costs_the_declared_penalty(self):
+        self.open_scored()
+        found = mistakes = 0
+        for item in self.content()["set"]["items"]:
+            for left in item["left"]:
+                for right in item["right"]:
+                    if self.check(item_id=item["id"], left_id=left["id"], right_id=right["id"])["correct"]:
+                        found += 1
+                    else:
+                        mistakes += 1
+        self.assertEqual(found, 6)
+        stored = self.store(150, 150, 6, 6)
+        self.assertEqual(stored["score"], max(0, 25 * 6 - 10 * mistakes))
+        self.assertLess(stored["score"], 150)
+
+    def test_an_honest_score_is_kept(self):
+        self.open_scored()
+        for left, right in (("l0", "r0"), ("l1", "r1"), ("l2", "r2")):
+            self.check_orig(left, right)
+        stored = self.store(75, 150, 3, 6)
+        self.assertEqual((stored["score"], stored["max_score"]), (75, 150))
+        self.assertFalse(stored["content_check"]["capped"])
+
+    def test_the_declaration_needs_the_content_permission_and_sane_numbers(self):
+        self.assertIsNone(gs._sdk_content_scoring(self.SCORING, ["result"]))
+        self.assertEqual(gs._sdk_content_scoring(self.SCORING, ["content"]), {"points_per_pair": 25, "points_per_miss": 10})
+        self.assertEqual(gs._sdk_content_scoring({"points_per_pair": 3, "points_per_miss": 0}, ["content"]),
+                         {"points_per_pair": 3, "points_per_miss": 0})
+        for bad in ({"pointsPerPair": 0, "pointsPerMiss": 1}, {"pointsPerPair": 2.5, "pointsPerMiss": 1},
+                    {"pointsPerPair": True, "pointsPerMiss": 1}, {"pointsPerPair": 5}, {"pointsPerPair": 5, "pointsPerMiss": 1001}, "25/10"):
+            self.assertIsNone(gs._sdk_content_scoring(bad, ["content"]), bad)
+
+    def test_a_game_without_a_declaration_is_only_capped(self):
+        self.open_content()
+        self.check_orig("l0", "r0")
+        stored = self.store(150, 150, 6, 6)
+        self.assertEqual((stored["score"], stored["max_score"]), (25, 150))
+        self.assertEqual(stored["content_check"]["scoring"], "cap")
