@@ -106,6 +106,9 @@ body.theme-high-contrast .leaf-login-leaf { filter: none; }
 .teacher-meadow-canvas.is-intro { z-index: 1150; opacity: 0; transition: opacity 0.35s ease; pointer-events: auto; cursor: pointer; }
 .teacher-meadow-canvas.is-intro.is-visible { opacity: 1; }
 .teacher-meadow-canvas.is-background { z-index: -1; opacity: 1; transition: none; }
+.teacher-meadow-canvas.is-preparing { opacity: 0; z-index: -1; pointer-events: none; } /* 장면을 미리 만드는 동안: 보이지 않는다 (teacher-meadow.js prepare) */
+.teacher-meadow-canvas.is-background.is-fading-in { animation: teacher-meadow-fade-in 0.6s ease-out; } /* 대시보드를 먼저 띄운 뒤 장면이 서서히 나타난다 */
+@keyframes teacher-meadow-fade-in { from { opacity: 0; } to { opacity: 1; } }
 body.teacher-meadow-on { background: transparent; }
 /* 사진 대체 화면: 3D를 못 쓸 때 날씨 사진 한 장 (사진을 받기 전에는 하늘색) */
 .teacher-meadow-photo { position: fixed; inset: 0; z-index: -1; background: #9cc3dc center / cover no-repeat; pointer-events: none; }
@@ -119,7 +122,7 @@ body.theme-high-contrast .meadow-card-glass { display: none; }
   .meadow-place { left: 12px; bottom: 12px; }
   .meadow-place-toggle { min-height: 36px; padding: 0 12px; font-size: 13px; }
 }
-@media (prefers-reduced-motion: reduce) { .teacher-meadow-canvas.is-intro { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .teacher-meadow-canvas.is-intro { transition: none; } .teacher-meadow-canvas.is-background.is-fading-in { animation: none; } }
 
 /* 배경 날씨 위치 단추 (teacher-meadow.js) — 대시보드 첫 화면에서만, 왼쪽 아래 */
 .meadow-place { position: fixed; left: var(--tg-space-3, 18px); bottom: var(--tg-space-3, 18px); z-index: 40; display: none; flex-direction: column-reverse; align-items: flex-start; gap: 8px; }
