@@ -27,39 +27,52 @@ function element(tag) {
 }
 
 // The fake scene never reaches its reveal moment on its own, like a page drawing about one frame a second.
-async function load({ onLanding = () => {} } = {}) {
+// asyncScene: createMeadowScene returns a promise (the real one is async). scene: replaces the fake createMeadowScene.
+// store: backing object for localStorage. throwStorage: every localStorage call throws. Date is a fake clock the test moves.
+async function load({ onLanding = () => {}, asyncScene = false, scene, store = {}, throwStorage = false, rich = false, search = '' } = {}) {
   const timers = [];
+  const clock = { now: new Date(2026, 10, 22, 9, 0, 0).getTime() };
+  const RealDate = Date;
+  const FakeDate = function () { return new RealDate(clock.now); };
   const world = {
-    skipped: 0, landing: null,
-    setWeather() {}, setView() {}, setFpsCap() {}, setPaused() {}, setTier() {}, dispose() {}, info: () => ({ fps: 60, tier: 'high' }),
+    skipped: 0, landing: null, disposed: 0, paused: [],
+    setWeather() {}, setView() {}, setFpsCap() {}, setPaused(p) { this.paused.push(p); }, setTier() {}, dispose() { this.disposed++; }, info: () => ({ fps: 60, tier: 'high' }),
     playLanding(handlers) { this.landing = handlers; onLanding(handlers); },
     skip() { if (!this.landing) return; const h = this.landing; this.landing = null; this.skipped++; h.onReveal?.(); h.onDone?.(); },
   };
   const body = element('body');
+  const calls = { scenes: 0 };
+  const createMeadowScene = scene ? (c, o) => { calls.scenes++; return scene(c, o, world); } : (asyncScene ? async () => { calls.scenes++; return world; } : () => { calls.scenes++; return world; });
+  // the weather-place button builds real DOM when the scene goes to the background; any property of this stand-in is another stand-in
+  const stub = () => new Proxy(function () {}, { get: (t, k) => (k === 'classList' ? classList() : k === 'style' ? {} : k === 'textContent' || k === 'value' ? '' : stub()), apply: () => stub(), set: () => true });
+  const el = rich ? tag => ({ ...element(tag), querySelector: () => stub() }) : element;
   const context = {
-    importScene: async () => ({ createMeadowScene: () => world }),
-    console, URLSearchParams, Promise, Math, JSON,
-    document: { hidden: false, body, createElement: element, addEventListener() {}, removeEventListener() {} },
-    localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
-    location: { search: '' },
-    matchMedia: () => ({ matches: false }),
+    importScene: async () => ({ createMeadowScene }),
+    console, URLSearchParams, Promise, Math, JSON, Date: FakeDate,
+    document: { hidden: false, body, createElement: el, addEventListener() {}, removeEventListener() {}, querySelector: () => null, querySelectorAll: () => [] },
+    localStorage: throwStorage
+      ? { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); }, removeItem() {} }
+      : { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } },
+    location: { search },
+    matchMedia: () => ({ matches: false, addEventListener() {} }),
     fetch: async () => ({ ok: false }),
     requestAnimationFrame: fn => fn(),
     setTimeout: (fn, ms, ...args) => { const t = { fn, ms, args, done: false }; timers.push(t); return t; },
     clearTimeout: t => { if (t) t.done = true; },
     setInterval: () => 0, clearInterval() {},
-    MutationObserver: class { observe() {} },
+    MutationObserver: class { observe() {} disconnect() {} },
+    innerWidth: 1280, innerHeight: 720,
   };
   context.window = context;
   vm.runInNewContext(source, context, { filename: 'teacher-meadow.js' });
   const run = ms => { for (const t of timers.filter(t => !t.done && t.ms <= ms)) { t.done = true; t.fn(...t.args); } };
-  return { meadow: context.TeacherMeadow, world, timers, run };
+  return { meadow: context.TeacherMeadow, world, timers, run, calls, store, clock, body, context };
 }
 const settle = async () => { for (let i = 0; i < 20; i++) await new Promise(r => setImmediate(r)); };
 function track(promise) { const state = { settled: false }; promise.then(() => { state.settled = true; }); return state; }
 
-test('dashboard appears within the wall-clock limit when the scene draws too slowly to reveal', async () => {
-  const { meadow, world, timers, run } = await load();
+for (const asyncScene of [false, true]) test(`dashboard appears within the wall-clock limit when the scene draws too slowly to reveal (${asyncScene ? 'async' : 'sync'} scene)`, async () => {
+  const { meadow, world, timers, run } = await load({ asyncScene });
   const handle = meadow.play();
   const reveal = track(handle.reveal), done = track(handle.done);
   await settle();
@@ -76,8 +89,8 @@ test('dashboard appears within the wall-clock limit when the scene draws too slo
   assert.equal(done.settled, true);
 });
 
-test('a scene that reveals on time disarms the limit and is not skipped', async () => {
-  const { meadow, world, timers, run } = await load({ onLanding: h => setImmediate(() => h.onReveal()) });
+for (const asyncScene of [false, true]) test(`a scene that reveals on time disarms the limit and is not skipped (${asyncScene ? 'async' : 'sync'} scene)`, async () => {
+  const { meadow, world, timers, run } = await load({ asyncScene, onLanding: h => setImmediate(() => h.onReveal()) });
   const handle = meadow.play();
   const reveal = track(handle.reveal);
   await settle();
@@ -87,4 +100,153 @@ test('a scene that reveals on time disarms the limit and is not skipped', async 
   assert.ok(timers.every(t => t.done || t.ms <= 1000), 'no pending limit after a normal reveal');
   run(60000);
   assert.equal(world.skipped, 0);
+});
+
+// ---- quick entry (same-day second login) and scene preparation ----
+test('introDue: true at first, false once the landing started the same day, true again on a new day', async () => {
+  const { meadow, run, clock, store } = await load();
+  assert.equal(meadow.introDue(), true);
+  meadow.play();
+  await settle();
+  run(1000);
+  await settle();
+  assert.equal(store['thinkgrow-meadow-intro-day'], '2026-11-22');
+  assert.equal(meadow.introDue(), false);
+  clock.now = new Date(2026, 10, 22, 23, 59, 59).getTime();
+  assert.equal(meadow.introDue(), false, 'still the same local day');
+  clock.now = new Date(2026, 10, 23, 0, 0, 1).getTime();
+  assert.equal(meadow.introDue(), true);
+});
+
+test('introDue: false when the background is still or off, true when storage cannot be read', async () => {
+  assert.equal((await load({ store: { 'thinkgrow-meadow': 'still' } })).meadow.introDue(), false);
+  assert.equal((await load({ store: { 'thinkgrow-meadow': 'off' } })).meadow.introDue(), false);
+  assert.equal((await load({ throwStorage: true })).meadow.introDue(), true);
+});
+
+test('the intro day is not stored when the scene could not be used (photo fallback)', async () => {
+  const { meadow, store } = await load({ scene: () => { throw new Error('webgl-unavailable'); } });
+  meadow.play();
+  await settle();
+  assert.equal('thinkgrow-meadow-intro-day' in store, false);
+  assert.equal(meadow.introDue(), true);
+});
+
+test('prepare() before play(): the scene is created once and shown as the intro canvas', async () => {
+  const { meadow, world, run, calls, body } = await load({ asyncScene: true });
+  meadow.prepare();
+  await settle();
+  assert.equal(calls.scenes, 1);
+  const canvas = body.children[0];
+  assert.ok(canvas.classList.contains('is-preparing'), 'hidden while preparing');
+  assert.equal(canvas.classList.contains('is-intro'), false);
+  assert.deepEqual(world.paused, [true], 'prepared scene waits paused');
+  const handle = meadow.play();
+  await settle();
+  run(1000);
+  await settle();
+  assert.equal(calls.scenes, 1, 'play() reuses the prepared scene');
+  assert.ok(world.landing, 'landing started');
+  assert.ok(canvas.classList.contains('is-intro'));
+  assert.equal(canvas.classList.contains('is-preparing'), false);
+  assert.ok(handle.reveal);
+});
+
+test('prepare() and play() while the scene is still being made share one creation', async () => {
+  let release;
+  const { meadow, world, run, calls } = await load({ scene: (c, o, w) => new Promise(r => { release = () => r(w); }) });
+  meadow.prepare();
+  await settle();
+  meadow.play();
+  await settle();
+  assert.equal(calls.scenes, 1);
+  release();
+  await settle();
+  run(1000);
+  await settle();
+  assert.equal(calls.scenes, 1);
+  assert.ok(world.landing);
+});
+
+test('prepare() does nothing on a day the intro was already shown', async () => {
+  const { meadow, calls } = await load({ store: { 'thinkgrow-meadow-intro-day': '2026-11-22' } });
+  meadow.prepare();
+  await settle();
+  assert.equal(calls.scenes, 0);
+});
+
+test('cancel() while the scene is being made: it is cancelled, cleaned up and never shown', async () => {
+  let opts, release;
+  const { meadow, world, calls, body } = await load({ scene: (c, o, w) => new Promise(r => { opts = o; release = () => r(o.isCancelled() ? null : w); }) });
+  meadow.prepare();
+  await settle();
+  const canvas = body.children[0];
+  const handle = meadow.play();
+  const reveal = track(handle.reveal);
+  await settle();
+  meadow.cancel();
+  assert.equal(opts.isCancelled(), true, 'the build is told to stop');
+  release();
+  await settle();
+  assert.equal(reveal.settled, true, 'the waiting login view is released');
+  assert.equal(world.landing, null);
+  assert.equal(canvas.classList.contains('is-intro'), false);
+  assert.equal(canvas.classList.contains('is-background'), false);
+  assert.equal(meadow.world, null);
+  assert.equal(meadow.mode, 'none');
+  assert.equal(calls.scenes, 1);
+});
+
+test('a scene finished after cancel() (ignores the signal) is disposed', async () => {
+  let release;
+  const { meadow, world } = await load({ scene: (c, o, w) => new Promise(r => { release = () => r(w); }) });
+  meadow.prepare();
+  await settle();
+  meadow.cancel();
+  release();
+  await settle();
+  assert.equal(world.disposed, 1);
+  assert.equal(meadow.world, null);
+});
+
+test('quick entry: the background is made after the dashboard and fades in; the full intro does not fade', async () => {
+  const quick = await load({ rich: true, asyncScene: true, store: { 'thinkgrow-meadow-intro-day': '2026-11-22' } });
+  assert.equal(quick.meadow.introDue(), false);
+  quick.meadow.resume();
+  await settle();
+  const canvas = quick.body.children.find(c => c.tagName === 'canvas');
+  assert.ok(canvas.classList.contains('is-background'));
+  assert.ok(canvas.classList.contains('is-fading-in'), 'fades in behind the dashboard');
+  assert.equal(canvas.classList.contains('is-preparing'), false);
+  assert.deepEqual(quick.world.paused.filter(Boolean), [], 'not left paused');
+
+  const full = await load({ rich: true, asyncScene: true });
+  const handle = full.meadow.play();
+  await settle();
+  full.run(1000);
+  await settle();
+  handle.toBackground();
+  const fullCanvas = full.body.children.find(c => c.tagName === 'canvas');
+  assert.ok(fullCanvas.classList.contains('is-background'));
+  assert.equal(fullCanvas.classList.contains('is-fading-in'), false, 'after the full intro the change is immediate');
+});
+
+test('reduced motion: nothing is prepared, and the scene goes to the background without being left paused', async () => {
+  const { meadow, world, body, context } = await load({ rich: true, asyncScene: true });
+  context.matchMedia = () => ({ matches: true, addEventListener() {} });
+  assert.equal(meadow.introDue(), false);
+  meadow.prepare();
+  await settle();
+  assert.equal(body.children.length, 0);
+  const handle = meadow.play();
+  await settle();
+  await handle.reveal;
+  handle.toBackground();
+  assert.deepEqual(world.paused.filter(Boolean), []);
+});
+
+test('essay.js login uses the quick entry only when introDue() is false', () => {
+  const essay = fs.readFileSync(path.join(root, '학생용_프로그램/essay.js'), 'utf8');
+  assert.match(essay, /function teacherIntroSkipped\(\)\{return typeof TeacherMeadow==='undefined'\|\|TeacherMeadow\.introDue\?\.\(\)===false;\}/);
+  assert.match(essay, /if\(teacherIntroSkipped\(\)\)\{loginIntro=\{reveal:Promise\.resolve\(\),leaf\};\}else\{if\(typeof TeacherMeadow!=='undefined'\)TeacherMeadow\.prepare\?\.\(\);const intro=playTeacherLoginSuccess/);
 });

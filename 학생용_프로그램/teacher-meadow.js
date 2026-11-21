@@ -6,6 +6,10 @@
  *   await intro.reveal;                      // 대시보드를 보여 줄 때 (줄기 → 전체로 물러나는 중)
  *   intro.toBackground();                    // 장면을 대시보드 뒤 배경으로 내린다
  *
+ * 빠른 입장: 그 기기에서 그날 첫 로그인(introDue() === true)만 위 연출을 보여 주고, 같은 날 두 번째부터는 연출 없이 대시보드를 먼저 띄운다.
+ *   장면은 resume() → startBackground() 가 대시보드 뒤에서 만들어 서서히 나타낸다(is-fading-in).
+ * prepare(): 로그인 응답 직후 부른다. 연출할 날이면 장면·날씨를 미리 만들어 카드 연출·대시보드 자료 기다리는 시간과 겹친다(보이지 않는 캔버스 is-preparing).
+ *
  * WebGL이 없거나 불러오기에 실패하면 장면 없이 곧바로 reveal 된다(기존 화면 그대로).
  * 클릭·Esc·Enter·Space로 전환을 건너뛸 수 있다.
  * localStorage 'thinkgrow-meadow' = 'off' 이면 3D를 쓰지 않는다. 'still' 이면 배경을 멈춰 둔다.
@@ -41,6 +45,7 @@
   // 전환(2.6초) 중 대시보드를 보여 주기까지 기다리는 최대 시간
   const REVEAL_LIMIT_MS = 4000;
   const LOCATION_KEY = 'thinkgrow-meadow-location';
+  const INTRO_DAY_KEY = 'thinkgrow-meadow-intro-day';
   // 시·도청 자리의 5km 격자 (cloud/weather.py latlon_to_grid 로 계산)
   const REGIONS = [['서울', 60, 127], ['부산', 98, 76], ['대구', 89, 91], ['인천', 55, 124], ['광주', 58, 74], ['대전', 67, 100],
     ['울산', 102, 84], ['세종', 66, 103], ['경기', 60, 120], ['강원', 73, 134], ['충북', 69, 107], ['충남', 55, 107],
@@ -54,6 +59,10 @@
 
   let modulePromise = null;
   let world = null;
+  let worldPromise = null;   // 만드는 중이거나 다 만든 장면(한 번만 만든다: prepare/play/startBackground 가 함께 기다린다)
+  let buildToken = null;     // 만드는 중인 장면의 취소 신호 { cancelled }
+  let preparedWeather = null; // prepare() 가 미리 시작한 날씨 요청
+  let glOk = false;          // WebGL 이 된다는 것을 한 번 확인했으면 다시 묻지 않는다
   let canvas = null;
   let cancelled = false;
   let weatherTimer = 0;
@@ -148,10 +157,28 @@
   /** 3D 장면을 쓸 수 있는지 */
   function enabled() {
     if (!allowed()) return false;
+    if (glOk) return true;
     try {
       const c = document.createElement('canvas');
-      return !!(c.getContext('webgl2') || c.getContext('webgl'));
+      glOk = !!(c.getContext('webgl2') || c.getContext('webgl'));
+      return glOk;
     } catch (e) { return false; }
+  }
+
+  function todayKey() {
+    const d = new Date();
+    const two = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+  }
+
+  /** 이 기기에서 오늘 첫 연출을 보여 줄 차례인지. 같은 날 두 번째 로그인부터는 false (연출 없이 대시보드 먼저) */
+  function introDue() {
+    if (!enabled() || pref() !== 'on' || matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    try { return localStorage.getItem(INTRO_DAY_KEY) !== todayKey(); } catch (e) { return true; }
+  }
+
+  function markIntroDay() {
+    try { localStorage.setItem(INTRO_DAY_KEY, todayKey()); } catch (e) { /* 저장 못 하면 다음에도 연출한다 */ }
   }
 
   function preload() {
@@ -214,25 +241,50 @@
     cardCanvas = null;
   }
 
-  function ensureWorld(mod) {
-    if (world) return world;
-    canvas = document.createElement('canvas');
-    canvas.className = 'teacher-meadow-canvas';
-    canvas.setAttribute('aria-hidden', 'true');
-    document.body.append(canvas);
-    try {
-      const tier = forcedTier();
-      world = mod.createMeadowScene(canvas, tier ? { weather: 'sunny', tier } : { weather: 'sunny' });
-    } catch (error) {
-      console.warn('3D 장면을 만들지 못했습니다.', error);
-      canvas.remove();
-      canvas = null;
-      world = null;
-    }
-    buildCardGlass(mod);
-    return world;
+  /** 장면을 한 번만 만든다. 만드는 중이면 같은 약속을 돌려준다. 못 만들면 null. keepPaused: 다 만들자마자 멈춰 둔다 */
+  function ensureWorld(mod, { keepPaused = false } = {}) {
+    if (world) return Promise.resolve(world);
+    if (worldPromise) return worldPromise;
+    const el = document.createElement('canvas');
+    el.className = 'teacher-meadow-canvas';
+    el.classList.add('is-preparing');
+    el.setAttribute('aria-hidden', 'true');
+    document.body.append(el);
+    canvas = el;
+    const token = { cancelled: false };
+    buildToken = token;
+    const tier = forcedTier();
+    const promise = (async () => {
+      let made = null;
+      try {
+        made = await mod.createMeadowScene(el, { weather: 'sunny', ...(tier ? { tier } : {}), isCancelled: () => token.cancelled });
+      } catch (error) {
+        console.warn('3D 장면을 만들지 못했습니다.', error);
+      }
+      if (token.cancelled) { made?.dispose?.(); return null; }
+      if (!made) {
+        el.remove();
+        if (canvas === el) canvas = null;
+        if (buildToken === token) { worldPromise = null; buildToken = null; } // 다음에 다시 시도할 수 있게
+        return null;
+      }
+      world = made;
+      if (keepPaused) made.setPaused?.(true); // 장면을 보여 줄 때(playLanding)나 배경으로 내릴 때 다시 움직인다
+      buildCardGlass(mod);
+      return made;
+    })();
+    if (buildToken === token) worldPromise = promise; // (동기로 이미 실패했으면 남기지 않는다)
+    return promise;
   }
 
+  /** 로그인 응답 직후: 연출할 날이면 장면과 날씨를 미리 준비한다 (보이지 않는 캔버스) */
+  function prepare() {
+    if (world || worldPromise || !introDue()) return;
+    preparedWeather = fetchWeather();
+    const loading = preload();
+    if (!loading) return;
+    loading.then((mod) => { if (mod && !world && !worldPromise) return ensureWorld(mod, { keepPaused: true }); });
+  }
 
   // ---- 날씨 위치 단추 (대시보드 왼쪽 아래) ----
   function placeName() { return savedLocation()?.label || '기본 위치'; }
@@ -368,6 +420,10 @@
   function removeWorld() {
     clearInterval(watchTimer);
     removeCardGlass();
+    if (buildToken) buildToken.cancelled = true; // 만드는 중이면 멈추고 걷어낸다
+    buildToken = null;
+    worldPromise = null;
+    preparedWeather = null;
     if (world) world.dispose();
     canvas?.remove();
     world = null;
@@ -411,23 +467,27 @@
     try {
       const mod = await (preload() || Promise.resolve(null));
       if (!dashboardReady || !allowed() || world || photo) return;
-      const w = mod && ensureWorld(mod);
+      const w = mod ? await ensureWorld(mod) : null;
+      if (!dashboardReady || !allowed() || photo) return; // 만드는 사이 취소·끄기·고대비가 됐다
       wantPhoto = !w;
       w?.setView('wide');
       applyWeather(lastWeather || await fetchWeather(), true);
       startWeatherRefresh();
-      toBackground();
+      toBackground({ fade: true });
     } finally { starting = false; }
   }
 
-  function toBackground() {
+  /** fade: 대시보드를 먼저 띄운 뒤 장면을 만든 경우, 캔버스를 서서히 나타낸다(전체 연출 뒤에는 곧바로 바뀐다) */
+  function toBackground({ fade = false } = {}) {
     if (!canvas && !wantPhoto) return;
     dashboardReady = true;
     if (canvas) {
-      canvas.classList.remove('is-intro');
+      canvas.classList.remove('is-intro', 'is-preparing');
       canvas.classList.add('is-background');
+      if (fade === true) canvas.classList.add('is-fading-in');
       world?.setFpsCap(DASHBOARD_FPS);
       if (pref() === 'still') { world?.setPaused(true); cardGlass?.setReduced?.(true); }
+      else world?.setPaused?.(false); // 미리 만들어 멈춰 둔 장면이 연출 없이 배경으로 올 때(움직임 줄이기·숨은 창)
       world?.setGlass?.(true); // 창유리 효과는 배경으로 내릴 때부터 (전환 중에는 끈 채로)
       syncCardGlass();
       startWatch();
@@ -448,11 +508,13 @@
 
     cancelled = false;
     wantPhoto = false;
-    const weatherPromise = allowed() ? fetchWeather() : Promise.resolve(null);
+    const weatherPromise = preparedWeather || (allowed() ? fetchWeather() : Promise.resolve(null));
+    preparedWeather = null;
     (async () => {
       const mod = await (preload() || Promise.resolve(null));
       if (cancelled) { revealResolve(); doneResolve(); return; }
-      const w = mod && ensureWorld(mod);
+      const w = mod ? await ensureWorld(mod) : null;
+      if (cancelled) { revealResolve(); doneResolve(); return; } // 만드는 사이 취소됐다
       if (!w) {
         // 3D를 못 쓰면 전환 없이 곧바로 대시보드, 배경은 날씨 사진
         if (allowed()) {
@@ -470,6 +532,7 @@
       if (cancelled) { revealResolve(); doneResolve(); return; }
       // 움직임 줄이기, 또는 창이 가려진 상태(장면이 멈춰 있어 전환이 끝나지 않는다)면 곧바로 들판 전체로
       if (reduce || document.hidden) { w.setView('wide'); revealResolve(); doneResolve(); return; }
+      canvas.classList.remove('is-preparing');
       canvas.classList.add('is-intro');
       // 한 프레임 그린 뒤 빛 속에서 장면이 떠오르게
       requestAnimationFrame(() => canvas.classList.add('is-visible'));
@@ -482,6 +545,7 @@
       handle.skip = stop;
       // 장면이 너무 느리게 그려져도 대시보드는 정해진 시간 안에 보여 준다(남은 전환은 건너뛴다).
       const revealLimit = setTimeout(() => { if (world === w) stop(); }, REVEAL_LIMIT_MS);
+      markIntroDay(); // 오늘의 첫 연출을 시작한다(같은 날 두 번째 로그인부터는 연출 없이)
       w.playLanding({
         onReveal: () => { clearTimeout(revealLimit); revealResolve(); },
         onDone: () => {
@@ -519,6 +583,8 @@
 
   window.TeacherMeadow = {
     preload,
+    prepare,
+    introDue,
     play,
     cancel,
     /** 이미 로그인된 채로 화면을 열었을 때(새로고침·다시 열기): 전환 없이 배경만 켠다 */

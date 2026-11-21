@@ -506,7 +506,7 @@ function heroShape(g, bend, cup) {
 // 잎 텍스처: 위가 잎끝, 아래 10%가 잎자루. 보통 잎은 밝은 중간톤이라 잎마다 다른 인스턴스 색이 곱해진다.
 // 잎맥은 밝게, 가장자리는 어둡게, 가장자리에 잔 톱니. 같은 잎맥으로 요철(노멀) 지도도 만든다.
 // hero(내 잎): 2배 해상도, 실제 초록으로 칠하고 곁맥 사이 그물맥과 밝은 테두리까지 그린다.
-function leafTextures(hero = false) {
+async function leafTextures(hero = false, slice = null) {
   const sc = hero ? 2 : 1, W = 256 * sc, H = 512 * sc, PET = 0.1;
   const r = mulberry32(hero ? 23 : 17);
   const canvas = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
@@ -533,13 +533,14 @@ function leafTextures(hero = false) {
     }
   }
   // 잎맥: 가운데 굵은 맥 + 양쪽으로 잎끝을 향해 휘는 곁맥
-  const veins = (ctx, mid, side, style, netStyle) => {
+  const veins = async (ctx, mid, side, style, netStyle) => {
     ctx.strokeStyle = style; ctx.lineCap = 'round';
     for (let i = 0; i < 6; i++) { // 가운데 맥은 끝으로 갈수록 가늘게
       ctx.lineWidth = mid * sc * (1 - i / 7);
       ctx.beginPath(); ctx.moveTo(cx, by - L * i / 6 + 1); ctx.lineTo(cx, by - L * (i + 1) / 6 * 0.97); ctx.stroke();
     }
     for (let k = 0; k < 9; k++) {
+      if (slice) await slice();
       const t0 = 0.07 + k * 0.095, t1 = Math.min(0.97, t0 + 0.15 + k * 0.004);
       for (const s of [-1, 1]) {
         const j = Math.sin(k * 12.9 + s * 3.1) * 0.01; // 색과 요철 지도에서 같은 자리
@@ -550,6 +551,7 @@ function leafTextures(hero = false) {
         ctx.stroke();
       }
     }
+    if (slice) await slice();
     if (net.length) {
       ctx.strokeStyle = netStyle; ctx.lineWidth = 0.8 * sc;
       ctx.beginPath();
@@ -558,6 +560,7 @@ function leafTextures(hero = false) {
     }
   };
   // 색
+  if (slice) await slice();
   x.save(); outline(x); x.clip();
   const g = x.createLinearGradient(0, by, 0, by - L);
   if (hero) { g.addColorStop(0, '#79c23f'); g.addColorStop(0.45, '#64b032'); g.addColorStop(1, '#4e962a'); } else { g.addColorStop(0, '#e2ebd2'); g.addColorStop(0.5, '#d6e3c8'); g.addColorStop(1, '#c9d8bb'); }
@@ -572,22 +575,26 @@ function leafTextures(hero = false) {
     x.beginPath(); x.arc(r() * W, r() * H, (3 + r() * 12) * sc, 0, Math.PI * 2); x.fill();
   }
   outline(x); x.lineWidth = 16 * sc; x.strokeStyle = hero ? 'rgba(25,60,12,0.4)' : 'rgba(60,80,35,0.28)'; x.stroke(); // 가장자리 어둡게
-  veins(x, 5, 2.2, hero ? 'rgba(220,245,165,0.85)' : 'rgba(250,250,210,0.75)', 'rgba(205,240,150,0.22)');
+  await veins(x, 5, 2.2, hero ? 'rgba(220,245,165,0.85)' : 'rgba(250,250,210,0.75)', 'rgba(205,240,150,0.22)');
   if (hero) { outline(x); x.lineWidth = 2.4 * sc; x.strokeStyle = 'rgba(215,240,160,0.45)'; x.stroke(); } // 얇고 밝은 잎 테두리
   x.restore();
+  if (slice) await slice();
   // 잎자루
   x.fillStyle = hero ? '#8fb04c' : '#cfc58f';
   // 멀리서도(밉맵) 투명 처리에 사라지지 않게 넉넉히 굵게
   x.beginPath(); x.moveTo(cx - 7 * sc, H); x.lineTo(cx - 4 * sc, by + 4 * sc); x.lineTo(cx + 4 * sc, by + 4 * sc); x.lineTo(cx + 7 * sc, H); x.closePath(); x.fill();
   // 요철: 잎맥은 살짝 파인 홈
+  if (slice) await slice();
   hx.fillStyle = '#808080'; hx.fillRect(0, 0, W, H);
   hx.filter = `blur(${1.2 * sc}px)`;
-  veins(hx, 6, 2.8, '#4a4a4a', '#6c6c6c');
+  await veins(hx, 6, 2.8, '#4a4a4a', '#6c6c6c');
   hx.filter = 'none';
+  if (slice) await slice();
   const src = hx.getImageData(0, 0, W, H).data, out = hx.createImageData(W, H), d = out.data;
   const hAt = (px, py) => src[(Math.min(H - 1, Math.max(0, py)) * W + Math.min(W - 1, Math.max(0, px))) * 4] / 255;
   const k = 3 * sc;
   for (let py = 0; py < H; py++) {
+    if (slice && (py & 31) === 0) await slice(); // 큰 요철 지도는 줄 몇 개마다 브라우저에 넘긴다(결과는 같다)
     for (let px = 0; px < W; px++) {
       // 캔버스 y는 아래로, 텍스처 v는 위로 → v 방향 기울기는 위-아래
       const nx = -(hAt(px + 1, py) - hAt(px - 1, py)) * k, ny = -(hAt(px, py - 1) - hAt(px, py + 1)) * k;
@@ -638,7 +645,7 @@ function bladeGeometry() {
 
 // 나무껍질: 세로로 길게 굽이치는 골(어두움)과 그 사이 껍질 판(밝음), 판을 가로지르는 잔금.
 // 높이 지도 하나로 색과 노멀맵을 함께 만들고, 가로·세로 끝이 이어지게(반복 무늬) 그린다.
-function barkTexture() {
+async function barkTexture(slice = null) {
   const W = 256, H = 512;
   const r = mulberry32(7);
   const hc = document.createElement('canvas');
@@ -653,6 +660,7 @@ function barkTexture() {
     const x0 = r() * W, y0 = r() * H, l = 20 + r() * 70, w = 2 + r() * 5, v = 150 + Math.floor(r() * 70);
     wrapped(() => { hx.fillStyle = `rgba(${v},${v},${v},0.35)`; hx.fillRect(x0, y0, w, l); });
   }
+  if (slice) await slice();
   // 굵은 골: 세로로 굽이치며 위아래가 이어진다(주기 H)
   for (let i = 0; i < 18; i++) {
     const x0 = (i + r() * 0.7) / 18 * W, ph = r() * Math.PI * 2, f = 1 + (i % 3), amp = 4 + r() * 8, w = 4 + r() * 6, a = 0.7 + r() * 0.3;
@@ -663,17 +671,20 @@ function barkTexture() {
       hx.beginPath(); pts.forEach(([px, py], k) => (k ? hx.lineTo(px, py) : hx.moveTo(px, py))); hx.stroke();
     });
   }
+  if (slice) await slice();
   // 판을 비스듬히 가르는 잔금
   for (let i = 0; i < 240; i++) {
     const x0 = r() * W, y0 = r() * H, dx = (r() - 0.5) * 30, dy = 6 + r() * 30, w = 1.5 + r() * 2.5;
     wrapped(() => { hx.strokeStyle = 'rgba(40,40,40,0.55)'; hx.lineWidth = w; hx.beginPath(); hx.moveTo(x0, y0); hx.lineTo(x0 + dx, y0 + dy); hx.stroke(); });
   }
+  if (slice) await slice();
   // 살짝 흐리게 해 골 가장자리를 둥글린다
   const tmp = document.createElement('canvas'); tmp.width = W; tmp.height = H;
   const tx = tmp.getContext('2d');
   tx.filter = 'blur(1.6px)';
   for (const ox of [-W, 0, W]) for (const oy of [-H, 0, H]) tx.drawImage(hc, ox, oy);
   hx.clearRect(0, 0, W, H); hx.drawImage(tmp, 0, 0);
+  if (slice) await slice();
   const src = hx.getImageData(0, 0, W, H).data;
   const hAt = (px, py) => src[(((py % H) + H) % H * W + ((px % W) + W) % W) * 4] / 255;
   // 색: 골은 짙은 밤색, 판은 회갈색. 큰 얼룩으로 밝고 어두운 자리를 섞는다.
@@ -685,6 +696,7 @@ function barkTexture() {
   const nor = nx2.createImageData(W, H), n = nor.data;
   const K = 6;
   for (let py = 0; py < H; py++) {
+    if (slice && (py & 31) === 0) await slice();
     for (let px = 0; px < W; px++) {
       const h = hAt(px, py), o = (py * W + px) * 4;
       const t = M.smoothstep(h, 0.22, 0.7);
@@ -1039,7 +1051,7 @@ function buildTree(seed, radialHigh) {
 }
 
 // ---- 장면 만들기 ----------------------------------------------------------------
-export function createMeadowScene(canvas, opts = {}) {
+export async function createMeadowScene(canvas, opts = {}) {
   const reduced = opts.reducedMotion ?? matchMedia('(prefers-reduced-motion: reduce)').matches;
   let renderer;
   try {
@@ -1061,6 +1073,40 @@ export function createMeadowScene(canvas, opts = {}) {
     uSunDir: { value: new THREE.Vector3(0, 1, 0) }, uSunCol: { value: new THREE.Color(0, 0, 0) }, uTreeXZ: { value: new THREE.Vector2() },
     uGroundTex: { value: null },
   };
+
+  // 장면 만들기는 큰 덩어리마다 브라우저에 한 번씩 넘겨 준다(긴 작업 하나가 화면을 오래 막지 않게). 장면 모양은 그대로다.
+  // setTimeout 0 을 쓴다: requestAnimationFrame 은 숨은 탭에서 멈춘다.
+  // 만드는 도중 opts.signal(AbortSignal) 또는 opts.isCancelled() 가 취소를 알리면 지금까지 만든 것을 걷어내고 null 을 돌려준다.
+  const yieldTask = () => new Promise((resolve) => setTimeout(resolve, 0));
+  const isCancelled = () => !!(opts.signal?.aborted || opts.isCancelled?.());
+  let listening = false;
+  function abortBuild() {
+    renderer.setAnimationLoop(null);
+    if (listening) {
+      document.removeEventListener('visibilitychange', onVis);
+      removeEventListener('resize', onResize);
+      removeEventListener('pointermove', onMove);
+    }
+    scene.traverse((o) => {
+      o.geometry?.dispose();
+      const ms = Array.isArray(o.material) ? o.material : o.material ? [o.material] : [];
+      for (const m of ms) { m.map?.dispose(); m.normalMap?.dispose(); m.dispose(); }
+    });
+    U.uGroundTex.value?.dispose();
+    renderer.dispose();
+  }
+  // 한 덩어리 안에서도 SLICE_MS 를 넘기면 고리 중간에서 한 번 더 넘겨 준다(결과는 같고 넘기는 자리만 다르다)
+  const SLICE_MS = 40;
+  let sliceStart = performance.now();
+  const due = () => performance.now() - sliceStart > SLICE_MS;
+  const slice = async () => { if (due()) { await yieldTask(); sliceStart = performance.now(); } };
+  async function step() {
+    await yieldTask();
+    sliceStart = performance.now();
+    if (!isCancelled()) return false;
+    abortBuild();
+    return true;
+  }
 
   const noise = new ImprovedNoise();
   const TREE = new THREE.Vector3(-9, 0, -6);
@@ -1146,6 +1192,7 @@ export function createMeadowScene(canvas, opts = {}) {
   }));
   cloudLayer.renderOrder = -0.5;
   scene.add(cloudLayer);
+  if (await step()) return null;
 
   // 뭉게구름 (평면 그림 여러 장)
   const clouds = [];
@@ -1162,6 +1209,7 @@ export function createMeadowScene(canvas, opts = {}) {
       clouds.push(sp); scene.add(sp);
     }
   }
+  if (await step()) return null;
 
   // 무지개
   const rainbow = new THREE.Mesh(new THREE.RingGeometry(250, 285, 128, 1, 0, Math.PI), new THREE.ShaderMaterial({
@@ -1186,6 +1234,7 @@ export function createMeadowScene(canvas, opts = {}) {
   sun.target.position.copy(TREE).add(new THREE.Vector3(0, 6, 0));
   scene.add(sun, sun.target);
   scene.fog = new THREE.FogExp2(0xcddbe6, 0.0042);
+  if (await step()) return null;
 
   // 땅
   const groundGeo = new THREE.PlaneGeometry(900, 900, 220, 220);
@@ -1199,14 +1248,18 @@ export function createMeadowScene(canvas, opts = {}) {
       const dry = dryAt(x, z);
       c.setHSL(0.26 + n * 0.04 - dry * 0.06, 0.58 - dry * 0.12, 0.3 + n * 0.1 + dry * 0.04);
       col.push(c.r, c.g, c.b);
+      if ((i & 255) === 0 && due() && await step()) return null;
     }
     groundGeo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    if (await step()) return null;
     groundGeo.computeVertexNormals();
   }
+  if (await step()) return null;
   U.uGroundTex.value = groundTexture();
   const ground = new THREE.Mesh(groundGeo, patch(new THREE.MeshLambertMaterial({ vertexColors: true }), U, 'ground'));
   ground.receiveShadow = true;
   scene.add(ground);
+  if (await step()) return null;
 
   // 카메라 기준 방향: 앞(fwd)·오른쪽(right). 소품과 먼 나무를 화면에 보이는 자리에 둔다.
   const fwd = WIDE.look.clone().sub(WIDE.pos).setY(0).normalize();
@@ -1241,11 +1294,13 @@ export function createMeadowScene(canvas, opts = {}) {
     farTrees.userData.n = n;
   }
   scene.add(farTrees);
+  if (await step()) return null;
 
   // 나무
   const tierStart = opts.tier && opts.tier !== 'auto' ? opts.tier : guessTier();
   const tree = buildTree(opts.seed ?? 20261108, TIERS[tierStart].radial);
-  const bark = barkTexture();
+  if (await step()) return null;
+  const bark = await barkTexture(slice);
   const barkMap = bark.map;
   const trunk = new THREE.Mesh(tree.geometry, patch(new THREE.MeshLambertMaterial({ map: barkMap, normalMap: bark.normal, color: 0xe6dccd, emissive: 0x1a140e }), U, 'bark'));
   trunk.castShadow = true; trunk.receiveShadow = true;
@@ -1254,6 +1309,7 @@ export function createMeadowScene(canvas, opts = {}) {
   treeGroup.rotation.y = 0.4;
   treeGroup.add(trunk);
   scene.add(treeGroup);
+  if (await step()) return null;
 
   // 잎이 앉을 자리: 카메라 쪽, 사람 눈보다 조금 높은 가지 끝
   treeGroup.updateMatrixWorld(true);
@@ -1290,7 +1346,7 @@ export function createMeadowScene(canvas, opts = {}) {
   // 잔가지와 잎: 가지 끝마다 가늘어지는 잔가지 몇 개를 뻗고, 잎자루를 잔가지 양옆에 번갈아(어긋나기) 단다.
   // 가지 끝 근처 잎은 작게(어린 잎). 확대 장면 시선을 가리는 잔가지·잎은 뺀다.
   const leafGeo = leafGeometry();
-  const leafTex = leafTextures();
+  const leafTex = await leafTextures(false, slice);
   leafTex.map.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
   const leafSpots = [], sprigGeos = [];
   {
@@ -1365,6 +1421,7 @@ export function createMeadowScene(canvas, opts = {}) {
       return dirs.length;
     };
     for (const t of tree.tips) {
+      if (due() && await step()) return null;
       const r0 = Math.min(t.r, 0.03);
       if (!sprig(t.pos, t.dir, 0.75 + r() * 0.3, r0 * 0.9, 0.58 * LS)) {
         // 확대 장면 앞이라 잔가지를 못 뻗은 가지 끝은 짧게 가늘어지며 끝난다(잘린 단면 대신)
@@ -1381,7 +1438,9 @@ export function createMeadowScene(canvas, opts = {}) {
         sprig(s0, t.dir.clone().multiplyScalar(0.6).addScaledVector(side, 0.85).addScaledVector(UP, 0.15), 0.6 + r() * 0.35, Math.max(0.02, r0 * 0.75), 0.55 * LS);
       }
     }
+    if (await step()) return null;
     for (const t of tree.twigs) {
+      if (due() && await step()) return null;
       const a0 = r() * Math.PI * 2;
       for (let k = 0; k < 3; k++) {
         const side = perp(t.dir).applyAxisAngle(t.dir, a0 + k * 2.09 + (r() - 0.5));
@@ -1392,6 +1451,7 @@ export function createMeadowScene(canvas, opts = {}) {
   // 잔가지는 어린 가지라 줄기보다 밝은 올리브 갈색으로, 잎 사이에서도 보이게 한다
   const sprigs = new THREE.Mesh(mergeGeometries(sprigGeos), patch(new THREE.MeshLambertMaterial({ map: barkMap, color: 0xc9b98a, emissive: 0x1c180e }), U, 'bark'));
   sprigGeos.forEach((g) => g.dispose());
+  if (await step()) return null;
   sprigs.castShadow = true; sprigs.receiveShadow = true;
   treeGroup.add(sprigs);
   leafSpots.sort((a, b) => a.k - b.k); // 단계별로 앞쪽 n개만 써도 고르게 줄어들게
@@ -1399,14 +1459,18 @@ export function createMeadowScene(canvas, opts = {}) {
     map: leafTex.map, normalMap: leafTex.normal, alphaTest: 0.5, side: THREE.DoubleSide, emissive: 0x16300a,
   }), U, 'leaf');
   const leaves = new THREE.InstancedMesh(leafGeo, leafMat, leafSpots.length);
-  leafSpots.forEach((s, i) => { leaves.setMatrixAt(i, s.m); leaves.setColorAt(i, s.c); });
+  for (let i = 0; i < leafSpots.length; i++) {
+    leaves.setMatrixAt(i, leafSpots[i].m); leaves.setColorAt(i, leafSpots[i].c);
+    if ((i & 255) === 0 && due() && await step()) return null;
+  }
   leaves.castShadow = true; leaves.receiveShadow = true;
   leaves.frustumCulled = false;
   treeGroup.add(leaves);
+  if (await step()) return null;
 
   // 날아와 앉는 잎 (내 잎)
   // 내 잎은 확대 장면 한가운데로 날아오므로 전용 고해상도 텍스처와 촘촘한 모양을 쓴다
-  const heroTex = leafTextures(true);
+  const heroTex = await leafTextures(true, slice);
   heroTex.map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const heroGeo = heroLeafGeometry();
   const heroLeaf = new THREE.Mesh(heroGeo, patch(new THREE.MeshLambertMaterial({
@@ -1416,6 +1480,7 @@ export function createMeadowScene(canvas, opts = {}) {
   heroLeaf.visible = false;
   heroLeaf.castShadow = true;
   scene.add(heroLeaf);
+  if (await step()) return null;
   // 내 잎이 앉은 모습: 잎자루 끝을 가지의 카메라 쪽 겉면에 붙이고, 잎몸은 가지 끝 쪽으로 비스듬히
   // 아래로 늘어뜨린다(아래에서 올려다보는 확대 카메라에 가지에 가리지 않고 잎 앞면이 보인다).
   const heroRest = new THREE.Object3D();
@@ -1460,6 +1525,7 @@ export function createMeadowScene(canvas, opts = {}) {
     scene.add(stump);
   }
   const blocked = (x, z) => keepOut.some((k) => Math.hypot(x - k.x, z - k.z) < k.r);
+  if (await step()) return null;
 
   // 잔디
   const bladeMat = patch(new THREE.MeshLambertMaterial({ vertexColors: true }), U, 'grass');
@@ -1492,11 +1558,13 @@ export function createMeadowScene(canvas, opts = {}) {
       const dry = dryAt(x, z), lush = M.smoothstep(-noise.noise(x * 0.11, 7.7, z * 0.11), 0.15, 0.5);
       c.setHSL(0.26 + r() * 0.04 - dry * 0.07, 0.55 + r() * 0.15 - dry * 0.12 + lush * 0.05, 0.36 + r() * 0.1 + dry * 0.05 - lush * 0.06);
       grass.setColorAt(i, c);
+      if ((i & 255) === 0 && due() && await step()) return null;
     }
   }
   grass.receiveShadow = true;
   grass.frustumCulled = false;
   scene.add(grass);
+  if (await step()) return null;
 
   // 들꽃: 나무 앞 바위 둘레와 들판 곳곳에 덤불로 모여 핀다. 풀과 같은 바람에 흔들린다.
   const flowerTex = flowerTexture();
@@ -1536,6 +1604,7 @@ export function createMeadowScene(canvas, opts = {}) {
       m.userData.n++;
     }
   }
+  if (await step()) return null;
 
   // 날리는 잎 (강풍)
   const LOOSE = 70;
@@ -1554,6 +1623,7 @@ export function createMeadowScene(canvas, opts = {}) {
   scene.add(rain.mesh);
   const snowFx = makeSnow(TIERS.high.snow);
   scene.add(snowFx.mesh);
+  if (await step()) return null;
 
   // ---- 상태 ----
   let weatherKey = opts.weather && WEATHER[opts.weather] ? opts.weather : 'sunny';
@@ -2110,6 +2180,11 @@ export function createMeadowScene(canvas, opts = {}) {
   // 처음엔 바로 그 날씨로
   applyLook(0);
   Object.assign(cur, toParams(WEATHER[weatherKey]));
+  listening = true;
+  // 셰이더 컴파일을 첫 그리기 앞에서 미리 끝낸다(없는 three 버전이나 실패하면 첫 그리기에서 컴파일한다)
+  try { await renderer.compileAsync?.(scene, camera); } catch (e) { /* 미리 컴파일은 덤 */ }
+  if (isCancelled()) { abortBuild(); return null; }
+  hidden = document.hidden; // 만드는 사이 탭이 숨었거나 돌아왔을 수 있다
   loopState();
 
   return {

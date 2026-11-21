@@ -157,7 +157,7 @@ test('teacher-meadow turns the glass on only for the background and feeds the ca
   const card = { setWeather: (...a) => calls.push(['card-weather', ...a]), setRunning: (on) => calls.push(['card-run', on]), setReduced: (on) => calls.push(['card-reduced', on]), dispose: () => calls.push(['card-dispose']) };
   const body = el('body'), made = [];
   const ctx = {
-    importScene: async () => ({ createMeadowScene: () => world, createCardGlass: (canvas, opts) => { made.push({ canvas, opts }); return card; } }),
+    importScene: async () => ({ createMeadowScene: async () => world, createCardGlass: (canvas, opts) => { made.push({ canvas, opts }); return card; } }),
     console, URLSearchParams, Promise, Math, JSON,
     document: { hidden: false, body, createElement: (t) => { const e = el(t); made.push(e); return e; }, addEventListener() {}, removeEventListener() {}, querySelector: () => null, querySelectorAll: () => [] },
     localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
