@@ -1571,6 +1571,9 @@ function mountUtilityShell(group,label,{classPicker=true,className=''}={}){
   if(role==='student'){
     root.append(buildPageContext());
   }else{
+    // render() is not used here, so turn on the teacher app shell (glass cards) the same way render() does for non-dashboard views.
+    document.body?.classList?.add('teacher-app-view');
+    document.body?.classList?.remove('teacher-work-view');
     // A utility screen redraws itself on thinkgrow:classchange; the whole view is not rendered again.
     root.append(buildWorkspaceToolbar({classPicker,onClassChange:()=>{}}));
   }

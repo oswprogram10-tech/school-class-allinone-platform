@@ -1088,6 +1088,35 @@ async function test(name,fn){await fn();checkNames.push(name);}
     await b('지금 과제 열기').click();await tick();assert.equal(s.context.openedAssignment,'a1');
     assert.deepEqual(s.failures,[]);
   });
+  await test('UTILSHELL: a utility screen opened from the dashboard turns on teacher-app-view; dashboard and students are unaffected',async()=>{
+    const h=harness(), body=h.context.document.body;
+    h.set('focus-session-state',{active:false});
+    body.classList.add('dashboard-view');   // the dashboard cleanup normally removes this before the utility screen mounts
+    h.run("cleanup=()=>document.body.classList.remove('dashboard-view')");
+    await h.run("openUtilityPanel('class-focus','수업하기','집중 모드')");await tick();
+    assert.equal(body.classList.contains('teacher-app-view'),true);
+    assert.equal(body.classList.contains('dashboard-view'),false);
+    assert.equal(body.classList.contains('teacher-work-view'),false);
+    body.classList.add('teacher-work-view');
+    await h.run("openUtilityPanel('class-focus','수업하기','집중 모드')");await tick();
+    assert.equal(body.classList.contains('teacher-work-view'),false);
+    {   // the harness stubs render(); load the real one from essay.js for this step
+      const src=fs.readFileSync(path.join(root,'학생용_프로그램/essay.js'),'utf8').replace(/\r\n/g,'\n');
+      const start=src.indexOf('async function render(view=currentView)'),end=src.indexOf('// First screen after teacher login');
+      assert.ok(start>0&&end>start);
+      h.run('var realRender='+src.slice(start,end).replace('async function render(','async function(')+';');
+      body.classList.add('dashboard-view');
+      await h.run("realRender('dashboard')");await tick();
+    }
+    assert.equal(body.classList.contains('teacher-app-view'),false);
+    const s=harness('student'), sb=s.context.document.body;
+    s.run('classes=[]');s.set('memberships',[{id:'c1',name:'합성 학급'}]);
+    s.set('focus-session-state',{active:false});
+    await s.run("openUtilityPanel('class-focus','내 기록·설정','집중 모드')");await tick();
+    assert.equal(sb.classList.contains('teacher-app-view'),false);
+    // the real dashboard asks for data this harness does not mock; only those errors are expected
+    assert.deepEqual(h.failures.filter(m=>!/^UNMOCKED ACTION/.test(m)),[]);assert.deepEqual(s.failures,[]);
+  });
   await test('Y1-5: focus mode shows only the start button, or only the end button with locked settings',async()=>{
     const h=harness(), view=h.run("$('workspace')");
     h.set('focus-session-state',{active:true,activity_type:'custom',activity_title:'조용히 읽기',instruction_note:'25분간 읽어요'});
