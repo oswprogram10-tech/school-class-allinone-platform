@@ -1,6 +1,7 @@
 """Content sets for static SDK games (the "content" permission): start with a set, the student content
 projection, server-side pair checks and the cap on the reported result. Synthetic, in-memory Firestore double."""
 import json
+from pathlib import Path
 import os
 import sys
 import types
@@ -282,3 +283,42 @@ class ResultCapTests(ContentBase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BlindPlayRoundTripTests(ContentBase):
+    """A student who never sees the answers plays every item through the service, like the game does."""
+
+    def test_blind_play_finds_every_pair_and_the_honest_score_is_kept(self):
+        self.open_content()
+        projection = self.content()
+        dump = os.environ.get("THINKGROW_DUMP_SDK_CONTENT")
+        if dump:
+            Path(dump).write_text(json.dumps(projection, ensure_ascii=False), encoding="utf-8")
+        found = mistakes = 0
+        for item in projection["set"]["items"]:
+            found_here = 0
+            open_right = [card["id"] for card in item["right"]]
+            for left in item["left"]:
+                if found_here == item["pairCount"]:
+                    break
+                for right in list(open_right):
+                    if self.check(item_id=item["id"], left_id=left["id"], right_id=right)["correct"]:
+                        found_here += 1
+                        open_right.remove(right)
+                        break
+                    mistakes += 1
+            self.assertEqual(found_here, item["pairCount"], item["id"])
+            found += found_here
+        total = sum(item["pairCount"] for item in projection["set"]["items"])
+        self.assertEqual(found, total)
+        row = self.progress_doc()
+        self.assertEqual((len(row["found"]), row["mistakes"]), (found, mistakes))
+        score = max(0, 25 * found - 10 * mistakes)  # the word_match formula
+        self.games.save_sdk_result(STUDENT, self.install_id, {
+            "class_id": CLASS_B, "run_id": self.run_id(), "score": score, "max_score": 25 * total,
+            "duration_ms": 1000, "correct": found, "total": total})
+        room = self.room_ref().get().to_dict()
+        # the shared double may keep a dotted field path flat
+        stored = room.get(f"participants.{STUDENT['id']}.sdk_result") or room["participants"][STUDENT["id"]]["sdk_result"]
+        self.assertEqual((stored["score"], stored["correct"], stored["total"]), (score, found, total))
+        self.assertEqual(stored["content_check"], {"correct": found, "total": total, "mistakes": mistakes, "capped": False})
