@@ -470,3 +470,62 @@ class ManifestScoringTests(ContentBase):
         stored = self.store(150, 150, 6, 6)
         self.assertEqual((stored["score"], stored["max_score"]), (25, 150))
         self.assertEqual(stored["content_check"]["scoring"], "cap")
+
+
+class TeacherViewTests(ContentBase):
+    """What the class teacher sees: provenance of the results, the set on the room, and the class report."""
+
+    def enrol(self):
+        for student in (STUDENT, OTHER_STUDENT):
+            self.db.collection("classMemberships").document(f"{CLASS_B}__{student['id']}").set(
+                {"class_id": CLASS_B, "student_id": student["id"], "active": True})
+
+    def finish(self, score=40, max_score=150):
+        self.games.save_sdk_result(STUDENT, self.install_id, {
+            "class_id": CLASS_B, "run_id": self.run_id(), "score": score, "max_score": max_score,
+            "duration_ms": 1000, "correct": 2, "total": 6})
+        # The double keeps the transaction's dotted path flat; real Firestore nests it under participants.
+        room = self.room_ref().get().to_dict()
+        for key in [k for k in room if k.startswith("participants.") and k.endswith(".sdk_result")]:
+            sid = key[len("participants."):-len(".sdk_result")]
+            room.setdefault("participants", {}).setdefault(sid, {})["sdk_result"] = room.pop(key)
+        self.room_ref().set(room)
+
+    def test_results_say_the_server_checked_them_when_a_set_was_used(self):
+        self.open_content()
+        self.check_orig("l0", "r0")
+        self.check_orig("l1", "r2")
+        self.finish()
+        data = self.games.get_sdk_results(TEACHER_B, self.install_id, CLASS_B)
+        self.assertEqual(data["score_source"], "server_checked_content")
+        self.assertEqual(data["content_set"], {"id": "set1", "title": "낱말 세트"})
+        row = next(r for r in data["results"] if r["status"] == "finished")
+        self.assertEqual((row["correct"], row["total"], row["mistakes"]), (1, 6, 1))
+
+    def test_a_plain_room_still_reports_the_device_score(self):
+        self.install()
+        self.start_with()
+        self.join()
+        self.finish(score=10, max_score=10)
+        data = self.games.get_sdk_results(TEACHER_B, self.install_id, CLASS_B)
+        self.assertEqual(data["score_source"], "student_device_report")
+        self.assertIsNone(data["content_set"])
+        self.assertIsNone(data["results"][0]["mistakes"])
+
+    def test_the_class_report_shows_sdk_results_under_the_games_name(self):
+        self.open_content()
+        self.enrol()
+        self.check_orig("l0", "r0")
+        self.finish()
+        report = self.games.get_class_game_report(TEACHER_B, CLASS_B)
+        entry = next(g for g in report["games"] if g["game_id"] == self.install_id)
+        self.assertEqual(entry["title"], "SDK 시험 게임", "the installed game's name, not its id")
+        self.assertEqual(entry["record_kind"], "sdk_server_checked")
+        self.assertIn("sdk_results", entry["sources"])
+        sdk = entry["sdk_results"]
+        self.assertTrue(sdk["server_checked"])
+        self.assertEqual(sdk["content_set_title"], "낱말 세트")
+        self.assertEqual([(r["name"], r["correct"], r["total"], r["mistakes"]) for r in sdk["students"]],
+                         [(sdk["students"][0]["name"], 1, 6, 0)])
+        self.assertFalse(any("참여(연결) 기록만" in note for note in entry["notes"]))
+        self.assertTrue(any("서버가 확인했습니다" in note for note in entry["notes"]))

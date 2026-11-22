@@ -1739,6 +1739,12 @@ class GameService:
             entry = games.get(game_id)
             if entry is None:
                 title, subject = _game_report_label(game_id)
+                if title == game_id and game_id not in BUILTIN_GAMES:
+                    # An installed game: its own name, not the install id.
+                    module = self.db.collection("gameModules").document(game_id).get()
+                    name = (module.to_dict() or {}).get("name") if module.exists else None
+                    if isinstance(name, str) and name.strip():
+                        title = name.strip()[:100]
                 entry = {
                     "game_id": game_id,
                     "title": title,
@@ -1746,6 +1752,7 @@ class GameService:
                     "participation": None,
                     "content_results": None,
                     "server_checked_answers": None,
+                    "sdk_results": None,
                     "activity": None,
                     "notes": [],
                 }
@@ -1782,6 +1789,31 @@ class GameService:
                 "joined_count": len(rows),
                 "students": rows,
             }
+            # Results an SDK game stored for the room's last run (sdk-result). With a teacher content set
+            # the server checked every pair and computed them; otherwise they are the device's report.
+            sdk_rows = []
+            for student_id, player in participants.items():
+                result = (player or {}).get("sdk_result") if isinstance(player, dict) else None
+                if student_id not in roster or not isinstance(result, dict) or result.get("run_id") != data.get("run_id"):
+                    continue
+                check = result.get("content_check") if isinstance(result.get("content_check"), dict) else {}
+                sdk_rows.append({
+                    "student_id": student_id, "name": roster[student_id],
+                    "score": result.get("score"), "max_score": result.get("max_score"),
+                    "correct": result.get("correct"), "total": result.get("total"),
+                    "mistakes": check.get("mistakes") if check else None,
+                    "at": _report_iso(result.get("at")),
+                })
+            if sdk_rows:
+                sdk_rows.sort(key=lambda row: (row["name"], row["student_id"]))
+                game_entry(game_id)["sdk_results"] = {
+                    "source": "gameRooms.sdk_result",
+                    "server_checked": bool(data.get("content_set_id")),
+                    "content_set_title": str(data.get("content_set_title") or "")[:100],
+                    "room_status": data.get("status"),
+                    "student_count": len(sdk_rows),
+                    "students": sdk_rows,
+                }
 
         # 2. Server-validated answers for the built-in static question mini-games.
         # Older/device-reported score events remain in the self-report section below.
@@ -1967,6 +1999,8 @@ class GameService:
                 sources.append("content_results")
             if entry["server_checked_answers"]:
                 sources.append("server_checked_answers")
+            if entry["sdk_results"]:
+                sources.append("sdk_results")
             if entry["activity"]:
                 sources.append("activity_log")
             if entry["participation"] and entry["participation"]["joined_count"] > 0:
@@ -1975,11 +2009,13 @@ class GameService:
 
             if entry["content_results"]:
                 entry["record_kind"] = "verified_results"
+            elif entry["sdk_results"] and entry["sdk_results"]["server_checked"]:
+                entry["record_kind"] = "sdk_server_checked"
             elif entry["server_checked_answers"]:
                 entry["record_kind"] = "server_checked_answers"
             else:
                 entry["record_kind"] = "activity_log" if entry["activity"] else (
-                    "participation" if sources else "no_records")
+                    "sdk_device_report" if entry["sdk_results"] else ("participation" if sources else "no_records"))
             if entry["content_results"]:
                 entry["notes"].append(
                     "서버가 채점한 문항 게임 결과입니다. 완료·종료된 세션만 포함하며 "
@@ -1995,7 +2031,15 @@ class GameService:
             if entry["activity"]:
                 entry["notes"].append(
                     "학생이 기기에서 직접 보고한 활동 기록입니다. 서버가 정답이나 학습 성과를 검증하지 않았습니다.")
-            if entry["participation"] and not entry["content_results"] and not entry["activity"]:
+            if entry["sdk_results"]:
+                sdk = entry["sdk_results"]
+                entry["notes"].append(
+                    (f"선생님 문항 세트 「{sdk['content_set_title']}」로 연 방의 결과입니다. " if sdk["content_set_title"] else
+                     "선생님 문항 세트로 연 방의 결과입니다. ")
+                    + "짝 판정과 점수는 서버가 확인했습니다. 공식 성적이 아닙니다."
+                    if sdk["server_checked"] else
+                    "게임이 학생 기기에서 보고한 점수입니다. 서버가 정답을 확인하지 않았으며 공식 성적이 아닙니다.")
+            if entry["participation"] and not entry["content_results"] and not entry["activity"] and not entry["sdk_results"]:
                 entry["notes"].append("게임 방 참여(연결) 기록만 있고 학습 결과 자료는 없습니다.")
 
         return {
@@ -2006,7 +2050,7 @@ class GameService:
                 "게임별 기록 출처가 다릅니다. 문항 게임 결과는 서버가 채점한 값으로 완료·종료된 세션만 "
                 "반영합니다. 분수 스피드·단어 매칭 미니게임은 학생 기기 제출값을 서버 정답표와 대조한 연습 답안으로 "
                 "별도 기록하며 직접 풀이 여부를 보증하지 않습니다. 그 밖의 미니게임 점수와 활동 로그는 학생 기기 보고로 "
-                "학습 성과가 아닙니다. 게임 간 점수 "
+                "학습 성과가 아닙니다. 업로드한 게임을 선생님 문항 세트로 열면 짝 판정과 점수를 서버가 확인합니다. 게임 간 점수 "
                 "합산·순위·등급은 만들지 않으며 점수·시간·반복 횟수만으로 학습 수준을 판단하지 않습니다. "
                 "게임 성찰 과제는 문제·과제 기록에 게임 식별자가 없어 게임 기록에 연결하지 않았습니다."
             ),
@@ -2720,7 +2764,9 @@ class GameService:
             result = entry.get("sdk_result") if isinstance(entry.get("sdk_result"), dict) else {}
             has_progress = progress.get("run_id") == run_id
             has_result = result.get("run_id") == run_id
+            check = result.get("content_check") if has_result and isinstance(result.get("content_check"), dict) else {}
             rows.append({
+                "mistakes": check.get("mistakes") if check else None,
                 "name": str(entry.get("name") or "학생")[:80],
                 "progress": progress.get("value") if has_progress else None,
                 "stage": progress.get("stage") if has_progress else None,
@@ -2731,8 +2777,13 @@ class GameService:
                 "status": "finished" if has_result else "playing",
             })
         rows.sort(key=lambda row: row["name"])
+        checked = bool(data.get("content_set_id"))
         return {"success": True, "game_id": game_id, "class_id": class_id, "results": rows,
-                "score_source": "student_device_report", "official_grade": False}
+                # With a teacher content set the server checked every pair and computed the score.
+                "score_source": "server_checked_content" if checked else "student_device_report",
+                "content_set": ({"id": data["content_set_id"], "title": str(data.get("content_set_title") or "")[:100]}
+                                if checked else None),
+                "official_grade": False}
 
     def get_room_state(self, actor, game_id, class_id):
         class_id = _safe_id(class_id, "학급 ID")

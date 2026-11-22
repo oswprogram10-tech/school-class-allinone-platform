@@ -292,7 +292,7 @@ class ClassGameReportTests(unittest.TestCase):
         for game in report["games"]:
             self.assertEqual(set(game), {
                 "game_id", "title", "subject", "participation", "content_results", "server_checked_answers",
-                "activity", "notes", "sources", "record_kind"})
+                "sdk_results", "activity", "notes", "sources", "record_kind"})
         # No total score, rank, grade, or level is ever emitted.
         for game in report["games"]:
             self.assertNotIn("rank", game)
