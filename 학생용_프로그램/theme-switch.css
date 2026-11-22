@@ -81,10 +81,10 @@
   content: "";
   position: absolute;
   inset: 0;
-  padding: 1.5px;
+  padding: 2px;
   border-radius: inherit;
   pointer-events: none;
-  background: conic-gradient(from var(--ts-angle, 0deg), transparent 0deg, var(--ts-glow, rgba(120, 200, 255, .75)) 50deg, transparent 110deg, transparent 360deg);
+  background: conic-gradient(from var(--ts-angle, 0deg), transparent 0deg, var(--ts-spin-color, rgba(120, 200, 255, .95)) 90deg, transparent 90.1deg, transparent 360deg);
   -webkit-mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);

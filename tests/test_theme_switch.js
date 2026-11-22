@@ -253,10 +253,10 @@ test('reduced motion draws the target state at once without requestAnimationFram
   assert.equal(t.root.dataset.theme, 'light');
 });
 
-test('moon and sun have the same dot count and every point sits on the 7 x 7 grid inside 28 x 28', () => {
+test('moon and sun have the same dot count and every point sits on the 9 x 9 grid inside 28 x 28', () => {
   const t = setup();
   const pairs = t.context.ThinkGrowThemeSwitch.points();
-  assert.ok(pairs.length >= 15);
+  assert.equal(pairs.length, 29);
   const knob = t.button.querySelector('.tg-theme-switch-knob');
   const svg = knob.children[0];
   assert.equal(svg.children[0].children.length, pairs.length);
@@ -265,11 +265,12 @@ test('moon and sun have the same dot count and every point sits on the 7 x 7 gri
     for (const p of pairs) {
       const q = p[side];
       assert.ok(q.x >= 2 && q.x <= 26 && q.y >= 2 && q.y <= 26, JSON.stringify(q));
-      assert.equal((q.x - 2) % 4, 0);
-      assert.equal((q.y - 2) % 4, 0);
+      assert.equal((q.x - 2) % 3, 0);
+      assert.equal((q.y - 2) % 3, 0);
     }
   }
-  assert.ok(shown('from').length >= 13 && shown('to').length >= 13);
+  assert.equal(shown('from').length, 29);
+  assert.equal(shown('to').length, 17);
   const moonKeys = shown('from').map(p => p.from.x + ',' + p.from.y);
   assert.equal(new Set(moonKeys).size, moonKeys.length, 'no two moon dots share a cell');
   assert.equal(pairs.filter(p => p.from.twinkle).length, 2);

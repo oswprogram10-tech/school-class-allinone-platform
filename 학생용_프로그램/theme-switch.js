@@ -26,12 +26,12 @@
   var DURATION = 700;
   var DRAG_START = 4;
   var SCATTER = 6;
-  var GRID = 7;
-  var STEP = 4;
+  var GRID = 9;
+  var STEP = 3;
   var ORIGIN = 2;
   var CENTER = 14;
 
-  /* ---- dotted pictures: computed on a 7 x 7 grid inside a 28 x 28 box ---- */
+  /* ---- dotted pictures: computed on a 9 x 9 grid inside a 28 x 28 box ---- */
   function gridPoints() {
     var out = [];
     for (var j = 0; j < GRID; j += 1) {
@@ -54,18 +54,18 @@
   function moonPoints() {
     var grid = gridPoints();
     var body = grid.filter(function (point) {
-      return distance(point, CENTER, CENTER) <= 11.5 && distance(point, 19, 8) > 10.5;
+      return distance(point, CENTER, CENTER) <= 12 && distance(point, 21, 12) > 9.5;
     });
     var used = {};
     body.forEach(function (point) { used[key(point)] = true; });
-    var sparkle = [{ x: 22, y: 6 }, { x: 18, y: 14 }].filter(function (point) { return !used[key(point)]; });
+    var sparkle = [{ x: 23, y: 8 }, { x: 20, y: 17 }].filter(function (point) { return !used[key(point)]; });
     return {
       body: body.map(function (point) { return { x: point.x, y: point.y, twinkle: false }; }),
       sparkle: sparkle.map(function (point) { return { x: point.x, y: point.y, twinkle: true }; })
     };
   }
 
-  /* Sun: a 3 x 3 disc around the centre plus 8 ray dots in the 8 directions. */
+  /* Sun: a 3 x 3 disc (centre distance <= 4.5) plus 8 ray dots 9 away straight and (6, 6) away diagonally. */
   function sunPoints() {
     var out = [];
     var i;
@@ -75,13 +75,9 @@
         out.push({ x: CENTER + i * STEP, y: CENTER + j * STEP });
       }
     }
-    for (j = -1; j <= 1; j += 1) {
-      for (i = -1; i <= 1; i += 1) {
-        if (i !== 0 || j !== 0) {
-          out.push({ x: CENTER + i * STEP * 2, y: CENTER + j * STEP * 2 });
-        }
-      }
-    }
+    [[9, 0], [-9, 0], [0, 9], [0, -9], [6, 6], [6, -6], [-6, 6], [-6, -6]].forEach(function (ray) {
+      out.push({ x: CENTER + ray[0], y: CENTER + ray[1] });
+    });
     return out;
   }
 
@@ -103,14 +99,22 @@
     var size = Math.max(moonAll.length, sun.length);
     var moonList = moon.body.slice().sort(byAngle).concat(moon.sparkle);
     var sunList = sun.slice().sort(byAngle);
+    /* Hidden dots are spread evenly through the list so they do not all collapse onto the same side. */
     function pad(list) {
-      while (list.length < size) {
-        list.push({ x: CENTER, y: CENTER, hidden: true });
+      var missing = size - list.length;
+      var hiddenAt = {};
+      for (var k = 0; k < missing; k += 1) {
+        hiddenAt[Math.floor((k + 0.5) * size / missing)] = true;
       }
-      return list;
+      var out = [];
+      var real = 0;
+      for (var n = 0; n < size; n += 1) {
+        out.push(hiddenAt[n] ? { x: CENTER, y: CENTER, hidden: true } : list[real++]);
+      }
+      return out;
     }
-    pad(moonList);
-    pad(sunList);
+    moonList = pad(moonList);
+    sunList = pad(sunList);
     var pairs = [];
     for (var n = 0; n < size; n += 1) {
       pairs.push({
@@ -126,7 +130,8 @@
     dot: [[235, 245, 255, 0.95], [255, 170, 60, 1]],
     track: [[18, 20, 24, 0.52], [255, 248, 235, 0.22]],
     knob: [[255, 255, 255, 0.16], [255, 255, 255, 0.88]],
-    glow: [[120, 200, 255, 0.75], [255, 160, 70, 0.8]]
+    glow: [[120, 200, 255, 0.75], [255, 160, 70, 0.8]],
+    spin: [[120, 200, 255, 0.95], [255, 160, 70, 0.95]]
   };
 
   function mix(a, b, p) {
@@ -232,7 +237,7 @@
     var dots = buildPairs().map(function (pair) {
       var angle = Math.random() * Math.PI * 2;
       var circle = document.createElementNS(SVG_NS, "circle");
-      circle.setAttribute("r", "1.4");
+      circle.setAttribute("r", "1.1");
       circle.setAttribute("cx", String(pair.from.x));
       circle.setAttribute("cy", String(pair.from.y));
       if (pair.from.twinkle) {
@@ -261,6 +266,7 @@
       style.setProperty("--ts-track", rgba(COLOR.track, p));
       style.setProperty("--ts-knob", rgba(COLOR.knob, p));
       style.setProperty("--ts-glow", rgba(COLOR.glow, p));
+      style.setProperty("--ts-spin-color", rgba(COLOR.spin, p));
       style.setProperty("--ts-glow-y", String(Math.round((1 - 2 * p) * 1000) / 1000));
       style.setProperty("--ts-angle", Math.round(p * 360) + "deg");
       style.setProperty("--ts-spin", String(Math.round(spin * 1000) / 1000));
