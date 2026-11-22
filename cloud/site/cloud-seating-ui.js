@@ -113,7 +113,7 @@
     const groups = baseTeacherNav();
     const learn = groups.find(group => group.id === 'learn');
     if (learn && !learn.items.some(item => item.utility === 'seating')) {
-      learn.items.push({utility:'seating', label:'자리 배치', description:'좌석과 모둠을 교사가 직접 정리'});
+      learn.items.push({utility:'seating', label:'자리 배치', description:'좌석과 모둠 정하기'});
     }
     return groups;
   };

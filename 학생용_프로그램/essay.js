@@ -216,48 +216,48 @@ function teacherNavGroups(){
   const groups = [
     { id:'today', label:'오늘', view:'dashboard' },
     { id:'live', label:'수업', items:[
-      {view:'calendar', label:'주간 시간표·달력', description:'시간표와 시작·마감·게시 일정'},
+      {view:'calendar', label:'주간 시간표·달력', description:'시간표와 과제 마감 일정 보기'},
       ...(typeof classroomDiagnosisView === 'function' ? [
-        {view:'diagnostics', label:'실시간 생각 진단', description:'수업 중 생각과 이해 확인'}
+        {view:'diagnostics', label:'실시간 생각 진단', description:'수업 중 학생 생각 바로 확인'}
       ] : []),
-      {utility:'inquiry', label:'함께 탐구실', description:'모둠 탐구 활동'},
-      {utility:'inquiry-jigsaw', label:'직소 협동학습', description:'함께 탐구실에서 직소 모드 새 활동 만들기'},
-      {view:'videos', label:'영상 질문 활동', description:'영상 시간 위치별 질문과 답변'},
+      {utility:'inquiry', label:'함께 탐구실', description:'모둠이 함께 탐구하는 활동방'},
+      {utility:'inquiry-jigsaw', label:'직소 협동학습', description:'직소 방식 모둠 탐구 새로 만들기'},
+      {view:'videos', label:'영상 질문 활동', description:'영상 장면마다 질문 넣고 답 받기'},
       ...(!isCloudMode() || window.THINK_GROW_CLOUD_GAME_LINKS === true ? [
-        {href:isCloudMode()?'/cloud-games.html':'game-hub.html', id:'cloud-game-link', label:'게임 관제실', description:'설치된 게임 실행·서버 관리'},
+        {href:isCloudMode()?'/cloud-games.html':'game-hub.html', id:'cloud-game-link', label:'게임 관제실', description:'수업 게임 열기와 서버 관리'},
         {href:'vote.html', id:'cloud-vote-link', label:'익명 투표·룰렛', description:'익명 투표와 룰렛 추첨'}
       ] : [])
     ]},
     { id:'learn', label:'과제·평가', items:[
-      {view:'assignments', label:'과제 내기·채점', description:'과제 배포, 보충·성찰 과제, 제출 확인, 채점'},
-      {view:'tasks', label:'알림장·일반 과제', description:'일반 과제와 학급 알림장'},
-      {href:'paper-card-scan.html', label:'종이 카드 스캔 (시험 중)', description:'인쇄 카드의 QR로 학생 응답 모으기'}
+      {view:'assignments', label:'과제 내기·채점', description:'과제 내고 제출 확인·채점하기'},
+      {view:'tasks', label:'알림장·일반 과제', description:'학급 알림장과 일반 과제 올리기'},
+      {href:'paper-card-scan.html', label:'종이 카드 스캔 (시험 중)', description:'QR 종이 카드로 학생 응답 모으기'}
     ]},
     { id:'prepare', label:'수업 자료', items:[
       // Peer of the game control room: find, upload and manage games and materials.
       ...(!isCloudMode() || window.THINK_GROW_CLOUD_GAME_LINKS === true ? [
-        {href:isCloudMode()?'/marketplace.html':'local-marketplace.html', id:'marketplace-link', label:'마켓플레이스', description:'게임·문항·수업 자료 찾기·올리기·관리'}
+        {href:isCloudMode()?'/marketplace.html':'local-marketplace.html', id:'marketplace-link', label:'마켓플레이스', description:'게임·문항·수업 자료 찾고 올리기'}
       ] : []),
       // Course design exists only online; the local classroom server has no screen for it.
-      ...(typeof coursesView==='function' ? [{view:'courses', label:'수업 설계·학급 공개', description:'수업→단원→차시 구성과 학급 공개'}] : []),
-      {view:'templates', label:'수업 템플릿·AI 약속', description:'수업 흐름 템플릿, 학급 AI 약속'},
-      {view:'problems', label:'문제은행·출제', description:'문항·평가 기준 관리, 공유·내보내기'},
-      {view:'curriculum', label:'교육과정 자료', description:'성취기준과 교육과정 자료'}
+      ...(typeof coursesView==='function' ? [{view:'courses', label:'수업 설계·학급 공개', description:'단원·차시를 짜서 학급에 공개'}] : []),
+      {view:'templates', label:'수업 템플릿·AI 약속', description:'수업 흐름 틀과 학급 AI 사용 약속'},
+      {view:'problems', label:'문제은행·출제', description:'문항과 평가 기준 만들고 공유'},
+      {view:'curriculum', label:'교육과정 자료', description:'성취기준과 교육과정 자료 찾기'}
     ]},
     { id:'class', label:'우리 반', items:[
-      {view:'classes', label:'학생 명단·로그인', description:'학급, 학생 명부, 접속 코드와 반 로그인 링크'},
-      {view:'coteachers', label:'공동 교사', description:'내 학급의 공동 교사 초대·권한, 나와 공유된 학급'},
-      {view:'foundation', label:'수업 운영 기록', description:'학생 처리 기록, 수업 운영 기록'}
+      {view:'classes', label:'학생 명단·로그인', description:'학생 명부와 접속 코드·로그인 링크'},
+      {view:'coteachers', label:'공동 교사', description:'함께 맡는 선생님 초대와 권한'},
+      {view:'foundation', label:'수업 운영 기록', description:'학생 처리와 수업 운영 기록 보기'}
     ]},
     { id:'records', label:'기록·분석', items:[
-      {view:'statistics', label:'학습 분석', description:'학생·학급 학습 결과와 성취기준 증거'},
-      {view:'stage4', label:'성장 기록·생기부', description:'성장 포트폴리오, 근거 타임라인, 생기부 문안'}
+      {view:'statistics', label:'학습 분석', description:'학생·학급 학습 결과와 성취 근거'},
+      {view:'stage4', label:'성장 기록·생기부', description:'성장 기록 모아 생기부 문안 쓰기'}
     ]},
     { id:'settings', label:'설정', items:[
-      {view:'setup', label:'운영 준비·학교 확인', description:'처음 한 번: 기기·학교망, 학급 개인정보, 내 AI 계정'},
-      {view:'records', label:'계정·데이터·백업', description:'계정·이메일 인증, AI 연결, 백업·보존, 변경 이력'},
+      {view:'setup', label:'운영 준비·학교 확인', description:'처음 한 번: 기기·학교망·AI 계정 점검'},
+      {view:'records', label:'계정·데이터·백업', description:'계정 인증, AI 연결, 백업과 변경 이력'},
       ...(isCloudMode() ? [{href:'/notifications.html', label:'알림 설정', description:'푸시와 하루 1회 이메일 요약'}] : []),
-      {utility:'settings', label:'화면 맞춤·접근성', description:'글자, 고대비, 줄 간격'}
+      {utility:'settings', label:'화면 맞춤·접근성', description:'글자 크기·고대비·줄 간격 바꾸기'}
     ]}
   ];
   if(!isCloudMode()){
@@ -731,6 +731,24 @@ function renderPrimaryNav(){
     open(wrap){ const trigger = wrap.querySelector('.nav-trigger'), menu = wrap.querySelector('.nav-dropdown'); if(trigger && menu) openPrimaryNav(wrap, trigger, menu, {byHover:true}); },
     close(){ closePrimaryNav(); }
   });
+  if(role === 'teacher'){
+    window.TeacherNavMorph?.attach(nav);
+    bindTeacherNavLeave(nav);
+  }
+}
+// Teacher + morph panel (data-morph, set by teacher-nav-morph.js): the track and the panel are one piece,
+// so the menu stays open anywhere over the bar or the panel and folds 130ms after the pointer leaves both.
+function bindTeacherNavLeave(nav){
+  if(nav.__morphLeaveBound) return;
+  nav.__morphLeaveBound = true;
+  nav.addEventListener('pointerenter', event => { if(event.pointerType === 'mouse') clearTimeout(navHoverCloseTimer); });
+  nav.addEventListener('pointerleave', event => {
+    if(event.pointerType !== 'mouse' || nav.dataset.morph !== 'on' || !primaryNavOpen) return;
+    clearTimeout(navHoverCloseTimer);
+    navHoverCloseTimer = setTimeout(() => {
+      if(primaryNavOpen && !nav.contains(document.activeElement)) closePrimaryNav();
+    }, 130);
+  });
 }
 function bindPrimaryNavGroup(wrap, trigger, menu){
   clearTimeout(navHoverCloseTimer);
@@ -758,6 +776,7 @@ function bindPrimaryNavGroup(wrap, trigger, menu){
   wrap.addEventListener('pointerleave', event => {
     if(event.pointerType !== 'mouse') return;
     if(!primaryNavOpen || primaryNavOpen.wrap !== wrap || wrap.contains(document.activeElement)) return;
+    if(wrap.parentElement?.dataset.morph === 'on' && wrap.parentElement.contains(event.relatedTarget)) return;
     clearTimeout(navHoverCloseTimer);
     navHoverCloseTimer = setTimeout(() => {
       if(primaryNavOpen && primaryNavOpen.wrap === wrap && !wrap.contains(document.activeElement)) closePrimaryNav();
@@ -814,7 +833,8 @@ function positionPrimaryMenu(wrap, menu){
   menu.style.setProperty('--nav-menu-inner-max-height', available + 'px');
 }
 function openPrimaryNav(wrap, trigger, menu, {byHover = false, focusFirst = false, focusLast = false} = {}){
-  if(primaryNavOpen && primaryNavOpen.wrap !== wrap) closePrimaryNav({immediate:true});
+  const switching = !!(primaryNavOpen && primaryNavOpen.wrap !== wrap);
+  if(switching) closePrimaryNav({immediate:true, switching:true});
   clearTimeout(navHoverCloseTimer);
   if(primaryNavOpen && primaryNavOpen.wrap === wrap){
     if(focusFirst || focusLast) focusNavItem(menu, focusLast ? -1 : 0);
@@ -831,6 +851,7 @@ function openPrimaryNav(wrap, trigger, menu, {byHover = false, focusFirst = fals
   if(menuInner) menuInner.scrollTop = 0;
   menu.classList.remove('is-open');
   positionPrimaryMenu(wrap, menu);
+  if(role === 'teacher') window.TeacherNavMorph?.place(wrap, menu);
   primaryNavOpen = {wrap, trigger, menu};
   wrap.dataset.hoverOpened = byHover ? 'true' : 'false';
   wrap.classList.add('is-open');
@@ -839,6 +860,7 @@ function openPrimaryNav(wrap, trigger, menu, {byHover = false, focusFirst = fals
   schedule(() => {
     if(primaryNavOpen && primaryNavOpen.wrap === wrap) menu.classList.add('is-open');
   });
+  if(role === 'teacher') window.TeacherNavMorph?.open(wrap, menu, {switching});
   if(focusFirst || focusLast) focusNavItem(menu, focusLast ? -1 : 0);
 }
 function focusNavItem(menu, index){
@@ -860,7 +882,7 @@ function setMenuInteractive(menu, interactive){
     else item.setAttribute('tabindex','-1');
   });
 }
-function closePrimaryNav({focus = false, immediate = false} = {}){
+function closePrimaryNav({focus = false, immediate = false, switching = false} = {}){
   clearTimeout(navHoverCloseTimer);
   if(!primaryNavOpen) return;
   const previous = primaryNavOpen;
@@ -870,6 +892,7 @@ function closePrimaryNav({focus = false, immediate = false} = {}){
   previous.trigger.setAttribute('aria-expanded','false');
   previous.menu.classList.remove('is-open');
   setMenuInteractive(previous.menu, false);
+  if(role === 'teacher' && !switching) window.TeacherNavMorph?.close(previous.menu, {immediate});
   const focusWasInside = document.activeElement && previous.menu.contains(document.activeElement);
   if(focus || focusWasInside) previous.trigger.focus();
   const existingTimer = navHideTimers.get(previous.menu);
@@ -965,7 +988,11 @@ async function openUtilityPanel(kind, group, label){
 }
 if(typeof document !== 'undefined' && typeof document.addEventListener === 'function'){
   document.addEventListener('pointerdown', event => {
-    if(primaryNavOpen && !primaryNavOpen.wrap.contains(event.target)) closePrimaryNav();
+    if(primaryNavOpen && !primaryNavOpen.wrap.contains(event.target)){
+      // Morph panel: pressing another group's trigger switches the panel (the click opens it) instead of closing first.
+      if($('primary-nav')?.dataset.morph === 'on' && event.target.closest?.('#primary-nav .nav-trigger')) return;
+      closePrimaryNav();
+    }
   });
   document.addEventListener('keydown', event => {
     if(event.key === 'Escape' && primaryNavOpen){

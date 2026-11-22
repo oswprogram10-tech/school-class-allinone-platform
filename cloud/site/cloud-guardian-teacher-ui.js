@@ -33,7 +33,7 @@
     const settings = groups.find(group => group.id === 'settings');
     if (settings && !settings.items.some(item => item.utility === 'guardian-sharing')) {
       settings.items.push({utility:'guardian-sharing', label:'보호자 연결·주간 공유',
-        description:'보호자 계정 승인과 선택 기록 공유'});
+        description:'보호자 승인과 고른 기록 공유'});
     }
     return groups;
   };

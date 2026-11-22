@@ -122,7 +122,7 @@ test('menu: coteachers sits right before foundation, which is renamed and loses 
   vm.runInContext(src + '\nthis.groups=teacherNavGroups();this.layout=TEACHER_NAV_LAYOUT;', context);
   const classGroup = context.groups.find(g => g.id === 'class');
   const item = classGroup.items.find(i => i.view === 'coteachers');
-  assert.deepEqual({ ...item }, { view: 'coteachers', label: '공동 교사', description: '내 학급의 공동 교사 초대·권한, 나와 공유된 학급' });
+  assert.deepEqual({ ...item }, { view: 'coteachers', label: '공동 교사', description: '함께 맡는 선생님 초대와 권한' });
   const foundation = classGroup.items.find(i => i.view === 'foundation');
   assert.equal(foundation.label, '수업 운영 기록');
   assert.ok(!foundation.description.includes('공동 교사'));

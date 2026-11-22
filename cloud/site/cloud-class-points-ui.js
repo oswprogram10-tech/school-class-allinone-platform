@@ -67,7 +67,7 @@
     const groups = baseTeacherNav();
     const learn = groups.find(group => group.id === 'learn');
     if (learn && !learn.items.some(item => item.utility === 'points')) {
-      learn.items.push({utility:'points', label:'우리 반 상점', description:'긍정 행동 포인트와 교환 신청 관리'});
+      learn.items.push({utility:'points', label:'우리 반 상점', description:'긍정 행동 포인트와 교환 신청'});
     }
     return groups;
   };

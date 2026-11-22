@@ -162,5 +162,62 @@ class TeacherNavLensStaticTests(unittest.TestCase):
         self.assertIn('<script defer src="/학생용_프로그램/teacher-nav-lens.js"></script>', teacher)
 
 
+class TeacherNavMorphStaticTests(unittest.TestCase):
+    """NAVMORPH: the morph panel and the highlight are teacher-only, off in high contrast, and add nothing that re-anchors the phone dropdown."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.css = (ROOT / "학생용_프로그램/essay.css").read_text(encoding="utf-8")
+        cls.start = cls.css.index("/* Morph panel (NAVMORPH")
+        cls.block = cls.css[cls.start:]
+
+    def rules(self, text):
+        text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+        return re.findall(r"([^{}@]+)\{([^{}]*)\}", text)
+
+    def test_new_rules_are_teacher_and_not_high_contrast_scoped(self):
+        found = 0
+        for selector, _ in self.rules(self.block):
+            for part in re.split(r",(?![^(]*\))", selector):
+                part = part.strip()
+                if "nav-morph" in part or "nav-item-glow" in part or 'data-morph="on"' in part:
+                    found += 1
+                    self.assertIn('body[data-role="teacher"]', part, part)
+                    self.assertTrue(":not(.theme-high-contrast)" in part or ".theme-high-contrast" in part or part == 'body[data-role="teacher"] .nav-morph', part)
+        self.assertGreater(found, 10)
+
+    def test_high_contrast_hides_panel_and_highlight(self):
+        self.assertRegex(self.css, r'body\[data-role="teacher"\]\.theme-high-contrast \.nav-morph,\s*body\[data-role="teacher"\]\.theme-high-contrast \.nav-item-glow \{ display: none; \}')
+
+    def test_nothing_new_re_anchors_the_phone_dropdown(self):
+        for selector, body in self.rules(self.block):
+            if re.search(r"\.nav-morph|\.nav-item-glow", selector) and not re.search(r"\.nav-dropdown", selector):
+                continue
+            if re.search(r"primary-nav(?!\[data-morph=\"on\"\] \.nav-)|header-inner|app-header", selector):
+                self.assertNotRegex(body, r"(?<![-\w])(backdrop-filter|transform|filter|mask)\s*:", selector)
+        panel = re.search(r"\.nav-morph \{([^}]*display: block[^}]*)\}", self.block)
+        self.assertIsNotNone(panel)
+        self.assertIn("z-index: -1", panel.group(1))
+        self.assertIn("position: absolute", panel.group(1))
+
+    def test_morph_block_uses_only_card_colours(self):
+        self.assertNotRegex(self.block, r"#[0-9a-fA-F]{3,8}")
+
+    def test_inner_is_a_transparent_auto_fill_grid_and_descriptions_are_one_line(self):
+        self.assertIn("grid-template-columns: repeat(auto-fill, minmax(240px, 1fr))", self.block)
+        self.assertRegex(self.block, r"\.nav-item-description \{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; \}")
+        inner = re.search(r'\.primary-nav\[data-morph="on"\] \.nav-dropdown-inner,[^{]*\{([^}]*)\}', self.block)
+        self.assertIsNotNone(inner)
+        self.assertIn("background: transparent", inner.group(1))
+
+    def test_student_page_does_not_load_the_morph_module(self):
+        student = (ROOT / "학생용_프로그램/essay.html").read_text(encoding="utf-8")
+        teacher = (ROOT / "교사용_프로그램/essay.html").read_text(encoding="utf-8")
+        self.assertNotIn("teacher-nav-morph.js", student)
+        lens = teacher.index("teacher-nav-lens.js")
+        morph = teacher.index('<script defer src="/학생용_프로그램/teacher-nav-morph.js"></script>')
+        self.assertGreater(morph, lens)
+
+
 if __name__ == "__main__":
     unittest.main()

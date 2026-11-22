@@ -24,7 +24,7 @@
     const groups = baseNav();
     const learn = groups.find(group => group.id === 'learn');
     if (learn && !learn.items.some(item => item.utility === 'attendance')) {
-      learn.items.push({utility:'attendance', label:'오늘 출결 참고', description:'교사가 직접 입력하는 내부 출결 참고 기록'});
+      learn.items.push({utility:'attendance', label:'오늘 출결 참고', description:'교사가 적는 내부 출결 참고 기록'});
     }
     return groups;
   };

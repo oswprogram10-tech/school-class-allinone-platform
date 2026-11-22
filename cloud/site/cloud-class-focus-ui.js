@@ -42,7 +42,7 @@
       live.items.push({
         utility: 'class-focus',
         label: '수업 집중 모드',
-        description: '현재 수업 활동 안내 및 앱 내부 집중 세션 제어'
+        description: '지금 할 활동 안내와 집중 세션 켜기'
       });
     }
     return groups;
