@@ -137,10 +137,13 @@ function startServer() {
       await enterFront(page);
       assert.equal(await count(page, '.showcase-intro'), 0);
       assert.equal(await count(page, '.showcase-enter-zoom'), 1, 'zoom copy');
+      assert.match(await page.locator('.showcase-stage').evaluate(node => node.style.minHeight), /^[0-9]+px$/, 'stage height kept during the effect');
       await page.waitForTimeout(500);
+      assert.equal(await page.locator('.showcase-enter-zoom').evaluate(node => getComputedStyle(node).transform), 'none', 'the picture is not scaled (no stretch)');
       assert.equal(await page.evaluate(() => document.querySelector('.showcase-wall-cover') && getComputedStyle(document.querySelector('.showcase-wall-cover')).visibility), 'hidden');
       await page.waitForFunction(() => !document.querySelector('.showcase-enter-zoom'), null, {timeout:3000});
       assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.showcase-wall-cover')).visibility), 'visible');
+      assert.equal(await page.locator('.showcase-stage').evaluate(node => node.style.minHeight), '', 'height lock released');
       const box = await page.evaluate(() => { const r = document.querySelector('.showcase-wall-cover').getBoundingClientRect(); return {w:r.width, h:r.height}; });
       assert.ok(box.h >= 120 && box.h <= 220 && box.w > 600, JSON.stringify(box));
       // a new login (another login-at value) shows the intro again

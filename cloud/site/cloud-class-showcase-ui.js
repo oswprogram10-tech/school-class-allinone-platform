@@ -1190,9 +1190,9 @@
           {duration:350, delay:350, easing:'ease-out', fill:'backwards'})));
         let frames;
         if (cover) {
-          place(target);
-          const start = `translate(${from.left - target.left}px,${from.top - target.top}px) scale(${from.width / target.width},${from.height / target.height})`;
-          frames = [{transform:start}, {transform:'none'}];
+          // The one copy changes its own box (not a scale), so the picture keeps its proportions (object-fit: cover).
+          const box = r => ({left:r.left + 'px', top:r.top + 'px', width:r.width + 'px', height:r.height + 'px'});
+          frames = [Object.assign(box(from), {borderRadius:'12px'}), Object.assign(box(target), {borderRadius:'16px'})];
         } else {
           // No head picture: the copy shrinks (same proportions) into the title's place and fades out.
           const shrink = Math.min(1, target.height / from.height);
@@ -1377,7 +1377,9 @@
     }
     function startEnterFx(plan, ex) {
       let ctrl = null;
-      const onEnd = () => { if (fx === ctrl) fx = null; };
+      // Keep the stage as tall as it is now while the effect runs (it is emptied and refilled), so the page behind never shrinks.
+      stageHost.style.minHeight = Math.ceil(stageHost.getBoundingClientRect().height) + 'px';
+      const onEnd = () => { stageHost.style.minHeight = ''; if (fx === ctrl) fx = null; };
       if (plan.kind === 'intro') ctrl = playIntro({title:ex.title, cId, onEnd});
       else {
         ctrl = playZoom({row:ex, rect:plan.from && plan.from.rect, stageEl:stageHost});
