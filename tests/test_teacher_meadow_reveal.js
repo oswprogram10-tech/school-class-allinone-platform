@@ -250,3 +250,10 @@ test('essay.js login uses the quick entry only when introDue() is false', () => 
   assert.match(essay, /function teacherIntroSkipped\(\)\{return typeof TeacherMeadow==='undefined'\|\|TeacherMeadow\.introDue\?\.\(\)===false;\}/);
   assert.match(essay, /if\(teacherIntroSkipped\(\)\)\{loginIntro=\{reveal:Promise\.resolve\(\),leaf\};\}else\{if\(typeof TeacherMeadow!=='undefined'\)TeacherMeadow\.prepare\?\.\(\);const intro=playTeacherLoginSuccess/);
 });
+
+test('essay.js writes thinkgrow-login-at on a new teacher login and clears it on logout (SHOWENTER)', () => {
+  const essay = fs.readFileSync(path.join(root, '학생용_프로그램/essay.js'), 'utf8');
+  assert.match(essay, /succeeded=true;if\(!resumeSession&&authenticated\?\.role==='teacher'\)\{try\{sessionStorage\.setItem\('thinkgrow-login-at',String\(Date\.now\(\)\)\);\}catch\(_\)\{\}\}/);
+  assert.match(essay, /await api\('logout',\{\}\);try\{sessionStorage\.removeItem\('thinkgrow-login-at'\);\}catch\(_\)\{\}/);
+  assert.equal((essay.match(/thinkgrow-login-at/g) || []).length, 2);
+});
