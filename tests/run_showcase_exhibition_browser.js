@@ -370,7 +370,8 @@ function startServer() {
       await phone.locator('.tgx-stage').waitFor();
       await noOverflow(phone, role + ' 390 wheel (ring)');
       assert.equal(await phone.locator('.tgx-toc').evaluate(node => getComputedStyle(node).display), 'none');   // no table of contents on a phone
-      assert.match(await phone.locator('.tgx-count').textContent(), /^\d+ \/ \d+$/);
+      // the teacher's stack slider has its own number between the buttons; the student's drum keeps the toolbar count
+      assert.match(await phone.locator(role === 'teacher' ? '.tgx-nav-num' : '.tgx-count').textContent(), /^\d+ \/ \d+$/);
       await phone.locator('.tgx-stage').focus();
       await phone.keyboard.press('ArrowDown');
       await phone.waitForFunction(() => Number(getComputedStyle(document.querySelector('.tgx-label')).opacity) >= 0.99, null, {timeout:15000});
