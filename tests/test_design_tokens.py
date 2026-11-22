@@ -219,5 +219,66 @@ class TeacherNavMorphStaticTests(unittest.TestCase):
         self.assertGreater(morph, lens)
 
 
+class ThemeSwitchStaticTests(unittest.TestCase):
+    """THEMESW: only the teacher page turns the theme button into the switch; high contrast keeps a text button."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.css = (ROOT / "학생용_프로그램/essay.css").read_text(encoding="utf-8")
+        cls.start = cls.css.index("/* Theme switch (THEMESW")
+        cls.block = cls.css[cls.start:cls.css.index("/* Z6:")]
+        cls.part_css = (ROOT / "학생용_프로그램/theme-switch.css").read_text(encoding="utf-8")
+        cls.part_js = (ROOT / "학생용_프로그램/theme-switch.js").read_text(encoding="utf-8")
+
+    def test_teacher_page_turns_the_switch_on_and_student_pages_do_not(self):
+        teacher = (ROOT / "교사용_프로그램/essay.html").read_text(encoding="utf-8")
+        self.assertRegex(teacher, r'<button id="theme-toggle"[^>]*data-theme-switch')
+        self.assertIn('<link rel="stylesheet" href="/학생용_프로그램/theme-switch.css">', teacher)
+        self.assertIn('<script defer src="/학생용_프로그램/theme-switch.js"></script>', teacher)
+        self.assertGreater(teacher.index("theme-switch.js"), teacher.index("/theme.js"))
+        self.assertLess(teacher.index("theme-switch.js"), teacher.index("login-leaf.js"))
+        for page in ("학생용_프로그램/essay.html", "보호자_프로그램/essay.html"):
+            path = ROOT / page
+            if path.exists():
+                html = path.read_text(encoding="utf-8")
+                self.assertNotIn("data-theme-switch", html, page)
+                self.assertNotIn("theme-switch", html, page)
+
+    def test_high_contrast_hides_the_track_and_shows_the_label(self):
+        self.assertRegex(self.block, r"body\.theme-high-contrast \.tg-theme-switch-track \{ display: none; \}")
+        label = re.search(r"body\.theme-high-contrast \.tg-theme-switch-label \{([^}]*)\}", self.block)
+        self.assertIsNotNone(label)
+        self.assertIn("position: static", label.group(1))
+
+    def test_button_is_transparent_only_in_the_teacher_non_high_contrast_scope(self):
+        for selector, body in re.findall(r"([^{}@]+)\{([^{}]*)\}", re.sub(r"/\*.*?\*/", "", self.block, flags=re.S)):
+            if "tg-theme-switch-track" in selector or "tg-theme-switch-label" in selector or "focus-visible" in selector:
+                continue
+            for part in selector.split(","):
+                self.assertIn('body[data-role="teacher"]:not(.theme-high-contrast)', part.replace(".auth-view", "").replace(".auth-booting", ""), part)
+        self.assertIn("--tg-theme-switch-h: 50px", self.block)
+        self.assertEqual(self.block.count("--tg-theme-switch-h: 44px"), 2)
+
+    def test_nothing_new_re_anchors_the_phone_nav_or_header(self):
+        for selector, body in re.findall(r"([^{}@]+)\{([^{}]*)\}", re.sub(r"/\*.*?\*/", "", self.block, flags=re.S)):
+            if re.search(r"primary-nav|header-inner|app-header", selector):
+                self.assertNotRegex(body, r"(?<![-\w])(backdrop-filter|transform|filter|mask)\s*:", selector)
+        self.assertNotRegex(self.block, r"(?<![-\w])(backdrop-filter|transform|filter|mask)\s*:")
+
+    def test_new_files_and_block_have_no_hex_colours_and_no_webgl(self):
+        for text in (self.block, self.part_css, self.part_js):
+            self.assertNotRegex(text, r"#[0-9a-fA-F]{3,8}")
+        self.assertNotRegex(self.part_js, r"getContext|WebGLRenderingContext|import\s|require\(")
+        self.assertNotIn("@import", self.part_css)
+
+    def test_part_selectors_start_with_the_part_class_and_run_no_loop(self):
+        self.assertIn("window.ThinkGrowThemeSwitch", self.part_js)
+        self.assertIn("data-theme-switch", self.part_js)
+        self.assertIn("ember-tide", self.part_js)
+        self.assertNotRegex(self.part_css, r"(?m)^\s*(body|html)")
+        self.assertNotIn("data-role", self.part_css)
+        self.assertNotRegex(self.part_js, r"setInterval")
+
+
 if __name__ == "__main__":
     unittest.main()
