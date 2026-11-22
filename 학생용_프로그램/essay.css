@@ -7127,6 +7127,34 @@ body[data-role="teacher"].theme-high-contrast .nav-item-glow { display: none; }
   body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .primary-nav[data-morph="on"] .nav-dropdown:not(.is-open),
   body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-item-glow { transition: none; }
 }
+/* Theme switch (THEMESW, theme-switch.js): the track draws the glass, so the button itself is transparent.
+   Heights: 50px on the top bar and dock, 44px on the phone and on the teacher login. High contrast shows the text button again. */
+html body[data-role="teacher"]:not(.theme-high-contrast) .theme-toggle.tg-theme-switch { --tg-theme-switch-h: 50px; }
+html body[data-role="teacher"]:not(.theme-high-contrast) .theme-toggle.tg-theme-switch,
+html body[data-role="teacher"]:not(.theme-high-contrast) .theme-toggle.tg-theme-switch:hover,
+html body[data-role="teacher"]:not(.theme-high-contrast) .theme-toggle.tg-theme-switch:active {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+html body[data-role="teacher"].auth-view:not(.theme-high-contrast) .theme-toggle.tg-theme-switch,
+html body[data-role="teacher"].auth-booting:not(.theme-high-contrast) .theme-toggle.tg-theme-switch { --tg-theme-switch-h: 44px; }
+@media (max-width: 700px) {
+  html body[data-role="teacher"]:not(.theme-high-contrast) .theme-toggle.tg-theme-switch { --tg-theme-switch-h: 44px; }
+}
+body.theme-high-contrast .tg-theme-switch-track { display: none; }
+body.theme-high-contrast .tg-theme-switch-label {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+}
+body.theme-high-contrast .tg-theme-switch:focus-visible { outline: 2px solid var(--tg-focus); outline-offset: 2px; }
 /* Z6: 공동 교사 화면 (색은 --tg 토큰만) */
 .coteacher-heading { margin: var(--tg-space-4) 0 var(--tg-space-2); font-size: var(--tg-text-lg); color: var(--tg-text); }
 .coteacher-class { display: grid; gap: var(--tg-space-2); min-width: 0; }
