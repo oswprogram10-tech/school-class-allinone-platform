@@ -101,5 +101,66 @@ class DesignTokenTests(unittest.TestCase):
         self.assertNotRegex(self.css, r'data-role="student"[^{]*--login-top-reserve')
 
 
+class TeacherNavLensStaticTests(unittest.TestCase):
+    """NAVLENS: the glass track and lens are teacher-only and never touch the phone strip's ancestors."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.css = (ROOT / "학생용_프로그램/essay.css").read_text(encoding="utf-8")
+
+    def rules(self, text):
+        return re.findall(r"([^{}@]+)\{([^{}]*)\}", text)
+
+    def test_lens_and_track_rules_are_teacher_scoped(self):
+        found = 0
+        for selector, _ in self.rules(self.css):
+            for part in re.split(r",(?![^(]*\))", selector):
+                if ".nav-lens" in part or ".is-lens-under" in part:
+                    found += 1
+                    self.assertIn('body[data-role="teacher"]', part, part)
+                    self.assertTrue(":not(.theme-high-contrast)" in part or ".theme-high-contrast" in part or part.strip() == 'body[data-role="teacher"] .nav-lens', part)
+        self.assertGreater(found, 5)
+        track = re.search(r'\) \.primary-nav \{([^}]*rgba\(18, 20, 24, \.52\)[^}]*)\}', self.css)
+        self.assertIsNotNone(track)
+        self.assertNotRegex(track.group(1), r"backdrop-filter|transform|filter:|mask")
+
+    def test_high_contrast_hides_the_lens(self):
+        self.assertRegex(self.css, r'body\[data-role="teacher"\]\.theme-high-contrast \.nav-lens \{ display: none; \}')
+
+    def test_phone_block_adds_nothing_that_re_anchors_the_dropdown(self):
+        start = self.css.index("/* Phone teacher menu: one horizontally scrolling strip")
+        block_text = self.css[start:self.css.index("@media (max-width: 700px)", start)]
+        phone = self.css[start + len(block_text):]
+        depth, end = 0, 0
+        for index, char in enumerate(phone):
+            depth += char == "{"
+            depth -= char == "}"
+            if depth == 0 and char == "}":
+                end = index
+                break
+        phone = phone[:end]
+        for selector, body in self.rules(phone):
+            if "primary-nav" in selector or "header-inner" in selector:
+                self.assertNotRegex(body, r"(?<![-\w])(backdrop-filter|transform|filter|mask)\s*:", selector)
+
+    def test_lens_uses_only_card_colours(self):
+        start = self.css.index(".nav-lens {")
+        chunk = self.css[start:start + 3000]
+        self.assertNotRegex(chunk, r"#[0-9a-fA-F]{3,8}")
+
+    def test_pc_trigger_height_is_40px(self):
+        track = self.css.index("/* Glass track + lens (NAVLENS)")
+        top_bar = re.search(r"\.nav-trigger \{([^}]*)\}", self.css[track:]).group(1)
+        self.assertIn("min-height: 40px", top_bar)
+        self.assertRegex(self.css, r"\.teacher-dock:not\(\.theme-high-contrast\) \.nav-trigger \{ min-height: 40px;")
+        self.assertRegex(self.css, r"\.nav-trigger \{ width: auto; min-height: 44px;")
+
+    def test_student_page_does_not_load_the_lens(self):
+        student = (ROOT / "학생용_프로그램/essay.html").read_text(encoding="utf-8")
+        teacher = (ROOT / "교사용_프로그램/essay.html").read_text(encoding="utf-8")
+        self.assertNotIn("teacher-nav-lens.js", student)
+        self.assertIn('<script defer src="/학생용_프로그램/teacher-nav-lens.js"></script>', teacher)
+
+
 if __name__ == "__main__":
     unittest.main()

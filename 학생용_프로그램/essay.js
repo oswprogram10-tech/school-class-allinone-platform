@@ -726,6 +726,11 @@ function renderPrimaryNav(){
   });
   nav.hidden = false;
   nav.setAttribute('data-role', role);
+  // Teacher only: the glass lens (teacher-nav-lens.js). Students never load it.
+  if(role === 'teacher') window.TeacherNavLens?.attach(nav, {
+    open(wrap){ const trigger = wrap.querySelector('.nav-trigger'), menu = wrap.querySelector('.nav-dropdown'); if(trigger && menu) openPrimaryNav(wrap, trigger, menu, {byHover:true}); },
+    close(){ closePrimaryNav(); }
+  });
 }
 function bindPrimaryNavGroup(wrap, trigger, menu){
   clearTimeout(navHoverCloseTimer);
