@@ -252,6 +252,8 @@
     if (hasMenu(dest)) {
       inst.hooks.open(dest);
       dest.dataset.hoverOpened = 'false';
+      // Focus inside the group keeps the menu open when the mouse leaves, like a click-opened menu.
+      triggerOf(dest)?.focus({ preventScroll: true });
     } else {
       inst.hooks.close();
       if (touch) scheduleSettle(inst, 1200);

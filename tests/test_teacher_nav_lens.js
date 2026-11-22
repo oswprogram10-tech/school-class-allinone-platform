@@ -213,6 +213,7 @@ test('dragging opens the groups it passes, lands on the nearest, keeps the menu 
   assert.deepEqual(t.under(), ['g2']);
   assert.equal(t.wraps[2].dataset.hoverOpened, 'false');
   assert.ok(t.wraps[2].classList.contains('is-open'));
+  assert.equal(t.document.activeElement, t.wraps[2].trigger, 'focus stays in the dropped group so leaving does not close it');
   assert.equal(t.calls.render, 0);
   assert.equal(t.wraps.reduce((n, w) => n + (w.trigger.clicks || 0), 0), 0);
   assert.equal(t.lens().animations.length, 1, 'it lands with a slide');
