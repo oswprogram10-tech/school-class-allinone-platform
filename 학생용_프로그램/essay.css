@@ -5837,7 +5837,7 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
   position: relative;
   isolation: isolate;
   max-width: 1180px;
-  min-height: 56px;
+  min-height: 60px;
   padding: 0 8px 0 20px;
 }
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .header-inner::before {
@@ -5858,7 +5858,7 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-trigger {
   position: relative;
   z-index: 1;
-  min-height: 34px;
+  min-height: 40px;
   border-radius: 9999px;
   background: transparent;
   color: rgba(255, 255, 255, .62);
@@ -5870,7 +5870,7 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .primary-nav {
   position: relative;
   box-sizing: border-box;
-  min-height: 44px;
+  min-height: 50px;
   padding: 4px;
   flex-wrap: nowrap;
   border: 1px solid rgba(229, 229, 229, .22);
@@ -5947,7 +5947,7 @@ body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .theme-toggle,
 body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .logout-button {
   box-sizing: border-box;
-  min-height: 44px;
+  min-height: 50px;
   border: 1px solid rgba(229, 229, 229, .22);
   border-radius: 9999px;
   background: rgba(18, 20, 24, .52);
@@ -6455,7 +6455,7 @@ body[data-role="teacher"].dashboard-view #workspace .teacher-hero-more .teacher-
     gap: 12px;
     width: auto;
     max-width: none;
-    min-height: 56px;
+    min-height: 60px;
     padding: 0 8px 0 20px;
     color: var(--ink-strong);
   }
@@ -6474,11 +6474,11 @@ body[data-role="teacher"].dashboard-view #workspace .teacher-hero-more .teacher-
   body[data-role="teacher"].teacher-dock:not(.theme-high-contrast) .brand-name { font-size: 17px; font-weight: 600; }
   body[data-role="teacher"].teacher-dock:not(.theme-high-contrast) .brand-context { display: none; }
   body[data-role="teacher"].teacher-dock:not(.theme-high-contrast) .primary-nav { flex-wrap: nowrap; }
-  body[data-role="teacher"].teacher-dock:not(.theme-high-contrast) .nav-trigger { min-height: 34px; border-radius: 9999px; font-size: 14px; font-weight: 500; }
+  body[data-role="teacher"].teacher-dock:not(.theme-high-contrast) .nav-trigger { min-height: 40px; border-radius: 9999px; font-size: 14px; font-weight: 500; }
   body[data-role="teacher"].teacher-dock:not(.theme-high-contrast) .nav-group.is-active .nav-trigger::after { display: none; }
   body[data-role="teacher"].teacher-dock:not(.theme-high-contrast) .identity { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
   body[data-role="teacher"].teacher-dock:not(.theme-high-contrast) .theme-toggle,
-  body[data-role="teacher"].teacher-dock:not(.theme-high-contrast) .logout-button { min-height: 44px; border-radius: 9999px; color: #fff; font-weight: 500; }
+  body[data-role="teacher"].teacher-dock:not(.theme-high-contrast) .logout-button { min-height: 50px; border-radius: 9999px; color: #fff; font-weight: 500; }
   body[data-role="teacher"].teacher-dock:not(.theme-high-contrast) .logout-button { background: rgba(18, 20, 24, .52); border-color: rgba(229, 229, 229, .22); }
   body[data-role="teacher"].teacher-dock:not(.theme-high-contrast) .logout-button:hover { background: rgba(255, 255, 255, .14); }
   /* Menus open upward from the bottom bar. */
@@ -7083,4 +7083,6 @@ input[type=file]{max-width:100%;box-sizing:border-box}
   }
   body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-group { flex: 0 0 auto; max-width: none; scroll-snap-align: start; }
   body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-trigger { width: auto; min-height: 44px; padding: 0 12px; white-space: nowrap; gap: 4px; justify-content: center; }
+  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .theme-toggle,
+  body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .logout-button { min-height: 44px; }
 }

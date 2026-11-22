@@ -148,6 +148,13 @@ class TeacherNavLensStaticTests(unittest.TestCase):
         chunk = self.css[start:start + 3000]
         self.assertNotRegex(chunk, r"#[0-9a-fA-F]{3,8}")
 
+    def test_pc_trigger_height_is_40px(self):
+        track = self.css.index("/* Glass track + lens (NAVLENS)")
+        top_bar = re.search(r"\.nav-trigger \{([^}]*)\}", self.css[track:]).group(1)
+        self.assertIn("min-height: 40px", top_bar)
+        self.assertRegex(self.css, r"\.teacher-dock:not\(\.theme-high-contrast\) \.nav-trigger \{ min-height: 40px;")
+        self.assertRegex(self.css, r"\.nav-trigger \{ width: auto; min-height: 44px;")
+
     def test_student_page_does_not_load_the_lens(self):
         student = (ROOT / "학생용_프로그램/essay.html").read_text(encoding="utf-8")
         teacher = (ROOT / "교사용_프로그램/essay.html").read_text(encoding="utf-8")
