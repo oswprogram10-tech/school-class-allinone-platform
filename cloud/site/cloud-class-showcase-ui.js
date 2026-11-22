@@ -336,7 +336,7 @@
       learn.items.push({
         utility: 'class-showcase',
         label: '학급 작품 전시실',
-        description: '교사 선정 학생 작품 전시 및 댓글 승인·검토'
+        description: '학생 작품 전시와 댓글 승인'
       });
     }
     return groups;

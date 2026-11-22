@@ -110,7 +110,7 @@
       prepare.items.push({
         utility: 'external-links',
         label: '외부 수업 링크',
-        description: '학교가 승인한 외부 사이트 링크 게시·만료'
+        description: '학교 승인 외부 사이트 링크 게시'
       });
     }
     return groups;

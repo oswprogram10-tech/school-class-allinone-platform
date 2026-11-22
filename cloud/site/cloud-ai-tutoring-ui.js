@@ -57,7 +57,7 @@
       learn.items.push({
         utility: 'ai-tutoring',
         label: '학생 AI 튜터',
-        description: '소크라테스식 발문 튜터링 개설 및 대화·성찰 검토'
+        description: '질문으로 이끄는 AI 튜터 열기·대화 검토'
       });
     }
     return groups;

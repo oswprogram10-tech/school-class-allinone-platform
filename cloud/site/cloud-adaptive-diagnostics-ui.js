@@ -71,7 +71,7 @@
       learn.items.push({
         utility: 'adaptive-diagnostics',
         label: '적응형 진단·학습 경로',
-        description: '성취기준 기반 진단 및 맞춤형 배움 단계 검토'
+        description: '진단으로 맞춤 학습 단계 정하기'
       });
     }
     return groups;

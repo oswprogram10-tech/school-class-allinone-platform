@@ -65,7 +65,7 @@
       learn.items.push({
         utility: 'interactive-materials',
         label: '인터랙티브 퀘스트 제작기',
-        description: '분기형 탐구·방탈출 퀘스트 시각 제작 및 학급 배정'
+        description: '탐구·방탈출 퀘스트 만들고 배정'
       });
     }
     return groups;

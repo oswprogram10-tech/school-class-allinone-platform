@@ -108,7 +108,7 @@
     const groups = baseTeacherNav();
     const learn = groups.find(group => group.id === 'learn');
     if (learn && !learn.items.some(item => item.utility === 'wellbeing')) {
-      learn.items.push({utility:'wellbeing', label:'마음 체크인·지원', description:'감정 체크인 확인과 지원 기록'});
+      learn.items.push({utility:'wellbeing', label:'마음 체크인·지원', description:'학생 마음 체크인과 지원 기록'});
     }
     return groups;
   };
