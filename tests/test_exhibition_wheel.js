@@ -111,7 +111,7 @@ test('follow constants match the card', () => {
 
 // ---------------------------------------------------------------- SHOWSTACK: the teacher's stack mode
 test('stack mode, N = 1: the front card is flat and sharp, neighbours go gap up/down, small, faint and blurred', () => {
-  const d = wheel.layout(1280, 560, 8);
+  const d = Object.assign({}, wheel.layout(1280, 560, 8), {stackScale: undefined})   // no stackScale means 1;
   const gap = d.cardH * 0.62;
   const front = wheel.frame(1, 0, 8, d, 'stack');
   assert.match(front.transform, /^translateY\(0\.00px\) rotateZ\(0\.000deg\) translateY\(0\.00px\) scale\(1\.0000\)$/);
@@ -176,4 +176,22 @@ test('drum mode and the default argument give exactly the same result', () => {
       assert.match(base.transform, /rotateX/);
     }
   }
+});
+
+test('stack mode with stackScale 1.75: front card scale(1.75), neighbours at gap * 1.75, ring unchanged', () => {
+  const d = Object.assign({}, wheel.layout(1280, 560, 8), {stackScale: 1.75});
+  const front = wheel.frame(1, 0, 8, d, 'stack');
+  assert.ok(front.transform.endsWith('scale(1.7500)'), front.transform);
+  const gap = d.cardH * 0.62 * 1.75;
+  assert.ok(wheel.frame(1, 1, 8, d, 'stack').transform.startsWith(`translateY(${gap.toFixed(2)}px)`));
+  assert.ok(wheel.frame(1, -1, 8, d, 'stack').transform.startsWith(`translateY(${(-gap).toFixed(2)}px)`));
+  assert.ok(wheel.frame(1, 1, 8, d, 'stack').transform.endsWith(`scale(${(0.84 * 1.75).toFixed(4)})`));
+  assert.equal(wheel.frame(0, 2, 8, d, 'stack').transform, wheel.frame(0, 2, 8, wheel.layout(1280, 560, 8), 'stack').transform);
+});
+
+test('layout stackScale is clamped to 1..2 and follows the stage box', () => {
+  const wide = wheel.layout(1150, 470 * 0.84, 6, 470);
+  assert.ok(wide.stackScale > 1.5 && wide.stackScale <= 2, wide.stackScale);
+  assert.equal(wheel.layout(4000, 560, 6, 5000).stackScale, 2);
+  assert.equal(wheel.layout(1280, 560, 6, 10).stackScale, 1);
 });

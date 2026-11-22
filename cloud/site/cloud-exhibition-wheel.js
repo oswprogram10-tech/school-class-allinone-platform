@@ -8,9 +8,10 @@
 //   O = max(0, progress - 1)       which exhibition is in front
 // `mode` is 'drum' (default, the vertical cylinder) or 'stack' (the teacher's vertical stack slider).
 // Stack formulas (same N and O; k = index - O is the distance from the front card, a = |k|):
-//   gap = cardH * .62      s = 1 - min(a, 2) * .16      blur = min(a, 2) * 5px      opacity = 1 - max(0, a - 1) * .6
+//   F = lerp(1, stackScale, N) (stackScale: 1..2, front card up to 56% of stage height)
+//   gap = cardH * .62 * F      s = 1 - min(a, 2) * .16      blur = min(a, 2) * 5px      opacity = 1 - max(0, a - 1) * .6
 //   hidden when N > .5 and a > 2.2
-//   transform = translateY(N*k*gap) rotateZ((1-N)*k*360/count) translateY(-(1-N)*ringR) scale(lerp(ringScale, s, N))
+//   transform = translateY(N*k*gap) rotateZ((1-N)*k*360/count) translateY(-(1-N)*ringR) scale(lerp(ringScale, s*F, N))
 //   the blur is N*blur on .tgx-card-inner (0 for the front card), and the stage fades to the front exhibition's theme colour.
 //   No rotateX and no translateZ are used in the stack.
 // Nothing here is copied from another wheel implementation. The stack slider look was only studied (a paid component's
@@ -34,6 +35,9 @@
   const STACK_BLUR = 5;
   const STACK_FADE = 0.6;
   const STACK_HIDE = 2.2;
+  const STACK_FILL_H = 0.56;    // front card height as a share of the stage height (before the 1..2 clamp)
+  const STACK_FILL_W = 0.4;
+  const STACK_FILL_W_NARROW = 0.78;
   const STAGE_TINT = 22;        // percent of the theme colour mixed into the stack stage
   const ROLL_STAGGER = 25;
   const ROLL_MS = 260;
@@ -47,7 +51,7 @@
   const bowOf = (angle, bowR) => -bowR * (1 - Math.cos(angle));
 
   /** Sizes from the stage box. `count` is the number of exhibitions (for the ring card scale). */
-  function layout(width, height, count) {
+  function layout(width, height, count, stageHeight) {
     const n = Math.max(1, count | 0);
     const narrow = width < NARROW;
     const cardW = narrow ? width * 0.6 : Math.min(height * 0.38 * ASPECT, width * 0.34);
@@ -63,7 +67,10 @@
       ringR = Math.max(20, Math.min(ringR, room()));
       ringScale = scaleFor(ringR);
     }
-    return {cardW, cardH, ringR, drumR: cardH * 2.22, bowR: cardH * 1.82, perspective: cardH * 2.7, ringScale, narrow};
+    // Stack mode only: how much larger the front card gets once unfolded (stage box, not the 84% the ring is sized for).
+    const stageH = stageHeight == null ? height : stageHeight;
+    const stackScale = clamp(Math.min(stageH * STACK_FILL_H / cardH, width * (narrow ? STACK_FILL_W_NARROW : STACK_FILL_W) / cardW), 1, 2);
+    return {cardW, cardH, ringR, drumR: cardH * 2.22, bowR: cardH * 1.82, perspective: cardH * 2.7, ringScale, narrow, stackScale};
   }
 
   /** Per-card values for one frame. `progress` is the single state value, `index` the card, `count` the total. */
@@ -91,7 +98,8 @@
   /** The stack slider (teacher): the front card is large and sharp, the neighbours are smaller, fainter and blurred. */
   function stackFrame(N, O, k, count, dims) {
     const a = Math.abs(k);
-    const gap = dims.cardH * STACK_GAP;
+    const F = lerp(1, dims.stackScale == null ? 1 : dims.stackScale, N);
+    const gap = dims.cardH * STACK_GAP * F;
     const s = 1 - Math.min(a, 2) * STACK_SHRINK;
     const blur = a < 0.5 ? 0 : N * Math.min(a, 2) * STACK_BLUR;
     const stackOpacity = 1 - Math.max(0, a - 1) * STACK_FADE;
@@ -100,7 +108,7 @@
       hidden: N > 0.5 && a > STACK_HIDE,
       zIndex: Math.round(100 - a * 2),
       transform: `translateY(${(N * k * gap).toFixed(2)}px) rotateZ(${((1 - N) * k * 360 / count).toFixed(3)}deg) `
-        + `translateY(${(-(1 - N) * dims.ringR).toFixed(2)}px) scale(${lerp(dims.ringScale, s, N).toFixed(4)})`,
+        + `translateY(${(-(1 - N) * dims.ringR).toFixed(2)}px) scale(${lerp(dims.ringScale, s * F, N).toFixed(4)})`,
       inner: 'none',
       plate: 'none',
       blur,
@@ -479,7 +487,7 @@
       stageH = narrow ? 340 : clamp(Math.round(width * 0.46), 420, 600);
       stage.style.height = stageH + 'px';
       // The ring has to fit the box with a little air, so the card sizes are worked out for 84% of its height.
-      dims = layout(width, stageH * 0.84, Math.max(count(), 1));
+      dims = layout(width, stageH * 0.84, Math.max(count(), 1), stageH);
       stage.style.setProperty('--tgx-perspective', dims.perspective.toFixed(1) + 'px');
       stage.style.perspective = dims.perspective.toFixed(1) + 'px';
       cards.forEach(card => {
