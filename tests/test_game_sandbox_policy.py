@@ -283,6 +283,17 @@ class GameOriginBuildTests(unittest.TestCase):
         config["production"]["game_site"] = game_origin.PLACEHOLDER_SITE
         self.assertIn("export const GAME_ORIGIN = null;", game_origin.app_config_module(config).decode("utf-8"))
 
+    def test_a_local_build_never_points_at_the_production_game_site(self):
+        config = json.loads(json.dumps(game_origin.load_config()))
+        config["production"]["game_site"] = "games-synthetic-1"
+        text = game_origin.app_config_module(config, "local").decode("utf-8")
+        self.assertIn("export const GAME_ORIGIN = null;", text)
+        self.assertNotIn("web.app", text)
+        with self.assertRaises(ValueError):
+            game_origin.app_config_module(config, "staging")
+        launcher = (ROOT / "scripts" / "firebase_local.py").read_text(encoding="utf-8")
+        self.assertIn('origin_kind="local"', launcher, "the emulator launcher builds with the local origin")
+
     def test_shell_frames_the_game_site_sandboxed_and_checks_the_message_source(self):
         shell = (self.app / "game-play.js").read_text(encoding="utf-8")
         html = (self.app / "game-play.html").read_text(encoding="utf-8")
