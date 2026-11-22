@@ -252,9 +252,10 @@ const CloudLearningUI = (() => {
   }
   // Student sign-in tools for the selected class: the login-page QR and the class
   // sign-in link (number + code). Shown in 우리 반 → 학생 명단·로그인.
-  async function studentSigninTools(box) {
+  async function studentSigninTools(box,top) {
     let studentLoginUrl=null;
     try { studentLoginUrl=await studentLoginPageUrl(); } catch(error) { box.append(el('p',error.message,{className:'error'})); }
+    if(studentLoginUrl && top) top.append(button('칠판에 띄우기',() => openStudentQr(document.getElementById('student-qr')),true));
     const cards=el('div',null,{className:'entry-cards'}); box.append(cards);
     if(studentLoginUrl) {
       cards.append(el('p','학생은 이 QR로 로그인 화면을 열고 학생 ID와 6자리 접속 코드를 입력합니다. QR에는 수업 토큰이나 학생별 정보가 들어 있지 않습니다.'),
@@ -301,13 +302,143 @@ const CloudLearningUI = (() => {
     }
   }
 
+  // Student QR button in the header and the classroom full-screen view (QRBTN).
+  // The view only reads the sign-in link status; it never issues, replaces or stops a link.
+  const STUDENT_QR_WARNING='이 QR을 찍은 기기는 우리 반을 기억합니다. 교실 기기에서만 찍게 해 주세요.';
+  const STUDENT_QR_LINK_NOTE='이 QR을 교실 기기로 찍어 주세요.';
+  let studentQrCheck=null, studentQrStage=null;
+  const studentQrPageUrl=() => studentQrCheck||(studentQrCheck=studentLoginPageUrl().catch(() => null));
+  async function initStudentQrButton() {
+    const btn=document.getElementById('student-qr');
+    if(!btn || typeof role==='undefined' || role!=='teacher') return;
+    if(btn.dataset.bound!=='true') { btn.dataset.bound='true'; btn.addEventListener('click',() => { openStudentQr(btn).catch(showError); }); }
+    btn.hidden=!await studentQrPageUrl();
+  }
+  async function openStudentQr(opener) {
+    if(studentQrStage) return;
+    const pageUrl=await studentQrPageUrl()||await studentLoginPageUrl();
+    if(studentQrStage) return;
+    const target=opener && !opener.hidden ? opener : document.activeElement;
+    const state={classId:classId||'',tab:'login',status:{active:false},seq:0};
+    const stage=el('div',null,{className:'student-qr-stage'});
+    stage.setAttribute('role','dialog'); stage.setAttribute('aria-modal','true'); stage.setAttribute('aria-labelledby','student-qr-title');
+    const part=(tag,className) => { const node=el(tag,null,{className}); node.dataset.dismiss='true'; return node; };
+    const textButton=(label,className,action) => { const node=el('button',label,{type:'button',className}); node.onclick=action; return node; };
+    const top=part('div','student-qr-top'), title=el('h2','',{id:'student-qr-title',className:'student-qr-title'});
+    const picker=el('select',null,{className:'student-qr-class'});
+    picker.setAttribute('aria-label','학급');
+    classes.forEach(room => picker.append(el('option',room.name,{value:room.id})));
+    picker.value=state.classId; picker.hidden=classes.length<2;
+    const tabs=el('div',null,{className:'student-qr-tabs'}); tabs.setAttribute('role','tablist');
+    const tabLogin=textButton('학생 로그인','student-qr-tab',() => { state.tab='login'; draw(); });
+    const tabLink=textButton('반 로그인 링크','student-qr-tab',() => { state.tab='link'; draw(); });
+    for(const tab of [tabLogin,tabLink]) tab.setAttribute('role','tab');
+    tabs.append(tabLogin,tabLink);
+    const closeButton=textButton('×','student-qr-close',() => close()); closeButton.setAttribute('aria-label','닫기');
+    top.append(title,picker,tabs,closeButton);
+    const warning=el('p',STUDENT_QR_WARNING,{className:'student-qr-warning'}); warning.hidden=true;
+    const body=part('div','student-qr-body'), qrBox=el('div',null,{className:'student-qr-box'}), qrHolder=el('div'), address=el('p','',{className:'student-qr-address'});
+    qrBox.append(qrHolder); body.append(warning,qrBox,address);
+    const status=el('p','',{className:'student-qr-status'}); status.setAttribute('role','status');
+    const actions=part('div','student-qr-actions');
+    const printButton=textButton('인쇄','student-qr-action',() => {
+      document.body.classList.add('print-student-qr');
+      const finish=() => { document.body.classList.remove('print-student-qr'); window.removeEventListener('afterprint',finish); };
+      window.addEventListener('afterprint',finish); window.print();
+    });
+    const copyButton=textButton('주소 복사','student-qr-action',async () => {
+      try { await navigator.clipboard.writeText(pageUrl.href); status.textContent='주소를 복사했습니다.'; notice('주소를 복사했습니다.'); }
+      catch(error) {
+        try { const range=document.createRange(); range.selectNodeContents(address); const selection=window.getSelection(); selection.removeAllRanges(); selection.addRange(range); } catch(selectError) {}
+        status.textContent='복사하지 못했습니다. 선택된 주소를 직접 복사해 주세요.'; notice(status.textContent);
+      }
+    });
+    const listButton=textButton('학생 명단·로그인으로','student-qr-action',() => {
+      const next=state.classId; close();
+      if(next && next!==classId && typeof setClassId==='function') setClassId(next);
+      Promise.resolve(render('classes')).catch(showError);
+    });
+    actions.append(printButton,copyButton,listButton);
+    stage.append(top,body,status,actions);
+
+    let fallbackLink=null;
+    const size=() => Math.floor(Math.min(innerHeight*.6,innerWidth*.8));
+    function draw() {
+      const linkOn=!!state.status.active;
+      if(state.tab==='link' && !linkOn) state.tab='login';
+      const isLink=state.tab==='link', room=classes.find(c => c.id===state.classId);
+      title.textContent=room ? room.name : '학생 로그인';
+      tabLogin.setAttribute('aria-selected',String(!isLink)); tabLink.setAttribute('aria-selected',String(isLink));
+      tabLink.hidden=!linkOn; warning.hidden=!isLink; copyButton.hidden=isLink;
+      qrHolder.replaceChildren(); fallbackLink=null;
+      const text=pageUrl.href;
+      let qrText=text;
+      if(isLink && state.status.token) { const url=new URL(text); url.hash='class='+encodeURIComponent(state.status.token); qrText=url.href; }
+      if(typeof QRCode!=='undefined') { const side=size(); new QRCode(qrHolder,{text:qrText,width:side,height:side,correctLevel:QRCode.CorrectLevel.M}); }
+      else {
+        qrHolder.append(el('p','QR 표시 기능을 불러오지 못했습니다. 아래 링크를 사용해 주세요.'));
+        if(!isLink) { fallbackLink=el('a','학생 로그인 화면 열기',{href:text}); qrHolder.append(fallbackLink); }
+      }
+      let shown=text.replace(/^https?:\/\//,''); try { shown=decodeURI(shown); } catch(error) {}
+      address.textContent=isLink ? STUDENT_QR_LINK_NOTE : shown;
+    }
+    async function load() {
+      const mine=++state.seq; let result={active:false};
+      if(state.classId) { try { result=await api('class-signin-link',{class_id:state.classId,op:'status'}); } catch(error) { result={active:false}; } }
+      if(mine!==state.seq || studentQrStage!==stage) return;
+      state.status=result||{active:false}; draw();
+    }
+    picker.onchange=() => { state.classId=picker.value; state.tab='login'; state.status={active:false}; draw(); load(); };
+
+    const inertTargets=[document.getElementById('workspace'),document.querySelector('header.app-header'),document.querySelector('footer')].filter(Boolean);
+    const focusables=() => [closeButton,picker,tabLogin,tabLink,printButton,copyButton,listButton,fallbackLink].filter(node => node && !node.hidden && !node.disabled);
+    const onKey=event => {
+      if(event.key==='Escape') { event.preventDefault(); close(); return; }
+      if(event.key!=='Tab') return;
+      const list=focusables(), index=list.indexOf(document.activeElement);
+      if(event.shiftKey ? index<=0 : index===list.length-1 || index<0) { event.preventDefault(); list[event.shiftKey ? list.length-1 : 0].focus(); }
+    };
+    const onResize=() => draw();
+    function close() {
+      if(studentQrStage!==stage) return;
+      studentQrStage=null;
+      document.removeEventListener('keydown',onKey,true); window.removeEventListener('resize',onResize);
+      stage.remove(); inertTargets.forEach(node => { node.inert=false; });
+      document.body.classList.remove('print-student-qr');
+      try { target.focus(); } catch(error) {}
+    }
+    stage.addEventListener('click',event => { if(event.target===stage || event.target.dataset?.dismiss==='true') close(); });
+    studentQrStage=stage;
+    inertTargets.forEach(node => { node.inert=true; });
+    document.body.append(stage); draw();
+    document.addEventListener('keydown',onKey,true); window.addEventListener('resize',onResize);
+    closeButton.focus();
+    await load();
+  }
+  if(typeof refresh==='function') {
+    const baseRefresh=refresh;
+    refresh=async function() {
+      const result=await baseRefresh.apply(this,arguments);
+      if(typeof role!=='undefined' && role==='teacher') initStudentQrButton().catch(() => {});
+      return result;
+    };
+  }
+  if(typeof showLoginView==='function') {
+    const baseShowLoginView=showLoginView;
+    showLoginView=function() {
+      const btn=document.getElementById('student-qr'); if(btn) btn.hidden=true;
+      return baseShowLoginView.apply(this,arguments);
+    };
+  }
+
   const baseClassView = classView;
   classView = async function signinClassView(parent) {
     const result = await baseClassView(parent);
     if (typeof role === 'undefined' || role !== 'teacher' || !classId) return result;
     await section(parent,'학생 로그인 · QR과 반 로그인 링크',async box => {
+      const top=el('div',null,{className:'student-qr-open-row'}); box.append(top);
       box.append(el('p','학생 ID와 6자리 접속 코드는 위 학생 목록의 "접속 코드 카드 인쇄"로 한 번에 나눠 줄 수 있습니다.'));
-      await studentSigninTools(box);
+      await studentSigninTools(box,top);
     });
     return result;
   };
@@ -1264,5 +1395,5 @@ const CloudLearningUI = (() => {
       return result;
     };
   }
-  return {operationsView:operations,studentPrivacyView:studentPrivacy,when,localInput,backupLabel};
+  return {operationsView:operations,studentPrivacyView:studentPrivacy,when,localInput,backupLabel,initStudentQrButton,openStudentQr};
 })();
