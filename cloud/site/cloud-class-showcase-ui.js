@@ -149,6 +149,26 @@
     .showcase-cover-pick img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
     .showcase-cover-preview{max-width:100%;height:auto;border-radius:8px;border:.5px solid var(--tg-line-strong)}
     @media(max-width:600px){.showcase-viewer{grid-template-columns:minmax(0,1fr)}.showcase-viewer-main{order:0}.showcase-viewer-label{order:1}}
+    .showcase-wall-head-cover{margin:0;max-width:none;grid-template-columns:minmax(0,1fr);justify-content:stretch;justify-items:start}
+    .showcase-wall-head-cover .showcase-wall-cover{justify-self:stretch}
+    .showcase-wall-cover{width:100%;height:clamp(120px,22vw,220px);border-radius:16px;overflow:hidden;background:var(--tg-surface-2)}
+    .showcase-wall-cover img{display:block;width:100%;height:100%;object-fit:cover}
+    .showcase-intro{position:fixed;inset:0;z-index:2000;overflow:hidden;cursor:pointer}
+    .showcase-intro-half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background:rgba(10,12,16,.96)}
+    .showcase-intro-half[data-side="left"]{left:0}
+    .showcase-intro-half[data-side="right"]{right:0}
+    body.theme-high-contrast .showcase-intro-half{background:rgba(0,0,0,1)}
+    .showcase-intro-pillar{position:absolute;top:0;bottom:0;width:clamp(84px,16vw,200px)}
+    .showcase-intro-half[data-side="left"] .showcase-intro-pillar{left:clamp(12px,5vw,72px)}
+    .showcase-intro-half[data-side="right"] .showcase-intro-pillar{right:clamp(12px,5vw,72px)}
+    .showcase-intro-tile{position:absolute;left:0;top:0;width:100%;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.08);will-change:transform}
+    .showcase-intro-tile img{display:block;width:100%;height:100%;object-fit:cover}
+    .showcase-intro-title{position:absolute;left:0;right:0;top:50%;margin:0;padding:0 24px;transform:translateY(-50%);text-align:center;pointer-events:none;font-family:"Noto Serif KR","AppleMyungjo","Batang",serif;font-size:clamp(28px,5vw,64px);line-height:1.25;color:rgba(255,255,255,.96);overflow-wrap:anywhere}
+    .showcase-intro-word{display:inline-block;margin:0 .14em}
+    .showcase-intro-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    .showcase-enter-zoom{position:fixed;z-index:1900;margin:0;display:grid;place-items:center;overflow:hidden;border-radius:16px;transform-origin:0 0;pointer-events:none;background:var(--tgx-bg,var(--tg-surface-2));color:var(--tgx-ink,var(--tg-text))}
+    .showcase-enter-zoom img{position:absolute;inset:0;width:100%;height:100%;max-width:none;border-radius:0;object-fit:cover}
+    .showcase-enter-initial{font-family:"Noto Serif KR","AppleMyungjo","Batang",serif;font-size:clamp(28px,6vw,56px);font-weight:700}
   `;
   document.head?.append(exhibitStyle);
 
@@ -964,6 +984,228 @@
     container.append(inputSection);
   }
 
+  // ------------------------------------------------------------------ SHOWENTER: entering an exhibition (teacher only)
+  // The feel (a dark title card, works drifting up both sides, the screen parting down the middle; a card that grows
+  // into the next screen) was only studied from Scrolltide's "Intro Loader" and "Zoom Reveal" demo videos. Those are
+  // paid components: no code was bought or copied, no WebGL and no outside library is used (Web Animations only).
+  const LOGIN_AT_KEY = 'thinkgrow-login-at';
+  const INTRO_SEEN_KEY = 'thinkgrow-showcase-intro';
+  const ENTER_EASE = 'cubic-bezier(.2,.8,.2,1)';
+  const canAnimate = () => typeof document === 'object' && !!document.body && typeof document.body.animate === 'function';
+  // '' (reduced motion: neither effect), 'intro' (first time since this login) or 'zoom'. A storage that cannot be read gives 'zoom'.
+  function enterEffectKind(reduced) {
+    if (reduced) return '';
+    try {
+      const store = window.sessionStorage;
+      const loginAt = String(store.getItem(LOGIN_AT_KEY) || 'tab');
+      return store.getItem(INTRO_SEEN_KEY) === loginAt ? 'zoom' : 'intro';
+    } catch (_) { return 'zoom'; }
+  }
+  function markIntroSeen() {
+    try {
+      const store = window.sessionStorage;
+      store.setItem(INTRO_SEEN_KEY, String(store.getItem(LOGIN_AT_KEY) || 'tab'));
+    } catch (_) { /* storage blocked: the zoom is used from then on */ }
+  }
+  const TILE_COUNT = 6;
+  const TIMES = {wordGap:120, wordIn:500, tilesFrom:300, tilesFor:1300, splitLong:1700, splitShort:1100, splitLongFor:600, splitShortFor:500};
+
+  /** The intro curtain: title words rise in, up to six works drift up both sides, then two halves part. Returns a controller. */
+  function playIntro({title, cId, onEnd}) {
+    const veil = el('div', null, {className:'showcase-intro'});
+    veil.setAttribute('role', 'presentation');
+    const halves = {};
+    ['left', 'right'].forEach(side => {
+      const half = el('div', null, {className:'showcase-intro-half'});
+      half.dataset.side = side;
+      halves[side] = half;
+      veil.append(half);
+    });
+    const titleEl = el('p', null, {className:'showcase-intro-title'});
+    titleEl.setAttribute('aria-hidden', 'true');
+    const wordEls = String(title || '').split(/\s+/).filter(Boolean).map(word => el('span', word, {className:'showcase-intro-word'}));
+    titleEl.append(...wordEls);
+    const live = el('span', null, {className:'showcase-intro-live'});
+    live.setAttribute('aria-live', 'polite');
+    veil.append(titleEl, live);
+    document.body.append(veil);
+
+    const anims = [];
+    const timers = [];
+    const startedAt = Date.now();
+    let ended = false;
+    let skipped = false;
+    let scheduled = false;
+    let wallHost = null;
+    const run = (node, frames, options) => {
+      const animation = node.animate(frames, Object.assign({fill:'both'}, options));
+      anims.push(animation);
+      return animation;
+    };
+    const later = (fn, ms) => { timers.push(setTimeout(fn, Math.max(0, ms))); };
+    timers.push(setTimeout(() => { live.textContent = `「${title}」 전시회에 들어갑니다`; }, 30));
+    wordEls.forEach((node, index) => run(node, [{opacity:0, transform:'translateY(.5em)'}, {opacity:1, transform:'none'}],
+      {duration:TIMES.wordIn, delay:index * TIMES.wordGap, easing:ENTER_EASE}));
+
+    const focusTitle = () => {
+      const heading = wallHost && wallHost.querySelector('.showcase-wall-title');
+      if (heading) { heading.tabIndex = -1; try { heading.focus({preventScroll:true}); } catch (_) { heading.focus(); } }
+    };
+    const onKey = event => {
+      if (event.key === 'Escape' || event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        end(true);
+      }
+    };
+    const onClick = event => { event.preventDefault(); end(true); };
+    document.addEventListener('keydown', onKey, true);
+    veil.addEventListener('click', onClick);
+
+    function teardown() {
+      ended = true;
+      timers.forEach(clearTimeout);
+      document.removeEventListener('keydown', onKey, true);
+      veil.removeEventListener('click', onClick);
+      veil.remove();
+      if (onEnd) onEnd();
+    }
+    function end(skip) {
+      if (ended) return;
+      skipped = true;
+      if (skip) anims.forEach(animation => { try { animation.finish(); } catch (_) { /* already gone */ } });
+      teardown();
+      markIntroSeen();
+      focusTitle();
+    }
+    function split(withTiles) {
+      if (ended) return;
+      const duration = withTiles ? TIMES.splitLongFor : TIMES.splitShortFor;
+      run(titleEl, [{opacity:1}, {opacity:0}], {duration:300, easing:'ease-out'});
+      run(halves.left, [{transform:'none'}, {transform:'translateX(-100%)'}], {duration, easing:ENTER_EASE});
+      run(halves.right, [{transform:'none'}, {transform:'translateX(100%)'}], {duration, easing:ENTER_EASE});
+      later(() => end(false), duration + 60);
+    }
+    function addTiles(urls) {
+      const pillars = {};
+      ['left', 'right'].forEach(side => {
+        pillars[side] = el('div', null, {className:'showcase-intro-pillar'});
+        halves[side].append(pillars[side]);
+      });
+      urls.forEach((url, index) => {
+        const side = index % 2 ? 'right' : 'left';
+        const row = Math.floor(index / 2);
+        const tile = el('div', null, {className:'showcase-intro-tile'});
+        tile.style.top = (row * 30 + (side === 'right' ? 15 : 0)) + 'vh';
+        const image = el('img', null, {alt:'', src:url});
+        image.onerror = () => tile.remove();
+        tile.append(image);
+        pillars[side].append(tile);
+        run(tile, [{transform:'translateY(112vh)'}, {transform:'translateY(-95vh)'}],
+          {duration:TIMES.tilesFor, delay:side === 'right' ? 100 : 0, easing:'cubic-bezier(.4,0,.2,1)'});
+      });
+    }
+    return {
+      kind:'intro',
+      // The wall is drawn behind the curtain (items: the list, or null when it could not be loaded).
+      wallReady(items, host) {
+        wallHost = host;
+        if (ended) { if (skipped) focusTitle(); return; }
+        if (scheduled) return;
+        scheduled = true;
+        const elapsed = Date.now() - startedAt;
+        const urls = safeList(items).filter(item => item && item.cover && item.cover.id).slice(0, TILE_COUNT)
+          .map(item => mediaUrl({classId:cId, showcaseId:item.id}, item.cover.id));
+        if (urls.length) {
+          const from = Math.max(TIMES.tilesFrom, elapsed);
+          later(() => { if (!ended) addTiles(urls); }, from - elapsed);
+          later(() => split(true), Math.max(TIMES.splitLong, from + TIMES.tilesFor + 100) - elapsed);
+        } else later(() => split(false), Math.max(TIMES.splitShort, elapsed) - elapsed);
+      },
+      endFade() {},
+      settled:Promise.resolve(),
+      cancel() { if (!ended) { anims.forEach(animation => { try { animation.cancel(); } catch (_) { /* gone */ } }); teardown(); } }
+    };
+  }
+
+  /** The zoom: a copy of the exhibition card (cover, or its theme colour and first letter) grows into the wall's head picture. */
+  function playZoom({row, rect, stageEl}) {
+    const theme = THEME_NAMES.some(([name]) => name === row.theme) ? row.theme : 'violet';
+    const clone = el('div', null, {className:'showcase-zoom showcase-enter-zoom tgx-theme-' + theme});
+    clone.setAttribute('aria-hidden', 'true');
+    clone.append(el('span', (row.title || '전').trim().slice(0, 1), {className:'showcase-enter-initial'}));
+    if (row.has_cover && row.cover_url) {
+      const image = el('img', null, {alt:'', src:row.cover_url});
+      image.onerror = () => image.remove();
+      clone.append(image);
+    }
+    let from = rect;
+    if (!from || !(from.width > 0)) {
+      const box = stageEl.getBoundingClientRect();
+      from = {left:box.left + box.width / 2 - 80, top:box.top + Math.min(box.height, 400) / 2 - 55, width:160, height:110};
+    }
+    const place = box => {
+      clone.style.left = box.left + 'px'; clone.style.top = box.top + 'px';
+      clone.style.width = box.width + 'px'; clone.style.height = box.height + 'px';
+    };
+    place(from);
+    document.body.append(clone);
+
+    const anims = [];
+    const handlers = {onEnd:null};
+    let cover = null;
+    let ended = false;
+    let resolveSettled = () => {};
+    const settled = new Promise(resolve => { resolveSettled = resolve; });
+    const fade = stageEl.animate([{opacity:1}, {opacity:0}], {duration:250, easing:'ease-out', fill:'forwards'});
+    fade.onfinish = () => resolveSettled();
+    fade.oncancel = () => resolveSettled();
+    const endFade = () => { try { fade.cancel(); } catch (_) { /* gone */ } };
+    function finish() {
+      if (ended) return;
+      ended = true;
+      anims.forEach(animation => { try { animation.cancel(); } catch (_) { /* gone */ } });
+      endFade();
+      clone.remove();
+      if (cover) cover.style.visibility = '';
+      resolveSettled();
+      if (handlers.onEnd) handlers.onEnd();
+    }
+    return {
+      kind:'zoom',
+      settled,
+      endFade,
+      set onEnd(fn) { handlers.onEnd = fn; },
+      // The wall is drawn (items null: it could not be loaded, so there is nothing to grow into).
+      wallReady(items, host) {
+        if (ended) return;
+        if (!items || !host) { finish(); return; }
+        cover = host.querySelector('.showcase-wall-cover');
+        const target = (cover || host.querySelector('.showcase-wall-title') || host).getBoundingClientRect();
+        if (!(target.width > 0) || !(target.height > 0)) { finish(); return; }
+        if (cover) cover.style.visibility = 'hidden';
+        // The rest of the wall comes in from 0.35s (the target was measured above, before it is moved).
+        Array.from(host.children).forEach(node => anims.push(node.animate(
+          [{opacity:0, transform:'translateY(8px)'}, {opacity:1, transform:'none'}],
+          {duration:350, delay:350, easing:'ease-out', fill:'backwards'})));
+        let frames;
+        if (cover) {
+          place(target);
+          const start = `translate(${from.left - target.left}px,${from.top - target.top}px) scale(${from.width / target.width},${from.height / target.height})`;
+          frames = [{transform:start}, {transform:'none'}];
+        } else {
+          // No head picture: the copy shrinks (same proportions) into the title's place and fades out.
+          const shrink = Math.min(1, target.height / from.height);
+          frames = [{transform:'none', opacity:1}, {transform:`translate(${target.left - from.left}px,${target.top - from.top}px) scale(${shrink})`, opacity:0}];
+        }
+        const grow = clone.animate(frames, {duration:700, easing:ENTER_EASE, fill:'both'});
+        anims.push(grow);
+        grow.onfinish = finish;
+      },
+      cancel() { finish(); }
+    };
+  }
+
   // ------------------------------------------------------------------ EXHIBIT: the three-step app
   // 1) wheel of exhibitions  2) wall of works  3) one work. State lives here; the wheel only draws.
   function createExhibitionApp({root, teacher, classId:cId, className}) {
@@ -978,6 +1220,8 @@
     let destroyed = false;
     let token = 0;
     let detailToken = 0;
+    let fx = null;                 // SHOWENTER: the running intro or zoom
+    const cancelFx = () => { if (fx) { const running = fx; fx = null; running.cancel(); } };
     let observers = [];
 
     const releaseWheel = () => {
@@ -985,7 +1229,8 @@
       observers.forEach(observer => observer.disconnect());
       observers = [];
     };
-    function enterStage(stage) {
+    function enterStage(stage, ownFx) {
+      if (!ownFx) cancelFx();
       releaseWheel();
       state.stage = stage;
       stageHost.replaceChildren();
@@ -993,7 +1238,7 @@
       stageHost.dataset.reduced = reducedMotion() ? 'true' : 'false';
       stageHost.classList.remove('showcase-stage-in');
       void stageHost.offsetWidth;
-      stageHost.classList.add('showcase-stage-in');
+      if (!ownFx) stageHost.classList.add('showcase-stage-in');   // the intro and the zoom replace this entrance
       renderCrumbs();
     }
     function renderCrumbs() {
@@ -1025,7 +1270,7 @@
     };
     const typing = target => !!(target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName || ''));
     const onKey = event => {
-      if (destroyed || document.querySelector('.showcase-modal')) return;
+      if (destroyed || document.querySelector('.showcase-modal') || (fx && fx.kind === 'intro')) return;
       if (event.key === 'Escape' && state.stage !== 'wheel') { event.preventDefault(); stageUp(); return; }
       if (state.stage === 'view' && !typing(event.target)) {
         if (event.key === 'ArrowRight') { event.preventDefault(); step(1); }
@@ -1112,7 +1357,7 @@
         centerLabel:`${className || '우리 반'} · ${schoolYear()} 전시회`,
         mode:teacher ? 'stack' : 'drum',
         progress:typeof state.progress === 'number' ? state.progress : undefined,
-        onEnter:item => { state.progress = wheel.getProgress(); openExhibition(item); },
+        onEnter:(item, index, from) => { state.progress = wheel.getProgress(); openExhibition(item, from); },
         renderExtras:teacher ? (item, actions) => {
           if (item.id !== UNSORTED) actions.append(button('편집', () => showExhibitionEditModal(cId, item, () => toWheel().catch(showError)), true));
         } : undefined
@@ -1122,31 +1367,69 @@
     }
 
     // -- stage 2 --------------------------------------------------------------------
-    function openExhibition(row) {
+    // `from` is what the stack slider hands over ({card, rect}). The teacher's first entry since login gets the
+    // intro, later ones the zoom, and reduced motion neither (it keeps the plain fade).
+    function openExhibition(row, from) {
       state.exhibition = row;
       state.wallView = 'active';
-      toWall().catch(showError);
+      const kind = teacher && canAnimate() ? enterEffectKind(reducedMotion()) : '';
+      toWall(kind ? {kind, from} : null).catch(showError);
+    }
+    function startEnterFx(plan, ex) {
+      let ctrl = null;
+      const onEnd = () => { if (fx === ctrl) fx = null; };
+      if (plan.kind === 'intro') ctrl = playIntro({title:ex.title, cId, onEnd});
+      else {
+        ctrl = playZoom({row:ex, rect:plan.from && plan.from.rect, stageEl:stageHost});
+        ctrl.onEnd = onEnd;
+      }
+      fx = ctrl;
+      return ctrl;
     }
 
-    async function toWall() {
+    async function toWall(plan) {
       const mine = ++token;
       const ex = state.exhibition;
-      enterStage('wall');
-      stageHost.append(el('p', '작품을 불러오는 중입니다.', {className:'utility-help'}));
+      cancelFx();
+      const fxc = plan ? startEnterFx(plan, ex) : null;
+      const zoom = !!fxc && fxc.kind === 'zoom';
+      if (!zoom) {
+        enterStage('wall', fxc);
+        stageHost.append(el('p', '작품을 불러오는 중입니다.', {className:'utility-help'}));
+      }
       let items;
       try {
         items = safeList(await api('showcase-items?class_id=' + enc(cId) + '&exhibition_id=' + enc(ex.id)
           + (teacher ? '&view=' + state.wallView : '')));
       } catch (error) {
-        if (mine === token && !destroyed) stageHost.replaceChildren(el('p', error.message || '작품 목록을 불러오지 못했습니다.'));
+        if (mine === token && !destroyed) {
+          if (zoom) { fxc.endFade(); enterStage('wall', fxc); }
+          stageHost.replaceChildren(el('p', error.message || '작품 목록을 불러오지 못했습니다.'));
+          if (fxc) fxc.wallReady(null, stageHost);
+        }
         return;
       }
       if (mine !== token || destroyed) return;
+      if (zoom) {
+        await fxc.settled;           // the wheel has faded and the list has arrived: now the wall is drawn
+        if (mine !== token || destroyed) return;
+        fxc.endFade();
+        enterStage('wall', fxc);
+      }
       state.items = items;
       stageHost.replaceChildren();
+      const wallDrawn = () => { if (fxc && fx === fxc) fxc.wallReady(items, stageHost); };
       const editable = teacher && ex.id !== UNSORTED && ex.status !== 'archived';
 
       const head = el('header', null, {className:'showcase-wall-head'});
+      if (teacher && ex.has_cover && ex.id !== UNSORTED) {
+        head.classList.add('showcase-wall-head-cover');
+        const coverBox = el('div', null, {className:'showcase-wall-cover'});
+        const coverImage = el('img', null, {alt:'', src:exCoverUrl(cId, ex.id)});
+        coverImage.onerror = () => coverBox.remove();
+        coverBox.append(coverImage);
+        head.append(coverBox);
+      }
       const meta = el('div', null, {className:'showcase-wall-meta'});
       if (ex.month_label) meta.append(el('span', ex.month_label, {className:'showcase-wall-month'}));
       meta.append(exStatusBadge(ex.status));
@@ -1188,11 +1471,13 @@
         if (editable && state.wallView === 'active') {
           stageHost.append(button('작품 걸기', () => showCreateWorkModal(cId, ex.id, () => toWall()), true));
         }
+        wallDrawn();
         return;
       }
       const wall = el('div', null, {className:'showcase-wall'});
       items.forEach((item, index) => wall.append(wallCell(item, index, ex)));
       stageHost.append(wall);
+      wallDrawn();
     }
 
     // One cell: the work at its own proportions, then a small label. The row span is measured from the content.
@@ -1333,6 +1618,7 @@
       start:() => toWheel(),
       destroy() {
         destroyed = true;
+        cancelFx();
         releaseWheel();
         document.removeEventListener('keydown', onKey);
         host.remove();

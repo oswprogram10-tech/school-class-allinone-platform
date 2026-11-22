@@ -1,6 +1,6 @@
 'use strict';
 // EXHIBIT: the exhibition-picking wheel. It only touches DOM and transforms; it never calls the server.
-//   window.TGExhibitionWheel.mount(el, items, {onEnter, onChange, reducedMotion, centerLabel, progress,
+//   window.TGExhibitionWheel.mount(el, items, {onEnter(item, index, {card, rect}?), onChange, reducedMotion, centerLabel, progress,
 //                                               coverUrl, renderExtras, statusLabels, mode})
 //     -> {setItems, focus, destroy, getProgress, setProgress}
 // The movement is written from the card's own formulas (one `progress` value from 0 to n):
@@ -589,7 +589,15 @@
     function go(progress) { target = clampProgress(progress); kick(); }
     function enter(index) {
       const item = items[index];
-      if (item && typeof opts.onEnter === 'function') opts.onEnter(item, index);
+      if (!item || typeof opts.onEnter !== 'function') return;
+      // SHOWENTER: the stack mode also hands over the entered card and its rectangle (a third argument that
+      // callers may ignore), so the caller can grow that card into the next screen. Not in the list view.
+      let from;
+      if (stack && !showingList && cards[index]) {
+        const rect = cards[index].getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) from = {card: cards[index], rect};
+      }
+      opts.onEnter(item, index, from);
     }
     function scheduleSnap() {
       root.clearTimeout(snapTimer);
