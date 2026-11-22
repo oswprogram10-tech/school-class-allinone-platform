@@ -219,6 +219,48 @@ class TeacherNavMorphStaticTests(unittest.TestCase):
         self.assertGreater(morph, lens)
 
 
+class StudentQrButtonStaticTests(unittest.TestCase):
+    """QRBTN: the teacher header gets a student QR pill before the theme switch; student pages stay untouched."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.css = (ROOT / "학생용_프로그램/essay.css").read_text(encoding="utf-8")
+        start = cls.css.index("/* Student QR (QRBTN")
+        cls.block = cls.css[start:cls.css.index("/* Theme switch (THEMESW")]
+        cls.teacher = (ROOT / "교사용_프로그램/essay.html").read_text(encoding="utf-8")
+
+    def test_teacher_header_order_is_qr_theme_identity_logout(self):
+        header = self.teacher[self.teacher.index('<div class="header-user">'):]
+        header = header[:header.index("</div>")]
+        order = [header.index(f'id="{name}"') for name in ("student-qr", "theme-toggle", "identity", "logout")]
+        self.assertEqual(order, sorted(order))
+        self.assertRegex(header, r'<button id="student-qr"[^>]*type="button"[^>]* hidden ')
+        self.assertIn('<span class="student-qr-text">학생 QR</span>', header)
+        self.assertRegex(header, r'<svg[^>]*aria-hidden="true"')
+
+    def test_student_and_guardian_pages_do_not_get_the_button(self):
+        for page in ("학생용_프로그램/essay.html", "보호자_프로그램/essay.html"):
+            path = ROOT / page
+            if path.exists():
+                self.assertNotIn("student-qr", path.read_text(encoding="utf-8"), page)
+
+    def test_button_rules_are_teacher_scoped_and_use_no_hex_colours(self):
+        self.assertNotRegex(self.block, r"#[0-9a-fA-F]{3,8}")
+        text = re.sub(r"/\*.*?\*/", "", self.block, flags=re.S)
+        for selector, _ in re.findall(r"([^{}@]+)\{([^{}]*)\}", text):
+            for part in selector.split(","):
+                if "student-qr-button" in part or "student-qr-text" in part:
+                    self.assertIn('body[data-role="teacher"]', part, part)
+
+    def test_phone_shows_only_the_icon_and_high_contrast_keeps_the_text(self):
+        self.assertRegex(self.block, r"@media \(max-width: 700px\) \{[^@]*student-qr-button \{ width: 44px; min-height: 44px;")
+        self.assertRegex(self.block, r':not\(\.theme-high-contrast\) \.student-qr-text \{ display: none; \}')
+        self.assertIn("min-height: 50px", self.block)
+
+    def test_new_block_sits_above_the_z6_marker(self):
+        self.assertLess(self.css.index("/* Student QR (QRBTN"), self.css.index("/* Z6:"))
+
+
 class ThemeSwitchStaticTests(unittest.TestCase):
     """THEMESW: only the teacher page turns the theme button into the switch; high contrast keeps a text button."""
 

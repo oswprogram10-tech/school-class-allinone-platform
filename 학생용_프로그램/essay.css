@@ -7127,6 +7127,112 @@ body[data-role="teacher"].theme-high-contrast .nav-item-glow { display: none; }
   body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .primary-nav[data-morph="on"] .nav-dropdown:not(.is-open),
   body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-item-glow { transition: none; }
 }
+/* Student QR (QRBTN, cloud-learning-ui.js): header pill that opens the classroom QR view. Teacher page only. */
+body[data-role="teacher"] .student-qr-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  min-height: 50px;
+  padding: 0 var(--tg-space-2);
+  border: 1px solid rgba(229, 229, 229, .22);
+  border-radius: 9999px;
+  background: rgba(18, 20, 24, .52);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .35), inset 0 -1px 0 rgba(255, 255, 255, .06);
+  color: white;
+  font: inherit;
+  font-size: var(--tg-text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+body[data-role="teacher"] .student-qr-button[hidden],
+body[data-role="teacher"].auth-view .student-qr-button,
+body[data-role="teacher"].auth-booting .student-qr-button { display: none; }
+body[data-role="teacher"] .student-qr-button:hover { background: rgba(255, 255, 255, .14); }
+body[data-role="teacher"] .student-qr-button:focus-visible { outline: 2px solid var(--tg-focus); outline-offset: 2px; }
+body[data-role="teacher"] .student-qr-button svg { flex: 0 0 auto; }
+body[data-role="teacher"].theme-high-contrast .student-qr-button {
+  background: black;
+  border-color: yellow;
+  color: white;
+}
+@media (max-width: 700px) {
+  body[data-role="teacher"]:not(.theme-high-contrast) .student-qr-button { width: 44px; min-height: 44px; padding: 0; }
+  body[data-role="teacher"]:not(.theme-high-contrast) .student-qr-text { display: none; }
+}
+@media (max-width: 480px) {
+  body[data-role="teacher"] .header-user .identity { display: none; }
+}
+.student-qr-open-row { margin-bottom: var(--tg-space-2); }
+
+/* Classroom view: dark board, white QR box (kept white in every theme so it scans). */
+.student-qr-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: var(--tg-space-3);
+  box-sizing: border-box;
+  padding: var(--tg-space-4);
+  overflow: auto;
+  background: rgba(8, 10, 14, .96);
+  color: white;
+  color-scheme: dark;
+  animation: student-qr-fade 200ms ease both;
+}
+.student-qr-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-right: 56px; }
+.student-qr-title { margin: 0; color: white; font-size: clamp(22px, 2.6vw, 40px); }
+.student-qr-class { max-width: 100%; border: 1px solid rgba(255, 255, 255, .4); border-radius: 9999px; background: transparent; color: white; font: inherit; }
+.student-qr-tabs { display: flex; gap: 8px; margin: 0 auto; }
+.student-qr-tab, .student-qr-action, .student-qr-close {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 var(--tg-space-3);
+  border: 1px solid rgba(255, 255, 255, .4);
+  border-radius: 9999px;
+  background: transparent;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+.student-qr-tab[hidden], .student-qr-action[hidden], .student-qr-class[hidden], .student-qr-warning[hidden] { display: none; }
+.student-qr-tab:hover, .student-qr-action:hover, .student-qr-close:hover { background: rgba(255, 255, 255, .14); }
+.student-qr-tab[aria-selected="true"] { background: white; color: black; }
+.student-qr-close { position: absolute; top: var(--tg-space-3); right: var(--tg-space-3); width: 44px; padding: 0; font-size: 28px; line-height: 1; }
+.student-qr-tab:focus-visible, .student-qr-action:focus-visible, .student-qr-close:focus-visible, .student-qr-class:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.student-qr-body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--tg-space-3); }
+.student-qr-warning { margin: 0; text-align: center; font-size: var(--tg-text-lg); }
+.student-qr-box { padding: 16px; border-radius: 16px; background: rgba(255, 255, 255, 1); color: black; animation: student-qr-pop 200ms ease both; }
+.student-qr-box img, .student-qr-box canvas { display: block; max-width: 100%; }
+.student-qr-address { margin: 0; text-align: center; font-size: clamp(20px, 2.6vw, 40px); overflow-wrap: anywhere; user-select: all; }
+.student-qr-status { margin: 0; min-height: 1.4em; text-align: center; }
+.student-qr-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+@keyframes student-qr-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes student-qr-pop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .student-qr-stage, .student-qr-box { animation: none; }
+}
+@media (max-width: 700px) {
+  .student-qr-stage { padding: var(--tg-space-2); }
+  .student-qr-tabs { margin: 0; }
+}
+@media print {
+  body.print-student-qr > *:not(.student-qr-stage) { display: none !important; }
+  body.print-student-qr .student-qr-stage { position: static; display: block; background: white; color: black; animation: none; }
+  body.print-student-qr .student-qr-class,
+  body.print-student-qr .student-qr-tabs,
+  body.print-student-qr .student-qr-close,
+  body.print-student-qr .student-qr-warning,
+  body.print-student-qr .student-qr-status,
+  body.print-student-qr .student-qr-actions { display: none; }
+  body.print-student-qr .student-qr-title, body.print-student-qr .student-qr-address { color: black; }
+  body.print-student-qr .student-qr-body { align-items: center; }
+}
+
 /* Theme switch (THEMESW, theme-switch.js): the track draws the glass, so the button itself is transparent.
    Heights: 50px on the top bar and dock, 44px on the phone and on the teacher login. High contrast shows the text button again. */
 html body[data-role="teacher"]:not(.theme-high-contrast) .theme-toggle.tg-theme-switch { --tg-theme-switch-h: 50px; }
