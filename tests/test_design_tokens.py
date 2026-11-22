@@ -77,6 +77,29 @@ class DesignTokenTests(unittest.TestCase):
         self.assertIn('return "light";', self.theme)
         self.assertIn('"theme-toggle"', self.theme)
 
+    def test_teacher_login_card_uses_dashboard_card_color_in_both_themes(self):
+        shell = 'body[data-role="teacher"]:not(.theme-high-contrast) #auth.login-shell'
+        light = block(self.css, shell)
+        dark = block(self.css, ':root[data-theme="dark"] ' + shell)
+        self.assertEqual(light["--login-glass"], "rgba(18,20,24,.52)")
+        self.assertEqual(light["--login-card-line"], "rgba(229,229,229,.22)")
+        self.assertIn("--login-glass: rgba(18, 20, 24, .52)", self.css)
+        self.assertEqual(light["--login-text"], "#fff")
+        self.assertNotIn("--login-glass", dark)
+        self.assertNotIn("--login-text", dark)
+        self.assertIn("--login-veil", dark)
+
+    def test_teacher_login_phone_reserve_is_teacher_only(self):
+        match = re.search(r"@media \(max-width: 600px\) \{\s*(body\[data-role=\"teacher\"\]\.auth-view #auth\.login-shell)\s*\{(.*?)\}", self.css, re.S)
+        self.assertIsNotNone(match)
+        self.assertIn("--login-top-reserve:", match.group(2))
+        self.assertIn("padding-top: var(--login-top-reserve)", match.group(2))
+        for line in self.css.splitlines():
+            if "--login-top-reserve" in line:
+                self.assertTrue(line.startswith("    ") or "var(--login-top-reserve)" in line)
+        self.assertEqual(self.css.count("--login-top-reserve:"), 1)
+        self.assertNotRegex(self.css, r'data-role="student"[^{]*--login-top-reserve')
+
 
 if __name__ == "__main__":
     unittest.main()
