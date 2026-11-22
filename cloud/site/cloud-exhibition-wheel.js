@@ -1,12 +1,21 @@
 'use strict';
 // EXHIBIT: the exhibition-picking wheel. It only touches DOM and transforms; it never calls the server.
 //   window.TGExhibitionWheel.mount(el, items, {onEnter, onChange, reducedMotion, centerLabel, progress,
-//                                               coverUrl, renderExtras, statusLabels})
+//                                               coverUrl, renderExtras, statusLabels, mode})
 //     -> {setItems, focus, destroy, getProgress, setProgress}
 // The movement is written from the card's own formulas (one `progress` value from 0 to n):
 //   N = clamp(progress, 0, 1)      how far the ring has unfolded into the vertical drum
 //   O = max(0, progress - 1)       which exhibition is in front
-// Nothing here is copied from another wheel implementation.
+// `mode` is 'drum' (default, the vertical cylinder) or 'stack' (the teacher's vertical stack slider).
+// Stack formulas (same N and O; k = index - O is the distance from the front card, a = |k|):
+//   F = lerp(1, stackScale, N) (stackScale: 1..2, front card up to 56% of stage height)
+//   gap = cardH * .62 * F      s = 1 - min(a, 2) * .16      blur = min(a, 2) * 5px      opacity = 1 - max(0, a - 1) * .6
+//   hidden when N > .5 and a > 2.2
+//   transform = translateY(N*k*gap) rotateZ((1-N)*k*360/count) translateY(-(1-N)*ringR) scale(lerp(ringScale, s*F, N))
+//   the blur is N*blur on .tgx-card-inner (0 for the front card), and the stage fades to the front exhibition's theme colour.
+//   No rotateX and no translateZ are used in the stack.
+// Nothing here is copied from another wheel implementation. The stack slider look was only studied (a paid component's
+// demo video): no code was bought or copied, and no WebGL or outside library is used.
 (() => {
   const root = typeof window !== 'undefined' ? window : globalThis;
 
@@ -21,6 +30,18 @@
   const STEP_DEGREES = 40;
   const NARROW = 600;
   const ASPECT = 1.45;
+  const STACK_GAP = 0.62;       // vertical step between stacked cards, in card heights
+  const STACK_SHRINK = 0.16;
+  const STACK_BLUR = 5;
+  const STACK_FADE = 0.6;
+  const STACK_HIDE = 2.2;
+  const STACK_FILL_H = 0.56;    // front card height as a share of the stage height (before the 1..2 clamp)
+  const STACK_FILL_W = 0.4;
+  const STACK_FILL_W_NARROW = 0.78;
+  const STAGE_TINT = 22;        // percent of the theme colour mixed into the stack stage
+  const ROLL_STAGGER = 25;
+  const ROLL_MS = 260;
+  const ROLL_EASE = 'cubic-bezier(.3,.7,.2,1)';
 
   const STATUS_LABELS = {draft: '준비 중', open: '진행 중', closed: '끝남', archived: '보관됨'};
   const THEMES = {violet: '#7c5cd6', pink: '#d6558f', coral: '#e0693f', green: '#2f9e6a', blue: '#3a78d8',
@@ -30,7 +51,7 @@
   const bowOf = (angle, bowR) => -bowR * (1 - Math.cos(angle));
 
   /** Sizes from the stage box. `count` is the number of exhibitions (for the ring card scale). */
-  function layout(width, height, count) {
+  function layout(width, height, count, stageHeight) {
     const n = Math.max(1, count | 0);
     const narrow = width < NARROW;
     const cardW = narrow ? width * 0.6 : Math.min(height * 0.38 * ASPECT, width * 0.34);
@@ -46,14 +67,18 @@
       ringR = Math.max(20, Math.min(ringR, room()));
       ringScale = scaleFor(ringR);
     }
-    return {cardW, cardH, ringR, drumR: cardH * 2.22, bowR: cardH * 1.82, perspective: cardH * 2.7, ringScale, narrow};
+    // Stack mode only: how much larger the front card gets once unfolded (stage box, not the 84% the ring is sized for).
+    const stageH = stageHeight == null ? height : stageHeight;
+    const stackScale = clamp(Math.min(stageH * STACK_FILL_H / cardH, width * (narrow ? STACK_FILL_W_NARROW : STACK_FILL_W) / cardW), 1, 2);
+    return {cardW, cardH, ringR, drumR: cardH * 2.22, bowR: cardH * 1.82, perspective: cardH * 2.7, ringScale, narrow, stackScale};
   }
 
   /** Per-card values for one frame. `progress` is the single state value, `index` the card, `count` the total. */
-  function frame(progress, index, count, dims) {
+  function frame(progress, index, count, dims, mode) {
     const N = clamp(progress, 0, 1);
     const O = Math.max(0, progress - 1);
     const k = index - O;
+    if (mode === 'stack') return stackFrame(N, O, k, count, dims);
     const angle = (k * STEP_DEGREES * Math.PI) / 180;
     const hidden = N > 0.5 && Math.abs(k) > 1.6;
     return {
@@ -64,6 +89,31 @@
         + `translateZ(${(N * dims.drumR).toFixed(2)}px)`,
       inner: `scale(${lerp(dims.ringScale, 1, N).toFixed(4)})`,
       plate: `translateZ(${(-N * dims.drumR).toFixed(2)}px)`,
+      centerOpacity: 1 - N,
+      labelOpacity: N,
+      tocOpacity: clamp((N - 0.5) * 2, 0, 1)
+    };
+  }
+
+  /** The stack slider (teacher): the front card is large and sharp, the neighbours are smaller, fainter and blurred. */
+  function stackFrame(N, O, k, count, dims) {
+    const a = Math.abs(k);
+    const F = lerp(1, dims.stackScale == null ? 1 : dims.stackScale, N);
+    const gap = dims.cardH * STACK_GAP * F;
+    const s = 1 - Math.min(a, 2) * STACK_SHRINK;
+    const blur = a < 0.5 ? 0 : N * Math.min(a, 2) * STACK_BLUR;
+    const stackOpacity = 1 - Math.max(0, a - 1) * STACK_FADE;
+    return {
+      N, O, k, a,
+      hidden: N > 0.5 && a > STACK_HIDE,
+      zIndex: Math.round(100 - a * 2),
+      transform: `translateY(${(N * k * gap).toFixed(2)}px) rotateZ(${((1 - N) * k * 360 / count).toFixed(3)}deg) `
+        + `translateY(${(-(1 - N) * dims.ringR).toFixed(2)}px) scale(${lerp(dims.ringScale, s * F, N).toFixed(4)})`,
+      inner: 'none',
+      plate: 'none',
+      blur,
+      filter: `blur(${blur.toFixed(2)}px)`,
+      opacity: lerp(1, stackOpacity, N),
       centerOpacity: 1 - N,
       labelOpacity: N,
       tocOpacity: clamp((N - 0.5) * 2, 0, 1)
@@ -113,6 +163,22 @@
     .tgx-root[data-narrow="true"] .tgx-view{display:grid;gap:4px}
     .tgx-root[data-narrow="true"] .tgx-stage{touch-action:pan-x}
     .tgx-root [hidden]{display:none !important}
+    .tgx-root[data-mode="stack"] .tgx-stage{background-color:var(--tgx-stage-bg,var(--tg-surface));transition:background-color .5s}
+    .tgx-root[data-mode="stack"] .tgx-card{transition:none}
+    .tgx-root[data-mode="stack"] .tgx-card-inner{transition:filter .2s}
+    .tgx-root[data-mode="stack"] .tgx-toc{top:calc(50% - 30px);max-height:calc(100% - 110px)}
+    .tgx-root[data-mode="stack"] .tgx-nav{position:absolute;right:20px;z-index:300;display:flex;align-items:center;gap:8px}
+    .tgx-root[data-mode="stack"] .tgx-nav-btn{width:40px;height:40px;min-height:40px;padding:0;display:grid;place-items:center;border-radius:50%}
+    .tgx-root[data-mode="stack"] .tgx-nav-btn svg{width:20px;height:20px;display:block}
+    .tgx-root[data-mode="stack"] .tgx-nav-num{min-width:48px;text-align:center;font-size:13px;font-weight:650;color:var(--tg-text)}
+    .tgx-root[data-mode="stack"] .tgx-label-title{position:relative}
+    .tgx-root[data-mode="stack"] .tgx-roll{display:block;position:relative;overflow:hidden}
+    .tgx-root[data-mode="stack"] .tgx-roll-old{position:absolute;left:0;top:0;width:100%}
+    .tgx-root[data-mode="stack"] .tgx-ch{display:inline-block;white-space:pre}
+    .tgx-root[data-mode="stack"][data-narrow="true"] .tgx-nav{right:12px}
+    .tgx-root[data-mode="stack"][data-reduced="true"] .tgx-stage,.tgx-root[data-mode="stack"][data-reduced="true"] .tgx-card-inner{transition:none}
+    body.theme-high-contrast .tgx-root[data-mode="stack"] .tgx-stage{background-color:var(--tg-surface);transition:none}
+    body.theme-high-contrast .tgx-root[data-mode="stack"] .tgx-card-inner{filter:none !important;transition:none}
     .tgx-theme-violet{--tgx-bg:color-mix(in srgb,#7c5cd6 16%,var(--tg-surface));--tgx-ink:color-mix(in srgb,#7c5cd6 72%,var(--tg-text))}
     .tgx-theme-pink{--tgx-bg:color-mix(in srgb,#d6558f 16%,var(--tg-surface));--tgx-ink:color-mix(in srgb,#d6558f 72%,var(--tg-text))}
     .tgx-theme-coral{--tgx-bg:color-mix(in srgb,#e0693f 16%,var(--tg-surface));--tgx-ink:color-mix(in srgb,#e0693f 72%,var(--tg-text))}
@@ -132,6 +198,23 @@
     (document.head || document.documentElement).append(style);
   }
 
+  function arrowIcon(up) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', up ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6');
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', 'currentColor');
+    path.setAttribute('stroke-width', '2.4');
+    path.setAttribute('stroke-linecap', 'round');
+    path.setAttribute('stroke-linejoin', 'round');
+    svg.append(path);
+    return svg;
+  }
+
   // ----------------------------------------------------------------- the component
   function mount(host, initialItems, options) {
     const opts = options || {};
@@ -140,6 +223,8 @@
     const statusLabels = Object.assign({}, STATUS_LABELS, opts.statusLabels || {});
     const reduced = typeof opts.reducedMotion === 'boolean' ? opts.reducedMotion
       : !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const stack = opts.mode === 'stack';
+    const mode = stack ? 'stack' : 'drum';
     const uid = 'tgx' + Math.random().toString(36).slice(2, 8);
 
     const make = (tag, className, text) => {
@@ -151,6 +236,8 @@
 
     host.replaceChildren();
     const rootEl = make('div', 'tgx-root');
+    rootEl.dataset.mode = mode;
+    if (reduced) rootEl.dataset.reduced = 'true';
     const bar = make('div', 'tgx-bar');
     const toggle = make('button', 'tgx-btn', '목록으로 보기');
     toggle.type = 'button';
@@ -171,6 +258,25 @@
     live.setAttribute('aria-live', 'polite');
     stage.append(plate, center);
     view.append(stage, label, toc, live);
+    let nav = null;
+    let prevButton = null;
+    let nextButton = null;
+    let navNumber = null;
+    if (stack) {
+      nav = make('div', 'tgx-nav');
+      prevButton = make('button', 'tgx-btn tgx-nav-btn');
+      prevButton.type = 'button';
+      prevButton.setAttribute('aria-label', '이전 전시회');
+      prevButton.append(arrowIcon(true));
+      nextButton = make('button', 'tgx-btn tgx-nav-btn');
+      nextButton.type = 'button';
+      nextButton.setAttribute('aria-label', '다음 전시회');
+      nextButton.append(arrowIcon(false));
+      navNumber = make('span', 'tgx-nav-num');
+      nav.append(prevButton, navNumber, nextButton);
+      nav.hidden = true;
+      view.append(nav);
+    }
     const listView = make('div', 'tgx-list-view');
     listView.hidden = true;
     rootEl.append(bar, view, listView);
@@ -284,11 +390,72 @@
       listView.append(list);
     }
 
+    // -- the stack's title: one h3 that is kept, its letters roll when the front exhibition changes --
+    let titleEl = null;
+    let titleText = null;
+    let rollAnimations = [];
+    let rollOld = null;
+    function cancelRoll() {
+      rollAnimations.forEach(animation => { try { animation.cancel(); } catch (_) { /* already finished */ } });
+      rollAnimations = [];
+      if (rollOld) { rollOld.remove(); rollOld = null; }
+    }
+    function letters(text) {
+      const row = make('span', 'tgx-roll-row');
+      row.setAttribute('aria-hidden', 'true');
+      Array.from(text).forEach(letter => {
+        const span = make('span', 'tgx-ch', letter);
+        span.setAttribute('aria-hidden', 'true');
+        row.append(span);
+      });
+      return row;
+    }
+    function setTitle(text, direction) {
+      if (!titleEl) {
+        titleEl = make('h3', 'tgx-label-title');
+        titleEl.append(make('span', 'tgx-roll'));
+      }
+      titleEl.setAttribute('aria-label', text);
+      const holder = titleEl.firstChild;
+      const previous = titleText;
+      cancelRoll();
+      titleText = text;
+      const fresh = letters(text);
+      const old = holder.querySelector('.tgx-roll-row');
+      holder.replaceChildren(fresh);
+      const canAnimate = !reduced && previous != null && previous !== text && direction !== 0
+        && !!fresh.firstChild && typeof fresh.firstChild.animate === 'function';
+      if (!canAnimate || !old) return;
+      // The old letters go out (up when moving forward), the new ones come in from the other side.
+      const from = direction > 0 ? '100%' : '-100%';
+      const to = direction > 0 ? '-100%' : '100%';
+      const mine = make('span', 'tgx-roll-old');
+      rollOld = mine;
+      mine.append(old);
+      holder.append(mine);
+      const timing = i => ({duration: ROLL_MS, delay: i * ROLL_STAGGER, easing: ROLL_EASE});
+      Array.from(fresh.children).forEach((span, i) => {
+        rollAnimations.push(span.animate([{transform: `translateY(${from})`, opacity: 0}, {transform: 'translateY(0)', opacity: 1}],
+          Object.assign(timing(i), {fill: 'backwards'})));
+      });
+      const outs = Array.from(old.children).map((span, i) => span.animate(
+        [{transform: 'translateY(0)', opacity: 1}, {transform: `translateY(${to})`, opacity: 0}],
+        Object.assign(timing(i), {fill: 'forwards'})));
+      rollAnimations.push(...outs);
+      Promise.all(outs.map(animation => animation.finished)).then(() => {
+        if (rollOld === mine) { mine.remove(); rollOld = null; }
+      }, () => { /* cancelled by a newer roll */ });
+    }
+
     let labelIndex = -2;
+    let enterButtonEl = null;
     function buildLabel(index) {
       if (index === labelIndex) return;
+      const direction = labelIndex < 0 ? 0 : Math.sign(index - labelIndex);
       labelIndex = index;
+      const enterHadFocus = !!enterButtonEl && typeof document !== 'undefined' && document.activeElement === enterButtonEl;
       label.replaceChildren();
+      enterButtonEl = null;
       const item = items[index];
       if (!item) return;
       if (monthOf(item)) label.append(make('span', 'tgx-label-month', monthOf(item)));
@@ -297,15 +464,20 @@
         badge.dataset.status = item.status || '';
         label.append(badge);
       }
-      label.append(make('h3', 'tgx-label-title', item.title || ''));
+      if (stack) {
+        setTitle(item.title || '', direction);
+        label.append(titleEl);
+      } else label.append(make('h3', 'tgx-label-title', item.title || ''));
       label.append(make('span', 'tgx-label-meta', `작품 ${item.item_count || 0}점`));
       const actions = make('div', 'tgx-label-actions');
       const enterButton = make('button', 'tgx-btn', '들어가기');
       enterButton.type = 'button';
       enterButton.addEventListener('click', () => enter(index));
       actions.append(enterButton);
+      enterButtonEl = enterButton;
       if (typeof opts.renderExtras === 'function') opts.renderExtras(item, actions);
       label.append(actions);
+      if (enterHadFocus) enterButton.focus({preventScroll: true});
     }
 
     // -- sizing --------------------------------------------------------------------
@@ -315,7 +487,7 @@
       stageH = narrow ? 340 : clamp(Math.round(width * 0.46), 420, 600);
       stage.style.height = stageH + 'px';
       // The ring has to fit the box with a little air, so the card sizes are worked out for 84% of its height.
-      dims = layout(width, stageH * 0.84, Math.max(count(), 1));
+      dims = layout(width, stageH * 0.84, Math.max(count(), 1), stageH);
       stage.style.setProperty('--tgx-perspective', dims.perspective.toFixed(1) + 'px');
       stage.style.perspective = dims.perspective.toFixed(1) + 'px';
       cards.forEach(card => {
@@ -325,24 +497,41 @@
         card.style.marginTop = (-dims.cardH / 2).toFixed(1) + 'px';
       });
       rootEl.dataset.narrow = narrow ? 'true' : 'false';
+      if (nav) nav.style.top = (stageH - 14 - 40) + 'px';
       render();
+    }
+
+    function setDisabled(button, disabled) {
+      if (button.disabled === disabled) return;
+      const hadFocus = disabled && typeof document !== 'undefined' && document.activeElement === button;
+      button.disabled = disabled;
+      if (hadFocus) stage.focus({preventScroll: true});
     }
 
     // -- one frame -----------------------------------------------------------------
     function render() {
       if (destroyed) return;
       const n = count();
-      const first = frame(cur, 0, Math.max(n, 1), dims);
+      const first = frame(cur, 0, Math.max(n, 1), dims, mode);
       plate.style.transform = first.plate;
+      const contrast = stack && typeof document !== 'undefined' && !!document.body && document.body.classList.contains('theme-high-contrast');
       cards.forEach((card, index) => {
-        const f = frame(cur, index, n, dims);
+        const f = frame(cur, index, n, dims, mode);
         card.style.transform = f.transform;
         card.style.zIndex = String(f.zIndex);
-        card.style.opacity = f.hidden ? '0' : '1';
+        let opacity = f.hidden ? 0 : (stack ? f.opacity : 1);
+        if (contrast && !f.hidden) opacity = f.a < 0.5 ? 1 : lerp(1, 0.5, f.N);
+        card.style.opacity = String(opacity);
         card.style.pointerEvents = f.hidden ? 'none' : 'auto';
         card.firstChild.style.transform = f.inner;
+        if (stack) card.firstChild.style.filter = contrast ? 'none' : f.filter;
         card.tabIndex = -1;
       });
+      if (stack) {
+        const front = items[frontIndex()];
+        if (first.N < 0.5 || !front || contrast) stage.style.removeProperty('--tgx-stage-bg');
+        else stage.style.setProperty('--tgx-stage-bg', `color-mix(in srgb, ${THEMES[themeOf(front)]} ${STAGE_TINT}%, var(--tg-surface))`);
+      }
       center.style.opacity = String(first.centerOpacity);
       label.style.opacity = narrow ? '1' : String(first.labelOpacity);
       const labelLive = first.N > 0.5;
@@ -359,8 +548,14 @@
       tocButtons.forEach((button, i) => button.setAttribute('aria-current', i === index && tocLive ? 'true' : 'false'));
       cards.forEach((card, i) => card.setAttribute('aria-selected', i === index && first.N > 0.5 ? 'true' : 'false'));
       if (n) stage.setAttribute('aria-activedescendant', `${uid}-opt-${index}`);
-      counter.textContent = narrow && n ? `${index + 1} / ${n}` : '';
-      counter.hidden = !(narrow && n);
+      counter.textContent = narrow && n && !stack ? `${index + 1} / ${n}` : '';
+      counter.hidden = !(narrow && n) || stack;
+      if (nav) {
+        nav.hidden = !n || first.N < 0.5;
+        navNumber.textContent = n ? `${index + 1} / ${n}` : '';
+        setDisabled(prevButton, index <= 0);
+        setDisabled(nextButton, index >= n - 1);
+      }
       if (index !== lastIndex && n) {
         const first_ = lastIndex === -1;
         lastIndex = index;
@@ -466,6 +661,11 @@
       } else { measure(); kick(); }
     });
 
+    if (stack) {
+      prevButton.addEventListener('click', () => go(Math.max(1, Math.round(target) - 1)));
+      nextButton.addEventListener('click', () => go(Math.round(target) + 1));
+    }
+
     // -- public --------------------------------------------------------------------
     function build() {
       cards.forEach(card => card.remove());
@@ -491,6 +691,7 @@
       destroyed = true;
       if (raf) root.cancelAnimationFrame(raf);
       root.clearTimeout(snapTimer);
+      cancelRoll();
       if (resizeObserver) resizeObserver.disconnect();
       root.removeEventListener('resize', measure);
       if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisibility);
@@ -514,7 +715,8 @@
     };
   }
 
-  const api = {mount, layout, frame, bowOf, clamp, constants: {FOLLOW, STOP_AT, WHEEL_DIVISOR, DRAG_DIVISOR, CLICK_SLOP, STEP_DEGREES}};
+  const api = {mount, layout, frame, bowOf, clamp, constants: {FOLLOW, STOP_AT, WHEEL_DIVISOR, DRAG_DIVISOR, CLICK_SLOP, STEP_DEGREES,
+    STACK_GAP, STACK_SHRINK, STACK_BLUR, STACK_FADE, STACK_HIDE, STAGE_TINT, ROLL_STAGGER, ROLL_MS}};
   root.TGExhibitionWheel = api;
   if (typeof module === 'object' && module && module.exports) module.exports = api;
 })();

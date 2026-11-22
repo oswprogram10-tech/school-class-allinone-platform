@@ -1110,6 +1110,7 @@
       wheel = api_.mount(wheelHost, wheelItems, {
         reducedMotion:reducedMotion(),
         centerLabel:`${className || '우리 반'} · ${schoolYear()} 전시회`,
+        mode:teacher ? 'stack' : 'drum',
         progress:typeof state.progress === 'number' ? state.progress : undefined,
         onEnter:item => { state.progress = wheel.getProgress(); openExhibition(item); },
         renderExtras:teacher ? (item, actions) => {
