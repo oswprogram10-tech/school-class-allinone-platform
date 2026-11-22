@@ -7015,44 +7015,6 @@ input[type=file]{max-width:100%;box-sizing:border-box}
   .dashboard-student-help { grid-column: 3; grid-row: 2; }
 }
 
-/* Z6: 공동 교사 화면 (색은 --tg 토큰만) */
-.coteacher-heading { margin: var(--tg-space-4) 0 var(--tg-space-2); font-size: var(--tg-text-lg); color: var(--tg-text); }
-.coteacher-class { display: grid; gap: var(--tg-space-2); min-width: 0; }
-.coteacher-list { display: grid; gap: var(--tg-space-2); }
-.coteacher-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-start; justify-content: space-between; padding: var(--tg-space-2); border: 1px solid var(--tg-line); border-radius: var(--tg-radius-sm); background: var(--tg-surface); color: var(--tg-text); min-width: 0; }
-.coteacher-info { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
-.coteacher-info p { margin: 4px 0 0; font-size: var(--tg-text-sm); }
-.coteacher-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.coteacher-title { font-size: var(--tg-text-base); color: var(--tg-text); }
-.coteacher-login, .coteacher-school { color: var(--tg-text-muted); }
-.coteacher-warning { padding: 6px 10px; border: 1px solid var(--tg-warning); border-radius: var(--tg-radius-sm); background: var(--tg-warning-soft); color: var(--tg-warning); font-weight: 600; }
-.coteacher-buttons { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.coteacher-toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
-.coteacher-form { display: grid; gap: var(--tg-space-2); padding: var(--tg-space-3); border: 1px solid var(--tg-line-strong); border-radius: var(--tg-radius-sm); background: var(--tg-surface-2); color: var(--tg-text); min-width: 0; }
-.coteacher-form h3 { margin: 0; font-size: var(--tg-text-base); }
-.coteacher-form label { display: grid; gap: 4px; min-width: 0; }
-.coteacher-form select, .coteacher-form input[type="email"], .coteacher-form input[type="text"], .coteacher-form input[type="date"] { max-width: 100%; box-sizing: border-box; }
-.coteacher-checks, .coteacher-subjects { display: flex; flex-wrap: wrap; gap: 0.5rem 14px; margin: 0; padding: 0; border: 0; min-width: 0; }
-.coteacher-checks[hidden] { display: none; }
-.coteacher-subjects legend { padding: 0; margin-bottom: 6px; color: var(--tg-text-muted); font-size: var(--tg-text-sm); }
-.coteacher-checks .check-field, .coteacher-subjects .check-field { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; margin: 0; padding: 0; min-height: 0; }
-.coteacher-banner { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin: 0 0 var(--tg-space-2); padding: 10px 16px; border: 1px solid var(--tg-accent-text); border-radius: var(--tg-radius-sm); background: var(--tg-accent-soft); color: var(--tg-text); }
-.coteacher-banner p { margin: 0; font-weight: 700; }
-
-/* Z8: stage4 (growth record / school record) cards use theme tokens instead of inline light colours */
-.s4-box { background: var(--tg-surface); color: var(--tg-text); border: 1px solid var(--tg-line); }
-.s4-persp { border-top: 3px solid var(--tg-accent-text); color: var(--tg-text); }
-.s4-persp-b { border-top-color: var(--tg-focus); }
-.s4-formbox { padding: 10px; background: var(--tg-surface-2); color: var(--tg-text); border-radius: var(--tg-radius-sm); }
-.s4-moe { border-radius: var(--tg-radius-sm); }
-.s4-moe a { color: var(--tg-focus); }
-.s4-moe-note { color: var(--tg-text); }
-.s4-anchor { margin: 4px 0; border-left-width: 2px; }
-.s4-warnbox, .s4-dangerbox { padding: 10px; margin: 8px 0; border-radius: var(--tg-radius-sm); color: var(--tg-text); }
-.s4-warnbox { background: var(--tg-warning-soft); border: 1px solid var(--tg-warning); }
-.s4-dangerbox { background: var(--tg-danger-soft); border: 1px solid var(--tg-danger); }
-.s4-feedback { color: var(--tg-focus); }
-
 /* Phone teacher menu: one horizontally scrolling strip instead of a 2-column grid.
    No mask/transform/filter/backdrop-filter on the strip or ancestors (they clip or re-anchor the fixed dropdown); the right-edge fade is a .header-inner::after overlay: the fixed dropdown must stay viewport-anchored.
    Selector keeps the :is() glass prefix so it ties the glass rules in specificity and wins by order. */
@@ -7165,3 +7127,41 @@ body[data-role="teacher"].theme-high-contrast .nav-item-glow { display: none; }
   body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .primary-nav[data-morph="on"] .nav-dropdown:not(.is-open),
   body[data-role="teacher"]:is(.teacher-app-view, .dashboard-view):not(.theme-high-contrast) .nav-item-glow { transition: none; }
 }
+/* Z6: 공동 교사 화면 (색은 --tg 토큰만) */
+.coteacher-heading { margin: var(--tg-space-4) 0 var(--tg-space-2); font-size: var(--tg-text-lg); color: var(--tg-text); }
+.coteacher-class { display: grid; gap: var(--tg-space-2); min-width: 0; }
+.coteacher-list { display: grid; gap: var(--tg-space-2); }
+.coteacher-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-start; justify-content: space-between; padding: var(--tg-space-2); border: 1px solid var(--tg-line); border-radius: var(--tg-radius-sm); background: var(--tg-surface); color: var(--tg-text); min-width: 0; }
+.coteacher-info { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
+.coteacher-info p { margin: 4px 0 0; font-size: var(--tg-text-sm); }
+.coteacher-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.coteacher-title { font-size: var(--tg-text-base); color: var(--tg-text); }
+.coteacher-login, .coteacher-school { color: var(--tg-text-muted); }
+.coteacher-warning { padding: 6px 10px; border: 1px solid var(--tg-warning); border-radius: var(--tg-radius-sm); background: var(--tg-warning-soft); color: var(--tg-warning); font-weight: 600; }
+.coteacher-buttons { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.coteacher-toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+.coteacher-form { display: grid; gap: var(--tg-space-2); padding: var(--tg-space-3); border: 1px solid var(--tg-line-strong); border-radius: var(--tg-radius-sm); background: var(--tg-surface-2); color: var(--tg-text); min-width: 0; }
+.coteacher-form h3 { margin: 0; font-size: var(--tg-text-base); }
+.coteacher-form label { display: grid; gap: 4px; min-width: 0; }
+.coteacher-form select, .coteacher-form input[type="email"], .coteacher-form input[type="text"], .coteacher-form input[type="date"] { max-width: 100%; box-sizing: border-box; }
+.coteacher-checks, .coteacher-subjects { display: flex; flex-wrap: wrap; gap: 0.5rem 14px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.coteacher-checks[hidden] { display: none; }
+.coteacher-subjects legend { padding: 0; margin-bottom: 6px; color: var(--tg-text-muted); font-size: var(--tg-text-sm); }
+.coteacher-checks .check-field, .coteacher-subjects .check-field { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; margin: 0; padding: 0; min-height: 0; }
+.coteacher-banner { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin: 0 0 var(--tg-space-2); padding: 10px 16px; border: 1px solid var(--tg-accent-text); border-radius: var(--tg-radius-sm); background: var(--tg-accent-soft); color: var(--tg-text); }
+.coteacher-banner p { margin: 0; font-weight: 700; }
+
+/* Z8: stage4 (growth record / school record) cards use theme tokens instead of inline light colours */
+.s4-box { background: var(--tg-surface); color: var(--tg-text); border: 1px solid var(--tg-line); }
+.s4-persp { border-top: 3px solid var(--tg-accent-text); color: var(--tg-text); }
+.s4-persp-b { border-top-color: var(--tg-focus); }
+.s4-formbox { padding: 10px; background: var(--tg-surface-2); color: var(--tg-text); border-radius: var(--tg-radius-sm); }
+.s4-moe { border-radius: var(--tg-radius-sm); }
+.s4-moe a { color: var(--tg-focus); }
+.s4-moe-note { color: var(--tg-text); }
+.s4-anchor { margin: 4px 0; border-left-width: 2px; }
+.s4-warnbox, .s4-dangerbox { padding: 10px; margin: 8px 0; border-radius: var(--tg-radius-sm); color: var(--tg-text); }
+.s4-warnbox { background: var(--tg-warning-soft); border: 1px solid var(--tg-warning); }
+.s4-dangerbox { background: var(--tg-danger-soft); border: 1px solid var(--tg-danger); }
+.s4-feedback { color: var(--tg-focus); }
+
