@@ -212,6 +212,7 @@
     let lastFocus = null;
     let pendingIndex = null;      // 화살표·목차로 옮기는 중인 자리(부드러운 스크롤이 끝나기 전에는 중간 값으로 지금 자료를 바꾸지 않는다)
     let pendingTimer = 0;
+    let tailOn = false;           // 마지막 포스터 뒤 스크롤 칸(MKTRANS)
 
     /* ---- 자료 불러오기 */
     async function load() {
@@ -259,6 +260,16 @@
         snap.style.top = 'calc(' + i + ' * ' + (STEP_VH * 100) + 'svh)';
         section.append(snap);
       });
+      if (tailOn) {   // 스크롤 칸 끝에도 멈춤 자리를 둔다(휴대폰에서 끝까지 넘기거나 되돌아가거나)
+        const end = el('span', 'mk-snap'); end.setAttribute('aria-hidden', 'true');
+        end.style.top = 'calc(' + (Math.max(items.length - 1, 0) * STEP_VH * 100) + 'svh + ' + (root.MarketTransition.TAIL_VH * 100) + 'svh)';
+        section.append(end);
+      }
+    }
+    function setTail(on) {
+      tailOn = on;
+      if (on) section.style.setProperty('--mk-tail', (root.MarketTransition.TAIL_VH * 100) + 'svh'); else section.style.removeProperty('--mk-tail');
+      buildSnaps();
     }
     function renderInfo(animate) {
       const item = items[current];
@@ -302,10 +313,12 @@
     function readProgress() {
       scrollRaf = 0;
       if (!active || usingFallback) return;
+      if (trans && trans.mode === 'auto') return;      // 연출이 스스로 가는 동안 스크롤은 보지 않는다
       const top = section.getBoundingClientRect().top;
       const max = Math.max(items.length - 1, 0);
       progress = Math.min(Math.max(-top / stepPx(), 0), max);
       if (scene) scene.setProgress(progress);
+      if (tailOn && scene) { scrubRead(top); if (!active) return; }
       if (pendingIndex !== null) {
         if (Math.abs(progress - pendingIndex) < 0.02) { pendingIndex = null; clearTimeout(pendingTimer); }
         else return void hint.classList.toggle('is-gone', -top > 24);
@@ -323,6 +336,277 @@
       pendingTimer = setTimeout(() => { pendingIndex = null; }, 1500);
       root.scrollTo({ top: target, behavior: reduced() ? 'auto' : 'smooth' });
     }
+
+    /* ---- MKTRANS: 장면 ↔ 본 메뉴 넘어가기 (포스터 모아 쥐기 + 일어서기)
+       모든 그림은 진행값 t 하나에서 나온다(marketplace-transition.js 의 transitionState). 여기서는 그 값을 3D 장면(setTransition)과
+       HTML(복제 포스터·본 메뉴 떠오름·버튼 표·나뭇결)에 나눠 줄 뿐이다. 앞으로도 거꾸로도 같은 t 는 같은 그림이다.
+       연출 중 다른 요청·창 크기 바뀜·탭 숨김은 끝 상태로 건너뛴 뒤 처리하고, 같은 방향 요청은 무시한다. */
+    const MT = root.MarketTransition;
+    const mainEl = $('all-materials'), popBtn = $('open-popular'), woodEl = $('mk-main-wood'), trLive = $('mk-tr-live');
+    const WOOD_MAX = 0.22;          // 본 메뉴 위 옅은 나뭇결의 짙기(CSS 의 .is-on 과 같은 값)
+    let trans = null;               // 연출 중: {dir, origin, mode: 'auto'|'scrub', t, count, aspect, progress, clone, raf, size}
+    let releaseTimer = 0;
+    let woodDrawn = false;
+
+    function ensureWood() {
+      if (woodDrawn || !woodEl) return;
+      try {
+        const small = document.createElement('canvas');
+        drawWood(small, 512);
+        woodEl.style.backgroundImage = 'url("' + small.toDataURL('image/jpeg', 0.6) + '")';
+        woodDrawn = true;
+      } catch { /* 바탕은 덤 */ }
+    }
+    /* 어두운 화면에서만 본 메뉴 위쪽에 옅은 나뭇결을 깐다(밝은 화면은 넘어간 뒤 0.6초에 흐려진다). */
+    function syncWood() {
+      if (!woodEl) return;
+      const dark = isDark();
+      if (dark) ensureWood();
+      woodEl.classList.toggle('is-on', dark);
+    }
+    function barHeight() {
+      const bar = document.querySelector('.mk-topbar');
+      const h = bar ? bar.getBoundingClientRect().height : 0;
+      if (h > 0) document.documentElement.style.setProperty('--mk-bar-h', h + 'px');
+      return h > 0 ? h : 64;
+    }
+    document.addEventListener('thinkgrow-themechange', () => setTimeout(syncWood, 0));
+
+    const canTransition = () => Boolean(MT && scene && items.length && !usingFallback && !sceneFailed && typeof scene.beginTransition === 'function'
+      && !reduced() && !document.hidden && !root.__MK_FLOOR_OFF__);
+    const rectOf = node => { const r = node.getBoundingClientRect(); return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, w: r.width, h: r.height, ok: r.width > 0 && r.height > 0 }; };
+    /* 버튼 위치는 시작 때와 그리는 프레임마다 다시 잰다(창이 바뀌어도 화소 단위로 맞는다).
+       휴대폰은 '인기 자료' 알약이 메뉴 판 안에 있어 '메뉴' 버튼으로 들어간다. */
+    function measureTargets() {
+      const hostRect = host.getBoundingClientRect();
+      let icon = null, viaMenu = false;
+      const iconNode = popBtn.querySelector('.mk-stack-icon');
+      if (iconNode) {   // 통통 튀는 크기(transform)는 빼고 잰다: 중심은 그대로이고 크기는 자기 크기(offset)
+        const r = rectOf(iconNode);
+        if (r.ok) icon = { cx: r.cx, cy: r.cy, w: iconNode.offsetWidth || r.w, h: iconNode.offsetHeight || r.h };
+      }
+      if (!icon) {
+        const menu = $('open-sheet'), r = menu && rectOf(menu);
+        icon = r && r.ok ? { cx: r.cx, cy: r.cy, w: 14, h: 18 } : { cx: hostRect.right - 56, cy: hostRect.top + 32, w: 14, h: 18 };
+        viaMenu = true;
+      }
+      return { hostRect, icon, viaMenu };
+    }
+    function stackFor(hostRect, aspect) {
+      const pos = MT.transitionState(0, 0, 0).stackPos;
+      const h = Math.min(Math.max(hostRect.height * 0.36, 150), 320);
+      return { cx: hostRect.left + hostRect.width * pos[0], cy: hostRect.top + hostRect.height * pos[1],
+        h: Math.min(h, (hostRect.width * 0.6) / Math.max(aspect, 0.2)), aspect };
+    }
+
+    /* 본 메뉴가 떠오르는 덩어리: 0 제목, 1 검색·칩 줄, 2~ 종류별 줄(격자 보기는 한 덩어리). 줄이 다시 그려져도 프레임마다 다시 모은다. */
+    function revealGroups() {
+      const groups = [
+        Array.from(mainEl.querySelectorAll('.mk-head-title')),
+        Array.from(mainEl.querySelectorAll('.mk-search, .mk-chip-line, .mk-chosen')),
+      ];
+      const rows = $('row-view'), grid = $('result-grid');
+      const body = rows && !rows.hidden && rows.children.length ? Array.from(rows.children).map(row => [row]) : [[grid]];
+      body.forEach(nodes => groups.push(nodes));
+      const last = groups[groups.length - 1];
+      for (const id of ['market-status', 'popular-note']) { const node = $(id); if (node) last.push(node); }
+      const more = mainEl.querySelector('.page-row');
+      if (more) last.push(more);
+      return groups;
+    }
+    function applyReveal(st) {
+      revealGroups().forEach((nodes, j) => {
+        const v = st.menuReveal[Math.min(j, st.menuReveal.length - 1)];
+        for (const node of nodes) {
+          if (!node) continue;
+          if (v >= 1) { node.style.opacity = ''; node.style.transform = ''; }
+          else { node.style.opacity = String(v); node.style.transform = 'translateY(' + ((1 - v) * 28).toFixed(2) + 'px)'; }
+        }
+      });
+      mainEl.style.visibility = st.menuReveal[0] > 0 ? '' : 'hidden';
+    }
+    function clearReveal() {
+      for (const nodes of revealGroups()) for (const node of nodes) if (node) { node.style.opacity = ''; node.style.transform = ''; }
+      mainEl.style.visibility = '';
+    }
+
+    /* 진행값 t 의 한 장을 그린다. 같은 t 는 늘 같은 그림(앞뒤 같음). */
+    function applyT(t) {
+      if (!trans || !scene) return;
+      trans.t = t;
+      const st = MT.transitionState(t, trans.count, 6);
+      const m = measureTargets();
+      const rect = MT.pileRect(st, { stack: stackFor(m.hostRect, trans.aspect), icon: m.icon });
+      scene.setTransition(st, { cx: rect.cx - m.hostRect.left, cy: rect.cy - m.hostRect.top, w: rect.w, h: rect.h });
+      const clone = trans.clone;
+      if (clone) {
+        clone.hidden = !st.handoff;
+        if (st.handoff) {
+          clone.style.left = (rect.cx - rect.w / 2) + 'px'; clone.style.top = (rect.cy - rect.h / 2) + 'px';
+          clone.style.width = rect.w + 'px'; clone.style.height = rect.h + 'px';
+          clone.style.opacity = m.viaMenu ? String(1 - st.badge) : '';
+        }
+      }
+      stage.style.setProperty('--mk-canvas-o', String(st.canvasOpacity));
+      stage.style.setProperty('--mk-cover-o', String(st.coverOpacity));
+      const ui = stage.querySelector('.mk-scene-ui');
+      if (ui) ui.style.opacity = String(st.sceneUi);
+      if (woodEl) woodEl.style.opacity = String(st.woodAlpha * WOOD_MAX);
+      popBtn.classList.toggle('is-arriving', !st.badgeShown);
+      popBtn.style.setProperty('--mk-bump', String(st.badgeScale));
+      applyReveal(st);
+    }
+
+    async function cloneUrl(item) {
+      if (item.cover && item.cover.w && root.MarketCover) return root.MarketCover.coverUrl(item.type, item.id, item.cover);
+      if (root.MarketPoster) return root.MarketPoster.thumbUrl(Object.assign({}, item, { cover: null }), 240, { theme: 'light' });
+      return '';
+    }
+    /* 연출 시작: 장면에 묶음 자리를 알리고, 본 메뉴를 화면에 고정한 층으로 올리고, 복제 포스터를 만든다. 아직 아무것도 그리지 않는다. */
+    function trSetup(dir, origin, mode) {
+      const p0 = Math.round(Math.min(Math.max(dir > 0 ? progress : current, 0), Math.max(items.length - 1, 0)));
+      const bar = barHeight();
+      syncWood(); ensureWood();
+      if (dir < 0) {          // 본 메뉴에서 돌아온다: 장면 칸을 먼저 펴고 마지막으로 보던 자리에 세운다
+        section.hidden = false; fallback.hidden = true;
+        document.documentElement.classList.remove('mk-snap-on');
+      }
+      mainEl.style.setProperty('--mk-tr-top', (dir < 0 ? bar - root.scrollY : bar) + 'px');
+      mainEl.hidden = false;
+      mainEl.classList.add('mk-tr-layer');
+      document.body.classList.add('mk-tr');
+      progress = p0; setCurrent(p0, { announce: false });
+      if (dir < 0) root.scrollTo({ top: sectionTop() + p0 * stepPx(), behavior: 'instant' });
+      scene.resume();
+      scene.setProgress(p0);
+      const info = scene.beginTransition({ progress: p0 });
+      const clone = el('div', 'mk-tr-clone'); clone.setAttribute('aria-hidden', 'true'); clone.hidden = true;
+      const img = document.createElement('img'); img.alt = '';
+      clone.append(img);
+      document.body.append(clone);
+      const item = items[p0];
+      if (item) cloneUrl(item).then(url => { if (url && clone.isConnected) img.src = url; }, () => {});
+      popBtn.hidden = false;
+      popBtn.classList.add('is-arriving');
+      trans = { dir, origin, mode, t: dir > 0 ? 0 : 1, count: info.count, aspect: info.aspect, progress: p0, clone, raf: 0, t0: 0,
+        size: [root.innerWidth, root.innerHeight] };
+    }
+    function startAuto(dir, fromT, ms) {
+      if (!trans) return;
+      trans.mode = 'auto'; trans.dir = dir;
+      const toT = dir > 0 ? 1 : 0;
+      const total = Math.max(ms, 1);
+      const run = trans;
+      cancelAnimationFrame(run.raf);
+      run.t0 = performance.now();
+      const step = now => {
+        if (trans !== run) return;
+        const k = Math.min(Math.max((now - run.t0) / total, 0), 1);
+        applyT(fromT + (toT - fromT) * k);
+        if (k >= 1) commit(dir); else run.raf = requestAnimationFrame(step);
+      };
+      run.raf = requestAnimationFrame(step);
+    }
+    /* 연출의 임시 모양을 모두 거둔다. 복제 포스터도 여기서 지워진다(버튼의 '10' 표와 작은 묶음 아이콘은 진짜 DOM 이라 남는다). */
+    function teardown(dir) {
+      const run = trans;
+      if (scene) { try { scene.endTransition(); } catch { /* 장면이 이미 정리됨 */ } }
+      document.body.classList.remove('mk-tr');
+      mainEl.classList.remove('mk-tr-layer'); mainEl.style.removeProperty('--mk-tr-top');
+      clearReveal();
+      stage.style.removeProperty('--mk-canvas-o'); stage.style.removeProperty('--mk-cover-o');
+      const ui = stage.querySelector('.mk-scene-ui');
+      if (ui) ui.style.opacity = '';
+      popBtn.classList.remove('is-arriving'); popBtn.style.removeProperty('--mk-bump');
+      if (run && run.clone) run.clone.remove();
+      if (woodEl) {
+        if (dir > 0 && !isDark() && !reduced()) {     // 밝은 화면: 나뭇결이 0.6초에 흐려진다
+          woodEl.style.transition = 'opacity .6s ease'; woodEl.style.opacity = '0';
+          setTimeout(() => { woodEl.style.transition = ''; woodEl.style.opacity = ''; }, 700);
+        } else woodEl.style.opacity = '';
+      }
+    }
+    /* 끝: 진짜 화면(주소·포커스·읽기 문구)으로 바꾼다. */
+    function commit(dir, options = {}) {
+      const run = trans;
+      if (!run) return;
+      cancelAnimationFrame(run.raf); clearTimeout(releaseTimer);
+      if (scene) { try { applyT(dir > 0 ? 1 : 0); } catch { /* 끝 상태 한 장은 덤 */ } }
+      teardown(dir);
+      trans = null;
+      if (dir > 0) {
+        env.commitMain(Object.assign({ fromTransition: true }, options));
+        clearTimeout(leaveTimer);
+        if (scene) scene.pause();     // 1.0초에 캔버스를 거뒀으니 그리기도 멈춘다
+        const heading = mainEl.querySelector('.mk-head h1');
+        if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+        if (trLive) trLive.textContent = '모든 자료';
+      } else if (run.origin === 'scrub') {    // 못 넘기고 되돌아왔다: 그 자리로
+        mainEl.hidden = true;
+        env.refreshButton();
+        document.documentElement.classList.add('mk-snap-on');
+        root.scrollTo({ top: sectionTop() + run.progress * stepPx(), behavior: 'instant' });
+        readProgress();
+      } else {
+        env.commitScene(Object.assign({ fromTransition: true }, options));
+        const here = indexList.querySelector('.mk-index-btn[aria-current="true"]');
+        if (here) here.focus({ preventScroll: true });
+        if (trLive) trLive.textContent = '인기 자료, ' + liveText(current, items[current]);
+      }
+    }
+    /* 요청: 'all' 은 장면 → 본 메뉴, 'scene' 은 본 메뉴 → 장면. 연출을 시작했거나 같은 방향이라 무시했으면 true,
+       연출 없이 바로 바꿔야 하면 false. */
+    function transitionTo(which) {
+      const dir = which === 'all' ? 1 : -1;
+      if (trans) {
+        if (trans.dir === dir) {
+          if (trans.mode === 'scrub') { clearTimeout(releaseTimer); startAuto(1, trans.t, (1 - trans.t) * MT.TRANSITION_MS); }
+          return true;
+        }
+        settle();
+      }
+      if (!canTransition()) return false;
+      if (dir > 0) {
+        if (!active) return false;
+        env.prepareMain();
+        trSetup(1, 'button', 'auto'); applyT(0);
+        startAuto(1, 0, MT.TRANSITION_MS);
+      } else {
+        trSetup(-1, 'back', 'auto'); applyT(1);        // 첫 프레임을 먼저 그린 뒤 시작한다(빈 화면 없음)
+        const run = trans;
+        requestAnimationFrame(() => { if (trans === run) startAuto(-1, 1, MT.TRANSITION_MS); });
+      }
+      return true;
+    }
+    /* 끝 상태로 건너뛴다(연출 중 다른 요청·창 크기 바뀜·탭 숨김). */
+    function settle(options) { if (trans) commit(trans.dir, options); }
+
+    /* 스크롤로 넘어가기: 마지막 포스터를 지난 칸의 스크롤 양이 t. 손을 떼면(150ms 멈춤) t≥.5 는 끝까지, 아니면 0.3초에 되돌린다. */
+    function scrubRead(top) {
+      const max = Math.max(items.length - 1, 0);
+      const over = -top - max * stepPx();
+      const t = MT.scrollT(over, MT.TAIL_VH * Math.max(stage.clientHeight || root.innerHeight, 1));
+      if (t <= 0) { if (trans && trans.origin === 'scrub') { clearTimeout(releaseTimer); commit(-1); } return; }
+      if (!trans) { if (!canTransition()) return; env.prepareMain(); trSetup(1, 'scrub', 'scrub'); }
+      if (!trans || trans.mode !== 'scrub') return;
+      if (t >= 1) { applyT(1); commit(1); return; }
+      applyT(t);
+      clearTimeout(releaseTimer);
+      releaseTimer = setTimeout(() => {
+        if (!trans || trans.mode !== 'scrub') return;
+        if (MT.releaseTarget(trans.t) === 1) startAuto(1, trans.t, (1 - trans.t) * MT.TRANSITION_MS);
+        else startAuto(-1, trans.t, MT.SNAP_MS);
+      }, MT.RELEASE_MS);
+    }
+    const userInput = () => { if (trans && trans.mode === 'auto') settle(); };
+    root.addEventListener('wheel', userInput, { passive: true });
+    root.addEventListener('touchstart', userInput, { passive: true });
+    document.addEventListener('keydown', event => { if (/^(Arrow|Page|Home$|End$| $)/.test(event.key)) userInput(); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) settle(); });
+    root.addEventListener('resize', () => {
+      if (!trans) return;
+      if (root.innerWidth !== trans.size[0] || Math.abs(root.innerHeight - trans.size[1]) >= 80) settle();
+    });
 
     /* ---- 장면 불러오기·끄기 */
     function visibleNow() {
@@ -376,6 +660,7 @@
         });
         if (token !== mountToken) { if (made) made.destroy(); return; }
         scene = made;
+        if (root.MarketTransition && typeof made.beginTransition === 'function') setTail(true);
         host.dataset.state = 'ready';
         scene.setProgress(progress);
         if (!active) scene.pause();
@@ -387,7 +672,9 @@
       return mounting;
     }
     function destroyScene() {
+      if (trans) settle();            // 연출 중이면 끝 상태로 건너뛰어 화면을 바로잡은 뒤 정리한다
       mountToken += 1;
+      if (tailOn) setTail(false);
       if (scene) { try { scene.destroy(); } catch { /* 이미 정리됨 */ } scene = null; }
       host.replaceChildren(); host.removeAttribute('data-state'); host.style.backgroundImage = '';
     }
@@ -621,6 +908,7 @@
     root.addEventListener('touchstart', takeOver, { passive: true });
     root.addEventListener('scroll', onScroll, { passive: true });
     root.addEventListener('resize', onScroll, { passive: true });
+    root.addEventListener('resize', () => { if (!trans) barHeight(); }, { passive: true });
     if (root.matchMedia) {
       const mq = root.matchMedia('(prefers-reduced-motion: reduce)');
       const onChange = () => { if (mq.matches && scene) degrade(); };
@@ -635,7 +923,7 @@
         if (usingFallback) { section.hidden = true; fallback.hidden = false; if (options && options.restore) root.scrollTo(0, 0); return; }
         section.hidden = false; fallback.hidden = true;
         document.documentElement.classList.add('mk-snap-on');
-        if (options && options.restore) root.scrollTo({ top: sectionTop() + progress * stepPx(), behavior: 'auto' });
+        if (options && options.restore) root.scrollTo({ top: sectionTop() + progress * stepPx(), behavior: 'instant' });   // the page has a smooth scroll; the place must be there before the progress is read
         if (scene) scene.resume();
         mountScene();
         readProgress();
@@ -651,6 +939,7 @@
     function start() {
       buildIndex(); renderInfo(false);
       live.textContent = '';
+      barHeight(); syncWood();
     }
     return {
       load, start, setActive,
@@ -668,6 +957,9 @@
       },
       openPick,
       mountNow: () => mountScene(),
+      transitionTo, settle,
+      get transitioning() { return !!trans; },
+      get direction() { return trans ? (trans.dir > 0 ? 'all' : 'scene') : null; },
     };
   }
 

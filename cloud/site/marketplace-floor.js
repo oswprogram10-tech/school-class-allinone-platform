@@ -18,6 +18,7 @@ export const MEASURE_FRAMES = 120;
 export const WARMUP_FRAMES = 30;
 export const HOLD_MS = 500;        // 집어 드는 연출
 export const THEME_MS = 700;       // 낮밤 빛 섞기
+export const TILE_PX = 420;        // 본 메뉴 맨 위 나뭇결 정지 그림 한 장의 화면 크기(CSS px). 일어선 카메라가 이 크기로 바닥을 내려다본다
 
 export const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -422,6 +423,7 @@ export async function mountFloor(host, items, opts = {}) {
   // ---- 진행값·그리기
   let target = 0, cur = 0;
   let held = null;               // {i, t, dir, resolve, hidden}
+  let tr = null;                 // 본 메뉴로 넘어가는 연출(MKTRANS): {ids, pile, st, rect}. 바깥이 준 진행값 t 의 상태로만 그린다
   let paused = false, hiddenTab = document.hidden, onScreen = true, rafId = 0, last = 0;
   let framesDrawn = 0, measureFrames = [], measuring = opts.measure !== false && !window.__MK_FLOOR_FORCE__;
   let lastWidth = 0, lastHeight = 0, fovNow = 0;
@@ -453,6 +455,50 @@ export async function mountFloor(host, items, opts = {}) {
     return { pos, q };
   }
 
+  /* 일어서는 카메라: 길을 따라 걷던 자리에서 바닥을 똑바로 내려다보는 자리로. 마지막 자리는 본 메뉴 맨 위 나뭇결 그림(TILE_PX 한 장 = 마루 한 장 3.6m)과
+     같은 크기·같은 이음 자리에 오게 잡는다. 바닥 끝(z=4) 너머가 보이지 않게 위쪽 끝을 잡는다. */
+  const _qDown = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
+  function riseCamera(c) {
+    const e = tr.st.cameraRise;
+    if (!(e > 0)) return;
+    const W = Math.max(lastWidth, 1), H = Math.max(lastHeight, 1);
+    const ppm = TILE_PX / TILE;
+    const tanHalf = Math.tan(THREE.MathUtils.degToRad(c.fov / 2));
+    const hF = (H / ppm) / (2 * tanHalf);
+    const m = Math.round(((c.position[0] - W / 2 / ppm) + floorW / 2) / TILE);
+    const xF = -floorW / 2 + TILE * m + W / 2 / ppm;
+    const j = Math.max(Math.round((4 - (c.position[2] - H / 2 / ppm)) / TILE), Math.ceil(H / ppm / TILE));
+    const zF = 4 - TILE * j + H / 2 / ppm;
+    const qa = camera.quaternion.clone();
+    camera.position.set(lerp(c.position[0], xF, e), lerp(c.position[1], hF, e), lerp(c.position[2], zF, e));
+    camera.quaternion.copy(qa).slerp(_qDown, e);
+  }
+  /* 묶음 속 k 번째 포스터: 바닥 자리에서 카메라 앞 묶음 자리로(들려 휘며 간다). 묶음 맨 위(k=0)의 화면 사각형 tr.rect 에 화소 단위로 맞는다. */
+  function poseInPile(poster, k) {
+    const st = tr.st, lay = poster.lay, mesh = poster.mesh;
+    const g = st.posterLift[k] || 0;
+    poster.uniforms.uLift.value = 0.15 + 0.3 * Math.sin(Math.PI * g);   // 장면의 '날아가기'와 같은 휨(들리기만, 멀리 날지 않는다)
+    if (poster.tape) poster.tape.visible = g < 0.02;
+    mesh.visible = !st.handoff;
+    const W = Math.max(lastWidth, 1), H = Math.max(lastHeight, 1);
+    const d = 1.6 + k * 0.02;
+    const halfH = d * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), halfW = halfH * camera.aspect;
+    const pxUnit = H / (2 * halfH);
+    const sp = st.stackSpread;
+    const off = k === 0 ? [0, 0, 0] : [Math.sin(k * 2.1) * 16 * sp, Math.cos(k * 1.7) * 10 * sp, Math.sin(k * 3.3) * 0.14 * sp];
+    const top = tr.rect;
+    const hPx = top.h, wPx = k === 0 ? top.w : top.h * (lay.w / lay.h);
+    const cx = top.cx + off[0], cy = top.cy + off[1];
+    const f = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
+    const r = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
+    const u = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion);
+    const pos = camera.position.clone().addScaledVector(f, d).addScaledVector(r, ((cx / W) * 2 - 1) * halfW).addScaledVector(u, (1 - (cy / H) * 2) * halfH);
+    const q = camera.quaternion.clone().multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), off[2]));
+    mesh.position.copy(poster.basePos).lerp(pos, g);
+    mesh.quaternion.copy(poster.baseQ).slerp(q, g);
+    mesh.scale.set(lerp(1, wPx / (lay.w * pxUnit), g), lerp(1, hPx / (lay.h * pxUnit), g), 1);
+  }
+
   function update(dt, now) {
     let moving = false;
     const diff = target - cur;
@@ -478,10 +524,14 @@ export async function mountFloor(host, items, opts = {}) {
     camera.position.set(c.position[0], c.position[1], c.position[2]);
     if (fovNow !== c.fov) { camera.fov = c.fov; fovNow = c.fov; camera.updateProjectionMatrix(); }
     camera.lookAt(c.target[0], c.target[1], c.target[2]);
+    if (tr && tr.st) riseCamera(c);
     camera.updateMatrixWorld();
     // 포스터
     for (const poster of posters) {
       const i = poster.lay.index;
+      const k = tr && tr.st ? tr.pile.get(i) : undefined;
+      if (k !== undefined) { poseInPile(poster, k); continue; }
+      poster.mesh.scale.set(1, 1, 1);
       const isHeld = held && held.i === i;
       const lift = isHeld ? 0 : liftFor(cur, i);
       poster.uniforms.uLift.value = lift;
@@ -606,6 +656,29 @@ export async function mountFloor(host, items, opts = {}) {
       if (!animate || opts.reducedMotion || paused) { mixAnim = null; mix = to; applyMix(); schedule(); return; }
       mixAnim = { from: mix, to, t: 0 };
       schedule();
+    },
+    /** 본 메뉴로 넘어가기(MKTRANS) 시작: 지금 서 있는 포스터 앞에 고정하고 묶음에 들어갈 포스터(서 있는 자리부터 앞쪽)를 정한다. */
+    beginTransition(from = {}) {
+      const p0 = clamp(Math.round(Number.isFinite(from.progress) ? from.progress : cur), 0, maxP);
+      target = cur = p0;
+      measuring = false;      // 연출 프레임은 느려도 장면을 끄지 않는다
+      const ids = [];
+      for (let i = p0; i < n && i - p0 < 6; i += 1) ids.push(i);
+      tr = { ids, pile: new Map(ids.map((i, k) => [i, k])), st: null, rect: { cx: 0, cy: 0, w: 1, h: 1 } };
+      const top = posters[ids[0]];
+      return { progress: p0, count: ids.length, aspect: top ? top.lay.w / top.lay.h : 0.75 };
+    },
+    /** 진행값 t 의 상태(transitionState)와 묶음 맨 위의 화면 사각형(host 기준 CSS px)을 받아 바로 한 장을 그린다(같은 t 는 같은 그림). */
+    setTransition(st, rect) {
+      if (!tr || destroyed) return;
+      tr.st = st; tr.rect = rect;
+      update(0, performance.now());
+      render();
+    },
+    endTransition() {
+      if (!tr) return;
+      tr = null;
+      if (!destroyed) { update(0, performance.now()); render(); schedule(); }
     },
     pause() { paused = true; if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } last = 0; },
     resume() { if (!paused) return; paused = false; last = 0; schedule(); },
