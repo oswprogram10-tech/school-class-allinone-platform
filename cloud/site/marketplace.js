@@ -541,6 +541,7 @@ function rowShell(kind, title) {
   for (const [button, dir, label] of [[prev, -1, '이전 카드'], [next, 1, '다음 카드']]) {
     button.type = 'button'; button.className = 'mk-row-nav mk-row-' + (dir < 0 ? 'prev' : 'next');
     button.setAttribute('aria-label', title + ' ' + label);
+    button.tabIndex = -1; // the arrow keys move between the cards, so a row stays one Tab stop
     button.textContent = dir < 0 ? '‹' : '›';
     button.addEventListener('click', () => {
       track.scrollBy({ left: dir * Math.max(track.clientWidth * 0.8, 160), behavior: reducedMotion() ? 'auto' : 'smooth' });
