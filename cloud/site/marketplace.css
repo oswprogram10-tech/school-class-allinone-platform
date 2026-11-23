@@ -355,7 +355,7 @@ body.market-page .mk-scene-pill:hover { background: color-mix(in srgb, black 70%
 .mk-count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--tg-accent); color: var(--tg-on-accent); font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
 
 /* 왼쪽 아래: 순위 · 큰 제목 · 정보 한 줄 · 담은 선생님 수(또는 추천) · 출처 */
-.mk-scene-info { position: absolute; left: clamp(16px, 3vw, 40px); bottom: clamp(44px, 8vh, 80px); max-width: min(640px, 62vw); color: var(--tg-text); text-shadow: 0 0 22px color-mix(in srgb, var(--tg-bg) 55%, transparent); }
+.mk-scene-info { position: absolute; left: clamp(16px, 3vw, 40px); bottom: clamp(44px, 8vh, 80px); max-width: min(640px, 48vw); color: var(--tg-text); text-shadow: 0 0 22px color-mix(in srgb, var(--tg-bg) 55%, transparent); }
 .mk-scene-info > p { margin: 0; }
 .mk-scene-info.is-swap > p { animation: mk-rise .3s cubic-bezier(.2, .7, .2, 1) both; }
 .mk-scene-info.is-swap > p:nth-child(2) { animation-delay: .03s; }
@@ -416,8 +416,8 @@ body.market-page .mk-scenelist .mk-rec .mk-pill[disabled] { opacity: .4; }
 .mk-fallback-list { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px 16px; }
 .mk-fallback-item { min-width: 0; }
 .mk-fallback-item .mk-card { width: 100%; }
-.mk-rank { position: absolute; left: 8px; bottom: 8px; min-width: 30px; padding: 2px 9px; border: 1px solid var(--mk-edge); border-radius: 999px; background: color-mix(in srgb, var(--tg-bg) 90%, transparent); color: var(--tg-text); font-size: 13px; font-weight: 800; line-height: 1.4; text-align: center; font-variant-numeric: tabular-nums; }
-.mk-flag.mk-flag-pick { top: auto; right: 8px; bottom: 8px; background: var(--tg-text); color: var(--tg-bg); border-color: var(--tg-text); }
+.mk-rank { flex: none; margin-right: 2px; font-size: 15px; font-weight: 800; color: var(--tg-text); font-variant-numeric: tabular-nums; }
+.mk-flag.mk-flag-pick { position: static; flex: none; margin-left: auto; padding: 0 8px; border: 1px solid var(--tg-text); border-radius: 999px; background: var(--tg-text); color: var(--tg-bg); font-size: 11.5px; font-weight: 800; line-height: 1.6; }
 
 body.market-page.theme-high-contrast .mk-scene-pill, body.market-page.theme-high-contrast .mk-rank { background: var(--tg-bg); color: var(--tg-text); border: 2px solid var(--tg-text); -webkit-backdrop-filter: none; backdrop-filter: none; }
 body.market-page.theme-high-contrast .mk-scenelist { background: var(--tg-bg); color: var(--tg-text); border: 2px solid var(--tg-text); -webkit-backdrop-filter: none; backdrop-filter: none; }

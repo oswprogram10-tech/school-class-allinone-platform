@@ -410,10 +410,12 @@
         const li = el('li', 'mk-fallback-item');
         const cardNode = env.makeCard(item, i + 1);
         const wrap = cardNode.querySelector('.mk-poster-wrap');
-        if (wrap) {
-          wrap.append(el('span', 'mk-rank', pad2(i + 1)));
-          if (isPick(item)) wrap.append(el('span', 'mk-flag mk-flag-pick', '추천'));
+        const meta = cardNode.querySelector('.mk-card-meta');   // 순위는 포스터 그림 밖, 정보 줄 맨 앞
+        if (meta) {
+          meta.prepend(el('span', 'mk-rank', pad2(i + 1)));
+          if (isPick(item)) meta.append(el('span', 'mk-flag mk-flag-pick', '추천'));
         }
+        void wrap;
         // 카드를 누르면 지금 상세 대화 상자 대신 같은 집어 든 판이 연출 없이 열린다
         cardNode.addEventListener('click', event => {
           if (!event.target.closest('.mk-card-btn')) return;

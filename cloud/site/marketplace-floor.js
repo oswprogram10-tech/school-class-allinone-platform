@@ -44,12 +44,12 @@ export function cameraAt(p, opts = {}) {
   const phone = !!opts.phone;
   const q = Number.isFinite(p) ? Math.max(p, 0) : 0;
   const i0 = Math.floor(q), f = smooth(q - i0);
-  const xa = sideOf(i0) * 0.55 + 0.3, xb = sideOf(i0 + 1) * 0.55 + 0.3;
+  const xa = sideOf(i0) * 0.55 - 0.1, xb = sideOf(i0 + 1) * 0.55 - 0.1;
   const height = phone ? 1.5 : 1.1;
   const x = lerp(xa, xb, f) + 0.014 * Math.sin(q * 21);
   const y = height + 0.012 * Math.sin(q * 17 + 1);
   const z = -q * SPACING + (phone ? 1.8 : 1.5);
-  const ahead = phone ? 2.1 : 1.85;
+  const ahead = phone ? 2.1 : 1.1;
   return {
     position: [x, y, z],
     target: [x - 0.12, 0, z - ahead],
@@ -109,7 +109,7 @@ export const LOOK = {
   day: { sun: 0xffead0, sunI: 2.3, hemiSky: 0xdfe8ff, hemiGround: 0xc4aa86, hemiI: 1.0, exposure: 1.0,
     fog: 0xe6dac1, win: 0xffd699, winI: 0.85, lampI: 0, sunDir: [-0.8, 0.5, 0.33] },
   night: { sun: 0x7d98ff, sunI: 0.95, hemiSky: 0x1d2a4c, hemiGround: 0x140f0b, hemiI: 0.62, exposure: 0.95,
-    fog: 0x15110e, win: 0x6f8bea, winI: 0.7, lampI: 3.2, sunDir: [-0.62, 0.62, 0.42] },
+    fog: 0x15110e, win: 0x6f8bea, winI: 0.7, lampI: 1.1, sunDir: [-0.62, 0.62, 0.42] },
 };
 export const WIND_WORLD = [0.72, 0, -0.69];   // 창으로 들어온 바람이 부는 쪽(오른쪽 앞)
 
@@ -275,7 +275,7 @@ export async function mountFloor(host, items, opts = {}) {
     sun.shadow.camera.near = 1; sun.shadow.camera.far = 40;
     sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
   }
-  const lamp = new THREE.PointLight(0xffb466, 0, 7, 2);   // 밤에만 켜지는 낮은 따뜻한 조명
+  const lamp = new THREE.PointLight(0xffb466, 0, 5, 2);   // 밤에만 켜지는 낮은 따뜻한 조명
   scene.add(hemi, sun, sun.target, lamp);
 
   // ---- 창틀 빛(바닥·포스터 셰이더가 같은 값을 쓴다)
@@ -502,7 +502,7 @@ export async function mountFloor(host, items, opts = {}) {
     sun.target.position.set(tx, 0, tz);
     const d = winUniforms.uSunDir.value;
     sun.position.set(tx + d.x * 18, d.y * 18, tz + d.z * 18);
-    lamp.position.set(tx + 1.1, 0.5, c.position[2] - 1.2);
+    lamp.position.set(tx + 1.4, 0.9, c.position[2] - 1.2);
     return moving;
   }
 

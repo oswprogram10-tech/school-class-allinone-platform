@@ -72,12 +72,12 @@ test('cameraAt: low over the floor, walks forward, the same p is the same view',
   assert.deepEqual(floor.cameraAt(-4).position, floor.cameraAt(0).position);
 });
 
-test('at p = i the poster i is just left of the middle of the screen (camera is a little to its right)', () => {
+test('at p = i the poster i is right of the middle of the screen (camera is a little to its left, clear of the title)', () => {
   const layout = floor.layoutPosters([4 / 3, 4 / 3, 4 / 3, 4 / 3]);
   for (const lay of layout) {
     const cam = floor.cameraAt(lay.index);
-    const dx = lay.x - cam.position[0];                // < 0: the poster is left of the camera
-    assert.ok(dx < 0 && dx > -0.7, 'poster ' + lay.index + ' is left of the camera by ' + dx);
+    const dx = lay.x - cam.position[0];                // > 0: the poster is right of the camera
+    assert.ok(dx > 0 && dx < 0.7, 'poster ' + lay.index + ' is right of the camera by ' + dx);
     const ahead = cam.position[2] - lay.z;
     assert.ok(ahead > 1.2 && ahead < 1.9, 'poster ' + lay.index + ' is about 1.5 m ahead, got ' + ahead);
   }
